@@ -26,6 +26,19 @@ Put the disc image at `SLES-52541.iso` and extract it into `iso/` (neither is ev
 
     7zz x -oiso SLES-52541.iso
 
+### Build tools
+
+The compilers (Metrowerks for the game, ee-gcc 2.95.3 for RenderWare) and the parts of the PS2 SDK the build uses
+are packed in `gtasa-ps2-buildtools.zip` (`python tools/package-deps.py`, reproducible; its sha256 is in
+`tools/deps-zip.sha256`). Unzip it in the repository's root:
+
+    curl -fLo build/gtasa-ps2-buildtools.zip "https://gtasa.alma.mu/gtasa-ps2-buildtools.zip?v=$(cut -c1-16 tools/deps-zip.sha256)"
+    echo "$(cat tools/deps-zip.sha256)  build/gtasa-ps2-buildtools.zip" | sha256sum --check && unzip -o build/gtasa-ps2-buildtools.zip
+
+When a new zip is uploaded, commit its `tools/deps-zip.sha256` with it. The pipeline (`.github/workflows/build.yml`)
+builds everything from that zip: without the game it checks each executable against the sha1 in its config. The
+linker scripts are committed (`linker/`) for that, so only splitting (`--split`, `--analyze`) needs the game.
+
 ## Building
 
     python tools/build.py --analyze   # first time: full pipeline (~4 min)
@@ -92,8 +105,18 @@ with everything after it moved. Use `#ifdef NONMATCHING` for code that only belo
 
 ### Progress
 
-`python tools/progress.py` shows how much code and data is built from source; `--json FILE` writes it for a
-progress tracker.
+`python tools/progress.py` shows how much code and data is built from source. `--decompilationl FILE` writes it in
+[decompilati.onl](https://decompilati.onl)'s format: `.github/workflows/progress.yml` makes it on every push to `main`
+(it only needs the configs, not the game) as the `report` artifact, which decompilati.onl's GitHub App imports.
+
+### Sony's SDK
+
+The game links SDK 3.0 libraries as they shipped. With the SDK 3.0.3 CD (July 2005), extracted to
+`deps/sdk-3.0.3/rtlibs/` (gitignored; its installers are Wise archives), `python tools/match-sdk.py
+deps/sdk-3.0.3/rtlibs > config/symbol_addrs.sdk.txt` finds each library function in the game byte for byte and
+names it: 332 functions of libkernl, libcdvd, libmc, libgraph, libscf, libpad, libdma and libc. Most of the game's
+libraries carry the same version strings as 3.0.3's (`PsIIlibgraph 3000`...); 3.0.3's libpad (3020) and libmc
+(3030) are newer than the game's (3000), so fewer of their functions are found.
 
 ### Symbol files (`config/`)
 
@@ -104,6 +127,7 @@ progress tracker.
 | `symbol_addrs.funcs.txt` | functions reached only through pointers that spimdisasm had merged (`tools/gen-missed-funcs.py`) |
 | `symbol_addrs.vu.txt` | VU1 microcode chains, whose words must never become symbols (`tools/gen-vu-blobs.py`) |
 | `symbol_addrs.overlay-refs.txt` | main's addresses only overlays reference (`tools/gen-overlay-refs.py`) |
+| `symbol_addrs.sdk.txt` | Sony SDK and libc functions found in the game (`tools/match-sdk.py`) |
 | `symbol_addrs.<overlay>.txt` | per-overlay names |
 | `SLES_525.41.syms.ld` | linker symbols derived from the layout (`_overlay_load`, `_end`) |
 

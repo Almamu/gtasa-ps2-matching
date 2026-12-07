@@ -50,7 +50,7 @@ glabel func_004D00C0
     /* 3D02C4 004D0144 21103202 */  addu       $v0, $s1, $s2
     /* 3D02C8 004D0148 000045A4 */  sh         $a1, 0x0($v0)
     /* 3D02CC 004D014C 0C004424 */  addiu      $a0, $v0, 0xC
-    /* 3D02D0 004D0150 E845150C */  jal        func_005517A0
+    /* 3D02D0 004D0150 E845150C */  jal        strcpy
     /* 3D02D4 004D0154 2D28C000 */   daddu     $a1, $a2, $zero
     /* 3D02D8 004D0158 21285102 */  addu       $a1, $s2, $s1
     /* 3D02DC 004D015C FFFF0324 */  addiu      $v1, $zero, -0x1

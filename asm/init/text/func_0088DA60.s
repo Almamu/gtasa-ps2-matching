@@ -26,9 +26,9 @@ glabel func_0088DA60
     /* 114 0088DA94 CC00A4AF */  sw         $a0, 0xCC($sp)
     /* 118 0088DA98 C800A5AF */  sw         $a1, 0xC8($sp)
     /* 11C 0088DA9C CC00A58F */  lw         $a1, 0xCC($sp)
-    /* 120 0088DAA0 E845150C */  jal        func_005517A0.NON_MATCHING
+    /* 120 0088DAA0 E845150C */  jal        strcpy.NON_MATCHING
     /* 124 0088DAA4 D000A427 */   addiu     $a0, $sp, 0xD0
-    /* 128 0088DAA8 2E46150C */  jal        func_005518B8.NON_MATCHING
+    /* 128 0088DAA8 2E46150C */  jal        strlen.NON_MATCHING
     /* 12C 0088DAAC D000A427 */   addiu     $a0, $sp, 0xD0
     /* 130 0088DAB0 21185D00 */  addu       $v1, $v0, $sp
     /* 134 0088DAB4 5C000424 */  addiu      $a0, $zero, 0x5C
@@ -66,7 +66,7 @@ glabel func_0088DA60
     /* 1B0 0088DB30 2D804000 */   daddu     $s0, $v0, $zero
     /* 1B4 0088DB34 00000000 */  nop
   .L0088DB38:
-    /* 1B8 0088DB38 46F2140C */  jal        func_0053C918.NON_MATCHING
+    /* 1B8 0088DB38 46F2140C */  jal        DelayThread.NON_MATCHING
     /* 1BC 0088DB3C E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 1C0 0088DB40 8A00053C */  lui        $a1, %hi(D_008A4980)
     /* 1C4 0088DB44 04000424 */  addiu      $a0, $zero, 0x4
@@ -145,7 +145,7 @@ glabel func_0088DA60
     /* 2D8 0088DC58 80494224 */  addiu      $v0, $v0, %lo(D_008A4980)
     /* 2DC 0088DC5C 21284300 */  addu       $a1, $v0, $v1
     /* 2E0 0088DC60 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2E4 0088DC64 A047150C */  jal        func_00551E80.NON_MATCHING
+    /* 2E4 0088DC64 A047150C */  jal        strncpy.NON_MATCHING
     /* 2E8 0088DC68 20001226 */   addiu     $s2, $s0, 0x20
     /* 2EC 0088DC6C 00004392 */  lbu        $v1, 0x0($s2)
     /* 2F0 0088DC70 0100D626 */  addiu      $s6, $s6, 0x1
@@ -160,7 +160,7 @@ glabel func_0088DA60
     /* 310 0088DC90 8A00023C */  lui        $v0, %hi(D_008A4980)
     /* 314 0088DC94 21006326 */  addiu      $v1, $s3, 0x21
     /* 318 0088DC98 80494224 */  addiu      $v0, $v0, %lo(D_008A4980)
-    /* 31C 0088DC9C A047150C */  jal        func_00551E80.NON_MATCHING
+    /* 31C 0088DC9C A047150C */  jal        strncpy.NON_MATCHING
     /* 320 0088DCA0 21284300 */   addu      $a1, $v0, $v1
     /* 324 0088DCA4 20000392 */  lbu        $v1, 0x20($s0)
     /* 328 0088DCA8 21285702 */  addu       $a1, $s2, $s7

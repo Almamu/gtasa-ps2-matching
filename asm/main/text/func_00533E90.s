@@ -18,7 +18,7 @@ glabel func_00533E90
     /* 434024 00533EA4 0B004004 */  bltz       $v0, .L00533ED4
     /* 434028 00533EA8 2D200000 */   daddu     $a0, $zero, $zero
     /* 43402C 00533EAC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 434030 00533EB0 AED1140C */  jal        func_005346B8
+    /* 434030 00533EB0 AED1140C */  jal        sceMcSync
     /* 434034 00533EB4 2D300000 */   daddu     $a2, $zero, $zero
     /* 434038 00533EB8 2CEE140C */  jal        func_0053B8B0
     /* 43403C 00533EBC FC94048E */   lw        $a0, %lo(D_006294FC)($s0)

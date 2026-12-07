@@ -227,7 +227,7 @@ glabel func_004A3480
     /* 3A3944 004A37C4 CEDE0C0C */  jal        func_00337B38
     /* 3A3948 004A37C8 B001A527 */   addiu     $a1, $sp, 0x1B0
     /* 3A394C 004A37CC 10000426 */  addiu      $a0, $s0, 0x10
-    /* 3A3950 004A37D0 E845150C */  jal        func_005517A0
+    /* 3A3950 004A37D0 E845150C */  jal        strcpy
     /* 3A3954 004A37D4 B001A527 */   addiu     $a1, $sp, 0x1B0
     /* 3A3958 004A37D8 F1000010 */  b          .L004A3BA0
     /* 3A395C 004A37DC 00000000 */   nop
@@ -269,7 +269,7 @@ glabel func_004A3480
     /* 3A39E4 004A3864 180022AE */  sw         $v0, 0x18($s1)
     /* 3A39E8 004A3868 2D204000 */  daddu      $a0, $v0, $zero
     /* 3A39EC 004A386C 6601A527 */  addiu      $a1, $sp, 0x166
-    /* 3A39F0 004A3870 2C39150C */  jal        func_0054E4B0
+    /* 3A39F0 004A3870 2C39150C */  jal        memcpy
     /* 3A39F4 004A3874 40000624 */   addiu     $a2, $zero, 0x40
     /* 3A39F8 004A3878 C9000010 */  b          .L004A3BA0
     /* 3A39FC 004A387C 00000000 */   nop
@@ -327,7 +327,7 @@ glabel func_004A3480
     /* 3A3AC0 004A3940 2E0002A2 */  sb         $v0, 0x2E($s0)
     /* 3A3AC4 004A3944 3F01A227 */  addiu      $v0, $sp, 0x13F
     /* 3A3AC8 004A3948 00004290 */  lbu        $v0, 0x0($v0)
-    /* 3A3ACC 004A394C A047150C */  jal        func_00551E80
+    /* 3A3ACC 004A394C A047150C */  jal        strncpy
     /* 3A3AD0 004A3950 2F0002A2 */   sb        $v0, 0x2F($s0)
     /* 3A3AD4 004A3954 4801A227 */  addiu      $v0, $sp, 0x148
     /* 3A3AD8 004A3958 00004290 */  lbu        $v0, 0x0($v0)
@@ -478,7 +478,7 @@ glabel func_004A3480
     /* 3A3CFC 004A3B7C 360002A2 */  sb         $v0, 0x36($s0)
     /* 3A3D00 004A3B80 E600A227 */  addiu      $v0, $sp, 0xE6
     /* 3A3D04 004A3B84 00004284 */  lh         $v0, 0x0($v0)
-    /* 3A3D08 004A3B88 A047150C */  jal        func_00551E80
+    /* 3A3D08 004A3B88 A047150C */  jal        strncpy
     /* 3A3D0C 004A3B8C 370002A2 */   sb        $v0, 0x37($s0)
     /* 3A3D10 004A3B90 03000010 */  b          .L004A3BA0
     /* 3A3D14 004A3B94 00000000 */   nop

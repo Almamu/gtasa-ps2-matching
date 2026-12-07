@@ -14,7 +14,7 @@ glabel func_0028FC60
     /* 18FDE4 0028FC64 0600A010 */  beqz       $a1, .L0028FC80
     /* 18FDE8 0028FC68 0000BFFF */   sd        $ra, 0x0($sp)
     /* 18FDEC 0028FC6C 28008424 */  addiu      $a0, $a0, 0x28
-    /* 18FDF0 0028FC70 A047150C */  jal        func_00551E80
+    /* 18FDF0 0028FC70 A047150C */  jal        strncpy
     /* 18FDF4 0028FC74 08000624 */   addiu     $a2, $zero, 0x8
     /* 18FDF8 0028FC78 03000010 */  b          .L0028FC88
     /* 18FDFC 0028FC7C 00000000 */   nop

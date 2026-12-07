@@ -88,7 +88,7 @@ glabel func_00337B38
     /* 237DD4 00337C54 2D204002 */  daddu      $a0, $s2, $zero
     /* 237DD8 00337C58 0C00058E */  lw         $a1, 0xC($s0)
     /* 237DDC 00337C5C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 237DE0 00337C60 2C39150C */  jal        func_0054E4B0
+    /* 237DE0 00337C60 2C39150C */  jal        memcpy
     /* 237DE4 00337C64 21284500 */   addu      $a1, $v0, $a1
     /* 237DE8 00337C68 0C00038E */  lw         $v1, 0xC($s0)
     /* 237DEC 00337C6C 2D102002 */  daddu      $v0, $s1, $zero

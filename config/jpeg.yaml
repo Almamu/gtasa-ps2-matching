@@ -13,12 +13,12 @@ options:
   asm_path: asm/jpeg
   src_path: src/jpeg
   build_path: build
-  ld_script_path: build/jpeg/jpeg.ld
+  ld_script_path: linker/jpeg/jpeg.ld
   symbol_addrs_path:
     - build/main/main_symbols.txt
     - config/symbol_addrs.jpeg.txt
-  undefined_funcs_auto_path: build/jpeg/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/jpeg/undefined_syms_auto.txt
+  undefined_funcs_auto_path: linker/jpeg/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/jpeg/undefined_syms_auto.txt
 
   # the main executable's
   gp_value: 0x0066B1F0

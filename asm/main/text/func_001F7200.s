@@ -73,7 +73,7 @@ glabel func_001F7200
     /* F7460 001F72E0 FFFF6330 */  andi       $v1, $v1, 0xFFFF
     /* F7464 001F72E4 FFFF6330 */  andi       $v1, $v1, 0xFFFF
     /* F7468 001F72E8 FFFF6330 */  andi       $v1, $v1, 0xFFFF
-    /* F746C 001F72EC A047150C */  jal        func_00551E80
+    /* F746C 001F72EC A047150C */  jal        strncpy
     /* F7470 001F72F0 21284300 */   addu      $a1, $v0, $v1
     /* F7474 001F72F4 2E010010 */  b          .L001F77B0
     /* F7478 001F72F8 00000000 */   nop
@@ -106,7 +106,7 @@ glabel func_001F7200
     /* F74DC 001F735C 3C004524 */  addiu      $a1, $v0, 0x3C
   .L001F7360:
     /* F74E0 001F7360 2D204002 */  daddu      $a0, $s2, $zero
-    /* F74E4 001F7364 A047150C */  jal        func_00551E80
+    /* F74E4 001F7364 A047150C */  jal        strncpy
     /* F74E8 001F7368 08000624 */   addiu     $a2, $zero, 0x8
     /* F74EC 001F736C 10010010 */  b          .L001F77B0
     /* F74F0 001F7370 00000000 */   nop
@@ -129,7 +129,7 @@ glabel func_001F7200
     /* F7530 001F73B0 08000624 */  addiu      $a2, $zero, 0x8
     /* F7534 001F73B4 C0180300 */  sll        $v1, $v1, 3
     /* F7538 001F73B8 2118A300 */  addu       $v1, $a1, $v1
-    /* F753C 001F73BC A047150C */  jal        func_00551E80
+    /* F753C 001F73BC A047150C */  jal        strncpy
     /* F7540 001F73C0 21284300 */   addu      $a1, $v0, $v1
     /* F7544 001F73C4 FA000010 */  b          .L001F77B0
     /* F7548 001F73C8 00000000 */   nop
@@ -146,7 +146,7 @@ glabel func_001F7200
     /* F7570 001F73F0 2D204002 */  daddu      $a0, $s2, $zero
     /* F7574 001F73F4 00190300 */  sll        $v1, $v1, 4
     /* F7578 001F73F8 2118A300 */  addu       $v1, $a1, $v1
-    /* F757C 001F73FC A047150C */  jal        func_00551E80
+    /* F757C 001F73FC A047150C */  jal        strncpy
     /* F7580 001F7400 21284300 */   addu      $a1, $v0, $v1
     /* F7584 001F7404 EA000010 */  b          .L001F77B0
     /* F7588 001F7408 00000000 */   nop
@@ -160,7 +160,7 @@ glabel func_001F7200
     /* F75A4 001F7424 10000624 */  addiu      $a2, $zero, 0x10
     /* F75A8 001F7428 00190300 */  sll        $v1, $v1, 4
     /* F75AC 001F742C 2118A300 */  addu       $v1, $a1, $v1
-    /* F75B0 001F7430 A047150C */  jal        func_00551E80
+    /* F75B0 001F7430 A047150C */  jal        strncpy
     /* F75B4 001F7434 21284300 */   addu      $a1, $v0, $v1
     /* F75B8 001F7438 DD000010 */  b          .L001F77B0
     /* F75BC 001F743C 00000000 */   nop
@@ -192,7 +192,7 @@ glabel func_001F7200
     /* F761C 001F749C 00000000 */  nop
   .L001F74A0:
     /* F7620 001F74A0 2D204002 */  daddu      $a0, $s2, $zero
-    /* F7624 001F74A4 A047150C */  jal        func_00551E80
+    /* F7624 001F74A4 A047150C */  jal        strncpy
     /* F7628 001F74A8 08000624 */   addiu     $a2, $zero, 0x8
     /* F762C 001F74AC C0000010 */  b          .L001F77B0
     /* F7630 001F74B0 00000000 */   nop
@@ -220,13 +220,13 @@ glabel func_001F7200
     /* F767C 001F74FC 1000C128 */  slti       $at, $a2, 0x10
     /* F7680 001F7500 05002010 */  beqz       $at, .L001F7518
     /* F7684 001F7504 2D204002 */   daddu     $a0, $s2, $zero
-    /* F7688 001F7508 A047150C */  jal        func_00551E80
+    /* F7688 001F7508 A047150C */  jal        strncpy
     /* F768C 001F750C 00000000 */   nop
     /* F7690 001F7510 A7000010 */  b          .L001F77B0
     /* F7694 001F7514 00000000 */   nop
   .L001F7518:
     /* F7698 001F7518 2D204002 */  daddu      $a0, $s2, $zero
-    /* F769C 001F751C A047150C */  jal        func_00551E80
+    /* F769C 001F751C A047150C */  jal        strncpy
     /* F76A0 001F7520 10000624 */   addiu     $a2, $zero, 0x10
     /* F76A4 001F7524 A2000010 */  b          .L001F77B0
     /* F76A8 001F7528 00000000 */   nop
@@ -354,7 +354,7 @@ glabel func_001F7200
     /* F7858 001F76D8 FFFF6330 */  andi       $v1, $v1, 0xFFFF
     /* F785C 001F76DC F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
     /* F7860 001F76E0 2D204002 */  daddu      $a0, $s2, $zero
-    /* F7864 001F76E4 A047150C */  jal        func_00551E80
+    /* F7864 001F76E4 A047150C */  jal        strncpy
     /* F7868 001F76E8 21284300 */   addu      $a1, $v0, $v1
     /* F786C 001F76EC 30000010 */  b          .L001F77B0
     /* F7870 001F76F0 00000000 */   nop
@@ -365,7 +365,7 @@ glabel func_001F7200
     /* F7880 001F7700 F0204224 */  addiu      $v0, $v0, %lo(D_006B20F0)
     /* F7884 001F7704 2D204002 */  daddu      $a0, $s2, $zero
     /* F7888 001F7708 21284300 */  addu       $a1, $v0, $v1
-    /* F788C 001F770C A047150C */  jal        func_00551E80
+    /* F788C 001F770C A047150C */  jal        strncpy
     /* F7890 001F7710 10000624 */   addiu     $a2, $zero, 0x10
     /* F7894 001F7714 26000010 */  b          .L001F77B0
     /* F7898 001F7718 00000000 */   nop
@@ -401,13 +401,13 @@ glabel func_001F7200
     /* F7904 001F7784 1000C128 */  slti       $at, $a2, 0x10
     /* F7908 001F7788 05002010 */  beqz       $at, .L001F77A0
     /* F790C 001F778C 2D204002 */   daddu     $a0, $s2, $zero
-    /* F7910 001F7790 A047150C */  jal        func_00551E80
+    /* F7910 001F7790 A047150C */  jal        strncpy
     /* F7914 001F7794 00000000 */   nop
     /* F7918 001F7798 05000010 */  b          .L001F77B0
     /* F791C 001F779C 00000000 */   nop
   .L001F77A0:
     /* F7920 001F77A0 2D204002 */  daddu      $a0, $s2, $zero
-    /* F7924 001F77A4 A047150C */  jal        func_00551E80
+    /* F7924 001F77A4 A047150C */  jal        strncpy
     /* F7928 001F77A8 10000624 */   addiu     $a2, $zero, 0x10
     /* F792C 001F77AC 00000000 */  nop
   .L001F77B0:

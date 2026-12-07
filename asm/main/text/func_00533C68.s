@@ -55,11 +55,11 @@ glabel func_00533C68
   .L00533D0C:
     /* 433E8C 00533D0C 2D200000 */  daddu      $a0, $zero, $zero
     /* 433E90 00533D10 2D280000 */  daddu      $a1, $zero, $zero
-    /* 433E94 00533D14 AED1140C */  jal        func_005346B8
+    /* 433E94 00533D14 AED1140C */  jal        sceMcSync
     /* 433E98 00533D18 2D300000 */   daddu     $a2, $zero, $zero
     /* 433E9C 00533D1C 38EE140C */  jal        func_0053B8E0
     /* 433EA0 00533D20 FC94848E */   lw        $a0, %lo(D_006294FC)($s4)
-    /* 433EA4 00533D24 98FB140C */  jal        func_0053EE60
+    /* 433EA4 00533D24 98FB140C */  jal        sceSifInitRpc
     /* 433EA8 00533D28 2D200000 */   daddu     $a0, $zero, $zero
     /* 433EAC 00533D2C 0F000010 */  b          .L00533D6C
     /* 433EB0 00533D30 8700103C */   lui       $s0, %hi(D_0086C1C0)
@@ -83,7 +83,7 @@ glabel func_00533C68
     /* 433EEC 00533D6C 0080053C */  lui        $a1, (0x80000400 >> 16)
     /* 433EF0 00533D70 C0C10426 */  addiu      $a0, $s0, %lo(D_0086C1C0)
     /* 433EF4 00533D74 0004A534 */  ori        $a1, $a1, (0x80000400 & 0xFFFF)
-    /* 433EF8 00533D78 82FD140C */  jal        func_0053F608
+    /* 433EF8 00533D78 82FD140C */  jal        sceSifBindRpc
     /* 433EFC 00533D7C 2D300000 */   daddu     $a2, $zero, $zero
     /* 433F00 00533D80 0C004104 */  bgez       $v0, .L00533DB4
     /* 433F04 00533D84 C0C11226 */   addiu     $s2, $s0, %lo(D_0086C1C0)
@@ -114,7 +114,7 @@ glabel func_00533C68
     /* 433F60 00533DE0 2D300000 */  daddu      $a2, $zero, $zero
     /* 433F64 00533DE4 30000824 */  addiu      $t0, $zero, 0x30
     /* 433F68 00533DE8 0C000A24 */  addiu      $t2, $zero, 0xC
-    /* 433F6C 00533DEC FAFD140C */  jal        func_0053F7E8
+    /* 433F6C 00533DEC FAFD140C */  jal        sceSifCallRpc
     /* 433F70 00533DF0 2D580000 */   daddu     $t3, $zero, $zero
     /* 433F74 00533DF4 FC94848E */  lw         $a0, %lo(D_006294FC)($s4)
     /* 433F78 00533DF8 30EE140C */  jal        func_0053B8C0

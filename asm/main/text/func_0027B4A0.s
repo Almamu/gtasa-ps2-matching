@@ -10,7 +10,7 @@
 nonmatching func_0027B4A0, 0x8
 
 glabel func_0027B4A0
-    /* 17B620 0027B4A0 C21A1508 */  j          func_00546B08
+    /* 17B620 0027B4A0 C21A1508 */  j          GetTimerSystemTime
     /* 17B624 0027B4A4 00000000 */   nop
 endlabel func_0027B4A0
     /* 17B628 0027B4A8 00000000 */  nop

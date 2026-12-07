@@ -138,7 +138,7 @@ glabel func_0089A4B0
     /* CD20 0089A6A0 6700013C */  lui        $at, (0x672F44 >> 16)
     /* CD24 0089A6A4 21084100 */  addu       $at, $v0, $at
     /* CD28 0089A6A8 442F248C */  lw         $a0, (0x672F44 & 0xFFFF)($at)
-    /* CD2C 0089A6AC 78F2140C */  jal        func_0053C9E0.NON_MATCHING
+    /* CD2C 0089A6AC 78F2140C */  jal        StartThread.NON_MATCHING
     /* CD30 0089A6B0 2D280000 */   daddu     $a1, $zero, $zero
     /* CD34 0089A6B4 8A00023C */  lui        $v0, %hi(func_0089C470)
     /* CD38 0089A6B8 6600013C */  lui        $at, (0x66BF40 >> 16)
@@ -167,7 +167,7 @@ glabel func_0089A4B0
     /* CD94 0089A714 402F248C */  lw         $a0, (0x672F40 & 0xFFFF)($at)
     /* CD98 0089A718 6700013C */  lui        $at, (0x672F80 >> 16)
     /* CD9C 0089A71C 802F2134 */  ori        $at, $at, (0x672F80 & 0xFFFF)
-    /* CDA0 0089A720 78F2140C */  jal        func_0053C9E0.NON_MATCHING
+    /* CDA0 0089A720 78F2140C */  jal        StartThread.NON_MATCHING
     /* CDA4 0089A724 21284100 */   addu      $a1, $v0, $at
     /* CDA8 0089A728 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CDAC 0089A72C 6700013C */  lui        $at, (0x672F48 >> 16)

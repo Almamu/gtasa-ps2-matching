@@ -3,6 +3,7 @@
 
     python tools/progress.py                 # summary
     python tools/progress.py --json out.json # also write a report for a progress tracker
+    python tools/progress.py --decompilationl report.json   # decompilati.onl's format (POST /api/v1/progress)
 
 Sizes come from the per-symbol configs: each function or variable spans up to the next one. A symbol counts as
 decompiled once a unit lists it as `matched` (it's then built from source and the executable still matches).
@@ -71,6 +72,7 @@ def pct(a: int, b: int) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", type=Path, help="write the report as JSON")
+    ap.add_argument("--decompilationl", type=Path, help="write the report in decompilati.onl's format")
     args = ap.parse_args()
     reports = {name: report(name) for name in build.TARGETS}
     total = {k: sum(r[k] for r in reports.values()) for k in next(iter(reports.values()))}
@@ -81,6 +83,24 @@ def main() -> None:
               f" {r['data_matched']:>7}/{r['data']:<8} {pct(r['data_matched'], r['data'])}")
     if args.json:
         args.json.write_text(json.dumps({"version": 1, "total": total, "targets": reports}, indent=2) + "\n")
+    if args.decompilationl:
+        args.decompilationl.write_text(json.dumps(decompilationl(reports, total), indent=2) + "\n")
+
+
+def decompilationl(reports: dict, total: dict) -> dict:
+    """https://decompilati.onl/docs/report-format: bytes of code and data, functions, an area per executable"""
+    def numbers(r: dict) -> dict:
+        return {
+            "code": {"total": r["code"], "matching": r["code_matched"], "non_matching": 0},
+            "data": {"total": r["data"], "done": r["data_matched"]},
+        }
+    names = {name: build.TARGETS[name]["out"] for name in reports}
+    return {
+        "unit": "bytes",
+        **numbers(total),
+        "functions": {"total": total["functions"], "matching": total["functions_matched"]},
+        "areas": [{"name": names[name], **numbers(r)} for name, r in reports.items()],
+    }
 
 
 if __name__ == "__main__":

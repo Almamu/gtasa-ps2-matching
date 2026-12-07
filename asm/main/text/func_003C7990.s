@@ -37,7 +37,7 @@ glabel func_003C7990
   .L003C79F0:
     /* 2C7B70 003C79F0 B800A427 */  addiu      $a0, $sp, 0xB8
     /* 2C7B74 003C79F4 2D284002 */  daddu      $a1, $s2, $zero
-    /* 2C7B78 003C79F8 2C39150C */  jal        func_0054E4B0
+    /* 2C7B78 003C79F8 2C39150C */  jal        memcpy
     /* 2C7B7C 003C79FC 08000624 */   addiu     $a2, $zero, 0x8
     /* 2C7B80 003C7A00 B800A38F */  lw         $v1, 0xB8($sp)
     /* 2C7B84 003C7A04 4C4C023C */  lui        $v0, (0x4C4C4F43 >> 16)
@@ -60,7 +60,7 @@ glabel func_003C7990
     /* 2C7BC4 003C7A44 26106200 */  xor        $v0, $v1, $v0
     /* 2C7BC8 003C7A48 08004526 */  addiu      $a1, $s2, 0x8
     /* 2C7BCC 003C7A4C 0100572C */  sltiu      $s7, $v0, 0x1
-    /* 2C7BD0 003C7A50 2C39150C */  jal        func_0054E4B0
+    /* 2C7BD0 003C7A50 2C39150C */  jal        memcpy
     /* 2C7BD4 003C7A54 16000624 */   addiu     $a2, $zero, 0x16
     /* 2C7BD8 003C7A58 1E004296 */  lhu        $v0, 0x1E($s2)
     /* 2C7BDC 003C7A5C E0FF3126 */  addiu      $s1, $s1, -0x20

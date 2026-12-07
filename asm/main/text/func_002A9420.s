@@ -93,13 +93,13 @@ glabel func_002A9420
     /* 1A96CC 002A954C 7000043C */   lui       $a0, %hi(D_006FF700)
     /* 1A96D0 002A9550 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1A96D4 002A9554 34BC8527 */  addiu      $a1, $gp, %gp_rel(D_00666E24)
-    /* 1A96D8 002A9558 E845150C */  jal        func_005517A0
+    /* 1A96D8 002A9558 E845150C */  jal        strcpy
     /* 1A96DC 002A955C 00F78424 */   addiu     $a0, $a0, %lo(D_006FF700)
     /* 1A96E0 002A9560 04000010 */  b          .L002A9574
     /* 1A96E4 002A9564 00000000 */   nop
   .L002A9568:
     /* 1A96E8 002A9568 38BC8527 */  addiu      $a1, $gp, %gp_rel(D_00666E28)
-    /* 1A96EC 002A956C E845150C */  jal        func_005517A0
+    /* 1A96EC 002A956C E845150C */  jal        strcpy
     /* 1A96F0 002A9570 00F78424 */   addiu     $a0, $a0, %lo(D_006FF700)
   .L002A9574:
     /* 1A96F4 002A9574 7000043C */  lui        $a0, %hi(D_006FF700)

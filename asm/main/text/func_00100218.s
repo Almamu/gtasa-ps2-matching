@@ -10,6 +10,6 @@
 nonmatching func_00100218, 0x8
 
 glabel func_00100218
-    /* 398 00100218 06181508 */  j          func_00546018
+    /* 398 00100218 06181508 */  j          Exit
     /* 39C 0010021C 00000000 */   nop
 endlabel func_00100218

@@ -56,7 +56,7 @@ glabel func_00895E10
     /* 853C 00895EBC 3C00A2AC */  sw         $v0, 0x3C($a1)
     /* 8540 00895EC0 44000426 */  addiu      $a0, $s0, 0x44
     /* 8544 00895EC4 4000A0AC */  sw         $zero, 0x40($a1)
-    /* 8548 00895EC8 E845150C */  jal        func_005517A0.NON_MATCHING
+    /* 8548 00895EC8 E845150C */  jal        strcpy.NON_MATCHING
     /* 854C 00895ECC 44002526 */   addiu     $a1, $s1, 0x44
     /* 8550 00895ED0 4C002392 */  lbu        $v1, 0x4C($s1)
     /* 8554 00895ED4 4F0003A2 */  sb         $v1, 0x4F($s0)

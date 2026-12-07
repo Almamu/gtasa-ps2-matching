@@ -37,7 +37,7 @@ glabel func_0054BDA8
     /* 44BF84 0054BE04 2D284002 */  daddu      $a1, $s2, $zero
     /* 44BF88 0054BE08 040022AE */  sw         $v0, 0x4($s1)
     /* 44BF8C 0054BE0C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 44BF90 0054BE10 2C39150C */  jal        func_0054E4B0
+    /* 44BF90 0054BE10 2C39150C */  jal        memcpy
     /* 44BF94 0054BE14 2D300002 */   daddu     $a2, $s0, $zero
     /* 44BF98 0054BE18 21189002 */  addu       $v1, $s4, $s0
     /* 44BF9C 0054BE1C 26000010 */  b          .L0054BEB8
@@ -64,7 +64,7 @@ glabel func_0054BDA8
     /* 44BFE0 0054BE60 0B806202 */  movn       $s0, $s3, $v0
     /* 44BFE4 0054BE64 0A000524 */  addiu      $a1, $zero, 0xA
     /* 44BFE8 0054BE68 2D204002 */  daddu      $a0, $s2, $zero
-    /* 44BFEC 0054BE6C CE38150C */  jal        func_0054E338
+    /* 44BFEC 0054BE6C CE38150C */  jal        memchr
     /* 44BFF0 0054BE70 2D300002 */   daddu     $a2, $s0, $zero
     /* 44BFF4 0054BE74 2D208002 */  daddu      $a0, $s4, $zero
     /* 44BFF8 0054BE78 2D184000 */  daddu      $v1, $v0, $zero
@@ -78,7 +78,7 @@ glabel func_0054BDA8
     /* 44C018 0054BE98 23187000 */  subu       $v1, $v1, $s0
     /* 44C01C 0054BE9C 21105000 */  addu       $v0, $v0, $s0
     /* 44C020 0054BEA0 040023AE */  sw         $v1, 0x4($s1)
-    /* 44C024 0054BEA4 2C39150C */  jal        func_0054E4B0
+    /* 44C024 0054BEA4 2C39150C */  jal        memcpy
     /* 44C028 0054BEA8 000022AE */   sw        $v0, 0x0($s1)
     /* 44C02C 0054BEAC DFFF6056 */  bnel       $s3, $zero, .L0054BE2C
     /* 44C030 0054BEB0 0400308E */   lw        $s0, 0x4($s1)

@@ -29,7 +29,7 @@ glabel func_0088E3A0
     /* A60 0088E3E0 0000B07F */   sq        $s0, 0x0($sp)
     /* A64 0088E3E4 2D804000 */  daddu      $s0, $v0, $zero
     /* A68 0088E3E8 2D282002 */  daddu      $a1, $s1, $zero
-    /* A6C 0088E3EC E845150C */  jal        func_005517A0.NON_MATCHING
+    /* A6C 0088E3EC E845150C */  jal        strcpy.NON_MATCHING
     /* A70 0088E3F0 8000A427 */   addiu     $a0, $sp, 0x80
     /* A74 0088E3F4 641C0F0C */  jal        func_003C7190.NON_MATCHING
     /* A78 0088E3F8 2D200002 */   daddu     $a0, $s0, $zero

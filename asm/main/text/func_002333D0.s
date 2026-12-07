@@ -12,11 +12,11 @@ nonmatching func_002333D0, 0x2C
 glabel func_002333D0
     /* 133550 002333D0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 133554 002333D4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 133558 002333D8 E275140C */  jal        func_0051D788
+    /* 133558 002333D8 E275140C */  jal        sceCdDiskReady
     /* 13355C 002333DC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 133560 002333E0 6A76140C */  jal        func_0051D9A8
+    /* 133560 002333E0 6A76140C */  jal        sceCdStandby
     /* 133564 002333E4 00000000 */   nop
-    /* 133568 002333E8 DC73140C */  jal        func_0051CF70
+    /* 133568 002333E8 DC73140C */  jal        sceCdSync
     /* 13356C 002333EC 2D200000 */   daddu     $a0, $zero, $zero
     /* 133570 002333F0 0000BFDF */  ld         $ra, 0x0($sp)
     /* 133574 002333F4 0800E003 */  jr         $ra

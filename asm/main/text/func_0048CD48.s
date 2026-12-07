@@ -34,7 +34,7 @@ glabel func_0048CD48
     /* 38CF1C 0048CD9C 2DA04000 */  daddu      $s4, $v0, $zero
     /* 38CF20 0048CDA0 0000658E */  lw         $a1, 0x0($s3)
     /* 38CF24 0048CDA4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 38CF28 0048CDA8 2C39150C */  jal        func_0054E4B0
+    /* 38CF28 0048CDA8 2C39150C */  jal        memcpy
     /* 38CF2C 0048CDAC 40300600 */   sll       $a2, $a2, 1
     /* 38CF30 0048CDB0 0800228E */  lw         $v0, 0x8($s1)
     /* 38CF34 0048CDB4 00006A8E */  lw         $t2, 0x0($s3)

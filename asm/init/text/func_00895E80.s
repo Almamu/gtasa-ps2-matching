@@ -105,7 +105,7 @@ glabel func_00895E80
     /* 8648 00895FC8 2110BD00 */  addu       $v0, $a1, $sp
     /* 864C 00895FCC 90014524 */  addiu      $a1, $v0, 0x190
     /* 8650 00895FD0 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 8654 00895FD4 A047150C */  jal        func_00551E80.NON_MATCHING
+    /* 8654 00895FD4 A047150C */  jal        strncpy.NON_MATCHING
     /* 8658 00895FD8 2D302002 */   daddu     $a2, $s1, $zero
     /* 865C 00895FDC 21103D02 */  addu       $v0, $s1, $sp
     /* 8660 00895FE0 9000A427 */  addiu      $a0, $sp, 0x90

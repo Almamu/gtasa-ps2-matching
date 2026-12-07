@@ -104,7 +104,7 @@ glabel func_00592530
     /* 492818 00592698 C01991A3 */   sb        $s1, %gp_rel(D_0066CBB0)($gp)
     /* 49281C 0059269C A8DB848F */  lw         $a0, %gp_rel(D_00668D98)($gp)
     /* 492820 005926A0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 492824 005926A4 78F2140C */  jal        func_0053C9E0
+    /* 492824 005926A4 78F2140C */  jal        StartThread
     /* 492828 005926A8 ACDB82AF */   sw        $v0, %gp_rel(D_00668D9C)($gp)
     /* 49282C 005926AC 00000000 */  nop
   .L005926B0:

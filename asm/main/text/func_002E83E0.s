@@ -20,7 +20,7 @@ glabel func_002E83E0
     /* 1E857C 002E83FC 0000B07F */  sq         $s0, 0x0($sp)
     /* 1E8580 002E8400 2D88C000 */  daddu      $s1, $a2, $zero
     /* 1E8584 002E8404 2D80E000 */  daddu      $s0, $a3, $zero
-    /* 1E8588 002E8408 9645150C */  jal        func_00551658
+    /* 1E8588 002E8408 9645150C */  jal        strcmp
     /* 1E858C 002E840C 880E8527 */   addiu     $a1, $gp, %gp_rel(D_0066C078)
     /* 1E8590 002E8410 0B004014 */  bnez       $v0, .L002E8440
     /* 1E8594 002E8414 00000000 */   nop
@@ -36,7 +36,7 @@ glabel func_002E83E0
     /* 1E85BC 002E843C 00000000 */  nop
   .L002E8440:
     /* 1E85C0 002E8440 2D286002 */  daddu      $a1, $s3, $zero
-    /* 1E85C4 002E8444 E845150C */  jal        func_005517A0
+    /* 1E85C4 002E8444 E845150C */  jal        strcpy
     /* 1E85C8 002E8448 880E8427 */   addiu     $a0, $gp, %gp_rel(D_0066C078)
     /* 1E85CC 002E844C 3C1C1200 */  dsll32     $v1, $s2, 16
     /* 1E85D0 002E8450 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

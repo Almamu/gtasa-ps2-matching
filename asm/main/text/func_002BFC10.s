@@ -31,7 +31,7 @@ glabel func_002BFC10
     /* 1BFDD4 002BFC54 50E94224 */  addiu      $v0, $v0, %lo(D_007FE950)
     /* 1BFDD8 002BFC58 80800300 */  sll        $s0, $v1, 2
     /* 1BFDDC 002BFC5C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 1BFDE0 002BFC60 E845150C */  jal        func_005517A0
+    /* 1BFDE0 002BFC60 E845150C */  jal        strcpy
     /* 1BFDE4 002BFC64 21205000 */   addu      $a0, $v0, $s0
     /* 1BFDE8 002BFC68 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1BFDEC 002BFC6C 2D286002 */  daddu      $a1, $s3, $zero

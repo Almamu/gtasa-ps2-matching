@@ -41,7 +41,7 @@ glabel func_00580AF0
     /* 480CDC 00580B5C 8700043C */  lui        $a0, %hi(D_00876A90)
     /* 480CE0 00580B60 B85D150C */  jal        func_005576E0
     /* 480CE4 00580B64 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
-    /* 480CE8 00580B68 46F2140C */  jal        func_0053C918
+    /* 480CE8 00580B68 46F2140C */  jal        DelayThread
     /* 480CEC 00580B6C E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 480CF0 00580B70 2004160C */  jal        func_00581080
     /* 480CF4 00580B74 2D200002 */   daddu     $a0, $s0, $zero
@@ -86,7 +86,7 @@ glabel func_00580AF0
     /* 480D84 00580C04 8700043C */  lui        $a0, %hi(D_00876A90)
     /* 480D88 00580C08 B85D150C */  jal        func_005576E0
     /* 480D8C 00580C0C 906A8424 */   addiu     $a0, $a0, %lo(D_00876A90)
-    /* 480D90 00580C10 46F2140C */  jal        func_0053C918
+    /* 480D90 00580C10 46F2140C */  jal        DelayThread
     /* 480D94 00580C14 E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 480D98 00580C18 8800043C */  lui        $a0, %hi(D_00880360)
     /* 480D9C 00580C1C CC66150C */  jal        func_00559B30

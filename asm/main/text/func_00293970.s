@@ -53,7 +53,7 @@ glabel func_00293970
     /* 193B88 00293A08 06050046 */  mov.s      $f20, $f0
     /* 193B8C 00293A0C 00000000 */  nop
   .L00293A10:
-    /* 193B90 00293A10 2E46150C */  jal        func_005518B8
+    /* 193B90 00293A10 2E46150C */  jal        strlen
     /* 193B94 00293A14 2D206002 */   daddu     $a0, $s3, $zero
     /* 193B98 00293A18 FFFF4530 */  andi       $a1, $v0, 0xFFFF
     /* 193B9C 00293A1C 2A080500 */  slt        $at, $zero, $a1
@@ -80,10 +80,10 @@ glabel func_00293970
   .L00293A68:
     /* 193BE8 00293A68 2D286002 */  daddu      $a1, $s3, $zero
     /* 193BEC 00293A6C 7800A427 */  addiu      $a0, $sp, 0x78
-    /* 193BF0 00293A70 A047150C */  jal        func_00551E80
+    /* 193BF0 00293A70 A047150C */  jal        strncpy
     /* 193BF4 00293A74 07000624 */   addiu     $a2, $zero, 0x7
     /* 193BF8 00293A78 2D200002 */  daddu      $a0, $s0, $zero
-    /* 193BFC 00293A7C 2E46150C */  jal        func_005518B8
+    /* 193BFC 00293A7C 2E46150C */  jal        strlen
     /* 193C00 00293A80 7F00A0A3 */   sb        $zero, 0x7F($sp)
     /* 193C04 00293A84 FFFF4630 */  andi       $a2, $v0, 0xFFFF
     /* 193C08 00293A88 2A080600 */  slt        $at, $zero, $a2
@@ -111,7 +111,7 @@ glabel func_00293970
   .L00293AD8:
     /* 193C58 00293AD8 2D280002 */  daddu      $a1, $s0, $zero
     /* 193C5C 00293ADC 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 193C60 00293AE0 A047150C */  jal        func_00551E80
+    /* 193C60 00293AE0 A047150C */  jal        strncpy
     /* 193C64 00293AE4 07000624 */   addiu     $a2, $zero, 0x7
     /* 193C68 00293AE8 03000324 */  addiu      $v1, $zero, 0x3
     /* 193C6C 00293AEC 4E004312 */  beq        $s2, $v1, .L00293C28
@@ -131,7 +131,7 @@ glabel func_00293970
     /* 193CA0 00293B20 7800A527 */  addiu      $a1, $sp, 0x78
     /* 193CA4 00293B24 00794224 */  addiu      $v0, $v0, %lo(D_007B7900)
     /* 193CA8 00293B28 40190300 */  sll        $v1, $v1, 5
-    /* 193CAC 00293B2C E845150C */  jal        func_005517A0
+    /* 193CAC 00293B2C E845150C */  jal        strcpy
     /* 193CB0 00293B30 21204300 */   addu      $a0, $v0, $v1
     /* 193CB4 00293B34 340A8397 */  lhu        $v1, %gp_rel(D_0066BC24)($gp)
     /* 193CB8 00293B38 7B00023C */  lui        $v0, %hi(D_007B7900)
@@ -139,7 +139,7 @@ glabel func_00293970
     /* 193CC0 00293B40 7000A527 */  addiu      $a1, $sp, 0x70
     /* 193CC4 00293B44 40190300 */  sll        $v1, $v1, 5
     /* 193CC8 00293B48 21104300 */  addu       $v0, $v0, $v1
-    /* 193CCC 00293B4C E845150C */  jal        func_005517A0
+    /* 193CCC 00293B4C E845150C */  jal        strcpy
     /* 193CD0 00293B50 08004424 */   addiu     $a0, $v0, 0x8
     /* 193CD4 00293B54 24C80046 */  .word      0x4600C824                    # cvt.w.s    $f0, $f25 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 193CD8 00293B58 340A8497 */  lhu        $a0, %gp_rel(D_0066BC24)($gp)
@@ -200,7 +200,7 @@ glabel func_00293970
     /* 193DB0 00293C30 7800A527 */  addiu      $a1, $sp, 0x78
     /* 193DB4 00293C34 30C24224 */  addiu      $v0, $v0, %lo(D_007BC230)
     /* 193DB8 00293C38 40190300 */  sll        $v1, $v1, 5
-    /* 193DBC 00293C3C E845150C */  jal        func_005517A0
+    /* 193DBC 00293C3C E845150C */  jal        strcpy
     /* 193DC0 00293C40 21204300 */   addu      $a0, $v0, $v1
     /* 193DC4 00293C44 400A8397 */  lhu        $v1, %gp_rel(D_0066BC30)($gp)
     /* 193DC8 00293C48 7C00023C */  lui        $v0, %hi(D_007BC230)
@@ -208,7 +208,7 @@ glabel func_00293970
     /* 193DD0 00293C50 7000A527 */  addiu      $a1, $sp, 0x70
     /* 193DD4 00293C54 40190300 */  sll        $v1, $v1, 5
     /* 193DD8 00293C58 21104300 */  addu       $v0, $v0, $v1
-    /* 193DDC 00293C5C E845150C */  jal        func_005517A0
+    /* 193DDC 00293C5C E845150C */  jal        strcpy
     /* 193DE0 00293C60 08004424 */   addiu     $a0, $v0, 0x8
     /* 193DE4 00293C64 400A8B97 */  lhu        $t3, %gp_rel(D_0066BC30)($gp)
     /* 193DE8 00293C68 7C000A3C */  lui        $t2, %hi(D_007BC24E)

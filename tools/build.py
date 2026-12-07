@@ -41,6 +41,7 @@ TARGETS = {
         "original": ROOT / "iso/SLES_525.41",
         "asm": ROOT / "asm/main",
         "build": ROOT / "build/main",
+        "linker": ROOT / "linker/main",
         "ld": "SLES_525.41.ld",
         "out": "SLES_525.41",
         # MW defines _gp as the start of .sdata + 0x7FF0; derive it so it follows .sdata when code moves
@@ -57,6 +58,7 @@ for _pm in ("MPEG", "CREDITS", "INIT", "CLOTHES", "JPEG", "FILELOAD", "MC", "CUT
         "original": ROOT / f"iso/{_pm}.PM",
         "asm": ROOT / f"asm/{_n}",
         "build": ROOT / f"build/{_n}",
+        "linker": ROOT / f"linker/{_n}",
         "ld": f"{_n}.ld",
         "out": f"{_pm}.PM",
         "gp": None,
@@ -304,7 +306,7 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     if unit_objs:
         print(f"[{name}] compiled {len(unit_objs)} unit(s)")
 
-    ld = t["build"] / t["ld"]
+    ld = t["linker"] / t["ld"]
     script = ld.read_text()
     # overlays take _gp from the main executable
     script = re.sub(r"^(\s*)_gp = 0x[0-9A-Fa-f]+;", rf"\1_gp = {t['gp']};" if t["gp"] else "", script, flags=re.M)
@@ -320,7 +322,7 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     out = out_dir / t["out"]
     print(f"[{name}] linking")
     auto = t["build"] / "auto_symbols.ld"
-    auto_symbols(t["build"], auto)
+    auto_symbols(t["linker"], auto)
     ld_extra = t["ld_extra"]
     if nonmatching:
         # overlays link against the non-matching main executable
@@ -337,10 +339,20 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     if name == "main":
         export_symbols(elf, t["build"] / "main_symbols.txt")
 
-    want = t["original"].read_bytes()
     got = out.read_bytes()
+    sha1 = hashlib.sha1(got).hexdigest()
+    if not t["original"].exists():
+        # no game files (pipelines): check against the sha1 the config records
+        import yaml
+        want_sha1 = yaml.safe_load(t["yaml"].read_text())["sha1"]
+        if sha1 == want_sha1:
+            print(f"[{name}] OK  {out.relative_to(ROOT)} matches ({sha1}, no original to compare: sha1 only)")
+            return True
+        print(f"[{name}] MISMATCH  sha1 {sha1}, want {want_sha1} (no original here to find the first difference)")
+        return False
+    want = t["original"].read_bytes()
     if got == want:
-        print(f"[{name}] OK  {out.relative_to(ROOT)} matches ({hashlib.sha1(got).hexdigest()})")
+        print(f"[{name}] OK  {out.relative_to(ROOT)} matches ({sha1})")
         return True
     first = next((i for i, (a, b) in enumerate(zip(got, want)) if a != b), min(len(got), len(want)))
     print(f"[{name}] MISMATCH  size {len(got):#x} vs {len(want):#x}, first difference at file offset {first:#x}")

@@ -21,7 +21,7 @@ glabel func_004F1FA0
     /* 3F2140 004F1FC0 80004010 */  beqz       $v0, .L004F21C4
     /* 3F2144 004F1FC4 8600043C */   lui       $a0, %hi(D_0085B620)
     /* 3F2148 004F1FC8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3F214C 004F1FCC E845150C */  jal        func_005517A0
+    /* 3F214C 004F1FCC E845150C */  jal        strcpy
     /* 3F2150 004F1FD0 20B68424 */   addiu     $a0, $a0, %lo(D_0085B620)
     /* 3F2154 004F1FD4 20EE090C */  jal        func_0027B880
     /* 3F2158 004F1FD8 00000000 */   nop
@@ -101,7 +101,7 @@ glabel func_004F1FA0
     /* 3F2264 004F20E4 00000000 */   nop
     /* 3F2268 004F20E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3F226C 004F20EC 30D38427 */  addiu      $a0, $gp, %gp_rel(D_00668520)
-    /* 3F2270 004F20F0 9645150C */  jal        func_00551658
+    /* 3F2270 004F20F0 9645150C */  jal        strcmp
     /* 3F2274 004F20F4 2D280002 */   daddu     $a1, $s0, $zero
     /* 3F2278 004F20F8 0B004014 */  bnez       $v0, .L004F2128
     /* 3F227C 004F20FC 2D280002 */   daddu     $a1, $s0, $zero
@@ -109,14 +109,14 @@ glabel func_004F1FA0
     /* 3F2284 004F2104 204C150C */  jal        func_00553080
     /* 3F2288 004F2108 38D38527 */   addiu     $a1, $gp, %gp_rel(D_00668528)
     /* 3F228C 004F210C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3F2290 004F2110 E845150C */  jal        func_005517A0
+    /* 3F2290 004F2110 E845150C */  jal        strcpy
     /* 3F2294 004F2114 3000A427 */   addiu     $a0, $sp, 0x30
     /* 3F2298 004F2118 F0C6130C */  jal        func_004F1BC0
     /* 3F229C 004F211C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 3F22A0 004F2120 1F000010 */  b          .L004F21A0
     /* 3F22A4 004F2124 00000000 */   nop
   .L004F2128:
-    /* 3F22A8 004F2128 9645150C */  jal        func_00551658
+    /* 3F22A8 004F2128 9645150C */  jal        strcmp
     /* 3F22AC 004F212C 40D38427 */   addiu     $a0, $gp, %gp_rel(D_00668530)
     /* 3F22B0 004F2130 1B004014 */  bnez       $v0, .L004F21A0
     /* 3F22B4 004F2134 2D200000 */   daddu     $a0, $zero, $zero

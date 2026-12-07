@@ -113,7 +113,7 @@ glabel func_00337CD8
     /* 237FD0 00337E50 2D288002 */  daddu      $a1, $s4, $zero
     /* 237FD4 00337E54 0000048E */  lw         $a0, 0x0($s0)
     /* 237FD8 00337E58 2D304002 */  daddu      $a2, $s2, $zero
-    /* 237FDC 00337E5C 2C39150C */  jal        func_0054E4B0
+    /* 237FDC 00337E5C 2C39150C */  jal        memcpy
     /* 237FE0 00337E60 21204400 */   addu      $a0, $v0, $a0
     /* 237FE4 00337E64 0000038E */  lw         $v1, 0x0($s0)
     /* 237FE8 00337E68 2D106002 */  daddu      $v0, $s3, $zero

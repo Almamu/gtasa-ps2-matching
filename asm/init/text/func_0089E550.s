@@ -20,7 +20,7 @@ glabel func_0089E550
     /* 10BEC 0089E56C B0668424 */  addiu      $a0, $a0, %lo(D_008566B0.NON_MATCHING)
     /* 10BF0 0089E570 306122AC */  sw         $v0, (0x626130 & 0xFFFF)($at)
     /* 10BF4 0089E574 9015A524 */  addiu      $a1, $a1, %lo(D_00601590.NON_MATCHING)
-    /* 10BF8 0089E578 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 10BF8 0089E578 2C39150C */  jal        memcpy.NON_MATCHING
     /* 10BFC 0089E57C 10000624 */   addiu     $a2, $zero, 0x10
     /* 10C00 0089E580 006D023C */  lui        $v0, (0x6D000000 >> 16)
     /* 10C04 0089E584 8500013C */  lui        $at, (0x8566B8 >> 16)
@@ -44,7 +44,7 @@ glabel func_0089E550
     /* 10C4C 0089E5CC B866228C */  lw         $v0, (0x8566B8 & 0xFFFF)($at)
     /* 10C50 0089E5D0 08004234 */  ori        $v0, $v0, 0x8
     /* 10C54 0089E5D4 8500013C */  lui        $at, (0x8566B8 >> 16)
-    /* 10C58 0089E5D8 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 10C58 0089E5D8 2C39150C */  jal        memcpy.NON_MATCHING
     /* 10C5C 0089E5DC B86622AC */   sw        $v0, (0x8566B8 & 0xFFFF)($at)
     /* 10C60 0089E5E0 0065023C */  lui        $v0, (0x65000000 >> 16)
     /* 10C64 0089E5E4 8500013C */  lui        $at, (0x8566C8 >> 16)
@@ -68,7 +68,7 @@ glabel func_0089E550
     /* 10CAC 0089E62C C866228C */  lw         $v0, (0x8566C8 & 0xFFFF)($at)
     /* 10CB0 0089E630 08004234 */  ori        $v0, $v0, 0x8
     /* 10CB4 0089E634 8500013C */  lui        $at, (0x8566C8 >> 16)
-    /* 10CB8 0089E638 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 10CB8 0089E638 2C39150C */  jal        memcpy.NON_MATCHING
     /* 10CBC 0089E63C C86622AC */   sw        $v0, (0x8566C8 & 0xFFFF)($at)
     /* 10CC0 0089E640 006E023C */  lui        $v0, (0x6E004000 >> 16)
     /* 10CC4 0089E644 8500013C */  lui        $at, (0x8566D8 >> 16)

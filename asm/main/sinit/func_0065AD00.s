@@ -20,6 +20,6 @@ glabel func_0065AD00
     /* 55AE9C 0065AD1C 8700013C */  lui        $at, %hi(D_0086BDA0)
     /* 55AEA0 0065AD20 A0BD20AC */  sw         $zero, %lo(D_0086BDA0)($at)
     /* 55AEA4 0065AD24 8700013C */  lui        $at, %hi(D_0086BDBA)
-    /* 55AEA8 0065AD28 E8451508 */  j          func_005517A0
+    /* 55AEA8 0065AD28 E8451508 */  j          strcpy
     /* 55AEAC 0065AD2C BABD20A0 */   sb        $zero, %lo(D_0086BDBA)($at)
 endlabel func_0065AD00

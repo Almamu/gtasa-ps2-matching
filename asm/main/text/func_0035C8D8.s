@@ -146,7 +146,7 @@ glabel func_0035C8D8
   .L0035CAD8:
     /* 25CC58 0035CAD8 006F0D0C */  jal        func_0035BC00
     /* 25CC5C 0035CADC 00000000 */   nop
-    /* 25CC60 0035CAE0 5816150C */  jal        func_00545960
+    /* 25CC60 0035CAE0 5816150C */  jal        DIntr
     /* 25CC64 0035CAE4 00000000 */   nop
     /* 25CC68 0035CAE8 0000A38E */  lw         $v1, 0x0($s5)
     /* 25CC6C 0035CAEC 01006324 */  addiu      $v1, $v1, 0x1

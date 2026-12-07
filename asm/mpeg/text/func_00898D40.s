@@ -27,7 +27,7 @@ glabel func_00898D40
     /* B3F8 00898D78 480090AC */  sw         $s0, 0x48($a0)
     /* B3FC 00898D7C 4C0080AC */  sw         $zero, 0x4C($a0)
     /* B400 00898D80 500080AC */  sw         $zero, 0x50($a0)
-    /* B404 00898D84 F60E150C */  jal        func_00543BD8.NON_MATCHING
+    /* B404 00898D84 F60E150C */  jal        sceSifAllocIopHeap.NON_MATCHING
     /* B408 00898D88 2D200002 */   daddu     $a0, $s0, $zero
     /* B40C 00898D8C 440022AE */  sw         $v0, 0x44($s1)
     /* B410 00898D90 4400258E */  lw         $a1, 0x44($s1)
@@ -43,7 +43,7 @@ glabel func_00898D40
     /* B434 00898DB4 2D300002 */  daddu      $a2, $s0, $zero
     /* B438 00898DB8 343E150C */  jal        func_0054F8D0.NON_MATCHING
     /* B43C 00898DBC 00CF8424 */   addiu     $a0, $a0, %lo(D_0089CF00)
-    /* B440 00898DC0 F60E150C */  jal        func_00543BD8.NON_MATCHING
+    /* B440 00898DC0 F60E150C */  jal        sceSifAllocIopHeap.NON_MATCHING
     /* B444 00898DC4 00080424 */   addiu     $a0, $zero, 0x800
     /* B448 00898DC8 580022AE */  sw         $v0, 0x58($s1)
     /* B44C 00898DCC 5800258E */  lw         $a1, 0x58($s1)
@@ -60,7 +60,7 @@ glabel func_00898D40
     /* B474 00898DF4 00080624 */   addiu     $a2, $zero, 0x800
     /* B478 00898DF8 641A848F */  lw         $a0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* B47C 00898DFC 2D280000 */  daddu      $a1, $zero, $zero
-    /* B480 00898E00 9A39150C */  jal        func_0054E668.NON_MATCHING
+    /* B480 00898E00 9A39150C */  jal        memset.NON_MATCHING
     /* B484 00898E04 00080624 */   addiu     $a2, $zero, 0x800
     /* B488 00898E08 5800248E */  lw         $a0, 0x58($s1)
     /* B48C 00898E0C 641A858F */  lw         $a1, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

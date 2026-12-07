@@ -28,7 +28,7 @@ glabel func_00332EA8
     /* 233060 00332EE0 0B802202 */  movn       $s0, $s1, $v0
     /* 233064 00332EE4 2D20A003 */  daddu      $a0, $sp, $zero
     /* 233068 00332EE8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 23306C 00332EEC 2C39150C */  jal        func_0054E4B0
+    /* 23306C 00332EEC 2C39150C */  jal        memcpy
     /* 233070 00332EF0 2D300002 */   daddu     $a2, $s0, $zero
     /* 233074 00332EF4 2D206002 */  daddu      $a0, $s3, $zero
     /* 233078 00332EF8 2D28A003 */  daddu      $a1, $sp, $zero

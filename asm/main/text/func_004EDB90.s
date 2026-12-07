@@ -43,7 +43,7 @@ glabel func_004EDB90
     /* 3EDD88 004EDC08 2D200002 */   daddu     $a0, $s0, $zero
     /* 3EDD8C 004EDC0C 340002AE */  sw         $v0, 0x34($s0)
     /* 3EDD90 004EDC10 5E000426 */  addiu      $a0, $s0, 0x5E
-    /* 3EDD94 004EDC14 E845150C */  jal        func_005517A0
+    /* 3EDD94 004EDC14 E845150C */  jal        strcpy
     /* 3EDD98 004EDC18 38D28527 */   addiu     $a1, $gp, %gp_rel(D_00668428)
     /* 3EDD9C 004EDC1C 00000000 */  nop
   .L004EDC20:

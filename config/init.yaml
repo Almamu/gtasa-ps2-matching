@@ -13,12 +13,12 @@ options:
   asm_path: asm/init
   src_path: src/init
   build_path: build
-  ld_script_path: build/init/init.ld
+  ld_script_path: linker/init/init.ld
   symbol_addrs_path:
     - build/main/main_symbols.txt
     - config/symbol_addrs.init.txt
-  undefined_funcs_auto_path: build/init/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/init/undefined_syms_auto.txt
+  undefined_funcs_auto_path: linker/init/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/init/undefined_syms_auto.txt
 
   # the main executable's
   gp_value: 0x0066B1F0

@@ -21,7 +21,7 @@ glabel func_00339D10
     /* 239EB0 00339D30 04000012 */  beqz       $s0, .L00339D44
     /* 239EB4 00339D34 2D302002 */   daddu     $a2, $s1, $zero
     /* 239EB8 00339D38 2D200002 */  daddu      $a0, $s0, $zero
-    /* 239EBC 00339D3C 9A39150C */  jal        func_0054E668
+    /* 239EBC 00339D3C 9A39150C */  jal        memset
     /* 239EC0 00339D40 2D280000 */   daddu     $a1, $zero, $zero
   .L00339D44:
     /* 239EC4 00339D44 2D100002 */  daddu      $v0, $s0, $zero

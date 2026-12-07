@@ -15,11 +15,11 @@ glabel func_0045B4C0
     /* 35B648 0045B4C8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 35B64C 0045B4CC A013A524 */  addiu      $a1, $a1, %lo(D_006513A0)
     /* 35B650 0045B4D0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 35B654 0045B4D4 E845150C */  jal        func_005517A0
+    /* 35B654 0045B4D4 E845150C */  jal        strcpy
     /* 35B658 0045B4D8 2D808000 */   daddu     $s0, $a0, $zero
     /* 35B65C 0045B4DC 6500053C */  lui        $a1, %hi(D_00651398)
     /* 35B660 0045B4E0 18000426 */  addiu      $a0, $s0, 0x18
-    /* 35B664 0045B4E4 E845150C */  jal        func_005517A0
+    /* 35B664 0045B4E4 E845150C */  jal        strcpy
     /* 35B668 0045B4E8 9813A524 */   addiu     $a1, $a1, %lo(D_00651398)
     /* 35B66C 0045B4EC 2D100002 */  daddu      $v0, $s0, $zero
     /* 35B670 0045B4F0 1000BFDF */  ld         $ra, 0x10($sp)

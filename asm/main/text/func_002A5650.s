@@ -51,7 +51,7 @@ glabel func_002A5650
     /* 1A5864 002A56E4 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 1A5868 002A56E8 6000053C */  lui        $a1, %hi(D_005FE9E0)
     /* 1A586C 002A56EC E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 1A5870 002A56F0 9645150C */  jal        func_00551658
+    /* 1A5870 002A56F0 9645150C */  jal        strcmp
     /* 1A5874 002A56F4 E0E9A524 */   addiu     $a1, $a1, %lo(D_005FE9E0)
     /* 1A5878 002A56F8 09004014 */  bnez       $v0, .L002A5720
     /* 1A587C 002A56FC 2D208002 */   daddu     $a0, $s4, $zero
@@ -66,7 +66,7 @@ glabel func_002A5650
   .L002A5720:
     /* 1A58A0 002A5720 6000053C */  lui        $a1, %hi(D_005FE9F0)
     /* 1A58A4 002A5724 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 1A58A8 002A5728 9645150C */  jal        func_00551658
+    /* 1A58A8 002A5728 9645150C */  jal        strcmp
     /* 1A58AC 002A572C F0E9A524 */   addiu     $a1, $a1, %lo(D_005FE9F0)
     /* 1A58B0 002A5730 0B004014 */  bnez       $v0, .L002A5760
     /* 1A58B4 002A5734 2D208002 */   daddu     $a0, $s4, $zero
@@ -83,7 +83,7 @@ glabel func_002A5650
   .L002A5760:
     /* 1A58E0 002A5760 6000053C */  lui        $a1, %hi(D_005FEA00)
     /* 1A58E4 002A5764 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 1A58E8 002A5768 9645150C */  jal        func_00551658
+    /* 1A58E8 002A5768 9645150C */  jal        strcmp
     /* 1A58EC 002A576C 00EAA524 */   addiu     $a1, $a1, %lo(D_005FEA00)
     /* 1A58F0 002A5770 15004014 */  bnez       $v0, .L002A57C8
     /* 1A58F4 002A5774 2D208002 */   daddu     $a0, $s4, $zero
@@ -109,7 +109,7 @@ glabel func_002A5650
     /* 1A5944 002A57C4 00000000 */  nop
   .L002A57C8:
     /* 1A5948 002A57C8 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 1A594C 002A57CC 9645150C */  jal        func_00551658
+    /* 1A594C 002A57CC 9645150C */  jal        strcmp
     /* 1A5950 002A57D0 00BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666DF0)
     /* 1A5954 002A57D4 32004014 */  bnez       $v0, .L002A58A0
     /* 1A5958 002A57D8 00000000 */   nop
@@ -166,7 +166,7 @@ glabel func_002A5650
   .L002A58A0:
     /* 1A5A20 002A58A0 6000053C */  lui        $a1, %hi(D_005FEA40)
     /* 1A5A24 002A58A4 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 1A5A28 002A58A8 9645150C */  jal        func_00551658
+    /* 1A5A28 002A58A8 9645150C */  jal        strcmp
     /* 1A5A2C 002A58AC 40EAA524 */   addiu     $a1, $a1, %lo(D_005FEA40)
     /* 1A5A30 002A58B0 13004014 */  bnez       $v0, .L002A5900
     /* 1A5A34 002A58B4 2D208002 */   daddu     $a0, $s4, $zero

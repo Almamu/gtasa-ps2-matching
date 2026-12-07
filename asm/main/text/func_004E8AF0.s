@@ -53,7 +53,7 @@ glabel func_004E8AF0
     /* 3E8D10 004E8B90 590083A2 */  sb         $v1, 0x59($s4)
     /* 3E8D14 004E8B94 5C0080A2 */  sb         $zero, 0x5C($s4)
     /* 3E8D18 004E8B98 5A0082A2 */  sb         $v0, 0x5A($s4)
-    /* 3E8D1C 004E8B9C E845150C */  jal        func_005517A0
+    /* 3E8D1C 004E8B9C E845150C */  jal        strcpy
     /* 3E8D20 004E8BA0 6E0080A2 */   sb        $zero, 0x6E($s4)
     /* 3E8D24 004E8BA4 3800848E */  lw         $a0, 0x38($s4)
     /* 3E8D28 004E8BA8 03008010 */  beqz       $a0, .L004E8BB8

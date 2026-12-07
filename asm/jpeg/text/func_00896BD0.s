@@ -52,7 +52,7 @@ glabel func_00896BD0
     /* 92E4 00896C64 0C00308E */  lw         $s0, 0xC($s1)
     /* 92E8 00896C68 2D202002 */  daddu      $a0, $s1, $zero
     /* 92EC 00896C6C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 92F0 00896C70 9A39150C */  jal        func_0054E668.NON_MATCHING
+    /* 92F0 00896C70 9A39150C */  jal        memset.NON_MATCHING
     /* 92F4 00896C74 B0010624 */   addiu     $a2, $zero, 0x1B0
     /* 92F8 00896C78 000032AE */  sw         $s2, 0x0($s1)
     /* 92FC 00896C7C 01000224 */  addiu      $v0, $zero, 0x1

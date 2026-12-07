@@ -28,7 +28,7 @@ glabel func_004FB570
     /* 3FB72C 004FB5AC 2D100000 */   daddu     $v0, $zero, $zero
   .L004FB5B0:
     /* 3FB730 004FB5B0 0400068E */  lw         $a2, 0x4($s0)
-    /* 3FB734 004FB5B4 9A39150C */  jal        func_0054E668
+    /* 3FB734 004FB5B4 9A39150C */  jal        memset
     /* 3FB738 004FB5B8 2D280000 */   daddu     $a1, $zero, $zero
     /* 3FB73C 004FB5BC 01000224 */  addiu      $v0, $zero, 0x1
   .L004FB5C0:

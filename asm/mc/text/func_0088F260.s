@@ -26,7 +26,7 @@ glabel func_0088F260
     /* 1914 0088F294 A837060C */  jal        func_0018DEA0.NON_MATCHING
     /* 1918 0088F298 2D204000 */   daddu     $a0, $v0, $zero
     /* 191C 0088F29C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1920 0088F2A0 E644150C */  jal        func_00551398.NON_MATCHING
+    /* 1920 0088F2A0 E644150C */  jal        strcat.NON_MATCHING
     /* 1924 0088F2A4 1000A427 */   addiu     $a0, $sp, 0x10
     /* 1928 0088F2A8 13000010 */  b          .L0088F2F8
     /* 192C 0088F2AC 00000000 */   nop
@@ -49,10 +49,10 @@ glabel func_0088F260
     /* 1964 0088F2E4 A837060C */  jal        func_0018DEA0.NON_MATCHING
     /* 1968 0088F2E8 00000000 */   nop
     /* 196C 0088F2EC 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1970 0088F2F0 E644150C */  jal        func_00551398.NON_MATCHING
+    /* 1970 0088F2F0 E644150C */  jal        strcat.NON_MATCHING
     /* 1974 0088F2F4 1000A427 */   addiu     $a0, $sp, 0x10
   .L0088F2F8:
-    /* 1978 0088F2F8 2E46150C */  jal        func_005518B8.NON_MATCHING
+    /* 1978 0088F2F8 2E46150C */  jal        strlen.NON_MATCHING
     /* 197C 0088F2FC 1000A427 */   addiu     $a0, $sp, 0x10
     /* 1980 0088F300 1B00422C */  sltiu      $v0, $v0, 0x1B
     /* 1984 0088F304 02004014 */  bnez       $v0, .L0088F310
@@ -60,11 +60,11 @@ glabel func_0088F260
     /* 198C 0088F30C 2B00A0A3 */  sb         $zero, 0x2B($sp)
   .L0088F310:
     /* 1990 0088F310 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 1994 0088F314 E644150C */  jal        func_00551398.NON_MATCHING
+    /* 1994 0088F314 E644150C */  jal        strcat.NON_MATCHING
     /* 1998 0088F318 A0F98527 */   addiu     $a1, $gp, %gp_rel(D_0066AB90.NON_MATCHING)
     /* 199C 0088F31C 8400043C */  lui        $a0, %hi(D_0083D430.NON_MATCHING)
     /* 19A0 0088F320 1000A527 */  addiu      $a1, $sp, 0x10
-    /* 19A4 0088F324 E845150C */  jal        func_005517A0.NON_MATCHING
+    /* 19A4 0088F324 E845150C */  jal        strcpy.NON_MATCHING
     /* 19A8 0088F328 30D48424 */   addiu     $a0, $a0, %lo(D_0083D430.NON_MATCHING)
     /* 19AC 0088F32C 8400073C */  lui        $a3, %hi(D_0083D430.NON_MATCHING)
     /* 19B0 0088F330 0A000324 */  addiu      $v1, $zero, 0xA

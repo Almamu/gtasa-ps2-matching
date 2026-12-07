@@ -10,8 +10,12 @@ devenv.local.nix
 /build/
 *.ld
 !/config/*.ld
+!/linker/**
 
 __pycache__/
 
 # compilers downloaded by tools/fetch-compilers.py (proprietary, never commit)
 /tools/compilers/
+
+# third-party SDKs extracted locally (proprietary, never commit)
+/deps/

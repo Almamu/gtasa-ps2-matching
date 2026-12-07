@@ -56,7 +56,7 @@ glabel func_0036B040
   .L0036B0E0:
     /* 26B260 0036B0E0 2D202002 */  daddu      $a0, $s1, $zero
     /* 26B264 0036B0E4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 26B268 0036B0E8 9A39150C */  jal        func_0054E668
+    /* 26B268 0036B0E8 9A39150C */  jal        memset
     /* 26B26C 0036B0EC 28000624 */   addiu     $a2, $zero, 0x28
     /* 26B270 0036B0F0 D1000010 */  b          .L0036B438
     /* 26B274 0036B0F4 0400038E */   lw        $v1, 0x4($s0)

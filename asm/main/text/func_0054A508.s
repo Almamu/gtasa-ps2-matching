@@ -50,7 +50,7 @@ glabel func_0054A508
     /* 44A718 0054A598 000060AC */   sw        $zero, 0x0($v1)
     /* 44A71C 0054A59C 00000000 */  nop
   .L0054A5A0:
-    /* 44A720 0054A5A0 9A39150C */  jal        func_0054E668
+    /* 44A720 0054A5A0 9A39150C */  jal        memset
     /* 44A724 0054A5A4 00000000 */   nop
   .L0054A5A8:
     /* 44A728 0054A5A8 2D100002 */  daddu      $v0, $s0, $zero

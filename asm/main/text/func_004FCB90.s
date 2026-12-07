@@ -141,7 +141,7 @@ glabel func_004FCB90
   .L004FCD70:
     /* 3FCEF0 004FCD70 2D204000 */  daddu      $a0, $v0, $zero
     /* 3FCEF4 004FCD74 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3FCEF8 004FCD78 2C39150C */  jal        func_0054E4B0
+    /* 3FCEF8 004FCD78 2C39150C */  jal        memcpy
     /* 3FCEFC 004FCD7C 40000624 */   addiu     $a2, $zero, 0x40
     /* 3FCF00 004FCD80 260D0D0C */  jal        func_00343498
     /* 3FCF04 004FCD84 2D20E002 */   daddu     $a0, $s7, $zero

@@ -24,7 +24,7 @@ glabel func_0015ECF0
     /* 5EE9C 0015ED1C 30B94224 */  addiu      $v0, $v0, %lo(D_0065B930)
     /* 5EEA0 0015ED20 2D280000 */  daddu      $a1, $zero, $zero
     /* 5EEA4 0015ED24 000042AE */  sw         $v0, 0x0($s2)
-    /* 5EEA8 0015ED28 9A39150C */  jal        func_0054E668
+    /* 5EEA8 0015ED28 9A39150C */  jal        memset
     /* 5EEAC 0015ED2C 18000624 */   addiu     $a2, $zero, 0x18
     /* 5EEB0 0015ED30 7B00033C */  lui        $v1, %hi(D_007A8880)
     /* 5EEB4 0015ED34 80201000 */  sll        $a0, $s0, 2

@@ -109,7 +109,7 @@ glabel func_0088F3E0
     /* 1BBC 0088F53C C812828F */  lw         $v0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1BC0 0088F540 3C00A427 */  addiu      $a0, $sp, 0x3C
     /* 1BC4 0088F544 04000624 */  addiu      $a2, $zero, 0x4
-    /* 1BC8 0088F548 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 1BC8 0088F548 2C39150C */  jal        memcpy.NON_MATCHING
     /* 1BCC 0088F54C 21284300 */   addu      $a1, $v0, $v1
     /* 1BD0 0088F550 A0CB878F */  lw         $a3, -0x3460($gp) /* Failed to symbolize address 0x00667D90 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1BD4 0088F554 C812848F */  lw         $a0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

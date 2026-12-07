@@ -270,7 +270,7 @@ glabel func_0018DF90
     /* 8E4C4 0018E344 1837060C */  jal        func_0018DC60
     /* 8E4C8 0018E348 2D280000 */   daddu     $a1, $zero, $zero
     /* 8E4CC 0018E34C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 8E4D0 0018E350 E845150C */  jal        func_005517A0
+    /* 8E4D0 0018E350 E845150C */  jal        strcpy
     /* 8E4D4 0018E354 2C002426 */   addiu     $a0, $s1, 0x2C
     /* 8E4D8 0018E358 01000224 */  addiu      $v0, $zero, 0x1
     /* 8E4DC 0018E35C 309E8427 */  addiu      $a0, $gp, %gp_rel(D_00665020)

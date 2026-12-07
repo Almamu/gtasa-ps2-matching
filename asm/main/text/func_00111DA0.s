@@ -17,7 +17,7 @@ glabel func_00111DA0
     /* 11F30 00111DB0 D800828F */  lw         $v0, %gp_rel(D_0066B2C8)($gp)
     /* 11F34 00111DB4 2D808000 */  daddu      $s0, $a0, $zero
     /* 11F38 00111DB8 21208200 */  addu       $a0, $a0, $v0
-    /* 11F3C 00111DBC A047150C */  jal        func_00551E80
+    /* 11F3C 00111DBC A047150C */  jal        strncpy
     /* 11F40 00111DC0 2128A200 */   addu      $a1, $a1, $v0
     /* 11F44 00111DC4 2D100002 */  daddu      $v0, $s0, $zero
     /* 11F48 00111DC8 1000BFDF */  ld         $ra, 0x10($sp)

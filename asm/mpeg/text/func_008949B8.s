@@ -80,7 +80,7 @@ glabel func_008949B8
     /* 7128 00894AA8 2D800000 */   daddu     $s0, $zero, $zero
     /* 712C 00894AAC 0100B724 */  addiu      $s7, $a1, 0x1
   .L00894AB0:
-    /* 7130 00894AB0 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 7130 00894AB0 5816150C */  jal        DIntr.NON_MATCHING
     /* 7134 00894AB4 00000000 */   nop
     /* 7138 00894AB8 0010033C */  lui        $v1, (0x1000D480 >> 16)
     /* 713C 00894ABC 0010053C */  lui        $a1, (0x1000D410 >> 16)
@@ -113,7 +113,7 @@ glabel func_008949B8
     /* 71A0 00894B20 00000000 */  nop
     /* 71A4 00894B24 FAFF4014 */  bnez       $v0, .L00894B10
     /* 71A8 00894B28 00000000 */   nop
-    /* 71AC 00894B2C 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 71AC 00894B2C 5816150C */  jal        DIntr.NON_MATCHING
     /* 71B0 00894B30 00000000 */   nop
     /* 71B4 00894B34 0010033C */  lui        $v1, (0x1000D080 >> 16)
     /* 71B8 00894B38 0010053C */  lui        $a1, (0x1000D010 >> 16)

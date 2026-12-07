@@ -170,148 +170,148 @@ glabel func_002400B0
     /* 14048C 0024030C 93004010 */  beqz       $v0, .L0024055C
     /* 140490 00240310 E1000524 */   addiu     $a1, $zero, 0xE1
     /* 140494 00240314 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 140498 00240318 E845150C */  jal        func_005517A0
+    /* 140498 00240318 E845150C */  jal        strcpy
     /* 14049C 0024031C A0AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665C90)
     /* 1404A0 00240320 F800A427 */  addiu      $a0, $sp, 0xF8
-    /* 1404A4 00240324 E845150C */  jal        func_005517A0
+    /* 1404A4 00240324 E845150C */  jal        strcpy
     /* 1404A8 00240328 A8AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665C98)
     /* 1404AC 0024032C 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 1404B0 00240330 E845150C */  jal        func_005517A0
+    /* 1404B0 00240330 E845150C */  jal        strcpy
     /* 1404B4 00240334 B0AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CA0)
     /* 1404B8 00240338 0801A427 */  addiu      $a0, $sp, 0x108
-    /* 1404BC 0024033C E845150C */  jal        func_005517A0
+    /* 1404BC 0024033C E845150C */  jal        strcpy
     /* 1404C0 00240340 B8AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CA8)
     /* 1404C4 00240344 1001A427 */  addiu      $a0, $sp, 0x110
-    /* 1404C8 00240348 E845150C */  jal        func_005517A0
+    /* 1404C8 00240348 E845150C */  jal        strcpy
     /* 1404CC 0024034C C0AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CB0)
     /* 1404D0 00240350 1801A427 */  addiu      $a0, $sp, 0x118
-    /* 1404D4 00240354 E845150C */  jal        func_005517A0
+    /* 1404D4 00240354 E845150C */  jal        strcpy
     /* 1404D8 00240358 C8AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CB8)
     /* 1404DC 0024035C 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 1404E0 00240360 E845150C */  jal        func_005517A0
+    /* 1404E0 00240360 E845150C */  jal        strcpy
     /* 1404E4 00240364 D0AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CC0)
     /* 1404E8 00240368 2801A427 */  addiu      $a0, $sp, 0x128
-    /* 1404EC 0024036C E845150C */  jal        func_005517A0
+    /* 1404EC 0024036C E845150C */  jal        strcpy
     /* 1404F0 00240370 D8AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CC8)
     /* 1404F4 00240374 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 1404F8 00240378 E845150C */  jal        func_005517A0
+    /* 1404F8 00240378 E845150C */  jal        strcpy
     /* 1404FC 0024037C E0AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CD0)
     /* 140500 00240380 3801A427 */  addiu      $a0, $sp, 0x138
-    /* 140504 00240384 E845150C */  jal        func_005517A0
+    /* 140504 00240384 E845150C */  jal        strcpy
     /* 140508 00240388 E8AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CD8)
     /* 14050C 0024038C 4001A427 */  addiu      $a0, $sp, 0x140
-    /* 140510 00240390 E845150C */  jal        func_005517A0
+    /* 140510 00240390 E845150C */  jal        strcpy
     /* 140514 00240394 F0AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CE0)
     /* 140518 00240398 4801A427 */  addiu      $a0, $sp, 0x148
-    /* 14051C 0024039C E845150C */  jal        func_005517A0
+    /* 14051C 0024039C E845150C */  jal        strcpy
     /* 140520 002403A0 F8AA8527 */   addiu     $a1, $gp, %gp_rel(D_00665CE8)
     /* 140524 002403A4 5001A427 */  addiu      $a0, $sp, 0x150
-    /* 140528 002403A8 E845150C */  jal        func_005517A0
+    /* 140528 002403A8 E845150C */  jal        strcpy
     /* 14052C 002403AC 00AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665CF0)
     /* 140530 002403B0 5801A427 */  addiu      $a0, $sp, 0x158
-    /* 140534 002403B4 E845150C */  jal        func_005517A0
+    /* 140534 002403B4 E845150C */  jal        strcpy
     /* 140538 002403B8 08AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665CF8)
     /* 14053C 002403BC 6001A427 */  addiu      $a0, $sp, 0x160
-    /* 140540 002403C0 E845150C */  jal        func_005517A0
+    /* 140540 002403C0 E845150C */  jal        strcpy
     /* 140544 002403C4 10AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D00)
     /* 140548 002403C8 6801A427 */  addiu      $a0, $sp, 0x168
-    /* 14054C 002403CC E845150C */  jal        func_005517A0
+    /* 14054C 002403CC E845150C */  jal        strcpy
     /* 140550 002403D0 18AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D08)
     /* 140554 002403D4 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 140558 002403D8 E845150C */  jal        func_005517A0
+    /* 140558 002403D8 E845150C */  jal        strcpy
     /* 14055C 002403DC 20AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D10)
     /* 140560 002403E0 9001A427 */  addiu      $a0, $sp, 0x190
-    /* 140564 002403E4 E845150C */  jal        func_005517A0
+    /* 140564 002403E4 E845150C */  jal        strcpy
     /* 140568 002403E8 28AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D18)
     /* 14056C 002403EC B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 140570 002403F0 E845150C */  jal        func_005517A0
+    /* 140570 002403F0 E845150C */  jal        strcpy
     /* 140574 002403F4 30AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D20)
     /* 140578 002403F8 D001A427 */  addiu      $a0, $sp, 0x1D0
-    /* 14057C 002403FC E845150C */  jal        func_005517A0
+    /* 14057C 002403FC E845150C */  jal        strcpy
     /* 140580 00240400 38AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D28)
     /* 140584 00240404 F001A427 */  addiu      $a0, $sp, 0x1F0
-    /* 140588 00240408 E845150C */  jal        func_005517A0
+    /* 140588 00240408 E845150C */  jal        strcpy
     /* 14058C 0024040C 40AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D30)
     /* 140590 00240410 1002A427 */  addiu      $a0, $sp, 0x210
-    /* 140594 00240414 E845150C */  jal        func_005517A0
+    /* 140594 00240414 E845150C */  jal        strcpy
     /* 140598 00240418 48AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D38)
     /* 14059C 0024041C 1802A427 */  addiu      $a0, $sp, 0x218
-    /* 1405A0 00240420 E845150C */  jal        func_005517A0
+    /* 1405A0 00240420 E845150C */  jal        strcpy
     /* 1405A4 00240424 50AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D40)
     /* 1405A8 00240428 2002A427 */  addiu      $a0, $sp, 0x220
-    /* 1405AC 0024042C E845150C */  jal        func_005517A0
+    /* 1405AC 0024042C E845150C */  jal        strcpy
     /* 1405B0 00240430 58AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D48)
     /* 1405B4 00240434 2802A427 */  addiu      $a0, $sp, 0x228
-    /* 1405B8 00240438 E845150C */  jal        func_005517A0
+    /* 1405B8 00240438 E845150C */  jal        strcpy
     /* 1405BC 0024043C 60AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D50)
     /* 1405C0 00240440 3002A427 */  addiu      $a0, $sp, 0x230
-    /* 1405C4 00240444 E845150C */  jal        func_005517A0
+    /* 1405C4 00240444 E845150C */  jal        strcpy
     /* 1405C8 00240448 68AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D58)
     /* 1405CC 0024044C 5002A427 */  addiu      $a0, $sp, 0x250
-    /* 1405D0 00240450 E845150C */  jal        func_005517A0
+    /* 1405D0 00240450 E845150C */  jal        strcpy
     /* 1405D4 00240454 70AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D60)
     /* 1405D8 00240458 5802A427 */  addiu      $a0, $sp, 0x258
-    /* 1405DC 0024045C E845150C */  jal        func_005517A0
+    /* 1405DC 0024045C E845150C */  jal        strcpy
     /* 1405E0 00240460 78AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D68)
     /* 1405E4 00240464 6002A427 */  addiu      $a0, $sp, 0x260
-    /* 1405E8 00240468 E845150C */  jal        func_005517A0
+    /* 1405E8 00240468 E845150C */  jal        strcpy
     /* 1405EC 0024046C 80AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D70)
     /* 1405F0 00240470 6802A427 */  addiu      $a0, $sp, 0x268
-    /* 1405F4 00240474 E845150C */  jal        func_005517A0
+    /* 1405F4 00240474 E845150C */  jal        strcpy
     /* 1405F8 00240478 88AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D78)
     /* 1405FC 0024047C 7002A427 */  addiu      $a0, $sp, 0x270
-    /* 140600 00240480 E845150C */  jal        func_005517A0
+    /* 140600 00240480 E845150C */  jal        strcpy
     /* 140604 00240484 90AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D80)
     /* 140608 00240488 9002A427 */  addiu      $a0, $sp, 0x290
-    /* 14060C 0024048C E845150C */  jal        func_005517A0
+    /* 14060C 0024048C E845150C */  jal        strcpy
     /* 140610 00240490 98AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D88)
     /* 140614 00240494 9802A427 */  addiu      $a0, $sp, 0x298
-    /* 140618 00240498 E845150C */  jal        func_005517A0
+    /* 140618 00240498 E845150C */  jal        strcpy
     /* 14061C 0024049C A0AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D90)
     /* 140620 002404A0 A002A427 */  addiu      $a0, $sp, 0x2A0
-    /* 140624 002404A4 E845150C */  jal        func_005517A0
+    /* 140624 002404A4 E845150C */  jal        strcpy
     /* 140628 002404A8 A8AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665D98)
     /* 14062C 002404AC A802A427 */  addiu      $a0, $sp, 0x2A8
-    /* 140630 002404B0 E845150C */  jal        func_005517A0
+    /* 140630 002404B0 E845150C */  jal        strcpy
     /* 140634 002404B4 B0AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DA0)
     /* 140638 002404B8 B002A427 */  addiu      $a0, $sp, 0x2B0
-    /* 14063C 002404BC E845150C */  jal        func_005517A0
+    /* 14063C 002404BC E845150C */  jal        strcpy
     /* 140640 002404C0 B8AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DA8)
     /* 140644 002404C4 B802A427 */  addiu      $a0, $sp, 0x2B8
-    /* 140648 002404C8 E845150C */  jal        func_005517A0
+    /* 140648 002404C8 E845150C */  jal        strcpy
     /* 14064C 002404CC C0AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DB0)
     /* 140650 002404D0 C002A427 */  addiu      $a0, $sp, 0x2C0
-    /* 140654 002404D4 E845150C */  jal        func_005517A0
+    /* 140654 002404D4 E845150C */  jal        strcpy
     /* 140658 002404D8 C8AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DB8)
     /* 14065C 002404DC C802A427 */  addiu      $a0, $sp, 0x2C8
-    /* 140660 002404E0 E845150C */  jal        func_005517A0
+    /* 140660 002404E0 E845150C */  jal        strcpy
     /* 140664 002404E4 D0AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DC0)
     /* 140668 002404E8 D002A427 */  addiu      $a0, $sp, 0x2D0
-    /* 14066C 002404EC E845150C */  jal        func_005517A0
+    /* 14066C 002404EC E845150C */  jal        strcpy
     /* 140670 002404F0 D8AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DC8)
     /* 140674 002404F4 D802A427 */  addiu      $a0, $sp, 0x2D8
-    /* 140678 002404F8 E845150C */  jal        func_005517A0
+    /* 140678 002404F8 E845150C */  jal        strcpy
     /* 14067C 002404FC E0AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DD0)
     /* 140680 00240500 E002A427 */  addiu      $a0, $sp, 0x2E0
-    /* 140684 00240504 E845150C */  jal        func_005517A0
+    /* 140684 00240504 E845150C */  jal        strcpy
     /* 140688 00240508 E8AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DD8)
     /* 14068C 0024050C E802A427 */  addiu      $a0, $sp, 0x2E8
-    /* 140690 00240510 E845150C */  jal        func_005517A0
+    /* 140690 00240510 E845150C */  jal        strcpy
     /* 140694 00240514 F0AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DE0)
     /* 140698 00240518 F002A427 */  addiu      $a0, $sp, 0x2F0
-    /* 14069C 0024051C E845150C */  jal        func_005517A0
+    /* 14069C 0024051C E845150C */  jal        strcpy
     /* 1406A0 00240520 F8AB8527 */   addiu     $a1, $gp, %gp_rel(D_00665DE8)
     /* 1406A4 00240524 F802A427 */  addiu      $a0, $sp, 0x2F8
-    /* 1406A8 00240528 E845150C */  jal        func_005517A0
+    /* 1406A8 00240528 E845150C */  jal        strcpy
     /* 1406AC 0024052C 00AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665DF0)
     /* 1406B0 00240530 0003A427 */  addiu      $a0, $sp, 0x300
-    /* 1406B4 00240534 E845150C */  jal        func_005517A0
+    /* 1406B4 00240534 E845150C */  jal        strcpy
     /* 1406B8 00240538 08AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665DF8)
     /* 1406BC 0024053C 0803A427 */  addiu      $a0, $sp, 0x308
-    /* 1406C0 00240540 E845150C */  jal        func_005517A0
+    /* 1406C0 00240540 E845150C */  jal        strcpy
     /* 1406C4 00240544 10AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E00)
     /* 1406C8 00240548 1003A427 */  addiu      $a0, $sp, 0x310
-    /* 1406CC 0024054C E845150C */  jal        func_005517A0
+    /* 1406CC 0024054C E845150C */  jal        strcpy
     /* 1406D0 00240550 18AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E08)
     /* 1406D4 00240554 69000010 */  b          .L002406FC
     /* 1406D8 00240558 02000424 */   addiu     $a0, $zero, 0x2
@@ -333,91 +333,91 @@ glabel func_002400B0
     /* 140714 00240594 60C80A0C */  jal        func_002B2180
     /* 140718 00240598 5403A527 */   addiu     $a1, $sp, 0x354
     /* 14071C 0024059C F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 140720 002405A0 E845150C */  jal        func_005517A0
+    /* 140720 002405A0 E845150C */  jal        strcpy
     /* 140724 002405A4 20AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E10)
     /* 140728 002405A8 F800A427 */  addiu      $a0, $sp, 0xF8
-    /* 14072C 002405AC E845150C */  jal        func_005517A0
+    /* 14072C 002405AC E845150C */  jal        strcpy
     /* 140730 002405B0 28AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E18)
     /* 140734 002405B4 1001A427 */  addiu      $a0, $sp, 0x110
-    /* 140738 002405B8 E845150C */  jal        func_005517A0
+    /* 140738 002405B8 E845150C */  jal        strcpy
     /* 14073C 002405BC 30AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E20)
     /* 140740 002405C0 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 140744 002405C4 E845150C */  jal        func_005517A0
+    /* 140744 002405C4 E845150C */  jal        strcpy
     /* 140748 002405C8 38AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E28)
     /* 14074C 002405CC 5001A427 */  addiu      $a0, $sp, 0x150
-    /* 140750 002405D0 E845150C */  jal        func_005517A0
+    /* 140750 002405D0 E845150C */  jal        strcpy
     /* 140754 002405D4 40AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E30)
     /* 140758 002405D8 5801A427 */  addiu      $a0, $sp, 0x158
-    /* 14075C 002405DC E845150C */  jal        func_005517A0
+    /* 14075C 002405DC E845150C */  jal        strcpy
     /* 140760 002405E0 48AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E38)
     /* 140764 002405E4 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 140768 002405E8 E845150C */  jal        func_005517A0
+    /* 140768 002405E8 E845150C */  jal        strcpy
     /* 14076C 002405EC 50AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E40)
     /* 140770 002405F0 9001A427 */  addiu      $a0, $sp, 0x190
-    /* 140774 002405F4 E845150C */  jal        func_005517A0
+    /* 140774 002405F4 E845150C */  jal        strcpy
     /* 140778 002405F8 58AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E48)
     /* 14077C 002405FC B001A427 */  addiu      $a0, $sp, 0x1B0
-    /* 140780 00240600 E845150C */  jal        func_005517A0
+    /* 140780 00240600 E845150C */  jal        strcpy
     /* 140784 00240604 60AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E50)
     /* 140788 00240608 D001A427 */  addiu      $a0, $sp, 0x1D0
-    /* 14078C 0024060C E845150C */  jal        func_005517A0
+    /* 14078C 0024060C E845150C */  jal        strcpy
     /* 140790 00240610 68AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E58)
     /* 140794 00240614 F001A427 */  addiu      $a0, $sp, 0x1F0
-    /* 140798 00240618 E845150C */  jal        func_005517A0
+    /* 140798 00240618 E845150C */  jal        strcpy
     /* 14079C 0024061C 70AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E60)
     /* 1407A0 00240620 1002A427 */  addiu      $a0, $sp, 0x210
-    /* 1407A4 00240624 E845150C */  jal        func_005517A0
+    /* 1407A4 00240624 E845150C */  jal        strcpy
     /* 1407A8 00240628 78AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E68)
     /* 1407AC 0024062C 1802A427 */  addiu      $a0, $sp, 0x218
-    /* 1407B0 00240630 E845150C */  jal        func_005517A0
+    /* 1407B0 00240630 E845150C */  jal        strcpy
     /* 1407B4 00240634 80AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E70)
     /* 1407B8 00240638 3002A427 */  addiu      $a0, $sp, 0x230
-    /* 1407BC 0024063C E845150C */  jal        func_005517A0
+    /* 1407BC 0024063C E845150C */  jal        strcpy
     /* 1407C0 00240640 88AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E78)
     /* 1407C4 00240644 5002A427 */  addiu      $a0, $sp, 0x250
-    /* 1407C8 00240648 E845150C */  jal        func_005517A0
+    /* 1407C8 00240648 E845150C */  jal        strcpy
     /* 1407CC 0024064C 90AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E80)
     /* 1407D0 00240650 5802A427 */  addiu      $a0, $sp, 0x258
-    /* 1407D4 00240654 E845150C */  jal        func_005517A0
+    /* 1407D4 00240654 E845150C */  jal        strcpy
     /* 1407D8 00240658 98AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E88)
     /* 1407DC 0024065C 7002A427 */  addiu      $a0, $sp, 0x270
-    /* 1407E0 00240660 E845150C */  jal        func_005517A0
+    /* 1407E0 00240660 E845150C */  jal        strcpy
     /* 1407E4 00240664 A0AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E90)
     /* 1407E8 00240668 7802A427 */  addiu      $a0, $sp, 0x278
-    /* 1407EC 0024066C E845150C */  jal        func_005517A0
+    /* 1407EC 0024066C E845150C */  jal        strcpy
     /* 1407F0 00240670 A8AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665E98)
     /* 1407F4 00240674 9002A427 */  addiu      $a0, $sp, 0x290
-    /* 1407F8 00240678 E845150C */  jal        func_005517A0
+    /* 1407F8 00240678 E845150C */  jal        strcpy
     /* 1407FC 0024067C B0AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665EA0)
     /* 140800 00240680 9802A427 */  addiu      $a0, $sp, 0x298
-    /* 140804 00240684 E845150C */  jal        func_005517A0
+    /* 140804 00240684 E845150C */  jal        strcpy
     /* 140808 00240688 B8AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665EA8)
     /* 14080C 0024068C A002A427 */  addiu      $a0, $sp, 0x2A0
-    /* 140810 00240690 E845150C */  jal        func_005517A0
+    /* 140810 00240690 E845150C */  jal        strcpy
     /* 140814 00240694 C0AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665EB0)
     /* 140818 00240698 B002A427 */  addiu      $a0, $sp, 0x2B0
-    /* 14081C 0024069C E845150C */  jal        func_005517A0
+    /* 14081C 0024069C E845150C */  jal        strcpy
     /* 140820 002406A0 C8AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665EB8)
     /* 140824 002406A4 D002A427 */  addiu      $a0, $sp, 0x2D0
-    /* 140828 002406A8 E845150C */  jal        func_005517A0
+    /* 140828 002406A8 E845150C */  jal        strcpy
     /* 14082C 002406AC D0AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665EC0)
     /* 140830 002406B0 D802A427 */  addiu      $a0, $sp, 0x2D8
-    /* 140834 002406B4 E845150C */  jal        func_005517A0
+    /* 140834 002406B4 E845150C */  jal        strcpy
     /* 140838 002406B8 D8AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665EC8)
     /* 14083C 002406BC F002A427 */  addiu      $a0, $sp, 0x2F0
-    /* 140840 002406C0 E845150C */  jal        func_005517A0
+    /* 140840 002406C0 E845150C */  jal        strcpy
     /* 140844 002406C4 E0AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665ED0)
     /* 140848 002406C8 F802A427 */  addiu      $a0, $sp, 0x2F8
-    /* 14084C 002406CC E845150C */  jal        func_005517A0
+    /* 14084C 002406CC E845150C */  jal        strcpy
     /* 140850 002406D0 E8AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665ED8)
     /* 140854 002406D4 0003A427 */  addiu      $a0, $sp, 0x300
-    /* 140858 002406D8 E845150C */  jal        func_005517A0
+    /* 140858 002406D8 E845150C */  jal        strcpy
     /* 14085C 002406DC F0AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665EE0)
     /* 140860 002406E0 1003A427 */  addiu      $a0, $sp, 0x310
-    /* 140864 002406E4 E845150C */  jal        func_005517A0
+    /* 140864 002406E4 E845150C */  jal        strcpy
     /* 140868 002406E8 F8AC8527 */   addiu     $a1, $gp, %gp_rel(D_00665EE8)
     /* 14086C 002406EC 3003A427 */  addiu      $a0, $sp, 0x330
-    /* 140870 002406F0 E845150C */  jal        func_005517A0
+    /* 140870 002406F0 E845150C */  jal        strcpy
     /* 140874 002406F4 00AD8527 */   addiu     $a1, $gp, %gp_rel(D_00665EF0)
     /* 140878 002406F8 02000424 */  addiu      $a0, $zero, 0x2
   .L002406FC:

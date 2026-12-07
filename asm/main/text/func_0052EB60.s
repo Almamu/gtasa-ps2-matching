@@ -38,7 +38,7 @@ glabel func_0052EB60
     /* 42ED44 0052EBC4 40180200 */  sll        $v1, $v0, 1
     /* 42ED48 0052EBC8 0000A28E */  lw         $v0, 0x0($s5)
     /* 42ED4C 0052EBCC 21104300 */  addu       $v0, $v0, $v1
-    /* 42ED50 0052EBD0 E845150C */  jal        func_005517A0
+    /* 42ED50 0052EBD0 E845150C */  jal        strcpy
     /* 42ED54 0052EBD4 A4034424 */   addiu     $a0, $v0, 0x3A4
     /* 42ED58 0052EBD8 0D000010 */  b          .L0052EC10
     /* 42ED5C 0052EBDC 00000000 */   nop
@@ -64,7 +64,7 @@ glabel func_0052EB60
     /* 42EDA4 0052EC24 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EDA8 0052EC28 C0900300 */  sll        $s2, $v1, 3
     /* 42EDAC 0052EC2C 21105200 */  addu       $v0, $v0, $s2
-    /* 42EDB0 0052EC30 E845150C */  jal        func_005517A0
+    /* 42EDB0 0052EC30 E845150C */  jal        strcpy
     /* 42EDB4 0052EC34 41004424 */   addiu     $a0, $v0, 0x41
     /* 42EDB8 0052EC38 07000010 */  b          .L0052EC58
     /* 42EDBC 0052EC3C 00000000 */   nop
@@ -81,7 +81,7 @@ glabel func_0052EB60
     /* 42EDE0 0052EC60 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EDE4 0052EC64 2D282002 */  daddu      $a1, $s1, $zero
     /* 42EDE8 0052EC68 21105200 */  addu       $v0, $v0, $s2
-    /* 42EDEC 0052EC6C E845150C */  jal        func_005517A0
+    /* 42EDEC 0052EC6C E845150C */  jal        strcpy
     /* 42EDF0 0052EC70 4B004424 */   addiu     $a0, $v0, 0x4B
     /* 42EDF4 0052EC74 06000010 */  b          .L0052EC90
     /* 42EDF8 0052EC78 00000000 */   nop
@@ -97,7 +97,7 @@ glabel func_0052EB60
     /* 42EE18 0052EC98 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EE1C 0052EC9C 2D280002 */  daddu      $a1, $s0, $zero
     /* 42EE20 0052ECA0 21105200 */  addu       $v0, $v0, $s2
-    /* 42EE24 0052ECA4 E845150C */  jal        func_005517A0
+    /* 42EE24 0052ECA4 E845150C */  jal        strcpy
     /* 42EE28 0052ECA8 55004424 */   addiu     $a0, $v0, 0x55
     /* 42EE2C 0052ECAC 06000010 */  b          .L0052ECC8
     /* 42EE30 0052ECB0 00000000 */   nop
@@ -113,7 +113,7 @@ glabel func_0052EB60
     /* 42EE50 0052ECD0 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EE54 0052ECD4 2D28C002 */  daddu      $a1, $s6, $zero
     /* 42EE58 0052ECD8 21105200 */  addu       $v0, $v0, $s2
-    /* 42EE5C 0052ECDC E845150C */  jal        func_005517A0
+    /* 42EE5C 0052ECDC E845150C */  jal        strcpy
     /* 42EE60 0052ECE0 5F004424 */   addiu     $a0, $v0, 0x5F
     /* 42EE64 0052ECE4 06000010 */  b          .L0052ED00
     /* 42EE68 0052ECE8 00000000 */   nop
@@ -129,7 +129,7 @@ glabel func_0052EB60
     /* 42EE88 0052ED08 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EE8C 0052ED0C 2D28E002 */  daddu      $a1, $s7, $zero
     /* 42EE90 0052ED10 21105200 */  addu       $v0, $v0, $s2
-    /* 42EE94 0052ED14 E845150C */  jal        func_005517A0
+    /* 42EE94 0052ED14 E845150C */  jal        strcpy
     /* 42EE98 0052ED18 69004424 */   addiu     $a0, $v0, 0x69
     /* 42EE9C 0052ED1C 06000010 */  b          .L0052ED38
     /* 42EEA0 0052ED20 00000000 */   nop
@@ -145,7 +145,7 @@ glabel func_0052EB60
     /* 42EEC0 0052ED40 00000000 */   nop
     /* 42EEC4 0052ED44 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EEC8 0052ED48 21105200 */  addu       $v0, $v0, $s2
-    /* 42EECC 0052ED4C E845150C */  jal        func_005517A0
+    /* 42EECC 0052ED4C E845150C */  jal        strcpy
     /* 42EED0 0052ED50 73004424 */   addiu     $a0, $v0, 0x73
     /* 42EED4 0052ED54 06000010 */  b          .L0052ED70
     /* 42EED8 0052ED58 00000000 */   nop
@@ -161,7 +161,7 @@ glabel func_0052EB60
     /* 42EEF8 0052ED78 00000000 */   nop
     /* 42EEFC 0052ED7C 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EF00 0052ED80 21105200 */  addu       $v0, $v0, $s2
-    /* 42EF04 0052ED84 E845150C */  jal        func_005517A0
+    /* 42EF04 0052ED84 E845150C */  jal        strcpy
     /* 42EF08 0052ED88 7D004424 */   addiu     $a0, $v0, 0x7D
     /* 42EF0C 0052ED8C 06000010 */  b          .L0052EDA8
     /* 42EF10 0052ED90 00000000 */   nop
@@ -177,7 +177,7 @@ glabel func_0052EB60
     /* 42EF30 0052EDB0 00000000 */   nop
     /* 42EF34 0052EDB4 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EF38 0052EDB8 21105200 */  addu       $v0, $v0, $s2
-    /* 42EF3C 0052EDBC E845150C */  jal        func_005517A0
+    /* 42EF3C 0052EDBC E845150C */  jal        strcpy
     /* 42EF40 0052EDC0 87004424 */   addiu     $a0, $v0, 0x87
     /* 42EF44 0052EDC4 06000010 */  b          .L0052EDE0
     /* 42EF48 0052EDC8 00000000 */   nop
@@ -193,7 +193,7 @@ glabel func_0052EB60
     /* 42EF68 0052EDE8 00000000 */   nop
     /* 42EF6C 0052EDEC 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EF70 0052EDF0 21105200 */  addu       $v0, $v0, $s2
-    /* 42EF74 0052EDF4 E845150C */  jal        func_005517A0
+    /* 42EF74 0052EDF4 E845150C */  jal        strcpy
     /* 42EF78 0052EDF8 91004424 */   addiu     $a0, $v0, 0x91
     /* 42EF7C 0052EDFC 06000010 */  b          .L0052EE18
     /* 42EF80 0052EE00 00000000 */   nop
@@ -209,7 +209,7 @@ glabel func_0052EB60
     /* 42EFA0 0052EE20 00000000 */   nop
     /* 42EFA4 0052EE24 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EFA8 0052EE28 21105200 */  addu       $v0, $v0, $s2
-    /* 42EFAC 0052EE2C E845150C */  jal        func_005517A0
+    /* 42EFAC 0052EE2C E845150C */  jal        strcpy
     /* 42EFB0 0052EE30 9B004424 */   addiu     $a0, $v0, 0x9B
     /* 42EFB4 0052EE34 06000010 */  b          .L0052EE50
     /* 42EFB8 0052EE38 00000000 */   nop
@@ -225,7 +225,7 @@ glabel func_0052EB60
     /* 42EFD8 0052EE58 00000000 */   nop
     /* 42EFDC 0052EE5C 0000A28E */  lw         $v0, 0x0($s5)
     /* 42EFE0 0052EE60 21105200 */  addu       $v0, $v0, $s2
-    /* 42EFE4 0052EE64 E845150C */  jal        func_005517A0
+    /* 42EFE4 0052EE64 E845150C */  jal        strcpy
     /* 42EFE8 0052EE68 A5004424 */   addiu     $a0, $v0, 0xA5
     /* 42EFEC 0052EE6C 06000010 */  b          .L0052EE88
     /* 42EFF0 0052EE70 00000000 */   nop
@@ -241,7 +241,7 @@ glabel func_0052EB60
     /* 42F010 0052EE90 00000000 */   nop
     /* 42F014 0052EE94 0000A28E */  lw         $v0, 0x0($s5)
     /* 42F018 0052EE98 21105200 */  addu       $v0, $v0, $s2
-    /* 42F01C 0052EE9C E845150C */  jal        func_005517A0
+    /* 42F01C 0052EE9C E845150C */  jal        strcpy
     /* 42F020 0052EEA0 AF004424 */   addiu     $a0, $v0, 0xAF
     /* 42F024 0052EEA4 06000010 */  b          .L0052EEC0
     /* 42F028 0052EEA8 00000000 */   nop

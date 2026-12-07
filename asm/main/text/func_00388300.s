@@ -32,7 +32,7 @@ glabel func_00388300
     /* 2884CC 0038834C 2DA84000 */  daddu      $s5, $v0, $zero
     /* 2884D0 00388350 2D300002 */  daddu      $a2, $s0, $zero
     /* 2884D4 00388354 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2884D8 00388358 9A39150C */  jal        func_0054E668
+    /* 2884D8 00388358 9A39150C */  jal        memset
     /* 2884DC 0038835C CD000524 */   addiu     $a1, $zero, 0xCD
     /* 2884E0 00388360 1000A726 */  addiu      $a3, $s5, 0x10
     /* 2884E4 00388364 01000224 */  addiu      $v0, $zero, 0x1

@@ -18,7 +18,7 @@ glabel func_00550BD0
     /* 450D64 00550BE4 50D95124 */  addiu      $s1, $v0, %lo(D_0088D950)
     /* 450D68 00550BE8 2D20A000 */  daddu      $a0, $a1, $zero
     /* 450D6C 00550BEC 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 450D70 00550BF0 E8EF140C */  jal        func_0053BFA0
+    /* 450D70 00550BF0 E8EF140C */  jal        sbrk
     /* 450D74 00550BF4 000020AE */   sw        $zero, 0x0($s1)
     /* 450D78 00550BF8 2D204000 */  daddu      $a0, $v0, $zero
     /* 450D7C 00550BFC FFFF0324 */  addiu      $v1, $zero, -0x1

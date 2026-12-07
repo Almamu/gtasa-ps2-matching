@@ -38,11 +38,11 @@ glabel func_00584C80
     /* 484E64 00584CE4 A8ED140C */  jal        func_0053B6A0
     /* 484E68 00584CE8 5400A2AF */   sw        $v0, 0x54($sp)
     /* 484E6C 00584CEC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 484E70 00584CF0 78F2140C */  jal        func_0053C9E0
+    /* 484E70 00584CF0 78F2140C */  jal        StartThread
     /* 484E74 00584CF4 2D280002 */   daddu     $a1, $s0, $zero
     /* 484E78 00584CF8 5800043C */  lui        $a0, %hi(D_00584C70)
     /* 484E7C 00584CFC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 484E80 00584D00 4472140C */  jal        func_0051C910
+    /* 484E80 00584D00 4472140C */  jal        sceCdPOffCallback
     /* 484E84 00584D04 704C8424 */   addiu     $a0, $a0, %lo(D_00584C70)
     /* 484E88 00584D08 1000BFDF */  ld         $ra, 0x10($sp)
     /* 484E8C 00584D0C 0000B07B */  lq         $s0, 0x0($sp)

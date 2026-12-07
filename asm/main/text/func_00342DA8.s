@@ -23,7 +23,7 @@ glabel func_00342DA8
     /* 242F50 00342DD0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 242F54 00342DD4 2D280000 */  daddu      $a1, $zero, $zero
     /* 242F58 00342DD8 701082AF */  sw         $v0, %gp_rel(D_0066C260)($gp)
-    /* 242F5C 00342DDC 9A39150C */  jal        func_0054E668
+    /* 242F5C 00342DDC 9A39150C */  jal        memset
     /* 242F60 00342DE0 D4FF1126 */   addiu     $s1, $s0, -0x2C
     /* 242F64 00342DE4 7010838F */  lw         $v1, %gp_rel(D_0066C260)($gp)
     /* 242F68 00342DE8 6000023C */  lui        $v0, %hi(D_006003E8)

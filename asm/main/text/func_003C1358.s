@@ -18,7 +18,7 @@ glabel func_003C1358
     /* 2C14EC 003C136C 2C00468C */  lw         $a2, 0x2C($v0)
     /* 2C14F0 003C1370 18006600 */  mult       $zero, $v1, $a2
     /* 2C14F4 003C1374 12300000 */  mflo       $a2
-    /* 2C14F8 003C1378 2C39150C */  jal        func_0054E4B0
+    /* 2C14F8 003C1378 2C39150C */  jal        memcpy
     /* 2C14FC 003C137C 4C004424 */   addiu     $a0, $v0, 0x4C
     /* 2C1500 003C1380 0000BFDF */  ld         $ra, 0x0($sp)
     /* 2C1504 003C1384 01000224 */  addiu      $v0, $zero, 0x1

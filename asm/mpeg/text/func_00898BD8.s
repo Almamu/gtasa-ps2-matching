@@ -31,7 +31,7 @@ glabel func_00898BD8
     /* B2A0 00898C20 0000A2AF */  sw         $v0, 0x0($sp)
     /* B2A4 00898C24 5451220C */  jal        func_00894550
     /* B2A8 00898C28 2D28A003 */   daddu     $a1, $sp, $zero
-    /* B2AC 00898C2C 5816150C */  jal        func_00545960.NON_MATCHING
+    /* B2AC 00898C2C 5816150C */  jal        DIntr.NON_MATCHING
     /* B2B0 00898C30 00000000 */   nop
     /* B2B4 00898C34 0010063C */  lui        $a2, (0x1000F520 >> 16)
     /* B2B8 00898C38 0010073C */  lui        $a3, (0x1000F590 >> 16)

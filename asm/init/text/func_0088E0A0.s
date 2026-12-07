@@ -57,7 +57,7 @@ glabel func_0088E0A0
     /* 7C8 0088E148 7000043C */   lui       $a0, %hi(D_007009F0.NON_MATCHING)
     /* 7CC 0088E14C 4F00A527 */  addiu      $a1, $sp, 0x4F
     /* 7D0 0088E150 F0098424 */  addiu      $a0, $a0, %lo(D_007009F0.NON_MATCHING)
-    /* 7D4 0088E154 A047150C */  jal        func_00551E80.NON_MATCHING
+    /* 7D4 0088E154 A047150C */  jal        strncpy.NON_MATCHING
     /* 7D8 0088E158 40000624 */   addiu     $a2, $zero, 0x40
     /* 7DC 0088E15C DCCC080C */  jal        func_00233370.NON_MATCHING
     /* 7E0 0088E160 2D204002 */   daddu     $a0, $s2, $zero

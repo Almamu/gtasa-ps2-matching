@@ -17,16 +17,16 @@ glabel func_00557D40
     /* 457ED0 00557D50 0000B07F */  sq         $s0, 0x0($sp)
     /* 457ED4 00557D54 2D888000 */  daddu      $s1, $a0, $zero
     /* 457ED8 00557D58 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 457EDC 00557D5C 7AFE140C */  jal        func_0053F9E8
+    /* 457EDC 00557D5C 7AFE140C */  jal        sceSifCheckStatRpc
     /* 457EE0 00557D60 21202102 */   addu      $a0, $s1, $at
     /* 457EE4 00557D64 0A004010 */  beqz       $v0, .L00557D90
     /* 457EE8 00557D68 00000000 */   nop
     /* 457EEC 00557D6C 00000000 */  nop
   .L00557D70:
-    /* 457EF0 00557D70 46F2140C */  jal        func_0053C918
+    /* 457EF0 00557D70 46F2140C */  jal        DelayThread
     /* 457EF4 00557D74 E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 457EF8 00557D78 0C970134 */  ori        $at, $zero, 0x970C
-    /* 457EFC 00557D7C 7AFE140C */  jal        func_0053F9E8
+    /* 457EFC 00557D7C 7AFE140C */  jal        sceSifCheckStatRpc
     /* 457F00 00557D80 21202102 */   addu      $a0, $s1, $at
     /* 457F04 00557D84 FAFF4014 */  bnez       $v0, .L00557D70
     /* 457F08 00557D88 00000000 */   nop
@@ -37,7 +37,7 @@ glabel func_00557D40
     /* 457F18 00557D98 2D200002 */  daddu      $a0, $s0, $zero
     /* 457F1C 00557D9C 3897228C */  lw         $v0, -0x68C8($at)
     /* 457F20 00557DA0 AC000624 */  addiu      $a2, $zero, 0xAC
-    /* 457F24 00557DA4 2C39150C */  jal        func_0054E4B0
+    /* 457F24 00557DA4 2C39150C */  jal        memcpy
     /* 457F28 00557DA8 040A4524 */   addiu     $a1, $v0, 0xA04
     /* 457F2C 00557DAC 01000324 */  addiu      $v1, $zero, 0x1
     /* 457F30 00557DB0 A00003AE */  sw         $v1, 0xA0($s0)

@@ -2157,7 +2157,7 @@ glabel func_002D9E40
     /* 1DBE00 002DBC80 A4820B0C */  jal        func_002E0A90
     /* 1DBE04 002DBC84 7E270200 */   dsrl32    $a0, $v0, 29
     /* 1DBE08 002DBC88 2D884000 */  daddu      $s1, $v0, $zero
-    /* 1DBE0C 002DBC8C 2E46150C */  jal        func_005518B8
+    /* 1DBE0C 002DBC8C 2E46150C */  jal        strlen
     /* 1DBE10 002DBC90 2D202002 */   daddu     $a0, $s1, $zero
     /* 1DBE14 002DBC94 2D804000 */  daddu      $s0, $v0, $zero
     /* 1DBE18 002DBC98 0300012A */  slti       $at, $s0, 0x3

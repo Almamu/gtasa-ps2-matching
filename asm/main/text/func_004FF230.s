@@ -52,12 +52,12 @@ glabel func_004FF230
     /* 3FF43C 004FF2BC 0E000012 */  beqz       $s0, .L004FF2F8
     /* 3FF440 004FF2C0 2D284002 */   daddu     $a1, $s2, $zero
     /* 3FF444 004FF2C4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3FF448 004FF2C8 A047150C */  jal        func_00551E80
+    /* 3FF448 004FF2C8 A047150C */  jal        strncpy
     /* 3FF44C 004FF2CC 20000624 */   addiu     $a2, $zero, 0x20
     /* 3FF450 004FF2D0 1F0000A2 */  sb         $zero, 0x1F($s0)
     /* 3FF454 004FF2D4 2D286002 */  daddu      $a1, $s3, $zero
     /* 3FF458 004FF2D8 80301400 */  sll        $a2, $s4, 2
-    /* 3FF45C 004FF2DC 2C39150C */  jal        func_0054E4B0
+    /* 3FF45C 004FF2DC 2C39150C */  jal        memcpy
     /* 3FF460 004FF2E0 20000426 */   addiu     $a0, $s0, 0x20
     /* 3FF464 004FF2E4 01000324 */  addiu      $v1, $zero, 0x1
     /* 3FF468 004FF2E8 140030AE */  sw         $s0, 0x14($s1)

@@ -43,7 +43,7 @@ glabel func_008907C0
   .L00890838:
     /* 2EB8 00890838 8A00053C */  lui        $a1, %hi(D_008A2188)
     /* 2EBC 0089083C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2EC0 00890840 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 2EC0 00890840 9645150C */  jal        strcmp.NON_MATCHING
     /* 2EC4 00890844 8821A524 */   addiu     $a1, $a1, %lo(D_008A2188)
     /* 2EC8 00890848 BD044010 */  beqz       $v0, .L00891B40
     /* 2ECC 0089084C 00000000 */   nop

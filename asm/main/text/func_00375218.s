@@ -62,7 +62,7 @@ glabel func_00375218
     /* 275458 003752D8 2D884000 */  daddu      $s1, $v0, $zero
     /* 27545C 003752DC 2D280000 */  daddu      $a1, $zero, $zero
     /* 275460 003752E0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 275464 003752E4 9A39150C */  jal        func_0054E668
+    /* 275464 003752E4 9A39150C */  jal        memset
     /* 275468 003752E8 48000624 */   addiu     $a2, $zero, 0x48
     /* 27546C 003752EC 2D204002 */  daddu      $a0, $s2, $zero
     /* 275470 003752F0 1C00A527 */  addiu      $a1, $sp, 0x1C

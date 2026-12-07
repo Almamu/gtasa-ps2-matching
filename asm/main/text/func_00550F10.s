@@ -19,7 +19,7 @@ glabel func_00550F10
     /* 4510A8 00550F28 2D20A000 */  daddu      $a0, $a1, $zero
     /* 4510AC 00550F2C 2D28C000 */  daddu      $a1, $a2, $zero
     /* 4510B0 00550F30 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 4510B4 00550F34 1EF0140C */  jal        func_0053C078
+    /* 4510B4 00550F34 1EF0140C */  jal        kill
     /* 4510B8 00550F38 000020AE */   sw        $zero, 0x0($s1)
     /* 4510BC 00550F3C 2D184000 */  daddu      $v1, $v0, $zero
     /* 4510C0 00550F40 FFFF0424 */  addiu      $a0, $zero, -0x1

@@ -22,7 +22,7 @@ glabel func_0028DAA0
     /* 18DC44 0028DAC4 2D884000 */  daddu      $s1, $v0, $zero
     /* 18DC48 0028DAC8 6000053C */  lui        $a1, %hi(D_005FE1E0)
     /* 18DC4C 0028DACC E0E1A524 */  addiu      $a1, $a1, %lo(D_005FE1E0)
-    /* 18DC50 0028DAD0 9645150C */  jal        func_00551658
+    /* 18DC50 0028DAD0 9645150C */  jal        strcmp
     /* 18DC54 0028DAD4 2D202002 */   daddu     $a0, $s1, $zero
     /* 18DC58 0028DAD8 07004014 */  bnez       $v0, .L0028DAF8
     /* 18DC5C 0028DADC 2900053C */   lui       $a1, %hi(func_00291380)
@@ -35,7 +35,7 @@ glabel func_0028DAA0
   .L0028DAF8:
     /* 18DC78 0028DAF8 6000053C */  lui        $a1, %hi(D_005FE1F0)
     /* 18DC7C 0028DAFC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 18DC80 0028DB00 9645150C */  jal        func_00551658
+    /* 18DC80 0028DB00 9645150C */  jal        strcmp
     /* 18DC84 0028DB04 F0E1A524 */   addiu     $a1, $a1, %lo(D_005FE1F0)
     /* 18DC88 0028DB08 07004014 */  bnez       $v0, .L0028DB28
     /* 18DC8C 0028DB0C 2900053C */   lui       $a1, %hi(func_00291450)

@@ -15,16 +15,16 @@ glabel func_00557CD0
     /* 457E58 00557CD8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 457E5C 00557CDC 0000B07F */  sq         $s0, 0x0($sp)
     /* 457E60 00557CE0 2D808000 */  daddu      $s0, $a0, $zero
-    /* 457E64 00557CE4 7AFE140C */  jal        func_0053F9E8
+    /* 457E64 00557CE4 7AFE140C */  jal        sceSifCheckStatRpc
     /* 457E68 00557CE8 21200102 */   addu      $a0, $s0, $at
     /* 457E6C 00557CEC 0A004010 */  beqz       $v0, .L00557D18
     /* 457E70 00557CF0 00000000 */   nop
     /* 457E74 00557CF4 00000000 */  nop
   .L00557CF8:
-    /* 457E78 00557CF8 46F2140C */  jal        func_0053C918
+    /* 457E78 00557CF8 46F2140C */  jal        DelayThread
     /* 457E7C 00557CFC E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 457E80 00557D00 0C970134 */  ori        $at, $zero, 0x970C
-    /* 457E84 00557D04 7AFE140C */  jal        func_0053F9E8
+    /* 457E84 00557D04 7AFE140C */  jal        sceSifCheckStatRpc
     /* 457E88 00557D08 21200102 */   addu      $a0, $s0, $at
     /* 457E8C 00557D0C FAFF4014 */  bnez       $v0, .L00557CF8
     /* 457E90 00557D10 00000000 */   nop

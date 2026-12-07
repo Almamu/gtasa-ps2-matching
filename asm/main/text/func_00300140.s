@@ -31,7 +31,7 @@ glabel func_00300140
     /* 200308 00300188 8200073C */  lui        $a3, %hi(D_0081B300)
     /* 20030C 0030018C 2D580000 */  daddu      $t3, $zero, $zero
     /* 200310 00300190 00B3E724 */  addiu      $a3, $a3, %lo(D_0081B300)
-    /* 200314 00300194 FAFD140C */  jal        func_0053F7E8
+    /* 200314 00300194 FAFD140C */  jal        sceSifCallRpc
     /* 200318 00300198 0000A0FF */   sd        $zero, 0x0($sp)
     /* 20031C 0030019C 8200013C */  lui        $at, %hi(D_0081B340)
     /* 200320 003001A0 1000BFDF */  ld         $ra, 0x10($sp)

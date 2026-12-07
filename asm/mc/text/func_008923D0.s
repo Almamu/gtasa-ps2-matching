@@ -98,7 +98,7 @@ glabel func_008923D0
     /* 4B84 00892504 00000000 */  nop
   .L00892508:
     /* 4B88 00892508 2D206002 */  daddu      $a0, $s3, $zero
-    /* 4B8C 0089250C 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 4B8C 0089250C 9645150C */  jal        strcmp.NON_MATCHING
     /* 4B90 00892510 60002526 */   addiu     $a1, $s1, 0x60
     /* 4B94 00892514 04004014 */  bnez       $v0, .L00892528
     /* 4B98 00892518 00000000 */   nop
@@ -126,7 +126,7 @@ glabel func_008923D0
     /* 4BE4 00892564 2D880002 */  daddu      $s1, $s0, $zero
   .L00892568:
     /* 4BE8 00892568 2D206002 */  daddu      $a0, $s3, $zero
-    /* 4BEC 0089256C 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 4BEC 0089256C 9645150C */  jal        strcmp.NON_MATCHING
     /* 4BF0 00892570 60002526 */   addiu     $a1, $s1, 0x60
     /* 4BF4 00892574 04004014 */  bnez       $v0, .L00892588
     /* 4BF8 00892578 00000000 */   nop
@@ -154,7 +154,7 @@ glabel func_008923D0
     /* 4C44 008925C4 2D880002 */  daddu      $s1, $s0, $zero
   .L008925C8:
     /* 4C48 008925C8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 4C4C 008925CC 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 4C4C 008925CC 9645150C */  jal        strcmp.NON_MATCHING
     /* 4C50 008925D0 60002526 */   addiu     $a1, $s1, 0x60
     /* 4C54 008925D4 04004014 */  bnez       $v0, .L008925E8
     /* 4C58 008925D8 00000000 */   nop
@@ -182,7 +182,7 @@ glabel func_008923D0
     /* 4CA4 00892624 2D880002 */  daddu      $s1, $s0, $zero
   .L00892628:
     /* 4CA8 00892628 2D206002 */  daddu      $a0, $s3, $zero
-    /* 4CAC 0089262C 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 4CAC 0089262C 9645150C */  jal        strcmp.NON_MATCHING
     /* 4CB0 00892630 60002526 */   addiu     $a1, $s1, 0x60
     /* 4CB4 00892634 04004014 */  bnez       $v0, .L00892648
     /* 4CB8 00892638 00000000 */   nop
@@ -210,7 +210,7 @@ glabel func_008923D0
     /* 4D04 00892684 00000000 */  nop
   .L00892688:
     /* 4D08 00892688 2D204002 */  daddu      $a0, $s2, $zero
-    /* 4D0C 0089268C 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 4D0C 0089268C 9645150C */  jal        strcmp.NON_MATCHING
     /* 4D10 00892690 60000526 */   addiu     $a1, $s0, 0x60
     /* 4D14 00892694 04004014 */  bnez       $v0, .L008926A8
     /* 4D18 00892698 00000000 */   nop

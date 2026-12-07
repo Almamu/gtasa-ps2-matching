@@ -77,7 +77,7 @@ glabel func_00356880
     /* 256AF0 00356970 5C370D0C */  jal        func_0034DD70
     /* 256AF4 00356974 00000000 */   nop
     /* 256AF8 00356978 2D200000 */  daddu      $a0, $zero, $zero
-    /* 256AFC 0035697C AC22150C */  jal        func_00548AB0
+    /* 256AFC 0035697C AC22150C */  jal        sceGsSyncPath
     /* 256B00 00356980 2D280000 */   daddu     $a1, $zero, $zero
     /* 256B04 00356984 1400228E */  lw         $v0, 0x14($s1)
     /* 256B08 00356988 0F00033C */  lui        $v1, (0xFFFF0 >> 16)
@@ -151,38 +151,38 @@ glabel func_00356880
     /* 256BFC 00356A7C FFFFC630 */  andi       $a2, $a2, 0xFFFF
     /* 256C00 00356A80 FFFFE730 */  andi       $a3, $a3, 0xFFFF
     /* 256C04 00356A84 FF070831 */  andi       $t0, $t0, 0x7FF
-    /* 256C08 00356A88 EC23150C */  jal        func_00548FB0
+    /* 256C08 00356A88 EC23150C */  jal        sceGsSetDefStoreImage
     /* 256C0C 00356A8C FF07C932 */   andi      $t1, $s6, 0x7FF
     /* 256C10 00356A90 2D20E002 */  daddu      $a0, $s7, $zero
     /* 256C14 00356A94 66F0140C */  jal        func_0053C198
     /* 256C18 00356A98 7000E526 */   addiu     $a1, $s7, 0x70
     /* 256C1C 00356A9C 00000000 */  nop
   .L00356AA0:
-    /* 256C20 00356AA0 4827150C */  jal        func_00549D20
+    /* 256C20 00356AA0 4827150C */  jal        sceDmaGetChan
     /* 256C24 00356AA4 01000424 */   addiu     $a0, $zero, 0x1
     /* 256C28 00356AA8 0000438C */  lw         $v1, 0x0($v0)
     /* 256C2C 00356AAC 00016330 */  andi       $v1, $v1, 0x100
     /* 256C30 00356AB0 FBFF6014 */  bnez       $v1, .L00356AA0
     /* 256C34 00356AB4 00000000 */   nop
   .L00356AB8:
-    /* 256C38 00356AB8 4827150C */  jal        func_00549D20
+    /* 256C38 00356AB8 4827150C */  jal        sceDmaGetChan
     /* 256C3C 00356ABC 02000424 */   addiu     $a0, $zero, 0x2
     /* 256C40 00356AC0 0000438C */  lw         $v1, 0x0($v0)
     /* 256C44 00356AC4 00016330 */  andi       $v1, $v1, 0x100
     /* 256C48 00356AC8 FBFF6014 */  bnez       $v1, .L00356AB8
     /* 256C4C 00356ACC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 256C50 00356AD0 AC22150C */  jal        func_00548AB0
+    /* 256C50 00356AD0 AC22150C */  jal        sceGsSyncPath
     /* 256C54 00356AD4 2D280000 */   daddu     $a1, $zero, $zero
     /* 256C58 00356AD8 8300033C */  lui        $v1, %hi(D_0082A800)
     /* 256C5C 00356ADC 2D28A002 */  daddu      $a1, $s5, $zero
     /* 256C60 00356AE0 00A87324 */  addiu      $s3, $v1, %lo(D_0082A800)
-    /* 256C64 00356AE4 9C24150C */  jal        func_00549270
+    /* 256C64 00356AE4 9C24150C */  jal        sceGsExecStoreImage
     /* 256C68 00356AE8 2D206002 */   daddu     $a0, $s3, $zero
     /* 256C6C 00356AEC 2D804000 */  daddu      $s0, $v0, $zero
     /* 256C70 00356AF0 07001E56 */  bnel       $s0, $fp, .L00356B10
     /* 256C74 00356AF4 1400238E */   lw        $v1, 0x14($s1)
     /* 256C78 00356AF8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 256C7C 00356AFC 9C24150C */  jal        func_00549270
+    /* 256C7C 00356AFC 9C24150C */  jal        sceGsExecStoreImage
     /* 256C80 00356B00 2D28A002 */   daddu     $a1, $s5, $zero
     /* 256C84 00356B04 7E015010 */  beq        $v0, $s0, .L00357100
     /* 256C88 00356B08 2D100000 */   daddu     $v0, $zero, $zero
@@ -249,7 +249,7 @@ glabel func_00356880
     /* 256D68 00356BE8 5C370D0C */  jal        func_0034DD70
     /* 256D6C 00356BEC 00000000 */   nop
     /* 256D70 00356BF0 2D200000 */  daddu      $a0, $zero, $zero
-    /* 256D74 00356BF4 AC22150C */  jal        func_00548AB0
+    /* 256D74 00356BF4 AC22150C */  jal        sceGsSyncPath
     /* 256D78 00356BF8 2D280000 */   daddu     $a1, $zero, $zero
     /* 256D7C 00356BFC 1400228E */  lw         $v0, 0x14($s1)
     /* 256D80 00356C00 0F00033C */  lui        $v1, (0xFFFF0 >> 16)
@@ -315,38 +315,38 @@ glabel func_00356880
     /* 256E58 00356CD8 3F00C630 */  andi       $a2, $a2, 0x3F
     /* 256E5C 00356CDC 3F00E730 */  andi       $a3, $a3, 0x3F
     /* 256E60 00356CE0 FF070831 */  andi       $t0, $t0, 0x7FF
-    /* 256E64 00356CE4 EC23150C */  jal        func_00548FB0
+    /* 256E64 00356CE4 EC23150C */  jal        sceGsSetDefStoreImage
     /* 256E68 00356CE8 FF07C932 */   andi      $t1, $s6, 0x7FF
     /* 256E6C 00356CEC 2D20E002 */  daddu      $a0, $s7, $zero
     /* 256E70 00356CF0 66F0140C */  jal        func_0053C198
     /* 256E74 00356CF4 7000E526 */   addiu     $a1, $s7, 0x70
   .L00356CF8:
-    /* 256E78 00356CF8 4827150C */  jal        func_00549D20
+    /* 256E78 00356CF8 4827150C */  jal        sceDmaGetChan
     /* 256E7C 00356CFC 01000424 */   addiu     $a0, $zero, 0x1
     /* 256E80 00356D00 0000438C */  lw         $v1, 0x0($v0)
     /* 256E84 00356D04 00016330 */  andi       $v1, $v1, 0x100
     /* 256E88 00356D08 FBFF6014 */  bnez       $v1, .L00356CF8
     /* 256E8C 00356D0C 00000000 */   nop
   .L00356D10:
-    /* 256E90 00356D10 4827150C */  jal        func_00549D20
+    /* 256E90 00356D10 4827150C */  jal        sceDmaGetChan
     /* 256E94 00356D14 02000424 */   addiu     $a0, $zero, 0x2
     /* 256E98 00356D18 0000438C */  lw         $v1, 0x0($v0)
     /* 256E9C 00356D1C 00016330 */  andi       $v1, $v1, 0x100
     /* 256EA0 00356D20 FBFF6014 */  bnez       $v1, .L00356D10
     /* 256EA4 00356D24 2D200000 */   daddu     $a0, $zero, $zero
-    /* 256EA8 00356D28 AC22150C */  jal        func_00548AB0
+    /* 256EA8 00356D28 AC22150C */  jal        sceGsSyncPath
     /* 256EAC 00356D2C 2D280000 */   daddu     $a1, $zero, $zero
     /* 256EB0 00356D30 8300033C */  lui        $v1, %hi(D_0082A800)
     /* 256EB4 00356D34 2D28A002 */  daddu      $a1, $s5, $zero
     /* 256EB8 00356D38 00A87324 */  addiu      $s3, $v1, %lo(D_0082A800)
-    /* 256EBC 00356D3C 9C24150C */  jal        func_00549270
+    /* 256EBC 00356D3C 9C24150C */  jal        sceGsExecStoreImage
     /* 256EC0 00356D40 2D206002 */   daddu     $a0, $s3, $zero
     /* 256EC4 00356D44 2D804000 */  daddu      $s0, $v0, $zero
     /* 256EC8 00356D48 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 256ECC 00356D4C 07000256 */  bnel       $s0, $v0, .L00356D6C
     /* 256ED0 00356D50 1400238E */   lw        $v1, 0x14($s1)
     /* 256ED4 00356D54 2D206002 */  daddu      $a0, $s3, $zero
-    /* 256ED8 00356D58 9C24150C */  jal        func_00549270
+    /* 256ED8 00356D58 9C24150C */  jal        sceGsExecStoreImage
     /* 256EDC 00356D5C 2D28A002 */   daddu     $a1, $s5, $zero
     /* 256EE0 00356D60 E7005010 */  beq        $v0, $s0, .L00357100
     /* 256EE4 00356D64 2D100000 */   daddu     $v0, $zero, $zero

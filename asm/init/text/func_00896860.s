@@ -44,7 +44,7 @@ glabel func_00896860
     /* 8F58 008968D8 2D884000 */  daddu      $s1, $v0, $zero
     /* 8F5C 008968DC 30628424 */  addiu      $a0, $a0, %lo(D_00836230.NON_MATCHING)
     /* 8F60 008968E0 3015A524 */  addiu      $a1, $a1, %lo(D_00601530.NON_MATCHING)
-    /* 8F64 008968E4 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 8F64 008968E4 2C39150C */  jal        memcpy.NON_MATCHING
     /* 8F68 008968E8 10000624 */   addiu     $a2, $zero, 0x10
     /* 8F6C 008968EC 8300013C */  lui        $at, (0x836238 >> 16)
     /* 8F70 008968F0 8300043C */  lui        $a0, %hi(D_00836240.NON_MATCHING)
@@ -71,7 +71,7 @@ glabel func_00896860
     /* 8FC4 00896944 3862228C */  lw         $v0, (0x836238 & 0xFFFF)($at)
     /* 8FC8 00896948 08004234 */  ori        $v0, $v0, 0x8
     /* 8FCC 0089694C 8300013C */  lui        $at, (0x836238 >> 16)
-    /* 8FD0 00896950 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 8FD0 00896950 2C39150C */  jal        memcpy.NON_MATCHING
     /* 8FD4 00896954 386222AC */   sw        $v0, (0x836238 & 0xFFFF)($at)
     /* 8FD8 00896958 8300013C */  lui        $at, (0x836248 >> 16)
     /* 8FDC 0089695C 8300043C */  lui        $a0, %hi(D_00836250.NON_MATCHING)
@@ -98,7 +98,7 @@ glabel func_00896860
     /* 9030 008969B0 4862228C */  lw         $v0, (0x836248 & 0xFFFF)($at)
     /* 9034 008969B4 08004234 */  ori        $v0, $v0, 0x8
     /* 9038 008969B8 8300013C */  lui        $at, (0x836248 >> 16)
-    /* 903C 008969BC 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 903C 008969BC 2C39150C */  jal        memcpy.NON_MATCHING
     /* 9040 008969C0 486222AC */   sw        $v0, (0x836248 & 0xFFFF)($at)
     /* 9044 008969C4 006C023C */  lui        $v0, (0x6C000000 >> 16)
     /* 9048 008969C8 8300013C */  lui        $at, (0x836258 >> 16)
@@ -122,7 +122,7 @@ glabel func_00896860
     /* 9090 00896A10 5862228C */  lw         $v0, (0x836258 & 0xFFFF)($at)
     /* 9094 00896A14 08004234 */  ori        $v0, $v0, 0x8
     /* 9098 00896A18 8300013C */  lui        $at, (0x836258 >> 16)
-    /* 909C 00896A1C 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 909C 00896A1C 2C39150C */  jal        memcpy.NON_MATCHING
     /* 90A0 00896A20 586222AC */   sw        $v0, (0x836258 & 0xFFFF)($at)
     /* 90A4 00896A24 006D023C */  lui        $v0, (0x6D000000 >> 16)
     /* 90A8 00896A28 8300013C */  lui        $at, (0x836268 >> 16)

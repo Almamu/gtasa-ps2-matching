@@ -582,7 +582,7 @@ glabel func_00234460
     /* 134E30 00234CB0 0444150C */  jal        func_00551010
     /* 134E34 00234CB4 A8A58527 */   addiu     $a1, $gp, %gp_rel(D_00665798)
     /* 134E38 00234CB8 7000043C */  lui        $a0, %hi(D_006FF700)
-    /* 134E3C 00234CBC 2E46150C */  jal        func_005518B8
+    /* 134E3C 00234CBC 2E46150C */  jal        strlen
     /* 134E40 00234CC0 00F78424 */   addiu     $a0, $a0, %lo(D_006FF700)
     /* 134E44 00234CC4 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 134E48 00234CC8 6A00053C */  lui        $a1, %hi(D_0069FE20)

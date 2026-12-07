@@ -148,7 +148,7 @@ glabel func_0035FAF0
   .L0035FCF8:
     /* 25FE78 0035FCF8 006F0D0C */  jal        func_0035BC00
     /* 25FE7C 0035FCFC 00000000 */   nop
-    /* 25FE80 0035FD00 5816150C */  jal        func_00545960
+    /* 25FE80 0035FD00 5816150C */  jal        DIntr
     /* 25FE84 0035FD04 00000000 */   nop
     /* 25FE88 0035FD08 0000C38E */  lw         $v1, 0x0($s6)
     /* 25FE8C 0035FD0C 01006324 */  addiu      $v1, $v1, 0x1
@@ -261,7 +261,7 @@ glabel func_0035FAF0
     /* 26001C 0035FE9C 2D202002 */  daddu      $a0, $s1, $zero
     /* 260020 0035FEA0 1800D200 */  mult       $zero, $a2, $s2
     /* 260024 0035FEA4 12300000 */  mflo       $a2
-    /* 260028 0035FEA8 2C39150C */  jal        func_0054E4B0
+    /* 260028 0035FEA8 2C39150C */  jal        memcpy
     /* 26002C 0035FEAC 2D280002 */   daddu     $a1, $s0, $zero
     /* 260030 0035FEB0 1C00A38F */  lw         $v1, 0x1C($sp)
     /* 260034 0035FEB4 5011828F */  lw         $v0, %gp_rel(D_0066C340)($gp)

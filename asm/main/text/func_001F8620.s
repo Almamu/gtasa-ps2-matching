@@ -15,7 +15,7 @@ glabel func_001F8620
     /* F87A8 001F8628 1000BFFF */  sd         $ra, 0x10($sp)
     /* F87AC 001F862C 0000B07F */  sq         $s0, 0x0($sp)
     /* F87B0 001F8630 2D808000 */  daddu      $s0, $a0, $zero
-    /* F87B4 001F8634 E845150C */  jal        func_005517A0
+    /* F87B4 001F8634 E845150C */  jal        strcpy
     /* F87B8 001F8638 08000426 */   addiu     $a0, $s0, 0x8
     /* F87BC 001F863C 100000AE */  sw         $zero, 0x10($s0)
     /* F87C0 001F8640 FFFF0324 */  addiu      $v1, $zero, -0x1

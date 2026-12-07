@@ -143,7 +143,7 @@ glabel func_00247A70
     /* 147DD8 00247C58 2D206002 */  daddu      $a0, $s3, $zero
     /* 147DDC 00247C5C 2D280000 */  daddu      $a1, $zero, $zero
     /* 147DE0 00247C60 01000624 */  addiu      $a2, $zero, 0x1
-    /* 147DE4 00247C64 46CB140C */  jal        func_00532D18
+    /* 147DE4 00247C64 46CB140C */  jal        scePadSetMainMode
     /* 147DE8 00247C68 03000724 */   addiu     $a3, $zero, 0x3
     /* 147DEC 00247C6C 01000324 */  addiu      $v1, $zero, 0x1
     /* 147DF0 00247C70 15044314 */  bne        $v0, $v1, .L00248CC8
@@ -174,7 +174,7 @@ glabel func_00247A70
     /* 147E48 00247CC8 2D206002 */  daddu      $a0, $s3, $zero
     /* 147E4C 00247CCC 2D280000 */  daddu      $a1, $zero, $zero
     /* 147E50 00247CD0 01000624 */  addiu      $a2, $zero, 0x1
-    /* 147E54 00247CD4 46CB140C */  jal        func_00532D18
+    /* 147E54 00247CD4 46CB140C */  jal        scePadSetMainMode
     /* 147E58 00247CD8 03000724 */   addiu     $a3, $zero, 0x3
     /* 147E5C 00247CDC 01000324 */  addiu      $v1, $zero, 0x1
     /* 147E60 00247CE0 F9034314 */  bne        $v0, $v1, .L00248CC8
@@ -219,7 +219,7 @@ glabel func_00247A70
     /* 147EEC 00247D6C 00000000 */  nop
   jlabel .L00247D70
     /* 147EF0 00247D70 2D206002 */  daddu      $a0, $s3, $zero
-    /* 147EF4 00247D74 4CCC140C */  jal        func_00533130
+    /* 147EF4 00247D74 4CCC140C */  jal        scePadEnterPressMode
     /* 147EF8 00247D78 2D280000 */   daddu     $a1, $zero, $zero
     /* 147EFC 00247D7C 01000324 */  addiu      $v1, $zero, 0x1
     /* 147F00 00247D80 D1034314 */  bne        $v0, $v1, .L00248CC8
@@ -268,7 +268,7 @@ glabel func_00247A70
     /* 147F9C 00247E1C DB0782A3 */  sb         $v0, %gp_rel(D_0066B9CB)($gp)
     /* 147FA0 00247E20 DC0782A3 */  sb         $v0, %gp_rel(D_0066B9CC)($gp)
     /* 147FA4 00247E24 DD0782A3 */  sb         $v0, %gp_rel(D_0066B9CD)($gp)
-    /* 147FA8 00247E28 A4CB140C */  jal        func_00532E90
+    /* 147FA8 00247E28 A4CB140C */  jal        scePadSetActAlign
     /* 147FAC 00247E2C D80780A3 */   sb        $zero, %gp_rel(D_0066B9C8)($gp)
     /* 147FB0 00247E30 A5034010 */  beqz       $v0, .L00248CC8
     /* 147FB4 00247E34 00000000 */   nop

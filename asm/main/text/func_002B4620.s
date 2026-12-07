@@ -26,7 +26,7 @@ glabel func_002B4620
     /* 1B47D4 002B4654 2D200002 */  daddu      $a0, $s0, $zero
   .L002B4658:
     /* 1B47D8 002B4658 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1B47DC 002B465C 9A39150C */  jal        func_0054E668
+    /* 1B47DC 002B465C 9A39150C */  jal        memset
     /* 1B47E0 002B4660 18000624 */   addiu     $a2, $zero, 0x18
     /* 1B47E4 002B4664 18001026 */  addiu      $s0, $s0, 0x18
     /* 1B47E8 002B4668 A8062226 */  addiu      $v0, $s1, 0x6A8

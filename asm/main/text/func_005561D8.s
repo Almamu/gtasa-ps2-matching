@@ -20,7 +20,7 @@ glabel func_005561D8
     /* 456374 005561F4 2D28C000 */  daddu      $a1, $a2, $zero
     /* 456378 005561F8 2D30E000 */  daddu      $a2, $a3, $zero
     /* 45637C 005561FC 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 456380 00556200 9AEF140C */  jal        func_0053BE68
+    /* 456380 00556200 9AEF140C */  jal        write
     /* 456384 00556204 000020AE */   sw        $zero, 0x0($s1)
     /* 456388 00556208 2D184000 */  daddu      $v1, $v0, $zero
     /* 45638C 0055620C FFFF0424 */  addiu      $a0, $zero, -0x1

@@ -25,13 +25,13 @@ glabel func_0028D3F0
     /* 18D5A0 0028D420 B40023AE */   sw        $v1, 0xB4($s1)
     /* 18D5A4 0028D424 00000000 */  nop
   .L0028D428:
-    /* 18D5A8 0028D428 2E46150C */  jal        func_005518B8
+    /* 18D5A8 0028D428 2E46150C */  jal        strlen
     /* 18D5AC 0028D42C 2D200002 */   daddu     $a0, $s0, $zero
     /* 18D5B0 0028D430 8006040C */  jal        func_00101A00
     /* 18D5B4 0028D434 01004424 */   addiu     $a0, $v0, 0x1
     /* 18D5B8 0028D438 B40022AE */  sw         $v0, 0xB4($s1)
     /* 18D5BC 0028D43C B400248E */  lw         $a0, 0xB4($s1)
-    /* 18D5C0 0028D440 E845150C */  jal        func_005517A0
+    /* 18D5C0 0028D440 E845150C */  jal        strcpy
     /* 18D5C4 0028D444 2D280002 */   daddu     $a1, $s0, $zero
   .L0028D448:
     /* 18D5C8 0028D448 2000BFDF */  ld         $ra, 0x20($sp)

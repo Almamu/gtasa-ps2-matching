@@ -31,7 +31,7 @@ glabel func_0054BF40
     /* 44C108 0054BF88 2D206000 */   daddu     $a0, $v1, $zero
     /* 44C10C 0054BF8C 040032AE */  sw         $s2, 0x4($s1)
     /* 44C110 0054BF90 000020AE */  sw         $zero, 0x0($s1)
-    /* 44C114 0054BF94 9A39150C */  jal        func_0054E668
+    /* 44C114 0054BF94 9A39150C */  jal        memset
     /* 44C118 0054BF98 080023AE */   sw        $v1, 0x8($s1)
     /* 44C11C 0054BF9C 2D102002 */  daddu      $v0, $s1, $zero
   .L0054BFA0:

@@ -26,7 +26,7 @@ glabel func_0034B870
     /* 24BA24 0034B8A4 A000B77F */  sq         $s7, 0xA0($sp)
     /* 24BA28 0034B8A8 9000BE7F */  sq         $fp, 0x90($sp)
     /* 24BA2C 0034B8AC 8000BFFF */  sd         $ra, 0x80($sp)
-    /* 24BA30 0034B8B0 9A39150C */  jal        func_0054E668
+    /* 24BA30 0034B8B0 9A39150C */  jal        memset
     /* 24BA34 0034B8B4 04000624 */   addiu     $a2, $zero, 0x4
     /* 24BA38 0034B8B8 6400A28F */  lw         $v0, 0x64($sp)
     /* 24BA3C 0034B8BC 2DA0A003 */  daddu      $s4, $sp, $zero

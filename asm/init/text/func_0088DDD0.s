@@ -29,7 +29,7 @@ glabel func_0088DDD0
     /* 490 0088DE10 2D804000 */   daddu     $s0, $v0, $zero
     /* 494 0088DE14 00000000 */  nop
   .L0088DE18:
-    /* 498 0088DE18 46F2140C */  jal        func_0053C918.NON_MATCHING
+    /* 498 0088DE18 46F2140C */  jal        DelayThread.NON_MATCHING
     /* 49C 0088DE1C E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 4A0 0088DE20 8A00053C */  lui        $a1, %hi(D_008A4980)
     /* 4A4 0088DE24 04000424 */  addiu      $a0, $zero, 0x4
@@ -102,7 +102,7 @@ glabel func_0088DDD0
     /* 5A8 0088DF28 2D804000 */   daddu     $s0, $v0, $zero
     /* 5AC 0088DF2C 00000000 */  nop
   .L0088DF30:
-    /* 5B0 0088DF30 46F2140C */  jal        func_0053C918.NON_MATCHING
+    /* 5B0 0088DF30 46F2140C */  jal        DelayThread.NON_MATCHING
     /* 5B4 0088DF34 E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 5B8 0088DF38 8A00053C */  lui        $a1, %hi(D_008A4980)
     /* 5BC 0088DF3C 04000424 */  addiu      $a0, $zero, 0x4
@@ -173,7 +173,7 @@ glabel func_0088DDD0
     /* 6B0 0088E030 B005040C */  jal        func_001016C0.NON_MATCHING
     /* 6B4 0088E034 00000000 */   nop
   .L0088E038:
-    /* 6B8 0088E038 9A77140C */  jal        func_0051DE68.NON_MATCHING
+    /* 6B8 0088E038 9A77140C */  jal        sceCdReadClock.NON_MATCHING
     /* 6BC 0088E03C 3800A427 */   addiu     $a0, $sp, 0x38
     /* 6C0 0088E040 3A00A493 */  lbu        $a0, 0x3A($sp)
     /* 6C4 0088E044 3D00A393 */  lbu        $v1, 0x3D($sp)

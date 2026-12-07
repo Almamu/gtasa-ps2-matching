@@ -39,7 +39,7 @@ glabel func_00508340
     /* 408524 005083A4 2D106002 */   daddu     $v0, $s3, $zero
   .L005083A8:
     /* 408528 005083A8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 40852C 005083AC 2C39150C */  jal        func_0054E4B0
+    /* 40852C 005083AC 2C39150C */  jal        memcpy
     /* 408530 005083B0 2D304002 */   daddu     $a2, $s2, $zero
     /* 408534 005083B4 2D106002 */  daddu      $v0, $s3, $zero
   .L005083B8:

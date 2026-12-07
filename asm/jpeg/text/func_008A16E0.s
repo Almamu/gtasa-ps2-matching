@@ -11,7 +11,7 @@ nonmatching func_008A16E0, 0xC
 
 glabel func_008A16E0
     /* 13D60 008A16E0 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 13D64 008A16E4 9A391508 */  j          func_0054E668.NON_MATCHING
+    /* 13D64 008A16E4 9A391508 */  j          memset.NON_MATCHING
     /* 13D68 008A16E8 2D280000 */   daddu     $a1, $zero, $zero
 endlabel func_008A16E0
     /* 13D6C 008A16EC 00000000 */  nop

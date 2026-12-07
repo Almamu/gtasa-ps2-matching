@@ -38,7 +38,7 @@ glabel func_0036B600
     /* 26B7E4 0036B664 2D100000 */   daddu     $v0, $zero, $zero
   .L0036B668:
     /* 26B7E8 0036B668 2D280000 */  daddu      $a1, $zero, $zero
-    /* 26B7EC 0036B66C 9A39150C */  jal        func_0054E668
+    /* 26B7EC 0036B66C 9A39150C */  jal        memset
     /* 26B7F0 0036B670 34000624 */   addiu     $a2, $zero, 0x34
     /* 26B7F4 0036B674 000000AE */  sw         $zero, 0x0($s0)
     /* 26B7F8 0036B678 2D100002 */  daddu      $v0, $s0, $zero

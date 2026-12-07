@@ -53,7 +53,7 @@ glabel func_004CFB60
     /* 3CFD80 004CFC00 10000624 */   addiu     $a2, $zero, 0x10
     /* 3CFD84 004CFC04 9000A427 */  addiu      $a0, $sp, 0x90
     /* 3CFD88 004CFC08 88D08527 */  addiu      $a1, $gp, %gp_rel(D_00668278)
-    /* 3CFD8C 004CFC0C 9645150C */  jal        func_00551658
+    /* 3CFD8C 004CFC0C 9645150C */  jal        strcmp
     /* 3CFD90 004CFC10 2DB00000 */   daddu     $s6, $zero, $zero
     /* 3CFD94 004CFC14 04004014 */  bnez       $v0, .L004CFC28
     /* 3CFD98 004CFC18 00000000 */   nop
@@ -62,7 +62,7 @@ glabel func_004CFB60
     /* 3CFDA4 004CFC24 00000000 */  nop
   .L004CFC28:
     /* 3CFDA8 004CFC28 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 3CFDAC 004CFC2C 9645150C */  jal        func_00551658
+    /* 3CFDAC 004CFC2C 9645150C */  jal        strcmp
     /* 3CFDB0 004CFC30 90D08527 */   addiu     $a1, $gp, %gp_rel(D_00668280)
     /* 3CFDB4 004CFC34 02004014 */  bnez       $v0, .L004CFC40
     /* 3CFDB8 004CFC38 00000000 */   nop

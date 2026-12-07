@@ -428,7 +428,7 @@ glabel func_00504520
     /* 404CBC 00504B3C 2D804000 */   daddu     $s0, $v0, $zero
     /* 404CC0 00504B40 2D204000 */  daddu      $a0, $v0, $zero
     /* 404CC4 00504B44 08000526 */  addiu      $a1, $s0, 0x8
-    /* 404CC8 00504B48 A047150C */  jal        func_00551E80
+    /* 404CC8 00504B48 A047150C */  jal        strncpy
     /* 404CCC 00504B4C 08000624 */   addiu     $a2, $zero, 0x8
     /* 404CD0 00504B50 43060010 */  b          .L00506460
     /* 404CD4 00504B54 2D100000 */   daddu     $v0, $zero, $zero
@@ -437,7 +437,7 @@ glabel func_00504520
     /* 404CDC 00504B5C 02000524 */   addiu     $a1, $zero, 0x2
     /* 404CE0 00504B60 2D204000 */  daddu      $a0, $v0, $zero
     /* 404CE4 00504B64 A0D38527 */  addiu      $a1, $gp, %gp_rel(D_00668590)
-    /* 404CE8 00504B68 9645150C */  jal        func_00551658
+    /* 404CE8 00504B68 9645150C */  jal        strcmp
     /* 404CEC 00504B6C 2D880000 */   daddu     $s1, $zero, $zero
     /* 404CF0 00504B70 03004014 */  bnez       $v0, .L00504B80
     /* 404CF4 00504B74 00000000 */   nop
@@ -455,7 +455,7 @@ glabel func_00504520
     /* 404D1C 00504B9C 01000524 */   addiu     $a1, $zero, 0x1
     /* 404D20 00504BA0 2D204000 */  daddu      $a0, $v0, $zero
     /* 404D24 00504BA4 A4D38527 */  addiu      $a1, $gp, %gp_rel(D_00668594)
-    /* 404D28 00504BA8 9645150C */  jal        func_00551658
+    /* 404D28 00504BA8 9645150C */  jal        strcmp
     /* 404D2C 00504BAC 2D880000 */   daddu     $s1, $zero, $zero
     /* 404D30 00504BB0 03004014 */  bnez       $v0, .L00504BC0
     /* 404D34 00504BB4 00000000 */   nop
@@ -473,7 +473,7 @@ glabel func_00504520
     /* 404D5C 00504BDC 02000524 */   addiu     $a1, $zero, 0x2
     /* 404D60 00504BE0 2D204000 */  daddu      $a0, $v0, $zero
     /* 404D64 00504BE4 A8D38527 */  addiu      $a1, $gp, %gp_rel(D_00668598)
-    /* 404D68 00504BE8 9645150C */  jal        func_00551658
+    /* 404D68 00504BE8 9645150C */  jal        strcmp
     /* 404D6C 00504BEC 2D880000 */   daddu     $s1, $zero, $zero
     /* 404D70 00504BF0 03004014 */  bnez       $v0, .L00504C00
     /* 404D74 00504BF4 00000000 */   nop
@@ -491,7 +491,7 @@ glabel func_00504520
     /* 404D9C 00504C1C 01000524 */   addiu     $a1, $zero, 0x1
     /* 404DA0 00504C20 2D204000 */  daddu      $a0, $v0, $zero
     /* 404DA4 00504C24 ACD38527 */  addiu      $a1, $gp, %gp_rel(D_0066859C)
-    /* 404DA8 00504C28 9645150C */  jal        func_00551658
+    /* 404DA8 00504C28 9645150C */  jal        strcmp
     /* 404DAC 00504C2C 2D880000 */   daddu     $s1, $zero, $zero
     /* 404DB0 00504C30 03004014 */  bnez       $v0, .L00504C40
     /* 404DB4 00504C34 00000000 */   nop

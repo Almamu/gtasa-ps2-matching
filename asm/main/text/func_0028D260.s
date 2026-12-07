@@ -34,7 +34,7 @@ glabel func_0028D260
     /* 18D434 0028D2B4 05000624 */   addiu     $a2, $zero, 0x5
     /* 18D438 0028D2B8 0B004014 */  bnez       $v0, .L0028D2E8
     /* 18D43C 0028D2BC 2D282002 */   daddu     $a1, $s1, $zero
-    /* 18D440 0028D2C0 E845150C */  jal        func_005517A0
+    /* 18D440 0028D2C0 E845150C */  jal        strcpy
     /* 18D444 0028D2C4 3000A427 */   addiu     $a0, $sp, 0x30
     /* 18D448 0028D2C8 23000224 */  addiu      $v0, $zero, 0x23
     /* 18D44C 0028D2CC 021A0D0C */  jal        func_00346808

@@ -37,7 +37,7 @@ glabel func_0052E9E0
     /* 42EBC0 0052EA40 40100200 */  sll        $v0, $v0, 1
     /* 42EBC4 0052EA44 21186400 */  addu       $v1, $v1, $a0
     /* 42EBC8 0052EA48 21106200 */  addu       $v0, $v1, $v0
-    /* 42EBCC 0052EA4C E845150C */  jal        func_005517A0
+    /* 42EBCC 0052EA4C E845150C */  jal        strcpy
     /* 42EBD0 0052EA50 41004424 */   addiu     $a0, $v0, 0x41
     /* 42EBD4 0052EA54 12000010 */  b          .L0052EAA0
     /* 42EBD8 0052EA58 00000000 */   nop

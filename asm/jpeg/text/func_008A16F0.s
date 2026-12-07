@@ -52,7 +52,7 @@ glabel func_008A16F0
     /* 13E04 008A1784 0C00308E */  lw         $s0, 0xC($s1)
     /* 13E08 008A1788 2D202002 */  daddu      $a0, $s1, $zero
     /* 13E0C 008A178C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13E10 008A1790 9A39150C */  jal        func_0054E668.NON_MATCHING
+    /* 13E10 008A1790 9A39150C */  jal        memset.NON_MATCHING
     /* 13E14 008A1794 68010624 */   addiu     $a2, $zero, 0x168
     /* 13E18 008A1798 000032AE */  sw         $s2, 0x0($s1)
     /* 13E1C 008A179C 2D202002 */  daddu      $a0, $s1, $zero

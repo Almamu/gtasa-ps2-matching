@@ -37,7 +37,7 @@ glabel func_0048D460
     /* 38D640 0048D4C0 0000A68F */  lw         $a2, 0x0($sp)
     /* 38D644 0048D4C4 2D280000 */  daddu      $a1, $zero, $zero
     /* 38D648 0048D4C8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 38D64C 0048D4CC 9A39150C */  jal        func_0054E668
+    /* 38D64C 0048D4CC 9A39150C */  jal        memset
     /* 38D650 0048D4D0 040002AE */   sw        $v0, 0x4($s0)
     /* 38D654 0048D4D4 0400038E */  lw         $v1, 0x4($s0)
     /* 38D658 0048D4D8 4900053C */  lui        $a1, %hi(func_0048CD48)

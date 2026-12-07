@@ -18,7 +18,7 @@ glabel func_004CF900
     /* 3CFA94 004CF914 2D808000 */   daddu     $s0, $a0, $zero
     /* 3CFA98 004CF918 21200202 */  addu       $a0, $s0, $v0
     /* 3CFA9C 004CF91C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3CFAA0 004CF920 9A39150C */  jal        func_0054E668
+    /* 3CFAA0 004CF920 9A39150C */  jal        memset
     /* 3CFAA4 004CF924 04000624 */   addiu     $a2, $zero, 0x4
   .L004CF928:
     /* 3CFAA8 004CF928 2D100002 */  daddu      $v0, $s0, $zero

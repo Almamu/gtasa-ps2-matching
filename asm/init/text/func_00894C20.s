@@ -63,7 +63,7 @@ glabel func_00894C20
     /* 7360 00894CE0 01000324 */  addiu      $v1, $zero, 0x1
     /* 7364 00894CE4 0C004314 */  bne        $v0, $v1, .L00894D18
     /* 7368 00894CE8 8000A427 */   addiu     $a0, $sp, 0x80
-    /* 736C 00894CEC 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 736C 00894CEC 9645150C */  jal        strcmp.NON_MATCHING
     /* 7370 00894CF0 C0F08527 */   addiu     $a1, $gp, %gp_rel(D_0066A2B0.NON_MATCHING)
     /* 7374 00894CF4 04004014 */  bnez       $v0, .L00894D08
     /* 7378 00894CF8 00000000 */   nop

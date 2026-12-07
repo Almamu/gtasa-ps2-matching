@@ -17,7 +17,7 @@ glabel func_004E9E00
     /* 3E9F90 004E9E10 1B006014 */  bnez       $v1, .L004E9E80
     /* 3E9F94 004E9E14 2D808000 */   daddu     $s0, $a0, $zero
     /* 3E9F98 004E9E18 5E000426 */  addiu      $a0, $s0, 0x5E
-    /* 3E9F9C 004E9E1C 9645150C */  jal        func_00551658
+    /* 3E9F9C 004E9E1C 9645150C */  jal        strcmp
     /* 3E9FA0 004E9E20 14D28527 */   addiu     $a1, $gp, %gp_rel(D_00668404)
     /* 3E9FA4 004E9E24 04004014 */  bnez       $v0, .L004E9E38
     /* 3E9FA8 004E9E28 01000324 */   addiu     $v1, $zero, 0x1

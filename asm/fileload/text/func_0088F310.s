@@ -144,7 +144,7 @@ glabel func_0088F310
     /* 1B6C 0088F4EC 00000000 */  nop
   .L0088F4F0:
     /* 1B70 0088F4F0 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 1B74 0088F4F4 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 1B74 0088F4F4 9645150C */  jal        strcmp.NON_MATCHING
     /* 1B78 0088F4F8 08F78527 */   addiu     $a1, $gp, %gp_rel(D_0066A8F8.NON_MATCHING)
     /* 1B7C 0088F4FC 04004010 */  beqz       $v0, .L0088F510
     /* 1B80 0088F500 00000000 */   nop

@@ -10,6 +10,6 @@
 nonmatching func_00545F58, 0x8
 
 glabel func_00545F58
-    /* 4460D8 00545F58 EE141508 */  j          func_005453B8
+    /* 4460D8 00545F58 EE141508 */  j          InitTLB
     /* 4460DC 00545F5C 00000000 */   nop
 endlabel func_00545F58

@@ -43,18 +43,18 @@ glabel func_005320E8
     /* 4322DC 0053215C 80000824 */  addiu      $t0, $zero, 0x80
     /* 4322E0 00532160 2D482002 */  daddu      $t1, $s1, $zero
     /* 4322E4 00532164 80000A24 */  addiu      $t2, $zero, 0x80
-    /* 4322E8 00532168 FAFD140C */  jal        func_0053F7E8
+    /* 4322E8 00532168 FAFD140C */  jal        sceSifCallRpc
     /* 4322EC 0053216C 2D580000 */   daddu     $t3, $zero, $zero
     /* 4322F0 00532170 10004004 */  bltz       $v0, .L005321B4
     /* 4322F4 00532174 2D100000 */   daddu     $v0, $zero, $zero
-    /* 4322F8 00532178 5816150C */  jal        func_00545960
+    /* 4322F8 00532178 5816150C */  jal        DIntr
     /* 4322FC 0053217C 00000000 */   nop
-    /* 432300 00532180 5300053C */  lui        $a1, %hi(func_005320A0)
+    /* 432300 00532180 5300053C */  lui        $a1, %hi(_pad_intr_hdr)
     /* 432304 00532184 0080043C */  lui        $a0, (0x80000019 >> 16)
     /* 432308 00532188 2D804000 */  daddu      $s0, $v0, $zero
-    /* 43230C 0053218C A020A524 */  addiu      $a1, $a1, %lo(func_005320A0)
+    /* 43230C 0053218C A020A524 */  addiu      $a1, $a1, %lo(_pad_intr_hdr)
     /* 432310 00532190 19008434 */  ori        $a0, $a0, (0x80000019 & 0xFFFF)
-    /* 432314 00532194 7AFA140C */  jal        func_0053E9E8
+    /* 432314 00532194 7AFA140C */  jal        sceSifAddCmdHandler
     /* 432318 00532198 2D300000 */   daddu     $a2, $zero, $zero
     /* 43231C 0053219C 01000224 */  addiu      $v0, $zero, 0x1
     /* 432320 005321A0 04000256 */  bnel       $s0, $v0, .L005321B4

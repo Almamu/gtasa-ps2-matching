@@ -913,7 +913,7 @@ glabel func_00552118
     /* 452F58 00552DD8 4400A58F */  lw         $a1, 0x44($sp)
     /* 452F5C 00552DDC 1000668C */  lw         $a2, 0x10($v1)
     /* 452F60 00552DE0 80300600 */  sll        $a2, $a2, 2
-    /* 452F64 00552DE4 2C39150C */  jal        func_0054E4B0
+    /* 452F64 00552DE4 2C39150C */  jal        memcpy
     /* 452F68 00552DE8 0800C624 */   addiu     $a2, $a2, 0x8
     /* 452F6C 00552DEC 2D20C003 */  daddu      $a0, $fp, $zero
     /* 452F70 00552DF0 2D286002 */  daddu      $a1, $s3, $zero

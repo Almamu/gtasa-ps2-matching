@@ -46,7 +46,7 @@ glabel func_004EDAD0
     /* 3EDCD4 004EDB54 2D202002 */   daddu     $a0, $s1, $zero
     /* 3EDCD8 004EDB58 340022AE */  sw         $v0, 0x34($s1)
     /* 3EDCDC 004EDB5C 5E002426 */  addiu      $a0, $s1, 0x5E
-    /* 3EDCE0 004EDB60 E845150C */  jal        func_005517A0
+    /* 3EDCE0 004EDB60 E845150C */  jal        strcpy
     /* 3EDCE4 004EDB64 30D28527 */   addiu     $a1, $gp, %gp_rel(D_00668420)
   .L004EDB68:
     /* 3EDCE8 004EDB68 2D102002 */  daddu      $v0, $s1, $zero

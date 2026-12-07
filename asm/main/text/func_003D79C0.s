@@ -15,7 +15,7 @@ glabel func_003D79C0
     /* 2D7B48 003D79C8 2D38C000 */  daddu      $a3, $a2, $zero
     /* 2D7B4C 003D79CC 0000BFFF */  sd         $ra, 0x0($sp)
     /* 2D7B50 003D79D0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2D7B54 003D79D4 1ED0140C */  jal        func_00534078
+    /* 2D7B54 003D79D4 1ED0140C */  jal        sceMcOpen
     /* 2D7B58 003D79D8 2D304000 */   daddu     $a2, $v0, $zero
     /* 2D7B5C 003D79DC 6200053C */  lui        $a1, %hi(D_00624D60)
     /* 2D7B60 003D79E0 02000424 */  addiu      $a0, $zero, 0x2

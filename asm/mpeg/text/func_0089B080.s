@@ -92,7 +92,7 @@ glabel func_0089B080
     /* D82C 0089B1AC 0110013C */  lui        $at, (0x10010000 >> 16)
     /* D830 0089B1B0 3C110200 */  dsll32     $v0, $v0, 4
     /* D834 0089B1B4 3E110200 */  dsrl32     $v0, $v0, 4
-    /* D838 0089B1B8 5816150C */  jal        func_00545960.NON_MATCHING
+    /* D838 0089B1B8 5816150C */  jal        DIntr.NON_MATCHING
     /* D83C 0089B1BC 30B422AC */   sw        $v0, -0x4BD0($at)
     /* D840 0089B1C0 0110013C */  lui        $at, (0x10010000 >> 16)
     /* D844 0089B1C4 FEFF023C */  lui        $v0, (0xFFFEFFFF >> 16)

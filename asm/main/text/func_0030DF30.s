@@ -1531,7 +1531,7 @@ glabel func_0030DF30
     /* 20F6D0 0030F550 08000624 */   addiu     $a2, $zero, 0x8
     /* 20F6D4 0030F554 E001A427 */  addiu      $a0, $sp, 0x1E0
     /* 20F6D8 0030F558 E801A527 */  addiu      $a1, $sp, 0x1E8
-    /* 20F6DC 0030F55C E845150C */  jal        func_005517A0
+    /* 20F6DC 0030F55C E845150C */  jal        strcpy
     /* 20F6E0 0030F560 E001A0FF */   sd        $zero, 0x1E0($sp)
     /* 20F6E4 0030F564 2D200002 */  daddu      $a0, $s0, $zero
     /* 20F6E8 0030F568 F4DD070C */  jal        func_001F77D0
@@ -2321,7 +2321,7 @@ glabel func_0030DF30
     /* 210260 003100E0 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
     /* 210264 003100E4 000E8427 */  addiu      $a0, $gp, %gp_rel(D_0066BFF0)
     /* 210268 003100E8 A001A527 */  addiu      $a1, $sp, 0x1A0
-    /* 21026C 003100EC A047150C */  jal        func_00551E80
+    /* 21026C 003100EC A047150C */  jal        strncpy
     /* 210270 003100F0 08000624 */   addiu     $a2, $zero, 0x8
     /* 210274 003100F4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 210278 003100F8 00608244 */  mtc1       $v0, $f12

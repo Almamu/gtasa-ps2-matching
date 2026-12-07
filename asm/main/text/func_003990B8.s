@@ -40,7 +40,7 @@ glabel func_003990B8
     /* 2992A4 00399124 2DB00000 */   daddu     $s6, $zero, $zero
   .L00399128:
     /* 2992A8 00399128 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2992AC 0039912C 9A39150C */  jal        func_0054E668
+    /* 2992AC 0039912C 9A39150C */  jal        memset
     /* 2992B0 00399130 90000624 */   addiu     $a2, $zero, 0x90
     /* 2992B4 00399134 6CCA838F */  lw         $v1, %gp_rel(D_00667C5C)($gp)
     /* 2992B8 00399138 21188302 */  addu       $v1, $s4, $v1

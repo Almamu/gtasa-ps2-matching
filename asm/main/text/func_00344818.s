@@ -229,7 +229,7 @@ glabel func_00344818
     /* 244CC8 00344B48 3006A827 */   addiu     $t0, $sp, 0x630
     /* 244CCC 00344B4C 1800048E */  lw         $a0, 0x18($s0)
     /* 244CD0 00344B50 3002A527 */  addiu      $a1, $sp, 0x230
-    /* 244CD4 00344B54 2C39150C */  jal        func_0054E4B0
+    /* 244CD4 00344B54 2C39150C */  jal        memcpy
     /* 244CD8 00344B58 40000624 */   addiu     $a2, $zero, 0x40
     /* 244CDC 00344B5C 4C070D0C */  jal        func_00341D30
     /* 244CE0 00344B60 2D202002 */   daddu     $a0, $s1, $zero
@@ -273,7 +273,7 @@ glabel func_00344818
     /* 244D74 00344BF4 404AA827 */   addiu     $t0, $sp, 0x4A40
     /* 244D78 00344BF8 1800048E */  lw         $a0, 0x18($s0)
     /* 244D7C 00344BFC 4046A527 */  addiu      $a1, $sp, 0x4640
-    /* 244D80 00344C00 2C39150C */  jal        func_0054E4B0
+    /* 244D80 00344C00 2C39150C */  jal        memcpy
     /* 244D84 00344C04 00040624 */   addiu     $a2, $zero, 0x400
     /* 244D88 00344C08 4C070D0C */  jal        func_00341D30
     /* 244D8C 00344C0C 2D202002 */   daddu     $a0, $s1, $zero

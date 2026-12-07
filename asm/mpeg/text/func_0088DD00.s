@@ -18,13 +18,13 @@ glabel func_0088DD00
     /* 394 0088DD14 1000B1FF */  sd         $s1, 0x10($sp)
     /* 398 0088DD18 80D91226 */  addiu      $s2, $s0, %lo(D_0089D980)
     /* 39C 0088DD1C 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 3A0 0088DD20 98FB140C */  jal        func_0053EE60.NON_MATCHING
+    /* 3A0 0088DD20 98FB140C */  jal        sceSifInitRpc.NON_MATCHING
     /* 3A4 0088DD24 8A00113C */   lui       $s1, %hi(D_0089D300)
   .L0088DD28:
     /* 3A8 0088DD28 0080053C */  lui        $a1, (0x80000701 >> 16)
     /* 3AC 0088DD2C 80D90426 */  addiu      $a0, $s0, %lo(D_0089D980)
     /* 3B0 0088DD30 0107A534 */  ori        $a1, $a1, (0x80000701 & 0xFFFF)
-    /* 3B4 0088DD34 82FD140C */  jal        func_0053F608.NON_MATCHING
+    /* 3B4 0088DD34 82FD140C */  jal        sceSifBindRpc.NON_MATCHING
     /* 3B8 0088DD38 2D300000 */   daddu     $a2, $zero, $zero
     /* 3BC 0088DD3C 05004104 */  bgez       $v0, .L0088DD54
     /* 3C0 0088DD40 10270224 */   addiu     $v0, $zero, 0x2710

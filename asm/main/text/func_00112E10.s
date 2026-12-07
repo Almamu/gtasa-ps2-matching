@@ -17,7 +17,7 @@ glabel func_00112E10
     /* 12FA0 00112E20 0500C018 */  blez       $a2, .L00112E38
     /* 12FA4 00112E24 2D808000 */   daddu     $s0, $a0, $zero
     /* 12FA8 00112E28 0040048E */  lw         $a0, 0x4000($s0)
-    /* 12FAC 00112E2C 3805150C */  jal        func_005414E0
+    /* 12FAC 00112E2C 3805150C */  jal        sceWrite
     /* 12FB0 00112E30 2D280002 */   daddu     $a1, $s0, $zero
     /* 12FB4 00112E34 104000AE */  sw         $zero, 0x4010($s0)
   .L00112E38:

@@ -13,12 +13,12 @@ options:
   asm_path: asm/mpeg
   src_path: src/mpeg
   build_path: build
-  ld_script_path: build/mpeg/mpeg.ld
+  ld_script_path: linker/mpeg/mpeg.ld
   symbol_addrs_path:
     - build/main/main_symbols.txt
     - config/symbol_addrs.mpeg.txt
-  undefined_funcs_auto_path: build/mpeg/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/mpeg/undefined_syms_auto.txt
+  undefined_funcs_auto_path: linker/mpeg/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/mpeg/undefined_syms_auto.txt
 
   # the main executable's
   gp_value: 0x0066B1F0

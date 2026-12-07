@@ -18,7 +18,7 @@ glabel func_0088E530
     /* BC0 0088E540 2D808000 */   daddu     $s0, $a0, $zero
     /* BC4 0088E544 7000043C */  lui        $a0, %hi(D_007001D0.NON_MATCHING)
     /* BC8 0088E548 2D280002 */  daddu      $a1, $s0, $zero
-    /* BCC 0088E54C E845150C */  jal        func_005517A0.NON_MATCHING
+    /* BCC 0088E54C E845150C */  jal        strcpy.NON_MATCHING
     /* BD0 0088E550 D0018424 */   addiu     $a0, $a0, %lo(D_007001D0.NON_MATCHING)
     /* BD4 0088E554 5F00013C */  lui        $at, (0x5F7790 >> 16)
     /* BD8 0088E558 5A00023C */  lui        $v0, %hi(vu_005A2280.NON_MATCHING)

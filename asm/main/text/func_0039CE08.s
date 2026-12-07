@@ -69,7 +69,7 @@ glabel func_0039CE08
     /* 29D060 0039CEE0 2D884000 */  daddu      $s1, $v0, $zero
     /* 29D064 0039CEE4 2D280000 */  daddu      $a1, $zero, $zero
     /* 29D068 0039CEE8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 29D06C 0039CEEC 9A39150C */  jal        func_0054E668
+    /* 29D06C 0039CEEC 9A39150C */  jal        memset
     /* 29D070 0039CEF0 24000624 */   addiu     $a2, $zero, 0x24
     /* 29D074 0039CEF4 44002012 */  beqz       $s1, .L0039D008
     /* 29D078 0039CEF8 0400A48F */   lw        $a0, 0x4($sp)

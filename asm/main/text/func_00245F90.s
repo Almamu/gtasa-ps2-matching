@@ -27,7 +27,7 @@ glabel func_00245F90
     /* 146148 00245FC8 A8ED140C */  jal        func_0053B6A0
     /* 14614C 00245FCC 2000A2AF */   sw        $v0, 0x20($sp)
     /* 146150 00245FD0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 146154 00245FD4 78F2140C */  jal        func_0053C9E0
+    /* 146154 00245FD4 78F2140C */  jal        StartThread
     /* 146158 00245FD8 2D280000 */   daddu     $a1, $zero, $zero
     /* 14615C 00245FDC 0000BFDF */  ld         $ra, 0x0($sp)
     /* 146160 00245FE0 0800E003 */  jr         $ra

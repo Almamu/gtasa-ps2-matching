@@ -483,14 +483,14 @@ glabel func_00313480
     /* 213D18 00313B98 08000624 */   addiu     $a2, $zero, 0x8
     /* 213D1C 00313B9C 6000053C */  lui        $a1, %hi(D_00600170)
     /* 213D20 00313BA0 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 213D24 00313BA4 E845150C */  jal        func_005517A0
+    /* 213D24 00313BA4 E845150C */  jal        strcpy
     /* 213D28 00313BA8 7001A524 */   addiu     $a1, $a1, %lo(D_00600170)
     /* 213D2C 00313BAC BB00A427 */  addiu      $a0, $sp, 0xBB
     /* 213D30 00313BB0 6002A527 */  addiu      $a1, $sp, 0x260
-    /* 213D34 00313BB4 A047150C */  jal        func_00551E80
+    /* 213D34 00313BB4 A047150C */  jal        strncpy
     /* 213D38 00313BB8 08000624 */   addiu     $a2, $zero, 0x8
     /* 213D3C 00313BBC B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 213D40 00313BC0 E644150C */  jal        func_00551398
+    /* 213D40 00313BC0 E644150C */  jal        strcat
     /* 213D44 00313BC4 30C68527 */   addiu     $a1, $gp, %gp_rel(D_00667820)
     /* 213D48 00313BC8 D4030C0C */  jal        func_00300F50
     /* 213D4C 00313BCC 38C68427 */   addiu     $a0, $gp, %gp_rel(D_00667828)
@@ -1013,7 +1013,7 @@ glabel func_00313480
     /* 2144A8 00314328 F1FF4014 */  bnez       $v0, .L003142F0
     /* 2144AC 0031432C 08000426 */   addiu     $a0, $s0, 0x8
     /* 2144B0 00314330 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 2144B4 00314334 A047150C */  jal        func_00551E80
+    /* 2144B4 00314334 A047150C */  jal        strncpy
     /* 2144B8 00314338 08000624 */   addiu     $a2, $zero, 0x8
     /* 2144BC 0031433C 04050010 */  b          .L00315750
     /* 2144C0 00314340 2D100000 */   daddu     $v0, $zero, $zero

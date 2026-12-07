@@ -384,7 +384,7 @@ glabel func_0010D460
     /* DB3C 0010D9BC 00000000 */   nop
     /* DB40 0010D9C0 0000068E */  lw         $a2, 0x0($s0)
     /* DB44 0010D9C4 2D206002 */  daddu      $a0, $s3, $zero
-    /* DB48 0010D9C8 2C39150C */  jal        func_0054E4B0
+    /* DB48 0010D9C8 2C39150C */  jal        memcpy
     /* DB4C 0010D9CC 2D282002 */   daddu     $a1, $s1, $zero
     /* DB50 0010D9D0 F4FF2292 */  lbu        $v0, -0xC($s1)
     /* DB54 0010D9D4 0A004014 */  bnez       $v0, .L0010DA00

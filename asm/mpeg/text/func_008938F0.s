@@ -53,7 +53,7 @@ glabel func_008938F0
   .L0089398C:
     /* 600C 0089398C C8EE140C */  jal        func_0053BB20.NON_MATCHING
     /* 6010 00893990 2D200000 */   daddu     $a0, $zero, $zero
-    /* 6014 00893994 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 6014 00893994 5816150C */  jal        DIntr.NON_MATCHING
     /* 6018 00893998 00000000 */   nop
     /* 601C 0089399C FF0F033C */  lui        $v1, (0xFFFFFFF >> 16)
     /* 6020 008939A0 0010053C */  lui        $a1, (0x1000B430 >> 16)

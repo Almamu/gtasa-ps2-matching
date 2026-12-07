@@ -62,7 +62,7 @@ glabel func_0089A890
     /* CFC8 0089A948 2D904000 */  daddu      $s2, $v0, $zero
     /* CFCC 0089A94C 21108302 */  addu       $v0, $s4, $v1
     /* CFD0 0089A950 9000458C */  lw         $a1, 0x90($v0)
-    /* CFD4 0089A954 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* CFD4 0089A954 2C39150C */  jal        memcpy.NON_MATCHING
     /* CFD8 0089A958 2D204002 */   daddu     $a0, $s2, $zero
     /* CFDC 0089A95C 4C0032AE */  sw         $s2, 0x4C($s1)
   .L0089A960:

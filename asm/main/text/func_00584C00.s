@@ -23,13 +23,13 @@ glabel func_00584C00
     /* 484DA0 00584C20 2D300000 */  daddu      $a2, $zero, $zero
     /* 484DA4 00584C24 2D380000 */  daddu      $a3, $zero, $zero
     /* 484DA8 00584C28 2D400000 */  daddu      $t0, $zero, $zero
-    /* 484DAC 00584C2C 340D150C */  jal        func_005434D0
+    /* 484DAC 00584C2C 340D150C */  jal        sceDevctl
     /* 484DB0 00584C30 2D480000 */   daddu     $t1, $zero, $zero
     /* 484DB4 00584C34 F8FF4004 */  bltz       $v0, .L00584C18
     /* 484DB8 00584C38 00000000 */   nop
     /* 484DBC 00584C3C 00000000 */  nop
   .L00584C40:
-    /* 484DC0 00584C40 2E77140C */  jal        func_0051DCB8
+    /* 484DC0 00584C40 2E77140C */  jal        sceCdPowerOff
     /* 484DC4 00584C44 2C00A427 */   addiu     $a0, $sp, 0x2C
     /* 484DC8 00584C48 2B100200 */  sltu       $v0, $zero, $v0
     /* 484DCC 00584C4C 01004238 */  xori       $v0, $v0, 0x1

@@ -48,7 +48,7 @@ glabel func_00398B88
     /* 298D94 00398C14 2DF00000 */   daddu     $fp, $zero, $zero
   .L00398C18:
     /* 298D98 00398C18 2D280000 */  daddu      $a1, $zero, $zero
-    /* 298D9C 00398C1C 9A39150C */  jal        func_0054E668
+    /* 298D9C 00398C1C 9A39150C */  jal        memset
     /* 298DA0 00398C20 90000624 */   addiu     $a2, $zero, 0x90
     /* 298DA4 00398C24 6CCA838F */  lw         $v1, %gp_rel(D_00667C5C)($gp)
     /* 298DA8 00398C28 2118E302 */  addu       $v1, $s7, $v1

@@ -46,7 +46,7 @@ glabel func_00336928
   .L003369A8:
     /* 236B28 003369A8 0C00A48F */  lw         $a0, 0xC($sp)
     /* 236B2C 003369AC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 236B30 003369B0 2C39150C */  jal        func_0054E4B0
+    /* 236B30 003369B0 2C39150C */  jal        memcpy
     /* 236B34 003369B4 0000A68F */   lw        $a2, 0x0($sp)
     /* 236B38 003369B8 0000C28F */  lw         $v0, 0x0($fp)
     /* 236B3C 003369BC 2D180000 */  daddu      $v1, $zero, $zero

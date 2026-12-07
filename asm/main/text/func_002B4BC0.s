@@ -59,7 +59,7 @@ glabel func_002B4BC0
     /* 1B4DF0 002B4C70 C8EA8424 */  addiu      $a0, $a0, %lo(D_005FEAC8)
     /* 1B4DF4 002B4C74 2110A200 */  addu       $v0, $a1, $v0
     /* 1B4DF8 002B4C78 01003126 */  addiu      $s1, $s1, 0x1
-    /* 1B4DFC 002B4C7C 9645150C */  jal        func_00551658
+    /* 1B4DFC 002B4C7C 9645150C */  jal        strcmp
     /* 1B4E00 002B4C80 000040A0 */   sb        $zero, 0x0($v0)
     /* 1B4E04 002B4C84 14004014 */  bnez       $v0, .L002B4CD8
     /* 1B4E08 002B4C88 00000000 */   nop

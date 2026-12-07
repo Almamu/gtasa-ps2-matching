@@ -86,7 +86,7 @@ glabel func_004F1BC0
     /* 3F1E54 004F1CD4 21186400 */  addu       $v1, $v1, $a0
     /* 3F1E58 004F1CD8 C0180300 */  sll        $v1, $v1, 3
     /* 3F1E5C 004F1CDC 21104300 */  addu       $v0, $v0, $v1
-    /* 3F1E60 004F1CE0 A047150C */  jal        func_00551E80
+    /* 3F1E60 004F1CE0 A047150C */  jal        strncpy
     /* 3F1E64 004F1CE4 10004424 */   addiu     $a0, $v0, 0x10
     /* 3F1E68 004F1CE8 C814838F */  lw         $v1, %gp_rel(D_0066C6B8)($gp)
     /* 3F1E6C 004F1CEC 06000224 */  addiu      $v0, $zero, 0x6

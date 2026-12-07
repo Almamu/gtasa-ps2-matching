@@ -1,0 +1,49 @@
+# Builds every executable from the committed disassembly and decompiled units, and checks each one matches: without
+# the game, against the sha1 in its config (tools/build.py). Also builds the non-matching executables (--nonmatching).
+# The toolchain and SDK come from gtasa-ps2-buildtools.zip (tools/package-deps.py), checked against
+# tools/deps-zip.sha256.
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  DEPS_URL: https://gtasa.alma.mu/gtasa-ps2-buildtools.zip
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+      - name: devenv
+        run: nix profile install nixpkgs#devenv
+
+      - name: cache the build tools
+        id: deps-cache
+        uses: actions/cache@v4
+        with:
+          path: build/gtasa-ps2-buildtools.zip
+          key: gtasa-ps2-buildtools-${{ hashFiles('tools/deps-zip.sha256') }}
+      - name: download the build tools
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p build
+          zip=build/gtasa-ps2-buildtools.zip
+          curl -fsSL --retry 5 --retry-all-errors --retry-max-time 300 -o "$zip" "$DEPS_URL?v=$(cut -c1-16 tools/deps-zip.sha256)"
+      - name: unpack the build tools
+        run: |
+          zip=build/gtasa-ps2-buildtools.zip
+          if ! echo "$(cat tools/deps-zip.sha256)  $zip" | sha256sum --check --status; then
+            echo "::error::gtasa-ps2-buildtools.zip doesn't match tools/deps-zip.sha256 (sha256 $(sha256sum "$zip" | cut -d' ' -f1))"
+            exit 1
+          fi
+          unzip -q -o "$zip"
+
+      - name: matching build
+        run: devenv shell -- python tools/build.py
+      - name: non-matching build
+        run: devenv shell -- python tools/build.py --nonmatching

@@ -25,7 +25,7 @@ glabel func_00300260
     /* 200410 00300290 40B32925 */  addiu      $t1, $t1, %lo(D_0081B340)
     /* 200414 00300294 2D500001 */  daddu      $t2, $t0, $zero
     /* 200418 00300298 2D580000 */  daddu      $t3, $zero, $zero
-    /* 20041C 0030029C FAFD140C */  jal        func_0053F7E8
+    /* 20041C 0030029C FAFD140C */  jal        sceSifCallRpc
     /* 200420 003002A0 0000A0FF */   sd        $zero, 0x0($sp)
     /* 200424 003002A4 8200013C */  lui        $at, %hi(D_0081B340)
     /* 200428 003002A8 1000BFDF */  ld         $ra, 0x10($sp)

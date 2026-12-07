@@ -25,11 +25,11 @@ glabel func_00890520
     /* 2BD0 00890550 80110200 */  sll        $v0, $v0, 6
     /* 2BD4 00890554 21104400 */  addu       $v0, $v0, $a0
     /* 2BD8 00890558 0400448C */  lw         $a0, 0x4($v0)
-    /* 2BDC 0089055C 6ED3140C */  jal        func_00534DB8.NON_MATCHING
+    /* 2BDC 0089055C 6ED3140C */  jal        sceMcDelete.NON_MATCHING
     /* 2BE0 00890560 2D280000 */   daddu     $a1, $zero, $zero
     /* 2BE4 00890564 2D200000 */  daddu      $a0, $zero, $zero
     /* 2BE8 00890568 2C00A527 */  addiu      $a1, $sp, 0x2C
-    /* 2BEC 0089056C AED1140C */  jal        func_005346B8.NON_MATCHING
+    /* 2BEC 0089056C AED1140C */  jal        sceMcSync.NON_MATCHING
     /* 2BF0 00890570 2800A627 */   addiu     $a2, $sp, 0x28
     /* 2BF4 00890574 2800A38F */  lw         $v1, 0x28($sp)
     /* 2BF8 00890578 03006014 */  bnez       $v1, .L00890588

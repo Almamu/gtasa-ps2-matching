@@ -20,7 +20,7 @@ glabel func_008A1A80
     /* 1411C 008A1A9C B81A828F */  lw         $v0, 0x1AB8($gp) /* Failed to symbolize address 0x0066CCA8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 14120 008A1AA0 8A00043C */  lui        $a0, %hi(D_008A2B80)
     /* 14124 008A1AA4 802B8424 */  addiu      $a0, $a0, %lo(D_008A2B80)
-    /* 14128 008A1AA8 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 14128 008A1AA8 2C39150C */  jal        memcpy.NON_MATCHING
     /* 1412C 008A1AAC 21286200 */   addu      $a1, $v1, $v0
     /* 14130 008A1AB0 1800038E */  lw         $v1, 0x18($s0)
     /* 14134 008A1AB4 8A00053C */  lui        $a1, %hi(D_008A2B80)

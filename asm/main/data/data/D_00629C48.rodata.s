@@ -8,7 +8,7 @@ nonmatching D_00629C48
 
 dlabel D_00629C48
     /* 529DC8 00629C48 83000000 */ .word 0x00000083
-    /* 529DCC 00629C4C 805A5400 */ .word func_00545A80
+    /* 529DCC 00629C4C 805A5400 */ .word kFindAddress
     /* 529DD0 00629C50 5A000000 */ .word 0x0000005A
     /* 529DD4 00629C54 485A5400 */ .word func_00545A48
 enddlabel D_00629C48

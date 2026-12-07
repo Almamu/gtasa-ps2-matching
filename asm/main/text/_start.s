@@ -136,7 +136,7 @@ glabel _start
     /* 35C 001001DC FFFFA524 */  addiu      $a1, $a1, -0x1
     /* 360 001001E0 3D000324 */  addiu      $v1, $zero, 0x3D
     /* 364 001001E4 0C000000 */  syscall    0 /* handwritten instruction */
-    /* 368 001001E8 0617150C */  jal        func_00545C18
+    /* 368 001001E8 0617150C */  jal        _InitSys
     /* 36C 001001EC 00000000 */   nop
     /* 370 001001F0 C8EE140C */  jal        func_0053BB20
     /* 374 001001F4 25200000 */   or        $a0, $zero, $zero

@@ -41,7 +41,7 @@ glabel func_004D7A50
     /* 3D7C38 004D7AB8 40180500 */  sll        $v1, $a1, 1
     /* 3D7C3C 004D7ABC 21186500 */  addu       $v1, $v1, $a1
     /* 3D7C40 004D7AC0 C0180300 */  sll        $v1, $v1, 3
-    /* 3D7C44 004D7AC4 9645150C */  jal        func_00551658
+    /* 3D7C44 004D7AC4 9645150C */  jal        strcmp
     /* 3D7C48 004D7AC8 21284300 */   addu      $a1, $v0, $v1
     /* 3D7C4C 004D7ACC 2B100200 */  sltu       $v0, $zero, $v0
     /* 3D7C50 004D7AD0 01004238 */  xori       $v0, $v0, 0x1

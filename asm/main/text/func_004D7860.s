@@ -32,7 +32,7 @@ glabel func_004D7860
     /* 3D7A2C 004D78AC 40180300 */  sll        $v1, $v1, 1
     /* 3D7A30 004D78B0 21186400 */  addu       $v1, $v1, $a0
     /* 3D7A34 004D78B4 80180300 */  sll        $v1, $v1, 2
-    /* 3D7A38 004D78B8 A047150C */  jal        func_00551E80
+    /* 3D7A38 004D78B8 A047150C */  jal        strncpy
     /* 3D7A3C 004D78BC 21204300 */   addu      $a0, $v0, $v1
     /* 3D7A40 004D78C0 8414848F */  lw         $a0, %gp_rel(D_0066C674)($gp)
     /* 3D7A44 004D78C4 8600023C */  lui        $v0, %hi(D_00858160)
@@ -68,7 +68,7 @@ glabel func_004D7860
     /* 3D7ABC 004D793C 60814224 */  addiu      $v0, $v0, %lo(D_00858160)
     /* 3D7AC0 004D7940 21104600 */  addu       $v0, $v0, $a2
     /* 3D7AC4 004D7944 06000624 */  addiu      $a2, $zero, 0x6
-    /* 3D7AC8 004D7948 A047150C */  jal        func_00551E80
+    /* 3D7AC8 004D7948 A047150C */  jal        strncpy
     /* 3D7ACC 004D794C 08004424 */   addiu     $a0, $v0, 0x8
     /* 3D7AD0 004D7950 0B000010 */  b          .L004D7980
     /* 3D7AD4 004D7954 00000000 */   nop
@@ -97,7 +97,7 @@ glabel func_004D7860
     /* 3D7B28 004D79A8 21186400 */  addu       $v1, $v1, $a0
     /* 3D7B2C 004D79AC 80180300 */  sll        $v1, $v1, 2
     /* 3D7B30 004D79B0 21104300 */  addu       $v0, $v0, $v1
-    /* 3D7B34 004D79B4 A047150C */  jal        func_00551E80
+    /* 3D7B34 004D79B4 A047150C */  jal        strncpy
     /* 3D7B38 004D79B8 10004424 */   addiu     $a0, $v0, 0x10
     /* 3D7B3C 004D79BC 8414848F */  lw         $a0, %gp_rel(D_0066C674)($gp)
     /* 3D7B40 004D79C0 8600023C */  lui        $v0, %hi(D_00858160)

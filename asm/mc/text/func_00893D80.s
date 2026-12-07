@@ -18,7 +18,7 @@ glabel func_00893D80
     /* 6414 00893D94 2000B27F */  sq         $s2, 0x20($sp)
     /* 6418 00893D98 2D98A000 */  daddu      $s3, $a1, $zero
     /* 641C 00893D9C 1000B17F */  sq         $s1, 0x10($sp)
-    /* 6420 00893DA0 2E46150C */  jal        func_005518B8.NON_MATCHING
+    /* 6420 00893DA0 2E46150C */  jal        strlen.NON_MATCHING
     /* 6424 00893DA4 0000B07F */   sq        $s0, 0x0($sp)
     /* 6428 00893DA8 2D884000 */  daddu      $s1, $v0, $zero
     /* 642C 00893DAC 2A081100 */  slt        $at, $zero, $s1

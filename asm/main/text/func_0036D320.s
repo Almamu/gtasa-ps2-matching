@@ -483,7 +483,7 @@ glabel func_0036D320
     /* 26DB60 0036D9E0 080040AC */   sw        $zero, 0x8($v0)
   .L0036D9E4:
     /* 26DB64 0036D9E4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 26DB68 0036D9E8 2C39150C */  jal        func_0054E4B0
+    /* 26DB68 0036D9E8 2C39150C */  jal        memcpy
     /* 26DB6C 0036D9EC 2D28A002 */   daddu     $a1, $s5, $zero
     /* 26DB70 0036D9F0 0800838E */  lw         $v1, 0x8($s4)
     /* 26DB74 0036D9F4 21184302 */  addu       $v1, $s2, $v1

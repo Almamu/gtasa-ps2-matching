@@ -22,7 +22,7 @@ glabel func_0053E588
     /* 43E72C 0053E5AC A800A9FF */  sd         $t1, 0xA8($sp)
     /* 43E730 0053E5B0 B000AAFF */  sd         $t2, 0xB0($sp)
     /* 43E734 0053E5B4 B800ABFF */  sd         $t3, 0xB8($sp)
-    /* 43E738 0053E5B8 5816150C */  jal        func_00545960
+    /* 43E738 0053E5B8 5816150C */  jal        DIntr
     /* 43E73C 0053E5BC 0000A0AF */   sw        $zero, 0x0($sp)
     /* 43E740 0053E5C0 5400043C */  lui        $a0, %hi(func_0053E3F8)
     /* 43E744 0053E5C4 FFFF063C */  lui        $a2, (0xFFFFFFFF >> 16)
@@ -31,7 +31,7 @@ glabel func_0053E588
     /* 43E750 0053E5D0 2D380002 */  daddu      $a3, $s0, $zero
     /* 43E754 0053E5D4 2D28A003 */  daddu      $a1, $sp, $zero
     /* 43E758 0053E5D8 FFFFC634 */  ori        $a2, $a2, (0xFFFFFFFF & 0xFFFF)
-    /* 43E75C 0053E5DC A2F5140C */  jal        func_0053D688
+    /* 43E75C 0053E5DC A2F5140C */  jal        _sceSnprintf
     /* 43E760 0053E5E0 8800A827 */   addiu     $t0, $sp, 0x88
     /* 43E764 0053E5E4 04002012 */  beqz       $s1, .L0053E5F8
     /* 43E768 0053E5E8 3000BFDF */   ld        $ra, 0x30($sp)

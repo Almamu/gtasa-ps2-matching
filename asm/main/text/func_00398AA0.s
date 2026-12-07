@@ -67,7 +67,7 @@ glabel func_00398AA0
     /* 298CD8 00398B58 80111200 */   sll       $v0, $s2, 6
     /* 298CDC 00398B5C 2D202002 */  daddu      $a0, $s1, $zero
     /* 298CE0 00398B60 2D280000 */  daddu      $a1, $zero, $zero
-    /* 298CE4 00398B64 9A39150C */  jal        func_0054E668
+    /* 298CE4 00398B64 9A39150C */  jal        memset
     /* 298CE8 00398B68 90000624 */   addiu     $a2, $zero, 0x90
     /* 298CEC 00398B6C 2D102002 */  daddu      $v0, $s1, $zero
     /* 298CF0 00398B70 3000B07B */  lq         $s0, 0x30($sp)

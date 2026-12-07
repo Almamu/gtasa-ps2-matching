@@ -14,18 +14,18 @@ glabel func_0089A010
     /* C694 0089A014 0000BFFF */  sd         $ra, 0x0($sp)
     /* C698 0089A018 DC67220C */  jal        func_00899F70
     /* C69C 0089A01C 00000000 */   nop
-    /* C6A0 0089A020 98FB140C */  jal        func_0053EE60.NON_MATCHING
+    /* C6A0 0089A020 98FB140C */  jal        sceSifInitRpc.NON_MATCHING
     /* C6A4 0089A024 2D200000 */   daddu     $a0, $zero, $zero
-    /* C6A8 0089A028 D40E150C */  jal        func_00543B50.NON_MATCHING
+    /* C6A8 0089A028 D40E150C */  jal        sceSifInitIopHeap.NON_MATCHING
     /* C6AC 0089A02C 00000000 */   nop
-    /* C6B0 0089A030 4C1F150C */  jal        func_00547D30.NON_MATCHING
+    /* C6B0 0089A030 4C1F150C */  jal        sceGsResetPath.NON_MATCHING
     /* C6B4 0089A034 00000000 */   nop
-    /* C6B8 0089A038 5227150C */  jal        func_00549D48.NON_MATCHING
+    /* C6B8 0089A038 5227150C */  jal        sceDmaReset.NON_MATCHING
     /* C6BC 0089A03C 01000424 */   addiu     $a0, $zero, 0x1
     /* C6C0 0089A040 01000524 */  addiu      $a1, $zero, 0x1
     /* C6C4 0089A044 2D200000 */  daddu      $a0, $zero, $zero
     /* C6C8 0089A048 03000624 */  addiu      $a2, $zero, 0x3
-    /* C6CC 0089A04C E41E150C */  jal        func_00547B90.NON_MATCHING
+    /* C6CC 0089A04C E41E150C */  jal        sceGsResetGraph.NON_MATCHING
     /* C6D0 0089A050 2D38A000 */   daddu     $a3, $a1, $zero
     /* C6D4 0089A054 2D200000 */  daddu      $a0, $zero, $zero
     /* C6D8 0089A058 2D280000 */  daddu      $a1, $zero, $zero
@@ -42,7 +42,7 @@ glabel func_0089A010
     /* C704 0089A084 2D400000 */  daddu      $t0, $zero, $zero
     /* C708 0089A088 2D480000 */  daddu      $t1, $zero, $zero
     /* C70C 0089A08C 01000A24 */  addiu      $t2, $zero, 0x1
-    /* C710 0089A090 C821150C */  jal        func_00548720.NON_MATCHING
+    /* C710 0089A090 C821150C */  jal        sceGsSetDefDBuff.NON_MATCHING
     /* C714 0089A094 21204100 */   addu      $a0, $v0, $at
     /* C718 0089A098 C8EE140C */  jal        func_0053BB20.NON_MATCHING
     /* C71C 0089A09C 2D200000 */   daddu     $a0, $zero, $zero

@@ -16,14 +16,14 @@ glabel func_008A0C40
     /* 132CC 008A0C4C 1000B07F */  sq         $s0, 0x10($sp)
     /* 132D0 008A0C50 2D888000 */  daddu      $s1, $a0, $zero
     /* 132D4 008A0C54 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 132D8 008A0C58 98FB140C */  jal        func_0053EE60.NON_MATCHING
+    /* 132D8 008A0C58 98FB140C */  jal        sceSifInitRpc.NON_MATCHING
     /* 132DC 008A0C5C 2D200000 */   daddu     $a0, $zero, $zero
   .L008A0C60:
     /* 132E0 008A0C60 0C970134 */  ori        $at, $zero, 0x970C
     /* 132E4 008A0C64 6865023C */  lui        $v0, (0x65686580 >> 16)
     /* 132E8 008A0C68 21202102 */  addu       $a0, $s1, $at
     /* 132EC 008A0C6C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 132F0 008A0C70 82FD140C */  jal        func_0053F608.NON_MATCHING
+    /* 132F0 008A0C70 82FD140C */  jal        sceSifBindRpc.NON_MATCHING
     /* 132F4 008A0C74 80654534 */   ori       $a1, $v0, (0x65686580 & 0xFFFF)
     /* 132F8 008A0C78 03004104 */  bgez       $v0, .L008A0C88
     /* 132FC 008A0C7C 00000000 */   nop
@@ -54,7 +54,7 @@ glabel func_008A0C40
     /* 13354 008A0CD4 2D48E000 */  daddu      $t1, $a3, $zero
     /* 13358 008A0CD8 2D500001 */  daddu      $t2, $t0, $zero
     /* 1335C 008A0CDC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 13360 008A0CE0 FAFD140C */  jal        func_0053F7E8.NON_MATCHING
+    /* 13360 008A0CE0 FAFD140C */  jal        sceSifCallRpc.NON_MATCHING
     /* 13364 008A0CE4 0000A0FF */   sd        $zero, 0x0($sp)
     /* 13368 008A0CE8 8A00013C */  lui        $at, %hi(D_008A5180)
     /* 1336C 008A0CEC 8051228C */  lw         $v0, %lo(D_008A5180)($at)

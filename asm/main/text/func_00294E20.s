@@ -25,7 +25,7 @@ glabel func_00294E20
     /* 194FD0 00294E50 2D28C000 */  daddu      $a1, $a2, $zero
     /* 194FD4 00294E54 00110200 */  sll        $v0, $v0, 4
     /* 194FD8 00294E58 21100202 */  addu       $v0, $s0, $v0
-    /* 194FDC 00294E5C E845150C */  jal        func_005517A0
+    /* 194FDC 00294E5C E845150C */  jal        strcpy
     /* 194FE0 00294E60 04004424 */   addiu     $a0, $v0, 0x4
     /* 194FE4 00294E64 F000038E */  lw         $v1, 0xF0($s0)
     /* 194FE8 00294E68 01006324 */  addiu      $v1, $v1, 0x1

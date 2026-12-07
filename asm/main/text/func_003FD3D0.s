@@ -95,10 +95,10 @@ glabel func_003FD3D0
     /* 2FD698 003FD518 0C00A282 */  lb         $v0, 0xC($s5)
     /* 2FD69C 003FD51C 24104300 */  and        $v0, $v0, $v1
     /* 2FD6A0 003FD520 25104600 */  or         $v0, $v0, $a2
-    /* 2FD6A4 003FD524 E845150C */  jal        func_005517A0
+    /* 2FD6A4 003FD524 E845150C */  jal        strcpy
     /* 2FD6A8 003FD528 0C00A2A2 */   sb        $v0, 0xC($s5)
     /* 2FD6AC 003FD52C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 2FD6B0 003FD530 E845150C */  jal        func_005517A0
+    /* 2FD6B0 003FD530 E845150C */  jal        strcpy
     /* 2FD6B4 003FD534 2800A426 */   addiu     $a0, $s5, 0x28
     /* 2FD6B8 003FD538 501E040C */  jal        func_00107940
     /* 2FD6BC 003FD53C 2800A426 */   addiu     $a0, $s5, 0x28

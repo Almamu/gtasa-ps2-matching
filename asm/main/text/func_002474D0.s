@@ -21,12 +21,12 @@ glabel func_002474D0
     /* 147670 002474F0 7000063C */  lui        $a2, %hi(D_00700A40)
     /* 147674 002474F4 2D200000 */  daddu      $a0, $zero, $zero
     /* 147678 002474F8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 14767C 002474FC DAC8140C */  jal        func_00532368
+    /* 14767C 002474FC DAC8140C */  jal        scePadPortOpen
     /* 147680 00247500 400AC624 */   addiu     $a2, $a2, %lo(D_00700A40)
     /* 147684 00247504 7000063C */  lui        $a2, %hi(D_00700B40)
     /* 147688 00247508 01000424 */  addiu      $a0, $zero, 0x1
     /* 14768C 0024750C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 147690 00247510 DAC8140C */  jal        func_00532368
+    /* 147690 00247510 DAC8140C */  jal        scePadPortOpen
     /* 147694 00247514 400BC624 */   addiu     $a2, $a2, %lo(D_00700B40)
     /* 147698 00247518 7000123C */  lui        $s2, %hi(D_00700C40)
     /* 14769C 0024751C 2D980000 */  daddu      $s3, $zero, $zero

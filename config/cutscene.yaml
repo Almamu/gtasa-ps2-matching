@@ -13,12 +13,12 @@ options:
   asm_path: asm/cutscene
   src_path: src/cutscene
   build_path: build
-  ld_script_path: build/cutscene/cutscene.ld
+  ld_script_path: linker/cutscene/cutscene.ld
   symbol_addrs_path:
     - build/main/main_symbols.txt
     - config/symbol_addrs.cutscene.txt
-  undefined_funcs_auto_path: build/cutscene/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/cutscene/undefined_syms_auto.txt
+  undefined_funcs_auto_path: linker/cutscene/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/cutscene/undefined_syms_auto.txt
 
   # the main executable's
   gp_value: 0x0066B1F0

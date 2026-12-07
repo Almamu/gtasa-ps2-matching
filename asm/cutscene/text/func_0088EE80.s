@@ -28,7 +28,7 @@ glabel func_0088EE80
     /* 1538 0088EEB8 0411090C */  jal        func_00244410.NON_MATCHING
     /* 153C 0088EEBC 01000424 */   addiu     $a0, $zero, 0x1
     /* 1540 0088EEC0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 1544 0088EEC4 E845150C */  jal        func_005517A0.NON_MATCHING
+    /* 1544 0088EEC4 E845150C */  jal        strcpy.NON_MATCHING
     /* 1548 0088EEC8 C01A8427 */   addiu     $a0, $gp, %gp_rel(D_0066CCB0.NON_MATCHING)
     /* 154C 0088EECC A436220C */  jal        func_0088DA90
     /* 1550 0088EED0 00000000 */   nop

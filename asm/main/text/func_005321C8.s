@@ -26,12 +26,12 @@ glabel func_005321C8
     /* 43237C 005321FC 80000824 */  addiu      $t0, $zero, 0x80
     /* 432380 00532200 2D480002 */  daddu      $t1, $s0, $zero
     /* 432384 00532204 80000A24 */  addiu      $t2, $zero, 0x80
-    /* 432388 00532208 FAFD140C */  jal        func_0053F7E8
+    /* 432388 00532208 FAFD140C */  jal        sceSifCallRpc
     /* 43238C 0053220C 2D580000 */   daddu     $t3, $zero, $zero
     /* 432390 00532210 0B004004 */  bltz       $v0, .L00532240
     /* 432394 00532214 2D100000 */   daddu     $v0, $zero, $zero
     /* 432398 00532218 0080043C */  lui        $a0, (0x80000019 >> 16)
-    /* 43239C 0053221C 98FA140C */  jal        func_0053EA60
+    /* 43239C 0053221C 98FA140C */  jal        sceSifRemoveCmdHandler
     /* 4323A0 00532220 19008434 */   ori       $a0, $a0, (0x80000019 & 0xFFFF)
     /* 4323A4 00532224 0C00078E */  lw         $a3, 0xC($s0)
     /* 4323A8 00532228 01000224 */  addiu      $v0, $zero, 0x1

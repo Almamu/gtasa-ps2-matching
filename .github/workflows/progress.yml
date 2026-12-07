@@ -1,0 +1,24 @@
+# Progress for https://decompilati.onl: its GitHub App (https://github.com/apps/decompilati-onl) imports the
+# `report` artifact of every successful run on the default branch, with the run's commit. Progress only needs the
+# configs (config/units.yaml, the per-symbol configs), not the game: matched symbols are verified by the build.
+name: progress
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python tools/progress.py --decompilationl report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.json

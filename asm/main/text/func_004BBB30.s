@@ -123,7 +123,7 @@ glabel func_004BBB30
     /* 3BBE54 004BBCD4 36001EA2 */   sb        $fp, 0x36($s0)
     /* 3BBE58 004BBCD8 2D282002 */  daddu      $a1, $s1, $zero
     /* 3BBE5C 004BBCDC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3BBE60 004BBCE0 A047150C */  jal        func_00551E80
+    /* 3BBE60 004BBCE0 A047150C */  jal        strncpy
     /* 3BBE64 004BBCE4 08000624 */   addiu     $a2, $zero, 0x8
     /* 3BBE68 004BBCE8 03000010 */  b          .L004BBCF8
     /* 3BBE6C 004BBCEC 00000000 */   nop

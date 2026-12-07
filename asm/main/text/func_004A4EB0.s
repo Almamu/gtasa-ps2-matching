@@ -35,7 +35,7 @@ glabel func_004A4EB0
   .L004A4F08:
     /* 3A5088 004A4F08 6200053C */  lui        $a1, %hi(D_00625CF0)
     /* 3A508C 004A4F0C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3A5090 004A4F10 9645150C */  jal        func_00551658
+    /* 3A5090 004A4F10 9645150C */  jal        strcmp
     /* 3A5094 004A4F14 F05CA524 */   addiu     $a1, $a1, %lo(D_00625CF0)
     /* 3A5098 004A4F18 4D004010 */  beqz       $v0, .L004A5050
     /* 3A509C 004A4F1C 00000000 */   nop

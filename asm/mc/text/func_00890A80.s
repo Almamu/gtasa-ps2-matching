@@ -71,7 +71,7 @@ glabel func_00890A80
     /* 31DC 00890B5C 00000000 */  nop
   .L00890B60:
     /* 31E0 00890B60 2D202002 */  daddu      $a0, $s1, $zero
-    /* 31E4 00890B64 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 31E4 00890B64 9645150C */  jal        strcmp.NON_MATCHING
     /* 31E8 00890B68 6000A526 */   addiu     $a1, $s5, 0x60
     /* 31EC 00890B6C 06004014 */  bnez       $v0, .L00890B88
     /* 31F0 00890B70 21189302 */   addu      $v1, $s4, $s3

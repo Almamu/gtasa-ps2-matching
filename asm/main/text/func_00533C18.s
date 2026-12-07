@@ -10,6 +10,6 @@
 nonmatching func_00533C18, 0x8
 
 glabel func_00533C18
-    /* 433D98 00533C18 E2CE1408 */  j          func_00533B88
+    /* 433D98 00533C18 E2CE1408 */  j          AdjustTime
     /* 433D9C 00533C1C E4FD0524 */   addiu     $a1, $zero, -0x21C
 endlabel func_00533C18

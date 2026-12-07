@@ -45,7 +45,7 @@ glabel func_00376C58
     /* 276E54 00376CD4 2D100000 */   daddu     $v0, $zero, $zero
   .L00376CD8:
     /* 276E58 00376CD8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 276E5C 00376CDC 9A39150C */  jal        func_0054E668
+    /* 276E5C 00376CDC 9A39150C */  jal        memset
     /* 276E60 00376CE0 40000624 */   addiu     $a2, $zero, 0x40
     /* 276E64 00376CE4 5400A38F */  lw         $v1, 0x54($sp)
     /* 276E68 00376CE8 0300023C */  lui        $v0, (0x34000 >> 16)
@@ -56,7 +56,7 @@ glabel func_00376C58
     /* 276E7C 00376CFC 1000B027 */  addiu      $s0, $sp, 0x10
     /* 276E80 00376D00 2D280000 */  daddu      $a1, $zero, $zero
     /* 276E84 00376D04 2D200002 */  daddu      $a0, $s0, $zero
-    /* 276E88 00376D08 9A39150C */  jal        func_0054E668
+    /* 276E88 00376D08 9A39150C */  jal        memset
     /* 276E8C 00376D0C 34000624 */   addiu     $a2, $zero, 0x34
     /* 276E90 00376D10 5000A68F */  lw         $a2, 0x50($sp)
     /* 276E94 00376D14 2D204002 */  daddu      $a0, $s2, $zero

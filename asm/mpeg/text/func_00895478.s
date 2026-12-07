@@ -59,7 +59,7 @@ glabel func_00895478
     /* 7BA8 00895528 10E04234 */  ori        $v0, $v0, (0x1000E010 & 0xFFFF)
     /* 7BAC 0089552C 2EF1140C */  jal        func_0053C4B8.NON_MATCHING
     /* 7BB0 00895530 000043AC */   sw        $v1, 0x0($v0)
-    /* 7BB4 00895534 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 7BB4 00895534 5816150C */  jal        DIntr.NON_MATCHING
     /* 7BB8 00895538 00000000 */   nop
     /* 7BBC 0089553C FF0F033C */  lui        $v1, (0xFFFFFFF >> 16)
     /* 7BC0 00895540 0010043C */  lui        $a0, (0x1000B010 >> 16)

@@ -41,7 +41,7 @@ glabel func_003734D8
     /* 2736C8 00373548 0C0002AE */   sw        $v0, 0xC($s0)
     /* 2736CC 0037354C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2736D0 00373550 2D304002 */  daddu      $a2, $s2, $zero
-    /* 2736D4 00373554 9A39150C */  jal        func_0054E668
+    /* 2736D4 00373554 9A39150C */  jal        memset
     /* 2736D8 00373558 2D280000 */   daddu     $a1, $zero, $zero
     /* 2736DC 0037355C 0C00038E */  lw         $v1, 0xC($s0)
     /* 2736E0 00373560 2D102002 */  daddu      $v0, $s1, $zero

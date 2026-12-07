@@ -56,14 +56,14 @@ glabel func_0018E7F0
     /* 8EA14 0018E894 280080A2 */  sb         $zero, 0x28($s4)
     /* 8EA18 0018E898 290080A2 */  sb         $zero, 0x29($s4)
     /* 8EA1C 0018E89C 2A0080A2 */  sb         $zero, 0x2A($s4)
-    /* 8EA20 0018E8A0 2E46150C */  jal        func_005518B8
+    /* 8EA20 0018E8A0 2E46150C */  jal        strlen
     /* 8EA24 0018E8A4 2B0080A2 */   sb        $zero, 0x2B($s4)
     /* 8EA28 0018E8A8 FFFF5630 */  andi       $s6, $v0, 0xFFFF
     /* 8EA2C 0018E8AC 12000010 */  b          .L0018E8F8
     /* 8EA30 0018E8B0 2D808002 */   daddu     $s0, $s4, $zero
     /* 8EA34 0018E8B4 00000000 */  nop
   .L0018E8B8:
-    /* 8EA38 0018E8B8 2E46150C */  jal        func_005518B8
+    /* 8EA38 0018E8B8 2E46150C */  jal        strlen
     /* 8EA3C 0018E8BC 2C010426 */   addiu     $a0, $s0, 0x12C
     /* 8EA40 0018E8C0 FFFF4330 */  andi       $v1, $v0, 0xFFFF
     /* 8EA44 0018E8C4 0800C316 */  bne        $s6, $v1, .L0018E8E8
@@ -321,7 +321,7 @@ glabel func_0018E7F0
     /* 8EDD8 0018EC58 2CCC080C */  jal        func_002330B0
     /* 8EDDC 0018EC5C 789E8427 */   addiu     $a0, $gp, %gp_rel(D_00665068)
     /* 8EDE0 0018EC60 2D28E002 */  daddu      $a1, $s7, $zero
-    /* 8EDE4 0018EC64 E845150C */  jal        func_005517A0
+    /* 8EDE4 0018EC64 E845150C */  jal        strcpy
     /* 8EDE8 0018EC68 24008426 */   addiu     $a0, $s4, 0x24
     /* 8EDEC 0018EC6C 01000324 */  addiu      $v1, $zero, 0x1
     /* 8EDF0 0018EC70 230083A2 */  sb         $v1, 0x23($s4)

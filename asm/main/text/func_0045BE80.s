@@ -59,7 +59,7 @@ glabel func_0045BE80
     /* 35C0B0 0045BF30 21186400 */  addu       $v1, $v1, $a0
     /* 35C0B4 0045BF34 C0180300 */  sll        $v1, $v1, 3
     /* 35C0B8 0045BF38 21104300 */  addu       $v0, $v0, $v1
-    /* 35C0BC 0045BF3C 9645150C */  jal        func_00551658
+    /* 35C0BC 0045BF3C 9645150C */  jal        strcmp
     /* 35C0C0 0045BF40 04004424 */   addiu     $a0, $v0, 0x4
     /* 35C0C4 0045BF44 0B004014 */  bnez       $v0, .L0045BF74
     /* 35C0C8 0045BF48 2D200002 */   daddu     $a0, $s0, $zero

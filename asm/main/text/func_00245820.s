@@ -20,7 +20,7 @@ glabel func_00245820
     /* 1459BC 0024583C 00000000 */   nop
     /* 1459C0 00245840 A416090C */  jal        func_00245A90
     /* 1459C4 00245844 00000000 */   nop
-    /* 1459C8 00245848 D40E150C */  jal        func_00543B50
+    /* 1459C8 00245848 D40E150C */  jal        sceSifInitIopHeap
     /* 1459CC 0024584C 00000000 */   nop
     /* 1459D0 00245850 F4CC080C */  jal        func_002333D0
     /* 1459D4 00245854 00000000 */   nop
@@ -38,7 +38,7 @@ glabel func_00245820
     /* 145A04 00245884 2D200000 */   daddu     $a0, $zero, $zero
     /* 145A08 00245888 6A0040A4 */  sh         $zero, 0x6A($v0)
     /* 145A0C 0024588C 7000013C */  lui        $at, %hi(D_006FFAD0)
-    /* 145A10 00245890 8ACD140C */  jal        func_00533628
+    /* 145A10 00245890 8ACD140C */  jal        sceScfGetLanguage
     /* 145A14 00245894 D0FA20AC */   sw        $zero, %lo(D_006FFAD0)($at)
     /* 145A18 00245898 2C37120C */  jal        func_0048DCB0
     /* 145A1C 0024589C 2D804000 */   daddu     $s0, $v0, $zero

@@ -37,7 +37,7 @@ glabel func_00899F70
     /* C650 00899FD0 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C654 00899FD4 6700013C */  lui        $at, (0x6730B4 >> 16)
     /* C658 00899FD8 B4302134 */  ori        $at, $at, (0x6730B4 & 0xFFFF)
-    /* C65C 00899FDC E845150C */  jal        func_005517A0.NON_MATCHING
+    /* C65C 00899FDC E845150C */  jal        strcpy.NON_MATCHING
     /* C660 00899FE0 21204100 */   addu      $a0, $v0, $at
     /* C664 00899FE4 641A838F */  lw         $v1, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C668 00899FE8 6700013C */  lui        $at, (0x6730B0 >> 16)

@@ -12,7 +12,7 @@ nonmatching func_0027B940, 0x2C
 glabel func_0027B940
     /* 17BAC0 0027B940 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 17BAC4 0027B944 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 17BAC8 0027B948 C21A150C */  jal        func_00546B08
+    /* 17BAC8 0027B948 C21A150C */  jal        GetTimerSystemTime
     /* 17BACC 0027B94C 00000000 */   nop
     /* 17BAD0 0027B950 680983DF */  ld         $v1, %gp_rel(D_0066BB58)($gp)
     /* 17BAD4 0027B954 0000BFDF */  ld         $ra, 0x0($sp)

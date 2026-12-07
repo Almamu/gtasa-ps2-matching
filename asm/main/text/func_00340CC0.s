@@ -191,7 +191,7 @@ glabel func_00340CC0
     /* 2410C0 00340F40 AFFF0012 */  beqz       $s0, .L00340E00
     /* 2410C4 00340F44 2D286002 */   daddu     $a1, $s3, $zero
     /* 2410C8 00340F48 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2410CC 00340F4C 2C39150C */  jal        func_0054E4B0
+    /* 2410CC 00340F4C 2C39150C */  jal        memcpy
     /* 2410D0 00340F50 2D308002 */   daddu     $a2, $s4, $zero
     /* 2410D4 00340F54 F800A28E */  lw         $v0, 0xF8($s5)
     /* 2410D8 00340F58 21201402 */  addu       $a0, $s0, $s4

@@ -38,7 +38,7 @@ glabel func_0089C710
     /* EDF0 0089C770 8A00053C */  lui        $a1, %hi(D_008A2C80)
     /* EDF4 0089C774 2D200002 */  daddu      $a0, $s0, $zero
     /* EDF8 0089C778 802CA524 */  addiu      $a1, $a1, %lo(D_008A2C80)
-    /* EDFC 0089C77C 9645150C */  jal        func_00551658.NON_MATCHING
+    /* EDFC 0089C77C 9645150C */  jal        strcmp.NON_MATCHING
     /* EE00 0089C780 0100D626 */   addiu     $s6, $s6, 0x1
     /* EE04 0089C784 C6004010 */  beqz       $v0, .L0089CAA0
     /* EE08 0089C788 00000000 */   nop

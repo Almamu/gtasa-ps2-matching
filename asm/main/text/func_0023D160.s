@@ -345,7 +345,7 @@ glabel func_0023D160
     /* 13D79C 0023D61C 02001224 */   addiu     $s2, $zero, 0x2
     /* 13D7A0 0023D620 5800A427 */  addiu      $a0, $sp, 0x58
     /* 13D7A4 0023D624 38A98527 */  addiu      $a1, $gp, %gp_rel(D_00665B28)
-    /* 13D7A8 0023D628 E845150C */  jal        func_005517A0
+    /* 13D7A8 0023D628 E845150C */  jal        strcpy
     /* 13D7AC 0023D62C 01001224 */   addiu     $s2, $zero, 0x1
     /* 13D7B0 0023D630 1000058E */  lw         $a1, 0x10($s0)
     /* 13D7B4 0023D634 0100023C */  lui        $v0, (0x13FFB >> 16)
@@ -711,7 +711,7 @@ glabel func_0023D160
     /* 13DCB0 0023DB30 22002006 */  bltz       $s1, .L0023DBBC
     /* 13DCB4 0023DB34 02001324 */   addiu     $s3, $zero, 0x2
     /* 13DCB8 0023DB38 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 13DCBC 0023DB3C E845150C */  jal        func_005517A0
+    /* 13DCBC 0023DB3C E845150C */  jal        strcpy
     /* 13DCC0 0023DB40 A8A98527 */   addiu     $a1, $gp, %gp_rel(D_00665B98)
     /* 13DCC4 0023DB44 80181200 */  sll        $v1, $s2, 2
     /* 13DCC8 0023DB48 0100023C */  lui        $v0, (0x13FFB >> 16)

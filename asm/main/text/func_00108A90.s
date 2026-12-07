@@ -95,7 +95,7 @@ glabel func_00108A90
     /* 8D40 00108BC0 01004224 */  addiu      $v0, $v0, 0x1
     /* 8D44 00108BC4 21806400 */  addu       $s0, $v1, $a0
     /* 8D48 00108BC8 B80082AF */  sw         $v0, %gp_rel(D_0066B2A8)($gp)
-    /* 8D4C 00108BCC A047150C */  jal        func_00551E80
+    /* 8D4C 00108BCC A047150C */  jal        strncpy
     /* 8D50 00108BD0 2D200002 */   daddu     $a0, $s0, $zero
     /* 8D54 00108BD4 CC03A28F */  lw         $v0, 0x3CC($sp)
     /* 8D58 00108BD8 5F00113C */  lui        $s1, %hi(D_005F56B0)
@@ -492,7 +492,7 @@ glabel func_00108A90
     /* 92F8 00109178 01006324 */  addiu      $v1, $v1, 0x1
     /* 92FC 0010917C 6001A2AF */  sw         $v0, 0x160($sp)
     /* 9300 00109180 6001A48F */  lw         $a0, 0x160($sp)
-    /* 9304 00109184 A047150C */  jal        func_00551E80
+    /* 9304 00109184 A047150C */  jal        strncpy
     /* 9308 00109188 B80083AF */   sw        $v1, %gp_rel(D_0066B2A8)($gp)
     /* 930C 0010918C 9002A38F */  lw         $v1, 0x290($sp)
     /* 9310 00109190 5F00103C */  lui        $s0, %hi(D_005F56B0)

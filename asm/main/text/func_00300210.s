@@ -22,7 +22,7 @@ glabel func_00300210
     /* 2003B4 00300234 40B32925 */  addiu      $t1, $t1, %lo(D_0081B340)
     /* 2003B8 00300238 10000A24 */  addiu      $t2, $zero, 0x10
     /* 2003BC 0030023C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 2003C0 00300240 FAFD140C */  jal        func_0053F7E8
+    /* 2003C0 00300240 FAFD140C */  jal        sceSifCallRpc
     /* 2003C4 00300244 0000A0FF */   sd        $zero, 0x0($sp)
     /* 2003C8 00300248 8200013C */  lui        $at, %hi(D_0081B340)
     /* 2003CC 0030024C 1000BFDF */  ld         $ra, 0x10($sp)

@@ -50,7 +50,7 @@ glabel func_0089E9F0
     /* 11104 0089EA84 6300013C */  lui        $at, (0x630000 >> 16)
     /* 11108 0089EA88 0C9422AC */  sw         $v0, -0x6BF4($at)
     /* 1110C 0089EA8C 6300013C */  lui        $at, (0x630000 >> 16)
-    /* 11110 0089EA90 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 11110 0089EA90 2C39150C */  jal        memcpy.NON_MATCHING
     /* 11114 0089EA94 E09322AC */   sw        $v0, -0x6C20($at)
     /* 11118 0089EA98 006D023C */  lui        $v0, (0x6D000000 >> 16)
     /* 1111C 0089EA9C 8700013C */  lui        $at, (0x870000 >> 16)
@@ -74,7 +74,7 @@ glabel func_0089E9F0
     /* 11164 0089EAE4 48BE228C */  lw         $v0, -0x41B8($at)
     /* 11168 0089EAE8 08004234 */  ori        $v0, $v0, 0x8
     /* 1116C 0089EAEC 8700013C */  lui        $at, (0x870000 >> 16)
-    /* 11170 0089EAF0 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 11170 0089EAF0 2C39150C */  jal        memcpy.NON_MATCHING
     /* 11174 0089EAF4 48BE22AC */   sw        $v0, -0x41B8($at)
     /* 11178 0089EAF8 0065023C */  lui        $v0, (0x65000000 >> 16)
     /* 1117C 0089EAFC 8700013C */  lui        $at, (0x870000 >> 16)
@@ -98,7 +98,7 @@ glabel func_0089E9F0
     /* 111C4 0089EB44 58BE228C */  lw         $v0, -0x41A8($at)
     /* 111C8 0089EB48 08004234 */  ori        $v0, $v0, 0x8
     /* 111CC 0089EB4C 8700013C */  lui        $at, (0x870000 >> 16)
-    /* 111D0 0089EB50 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 111D0 0089EB50 2C39150C */  jal        memcpy.NON_MATCHING
     /* 111D4 0089EB54 58BE22AC */   sw        $v0, -0x41A8($at)
     /* 111D8 0089EB58 006E023C */  lui        $v0, (0x6E004000 >> 16)
     /* 111DC 0089EB5C 8700043C */  lui        $a0, %hi(D_0086BE70.NON_MATCHING)
@@ -123,7 +123,7 @@ glabel func_0089E9F0
     /* 11228 0089EBA8 68BE228C */  lw         $v0, -0x4198($at)
     /* 1122C 0089EBAC 08004234 */  ori        $v0, $v0, 0x8
     /* 11230 0089EBB0 8700013C */  lui        $at, (0x870000 >> 16)
-    /* 11234 0089EBB4 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 11234 0089EBB4 2C39150C */  jal        memcpy.NON_MATCHING
     /* 11238 0089EBB8 68BE22AC */   sw        $v0, -0x4198($at)
     /* 1123C 0089EBBC 006E023C */  lui        $v0, (0x6E000000 >> 16)
     /* 11240 0089EBC0 8700013C */  lui        $at, (0x870000 >> 16)

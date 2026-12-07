@@ -24,7 +24,7 @@ glabel func_0089AE80
     /* D52C 0089AEAC 08004010 */  beqz       $v0, .L0089AED0
     /* D530 0089AEB0 2D280002 */   daddu     $a1, $s0, $zero
     /* D534 0089AEB4 08002426 */  addiu      $a0, $s1, 0x8
-    /* D538 0089AEB8 9872140C */  jal        func_0051CA60.NON_MATCHING
+    /* D538 0089AEB8 9872140C */  jal        sceCdLayerSearchFile.NON_MATCHING
     /* D53C 0089AEBC 01000624 */   addiu     $a2, $zero, 0x1
     /* D540 0089AEC0 0B004014 */  bnez       $v0, .L0089AEF0
     /* D544 0089AEC4 00000000 */   nop
@@ -33,7 +33,7 @@ glabel func_0089AE80
   .L0089AED0:
     /* D550 0089AED0 2D280002 */  daddu      $a1, $s0, $zero
     /* D554 0089AED4 08002426 */  addiu      $a0, $s1, 0x8
-    /* D558 0089AED8 9872140C */  jal        func_0051CA60.NON_MATCHING
+    /* D558 0089AED8 9872140C */  jal        sceCdLayerSearchFile.NON_MATCHING
     /* D55C 0089AEDC 2D300000 */   daddu     $a2, $zero, $zero
     /* D560 0089AEE0 03004014 */  bnez       $v0, .L0089AEF0
     /* D564 0089AEE4 00000000 */   nop

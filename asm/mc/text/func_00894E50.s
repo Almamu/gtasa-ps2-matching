@@ -58,7 +58,7 @@ glabel func_00894E50
     /* 7584 00894F04 0000028E */  lw         $v0, 0x0($s0)
     /* 7588 00894F08 2C0043AC */  sw         $v1, 0x2C($v0)
     /* 758C 00894F0C 0400048E */  lw         $a0, 0x4($s0)
-    /* 7590 00894F10 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 7590 00894F10 2C39150C */  jal        memcpy.NON_MATCHING
     /* 7594 00894F14 78000624 */   addiu     $a2, $zero, 0x78
     /* 7598 00894F18 5002A383 */  lb         $v1, 0x250($sp)
     /* 759C 00894F1C 01000224 */  addiu      $v0, $zero, 0x1

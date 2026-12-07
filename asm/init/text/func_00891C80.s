@@ -59,7 +59,7 @@ glabel func_00891C80
     /* 43B4 00891D34 000051AC */  sw         $s1, 0x0($v0)
     /* 43B8 00891D38 FC02828F */  lw         $v0, 0x2FC($gp) /* Failed to symbolize address 0x0066B4EC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 43BC 00891D3C 21105000 */  addu       $v0, $v0, $s0
-    /* 43C0 00891D40 E845150C */  jal        func_005517A0.NON_MATCHING
+    /* 43C0 00891D40 E845150C */  jal        strcpy.NON_MATCHING
     /* 43C4 00891D44 04004424 */   addiu     $a0, $v0, 0x4
     /* 43C8 00891D48 FC02828F */  lw         $v0, 0x2FC($gp) /* Failed to symbolize address 0x0066B4EC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 43CC 00891D4C A400A0C7 */  lwc1       $f0, 0xA4($sp)

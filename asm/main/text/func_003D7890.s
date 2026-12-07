@@ -22,11 +22,11 @@ glabel func_003D7890
     /* 2D7A34 003D78B4 2D280000 */  daddu      $a1, $zero, $zero
     /* 2D7A38 003D78B8 2400A627 */  addiu      $a2, $sp, 0x24
     /* 2D7A3C 003D78BC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 2D7A40 003D78C0 F6D1140C */  jal        func_005347D8
+    /* 2D7A40 003D78C0 F6D1140C */  jal        sceMcGetInfo
     /* 2D7A44 003D78C4 2D400000 */   daddu     $t0, $zero, $zero
     /* 2D7A48 003D78C8 2D200002 */  daddu      $a0, $s0, $zero
     /* 2D7A4C 003D78CC 2800A527 */  addiu      $a1, $sp, 0x28
-    /* 2D7A50 003D78D0 AED1140C */  jal        func_005346B8
+    /* 2D7A50 003D78D0 AED1140C */  jal        sceMcSync
     /* 2D7A54 003D78D4 2C00A627 */   addiu     $a2, $sp, 0x2C
     /* 2D7A58 003D78D8 2400A38F */  lw         $v1, 0x24($sp)
     /* 2D7A5C 003D78DC 02000224 */  addiu      $v0, $zero, 0x2

@@ -169,7 +169,7 @@ glabel func_00899280
     /* BB5C 008994DC 1005A627 */   addiu     $a2, $sp, 0x510
     /* BB60 008994E0 8A00053C */  lui        $a1, %hi(D_008A26E0)
     /* BB64 008994E4 1005A427 */  addiu      $a0, $sp, 0x510
-    /* BB68 008994E8 9645150C */  jal        func_00551658.NON_MATCHING
+    /* BB68 008994E8 9645150C */  jal        strcmp.NON_MATCHING
     /* BB6C 008994EC E026A524 */   addiu     $a1, $a1, %lo(D_008A26E0)
     /* BB70 008994F0 31004014 */  bnez       $v0, .L008995B8
     /* BB74 008994F4 40000424 */   addiu     $a0, $zero, 0x40

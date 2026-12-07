@@ -15,7 +15,7 @@ glabel func_003D7AC0
     /* 2D7C48 003D7AC8 1800A527 */  addiu      $a1, $sp, 0x18
     /* 2D7C4C 003D7ACC 1800A4AF */  sw         $a0, 0x18($sp)
     /* 2D7C50 003D7AD0 1C00A627 */  addiu      $a2, $sp, 0x1C
-    /* 2D7C54 003D7AD4 AED1140C */  jal        func_005346B8
+    /* 2D7C54 003D7AD4 AED1140C */  jal        sceMcSync
     /* 2D7C58 003D7AD8 2D200000 */   daddu     $a0, $zero, $zero
     /* 2D7C5C 003D7ADC 1C00A28F */  lw         $v0, 0x1C($sp)
     /* 2D7C60 003D7AE0 0000BFDF */  ld         $ra, 0x0($sp)

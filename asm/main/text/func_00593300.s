@@ -13,7 +13,7 @@ glabel func_00593300
     /* 493480 00593300 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 493484 00593304 1000BFFF */  sd         $ra, 0x10($sp)
     /* 493488 00593308 0000B07F */  sq         $s0, 0x0($sp)
-    /* 49348C 0059330C C21A150C */  jal        func_00546B08
+    /* 49348C 0059330C C21A150C */  jal        GetTimerSystemTime
     /* 493490 00593310 2D808000 */   daddu     $s0, $a0, $zero
     /* 493494 00593314 346F0E0C */  jal        func_0039BCD0
     /* 493498 00593318 2D204000 */   daddu     $a0, $v0, $zero

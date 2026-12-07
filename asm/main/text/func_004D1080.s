@@ -3209,14 +3209,14 @@ glabel func_004D1080
     /* 3D3F74 004D3DF4 80DC070C */  jal        func_001F7200
     /* 3D3F78 004D3DF8 10000624 */   addiu     $a2, $zero, 0x10
     /* 3D3F7C 004D3DFC 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 3D3F80 004D3E00 9645150C */  jal        func_00551658
+    /* 3D3F80 004D3E00 9645150C */  jal        strcmp
     /* 3D3F84 004D3E04 98D08527 */   addiu     $a1, $gp, %gp_rel(D_00668288)
     /* 3D3F88 004D3E08 2B004010 */  beqz       $v0, .L004D3EB8
     /* 3D3F8C 004D3E0C 1001A427 */   addiu     $a0, $sp, 0x110
-    /* 3D3F90 004D3E10 E845150C */  jal        func_005517A0
+    /* 3D3F90 004D3E10 E845150C */  jal        strcpy
     /* 3D3F94 004D3E14 7001A527 */   addiu     $a1, $sp, 0x170
     /* 3D3F98 004D3E18 2801A427 */  addiu      $a0, $sp, 0x128
-    /* 3D3F9C 004D3E1C E845150C */  jal        func_005517A0
+    /* 3D3F9C 004D3E1C E845150C */  jal        strcpy
     /* 3D3FA0 004D3E20 6001A527 */   addiu     $a1, $sp, 0x160
     /* 3D3FA4 004D3E24 8400013C */  lui        $at, %hi(D_008403C0)
     /* 3D3FA8 004D3E28 C003238C */  lw         $v1, %lo(D_008403C0)($at)
@@ -3243,10 +3243,10 @@ glabel func_004D1080
     /* 3D3FFC 004D3E7C C0100200 */  sll        $v0, $v0, 3
     /* 3D4000 004D3E80 21108200 */  addu       $v0, $a0, $v0
     /* 3D4004 004D3E84 04005024 */  addiu      $s0, $v0, 0x4
-    /* 3D4008 004D3E88 E845150C */  jal        func_005517A0
+    /* 3D4008 004D3E88 E845150C */  jal        strcpy
     /* 3D400C 004D3E8C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3D4010 004D3E90 18000426 */  addiu      $a0, $s0, 0x18
-    /* 3D4014 004D3E94 E845150C */  jal        func_005517A0
+    /* 3D4014 004D3E94 E845150C */  jal        strcpy
     /* 3D4018 004D3E98 2801A527 */   addiu     $a1, $sp, 0x128
     /* 3D401C 004D3E9C 8400013C */  lui        $at, %hi(D_008403C0)
     /* 3D4020 004D3EA0 C003228C */  lw         $v0, %lo(D_008403C0)($at)
@@ -3259,11 +3259,11 @@ glabel func_004D1080
   .L004D3EB8:
     /* 3D4038 004D3EB8 6500053C */  lui        $a1, %hi(D_006513A0)
     /* 3D403C 004D3EBC E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 3D4040 004D3EC0 E845150C */  jal        func_005517A0
+    /* 3D4040 004D3EC0 E845150C */  jal        strcpy
     /* 3D4044 004D3EC4 A013A524 */   addiu     $a1, $a1, %lo(D_006513A0)
     /* 3D4048 004D3EC8 6500053C */  lui        $a1, %hi(D_00651398)
     /* 3D404C 004D3ECC F800A427 */  addiu      $a0, $sp, 0xF8
-    /* 3D4050 004D3ED0 E845150C */  jal        func_005517A0
+    /* 3D4050 004D3ED0 E845150C */  jal        strcpy
     /* 3D4054 004D3ED4 9813A524 */   addiu     $a1, $a1, %lo(D_00651398)
     /* 3D4058 004D3ED8 8400013C */  lui        $at, %hi(D_008403C0)
     /* 3D405C 004D3EDC C003238C */  lw         $v1, %lo(D_008403C0)($at)
@@ -3290,10 +3290,10 @@ glabel func_004D1080
     /* 3D40B0 004D3F30 C0100200 */  sll        $v0, $v0, 3
     /* 3D40B4 004D3F34 21108200 */  addu       $v0, $a0, $v0
     /* 3D40B8 004D3F38 04005024 */  addiu      $s0, $v0, 0x4
-    /* 3D40BC 004D3F3C E845150C */  jal        func_005517A0
+    /* 3D40BC 004D3F3C E845150C */  jal        strcpy
     /* 3D40C0 004D3F40 2D200002 */   daddu     $a0, $s0, $zero
     /* 3D40C4 004D3F44 18000426 */  addiu      $a0, $s0, 0x18
-    /* 3D40C8 004D3F48 E845150C */  jal        func_005517A0
+    /* 3D40C8 004D3F48 E845150C */  jal        strcpy
     /* 3D40CC 004D3F4C F800A527 */   addiu     $a1, $sp, 0xF8
     /* 3D40D0 004D3F50 8400013C */  lui        $at, %hi(D_008403C0)
     /* 3D40D4 004D3F54 C003228C */  lw         $v0, %lo(D_008403C0)($at)

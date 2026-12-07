@@ -23,13 +23,13 @@ glabel func_0053C198
     /* 43C33C 0053C1BC 24800202 */  and        $s0, $s0, $v0
     /* 43C340 0053C1C0 03000012 */  beqz       $s0, .L0053C1D0
     /* 43C344 0053C1C4 00000000 */   nop
-    /* 43C348 0053C1C8 5816150C */  jal        func_00545960
+    /* 43C348 0053C1C8 5816150C */  jal        DIntr
     /* 43C34C 0053C1CC 00000000 */   nop
   .L0053C1D0:
     /* 43C350 0053C1D0 FFFF043C */  lui        $a0, (0xFFFFFFC0 >> 16)
     /* 43C354 0053C1D4 C0FF8434 */  ori        $a0, $a0, (0xFFFFFFC0 & 0xFFFF)
     /* 43C358 0053C1D8 24282402 */  and        $a1, $s1, $a0
-    /* 43C35C 0053C1DC 3CF0140C */  jal        func_0053C0F0
+    /* 43C35C 0053C1DC 3CF0140C */  jal        _sceSDC
     /* 43C360 0053C1E0 24204402 */   and       $a0, $s2, $a0
     /* 43C364 0053C1E4 06000012 */  beqz       $s0, .L0053C200
     /* 43C368 0053C1E8 3000BFDF */   ld        $ra, 0x30($sp)

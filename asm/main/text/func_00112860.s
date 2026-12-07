@@ -48,7 +48,7 @@ glabel func_00112860
   .L001128E8:
     /* 12A68 001128E8 2128A302 */  addu       $a1, $s5, $v1
     /* 12A6C 001128EC 2D20C002 */  daddu      $a0, $s6, $zero
-    /* 12A70 001128F0 2C39150C */  jal        func_0054E4B0
+    /* 12A70 001128F0 2C39150C */  jal        memcpy
     /* 12A74 001128F4 2D308002 */   daddu     $a2, $s4, $zero
     /* 12A78 001128F8 0C40A28E */  lw         $v0, 0x400C($s5)
     /* 12A7C 001128FC 21B0D402 */  addu       $s6, $s6, $s4
@@ -177,7 +177,7 @@ glabel func_00112860
     /* 12C30 00112AB0 0C40A28E */  lw         $v0, 0x400C($s5)
     /* 12C34 00112AB4 2D20C002 */  daddu      $a0, $s6, $zero
     /* 12C38 00112AB8 2D306002 */  daddu      $a2, $s3, $zero
-    /* 12C3C 00112ABC 2C39150C */  jal        func_0054E4B0
+    /* 12C3C 00112ABC 2C39150C */  jal        memcpy
     /* 12C40 00112AC0 2128A202 */   addu      $a1, $s5, $v0
     /* 12C44 00112AC4 0C40A28E */  lw         $v0, 0x400C($s5)
     /* 12C48 00112AC8 21105300 */  addu       $v0, $v0, $s3

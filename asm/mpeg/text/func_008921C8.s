@@ -15,7 +15,7 @@ glabel func_008921C8
     /* 4850 008921D0 0000B0FF */  sd         $s0, 0x0($sp)
     /* 4854 008921D4 2D88A000 */  daddu      $s1, $a1, $zero
     /* 4858 008921D8 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 485C 008921DC 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 485C 008921DC 5816150C */  jal        DIntr.NON_MATCHING
     /* 4860 008921E0 2D808000 */   daddu     $s0, $a0, $zero
     /* 4864 008921E4 2D284000 */  daddu      $a1, $v0, $zero
     /* 4868 008921E8 021F1000 */  srl        $v1, $s0, 28

@@ -12,7 +12,7 @@ nonmatching func_003D7A00, 0x28
 glabel func_003D7A00
     /* 2D7B80 003D7A00 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 2D7B84 003D7A04 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2D7B88 003D7A08 0AD1140C */  jal        func_00534428
+    /* 2D7B88 003D7A08 0AD1140C */  jal        sceMcRead
     /* 2D7B8C 003D7A0C 00000000 */   nop
     /* 2D7B90 003D7A10 05000424 */  addiu      $a0, $zero, 0x5
     /* 2D7B94 003D7A14 B05E0F0C */  jal        func_003D7AC0

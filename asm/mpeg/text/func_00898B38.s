@@ -12,7 +12,7 @@ nonmatching func_00898B38, 0xA0
 glabel func_00898B38
     /* B1B8 00898B38 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* B1BC 00898B3C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* B1C0 00898B40 5816150C */  jal        func_00545960.NON_MATCHING
+    /* B1C0 00898B40 5816150C */  jal        DIntr.NON_MATCHING
     /* B1C4 00898B44 00000000 */   nop
     /* B1C8 00898B48 0010073C */  lui        $a3, (0x1000F520 >> 16)
     /* B1CC 00898B4C 0100043C */  lui        $a0, (0x10000 >> 16)

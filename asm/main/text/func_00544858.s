@@ -12,7 +12,7 @@ nonmatching func_00544858, 0x1C
 glabel func_00544858
     /* 4449D8 00544858 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 4449DC 0054485C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 4449E0 00544860 9A10150C */  jal        func_00544268
+    /* 4449E0 00544860 9A10150C */  jal        _sceSifLoadModuleBuffer
     /* 4449E4 00544864 00000000 */   nop
     /* 4449E8 00544868 0000BFDF */  ld         $ra, 0x0($sp)
     /* 4449EC 0054486C 0800E003 */  jr         $ra

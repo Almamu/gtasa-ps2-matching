@@ -198,7 +198,7 @@ glabel func_00358C60
     /* 2590C4 00358F44 B000C0FC */   sd        $zero, 0xB0($a2)
     /* 2590C8 00358F48 7C3F0D0C */  jal        func_0034FDF0
     /* 2590CC 00358F4C 00000000 */   nop
-    /* 2590D0 00358F50 8622150C */  jal        func_00548A18
+    /* 2590D0 00358F50 8622150C */  jal        sceGsSyncV
     /* 2590D4 00358F54 2D200000 */   daddu     $a0, $zero, $zero
     /* 2590D8 00358F58 3811858F */  lw         $a1, %gp_rel(D_0066C328)($gp)
     /* 2590DC 00358F5C FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -293,7 +293,7 @@ glabel func_00358C60
     /* 259224 003590A4 2D200000 */   daddu     $a0, $zero, $zero
     /* 259228 003590A8 3200A690 */  lbu        $a2, 0x32($a1)
     /* 25922C 003590AC 01000524 */  addiu      $a1, $zero, 0x1
-    /* 259230 003590B0 E41E150C */  jal        func_00547B90
+    /* 259230 003590B0 E41E150C */  jal        sceGsResetGraph
     /* 259234 003590B4 2D380000 */   daddu     $a3, $zero, $zero
     /* 259238 003590B8 0E000010 */  b          .L003590F4
     /* 25923C 003590BC 00000000 */   nop
@@ -305,27 +305,27 @@ glabel func_00358C60
     /* 25924C 003590CC 2D200000 */  daddu      $a0, $zero, $zero
     /* 259250 003590D0 01000524 */  addiu      $a1, $zero, 0x1
   .L003590D4:
-    /* 259254 003590D4 E41E150C */  jal        func_00547B90
+    /* 259254 003590D4 E41E150C */  jal        sceGsResetGraph
     /* 259258 003590D8 01000724 */   addiu     $a3, $zero, 0x1
     /* 25925C 003590DC 05000010 */  b          .L003590F4
     /* 259260 003590E0 00000000 */   nop
   .L003590E4:
     /* 259264 003590E4 2D200000 */  daddu      $a0, $zero, $zero
     /* 259268 003590E8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 25926C 003590EC E41E150C */  jal        func_00547B90
+    /* 25926C 003590EC E41E150C */  jal        sceGsResetGraph
     /* 259270 003590F0 01000724 */   addiu     $a3, $zero, 0x1
   .L003590F4:
-    /* 259274 003590F4 4827150C */  jal        func_00549D20
+    /* 259274 003590F4 4827150C */  jal        sceDmaGetChan
     /* 259278 003590F8 02000424 */   addiu     $a0, $zero, 0x2
     /* 25927C 003590FC 8300153C */  lui        $s5, %hi(D_008299A0)
     /* 259280 00359100 2D204000 */  daddu      $a0, $v0, $zero
     /* 259284 00359104 00A3E526 */  addiu      $a1, $s7, %lo(D_0082A300)
     /* 259288 00359108 0D000624 */  addiu      $a2, $zero, 0xD
-    /* 25928C 0035910C 2E28150C */  jal        func_0054A0B8
+    /* 25928C 0035910C 2E28150C */  jal        sceDmaSendN
     /* 259290 00359110 83001E3C */   lui       $fp, %hi(D_00829B90)
     /* 259294 00359114 01000424 */  addiu      $a0, $zero, 0x1
   .L00359118:
-    /* 259298 00359118 AC22150C */  jal        func_00548AB0
+    /* 259298 00359118 AC22150C */  jal        sceGsSyncPath
     /* 25929C 0035911C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2592A0 00359120 FDFF4014 */  bnez       $v0, .L00359118
     /* 2592A4 00359124 01000424 */   addiu     $a0, $zero, 0x1
@@ -344,7 +344,7 @@ glabel func_00358C60
     /* 2592D8 00359158 10004238 */  xori       $v0, $v0, 0x10
     /* 2592DC 0035915C 1C008786 */  lh         $a3, 0x1C($s4)
     /* 2592E0 00359160 0A282202 */  movz       $a1, $s1, $v0
-    /* 2592E4 00359164 921F150C */  jal        func_00547E48
+    /* 2592E4 00359164 921F150C */  jal        sceGsSetDefDispEnv
     /* 2592E8 00359168 2D480000 */   daddu     $t1, $zero, $zero
     /* 2592EC 0035916C 3A001224 */  addiu      $s2, $zero, 0x3A
     /* 2592F0 00359170 2000828E */  lw         $v0, 0x20($s4)
@@ -356,7 +356,7 @@ glabel func_00358C60
     /* 259308 00359188 0A282202 */  movz       $a1, $s1, $v0
     /* 25930C 0035918C 28000426 */  addiu      $a0, $s0, 0x28
     /* 259310 00359190 2D400000 */  daddu      $t0, $zero, $zero
-    /* 259314 00359194 921F150C */  jal        func_00547E48
+    /* 259314 00359194 921F150C */  jal        sceGsSetDefDispEnv
     /* 259318 00359198 31001324 */   addiu     $s3, $zero, 0x31
     /* 25931C 0035919C 10001724 */  addiu      $s7, $zero, 0x10
     /* 259320 003591A0 0800838E */  lw         $v1, 0x8($s4)
@@ -370,7 +370,7 @@ glabel func_00358C60
     /* 259340 003591C0 0A282302 */  movz       $a1, $s1, $v1
     /* 259344 003591C4 0A484202 */  movz       $t1, $s2, $v0
     /* 259348 003591C8 60000426 */  addiu      $a0, $s0, 0x60
-    /* 25934C 003591CC D220150C */  jal        func_00548348
+    /* 25934C 003591CC D220150C */  jal        sceGsSetDefDrawEnv
     /* 259350 003591D0 02000824 */   addiu     $t0, $zero, 0x2
     /* 259354 003591D4 0800838E */  lw         $v1, 0x8($s4)
     /* 259358 003591D8 2D280000 */  daddu      $a1, $zero, $zero
@@ -383,7 +383,7 @@ glabel func_00358C60
     /* 259374 003591F4 0A282302 */  movz       $a1, $s1, $v1
     /* 259378 003591F8 0B486202 */  movn       $t1, $s3, $v0
     /* 25937C 003591FC E0000426 */  addiu      $a0, $s0, 0xE0
-    /* 259380 00359200 6226150C */  jal        func_00549988
+    /* 259380 00359200 6226150C */  jal        sceGsSetDefDrawEnv2
     /* 259384 00359204 02000824 */   addiu     $t0, $zero, 0x2
     /* 259388 00359208 0800838E */  lw         $v1, 0x8($s4)
     /* 25938C 0035920C 2D280000 */  daddu      $a1, $zero, $zero
@@ -396,7 +396,7 @@ glabel func_00358C60
     /* 2593A8 00359228 0A282302 */  movz       $a1, $s1, $v1
     /* 2593AC 0035922C 0B486202 */  movn       $t1, $s3, $v0
     /* 2593B0 00359230 D0010426 */  addiu      $a0, $s0, 0x1D0
-    /* 2593B4 00359234 D220150C */  jal        func_00548348
+    /* 2593B4 00359234 D220150C */  jal        sceGsSetDefDrawEnv
     /* 2593B8 00359238 02000824 */   addiu     $t0, $zero, 0x2
     /* 2593BC 0035923C 0800838E */  lw         $v1, 0x8($s4)
     /* 2593C0 00359240 2D484002 */  daddu      $t1, $s2, $zero
@@ -409,7 +409,7 @@ glabel func_00358C60
     /* 2593DC 0035925C 0A282302 */  movz       $a1, $s1, $v1
     /* 2593E0 00359260 50020426 */  addiu      $a0, $s0, 0x250
     /* 2593E4 00359264 02000824 */  addiu      $t0, $zero, 0x2
-    /* 2593E8 00359268 6226150C */  jal        func_00549988
+    /* 2593E8 00359268 6226150C */  jal        sceGsSetDefDrawEnv2
     /* 2593EC 0035926C 0B486202 */   movn      $t1, $s3, $v0
     /* 2593F0 00359270 2D180000 */  daddu      $v1, $zero, $zero
     /* 2593F4 00359274 00800424 */  addiu      $a0, $zero, -0x8000
@@ -711,15 +711,15 @@ glabel func_00358C60
     /* 259860 003596E0 01000424 */  addiu      $a0, $zero, 0x1
     /* 259864 003596E4 0CC883AF */  sw         $v1, %gp_rel(D_006679FC)($gp)
     /* 259868 003596E8 B4C880AF */  sw         $zero, %gp_rel(D_00667AA4)($gp)
-    /* 25986C 003596EC 4827150C */  jal        func_00549D20
+    /* 25986C 003596EC 4827150C */  jal        sceDmaGetChan
     /* 259870 003596F0 2CC880AF */   sw        $zero, %gp_rel(D_00667A1C)($gp)
     /* 259874 003596F4 6500053C */  lui        $a1, %hi(D_0064B600)
     /* 259878 003596F8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 25987C 003596FC 1428150C */  jal        func_0054A050
+    /* 25987C 003596FC 1428150C */  jal        sceDmaSend
     /* 259880 00359700 00B6A524 */   addiu     $a1, $a1, %lo(D_0064B600)
     /* 259884 00359704 01000424 */  addiu      $a0, $zero, 0x1
   .L00359708:
-    /* 259888 00359708 AC22150C */  jal        func_00548AB0
+    /* 259888 00359708 AC22150C */  jal        sceGsSyncPath
     /* 25988C 0035970C 2D280000 */   daddu     $a1, $zero, $zero
     /* 259890 00359710 FDFF4054 */  bnel       $v0, $zero, .L00359708
     /* 259894 00359714 01000424 */   addiu     $a0, $zero, 0x1
@@ -800,11 +800,11 @@ glabel func_00358C60
     /* 2599C0 00359840 01000224 */  addiu      $v0, $zero, 0x1
     /* 2599C4 00359844 2D200002 */  daddu      $a0, $s0, $zero
     /* 2599C8 00359848 8CC882AF */  sw         $v0, %gp_rel(D_00667A7C)($gp)
-    /* 2599CC 0035984C DA26150C */  jal        func_00549B68
+    /* 2599CC 0035984C DA26150C */  jal        sceGsSwapDBuffDc
     /* 2599D0 00359850 2D280000 */   daddu     $a1, $zero, $zero
     /* 2599D4 00359854 01000424 */  addiu      $a0, $zero, 0x1
   .L00359858:
-    /* 2599D8 00359858 AC22150C */  jal        func_00548AB0
+    /* 2599D8 00359858 AC22150C */  jal        sceGsSyncPath
     /* 2599DC 0035985C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2599E0 00359860 FDFF4014 */  bnez       $v0, .L00359858
     /* 2599E4 00359864 01000424 */   addiu     $a0, $zero, 0x1

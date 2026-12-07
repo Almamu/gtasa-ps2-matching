@@ -35,7 +35,7 @@ glabel func_00399C38
     /* 299E10 00399C90 2D800000 */   daddu     $s0, $zero, $zero
   .L00399C94:
     /* 299E14 00399C94 2D280000 */  daddu      $a1, $zero, $zero
-    /* 299E18 00399C98 9A39150C */  jal        func_0054E668
+    /* 299E18 00399C98 9A39150C */  jal        memset
     /* 299E1C 00399C9C 90000624 */   addiu     $a2, $zero, 0x90
     /* 299E20 00399CA0 6CCA838F */  lw         $v1, %gp_rel(D_00667C5C)($gp)
     /* 299E24 00399CA4 21184302 */  addu       $v1, $s2, $v1

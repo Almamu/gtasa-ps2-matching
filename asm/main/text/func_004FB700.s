@@ -88,7 +88,7 @@ glabel func_004FB700
   .L004FB808:
     /* 3FB988 004FB808 2D282002 */  daddu      $a1, $s1, $zero
     /* 3FB98C 004FB80C 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 3FB990 004FB810 A047150C */  jal        func_00551E80
+    /* 3FB990 004FB810 A047150C */  jal        strncpy
     /* 3FB994 004FB814 0A000624 */   addiu     $a2, $zero, 0xA
     /* 3FB998 004FB818 2D200002 */  daddu      $a0, $s0, $zero
     /* 3FB99C 004FB81C 94180D0C */  jal        func_00346250

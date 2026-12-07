@@ -35,7 +35,7 @@ glabel func_0089AF30
     /* D604 0089AF84 2D984000 */   daddu     $s3, $v0, $zero
   .L0089AF88:
     /* D608 0089AF88 0F00023C */  lui        $v0, (0xF4240 >> 16)
-    /* D60C 0089AF8C 46F2140C */  jal        func_0053C918.NON_MATCHING
+    /* D60C 0089AF8C 46F2140C */  jal        DelayThread.NON_MATCHING
     /* D610 0089AF90 40424434 */   ori       $a0, $v0, (0xF4240 & 0xFFFF)
     /* D614 0089AF94 04000424 */  addiu      $a0, $zero, 0x4
     /* D618 0089AF98 2D282002 */  daddu      $a1, $s1, $zero

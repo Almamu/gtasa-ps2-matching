@@ -141,7 +141,7 @@ glabel func_00370D30
     /* 271084 00370F04 2D200000 */   daddu     $a0, $zero, $zero
     /* 271088 00370F08 2D204000 */  daddu      $a0, $v0, $zero
     /* 27108C 00370F0C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 271090 00370F10 9A39150C */  jal        func_0054E668
+    /* 271090 00370F10 9A39150C */  jal        memset
     /* 271094 00370F14 23300402 */   subu      $a2, $s0, $a0
     /* 271098 00370F18 0C00648E */  lw         $a0, 0xC($s3)
     /* 27109C 00370F1C 1C000224 */  addiu      $v0, $zero, 0x1C

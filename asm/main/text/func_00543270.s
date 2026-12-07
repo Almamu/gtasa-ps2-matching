@@ -12,7 +12,7 @@ nonmatching func_00543270, 0x1C
 glabel func_00543270
     /* 4433F0 00543270 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 4433F4 00543274 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 4433F8 00543278 4407150C */  jal        func_00541D10
+    /* 4433F8 00543278 4407150C */  jal        _sceCallCode
     /* 4433FC 0054327C 15000524 */   addiu     $a1, $zero, 0x15
     /* 443400 00543280 0000BFDF */  ld         $ra, 0x0($sp)
     /* 443404 00543284 0800E003 */  jr         $ra

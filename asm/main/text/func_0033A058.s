@@ -29,7 +29,7 @@ glabel func_0033A058
     /* 23A218 0033A098 04000012 */  beqz       $s0, .L0033A0AC
     /* 23A21C 0033A09C 2D200002 */   daddu     $a0, $s0, $zero
     /* 23A220 0033A0A0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 23A224 0033A0A4 9A39150C */  jal        func_0054E668
+    /* 23A224 0033A0A4 9A39150C */  jal        memset
     /* 23A228 0033A0A8 21000624 */   addiu     $a2, $zero, 0x21
   .L0033A0AC:
     /* 23A22C 0033A0AC 12000012 */  beqz       $s0, .L0033A0F8

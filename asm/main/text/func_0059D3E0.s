@@ -45,14 +45,14 @@ glabel func_0059D3E0
     /* 49D5DC 0059D45C 8900013C */  lui        $at, %hi(D_0088D860)
     /* 49D5E0 0059D460 000043A0 */  sb         $v1, 0x0($v0)
     /* 49D5E4 0059D464 60D824A0 */  sb         $a0, %lo(D_0088D860)($at)
-    /* 49D5E8 0059D468 2E46150C */  jal        func_005518B8
+    /* 49D5E8 0059D468 2E46150C */  jal        strlen
     /* 49D5EC 0059D46C 2D20A000 */   daddu     $a0, $a1, $zero
     /* 49D5F0 0059D470 2D884000 */  daddu      $s1, $v0, $zero
     /* 49D5F4 0059D474 0600232E */  sltiu      $v1, $s1, 0x6
     /* 49D5F8 0059D478 55006014 */  bnez       $v1, .L0059D5D0
     /* 49D5FC 0059D47C 8900053C */   lui       $a1, %hi(D_0088D860)
     /* 49D600 0059D480 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 49D604 0059D484 E845150C */  jal        func_005517A0
+    /* 49D604 0059D484 E845150C */  jal        strcpy
     /* 49D608 0059D488 60D8A524 */   addiu     $a1, $a1, %lo(D_0088D860)
     /* 49D60C 0059D48C 0600232A */  slti       $v1, $s1, 0x6
     /* 49D610 0059D490 4F006014 */  bnez       $v1, .L0059D5D0

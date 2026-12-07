@@ -12,7 +12,7 @@ nonmatching func_00894260, 0xB0
 glabel func_00894260
     /* 68E0 00894260 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 68E4 00894264 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 68E8 00894268 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 68E8 00894268 5816150C */  jal        DIntr.NON_MATCHING
     /* 68EC 0089426C 00000000 */   nop
     /* 68F0 00894270 0010093C */  lui        $t1, (0x1000F520 >> 16)
     /* 68F4 00894274 0100043C */  lui        $a0, (0x10000 >> 16)

@@ -33,7 +33,7 @@ glabel func_004E9EF0
     /* 3EA0C0 004E9F40 2D200002 */   daddu     $a0, $s0, $zero
     /* 3EA0C4 004E9F44 340002AE */  sw         $v0, 0x34($s0)
     /* 3EA0C8 004E9F48 5E000426 */  addiu      $a0, $s0, 0x5E
-    /* 3EA0CC 004E9F4C E845150C */  jal        func_005517A0
+    /* 3EA0CC 004E9F4C E845150C */  jal        strcpy
     /* 3EA0D0 004E9F50 20D28527 */   addiu     $a1, $gp, %gp_rel(D_00668410)
     /* 3EA0D4 004E9F54 2D100002 */  daddu      $v0, $s0, $zero
     /* 3EA0D8 004E9F58 1000BFDF */  ld         $ra, 0x10($sp)

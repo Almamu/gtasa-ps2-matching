@@ -419,7 +419,7 @@ glabel func_008A0520
     /* 131E0 008A0B60 0100013C */  lui        $at, (0x10000 >> 16)
     /* 131E4 008A0B64 21080102 */  addu       $at, $s0, $at
     /* 131E8 008A0B68 3497258C */  lw         $a1, -0x68CC($at)
-    /* 131EC 008A0B6C 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 131EC 008A0B6C 2C39150C */  jal        memcpy.NON_MATCHING
     /* 131F0 008A0B70 C80A0624 */   addiu     $a2, $zero, 0xAC8
     /* 131F4 008A0B74 01000224 */  addiu      $v0, $zero, 0x1
     /* 131F8 008A0B78 0100013C */  lui        $at, (0x10000 >> 16)

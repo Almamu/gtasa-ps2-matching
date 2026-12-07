@@ -12,7 +12,7 @@ nonmatching func_00544BE8, 0x1C
 glabel func_00544BE8
     /* 444D68 00544BE8 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 444D6C 00544BEC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 444D70 00544BF0 B812150C */  jal        func_00544AE0
+    /* 444D70 00544BF0 B812150C */  jal        _sceSifLoadElfPart
     /* 444D74 00544BF4 01000724 */   addiu     $a3, $zero, 0x1
     /* 444D78 00544BF8 0000BFDF */  ld         $ra, 0x0($sp)
     /* 444D7C 00544BFC 0800E003 */  jr         $ra

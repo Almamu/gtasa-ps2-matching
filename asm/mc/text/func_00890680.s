@@ -137,7 +137,7 @@ glabel func_00890680
     /* 2EF0 00890870 10100000 */  mfhi       $v0
     /* 2EF4 00890874 FF004230 */  andi       $v0, $v0, 0xFF
     /* 2EF8 00890878 21106200 */  addu       $v0, $v1, $v0
-    /* 2EFC 0089087C 08CF140C */  jal        func_00533C20.NON_MATCHING
+    /* 2EFC 0089087C 08CF140C */  jal        sceScfGetLocalTimefromRTC.NON_MATCHING
     /* 2F00 00890880 000042A2 */   sb        $v0, 0x0($s2)
     /* 2F04 00890884 00000392 */  lbu        $v1, 0x0($s0)
     /* 2F08 00890888 0F006530 */  andi       $a1, $v1, 0xF

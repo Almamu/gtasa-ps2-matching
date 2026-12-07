@@ -260,7 +260,7 @@ glabel func_0088DA00
     /* 3D0 0088DD50 FF005030 */  andi       $s0, $v0, 0xFF
     /* 3D4 0088DD54 50D48424 */  addiu      $a0, $a0, %lo(D_0083D450.NON_MATCHING)
     /* 3D8 0088DD58 30D4A524 */  addiu      $a1, $a1, %lo(D_0083D430.NON_MATCHING)
-    /* 3DC 0088DD5C A047150C */  jal        func_00551E80.NON_MATCHING
+    /* 3DC 0088DD5C A047150C */  jal        strncpy.NON_MATCHING
     /* 3E0 0088DD60 1D000624 */   addiu     $a2, $zero, 0x1D
     /* 3E4 0088DD64 04000016 */  bnez       $s0, .L0088DD78
     /* 3E8 0088DD68 2D100000 */   daddu     $v0, $zero, $zero

@@ -246,7 +246,7 @@ glabel func_00399698
     /* 299B84 00399A04 2D208002 */   daddu     $a0, $s4, $zero
     /* 299B88 00399A08 2D20A003 */  daddu      $a0, $sp, $zero
     /* 299B8C 00399A0C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 299B90 00399A10 9A39150C */  jal        func_0054E668
+    /* 299B90 00399A10 9A39150C */  jal        memset
     /* 299B94 00399A14 20000624 */   addiu     $a2, $zero, 0x20
     /* 299B98 00399A18 2D400000 */  daddu      $t0, $zero, $zero
     /* 299B9C 00399A1C 0500A012 */  beqz       $s5, .L00399A34

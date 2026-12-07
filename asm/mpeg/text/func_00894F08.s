@@ -235,7 +235,7 @@ glabel func_00894F08
     /* 78D4 00895254 0800888E */  lw         $t0, 0x8($s4)
     /* 78D8 00895258 28D8C624 */  addiu      $a2, $a2, %lo(D_0089D828)
     /* 78DC 0089525C 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 78E0 00895260 34F9140C */  jal        func_0053E4D0.NON_MATCHING
+    /* 78E0 00895260 34F9140C */  jal        sceSnprintf.NON_MATCHING
     /* 78E4 00895264 00010524 */   addiu     $a1, $zero, 0x100
     /* 78E8 00895268 2D204002 */  daddu      $a0, $s2, $zero
     /* 78EC 0089526C 2863220C */  jal        func_00898CA0

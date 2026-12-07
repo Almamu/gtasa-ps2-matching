@@ -92,7 +92,7 @@ glabel func_00895638
     /* 7DE8 00895768 10E04234 */  ori        $v0, $v0, (0x1000E010 & 0xFFFF)
     /* 7DEC 0089576C 2EF1140C */  jal        func_0053C4B8.NON_MATCHING
     /* 7DF0 00895770 000043AC */   sw        $v1, 0x0($v0)
-    /* 7DF4 00895774 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 7DF4 00895774 5816150C */  jal        DIntr.NON_MATCHING
     /* 7DF8 00895778 00000000 */   nop
     /* 7DFC 0089577C 2400A58F */  lw         $a1, 0x24($sp)
     /* 7E00 00895780 0010033C */  lui        $v1, (0x1000B410 >> 16)
@@ -134,7 +134,7 @@ glabel func_00895638
     /* 7E88 00895808 00000000 */  nop
     /* 7E8C 0089580C FAFF4004 */  bltz       $v0, .L008957F8
     /* 7E90 00895810 00000000 */   nop
-    /* 7E94 00895814 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 7E94 00895814 5816150C */  jal        DIntr.NON_MATCHING
     /* 7E98 00895818 00000000 */   nop
     /* 7E9C 0089581C FF0F033C */  lui        $v1, (0xFFFFFFF >> 16)
     /* 7EA0 00895820 0010053C */  lui        $a1, (0x1000B010 >> 16)
@@ -218,7 +218,7 @@ glabel func_00895638
     /* 7FB8 00895938 67000010 */  b          .L00895AD8
     /* 7FBC 0089593C 6808048E */   lw        $a0, 0x868($s0)
   .L00895940:
-    /* 7FC0 00895940 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 7FC0 00895940 5816150C */  jal        DIntr.NON_MATCHING
     /* 7FC4 00895944 00000000 */   nop
     /* 7FC8 00895948 0000458E */  lw         $a1, 0x0($s2)
     /* 7FCC 0089594C 0010033C */  lui        $v1, (0x1000B410 >> 16)
@@ -253,7 +253,7 @@ glabel func_00895638
     /* 8038 008959B8 00000000 */  nop
     /* 803C 008959BC FAFF4004 */  bltz       $v0, .L008959A8
     /* 8040 008959C0 00000000 */   nop
-    /* 8044 008959C4 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 8044 008959C4 5816150C */  jal        DIntr.NON_MATCHING
     /* 8048 008959C8 00000000 */   nop
     /* 804C 008959CC FF0F033C */  lui        $v1, (0xFFFFFFF >> 16)
     /* 8050 008959D0 0010053C */  lui        $a1, (0x1000B010 >> 16)

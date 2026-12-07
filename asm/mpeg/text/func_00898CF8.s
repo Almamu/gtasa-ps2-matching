@@ -17,7 +17,7 @@ glabel func_00898CF8
     /* B388 00898D08 2D808000 */  daddu      $s0, $a0, $zero
     /* B38C 00898D0C 00010524 */  addiu      $a1, $zero, 0x100
     /* B390 00898D10 1001BFFF */  sd         $ra, 0x110($sp)
-    /* B394 00898D14 34F9140C */  jal        func_0053E4D0.NON_MATCHING
+    /* B394 00898D14 34F9140C */  jal        sceSnprintf.NON_MATCHING
     /* B398 00898D18 2D20A003 */   daddu     $a0, $sp, $zero
     /* B39C 00898D1C 2D200002 */  daddu      $a0, $s0, $zero
     /* B3A0 00898D20 2863220C */  jal        func_00898CA0

@@ -74,7 +74,7 @@ glabel func_00399DA0
     /* 29A000 00399E80 2D108002 */   daddu     $v0, $s4, $zero
     /* 29A004 00399E84 2D20A003 */  daddu      $a0, $sp, $zero
     /* 29A008 00399E88 2D280000 */  daddu      $a1, $zero, $zero
-    /* 29A00C 00399E8C 9A39150C */  jal        func_0054E668
+    /* 29A00C 00399E8C 9A39150C */  jal        memset
     /* 29A010 00399E90 20000624 */   addiu     $a2, $zero, 0x20
     /* 29A014 00399E94 2000A927 */  addiu      $t1, $sp, 0x20
     /* 29A018 00399E98 2D400000 */  daddu      $t0, $zero, $zero

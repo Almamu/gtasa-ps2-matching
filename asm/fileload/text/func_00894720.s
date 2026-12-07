@@ -70,7 +70,7 @@ glabel func_00894720
   .L008947F8:
     /* 6E78 008947F8 2D200002 */  daddu      $a0, $s0, $zero
     /* 6E7C 008947FC 2E000524 */  addiu      $a1, $zero, 0x2E
-    /* 6E80 00894800 3245150C */  jal        func_005514C8.NON_MATCHING
+    /* 6E80 00894800 3245150C */  jal        strchr.NON_MATCHING
     /* 6E84 00894804 0000C0A3 */   sb        $zero, 0x0($fp)
     /* 6E88 00894808 2D984000 */  daddu      $s3, $v0, $zero
     /* 6E8C 0089480C 000040A0 */  sb         $zero, 0x0($v0)

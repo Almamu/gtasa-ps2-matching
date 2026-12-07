@@ -13,15 +13,16 @@ options:
   asm_path: asm/main
   src_path: src
   build_path: build
-  ld_script_path: build/main/SLES_525.41.ld
+  ld_script_path: linker/main/SLES_525.41.ld
   symbol_addrs_path:
     - config/symbol_addrs.txt
     - config/symbol_addrs.jtbl.txt
     - config/symbol_addrs.funcs.txt
     - config/symbol_addrs.vu.txt
     - config/symbol_addrs.overlay-refs.txt
-  undefined_funcs_auto_path: build/main/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/main/undefined_syms_auto.txt
+    - config/symbol_addrs.sdk.txt
+  undefined_funcs_auto_path: linker/main/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/main/undefined_syms_auto.txt
 
   # from .reginfo, and what crt0 loads into $gp
   gp_value: 0x0066B1F0

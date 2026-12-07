@@ -75,7 +75,7 @@ glabel func_0036B458
     /* 26B6C8 0036B548 2D288002 */  daddu      $a1, $s4, $zero
     /* 26B6CC 0036B54C 18006602 */  mult       $zero, $s3, $a2
     /* 26B6D0 0036B550 12300000 */  mflo       $a2
-    /* 26B6D4 0036B554 2C39150C */  jal        func_0054E4B0
+    /* 26B6D4 0036B554 2C39150C */  jal        memcpy
     /* 26B6D8 0036B558 100053AE */   sw        $s3, 0x10($s2)
   .L0036B55C:
     /* 26B6DC 0036B55C 0400438E */  lw         $v1, 0x4($s2)

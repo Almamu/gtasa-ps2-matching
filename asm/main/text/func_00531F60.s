@@ -38,7 +38,7 @@ glabel func_00531F60
     /* 432138 00531FB8 0080053C */  lui        $a1, (0x80000100 >> 16)
     /* 43213C 00531FBC 2D200002 */  daddu      $a0, $s0, $zero
     /* 432140 00531FC0 0001A534 */  ori        $a1, $a1, (0x80000100 & 0xFFFF)
-    /* 432144 00531FC4 82FD140C */  jal        func_0053F608
+    /* 432144 00531FC4 82FD140C */  jal        sceSifBindRpc
     /* 432148 00531FC8 2D300000 */   daddu     $a2, $zero, $zero
     /* 43214C 00531FCC 2400038E */  lw         $v1, 0x24($s0)
     /* 432150 00531FD0 EFFF6010 */  beqz       $v1, .L00531F90
@@ -62,12 +62,12 @@ glabel func_00531F60
     /* 43218C 0053200C 0080053C */  lui        $a1, (0x80000101 >> 16)
     /* 432190 00532010 2D200002 */  daddu      $a0, $s0, $zero
     /* 432194 00532014 0101A534 */  ori        $a1, $a1, (0x80000101 & 0xFFFF)
-    /* 432198 00532018 82FD140C */  jal        func_0053F608
+    /* 432198 00532018 82FD140C */  jal        sceSifBindRpc
     /* 43219C 0053201C 2D300000 */   daddu     $a2, $zero, $zero
     /* 4321A0 00532020 4C00238E */  lw         $v1, 0x4C($s1)
     /* 4321A4 00532024 F0FF6010 */  beqz       $v1, .L00531FE8
     /* 4321A8 00532028 0100023C */   lui       $v0, %hi(D_FFFF)
-    /* 4321AC 0053202C E0CC140C */  jal        func_00533380
+    /* 4321AC 0053202C E0CC140C */  jal        scePadGetModVersion
     /* 4321B0 00532030 00000000 */   nop
     /* 4321B4 00532034 2D884000 */  daddu      $s1, $v0, $zero
     /* 4321B8 00532038 04000224 */  addiu      $v0, $zero, 0x4

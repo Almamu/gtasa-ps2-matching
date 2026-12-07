@@ -10,7 +10,7 @@
 nonmatching func_00112DE0, 0x8
 
 glabel func_00112DE0
-    /* 12F60 00112DE0 2E461508 */  j          func_005518B8
+    /* 12F60 00112DE0 2E461508 */  j          strlen
     /* 12F64 00112DE4 00000000 */   nop
 endlabel func_00112DE0
     /* 12F68 00112DE8 00000000 */  nop

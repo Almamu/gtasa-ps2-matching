@@ -202,7 +202,7 @@ glabel func_008960D0
     /* 8A20 008963A0 CC1E040C */  jal        func_00107B30.NON_MATCHING
     /* 8A24 008963A4 2D206002 */   daddu     $a0, $s3, $zero
     /* 8A28 008963A8 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 8A2C 008963AC 9645150C */  jal        func_00551658.NON_MATCHING
+    /* 8A2C 008963AC 9645150C */  jal        strcmp.NON_MATCHING
     /* 8A30 008963B0 2D284000 */   daddu     $a1, $v0, $zero
     /* 8A34 008963B4 04004014 */  bnez       $v0, .L008963C8
     /* 8A38 008963B8 00000000 */   nop

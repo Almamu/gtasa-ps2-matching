@@ -33,7 +33,7 @@ glabel func_008996B0
     /* BD80 00899700 7801040C */  jal        func_001005E0.NON_MATCHING
     /* BD84 00899704 0000627C */   sq        $v0, 0x0($v1)
     /* BD88 00899708 2D804000 */  daddu      $s0, $v0, $zero
-    /* BD8C 0089970C 4827150C */  jal        func_00549D20.NON_MATCHING
+    /* BD8C 0089970C 4827150C */  jal        sceDmaGetChan.NON_MATCHING
     /* BD90 00899710 02000424 */   addiu     $a0, $zero, 0x2
     /* BD94 00899714 641A8C8F */  lw         $t4, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* BD98 00899718 6700013C */  lui        $at, (0x673110 >> 16)
@@ -109,7 +109,7 @@ glabel func_008996B0
     /* BEA4 00899824 2D280000 */  daddu      $a1, $zero, $zero
     /* BEA8 00899828 3F3C0700 */  dsra32     $a3, $a3, 16
     /* BEAC 0089982C 2D400000 */  daddu      $t0, $zero, $zero
-    /* BEB0 00899830 D220150C */  jal        func_00548348.NON_MATCHING
+    /* BEB0 00899830 D220150C */  jal        sceGsSetDefDrawEnv.NON_MATCHING
     /* BEB4 00899834 2D480000 */   daddu     $t1, $zero, $zero
     /* BEB8 00899838 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* BEBC 0089983C 6700013C */  lui        $at, (0x673140 >> 16)
@@ -118,12 +118,12 @@ glabel func_008996B0
     /* BEC8 00899848 C8EE140C */  jal        func_0053BB20.NON_MATCHING
     /* BECC 0089984C 403120FC */   sd        $zero, (0x673140 & 0xFFFF)($at)
     /* BED0 00899850 2D200000 */  daddu      $a0, $zero, $zero
-    /* BED4 00899854 AC22150C */  jal        func_00548AB0.NON_MATCHING
+    /* BED4 00899854 AC22150C */  jal        sceGsSyncPath.NON_MATCHING
     /* BED8 00899858 2D280000 */   daddu     $a1, $zero, $zero
     /* BEDC 0089985C 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* BEE0 00899860 6700013C */  lui        $at, (0x673110 >> 16)
     /* BEE4 00899864 10312134 */  ori        $at, $at, (0x673110 & 0xFFFF)
-    /* BEE8 00899868 8E21150C */  jal        func_00548638.NON_MATCHING
+    /* BEE8 00899868 8E21150C */  jal        sceGsPutDrawEnv.NON_MATCHING
     /* BEEC 0089986C 21204100 */   addu      $a0, $v0, $at
     /* BEF0 00899870 8000A427 */  addiu      $a0, $sp, 0x80
     /* BEF4 00899874 8036220C */  jal        func_0088DA00
@@ -172,13 +172,13 @@ glabel func_008996B0
     /* BFA0 00899920 C8EE140C */  jal        func_0053BB20.NON_MATCHING
     /* BFA4 00899924 2D200000 */   daddu     $a0, $zero, $zero
     /* BFA8 00899928 2D200000 */  daddu      $a0, $zero, $zero
-    /* BFAC 0089992C AC22150C */  jal        func_00548AB0.NON_MATCHING
+    /* BFAC 0089992C AC22150C */  jal        sceGsSyncPath.NON_MATCHING
     /* BFB0 00899930 2D280000 */   daddu     $a1, $zero, $zero
     /* BFB4 00899934 8400A58F */  lw         $a1, 0x84($sp)
-    /* BFB8 00899938 1428150C */  jal        func_0054A050.NON_MATCHING
+    /* BFB8 00899938 1428150C */  jal        sceDmaSend.NON_MATCHING
     /* BFBC 0089993C 2D20C002 */   daddu     $a0, $s6, $zero
     /* BFC0 00899940 2D200000 */  daddu      $a0, $zero, $zero
-    /* BFC4 00899944 AC22150C */  jal        func_00548AB0.NON_MATCHING
+    /* BFC4 00899944 AC22150C */  jal        sceGsSyncPath.NON_MATCHING
     /* BFC8 00899948 2D280000 */   daddu     $a1, $zero, $zero
     /* BFCC 0089994C E001040C */  jal        func_00100780.NON_MATCHING
     /* BFD0 00899950 2D200002 */   daddu     $a0, $s0, $zero

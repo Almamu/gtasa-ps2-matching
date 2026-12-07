@@ -40,7 +40,7 @@ glabel func_00373708
     /* 2738F4 00373774 2D884000 */  daddu      $s1, $v0, $zero
     /* 2738F8 00373778 2D280000 */  daddu      $a1, $zero, $zero
     /* 2738FC 0037377C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 273900 00373780 9A39150C */  jal        func_0054E668
+    /* 273900 00373780 9A39150C */  jal        memset
     /* 273904 00373784 48000624 */   addiu     $a2, $zero, 0x48
     /* 273908 00373788 66000016 */  bnez       $s0, .L00373924
     /* 27390C 0037378C 0001A28F */   lw        $v0, 0x100($sp)
@@ -243,7 +243,7 @@ glabel func_00373708
   .L00373A4C:
     /* 273BCC 00373A4C 2D204000 */  daddu      $a0, $v0, $zero
     /* 273BD0 00373A50 2D300002 */  daddu      $a2, $s0, $zero
-    /* 273BD4 00373A54 9A39150C */  jal        func_0054E668
+    /* 273BD4 00373A54 9A39150C */  jal        memset
     /* 273BD8 00373A58 2D280000 */   daddu     $a1, $zero, $zero
     /* 273BDC 00373A5C 4400258E */  lw         $a1, 0x44($s1)
     /* 273BE0 00373A60 FFFF033C */  lui        $v1, (0xFFFFFFF0 >> 16)
@@ -264,7 +264,7 @@ glabel func_00373708
     /* 273C1C 00373A9C 140023AE */   sw        $v1, 0x14($s1)
     /* 273C20 00373AA0 2D20A000 */  daddu      $a0, $a1, $zero
     /* 273C24 00373AA4 2D304002 */  daddu      $a2, $s2, $zero
-    /* 273C28 00373AA8 2C39150C */  jal        func_0054E4B0
+    /* 273C28 00373AA8 2C39150C */  jal        memcpy
     /* 273C2C 00373AAC 2D28A003 */   daddu     $a1, $sp, $zero
   .L00373AB0:
     /* 273C30 00373AB0 7100C013 */  beqz       $fp, .L00373C78
@@ -389,13 +389,13 @@ glabel func_00373708
     /* 273DF8 00373C78 0400C012 */  beqz       $s6, .L00373C8C
     /* 273DFC 00373C7C 2D28C002 */   daddu     $a1, $s6, $zero
     /* 273E00 00373C80 1400248E */  lw         $a0, 0x14($s1)
-    /* 273E04 00373C84 2C39150C */  jal        func_0054E4B0
+    /* 273E04 00373C84 2C39150C */  jal        memcpy
     /* 273E08 00373C88 2D300002 */   daddu     $a2, $s0, $zero
   .L00373C8C:
     /* 273E0C 00373C8C 04008012 */  beqz       $s4, .L00373CA0
     /* 273E10 00373C90 2D288002 */   daddu     $a1, $s4, $zero
     /* 273E14 00373C94 1800248E */  lw         $a0, 0x18($s1)
-    /* 273E18 00373C98 2C39150C */  jal        func_0054E4B0
+    /* 273E18 00373C98 2C39150C */  jal        memcpy
     /* 273E1C 00373C9C 00311300 */   sll       $a2, $s3, 4
   .L00373CA0:
     /* 273E20 00373CA0 01000224 */  addiu      $v0, $zero, 0x1

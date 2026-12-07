@@ -31,7 +31,7 @@ glabel func_00892640
   .L00892688:
     /* 4D08 00892688 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 4D0C 0089268C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 4D10 00892690 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 4D10 00892690 2C39150C */  jal        memcpy.NON_MATCHING
     /* 4D14 00892694 08000624 */   addiu     $a2, $zero, 0x8
     /* 4D18 00892698 B000A38F */  lw         $v1, 0xB0($sp)
     /* 4D1C 0089269C 4C4C023C */  lui        $v0, (0x4C4C4F43 >> 16)
@@ -54,7 +54,7 @@ glabel func_00892640
     /* 4D5C 008926DC 26106200 */  xor        $v0, $v1, $v0
     /* 4D60 008926E0 08008526 */  addiu      $a1, $s4, 0x8
     /* 4D64 008926E4 0100502C */  sltiu      $s0, $v0, 0x1
-    /* 4D68 008926E8 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 4D68 008926E8 2C39150C */  jal        memcpy.NON_MATCHING
     /* 4D6C 008926EC 16000624 */   addiu     $a2, $zero, 0x16
     /* 4D70 008926F0 1E008296 */  lhu        $v0, 0x1E($s4)
     /* 4D74 008926F4 E0FF7326 */  addiu      $s3, $s3, -0x20

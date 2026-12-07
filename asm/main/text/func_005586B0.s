@@ -20,7 +20,7 @@ glabel func_005586B0
     /* 45884C 005586CC 00000000 */  nop
   .L005586D0:
     /* 458850 005586D0 0C970134 */  ori        $at, $zero, 0x970C
-    /* 458854 005586D4 7AFE140C */  jal        func_0053F9E8
+    /* 458854 005586D4 7AFE140C */  jal        sceSifCheckStatRpc
     /* 458858 005586D8 21200102 */   addu      $a0, $s0, $at
     /* 45885C 005586DC 00000000 */  nop
     /* 458860 005586E0 00000000 */  nop
@@ -37,7 +37,7 @@ glabel func_005586B0
     /* 45888C 0055870C C05F2925 */  addiu      $t1, $t1, %lo(D_00875FC0)
     /* 458890 00558710 2D500001 */  daddu      $t2, $t0, $zero
     /* 458894 00558714 2D580000 */  daddu      $t3, $zero, $zero
-    /* 458898 00558718 FAFD140C */  jal        func_0053F7E8
+    /* 458898 00558718 FAFD140C */  jal        sceSifCallRpc
     /* 45889C 0055871C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 4588A0 00558720 2000BFDF */  ld         $ra, 0x20($sp)
     /* 4588A4 00558724 1000B07B */  lq         $s0, 0x10($sp)

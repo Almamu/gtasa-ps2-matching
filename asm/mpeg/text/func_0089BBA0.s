@@ -13,7 +13,7 @@ glabel func_0089BBA0
     /* E220 0089BBA0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* E224 0089BBA4 1000BFFF */  sd         $ra, 0x10($sp)
     /* E228 0089BBA8 0000B07F */  sq         $s0, 0x0($sp)
-    /* E22C 0089BBAC 5816150C */  jal        func_00545960.NON_MATCHING
+    /* E22C 0089BBAC 5816150C */  jal        DIntr.NON_MATCHING
     /* E230 0089BBB0 2D808000 */   daddu     $s0, $a0, $zero
     /* E234 0089BBB4 0110013C */  lui        $at, (0x10010000 >> 16)
     /* E238 0089BBB8 FEFF023C */  lui        $v0, (0xFFFEFFFF >> 16)

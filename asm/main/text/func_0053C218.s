@@ -13,7 +13,7 @@ glabel func_0053C218
     /* 43C398 0053C218 FFFF023C */  lui        $v0, (0xFFFFFFC0 >> 16)
     /* 43C39C 0053C21C C0FF4234 */  ori        $v0, $v0, (0xFFFFFFC0 & 0xFFFF)
     /* 43C3A0 0053C220 2428A200 */  and        $a1, $a1, $v0
-    /* 43C3A4 0053C224 3CF01408 */  j          func_0053C0F0
+    /* 43C3A4 0053C224 3CF01408 */  j          _sceSDC
     /* 43C3A8 0053C228 24208200 */   and       $a0, $a0, $v0
 endlabel func_0053C218
     /* 43C3AC 0053C22C 00000000 */  nop

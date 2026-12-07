@@ -14,10 +14,10 @@ glabel func_00546E90
     /* 447014 00546E94 0000B0FF */  sd         $s0, 0x0($sp)
     /* 447018 00546E98 1000B1FF */  sd         $s1, 0x10($sp)
     /* 44701C 00546E9C 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 447020 00546EA0 5816150C */  jal        func_00545960
+    /* 447020 00546EA0 5816150C */  jal        DIntr
     /* 447024 00546EA4 2D808000 */   daddu     $s0, $a0, $zero
     /* 447028 00546EA8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 44702C 00546EAC 781B150C */  jal        func_00546DE0
+    /* 44702C 00546EAC 781B150C */  jal        iStartTimerCounter
     /* 447030 00546EB0 2D884000 */   daddu     $s1, $v0, $zero
     /* 447034 00546EB4 03002012 */  beqz       $s1, .L00546EC4
     /* 447038 00546EB8 2D804000 */   daddu     $s0, $v0, $zero

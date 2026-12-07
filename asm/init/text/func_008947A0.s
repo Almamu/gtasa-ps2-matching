@@ -22,7 +22,7 @@ glabel func_008947A0
     /* 6E44 008947C4 06004014 */  bnez       $v0, .L008947E0
     /* 6E48 008947C8 18000426 */   addiu     $a0, $s0, 0x18
     /* 6E4C 008947CC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 6E50 008947D0 9A39150C */  jal        func_0054E668.NON_MATCHING
+    /* 6E50 008947D0 9A39150C */  jal        memset.NON_MATCHING
     /* 6E54 008947D4 780D0624 */   addiu     $a2, $zero, 0xD78
     /* 6E58 008947D8 540900AE */  sw         $zero, 0x954($s0)
     /* 6E5C 008947DC 00000000 */  nop

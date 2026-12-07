@@ -121,7 +121,7 @@ glabel func_00390330
     /* 290648 003904C8 180000AE */  sw         $zero, 0x18($s0)
     /* 29064C 003904CC 040020AE */  sw         $zero, 0x4($s1)
     /* 290650 003904D0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 290654 003904D4 9A39150C */  jal        func_0054E668
+    /* 290654 003904D4 9A39150C */  jal        memset
     /* 290658 003904D8 B0010624 */   addiu     $a2, $zero, 0x1B0
     /* 29065C 003904DC FFFF033C */  lui        $v1, (0xFFFFFFC0 >> 16)
     /* 290660 003904E0 07020226 */  addiu      $v0, $s0, 0x207

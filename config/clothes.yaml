@@ -13,12 +13,12 @@ options:
   asm_path: asm/clothes
   src_path: src/clothes
   build_path: build
-  ld_script_path: build/clothes/clothes.ld
+  ld_script_path: linker/clothes/clothes.ld
   symbol_addrs_path:
     - build/main/main_symbols.txt
     - config/symbol_addrs.clothes.txt
-  undefined_funcs_auto_path: build/clothes/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/clothes/undefined_syms_auto.txt
+  undefined_funcs_auto_path: linker/clothes/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/clothes/undefined_syms_auto.txt
 
   # the main executable's
   gp_value: 0x0066B1F0

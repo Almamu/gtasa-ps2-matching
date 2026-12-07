@@ -27,7 +27,7 @@ glabel func_0028DD60
     /* 18DF18 0028DD98 FEF10D0C */  jal        func_0037C7F8
     /* 18DF1C 0028DD9C 4F00A627 */   addiu     $a2, $sp, 0x4F
     /* 18DF20 0028DDA0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 18DF24 0028DDA4 9645150C */  jal        func_00551658
+    /* 18DF24 0028DDA4 9645150C */  jal        strcmp
     /* 18DF28 0028DDA8 E0BA8527 */   addiu     $a1, $gp, %gp_rel(D_00666CD0)
     /* 18DF2C 0028DDAC 06004014 */  bnez       $v0, .L0028DDC8
     /* 18DF30 0028DDB0 2900053C */   lui       $a1, %hi(func_00291BA0)

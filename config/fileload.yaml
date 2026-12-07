@@ -13,12 +13,12 @@ options:
   asm_path: asm/fileload
   src_path: src/fileload
   build_path: build
-  ld_script_path: build/fileload/fileload.ld
+  ld_script_path: linker/fileload/fileload.ld
   symbol_addrs_path:
     - build/main/main_symbols.txt
     - config/symbol_addrs.fileload.txt
-  undefined_funcs_auto_path: build/fileload/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/fileload/undefined_syms_auto.txt
+  undefined_funcs_auto_path: linker/fileload/undefined_funcs_auto.txt
+  undefined_syms_auto_path: linker/fileload/undefined_syms_auto.txt
 
   # the main executable's
   gp_value: 0x0066B1F0

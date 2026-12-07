@@ -57,7 +57,7 @@ glabel func_0054E8D0
     /* 44EAFC 0054E97C 0C002526 */  addiu      $a1, $s1, 0xC
     /* 44EB00 0054E980 80300600 */  sll        $a2, $a2, 2
     /* 44EB04 0054E984 0C000426 */  addiu      $a0, $s0, 0xC
-    /* 44EB08 0054E988 2C39150C */  jal        func_0054E4B0
+    /* 44EB08 0054E988 2C39150C */  jal        memcpy
     /* 44EB0C 0054E98C 0800C624 */   addiu     $a2, $a2, 0x8
     /* 44EB10 0054E990 2D208002 */  daddu      $a0, $s4, $zero
     /* 44EB14 0054E994 2D282002 */  daddu      $a1, $s1, $zero

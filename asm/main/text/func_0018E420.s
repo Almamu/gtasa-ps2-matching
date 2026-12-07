@@ -255,7 +255,7 @@ glabel func_0018E420
     /* 8E910 0018E790 A45E0F0C */  jal        func_003D7A90
     /* 8E914 0018E794 2D202002 */   daddu     $a0, $s1, $zero
     /* 8E918 0018E798 24008426 */  addiu      $a0, $s4, 0x24
-    /* 8E91C 0018E79C E845150C */  jal        func_005517A0
+    /* 8E91C 0018E79C E845150C */  jal        strcpy
     /* 8E920 0018E7A0 509E8527 */   addiu     $a1, $gp, %gp_rel(D_00665040)
     /* 8E924 0018E7A4 01000224 */  addiu      $v0, $zero, 0x1
     /* 8E928 0018E7A8 E41A0F0C */  jal        func_003C6B90

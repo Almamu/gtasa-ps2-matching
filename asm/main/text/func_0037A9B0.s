@@ -108,7 +108,7 @@ glabel func_0037A9B0
     /* 27AC98 0037AB18 2D204002 */  daddu      $a0, $s2, $zero
     /* 27AC9C 0037AB1C 2D282002 */  daddu      $a1, $s1, $zero
     /* 27ACA0 0037AB20 2D308002 */  daddu      $a2, $s4, $zero
-    /* 27ACA4 0037AB24 2C39150C */  jal        func_0054E4B0
+    /* 27ACA4 0037AB24 2C39150C */  jal        memcpy
     /* 27ACA8 0037AB28 21905402 */   addu      $s2, $s2, $s4
   .L0037AB2C:
     /* 27ACAC 0037AB2C 1800A28E */  lw         $v0, 0x18($s5)

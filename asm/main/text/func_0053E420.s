@@ -14,7 +14,7 @@ glabel func_0053E420
     /* 43E5A4 0053E424 2D20C000 */  daddu      $a0, $a2, $zero
     /* 43E5A8 0053E428 03008010 */  beqz       $a0, .L0053E438
     /* 43E5AC 0053E42C 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 43E5B0 0053E430 FAF4140C */  jal        func_0053D3E8
+    /* 43E5B0 0053E430 FAF4140C */  jal        serialPutchar
     /* 43E5B4 0053E434 00000000 */   nop
   .L0053E438:
     /* 43E5B8 0053E438 0000BFDF */  ld         $ra, 0x0($sp)

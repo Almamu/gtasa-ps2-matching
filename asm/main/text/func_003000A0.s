@@ -14,14 +14,14 @@ glabel func_003000A0
     /* 200224 003000A4 2000BFFF */  sd         $ra, 0x20($sp)
     /* 200228 003000A8 1000B07F */  sq         $s0, 0x10($sp)
     /* 20022C 003000AC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 200230 003000B0 98FB140C */  jal        func_0053EE60
+    /* 200230 003000B0 98FB140C */  jal        sceSifInitRpc
     /* 200234 003000B4 2D200000 */   daddu     $a0, $zero, $zero
   .L003000B8:
     /* 200238 003000B8 8200043C */  lui        $a0, %hi(D_0081B2C0)
     /* 20023C 003000BC 6865023C */  lui        $v0, (0x65686577 >> 16)
     /* 200240 003000C0 C0B28424 */  addiu      $a0, $a0, %lo(D_0081B2C0)
     /* 200244 003000C4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 200248 003000C8 82FD140C */  jal        func_0053F608
+    /* 200248 003000C8 82FD140C */  jal        sceSifBindRpc
     /* 20024C 003000CC 77654534 */   ori       $a1, $v0, (0x65686577 & 0xFFFF)
     /* 200250 003000D0 8200013C */  lui        $at, %hi(D_0081B2E4)
     /* 200254 003000D4 E4B2228C */  lw         $v0, %lo(D_0081B2E4)($at)
@@ -38,7 +38,7 @@ glabel func_003000A0
     /* 200280 00300100 2D480000 */  daddu      $t1, $zero, $zero
     /* 200284 00300104 2D500000 */  daddu      $t2, $zero, $zero
     /* 200288 00300108 2D580000 */  daddu      $t3, $zero, $zero
-    /* 20028C 0030010C FAFD140C */  jal        func_0053F7E8
+    /* 20028C 0030010C FAFD140C */  jal        sceSifCallRpc
     /* 200290 00300110 0000A0FF */   sd        $zero, 0x0($sp)
     /* 200294 00300114 2000BFDF */  ld         $ra, 0x20($sp)
     /* 200298 00300118 1000B07B */  lq         $s0, 0x10($sp)

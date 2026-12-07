@@ -64,8 +64,9 @@ def main() -> None:
 
     header, _, _ = text.partition("\nsegments:\n")
     header = re.sub(r"\A(#[^\n]*\n)+", "", header)
-    # build/analysis/asm/<target> -> asm/<target>, build/analysis/<target>/... -> build/<target>/...
-    header = header.replace("build/analysis/asm/", "asm/").replace("build/analysis/", "build/")
+    # build/analysis/asm/<target> -> asm/<target>; build/analysis/<target>/... (linker script, its undefined symbols)
+    # -> linker/<target>/..., committed so builds don't need the game to run splat
+    header = header.replace("build/analysis/asm/", "asm/").replace("build/analysis/", "linker/")
     header = re.sub(r"(?m)^  base_path: .*$", "  base_path: ..", header)
 
     out = [

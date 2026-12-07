@@ -20,7 +20,7 @@ glabel func_005503B0
     /* 45054C 005503CC 2D28C000 */  daddu      $a1, $a2, $zero
     /* 450550 005503D0 2D30E000 */  daddu      $a2, $a3, $zero
     /* 450554 005503D4 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 450558 005503D8 BAEF140C */  jal        func_0053BEE8
+    /* 450558 005503D8 BAEF140C */  jal        read
     /* 45055C 005503DC 000020AE */   sw        $zero, 0x0($s1)
     /* 450560 005503E0 2D184000 */  daddu      $v1, $v0, $zero
     /* 450564 005503E4 FFFF0424 */  addiu      $a0, $zero, -0x1

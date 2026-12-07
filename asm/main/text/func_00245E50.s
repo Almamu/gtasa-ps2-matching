@@ -17,13 +17,13 @@ glabel func_00245E50
     /* 145FE0 00245E60 0000B07F */  sq         $s0, 0x0($sp)
     /* 145FE4 00245E64 E8A4A524 */  addiu      $a1, $a1, %lo(D_005FA4E8)
     /* 145FE8 00245E68 6000103C */  lui        $s0, %hi(D_005FA4D8)
-    /* 145FEC 00245E6C E845150C */  jal        func_005517A0
+    /* 145FEC 00245E6C E845150C */  jal        strcpy
     /* 145FF0 00245E70 D8A41026 */   addiu     $s0, $s0, %lo(D_005FA4D8)
     /* 145FF4 00245E74 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 145FF8 00245E78 E644150C */  jal        func_00551398
+    /* 145FF8 00245E78 E644150C */  jal        strcat
     /* 145FFC 00245E7C A0B08527 */   addiu     $a1, $gp, %gp_rel(D_00666290)
     /* 146000 00245E80 2D280002 */  daddu      $a1, $s0, $zero
-    /* 146004 00245E84 E644150C */  jal        func_00551398
+    /* 146004 00245E84 E644150C */  jal        strcat
     /* 146008 00245E88 2001A427 */   addiu     $a0, $sp, 0x120
     /* 14600C 00245E8C 6000043C */  lui        $a0, %hi(D_005FA4F8)
     /* 146010 00245E90 2001A527 */  addiu      $a1, $sp, 0x120
@@ -31,7 +31,7 @@ glabel func_00245E50
     /* 146018 00245E98 F8A48424 */   addiu     $a0, $a0, %lo(D_005FA4F8)
     /* 14601C 00245E9C 2001A427 */  addiu      $a0, $sp, 0x120
     /* 146020 00245EA0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 146024 00245EA4 A812150C */  jal        func_00544AA0
+    /* 146024 00245EA4 A812150C */  jal        sceSifLoadModule
     /* 146028 00245EA8 2D300000 */   daddu     $a2, $zero, $zero
     /* 14602C 00245EAC 0C004104 */  bgez       $v0, .L00245EE0
     /* 146030 00245EB0 00000000 */   nop
@@ -43,7 +43,7 @@ glabel func_00245E50
     /* 146044 00245EC4 2001A527 */   addiu     $a1, $sp, 0x120
     /* 146048 00245EC8 2001A427 */  addiu      $a0, $sp, 0x120
     /* 14604C 00245ECC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 146050 00245ED0 A812150C */  jal        func_00544AA0
+    /* 146050 00245ED0 A812150C */  jal        sceSifLoadModule
     /* 146054 00245ED4 2D300000 */   daddu     $a2, $zero, $zero
     /* 146058 00245ED8 F7FF4004 */  bltz       $v0, .L00245EB8
     /* 14605C 00245EDC 00000000 */   nop
@@ -52,13 +52,13 @@ glabel func_00245E50
     /* 146064 00245EE4 6000103C */  lui        $s0, %hi(D_005FA528)
     /* 146068 00245EE8 2000A427 */  addiu      $a0, $sp, 0x20
     /* 14606C 00245EEC 38A5A524 */  addiu      $a1, $a1, %lo(D_005FA538)
-    /* 146070 00245EF0 E845150C */  jal        func_005517A0
+    /* 146070 00245EF0 E845150C */  jal        strcpy
     /* 146074 00245EF4 28A51026 */   addiu     $s0, $s0, %lo(D_005FA528)
     /* 146078 00245EF8 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 14607C 00245EFC E644150C */  jal        func_00551398
+    /* 14607C 00245EFC E644150C */  jal        strcat
     /* 146080 00245F00 A8B08527 */   addiu     $a1, $gp, %gp_rel(D_00666298)
     /* 146084 00245F04 2D280002 */  daddu      $a1, $s0, $zero
-    /* 146088 00245F08 E644150C */  jal        func_00551398
+    /* 146088 00245F08 E644150C */  jal        strcat
     /* 14608C 00245F0C 2000A427 */   addiu     $a0, $sp, 0x20
     /* 146090 00245F10 6000043C */  lui        $a0, %hi(D_005FA548)
     /* 146094 00245F14 2000A527 */  addiu      $a1, $sp, 0x20
@@ -66,7 +66,7 @@ glabel func_00245E50
     /* 14609C 00245F1C 48A58424 */   addiu     $a0, $a0, %lo(D_005FA548)
     /* 1460A0 00245F20 2000A427 */  addiu      $a0, $sp, 0x20
     /* 1460A4 00245F24 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1460A8 00245F28 A812150C */  jal        func_00544AA0
+    /* 1460A8 00245F28 A812150C */  jal        sceSifLoadModule
     /* 1460AC 00245F2C 2D300000 */   daddu     $a2, $zero, $zero
     /* 1460B0 00245F30 0B004104 */  bgez       $v0, .L00245F60
     /* 1460B4 00245F34 00000000 */   nop
@@ -77,7 +77,7 @@ glabel func_00245E50
     /* 1460C4 00245F44 2000A527 */   addiu     $a1, $sp, 0x20
     /* 1460C8 00245F48 2000A427 */  addiu      $a0, $sp, 0x20
     /* 1460CC 00245F4C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1460D0 00245F50 A812150C */  jal        func_00544AA0
+    /* 1460D0 00245F50 A812150C */  jal        sceSifLoadModule
     /* 1460D4 00245F54 2D300000 */   daddu     $a2, $zero, $zero
     /* 1460D8 00245F58 F7FF4004 */  bltz       $v0, .L00245F38
     /* 1460DC 00245F5C 00000000 */   nop

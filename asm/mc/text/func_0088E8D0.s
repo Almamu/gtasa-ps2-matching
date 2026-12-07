@@ -96,7 +96,7 @@ glabel func_0088E8D0
     /* 1084 0088EA04 CC12828F */  lw         $v0, 0x12CC($gp) /* Failed to symbolize address 0x0066C4BC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1088 0088EA08 C0128527 */  addiu      $a1, $gp, %gp_rel(D_0066C4B0.NON_MATCHING)
     /* 108C 0088EA0C 04000624 */  addiu      $a2, $zero, 0x4
-    /* 1090 0088EA10 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* 1090 0088EA10 2C39150C */  jal        memcpy.NON_MATCHING
     /* 1094 0088EA14 21206200 */   addu      $a0, $v1, $v0
     /* 1098 0088EA18 CC12828F */  lw         $v0, 0x12CC($gp) /* Failed to symbolize address 0x0066C4BC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 109C 0088EA1C 04004224 */  addiu      $v0, $v0, 0x4
@@ -117,7 +117,7 @@ glabel func_0088E8D0
     /* 10D4 0088EA54 8400053C */  lui        $a1, %hi(D_0083D430.NON_MATCHING)
     /* 10D8 0088EA58 50D48424 */  addiu      $a0, $a0, %lo(D_0083D450.NON_MATCHING)
     /* 10DC 0088EA5C 30D4A524 */  addiu      $a1, $a1, %lo(D_0083D430.NON_MATCHING)
-    /* 10E0 0088EA60 A047150C */  jal        func_00551E80.NON_MATCHING
+    /* 10E0 0088EA60 A047150C */  jal        strncpy.NON_MATCHING
     /* 10E4 0088EA64 1D000624 */   addiu     $a2, $zero, 0x1D
     /* 10E8 0088EA68 01000324 */  addiu      $v1, $zero, 0x1
     /* 10EC 0088EA6C 2D100000 */  daddu      $v0, $zero, $zero

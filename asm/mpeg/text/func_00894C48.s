@@ -151,7 +151,7 @@ glabel func_00894C48
     /* 74DC 00894E5C 0800688E */  lw         $t0, 0x8($s3)
     /* 74E0 00894E60 28D8C624 */  addiu      $a2, $a2, %lo(D_0089D828)
     /* 74E4 00894E64 2D20A003 */  daddu      $a0, $sp, $zero
-    /* 74E8 00894E68 34F9140C */  jal        func_0053E4D0.NON_MATCHING
+    /* 74E8 00894E68 34F9140C */  jal        sceSnprintf.NON_MATCHING
     /* 74EC 00894E6C 00010524 */   addiu     $a1, $zero, 0x100
     /* 74F0 00894E70 2D204002 */  daddu      $a0, $s2, $zero
     /* 74F4 00894E74 2863220C */  jal        func_00898CA0

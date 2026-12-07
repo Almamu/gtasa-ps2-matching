@@ -14,7 +14,7 @@ glabel func_0054C398
     /* 44C51C 0054C39C 2000B0FF */  sd         $s0, 0x20($sp)
     /* 44C520 0054C3A0 2D80A000 */  daddu      $s0, $a1, $zero
     /* 44C524 0054C3A4 2800BFFF */  sd         $ra, 0x28($sp)
-    /* 44C528 0054C3A8 2E46150C */  jal        func_005518B8
+    /* 44C528 0054C3A8 2E46150C */  jal        strlen
     /* 44C52C 0054C3AC 1000A4AF */   sw        $a0, 0x10($sp)
     /* 44C530 0054C3B0 1000A327 */  addiu      $v1, $sp, 0x10
     /* 44C534 0054C3B4 2D28A003 */  daddu      $a1, $sp, $zero

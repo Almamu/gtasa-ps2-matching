@@ -55,7 +55,7 @@ glabel func_00108900
     /* 8B18 00108998 01004224 */  addiu      $v0, $v0, 0x1
     /* 8B1C 0010899C 21806400 */  addu       $s0, $v1, $a0
     /* 8B20 001089A0 B80082AF */  sw         $v0, %gp_rel(D_0066B2A8)($gp)
-    /* 8B24 001089A4 A047150C */  jal        func_00551E80
+    /* 8B24 001089A4 A047150C */  jal        strncpy
     /* 8B28 001089A8 2D200002 */   daddu     $a0, $s0, $zero
     /* 8B2C 001089AC 5F00113C */  lui        $s1, %hi(D_005F56B0)
     /* 8B30 001089B0 180000AE */  sw         $zero, 0x18($s0)

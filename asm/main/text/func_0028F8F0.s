@@ -16,7 +16,7 @@ glabel func_0028F8F0
     /* 18FA7C 0028F8FC 1000B17F */  sq         $s1, 0x10($sp)
     /* 18FA80 0028F900 2D908000 */  daddu      $s2, $a0, $zero
     /* 18FA84 0028F904 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 18FA88 0028F908 2E46150C */  jal        func_005518B8
+    /* 18FA88 0028F908 2E46150C */  jal        strlen
     /* 18FA8C 0028F90C 0000B07F */   sq        $s0, 0x0($sp)
     /* 18FA90 0028F910 21185200 */  addu       $v1, $v0, $s2
     /* 18FA94 0028F914 6500043C */  lui        $a0, %hi(D_00654C41)
@@ -48,7 +48,7 @@ glabel func_0028F8F0
   .L0028F978:
     /* 18FAF8 0028F978 2D284002 */  daddu      $a1, $s2, $zero
     /* 18FAFC 0028F97C 01000626 */  addiu      $a2, $s0, 0x1
-    /* 18FB00 0028F980 A047150C */  jal        func_00551E80
+    /* 18FB00 0028F980 A047150C */  jal        strncpy
     /* 18FB04 0028F984 4000A427 */   addiu     $a0, $sp, 0x40
     /* 18FB08 0028F988 01000226 */  addiu      $v0, $s0, 0x1
     /* 18FB0C 0028F98C 4000A427 */  addiu      $a0, $sp, 0x40

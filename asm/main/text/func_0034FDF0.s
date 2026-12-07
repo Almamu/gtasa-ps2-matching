@@ -28,9 +28,9 @@ glabel func_0034FDF0
     /* 24FFAC 0034FE2C 00E04248 */  cfc2.ni    $v0, $vi28
     /* 24FFB0 0034FE30 02004234 */  ori        $v0, $v0, 0x2
     /* 24FFB4 0034FE34 00E0C248 */  ctc2.ni    $v0, $vi28
-    /* 24FFB8 0034FE38 4C1F150C */  jal        func_00547D30
+    /* 24FFB8 0034FE38 4C1F150C */  jal        sceGsResetPath
     /* 24FFBC 0034FE3C 00000000 */   nop
-    /* 24FFC0 0034FE40 5227150C */  jal        func_00549D48
+    /* 24FFC0 0034FE40 5227150C */  jal        sceDmaReset
     /* 24FFC4 0034FE44 01000424 */   addiu     $a0, $zero, 0x1
     /* 24FFC8 0034FE48 0000BFDF */  ld         $ra, 0x0($sp)
     /* 24FFCC 0034FE4C 0800E003 */  jr         $ra

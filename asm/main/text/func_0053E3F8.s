@@ -14,7 +14,7 @@ glabel func_0053E3F8
     /* 43E57C 0053E3FC 2D20C000 */  daddu      $a0, $a2, $zero
     /* 43E580 0053E400 03008010 */  beqz       $a0, .L0053E410
     /* 43E584 0053E404 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 43E588 0053E408 CEF4140C */  jal        func_0053D338
+    /* 43E588 0053E408 CEF4140C */  jal        deci2Putchar
     /* 43E58C 0053E40C 00000000 */   nop
   .L0053E410:
     /* 43E590 0053E410 0000BFDF */  ld         $ra, 0x0($sp)

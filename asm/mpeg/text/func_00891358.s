@@ -74,7 +74,7 @@ glabel func_00891358
   .L00891448:
     /* 3AC8 00891448 A0051126 */  addiu      $s1, $s0, 0x5A0
   .L0089144C:
-    /* 3ACC 0089144C 5816150C */  jal        func_00545960.NON_MATCHING
+    /* 3ACC 0089144C 5816150C */  jal        DIntr.NON_MATCHING
     /* 3AD0 00891450 00000000 */   nop
     /* 3AD4 00891454 0F000000 */  sync
     /* 3AD8 00891458 2008068E */  lw         $a2, 0x820($s0)

@@ -25,11 +25,11 @@ glabel func_005578C0
     /* 457A70 005578F0 6B000010 */  b          .L00557AA0
     /* 457A74 005578F4 00000000 */   nop
   .L005578F8:
-    /* 457A78 005578F8 46F2140C */  jal        func_0053C918
+    /* 457A78 005578F8 46F2140C */  jal        DelayThread
     /* 457A7C 005578FC E8030424 */   addiu     $a0, $zero, 0x3E8
   .L00557900:
     /* 457A80 00557900 0C970134 */  ori        $at, $zero, 0x970C
-    /* 457A84 00557904 7AFE140C */  jal        func_0053F9E8
+    /* 457A84 00557904 7AFE140C */  jal        sceSifCheckStatRpc
     /* 457A88 00557908 21204102 */   addu      $a0, $s2, $at
     /* 457A8C 0055790C FAFF4014 */  bnez       $v0, .L005578F8
     /* 457A90 00557910 00000000 */   nop
@@ -45,7 +45,7 @@ glabel func_005578C0
     /* 457AB8 00557938 21084100 */  addu       $at, $v0, $at
     /* 457ABC 0055793C 94056524 */  addiu      $a1, $v1, 0x594
     /* 457AC0 00557940 8A902294 */  lhu        $v0, -0x6F76($at)
-    /* 457AC4 00557944 2C39150C */  jal        func_0054E4B0
+    /* 457AC4 00557944 2C39150C */  jal        memcpy
     /* 457AC8 00557948 40300200 */   sll       $a2, $v0, 1
     /* 457ACC 0055794C 00000000 */  nop
   .L00557950:
@@ -106,16 +106,16 @@ glabel func_005578C0
     /* 457B98 00557A18 62004392 */  lbu        $v1, 0x62($s2)
     /* 457B9C 00557A1C 20006014 */  bnez       $v1, .L00557AA0
     /* 457BA0 00557A20 0C970134 */   ori       $at, $zero, 0x970C
-    /* 457BA4 00557A24 7AFE140C */  jal        func_0053F9E8
+    /* 457BA4 00557A24 7AFE140C */  jal        sceSifCheckStatRpc
     /* 457BA8 00557A28 21204102 */   addu      $a0, $s2, $at
     /* 457BAC 00557A2C 0A004010 */  beqz       $v0, .L00557A58
     /* 457BB0 00557A30 00000000 */   nop
     /* 457BB4 00557A34 00000000 */  nop
   .L00557A38:
-    /* 457BB8 00557A38 46F2140C */  jal        func_0053C918
+    /* 457BB8 00557A38 46F2140C */  jal        DelayThread
     /* 457BBC 00557A3C E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 457BC0 00557A40 0C970134 */  ori        $at, $zero, 0x970C
-    /* 457BC4 00557A44 7AFE140C */  jal        func_0053F9E8
+    /* 457BC4 00557A44 7AFE140C */  jal        sceSifCheckStatRpc
     /* 457BC8 00557A48 21204102 */   addu      $a0, $s2, $at
     /* 457BCC 00557A4C FAFF4014 */  bnez       $v0, .L00557A38
     /* 457BD0 00557A50 00000000 */   nop
@@ -135,7 +135,7 @@ glabel func_005578C0
     /* 457C04 00557A84 21106200 */  addu       $v0, $v1, $v0
     /* 457C08 00557A88 40110200 */  sll        $v0, $v0, 5
     /* 457C0C 00557A8C 21104202 */  addu       $v0, $s2, $v0
-    /* 457C10 00557A90 2C39150C */  jal        func_0054E4B0
+    /* 457C10 00557A90 2C39150C */  jal        memcpy
     /* 457C14 00557A94 C8004424 */   addiu     $a0, $v0, 0xC8
   .L00557A98:
     /* 457C18 00557A98 01000324 */  addiu      $v1, $zero, 0x1

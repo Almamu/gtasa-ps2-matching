@@ -26,7 +26,7 @@ glabel func_0036C8E8
     /* 26CA9C 0036C91C 28000624 */  addiu      $a2, $zero, 0x28
     /* 26CAA0 0036C920 A000B07F */  sq         $s0, 0xA0($sp)
     /* 26CAA4 0036C924 01001224 */  addiu      $s2, $zero, 0x1
-    /* 26CAA8 0036C928 9A39150C */  jal        func_0054E668
+    /* 26CAA8 0036C928 9A39150C */  jal        memset
     /* 26CAAC 0036C92C 2C00908E */   lw        $s0, 0x2C($s4)
     /* 26CAB0 0036C930 2100032E */  sltiu      $v1, $s0, 0x21
     /* 26CAB4 0036C934 0A006054 */  bnel       $v1, $zero, .L0036C960

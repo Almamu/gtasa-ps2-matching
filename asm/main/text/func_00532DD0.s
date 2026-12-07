@@ -48,7 +48,7 @@ glabel func_00532DD0
     /* 432FD8 00532E58 0400D0AC */  sw         $s0, 0x4($a2)
     /* 432FDC 00532E5C 2D202002 */  daddu      $a0, $s1, $zero
     /* 432FE0 00532E60 0800C2AC */  sw         $v0, 0x8($a2)
-    /* 432FE4 00532E64 94C8140C */  jal        func_00532250
+    /* 432FE4 00532E64 94C8140C */  jal        _send_to_iop
     /* 432FE8 00532E68 2D284002 */   daddu     $a1, $s2, $zero
     /* 432FEC 00532E6C 01004238 */  xori       $v0, $v0, 0x1
     /* 432FF0 00532E70 0B800200 */  movn       $s0, $zero, $v0

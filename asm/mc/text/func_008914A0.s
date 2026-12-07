@@ -41,7 +41,7 @@ glabel func_008914A0
     /* 3B8C 0089150C 4B0020A2 */  sb         $zero, 0x4B($s1)
     /* 3B90 00891510 4C0020A2 */  sb         $zero, 0x4C($s1)
     /* 3B94 00891514 4D0020A2 */  sb         $zero, 0x4D($s1)
-    /* 3B98 00891518 9A39150C */  jal        func_0054E668.NON_MATCHING
+    /* 3B98 00891518 9A39150C */  jal        memset.NON_MATCHING
     /* 3B9C 0089151C 4E0020A6 */   sh        $zero, 0x4E($s1)
     /* 3BA0 00891520 01001026 */  addiu      $s0, $s0, 0x1
     /* 3BA4 00891524 1800032A */  slti       $v1, $s0, 0x18

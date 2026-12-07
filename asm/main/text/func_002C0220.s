@@ -104,7 +104,7 @@ glabel func_002C0220
     /* 1C04EC 002C036C 65004128 */  slti       $at, $v0, 0x65
     /* 1C04F0 002C0370 03002014 */  bnez       $at, .L002C0380
     /* 1C04F4 002C0374 03000224 */   addiu     $v0, $zero, 0x3
-    /* 1C04F8 002C0378 9676140C */  jal        func_0051DA58
+    /* 1C04F8 002C0378 9676140C */  jal        sceCdBreak
     /* 1C04FC 002C037C 000062AE */   sw        $v0, 0x0($s3)
   .L002C0380:
     /* 1C0500 002C0380 6C000C0C */  jal        func_003001B0

@@ -38,7 +38,7 @@ glabel func_004DB290
     /* 3DB474 004DB2F4 10000426 */  addiu      $a0, $s0, 0x10
     /* 3DB478 004DB2F8 2A0043A4 */  sh         $v1, 0x2A($v0)
     /* 3DB47C 004DB2FC 2C0040A0 */  sb         $zero, 0x2C($v0)
-    /* 3DB480 004DB300 E845150C */  jal        func_005517A0
+    /* 3DB480 004DB300 E845150C */  jal        strcpy
     /* 3DB484 004DB304 310040A0 */   sb        $zero, 0x31($v0)
     /* 3DB488 004DB308 01000224 */  addiu      $v0, $zero, 0x1
     /* 3DB48C 004DB30C 2F0002A2 */  sb         $v0, 0x2F($s0)

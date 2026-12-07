@@ -38,16 +38,16 @@ glabel func_0089C820
     /* EF00 0089C880 2A105502 */  slt        $v0, $s2, $s5
     /* EF04 0089C884 0E004014 */  bnez       $v0, .L0089C8C0
     /* EF08 0089C888 2D286002 */   daddu     $a1, $s3, $zero
-    /* EF0C 0089C88C 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* EF0C 0089C88C 2C39150C */  jal        memcpy.NON_MATCHING
     /* EF10 0089C890 2D30A002 */   daddu     $a2, $s5, $zero
     /* EF14 0089C894 21287502 */  addu       $a1, $s3, $s5
     /* EF18 0089C898 23305502 */  subu       $a2, $s2, $s5
-    /* EF1C 0089C89C 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* EF1C 0089C89C 2C39150C */  jal        memcpy.NON_MATCHING
     /* EF20 0089C8A0 2D208002 */   daddu     $a0, $s4, $zero
     /* EF24 0089C8A4 21109202 */  addu       $v0, $s4, $s2
     /* EF28 0089C8A8 2D282002 */  daddu      $a1, $s1, $zero
     /* EF2C 0089C8AC 23205500 */  subu       $a0, $v0, $s5
-    /* EF30 0089C8B0 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* EF30 0089C8B0 2C39150C */  jal        memcpy.NON_MATCHING
     /* EF34 0089C8B4 2D300002 */   daddu     $a2, $s0, $zero
     /* EF38 0089C8B8 1B000010 */  b          .L0089C928
     /* EF3C 0089C8BC 00000000 */   nop
@@ -56,27 +56,27 @@ glabel func_0089C820
     /* EF44 0089C8C4 2A101702 */  slt        $v0, $s0, $s7
     /* EF48 0089C8C8 0F004014 */  bnez       $v0, .L0089C908
     /* EF4C 0089C8CC 2D286002 */   daddu     $a1, $s3, $zero
-    /* EF50 0089C8D0 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* EF50 0089C8D0 2C39150C */  jal        memcpy.NON_MATCHING
     /* EF54 0089C8D4 2D304002 */   daddu     $a2, $s2, $zero
     /* EF58 0089C8D8 2120D202 */  addu       $a0, $s6, $s2
     /* EF5C 0089C8DC 2D282002 */  daddu      $a1, $s1, $zero
-    /* EF60 0089C8E0 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* EF60 0089C8E0 2C39150C */  jal        memcpy.NON_MATCHING
     /* EF64 0089C8E4 2D30E002 */   daddu     $a2, $s7, $zero
     /* EF68 0089C8E8 21103502 */  addu       $v0, $s1, $s5
     /* EF6C 0089C8EC 23301702 */  subu       $a2, $s0, $s7
     /* EF70 0089C8F0 23285200 */  subu       $a1, $v0, $s2
-    /* EF74 0089C8F4 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* EF74 0089C8F4 2C39150C */  jal        memcpy.NON_MATCHING
     /* EF78 0089C8F8 2D208002 */   daddu     $a0, $s4, $zero
     /* EF7C 0089C8FC 0A000010 */  b          .L0089C928
     /* EF80 0089C900 00000000 */   nop
     /* EF84 0089C904 00000000 */  nop
   .L0089C908:
     /* EF88 0089C908 2D286002 */  daddu      $a1, $s3, $zero
-    /* EF8C 0089C90C 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* EF8C 0089C90C 2C39150C */  jal        memcpy.NON_MATCHING
     /* EF90 0089C910 2D304002 */   daddu     $a2, $s2, $zero
     /* EF94 0089C914 2120D202 */  addu       $a0, $s6, $s2
     /* EF98 0089C918 2D282002 */  daddu      $a1, $s1, $zero
-    /* EF9C 0089C91C 2C39150C */  jal        func_0054E4B0.NON_MATCHING
+    /* EF9C 0089C91C 2C39150C */  jal        memcpy.NON_MATCHING
     /* EFA0 0089C920 2D300002 */   daddu     $a2, $s0, $zero
     /* EFA4 0089C924 00000000 */  nop
   .L0089C928:

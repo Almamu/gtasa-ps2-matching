@@ -57,14 +57,14 @@ glabel func_0017F0D0
   .L0017F178:
     /* 7F2F8 0017F178 6000053C */  lui        $a1, %hi(D_005F8AF0)
     /* 7F2FC 0017F17C D001A427 */  addiu      $a0, $sp, 0x1D0
-    /* 7F300 0017F180 E845150C */  jal        func_005517A0
+    /* 7F300 0017F180 E845150C */  jal        strcpy
     /* 7F304 0017F184 F08AA524 */   addiu     $a1, $a1, %lo(D_005F8AF0)
     /* 7F308 0017F188 05000010 */  b          .L0017F1A0
     /* 7F30C 0017F18C 00000000 */   nop
   .L0017F190:
     /* 7F310 0017F190 6000053C */  lui        $a1, %hi(D_005F8B00)
     /* 7F314 0017F194 D001A427 */  addiu      $a0, $sp, 0x1D0
-    /* 7F318 0017F198 E845150C */  jal        func_005517A0
+    /* 7F318 0017F198 E845150C */  jal        strcpy
     /* 7F31C 0017F19C 008BA524 */   addiu     $a1, $a1, %lo(D_005F8B00)
   .L0017F1A0:
     /* 7F320 0017F1A0 D001A427 */  addiu      $a0, $sp, 0x1D0
