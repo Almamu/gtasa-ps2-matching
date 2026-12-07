@@ -60,8 +60,9 @@ placed at `_overlay_load + 0x40`.
 ### Decompiling a function
 
 Change its line in `config/<target>.yaml` from `asm` to `c` (or `cpp`) and write `src/<name>.c`; consecutive
-symbols that make a translation unit can be merged into one line. **Compiling C isn't wired up yet**: it needs
-the Metrowerks compiler the game was built with (MW MIPS C Compiler 2.4.1.01).
+symbols that make a translation unit can be merged into one line. **Compiling C isn't wired up yet**. The compiler is
+Metrowerks CodeWarrior for PS2 3.0 build 52, at `-O4,p` or `-O4` depending on the file (see docs/compiler.md,
+`tools/fetch-compilers.py`).
 
 `tools/build.py --analyze` regenerates `config/<target>.yaml` from scratch and would undo those edits. Use
 `--split` once work starts on a target.
@@ -90,6 +91,7 @@ the Metrowerks compiler the game was built with (MW MIPS C Compiler 2.4.1.01).
 - IOP modules (`CDSTREAM.IRX`, `IOPAUDIO.IRX`) aren't set up.
 - The ELF header and overlay headers are copied as binary; for non-matching builds they'd need generating
   (sizes, entry point).
-- Compiling C/C++ with the original compiler.
+- Compiling C/C++ in the build: the compiler is identified (Metrowerks 3.0 build 52, see docs/compiler.md) but
+  `tools/build.py` doesn't run it yet.
 - Data boundaries come from spimdisasm's heuristics. Some "variables" are fragments of one, and false
   references inside data may remain.

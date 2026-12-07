@@ -14,6 +14,9 @@ in
 
     # assembling the disassembly back into objects, and objdump for comparing against the original
     mipsBinutils
+
+    # runs the original Windows Metrowerks compilers (mwccps2.exe, tools/fetch-compilers.py)
+    wibo
   ];
 
   # splat splits the binaries and spimdisasm (driven by splat) disassembles them with symbolic references;
