@@ -1,0 +1,1 @@
+// Known symbols of JPEG.PM

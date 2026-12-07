@@ -1,0 +1,54 @@
+# Analysis config of CREDITS.PM (MWo3 overlay 2, "credits.pm"), written by tools/gen-overlay-configs.py from its header.
+# Its output is only used by tools/gen-split.py to write config/credits.yaml, one file per function and variable.
+name: CREDITS.PM
+sha1: 9dbb1c1764584041436f7426fbe9c3635ef90f23
+options:
+  basename: credits
+  target_path: iso/CREDITS.PM
+  base_path: ../..
+  platform: ps2
+  compiler: MWCCPS2
+
+  asm_path: build/analysis/asm/credits
+  src_path: src/credits
+  build_path: build
+  ld_script_path: build/analysis/credits/credits.ld
+  symbol_addrs_path:
+    - build/main/main_symbols.txt
+    - config/symbol_addrs.credits.txt
+  undefined_funcs_auto_path: build/analysis/credits/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/analysis/credits/undefined_syms_auto.txt
+
+  # the main executable's
+  gp_value: 0x0066B1F0
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+
+  find_file_boundaries: False
+  create_c_files: False
+  disasm_unknown: True
+  asm_inc_header: |
+    .set noat
+    .set noreorder
+
+  ld_align_segment_vram_end: False
+  ld_align_section_vram_end: False
+  subalign: null
+
+  # .data is split around the static initialiser table: the part before is typed rodata (see below), the part
+  # after plain data, and this order keeps the three in place
+  section_order: [".text", ".rodata", ".ctor", ".data", ".sdata", ".sbss", ".bss"]
+
+segments:
+  # MWo3 header: id, load address, section sizes, static initialiser table
+  - [0x0, databin, credits_header] # its .bin lands in assets/, shared by every target: the name must be unique
+
+  - name: credits
+    type: code
+    start: 0x40
+    vram: 0x0088D9C0
+    align: 4
+    subsegments:
+      - [0x40, asm, text]
+
+  - [0x7180]

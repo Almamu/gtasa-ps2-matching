@@ -1,0 +1,112 @@
+# Analysis config: one subsegment per region. Its output (build/analysis/asm) is only used by tools/gen-split.py to
+# find every function and variable, and write config/SLES_525.41.yaml with one subsegment (one file) per symbol.
+name: SLES_525.41 (GTA San Andreas, PAL v1.03)
+sha1: 38c36bb512abbddc0a83282d7cf8d8b0505efa13
+options:
+  basename: SLES_525.41
+  target_path: iso/SLES_525.41
+  base_path: ../..
+  platform: ps2
+  compiler: MWCCPS2
+
+  asm_path: build/analysis/asm/main
+  src_path: src
+  build_path: build
+  ld_script_path: build/analysis/main/SLES_525.41.ld
+  symbol_addrs_path:
+    - config/symbol_addrs.txt
+    - config/symbol_addrs.jtbl.txt
+    - config/symbol_addrs.funcs.txt
+    - config/symbol_addrs.vu.txt
+    - config/symbol_addrs.overlay-refs.txt
+  undefined_funcs_auto_path: build/analysis/main/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/analysis/main/undefined_syms_auto.txt
+
+  # from .reginfo, and what crt0 loads into $gp
+  gp_value: 0x0066B1F0
+
+  # nothing in the executable is Japanese; the default lets floats like 0.05 (CD CC 4C 3D) pass for Shift-JIS strings
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+
+  # the whole executable is linked as one image, so a reference from any section can resolve to any other
+  find_file_boundaries: False
+  create_c_files: False
+  disasm_unknown: True
+  asm_inc_header: |
+    .set noat
+    .set noreorder
+
+  # MW packs sections back to back (.ctors ends at 0x65B6E8), so no padding between or inside segments; each
+  # object gets the alignment its original address implies from tools/build.py instead (gas forces 16)
+  ld_align_segment_vram_end: False
+  ld_align_section_vram_end: False
+  subalign: null
+
+  section_order: [".text", ".data", ".rodata", ".ctor", ".sdata", ".sbss", ".bss"]
+
+
+segments:
+  # ELF header + program headers (file 0x0 - 0x180)
+  - [0x0, databin, elf_header]
+
+  # The single PT_LOAD (file 0x180, vram 0x100000) holds every initialised section. The ELF has no section
+  # names, so these boundaries were recovered from the code itself (see docs/layout.md).
+  # Each region is its own top-level segment, chained with follows_vram, so that the linker script keeps the
+  # original order (sinit comes after .data) and every address after .text comes from the linker, not the yaml.
+  - name: text
+    type: code
+    start: 0x180
+    vram: 0x00100000
+    subsegments:
+      - [0x180, asm, text]                 # 0x100000: crt0, game, RenderWare, Sony libs
+
+  - name: data
+    type: code
+    start: 0x4A2400
+    vram: 0x005A2280
+    follows_vram: text
+    subsegments:
+      # typed rodata so spimdisasm resolves the switch tables in it to labels (it only does so in rodata);
+      # the section type changes nothing in the bytes. Holds VU1 microcode/VIF packets, then .data
+      - [0x4A2400, rodata, data]           # 0x5A2280
+
+  - name: sinit
+    type: code
+    start: 0x558080
+    vram: 0x00657F00
+    follows_vram: data
+    subsegments:
+      - [0x558080, asm, sinit]             # 0x657F00: C++ static initialisers (__sinit_*)
+
+  - name: ctors
+    type: code
+    start: 0x55B680
+    vram: 0x0065B500
+    follows_vram: sinit
+    align: 8 # ends at 0x65B6E8; splat pads the end of code segments to 16 otherwise
+    subsegments:
+      - [0x55B680, ctor, ctors]            # 0x65B500: pointers to the __sinit functions, null terminated
+
+  - name: data2
+    type: code
+    start: 0x55B868
+    vram: 0x0065B6E8
+    follows_vram: ctors
+    subsegments:
+      - [0x55B868, data, data2]            # 0x65B6E8: more .data (vtables)
+
+  - name: small
+    type: code
+    start: 0x563380
+    vram: 0x00663200
+    follows_vram: data2
+    bss_size: 0x222700 # 0x66B280 .. 0x88D980; the overlay slot 0x88D980 .. 0x8A5200 comes after
+    subsegments:
+      - [0x563380, sdata, sdata]           # 0x663200: small data, addressed off $gp (_gp = 0x66B1F0)
+      - { start: 0x56B400, type: sbss, vram: 0x0066B280, name: sbss }
+      - { start: 0x56B400, type: bss, vram: 0x0066CD80, name: bss }
+
+  # .shstrtab, .comment, .reginfo and the section header table
+  - [0x56B400, databin, elf_footer]
+  - [0x56B6F0]
