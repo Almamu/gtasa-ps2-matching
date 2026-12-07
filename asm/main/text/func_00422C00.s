@@ -39,7 +39,7 @@ glabel func_00422C00
     /* 322DE4 00422C64 0C00448E */  lw         $a0, 0xC($s2)
     /* 322DE8 00422C68 06008004 */  bltz       $a0, .L00422C84
     /* 322DEC 00422C6C 00000000 */   nop
-    /* 322DF0 00422C70 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 322DF0 00422C70 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 322DF4 00422C74 01000224 */  addiu      $v0, $zero, 0x1
     /* 322DF8 00422C78 100043AE */  sw         $v1, 0x10($s2)
     /* 322DFC 00422C7C 140044AE */  sw         $a0, 0x14($s2)

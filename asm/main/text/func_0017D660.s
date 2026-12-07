@@ -255,7 +255,7 @@ glabel func_0017D660
   .L0017D9A0:
     /* 7DB20 0017D9A0 0900C010 */  beqz       $a2, .L0017D9C8
     /* 7DB24 0017D9A4 00000000 */   nop
-    /* 7DB28 0017D9A8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 7DB28 0017D9A8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 7DB2C 0017D9AC 00016330 */  andi       $v1, $v1, 0x100
     /* 7DB30 0017D9B0 03006010 */  beqz       $v1, .L0017D9C0
     /* 7DB34 0017D9B4 01001664 */   daddiu    $s6, $zero, 0x1

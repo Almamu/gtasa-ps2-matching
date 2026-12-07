@@ -45,15 +45,15 @@ glabel func_001C65A0
     /* C679C 001C661C 98030426 */  addiu      $a0, $s0, 0x398
     /* C67A0 001C6620 D8D9060C */  jal        func_001B6760
     /* C67A4 001C6624 4C0000AE */   sw        $zero, 0x4C($s0)
-    /* C67A8 001C6628 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* C67A8 001C6628 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* C67AC 001C662C C403038E */  lw         $v1, 0x3C4($s0)
     /* C67B0 001C6630 2B086400 */  sltu       $at, $v1, $a0
     /* C67B4 001C6634 06002010 */  beqz       $at, .L001C6650
     /* C67B8 001C6638 00000000 */   nop
     /* C67BC 001C663C C30300A2 */  sb         $zero, 0x3C3($s0)
-    /* C67C0 001C6640 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* C67C0 001C6640 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* C67C4 001C6644 B40303AE */  sw         $v1, 0x3B4($s0)
-    /* C67C8 001C6648 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* C67C8 001C6648 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* C67CC 001C664C B80303AE */  sw         $v1, 0x3B8($s0)
   .L001C6650:
     /* C67D0 001C6650 89010010 */  b          .L001C6C78
@@ -72,7 +72,7 @@ glabel func_001C65A0
     /* C67FC 001C667C 2D200002 */   daddu     $a0, $s0, $zero
     /* C6800 001C6680 A403048E */  lw         $a0, 0x3A4($s0)
     /* C6804 001C6684 A803038E */  lw         $v1, 0x3A8($s0)
-    /* C6808 001C6688 2409859F */  lwu        $a1, %gp_rel(D_0066BB14)($gp)
+    /* C6808 001C6688 2409859F */  lwu        $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* C680C 001C668C 21188300 */  addu       $v1, $a0, $v1
     /* C6810 001C6690 3C180300 */  dsll32     $v1, $v1, 0
     /* C6814 001C6694 3F180300 */  dsra32     $v1, $v1, 0
@@ -90,7 +90,7 @@ glabel func_001C65A0
     /* C6840 001C66C0 6D018310 */  beq        $a0, $v1, .L001C6C78
     /* C6844 001C66C4 00000000 */   nop
     /* C6848 001C66C8 A403038E */  lw         $v1, 0x3A4($s0)
-    /* C684C 001C66CC 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* C684C 001C66CC 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* C6850 001C66D0 23104300 */  subu       $v0, $v0, $v1
     /* C6854 001C66D4 04004004 */  bltz       $v0, .L001C66E8
     /* C6858 001C66D8 42180200 */   srl       $v1, $v0, 1

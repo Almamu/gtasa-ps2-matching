@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Decompilation progress: how much of each executable's code and data is matched C/C++ (config/units.yaml).
+
+    python tools/progress.py                 # summary
+    python tools/progress.py --json out.json # also write a report for a progress tracker
+
+Sizes come from the per-symbol configs: each function or variable spans up to the next one. A symbol counts as
+decompiled once a unit lists it as `matched` (it's then built from source and the executable still matches).
+"""
+import argparse
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location("build", ROOT / "tools/build.py")
+build = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(build)
+
+CODE = {"asm"}
+DATA = {"data", "rodata", "sdata"}
+BSS = {"sbss", "bss"}
+
+
+def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
+    """(address, size, kind) of every function and variable of a target's per-symbol config: each spans up to
+    the next one, or the end of its segment (in the file, or of its bss_size for .bss)"""
+    import yaml
+    segs = yaml.safe_load(t["yaml"].read_text())["segments"]
+    starts = [s["start"] if isinstance(s, dict) else s[0] for s in segs]
+    out = []
+    for i, seg in enumerate(segs):
+        if not isinstance(seg, dict):
+            continue
+        rom_end = starts[i + 1]
+        init = [(seg["vram"] + s[0] - seg["start"], s[1]) for s in seg["subsegments"] if isinstance(s, list)]
+        bss = [(s["vram"], s["type"]) for s in seg["subsegments"] if isinstance(s, dict)]
+        init_end = seg["vram"] + rom_end - seg["start"]
+        for group, end in ((init, init_end), (bss, init_end + seg.get("bss_size", 0))):
+            group.sort()
+            for j, (vram, kind) in enumerate(group):
+                nxt = group[j + 1][0] if j + 1 < len(group) else end
+                out.append((vram, nxt - vram, kind.lstrip(".")))
+    return out
+
+
+def report(target: str) -> dict:
+    t = build.TARGETS[target]
+    addrs = build.symbol_addresses(t)
+    matched = {addrs[s] for u in build.units(target) for s in u.get("matched") or [] if s in addrs}
+    r = {k: 0 for k in ("code", "code_matched", "functions", "functions_matched", "data", "data_matched")}
+    for vram, size, kind in symbol_sizes(t):
+        if kind in CODE:
+            r["code"] += size
+            r["functions"] += 1
+            if vram in matched:
+                r["code_matched"] += size
+                r["functions_matched"] += 1
+        elif kind in DATA | BSS:
+            r["data"] += size
+            if vram in matched:
+                r["data_matched"] += size
+    return r
+
+
+def pct(a: int, b: int) -> str:
+    return f"{100 * a / b:7.3f}%" if b else "      -"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--json", type=Path, help="write the report as JSON")
+    args = ap.parse_args()
+    reports = {name: report(name) for name in build.TARGETS}
+    total = {k: sum(r[k] for r in reports.values()) for k in next(iter(reports.values()))}
+    print(f"{'target':10} {'code':>22} {'functions':>22} {'data':>22}")
+    for name, r in [*reports.items(), ("total", total)]:
+        print(f"{name:10} {r['code_matched']:>8}/{r['code']:<8} {pct(r['code_matched'], r['code'])}"
+              f" {r['functions_matched']:>6}/{r['functions']:<6} {pct(r['functions_matched'], r['functions'])}"
+              f" {r['data_matched']:>7}/{r['data']:<8} {pct(r['data_matched'], r['data'])}")
+    if args.json:
+        args.json.write_text(json.dumps({"version": 1, "total": total, "targets": reports}, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

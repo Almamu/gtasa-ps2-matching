@@ -73,7 +73,7 @@ glabel func_001F6E70
     /* F70CC 001F6F4C 080080E4 */  swc1       $f0, 0x8($a0)
     /* F70D0 001F6F50 080060C4 */  lwc1       $f0, 0x8($v1)
     /* F70D4 001F6F54 0C0080E4 */  swc1       $f0, 0xC($a0)
-    /* F70D8 001F6F58 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* F70D8 001F6F58 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* F70DC 001F6F5C 100083AC */  sw         $v1, 0x10($a0)
     /* F70E0 001F6F60 140094E4 */  swc1       $f20, 0x14($a0)
     /* F70E4 001F6F64 180093AC */  sw         $s3, 0x18($a0)

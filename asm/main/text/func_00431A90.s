@@ -94,7 +94,7 @@ glabel func_00431A90
     /* 331D3C 00431BBC 3004C3A0 */  sb         $v1, 0x430($a2)
   .L00431BC0:
     /* 331D40 00431BC0 0C00038E */  lw         $v1, 0xC($s0)
-    /* 331D44 00431BC4 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 331D44 00431BC4 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 331D48 00431BC8 B40364AC */  sw         $a0, 0x3B4($v1)
     /* 331D4C 00431BCC 1000BFDF */  ld         $ra, 0x10($sp)
     /* 331D50 00431BD0 0000B07B */  lq         $s0, 0x0($sp)

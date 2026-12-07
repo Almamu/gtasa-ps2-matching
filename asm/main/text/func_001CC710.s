@@ -1124,7 +1124,7 @@ glabel func_001CC710
   .L001CD7A0:
     /* CD920 001CD7A0 01000324 */  addiu      $v1, $zero, 0x1
     /* CD924 001CD7A4 C30383A2 */  sb         $v1, 0x3C3($s4)
-    /* CD928 001CD7A8 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* CD928 001CD7A8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* CD92C 001CD7AC 02000324 */  addiu      $v1, $zero, 0x2
     /* CD930 001CD7B0 10278424 */  addiu      $a0, $a0, 0x2710
     /* CD934 001CD7B4 C40384AE */  sw         $a0, 0x3C4($s4)
@@ -1168,7 +1168,7 @@ glabel func_001CC710
     /* CD9C4 001CD844 00000000 */   nop
     /* CD9C8 001CD848 01000324 */  addiu      $v1, $zero, 0x1
     /* CD9CC 001CD84C C30383A2 */  sb         $v1, 0x3C3($s4)
-    /* CD9D0 001CD850 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* CD9D0 001CD850 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* CD9D4 001CD854 94116324 */  addiu      $v1, $v1, 0x1194
     /* CD9D8 001CD858 C40383AE */  sw         $v1, 0x3C4($s4)
     /* CD9DC 001CD85C 36008392 */  lbu        $v1, 0x36($s4)

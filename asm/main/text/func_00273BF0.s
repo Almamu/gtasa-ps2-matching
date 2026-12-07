@@ -51,7 +51,7 @@ glabel func_00273BF0
     /* 173DF8 00273C78 09004010 */  beqz       $v0, .L00273CA0
     /* 173DFC 00273C7C 00000000 */   nop
     /* 173E00 00273C80 00004490 */  lbu        $a0, 0x0($v0)
-    /* 173E04 00273C84 98B3080C */  jal        func_0022CE60
+    /* 173E04 00273C84 98B3080C */  jal        GetIsTimeInRange__6CClockFUcUc
     /* 173E08 00273C88 01004590 */   lbu       $a1, 0x1($v0)
     /* 173E0C 00273C8C 04004014 */  bnez       $v0, .L00273CA0
     /* 173E10 00273C90 00000000 */   nop

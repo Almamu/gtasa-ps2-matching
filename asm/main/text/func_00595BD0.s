@@ -17,7 +17,7 @@ glabel func_00595BD0
     /* 495D60 00595BE0 1000B17F */  sq         $s1, 0x10($sp)
     /* 495D64 00595BE4 0000B07F */  sq         $s0, 0x0($sp)
     /* 495D68 00595BE8 2D888000 */  daddu      $s1, $a0, $zero
-    /* 495D6C 00595BEC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 495D6C 00595BEC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 495D70 00595BF0 1F01E004 */  bltz       $a3, .L00596070
     /* 495D74 00595BF4 2D80A000 */   daddu     $s0, $a1, $zero
     /* 495D78 00595BF8 0C00058E */  lw         $a1, 0xC($s0)

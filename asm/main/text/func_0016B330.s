@@ -157,7 +157,7 @@ glabel func_0016B330
     /* 6B6C0 0016B540 00000000 */   nop
   .L0016B544:
     /* 6B6C4 0016B544 00608244 */  mtc1       $v0, $f12
-    /* 6B6C8 0016B548 C04A0B0C */  jal        func_002D2B00
+    /* 6B6C8 0016B548 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 6B6CC 0016B54C F5000424 */   addiu     $a0, $zero, 0xF5
   .L0016B550:
     /* 6B6D0 0016B550 CC05238E */  lw         $v1, 0x5CC($s1)

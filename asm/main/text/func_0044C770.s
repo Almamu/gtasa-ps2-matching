@@ -24,7 +24,7 @@ glabel func_0044C770
     /* 34C91C 0044C79C FE170200 */  dsrl32     $v0, $v0, 31
     /* 34C920 0044C7A0 25004014 */  bnez       $v0, .L0044C838
     /* 34C924 0044C7A4 00000000 */   nop
-    /* 34C928 0044C7A8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 34C928 0044C7A8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 34C92C 0044C7AC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 34C930 0044C7B0 00608244 */  mtc1       $v0, $f12
     /* 34C934 0044C7B4 2D200002 */  daddu      $a0, $s0, $zero

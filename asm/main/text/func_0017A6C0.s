@@ -66,7 +66,7 @@ glabel func_0017A6C0
   .L0017A780:
     /* 7A900 0017A780 ED006010 */  beqz       $v1, .L0017AB38
     /* 7A904 0017A784 00000000 */   nop
-    /* 7A908 0017A788 2409908F */  lw         $s0, %gp_rel(D_0066BB14)($gp)
+    /* 7A908 0017A788 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 7A90C 0017A78C 70E5050C */  jal        func_001795C0
     /* 7A910 0017A790 2D208002 */   daddu     $a0, $s4, $zero
     /* 7A914 0017A794 DC04838E */  lw         $v1, 0x4DC($s4)
@@ -316,7 +316,7 @@ glabel func_0017A6C0
     /* 7ACA4 0017AB24 95000524 */  addiu      $a1, $zero, 0x95
     /* 7ACA8 0017AB28 CC03160C */  jal        func_00580F30
     /* 7ACAC 0017AB2C 2D388002 */   daddu     $a3, $s4, $zero
-    /* 7ACB0 0017AB30 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 7ACB0 0017AB30 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 7ACB4 0017AB34 DC0483AE */  sw         $v1, 0x4DC($s4)
   .L0017AB38:
     /* 7ACB8 0017AB38 9000BFDF */  ld         $ra, 0x90($sp)

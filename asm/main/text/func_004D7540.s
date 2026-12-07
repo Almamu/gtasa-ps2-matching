@@ -204,7 +204,7 @@ glabel func_004D7540
     /* 3D7984 004D7804 0800848E */  lw         $a0, 0x8($s4)
     /* 3D7988 004D7808 74AE0B0C */  jal        func_002EB9D0
     /* 3D798C 004D780C 08008526 */   addiu     $a1, $s4, 0x8
-    /* 3D7990 004D7810 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3D7990 004D7810 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3D7994 004D7814 01000324 */  addiu      $v1, $zero, 0x1
     /* 3D7998 004D7818 0C0084AE */  sw         $a0, 0xC($s4)
     /* 3D799C 004D781C 100080AE */  sw         $zero, 0x10($s4)

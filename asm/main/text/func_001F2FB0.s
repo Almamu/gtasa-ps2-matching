@@ -480,7 +480,7 @@ glabel func_001F2FB0
     /* F3804 001F3684 24106200 */  and        $v0, $v1, $v0
     /* F3808 001F3688 25104500 */  or         $v0, $v0, $a1
     /* F380C 001F368C A70402A2 */  sb         $v0, 0x4A7($s0)
-    /* F3810 001F3690 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* F3810 001F3690 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* F3814 001F3694 10274224 */  addiu      $v0, $v0, 0x2710
     /* F3818 001F3698 8C0502AE */  sw         $v0, 0x58C($s0)
     /* F381C 001F369C E000A293 */  lbu        $v0, 0xE0($sp)

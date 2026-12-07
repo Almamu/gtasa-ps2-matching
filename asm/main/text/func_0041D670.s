@@ -132,7 +132,7 @@ glabel func_0041D670
     /* 31D9A0 0041D820 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 31D9A4 0041D824 8047073C */  lui        $a3, (0x47800000 >> 16)
     /* 31D9A8 0041D828 00008244 */  mtc1       $v0, $f0
-    /* 31D9AC 0041D82C 2409888F */  lw         $t0, %gp_rel(D_0066BB14)($gp)
+    /* 31D9AC 0041D82C 2409888F */  lw         $t0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 31D9B0 0041D830 00088744 */  mtc1       $a3, $f1
     /* 31D9B4 0041D834 2D300002 */  daddu      $a2, $s0, $zero
     /* 31D9B8 0041D838 A0008046 */  cvt.s.w    $f2, $f0

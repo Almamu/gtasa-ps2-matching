@@ -153,7 +153,7 @@ glabel func_00597B30
     /* 497EB8 00597D38 7F0040A2 */  sb         $zero, 0x7F($s2)
     /* 497EBC 00597D3C 00000000 */  nop
   .L00597D40:
-    /* 497EC0 00597D40 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 497EC0 00597D40 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 497EC4 00597D44 900043AE */  sw         $v1, 0x90($s2)
   .L00597D48:
     /* 497EC8 00597D48 4000BFDF */  ld         $ra, 0x40($sp)

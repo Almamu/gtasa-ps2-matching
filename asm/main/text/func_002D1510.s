@@ -29,7 +29,7 @@ glabel func_002D1510
     /* 1D16D0 002D1550 B7000010 */  b          .L002D1830
     /* 1D16D4 002D1554 00000000 */   nop
   .L002D1558:
-    /* 1D16D8 002D1558 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1D16D8 002D1558 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D16DC 002D155C DC0D838F */  lw         $v1, %gp_rel(D_0066BFCC)($gp)
     /* 1D16E0 002D1560 F00D8293 */  lbu        $v0, %gp_rel(D_0066BFE0)($gp)
     /* 1D16E4 002D1564 0E004010 */  beqz       $v0, .L002D15A0
@@ -131,7 +131,7 @@ glabel func_002D1510
     /* 1D1858 002D16D8 D40D898F */  lw         $t1, %gp_rel(D_0066BFC4)($gp)
     /* 1D185C 002D16DC 2E002005 */  bltz       $t1, .L002D1798
     /* 1D1860 002D16E0 00000000 */   nop
-    /* 1D1864 002D16E4 2409888F */  lw         $t0, %gp_rel(D_0066BB14)($gp)
+    /* 1D1864 002D16E4 2409888F */  lw         $t0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D1868 002D16E8 E745023C */  lui        $v0, (0x45E7B273 >> 16)
     /* 1D186C 002D16EC DC0D878F */  lw         $a3, %gp_rel(D_0066BFCC)($gp)
     /* 1D1870 002D16F0 73B24334 */  ori        $v1, $v0, (0x45E7B273 & 0xFFFF)
@@ -205,7 +205,7 @@ glabel func_002D1510
     /* 1D1970 002D17F0 F00D8393 */  lbu        $v1, %gp_rel(D_0066BFE0)($gp)
     /* 1D1974 002D17F4 0E006010 */  beqz       $v1, .L002D1830
     /* 1D1978 002D17F8 00000000 */   nop
-    /* 1D197C 002D17FC 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1D197C 002D17FC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D1980 002D1800 DC0D838F */  lw         $v1, %gp_rel(D_0066BFCC)($gp)
     /* 1D1984 002D1804 23188300 */  subu       $v1, $a0, $v1
     /* 1D1988 002D1808 8813612C */  sltiu      $at, $v1, 0x1388

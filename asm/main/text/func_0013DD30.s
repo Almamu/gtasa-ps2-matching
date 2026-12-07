@@ -57,7 +57,7 @@ glabel func_0013DD30
     /* 3DF58 0013DDD8 1000BFDF */   ld        $ra, 0x10($sp)
   .L0013DDDC:
     /* 3DF5C 0013DDDC DC04038E */  lw         $v1, 0x4DC($s0)
-    /* 3DF60 0013DDE0 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3DF60 0013DDE0 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3DF64 0013DDE4 78056324 */  addiu      $v1, $v1, 0x578
     /* 3DF68 0013DDE8 2B086400 */  sltu       $at, $v1, $a0
     /* 3DF6C 0013DDEC 02002010 */  beqz       $at, .L0013DDF8

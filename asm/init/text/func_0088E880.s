@@ -184,7 +184,7 @@ glabel func_0088E880
     /* 11A4 0088EB24 C01EA524 */  addiu      $a1, $a1, %lo(D_008A1EC0)
     /* 11A8 0088EB28 B419090C */  jal        func_002466D0.NON_MATCHING
     /* 11AC 0088EB2C 2D300000 */   daddu     $a2, $zero, $zero
-    /* 11B0 0088EB30 30B3080C */  jal        func_0022CCC0.NON_MATCHING
+    /* 11B0 0088EB30 30B3080C */  jal        Initialise__6CClockFUi
     /* 11B4 0088EB34 E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 11B8 0088EB38 E0F50B0C */  jal        func_002FD780.NON_MATCHING
     /* 11BC 0088EB3C 00000000 */   nop

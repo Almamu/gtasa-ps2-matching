@@ -924,7 +924,7 @@ glabel func_001958B0
     /* 967B0 00196630 4002A0E7 */   swc1      $f0, 0x240($sp)
     /* 967B4 00196634 FF004930 */  andi       $t1, $v0, 0xFF
   .L00196638:
-    /* 967B8 00196638 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 967B8 00196638 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 967BC 0019663C 6001A427 */  addiu      $a0, $sp, 0x160
     /* 967C0 00196640 2D286002 */  daddu      $a1, $s3, $zero
     /* 967C4 00196644 36000724 */  addiu      $a3, $zero, 0x36
@@ -987,7 +987,7 @@ glabel func_001958B0
     /* 968A0 00196720 CC05828E */  lw         $v0, 0x5CC($s4)
     /* 968A4 00196724 28005310 */  beq        $v0, $s3, .L001967C8
     /* 968A8 00196728 00000000 */   nop
-    /* 968AC 0019672C 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 968AC 0019672C 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 968B0 00196730 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 968B4 00196734 2D286002 */  daddu      $a1, $s3, $zero
     /* 968B8 00196738 36000724 */  addiu      $a3, $zero, 0x36

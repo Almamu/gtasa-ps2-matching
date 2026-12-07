@@ -26,7 +26,7 @@ glabel func_0042ABA0
     /* 32AD54 0042ABD4 04006010 */  beqz       $v1, .L0042ABE8
     /* 32AD58 0042ABD8 2D200000 */   daddu     $a0, $zero, $zero
     /* 32AD5C 0042ABDC 2000048E */  lw         $a0, 0x20($s0)
-    /* 32AD60 0042ABE0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 32AD60 0042ABE0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 32AD64 0042ABE4 23206400 */  subu       $a0, $v1, $a0
   .L0042ABE8:
     /* 32AD68 0042ABE8 2400038E */  lw         $v1, 0x24($s0)

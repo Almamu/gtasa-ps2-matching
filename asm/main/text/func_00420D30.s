@@ -19,7 +19,7 @@ glabel func_00420D30
     /* 320EC8 00420D48 10008290 */  lbu        $v0, 0x10($a0)
     /* 320ECC 00420D4C 07004014 */  bnez       $v0, .L00420D6C
     /* 320ED0 00420D50 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 320ED4 00420D54 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 320ED4 00420D54 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 320ED8 00420D58 88130324 */  addiu      $v1, $zero, 0x1388
     /* 320EDC 00420D5C 01000224 */  addiu      $v0, $zero, 0x1
     /* 320EE0 00420D60 080024AE */  sw         $a0, 0x8($s1)
@@ -38,13 +38,13 @@ glabel func_00420D30
     /* 320F0C 00420D8C 11002292 */  lbu        $v0, 0x11($s1)
     /* 320F10 00420D90 04004010 */  beqz       $v0, .L00420DA4
     /* 320F14 00420D94 00000000 */   nop
-    /* 320F18 00420D98 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 320F18 00420D98 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 320F1C 00420D9C 080022AE */  sw         $v0, 0x8($s1)
     /* 320F20 00420DA0 110020A2 */  sb         $zero, 0x11($s1)
   .L00420DA4:
     /* 320F24 00420DA4 0800248E */  lw         $a0, 0x8($s1)
     /* 320F28 00420DA8 0C00238E */  lw         $v1, 0xC($s1)
-    /* 320F2C 00420DAC 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 320F2C 00420DAC 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 320F30 00420DB0 21188300 */  addu       $v1, $a0, $v1
     /* 320F34 00420DB4 2B104300 */  sltu       $v0, $v0, $v1
     /* 320F38 00420DB8 01004238 */  xori       $v0, $v0, 0x1
@@ -103,7 +103,7 @@ glabel func_00420D30
   .L00420E78:
     /* 320FF8 00420E78 A5040292 */  lbu        $v0, 0x4A5($s0)
     /* 320FFC 00420E7C 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 321000 00420E80 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 321000 00420E80 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 321004 00420E84 2D280000 */  daddu      $a1, $zero, $zero
     /* 321008 00420E88 25000724 */  addiu      $a3, $zero, 0x25
     /* 32100C 00420E8C 03000824 */  addiu      $t0, $zero, 0x3

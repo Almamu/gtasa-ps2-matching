@@ -20,7 +20,7 @@ glabel func_004EC750
     /* 3EC8EC 004EC76C 00000000 */  nop
   .L004EC770:
     /* 3EC8F0 004EC770 1400858C */  lw         $a1, 0x14($a0)
-    /* 3EC8F4 004EC774 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3EC8F4 004EC774 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3EC8F8 004EC778 01000224 */  addiu      $v0, $zero, 0x1
     /* 3EC8FC 004EC77C 1C0083AC */  sw         $v1, 0x1C($a0)
     /* 3EC900 004EC780 200085AC */  sw         $a1, 0x20($a0)

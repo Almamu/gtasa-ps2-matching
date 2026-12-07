@@ -35,7 +35,7 @@ glabel func_00158A10
     /* 58BE8 00158A68 00000000 */   nop
     /* 58BEC 00158A6C DC04248E */  lw         $a0, 0x4DC($s1)
     /* 58BF0 00158A70 809C838F */  lw         $v1, %gp_rel(D_00664E70)($gp)
-    /* 58BF4 00158A74 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 58BF4 00158A74 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 58BF8 00158A78 21188300 */  addu       $v1, $a0, $v1
     /* 58BFC 00158A7C 2B086500 */  sltu       $at, $v1, $a1
     /* 58C00 00158A80 99022010 */  beqz       $at, .L001594E8
@@ -110,7 +110,7 @@ glabel func_00158A10
     /* 58D14 00158B94 26000624 */  addiu      $a2, $zero, 0x26
     /* 58D18 00158B98 CC03160C */  jal        func_00580F30
     /* 58D1C 00158B9C 2D382002 */   daddu     $a3, $s1, $zero
-    /* 58D20 00158BA0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 58D20 00158BA0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 58D24 00158BA4 50020010 */  b          .L001594E8
     /* 58D28 00158BA8 DC0423AE */   sw        $v1, 0x4DC($s1)
     /* 58D2C 00158BAC 00000000 */  nop
@@ -391,7 +391,7 @@ glabel func_00158A10
     /* 59138 00158FB8 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
     /* 5913C 00158FBC 7100033C */  lui        $v1, %hi(D_007097E8)
     /* 59140 00158FC0 E8976324 */  addiu      $v1, $v1, %lo(D_007097E8)
-    /* 59144 00158FC4 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 59144 00158FC4 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 59148 00158FC8 C0200500 */  sll        $a0, $a1, 3
     /* 5914C 00158FCC 23208500 */  subu       $a0, $a0, $a1
     /* 59150 00158FD0 00210400 */  sll        $a0, $a0, 4

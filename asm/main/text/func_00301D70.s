@@ -18,7 +18,7 @@ glabel func_00301D70
     /* 201F04 00301D84 1000B17F */  sq         $s1, 0x10($sp)
     /* 201F08 00301D88 0000B07F */  sq         $s0, 0x0($sp)
     /* 201F0C 00301D8C 0800838C */  lw         $v1, 0x8($a0)
-    /* 201F10 00301D90 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 201F10 00301D90 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 201F14 00301D94 96006324 */  addiu      $v1, $v1, 0x96
     /* 201F18 00301D98 2B086400 */  sltu       $at, $v1, $a0
     /* 201F1C 00301D9C 0C002010 */  beqz       $at, .L00301DD0

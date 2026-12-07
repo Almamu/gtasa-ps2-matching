@@ -40,7 +40,7 @@ glabel func_005A0B70
     /* 4A0D58 005A0BD8 00000000 */   nop
     /* 4A0D5C 005A0BDC 00000000 */  nop
   .L005A0BE0:
-    /* 4A0D60 005A0BE0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 4A0D60 005A0BE0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4A0D64 005A0BE4 3C1A828F */  lw         $v0, %gp_rel(D_0066CC2C)($gp)
     /* 4A0D68 005A0BE8 2B084300 */  sltu       $at, $v0, $v1
     /* 4A0D6C 005A0BEC 06002010 */  beqz       $at, .L005A0C08
@@ -74,7 +74,7 @@ glabel func_005A0B70
     /* 4A0DD0 005A0C50 00000000 */   nop
     /* 4A0DD4 005A0C54 00000000 */  nop
   .L005A0C58:
-    /* 4A0DD8 005A0C58 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 4A0DD8 005A0C58 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4A0DDC 005A0C5C 381A838F */  lw         $v1, %gp_rel(D_0066CC28)($gp)
     /* 4A0DE0 005A0C60 2B188300 */  sltu       $v1, $a0, $v1
     /* 4A0DE4 005A0C64 3A006014 */  bnez       $v1, .L005A0D50
@@ -109,7 +109,7 @@ glabel func_005A0B70
     /* 4A0E50 005A0CD0 05000324 */  addiu      $v1, $zero, 0x5
     /* 4A0E54 005A0CD4 84DC848F */  lw         $a0, %gp_rel(D_00668E74)($gp)
     /* 4A0E58 005A0CD8 2C1A83A7 */  sh         $v1, %gp_rel(D_0066CC1C)($gp)
-    /* 4A0E5C 005A0CDC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 4A0E5C 005A0CDC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4A0E60 005A0CE0 21188300 */  addu       $v1, $a0, $v1
     /* 4A0E64 005A0CE4 1A000010 */  b          .L005A0D50
     /* 4A0E68 005A0CE8 381A83AF */   sw        $v1, %gp_rel(D_0066CC28)($gp)
@@ -124,7 +124,7 @@ glabel func_005A0B70
     /* 4A0E88 005A0D08 00000000 */   nop
     /* 4A0E8C 005A0D0C 00000000 */  nop
   .L005A0D10:
-    /* 4A0E90 005A0D10 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 4A0E90 005A0D10 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4A0E94 005A0D14 381A838F */  lw         $v1, %gp_rel(D_0066CC28)($gp)
     /* 4A0E98 005A0D18 2B188300 */  sltu       $v1, $a0, $v1
     /* 4A0E9C 005A0D1C 0C006014 */  bnez       $v1, .L005A0D50

@@ -12,7 +12,7 @@ nonmatching func_00425D60, 0x28
 glabel func_00425D60
     /* 325EE0 00425D60 0700C014 */  bnez       $a2, .L00425D80
     /* 325EE4 00425D64 00000000 */   nop
-    /* 325EE8 00425D68 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 325EE8 00425D68 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 325EEC 00425D6C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 325EF0 00425D70 01000224 */  addiu      $v0, $zero, 0x1
     /* 325EF4 00425D74 0C0085AC */  sw         $a1, 0xC($a0)

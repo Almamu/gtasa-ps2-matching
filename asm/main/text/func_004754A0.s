@@ -24,7 +24,7 @@ glabel func_004754A0
     /* 37564C 004754CC A704A2A0 */  sb         $v0, 0x4A7($a1)
     /* 375650 004754D0 1A0000A2 */  sb         $zero, 0x1A($s0)
   .L004754D4:
-    /* 375654 004754D4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 375654 004754D4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 375658 004754D8 080002AE */  sw         $v0, 0x8($s0)
     /* 37565C 004754DC 0E000286 */  lh         $v0, 0xE($s0)
     /* 375660 004754E0 00004128 */  slti       $at, $v0, 0x0

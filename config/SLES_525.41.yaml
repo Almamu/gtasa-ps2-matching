@@ -1969,7 +1969,7 @@ segments:
       - [0x12CE10, asm, text/func_0022CC90]
       - [0x12CE40, asm, text/func_0022CCC0]
       - [0x12CE80, asm, text/func_0022CD00]
-      - [0x12CEB0, cpp, Game/Core/Clock]
+      - [0x12CEB0, asm, text/func_0022CD30]
       - [0x12CF90, asm, text/func_0022CE10]
       - [0x12CFE0, asm, text/func_0022CE60]
       - [0x12D050, asm, text/func_0022CED0]
@@ -22433,7 +22433,20 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066B890, name: sbss/D_0066B890 }
       - { start: 0x56b400, type: sbss, vram: 0x0066B894, name: sbss/D_0066B894 }
       - { start: 0x56b400, type: sbss, vram: 0x0066B898, name: sbss/D_0066B898 }
-      - { start: 0x56b400, type: .sbss, vram: 0x0066B89C, name: Game/Core/Clock }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B89C, name: sbss/D_0066B89C }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8A0, name: sbss/D_0066B8A0 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8A4, name: sbss/D_0066B8A4 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8A8, name: sbss/D_0066B8A8 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8AC, name: sbss/D_0066B8AC }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8B0, name: sbss/D_0066B8B0 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8B4, name: sbss/D_0066B8B4 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8B8, name: sbss/D_0066B8B8 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8BC, name: sbss/D_0066B8BC }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8C0, name: sbss/D_0066B8C0 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8C4, name: sbss/D_0066B8C4 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8C8, name: sbss/D_0066B8C8 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8CC, name: sbss/D_0066B8CC }
+      - { start: 0x56b400, type: sbss, vram: 0x0066B8D0, name: sbss/D_0066B8D0 }
       - { start: 0x56b400, type: sbss, vram: 0x0066B8D4, name: sbss/D_0066B8D4 }
       - { start: 0x56b400, type: sbss, vram: 0x0066B8D8, name: sbss/D_0066B8D8 }
       - { start: 0x56b400, type: sbss, vram: 0x0066B8DC, name: sbss/D_0066B8DC }

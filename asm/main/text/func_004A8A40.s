@@ -23,7 +23,7 @@ glabel func_004A8A40
     /* 3A8BE8 004A8A68 2000B27F */  sq         $s2, 0x20($sp)
     /* 3A8BEC 004A8A6C 1000B17F */  sq         $s1, 0x10($sp)
     /* 3A8BF0 004A8A70 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3A8BF4 004A8A74 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3A8BF4 004A8A74 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3A8BF8 004A8A78 B820248C */  lw         $a0, %lo(D_008520B8)($at)
     /* 3A8BFC 004A8A7C 2320A400 */  subu       $a0, $a1, $a0
     /* 3A8C00 004A8A80 2B188300 */  sltu       $v1, $a0, $v1

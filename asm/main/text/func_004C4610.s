@@ -55,7 +55,7 @@ glabel func_004C4610
     /* 3C4838 004C46B8 340000A2 */  sb         $zero, 0x34($s0)
     /* 3C483C 004C46BC 350000A2 */  sb         $zero, 0x35($s0)
     /* 3C4840 004C46C0 380000AE */  sw         $zero, 0x38($s0)
-    /* 3C4844 004C46C4 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3C4844 004C46C4 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3C4848 004C46C8 2C0005AE */  sw         $a1, 0x2C($s0)
     /* 3C484C 004C46CC 300004AE */  sw         $a0, 0x30($s0)
     /* 3C4850 004C46D0 340003A2 */  sb         $v1, 0x34($s0)

@@ -17,7 +17,7 @@ glabel func_0031F650
     /* 21F7E0 0031F660 0000B07F */  sq         $s0, 0x0($sp)
     /* 21F7E4 0031F664 5800838C */  lw         $v1, 0x58($a0)
     /* 21F7E8 0031F668 2D808000 */  daddu      $s0, $a0, $zero
-    /* 21F7EC 0031F66C 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 21F7EC 0031F66C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 21F7F0 0031F670 2B188300 */  sltu       $v1, $a0, $v1
     /* 21F7F4 0031F674 D7006014 */  bnez       $v1, .L0031F9D4
     /* 21F7F8 0031F678 00000000 */   nop

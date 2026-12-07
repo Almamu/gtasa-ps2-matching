@@ -69,7 +69,7 @@ glabel func_004303D0
     /* 330618 00430498 22000010 */  b          .L00430524
     /* 33061C 0043049C 3000BFDF */   ld        $ra, 0x30($sp)
   .L004304A0:
-    /* 330620 004304A0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 330620 004304A0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 330624 004304A4 D240150C */  jal        func_00550348
     /* 330628 004304A8 200042AE */   sw        $v0, 0x20($s2)
     /* 33062C 004304AC FFFF4430 */  andi       $a0, $v0, 0xFFFF

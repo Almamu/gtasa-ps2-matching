@@ -12,7 +12,7 @@ nonmatching func_002E8160, 0x1DC
 glabel func_002E8160
     /* 1E82E0 002E8160 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1E82E4 002E8164 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1E82E8 002E8168 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1E82E8 002E8168 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1E82EC 002E816C 7C0E838F */  lw         $v1, %gp_rel(D_0066C06C)($gp)
     /* 1E82F0 002E8170 2B188300 */  sltu       $v1, $a0, $v1
     /* 1E82F4 002E8174 6C006014 */  bnez       $v1, .L002E8328

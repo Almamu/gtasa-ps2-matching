@@ -35,7 +35,7 @@ glabel func_003C6F30
     /* 2C7100 003C6F80 800540E4 */   swc1      $f0, 0x580($v0)
     /* 2C7104 003C6F84 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2C7108 003C6F88 00608244 */  mtc1       $v0, $f12
-    /* 2C710C 003C6F8C C04A0B0C */  jal        func_002D2B00
+    /* 2C710C 003C6F8C C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 2C7110 003C6F90 88000424 */   addiu     $a0, $zero, 0x88
     /* 2C7114 003C6F94 C0880A0C */  jal        func_002A2300
     /* 2C7118 003C6F98 68010424 */   addiu     $a0, $zero, 0x168

@@ -968,7 +968,7 @@ glabel func_001A21C0
     /* A30BC 001A2F3C FE1F0300 */  dsrl32     $v1, $v1, 31
     /* A30C0 001A2F40 33006010 */  beqz       $v1, .L001A3010
     /* A30C4 001A2F44 00000000 */   nop
-    /* A30C8 001A2F48 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* A30C8 001A2F48 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* A30CC 001A2F4C 3C00C38C */  lw         $v1, 0x3C($a2)
     /* A30D0 001A2F50 2B086400 */  sltu       $at, $v1, $a0
     /* A30D4 001A2F54 1D002010 */  beqz       $at, .L001A2FCC

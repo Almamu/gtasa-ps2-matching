@@ -83,7 +83,7 @@ glabel func_003EE5F0
     /* 2EE874 003EE6F4 D0070324 */  addiu      $v1, $zero, 0x7D0
     /* 2EE878 003EE6F8 01000224 */  addiu      $v0, $zero, 0x1
     /* 2EE87C 003EE6FC 0C0024AE */  sw         $a0, 0xC($s1)
-    /* 2EE880 003EE700 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 2EE880 003EE700 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2EE884 003EE704 100024AE */  sw         $a0, 0x10($s1)
     /* 2EE888 003EE708 140023AE */  sw         $v1, 0x14($s1)
     /* 2EE88C 003EE70C 180022A2 */  sb         $v0, 0x18($s1)

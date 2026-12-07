@@ -17,7 +17,7 @@ glabel func_00897A60
     /* A0F0 00897A70 9C4A0B0C */  jal        func_002D2A70.NON_MATCHING
     /* A0F4 00897A74 0000B07F */   sq        $s0, 0x0($sp)
     /* A0F8 00897A78 06030046 */  mov.s      $f12, $f0
-    /* A0FC 00897A7C C04A0B0C */  jal        func_002D2B00.NON_MATCHING
+    /* A0FC 00897A7C C04A0B0C */  jal        IncrementStat__6CStatsFUsf.NON_MATCHING
     /* A100 00897A80 B1000424 */   addiu     $a0, $zero, 0xB1
     /* A104 00897A84 00608044 */  mtc1       $zero, $f12
     /* A108 00897A88 004C0B0C */  jal        func_002D3000.NON_MATCHING

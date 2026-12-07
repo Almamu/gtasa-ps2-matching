@@ -180,7 +180,7 @@ glabel func_0055DC50
     /* 45E034 0055DEB4 00000000 */   nop
     /* 45E038 0055DEB8 280080AE */  sw         $zero, 0x28($s4)
     /* 45E03C 0055DEBC 240080AE */  sw         $zero, 0x24($s4)
-    /* 45E040 0055DEC0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 45E040 0055DEC0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 45E044 0055DEC4 21102202 */  addu       $v0, $s1, $v0
     /* 45E048 0055DEC8 04004004 */  bltz       $v0, .L0055DEDC
     /* 45E04C 0055DECC 42180200 */   srl       $v1, $v0, 1

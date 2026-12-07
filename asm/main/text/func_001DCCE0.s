@@ -332,7 +332,7 @@ glabel func_001DCCE0
     /* DD2F8 001DD178 1C200446 */  madd.s     $f0, $f4, $f4
     /* DD2FC 001DD17C D0070324 */  addiu      $v1, $zero, 0x7D0
     /* DD300 001DD180 D0070324 */  addiu      $v1, $zero, 0x7D0
-    /* DD304 001DD184 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* DD304 001DD184 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DD308 001DD188 6210033C */  lui        $v1, (0x10624DD3 >> 16)
     /* DD30C 001DD18C 3009878F */  lw         $a3, %gp_rel(D_0066BB20)($gp)
     /* DD310 001DD190 D34D6534 */  ori        $a1, $v1, (0x10624DD3 & 0xFFFF)

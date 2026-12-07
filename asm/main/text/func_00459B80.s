@@ -147,7 +147,7 @@ glabel func_00459B80
     /* 359F00 00459D80 2D300000 */  daddu      $a2, $zero, $zero
     /* 359F04 00459D84 2CB60F0C */  jal        func_003ED8B0
     /* 359F08 00459D88 68004424 */   addiu     $a0, $v0, 0x68
-    /* 359F0C 00459D8C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 359F0C 00459D8C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 359F10 00459D90 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 359F14 00459D94 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 359F18 00459D98 01001164 */  daddiu     $s1, $zero, 0x1

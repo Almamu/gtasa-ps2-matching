@@ -39,7 +39,7 @@ glabel func_00206AE0
     /* 106CC8 00206B48 800088AC */  sw         $t0, 0x80($a0)
     /* 106CCC 00206B4C 0500A010 */  beqz       $a1, .L00206B64
     /* 106CD0 00206B50 240083AC */   sw        $v1, 0x24($a0)
-    /* 106CD4 00206B54 2409908F */  lw         $s0, %gp_rel(D_0066BB14)($gp)
+    /* 106CD4 00206B54 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 106CD8 00206B58 D823090C */  jal        func_00248F60
     /* 106CDC 00206B5C 2D200000 */   daddu     $a0, $zero, $zero
     /* 106CE0 00206B60 800050AC */  sw         $s0, 0x80($v0)

@@ -46,7 +46,7 @@ glabel func_001B2A90
     /* B2C8C 001B2B0C 00000000 */  nop
   .L001B2B10:
     /* B2C90 001B2B10 7001038E */  lw         $v1, 0x170($s0)
-    /* B2C94 001B2B14 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* B2C94 001B2B14 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* B2C98 001B2B18 2B084300 */  sltu       $at, $v0, $v1
     /* B2C9C 001B2B1C 04002010 */  beqz       $at, .L001B2B30
     /* B2CA0 001B2B20 2D200002 */   daddu     $a0, $s0, $zero

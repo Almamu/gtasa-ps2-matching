@@ -17,7 +17,7 @@ glabel func_0024FD90
     /* 14FF20 0024FDA0 24180301 */  and        $v1, $t0, $v1
     /* 14FF24 0024FDA4 25186700 */  or         $v1, $v1, $a3
     /* 14FF28 0024FDA8 410083A0 */  sb         $v1, 0x41($a0)
-    /* 14FF2C 0024FDAC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 14FF2C 0024FDAC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 14FF30 0024FDB0 3C0083AC */  sw         $v1, 0x3C($a0)
     /* 14FF34 0024FDB4 36008390 */  lbu        $v1, 0x36($a0)
     /* 14FF38 0024FDB8 07006330 */  andi       $v1, $v1, 0x7

@@ -118,14 +118,14 @@ glabel func_0047BD70
     /* 37C078 0047BEF8 00000000 */   nop
     /* 37C07C 0047BEFC 18CE848F */  lw         $a0, %gp_rel(D_00668008)($gp)
     /* 37C080 0047BF00 01000224 */  addiu      $v0, $zero, 0x1
-    /* 37C084 0047BF04 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 37C084 0047BF04 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 37C088 0047BF08 0000A3AE */  sw         $v1, 0x0($s5)
     /* 37C08C 0047BF0C 0400A4AE */  sw         $a0, 0x4($s5)
     /* 37C090 0047BF10 07000010 */  b          .L0047BF30
     /* 37C094 0047BF14 0800A2A2 */   sb        $v0, 0x8($s5)
   .L0047BF18:
     /* 37C098 0047BF18 14CE848F */  lw         $a0, %gp_rel(D_00668004)($gp)
-    /* 37C09C 0047BF1C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 37C09C 0047BF1C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 37C0A0 0047BF20 01000224 */  addiu      $v0, $zero, 0x1
     /* 37C0A4 0047BF24 0000A3AE */  sw         $v1, 0x0($s5)
     /* 37C0A8 0047BF28 0400A4AE */  sw         $a0, 0x4($s5)

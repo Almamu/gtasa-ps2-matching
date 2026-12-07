@@ -78,7 +78,7 @@ glabel func_004578F0
     /* 357B64 004579E4 8C3E110C */  jal        func_0044FA30
     /* 357B68 004579E8 2D400000 */   daddu     $t0, $zero, $zero
   .L004579EC:
-    /* 357B6C 004579EC 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 357B6C 004579EC 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 357B70 004579F0 D0070424 */  addiu      $a0, $zero, 0x7D0
     /* 357B74 004579F4 01000324 */  addiu      $v1, $zero, 0x1
     /* 357B78 004579F8 4C0025AE */  sw         $a1, 0x4C($s1)

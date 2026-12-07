@@ -110,7 +110,7 @@ glabel func_001F0BF0
     /* F0EE4 001F0D64 00006390 */  lbu        $v1, 0x0($v1)
     /* F0EE8 001F0D68 15006014 */  bnez       $v1, .L001F0DC0
     /* F0EEC 001F0D6C 00000000 */   nop
-    /* F0EF0 001F0D70 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* F0EF0 001F0D70 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* F0EF4 001F0D74 3009838F */  lw         $v1, %gp_rel(D_0066BB20)($gp)
     /* F0EF8 001F0D78 23188300 */  subu       $v1, $a0, $v1
     /* F0EFC 001F0D7C 04006004 */  bltz       $v1, .L001F0D90

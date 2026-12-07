@@ -63,7 +63,7 @@ glabel func_004C2720
     /* 3C295C 004C27DC 01001064 */   daddiu    $s0, $zero, 0x1
   .L004C27E0:
     /* 3C2960 004C27E0 1800438E */  lw         $v1, 0x18($s2)
-    /* 3C2964 004C27E4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3C2964 004C27E4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3C2968 004C27E8 23104300 */  subu       $v0, $v0, $v1
     /* 3C296C 004C27EC 04004004 */  bltz       $v0, .L004C2800
     /* 3C2970 004C27F0 42180200 */   srl       $v1, $v0, 1

@@ -295,7 +295,7 @@ glabel func_00138EB0
     /* 39448 001392C8 00000000 */   nop
     /* 3944C 001392CC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 39450 001392D0 00608244 */  mtc1       $v0, $f12
-    /* 39454 001392D4 C04A0B0C */  jal        func_002D2B00
+    /* 39454 001392D4 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 39458 001392D8 D8000424 */   addiu     $a0, $zero, 0xD8
   .L001392DC:
     /* 3945C 001392DC 2D306002 */  daddu      $a2, $s3, $zero

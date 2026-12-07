@@ -229,7 +229,7 @@ glabel func_0020FA90
     /* 10FF30 0020FDB0 90000010 */  b          .L0020FFF4
     /* 10FF34 0020FDB4 00000000 */   nop
   .L0020FDB8:
-    /* 10FF38 0020FDB8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 10FF38 0020FDB8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 10FF3C 0020FDBC 04004004 */  bltz       $v0, .L0020FDD0
     /* 10FF40 0020FDC0 42180200 */   srl       $v1, $v0, 1
     /* 10FF44 0020FDC4 00008244 */  mtc1       $v0, $f0

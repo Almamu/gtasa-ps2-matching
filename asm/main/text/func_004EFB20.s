@@ -44,13 +44,13 @@ glabel func_004EFB20
     /* 3EFD18 004EFB98 3D002392 */  lbu        $v1, 0x3D($s1)
     /* 3EFD1C 004EFB9C 04006010 */  beqz       $v1, .L004EFBB0
     /* 3EFD20 004EFBA0 00000000 */   nop
-    /* 3EFD24 004EFBA4 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3EFD24 004EFBA4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3EFD28 004EFBA8 340023AE */  sw         $v1, 0x34($s1)
     /* 3EFD2C 004EFBAC 3D0020A2 */  sb         $zero, 0x3D($s1)
   .L004EFBB0:
     /* 3EFD30 004EFBB0 3400248E */  lw         $a0, 0x34($s1)
     /* 3EFD34 004EFBB4 3800238E */  lw         $v1, 0x38($s1)
-    /* 3EFD38 004EFBB8 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3EFD38 004EFBB8 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3EFD3C 004EFBBC 21188300 */  addu       $v1, $a0, $v1
     /* 3EFD40 004EFBC0 2B18A300 */  sltu       $v1, $a1, $v1
     /* 3EFD44 004EFBC4 04000010 */  b          .L004EFBD8
@@ -99,7 +99,7 @@ glabel func_004EFB20
     /* 3EFDE0 004EFC60 00000000 */   nop
     /* 3EFDE4 004EFC64 2800248E */  lw         $a0, 0x28($s1)
     /* 3EFDE8 004EFC68 01000324 */  addiu      $v1, $zero, 0x1
-    /* 3EFDEC 004EFC6C 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3EFDEC 004EFC6C 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3EFDF0 004EFC70 340025AE */  sw         $a1, 0x34($s1)
     /* 3EFDF4 004EFC74 380024AE */  sw         $a0, 0x38($s1)
     /* 3EFDF8 004EFC78 3C0023A2 */  sb         $v1, 0x3C($s1)

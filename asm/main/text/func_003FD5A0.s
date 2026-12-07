@@ -141,14 +141,14 @@ glabel func_003FD5A0
     /* 2FD8FC 003FD77C 4D004292 */  lbu        $v0, 0x4D($s2)
     /* 2FD900 003FD780 05004010 */  beqz       $v0, .L003FD798
     /* 2FD904 003FD784 00000000 */   nop
-    /* 2FD908 003FD788 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 2FD908 003FD788 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2FD90C 003FD78C 440042AE */  sw         $v0, 0x44($s2)
     /* 2FD910 003FD790 4D0040A2 */  sb         $zero, 0x4D($s2)
     /* 2FD914 003FD794 00000000 */  nop
   .L003FD798:
     /* 2FD918 003FD798 4400438E */  lw         $v1, 0x44($s2)
     /* 2FD91C 003FD79C 4800428E */  lw         $v0, 0x48($s2)
-    /* 2FD920 003FD7A0 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 2FD920 003FD7A0 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2FD924 003FD7A4 21106200 */  addu       $v0, $v1, $v0
     /* 2FD928 003FD7A8 2B108200 */  sltu       $v0, $a0, $v0
     /* 2FD92C 003FD7AC 04000010 */  b          .L003FD7C0

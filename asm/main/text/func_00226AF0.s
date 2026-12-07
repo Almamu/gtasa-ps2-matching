@@ -10,7 +10,7 @@
 nonmatching func_00226AF0, 0x4C
 
 glabel func_00226AF0
-    /* 126C70 00226AF0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 126C70 00226AF0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 126C74 00226AF4 04006004 */  bltz       $v1, .L00226B08
     /* 126C78 00226AF8 42300300 */   srl       $a2, $v1, 1
     /* 126C7C 00226AFC 00008344 */  mtc1       $v1, $f0

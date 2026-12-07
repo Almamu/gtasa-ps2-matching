@@ -56,7 +56,7 @@ glabel func_00447AF0
     /* 347D10 00447B90 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 347D14 00447B94 00000444 */  mfc1       $a0, $f0
   .L00447B98:
-    /* 347D18 00447B98 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 347D18 00447B98 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 347D1C 00447B9C 01000224 */  addiu      $v0, $zero, 0x1
     /* 347D20 00447BA0 240023AE */  sw         $v1, 0x24($s1)
     /* 347D24 00447BA4 280024AE */  sw         $a0, 0x28($s1)

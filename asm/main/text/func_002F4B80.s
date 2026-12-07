@@ -11,7 +11,7 @@ nonmatching func_002F4B80, 0x30
 
 glabel func_002F4B80
     /* 1F4D00 002F4B80 1C00868C */  lw         $a2, 0x1C($a0)
-    /* 1F4D04 002F4B84 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 1F4D04 002F4B84 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1F4D08 002F4B88 2000838C */  lw         $v1, 0x20($a0)
     /* 1F4D0C 002F4B8C 2328A600 */  subu       $a1, $a1, $a2
     /* 1F4D10 002F4B90 2B18A300 */  sltu       $v1, $a1, $v1

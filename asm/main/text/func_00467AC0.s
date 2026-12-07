@@ -308,7 +308,7 @@ glabel func_00467AC0
     /* 368078 00467EF8 2D400000 */   daddu     $t0, $zero, $zero
     /* 36807C 00467EFC A5040292 */  lbu        $v0, 0x4A5($s0)
     /* 368080 00467F00 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 368084 00467F04 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 368084 00467F04 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 368088 00467F08 2D280000 */  daddu      $a1, $zero, $zero
     /* 36808C 00467F0C 35000724 */  addiu      $a3, $zero, 0x35
     /* 368090 00467F10 03000824 */  addiu      $t0, $zero, 0x3

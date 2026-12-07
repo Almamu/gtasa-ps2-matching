@@ -391,7 +391,7 @@ glabel func_004B9560
     /* 3B9C78 004B9AF8 00000000 */   nop
     /* 3B9C7C 004B9AFC 00000000 */  nop
   .L004B9B00:
-    /* 3B9C80 004B9B00 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3B9C80 004B9B00 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B9C84 004B9B04 2800238E */  lw         $v1, 0x28($s1)
     /* 3B9C88 004B9B08 2B086400 */  sltu       $at, $v1, $a0
     /* 3B9C8C 004B9B0C 78002010 */  beqz       $at, .L004B9CF0

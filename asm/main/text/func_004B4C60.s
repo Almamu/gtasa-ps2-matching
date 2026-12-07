@@ -116,7 +116,7 @@ glabel func_004B4C60
     /* 3B4F6C 004B4DEC 204FA524 */  addiu      $a1, $a1, %lo(func_004B4F20)
     /* 3B4F70 004B4DF0 D02A040C */  jal        func_0010AB40
     /* 3B4F74 004B4DF4 2D304002 */   daddu     $a2, $s2, $zero
-    /* 3B4F78 004B4DF8 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3B4F78 004B4DF8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B4F7C 004B4DFC 01000324 */  addiu      $v1, $zero, 0x1
     /* 3B4F80 004B4E00 280044AE */  sw         $a0, 0x28($s2)
     /* 3B4F84 004B4E04 2C0053AE */  sw         $s3, 0x2C($s2)

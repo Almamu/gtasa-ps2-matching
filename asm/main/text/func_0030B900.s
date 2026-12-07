@@ -22,7 +22,7 @@ glabel func_0030B900
     /* 20BAA0 0030B920 03000324 */  addiu      $v1, $zero, 0x3
     /* 20BAA4 0030B924 380183A0 */  sb         $v1, 0x138($a0)
     /* 20BAA8 0030B928 FFFF0624 */  addiu      $a2, $zero, -0x1
-    /* 20BAAC 0030B92C 2409888F */  lw         $t0, %gp_rel(D_0066BB14)($gp)
+    /* 20BAAC 0030B92C 2409888F */  lw         $t0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 20BAB0 0030B930 3101033C */  lui        $v1, (0x1312D00 >> 16)
     /* 20BAB4 0030B934 002D6734 */  ori        $a3, $v1, (0x1312D00 & 0xFFFF)
     /* 20BAB8 0030B938 01000330 */  andi       $v1, $zero, 0x1

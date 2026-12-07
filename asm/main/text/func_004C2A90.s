@@ -148,7 +148,7 @@ glabel func_004C2A90
     /* 3C2E14 004C2C94 2D400000 */   daddu     $t0, $zero, $zero
     /* 3C2E18 004C2C98 A5046292 */  lbu        $v0, 0x4A5($s3)
     /* 3C2E1C 004C2C9C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3C2E20 004C2CA0 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 3C2E20 004C2CA0 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3C2E24 004C2CA4 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 3C2E28 004C2CA8 32000724 */  addiu      $a3, $zero, 0x32
     /* 3C2E2C 004C2CAC 03000824 */  addiu      $t0, $zero, 0x3

@@ -10,7 +10,7 @@
 nonmatching func_0018A330, 0xC
 
 glabel func_0018A330
-    /* 8A4B0 0018A330 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 8A4B0 0018A330 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8A4B4 0018A334 0800E003 */  jr         $ra
     /* 8A4B8 0018A338 7C0283AF */   sw        $v1, %gp_rel(D_0066B46C)($gp)
 endlabel func_0018A330

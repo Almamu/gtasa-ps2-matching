@@ -66,7 +66,7 @@ glabel func_00155AA0
     /* 55CF0 00155B70 10100000 */  mfhi       $v0
     /* 55CF4 00155B74 A00F4224 */  addiu      $v0, $v0, 0xFA0
     /* 55CF8 00155B78 00008244 */  mtc1       $v0, $f0
-    /* 55CFC 00155B7C C04A0B0C */  jal        func_002D2B00
+    /* 55CFC 00155B7C C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 55D00 00155B80 20038046 */   cvt.s.w   $f12, $f0
     /* 55D04 00155B84 00000000 */  nop
   .L00155B88:
@@ -95,7 +95,7 @@ glabel func_00155AA0
     /* 55D5C 00155BDC 24108200 */  and        $v0, $a0, $v0
     /* 55D60 00155BE0 25104300 */  or         $v0, $v0, $v1
     /* 55D64 00155BE4 430042A2 */  sb         $v0, 0x43($s2)
-    /* 55D68 00155BE8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 55D68 00155BE8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 55D6C 00155BEC E00442AE */  sw         $v0, 0x4E0($s2)
     /* 55D70 00155BF0 1800448E */  lw         $a0, 0x18($s2)
     /* 55D74 00155BF4 EC420A0C */  jal        func_00290BB0

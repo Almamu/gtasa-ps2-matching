@@ -28,7 +28,7 @@ glabel func_003B7F40
     /* 2B80FC 003B7F7C 33006128 */  slti       $at, $v1, 0x33
     /* 2B8100 003B7F80 85012014 */  bnez       $at, .L003B8598
     /* 2B8104 003B7F84 00000000 */   nop
-    /* 2B8108 003B7F88 2409908F */  lw         $s0, %gp_rel(D_0066BB14)($gp)
+    /* 2B8108 003B7F88 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2B810C 003B7F8C 181A838E */  lw         $v1, 0x1A18($s4)
     /* 2B8110 003B7F90 23180302 */  subu       $v1, $s0, $v1
     /* 2B8114 003B7F94 E9036128 */  slti       $at, $v1, 0x3E9

@@ -210,7 +210,7 @@ glabel func_0018AB80
     /* 8AFA0 0018AE20 2D200002 */   daddu     $a0, $s0, $zero
     /* 8AFA4 0018AE24 60038597 */  lhu        $a1, %gp_rel(D_0066B550)($gp)
     /* 8AFA8 0018AE28 9302023C */  lui        $v0, (0x2932E00 >> 16)
-    /* 8AFAC 0018AE2C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 8AFAC 0018AE2C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8AFB0 0018AE30 002E4234 */  ori        $v0, $v0, (0x2932E00 & 0xFFFF)
     /* 8AFB4 0018AE34 2D200002 */  daddu      $a0, $s0, $zero
     /* 8AFB8 0018AE38 0100A524 */  addiu      $a1, $a1, 0x1

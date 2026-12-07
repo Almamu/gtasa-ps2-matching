@@ -21,7 +21,7 @@ glabel func_00418CB0
     /* 318E50 00418CD0 0800238E */  lw         $v1, 0x8($s1)
     /* 318E54 00418CD4 2B006004 */  bltz       $v1, .L00418D84
     /* 318E58 00418CD8 00000000 */   nop
-    /* 318E5C 00418CDC 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 318E5C 00418CDC 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 318E60 00418CE0 01000524 */  addiu      $a1, $zero, 0x1
     /* 318E64 00418CE4 0C0022AE */  sw         $v0, 0xC($s1)
     /* 318E68 00418CE8 100023AE */  sw         $v1, 0x10($s1)
@@ -120,13 +120,13 @@ glabel func_00418CB0
     /* 318FC0 00418E40 15002292 */  lbu        $v0, 0x15($s1)
     /* 318FC4 00418E44 04004010 */  beqz       $v0, .L00418E58
     /* 318FC8 00418E48 00000000 */   nop
-    /* 318FCC 00418E4C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 318FCC 00418E4C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 318FD0 00418E50 0C0022AE */  sw         $v0, 0xC($s1)
     /* 318FD4 00418E54 150020A2 */  sb         $zero, 0x15($s1)
   .L00418E58:
     /* 318FD8 00418E58 0C00248E */  lw         $a0, 0xC($s1)
     /* 318FDC 00418E5C 1000238E */  lw         $v1, 0x10($s1)
-    /* 318FE0 00418E60 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 318FE0 00418E60 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 318FE4 00418E64 21188300 */  addu       $v1, $a0, $v1
     /* 318FE8 00418E68 2B104300 */  sltu       $v0, $v0, $v1
     /* 318FEC 00418E6C 01004238 */  xori       $v0, $v0, 0x1

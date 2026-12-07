@@ -406,7 +406,7 @@ glabel func_00303560
     /* 203C88 00303B08 01080246 */  sub.s      $f0, $f1, $f2
     /* 203C8C 00303B0C A80940E6 */  swc1       $f0, 0x9A8($s2)
   .L00303B10:
-    /* 203C90 00303B10 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 203C90 00303B10 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 203C94 00303B14 FF0F4230 */  andi       $v0, $v0, 0xFFF
     /* 203C98 00303B18 04004004 */  bltz       $v0, .L00303B2C
     /* 203C9C 00303B1C 42180200 */   srl       $v1, $v0, 1

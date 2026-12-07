@@ -54,7 +54,7 @@ glabel func_0020F690
     /* 10F8AC 0020F72C 2D100000 */   daddu     $v0, $zero, $zero
     /* 10F8B0 0020F730 CF008010 */  beqz       $a0, .L0020FA70
     /* 10F8B4 0020F734 00000000 */   nop
-    /* 10F8B8 0020F738 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 10F8B8 0020F738 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 10F8BC 0020F73C 04004004 */  bltz       $v0, .L0020F750
     /* 10F8C0 0020F740 42180200 */   srl       $v1, $v0, 1
     /* 10F8C4 0020F744 00008244 */  mtc1       $v0, $f0

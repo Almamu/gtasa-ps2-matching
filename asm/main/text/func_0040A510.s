@@ -71,7 +71,7 @@ glabel func_0040A510
     /* 30A778 0040A5F8 74AE0B0C */  jal        func_002EB9D0
     /* 30A77C 0040A5FC 00000000 */   nop
   .L0040A600:
-    /* 30A780 0040A600 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 30A780 0040A600 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 30A784 0040A604 01000230 */  andi       $v0, $zero, 0x1
     /* 30A788 0040A608 C0200200 */  sll        $a0, $v0, 3
     /* 30A78C 0040A60C F7FF0324 */  addiu      $v1, $zero, -0x9

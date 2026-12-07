@@ -26,7 +26,7 @@ glabel func_00419C70
     /* 319E20 00419CA0 06000324 */  addiu      $v1, $zero, 0x6
     /* 319E24 00419CA4 C20300A2 */  sb         $zero, 0x3C2($s0)
     /* 319E28 00419CA8 C30303A2 */  sb         $v1, 0x3C3($s0)
-    /* 319E2C 00419CAC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 319E2C 00419CAC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 319E30 00419CB0 D0076324 */  addiu      $v1, $v1, 0x7D0
     /* 319E34 00419CB4 C40303AE */  sw         $v1, 0x3C4($s0)
     /* 319E38 00419CB8 1000BFDF */  ld         $ra, 0x10($sp)

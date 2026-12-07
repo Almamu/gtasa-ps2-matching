@@ -427,7 +427,7 @@ glabel func_002E0000
     /* 1E0794 002E0614 B49722AC */   sw        $v0, %lo(D_007097B4)($at)
     /* 1E0798 002E0618 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1E079C 002E061C 00608244 */  mtc1       $v0, $f12
-    /* 1E07A0 002E0620 C04A0B0C */  jal        func_002D2B00
+    /* 1E07A0 002E0620 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1E07A4 002E0624 E7000424 */   addiu     $a0, $zero, 0xE7
     /* 1E07A8 002E0628 9C4A0B0C */  jal        func_002D2A70
     /* 1E07AC 002E062C E7000424 */   addiu     $a0, $zero, 0xE7

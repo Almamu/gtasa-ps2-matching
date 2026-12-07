@@ -25,7 +25,7 @@ glabel func_0041B690
     /* 31B840 0041B6C0 2D202002 */   daddu     $a0, $s1, $zero
     /* 31B844 0041B6C4 0800058E */  lw         $a1, 0x8($s0)
     /* 31B848 0041B6C8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 31B84C 0041B6CC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 31B84C 0041B6CC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 31B850 0041B6D0 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 31B854 0041B6D4 0C0003AE */  sw         $v1, 0xC($s0)
     /* 31B858 0041B6D8 100005AE */  sw         $a1, 0x10($s0)

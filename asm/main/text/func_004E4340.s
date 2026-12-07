@@ -21,7 +21,7 @@ glabel func_004E4340
     /* 3E44E0 004E4360 2D880000 */   daddu     $s1, $zero, $zero
     /* 3E44E4 004E4364 1800048E */  lw         $a0, 0x18($s0)
     /* 3E44E8 004E4368 1C00038E */  lw         $v1, 0x1C($s0)
-    /* 3E44EC 004E436C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3E44EC 004E436C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E44F0 004E4370 21188300 */  addu       $v1, $a0, $v1
     /* 3E44F4 004E4374 23886200 */  subu       $s1, $v1, $v0
   .L004E4378:

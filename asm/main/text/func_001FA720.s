@@ -81,7 +81,7 @@ glabel func_001FA720
   .L001FA818:
     /* FA998 001FA818 7802140C */  jal        func_005009E0
     /* FA99C 001FA81C 00000000 */   nop
-    /* FA9A0 001FA820 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* FA9A0 001FA820 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* FA9A4 001FA824 CC00028E */  lw         $v0, 0xCC($s0)
     /* FA9A8 001FA828 2B106200 */  sltu       $v0, $v1, $v0
     /* FA9AC 001FA82C 0A004014 */  bnez       $v0, .L001FA858

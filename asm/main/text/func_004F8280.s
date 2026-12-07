@@ -16,7 +16,7 @@ glabel func_004F8280
     /* 3F840C 004F828C 10008290 */  lbu        $v0, 0x10($a0)
     /* 3F8410 004F8290 07004014 */  bnez       $v0, .L004F82B0
     /* 3F8414 004F8294 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3F8418 004F8298 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3F8418 004F8298 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3F841C 004F829C 01000224 */  addiu      $v0, $zero, 0x1
     /* 3F8420 004F82A0 080003AE */  sw         $v1, 0x8($s0)
     /* 3F8424 004F82A4 0C0000AE */  sw         $zero, 0xC($s0)
@@ -29,14 +29,14 @@ glabel func_004F8280
     /* 3F843C 004F82BC 11000292 */  lbu        $v0, 0x11($s0)
     /* 3F8440 004F82C0 05004010 */  beqz       $v0, .L004F82D8
     /* 3F8444 004F82C4 00000000 */   nop
-    /* 3F8448 004F82C8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3F8448 004F82C8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3F844C 004F82CC 080002AE */  sw         $v0, 0x8($s0)
     /* 3F8450 004F82D0 110000A2 */  sb         $zero, 0x11($s0)
     /* 3F8454 004F82D4 00000000 */  nop
   .L004F82D8:
     /* 3F8458 004F82D8 0800048E */  lw         $a0, 0x8($s0)
     /* 3F845C 004F82DC 0C00038E */  lw         $v1, 0xC($s0)
-    /* 3F8460 004F82E0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3F8460 004F82E0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3F8464 004F82E4 21188300 */  addu       $v1, $a0, $v1
     /* 3F8468 004F82E8 2B104300 */  sltu       $v0, $v0, $v1
     /* 3F846C 004F82EC 04000010 */  b          .L004F8300
@@ -51,7 +51,7 @@ glabel func_004F8280
     /* 3F8488 004F8308 0D000010 */  b          .L004F8340
     /* 3F848C 004F830C 2D100002 */   daddu     $v0, $s0, $zero
   .L004F8310:
-    /* 3F8490 004F8310 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 3F8490 004F8310 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3F8494 004F8314 88130324 */  addiu      $v1, $zero, 0x1388
     /* 3F8498 004F8318 01000224 */  addiu      $v0, $zero, 0x1
     /* 3F849C 004F831C 080006AE */  sw         $a2, 0x8($s0)

@@ -10,7 +10,7 @@
 nonmatching func_0019C820, 0x20
 
 glabel func_0019C820
-    /* 9C9A0 0019C820 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 9C9A0 0019C820 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 9C9A4 0019C824 8807838C */  lw         $v1, 0x788($a0)
     /* 9C9A8 0019C828 2B086600 */  sltu       $at, $v1, $a2
     /* 9C9AC 0019C82C 02002010 */  beqz       $at, .L0019C838

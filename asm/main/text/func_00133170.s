@@ -69,7 +69,7 @@ glabel func_00133170
     /* 333C8 00133248 0000648E */  lw         $a0, 0x0($s3)
     /* 333CC 0013324C 2C04050C */  jal        func_001410B0
     /* 333D0 00133250 01000524 */   addiu     $a1, $zero, 0x1
-    /* 333D4 00133254 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 333D4 00133254 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 333D8 00133258 1800508C */  lw         $s0, 0x18($v0)
     /* 333DC 0013325C 04006004 */  bltz       $v1, .L00133270
     /* 333E0 00133260 2DA04000 */   daddu     $s4, $v0, $zero

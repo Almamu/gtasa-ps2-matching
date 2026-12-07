@@ -13,7 +13,7 @@ glabel func_0032BA70
     /* 22BBF0 0032BA70 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 22BBF4 0032BA74 1000BFFF */  sd         $ra, 0x10($sp)
     /* 22BBF8 0032BA78 0000B07F */  sq         $s0, 0x0($sp)
-    /* 22BBFC 0032BA7C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 22BBFC 0032BA7C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 22BC00 0032BA80 2D808000 */  daddu      $s0, $a0, $zero
     /* 22BC04 0032BA84 B80B4224 */  addiu      $v0, $v0, 0xBB8
     /* 22BC08 0032BA88 D49F050C */  jal        func_00167F50

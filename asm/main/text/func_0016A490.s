@@ -110,7 +110,7 @@ glabel func_0016A490
     /* 6A788 0016A608 10100000 */  mfhi       $v0
     /* 6A78C 0016A60C 05004224 */  addiu      $v0, $v0, 0x5
     /* 6A790 0016A610 00008244 */  mtc1       $v0, $f0
-    /* 6A794 0016A614 C04A0B0C */  jal        func_002D2B00
+    /* 6A794 0016A614 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 6A798 0016A618 20038046 */   cvt.s.w   $f12, $f0
   .L0016A61C:
     /* 6A79C 0016A61C 95002012 */  beqz       $s1, .L0016A874

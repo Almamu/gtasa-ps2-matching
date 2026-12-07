@@ -816,7 +816,7 @@ glabel func_00150DC0
     /* 51B38 001519B8 6805A0E7 */  swc1       $f0, 0x568($sp)
     /* 51B3C 001519BC 00000000 */  nop
   .L001519C0:
-    /* 51B40 001519C0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 51B40 001519C0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 51B44 001519C4 FF034230 */  andi       $v0, $v0, 0x3FF
     /* 51B48 001519C8 0002412C */  sltiu      $at, $v0, 0x200
     /* 51B4C 001519CC 16002010 */  beqz       $at, .L00151A28
@@ -1209,7 +1209,7 @@ glabel func_00150DC0
     /* 520B0 00151F30 000042E4 */  swc1       $f2, 0x0($v0)
     /* 520B4 00151F34 040041E4 */  swc1       $f1, 0x4($v0)
     /* 520B8 00151F38 080040E4 */  swc1       $f0, 0x8($v0)
-    /* 520BC 00151F3C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 520BC 00151F3C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 520C0 00151F40 FF034230 */  andi       $v0, $v0, 0x3FF
     /* 520C4 00151F44 04004004 */  bltz       $v0, .L00151F58
     /* 520C8 00151F48 00000000 */   nop
@@ -1595,7 +1595,7 @@ glabel func_00150DC0
     /* 52638 001524B8 D1000010 */  b          .L00152800
     /* 5263C 001524BC 2D800000 */   daddu     $s0, $zero, $zero
   .L001524C0:
-    /* 52640 001524C0 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 52640 001524C0 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 52644 001524C4 4040023C */  lui        $v0, (0x40400000 >> 16)
     /* 52648 001524C8 FF000332 */  andi       $v1, $s0, 0xFF
     /* 5264C 001524CC 00088244 */  mtc1       $v0, $f1
@@ -2055,7 +2055,7 @@ glabel func_00150DC0
     /* 52CF8 00152B78 9A994334 */  ori        $v1, $v0, (0x3F99999A & 0xFFFF)
     /* 52CFC 00152B7C 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 52D00 00152B80 C804A2AF */  sw         $v0, 0x4C8($sp)
-    /* 52D04 00152B84 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 52D04 00152B84 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 52D08 00152B88 00014230 */  andi       $v0, $v0, 0x100
     /* 52D0C 00152B8C 48004010 */  beqz       $v0, .L00152CB0
     /* 52D10 00152B90 C404A3AF */   sw        $v1, 0x4C4($sp)

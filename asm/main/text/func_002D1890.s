@@ -29,7 +29,7 @@ glabel func_002D1890
     /* 1D1A4C 002D18CC B80D82A7 */  sh         $v0, %gp_rel(D_0066BFA8)($gp)
     /* 1D1A50 002D18D0 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1D1A54 002D18D4 C09F82AF */  sw         $v0, %gp_rel(D_006651B0)($gp)
-    /* 1D1A58 002D18D8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1D1A58 002D18D8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D1A5C 002D18DC 64490B0C */  jal        func_002D2590
     /* 1D1A60 002D18E0 DC0D82AF */   sw        $v0, %gp_rel(D_0066BFCC)($gp)
     /* 1D1A64 002D18E4 00000000 */  nop

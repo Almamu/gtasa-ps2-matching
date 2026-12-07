@@ -38,7 +38,7 @@ glabel func_002A23F0
     /* 1A25D0 002A2450 01000324 */  addiu      $v1, $zero, 0x1
     /* 1A25D4 002A2454 C40A83AF */  sw         $v1, %gp_rel(D_0066BCB4)($gp)
   .L002A2458:
-    /* 1A25D8 002A2458 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 1A25D8 002A2458 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A25DC 002A245C 5000A2C7 */  lwc1       $f2, 0x50($sp)
     /* 1A25E0 002A2460 7C00013C */  lui        $at, %hi(D_007C1888)
     /* 1A25E4 002A2464 5400A1C7 */  lwc1       $f1, 0x54($sp)

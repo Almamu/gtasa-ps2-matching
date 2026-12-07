@@ -35,7 +35,7 @@ glabel func_00189A20
     /* 89BF8 00189A78 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 89BFC 00189A7C 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 89C00 00189A80 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 89C04 00189A84 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 89C04 00189A84 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 89C08 00189A88 9001B58F */  lw         $s5, 0x190($sp)
     /* 89C0C 00189A8C FF0F6330 */  andi       $v1, $v1, 0xFFF
     /* 89C10 00189A90 04006004 */  bltz       $v1, .L00189AA4

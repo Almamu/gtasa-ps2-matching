@@ -40,7 +40,7 @@ glabel func_002D8410
     /* 1D85F4 002D8474 8000013C */   lui       $at, %hi(D_00802744)
     /* 1D85F8 002D8478 DF000424 */  addiu      $a0, $zero, 0xDF
     /* 1D85FC 002D847C 44272CC4 */  lwc1       $f12, %lo(D_00802744)($at)
-    /* 1D8600 002D8480 C04A0B0C */  jal        func_002D2B00
+    /* 1D8600 002D8480 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1D8604 002D8484 280E80AF */   sw        $zero, %gp_rel(D_0066C018)($gp)
     /* 1D8608 002D8488 8000013C */  lui        $at, %hi(D_00802744)
     /* 1D860C 002D848C 01000424 */  addiu      $a0, $zero, 0x1

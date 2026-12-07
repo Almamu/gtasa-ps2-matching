@@ -66,7 +66,7 @@ glabel func_003AC740
     /* 2AC98C 003AC80C 01006330 */  andi       $v1, $v1, 0x1
     /* 2AC990 003AC810 25006014 */  bnez       $v1, .L003AC8A8
     /* 2AC994 003AC814 00000000 */   nop
-    /* 2AC998 003AC818 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 2AC998 003AC818 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2AC99C 003AC81C 2003838E */  lw         $v1, 0x320($s4)
     /* 2AC9A0 003AC820 2B086400 */  sltu       $at, $v1, $a0
     /* 2AC9A4 003AC824 20002010 */  beqz       $at, .L003AC8A8

@@ -112,7 +112,7 @@ glabel func_0021F630
     /* 11F918 0021F798 E2FF2014 */  bnez       $at, .L0021F724
     /* 11F91C 0021F79C 00000000 */   nop
   .L0021F7A0:
-    /* 11F920 0021F7A0 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 11F920 0021F7A0 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 11F924 0021F7A4 0600032A */  slti       $v1, $s0, 0x6
     /* 11F928 0021F7A8 07006014 */  bnez       $v1, .L0021F7C8
     /* 11F92C 0021F7AC 200684AF */   sw        $a0, %gp_rel(D_0066B810)($gp)

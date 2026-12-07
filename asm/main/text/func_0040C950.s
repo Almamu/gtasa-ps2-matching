@@ -149,7 +149,7 @@ glabel func_0040C950
     /* 30CCD0 0040CB50 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 30CCD4 0040CB54 0C006210 */  beq        $v1, $v0, .L0040CB88
     /* 30CCD8 0040CB58 2D204002 */   daddu     $a0, $s2, $zero
-    /* 30CCDC 0040CB5C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 30CCDC 0040CB5C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 30CCE0 0040CB60 23104300 */  subu       $v0, $v0, $v1
     /* 30CCE4 0040CB64 B90B412C */  sltiu      $at, $v0, 0xBB9
     /* 30CCE8 0040CB68 08002014 */  bnez       $at, .L0040CB8C

@@ -21,7 +21,7 @@ glabel func_00295C30
     /* 195DD0 00295C50 640A8393 */  lbu        $v1, %gp_rel(D_0066BC54)($gp)
     /* 195DD4 00295C54 0600601C */  bgtz       $v1, .L00295C70
     /* 195DD8 00295C58 00000000 */   nop
-    /* 195DDC 00295C5C 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 195DDC 00295C5C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 195DE0 00295C60 1400038E */  lw         $v1, 0x14($s0)
     /* 195DE4 00295C64 2B188300 */  sltu       $v1, $a0, $v1
     /* 195DE8 00295C68 0B006014 */  bnez       $v1, .L00295C98

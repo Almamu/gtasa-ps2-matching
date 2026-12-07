@@ -10,7 +10,7 @@
 nonmatching func_00430550, 0x68
 
 glabel func_00430550
-    /* 3306D0 00430550 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3306D0 00430550 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3306D4 00430554 2000838C */  lw         $v1, 0x20($a0)
     /* 3306D8 00430558 2800868C */  lw         $a2, 0x28($a0)
     /* 3306DC 0043055C 2328A300 */  subu       $a1, $a1, $v1

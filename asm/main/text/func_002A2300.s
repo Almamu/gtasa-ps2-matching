@@ -48,7 +48,7 @@ glabel func_002A2300
   .L002A2380:
     /* 1A2500 002A2380 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1A2504 002A2384 00608244 */  mtc1       $v0, $f12
-    /* 1A2508 002A2388 C04A0B0C */  jal        func_002D2B00
+    /* 1A2508 002A2388 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1A250C 002A238C 86000424 */   addiu     $a0, $zero, 0x86
     /* 1A2510 002A2390 1800012A */  slti       $at, $s0, 0x18
     /* 1A2514 002A2394 F4FF2010 */  beqz       $at, .L002A2368
@@ -57,7 +57,7 @@ glabel func_002A2300
   .L002A23A0:
     /* 1A2520 002A23A0 FF000432 */  andi       $a0, $s0, 0xFF
     /* 1A2524 002A23A4 FF006532 */  andi       $a1, $s3, 0xFF
-    /* 1A2528 002A23A8 40B3080C */  jal        func_0022CD00
+    /* 1A2528 002A23A8 40B3080C */  jal        SetGameClock__6CClockFUcUcUc
     /* 1A252C 002A23AC FF004632 */   andi      $a2, $s2, 0xFF
     /* 1A2530 002A23B0 40111100 */  sll        $v0, $s1, 5
     /* 1A2534 002A23B4 23105100 */  subu       $v0, $v0, $s1

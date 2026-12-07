@@ -223,7 +223,7 @@ glabel func_004AA0E0
   .L004AA3E0:
     /* 3AA560 004AA3E0 B425140C */  jal        func_005096D0
     /* 3AA564 004AA3E4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3AA568 004AA3E8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3AA568 004AA3E8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3AA56C 004AA3EC B80A02AE */  sw         $v0, 0xAB8($s0)
   .L004AA3F0:
     /* 3AA570 004AA3F0 0100DE27 */  addiu      $fp, $fp, 0x1

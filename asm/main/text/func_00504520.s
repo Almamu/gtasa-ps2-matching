@@ -2110,7 +2110,7 @@ glabel func_00504520
     /* 406490 00506310 53000010 */  b          .L00506460
     /* 406494 00506314 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00506318
-    /* 406498 00506318 2CB4080C */  jal        func_0022D0B0
+    /* 406498 00506318 2CB4080C */  jal        OffsetClockByADay__6CClockFUi
     /* 40649C 0050631C 01000424 */   addiu     $a0, $zero, 0x1
     /* 4064A0 00506320 4F000010 */  b          .L00506460
     /* 4064A4 00506324 2D100000 */   daddu     $v0, $zero, $zero

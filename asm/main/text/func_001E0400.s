@@ -21,7 +21,7 @@ glabel func_001E0400
     /* E05A0 001E0420 BF008014 */  bnez       $a0, .L001E0720
     /* E05A4 001E0424 00000000 */   nop
   .L001E0428:
-    /* E05A8 001E0428 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* E05A8 001E0428 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E05AC 001E042C 6210033C */  lui        $v1, (0x10624DD3 >> 16)
     /* E05B0 001E0430 3009878F */  lw         $a3, %gp_rel(D_0066BB20)($gp)
     /* E05B4 001E0434 D34D6434 */  ori        $a0, $v1, (0x10624DD3 & 0xFFFF)
@@ -134,7 +134,7 @@ glabel func_001E0400
     /* E0738 001E05B8 1400058E */  lw         $a1, 0x14($s0)
     /* E073C 001E05BC 6210023C */  lui        $v0, (0x10624DD3 >> 16)
     /* E0740 001E05C0 D34D4334 */  ori        $v1, $v0, (0x10624DD3 & 0xFFFF)
-    /* E0744 001E05C4 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* E0744 001E05C4 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E0748 001E05C8 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* E074C 001E05CC 00188244 */  mtc1       $v0, $f3
     /* E0750 001E05D0 1800A2C4 */  lwc1       $f2, 0x18($a1)

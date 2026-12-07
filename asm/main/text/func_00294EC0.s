@@ -10,7 +10,7 @@
 nonmatching func_00294EC0, 0xC
 
 glabel func_00294EC0
-    /* 195040 00294EC0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 195040 00294EC0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 195044 00294EC4 0800E003 */  jr         $ra
     /* 195048 00294EC8 04004224 */   addiu     $v0, $v0, 0x4
 endlabel func_00294EC0

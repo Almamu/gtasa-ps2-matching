@@ -160,7 +160,7 @@ glabel func_00472290
     /* 37263C 004724BC 00000000 */   nop
     /* 372640 004724C0 1400258E */  lw         $a1, 0x14($s1)
     /* 372644 004724C4 01000224 */  addiu      $v0, $zero, 0x1
-    /* 372648 004724C8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 372648 004724C8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 37264C 004724CC 2D800000 */  daddu      $s0, $zero, $zero
     /* 372650 004724D0 080083AC */  sw         $v1, 0x8($a0)
     /* 372654 004724D4 0C0085AC */  sw         $a1, 0xC($a0)

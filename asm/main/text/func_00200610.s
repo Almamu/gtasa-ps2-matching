@@ -10,7 +10,7 @@
 nonmatching func_00200610, 0x30
 
 glabel func_00200610
-    /* 100790 00200610 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 100790 00200610 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 100794 00200614 FF7F4230 */  andi       $v0, $v0, 0x7FFF
     /* 100798 00200618 42100200 */  srl        $v0, $v0, 1
     /* 10079C 0020061C E02E412C */  sltiu      $at, $v0, 0x2EE0

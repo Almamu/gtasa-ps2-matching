@@ -74,7 +74,7 @@ glabel func_001BCA40
     /* BCCA0 001BCB20 D80322A2 */  sb         $v0, 0x3D8($s1)
     /* BCCA4 001BCB24 00000000 */  nop
   .L001BCB28:
-    /* BCCA8 001BCB28 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* BCCA8 001BCB28 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* BCCAC 001BCB2C 0C000224 */  addiu      $v0, $zero, 0xC
     /* BCCB0 001BCB30 B40323AE */  sw         $v1, 0x3B4($s1)
     /* BCCB4 001BCB34 36002392 */  lbu        $v1, 0x36($s1)

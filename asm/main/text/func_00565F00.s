@@ -39,13 +39,13 @@ glabel func_00565F00
     /* 4660E0 00565F60 00000000 */   nop
     /* 4660E4 00565F64 06004010 */  beqz       $v0, .L00565F80
     /* 4660E8 00565F68 00000000 */   nop
-    /* 4660EC 00565F6C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 4660EC 00565F6C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4660F0 00565F70 C4096324 */  addiu      $v1, $v1, 0x9C4
     /* 4660F4 00565F74 500023AE */  sw         $v1, 0x50($s1)
     /* 4660F8 00565F78 010020A2 */  sb         $zero, 0x1($s1)
     /* 4660FC 00565F7C 00000000 */  nop
   .L00565F80:
-    /* 466100 00565F80 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 466100 00565F80 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 466104 00565F84 5000238E */  lw         $v1, 0x50($s1)
     /* 466108 00565F88 2B088300 */  sltu       $at, $a0, $v1
     /* 46610C 00565F8C 64002010 */  beqz       $at, .L00566120

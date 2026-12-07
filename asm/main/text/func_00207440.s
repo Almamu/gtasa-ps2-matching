@@ -19,7 +19,7 @@ glabel func_00207440
     /* 1075D8 00207458 2D88A000 */  daddu      $s1, $a1, $zero
     /* 1075DC 0020745C 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 1075E0 00207460 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1075E4 00207464 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1075E4 00207464 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1075E8 00207468 04004004 */  bltz       $v0, .L0020747C
     /* 1075EC 0020746C 2D80C000 */   daddu     $s0, $a2, $zero
     /* 1075F0 00207470 00008244 */  mtc1       $v0, $f0

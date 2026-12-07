@@ -128,7 +128,7 @@ glabel func_004E1490
     /* 3E17C4 004E1644 00000000 */  nop
     /* 3E17C8 004E1648 60088046 */  cvt.s.w    $f1, $f1
     /* 3E17CC 004E164C DC050424 */  addiu      $a0, $zero, 0x5DC
-    /* 3E17D0 004E1650 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3E17D0 004E1650 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E17D4 004E1654 43080046 */  div.s      $f1, $f1, $f0
     /* 3E17D8 004E1658 00008444 */  mtc1       $a0, $f0
     /* 3E17DC 004E165C 00000000 */  nop

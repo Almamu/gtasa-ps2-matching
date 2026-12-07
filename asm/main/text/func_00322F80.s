@@ -284,7 +284,7 @@ glabel func_00322F80
     /* 223524 003233A4 01000D30 */  andi       $t5, $zero, 0x1
     /* 223528 003233A8 C30360A2 */  sb         $zero, 0x3C3($s3)
     /* 22352C 003233AC FBFF0B24 */  addiu      $t3, $zero, -0x5
-    /* 223530 003233B0 24098A8F */  lw         $t2, %gp_rel(D_0066BB14)($gp)
+    /* 223530 003233B0 24098A8F */  lw         $t2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 223534 003233B4 80600D00 */  sll        $t4, $t5, 2
     /* 223538 003233B8 07FF0824 */  addiu      $t0, $zero, -0xF9
     /* 22353C 003233BC 10000964 */  daddiu     $t1, $zero, 0x10

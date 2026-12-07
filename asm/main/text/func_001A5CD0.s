@@ -252,7 +252,7 @@ glabel func_001A5CD0
     /* A61C8 001A6048 06000145 */  bc1t       .L001A6064
     /* A61CC 001A604C 01000224 */   addiu     $v0, $zero, 0x1
     /* A61D0 001A6050 C30382A0 */  sb         $v0, 0x3C3($a0)
-    /* A61D4 001A6054 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* A61D4 001A6054 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* A61D8 001A6058 88134224 */  addiu      $v0, $v0, 0x1388
     /* A61DC 001A605C 26000010 */  b          .L001A60F8
     /* A61E0 001A6060 C40382AC */   sw        $v0, 0x3C4($a0)
@@ -289,14 +289,14 @@ glabel func_001A5CD0
     /* A6248 001A60C8 00000000 */   nop
     /* A624C 001A60CC 03000224 */  addiu      $v0, $zero, 0x3
     /* A6250 001A60D0 C30382A0 */  sb         $v0, 0x3C3($a0)
-    /* A6254 001A60D4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* A6254 001A60D4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* A6258 001A60D8 D0074224 */  addiu      $v0, $v0, 0x7D0
     /* A625C 001A60DC 06000010 */  b          .L001A60F8
     /* A6260 001A60E0 C40382AC */   sw        $v0, 0x3C4($a0)
   .L001A60E4:
     /* A6264 001A60E4 09000224 */  addiu      $v0, $zero, 0x9
     /* A6268 001A60E8 C30382A0 */  sb         $v0, 0x3C3($a0)
-    /* A626C 001A60EC 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* A626C 001A60EC 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* A6270 001A60F0 D0074224 */  addiu      $v0, $v0, 0x7D0
     /* A6274 001A60F4 C40382AC */  sw         $v0, 0x3C4($a0)
   .L001A60F8:

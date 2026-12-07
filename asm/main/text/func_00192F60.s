@@ -14,7 +14,7 @@ glabel func_00192F60
     /* 930E4 00192F64 1000BFFF */  sd         $ra, 0x10($sp)
     /* 930E8 00192F68 0000B07F */  sq         $s0, 0x0($sp)
     /* 930EC 00192F6C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 930F0 00192F70 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 930F0 00192F70 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 930F4 00192F74 8807848C */  lw         $a0, 0x788($a0)
     /* 930F8 00192F78 2B188300 */  sltu       $v1, $a0, $v1
     /* 930FC 00192F7C 03006014 */  bnez       $v1, .L00192F8C

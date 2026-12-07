@@ -19,7 +19,7 @@ glabel func_005601D0
     /* 460368 005601E8 8800103C */  lui        $s0, %hi(D_008803A0)
     /* 46036C 005601EC A0031026 */  addiu      $s0, $s0, %lo(D_008803A0)
   .L005601F0:
-    /* 460370 005601F0 2409918F */  lw         $s1, %gp_rel(D_0066BB14)($gp)
+    /* 460370 005601F0 2409918F */  lw         $s1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 460374 005601F4 B80B0424 */  addiu      $a0, $zero, 0xBB8
     /* 460378 005601F8 2C65150C */  jal        func_005594B0
     /* 46037C 005601FC 581B0524 */   addiu     $a1, $zero, 0x1B58

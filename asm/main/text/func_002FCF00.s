@@ -37,7 +37,7 @@ glabel func_002FCF00
     /* 1FD0E0 002FCF60 36080046 */  c.le.s     $f1, $f0
     /* 1FD0E4 002FCF64 1E000145 */  bc1t       .L002FCFE0
     /* 1FD0E8 002FCF68 13000424 */   addiu     $a0, $zero, 0x13
-    /* 1FD0EC 002FCF6C 98B3080C */  jal        func_0022CE60
+    /* 1FD0EC 002FCF6C 98B3080C */  jal        GetIsTimeInRange__6CClockFUcUc
     /* 1FD0F0 002FCF70 06000524 */   addiu     $a1, $zero, 0x6
     /* 1FD0F4 002FCF74 1A004010 */  beqz       $v0, .L002FCFE0
     /* 1FD0F8 002FCF78 00000000 */   nop

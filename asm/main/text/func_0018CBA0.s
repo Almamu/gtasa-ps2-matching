@@ -88,7 +88,7 @@ glabel func_0018CBA0
     /* 8CE38 0018CCB8 6A00053C */  lui        $a1, %hi(D_0069EF9C)
     /* 8CE3C 0018CCBC 0000D6AC */  sw         $s6, 0x0($a2)
     /* 8CE40 0018CCC0 9CEFA524 */  addiu      $a1, $a1, %lo(D_0069EF9C)
-    /* 8CE44 0018CCC4 24098C8F */  lw         $t4, %gp_rel(D_0066BB14)($gp)
+    /* 8CE44 0018CCC4 24098C8F */  lw         $t4, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8CE48 0018CCC8 2138A400 */  addu       $a3, $a1, $a0
     /* 8CE4C 0018CCCC 6A00053C */  lui        $a1, %hi(D_0069EFA0)
     /* 8CE50 0018CCD0 A0EFA524 */  addiu      $a1, $a1, %lo(D_0069EFA0)

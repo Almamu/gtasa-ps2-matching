@@ -51,7 +51,7 @@ glabel func_002D8A50
     /* 1D8C60 002D8AE0 60274224 */  addiu      $v0, $v0, %lo(D_00802760)
     /* 1D8C64 002D8AE4 21805100 */  addu       $s0, $v0, $s1
     /* 1D8C68 002D8AE8 00000CC6 */  lwc1       $f12, 0x0($s0)
-    /* 1D8C6C 002D8AEC C04A0B0C */  jal        func_002D2B00
+    /* 1D8C6C 002D8AEC C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1D8C70 002D8AF0 FFFF6432 */   andi      $a0, $s3, 0xFFFF
     /* 1D8C74 002D8AF4 4C0E838F */  lw         $v1, %gp_rel(D_0066C03C)($gp)
     /* 1D8C78 002D8AF8 04007210 */  beq        $v1, $s2, .L002D8B0C

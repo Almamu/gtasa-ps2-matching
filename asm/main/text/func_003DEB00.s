@@ -24,7 +24,7 @@ glabel func_003DEB00
     /* 2DECAC 003DEB2C 2000BFDF */   ld        $ra, 0x20($sp)
   .L003DEB30:
     /* 2DECB0 003DEB30 0C00058E */  lw         $a1, 0xC($s0)
-    /* 2DECB4 003DEB34 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 2DECB4 003DEB34 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2DECB8 003DEB38 2B08A300 */  sltu       $at, $a1, $v1
     /* 2DECBC 003DEB3C 20002010 */  beqz       $at, .L003DEBC0
     /* 2DECC0 003DEB40 00000000 */   nop

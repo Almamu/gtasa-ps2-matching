@@ -23,7 +23,7 @@ glabel func_001ECE60
     /* ED008 001ECE88 F0038393 */  lbu        $v1, %gp_rel(D_0066B5E0)($gp)
     /* ED00C 001ECE8C 08006014 */  bnez       $v1, .L001ECEB0
     /* ED010 001ECE90 00000000 */   nop
-    /* ED014 001ECE94 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* ED014 001ECE94 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* ED018 001ECE98 00FE0524 */  addiu      $a1, $zero, -0x200
     /* ED01C 001ECE9C 3009838F */  lw         $v1, %gp_rel(D_0066BB20)($gp)
     /* ED020 001ECEA0 24208500 */  and        $a0, $a0, $a1

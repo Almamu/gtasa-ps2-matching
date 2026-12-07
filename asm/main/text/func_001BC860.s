@@ -65,7 +65,7 @@ glabel func_001BC860
     /* BCAA0 001BC920 D80382A0 */  sb         $v0, 0x3D8($a0)
     /* BCAA4 001BC924 00000000 */  nop
   .L001BC928:
-    /* BCAA8 001BC928 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* BCAA8 001BC928 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* BCAAC 001BC92C 0C000224 */  addiu      $v0, $zero, 0xC
     /* BCAB0 001BC930 B40383AC */  sw         $v1, 0x3B4($a0)
     /* BCAB4 001BC934 36008390 */  lbu        $v1, 0x36($a0)

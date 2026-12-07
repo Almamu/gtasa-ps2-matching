@@ -1,20 +1,38 @@
-# Decompiled source files ("units") and the range of functions each one replaces, per target.
+# Decompiled source files ("units") per target, and which of their symbols match.
 #
-#   src:       the source file
-#   text:      [first, end) vram of its functions: the asm objects in that range are replaced by its object
-#   sbss, sdata, bss, data, rodata:
-#              [first, end) vram of the variables it defines in that section, replaced the same way. The
-#              unit's variables must be in the same order (Metrowerks emits them in definition order) and
-#              its data sections get at least 4 byte alignment, as Metrowerks' linker gives them
-#   matching:  true once its object is byte-identical: `tools/build.py --split` then rewrites its ranges in
-#              config/<target>.yaml to link it from source (no asm is written for them any more).
-#              false: the matching build keeps the asm; it's only used by `tools/build.py --nonmatching`
+#   src:       the source file (the PC version's tree, under src/)
+#   matched:   functions and variables (mangled names, as in config/symbol_addrs.txt) whose compiled code/data
+#              is byte-identical: the matching build links each of them from the unit's object in place of its asm,
+#              and `tools/build.py --split` deletes their asm. The rest of the file stays asm.
 #   flags:     Metrowerks flags (default -O4,p)
 #
-# `tools/build.py --nonmatching` compiles every unit with -DNONMATCHING and links them all, matching or not.
+# Metrowerks emits each function and variable in a section of its own; tools/mwobj.py names them after their
+# symbol so they can be placed one by one. `tools/build.py --nonmatching` compiles every unit with -DNONMATCHING
+# and places all of their symbols, matched or not.
 
 main:
   - src: src/Game/Core/Clock.cpp
-    text: [0x0022CD30, 0x0022CE10]
-    sbss: [0x0066B89C, 0x0066B8D4]
-    matching: true
+    matched:
+      - daysInMonth__6CClock
+      - Initialise__6CClockFUi
+      - NormaliseGameClock__6CClockFv
+      - GetGameClockMinutesUntil__6CClockFUcUc
+      - GetIsTimeInRange__6CClockFUcUc
+      - Update__6CClockFv
+      - StoreClock__6CClockFv
+      - RestoreClock__6CClockFv
+      - OffsetClockByADay__6CClockFUi
+      - ms_nMillisecondsPerGameMinute__6CClock
+      - ms_nLastClockTick__6CClock
+      - ms_nGameClockMonths__6CClock
+      - ms_nGameClockDays__6CClock
+      - ms_nGameClockHours__6CClock
+      - ms_nGameClockMinutes__6CClock
+      - ms_nGameClockSeconds__6CClock
+      - CurrentDay__6CClock
+      - ms_Stored_nGameClockMonths__6CClock
+      - ms_Stored_nGameClockDays__6CClock
+      - ms_Stored_nGameClockHours__6CClock
+      - ms_Stored_nGameClockMinutes__6CClock
+      - ms_Stored_nGameClockSeconds__6CClock
+      - bClockHasBeenStored__6CClock

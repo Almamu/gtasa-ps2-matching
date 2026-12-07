@@ -21,7 +21,7 @@ glabel func_00206E00
     /* 106FA0 00206E20 4C90090C */  jal        func_00264130
     /* 106FA4 00206E24 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 106FA8 00206E28 2D804000 */  daddu      $s0, $v0, $zero
-    /* 106FAC 00206E2C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 106FAC 00206E2C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 106FB0 00206E30 04004004 */  bltz       $v0, .L00206E44
     /* 106FB4 00206E34 42180200 */   srl       $v1, $v0, 1
     /* 106FB8 00206E38 00008244 */  mtc1       $v0, $f0

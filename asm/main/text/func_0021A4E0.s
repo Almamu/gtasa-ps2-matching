@@ -11,7 +11,7 @@ nonmatching func_0021A4E0, 0xA8
 
 glabel func_0021A4E0
     /* 11A660 0021A4E0 5C00858C */  lw         $a1, 0x5C($a0)
-    /* 11A664 0021A4E4 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 11A664 0021A4E4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 11A668 0021A4E8 23186500 */  subu       $v1, $v1, $a1
     /* 11A66C 0021A4EC 04006004 */  bltz       $v1, .L0021A500
     /* 11A670 0021A4F0 42280300 */   srl       $a1, $v1, 1
@@ -54,7 +54,7 @@ glabel func_0021A4E0
     /* 11A6EC 0021A56C 04000145 */  bc1t       .L0021A580
     /* 11A6F0 0021A570 00000000 */   nop
     /* 11A6F4 0021A574 2C018CE4 */  swc1       $f12, 0x12C($a0)
-    /* 11A6F8 0021A578 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 11A6F8 0021A578 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 11A6FC 0021A57C 5C0083AC */  sw         $v1, 0x5C($a0)
   .L0021A580:
     /* 11A700 0021A580 0800E003 */  jr         $ra

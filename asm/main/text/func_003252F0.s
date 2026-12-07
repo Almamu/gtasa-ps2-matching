@@ -3989,7 +3989,7 @@ glabel func_003252F0
     /* 228F00 00328D80 0400032A */  slti       $v1, $s0, 0x4
     /* 228F04 00328D84 B4FF6014 */  bnez       $v1, .L00328C58
     /* 228F08 00328D88 00000000 */   nop
-    /* 228F0C 00328D8C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 228F0C 00328D8C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 228F10 00328D90 FF076330 */  andi       $v1, $v1, 0x7FF
     /* 228F14 00328D94 2103612C */  sltiu      $at, $v1, 0x321
     /* 228F18 00328D98 0B002014 */  bnez       $at, .L00328DC8

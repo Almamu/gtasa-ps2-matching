@@ -423,7 +423,7 @@ glabel func_00318A00
     /* 219180 00319000 2D100000 */   daddu     $v0, $zero, $zero
     /* 219184 00319004 00000000 */  nop
   .L00319008:
-    /* 219188 00319008 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 219188 00319008 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 21918C 0031900C 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 219190 00319010 01000524 */  addiu      $a1, $zero, 0x1
     /* 219194 00319014 CC00A2AF */  sw         $v0, 0xCC($sp)

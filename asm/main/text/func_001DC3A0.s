@@ -187,7 +187,7 @@ glabel func_001DC3A0
     /* DC78C 001DC60C 10000224 */  addiu      $v0, $zero, 0x10
     /* DC790 001DC610 D240150C */  jal        func_00550348
     /* DC794 001DC614 C30322A2 */   sb        $v0, 0x3C3($s1)
-    /* DC798 001DC618 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* DC798 001DC618 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DC79C 001DC61C FF034330 */  andi       $v1, $v0, 0x3FF
     /* DC7A0 001DC620 DC058424 */  addiu      $a0, $a0, 0x5DC
     /* DC7A4 001DC624 21188300 */  addu       $v1, $a0, $v1
@@ -202,7 +202,7 @@ glabel func_001DC3A0
     /* DC7C4 001DC644 11000224 */  addiu      $v0, $zero, 0x11
     /* DC7C8 001DC648 D240150C */  jal        func_00550348
     /* DC7CC 001DC64C C30322A2 */   sb        $v0, 0x3C3($s1)
-    /* DC7D0 001DC650 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* DC7D0 001DC650 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DC7D4 001DC654 FF014330 */  andi       $v1, $v0, 0x1FF
     /* DC7D8 001DC658 BC028424 */  addiu      $a0, $a0, 0x2BC
     /* DC7DC 001DC65C 21188300 */  addu       $v1, $a0, $v1
@@ -217,7 +217,7 @@ glabel func_001DC3A0
     /* DC7FC 001DC67C 12000224 */  addiu      $v0, $zero, 0x12
     /* DC800 001DC680 D240150C */  jal        func_00550348
     /* DC804 001DC684 C30322A2 */   sb        $v0, 0x3C3($s1)
-    /* DC808 001DC688 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* DC808 001DC688 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DC80C 001DC68C FF014330 */  andi       $v1, $v0, 0x1FF
     /* DC810 001DC690 BC028424 */  addiu      $a0, $a0, 0x2BC
     /* DC814 001DC694 21188300 */  addu       $v1, $a0, $v1
@@ -233,7 +233,7 @@ glabel func_001DC3A0
     /* DC838 001DC6B8 00000000 */   nop
     /* DC83C 001DC6BC D240150C */  jal        func_00550348
     /* DC840 001DC6C0 C30324A2 */   sb        $a0, 0x3C3($s1)
-    /* DC844 001DC6C4 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* DC844 001DC6C4 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DC848 001DC6C8 FF074330 */  andi       $v1, $v0, 0x7FF
     /* DC84C 001DC6CC B80B8424 */  addiu      $a0, $a0, 0xBB8
     /* DC850 001DC6D0 21188300 */  addu       $v1, $a0, $v1

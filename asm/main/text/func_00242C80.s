@@ -106,7 +106,7 @@ glabel func_00242C80
     /* 142F6C 00242DEC 00000000 */   nop
     /* 142F70 00242DF0 2CED090C */  jal        func_0027B4B0
     /* 142F74 00242DF4 00000000 */   nop
-    /* 142F78 00242DF8 30B3080C */  jal        func_0022CCC0
+    /* 142F78 00242DF8 30B3080C */  jal        Initialise__6CClockFUi
     /* 142F7C 00242DFC E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 142F80 00242E00 7C5A0A0C */  jal        func_002969F0
     /* 142F84 00242E04 00000000 */   nop

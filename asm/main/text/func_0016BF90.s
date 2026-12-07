@@ -55,7 +55,7 @@ glabel func_0016BF90
     /* 6C1B0 0016C030 34080046 */  c.lt.s     $f1, $f0
     /* 6C1B4 0016C034 54000045 */  bc1f       .L0016C188
     /* 6C1B8 0016C038 00000000 */   nop
-    /* 6C1BC 0016C03C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 6C1BC 0016C03C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 6C1C0 0016C040 3C00038E */  lw         $v1, 0x3C($s0)
     /* 6C1C4 0016C044 18FC4224 */  addiu      $v0, $v0, -0x3E8
     /* 6C1C8 0016C048 2B084300 */  sltu       $at, $v0, $v1

@@ -110,7 +110,7 @@ glabel func_002AA3C0
     /* 1AA6A8 002AA528 2A083302 */  slt        $at, $s1, $s3
     /* 1AA6AC 002AA52C 2F002010 */  beqz       $at, .L002AA5EC
     /* 1AA6B0 002AA530 2A083202 */   slt       $at, $s1, $s2
-    /* 1AA6B4 002AA534 2409908F */  lw         $s0, %gp_rel(D_0066BB14)($gp)
+    /* 1AA6B4 002AA534 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1AA6B8 002AA538 5C90090C */  jal        func_00264170
     /* 1AA6BC 002AA53C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1AA6C0 002AA540 0C00428C */  lw         $v0, 0xC($v0)

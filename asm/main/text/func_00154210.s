@@ -17,7 +17,7 @@ glabel func_00154210
     /* 543A0 00154220 2000B27F */  sq         $s2, 0x20($sp)
     /* 543A4 00154224 1000B17F */  sq         $s1, 0x10($sp)
     /* 543A8 00154228 0000B07F */  sq         $s0, 0x0($sp)
-    /* 543AC 0015422C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 543AC 0015422C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 543B0 00154230 B80B4224 */  addiu      $v0, $v0, 0xBB8
     /* 543B4 00154234 D80482AC */  sw         $v0, 0x4D8($a0)
     /* 543B8 00154238 1BD82290 */  lbu        $v0, %lo(D_0088D81B)($at)

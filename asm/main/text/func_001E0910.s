@@ -27,7 +27,7 @@ glabel func_001E0910
     /* E0AC8 001E0948 34080046 */  c.lt.s     $f1, $f0
     /* E0ACC 001E094C 18000045 */  bc1f       .L001E09B0
     /* E0AD0 001E0950 00000000 */   nop
-    /* E0AD4 001E0954 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* E0AD4 001E0954 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E0AD8 001E0958 2D400000 */  daddu      $t0, $zero, $zero
     /* E0ADC 001E095C A0038727 */  addiu      $a3, $gp, %gp_rel(D_0066B590)
     /* E0AE0 001E0960 A8038627 */  addiu      $a2, $gp, %gp_rel(D_0066B598)

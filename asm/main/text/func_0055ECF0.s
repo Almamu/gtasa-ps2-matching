@@ -87,7 +87,7 @@ glabel func_0055ECF0
     /* 45EF88 0055EE08 E0B0150C */  jal        func_0056C380
     /* 45EF8C 0055EE0C 701D8424 */   addiu     $a0, $a0, %lo(D_00881D70)
   .L0055EE10:
-    /* 45EF90 0055EE10 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 45EF90 0055EE10 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 45EF94 0055EE14 800023AE */  sw         $v1, 0x80($s1)
   .L0055EE18:
     /* 45EF98 0055EE18 2000BFDF */  ld         $ra, 0x20($sp)

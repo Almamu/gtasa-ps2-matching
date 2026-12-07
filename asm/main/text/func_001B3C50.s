@@ -360,7 +360,7 @@ glabel func_001B3C50
     /* B42A0 001B4120 6210033C */   lui       $v1, (0x10624DD3 >> 16)
     /* B42A4 001B4124 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)
     /* B42A8 001B4128 D34D6434 */  ori        $a0, $v1, (0x10624DD3 & 0xFFFF)
-    /* B42AC 001B412C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* B42AC 001B412C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* B42B0 001B4130 19008300 */  multu      $a0, $v1
     /* B42B4 001B4134 00000000 */  nop
     /* B42B8 001B4138 00000000 */  nop

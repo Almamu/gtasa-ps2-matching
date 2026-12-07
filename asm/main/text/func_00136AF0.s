@@ -160,7 +160,7 @@ glabel func_00136AF0
     /* 36E9C 00136D1C 00000000 */   nop
     /* 36EA0 00136D20 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 36EA4 00136D24 00608244 */  mtc1       $v0, $f12
-    /* 36EA8 00136D28 C04A0B0C */  jal        func_002D2B00
+    /* 36EA8 00136D28 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 36EAC 00136D2C 80000424 */   addiu     $a0, $zero, 0x80
   .L00136D30:
     /* 36EB0 00136D30 0000848E */  lw         $a0, 0x0($s4)

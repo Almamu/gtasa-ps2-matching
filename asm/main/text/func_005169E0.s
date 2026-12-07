@@ -32,7 +32,7 @@ glabel func_005169E0
     /* 416BA4 00516A24 28006214 */  bne        $v1, $v0, .L00516AC8
     /* 416BA8 00516A28 00000000 */   nop
     /* 416BAC 00516A2C 9007838C */  lw         $v1, 0x790($a0)
-    /* 416BB0 00516A30 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 416BB0 00516A30 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 416BB4 00516A34 23184300 */  subu       $v1, $v0, $v1
     /* 416BB8 00516A38 03006104 */  bgez       $v1, .L00516A48
     /* 416BBC 00516A3C 00000000 */   nop

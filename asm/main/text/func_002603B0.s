@@ -44,7 +44,7 @@ glabel func_002603B0
     /* 1605A8 00260428 010180A0 */  sb         $zero, 0x101($a0)
     /* 1605AC 0026042C 000180A0 */  sb         $zero, 0x100($a0)
     /* 1605B0 00260430 F80080AC */  sw         $zero, 0xF8($a0)
-    /* 1605B4 00260434 2409888F */  lw         $t0, %gp_rel(D_0066BB14)($gp)
+    /* 1605B4 00260434 2409888F */  lw         $t0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1605B8 00260438 FC0088AC */  sw         $t0, 0xFC($a0)
     /* 1605BC 0026043C EC0080AC */  sw         $zero, 0xEC($a0)
     /* 1605C0 00260440 F00086AC */  sw         $a2, 0xF0($a0)

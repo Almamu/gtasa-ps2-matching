@@ -97,7 +97,7 @@ glabel func_002C09A0
     /* 1C0C60 002C0AE0 07004010 */  beqz       $v0, .L002C0B00
     /* 1C0C64 002C0AE4 00000000 */   nop
     /* 1C0C68 002C0AE8 00004490 */  lbu        $a0, 0x0($v0)
-    /* 1C0C6C 002C0AEC 98B3080C */  jal        func_0022CE60
+    /* 1C0C6C 002C0AEC 98B3080C */  jal        GetIsTimeInRange__6CClockFUcUc
     /* 1C0C70 002C0AF0 01004590 */   lbu       $a1, 0x1($v0)
     /* 1C0C74 002C0AF4 74004010 */  beqz       $v0, .L002C0CC8
     /* 1C0C78 002C0AF8 00000000 */   nop

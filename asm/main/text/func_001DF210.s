@@ -375,7 +375,7 @@ glabel func_001DF210
     /* DF89C 001DF71C 10006010 */  beqz       $v1, .L001DF760
     /* DF8A0 001DF720 00000000 */   nop
     /* DF8A4 001DF724 3804038E */  lw         $v1, 0x438($s0)
-    /* DF8A8 001DF728 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* DF8A8 001DF728 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DF8AC 001DF72C FF7F6324 */  addiu      $v1, $v1, 0x7FFF
     /* DF8B0 001DF730 51436324 */  addiu      $v1, $v1, 0x4351
     /* DF8B4 001DF734 2B086400 */  sltu       $at, $v1, $a0

@@ -50,7 +50,7 @@ glabel func_0029BDA0
     /* 19BFA8 0029BE28 6210033C */   lui       $v1, (0x10624DD3 >> 16)
     /* 19BFAC 0029BE2C 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)
     /* 19BFB0 0029BE30 D34D6434 */  ori        $a0, $v1, (0x10624DD3 & 0xFFFF)
-    /* 19BFB4 0029BE34 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 19BFB4 0029BE34 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 19BFB8 0029BE38 19008300 */  multu      $a0, $v1
     /* 19BFBC 0029BE3C 00000000 */  nop
     /* 19BFC0 0029BE40 00000000 */  nop

@@ -48,7 +48,7 @@ glabel func_004F1500
     /* 3F170C 004F158C 2400048E */  lw         $a0, 0x24($s0)
     /* 3F1710 004F1590 07008210 */  beq        $a0, $v0, .L004F15B0
     /* 3F1714 004F1594 00000000 */   nop
-    /* 3F1718 004F1598 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3F1718 004F1598 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3F171C 004F159C 01000224 */  addiu      $v0, $zero, 0x1
     /* 3F1720 004F15A0 280003AE */  sw         $v1, 0x28($s0)
     /* 3F1724 004F15A4 2C0004AE */  sw         $a0, 0x2C($s0)

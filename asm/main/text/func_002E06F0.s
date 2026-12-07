@@ -23,7 +23,7 @@ glabel func_002E06F0
     /* 1E0898 002E0718 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 1E089C 002E071C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1E08A0 002E0720 00608244 */  mtc1       $v0, $f12
-    /* 1E08A4 002E0724 C04A0B0C */  jal        func_002D2B00
+    /* 1E08A4 002E0724 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1E08A8 002E0728 F3000424 */   addiu     $a0, $zero, 0xF3
     /* 1E08AC 002E072C 7100013C */  lui        $at, %hi(D_007097B4)
     /* 1E08B0 002E0730 F3000424 */  addiu      $a0, $zero, 0xF3

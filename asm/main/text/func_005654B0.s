@@ -135,7 +135,7 @@ glabel func_005654B0
     /* 465808 00565688 21209100 */  addu       $a0, $a0, $s1
     /* 46580C 0056568C 1A0183A0 */  sb         $v1, 0x11A($a0)
     /* 465810 00565690 E1002482 */  lb         $a0, 0xE1($s1)
-    /* 465814 00565694 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 465814 00565694 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 465818 00565698 80180400 */  sll        $v1, $a0, 2
     /* 46581C 0056569C 21186400 */  addu       $v1, $v1, $a0
     /* 465820 005656A0 40180300 */  sll        $v1, $v1, 1
@@ -549,7 +549,7 @@ glabel func_005654B0
     /* 465E4C 00565CCC 060002A2 */   sb        $v0, 0x6($s0)
     /* 465E50 00565CD0 09004010 */  beqz       $v0, .L00565CF8
     /* 465E54 00565CD4 00000000 */   nop
-    /* 465E58 00565CD8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 465E58 00565CD8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 465E5C 00565CDC 540023AE */  sw         $v1, 0x54($s1)
     /* 465E60 00565CE0 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 465E64 00565CE4 150023A2 */  sb         $v1, 0x15($s1)

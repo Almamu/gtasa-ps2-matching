@@ -36,7 +36,7 @@ glabel func_004EF810
     /* 3EF9E8 004EF868 00000000 */   nop
     /* 3EF9EC 004EF86C 2800048E */  lw         $a0, 0x28($s0)
     /* 3EF9F0 004EF870 01000224 */  addiu      $v0, $zero, 0x1
-    /* 3EF9F4 004EF874 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3EF9F4 004EF874 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3EF9F8 004EF878 340003AE */  sw         $v1, 0x34($s0)
     /* 3EF9FC 004EF87C 380004AE */  sw         $a0, 0x38($s0)
     /* 3EFA00 004EF880 3C0002A2 */  sb         $v0, 0x3C($s0)
@@ -88,7 +88,7 @@ glabel func_004EF810
     /* 3EFAB0 004EF930 2800648E */  lw         $a0, 0x28($s3)
     /* 3EFAB4 004EF934 06008210 */  beq        $a0, $v0, .L004EF950
     /* 3EFAB8 004EF938 00000000 */   nop
-    /* 3EFABC 004EF93C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3EFABC 004EF93C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3EFAC0 004EF940 01000224 */  addiu      $v0, $zero, 0x1
     /* 3EFAC4 004EF944 340063AE */  sw         $v1, 0x34($s3)
     /* 3EFAC8 004EF948 380064AE */  sw         $a0, 0x38($s3)
@@ -146,7 +146,7 @@ glabel func_004EF810
     /* 3EFB8C 004EFA0C 1000A0FF */   sd        $zero, 0x10($sp)
   .L004EFA10:
     /* 3EFB90 004EFA10 2800048E */  lw         $a0, 0x28($s0)
-    /* 3EFB94 004EFA14 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3EFB94 004EFA14 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3EFB98 004EFA18 01000224 */  addiu      $v0, $zero, 0x1
     /* 3EFB9C 004EFA1C 340003AE */  sw         $v1, 0x34($s0)
     /* 3EFBA0 004EFA20 380004AE */  sw         $a0, 0x38($s0)
@@ -199,7 +199,7 @@ glabel func_004EF810
     /* 3EFC54 004EFAD4 2800648E */  lw         $a0, 0x28($s3)
     /* 3EFC58 004EFAD8 07008210 */  beq        $a0, $v0, .L004EFAF8
     /* 3EFC5C 004EFADC 00000000 */   nop
-    /* 3EFC60 004EFAE0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3EFC60 004EFAE0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3EFC64 004EFAE4 01000224 */  addiu      $v0, $zero, 0x1
     /* 3EFC68 004EFAE8 340063AE */  sw         $v1, 0x34($s3)
     /* 3EFC6C 004EFAEC 380064AE */  sw         $a0, 0x38($s3)

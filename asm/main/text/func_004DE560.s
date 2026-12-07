@@ -29,13 +29,13 @@ glabel func_004DE560
     /* 3DE720 004DE5A0 25008392 */  lbu        $v1, 0x25($s4)
     /* 3DE724 004DE5A4 04006010 */  beqz       $v1, .L004DE5B8
     /* 3DE728 004DE5A8 00000000 */   nop
-    /* 3DE72C 004DE5AC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3DE72C 004DE5AC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3DE730 004DE5B0 1C0083AE */  sw         $v1, 0x1C($s4)
     /* 3DE734 004DE5B4 250080A2 */  sb         $zero, 0x25($s4)
   .L004DE5B8:
     /* 3DE738 004DE5B8 1C00848E */  lw         $a0, 0x1C($s4)
     /* 3DE73C 004DE5BC 2000838E */  lw         $v1, 0x20($s4)
-    /* 3DE740 004DE5C0 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3DE740 004DE5C0 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3DE744 004DE5C4 21188300 */  addu       $v1, $a0, $v1
     /* 3DE748 004DE5C8 2B18A300 */  sltu       $v1, $a1, $v1
     /* 3DE74C 004DE5CC 02000010 */  b          .L004DE5D8
@@ -191,7 +191,7 @@ glabel func_004DE560
     /* 3DE97C 004DE7FC F000A527 */  addiu      $a1, $sp, 0xF0
     /* 3DE980 004DE800 BC3F120C */  jal        func_0048FEF0
     /* 3DE984 004DE804 30004424 */   addiu     $a0, $v0, 0x30
-    /* 3DE988 004DE808 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 3DE988 004DE808 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3DE98C 004DE80C 60EA0334 */  ori        $v1, $zero, 0xEA60
     /* 3DE990 004DE810 01000224 */  addiu      $v0, $zero, 0x1
     /* 3DE994 004DE814 F000A427 */  addiu      $a0, $sp, 0xF0
@@ -468,7 +468,7 @@ glabel func_004DE560
     /* 3DED8C 004DEC0C 9C780F0C */  jal        func_003DE270
     /* 3DED90 004DEC10 2D280000 */   daddu     $a1, $zero, $zero
   .L004DEC14:
-    /* 3DED94 004DEC14 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3DED94 004DEC14 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3DED98 004DEC18 10270424 */  addiu      $a0, $zero, 0x2710
     /* 3DED9C 004DEC1C 01000324 */  addiu      $v1, $zero, 0x1
     /* 3DEDA0 004DEC20 1C0085AE */  sw         $a1, 0x1C($s4)

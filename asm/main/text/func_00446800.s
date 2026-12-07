@@ -465,7 +465,7 @@ glabel func_00446800
     /* 34702C 00446EAC 2D400000 */   daddu     $t0, $zero, $zero
     /* 347030 00446EB0 A5046292 */  lbu        $v0, 0x4A5($s3)
     /* 347034 00446EB4 FF002932 */  andi       $t1, $s1, 0xFF
-    /* 347038 00446EB8 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 347038 00446EB8 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 34703C 00446EBC 2D38A002 */  daddu      $a3, $s5, $zero
     /* 347040 00446EC0 0800858E */  lw         $a1, 0x8($s4)
     /* 347044 00446EC4 9000A427 */  addiu      $a0, $sp, 0x90

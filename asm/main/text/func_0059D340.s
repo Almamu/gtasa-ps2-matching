@@ -11,10 +11,10 @@ nonmatching func_0059D340, 0xA0
 
 glabel func_0059D340
     /* 49D4C0 0059D340 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 49D4C4 0059D344 8900033C */  lui        $v1, %hi(D_0088D800)
+    /* 49D4C4 0059D344 8900033C */  lui        $v1, %hi(m_aCheatsActive__6CCheat)
     /* 49D4C8 0059D348 0000BFFF */  sd         $ra, 0x0($sp)
     /* 49D4CC 0059D34C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 49D4D0 0059D350 00D86324 */  addiu      $v1, $v1, %lo(D_0088D800)
+    /* 49D4D0 0059D350 00D86324 */  addiu      $v1, $v1, %lo(m_aCheatsActive__6CCheat)
     /* 49D4D4 0059D354 00000000 */  nop
   .L0059D358:
     /* 49D4D8 0059D358 000060A0 */  sb         $zero, 0x0($v1)
@@ -29,9 +29,9 @@ glabel func_0059D340
     /* 49D4FC 0059D37C 070060A0 */  sb         $zero, 0x7($v1)
     /* 49D500 0059D380 F5FF4014 */  bnez       $v0, .L0059D358
     /* 49D504 0059D384 08006324 */   addiu     $v1, $v1, 0x8
-    /* 49D508 0059D388 8900043C */  lui        $a0, %hi(D_0088D800)
+    /* 49D508 0059D388 8900043C */  lui        $a0, %hi(m_aCheatsActive__6CCheat)
     /* 49D50C 0059D38C 0100A224 */  addiu      $v0, $a1, 0x1
-    /* 49D510 0059D390 00D88424 */  addiu      $a0, $a0, %lo(D_0088D800)
+    /* 49D510 0059D390 00D88424 */  addiu      $a0, $a0, %lo(m_aCheatsActive__6CCheat)
     /* 49D514 0059D394 21188200 */  addu       $v1, $a0, $v0
     /* 49D518 0059D398 21108500 */  addu       $v0, $a0, $a1
     /* 49D51C 0059D39C 000040A0 */  sb         $zero, 0x0($v0)

@@ -77,7 +77,7 @@ glabel func_0031F000
     /* 21F274 0031F0F4 10100000 */  mfhi       $v0
     /* 21F278 0031F0F8 A00F4224 */  addiu      $v0, $v0, 0xFA0
     /* 21F27C 0031F0FC 00008244 */  mtc1       $v0, $f0
-    /* 21F280 0031F100 C04A0B0C */  jal        func_002D2B00
+    /* 21F280 0031F100 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 21F284 0031F104 20038046 */   cvt.s.w   $f12, $f0
   .L0031F108:
     /* 21F288 0031F108 36002292 */  lbu        $v0, 0x36($s1)
@@ -143,7 +143,7 @@ glabel func_0031F000
     /* 21F368 0031F1E8 24108200 */  and        $v0, $a0, $v0
     /* 21F36C 0031F1EC 25104300 */  or         $v0, $v0, $v1
     /* 21F370 0031F1F0 430022A2 */  sb         $v0, 0x43($s1)
-    /* 21F374 0031F1F4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 21F374 0031F1F4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 21F378 0031F1F8 E00422AE */  sw         $v0, 0x4E0($s1)
     /* 21F37C 0031F1FC 1800248E */  lw         $a0, 0x18($s1)
     /* 21F380 0031F200 EC420A0C */  jal        func_00290BB0

@@ -49,7 +49,7 @@ glabel func_0015EB90
     /* 5ED9C 0015EC1C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 5EDA0 0015EC20 11006214 */  bne        $v1, $v0, .L0015EC68
     /* 5EDA4 0015EC24 00000000 */   nop
-    /* 5EDA8 0015EC28 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 5EDA8 0015EC28 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 5EDAC 0015EC2C 1C0002AE */  sw         $v0, 0x1C($s0)
     /* 5EDB0 0015EC30 1400038E */  lw         $v1, 0x14($s0)
     /* 5EDB4 0015EC34 1400628C */  lw         $v0, 0x14($v1)

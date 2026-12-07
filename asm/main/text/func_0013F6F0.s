@@ -11,7 +11,7 @@ nonmatching func_0013F6F0, 0x30
 
 glabel func_0013F6F0
     /* 3F870 0013F6F0 80280400 */  sll        $a1, $a0, 2
-    /* 3F874 0013F6F4 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 3F874 0013F6F4 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3F878 0013F6F8 2128A400 */  addu       $a1, $a1, $a0
     /* 3F87C 0013F6FC 6900033C */  lui        $v1, %hi(D_00688354)
     /* 3F880 0013F700 40280500 */  sll        $a1, $a1, 1

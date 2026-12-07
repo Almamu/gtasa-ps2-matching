@@ -93,7 +93,7 @@ glabel func_004E6130
     /* 3E63D0 004E6250 36080046 */  c.le.s     $f1, $f0
     /* 3E63D4 004E6254 39000045 */  bc1f       .L004E633C
     /* 3E63D8 004E6258 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3E63DC 004E625C 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3E63DC 004E625C 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E63E0 004E6260 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 3E63E4 004E6264 E8030424 */  addiu      $a0, $zero, 0x3E8
     /* 3E63E8 004E6268 01000324 */  addiu      $v1, $zero, 0x1

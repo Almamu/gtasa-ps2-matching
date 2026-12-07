@@ -102,7 +102,7 @@ glabel func_0051DF50
     /* 41E224 0051E0A4 2D50A000 */  daddu      $t2, $a1, $zero
     /* 41E228 0051E0A8 9C30060C */  jal        func_0018C270
     /* 41E22C 0051E0AC 2D580000 */   daddu     $t3, $zero, $zero
-    /* 41E230 0051E0B0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 41E230 0051E0B0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 41E234 0051E0B4 01000224 */  addiu      $v0, $zero, 0x1
     /* 41E238 0051E0B8 D81682AF */  sw         $v0, %gp_rel(D_0066C8C8)($gp)
     /* 41E23C 0051E0BC CC7D140C */  jal        func_0051F730

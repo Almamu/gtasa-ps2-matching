@@ -67,7 +67,7 @@ glabel func_0040F510
     /* 30F764 0040F5E4 2D804000 */  daddu      $s0, $v0, $zero
   .L0040F5E8:
     /* 30F768 0040F5E8 3C000010 */  b          .L0040F6DC
-    /* 30F76C 0040F5EC 2409828F */   lw        $v0, %gp_rel(D_0066BB14)($gp)
+    /* 30F76C 0040F5EC 2409828F */   lw        $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 30F770 0040F5F0 2D204002 */  daddu      $a0, $s2, $zero
   .L0040F5F4:
     /* 30F774 0040F5F4 2D282002 */  daddu      $a1, $s1, $zero
@@ -106,7 +106,7 @@ glabel func_0040F510
     /* 30F7F0 0040F670 00000000 */  nop
     /* 30F7F4 0040F674 60088046 */  cvt.s.w    $f1, $f1
     /* 30F7F8 0040F678 7A45033C */  lui        $v1, (0x457A0000 >> 16)
-    /* 30F7FC 0040F67C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 30F7FC 0040F67C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 30F800 0040F680 43080046 */  div.s      $f1, $f1, $f0
     /* 30F804 0040F684 00008344 */  mtc1       $v1, $f0
     /* 30F808 0040F688 00000000 */  nop
@@ -130,7 +130,7 @@ glabel func_0040F510
     /* 30F850 0040F6D0 48B00B0C */  jal        func_002EC120
     /* 30F854 0040F6D4 2D480000 */   daddu     $t1, $zero, $zero
   .L0040F6D8:
-    /* 30F858 0040F6D8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 30F858 0040F6D8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
   .L0040F6DC:
     /* 30F85C 0040F6DC 140042AE */  sw         $v0, 0x14($s2)
     /* 30F860 0040F6E0 81010010 */  b          .L0040FCE8
@@ -203,7 +203,7 @@ glabel func_0040F510
     /* 30F954 0040F7D4 5800438E */  lw         $v1, 0x58($s2)
     /* 30F958 0040F7D8 11006010 */  beqz       $v1, .L0040F820
     /* 30F95C 0040F7DC 00000000 */   nop
-    /* 30F960 0040F7E0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 30F960 0040F7E0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 30F964 0040F7E4 23104300 */  subu       $v0, $v0, $v1
     /* 30F968 0040F7E8 04004004 */  bltz       $v0, .L0040F7FC
     /* 30F96C 0040F7EC 00000000 */   nop

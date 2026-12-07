@@ -236,7 +236,7 @@ glabel func_00161670
     /* 61B58 001619D8 24108200 */  and        $v0, $a0, $v0
     /* 61B5C 001619DC 25104300 */  or         $v0, $v0, $v1
     /* 61B60 001619E0 3C0122A2 */  sb         $v0, 0x13C($s1)
-    /* 61B64 001619E4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 61B64 001619E4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 61B68 001619E8 204E4224 */  addiu      $v0, $v0, 0x4E20
     /* 61B6C 001619EC 4C0122AE */  sw         $v0, 0x14C($s1)
     /* 61B70 001619F0 440001C6 */  lwc1       $f1, 0x44($s0)

@@ -54,7 +54,7 @@ glabel func_00419A20
     /* 319C38 00419AB8 2D200002 */  daddu      $a0, $s0, $zero
     /* 319C3C 00419ABC 9C4B060C */  jal        func_00192E70
     /* 319C40 00419AC0 800500AE */   sw        $zero, 0x580($s0)
-    /* 319C44 00419AC4 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 319C44 00419AC4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 319C48 00419AC8 900703AE */  sw         $v1, 0x790($s0)
     /* 319C4C 00419ACC 2000BFDF */  ld         $ra, 0x20($sp)
     /* 319C50 00419AD0 1000B17B */  lq         $s1, 0x10($sp)

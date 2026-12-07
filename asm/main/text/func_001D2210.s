@@ -257,7 +257,7 @@ glabel func_001D2210
     /* D2730 001D25B0 08000224 */  addiu      $v0, $zero, 0x8
     /* D2734 001D25B4 C30382A2 */  sb         $v0, 0x3C3($s4)
   .L001D25B8:
-    /* D2738 001D25B8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* D2738 001D25B8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* D273C 001D25BC FA004224 */  addiu      $v0, $v0, 0xFA
     /* D2740 001D25C0 25000010 */  b          .L001D2658
     /* D2744 001D25C4 C40382AE */   sw        $v0, 0x3C4($s4)

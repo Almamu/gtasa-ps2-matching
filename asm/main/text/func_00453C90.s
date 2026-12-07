@@ -26,7 +26,7 @@ glabel func_00453C90
     /* 353E44 00453CC4 04006010 */  beqz       $v1, .L00453CD8
     /* 353E48 00453CC8 2D200000 */   daddu     $a0, $zero, $zero
     /* 353E4C 00453CCC 4000048E */  lw         $a0, 0x40($s0)
-    /* 353E50 00453CD0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 353E50 00453CD0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 353E54 00453CD4 23206400 */  subu       $a0, $v1, $a0
   .L00453CD8:
     /* 353E58 00453CD8 4400038E */  lw         $v1, 0x44($s0)

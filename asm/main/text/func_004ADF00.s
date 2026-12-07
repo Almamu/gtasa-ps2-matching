@@ -67,7 +67,7 @@ glabel func_004ADF00
     /* 3AE154 004ADFD4 00000000 */   nop
     /* 3AE158 004ADFD8 180081E4 */  swc1       $f1, 0x18($a0)
     /* 3AE15C 004ADFDC 01000224 */  addiu      $v0, $zero, 0x1
-    /* 3AE160 004ADFE0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3AE160 004ADFE0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3AE164 004ADFE4 280083AC */  sw         $v1, 0x28($a0)
     /* 3AE168 004ADFE8 2C0080AC */  sw         $zero, 0x2C($a0)
     /* 3AE16C 004ADFEC 300082A0 */  sb         $v0, 0x30($a0)

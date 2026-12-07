@@ -46,7 +46,7 @@ glabel func_0015ECF0
     /* 5EEF4 0015ED74 5C0640AE */  sw         $zero, 0x65C($s2)
     /* 5EEF8 0015ED78 600640AE */  sw         $zero, 0x660($s2)
     /* 5EEFC 0015ED7C 640640AE */  sw         $zero, 0x664($s2)
-    /* 5EF00 0015ED80 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 5EF00 0015ED80 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 5EF04 0015ED84 400642AE */  sw         $v0, 0x640($s2)
     /* 5EF08 0015ED88 0000598E */  lw         $t9, 0x0($s2)
     /* 5EF0C 0015ED8C 1C00398F */  lw         $t9, 0x1C($t9)

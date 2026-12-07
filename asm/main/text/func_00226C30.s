@@ -12,7 +12,7 @@ nonmatching func_00226C30, 0x8C
 glabel func_00226C30
     /* 126DB0 00226C30 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 126DB4 00226C34 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 126DB8 00226C38 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 126DB8 00226C38 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 126DBC 00226C3C 04006004 */  bltz       $v1, .L00226C50
     /* 126DC0 00226C40 42280300 */   srl       $a1, $v1, 1
     /* 126DC4 00226C44 00008344 */  mtc1       $v1, $f0

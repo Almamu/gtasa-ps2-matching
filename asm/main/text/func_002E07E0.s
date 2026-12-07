@@ -23,7 +23,7 @@ glabel func_002E07E0
     /* 1E0988 002E0808 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 1E098C 002E080C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1E0990 002E0810 00608244 */  mtc1       $v0, $f12
-    /* 1E0994 002E0814 C04A0B0C */  jal        func_002D2B00
+    /* 1E0994 002E0814 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1E0998 002E0818 F1000424 */   addiu     $a0, $zero, 0xF1
     /* 1E099C 002E081C 9C4A0B0C */  jal        func_002D2A70
     /* 1E09A0 002E0820 F2000424 */   addiu     $a0, $zero, 0xF2
@@ -34,7 +34,7 @@ glabel func_002E07E0
     /* 1E09B4 002E0834 030B0046 */  div.s      $f12, $f1, $f0
     /* 1E09B8 002E0838 00000000 */  nop
     /* 1E09BC 002E083C 00000000 */  nop
-    /* 1E09C0 002E0840 C04A0B0C */  jal        func_002D2B00
+    /* 1E09C0 002E0840 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1E09C4 002E0844 00000000 */   nop
     /* 1E09C8 002E0848 7100013C */  lui        $at, %hi(D_007097B4)
     /* 1E09CC 002E084C F1000424 */  addiu      $a0, $zero, 0xF1

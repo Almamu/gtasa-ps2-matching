@@ -10,7 +10,7 @@
 nonmatching func_00561530, 0x68
 
 glabel func_00561530
-    /* 4616B0 00561530 24098A8F */  lw         $t2, %gp_rel(D_0066BB14)($gp)
+    /* 4616B0 00561530 24098A8F */  lw         $t2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4616B4 00561534 3C4C0400 */  dsll32     $t1, $a0, 16
     /* 4616B8 00561538 3F4C0900 */  dsra32     $t1, $t1, 16
     /* 4616BC 0056153C 09000324 */  addiu      $v1, $zero, 0x9

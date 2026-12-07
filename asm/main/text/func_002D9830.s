@@ -176,7 +176,7 @@ glabel func_002D9830
     /* 1D9BF4 002D9A74 0000D5AD */  sw         $s5, 0x0($t6)
     /* 1D9BF8 002D9A78 0000B6A5 */  sh         $s6, 0x0($t5)
     /* 1D9BFC 002D9A7C 0000E0AC */  sw         $zero, 0x0($a3)
-    /* 1D9C00 002D9A80 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1D9C00 002D9A80 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D9C04 002D9A84 0000C2AC */  sw         $v0, 0x0($a2)
     /* 1D9C08 002D9A88 1D00E390 */  lbu        $v1, 0x1D($a3)
     /* 1D9C0C 002D9A8C 24186B00 */  and        $v1, $v1, $t3

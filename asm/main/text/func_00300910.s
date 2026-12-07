@@ -76,7 +76,7 @@ glabel func_00300910
     /* 200B88 00300A08 25400901 */  or         $t0, $t0, $t1
     /* 200B8C 00300A0C 300468A1 */  sb         $t0, 0x430($t3)
     /* 200B90 00300A10 84098A93 */  lbu        $t2, %gp_rel(D_0066BB74)($gp)
-    /* 200B94 00300A14 2409888F */  lw         $t0, %gp_rel(D_0066BB14)($gp)
+    /* 200B94 00300A14 2409888F */  lw         $t0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 200B98 00300A18 C0480A00 */  sll        $t1, $t2, 3
     /* 200B9C 00300A1C 23482A01 */  subu       $t1, $t1, $t2
     /* 200BA0 00300A20 00490900 */  sll        $t1, $t1, 4

@@ -17,7 +17,7 @@ glabel func_0042A610
     /* 32A7A0 0042A620 1000848C */  lw         $a0, 0x10($a0)
     /* 32A7A4 0042A624 06008004 */  bltz       $a0, .L0042A640
     /* 32A7A8 0042A628 00000000 */   nop
-    /* 32A7AC 0042A62C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 32A7AC 0042A62C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 32A7B0 0042A630 01000224 */  addiu      $v0, $zero, 0x1
     /* 32A7B4 0042A634 180003AE */  sw         $v1, 0x18($s0)
     /* 32A7B8 0042A638 1C0004AE */  sw         $a0, 0x1C($s0)

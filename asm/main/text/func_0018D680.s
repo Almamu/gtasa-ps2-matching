@@ -10,7 +10,7 @@
 nonmatching func_0018D680, 0x2C0
 
 glabel func_0018D680
-    /* 8D800 0018D680 2409888F */  lw         $t0, %gp_rel(D_0066BB14)($gp)
+    /* 8D800 0018D680 2409888F */  lw         $t0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8D804 0018D684 6A00033C */  lui        $v1, %hi(D_0069EA50)
     /* 8D808 0018D688 04000524 */  addiu      $a1, $zero, 0x4
     /* 8D80C 0018D68C 50EA6324 */  addiu      $v1, $v1, %lo(D_0069EA50)

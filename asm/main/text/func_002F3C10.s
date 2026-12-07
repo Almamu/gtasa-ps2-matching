@@ -190,7 +190,7 @@ glabel func_002F3C10
     /* 1F4014 002F3E94 0800A0C4 */  lwc1       $f0, 0x8($a1)
     /* 1F4018 002F3E98 000000E7 */  swc1       $f0, 0x0($t8)
     /* 1F401C 002F3E9C 0000CFA1 */  sb         $t7, 0x0($t6)
-    /* 1F4020 002F3EA0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 1F4020 002F3EA0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1F4024 002F3EA4 0000A3AD */  sw         $v1, 0x0($t5)
     /* 1F4028 002F3EA8 000087A1 */  sb         $a3, 0x0($t4)
     /* 1F402C 002F3EAC 00006CE5 */  swc1       $f12, 0x0($t3)

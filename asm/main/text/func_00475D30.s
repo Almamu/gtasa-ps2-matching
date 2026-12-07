@@ -26,7 +26,7 @@ glabel func_00475D30
     /* 375EDC 00475D5C 00000000 */   nop
     /* 375EE0 00475D60 0C0080A4 */  sh         $zero, 0xC($a0)
   .L00475D64:
-    /* 375EE4 00475D64 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 375EE4 00475D64 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 375EE8 00475D68 01000224 */  addiu      $v0, $zero, 0x1
     /* 375EEC 00475D6C 080083AC */  sw         $v1, 0x8($a0)
     /* 375EF0 00475D70 240085A0 */  sb         $a1, 0x24($a0)

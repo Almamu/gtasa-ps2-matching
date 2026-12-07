@@ -137,7 +137,7 @@ glabel func_001BC560
     /* BC898 001BC718 D80322A2 */  sb         $v0, 0x3D8($s1)
     /* BC89C 001BC71C 00000000 */  nop
   .L001BC720:
-    /* BC8A0 001BC720 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* BC8A0 001BC720 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* BC8A4 001BC724 0C000224 */  addiu      $v0, $zero, 0xC
     /* BC8A8 001BC728 B40323AE */  sw         $v1, 0x3B4($s1)
     /* BC8AC 001BC72C 36002392 */  lbu        $v1, 0x36($s1)

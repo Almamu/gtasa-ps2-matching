@@ -381,7 +381,7 @@ glabel func_003F1390
     /* 2F1A5C 003F18DC 00000000 */   nop
     /* 2F1A60 003F18E0 180041E4 */  swc1       $f1, 0x18($v0)
     /* 2F1A64 003F18E4 01000324 */  addiu      $v1, $zero, 0x1
-    /* 2F1A68 003F18E8 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 2F1A68 003F18E8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2F1A6C 003F18EC 280044AC */  sw         $a0, 0x28($v0)
     /* 2F1A70 003F18F0 2C0040AC */  sw         $zero, 0x2C($v0)
     /* 2F1A74 003F18F4 300043A0 */  sb         $v1, 0x30($v0)
@@ -1133,20 +1133,20 @@ glabel func_003F1390
     /* 2F253C 003F23BC 8101C390 */  lbu        $v1, 0x181($a2)
     /* 2F2540 003F23C0 04006010 */  beqz       $v1, .L003F23D4
     /* 2F2544 003F23C4 00000000 */   nop
-    /* 2F2548 003F23C8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 2F2548 003F23C8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2F254C 003F23CC 7801C3AC */  sw         $v1, 0x178($a2)
     /* 2F2550 003F23D0 8101C0A0 */  sb         $zero, 0x181($a2)
   .L003F23D4:
     /* 2F2554 003F23D4 7801C48C */  lw         $a0, 0x178($a2)
     /* 2F2558 003F23D8 7C01C38C */  lw         $v1, 0x17C($a2)
-    /* 2F255C 003F23DC 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 2F255C 003F23DC 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2F2560 003F23E0 21188300 */  addu       $v1, $a0, $v1
     /* 2F2564 003F23E4 2B18A300 */  sltu       $v1, $a1, $v1
     /* 2F2568 003F23E8 01006338 */  xori       $v1, $v1, 0x1
   .L003F23EC:
     /* 2F256C 003F23EC 0A006010 */  beqz       $v1, .L003F2418
     /* 2F2570 003F23F0 00000000 */   nop
-    /* 2F2574 003F23F4 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 2F2574 003F23F4 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2F2578 003F23F8 B80B0424 */  addiu      $a0, $zero, 0xBB8
     /* 2F257C 003F23FC 01000324 */  addiu      $v1, $zero, 0x1
     /* 2F2580 003F2400 7801C5AC */  sw         $a1, 0x178($a2)

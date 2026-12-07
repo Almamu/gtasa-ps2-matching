@@ -111,7 +111,7 @@ glabel func_0029D140
     /* 19D440 0029D2C0 20008046 */  cvt.s.w    $f0, $f0
     /* 19D444 0029D2C4 00000046 */  add.s      $f0, $f0, $f0
   .L0029D2C8:
-    /* 19D448 0029D2C8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 19D448 0029D2C8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 19D44C 0029D2CC 04004004 */  bltz       $v0, .L0029D2E0
     /* 19D450 0029D2D0 42000146 */   mul.s     $f1, $f0, $f1
     /* 19D454 0029D2D4 00008244 */  mtc1       $v0, $f0

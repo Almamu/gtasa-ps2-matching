@@ -15,7 +15,7 @@ glabel func_0015F930
     /* 5FAB8 0015F938 2000BFFF */  sd         $ra, 0x20($sp)
     /* 5FABC 0015F93C 1000B17F */  sq         $s1, 0x10($sp)
     /* 5FAC0 0015F940 0000B07F */  sq         $s0, 0x0($sp)
-    /* 5FAC4 0015F944 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 5FAC4 0015F944 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 5FAC8 0015F948 B80B6324 */  addiu      $v1, $v1, 0xBB8
     /* 5FACC 0015F94C D80483AC */  sw         $v1, 0x4D8($a0)
     /* 5FAD0 0015F950 1BD82390 */  lbu        $v1, %lo(D_0088D81B)($at)

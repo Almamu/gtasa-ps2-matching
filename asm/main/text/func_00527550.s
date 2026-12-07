@@ -1400,7 +1400,7 @@ glabel func_00527550
     /* 428A90 00528910 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 428A94 00528914 E0000424 */  addiu      $a0, $zero, 0xE0
     /* 428A98 00528918 B0E020C4 */  lwc1       $f0, %lo(D_006FE0B0)($at)
-    /* 428A9C 0052891C C04A0B0C */  jal        func_002D2B00
+    /* 428A9C 0052891C C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 428AA0 00528920 20038046 */   cvt.s.w   $f12, $f0
     /* 428AA4 00528924 B4030010 */  b          .L005297F8
     /* 428AA8 00528928 2D100000 */   daddu     $v0, $zero, $zero

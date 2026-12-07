@@ -18,14 +18,14 @@ glabel func_00458910
     /* 358AA4 00458924 30008390 */  lbu        $v1, 0x30($a0)
     /* 358AA8 00458928 07006014 */  bnez       $v1, .L00458948
     /* 358AAC 0045892C 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 358AB0 00458930 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 358AB0 00458930 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 358AB4 00458934 32000424 */  addiu      $a0, $zero, 0x32
     /* 358AB8 00458938 01000324 */  addiu      $v1, $zero, 0x1
     /* 358ABC 0045893C 280025AE */  sw         $a1, 0x28($s1)
     /* 358AC0 00458940 2C0024AE */  sw         $a0, 0x2C($s1)
     /* 358AC4 00458944 300023A2 */  sb         $v1, 0x30($s1)
   .L00458948:
-    /* 358AC8 00458948 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 358AC8 00458948 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 358ACC 0045894C 3400238E */  lw         $v1, 0x34($s1)
     /* 358AD0 00458950 2B18A300 */  sltu       $v1, $a1, $v1
     /* 358AD4 00458954 21006014 */  bnez       $v1, .L004589DC
@@ -41,7 +41,7 @@ glabel func_00458910
   .L0045897C:
     /* 358AFC 0045897C 2800248E */  lw         $a0, 0x28($s1)
     /* 358B00 00458980 2C00238E */  lw         $v1, 0x2C($s1)
-    /* 358B04 00458984 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 358B04 00458984 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 358B08 00458988 21188300 */  addu       $v1, $a0, $v1
     /* 358B0C 0045898C 2B18A300 */  sltu       $v1, $a1, $v1
     /* 358B10 00458990 01006338 */  xori       $v1, $v1, 0x1

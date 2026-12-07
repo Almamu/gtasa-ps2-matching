@@ -27,13 +27,13 @@ glabel func_004E6360
     /* 3E6518 004E6398 29002292 */  lbu        $v0, 0x29($s1)
     /* 3E651C 004E639C 04004010 */  beqz       $v0, .L004E63B0
     /* 3E6520 004E63A0 00000000 */   nop
-    /* 3E6524 004E63A4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3E6524 004E63A4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E6528 004E63A8 200022AE */  sw         $v0, 0x20($s1)
     /* 3E652C 004E63AC 290020A2 */  sb         $zero, 0x29($s1)
   .L004E63B0:
     /* 3E6530 004E63B0 2000248E */  lw         $a0, 0x20($s1)
     /* 3E6534 004E63B4 2400238E */  lw         $v1, 0x24($s1)
-    /* 3E6538 004E63B8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3E6538 004E63B8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E653C 004E63BC 21188300 */  addu       $v1, $a0, $v1
     /* 3E6540 004E63C0 2B104300 */  sltu       $v0, $v0, $v1
     /* 3E6544 004E63C4 02000010 */  b          .L004E63D0

@@ -35,7 +35,7 @@ glabel func_001FAF00
     /* FB0D0 001FAF50 F4DD070C */  jal        func_001F77D0
     /* FB0D4 001FAF54 01000524 */   addiu     $a1, $zero, 0x1
     /* FB0D8 001FAF58 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* FB0DC 001FAF5C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* FB0DC 001FAF5C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* FB0E0 001FAF60 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
     /* FB0E4 001FAF64 01000224 */  addiu      $v0, $zero, 0x1
     /* FB0E8 001FAF68 21188300 */  addu       $v1, $a0, $v1

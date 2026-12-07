@@ -77,7 +77,7 @@ glabel func_00474B90
   .L00474C80:
     /* 374E00 00474C80 2800638E */  lw         $v1, 0x28($s3)
     /* 374E04 00474C84 08CE828F */  lw         $v0, %gp_rel(D_00667FF8)($gp)
-    /* 374E08 00474C88 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 374E08 00474C88 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 374E0C 00474C8C 21106200 */  addu       $v0, $v1, $v0
     /* 374E10 00474C90 2B084400 */  sltu       $at, $v0, $a0
     /* 374E14 00474C94 0A002010 */  beqz       $at, .L00474CC0
@@ -233,7 +233,7 @@ glabel func_00474B90
     /* 375038 00474EB8 00000000 */   nop
     /* 37503C 00474EBC 2800638E */  lw         $v1, 0x28($s3)
     /* 375040 00474EC0 0CCE828F */  lw         $v0, %gp_rel(D_00667FFC)($gp)
-    /* 375044 00474EC4 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 375044 00474EC4 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 375048 00474EC8 21106200 */  addu       $v0, $v1, $v0
     /* 37504C 00474ECC 2B084500 */  sltu       $at, $v0, $a1
     /* 375050 00474ED0 09002010 */  beqz       $at, .L00474EF8

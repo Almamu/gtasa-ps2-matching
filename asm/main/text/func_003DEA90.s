@@ -28,7 +28,7 @@ glabel func_003DEA90
   .L003DEACC:
     /* 2DEC4C 003DEACC 040072AE */  sw         $s2, 0x4($s3)
     /* 2DEC50 003DEAD0 080071AE */  sw         $s1, 0x8($s3)
-    /* 2DEC54 003DEAD4 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 2DEC54 003DEAD4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2DEC58 003DEAD8 21180302 */  addu       $v1, $s0, $v1
     /* 2DEC5C 003DEADC 0C0063AE */  sw         $v1, 0xC($s3)
     /* 2DEC60 003DEAE0 4000BFDF */  ld         $ra, 0x40($sp)

@@ -24,7 +24,7 @@ glabel func_004BC660
     /* 3BC80C 004BC68C 06004014 */  bnez       $v0, .L004BC6A8
     /* 3BC810 004BC690 00000000 */   nop
     /* 3BC814 004BC694 35002592 */  lbu        $a1, 0x35($s1)
-    /* 3BC818 004BC698 98B3080C */  jal        func_0022CE60
+    /* 3BC818 004BC698 98B3080C */  jal        GetIsTimeInRange__6CClockFUcUc
     /* 3BC81C 004BC69C 34002492 */   lbu       $a0, 0x34($s1)
     /* 3BC820 004BC6A0 03004014 */  bnez       $v0, .L004BC6B0
     /* 3BC824 004BC6A4 00000000 */   nop

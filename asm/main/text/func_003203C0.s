@@ -537,14 +537,14 @@ glabel func_003203C0
     /* 220CEC 00320B6C 3B000010 */  b          .L00320C5C
     /* 220CF0 00320B70 5C0018E6 */   swc1      $f24, 0x5C($s0)
   .L00320B74:
-    /* 220CF4 00320B74 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 220CF4 00320B74 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 220CF8 00320B78 37000010 */  b          .L00320C58
     /* 220CFC 00320B7C 580003AE */   sw        $v1, 0x58($s0)
   .L00320B80:
     /* 220D00 00320B80 30000526 */  addiu      $a1, $s0, 0x30
     /* 220D04 00320B84 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 220D08 00320B88 0800A5C4 */  lwc1       $f5, 0x8($a1)
-    /* 220D0C 00320B8C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 220D0C 00320B8C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 220D10 00320B90 5801A4C7 */  lwc1       $f4, 0x158($sp)
     /* 220D14 00320B94 0400A3C4 */  lwc1       $f3, 0x4($a1)
     /* 220D18 00320B98 5401A2C7 */  lwc1       $f2, 0x154($sp)

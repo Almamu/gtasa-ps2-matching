@@ -10,7 +10,7 @@
 nonmatching func_00226A20, 0x74
 
 glabel func_00226A20
-    /* 126BA0 00226A20 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 126BA0 00226A20 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 126BA4 00226A24 04006004 */  bltz       $v1, .L00226A38
     /* 126BA8 00226A28 42400300 */   srl       $t0, $v1, 1
     /* 126BAC 00226A2C 00008344 */  mtc1       $v1, $f0

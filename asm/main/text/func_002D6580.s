@@ -33,7 +33,7 @@ glabel func_002D6580
     /* 1D674C 002D65CC 36080046 */  c.le.s     $f1, $f0
     /* 1D6750 002D65D0 1A000145 */  bc1t       .L002D663C
     /* 1D6754 002D65D4 010B0046 */   sub.s     $f12, $f1, $f0
-    /* 1D6758 002D65D8 C04A0B0C */  jal        func_002D2B00
+    /* 1D6758 002D65D8 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1D675C 002D65DC 15000424 */   addiu     $a0, $zero, 0x15
     /* 1D6760 002D65E0 16000010 */  b          .L002D663C
     /* 1D6764 002D65E4 00000000 */   nop

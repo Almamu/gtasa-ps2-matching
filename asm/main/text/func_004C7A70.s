@@ -761,7 +761,7 @@ glabel func_004C7A70
     /* 3C86F8 004C8578 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 3C86FC 004C857C 10006214 */  bne        $v1, $v0, .L004C85C0
     /* 3C8700 004C8580 00000000 */   nop
-    /* 3C8704 004C8584 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3C8704 004C8584 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3C8708 004C8588 1C0042AE */  sw         $v0, 0x1C($s2)
     /* 3C870C 004C858C 1400438E */  lw         $v1, 0x14($s2)
     /* 3C8710 004C8590 1400628C */  lw         $v0, 0x14($v1)

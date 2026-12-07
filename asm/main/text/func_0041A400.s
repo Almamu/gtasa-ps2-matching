@@ -30,7 +30,7 @@ glabel func_0041A400
     /* 31A5C4 0041A444 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 31A5C8 0041A448 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 31A5CC 0041A44C 00608244 */  mtc1       $v0, $f12
-    /* 31A5D0 0041A450 C04A0B0C */  jal        func_002D2B00
+    /* 31A5D0 0041A450 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 31A5D4 0041A454 AA000424 */   addiu     $a0, $zero, 0xAA
     /* 31A5D8 0041A458 FFFF0424 */  addiu      $a0, $zero, -0x1
   .L0041A45C:

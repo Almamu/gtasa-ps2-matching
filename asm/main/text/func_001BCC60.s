@@ -74,7 +74,7 @@ glabel func_001BCC60
     /* BCEC0 001BCD40 D80322A2 */  sb         $v0, 0x3D8($s1)
     /* BCEC4 001BCD44 00000000 */  nop
   .L001BCD48:
-    /* BCEC8 001BCD48 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* BCEC8 001BCD48 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* BCECC 001BCD4C 0C000224 */  addiu      $v0, $zero, 0xC
     /* BCED0 001BCD50 B40323AE */  sw         $v1, 0x3B4($s1)
     /* BCED4 001BCD54 36002392 */  lbu        $v1, 0x36($s1)

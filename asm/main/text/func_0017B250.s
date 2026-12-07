@@ -30,7 +30,7 @@ glabel func_0017B250
     /* 7B40C 0017B28C D005468E */  lw         $a2, 0x5D0($s2)
     /* 7B410 0017B290 04000524 */  addiu      $a1, $zero, 0x4
     /* 7B414 0017B294 1100C514 */  bne        $a2, $a1, .L0017B2DC
-    /* 7B418 0017B298 2409848F */   lw        $a0, %gp_rel(D_0066BB14)($gp)
+    /* 7B418 0017B298 2409848F */   lw        $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 7B41C 0017B29C 400A4592 */  lbu        $a1, 0xA40($s2)
     /* 7B420 0017B2A0 0400A004 */  bltz       $a1, .L0017B2B4
     /* 7B424 0017B2A4 42300500 */   srl       $a2, $a1, 1
@@ -262,11 +262,11 @@ glabel func_0017B250
   .L0017B5D8:
     /* 7B758 0017B5D8 04000316 */  bne        $s0, $v1, .L0017B5EC
     /* 7B75C 0017B5DC 00000000 */   nop
-    /* 7B760 0017B5E0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 7B760 0017B5E0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 7B764 0017B5E4 03000010 */  b          .L0017B5F4
     /* 7B768 0017B5E8 040543AE */   sw        $v1, 0x504($s2)
   .L0017B5EC:
-    /* 7B76C 0017B5EC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 7B76C 0017B5EC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 7B770 0017B5F0 080543AE */  sw         $v1, 0x508($s2)
   .L0017B5F4:
     /* 7B774 0017B5F4 3000BFDF */  ld         $ra, 0x30($sp)

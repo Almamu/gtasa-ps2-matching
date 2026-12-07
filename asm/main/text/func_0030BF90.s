@@ -1371,12 +1371,12 @@ glabel func_0030BF90
     /* 20D4A8 0030D328 21000010 */  b          .L0030D3B0
     /* 20D4AC 0030D32C 2D100000 */   daddu     $v0, $zero, $zero
   .L0030D330:
-    /* 20D4B0 0030D330 10B4080C */  jal        func_0022D040
+    /* 20D4B0 0030D330 10B4080C */  jal        StoreClock__6CClockFv
     /* 20D4B4 0030D334 00000000 */   nop
     /* 20D4B8 0030D338 1D000010 */  b          .L0030D3B0
     /* 20D4BC 0030D33C 2D100000 */   daddu     $v0, $zero, $zero
   .L0030D340:
-    /* 20D4C0 0030D340 20B4080C */  jal        func_0022D080
+    /* 20D4C0 0030D340 20B4080C */  jal        RestoreClock__6CClockFv
     /* 20D4C4 0030D344 00000000 */   nop
     /* 20D4C8 0030D348 19000010 */  b          .L0030D3B0
     /* 20D4CC 0030D34C 2D100000 */   daddu     $v0, $zero, $zero

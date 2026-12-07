@@ -163,7 +163,7 @@ glabel func_00409A70
     /* 309E20 00409CA0 D02A040C */  jal        func_0010AB40
     /* 309E24 00409CA4 2D302002 */   daddu     $a2, $s1, $zero
     /* 309E28 00409CA8 1400238E */  lw         $v1, 0x14($s1)
-    /* 309E2C 00409CAC 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 309E2C 00409CAC 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 309E30 00409CB0 23104300 */  subu       $v0, $v0, $v1
     /* 309E34 00409CB4 D240150C */  jal        func_00550348
     /* 309E38 00409CB8 100022AE */   sw        $v0, 0x10($s1)

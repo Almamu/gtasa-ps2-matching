@@ -15,7 +15,7 @@ glabel func_00293620
     /* 1937A8 00293628 4C0A8383 */  lb         $v1, %gp_rel(D_0066BC3C)($gp)
     /* 1937AC 0029362C 06006014 */  bnez       $v1, .L00293648
     /* 1937B0 00293630 00000000 */   nop
-    /* 1937B4 00293634 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1937B4 00293634 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1937B8 00293638 01000324 */  addiu      $v1, $zero, 0x1
     /* 1937BC 0029363C 4C0A83A3 */  sb         $v1, %gp_rel(D_0066BC3C)($gp)
     /* 1937C0 00293640 78EC8324 */  addiu      $v1, $a0, -0x1388
@@ -24,7 +24,7 @@ glabel func_00293620
     /* 1937C8 00293648 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
     /* 1937CC 0029364C 0C006014 */  bnez       $v1, .L00293680
     /* 1937D0 00293650 00000000 */   nop
-    /* 1937D4 00293654 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1937D4 00293654 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1937D8 00293658 480A838F */  lw         $v1, %gp_rel(D_0066BC38)($gp)
     /* 1937DC 0029365C 23188300 */  subu       $v1, $a0, $v1
     /* 1937E0 00293660 8913612C */  sltiu      $at, $v1, 0x1389
@@ -32,11 +32,11 @@ glabel func_00293620
     /* 1937E8 00293668 00000000 */   nop
     /* 1937EC 0029366C C04D0A0C */  jal        func_00293700
     /* 1937F0 00293670 00000000 */   nop
-    /* 1937F4 00293674 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 1937F4 00293674 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1937F8 00293678 03000010 */  b          .L00293688
     /* 1937FC 0029367C 480A83AF */   sw        $v1, %gp_rel(D_0066BC38)($gp)
   .L00293680:
-    /* 193800 00293680 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 193800 00293680 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 193804 00293684 480A83AF */  sw         $v1, %gp_rel(D_0066BC38)($gp)
   .L00293688:
     /* 193808 00293688 0000BFDF */  ld         $ra, 0x0($sp)

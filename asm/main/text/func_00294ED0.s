@@ -921,7 +921,7 @@ glabel func_00294ED0
     /* 195D70 00295BF0 1A0023A6 */  sh         $v1, 0x1A($s1)
     /* 195D74 00295BF4 00000000 */  nop
   .L00295BF8:
-    /* 195D78 00295BF8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 195D78 00295BF8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 195D7C 00295BFC 04006324 */  addiu      $v1, $v1, 0x4
     /* 195D80 00295C00 140023AE */  sw         $v1, 0x14($s1)
     /* 195D84 00295C04 00000000 */  nop

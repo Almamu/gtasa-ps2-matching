@@ -25,8 +25,8 @@ glabel func_0059FC70
     /* 49FE20 0059FCA0 00000000 */   nop
     /* 49FE24 0059FCA4 00000000 */  nop
   .L0059FCA8:
-    /* 49FE28 0059FCA8 8900033C */  lui        $v1, %hi(D_0088D800)
-    /* 49FE2C 0059FCAC 00D86324 */  addiu      $v1, $v1, %lo(D_0088D800)
+    /* 49FE28 0059FCA8 8900033C */  lui        $v1, %hi(m_aCheatsActive__6CCheat)
+    /* 49FE2C 0059FCAC 00D86324 */  addiu      $v1, $v1, %lo(m_aCheatsActive__6CCheat)
     /* 49FE30 0059FCB0 21206400 */  addu       $a0, $v1, $a0
     /* 49FE34 0059FCB4 00008390 */  lbu        $v1, 0x0($a0)
     /* 49FE38 0059FCB8 2B180300 */  sltu       $v1, $zero, $v1

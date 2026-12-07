@@ -80,7 +80,7 @@ glabel func_00408DB0
     /* 309028 00408EA8 05004014 */  bnez       $v0, .L00408EC0
     /* 30902C 00408EAC 00000000 */   nop
     /* 309030 00408EB0 2000438E */  lw         $v1, 0x20($s2)
-    /* 309034 00408EB4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 309034 00408EB4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 309038 00408EB8 23104300 */  subu       $v0, $v0, $v1
     /* 30903C 00408EBC 200042AE */  sw         $v0, 0x20($s2)
   .L00408EC0:

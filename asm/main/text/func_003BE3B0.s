@@ -10,7 +10,7 @@
 nonmatching func_003BE3B0, 0x1C
 
 glabel func_003BE3B0
-    /* 2BE530 003BE3B0 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 2BE530 003BE3B0 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2BE534 003BE3B4 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 2BE538 003BE3B8 01000224 */  addiu      $v0, $zero, 0x1
     /* 2BE53C 003BE3BC 080085AC */  sw         $a1, 0x8($a0)

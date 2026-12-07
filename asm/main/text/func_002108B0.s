@@ -63,7 +63,7 @@ glabel func_002108B0
   .L0021096C:
     /* 110AEC 0021096C 62004010 */  beqz       $v0, .L00210AF8
     /* 110AF0 00210970 00000000 */   nop
-    /* 110AF4 00210974 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 110AF4 00210974 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 110AF8 00210978 05008004 */  bltz       $a0, .L00210990
     /* 110AFC 0021097C 42180400 */   srl       $v1, $a0, 1
     /* 110B00 00210980 00008444 */  mtc1       $a0, $f0
@@ -225,7 +225,7 @@ glabel func_002108B0
     /* 110D54 00210BD4 E440040C */  jal        func_00110390
     /* 110D58 00210BD8 000040AC */   sw        $zero, 0x0($v0)
     /* 110D5C 00210BDC 7000013C */  lui        $at, %hi(D_006FE69C)
-    /* 110D60 00210BE0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 110D60 00210BE0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 110D64 00210BE4 9CE6228C */  lw         $v0, %lo(D_006FE69C)($at)
     /* 110D68 00210BE8 23106200 */  subu       $v0, $v1, $v0
     /* 110D6C 00210BEC 05004004 */  bltz       $v0, .L00210C04

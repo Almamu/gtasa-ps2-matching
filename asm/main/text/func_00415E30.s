@@ -112,7 +112,7 @@ glabel func_00415E30
     /* 316124 00415FA4 3000A427 */  addiu      $a0, $sp, 0x30
     /* 316128 00415FA8 A5040292 */  lbu        $v0, 0x4A5($s0)
     /* 31612C 00415FAC 03000824 */  addiu      $t0, $zero, 0x3
-    /* 316130 00415FB0 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 316130 00415FB0 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 316134 00415FB4 2D480000 */  daddu      $t1, $zero, $zero
     /* 316138 00415FB8 5807A380 */  lb         $v1, 0x758($a1)
     /* 31613C 00415FBC 01004230 */  andi       $v0, $v0, 0x1

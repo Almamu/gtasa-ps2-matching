@@ -881,7 +881,7 @@ glabel func_002D3F40
     /* 1D4CF0 002D4B70 38050010 */  b          .L002D6054
     /* 1D4CF4 002D4B74 01003126 */   addiu     $s1, $s1, 0x1
   .L002D4B78:
-    /* 1D4CF8 002D4B78 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1D4CF8 002D4B78 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D4CFC 002D4B7C 60EA0334 */  ori        $v1, $zero, 0xEA60
     /* 1D4D00 002D4B80 3C000224 */  addiu      $v0, $zero, 0x3C
     /* 1D4D04 002D4B84 1B008300 */  divu       $zero, $a0, $v1

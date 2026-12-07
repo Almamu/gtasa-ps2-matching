@@ -11,7 +11,7 @@ nonmatching func_0059EF20, 0x8
 
 glabel func_0059EF20
     /* 49F0A0 0059EF20 0800E003 */  jr         $ra
-    /* 49F0A4 0059EF24 2409828F */   lw        $v0, %gp_rel(D_0066BB14)($gp)
+    /* 49F0A4 0059EF24 2409828F */   lw        $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
 endlabel func_0059EF20
     /* 49F0A8 0059EF28 00000000 */  nop
     /* 49F0AC 0059EF2C 00000000 */  nop

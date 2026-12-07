@@ -66,7 +66,7 @@ glabel func_002DDF70
     /* 1DE1B4 002DE034 34A00046 */  c.lt.s     $f20, $f0
     /* 1DE1B8 002DE038 75000045 */  bc1f       .L002DE210
     /* 1DE1BC 002DE03C 00000000 */   nop
-    /* 1DE1C0 002DE040 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1DE1C0 002DE040 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1DE1C4 002DE044 21100202 */  addu       $v0, $s0, $v0
     /* 1DE1C8 002DE048 FF014230 */  andi       $v0, $v0, 0x1FF
     /* 1DE1CC 002DE04C 04004004 */  bltz       $v0, .L002DE060
@@ -189,7 +189,7 @@ glabel func_002DDF70
     /* 1DE388 002DE208 3800A0FF */   sd        $zero, 0x38($sp)
     /* 1DE38C 002DE20C 00000000 */  nop
   .L002DE210:
-    /* 1DE390 002DE210 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1DE390 002DE210 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1DE394 002DE214 FF034230 */  andi       $v0, $v0, 0x3FF
     /* 1DE398 002DE218 04004004 */  bltz       $v0, .L002DE22C
     /* 1DE39C 002DE21C 42180200 */   srl       $v1, $v0, 1

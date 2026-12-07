@@ -47,7 +47,7 @@ glabel func_0012D090
     /* 2D290 0012D110 0C004392 */  lbu        $v1, 0xC($s2)
     /* 2D294 0012D114 DE036010 */  beqz       $v1, .L0012E090
     /* 2D298 0012D118 00000000 */   nop
-    /* 2D29C 0012D11C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 2D29C 0012D11C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2D2A0 0012D120 04006004 */  bltz       $v1, .L0012D134
     /* 2D2A4 0012D124 42200300 */   srl       $a0, $v1, 1
     /* 2D2A8 0012D128 00008344 */  mtc1       $v1, $f0

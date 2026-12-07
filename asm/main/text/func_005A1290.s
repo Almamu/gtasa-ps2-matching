@@ -69,7 +69,7 @@ glabel func_005A1290
     /* 4A14F0 005A1370 8900013C */  lui        $at, %hi(D_0088D8B0)
     /* 4A14F4 005A1374 B0D823A4 */  sh         $v1, %lo(D_0088D8B0)($at)
     /* 4A14F8 005A1378 8900013C */  lui        $at, %hi(D_0088D882)
-    /* 4A14FC 005A137C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 4A14FC 005A137C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4A1500 005A1380 82D824A4 */  sh         $a0, %lo(D_0088D882)($at)
     /* 4A1504 005A1384 8900013C */  lui        $at, %hi(D_0088D880)
     /* 4A1508 005A1388 80D824A4 */  sh         $a0, %lo(D_0088D880)($at)

@@ -224,7 +224,7 @@ glabel func_003AB090
   .L003AB3C0:
     /* 2AB540 003AB3C0 09006012 */  beqz       $s3, .L003AB3E8
     /* 2AB544 003AB3C4 00000000 */   nop
-    /* 2AB548 003AB3C8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 2AB548 003AB3C8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2AB54C 003AB3CC 8300023C */  lui        $v0, %hi(D_0082B780)
     /* 2AB550 003AB3D0 80B74224 */  addiu      $v0, $v0, %lo(D_0082B780)
     /* 2AB554 003AB3D4 21105000 */  addu       $v0, $v0, $s0

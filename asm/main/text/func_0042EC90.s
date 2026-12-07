@@ -28,7 +28,7 @@ glabel func_0042EC90
     /* 32EE4C 0042ECCC 5D000010 */  b          .L0042EE44
     /* 32EE50 0042ECD0 2000BFDF */   ld        $ra, 0x20($sp)
   .L0042ECD4:
-    /* 32EE54 0042ECD4 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 32EE54 0042ECD4 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 32EE58 0042ECD8 88130324 */  addiu      $v1, $zero, 0x1388
     /* 32EE5C 0042ECDC 01000224 */  addiu      $v0, $zero, 0x1
     /* 32EE60 0042ECE0 60000424 */  addiu      $a0, $zero, 0x60

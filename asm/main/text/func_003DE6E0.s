@@ -25,7 +25,7 @@ glabel func_003DE6E0
     /* 2DE890 003DE710 2D284002 */   daddu     $a1, $s2, $zero
   .L003DE714:
     /* 2DE894 003DE714 040051AE */  sw         $s1, 0x4($s2)
-    /* 2DE898 003DE718 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 2DE898 003DE718 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2DE89C 003DE71C 21180302 */  addu       $v1, $s0, $v1
     /* 2DE8A0 003DE720 080043AE */  sw         $v1, 0x8($s2)
     /* 2DE8A4 003DE724 3000BFDF */  ld         $ra, 0x30($sp)

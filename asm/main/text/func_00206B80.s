@@ -20,7 +20,7 @@ glabel func_00206B80
     /* 106D1C 00206B9C 2D200002 */   daddu     $a0, $s0, $zero
     /* 106D20 00206BA0 34004010 */  beqz       $v0, .L00206C74
     /* 106D24 00206BA4 00000000 */   nop
-    /* 106D28 00206BA8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 106D28 00206BA8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 106D2C 00206BAC 04004004 */  bltz       $v0, .L00206BC0
     /* 106D30 00206BB0 42180200 */   srl       $v1, $v0, 1
     /* 106D34 00206BB4 00008244 */  mtc1       $v0, $f0

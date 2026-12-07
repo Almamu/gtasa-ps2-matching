@@ -22,7 +22,7 @@ glabel func_0042A9F0
     /* 32AB90 0042AA10 1000048E */  lw         $a0, 0x10($s0)
     /* 32AB94 0042AA14 06008004 */  bltz       $a0, .L0042AA30
     /* 32AB98 0042AA18 00000000 */   nop
-    /* 32AB9C 0042AA1C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 32AB9C 0042AA1C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 32ABA0 0042AA20 01000224 */  addiu      $v0, $zero, 0x1
     /* 32ABA4 0042AA24 200003AE */  sw         $v1, 0x20($s0)
     /* 32ABA8 0042AA28 240004AE */  sw         $a0, 0x24($s0)

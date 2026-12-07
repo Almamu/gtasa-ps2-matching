@@ -41,7 +41,7 @@ glabel func_0045C6A0
     /* 35C88C 0045C70C 3000A527 */  addiu      $a1, $sp, 0x30
     /* 35C890 0045C710 2CB60F0C */  jal        func_003ED8B0
     /* 35C894 0045C714 2D300000 */   daddu     $a2, $zero, $zero
-    /* 35C898 0045C718 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 35C898 0045C718 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 35C89C 0045C71C E8030224 */  addiu      $v0, $zero, 0x3E8
     /* 35C8A0 0045C720 01000324 */  addiu      $v1, $zero, 0x1
     /* 35C8A4 0045C724 280024AE */  sw         $a0, 0x28($s1)

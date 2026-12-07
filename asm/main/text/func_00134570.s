@@ -92,7 +92,7 @@ glabel func_00134570
   .L00134690:
     /* 34810 00134690 040023AE */  sw         $v1, 0x4($s1)
     /* 34814 00134694 0000248E */  lw         $a0, 0x0($s1)
-    /* 34818 00134698 2409908F */  lw         $s0, %gp_rel(D_0066BB14)($gp)
+    /* 34818 00134698 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3481C 0013469C 2C04050C */  jal        func_001410B0
     /* 34820 001346A0 2D284000 */   daddu     $a1, $v0, $zero
     /* 34824 001346A4 9C04050C */  jal        func_00141270
@@ -102,7 +102,7 @@ glabel func_00134570
     /* 34834 001346B4 05000010 */  b          .L001346CC
     /* 34838 001346B8 01000224 */   addiu     $v0, $zero, 0x1
   .L001346BC:
-    /* 3483C 001346BC 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3483C 001346BC 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 34840 001346C0 E8034224 */  addiu      $v0, $v0, 0x3E8
     /* 34844 001346C4 100022AE */  sw         $v0, 0x10($s1)
   .L001346C8:

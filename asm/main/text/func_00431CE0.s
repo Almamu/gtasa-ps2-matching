@@ -70,7 +70,7 @@ glabel func_00431CE0
     /* 331F34 00431DB4 2400048E */  lw         $a0, 0x24($s0)
     /* 331F38 00431DB8 0C00038E */  lw         $v1, 0xC($s0)
     /* 331F3C 00431DBC 240464AC */  sw         $a0, 0x424($v1)
-    /* 331F40 00431DC0 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 331F40 00431DC0 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 331F44 00431DC4 0C00038E */  lw         $v1, 0xC($s0)
     /* 331F48 00431DC8 B40364AC */  sw         $a0, 0x3B4($v1)
     /* 331F4C 00431DCC 2400048E */  lw         $a0, 0x24($s0)

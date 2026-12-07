@@ -22,7 +22,7 @@ glabel func_001F66F0
     /* F6894 001F6714 2D900000 */  daddu      $s2, $zero, $zero
     /* F6898 001F6718 2000B07F */  sq         $s0, 0x20($sp)
     /* F689C 001F671C 1000B4E7 */  swc1       $f20, 0x10($sp)
-    /* F68A0 001F6720 2409938F */  lw         $s3, %gp_rel(D_0066BB14)($gp)
+    /* F68A0 001F6720 2409938F */  lw         $s3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* F68A4 001F6724 C4010010 */  b          .L001F6E38
     /* F68A8 001F6728 2401A3A7 */   sh        $v1, 0x124($sp)
   .L001F672C:

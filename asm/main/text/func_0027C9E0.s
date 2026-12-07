@@ -71,7 +71,7 @@ glabel func_0027C9E0
     /* 17CC2C 0027CAAC 440060E4 */  swc1       $f0, 0x44($v1)
     /* 17CC30 0027CAB0 0800E0C4 */  lwc1       $f0, 0x8($a3)
     /* 17CC34 0027CAB4 480060E4 */  swc1       $f0, 0x48($v1)
-    /* 17CC38 0027CAB8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 17CC38 0027CAB8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 17CC3C 0027CABC 3C0062AC */  sw         $v0, 0x3C($v1)
     /* 17CC40 0027CAC0 4C0068A0 */  sb         $t0, 0x4C($v1)
     /* 17CC44 0027CAC4 4D0069A0 */  sb         $t1, 0x4D($v1)

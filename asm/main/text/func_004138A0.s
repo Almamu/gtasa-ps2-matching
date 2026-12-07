@@ -62,7 +62,7 @@ glabel func_004138A0
     /* 313AD8 00413958 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 313ADC 0041395C 0C006210 */  beq        $v1, $v0, .L00413990
     /* 313AE0 00413960 2D204002 */   daddu     $a0, $s2, $zero
-    /* 313AE4 00413964 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 313AE4 00413964 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 313AE8 00413968 23104300 */  subu       $v0, $v0, $v1
     /* 313AEC 0041396C B90B412C */  sltiu      $at, $v0, 0xBB9
     /* 313AF0 00413970 08002014 */  bnez       $at, .L00413994

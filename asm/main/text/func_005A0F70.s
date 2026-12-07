@@ -17,7 +17,7 @@ glabel func_005A0F70
     /* 4A1100 005A0F80 00000000 */   nop
     /* 4A1104 005A0F84 00000000 */  nop
   .L005A0F88:
-    /* 4A1108 005A0F88 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 4A1108 005A0F88 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4A110C 005A0F8C 241A828F */  lw         $v0, %gp_rel(D_0066CC14)($gp)
     /* 4A1110 005A0F90 2B086200 */  sltu       $at, $v1, $v0
     /* 4A1114 005A0F94 04002010 */  beqz       $at, .L005A0FA8

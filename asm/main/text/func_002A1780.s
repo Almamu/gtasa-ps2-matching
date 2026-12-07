@@ -28,7 +28,7 @@ glabel func_002A1780
     /* 1A193C 002A17BC 80180300 */  sll        $v1, $v1, 2
     /* 1A1940 002A17C0 21104300 */  addu       $v0, $v0, $v1
     /* 1A1944 002A17C4 080149A0 */  sb         $t1, 0x108($v0)
-    /* 1A1948 002A17C8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1A1948 002A17C8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A194C 002A17CC B40A89A3 */  sb         $t1, %gp_rel(D_0066BCA4)($gp)
     /* 1A1950 002A17D0 47F44224 */  addiu      $v0, $v0, -0xBB9
     /* 1A1954 002A17D4 8C81080C */  jal        func_00220630

@@ -31,7 +31,7 @@ glabel func_0046D4E0
     /* 36D6A4 0046D524 1000278E */  lw         $a3, 0x10($s1)
     /* 36D6A8 0046D528 4000E010 */  beqz       $a3, .L0046D62C
     /* 36D6AC 0046D52C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 36D6B0 0046D530 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 36D6B0 0046D530 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 36D6B4 0046D534 01000230 */  andi       $v0, $zero, 0x1
     /* 36D6B8 0046D538 80290200 */  sll        $a1, $v0, 6
     /* 36D6BC 0046D53C BFFF0424 */  addiu      $a0, $zero, -0x41

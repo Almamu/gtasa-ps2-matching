@@ -63,7 +63,7 @@ glabel func_001DD500
     /* DD740 001DD5C0 00000000 */  nop
     /* DD744 001DD5C4 00C60046 */  add.s      $f24, $f24, $f0
   .L001DD5C8:
-    /* DD748 001DD5C8 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* DD748 001DD5C8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DD74C 001DD5CC 20004296 */  lhu        $v0, 0x20($s2)
     /* DD750 001DD5D0 F4010324 */  addiu      $v1, $zero, 0x1F4
     /* DD754 001DD5D4 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)

@@ -721,7 +721,7 @@ glabel func_002984E0
     /* 1990E4 00298F64 23205000 */  subu       $a0, $v0, $s0
     /* 1990E8 00298F68 CA030324 */  addiu      $v1, $zero, 0x3CA
     /* 1990EC 00298F6C 6666023C */  lui        $v0, (0x66666667 >> 16)
-    /* 1990F0 00298F70 2409878F */  lw         $a3, %gp_rel(D_0066BB14)($gp)
+    /* 1990F0 00298F70 2409878F */  lw         $a3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1990F4 00298F74 67664634 */  ori        $a2, $v0, (0x66666667 & 0xFFFF)
     /* 1990F8 00298F78 80100400 */  sll        $v0, $a0, 2
     /* 1990FC 00298F7C 23104400 */  subu       $v0, $v0, $a0

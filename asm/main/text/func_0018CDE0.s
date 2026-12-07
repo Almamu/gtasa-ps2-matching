@@ -53,7 +53,7 @@ glabel func_0018CDE0
     /* 8CFF8 0018CE78 6A00013C */  lui        $at, %hi(D_0069EF90)
     /* 8CFFC 0018CE7C 90EF35AC */  sw         $s5, %lo(D_0069EF90)($at)
     /* 8D000 0018CE80 6A00013C */  lui        $at, %hi(D_0069EF94)
-    /* 8D004 0018CE84 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 8D004 0018CE84 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8D008 0018CE88 94EF37A4 */  sh         $s7, %lo(D_0069EF94)($at)
     /* 8D00C 0018CE8C 6A00013C */  lui        $at, %hi(D_0069EF98)
     /* 8D010 0018CE90 9002A48F */  lw         $a0, 0x290($sp)

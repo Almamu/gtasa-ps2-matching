@@ -51,7 +51,7 @@ glabel func_00409820
     /* 309A34 004098B4 00000000 */  nop
     /* 309A38 004098B8 E8036324 */  addiu      $v1, $v1, 0x3E8
     /* 309A3C 004098BC 100003AE */  sw         $v1, 0x10($s0)
-    /* 309A40 004098C0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 309A40 004098C0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 309A44 004098C4 140003AE */  sw         $v1, 0x14($s0)
     /* 309A48 004098C8 3000BFDF */  ld         $ra, 0x30($sp)
     /* 309A4C 004098CC 2000B27B */  lq         $s2, 0x20($sp)

@@ -2920,7 +2920,7 @@ glabel func_0049D820
     /* 3A037C 004A01FC 00000000 */  nop
   .L004A0200:
     /* 3A0380 004A0200 D80302A2 */  sb         $v0, 0x3D8($s0)
-    /* 3A0384 004A0204 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3A0384 004A0204 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3A0388 004A0208 2D100000 */  daddu      $v0, $zero, $zero
     /* 3A038C 004A020C 2C000010 */  b          .L004A02C0
     /* 3A0390 004A0210 B40303AE */   sw        $v1, 0x3B4($s0)

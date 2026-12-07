@@ -32,7 +32,7 @@ glabel func_003F8BA0
     /* 2F8D6C 003F8BEC 00000000 */   nop
     /* 2F8D70 003F8BF0 3800058E */  lw         $a1, 0x38($s0)
     /* 2F8D74 003F8BF4 6001A427 */  addiu      $a0, $sp, 0x160
-    /* 2F8D78 003F8BF8 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 2F8D78 003F8BF8 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2F8D7C 003F8BFC 36000724 */  addiu      $a3, $zero, 0x36
     /* 2F8D80 003F8C00 03000824 */  addiu      $t0, $zero, 0x3
     /* 2F8D84 003F8C04 02000924 */  addiu      $t1, $zero, 0x2

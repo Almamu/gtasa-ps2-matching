@@ -81,7 +81,7 @@ glabel func_002D20E0
     /* 1D2358 002D21D8 A000A793 */  lbu        $a3, 0xA0($sp)
     /* 1D235C 002D21DC 18007300 */  mult       $zero, $v1, $s3
     /* 1D2360 002D21E0 A800A693 */  lbu        $a2, 0xA8($sp)
-    /* 1D2364 002D21E4 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 1D2364 002D21E4 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D2368 002D21E8 C2271300 */  srl        $a0, $s3, 31
     /* 1D236C 002D21EC 2F00012A */  slti       $at, $s0, 0x2F
     /* 1D2370 002D21F0 D40D93AF */  sw         $s3, %gp_rel(D_0066BFC4)($gp)

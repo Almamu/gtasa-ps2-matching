@@ -69,7 +69,7 @@ glabel func_0020BB60
     /* 10BDB8 0020BC38 07008430 */  andi       $a0, $a0, 0x7
     /* 10BDBC 0020BC3C A8018310 */  beq        $a0, $v1, .L0020C2E0
     /* 10BDC0 0020BC40 00000000 */   nop
-    /* 10BDC4 0020BC44 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 10BDC4 0020BC44 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 10BDC8 0020BC48 04004004 */  bltz       $v0, .L0020BC5C
     /* 10BDCC 0020BC4C 42180200 */   srl       $v1, $v0, 1
     /* 10BDD0 0020BC50 00008244 */  mtc1       $v0, $f0

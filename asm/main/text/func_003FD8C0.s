@@ -17,7 +17,7 @@ glabel func_003FD8C0
     /* 2FDA50 003FD8D0 4000848C */  lw         $a0, 0x40($a0)
     /* 2FDA54 003FD8D4 06008004 */  bltz       $a0, .L003FD8F0
     /* 2FDA58 003FD8D8 00000000 */   nop
-    /* 2FDA5C 003FD8DC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 2FDA5C 003FD8DC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2FDA60 003FD8E0 01000224 */  addiu      $v0, $zero, 0x1
     /* 2FDA64 003FD8E4 440003AE */  sw         $v1, 0x44($s0)
     /* 2FDA68 003FD8E8 480004AE */  sw         $a0, 0x48($s0)

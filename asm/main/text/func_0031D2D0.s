@@ -10,7 +10,7 @@
 nonmatching func_0031D2D0, 0x10
 
 glabel func_0031D2D0
-    /* 21D450 0031D2D0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 21D450 0031D2D0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 21D454 0031D2D4 E0B16324 */  addiu      $v1, $v1, -0x4E20
     /* 21D458 0031D2D8 0800E003 */  jr         $ra
     /* 21D45C 0031D2DC 280A83AC */   sw        $v1, 0xA28($a0)

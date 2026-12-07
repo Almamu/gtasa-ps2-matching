@@ -1957,7 +1957,7 @@ glabel func_001D3760
     /* D5558 001D53D8 05000045 */  bc1f       .L001D53F0
     /* D555C 001D53DC 03000324 */   addiu     $v1, $zero, 0x3
     /* D5560 001D53E0 C30383A2 */  sb         $v1, 0x3C3($s4)
-    /* D5564 001D53E4 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* D5564 001D53E4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* D5568 001D53E8 D0076324 */  addiu      $v1, $v1, 0x7D0
     /* D556C 001D53EC C40383AE */  sw         $v1, 0x3C4($s4)
   .L001D53F0:

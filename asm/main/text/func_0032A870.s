@@ -433,7 +433,7 @@ glabel func_0032A870
     /* 22B024 0032AEA4 295C4234 */  ori        $v0, $v0, (0xBE8F5C29 & 0xFFFF)
     /* 22B028 0032AEA8 B802A3AF */  sw         $v1, 0x2B8($sp)
     /* 22B02C 0032AEAC B002A2AF */  sw         $v0, 0x2B0($sp)
-    /* 22B030 0032AEB0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 22B030 0032AEB0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 22B034 0032AEB4 FF014330 */  andi       $v1, $v0, 0x1FF
     /* 22B038 0032AEB8 0001612C */  sltiu      $at, $v1, 0x100
     /* 22B03C 0032AEBC 3A002010 */  beqz       $at, .L0032AFA8

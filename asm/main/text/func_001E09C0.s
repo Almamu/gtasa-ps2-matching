@@ -17,10 +17,10 @@ glabel func_001E09C0
     /* E0B50 001E09D0 25186500 */  or         $v1, $v1, $a1
     /* E0B54 001E09D4 360083A0 */  sb         $v1, 0x36($a0)
     /* E0B58 001E09D8 C30380A0 */  sb         $zero, 0x3C3($a0)
-    /* E0B5C 001E09DC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* E0B5C 001E09DC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E0B60 001E09E0 D0076324 */  addiu      $v1, $v1, 0x7D0
     /* E0B64 001E09E4 B40383AC */  sw         $v1, 0x3B4($a0)
-    /* E0B68 001E09E8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* E0B68 001E09E8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E0B6C 001E09EC B80383AC */  sw         $v1, 0x3B8($a0)
     /* E0B70 001E09F0 0800E003 */  jr         $ra
     /* E0B74 001E09F4 B80080A0 */   sb        $zero, 0xB8($a0)

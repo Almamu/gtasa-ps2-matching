@@ -1,0 +1,108 @@
+"""Edits Metrowerks objects (ELF32, little endian) so the linker can place their functions and variables one by one.
+
+Metrowerks emits every function and every variable in a section of its own, but all named alike (`.text`, `.sbss`,
+...), which a linker script can't tell apart. `split_sections` renames each after its symbol
+(`.text.NormaliseGameClock__6CClockFv`), so a unit's matched symbols can replace their asm counterparts in place
+while the rest of the file stays asm.
+"""
+import struct
+from pathlib import Path
+
+SHT_SYMTAB, SHT_PROGBITS, SHT_NOBITS = 2, 1, 8
+SHF_ALLOC, SHF_EXECINSTR = 0x2, 0x4
+STT_OBJECT, STT_FUNC = 1, 2
+STB_GLOBAL, STB_WEAK = 1, 2
+SHDR = struct.Struct("<IIIIIIIIII")  # name type flags addr offset size link info addralign entsize
+SYM = struct.Struct("<IIIBBH")  # name value size info other shndx
+
+
+class Object:
+    def __init__(self, path: Path):
+        self.path = path
+        self.data = bytearray(path.read_bytes())
+        self.shoff, = struct.unpack_from("<I", self.data, 0x20)
+        self.shentsize, self.shnum, self.shstrndx = struct.unpack_from("<HHH", self.data, 0x2E)
+        self.sections = [list(SHDR.unpack_from(self.data, self.shoff + i * self.shentsize)) for i in range(self.shnum)]
+
+    def _str(self, table: int, off: int) -> str:
+        base = self.sections[table][4]
+        end = self.data.index(b"\0", base + off)
+        return self.data[base + off:end].decode()
+
+    def section_name(self, i: int) -> str:
+        return self._str(self.shstrndx, self.sections[i][0])
+
+    def symbols(self):
+        """(index into the symbol table, name, info, shndx, file offset of the entry)"""
+        for i, sh in enumerate(self.sections):
+            if sh[1] != SHT_SYMTAB:
+                continue
+            for n in range(sh[5] // SYM.size):
+                off = sh[4] + n * SYM.size
+                name, value, size, info, other, shndx = SYM.unpack_from(self.data, off)
+                yield n, self._str(sh[6], name), info, shndx, off
+
+    def save(self) -> None:
+        for i, sh in enumerate(self.sections):
+            SHDR.pack_into(self.data, self.shoff + i * self.shentsize, *sh)
+        self.path.write_bytes(self.data)
+
+
+def split_sections(path: Path) -> dict[str, str]:
+    """Rename every function's and variable's section after it; returns symbol -> section name. Idempotent."""
+    obj = Object(path)
+    owner: dict[int, str] = {}
+    for _, name, info, shndx, _ in obj.symbols():
+        if info & 0xF in (STT_FUNC, STT_OBJECT) and 0 < shndx < obj.shnum and shndx not in owner:
+            owner[shndx] = name
+    names = bytearray(obj.data[obj.sections[obj.shstrndx][4]:][:obj.sections[obj.shstrndx][5]])
+    result = {}
+    for shndx, sym in owner.items():
+        sh = obj.sections[shndx]
+        base = obj.section_name(shndx)
+        if not sh[2] & SHF_ALLOC:
+            continue
+        if base.endswith("." + sym):
+            result[sym] = base
+            continue
+        new = f"{base}.{sym}"
+        sh[0] = len(names)
+        names += new.encode() + b"\0"
+        result[sym] = new
+    # the grown section name table goes at the end of the file
+    strtab = obj.sections[obj.shstrndx]
+    while len(obj.data) % 4:
+        obj.data.append(0)
+    strtab[4], strtab[5] = len(obj.data), len(names)
+    obj.data += names
+    obj.save()
+    return result
+
+
+def set_alignment(path: Path, sections: dict[str, int]) -> None:
+    """Set the alignment of the named sections."""
+    obj = Object(path)
+    for i, sh in enumerate(obj.sections):
+        name = obj.section_name(i)
+        if name in sections:
+            sh[8] = sections[name]
+    obj.save()
+
+
+def raise_data_alignment(path: Path, minimum: int = 4) -> None:
+    """Metrowerks' linker lays a unit's variables out at least 4 bytes apart (the game's 1-byte .sbss variables
+    are 4 bytes apart); GNU ld would pack them."""
+    obj = Object(path)
+    for sh in obj.sections:
+        if sh[1] in (SHT_PROGBITS, SHT_NOBITS) and sh[2] & SHF_ALLOC and not sh[2] & SHF_EXECINSTR:
+            sh[8] = max(sh[8], minimum)
+    obj.save()
+
+
+def weaken(path: Path, symbols: set[str]) -> None:
+    """Make these global symbols weak, so the asm's definitions take precedence over them."""
+    obj = Object(path)
+    for _, name, info, shndx, off in obj.symbols():
+        if name in symbols and info >> 4 == STB_GLOBAL and shndx != 0:
+            obj.data[off + 12] = (STB_WEAK << 4) | (info & 0xF)
+    obj.path.write_bytes(obj.data)

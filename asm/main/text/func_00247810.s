@@ -11,7 +11,7 @@ nonmatching func_00247810, 0x10
 
 glabel func_00247810
     /* 147990 00247810 8000838C */  lw         $v1, 0x80($a0)
-    /* 147994 00247814 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 147994 00247814 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 147998 00247818 0800E003 */  jr         $ra
     /* 14799C 0024781C 23104300 */   subu      $v0, $v0, $v1
 endlabel func_00247810

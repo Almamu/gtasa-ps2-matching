@@ -74,7 +74,7 @@ glabel func_001567F0
     /* 56A48 001568C8 01000624 */   addiu     $a2, $zero, 0x1
     /* 56A4C 001568CC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 56A50 001568D0 00608244 */  mtc1       $v0, $f12
-    /* 56A54 001568D4 C04A0B0C */  jal        func_002D2B00
+    /* 56A54 001568D4 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 56A58 001568D8 81000424 */   addiu     $a0, $zero, 0x81
     /* 56A5C 001568DC 00608044 */  mtc1       $zero, $f12
     /* 56A60 001568E0 34012426 */  addiu      $a0, $s1, 0x134

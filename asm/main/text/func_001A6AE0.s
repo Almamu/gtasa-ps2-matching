@@ -270,7 +270,7 @@ glabel func_001A6AE0
     /* A7028 001A6EA8 00608244 */  mtc1       $v0, $f12
     /* A702C 001A6EAC 2410C300 */  and        $v0, $a2, $v1
     /* A7030 001A6EB0 25104500 */  or         $v0, $v0, $a1
-    /* A7034 001A6EB4 C04A0B0C */  jal        func_002D2B00
+    /* A7034 001A6EB4 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* A7038 001A6EB8 AA0422A2 */   sb        $v0, 0x4AA($s1)
     /* A703C 001A6EBC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* A7040 001A6EC0 01000424 */  addiu      $a0, $zero, 0x1

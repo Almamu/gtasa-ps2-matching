@@ -20,7 +20,7 @@ glabel func_0018FA60
     /* 8FBF8 0018FA78 F007078E */  lw         $a3, 0x7F0($s0)
     /* 8FBFC 0018FA7C 1600E010 */  beqz       $a3, .L0018FAD8
     /* 8FC00 0018FA80 00000000 */   nop
-    /* 8FC04 0018FA84 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 8FC04 0018FA84 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8FC08 0018FA88 01000330 */  andi       $v1, $zero, 0x1
     /* 8FC0C 0018FA8C 80290300 */  sll        $a1, $v1, 6
     /* 8FC10 0018FA90 803F043C */  lui        $a0, (0x3F800000 >> 16)

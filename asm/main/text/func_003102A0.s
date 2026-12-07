@@ -164,7 +164,7 @@ glabel func_003102A0
     /* 210678 003104F8 2D400000 */   daddu     $t0, $zero, $zero
     /* 21067C 003104FC A5044292 */  lbu        $v0, 0x4A5($s2)
     /* 210680 00310500 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 210684 00310504 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 210684 00310504 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 210688 00310508 2D280000 */  daddu      $a1, $zero, $zero
     /* 21068C 0031050C 22000724 */  addiu      $a3, $zero, 0x22
     /* 210690 00310510 09000824 */  addiu      $t0, $zero, 0x9

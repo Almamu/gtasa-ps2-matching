@@ -43,7 +43,7 @@ glabel func_002D80F0
     /* 1D82DC 002D815C 8000013C */  lui        $at, %hi(D_00802740)
     /* 1D82E0 002D8160 A0000424 */  addiu      $a0, $zero, 0xA0
     /* 1D82E4 002D8164 40272CC4 */  lwc1       $f12, %lo(D_00802740)($at)
-    /* 1D82E8 002D8168 C04A0B0C */  jal        func_002D2B00
+    /* 1D82E8 002D8168 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1D82EC 002D816C 240E80AF */   sw        $zero, %gp_rel(D_0066C014)($gp)
     /* 1D82F0 002D8170 8000013C */  lui        $at, %hi(D_00802740)
     /* 1D82F4 002D8174 01000424 */  addiu      $a0, $zero, 0x1

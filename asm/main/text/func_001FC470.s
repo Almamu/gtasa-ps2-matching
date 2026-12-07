@@ -1477,7 +1477,7 @@ glabel func_001FC470
     /* FDAF4 001FD974 00000000 */  nop
   .L001FD978:
     /* FDAF8 001FD978 D80322A2 */  sb         $v0, 0x3D8($s1)
-    /* FDAFC 001FD97C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* FDAFC 001FD97C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* FDB00 001FD980 2D100000 */  daddu      $v0, $zero, $zero
     /* FDB04 001FD984 D4020010 */  b          .L001FE4D8
     /* FDB08 001FD988 B40323AE */   sw        $v1, 0x3B4($s1)
@@ -1535,7 +1535,7 @@ glabel func_001FC470
     /* FDBC4 001FDA44 00000000 */  nop
   .L001FDA48:
     /* FDBC8 001FDA48 D80322A2 */  sb         $v0, 0x3D8($s1)
-    /* FDBCC 001FDA4C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* FDBCC 001FDA4C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* FDBD0 001FDA50 2D100000 */  daddu      $v0, $zero, $zero
     /* FDBD4 001FDA54 A0020010 */  b          .L001FE4D8
     /* FDBD8 001FDA58 B40323AE */   sw        $v1, 0x3B4($s1)
@@ -1748,7 +1748,7 @@ glabel func_001FC470
     /* FDEC8 001FDD48 00000000 */   nop
     /* FDECC 001FDD4C C20324A2 */  sb         $a0, 0x3C2($s1)
   .L001FDD50:
-    /* FDED0 001FDD50 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* FDED0 001FDD50 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* FDED4 001FDD54 B40322AE */  sw         $v0, 0x3B4($s1)
     /* FDED8 001FDD58 35042292 */  lbu        $v0, 0x435($s1)
     /* FDEDC 001FDD5C BC170200 */  dsll32     $v0, $v0, 30
@@ -2016,7 +2016,7 @@ glabel func_001FC470
     /* FE2A4 001FE124 B0E02490 */  lbu        $a0, %lo(D_006FE0B0)($at)
     /* FE2A8 001FE128 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FE2AC 001FE12C B4E02590 */  lbu        $a1, %lo(D_006FE0B4)($at)
-    /* FE2B0 001FE130 40B3080C */  jal        func_0022CD00
+    /* FE2B0 001FE130 40B3080C */  jal        SetGameClock__6CClockFUcUcUc
     /* FE2B4 001FE134 2D300000 */   daddu     $a2, $zero, $zero
     /* FE2B8 001FE138 E7000010 */  b          .L001FE4D8
     /* FE2BC 001FE13C 2D100000 */   daddu     $v0, $zero, $zero
@@ -2026,7 +2026,7 @@ glabel func_001FC470
     /* FE2C8 001FE148 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* FE2CC 001FE14C B0E02490 */  lbu        $a0, %lo(D_006FE0B0)($at)
     /* FE2D0 001FE150 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* FE2D4 001FE154 84B3080C */  jal        func_0022CE10
+    /* FE2D4 001FE154 84B3080C */  jal        GetGameClockMinutesUntil__6CClockFUcUc
     /* FE2D8 001FE158 B4E02590 */   lbu       $a1, %lo(D_006FE0B4)($at)
     /* FE2DC 001FE15C 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* FE2E0 001FE160 2D200002 */  daddu      $a0, $s0, $zero

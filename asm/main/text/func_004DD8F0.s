@@ -98,7 +98,7 @@ glabel func_004DD8F0
     /* 3DDBB8 004DDA38 D240150C */  jal        func_00550348
     /* 3DDBBC 004DDA3C 00000000 */   nop
     /* 3DDBC0 004DDA40 FFFF4230 */  andi       $v0, $v0, 0xFFFF
-    /* 3DDBC4 004DDA44 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3DDBC4 004DDA44 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3DDBC8 004DDA48 00088244 */  mtc1       $v0, $f1
     /* 3DDBCC 004DDA4C 983A0324 */  addiu      $v1, $zero, 0x3A98
     /* 3DDBD0 004DDA50 38000424 */  addiu      $a0, $zero, 0x38

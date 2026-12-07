@@ -10,7 +10,7 @@
 nonmatching func_001BC550, 0xC
 
 glabel func_001BC550
-    /* BC6D0 001BC550 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* BC6D0 001BC550 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* BC6D4 001BC554 0800E003 */  jr         $ra
     /* BC6D8 001BC558 B40383AC */   sw        $v1, 0x3B4($a0)
 endlabel func_001BC550

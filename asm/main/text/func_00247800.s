@@ -10,7 +10,7 @@
 nonmatching func_00247800, 0xC
 
 glabel func_00247800
-    /* 147980 00247800 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 147980 00247800 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 147984 00247804 0800E003 */  jr         $ra
     /* 147988 00247808 800083AC */   sw        $v1, 0x80($a0)
 endlabel func_00247800

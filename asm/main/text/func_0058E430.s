@@ -61,7 +61,7 @@ glabel func_0058E430
     /* 48E660 0058E4E0 0C00648E */  lw         $a0, 0xC($s3)
     /* 48E664 0058E4E4 7B040324 */  addiu      $v1, $zero, 0x47B
     /* 48E668 0058E4E8 EF008310 */  beq        $a0, $v1, .L0058E8A8
-    /* 48E66C 0058E4EC 2409928F */   lw        $s2, %gp_rel(D_0066BB14)($gp)
+    /* 48E66C 0058E4EC 2409928F */   lw        $s2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 48E670 0058E4F0 5E040324 */  addiu      $v1, $zero, 0x45E
     /* 48E674 0058E4F4 B6008310 */  beq        $a0, $v1, .L0058E7D0
     /* 48E678 0058E4F8 59040324 */   addiu     $v1, $zero, 0x459

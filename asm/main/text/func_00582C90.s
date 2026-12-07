@@ -92,7 +92,7 @@ glabel func_00582C90
     /* 482F2C 00582DAC 14000012 */  beqz       $s0, .L00582E00
     /* 482F30 00582DB0 00000000 */   nop
     /* 482F34 00582DB4 240060AE */  sw         $zero, 0x24($s3)
-    /* 482F38 00582DB8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 482F38 00582DB8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 482F3C 00582DBC 21100202 */  addu       $v0, $s0, $v0
     /* 482F40 00582DC0 04004004 */  bltz       $v0, .L00582DD4
     /* 482F44 00582DC4 42180200 */   srl       $v1, $v0, 1

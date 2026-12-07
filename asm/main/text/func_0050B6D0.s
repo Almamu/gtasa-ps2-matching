@@ -78,7 +78,7 @@ glabel func_0050B6D0
     /* 40B940 0050B7C0 EDFF4014 */  bnez       $v0, .L0050B778
     /* 40B944 0050B7C4 0400C624 */   addiu     $a2, $a2, 0x4
     /* 40B948 0050B7C8 09000424 */  addiu      $a0, $zero, 0x9
-    /* 40B94C 0050B7CC 98B3080C */  jal        func_0022CE60
+    /* 40B94C 0050B7CC 98B3080C */  jal        GetIsTimeInRange__6CClockFUcUc
     /* 40B950 0050B7D0 12000524 */   addiu     $a1, $zero, 0x12
     /* 40B954 0050B7D4 20004010 */  beqz       $v0, .L0050B858
     /* 40B958 0050B7D8 00000000 */   nop
@@ -118,11 +118,11 @@ glabel func_0050B6D0
     /* 40B9D4 0050B854 00000000 */  nop
   .L0050B858:
     /* 40B9D8 0050B858 12000424 */  addiu      $a0, $zero, 0x12
-    /* 40B9DC 0050B85C 98B3080C */  jal        func_0022CE60
+    /* 40B9DC 0050B85C 98B3080C */  jal        GetIsTimeInRange__6CClockFUcUc
     /* 40B9E0 0050B860 16000524 */   addiu     $a1, $zero, 0x16
     /* 40B9E4 0050B864 06004014 */  bnez       $v0, .L0050B880
     /* 40B9E8 0050B868 06000424 */   addiu     $a0, $zero, 0x6
-    /* 40B9EC 0050B86C 98B3080C */  jal        func_0022CE60
+    /* 40B9EC 0050B86C 98B3080C */  jal        GetIsTimeInRange__6CClockFUcUc
     /* 40B9F0 0050B870 09000524 */   addiu     $a1, $zero, 0x9
     /* 40B9F4 0050B874 22004010 */  beqz       $v0, .L0050B900
     /* 40B9F8 0050B878 00000000 */   nop

@@ -15,7 +15,7 @@ glabel func_004EECE0
     /* 3EEE68 004EECE8 01000224 */  addiu      $v0, $zero, 0x1
     /* 3EEE6C 004EECEC 280083AC */  sw         $v1, 0x28($a0)
     /* 3EEE70 004EECF0 2800888C */  lw         $t0, 0x28($a0)
-    /* 3EEE74 004EECF4 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3EEE74 004EECF4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3EEE78 004EECF8 340083AC */  sw         $v1, 0x34($a0)
     /* 3EEE7C 004EECFC 380088AC */  sw         $t0, 0x38($a0)
     /* 3EEE80 004EED00 3C0082A0 */  sb         $v0, 0x3C($a0)

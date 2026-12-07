@@ -25,7 +25,7 @@ glabel func_00200470
     /* 10061C 0020049C 0E000010 */  b          .L002004D8
     /* 100620 002004A0 0000BFDF */   ld        $ra, 0x0($sp)
   .L002004A4:
-    /* 100624 002004A4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 100624 002004A4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 100628 002004A8 FF7F4230 */  andi       $v0, $v0, 0x7FFF
     /* 10062C 002004AC 42100200 */  srl        $v0, $v0, 1
     /* 100630 002004B0 8813412C */  sltiu      $at, $v0, 0x1388

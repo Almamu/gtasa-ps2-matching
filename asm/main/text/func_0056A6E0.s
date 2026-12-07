@@ -79,7 +79,7 @@ glabel func_0056A6E0
     /* 46A950 0056A7D0 D47F6292 */  lbu        $v0, 0x7FD4($s3)
     /* 46A954 0056A7D4 08004014 */  bnez       $v0, .L0056A7F8
     /* 46A958 0056A7D8 00000000 */   nop
-    /* 46A95C 0056A7DC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 46A95C 0056A7DC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 46A960 0056A7E0 D07F628E */  lw         $v0, 0x7FD0($s3)
     /* 46A964 0056A7E4 23106200 */  subu       $v0, $v1, $v0
     /* 46A968 0056A7E8 D07F63AE */  sw         $v1, 0x7FD0($s3)
@@ -87,7 +87,7 @@ glabel func_0056A6E0
     /* 46A970 0056A7F0 07000010 */  b          .L0056A810
     /* 46A974 0056A7F4 3F841000 */   dsra32    $s0, $s0, 16
   .L0056A7F8:
-    /* 46A978 0056A7F8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 46A978 0056A7F8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 46A97C 0056A7FC D87F628E */  lw         $v0, 0x7FD8($s3)
     /* 46A980 0056A800 23106200 */  subu       $v0, $v1, $v0
     /* 46A984 0056A804 D07F63AE */  sw         $v1, 0x7FD0($s3)

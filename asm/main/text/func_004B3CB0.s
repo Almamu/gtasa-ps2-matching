@@ -122,7 +122,7 @@ glabel func_004B3CB0
     /* 3B3FCC 004B3E4C 0800438E */  lw         $v1, 0x8($s2)
     /* 3B3FD0 004B3E50 07006004 */  bltz       $v1, .L004B3E70
     /* 3B3FD4 004B3E54 7A44023C */   lui       $v0, (0x447A0000 >> 16)
-    /* 3B3FD8 004B3E58 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3B3FD8 004B3E58 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B3FDC 004B3E5C 01000224 */  addiu      $v0, $zero, 0x1
     /* 3B3FE0 004B3E60 1C0044AE */  sw         $a0, 0x1C($s2)
     /* 3B3FE4 004B3E64 200043AE */  sw         $v1, 0x20($s2)
@@ -166,7 +166,7 @@ glabel func_004B3CB0
     /* 3B4070 004B3EF0 0800438E */  lw         $v1, 0x8($s2)
     /* 3B4074 004B3EF4 07006004 */  bltz       $v1, .L004B3F14
     /* 3B4078 004B3EF8 7A44023C */   lui       $v0, (0x447A0000 >> 16)
-    /* 3B407C 004B3EFC 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3B407C 004B3EFC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B4080 004B3F00 01000224 */  addiu      $v0, $zero, 0x1
     /* 3B4084 004B3F04 1C0044AE */  sw         $a0, 0x1C($s2)
     /* 3B4088 004B3F08 200043AE */  sw         $v1, 0x20($s2)
@@ -288,13 +288,13 @@ glabel func_004B3CB0
     /* 3B4228 004B40A8 25004292 */  lbu        $v0, 0x25($s2)
     /* 3B422C 004B40AC 04004010 */  beqz       $v0, .L004B40C0
     /* 3B4230 004B40B0 00000000 */   nop
-    /* 3B4234 004B40B4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3B4234 004B40B4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B4238 004B40B8 1C0042AE */  sw         $v0, 0x1C($s2)
     /* 3B423C 004B40BC 250040A2 */  sb         $zero, 0x25($s2)
   .L004B40C0:
     /* 3B4240 004B40C0 1C00438E */  lw         $v1, 0x1C($s2)
     /* 3B4244 004B40C4 2000428E */  lw         $v0, 0x20($s2)
-    /* 3B4248 004B40C8 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3B4248 004B40C8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B424C 004B40CC 21106200 */  addu       $v0, $v1, $v0
     /* 3B4250 004B40D0 2B108200 */  sltu       $v0, $a0, $v0
     /* 3B4254 004B40D4 02000010 */  b          .L004B40E0

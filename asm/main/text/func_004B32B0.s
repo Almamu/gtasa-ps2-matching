@@ -108,7 +108,7 @@ glabel func_004B32B0
     /* 3B3594 004B3414 0800438E */  lw         $v1, 0x8($s2)
     /* 3B3598 004B3418 06006004 */  bltz       $v1, .L004B3434
     /* 3B359C 004B341C 00000000 */   nop
-    /* 3B35A0 004B3420 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3B35A0 004B3420 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B35A4 004B3424 01000224 */  addiu      $v0, $zero, 0x1
     /* 3B35A8 004B3428 1C0044AE */  sw         $a0, 0x1C($s2)
     /* 3B35AC 004B342C 200043AE */  sw         $v1, 0x20($s2)
@@ -150,7 +150,7 @@ glabel func_004B32B0
     /* 3B3630 004B34B0 0800438E */  lw         $v1, 0x8($s2)
     /* 3B3634 004B34B4 06006004 */  bltz       $v1, .L004B34D0
     /* 3B3638 004B34B8 00000000 */   nop
-    /* 3B363C 004B34BC 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3B363C 004B34BC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B3640 004B34C0 01000224 */  addiu      $v0, $zero, 0x1
     /* 3B3644 004B34C4 1C0044AE */  sw         $a0, 0x1C($s2)
     /* 3B3648 004B34C8 200043AE */  sw         $v1, 0x20($s2)
@@ -260,13 +260,13 @@ glabel func_004B32B0
     /* 3B37C0 004B3640 25004292 */  lbu        $v0, 0x25($s2)
     /* 3B37C4 004B3644 04004010 */  beqz       $v0, .L004B3658
     /* 3B37C8 004B3648 00000000 */   nop
-    /* 3B37CC 004B364C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3B37CC 004B364C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B37D0 004B3650 1C0042AE */  sw         $v0, 0x1C($s2)
     /* 3B37D4 004B3654 250040A2 */  sb         $zero, 0x25($s2)
   .L004B3658:
     /* 3B37D8 004B3658 1C00438E */  lw         $v1, 0x1C($s2)
     /* 3B37DC 004B365C 2000428E */  lw         $v0, 0x20($s2)
-    /* 3B37E0 004B3660 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3B37E0 004B3660 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B37E4 004B3664 21106200 */  addu       $v0, $v1, $v0
     /* 3B37E8 004B3668 2B108200 */  sltu       $v0, $a0, $v0
     /* 3B37EC 004B366C 02000010 */  b          .L004B3678

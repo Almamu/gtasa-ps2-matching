@@ -69,7 +69,7 @@ glabel func_0040CE10
     /* 30D064 0040CEE4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 30D068 0040CEE8 04006214 */  bne        $v1, $v0, .L0040CEFC
     /* 30D06C 0040CEEC 18000424 */   addiu     $a0, $zero, 0x18
-    /* 30D070 0040CEF0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 30D070 0040CEF0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 30D074 0040CEF4 340022AE */  sw         $v0, 0x34($s1)
     /* 30D078 0040CEF8 18000424 */  addiu      $a0, $zero, 0x18
   .L0040CEFC:

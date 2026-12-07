@@ -160,7 +160,7 @@ glabel func_004E8C80
   .L004E8EA8:
     /* 3E9028 004E8EA8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3E902C 004E8EAC 6500013C */  lui        $at, %hi(D_00651368)
-    /* 3E9030 004E8EB0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 3E9030 004E8EB0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E9034 004E8EB4 6813228C */  lw         $v0, %lo(D_00651368)($at)
     /* 3E9038 004E8EB8 2D200002 */  daddu      $a0, $s0, $zero
     /* 3E903C 004E8EBC 0C65110C */  jal        func_00459430

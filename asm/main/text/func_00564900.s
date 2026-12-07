@@ -120,7 +120,7 @@ glabel func_00564900
     /* 464C08 00564A88 23000524 */   addiu     $a1, $zero, 0x23
     /* 464C0C 00564A8C 5898150C */  jal        func_00566160
     /* 464C10 00564A90 2D200002 */   daddu     $a0, $s0, $zero
-    /* 464C14 00564A94 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 464C14 00564A94 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 464C18 00564A98 02000324 */  addiu      $v1, $zero, 0x2
     /* 464C1C 00564A9C 5C0004AE */  sw         $a0, 0x5C($s0)
     /* 464C20 00564AA0 E1000582 */  lb         $a1, 0xE1($s0)

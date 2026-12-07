@@ -44,7 +44,7 @@ glabel func_004511C0
     /* 3513B8 00451238 04004010 */  beqz       $v0, .L0045124C
     /* 3513BC 0045123C 2D180000 */   daddu     $v1, $zero, $zero
     /* 3513C0 00451240 2C00238E */  lw         $v1, 0x2C($s1)
-    /* 3513C4 00451244 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3513C4 00451244 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3513C8 00451248 23184300 */  subu       $v1, $v0, $v1
   .L0045124C:
     /* 3513CC 0045124C 3000228E */  lw         $v0, 0x30($s1)

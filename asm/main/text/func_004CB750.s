@@ -109,7 +109,7 @@ glabel func_004CB750
     /* 3CBA2C 004CB8AC D240150C */  jal        func_00550348
     /* 3CBA30 004CB8B0 00000000 */   nop
     /* 3CBA34 004CB8B4 00088244 */  mtc1       $v0, $f1
-    /* 3CBA38 004CB8B8 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3CBA38 004CB8B8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3CBA3C 004CB8BC 60088046 */  cvt.s.w    $f1, $f1
     /* 3CBA40 004CB8C0 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 3CBA44 004CB8C4 00008244 */  mtc1       $v0, $f0

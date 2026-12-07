@@ -174,7 +174,7 @@ glabel func_0031FBB0
     /* 21FFA8 0031FE28 5C830C0C */  jal        func_00320D70
     /* 21FFAC 0031FE2C F000A427 */   addiu     $a0, $sp, 0xF0
     /* 21FFB0 0031FE30 FF004830 */  andi       $t0, $v0, 0xFF
-    /* 21FFB4 0031FE34 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 21FFB4 0031FE34 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 21FFB8 0031FE38 5800228E */  lw         $v0, 0x58($s1)
     /* 21FFBC 0031FE3C 23106200 */  subu       $v0, $v1, $v0
     /* 21FFC0 0031FE40 2A084000 */  slt        $at, $v0, $zero
@@ -188,7 +188,7 @@ glabel func_0031FBB0
     /* 21FFDC 0031FE5C 09000010 */  b          .L0031FE84
     /* 21FFE0 0031FE60 F4010224 */   addiu     $v0, $zero, 0x1F4
   .L0031FE64:
-    /* 21FFE4 0031FE64 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 21FFE4 0031FE64 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 21FFE8 0031FE68 5800228E */  lw         $v0, 0x58($s1)
     /* 21FFEC 0031FE6C 23106200 */  subu       $v0, $v1, $v0
     /* 21FFF0 0031FE70 2A084000 */  slt        $at, $v0, $zero

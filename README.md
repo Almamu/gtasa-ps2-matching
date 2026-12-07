@@ -57,37 +57,43 @@ The main executable's `_gp` is derived from `.sdata` and the overlay slot (`_ove
 so they follow when things move. Overlays are linked against the main executable's symbols (`--just-symbols`) and
 placed at `_overlay_load + 0x40`.
 
+### Source tree
+
+`src/Game` and `src/RenderWare` are the PC version's matching decompilation (gtasa-pc-matching, commit
+`aa073d60a`), the same codebase the PS2 game was built from: `CClock`'s functions compile to the PS2 bytes
+unchanged. Game code is compiled with Metrowerks CodeWarrior for PS2 3.0 build 52, `-O4,p` (docs/compiler.md;
+`python tools/fetch-compilers.py mwcps2-3.0b52-030722`, run under `wibo`), with:
+
+- `include/ps2_prefix.h` prefixed onto every file: defines `GTA_PS2` and maps the MSVC extensions the PC
+  sources use (`__int64`, `__forceinline`, calling conventions). PS2-specific changes to the shared sources go
+  under `#ifdef GTA_PS2` / `#ifndef GTA_PS2` (e.g. the PC version's `FAKEMATCH` includes).
+- `include/` for system headers until the PS2 SDK's are set up (`stdint.h` for now).
+
 ### Decompiling a function
 
-Game code is compiled with Metrowerks CodeWarrior for PS2 3.0 build 52 (docs/compiler.md), fetched with
-`python tools/fetch-compilers.py mwcps2-3.0b52-030722` and run under `wibo`.
+Metrowerks emits every function and variable in a section of its own; the build names each after its symbol
+(`tools/mwobj.py`), so a source file's matched functions and variables replace their asm one by one while the
+rest of the file stays asm.
 
-1. Name the function and the variables it uses in `config/symbol_addrs.txt` with their Metrowerks-mangled
-   names (`NormaliseGameClock__6CClockFv`, `ms_nGameClockSeconds__6CClock`) and rerun splat
-   (`tools/build.py --split`), so the asm refers to them by name. Overlays take the main executable's names from
-   its last build (`build/main/main_symbols.txt`), so split every target, main first, after renaming in main.
-2. Write the source under `src/`, following the PC version's layout (`src/Game/Core/Clock.cpp`). Shared types
-   are in `include/types.h`.
-3. Add it to `config/units.yaml` with the range of functions it replaces (`text: [first, end)`), the range of
-   variables it defines in each data section (`sbss:`, `sdata:`, `bss:`, `data:`, `rodata:`) and, when the
-   file needs them, its flags (default `-O4,p`). Define variables in their original order: Metrowerks emits
-   them in definition order, and the build gives each at least 4 byte alignment, as Metrowerks' linker did.
-4. `python tools/try-compilers.py src/... name=0xADDR --compilers mwcps2-3.0b52-030722 --diff` compares a
-   function with the original while working on it.
-5. Once the unit is byte-identical, set `matching: true` and run `tools/build.py --split`. Its ranges in
-   `config/<target>.yaml` become a single `cpp` line (functions) and `.sbss`-style lines (variables), so splat
-   stops writing asm for them and links the unit's object instead; delete the asm files it no longer writes
-   (`git rm`). The whole executable must still match.
+1. Name the function, its variables and whatever they use in `config/symbol_addrs.txt` with their mangled names
+   (`NormaliseGameClock__6CClockFv`, `m_aCheatsActive__6CCheat`), then `tools/build.py --split` so the asm uses
+   them. Overlays take the main executable's names from its last build, so split every target after renaming
+   in main.
+2. List the source file in `config/units.yaml`.
+3. `python tools/unit-report.py` compiles every unit and compares each function with the original
+   (`--diff NAME` to see one next to it). MATCH means it can go in the unit's `matched` list.
+4. Add the matched functions and variables to `matched` and run `tools/build.py --split`: their asm is deleted
+   (delete it from git too) and the matching build links them from the unit. The whole executable must still
+   match.
 
-Units that don't match yet stay `matching: false`. The matching build keeps the original asm for them, and
-`python tools/build.py --nonmatching` compiles **every** unit with `-DNONMATCHING` and links them all into
-`build/<target>/nonmatching/` (not compared), for testing code that doesn't match yet. Use
-`#ifdef NONMATCHING` for code that only works, or only exists, in that build.
+`python tools/build.py --nonmatching` compiles every unit with `-DNONMATCHING` and links all of its functions and
+variables, matched or not, into `build/<target>/nonmatching/` (not compared): what doesn't match yet still runs,
+with everything after it moved. Use `#ifdef NONMATCHING` for code that only belongs in that build.
 
-Non-matching units leave the per-symbol config alone: `--nonmatching` swaps their objects into the linker
-script instead. To take a matched unit back to asm, restore its lines in `config/<target>.yaml` (from git) and
-rerun `--split`. `tools/build.py --analyze` regenerates that config from scratch (matched units are then applied
-again on the next `--split`).
+### Progress
+
+`python tools/progress.py` shows how much code and data is built from source; `--json FILE` writes it for a
+progress tracker.
 
 ### Symbol files (`config/`)
 
@@ -113,8 +119,11 @@ again on the next `--split`).
 - IOP modules (`CDSTREAM.IRX`, `IOPAUDIO.IRX`) aren't set up.
 - The ELF header and overlay headers are copied as binary; for non-matching builds they'd need generating
   (sizes, entry point).
-- A variable can only move into a unit if the asm has it in a file of its own. Variables that start
-  unaligned in initialised data share a file with the one before them (`tools/gen-split.py`), like
-  `CClock::daysInMonth` at `0x5F9C27`, and stay in the asm, declared `extern`.
+- A variable can only move into a unit if the asm has it in a file of its own: variables that start unaligned
+  in initialised data share a file with the one before them (`tools/gen-split.py`).
+- Floating point constants and string literals a function uses (Metrowerks puts them in .sdata/.rodata pools)
+  aren't placed yet: functions that use them can't be matched until they are.
+- `CClock::SetGameClock` doesn't match: the original ends in a tail call (`j`), which Metrowerks b52 doesn't
+  produce from the PC source at any flags tried.
 - Data boundaries come from spimdisasm's heuristics. Some "variables" are fragments of one, and false
   references inside data may remain.

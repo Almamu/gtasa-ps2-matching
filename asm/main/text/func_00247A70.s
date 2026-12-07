@@ -1272,7 +1272,7 @@ glabel func_00247A70
     /* 148DA4 00248C24 2D204002 */   daddu     $a0, $s2, $zero
     /* 148DA8 00248C28 27004010 */  beqz       $v0, .L00248CC8
     /* 148DAC 00248C2C 00000000 */   nop
-    /* 148DB0 00248C30 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 148DB0 00248C30 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 148DB4 00248C34 24000010 */  b          .L00248CC8
     /* 148DB8 00248C38 800042AE */   sw        $v0, 0x80($s2)
     /* 148DBC 00248C3C 00000000 */  nop

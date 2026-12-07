@@ -141,7 +141,7 @@ glabel func_001A88F0
     /* A8C58 001A8AD8 00000000 */   nop
     /* A8C5C 001A8ADC 00000000 */  nop
   .L001A8AE0:
-    /* A8C60 001A8AE0 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* A8C60 001A8AE0 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* A8C64 001A8AE4 4C01238E */  lw         $v1, 0x14C($s1)
     /* A8C68 001A8AE8 2B086400 */  sltu       $at, $v1, $a0
     /* A8C6C 001A8AEC 0E002010 */  beqz       $at, .L001A8B28

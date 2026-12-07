@@ -77,7 +77,7 @@ glabel func_003F5D00
     /* 2F5F7C 003F5DFC 00000000 */   nop
     /* 2F5F80 003F5E00 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2F5F84 003F5E04 00608244 */  mtc1       $v0, $f12
-    /* 2F5F88 003F5E08 C04A0B0C */  jal        func_002D2B00
+    /* 2F5F88 003F5E08 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 2F5F8C 003F5E0C 79000424 */   addiu     $a0, $zero, 0x79
     /* 2F5F90 003F5E10 04000010 */  b          .L003F5E24
     /* 2F5F94 003F5E14 00000000 */   nop

@@ -136,7 +136,7 @@ glabel func_004C5AA0
     /* 3C5DE0 004C5C60 10000424 */   addiu     $a0, $zero, 0x10
     /* 3C5DE4 004C5C64 06004010 */  beqz       $v0, .L004C5C80
     /* 3C5DE8 004C5C68 2D804000 */   daddu     $s0, $v0, $zero
-    /* 3C5DEC 004C5C6C 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 3C5DEC 004C5C6C 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3C5DF0 004C5C70 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C5DF4 004C5C74 D86A100C */  jal        func_0041AB60
     /* 3C5DF8 004C5C78 2D300000 */   daddu     $a2, $zero, $zero

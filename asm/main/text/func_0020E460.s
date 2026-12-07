@@ -759,7 +759,7 @@ glabel func_0020E460
     /* 10F118 0020EF98 9C81080C */  jal        func_00220670
     /* 10F11C 0020EF9C 02000924 */   addiu     $t1, $zero, 0x2
     /* 10F120 0020EFA0 0D000010 */  b          .L0020EFD8
-    /* 10F124 0020EFA4 2409828F */   lw        $v0, %gp_rel(D_0066BB14)($gp)
+    /* 10F124 0020EFA4 2409828F */   lw        $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
   .L0020EFA8:
     /* 10F128 0020EFA8 24180046 */  .word      0x46001824                    # cvt.w.s    $f0, $f3 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10F12C 0020EFAC 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -773,7 +773,7 @@ glabel func_0020E460
     /* 10F14C 0020EFCC 9C81080C */  jal        func_00220670
     /* 10F150 0020EFD0 02000924 */   addiu     $t1, $zero, 0x2
   .L0020EFD4:
-    /* 10F154 0020EFD4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 10F154 0020EFD4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
   .L0020EFD8:
     /* 10F158 0020EFD8 FC130200 */  dsll32     $v0, $v0, 15
     /* 10F15C 0020EFDC FE130200 */  dsrl32     $v0, $v0, 15

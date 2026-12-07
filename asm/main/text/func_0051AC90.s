@@ -302,7 +302,7 @@ glabel func_0051AC90
     /* 41B288 0051B108 9F000010 */  b          .L0051B388
     /* 41B28C 0051B10C B01682A7 */   sh        $v0, %gp_rel(D_0066C8A0)($gp)
   .L0051B110:
-    /* 41B290 0051B110 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 41B290 0051B110 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 41B294 0051B114 00009444 */  mtc1       $s4, $f0
     /* 41B298 0051B118 00000000 */  nop
     /* 41B29C 0051B11C 20008046 */  cvt.s.w    $f0, $f0
@@ -389,7 +389,7 @@ glabel func_0051AC90
     /* 41B3D4 0051B254 AEFF4014 */  bnez       $v0, .L0051B110
     /* 41B3D8 0051B258 00000000 */   nop
     /* 41B3DC 0051B25C 00009444 */  mtc1       $s4, $f0
-    /* 41B3E0 0051B260 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 41B3E0 0051B260 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 41B3E4 0051B264 20008046 */  cvt.s.w    $f0, $f0
     /* 41B3E8 0051B268 04004004 */  bltz       $v0, .L0051B27C
     /* 41B3EC 0051B26C 42001446 */   mul.s     $f1, $f0, $f20

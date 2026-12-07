@@ -40,7 +40,7 @@ glabel func_00522470
     /* 422654 005224D4 00000000 */   nop
     /* 422658 005224D8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 42265C 005224DC 00608244 */  mtc1       $v0, $f12
-    /* 422660 005224E0 C04A0B0C */  jal        func_002D2B00
+    /* 422660 005224E0 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 422664 005224E4 EA000424 */   addiu     $a0, $zero, 0xEA
   .L005224E8:
     /* 422668 005224E8 1000BFDF */  ld         $ra, 0x10($sp)

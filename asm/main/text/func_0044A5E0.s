@@ -45,7 +45,7 @@ glabel func_0044A5E0
     /* 34A7D8 0044A658 401F0424 */  addiu      $a0, $zero, 0x1F40
     /* 34A7DC 0044A65C 00000000 */  nop
   .L0044A660:
-    /* 34A7E0 0044A660 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 34A7E0 0044A660 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 34A7E4 0044A664 01000224 */  addiu      $v0, $zero, 0x1
     /* 34A7E8 0044A668 240023AE */  sw         $v1, 0x24($s1)
     /* 34A7EC 0044A66C 280024AE */  sw         $a0, 0x28($s1)

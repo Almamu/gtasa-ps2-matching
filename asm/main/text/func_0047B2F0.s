@@ -19,7 +19,7 @@ glabel func_0047B2F0
     /* 37B488 0047B308 08008390 */  lbu        $v1, 0x8($a0)
     /* 37B48C 0047B30C 08006014 */  bnez       $v1, .L0047B330
     /* 37B490 0047B310 2D98A000 */   daddu     $s3, $a1, $zero
-    /* 37B494 0047B314 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 37B494 0047B314 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 37B498 0047B318 F4010524 */  addiu      $a1, $zero, 0x1F4
     /* 37B49C 0047B31C 01000324 */  addiu      $v1, $zero, 0x1
     /* 37B4A0 0047B320 000086AC */  sw         $a2, 0x0($a0)
@@ -33,14 +33,14 @@ glabel func_0047B2F0
     /* 37B4BC 0047B33C 09008390 */  lbu        $v1, 0x9($a0)
     /* 37B4C0 0047B340 05006010 */  beqz       $v1, .L0047B358
     /* 37B4C4 0047B344 00000000 */   nop
-    /* 37B4C8 0047B348 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 37B4C8 0047B348 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 37B4CC 0047B34C 000083AC */  sw         $v1, 0x0($a0)
     /* 37B4D0 0047B350 090080A0 */  sb         $zero, 0x9($a0)
     /* 37B4D4 0047B354 00000000 */  nop
   .L0047B358:
     /* 37B4D8 0047B358 0000858C */  lw         $a1, 0x0($a0)
     /* 37B4DC 0047B35C 0400838C */  lw         $v1, 0x4($a0)
-    /* 37B4E0 0047B360 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 37B4E0 0047B360 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 37B4E4 0047B364 2118A300 */  addu       $v1, $a1, $v1
     /* 37B4E8 0047B368 2B18C300 */  sltu       $v1, $a2, $v1
     /* 37B4EC 0047B36C 04000010 */  b          .L0047B380
@@ -52,7 +52,7 @@ glabel func_0047B2F0
   .L0047B380:
     /* 37B500 0047B380 FB006010 */  beqz       $v1, .L0047B770
     /* 37B504 0047B384 00000000 */   nop
-    /* 37B508 0047B388 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 37B508 0047B388 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 37B50C 0047B38C F4010324 */  addiu      $v1, $zero, 0x1F4
     /* 37B510 0047B390 01000224 */  addiu      $v0, $zero, 0x1
     /* 37B514 0047B394 000085AC */  sw         $a1, 0x0($a0)

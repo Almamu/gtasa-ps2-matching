@@ -39,14 +39,14 @@ glabel func_0044AA20
     /* 34AC04 0044AA84 2D004292 */  lbu        $v0, 0x2D($s2)
     /* 34AC08 0044AA88 05004010 */  beqz       $v0, .L0044AAA0
     /* 34AC0C 0044AA8C 00000000 */   nop
-    /* 34AC10 0044AA90 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 34AC10 0044AA90 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 34AC14 0044AA94 240042AE */  sw         $v0, 0x24($s2)
     /* 34AC18 0044AA98 2D0040A2 */  sb         $zero, 0x2D($s2)
     /* 34AC1C 0044AA9C 00000000 */  nop
   .L0044AAA0:
     /* 34AC20 0044AAA0 2400438E */  lw         $v1, 0x24($s2)
     /* 34AC24 0044AAA4 2800428E */  lw         $v0, 0x28($s2)
-    /* 34AC28 0044AAA8 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 34AC28 0044AAA8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 34AC2C 0044AAAC 21106200 */  addu       $v0, $v1, $v0
     /* 34AC30 0044AAB0 2B108200 */  sltu       $v0, $a0, $v0
     /* 34AC34 0044AAB4 04000010 */  b          .L0044AAC8

@@ -52,7 +52,7 @@ glabel func_004A6730
     /* 3A6948 004A67C8 0100A524 */  addiu      $a1, $a1, 0x1
     /* 3A694C 004A67CC 600385A7 */  sh         $a1, %gp_rel(D_0066B550)($gp)
     /* 3A6950 004A67D0 380144A0 */  sb         $a0, 0x138($v0)
-    /* 3A6954 004A67D4 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3A6954 004A67D4 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3A6958 004A67D8 21188300 */  addu       $v1, $a0, $v1
     /* 3A695C 004A67DC 4C0143AC */  sw         $v1, 0x14C($v0)
   .L004A67E0:

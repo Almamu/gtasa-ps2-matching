@@ -134,11 +134,11 @@ glabel func_0021F890
     /* 11FBCC 0021FA4C 2D202002 */  daddu      $a0, $s1, $zero
     /* 11FBD0 0021FA50 148A080C */  jal        func_00222850
     /* 11FBD4 0021FA54 1D000524 */   addiu     $a1, $zero, 0x1D
-    /* 11FBD8 0021FA58 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 11FBD8 0021FA58 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 11FBDC 0021FA5C 03000010 */  b          .L0021FA6C
     /* 11FBE0 0021FA60 240683AF */   sw        $v1, %gp_rel(D_0066B814)($gp)
   .L0021FA64:
-    /* 11FBE4 0021FA64 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 11FBE4 0021FA64 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 11FBE8 0021FA68 240683AF */  sw         $v1, %gp_rel(D_0066B814)($gp)
   .L0021FA6C:
     /* 11FBEC 0021FA6C 10A3848F */  lw         $a0, %gp_rel(D_00665500)($gp)

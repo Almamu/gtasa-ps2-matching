@@ -38,7 +38,7 @@ glabel func_002E0E90
     /* 1E1074 002E0EF4 FF000624 */  addiu      $a2, $zero, 0xFF
   .L002E0EF8:
     /* 1E1078 002E0EF8 C000878C */  lw         $a3, 0xC0($a0)
-    /* 1E107C 002E0EFC 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 1E107C 002E0EFC 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1E1080 002E0F00 2350A700 */  subu       $t2, $a1, $a3
     /* 1E1084 002E0F04 3175412D */  sltiu      $at, $t2, 0x7531
     /* 1E1088 002E0F08 03002014 */  bnez       $at, .L002E0F18

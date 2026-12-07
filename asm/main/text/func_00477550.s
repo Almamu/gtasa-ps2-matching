@@ -278,7 +278,7 @@ glabel func_00477550
     /* 377A98 00477918 340000AE */  sw         $zero, 0x34($s0)
     /* 377A9C 0047791C 00000000 */  nop
   .L00477920:
-    /* 377AA0 00477920 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 377AA0 00477920 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 377AA4 00477924 10270324 */  addiu      $v1, $zero, 0x2710
     /* 377AA8 00477928 01000224 */  addiu      $v0, $zero, 0x1
     /* 377AAC 0047792C 100044AE */  sw         $a0, 0x10($s2)

@@ -45,7 +45,7 @@ glabel func_00408B60
     /* 308D60 00408BE0 74AE0B0C */  jal        func_002EB9D0
     /* 308D64 00408BE4 00000000 */   nop
   .L00408BE8:
-    /* 308D68 00408BE8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 308D68 00408BE8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 308D6C 00408BEC 2D100002 */  daddu      $v0, $s0, $zero
     /* 308D70 00408BF0 200003AE */  sw         $v1, 0x20($s0)
     /* 308D74 00408BF4 2000BFDF */  ld         $ra, 0x20($sp)

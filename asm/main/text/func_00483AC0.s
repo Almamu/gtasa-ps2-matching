@@ -26,7 +26,7 @@ glabel func_00483AC0
     /* 383C74 00483AF4 01006330 */  andi       $v1, $v1, 0x1
     /* 383C78 00483AF8 79016010 */  beqz       $v1, .L004840E0
     /* 383C7C 00483AFC 2D888000 */   daddu     $s1, $a0, $zero
-    /* 383C80 00483B00 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 383C80 00483B00 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 383C84 00483B04 3401238E */  lw         $v1, 0x134($s1)
     /* 383C88 00483B08 23188300 */  subu       $v1, $a0, $v1
     /* 383C8C 00483B0C F401632C */  sltiu      $v1, $v1, 0x1F4

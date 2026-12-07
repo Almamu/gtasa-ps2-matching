@@ -130,7 +130,7 @@ glabel func_00265840
     /* 165B88 00265A08 000080E6 */  swc1       $f0, 0x0($s4)
     /* 165B8C 00265A0C 0800A0C6 */  lwc1       $f0, 0x8($s5)
     /* 165B90 00265A10 000060E6 */  swc1       $f0, 0x0($s3)
-    /* 165B94 00265A14 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 165B94 00265A14 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 165B98 00265A18 B000A28F */  lw         $v0, 0xB0($sp)
     /* 165B9C 00265A1C 000043AC */  sw         $v1, 0x0($v0)
   .L00265A20:

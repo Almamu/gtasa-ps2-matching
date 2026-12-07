@@ -82,7 +82,7 @@ glabel func_001E1B20
     /* E1DAC 001E1C2C 1A004010 */  beqz       $v0, .L001E1C98
     /* E1DB0 001E1C30 00000000 */   nop
     /* E1DB4 001E1C34 8403838F */  lw         $v1, %gp_rel(D_0066B574)($gp)
-    /* E1DB8 001E1C38 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* E1DB8 001E1C38 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E1DBC 001E1C3C 30756324 */  addiu      $v1, $v1, 0x7530
     /* E1DC0 001E1C40 2B086400 */  sltu       $at, $v1, $a0
     /* E1DC4 001E1C44 14002010 */  beqz       $at, .L001E1C98
@@ -103,7 +103,7 @@ glabel func_001E1B20
     /* E1DF8 001E1C78 2D204000 */   daddu     $a0, $v0, $zero
     /* E1DFC 001E1C7C 06004010 */  beqz       $v0, .L001E1C98
     /* E1E00 001E1C80 00000000 */   nop
-    /* E1E04 001E1C84 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* E1E04 001E1C84 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E1E08 001E1C88 03000010 */  b          .L001E1C98
     /* E1E0C 001E1C8C 840383AF */   sw        $v1, %gp_rel(D_0066B574)($gp)
   .L001E1C90:
@@ -135,7 +135,7 @@ glabel func_001E1B20
     /* E1E70 001E1CF0 15004010 */  beqz       $v0, .L001E1D48
     /* E1E74 001E1CF4 00000000 */   nop
     /* E1E78 001E1CF8 8803838F */  lw         $v1, %gp_rel(D_0066B578)($gp)
-    /* E1E7C 001E1CFC 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* E1E7C 001E1CFC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E1E80 001E1D00 FF7F6324 */  addiu      $v1, $v1, 0x7FFF
     /* E1E84 001E1D04 B9086324 */  addiu      $v1, $v1, 0x8B9
     /* E1E88 001E1D08 2B086400 */  sltu       $at, $v1, $a0
@@ -148,7 +148,7 @@ glabel func_001E1B20
     /* E1EA4 001E1D24 2D204000 */   daddu     $a0, $v0, $zero
     /* E1EA8 001E1D28 07004010 */  beqz       $v0, .L001E1D48
     /* E1EAC 001E1D2C 00000000 */   nop
-    /* E1EB0 001E1D30 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* E1EB0 001E1D30 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* E1EB4 001E1D34 04000010 */  b          .L001E1D48
     /* E1EB8 001E1D38 880383AF */   sw        $v1, %gp_rel(D_0066B578)($gp)
     /* E1EBC 001E1D3C 00000000 */  nop

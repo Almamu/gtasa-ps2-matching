@@ -244,7 +244,7 @@ glabel func_00473950
     /* 373E48 00473CC8 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 373E4C 00473CCC 10006214 */  bne        $v1, $v0, .L00473D10
     /* 373E50 00473CD0 00000000 */   nop
-    /* 373E54 00473CD4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 373E54 00473CD4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 373E58 00473CD8 1C0022AE */  sw         $v0, 0x1C($s1)
     /* 373E5C 00473CDC 1400238E */  lw         $v1, 0x14($s1)
     /* 373E60 00473CE0 1400628C */  lw         $v0, 0x14($v1)

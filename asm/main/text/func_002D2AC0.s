@@ -15,7 +15,7 @@ glabel func_002D2AC0
     /* 1D2C48 002D2AC8 34600046 */  c.lt.s     $f12, $f0
     /* 1D2C4C 002D2ACC 05000145 */  bc1t       .L002D2AE4
     /* 1D2C50 002D2AD0 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 1D2C54 002D2AD4 C04A0B0C */  jal        func_002D2B00
+    /* 1D2C54 002D2AD4 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1D2C58 002D2AD8 00000000 */   nop
     /* 1D2C5C 002D2ADC 04000010 */  b          .L002D2AF0
     /* 1D2C60 002D2AE0 0000BFDF */   ld        $ra, 0x0($sp)

@@ -21,7 +21,7 @@ glabel func_002E1080
     /* 1E1220 002E10A0 C000858C */  lw         $a1, 0xC0($a0)
     /* 1E1224 002E10A4 3600A010 */  beqz       $a1, .L002E1180
     /* 1E1228 002E10A8 2D400000 */   daddu     $t0, $zero, $zero
-    /* 1E122C 002E10AC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 1E122C 002E10AC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1E1230 002E10B0 23186500 */  subu       $v1, $v1, $a1
     /* 1E1234 002E10B4 D107612C */  sltiu      $at, $v1, 0x7D1
     /* 1E1238 002E10B8 31002014 */  bnez       $at, .L002E1180
@@ -87,7 +87,7 @@ glabel func_002E1080
     /* 1E1320 002E11A0 03006014 */  bnez       $v1, .L002E11B0
     /* 1E1324 002E11A4 00000000 */   nop
   .L002E11A8:
-    /* 1E1328 002E11A8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 1E1328 002E11A8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1E132C 002E11AC C00083AC */  sw         $v1, 0xC0($a0)
   .L002E11B0:
     /* 1E1330 002E11B0 0800E003 */  jr         $ra

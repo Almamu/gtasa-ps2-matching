@@ -50,7 +50,7 @@ glabel func_0057C660
   .L0057C6F0:
     /* 47C870 0057C6F0 1300C010 */  beqz       $a2, .L0057C740
     /* 47C874 0057C6F4 00000000 */   nop
-    /* 47C878 0057C6F8 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 47C878 0057C6F8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 47C87C 0057C6FC 1C05A28C */  lw         $v0, 0x51C($a1)
     /* 47C880 0057C700 2B084300 */  sltu       $at, $v0, $v1
     /* 47C884 0057C704 04002010 */  beqz       $at, .L0057C718

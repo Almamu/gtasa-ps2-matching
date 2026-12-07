@@ -129,7 +129,7 @@ glabel func_0026E920
     /* 16EC5C 0026EADC A5FA2290 */  lbu        $v0, %lo(D_006FFAA5)($at)
     /* 16EC60 0026EAE0 37004014 */  bnez       $v0, .L0026EBC0
     /* 16EC64 0026EAE4 00000000 */   nop
-    /* 16EC68 0026EAE8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 16EC68 0026EAE8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 16EC6C 0026EAEC FF034230 */  andi       $v0, $v0, 0x3FF
     /* 16EC70 0026EAF0 05004004 */  bltz       $v0, .L0026EB08
     /* 16EC74 0026EAF4 42180200 */   srl       $v1, $v0, 1

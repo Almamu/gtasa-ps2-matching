@@ -104,7 +104,7 @@ glabel func_00480960
     /* 380C44 00480AC4 800140A2 */  sb         $zero, 0x180($s2)
     /* 380C48 00480AC8 810140A2 */  sb         $zero, 0x181($s2)
     /* 380C4C 00480ACC 880140A2 */  sb         $zero, 0x188($s2)
-    /* 380C50 00480AD0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 380C50 00480AD0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 380C54 00480AD4 780143AE */  sw         $v1, 0x178($s2)
     /* 380C58 00480AD8 7C0140AE */  sw         $zero, 0x17C($s2)
     /* 380C5C 00480ADC 800142A2 */  sb         $v0, 0x180($s2)
@@ -167,7 +167,7 @@ glabel func_00480960
     /* 380D38 00480BB8 60088046 */  cvt.s.w    $f1, $f1
     /* 380D3C 00480BBC 3B45023C */  lui        $v0, (0x453B8000 >> 16)
     /* 380D40 00480BC0 00804334 */  ori        $v1, $v0, (0x453B8000 & 0xFFFF)
-    /* 380D44 00480BC4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 380D44 00480BC4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 380D48 00480BC8 43080046 */  div.s      $f1, $f1, $f0
     /* 380D4C 00480BCC 00008344 */  mtc1       $v1, $f0
     /* 380D50 00480BD0 00000000 */  nop

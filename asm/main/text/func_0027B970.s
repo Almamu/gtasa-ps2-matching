@@ -10,7 +10,7 @@
 nonmatching func_0027B970, 0x18
 
 glabel func_0027B970
-    /* 17BAF0 0027B970 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 17BAF0 0027B970 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 17BAF4 0027B974 2809838F */  lw         $v1, %gp_rel(D_0066BB18)($gp)
     /* 17BAF8 0027B978 600980A3 */  sb         $zero, %gp_rel(D_0066BB50)($gp)
     /* 17BAFC 0027B97C 300984AF */  sw         $a0, %gp_rel(D_0066BB20)($gp)

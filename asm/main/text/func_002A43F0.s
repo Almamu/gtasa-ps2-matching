@@ -443,7 +443,7 @@ glabel func_002A43F0
     /* 1A4BF0 002A4A70 82080246 */  mul.s      $f2, $f1, $f2
     /* 1A4BF4 002A4A74 36000246 */  c.le.s     $f0, $f2
     /* 1A4BF8 002A4A78 05000145 */  bc1t       .L002A4A90
-    /* 1A4BFC 002A4A7C 2409828F */   lw        $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1A4BFC 002A4A7C 2409828F */   lw        $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A4C00 002A4A80 A4100046 */  .word      0x460010A4                    # cvt.w.s    $f2, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1A4C04 002A4A84 00100544 */  mfc1       $a1, $f2
     /* 1A4C08 002A4A88 08000010 */  b          .L002A4AAC
@@ -809,7 +809,7 @@ glabel func_002A43F0
     /* 1A512C 002A4FAC 1442073C */  lui        $a3, (0x42140000 >> 16)
     /* 1A5130 002A4FB0 2C1C8424 */  addiu      $a0, $a0, %lo(D_007C1C2C)
     /* 1A5134 002A4FB4 00290500 */  sll        $a1, $a1, 4
-    /* 1A5138 002A4FB8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1A5138 002A4FB8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1A513C 002A4FBC 21208500 */  addu       $a0, $a0, $a1
     /* 1A5140 002A4FC0 02010046 */  mul.s      $f4, $f0, $f0
     /* 1A5144 002A4FC4 00008744 */  mtc1       $a3, $f0

@@ -441,7 +441,7 @@ glabel func_00250490
     /* 150C50 00250AD0 10100000 */  mfhi       $v0
     /* 150C54 00250AD4 1E004224 */  addiu      $v0, $v0, 0x1E
     /* 150C58 00250AD8 00008244 */  mtc1       $v0, $f0
-    /* 150C5C 00250ADC C04A0B0C */  jal        func_002D2B00
+    /* 150C5C 00250ADC C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 150C60 00250AE0 20038046 */   cvt.s.w   $f12, $f0
     /* 150C64 00250AE4 62020010 */  b          .L00251470
     /* 150C68 00250AE8 00000000 */   nop
@@ -642,7 +642,7 @@ glabel func_00250490
     /* 150F64 00250DE4 10100000 */  mfhi       $v0
     /* 150F68 00250DE8 1E004224 */  addiu      $v0, $v0, 0x1E
     /* 150F6C 00250DEC 00008244 */  mtc1       $v0, $f0
-    /* 150F70 00250DF0 C04A0B0C */  jal        func_002D2B00
+    /* 150F70 00250DF0 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 150F74 00250DF4 20038046 */   cvt.s.w   $f12, $f0
     /* 150F78 00250DF8 9D010010 */  b          .L00251470
     /* 150F7C 00250DFC 00000000 */   nop

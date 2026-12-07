@@ -135,7 +135,7 @@ glabel func_004CCD50
     /* 3CD0A4 004CCF24 0D006282 */  lb         $v0, 0xD($s3)
     /* 3CD0A8 004CCF28 2E004010 */  beqz       $v0, .L004CCFE4
     /* 3CD0AC 004CCF2C 00000000 */   nop
-    /* 3CD0B0 004CCF30 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3CD0B0 004CCF30 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3CD0B4 004CCF34 04004004 */  bltz       $v0, .L004CCF48
     /* 3CD0B8 004CCF38 42180200 */   srl       $v1, $v0, 1
     /* 3CD0BC 004CCF3C 00008244 */  mtc1       $v0, $f0
@@ -157,7 +157,7 @@ glabel func_004CCD50
     /* 3CD0F4 004CCF74 9AEC140C */  jal        func_0053B268
     /* 3CD0F8 004CCF78 00000000 */   nop
     /* 3CD0FC 004CCF7C 3442023C */  lui        $v0, (0x42340000 >> 16)
-    /* 3CD100 004CCF80 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3CD100 004CCF80 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3CD104 004CCF84 00088244 */  mtc1       $v0, $f1
     /* 3CD108 004CCF88 04008004 */  bltz       $a0, .L004CCF9C
     /* 3CD10C 004CCF8C 020D0046 */   mul.s     $f20, $f1, $f0
@@ -243,7 +243,7 @@ glabel func_004CCD50
     /* 3CD238 004CD0B8 0D006282 */  lb         $v0, 0xD($s3)
     /* 3CD23C 004CD0BC 2E004010 */  beqz       $v0, .L004CD178
     /* 3CD240 004CD0C0 00000000 */   nop
-    /* 3CD244 004CD0C4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3CD244 004CD0C4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3CD248 004CD0C8 04004004 */  bltz       $v0, .L004CD0DC
     /* 3CD24C 004CD0CC 42180200 */   srl       $v1, $v0, 1
     /* 3CD250 004CD0D0 00008244 */  mtc1       $v0, $f0
@@ -265,7 +265,7 @@ glabel func_004CCD50
     /* 3CD288 004CD108 9AEC140C */  jal        func_0053B268
     /* 3CD28C 004CD10C 00000000 */   nop
     /* 3CD290 004CD110 34C2023C */  lui        $v0, (0xC2340000 >> 16)
-    /* 3CD294 004CD114 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3CD294 004CD114 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3CD298 004CD118 00088244 */  mtc1       $v0, $f1
     /* 3CD29C 004CD11C 04008004 */  bltz       $a0, .L004CD130
     /* 3CD2A0 004CD120 020D0046 */   mul.s     $f20, $f1, $f0

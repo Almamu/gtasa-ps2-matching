@@ -94,13 +94,13 @@ glabel func_004E2AE0
     /* 3E2D8C 004E2C0C 41002292 */  lbu        $v0, 0x41($s1)
     /* 3E2D90 004E2C10 04004010 */  beqz       $v0, .L004E2C24
     /* 3E2D94 004E2C14 00000000 */   nop
-    /* 3E2D98 004E2C18 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 3E2D98 004E2C18 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E2D9C 004E2C1C 380022AE */  sw         $v0, 0x38($s1)
     /* 3E2DA0 004E2C20 410020A2 */  sb         $zero, 0x41($s1)
   .L004E2C24:
     /* 3E2DA4 004E2C24 3800238E */  lw         $v1, 0x38($s1)
     /* 3E2DA8 004E2C28 3C00228E */  lw         $v0, 0x3C($s1)
-    /* 3E2DAC 004E2C2C 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3E2DAC 004E2C2C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E2DB0 004E2C30 21106200 */  addu       $v0, $v1, $v0
     /* 3E2DB4 004E2C34 2B108200 */  sltu       $v0, $a0, $v0
     /* 3E2DB8 004E2C38 02000010 */  b          .L004E2C44

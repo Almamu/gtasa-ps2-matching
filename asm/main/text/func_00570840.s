@@ -884,7 +884,7 @@ glabel func_00570840
     /* 471650 005714D0 2A086200 */  slt        $at, $v1, $v0
     /* 471654 005714D4 60002010 */  beqz       $at, .L00571658
     /* 471658 005714D8 00000000 */   nop
-    /* 47165C 005714DC 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 47165C 005714DC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 471660 005714E0 CC00428E */  lw         $v0, 0xCC($s2)
     /* 471664 005714E4 2B084300 */  sltu       $at, $v0, $v1
     /* 471668 005714E8 03002010 */  beqz       $at, .L005714F8
@@ -987,7 +987,7 @@ glabel func_00570840
     /* 4717B0 00571630 04000524 */  addiu      $a1, $zero, 0x4
     /* 4717B4 00571634 5CCB150C */  jal        func_00572D70
     /* 4717B8 00571638 46A30046 */   mov.s     $f13, $f20
-    /* 4717BC 0057163C 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 4717BC 0057163C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4717C0 00571640 03000324 */  addiu      $v1, $zero, 0x3
     /* 4717C4 00571644 D0078424 */  addiu      $a0, $a0, 0x7D0
     /* 4717C8 00571648 D00044AE */  sw         $a0, 0xD0($s2)
@@ -1851,7 +1851,7 @@ glabel func_00570840
     /* 472424 005722A4 36080046 */  c.le.s     $f1, $f0
     /* 472428 005722A8 2D000145 */  bc1t       .L00572360
     /* 47242C 005722AC 00000000 */   nop
-    /* 472430 005722B0 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 472430 005722B0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 472434 005722B4 D000428E */  lw         $v0, 0xD0($s2)
     /* 472438 005722B8 2B084300 */  sltu       $at, $v0, $v1
     /* 47243C 005722BC 04002010 */  beqz       $at, .L005722D0
@@ -1890,7 +1890,7 @@ glabel func_00570840
     /* 4724B8 00572338 03000524 */  addiu      $a1, $zero, 0x3
     /* 4724BC 0057233C 5CCB150C */  jal        func_00572D70
     /* 4724C0 00572340 46A30046 */   mov.s     $f13, $f20
-    /* 4724C4 00572344 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 4724C4 00572344 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4724C8 00572348 05000324 */  addiu      $v1, $zero, 0x5
     /* 4724CC 0057234C D0078424 */  addiu      $a0, $a0, 0x7D0
     /* 4724D0 00572350 CC0044AE */  sw         $a0, 0xCC($s2)

@@ -149,7 +149,7 @@ glabel func_002F4480
     /* 1F4814 002F4694 21105000 */  addu       $v0, $v0, $s0
     /* 1F4818 002F4698 0C736324 */  addiu      $v1, $v1, %lo(D_0081730C)
     /* 1F481C 002F469C 40200200 */  sll        $a0, $v0, 1
-    /* 1F4820 002F46A0 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 1F4820 002F46A0 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1F4824 002F46A4 8100023C */  lui        $v0, %hi(D_00817310)
     /* 1F4828 002F46A8 21209000 */  addu       $a0, $a0, $s0
     /* 1F482C 002F46AC 80200400 */  sll        $a0, $a0, 2

@@ -33,7 +33,7 @@ glabel func_0045AB90
     /* 35AD60 0045ABE0 30004292 */  lbu        $v0, 0x30($s2)
     /* 35AD64 0045ABE4 07004014 */  bnez       $v0, .L0045AC04
     /* 35AD68 0045ABE8 00000000 */   nop
-    /* 35AD6C 0045ABEC 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 35AD6C 0045ABEC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 35AD70 0045ABF0 B80B0324 */  addiu      $v1, $zero, 0xBB8
     /* 35AD74 0045ABF4 01000224 */  addiu      $v0, $zero, 0x1
     /* 35AD78 0045ABF8 280044AE */  sw         $a0, 0x28($s2)
@@ -48,13 +48,13 @@ glabel func_0045AB90
     /* 35AD98 0045AC18 31004292 */  lbu        $v0, 0x31($s2)
     /* 35AD9C 0045AC1C 04004010 */  beqz       $v0, .L0045AC30
     /* 35ADA0 0045AC20 00000000 */   nop
-    /* 35ADA4 0045AC24 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 35ADA4 0045AC24 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 35ADA8 0045AC28 280042AE */  sw         $v0, 0x28($s2)
     /* 35ADAC 0045AC2C 310040A2 */  sb         $zero, 0x31($s2)
   .L0045AC30:
     /* 35ADB0 0045AC30 2800438E */  lw         $v1, 0x28($s2)
     /* 35ADB4 0045AC34 2C00428E */  lw         $v0, 0x2C($s2)
-    /* 35ADB8 0045AC38 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 35ADB8 0045AC38 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 35ADBC 0045AC3C 21106200 */  addu       $v0, $v1, $v0
     /* 35ADC0 0045AC40 2B108200 */  sltu       $v0, $a0, $v0
     /* 35ADC4 0045AC44 02000010 */  b          .L0045AC50
@@ -67,7 +67,7 @@ glabel func_0045AB90
     /* 35ADD8 0045AC58 2D204002 */  daddu      $a0, $s2, $zero
     /* 35ADDC 0045AC5C 606B110C */  jal        func_0045AD80
     /* 35ADE0 0045AC60 40030524 */   addiu     $a1, $zero, 0x340
-    /* 35ADE4 0045AC64 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 35ADE4 0045AC64 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 35ADE8 0045AC68 2D804000 */  daddu      $s0, $v0, $zero
     /* 35ADEC 0045AC6C B80B0324 */  addiu      $v1, $zero, 0xBB8
     /* 35ADF0 0045AC70 01000224 */  addiu      $v0, $zero, 0x1

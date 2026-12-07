@@ -63,7 +63,7 @@ glabel func_00421B70
     /* 321DAC 00421C2C 080092AE */  sw         $s2, 0x8($s4)
     /* 321DB0 00421C30 8000A48F */  lw         $a0, 0x80($sp)
     /* 321DB4 00421C34 0C0084AE */  sw         $a0, 0xC($s4)
-    /* 321DB8 00421C38 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 321DB8 00421C38 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 321DBC 00421C3C 0800848E */  lw         $a0, 0x8($s4)
     /* 321DC0 00421C40 2120A400 */  addu       $a0, $a1, $a0
     /* 321DC4 00421C44 480084AE */  sw         $a0, 0x48($s4)

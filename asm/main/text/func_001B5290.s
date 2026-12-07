@@ -53,7 +53,7 @@ glabel func_001B5290
     /* B54A4 001B5324 22002386 */  lh         $v1, 0x22($s1)
     /* B54A8 001B5328 0B008314 */  bne        $a0, $v1, .L001B5358
     /* B54AC 001B532C FA44033C */   lui       $v1, (0x44FA0000 >> 16)
-    /* B54B0 001B5330 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* B54B0 001B5330 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* B54B4 001B5334 00108344 */  mtc1       $v1, $f2
     /* B54B8 001B5338 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* B54BC 001B533C 00008344 */  mtc1       $v1, $f0

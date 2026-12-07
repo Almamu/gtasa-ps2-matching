@@ -122,7 +122,7 @@ glabel func_0018F840
     /* 8FB4C 0018F9CC 24300601 */  and        $a2, $t0, $a2
     /* 8FB50 0018F9D0 2530C700 */  or         $a2, $a2, $a3
     /* 8FB54 0018F9D4 B10426A2 */  sb         $a2, 0x4B1($s1)
-    /* 8FB58 0018F9D8 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 8FB58 0018F9D8 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8FB5C 0018F9DC 2118C300 */  addu       $v1, $a2, $v1
     /* 8FB60 0018F9E0 8C0523AE */  sw         $v1, 0x58C($s1)
     /* 8FB64 0018F9E4 A8042392 */  lbu        $v1, 0x4A8($s1)

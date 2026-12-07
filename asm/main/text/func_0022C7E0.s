@@ -86,7 +86,7 @@ glabel func_0022C7E0
     /* 12CA78 0022C8F8 01004238 */  xori       $v0, $v0, 0x1
     /* 12CA7C 0022C8FC FF004530 */  andi       $a1, $v0, 0xFF
   .L0022C900:
-    /* 12CA80 0022C900 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 12CA80 0022C900 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 12CA84 0022C904 14002226 */  addiu      $v0, $s1, 0x14
     /* 12CA88 0022C908 F0A3838F */  lw         $v1, %gp_rel(D_006655E0)($gp)
     /* 12CA8C 0022C90C ECFF4224 */  addiu      $v0, $v0, -0x14

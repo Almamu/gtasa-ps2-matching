@@ -313,7 +313,7 @@ glabel func_0055F590
     /* 45FB54 0055F9D4 02000224 */  addiu      $v0, $zero, 0x2
     /* 45FB58 0055F9D8 0D006214 */  bne        $v1, $v0, .L0055FA10
     /* 45FB5C 0055F9DC 00000000 */   nop
-    /* 45FB60 0055F9E0 2409908F */  lw         $s0, %gp_rel(D_0066BB14)($gp)
+    /* 45FB60 0055F9E0 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 45FB64 0055F9E4 2D208002 */  daddu      $a0, $s4, $zero
     /* 45FB68 0055F9E8 788D150C */  jal        func_005635E0
     /* 45FB6C 0055F9EC 2D284002 */   daddu     $a1, $s2, $zero

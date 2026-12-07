@@ -108,7 +108,7 @@ glabel func_001BEB80
     /* BEE68 001BECE8 36080046 */  c.le.s     $f1, $f0
     /* BEE6C 001BECEC 06000045 */  bc1f       .L001BED08
     /* BEE70 001BECF0 00000000 */   nop
-    /* BEE74 001BECF4 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* BEE74 001BECF4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* BEE78 001BECF8 E003828F */  lw         $v0, %gp_rel(D_0066B5D0)($gp)
     /* BEE7C 001BECFC 2B084300 */  sltu       $at, $v0, $v1
     /* BEE80 001BED00 99002010 */  beqz       $at, .L001BEF68
@@ -129,7 +129,7 @@ glabel func_001BEB80
     /* BEEB8 001BED38 A0A5070C */  jal        func_001E9680
     /* BEEBC 001BED3C 2D400000 */   daddu     $t0, $zero, $zero
     /* BEEC0 001BED40 1003A2C7 */  lwc1       $f2, 0x310($sp)
-    /* BEEC4 001BED44 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* BEEC4 001BED44 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* BEEC8 001BED48 6A00013C */  lui        $at, %hi(D_006A6270)
     /* BEECC 001BED4C C0038397 */  lhu        $v1, %gp_rel(D_0066B5B0)($gp)
     /* BEED0 001BED50 1403A1C7 */  lwc1       $f1, 0x314($sp)

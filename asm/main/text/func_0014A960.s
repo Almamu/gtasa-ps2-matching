@@ -2269,7 +2269,7 @@ glabel func_0014A960
     /* 4CB8C 0014CA0C 1A000246 */  mula.s     $f0, $f2
     /* 4CB90 0014CA10 1C081446 */  madd.s     $f0, $f1, $f20
     /* 4CB94 0014CA14 C40480E6 */  swc1       $f0, 0x4C4($s4)
-    /* 4CB98 0014CA18 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 4CB98 0014CA18 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4CB9C 0014CA1C FF076330 */  andi       $v1, $v1, 0x7FF
     /* 4CBA0 0014CA20 2103612C */  sltiu      $at, $v1, 0x321
     /* 4CBA4 0014CA24 0A002014 */  bnez       $at, .L0014CA50

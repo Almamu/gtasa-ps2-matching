@@ -12,7 +12,7 @@ nonmatching func_004893E0, 0x84
 glabel func_004893E0
     /* 389560 004893E0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 389564 004893E4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 389568 004893E8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 389568 004893E8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 38956C 004893EC FF0F4230 */  andi       $v0, $v0, 0xFFF
     /* 389570 004893F0 04004004 */  bltz       $v0, .L00489404
     /* 389574 004893F4 42180200 */   srl       $v1, $v0, 1

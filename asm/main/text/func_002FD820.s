@@ -132,7 +132,7 @@ glabel func_002FD820
     /* 1FDB48 002FD9C8 00000000 */   nop
     /* 1FDB4C 002FD9CC 00000000 */  nop
   .L002FD9D0:
-    /* 1FDB50 002FD9D0 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1FDB50 002FD9D0 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1FDB54 002FD9D4 5C0F838F */  lw         $v1, %gp_rel(D_0066C14C)($gp)
     /* 1FDB58 002FD9D8 2B086400 */  sltu       $at, $v1, $a0
     /* 1FDB5C 002FD9DC 1C002010 */  beqz       $at, .L002FDA50

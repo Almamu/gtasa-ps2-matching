@@ -102,7 +102,7 @@ glabel func_00470650
     /* 370918 00470798 0D004014 */  bnez       $v0, .L004707D0
     /* 37091C 0047079C 00000000 */   nop
   .L004707A0:
-    /* 370920 004707A0 2409878F */  lw         $a3, %gp_rel(D_0066BB14)($gp)
+    /* 370920 004707A0 2409878F */  lw         $a3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 370924 004707A4 B80B0324 */  addiu      $v1, $zero, 0xBB8
     /* 370928 004707A8 01000224 */  addiu      $v0, $zero, 0x1
     /* 37092C 004707AC 2D300002 */  daddu      $a2, $s0, $zero
@@ -195,7 +195,7 @@ glabel func_00470650
     /* 370A70 004708F0 65000010 */  b          .L00470A88
     /* 370A74 004708F4 00000000 */   nop
   .L004708F8:
-    /* 370A78 004708F8 2409878F */  lw         $a3, %gp_rel(D_0066BB14)($gp)
+    /* 370A78 004708F8 2409878F */  lw         $a3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 370A7C 004708FC B80B0324 */  addiu      $v1, $zero, 0xBB8
     /* 370A80 00470900 01000224 */  addiu      $v0, $zero, 0x1
     /* 370A84 00470904 2D300002 */  daddu      $a2, $s0, $zero
@@ -208,7 +208,7 @@ glabel func_00470650
     /* 370AA0 00470920 59000010 */  b          .L00470A88
     /* 370AA4 00470924 00000000 */   nop
   .L00470928:
-    /* 370AA8 00470928 2409878F */  lw         $a3, %gp_rel(D_0066BB14)($gp)
+    /* 370AA8 00470928 2409878F */  lw         $a3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 370AAC 0047092C B80B0324 */  addiu      $v1, $zero, 0xBB8
     /* 370AB0 00470930 01000224 */  addiu      $v0, $zero, 0x1
     /* 370AB4 00470934 2D300002 */  daddu      $a2, $s0, $zero
@@ -221,7 +221,7 @@ glabel func_00470650
     /* 370AD0 00470950 4D000010 */  b          .L00470A88
     /* 370AD4 00470954 00000000 */   nop
   .L00470958:
-    /* 370AD8 00470958 2409878F */  lw         $a3, %gp_rel(D_0066BB14)($gp)
+    /* 370AD8 00470958 2409878F */  lw         $a3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 370ADC 0047095C B80B0324 */  addiu      $v1, $zero, 0xBB8
     /* 370AE0 00470960 01000224 */  addiu      $v0, $zero, 0x1
     /* 370AE4 00470964 2D300002 */  daddu      $a2, $s0, $zero
@@ -234,7 +234,7 @@ glabel func_00470650
     /* 370B00 00470980 41000010 */  b          .L00470A88
     /* 370B04 00470984 00000000 */   nop
   .L00470988:
-    /* 370B08 00470988 2409878F */  lw         $a3, %gp_rel(D_0066BB14)($gp)
+    /* 370B08 00470988 2409878F */  lw         $a3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 370B0C 0047098C B80B0324 */  addiu      $v1, $zero, 0xBB8
     /* 370B10 00470990 01000224 */  addiu      $v0, $zero, 0x1
     /* 370B14 00470994 2D300002 */  daddu      $a2, $s0, $zero

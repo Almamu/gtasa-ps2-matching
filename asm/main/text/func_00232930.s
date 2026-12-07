@@ -35,7 +35,7 @@ glabel func_00232930
     /* 132B00 00232980 2000A427 */  addiu      $a0, $sp, 0x20
     /* 132B04 00232984 DC3A040C */  jal        func_0010EB70
     /* 132B08 00232988 2D300000 */   daddu     $a2, $zero, $zero
-    /* 132B0C 0023298C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 132B0C 0023298C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 132B10 00232990 FF034230 */  andi       $v0, $v0, 0x3FF
     /* 132B14 00232994 04004004 */  bltz       $v0, .L002329A8
     /* 132B18 00232998 42180200 */   srl       $v1, $v0, 1

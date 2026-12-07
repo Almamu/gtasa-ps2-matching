@@ -13,7 +13,7 @@ glabel func_0041BAD0
     /* 31BC50 0041BAD0 0C0085AC */  sw         $a1, 0xC($a0)
     /* 31BC54 0041BAD4 01000324 */  addiu      $v1, $zero, 0x1
     /* 31BC58 0041BAD8 0C00868C */  lw         $a2, 0xC($a0)
-    /* 31BC5C 0041BADC 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 31BC5C 0041BADC 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 31BC60 0041BAE0 140085AC */  sw         $a1, 0x14($a0)
     /* 31BC64 0041BAE4 180086AC */  sw         $a2, 0x18($a0)
     /* 31BC68 0041BAE8 0800E003 */  jr         $ra

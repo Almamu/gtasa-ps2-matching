@@ -328,13 +328,13 @@ glabel func_002BB6A0
     /* 1BBCB8 002BBB38 3D008292 */  lbu        $v0, 0x3D($s4)
     /* 1BBCBC 002BBB3C 04004010 */  beqz       $v0, .L002BBB50
     /* 1BBCC0 002BBB40 00000000 */   nop
-    /* 1BBCC4 002BBB44 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1BBCC4 002BBB44 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1BBCC8 002BBB48 340082AE */  sw         $v0, 0x34($s4)
     /* 1BBCCC 002BBB4C 3D0080A2 */  sb         $zero, 0x3D($s4)
   .L002BBB50:
     /* 1BBCD0 002BBB50 3400838E */  lw         $v1, 0x34($s4)
     /* 1BBCD4 002BBB54 3800828E */  lw         $v0, 0x38($s4)
-    /* 1BBCD8 002BBB58 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1BBCD8 002BBB58 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1BBCDC 002BBB5C 21106200 */  addu       $v0, $v1, $v0
     /* 1BBCE0 002BBB60 2B108200 */  sltu       $v0, $a0, $v0
     /* 1BBCE4 002BBB64 02000010 */  b          .L002BBB70
@@ -376,13 +376,13 @@ glabel func_002BB6A0
     /* 1BBD64 002BBBE4 31008292 */  lbu        $v0, 0x31($s4)
     /* 1BBD68 002BBBE8 04004010 */  beqz       $v0, .L002BBBFC
     /* 1BBD6C 002BBBEC 00000000 */   nop
-    /* 1BBD70 002BBBF0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 1BBD70 002BBBF0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1BBD74 002BBBF4 280082AE */  sw         $v0, 0x28($s4)
     /* 1BBD78 002BBBF8 310080A2 */  sb         $zero, 0x31($s4)
   .L002BBBFC:
     /* 1BBD7C 002BBBFC 2800838E */  lw         $v1, 0x28($s4)
     /* 1BBD80 002BBC00 2C00828E */  lw         $v0, 0x2C($s4)
-    /* 1BBD84 002BBC04 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1BBD84 002BBC04 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1BBD88 002BBC08 21106200 */  addu       $v0, $v1, $v0
     /* 1BBD8C 002BBC0C 2B108200 */  sltu       $v0, $a0, $v0
     /* 1BBD90 002BBC10 01004238 */  xori       $v0, $v0, 0x1
@@ -391,7 +391,7 @@ glabel func_002BB6A0
     /* 1BBD98 002BBC18 00000000 */   nop
     /* 1BBD9C 002BBC1C 1400838E */  lw         $v1, 0x14($s4)
     /* 1BBDA0 002BBC20 01000224 */  addiu      $v0, $zero, 0x1
-    /* 1BBDA4 002BBC24 2409878F */  lw         $a3, %gp_rel(D_0066BB14)($gp)
+    /* 1BBDA4 002BBC24 2409878F */  lw         $a3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1BBDA8 002BBC28 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 1BBDAC 002BBC2C 2D288002 */  daddu      $a1, $s4, $zero
     /* 1BBDB0 002BBC30 2D306002 */  daddu      $a2, $s3, $zero

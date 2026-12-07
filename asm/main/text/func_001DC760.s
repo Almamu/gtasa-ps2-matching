@@ -234,7 +234,7 @@ glabel func_001DC760
     /* DCC18 001DCA98 1C200446 */  madd.s     $f0, $f4, $f4
     /* DCC1C 001DCA9C D0070324 */  addiu      $v1, $zero, 0x7D0
     /* DCC20 001DCAA0 D0070324 */  addiu      $v1, $zero, 0x7D0
-    /* DCC24 001DCAA4 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* DCC24 001DCAA4 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DCC28 001DCAA8 6210033C */  lui        $v1, (0x10624DD3 >> 16)
     /* DCC2C 001DCAAC 3009878F */  lw         $a3, %gp_rel(D_0066BB20)($gp)
     /* DCC30 001DCAB0 D34D6534 */  ori        $a1, $v1, (0x10624DD3 & 0xFFFF)

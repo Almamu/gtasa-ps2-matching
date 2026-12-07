@@ -42,7 +42,7 @@ glabel func_0044C650
     /* 34C840 0044C6C0 FE170200 */  dsrl32     $v0, $v0, 31
     /* 34C844 0044C6C4 0E004014 */  bnez       $v0, .L0044C700
     /* 34C848 0044C6C8 00000000 */   nop
-    /* 34C84C 0044C6CC 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 34C84C 0044C6CC 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 34C850 0044C6D0 2D202002 */  daddu      $a0, $s1, $zero
     /* 34C854 0044C6D4 2D300002 */  daddu      $a2, $s0, $zero
     /* 34C858 0044C6D8 1832110C */  jal        func_0044C860

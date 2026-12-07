@@ -277,7 +277,7 @@ glabel func_0032E530
     /* 22EAA0 0032E920 34080046 */  c.lt.s     $f1, $f0
     /* 22EAA4 0032E924 44000045 */  bc1f       .L0032EA38
     /* 22EAA8 0032E928 00000000 */   nop
-    /* 22EAAC 0032E92C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 22EAAC 0032E92C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 22EAB0 0032E930 3C00628E */  lw         $v0, 0x3C($s3)
     /* 22EAB4 0032E934 23106200 */  subu       $v0, $v1, $v0
     /* 22EAB8 0032E938 6400412C */  sltiu      $at, $v0, 0x64

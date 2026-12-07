@@ -113,12 +113,12 @@ glabel func_0027B6B0
   .L0027B818:
     /* 17B998 0027B818 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 17B99C 0027B81C 440981C7 */  lwc1       $f1, %gp_rel(D_0066BB34)($gp)
-    /* 17B9A0 0027B820 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 17B9A0 0027B820 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 17B9A4 0027B824 00008344 */  mtc1       $v1, $f0
     /* 17B9A8 0027B828 21188500 */  addu       $v1, $a0, $a1
     /* 17B9AC 0027B82C 34080046 */  c.lt.s     $f1, $f0
     /* 17B9B0 0027B830 0B000045 */  bc1f       .L0027B860
-    /* 17B9B4 0027B834 240983AF */   sw        $v1, %gp_rel(D_0066BB14)($gp)
+    /* 17B9B4 0027B834 240983AF */   sw        $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 17B9B8 0027B838 4C098393 */  lbu        $v1, %gp_rel(D_0066BB3C)($gp)
     /* 17B9BC 0027B83C 08006014 */  bnez       $v1, .L0027B860
     /* 17B9C0 0027B840 00000000 */   nop

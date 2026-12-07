@@ -16,7 +16,7 @@ glabel func_002FACF0
     /* 1FAE7C 002FACFC D34D4234 */  ori        $v0, $v0, (0x10624DD3 & 0xFFFF)
     /* 1FAE80 002FAD00 0000B07F */  sq         $s0, 0x0($sp)
     /* 1FAE84 002FAD04 19000324 */  addiu      $v1, $zero, 0x19
-    /* 1FAE88 002FAD08 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
+    /* 1FAE88 002FAD08 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1FAE8C 002FAD0C 2D808000 */  daddu      $s0, $a0, $zero
     /* 1FAE90 002FAD10 E8030424 */  addiu      $a0, $zero, 0x3E8
     /* 1FAE94 002FAD14 19004500 */  multu      $v0, $a1

@@ -18,7 +18,7 @@ glabel func_00595420
     /* 4955B4 00595434 2D288000 */  daddu      $a1, $a0, $zero
     /* 4955B8 00595438 1C0082A0 */  sb         $v0, 0x1C($a0)
     /* 4955BC 0059543C 2D188000 */  daddu      $v1, $a0, $zero
-    /* 4955C0 00595440 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 4955C0 00595440 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4955C4 00595444 200082AC */  sw         $v0, 0x20($a0)
     /* 4955C8 00595448 240080AC */  sw         $zero, 0x24($a0)
     /* 4955CC 0059544C 280080AC */  sw         $zero, 0x28($a0)

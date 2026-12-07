@@ -18,7 +18,7 @@ glabel func_004F4DA0
     /* 3F4F34 004F4DB4 B4168393 */  lbu        $v1, %gp_rel(D_0066C8A4)($gp)
     /* 3F4F38 004F4DB8 4B006010 */  beqz       $v1, .L004F4EE8
     /* 3F4F3C 004F4DBC 00000000 */   nop
-    /* 3F4F40 004F4DC0 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 3F4F40 004F4DC0 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3F4F44 004F4DC4 E745033C */  lui        $v1, (0x45E7B273 >> 16)
     /* 3F4F48 004F4DC8 73B26534 */  ori        $a1, $v1, (0x45E7B273 & 0xFFFF)
     /* 3F4F4C 004F4DCC 3009838F */  lw         $v1, %gp_rel(D_0066BB20)($gp)

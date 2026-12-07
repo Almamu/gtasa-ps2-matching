@@ -174,7 +174,7 @@ glabel func_002B4620
     /* 1B4A18 002B4898 3E042726 */  addiu      $a3, $s1, 0x43E
     /* 1B4A1C 002B489C 90042CA2 */  sb         $t4, 0x490($s1)
     /* 1B4A20 002B48A0 3F042826 */  addiu      $t0, $s1, 0x43F
-    /* 1B4A24 002B48A4 24098C8F */  lw         $t4, %gp_rel(D_0066BB14)($gp)
+    /* 1B4A24 002B48A4 24098C8F */  lw         $t4, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1B4A28 002B48A8 04062CAE */  sw         $t4, 0x604($s1)
     /* 1B4A2C 002B48AC 080620A6 */  sh         $zero, 0x608($s1)
     /* 1B4A30 002B48B0 000620A2 */  sb         $zero, 0x600($s1)

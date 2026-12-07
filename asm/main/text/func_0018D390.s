@@ -121,7 +121,7 @@ glabel func_0018D390
     /* 8D698 0018D518 21186400 */  addu       $v1, $v1, $a0
     /* 8D69C 0018D51C 000060AC */  sw         $zero, 0x0($v1)
     /* 8D6A0 0018D520 90EF248C */  lw         $a0, %lo(D_0069EF90)($at)
-    /* 8D6A4 0018D524 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 8D6A4 0018D524 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8D6A8 0018D528 6A00013C */  lui        $at, %hi(D_0069EF9C)
     /* 8D6AC 0018D52C 4C008010 */  beqz       $a0, .L0018D660
     /* 8D6B0 0018D530 9CEF23AC */   sw        $v1, %lo(D_0069EF9C)($at)

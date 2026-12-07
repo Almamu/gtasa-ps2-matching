@@ -55,7 +55,7 @@ glabel func_001397D0
     /* 399F0 00139870 00608244 */  mtc1       $v0, $f12
     /* 399F4 00139874 A40183A3 */  sb         $v1, %gp_rel(D_0066B394)($gp)
     /* 399F8 00139878 A80183A3 */  sb         $v1, %gp_rel(D_0066B398)($gp)
-    /* 399FC 0013987C C04A0B0C */  jal        func_002D2B00
+    /* 399FC 0013987C C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 39A00 00139880 A6000424 */   addiu     $a0, $zero, 0xA6
     /* 39A04 00139884 2808918F */  lw         $s1, %gp_rel(D_0066BA18)($gp)
     /* 39A08 00139888 C7000010 */  b          .L00139BA8

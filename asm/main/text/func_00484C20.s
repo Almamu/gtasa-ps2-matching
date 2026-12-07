@@ -40,7 +40,7 @@ glabel func_00484C20
     /* 384E0C 00484C8C 1800238E */  lw         $v1, 0x18($s1)
     /* 384E10 00484C90 0F006214 */  bne        $v1, $v0, .L00484CD0
     /* 384E14 00484C94 00000000 */   nop
-    /* 384E18 00484C98 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 384E18 00484C98 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 384E1C 00484C9C 180022AE */  sw         $v0, 0x18($s1)
     /* 384E20 00484CA0 1400028E */  lw         $v0, 0x14($s0)
     /* 384E24 00484CA4 03004010 */  beqz       $v0, .L00484CB4

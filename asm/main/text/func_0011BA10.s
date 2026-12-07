@@ -29,7 +29,7 @@ glabel func_0011BA10
     /* 1BBCC 0011BA4C 08006010 */  beqz       $v1, .L0011BA70
     /* 1BBD0 0011BA50 00000000 */   nop
     /* 1BBD4 0011BA54 0800038E */  lw         $v1, 0x8($s0)
-    /* 1BBD8 0011BA58 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 1BBD8 0011BA58 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1BBDC 0011BA5C 88136324 */  addiu      $v1, $v1, 0x1388
     /* 1BBE0 0011BA60 2B086400 */  sltu       $at, $v1, $a0
     /* 1BBE4 0011BA64 04002010 */  beqz       $at, .L0011BA78

@@ -28,7 +28,7 @@ glabel func_001DB610
     /* DB7CC 001DB64C 2000B4E7 */  swc1       $f20, 0x20($sp)
     /* DB7D0 001DB650 20008294 */  lhu        $v0, 0x20($a0)
     /* DB7D4 001DB654 3009858F */  lw         $a1, %gp_rel(D_0066BB20)($gp)
-    /* DB7D8 001DB658 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* DB7D8 001DB658 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DB7DC 001DB65C 21204400 */  addu       $a0, $v0, $a0
     /* DB7E0 001DB660 1B008300 */  divu       $zero, $a0, $v1
     /* DB7E4 001DB664 21104500 */  addu       $v0, $v0, $a1
@@ -464,10 +464,10 @@ glabel func_001DB610
     /* DBDF0 001DBC70 03000045 */  bc1f       .L001DBC80
     /* DBDF4 001DBC74 00000000 */   nop
   .L001DBC78:
-    /* DBDF8 001DBC78 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* DBDF8 001DBC78 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DBDFC 001DBC7C 280A63AE */  sw         $v1, 0xA28($s3)
   .L001DBC80:
-    /* DBE00 001DBC80 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* DBE00 001DBC80 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* DBE04 001DBC84 280A638E */  lw         $v1, 0xA28($s3)
     /* DBE08 001DBC88 23188300 */  subu       $v1, $a0, $v1
     /* DBE0C 001DBC8C A10F612C */  sltiu      $at, $v1, 0xFA1

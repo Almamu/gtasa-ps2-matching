@@ -893,7 +893,7 @@ glabel func_00331190
     /* 23200C 00331E8C B4E0238C */  lw         $v1, %lo(D_006FE0B4)($at)
     /* 232010 00331E90 C30343A0 */  sb         $v1, 0x3C3($v0)
     /* 232014 00331E94 7000013C */  lui        $at, %hi(D_006FE0B8)
-    /* 232018 00331E98 2409848F */  lw         $a0, %gp_rel(D_0066BB14)($gp)
+    /* 232018 00331E98 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 23201C 00331E9C B8E0238C */  lw         $v1, %lo(D_006FE0B8)($at)
     /* 232020 00331EA0 21186400 */  addu       $v1, $v1, $a0
     /* 232024 00331EA4 C40343AC */  sw         $v1, 0x3C4($v0)

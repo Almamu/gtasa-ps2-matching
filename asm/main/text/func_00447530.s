@@ -33,7 +33,7 @@ glabel func_00447530
     /* 347700 00447580 FF002932 */  andi       $t1, $s1, 0xFF
     /* 347704 00447584 0800458E */  lw         $a1, 0x8($s2)
     /* 347708 00447588 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 34770C 0044758C 2409868F */  lw         $a2, %gp_rel(D_0066BB14)($gp)
+    /* 34770C 0044758C 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 347710 00447590 31000724 */  addiu      $a3, $zero, 0x31
     /* 347714 00447594 03000824 */  addiu      $t0, $zero, 0x3
     /* 347718 00447598 2D500000 */  daddu      $t2, $zero, $zero

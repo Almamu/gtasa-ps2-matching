@@ -43,7 +43,7 @@ glabel func_0055E7E0
     /* 45E9D4 0055E854 00000000 */   nop
   .L0055E858:
     /* 45E9D8 0055E858 8C1A838F */  lw         $v1, %gp_rel(D_0066CC7C)($gp)
-    /* 45E9DC 0055E85C 2409918F */  lw         $s1, %gp_rel(D_0066BB14)($gp)
+    /* 45E9DC 0055E85C 2409918F */  lw         $s1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 45E9E0 0055E860 49000224 */  addiu      $v0, $zero, 0x49
     /* 45E9E4 0055E864 21187400 */  addu       $v1, $v1, $s4
     /* 45E9E8 0055E868 00006380 */  lb         $v1, 0x0($v1)

@@ -356,7 +356,7 @@ glabel func_004BB1F0
     /* 3BB868 004BB6E8 39000016 */  bnez       $s0, .L004BB7D0
     /* 3BB86C 004BB6EC 00000000 */   nop
     /* 3BB870 004BB6F0 35002592 */  lbu        $a1, 0x35($s1)
-    /* 3BB874 004BB6F4 98B3080C */  jal        func_0022CE60
+    /* 3BB874 004BB6F4 98B3080C */  jal        GetIsTimeInRange__6CClockFUcUc
     /* 3BB878 004BB6F8 34002492 */   lbu       $a0, 0x34($s1)
     /* 3BB87C 004BB6FC 34004010 */  beqz       $v0, .L004BB7D0
     /* 3BB880 004BB700 7000013C */   lui       $at, %hi(D_006FE644)

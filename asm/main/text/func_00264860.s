@@ -28,7 +28,7 @@ glabel func_00264860
     /* 164A1C 0026489C 02000624 */   addiu     $a2, $zero, 0x2
     /* 164A20 002648A0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 164A24 002648A4 00608244 */  mtc1       $v0, $f12
-    /* 164A28 002648A8 C04A0B0C */  jal        func_002D2B00
+    /* 164A28 002648A8 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 164A2C 002648AC 87000424 */   addiu     $a0, $zero, 0x87
     /* 164A30 002648B0 A47D140C */  jal        func_0051F690
     /* 164A34 002648B4 2D200000 */   daddu     $a0, $zero, $zero

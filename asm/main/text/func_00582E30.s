@@ -90,7 +90,7 @@ glabel func_00582E30
     /* 4830D0 00582F50 8C1A848F */  lw         $a0, %gp_rel(D_0066CC7C)($gp)
     /* 4830D4 00582F54 36006392 */  lbu        $v1, 0x36($s3)
     /* 4830D8 00582F58 03001124 */  addiu      $s1, $zero, 0x3
-    /* 4830DC 00582F5C 2409908F */  lw         $s0, %gp_rel(D_0066BB14)($gp)
+    /* 4830DC 00582F5C 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 4830E0 00582F60 76008480 */  lb         $a0, 0x76($a0)
     /* 4830E4 00582F64 07006330 */  andi       $v1, $v1, 0x7
     /* 4830E8 00582F68 00008444 */  mtc1       $a0, $f0

@@ -677,7 +677,7 @@ glabel func_00209C90
     /* 10A7C4 0020A644 DC0180E6 */  swc1       $f0, 0x1DC($s4)
     /* 10A7C8 0020A648 D801A0C7 */  lwc1       $f0, 0x1D8($sp)
     /* 10A7CC 0020A64C E00180E6 */  swc1       $f0, 0x1E0($s4)
-    /* 10A7D0 0020A650 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 10A7D0 0020A650 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 10A7D4 0020A654 080282AE */  sw         $v0, 0x208($s4)
     /* 10A7D8 0020A658 980185C6 */  lwc1       $f5, 0x198($s4)
     /* 10A7DC 0020A65C 940180C6 */  lwc1       $f0, 0x194($s4)

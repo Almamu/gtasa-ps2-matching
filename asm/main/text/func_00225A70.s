@@ -12,7 +12,7 @@ nonmatching func_00225A70, 0x14
 glabel func_00225A70
     /* 125BF0 00225A70 18018CE4 */  swc1       $f12, 0x118($a0)
     /* 125BF4 00225A74 1C018DE4 */  swc1       $f13, 0x11C($a0)
-    /* 125BF8 00225A78 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 125BF8 00225A78 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 125BFC 00225A7C 0800E003 */  jr         $ra
     /* 125C00 00225A80 200183AC */   sw        $v1, 0x120($a0)
 endlabel func_00225A70

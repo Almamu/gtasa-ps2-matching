@@ -242,7 +242,7 @@ glabel func_0020DE80
     /* 10E36C 0020E1EC 9000028E */  lw         $v0, 0x90($s0)
     /* 10E370 0020E1F0 03004014 */  bnez       $v0, .L0020E200
     /* 10E374 0020E1F4 00000000 */   nop
-    /* 10E378 0020E1F8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 10E378 0020E1F8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 10E37C 0020E1FC 900002AE */  sw         $v0, 0x90($s0)
   .L0020E200:
     /* 10E380 0020E200 94898CC7 */  lwc1       $f12, %gp_rel(D_00663B84)($gp)
@@ -256,7 +256,7 @@ glabel func_0020DE80
     /* 10E3A0 0020E220 46006012 */  beqz       $s3, .L0020E33C
     /* 10E3A4 0020E224 00000000 */   nop
     /* 10E3A8 0020E228 9C00048E */  lw         $a0, 0x9C($s0)
-    /* 10E3AC 0020E22C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 10E3AC 0020E22C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 10E3B0 0020E230 7C100400 */  dsll32     $v0, $a0, 1
     /* 10E3B4 0020E234 7E100200 */  dsrl32     $v0, $v0, 1
     /* 10E3B8 0020E238 0100422C */  sltiu      $v0, $v0, 0x1
@@ -344,7 +344,7 @@ glabel func_0020DE80
     /* 10E4E4 0020E364 03006212 */  beq        $s3, $v0, .L0020E374
     /* 10E4E8 0020E368 00000000 */   nop
   .L0020E36C:
-    /* 10E4EC 0020E36C 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 10E4EC 0020E36C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 10E4F0 0020E370 900002AE */  sw         $v0, 0x90($s0)
   .L0020E374:
     /* 10E4F4 0020E374 0D006012 */  beqz       $s3, .L0020E3AC
@@ -364,7 +364,7 @@ glabel func_0020DE80
     /* 10E528 0020E3A8 01000A24 */   addiu     $t2, $zero, 0x1
   .L0020E3AC:
     /* 10E52C 0020E3AC 9000038E */  lw         $v1, 0x90($s0)
-    /* 10E530 0020E3B0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 10E530 0020E3B0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 10E534 0020E3B4 23104300 */  subu       $v0, $v0, $v1
     /* 10E538 0020E3B8 DD05412C */  sltiu      $at, $v0, 0x5DD
     /* 10E53C 0020E3BC 0E002014 */  bnez       $at, .L0020E3F8

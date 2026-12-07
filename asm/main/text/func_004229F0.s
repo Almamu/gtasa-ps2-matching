@@ -102,7 +102,7 @@ glabel func_004229F0
   .L00422B40:
     /* 322CC0 00422B40 0C00648E */  lw         $a0, 0xC($s3)
     /* 322CC4 00422B44 01000224 */  addiu      $v0, $zero, 0x1
-    /* 322CC8 00422B48 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 322CC8 00422B48 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 322CCC 00422B4C 100063AE */  sw         $v1, 0x10($s3)
     /* 322CD0 00422B50 140064AE */  sw         $a0, 0x14($s3)
     /* 322CD4 00422B54 180062A2 */  sb         $v0, 0x18($s3)

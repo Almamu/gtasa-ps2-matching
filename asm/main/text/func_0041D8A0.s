@@ -86,7 +86,7 @@ glabel func_0041D8A0
     /* 31DB2C 0041D9AC 04004010 */  beqz       $v0, .L0041D9C0
     /* 31DB30 0041D9B0 2D180000 */   daddu     $v1, $zero, $zero
     /* 31DB34 0041D9B4 1400238E */  lw         $v1, 0x14($s1)
-    /* 31DB38 0041D9B8 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 31DB38 0041D9B8 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 31DB3C 0041D9BC 23184300 */  subu       $v1, $v0, $v1
   .L0041D9C0:
     /* 31DB40 0041D9C0 1800228E */  lw         $v0, 0x18($s1)

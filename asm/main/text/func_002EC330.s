@@ -1327,7 +1327,7 @@ glabel func_002EC330
   .L002ED650:
     /* 1ED7D0 002ED650 C100C010 */  beqz       $a2, .L002ED958
     /* 1ED7D4 002ED654 00000000 */   nop
-    /* 1ED7D8 002ED658 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 1ED7D8 002ED658 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1ED7DC 002ED65C FF1F7130 */  andi       $s1, $v1, 0x1FFF
     /* 1ED7E0 002ED660 421B0300 */  srl        $v1, $v1, 13
     /* 1ED7E4 002ED664 2003212A */  slti       $at, $s1, 0x320

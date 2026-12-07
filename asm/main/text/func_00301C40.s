@@ -14,7 +14,7 @@ glabel func_00301C40
     /* 201DC4 00301C44 2D288000 */  daddu      $a1, $a0, $zero
     /* 201DC8 00301C48 040080A4 */  sh         $zero, 0x4($a0)
     /* 201DCC 00301C4C 2D100000 */  daddu      $v0, $zero, $zero
-    /* 201DD0 00301C50 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 201DD0 00301C50 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 201DD4 00301C54 080083AC */  sw         $v1, 0x8($a0)
   .L00301C58:
     /* 201DD8 00301C58 3C1C0200 */  dsll32     $v1, $v0, 16

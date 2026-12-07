@@ -22,7 +22,7 @@ glabel func_003DE740
     /* 2DE8E4 003DE764 1000BFDF */   ld        $ra, 0x10($sp)
   .L003DE768:
     /* 2DE8E8 003DE768 0800048E */  lw         $a0, 0x8($s0)
-    /* 2DE8EC 003DE76C 2409838F */  lw         $v1, %gp_rel(D_0066BB14)($gp)
+    /* 2DE8EC 003DE76C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 2DE8F0 003DE770 2B088300 */  sltu       $at, $a0, $v1
     /* 2DE8F4 003DE774 08002010 */  beqz       $at, .L003DE798
     /* 2DE8F8 003DE778 00000000 */   nop

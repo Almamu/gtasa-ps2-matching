@@ -43,13 +43,13 @@ glabel func_00454A20
     /* 354C14 00454A94 49002292 */  lbu        $v0, 0x49($s1)
     /* 354C18 00454A98 04004010 */  beqz       $v0, .L00454AAC
     /* 354C1C 00454A9C 00000000 */   nop
-    /* 354C20 00454AA0 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 354C20 00454AA0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 354C24 00454AA4 400022AE */  sw         $v0, 0x40($s1)
     /* 354C28 00454AA8 490020A2 */  sb         $zero, 0x49($s1)
   .L00454AAC:
     /* 354C2C 00454AAC 4000248E */  lw         $a0, 0x40($s1)
     /* 354C30 00454AB0 4400238E */  lw         $v1, 0x44($s1)
-    /* 354C34 00454AB4 2409828F */  lw         $v0, %gp_rel(D_0066BB14)($gp)
+    /* 354C34 00454AB4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 354C38 00454AB8 21188300 */  addu       $v1, $a0, $v1
     /* 354C3C 00454ABC 2B104300 */  sltu       $v0, $v0, $v1
     /* 354C40 00454AC0 01004238 */  xori       $v0, $v0, 0x1
