@@ -108,8 +108,9 @@ with everything after it moved. Use `#ifdef NONMATCHING` for code that only belo
 ### Progress
 
 `python tools/progress.py` shows how much code and data is built from source. `--decompilationl FILE` writes it in
-[decompilati.onl](https://decompilati.onl)'s format: `.github/workflows/progress.yml` makes it on every push to `main`
-(it only needs the configs, not the game) as the `report` artifact, which decompilati.onl's GitHub App imports.
+[decompilati.onl](https://decompilati.onl)'s format: `.github/workflows/progress.yml` posts it there on every push
+to `main` (it only needs the configs, not the game), with the project's API key in the `DECOMPILATIONL_API_KEY`
+repository secret.
 
 ### Sony's SDK
 

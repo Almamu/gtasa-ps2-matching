@@ -1,6 +1,6 @@
-# Progress for https://decompilati.onl: its GitHub App (https://github.com/apps/decompilati-onl) imports the
-# `report` artifact of every successful run on the default branch, with the run's commit. Progress only needs the
-# configs (config/units.yaml, the per-symbol configs), not the game: matched symbols are verified by the build.
+# Reports progress to https://decompilati.onl on every push to main, through its API. Progress only needs the configs
+# (config/units.yaml, the per-symbol configs), not the game: matched symbols are verified by the build.
+# Needs the project's API key as the DECOMPILATIONL_API_KEY repository secret.
 name: progress
 
 on:
@@ -18,7 +18,11 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python tools/progress.py --decompilationl report.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: report
-          path: report.json
+      - name: upload
+        env:
+          API_KEY: ${{ secrets.DECOMPILATIONL_API_KEY }}
+        run: |
+          gzip -kf report.json
+          curl --fail-with-body -sS -X POST "https://decompilati.onl/api/v1/progress?commit=${GITHUB_SHA}" \
+            -H "Authorization: Bearer ${API_KEY}" -H "Content-Type: application/json" \
+            -H "Content-Encoding: gzip" --data-binary @report.json.gz
