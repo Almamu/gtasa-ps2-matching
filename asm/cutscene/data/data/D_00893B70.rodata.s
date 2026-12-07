@@ -7,8 +7,8 @@
 nonmatching D_00893B70
 
 dlabel D_00893B70
-    /* 61F0 00893B70 00000000 */ .word elf_header_VRAM
+    /* 61F0 00893B70 00000000 */ .word 0x00000000
     /* 61F4 00893B74 0000803F */ .word 0x3F800000
-    /* 61F8 00893B78 00000000 */ .word elf_header_VRAM
-    /* 61FC 00893B7C 00000000 */ .word elf_header_VRAM
+    /* 61F8 00893B78 00000000 */ .word 0x00000000
+    /* 61FC 00893B7C 00000000 */ .word 0x00000000
 enddlabel D_00893B70

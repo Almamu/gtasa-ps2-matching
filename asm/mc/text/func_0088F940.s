@@ -33,11 +33,11 @@ glabel func_0088F940
     /* 2010 0088F990 80110200 */  sll        $v0, $v0, 6
     /* 2014 0088F994 21105000 */  addu       $v0, $v0, $s0
     /* 2018 0088F998 0400448C */  lw         $a0, 0x4($v0)
-    /* 201C 0088F99C 3AD3140C */  jal        sceMcFormat.NON_MATCHING
+    /* 201C 0088F99C 3AD3140C */  jal        sceMcFormat
     /* 2020 0088F9A0 2D280000 */   daddu     $a1, $zero, $zero
     /* 2024 0088F9A4 2D200000 */  daddu      $a0, $zero, $zero
     /* 2028 0088F9A8 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 202C 0088F9AC AED1140C */  jal        sceMcSync.NON_MATCHING
+    /* 202C 0088F9AC AED1140C */  jal        sceMcSync
     /* 2030 0088F9B0 3800A627 */   addiu     $a2, $sp, 0x38
     /* 2034 0088F9B4 3800A28F */  lw         $v0, 0x38($sp)
     /* 2038 0088F9B8 03004104 */  bgez       $v0, .L0088F9C8

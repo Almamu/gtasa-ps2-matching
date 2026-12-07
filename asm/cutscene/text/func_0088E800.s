@@ -30,7 +30,7 @@ glabel func_0088E800
     /* EC4 0088E844 3001B627 */  addiu      $s6, $sp, 0x130
   .L0088E848:
     /* EC8 0088E848 0C002426 */  addiu      $a0, $s1, 0xC
-    /* ECC 0088E84C F42D0A0C */  jal        func_0028B7D0.NON_MATCHING
+    /* ECC 0088E84C F42D0A0C */  jal        func_0028B7D0
     /* ED0 0088E850 3801A527 */   addiu     $a1, $sp, 0x138
     /* ED4 0088E854 3E004010 */  beqz       $v0, .L0088E950
     /* ED8 0088E858 00000000 */   nop
@@ -52,7 +52,7 @@ glabel func_0088E800
     /* F18 0088E898 0800A6FF */  sd         $a2, 0x8($sp)
     /* F1C 0088E89C 1000A6FF */  sd         $a2, 0x10($sp)
     /* F20 0088E8A0 3801A48F */  lw         $a0, 0x138($sp)
-    /* F24 0088E8A4 04130A0C */  jal        func_00284C10.NON_MATCHING
+    /* F24 0088E8A4 04130A0C */  jal        func_00284C10
     /* F28 0088E8A8 2D580000 */   daddu     $t3, $zero, $zero
     /* F2C 0088E8AC 3E01A387 */  lh         $v1, 0x13E($sp)
     /* F30 0088E8B0 2A080300 */  slt        $at, $zero, $v1
@@ -72,7 +72,7 @@ glabel func_0088E800
     /* F64 0088E8E4 80180300 */  sll        $v1, $v1, 2
     /* F68 0088E8E8 21284300 */  addu       $a1, $v0, $v1
     /* F6C 0088E8EC 0000A4AC */  sw         $a0, 0x0($a1)
-    /* F70 0088E8F0 74AE0B0C */  jal        func_002EB9D0.NON_MATCHING
+    /* F70 0088E8F0 74AE0B0C */  jal        func_002EB9D0
     /* F74 0088E8F4 0000A48C */   lw        $a0, 0x0($a1)
     /* F78 0088E8F8 E81A868F */  lw         $a2, 0x1AE8($gp) /* Failed to symbolize address 0x0066CCD8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* F7C 0088E8FC 8900053C */  lui        $a1, %hi(D_00895270)

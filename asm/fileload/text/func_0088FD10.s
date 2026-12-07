@@ -16,7 +16,7 @@ glabel func_0088FD10
     /* 239C 0088FD1C 0000BFFF */  sd         $ra, 0x0($sp)
     /* 23A0 0088FD20 4068A524 */  addiu      $a1, $a1, %lo(D_00896840)
     /* 23A4 0088FD24 6C00A727 */  addiu      $a3, $sp, 0x6C
-    /* 23A8 0088FD28 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 23A8 0088FD28 2A44150C */  jal        func_005510A8
     /* 23AC 0088FD2C 1000A827 */   addiu     $t0, $sp, 0x10
     /* 23B0 0088FD30 6C00A28F */  lw         $v0, 0x6C($sp)
     /* 23B4 0088FD34 0000BFDF */  ld         $ra, 0x0($sp)

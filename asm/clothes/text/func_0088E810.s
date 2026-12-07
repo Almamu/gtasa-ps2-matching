@@ -10,12 +10,12 @@
 nonmatching func_0088E810, 0x58
 
 glabel func_0088E810
-    /* E90 0088E810 6600023C */  lui        $v0, %hi(D_00663100.NON_MATCHING)
-    /* E94 0088E814 6600033C */  lui        $v1, %hi(D_006630F0.NON_MATCHING)
-    /* E98 0088E818 00314224 */  addiu      $v0, $v0, %lo(D_00663100.NON_MATCHING)
+    /* E90 0088E810 6600023C */  lui        $v0, %hi(D_00663100)
+    /* E94 0088E814 6600033C */  lui        $v1, %hi(D_006630F0)
+    /* E98 0088E818 00314224 */  addiu      $v0, $v0, %lo(D_00663100)
     /* E9C 0088E81C FFFF0524 */  addiu      $a1, $zero, -0x1
     /* EA0 0088E820 000082AC */  sw         $v0, 0x0($a0)
-    /* EA4 0088E824 F0306324 */  addiu      $v1, $v1, %lo(D_006630F0.NON_MATCHING)
+    /* EA4 0088E824 F0306324 */  addiu      $v1, $v1, %lo(D_006630F0)
     /* EA8 0088E828 040080AC */  sw         $zero, 0x4($a0)
     /* EAC 0088E82C 2D108000 */  daddu      $v0, $a0, $zero
     /* EB0 0088E830 1C0080AC */  sw         $zero, 0x1C($a0)

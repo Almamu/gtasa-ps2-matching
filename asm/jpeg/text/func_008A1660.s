@@ -29,7 +29,7 @@ glabel func_008A1660
     /* 13D1C 008A169C 0000448E */  lw         $a0, 0x0($s2)
     /* 13D20 008A16A0 2D300002 */  daddu      $a2, $s0, $zero
     /* 13D24 008A16A4 04007326 */  addiu      $s3, $s3, 0x4
-    /* 13D28 008A16A8 2C39150C */  jal        memcpy.NON_MATCHING
+    /* 13D28 008A16A8 2C39150C */  jal        memcpy
     /* 13D2C 008A16AC 04005226 */   addiu     $s2, $s2, 0x4
     /* 13D30 008A16B0 FFFF3126 */  addiu      $s1, $s1, -0x1
     /* 13D34 008A16B4 F8FF201E */  bgtz       $s1, .L008A1698

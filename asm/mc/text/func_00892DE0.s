@@ -91,11 +91,11 @@ glabel func_00892DE0
     /* 5584 00892F04 2D280000 */  daddu      $a1, $zero, $zero
     /* 5588 00892F08 A094C624 */  addiu      $a2, $a2, %lo(D_008994A0)
     /* 558C 00892F0C A400A2AF */  sw         $v0, 0xA4($sp)
-    /* 5590 00892F10 E6D4140C */  jal        sceMcGetEntSpace.NON_MATCHING
+    /* 5590 00892F10 E6D4140C */  jal        sceMcGetEntSpace
     /* 5594 00892F14 AC00A0AF */   sw        $zero, 0xAC($sp)
     /* 5598 00892F18 2D200000 */  daddu      $a0, $zero, $zero
     /* 559C 00892F1C A400A527 */  addiu      $a1, $sp, 0xA4
-    /* 55A0 00892F20 AED1140C */  jal        sceMcSync.NON_MATCHING
+    /* 55A0 00892F20 AED1140C */  jal        sceMcSync
     /* 55A4 00892F24 AC00A627 */   addiu     $a2, $sp, 0xAC
     /* 55A8 00892F28 AC00A38F */  lw         $v1, 0xAC($sp)
     /* 55AC 00892F2C 04006004 */  bltz       $v1, .L00892F40
@@ -173,7 +173,7 @@ glabel func_00892DE0
     /* 56B0 00893030 80110200 */  sll        $v0, $v0, 6
     /* 56B4 00893034 21105100 */  addu       $v0, $v0, $s1
     /* 56B8 00893038 0400448C */  lw         $a0, 0x4($v0)
-    /* 56BC 0089303C 545E0F0C */  jal        func_003D7950.NON_MATCHING
+    /* 56BC 0089303C 545E0F0C */  jal        func_003D7950
     /* 56C0 00893040 C094A524 */   addiu     $a1, $a1, %lo(D_008994C0)
     /* 56C4 00893044 FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 56C8 00893048 0F004310 */  beq        $v0, $v1, .L00893088
@@ -230,11 +230,11 @@ glabel func_00892DE0
     /* 5780 00893100 2D280000 */  daddu      $a1, $zero, $zero
     /* 5784 00893104 E094C624 */  addiu      $a2, $a2, %lo(D_008994E0)
     /* 5788 00893108 A000A2AF */  sw         $v0, 0xA0($sp)
-    /* 578C 0089310C E6D4140C */  jal        sceMcGetEntSpace.NON_MATCHING
+    /* 578C 0089310C E6D4140C */  jal        sceMcGetEntSpace
     /* 5790 00893110 A800A0AF */   sw        $zero, 0xA8($sp)
     /* 5794 00893114 2D200000 */  daddu      $a0, $zero, $zero
     /* 5798 00893118 A000A527 */  addiu      $a1, $sp, 0xA0
-    /* 579C 0089311C AED1140C */  jal        sceMcSync.NON_MATCHING
+    /* 579C 0089311C AED1140C */  jal        sceMcSync
     /* 57A0 00893120 A800A627 */   addiu     $a2, $sp, 0xA8
     /* 57A4 00893124 A800A38F */  lw         $v1, 0xA8($sp)
     /* 57A8 00893128 03006004 */  bltz       $v1, .L00893138

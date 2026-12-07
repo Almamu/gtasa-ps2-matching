@@ -140,7 +140,7 @@ glabel func_0088DE58
     /* 6AC 0088E02C 0000A2AF */  sw         $v0, 0x0($sp)
     /* 6B0 0088E030 4081A534 */  ori        $a1, $a1, 0x8140
     /* 6B4 0088E034 40000A24 */  addiu      $t2, $zero, 0x40
-    /* 6B8 0088E038 FAFD140C */  jal        sceSifCallRpc.NON_MATCHING
+    /* 6B8 0088E038 FAFD140C */  jal        sceSifCallRpc
     /* 6BC 0088E03C 2D584002 */   daddu     $t3, $s2, $zero
     /* 6C0 0088E040 59004012 */  beqz       $s2, .L0088E1A8
     /* 6C4 0088E044 60810234 */   ori       $v0, $zero, 0x8160
@@ -183,7 +183,7 @@ glabel func_0088DE58
     /* 744 0088E0C4 0000B0AF */  sw         $s0, 0x0($sp)
     /* 748 0088E0C8 C0400800 */  sll        $t0, $t0, 3
     /* 74C 0088E0CC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 750 0088E0D0 FAFD140C */  jal        sceSifCallRpc.NON_MATCHING
+    /* 750 0088E0D0 FAFD140C */  jal        sceSifCallRpc
     /* 754 0088E0D4 2D584002 */   daddu     $t3, $s2, $zero
     /* 758 0088E0D8 04004052 */  beql       $s2, $zero, .L0088E0EC
     /* 75C 0088E0DC 0C00028E */   lw        $v0, 0xC($s0)
@@ -235,7 +235,7 @@ glabel func_0088DE58
   .L0088E180:
     /* 800 0088E180 10000A24 */  addiu      $t2, $zero, 0x10
   .L0088E184:
-    /* 804 0088E184 FAFD140C */  jal        sceSifCallRpc.NON_MATCHING
+    /* 804 0088E184 FAFD140C */  jal        sceSifCallRpc
     /* 808 0088E188 2D584002 */   daddu     $t3, $s2, $zero
     /* 80C 0088E18C 04004012 */  beqz       $s2, .L0088E1A0
     /* 810 0088E190 40D9028E */   lw        $v0, %lo(D_0089D940)($s0)

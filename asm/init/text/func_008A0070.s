@@ -16,9 +16,9 @@ glabel func_008A0070
     /* 126FC 008A007C 00016129 */  slti       $at, $t3, 0x100
     /* 12700 008A0080 89002010 */  beqz       $at, .L008A02A8
     /* 12704 008A0084 80100B00 */   sll       $v0, $t3, 2
-    /* 12708 008A0088 8500033C */  lui        $v1, %hi(D_00854F40.NON_MATCHING)
+    /* 12708 008A0088 8500033C */  lui        $v1, %hi(D_00854F40)
     /* 1270C 008A008C 21504B00 */  addu       $t2, $v0, $t3
-    /* 12710 008A0090 404F6324 */  addiu      $v1, $v1, %lo(D_00854F40.NON_MATCHING)
+    /* 12710 008A0090 404F6324 */  addiu      $v1, $v1, %lo(D_00854F40)
     /* 12714 008A0094 01006225 */  addiu      $v0, $t3, 0x1
     /* 12718 008A0098 C81382A7 */  sh         $v0, 0x13C8($gp) /* Failed to symbolize address 0x0066C5B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1271C 008A009C 80100A00 */  sll        $v0, $t2, 2
@@ -29,8 +29,8 @@ glabel func_008A0070
     /* 12730 008A00B0 3D006010 */  beqz       $v1, .L008A01A8
     /* 12734 008A00B4 00000000 */   nop
     /* 12738 008A00B8 FFFFA530 */  andi       $a1, $a1, 0xFFFF
-    /* 1273C 008A00BC 7B00033C */  lui        $v1, %hi(D_007A8880.NON_MATCHING)
-    /* 12740 008A00C0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880.NON_MATCHING)
+    /* 1273C 008A00BC 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 12740 008A00C0 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
     /* 12744 008A00C4 80280500 */  sll        $a1, $a1, 2
     /* 12748 008A00C8 21186500 */  addu       $v1, $v1, $a1
     /* 1274C 008A00CC 3000A627 */  addiu      $a2, $sp, 0x30
@@ -94,8 +94,8 @@ glabel func_008A0070
   .L008A01A8:
     /* 12828 008A01A8 FFFFA330 */  andi       $v1, $a1, 0xFFFF
     /* 1282C 008A01AC 80280300 */  sll        $a1, $v1, 2
-    /* 12830 008A01B0 7B00033C */  lui        $v1, %hi(D_007A8880.NON_MATCHING)
-    /* 12834 008A01B4 80886324 */  addiu      $v1, $v1, %lo(D_007A8880.NON_MATCHING)
+    /* 12830 008A01B0 7B00033C */  lui        $v1, %hi(D_007A8880)
+    /* 12834 008A01B4 80886324 */  addiu      $v1, $v1, %lo(D_007A8880)
     /* 12838 008A01B8 21186500 */  addu       $v1, $v1, $a1
     /* 1283C 008A01BC 0000668C */  lw         $a2, 0x0($v1)
     /* 12840 008A01C0 1000A527 */  addiu      $a1, $sp, 0x10
@@ -156,7 +156,7 @@ glabel func_008A0070
     /* 1290C 008A028C 110043A0 */  sb         $v1, 0x11($v0)
     /* 12910 008A0290 1A008390 */  lbu        $v1, 0x1A($a0)
     /* 12914 008A0294 120043A0 */  sb         $v1, 0x12($v0)
-    /* 12918 008A0298 DC4F0F0C */  jal        func_003D3F70.NON_MATCHING
+    /* 12918 008A0298 DC4F0F0C */  jal        func_003D3F70
     /* 1291C 008A029C 0C008424 */   addiu     $a0, $a0, 0xC
     /* 12920 008A02A0 03000010 */  b          .L008A02B0
     /* 12924 008A02A4 01000224 */   addiu     $v0, $zero, 0x1

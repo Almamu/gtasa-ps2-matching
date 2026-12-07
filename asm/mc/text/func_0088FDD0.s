@@ -18,7 +18,7 @@ glabel func_0088FDD0
     /* 2464 0088FDE4 2D20A000 */  daddu      $a0, $a1, $zero
     /* 2468 0088FDE8 2D80E000 */  daddu      $s0, $a3, $zero
     /* 246C 0088FDEC 2D28C000 */  daddu      $a1, $a2, $zero
-    /* 2470 0088FDF0 805E0F0C */  jal        func_003D7A00.NON_MATCHING
+    /* 2470 0088FDF0 805E0F0C */  jal        func_003D7A00
     /* 2474 0088FDF4 2D300002 */   daddu     $a2, $s0, $zero
     /* 2478 0088FDF8 05004004 */  bltz       $v0, .L0088FE10
     /* 247C 0088FDFC 2A080202 */   slt       $at, $s0, $v0

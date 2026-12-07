@@ -20,7 +20,7 @@ glabel func_0088E8F0
     /* F8C 0088E90C 5000A727 */  addiu      $a3, $sp, 0x50
     /* F90 0088E910 3000A827 */  addiu      $t0, $sp, 0x30
     /* F94 0088E914 7800A927 */  addiu      $t1, $sp, 0x78
-    /* F98 0088E918 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* F98 0088E918 2A44150C */  jal        func_005510A8
     /* F9C 0088E91C 7400AA27 */   addiu     $t2, $sp, 0x74
     /* FA0 0088E920 05000324 */  addiu      $v1, $zero, 0x5
     /* FA4 0088E924 08004314 */  bne        $v0, $v1, .L0088E948
@@ -39,7 +39,7 @@ glabel func_0088E8F0
     /* FD4 0088E954 7C00A627 */  addiu      $a2, $sp, 0x7C
     /* FD8 0088E958 5000A727 */  addiu      $a3, $sp, 0x50
     /* FDC 0088E95C 3000A827 */  addiu      $t0, $sp, 0x30
-    /* FE0 0088E960 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* FE0 0088E960 2A44150C */  jal        func_005510A8
     /* FE4 0088E964 7000A927 */   addiu     $t1, $sp, 0x70
     /* FE8 0088E968 04000324 */  addiu      $v1, $zero, 0x4
     /* FEC 0088E96C 04004310 */  beq        $v0, $v1, .L0088E980
@@ -69,7 +69,7 @@ glabel func_0088E8F0
     /* 1044 0088E9C4 3000A827 */  addiu      $t0, $sp, 0x30
     /* 1048 0088E9C8 7000A927 */  addiu      $t1, $sp, 0x70
     /* 104C 0088E9CC 7800AA27 */  addiu      $t2, $sp, 0x78
-    /* 1050 0088E9D0 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 1050 0088E9D0 2A44150C */  jal        func_005510A8
     /* 1054 0088E9D4 7400AB27 */   addiu     $t3, $sp, 0x74
     /* 1058 0088E9D8 1D000010 */  b          .L0088EA50
     /* 105C 0088E9DC 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_0088E8F0
     /* 107C 0088E9FC 3000A827 */  addiu      $t0, $sp, 0x30
     /* 1080 0088EA00 7000A927 */  addiu      $t1, $sp, 0x70
     /* 1084 0088EA04 7800AA27 */  addiu      $t2, $sp, 0x78
-    /* 1088 0088EA08 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 1088 0088EA08 2A44150C */  jal        func_005510A8
     /* 108C 0088EA0C 6800AB27 */   addiu     $t3, $sp, 0x68
     /* 1090 0088EA10 0F000010 */  b          .L0088EA50
     /* 1094 0088EA14 00000000 */   nop
@@ -101,29 +101,29 @@ glabel func_0088E8F0
     /* 10BC 0088EA3C 3000A827 */  addiu      $t0, $sp, 0x30
     /* 10C0 0088EA40 7000A927 */  addiu      $t1, $sp, 0x70
     /* 10C4 0088EA44 7800AA27 */  addiu      $t2, $sp, 0x78
-    /* 10C8 0088EA48 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 10C8 0088EA48 2A44150C */  jal        func_005510A8
     /* 10CC 0088EA4C 6800AB27 */   addiu     $t3, $sp, 0x68
   .L0088EA50:
     /* 10D0 0088EA50 7400A28F */  lw         $v0, 0x74($sp)
     /* 10D4 0088EA54 00104230 */  andi       $v0, $v0, 0x1000
     /* 10D8 0088EA58 05004010 */  beqz       $v0, .L0088EA70
     /* 10DC 0088EA5C 00000000 */   nop
-    /* 10E0 0088EA60 CC2E0A0C */  jal        func_0028BB30.NON_MATCHING
+    /* 10E0 0088EA60 CC2E0A0C */  jal        func_0028BB30
     /* 10E4 0088EA64 7C00A48F */   lw        $a0, 0x7C($sp)
     /* 10E8 0088EA68 04000010 */  b          .L0088EA7C
     /* 10EC 0088EA6C 7800A0C7 */   lwc1      $f0, 0x78($sp)
   .L0088EA70:
-    /* 10F0 0088EA70 AC2E0A0C */  jal        func_0028BAB0.NON_MATCHING
+    /* 10F0 0088EA70 AC2E0A0C */  jal        func_0028BAB0
     /* 10F4 0088EA74 7C00A48F */   lw        $a0, 0x7C($sp)
     /* 10F8 0088EA78 7800A0C7 */  lwc1       $f0, 0x78($sp)
   .L0088EA7C:
     /* 10FC 0088EA7C 2D804000 */  daddu      $s0, $v0, $zero
     /* 1100 0088EA80 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 1104 0088EA84 A858130C */  jal        func_004D62A0.NON_MATCHING
+    /* 1104 0088EA84 A858130C */  jal        func_004D62A0
     /* 1108 0088EA88 180040E4 */   swc1      $f0, 0x18($v0)
     /* 110C 0088EA8C 040002AE */  sw         $v0, 0x4($s0)
     /* 1110 0088EA90 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1114 0088EA94 10410A0C */  jal        func_00290440.NON_MATCHING
+    /* 1114 0088EA94 10410A0C */  jal        func_00290440
     /* 1118 0088EA98 3000A527 */   addiu     $a1, $sp, 0x30
     /* 111C 0088EA9C 7400A28F */  lw         $v0, 0x74($sp)
     /* 1120 0088EAA0 0C004330 */  andi       $v1, $v0, 0xC

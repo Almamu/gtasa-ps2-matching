@@ -11,7 +11,7 @@ nonmatching func_008A15A0, 0xC
 
 glabel func_008A15A0
     /* 13C20 008A15A0 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 13C24 008A15A4 78010408 */  j          func_001005E0.NON_MATCHING
+    /* 13C24 008A15A4 78010408 */  j          func_001005E0
     /* 13C28 008A15A8 2D280000 */   daddu     $a1, $zero, $zero
 endlabel func_008A15A0
     /* 13C2C 008A15AC 00000000 */  nop

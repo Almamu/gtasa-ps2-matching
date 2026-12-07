@@ -25,7 +25,7 @@ glabel func_008A1C30
     /* 142E0 008A1C60 00000000 */   nop
     /* 142E4 008A1C64 A81A828F */  lw         $v0, 0x1AA8($gp) /* Failed to symbolize address 0x0066CC98 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 142E8 008A1C68 0000428C */  lw         $v0, 0x0($v0)
-    /* 142EC 008A1C6C 2C39150C */  jal        memcpy.NON_MATCHING
+    /* 142EC 008A1C6C 2C39150C */  jal        memcpy
     /* 142F0 008A1C70 21204700 */   addu      $a0, $v0, $a3
     /* 142F4 008A1C74 B01A838F */  lw         $v1, 0x1AB0($gp) /* Failed to symbolize address 0x0066CCA0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 142F8 008A1C78 00046324 */  addiu      $v1, $v1, 0x400

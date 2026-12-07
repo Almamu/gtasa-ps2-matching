@@ -13,8 +13,8 @@ glabel func_0089C700
     /* ED80 0089C700 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* ED84 0089C704 0000BFFF */  sd         $ra, 0x0($sp)
     /* ED88 0089C708 0400A58C */  lw         $a1, 0x4($a1)
-    /* ED8C 0089C70C 343E150C */  jal        func_0054F8D0.NON_MATCHING
-    /* ED90 0089C710 A4DC8427 */   addiu     $a0, $gp, %gp_rel(D_00668E94.NON_MATCHING)
+    /* ED8C 0089C70C 343E150C */  jal        func_0054F8D0
+    /* ED90 0089C710 A4DC8427 */   addiu     $a0, $gp, %gp_rel(D_00668E94)
     /* ED94 0089C714 0000BFDF */  ld         $ra, 0x0($sp)
     /* ED98 0089C718 01000224 */  addiu      $v0, $zero, 0x1
     /* ED9C 0089C71C 0800E003 */  jr         $ra

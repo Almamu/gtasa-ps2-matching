@@ -13,7 +13,7 @@ glabel func_0088F9D0
     /* 2050 0088F9D0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2054 0088F9D4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2058 0088F9D8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 205C 0088F9DC ACE70D0C */  jal        func_00379EB0.NON_MATCHING
+    /* 205C 0088F9DC ACE70D0C */  jal        func_00379EB0
     /* 2060 0088F9E0 2D808000 */   daddu     $s0, $a0, $zero
     /* 2064 0088F9E4 2D100002 */  daddu      $v0, $s0, $zero
     /* 2068 0088F9E8 1000BFDF */  ld         $ra, 0x10($sp)

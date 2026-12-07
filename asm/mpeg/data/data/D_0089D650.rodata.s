@@ -18,5 +18,5 @@ dlabel D_0089D650
     /* FCF0 0089D670 002E8900 */ .word func_00892E00
     /* FCF4 0089D674 E82F8900 */ .word func_00892FE8
     /* FCF8 0089D678 F82F8900 */ .word func_00892FF8
-    /* FCFC 0089D67C 00000000 */ .word elf_header_VRAM
+    /* FCFC 0089D67C 00000000 */ .word 0x00000000
 enddlabel D_0089D650

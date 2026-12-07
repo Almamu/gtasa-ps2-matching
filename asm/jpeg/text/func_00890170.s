@@ -158,7 +158,7 @@ glabel func_00890170
     /* 29FC 0089037C EEFF4014 */  bnez       $v0, .L00890338
     /* 2A00 00890380 00048426 */   addiu     $a0, $s4, 0x400
     /* 2A04 00890384 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2A08 00890388 9A39150C */  jal        memset.NON_MATCHING
+    /* 2A08 00890388 9A39150C */  jal        memset
     /* 2A0C 0089038C 00010624 */   addiu     $a2, $zero, 0x100
     /* 2A10 00890390 C000A393 */  lbu        $v1, 0xC0($sp)
     /* 2A14 00890394 0F001224 */  addiu      $s2, $zero, 0xF

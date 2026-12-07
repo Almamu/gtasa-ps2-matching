@@ -18,7 +18,7 @@ glabel func_00894D50
     /* 73E4 00894D64 C801B127 */  addiu      $s1, $sp, 0x1C8
     /* 73E8 00894D68 2D808000 */  daddu      $s0, $a0, $zero
     /* 73EC 00894D6C 4C02A2AF */  sw         $v0, 0x24C($sp)
-    /* 73F0 00894D70 FC00130C */  jal        func_004C03F0.NON_MATCHING
+    /* 73F0 00894D70 FC00130C */  jal        func_004C03F0
     /* 73F4 00894D74 2D202002 */   daddu     $a0, $s1, $zero
     /* 73F8 00894D78 2D202002 */  daddu      $a0, $s1, $zero
     /* 73FC 00894D7C B804118E */  lw         $s1, 0x4B8($s0)
@@ -29,7 +29,7 @@ glabel func_00894D50
     /* 7410 00894D90 2C00428C */  lw         $v0, 0x2C($v0)
     /* 7414 00894D94 C401A2A3 */  sb         $v0, 0x1C4($sp)
     /* 7418 00894D98 0400258E */  lw         $a1, 0x4($s1)
-    /* 741C 00894D9C 2C39150C */  jal        memcpy.NON_MATCHING
+    /* 741C 00894D9C 2C39150C */  jal        memcpy
     /* 7420 00894DA0 78000624 */   addiu     $a2, $zero, 0x78
     /* 7424 00894DA4 20002382 */  lb         $v1, 0x20($s1)
     /* 7428 00894DA8 8C010224 */  addiu      $v0, $zero, 0x18C
@@ -42,7 +42,7 @@ glabel func_00894D50
     /* 7444 00894DC4 4400B127 */  addiu      $s1, $sp, 0x44
     /* 7448 00894DC8 4002A3A3 */  sb         $v1, 0x240($sp)
     /* 744C 00894DCC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 7450 00894DD0 1859150C */  jal        func_00556460.NON_MATCHING
+    /* 7450 00894DD0 1859150C */  jal        func_00556460
     /* 7454 00894DD4 4802A2AF */   sw        $v0, 0x248($sp)
     /* 7458 00894DD8 2D280002 */  daddu      $a1, $s0, $zero
     /* 745C 00894DDC 4C51220C */  jal        func_00894530
@@ -57,7 +57,7 @@ glabel func_00894D50
     /* 7480 00894E00 2D202002 */  daddu      $a0, $s1, $zero
     /* 7484 00894E04 504CA524 */  addiu      $a1, $a1, %lo(func_00894C50)
     /* 7488 00894E08 1C000624 */  addiu      $a2, $zero, 0x1C
-    /* 748C 00894E0C FC58150C */  jal        func_005563F0.NON_MATCHING
+    /* 748C 00894E0C FC58150C */  jal        func_005563F0
     /* 7490 00894E10 0D000724 */   addiu     $a3, $zero, 0xD
     /* 7494 00894E14 4C02A427 */  addiu      $a0, $sp, 0x24C
     /* 7498 00894E18 2039220C */  jal        func_0088E480

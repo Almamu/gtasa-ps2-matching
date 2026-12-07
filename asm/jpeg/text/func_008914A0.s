@@ -24,11 +24,11 @@ glabel func_008914A0
     /* 3B4C 008914CC 1000B17F */  sq         $s1, 0x10($sp)
     /* 3B50 008914D0 0000B07F */  sq         $s0, 0x0($sp)
     /* 3B54 008914D4 5C01928C */  lw         $s2, 0x15C($a0)
-    /* 3B58 008914D8 9A39150C */  jal        memset.NON_MATCHING
+    /* 3B58 008914D8 9A39150C */  jal        memset
     /* 3B5C 008914DC 9C00A427 */   addiu     $a0, $sp, 0x9C
     /* 3B60 008914E0 9800A427 */  addiu      $a0, $sp, 0x98
     /* 3B64 008914E4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3B68 008914E8 9A39150C */  jal        memset.NON_MATCHING
+    /* 3B68 008914E8 9A39150C */  jal        memset
     /* 3B6C 008914EC 04000624 */   addiu     $a2, $zero, 0x4
     /* 3B70 008914F0 E400638E */  lw         $v1, 0xE4($s3)
     /* 3B74 008914F4 2A080300 */  slt        $at, $zero, $v1

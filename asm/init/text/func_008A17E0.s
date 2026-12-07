@@ -10,10 +10,10 @@
 nonmatching func_008A17E0, 0x14
 
 glabel func_008A17E0
-    /* 13E60 008A17E0 8700043C */  lui        $a0, %hi(D_00876A90.NON_MATCHING)
+    /* 13E60 008A17E0 8700043C */  lui        $a0, %hi(D_00876A90)
     /* 13E64 008A17E4 34000524 */  addiu      $a1, $zero, 0x34
-    /* 13E68 008A17E8 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90.NON_MATCHING)
-    /* 13E6C 008A17EC 905F1508 */  j          func_00557E40.NON_MATCHING
+    /* 13E68 008A17E8 906A8424 */  addiu      $a0, $a0, %lo(D_00876A90)
+    /* 13E6C 008A17EC 905F1508 */  j          func_00557E40
     /* 13E70 008A17F0 05000624 */   addiu     $a2, $zero, 0x5
 endlabel func_008A17E0
     /* 13E74 008A17F4 00000000 */  nop

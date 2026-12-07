@@ -7,8 +7,8 @@
 nonmatching D_008A2F60
 
 dlabel D_008A2F60
-    /* 155E0 008A2F60 00000000 */ .word elf_header_VRAM
-    /* 155E4 008A2F64 00000000 */ .word elf_header_VRAM
-    /* 155E8 008A2F68 00000000 */ .word elf_header_VRAM
-    /* 155EC 008A2F6C 00000000 */ .word elf_header_VRAM
+    /* 155E0 008A2F60 00000000 */ .word 0x00000000
+    /* 155E4 008A2F64 00000000 */ .word 0x00000000
+    /* 155E8 008A2F68 00000000 */ .word 0x00000000
+    /* 155EC 008A2F6C 00000000 */ .word 0x00000000
 enddlabel D_008A2F60

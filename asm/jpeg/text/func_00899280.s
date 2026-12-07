@@ -42,7 +42,7 @@ glabel func_00899280
     /* B970 008992F0 500002AE */  sw         $v0, 0x50($s0)
     /* B974 008992F4 2D280000 */  daddu      $a1, $zero, $zero
     /* B978 008992F8 5000048E */  lw         $a0, 0x50($s0)
-    /* B97C 008992FC 9A39150C */  jal        memset.NON_MATCHING
+    /* B97C 008992FC 9A39150C */  jal        memset
     /* B980 00899300 00010624 */   addiu     $a2, $zero, 0x100
     /* B984 00899304 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* B988 00899308 01003126 */  addiu      $s1, $s1, 0x1

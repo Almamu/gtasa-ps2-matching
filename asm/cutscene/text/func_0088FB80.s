@@ -19,17 +19,17 @@ glabel func_0088FB80
     /* 2218 0088FB98 3000B27F */  sq         $s2, 0x30($sp)
     /* 221C 0088FB9C 2000B17F */  sq         $s1, 0x20($sp)
     /* 2220 0088FBA0 1000B07F */  sq         $s0, 0x10($sp)
-    /* 2224 0088FBA4 0C70130C */  jal        func_004DC030.NON_MATCHING
+    /* 2224 0088FBA4 0C70130C */  jal        func_004DC030
     /* 2228 0088FBA8 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 222C 0088FBAC 800F838F */  lw         $v1, 0xF80($gp) /* Failed to symbolize address 0x0066C170 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2230 0088FBB0 01000624 */  addiu      $a2, $zero, 0x1
     /* 2234 0088FBB4 0A006614 */  bne        $v1, $a2, .L0088FBE0
     /* 2238 0088FBB8 00000000 */   nop
-    /* 223C 0088FBBC 20EE090C */  jal        func_0027B880.NON_MATCHING
+    /* 223C 0088FBBC 20EE090C */  jal        func_0027B880
     /* 2240 0088FBC0 00000000 */   nop
     /* 2244 0088FBC4 D83A220C */  jal        func_0088EB60
     /* 2248 0088FBC8 00000000 */   nop
-    /* 224C 0088FBCC 34EE090C */  jal        func_0027B8D0.NON_MATCHING
+    /* 224C 0088FBCC 34EE090C */  jal        func_0027B8D0
     /* 2250 0088FBD0 00000000 */   nop
     /* 2254 0088FBD4 F2000010 */  b          .L0088FFA0
     /* 2258 0088FBD8 00000000 */   nop
@@ -66,14 +66,14 @@ glabel func_0088FB80
     /* 22C8 0088FC48 09000010 */  b          .L0088FC70
     /* 22CC 0088FC4C C81A83AF */   sw        $v1, 0x1AC8($gp) /* Failed to symbolize address 0x0066CCB8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L0088FC50:
-    /* 22D0 0088FC50 38008527 */  addiu      $a1, $gp, %gp_rel(D_0066B228.NON_MATCHING)
-    /* 22D4 0088FC54 C01A8427 */  addiu      $a0, $gp, %gp_rel(D_0066CCB0.NON_MATCHING)
-    /* 22D8 0088FC58 B044150C */  jal        func_005512C0.NON_MATCHING
+    /* 22D0 0088FC50 38008527 */  addiu      $a1, $gp, %gp_rel(D_0066B228)
+    /* 22D4 0088FC54 C01A8427 */  addiu      $a0, $gp, %gp_rel(D_0066CCB0)
+    /* 22D8 0088FC58 B044150C */  jal        func_005512C0
     /* 22DC 0088FC5C C81A80AF */   sw        $zero, 0x1AC8($gp) /* Failed to symbolize address 0x0066CCB8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 22E0 0088FC60 03004010 */  beqz       $v0, .L0088FC70
-    /* 22E4 0088FC64 8900043C */   lui       $a0, %hi(D_00889D80.NON_MATCHING)
-    /* 22E8 0088FC68 A804160C */  jal        func_005812A0.NON_MATCHING
-    /* 22EC 0088FC6C 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80.NON_MATCHING)
+    /* 22E4 0088FC64 8900043C */   lui       $a0, %hi(D_00889D80)
+    /* 22E8 0088FC68 A804160C */  jal        func_005812A0
+    /* 22EC 0088FC6C 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
   .L0088FC70:
     /* 22F0 0088FC70 880F8393 */  lbu        $v1, 0xF88($gp) /* Failed to symbolize address 0x0066C178 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 22F4 0088FC74 CA006010 */  beqz       $v1, .L0088FFA0
@@ -111,7 +111,7 @@ glabel func_0088FB80
     /* 2370 0088FCF0 2B087000 */  sltu       $at, $v1, $s0
     /* 2374 0088FCF4 06002010 */  beqz       $at, .L0088FD10
     /* 2378 0088FCF8 00000000 */   nop
-    /* 237C 0088FCFC C8550F0C */  jal        func_003D5720.NON_MATCHING
+    /* 237C 0088FCFC C8550F0C */  jal        func_003D5720
     /* 2380 0088FD00 00000000 */   nop
     /* 2384 0088FD04 680020A2 */  sb         $zero, 0x68($s1)
     /* 2388 0088FD08 01000324 */  addiu      $v1, $zero, 0x1
@@ -130,7 +130,7 @@ glabel func_0088FB80
     /* 23B8 0088FD38 69002392 */  lbu        $v1, 0x69($s1)
     /* 23BC 0088FD3C 06006014 */  bnez       $v1, .L0088FD58
     /* 23C0 0088FD40 00000000 */   nop
-    /* 23C4 0088FD44 80550F0C */  jal        func_003D5600.NON_MATCHING
+    /* 23C4 0088FD44 80550F0C */  jal        func_003D5600
     /* 23C8 0088FD48 00000000 */   nop
     /* 23CC 0088FD4C 01000324 */  addiu      $v1, $zero, 0x1
     /* 23D0 0088FD50 680023A2 */  sb         $v1, 0x68($s1)
@@ -156,12 +156,12 @@ glabel func_0088FB80
     /* 2418 0088FD98 15002010 */  beqz       $at, .L0088FDF0
     /* 241C 0088FD9C 00000000 */   nop
     /* 2420 0088FDA0 8900023C */  lui        $v0, %hi(D_00894AD0)
-    /* 2424 0088FDA4 6A00043C */  lui        $a0, %hi(D_0069F390.NON_MATCHING)
+    /* 2424 0088FDA4 6A00043C */  lui        $a0, %hi(D_0069F390)
     /* 2428 0088FDA8 C0180500 */  sll        $v1, $a1, 3
     /* 242C 0088FDAC D04A4224 */  addiu      $v0, $v0, %lo(D_00894AD0)
     /* 2430 0088FDB0 21284300 */  addu       $a1, $v0, $v1
-    /* 2434 0088FDB4 643B060C */  jal        func_0018ED90.NON_MATCHING
-    /* 2438 0088FDB8 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390.NON_MATCHING)
+    /* 2434 0088FDB4 643B060C */  jal        func_0018ED90
+    /* 2438 0088FDB8 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
     /* 243C 0088FDBC DC1A858F */  lw         $a1, 0x1ADC($gp) /* Failed to symbolize address 0x0066CCCC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2440 0088FDC0 8900033C */  lui        $v1, %hi(D_00894DD0)
     /* 2444 0088FDC4 2D204000 */  daddu      $a0, $v0, $zero
@@ -170,7 +170,7 @@ glabel func_0088FB80
     /* 2450 0088FDD0 80100500 */  sll        $v0, $a1, 2
     /* 2454 0088FDD4 21106200 */  addu       $v0, $v1, $v0
     /* 2458 0088FDD8 0000458C */  lw         $a1, 0x0($v0)
-    /* 245C 0088FDDC 2C2E060C */  jal        func_0018B8B0.NON_MATCHING
+    /* 245C 0088FDDC 2C2E060C */  jal        func_0018B8B0
     /* 2460 0088FDE0 2D38C000 */   daddu     $a3, $a2, $zero
     /* 2464 0088FDE4 DC1A838F */  lw         $v1, 0x1ADC($gp) /* Failed to symbolize address 0x0066CCCC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2468 0088FDE8 01006324 */  addiu      $v1, $v1, 0x1
@@ -194,15 +194,15 @@ glabel func_0088FB80
     /* 24A8 0088FE28 1800848C */  lw         $a0, 0x18($a0)
     /* 24AC 0088FE2C 21184500 */  addu       $v1, $v0, $a1
     /* 24B0 0088FE30 7C00A627 */  addiu      $a2, $sp, 0x7C
-    /* 24B4 0088FE34 6800023C */  lui        $v0, %hi(D_00685D10.NON_MATCHING)
+    /* 24B4 0088FE34 6800023C */  lui        $v0, %hi(D_00685D10)
     /* 24B8 0088FE38 8900053C */  lui        $a1, %hi(func_0088F440)
-    /* 24BC 0088FE3C 105D4224 */  addiu      $v0, $v0, %lo(D_00685D10.NON_MATCHING)
+    /* 24BC 0088FE3C 105D4224 */  addiu      $v0, $v0, %lo(D_00685D10)
     /* 24C0 0088FE40 00190300 */  sll        $v1, $v1, 4
     /* 24C4 0088FE44 21884300 */  addu       $s1, $v0, $v1
     /* 24C8 0088FE48 40F4A524 */  addiu      $a1, $a1, %lo(func_0088F440)
     /* 24CC 0088FE4C E4C734C6 */  lwc1       $f20, -0x381C($s1)
     /* 24D0 0088FE50 E4C73226 */  addiu      $s2, $s1, -0x381C
-    /* 24D4 0088FE54 72E40D0C */  jal        func_003791C8.NON_MATCHING
+    /* 24D4 0088FE54 72E40D0C */  jal        func_003791C8
     /* 24D8 0088FE58 7C00B4E7 */   swc1      $f20, 0x7C($sp)
     /* 24DC 0088FE5C A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 24E0 0088FE60 00008344 */  mtc1       $v1, $f0
@@ -241,14 +241,14 @@ glabel func_0088FB80
   .L0088FED8:
     /* 2558 0088FED8 041B8393 */  lbu        $v1, 0x1B04($gp) /* Failed to symbolize address 0x0066CCF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 255C 0088FEDC 30006010 */  beqz       $v1, .L0088FFA0
-    /* 2560 0088FEE0 40008527 */   addiu     $a1, $gp, %gp_rel(D_0066B230.NON_MATCHING)
-    /* 2564 0088FEE4 B044150C */  jal        func_005512C0.NON_MATCHING
-    /* 2568 0088FEE8 C01A8427 */   addiu     $a0, $gp, %gp_rel(D_0066CCB0.NON_MATCHING)
+    /* 2560 0088FEE0 40008527 */   addiu     $a1, $gp, %gp_rel(D_0066B230)
+    /* 2564 0088FEE4 B044150C */  jal        func_005512C0
+    /* 2568 0088FEE8 C01A8427 */   addiu     $a0, $gp, %gp_rel(D_0066CCB0)
     /* 256C 0088FEEC 2C004010 */  beqz       $v0, .L0088FFA0
     /* 2570 0088FEF0 7000013C */   lui       $at, (0x700000 >> 16)
-    /* 2574 0088FEF4 7000043C */  lui        $a0, %hi(D_006FE7B0.NON_MATCHING)
+    /* 2574 0088FEF4 7000043C */  lui        $a0, %hi(D_006FE7B0)
     /* 2578 0088FEF8 89E62690 */  lbu        $a2, -0x1977($at)
-    /* 257C 0088FEFC B0E78424 */  addiu      $a0, $a0, %lo(D_006FE7B0.NON_MATCHING)
+    /* 257C 0088FEFC B0E78424 */  addiu      $a0, $a0, %lo(D_006FE7B0)
     /* 2580 0088FF00 11000324 */  addiu      $v1, $zero, 0x11
     /* 2584 0088FF04 C0280600 */  sll        $a1, $a2, 3
     /* 2588 0088FF08 2128A600 */  addu       $a1, $a1, $a2
@@ -262,9 +262,9 @@ glabel func_0088FB80
     /* 25A8 0088FF28 800F848F */  lw         $a0, 0xF80($gp) /* Failed to symbolize address 0x0066C170 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 25AC 0088FF2C 02000324 */  addiu      $v1, $zero, 0x2
     /* 25B0 0088FF30 1B008314 */  bne        $a0, $v1, .L0088FFA0
-    /* 25B4 0088FF34 7000043C */   lui       $a0, %hi(D_006FE630.NON_MATCHING)
-    /* 25B8 0088FF38 A06B080C */  jal        func_0021AE80.NON_MATCHING
-    /* 25BC 0088FF3C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630.NON_MATCHING)
+    /* 25B4 0088FF34 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 25B8 0088FF38 A06B080C */  jal        func_0021AE80
+    /* 25BC 0088FF3C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 25C0 0088FF40 E8030326 */  addiu      $v1, $s0, 0x3E8
     /* 25C4 0088FF44 2B084300 */  sltu       $at, $v0, $v1
     /* 25C8 0088FF48 0B002010 */  beqz       $at, .L0088FF78
@@ -273,14 +273,14 @@ glabel func_0088FB80
     /* 25D4 0088FF54 08004014 */  bnez       $v0, .L0088FF78
     /* 25D8 0088FF58 803F023C */   lui       $v0, (0x3F800000 >> 16)
     /* 25DC 0088FF5C 01000324 */  addiu      $v1, $zero, 0x1
-    /* 25E0 0088FF60 7000043C */  lui        $a0, %hi(D_006FE630.NON_MATCHING)
+    /* 25E0 0088FF60 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 25E4 0088FF64 0C1B83A3 */  sb         $v1, 0x1B0C($gp) /* Failed to symbolize address 0x0066CCFC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 25E8 0088FF68 00608244 */  mtc1       $v0, $f12
-    /* 25EC 0088FF6C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630.NON_MATCHING)
-    /* 25F0 0088FF70 486A080C */  jal        func_0021A920.NON_MATCHING
+    /* 25EC 0088FF6C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 25F0 0088FF70 486A080C */  jal        func_0021A920
     /* 25F4 0088FF74 2D280000 */   daddu     $a1, $zero, $zero
   .L0088FF78:
-    /* 25F8 0088FF78 54120C0C */  jal        func_00304950.NON_MATCHING
+    /* 25F8 0088FF78 54120C0C */  jal        func_00304950
     /* 25FC 0088FF7C 00000000 */   nop
     /* 2600 0088FF80 07004010 */  beqz       $v0, .L0088FFA0
     /* 2604 0088FF84 00000000 */   nop

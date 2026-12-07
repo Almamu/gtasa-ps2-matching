@@ -13,11 +13,11 @@ glabel func_00897610
     /* 9C90 00897610 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 9C94 00897614 2000BFFF */  sd         $ra, 0x20($sp)
     /* 9C98 00897618 1000B17F */  sq         $s1, 0x10($sp)
-    /* 9C9C 0089761C D49E090C */  jal        func_00267B50.NON_MATCHING
+    /* 9C9C 0089761C D49E090C */  jal        func_00267B50
     /* 9CA0 00897620 0000B07F */   sq        $s0, 0x0($sp)
-    /* 9CA4 00897624 7000103C */  lui        $s0, %hi(D_00702000.NON_MATCHING)
+    /* 9CA4 00897624 7000103C */  lui        $s0, %hi(D_00702000)
     /* 9CA8 00897628 2D880000 */  daddu      $s1, $zero, $zero
-    /* 9CAC 0089762C 00201026 */  addiu      $s0, $s0, %lo(D_00702000.NON_MATCHING)
+    /* 9CAC 0089762C 00201026 */  addiu      $s0, $s0, %lo(D_00702000)
   .L00897630:
     /* 9CB0 00897630 2D200002 */  daddu      $a0, $s0, $zero
     /* 9CB4 00897634 AC3A220C */  jal        func_0088EAB0

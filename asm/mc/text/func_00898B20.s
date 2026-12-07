@@ -15,8 +15,8 @@ glabel func_00898B20
     /* B1A8 00898B28 1000B17F */  sq         $s1, 0x10($sp)
     /* B1AC 00898B2C 0000B07F */  sq         $s0, 0x0($sp)
     /* B1B0 00898B30 2D880000 */  daddu      $s1, $zero, $zero
-    /* B1B4 00898B34 8200103C */  lui        $s0, %hi(D_0081AED0.NON_MATCHING)
-    /* B1B8 00898B38 D0AE1026 */  addiu      $s0, $s0, %lo(D_0081AED0.NON_MATCHING)
+    /* B1B4 00898B34 8200103C */  lui        $s0, %hi(D_0081AED0)
+    /* B1B8 00898B38 D0AE1026 */  addiu      $s0, $s0, %lo(D_0081AED0)
     /* B1BC 00898B3C 00000000 */  nop
   .L00898B40:
     /* B1C0 00898B40 2D200002 */  daddu      $a0, $s0, $zero

@@ -12,7 +12,7 @@ nonmatching func_00891B80, 0x100
 glabel func_00891B80
     /* 4200 00891B80 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 4204 00891B84 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 4208 00891B88 8006040C */  jal        func_00101A00.NON_MATCHING
+    /* 4208 00891B88 8006040C */  jal        func_00101A00
     /* 420C 00891B8C BC080424 */   addiu     $a0, $zero, 0x8BC
     /* 4210 00891B90 FC0282AF */  sw         $v0, 0x2FC($gp) /* Failed to symbolize address 0x0066B4EC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 4214 00891B94 2D380000 */  daddu      $a3, $zero, $zero
@@ -66,11 +66,11 @@ glabel func_00891B80
     /* 42D0 00891C50 3400C624 */   addiu     $a2, $a2, 0x34
     /* 42D4 00891C54 2047220C */  jal        func_00891C80
     /* 42D8 00891C58 00000000 */   nop
-    /* 42DC 00891C5C 9C05040C */  jal        func_00101670.NON_MATCHING
+    /* 42DC 00891C5C 9C05040C */  jal        func_00101670
     /* 42E0 00891C60 18000424 */   addiu     $a0, $zero, 0x18
     /* 42E4 00891C64 CC47220C */  jal        func_00891F30
     /* 42E8 00891C68 00000000 */   nop
-    /* 42EC 00891C6C B005040C */  jal        func_001016C0.NON_MATCHING
+    /* 42EC 00891C6C B005040C */  jal        func_001016C0
     /* 42F0 00891C70 00000000 */   nop
     /* 42F4 00891C74 0000BFDF */  ld         $ra, 0x0($sp)
     /* 42F8 00891C78 0800E003 */  jr         $ra

@@ -7,8 +7,8 @@
 nonmatching D_008A32D0
 
 dlabel D_008A32D0
-    /* 15950 008A32D0 00000000 */ .word elf_header_VRAM
-    /* 15954 008A32D4 00000000 */ .word elf_header_VRAM
-    /* 15958 008A32D8 00000000 */ .word elf_header_VRAM
-    /* 1595C 008A32DC 00000000 */ .word elf_header_VRAM
+    /* 15950 008A32D0 00000000 */ .word 0x00000000
+    /* 15954 008A32D4 00000000 */ .word 0x00000000
+    /* 15958 008A32D8 00000000 */ .word 0x00000000
+    /* 1595C 008A32DC 00000000 */ .word 0x00000000
 enddlabel D_008A32D0

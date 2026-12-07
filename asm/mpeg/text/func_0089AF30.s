@@ -29,23 +29,23 @@ glabel func_0089AF30
     /* D5EC 0089AF6C 2D380002 */  daddu      $a3, $s0, $zero
     /* D5F0 0089AF70 04000424 */  addiu      $a0, $zero, 0x4
     /* D5F4 0089AF74 21904300 */  addu       $s2, $v0, $v1
-    /* D5F8 0089AF78 50000C0C */  jal        func_00300140.NON_MATCHING
+    /* D5F8 0089AF78 50000C0C */  jal        func_00300140
     /* D5FC 0089AF7C 2D304002 */   daddu     $a2, $s2, $zero
     /* D600 0089AF80 0B000010 */  b          .L0089AFB0
     /* D604 0089AF84 2D984000 */   daddu     $s3, $v0, $zero
   .L0089AF88:
     /* D608 0089AF88 0F00023C */  lui        $v0, (0xF4240 >> 16)
-    /* D60C 0089AF8C 46F2140C */  jal        DelayThread.NON_MATCHING
+    /* D60C 0089AF8C 46F2140C */  jal        DelayThread
     /* D610 0089AF90 40424434 */   ori       $a0, $v0, (0xF4240 & 0xFFFF)
     /* D614 0089AF94 04000424 */  addiu      $a0, $zero, 0x4
     /* D618 0089AF98 2D282002 */  daddu      $a1, $s1, $zero
     /* D61C 0089AF9C 2D304002 */  daddu      $a2, $s2, $zero
-    /* D620 0089AFA0 50000C0C */  jal        func_00300140.NON_MATCHING
+    /* D620 0089AFA0 50000C0C */  jal        func_00300140
     /* D624 0089AFA4 2D380002 */   daddu     $a3, $s0, $zero
     /* D628 0089AFA8 2D984000 */  daddu      $s3, $v0, $zero
     /* D62C 0089AFAC 00000000 */  nop
   .L0089AFB0:
-    /* D630 0089AFB0 98000C0C */  jal        func_00300260.NON_MATCHING
+    /* D630 0089AFB0 98000C0C */  jal        func_00300260
     /* D634 0089AFB4 04000424 */   addiu     $a0, $zero, 0x4
     /* D638 0089AFB8 F3FF4014 */  bnez       $v0, .L0089AF88
     /* D63C 0089AFBC 00000000 */   nop

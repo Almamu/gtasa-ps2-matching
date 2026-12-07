@@ -41,7 +41,7 @@ options:
 
 segments:
   # MWo3 header: id, load address, section sizes, static initialiser table
-  - [0x0, databin, fileload_header] # its .bin lands in assets/, shared by every target: the name must be unique
+  - [0x0, databin, fileload_header] # build.py links asm/fileload/headers/fileload_header.s (tools/gen-headers.py) in its place
 
   - name: fileload
     type: code

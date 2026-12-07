@@ -48,10 +48,10 @@ glabel func_008917A0
     /* 3EAC 0089182C D400A827 */  addiu      $t0, $sp, 0xD4
     /* 3EB0 00891830 D000A927 */  addiu      $t1, $sp, 0xD0
     /* 3EB4 00891834 CC00AA27 */  addiu      $t2, $sp, 0xCC
-    /* 3EB8 00891838 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 3EB8 00891838 2A44150C */  jal        func_005510A8
     /* 3EBC 0089183C C800AB27 */   addiu     $t3, $sp, 0xC8
     /* 3EC0 00891840 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 3EC4 00891844 1048150C */  jal        func_00552040.NON_MATCHING
+    /* 3EC4 00891844 1048150C */  jal        func_00552040
     /* 3EC8 00891848 22000524 */   addiu     $a1, $zero, 0x22
     /* 3ECC 0089184C 04004010 */  beqz       $v0, .L00891860
     /* 3ED0 00891850 00000000 */   nop
@@ -79,7 +79,7 @@ glabel func_008917A0
     /* 3F24 008918A4 A400A98F */  lw         $t1, 0xA4($sp)
     /* 3F28 008918A8 C400B2C7 */  lwc1       $f18, 0xC4($sp)
     /* 3F2C 008918AC C000B3C7 */  lwc1       $f19, 0xC0($sp)
-    /* 3F30 008918B0 CCEE120C */  jal        func_004BBB30.NON_MATCHING
+    /* 3F30 008918B0 CCEE120C */  jal        func_004BBB30
     /* 3F34 008918B4 2D504000 */   daddu     $t2, $v0, $zero
     /* 3F38 008918B8 1C14848F */  lw         $a0, 0x141C($gp) /* Failed to symbolize address 0x0066C60C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3F3C 008918BC 0400838C */  lw         $v1, 0x4($a0)

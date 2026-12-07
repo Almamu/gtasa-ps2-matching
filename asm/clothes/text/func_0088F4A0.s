@@ -19,9 +19,9 @@ glabel func_0088F4A0
     /* 1B38 0088F4B8 10000392 */  lbu        $v1, 0x10($s0)
     /* 1B3C 0088F4BC 06006010 */  beqz       $v1, .L0088F4D8
     /* 1B40 0088F4C0 00000000 */   nop
-    /* 1B44 0088F4C4 F806040C */  jal        func_00101BE0.NON_MATCHING
+    /* 1B44 0088F4C4 F806040C */  jal        func_00101BE0
     /* 1B48 0088F4C8 0000048E */   lw        $a0, 0x0($s0)
-    /* 1B4C 0088F4CC F806040C */  jal        func_00101BE0.NON_MATCHING
+    /* 1B4C 0088F4CC F806040C */  jal        func_00101BE0
     /* 1B50 0088F4D0 0400048E */   lw        $a0, 0x4($s0)
     /* 1B54 0088F4D4 00000000 */  nop
   .L0088F4D8:

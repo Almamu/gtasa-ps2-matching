@@ -1,7 +1,8 @@
 # Builds every executable from the committed disassembly and decompiled units, and checks each one matches: without
-# the game, against the sha1 in its config (tools/build.py). Also builds the non-matching executables (--nonmatching).
+# the game, against the sha1 in its config (tools/build.py).
 # The toolchain and SDK come from gtasa-ps2-buildtools.zip (tools/package-deps.py), checked against
-# tools/deps-zip.sha256.
+# tools/deps-zip.sha256. The Nix store (devenv's toolchain), devenv's Python and the assembled objects are cached:
+# objects are rebuilt only when their asm's content changes (build/asm-objects.json).
 name: build
 
 on:
@@ -19,8 +20,18 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: cachix/install-nix-action@v31
+      - name: cache the Nix store
+        uses: nix-community/cache-nix-action@v6
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('devenv.nix', 'devenv.lock', 'devenv.yaml', 'requirements.txt') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
       - name: devenv
         run: nix profile install nixpkgs#devenv
+      - name: cache devenv's environment
+        uses: actions/cache@v4
+        with:
+          path: .devenv
+          key: devenv-${{ runner.os }}-${{ hashFiles('devenv.nix', 'devenv.lock', 'devenv.yaml', 'requirements.txt') }}
 
       - name: cache the build tools
         id: deps-cache
@@ -43,7 +54,15 @@ jobs:
           fi
           unzip -q -o "$zip"
 
+      # the objects of the latest build: only asm that changed since is assembled again
+      - name: cache the assembled objects
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/asm
+            build/asm-objects.json
+          key: objects-${{ github.sha }}
+          restore-keys: objects-
+
       - name: matching build
         run: devenv shell -- python tools/build.py
-      - name: non-matching build
-        run: devenv shell -- python tools/build.py --nonmatching

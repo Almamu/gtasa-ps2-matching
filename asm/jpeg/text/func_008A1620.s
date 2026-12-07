@@ -16,7 +16,7 @@ glabel func_008A1620
     /* 13CAC 008A162C 0000B07F */  sq         $s0, 0x0($sp)
     /* 13CB0 008A1630 2D808000 */  daddu      $s0, $a0, $zero
     /* 13CB4 008A1634 2D800202 */  daddu      $s0, $s0, $v0
-    /* 13CB8 008A1638 CABE140C */  jal        func_0052FB28.NON_MATCHING
+    /* 13CB8 008A1638 CABE140C */  jal        func_0052FB28
     /* 13CBC 008A163C 2D200002 */   daddu     $a0, $s0, $zero
     /* 13CC0 008A1640 2F100202 */  dsubu      $v0, $s0, $v0
     /* 13CC4 008A1644 1000BFDF */  ld         $ra, 0x10($sp)

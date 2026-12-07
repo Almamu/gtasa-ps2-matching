@@ -62,7 +62,7 @@ glabel func_00894530
   .L008945E8:
     /* 6C68 008945E8 14002426 */  addiu      $a0, $s1, 0x14
     /* 6C6C 008945EC E0050526 */  addiu      $a1, $s0, 0x5E0
-    /* 6C70 008945F0 2C39150C */  jal        memcpy.NON_MATCHING
+    /* 6C70 008945F0 2C39150C */  jal        memcpy
     /* 6C74 008945F4 6C010624 */   addiu     $a2, $zero, 0x16C
     /* 6C78 008945F8 2000BFDF */  ld         $ra, 0x20($sp)
     /* 6C7C 008945FC 1000B17B */  lq         $s1, 0x10($sp)

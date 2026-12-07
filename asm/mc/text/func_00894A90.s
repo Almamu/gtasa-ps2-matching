@@ -25,8 +25,8 @@ glabel func_00894A90
   .L00894AC0:
     /* 7140 00894AC0 00190500 */  sll        $v1, $a1, 4
     /* 7144 00894AC4 21286500 */  addu       $a1, $v1, $a1
-    /* 7148 00894AC8 7C00033C */  lui        $v1, %hi(D_007BA8F0.NON_MATCHING)
-    /* 714C 00894ACC F0A86324 */  addiu      $v1, $v1, %lo(D_007BA8F0.NON_MATCHING)
+    /* 7148 00894AC8 7C00033C */  lui        $v1, %hi(D_007BA8F0)
+    /* 714C 00894ACC F0A86324 */  addiu      $v1, $v1, %lo(D_007BA8F0)
     /* 7150 00894AD0 21186500 */  addu       $v1, $v1, $a1
     /* 7154 00894AD4 BC1683AF */  sw         $v1, 0x16BC($gp) /* Failed to symbolize address 0x0066C8AC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L00894AD8:
@@ -37,9 +37,9 @@ glabel func_00894A90
     /* 7168 00894AE8 07000010 */  b          .L00894B08
     /* 716C 00894AEC C01680AF */   sw        $zero, 0x16C0($gp) /* Failed to symbolize address 0x0066C8B0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L00894AF0:
-    /* 7170 00894AF0 7B00033C */  lui        $v1, %hi(D_007B7900.NON_MATCHING)
+    /* 7170 00894AF0 7B00033C */  lui        $v1, %hi(D_007B7900)
     /* 7174 00894AF4 40290500 */  sll        $a1, $a1, 5
-    /* 7178 00894AF8 00796324 */  addiu      $v1, $v1, %lo(D_007B7900.NON_MATCHING)
+    /* 7178 00894AF8 00796324 */  addiu      $v1, $v1, %lo(D_007B7900)
     /* 717C 00894AFC 21186500 */  addu       $v1, $v1, $a1
     /* 7180 00894B00 C01683AF */  sw         $v1, 0x16C0($gp) /* Failed to symbolize address 0x0066C8B0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 7184 00894B04 00000000 */  nop

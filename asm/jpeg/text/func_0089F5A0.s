@@ -19,7 +19,7 @@ glabel func_0089F5A0
     /* 11C38 0089F5B8 2D808000 */   daddu     $s0, $a0, $zero
     /* 11C3C 0089F5BC 5854220C */  jal        func_00895160
     /* 11C40 0089F5C0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 11C44 0089F5C4 B42E150C */  jal        exit.NON_MATCHING
+    /* 11C44 0089F5C4 B42E150C */  jal        exit
     /* 11C48 0089F5C8 01000424 */   addiu     $a0, $zero, 0x1
     /* 11C4C 0089F5CC 1000BFDF */  ld         $ra, 0x10($sp)
     /* 11C50 0089F5D0 0000B07B */  lq         $s0, 0x0($sp)

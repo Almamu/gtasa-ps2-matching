@@ -15,9 +15,9 @@ glabel func_00890110
     /* 2798 00890118 041B8293 */  lbu        $v0, 0x1B04($gp) /* Failed to symbolize address 0x0066CCF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 279C 0089011C 0E004010 */  beqz       $v0, .L00890158
     /* 27A0 00890120 01000224 */   addiu     $v0, $zero, 0x1
-    /* 27A4 00890124 7000043C */  lui        $a0, %hi(D_006FE630.NON_MATCHING)
-    /* 27A8 00890128 486C080C */  jal        func_0021B120.NON_MATCHING
-    /* 27AC 0089012C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630.NON_MATCHING)
+    /* 27A4 00890124 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 27A8 00890128 486C080C */  jal        func_0021B120
+    /* 27AC 0089012C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 27B0 00890130 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 27B4 00890134 00088344 */  mtc1       $v1, $f1
     /* 27B8 00890138 00000000 */  nop

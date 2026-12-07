@@ -27,7 +27,7 @@ glabel func_00891600
     /* 3CB8 00891638 80110200 */  sll        $v0, $v0, 6
     /* 3CBC 0089163C 21104400 */  addu       $v0, $v0, $a0
     /* 3CC0 00891640 0400448C */  lw         $a0, 0x4($v0)
-    /* 3CC4 00891644 545E0F0C */  jal        func_003D7950.NON_MATCHING
+    /* 3CC4 00891644 545E0F0C */  jal        func_003D7950
     /* 3CC8 00891648 0092A524 */   addiu     $a1, $a1, %lo(D_00899200)
     /* 3CCC 0089164C FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 3CD0 00891650 0F004310 */  beq        $v0, $v1, .L00891690
@@ -67,7 +67,7 @@ glabel func_00891600
     /* 3D40 008916C0 2D204002 */  daddu      $a0, $s2, $zero
     /* 3D44 008916C4 2D282002 */  daddu      $a1, $s1, $zero
     /* 3D48 008916C8 803E220C */  jal        func_0088FA00
-    /* 3D4C 008916CC E4F98627 */   addiu     $a2, $gp, %gp_rel(D_0066ABD4.NON_MATCHING)
+    /* 3D4C 008916CC E4F98627 */   addiu     $a2, $gp, %gp_rel(D_0066ABD4)
     /* 3D50 008916D0 3C1E1100 */  dsll32     $v1, $s1, 24
     /* 3D54 008916D4 17001024 */  addiu      $s0, $zero, 0x17
     /* 3D58 008916D8 3F1E0300 */  dsra32     $v1, $v1, 24
@@ -98,8 +98,8 @@ glabel func_00891600
     /* 3DB4 00891734 80110200 */  sll        $v0, $v0, 6
     /* 3DB8 00891738 21105200 */  addu       $v0, $v0, $s2
     /* 3DBC 0089173C 0400448C */  lw         $a0, 0x4($v0)
-    /* 3DC0 00891740 545E0F0C */  jal        func_003D7950.NON_MATCHING
-    /* 3DC4 00891744 E8F98527 */   addiu     $a1, $gp, %gp_rel(D_0066ABD8.NON_MATCHING)
+    /* 3DC0 00891740 545E0F0C */  jal        func_003D7950
+    /* 3DC4 00891744 E8F98527 */   addiu     $a1, $gp, %gp_rel(D_0066ABD8)
     /* 3DC8 00891748 FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 3DCC 0089174C 10004310 */  beq        $v0, $v1, .L00891790
     /* 3DD0 00891750 FEFF0324 */   addiu     $v1, $zero, -0x2

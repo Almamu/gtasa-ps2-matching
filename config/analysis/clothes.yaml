@@ -41,7 +41,7 @@ options:
 
 segments:
   # MWo3 header: id, load address, section sizes, static initialiser table
-  - [0x0, databin, clothes_header] # its .bin lands in assets/, shared by every target: the name must be unique
+  - [0x0, databin, clothes_header] # build.py links asm/clothes/headers/clothes_header.s (tools/gen-headers.py) in its place
 
   - name: clothes
     type: code

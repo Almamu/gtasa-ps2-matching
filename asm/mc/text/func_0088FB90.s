@@ -14,7 +14,7 @@ glabel func_0088FB90
     /* 2214 0088FB94 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2218 0088FB98 0000B07F */  sq         $s0, 0x0($sp)
     /* 221C 0088FB9C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2220 0088FBA0 A45E0F0C */  jal        func_003D7A90.NON_MATCHING
+    /* 2220 0088FBA0 A45E0F0C */  jal        func_003D7A90
     /* 2224 0088FBA4 2D20A000 */   daddu     $a0, $a1, $zero
     /* 2228 0088FBA8 FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 222C 0088FBAC 10004310 */  beq        $v0, $v1, .L0088FBF0

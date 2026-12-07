@@ -26,18 +26,18 @@ glabel func_0089C690
   .L0089C6C0:
     /* ED40 0089C6C0 FFFF8230 */  andi       $v0, $a0, 0xFFFF
     /* ED44 0089C6C4 80200200 */  sll        $a0, $v0, 2
-    /* ED48 0089C6C8 8400053C */  lui        $a1, %hi(D_00847E30.NON_MATCHING)
+    /* ED48 0089C6C8 8400053C */  lui        $a1, %hi(D_00847E30)
     /* ED4C 0089C6CC C0100600 */  sll        $v0, $a2, 3
-    /* ED50 0089C6D0 307EA524 */  addiu      $a1, $a1, %lo(D_00847E30.NON_MATCHING)
+    /* ED50 0089C6D0 307EA524 */  addiu      $a1, $a1, %lo(D_00847E30)
     /* ED54 0089C6D4 21104600 */  addu       $v0, $v0, $a2
     /* ED58 0089C6D8 80180200 */  sll        $v1, $v0, 2
     /* ED5C 0089C6DC 0100C224 */  addiu      $v0, $a2, 0x1
     /* ED60 0089C6E0 21186600 */  addu       $v1, $v1, $a2
     /* ED64 0089C6E4 6C1382AF */  sw         $v0, 0x136C($gp) /* Failed to symbolize address 0x0066C55C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* ED68 0089C6E8 80100300 */  sll        $v0, $v1, 2
-    /* ED6C 0089C6EC 8400033C */  lui        $v1, %hi(D_00847B60.NON_MATCHING)
+    /* ED6C 0089C6EC 8400033C */  lui        $v1, %hi(D_00847B60)
     /* ED70 0089C6F0 2110A200 */  addu       $v0, $a1, $v0
-    /* ED74 0089C6F4 607B6324 */  addiu      $v1, $v1, %lo(D_00847B60.NON_MATCHING)
+    /* ED74 0089C6F4 607B6324 */  addiu      $v1, $v1, %lo(D_00847B60)
     /* ED78 0089C6F8 21186400 */  addu       $v1, $v1, $a0
     /* ED7C 0089C6FC 000062AC */  sw         $v0, 0x0($v1)
   .L0089C700:

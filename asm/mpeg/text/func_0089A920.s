@@ -13,7 +13,7 @@ glabel func_0089A920
     /* CFA0 0089A920 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* CFA4 0089A924 0000BFFF */  sd         $ra, 0x0($sp)
   .L0089A928:
-    /* CFA8 0089A928 D4ED140C */  jal        func_0053B750.NON_MATCHING
+    /* CFA8 0089A928 D4ED140C */  jal        func_0053B750
     /* CFAC 0089A92C 02000424 */   addiu     $a0, $zero, 0x2
     /* CFB0 0089A930 FDFF0010 */  b          .L0089A928
     /* CFB4 0089A934 00000000 */   nop

@@ -11,14 +11,14 @@ nonmatching func_00897C30, 0x34
 
 glabel func_00897C30
     /* A2B0 00897C30 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* A2B4 00897C34 4C128427 */  addiu      $a0, $gp, %gp_rel(D_0066C43C.NON_MATCHING)
+    /* A2B4 00897C34 4C128427 */  addiu      $a0, $gp, %gp_rel(D_0066C43C)
     /* A2B8 00897C38 0000BFFF */  sd         $ra, 0x0($sp)
     /* A2BC 00897C3C AC3A220C */  jal        func_0088EAB0
     /* A2C0 00897C40 04000524 */   addiu     $a1, $zero, 0x4
-    /* A2C4 00897C44 8300043C */  lui        $a0, %hi(D_0082CDA0.NON_MATCHING)
+    /* A2C4 00897C44 8300043C */  lui        $a0, %hi(D_0082CDA0)
     /* A2C8 00897C48 401A0524 */  addiu      $a1, $zero, 0x1A40
     /* A2CC 00897C4C AC3A220C */  jal        func_0088EAB0
-    /* A2D0 00897C50 A0CD8424 */   addiu     $a0, $a0, %lo(D_0082CDA0.NON_MATCHING)
+    /* A2D0 00897C50 A0CD8424 */   addiu     $a0, $a0, %lo(D_0082CDA0)
     /* A2D4 00897C54 0000BFDF */  ld         $ra, 0x0($sp)
     /* A2D8 00897C58 01000224 */  addiu      $v0, $zero, 0x1
     /* A2DC 00897C5C 0800E003 */  jr         $ra

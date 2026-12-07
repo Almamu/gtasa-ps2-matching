@@ -15,8 +15,8 @@ glabel func_00897090
     /* 9718 00897098 1000B17F */  sq         $s1, 0x10($sp)
     /* 971C 0089709C 0000B07F */  sq         $s0, 0x0($sp)
     /* 9720 008970A0 2D880000 */  daddu      $s1, $zero, $zero
-    /* 9724 008970A4 8000103C */  lui        $s0, %hi(D_00803270.NON_MATCHING)
-    /* 9728 008970A8 70321026 */  addiu      $s0, $s0, %lo(D_00803270.NON_MATCHING)
+    /* 9724 008970A4 8000103C */  lui        $s0, %hi(D_00803270)
+    /* 9728 008970A8 70321026 */  addiu      $s0, $s0, %lo(D_00803270)
     /* 972C 008970AC 00000000 */  nop
   .L008970B0:
     /* 9730 008970B0 2D200002 */  daddu      $a0, $s0, $zero
@@ -42,16 +42,16 @@ glabel func_00897090
     /* 977C 008970FC 6C02222A */  slti       $v0, $s1, 0x26C
     /* 9780 00897100 EBFF4014 */  bnez       $v0, .L008970B0
     /* 9784 00897104 20001026 */   addiu     $s0, $s0, 0x20
-    /* 9788 00897108 5C0E8427 */  addiu      $a0, $gp, %gp_rel(D_0066C04C.NON_MATCHING)
+    /* 9788 00897108 5C0E8427 */  addiu      $a0, $gp, %gp_rel(D_0066C04C)
     /* 978C 0089710C 02000524 */  addiu      $a1, $zero, 0x2
     /* 9790 00897110 AC3A220C */  jal        func_0088EAB0
     /* 9794 00897114 580E80A7 */   sh        $zero, 0xE58($gp) /* Failed to symbolize address 0x0066C048 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 9798 00897118 ECC18427 */  addiu      $a0, $gp, %gp_rel(D_006673DC.NON_MATCHING)
+    /* 9798 00897118 ECC18427 */  addiu      $a0, $gp, %gp_rel(D_006673DC)
     /* 979C 0089711C AC3A220C */  jal        func_0088EAB0
     /* 97A0 00897120 01000524 */   addiu     $a1, $zero, 0x1
-    /* 97A4 00897124 8100103C */  lui        $s0, %hi(D_00808230.NON_MATCHING)
+    /* 97A4 00897124 8100103C */  lui        $s0, %hi(D_00808230)
     /* 97A8 00897128 2D880000 */  daddu      $s1, $zero, $zero
-    /* 97AC 0089712C 30821026 */  addiu      $s0, $s0, %lo(D_00808230.NON_MATCHING)
+    /* 97AC 0089712C 30821026 */  addiu      $s0, $s0, %lo(D_00808230)
   .L00897130:
     /* 97B0 00897130 2D200002 */  daddu      $a0, $s0, $zero
     /* 97B4 00897134 AC3A220C */  jal        func_0088EAB0

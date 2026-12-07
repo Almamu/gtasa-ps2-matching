@@ -7,20 +7,20 @@
 nonmatching D_0089CE00
 
 dlabel D_0089CE00
-    /* F480 0089CE00 02000000 */ .word elf_header_VRAM + 0x2
-    /* F484 0089CE04 00000000 */ .word elf_header_VRAM
-    /* F488 0089CE08 02000000 */ .word elf_header_VRAM + 0x2
-    /* F48C 0089CE0C 00000000 */ .word elf_header_VRAM
-    /* F490 0089CE10 02000000 */ .word elf_header_VRAM + 0x2
-    /* F494 0089CE14 03000000 */ .word elf_header_VRAM + 0x3
-    /* F498 0089CE18 02000000 */ .word elf_header_VRAM + 0x2
-    /* F49C 0089CE1C 03000000 */ .word elf_header_VRAM + 0x3
-    /* F4A0 0089CE20 00000000 */ .word elf_header_VRAM
-    /* F4A4 0089CE24 00000000 */ .word elf_header_VRAM
-    /* F4A8 0089CE28 00000000 */ .word elf_header_VRAM
-    /* F4AC 0089CE2C 00000000 */ .word elf_header_VRAM
-    /* F4B0 0089CE30 02000000 */ .word elf_header_VRAM + 0x2
+    /* F480 0089CE00 02000000 */ .word 0x00000002
+    /* F484 0089CE04 00000000 */ .word 0x00000000
+    /* F488 0089CE08 02000000 */ .word 0x00000002
+    /* F48C 0089CE0C 00000000 */ .word 0x00000000
+    /* F490 0089CE10 02000000 */ .word 0x00000002
+    /* F494 0089CE14 03000000 */ .word 0x00000003
+    /* F498 0089CE18 02000000 */ .word 0x00000002
+    /* F49C 0089CE1C 03000000 */ .word 0x00000003
+    /* F4A0 0089CE20 00000000 */ .word 0x00000000
+    /* F4A4 0089CE24 00000000 */ .word 0x00000000
+    /* F4A8 0089CE28 00000000 */ .word 0x00000000
+    /* F4AC 0089CE2C 00000000 */ .word 0x00000000
+    /* F4B0 0089CE30 02000000 */ .word 0x00000002
     /* F4B4 0089CE34 04000000 */ .word 0x00000004
-    /* F4B8 0089CE38 00000000 */ .word elf_header_VRAM
+    /* F4B8 0089CE38 00000000 */ .word 0x00000000
     /* F4BC 0089CE3C 06000000 */ .word 0x00000006
 enddlabel D_0089CE00

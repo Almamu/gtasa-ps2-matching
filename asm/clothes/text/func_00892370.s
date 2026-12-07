@@ -13,9 +13,9 @@ glabel func_00892370
     /* 49F0 00892370 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 49F4 00892374 1000BFFF */  sd         $ra, 0x10($sp)
     /* 49F8 00892378 0000B07F */  sq         $s0, 0x0($sp)
-    /* 49FC 0089237C F806040C */  jal        func_00101BE0.NON_MATCHING
+    /* 49FC 0089237C F806040C */  jal        func_00101BE0
     /* 4A00 00892380 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 4A04 00892384 F806040C */  jal        func_00101BE0.NON_MATCHING
+    /* 4A04 00892384 F806040C */  jal        func_00101BE0
     /* 4A08 00892388 2D200002 */   daddu     $a0, $s0, $zero
     /* 4A0C 0089238C 1000BFDF */  ld         $ra, 0x10($sp)
     /* 4A10 00892390 0000B07B */  lq         $s0, 0x0($sp)

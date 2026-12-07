@@ -40,8 +40,8 @@ glabel func_0088EEE0
   .L0088EF40:
     /* 15C0 0088EF40 D012858F */  lw         $a1, 0x12D0($gp) /* Failed to symbolize address 0x0066C4C0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 15C4 0088EF44 C812868F */  lw         $a2, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 15C8 0088EF48 8400043C */  lui        $a0, %hi(D_0083D780.NON_MATCHING)
-    /* 15CC 0088EF4C 80D78424 */  addiu      $a0, $a0, %lo(D_0083D780.NON_MATCHING)
+    /* 15C8 0088EF48 8400043C */  lui        $a0, %hi(D_0083D780)
+    /* 15CC 0088EF4C 80D78424 */  addiu      $a0, $a0, %lo(D_0083D780)
     /* 15D0 0088EF50 743F220C */  jal        func_0088FDD0
     /* 15D4 0088EF54 2D380002 */   daddu     $a3, $s0, $zero
     /* 15D8 0088EF58 8400013C */  lui        $at, (0x840000 >> 16)

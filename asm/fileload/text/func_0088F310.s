@@ -28,7 +28,7 @@ glabel func_0088F310
     /* 19CC 0088F34C 7400AB27 */  addiu      $t3, $sp, 0x74
     /* 19D0 0088F350 FA44023C */  lui        $v0, (0x44FA0000 >> 16)
     /* 19D4 0088F354 0000237D */  sq         $v1, 0x0($t1)
-    /* 19D8 0088F358 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 19D8 0088F358 2A44150C */  jal        func_005510A8
     /* 19DC 0088F35C 7800A2AF */   sw        $v0, 0x78($sp)
     /* 19E0 0088F360 06000324 */  addiu      $v1, $zero, 0x6
     /* 19E4 0088F364 04004310 */  beq        $v0, $v1, .L0088F378
@@ -37,14 +37,14 @@ glabel func_0088F310
     /* 19F0 0088F370 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 19F4 0088F374 00000000 */  nop
   .L0088F378:
-    /* 19F8 0088F378 2C2F0A0C */  jal        func_0028BCB0.NON_MATCHING
+    /* 19F8 0088F378 2C2F0A0C */  jal        func_0028BCB0
     /* 19FC 0088F37C 7C00A48F */   lw        $a0, 0x7C($sp)
     /* 1A00 0088F380 2D804000 */  daddu      $s0, $v0, $zero
-    /* 1A04 0088F384 A858130C */  jal        func_004D62A0.NON_MATCHING
+    /* 1A04 0088F384 A858130C */  jal        func_004D62A0
     /* 1A08 0088F388 5000A427 */   addiu     $a0, $sp, 0x50
     /* 1A0C 0088F38C 040002AE */  sw         $v0, 0x4($s0)
     /* 1A10 0088F390 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1A14 0088F394 10410A0C */  jal        func_00290440.NON_MATCHING
+    /* 1A14 0088F394 10410A0C */  jal        func_00290440
     /* 1A18 0088F398 3000A527 */   addiu     $a1, $sp, 0x30
     /* 1A1C 0088F39C 7800A0C7 */  lwc1       $f0, 0x78($sp)
     /* 1A20 0088F3A0 2D200002 */  daddu      $a0, $s0, $zero
@@ -144,8 +144,8 @@ glabel func_0088F310
     /* 1B6C 0088F4EC 00000000 */  nop
   .L0088F4F0:
     /* 1B70 0088F4F0 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 1B74 0088F4F4 9645150C */  jal        strcmp.NON_MATCHING
-    /* 1B78 0088F4F8 08F78527 */   addiu     $a1, $gp, %gp_rel(D_0066A8F8.NON_MATCHING)
+    /* 1B74 0088F4F4 9645150C */  jal        strcmp
+    /* 1B78 0088F4F8 08F78527 */   addiu     $a1, $gp, %gp_rel(D_0066A8F8)
     /* 1B7C 0088F4FC 04004010 */  beqz       $v0, .L0088F510
     /* 1B80 0088F500 00000000 */   nop
     /* 1B84 0088F504 12000296 */  lhu        $v0, 0x12($s0)

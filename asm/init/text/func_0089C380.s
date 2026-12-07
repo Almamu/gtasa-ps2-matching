@@ -21,9 +21,9 @@ glabel func_0089C380
   .L0089C3A0:
     /* EA20 0089C3A0 8400013C */  lui        $at, (0x8407C0 >> 16)
     /* EA24 0089C3A4 C00720AC */  sw         $zero, (0x8407C0 & 0xFFFF)($at)
-    /* EA28 0089C3A8 8400073C */  lui        $a3, %hi(D_008407D0.NON_MATCHING)
+    /* EA28 0089C3A8 8400073C */  lui        $a3, %hi(D_008407D0)
     /* EA2C 0089C3AC 8400013C */  lui        $at, (0x8407C4 >> 16)
-    /* EA30 0089C3B0 D007E724 */  addiu      $a3, $a3, %lo(D_008407D0.NON_MATCHING)
+    /* EA30 0089C3B0 D007E724 */  addiu      $a3, $a3, %lo(D_008407D0)
     /* EA34 0089C3B4 C40720AC */  sw         $zero, (0x8407C4 & 0xFFFF)($at)
     /* EA38 0089C3B8 2D400000 */  daddu      $t0, $zero, $zero
     /* EA3C 0089C3BC 8400013C */  lui        $at, (0x8407C8 >> 16)
@@ -77,9 +77,9 @@ glabel func_0089C380
     /* EAE8 0089C468 5400E724 */  addiu      $a3, $a3, 0x54
     /* EAEC 0089C46C DCFF4014 */  bnez       $v0, .L0089C3E0
     /* EAF0 0089C470 5400C624 */   addiu     $a2, $a2, 0x54
-    /* EAF4 0089C474 8400073C */  lui        $a3, %hi(D_00845BD0.NON_MATCHING)
+    /* EAF4 0089C474 8400073C */  lui        $a3, %hi(D_00845BD0)
     /* EAF8 0089C478 401380AF */  sw         $zero, 0x1340($gp) /* Failed to symbolize address 0x0066C530 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* EAFC 0089C47C D05BE724 */  addiu      $a3, $a3, %lo(D_00845BD0.NON_MATCHING)
+    /* EAFC 0089C47C D05BE724 */  addiu      $a3, $a3, %lo(D_00845BD0)
     /* EB00 0089C480 2D400000 */  daddu      $t0, $zero, $zero
     /* EB04 0089C484 3C1387AF */  sw         $a3, 0x133C($gp) /* Failed to symbolize address 0x0066C52C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* EB08 0089C488 2D300000 */  daddu      $a2, $zero, $zero

@@ -17,7 +17,7 @@ glabel func_00894E50
     /* 74E0 00894E60 2D908000 */  daddu      $s2, $a0, $zero
     /* 74E4 00894E64 D801B127 */  addiu      $s1, $sp, 0x1D8
     /* 74E8 00894E68 0000B07F */  sq         $s0, 0x0($sp)
-    /* 74EC 00894E6C FC00130C */  jal        func_004C03F0.NON_MATCHING
+    /* 74EC 00894E6C FC00130C */  jal        func_004C03F0
     /* 74F0 00894E70 2D202002 */   daddu     $a0, $s1, $zero
     /* 74F4 00894E74 5400B027 */  addiu      $s0, $sp, 0x54
     /* 74F8 00894E78 8900053C */  lui        $a1, %hi(func_00894CA0)
@@ -26,7 +26,7 @@ glabel func_00894E50
     /* 7504 00894E84 2D200002 */  daddu      $a0, $s0, $zero
     /* 7508 00894E88 504CC624 */  addiu      $a2, $a2, %lo(func_00894C50)
     /* 750C 00894E8C 1C000724 */  addiu      $a3, $zero, 0x1C
-    /* 7510 00894E90 1859150C */  jal        func_00556460.NON_MATCHING
+    /* 7510 00894E90 1859150C */  jal        func_00556460
     /* 7514 00894E94 0D000824 */   addiu     $t0, $zero, 0xD
     /* 7518 00894E98 5802A427 */  addiu      $a0, $sp, 0x258
     /* 751C 00894E9C AC3A220C */  jal        func_0088EAB0
@@ -41,7 +41,7 @@ glabel func_00894E50
     /* 7540 00894EC0 2D200002 */  daddu      $a0, $s0, $zero
     /* 7544 00894EC4 504CA524 */  addiu      $a1, $a1, %lo(func_00894C50)
     /* 7548 00894EC8 1C000624 */  addiu      $a2, $zero, 0x1C
-    /* 754C 00894ECC FC58150C */  jal        func_005563F0.NON_MATCHING
+    /* 754C 00894ECC FC58150C */  jal        func_005563F0
     /* 7550 00894ED0 0D000724 */   addiu     $a3, $zero, 0xD
     /* 7554 00894ED4 5C02A427 */  addiu      $a0, $sp, 0x25C
     /* 7558 00894ED8 AC3A220C */  jal        func_0088EAB0
@@ -58,7 +58,7 @@ glabel func_00894E50
     /* 7584 00894F04 0000028E */  lw         $v0, 0x0($s0)
     /* 7588 00894F08 2C0043AC */  sw         $v1, 0x2C($v0)
     /* 758C 00894F0C 0400048E */  lw         $a0, 0x4($s0)
-    /* 7590 00894F10 2C39150C */  jal        memcpy.NON_MATCHING
+    /* 7590 00894F10 2C39150C */  jal        memcpy
     /* 7594 00894F14 78000624 */   addiu     $a2, $zero, 0x78
     /* 7598 00894F18 5002A383 */  lb         $v1, 0x250($sp)
     /* 759C 00894F1C 01000224 */  addiu      $v0, $zero, 0x1

@@ -15,7 +15,7 @@ glabel func_00899EF0
     /* C578 00899EF8 0000B07F */  sq         $s0, 0x0($sp)
     /* C57C 00899EFC 2D808000 */  daddu      $s0, $a0, $zero
   .L00899F00:
-    /* C580 00899F00 8622150C */  jal        sceGsSyncV.NON_MATCHING
+    /* C580 00899F00 8622150C */  jal        sceGsSyncV
     /* C584 00899F04 2D200000 */   daddu     $a0, $zero, $zero
     /* C588 00899F08 00000000 */  nop
     /* C58C 00899F0C 00000000 */  nop

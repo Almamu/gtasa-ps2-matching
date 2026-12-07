@@ -11,13 +11,13 @@ nonmatching func_0088F0F0, 0x84
 
 glabel func_0088F0F0
     /* 1770 0088F0F0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 1774 0088F0F4 8400043C */  lui        $a0, %hi(D_0083D780.NON_MATCHING)
+    /* 1774 0088F0F4 8400043C */  lui        $a0, %hi(D_0083D780)
     /* 1778 0088F0F8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 177C 0088F0FC 8400013C */  lui        $at, (0x840000 >> 16)
     /* 1780 0088F100 00E42580 */  lb         $a1, -0x1C00($at)
-    /* 1784 0088F104 8400063C */  lui        $a2, %hi(D_0083D430.NON_MATCHING)
-    /* 1788 0088F108 80D78424 */  addiu      $a0, $a0, %lo(D_0083D780.NON_MATCHING)
-    /* 178C 0088F10C 30D4C624 */  addiu      $a2, $a2, %lo(D_0083D430.NON_MATCHING)
+    /* 1784 0088F104 8400063C */  lui        $a2, %hi(D_0083D430)
+    /* 1788 0088F108 80D78424 */  addiu      $a0, $a0, %lo(D_0083D780)
+    /* 178C 0088F10C 30D4C624 */  addiu      $a2, $a2, %lo(D_0083D430)
     /* 1790 0088F110 083F220C */  jal        func_0088FC20
     /* 1794 0088F114 03020724 */   addiu     $a3, $zero, 0x203
     /* 1798 0088F118 8400013C */  lui        $at, (0x840000 >> 16)
@@ -35,7 +35,7 @@ glabel func_0088F0F0
     /* 17C4 0088F144 D41280AF */  sw         $zero, 0x12D4($gp) /* Failed to symbolize address 0x0066C4C4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 17C8 0088F148 05004014 */  bnez       $v0, .L0088F160
     /* 17CC 0088F14C CC1280AF */   sw        $zero, 0x12CC($gp) /* Failed to symbolize address 0x0066C4BC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 17D0 0088F150 8006040C */  jal        func_00101A00.NON_MATCHING
+    /* 17D0 0088F150 8006040C */  jal        func_00101A00
     /* 17D4 0088F154 01C80434 */   ori       $a0, $zero, 0xC801
     /* 17D8 0088F158 C81282AF */  sw         $v0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 17DC 0088F15C 00000000 */  nop

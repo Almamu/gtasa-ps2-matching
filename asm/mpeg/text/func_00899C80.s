@@ -15,7 +15,7 @@ glabel func_00899C80
     /* C304 00899C84 02000424 */  addiu      $a0, $zero, 0x2
     /* C308 00899C88 2000BFFF */  sd         $ra, 0x20($sp)
     /* C30C 00899C8C 1000B17F */  sq         $s1, 0x10($sp)
-    /* C310 00899C90 4827150C */  jal        sceDmaGetChan.NON_MATCHING
+    /* C310 00899C90 4827150C */  jal        sceDmaGetChan
     /* C314 00899C94 0000B07F */   sq        $s0, 0x0($sp)
     /* C318 00899C98 0012013C */  lui        $at, (0x12001000 >> 16)
     /* C31C 00899C9C 2D884000 */  daddu      $s1, $v0, $zero
@@ -34,7 +34,7 @@ glabel func_00899C80
     /* C350 00899CD0 01000424 */  addiu      $a0, $zero, 0x1
     /* C354 00899CD4 2D280000 */  daddu      $a1, $zero, $zero
     /* C358 00899CD8 01004224 */  addiu      $v0, $v0, 0x1
-    /* C35C 00899CDC AC22150C */  jal        sceGsSyncPath.NON_MATCHING
+    /* C35C 00899CDC AC22150C */  jal        sceGsSyncPath
     /* C360 00899CE0 040862AC */   sw        $v0, 0x804($v1)
     /* C364 00899CE4 641A838F */  lw         $v1, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C368 00899CE8 100862AC */  sw         $v0, 0x810($v1)
@@ -92,7 +92,7 @@ glabel func_00899C80
     /* C42C 00899DAC 0C08428C */  lw         $v0, 0x80C($v0)
     /* C430 00899DB0 01004238 */  xori       $v0, $v0, 0x1
     /* C434 00899DB4 3C3C0200 */  dsll32     $a3, $v0, 16
-    /* C438 00899DB8 4026150C */  jal        func_00549900.NON_MATCHING
+    /* C438 00899DB8 4026150C */  jal        func_00549900
     /* C43C 00899DBC 3F3C0700 */   dsra32    $a3, $a3, 16
     /* C440 00899DC0 641A848F */  lw         $a0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C444 00899DC4 0C08828C */  lw         $v0, 0x80C($a0)
@@ -105,13 +105,13 @@ glabel func_00899C80
     /* C460 00899DE0 6700013C */  lui        $at, (0x6730C0 >> 16)
     /* C464 00899DE4 2D280000 */  daddu      $a1, $zero, $zero
     /* C468 00899DE8 C0302134 */  ori        $at, $at, (0x6730C0 & 0xFFFF)
-    /* C46C 00899DEC 6E22150C */  jal        sceGsSwapDBuff.NON_MATCHING
+    /* C46C 00899DEC 6E22150C */  jal        sceGsSwapDBuff
     /* C470 00899DF0 21208100 */   addu      $a0, $a0, $at
     /* C474 00899DF4 2D200000 */  daddu      $a0, $zero, $zero
-    /* C478 00899DF8 AC22150C */  jal        sceGsSyncPath.NON_MATCHING
+    /* C478 00899DF8 AC22150C */  jal        sceGsSyncPath
     /* C47C 00899DFC 2D280000 */   daddu     $a1, $zero, $zero
     /* C480 00899E00 2D202002 */  daddu      $a0, $s1, $zero
-    /* C484 00899E04 1428150C */  jal        sceDmaSend.NON_MATCHING
+    /* C484 00899E04 1428150C */  jal        sceDmaSend
     /* C488 00899E08 40000526 */   addiu     $a1, $s0, 0x40
     /* C48C 00899E0C 01000224 */  addiu      $v0, $zero, 0x1
     /* C490 00899E10 19000010 */  b          .L00899E78
@@ -127,15 +127,15 @@ glabel func_00899C80
     /* C4B4 00899E34 00000000 */   nop
     /* C4B8 00899E38 6700013C */  lui        $at, (0x6730C0 >> 16)
     /* C4BC 00899E3C C0302134 */  ori        $at, $at, (0x6730C0 & 0xFFFF)
-    /* C4C0 00899E40 6E22150C */  jal        sceGsSwapDBuff.NON_MATCHING
+    /* C4C0 00899E40 6E22150C */  jal        sceGsSwapDBuff
     /* C4C4 00899E44 21206100 */   addu      $a0, $v1, $at
     /* C4C8 00899E48 2D200000 */  daddu      $a0, $zero, $zero
-    /* C4CC 00899E4C AC22150C */  jal        sceGsSyncPath.NON_MATCHING
+    /* C4CC 00899E4C AC22150C */  jal        sceGsSyncPath
     /* C4D0 00899E50 2D280000 */   daddu     $a1, $zero, $zero
     /* C4D4 00899E54 0200013C */  lui        $at, (0x26740 >> 16)
     /* C4D8 00899E58 2D202002 */  daddu      $a0, $s1, $zero
     /* C4DC 00899E5C 40672134 */  ori        $at, $at, (0x26740 & 0xFFFF)
-    /* C4E0 00899E60 1428150C */  jal        sceDmaSend.NON_MATCHING
+    /* C4E0 00899E60 1428150C */  jal        sceDmaSend
     /* C4E4 00899E64 21280102 */   addu      $a1, $s0, $at
     /* C4E8 00899E68 000000AE */  sw         $zero, 0x0($s0)
     /* C4EC 00899E6C 01000324 */  addiu      $v1, $zero, 0x1

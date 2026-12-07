@@ -7,8 +7,8 @@
 nonmatching D_008A2E28
 
 dlabel D_008A2E28
-    /* 154A8 008A2E28 00000000 */ .word elf_header_VRAM
+    /* 154A8 008A2E28 00000000 */ .word 0x00000000
     /* 154AC 008A2E2C 0000803F */ .word 0x3F800000
-    /* 154B0 008A2E30 00000000 */ .word elf_header_VRAM
-    /* 154B4 008A2E34 00000000 */ .word elf_header_VRAM
+    /* 154B0 008A2E30 00000000 */ .word 0x00000000
+    /* 154B4 008A2E34 00000000 */ .word 0x00000000
 enddlabel D_008A2E28

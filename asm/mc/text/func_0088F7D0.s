@@ -47,11 +47,11 @@ glabel func_0088F7D0
     /* 1ED8 0088F858 10005624 */  addiu      $s6, $v0, 0x10
     /* 1EDC 0088F85C 140040AC */  sw         $zero, 0x14($v0)
     /* 1EE0 0088F860 0400448C */  lw         $a0, 0x4($v0)
-    /* 1EE4 0088F864 F6D1140C */  jal        sceMcGetInfo.NON_MATCHING
+    /* 1EE4 0088F864 F6D1140C */  jal        sceMcGetInfo
     /* 1EE8 0088F868 14005724 */   addiu     $s7, $v0, 0x14
     /* 1EEC 0088F86C 2D200000 */  daddu      $a0, $zero, $zero
     /* 1EF0 0088F870 A800A527 */  addiu      $a1, $sp, 0xA8
-    /* 1EF4 0088F874 AED1140C */  jal        sceMcSync.NON_MATCHING
+    /* 1EF4 0088F874 AED1140C */  jal        sceMcSync
     /* 1EF8 0088F878 AC00A627 */   addiu     $a2, $sp, 0xAC
     /* 1EFC 0088F87C A400A38F */  lw         $v1, 0xA4($sp)
     /* 1F00 0088F880 02000224 */  addiu      $v0, $zero, 0x2

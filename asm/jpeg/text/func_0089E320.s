@@ -25,7 +25,7 @@ glabel func_0089E320
     /* 109D0 0089E350 00010226 */  addiu      $v0, $s0, 0x100
     /* 109D4 0089E354 2D200002 */  daddu      $a0, $s0, $zero
     /* 109D8 0089E358 200122AE */  sw         $v0, 0x120($s1)
-    /* 109DC 0089E35C 9A39150C */  jal        memset.NON_MATCHING
+    /* 109DC 0089E35C 9A39150C */  jal        memset
     /* 109E0 0089E360 00010624 */   addiu     $a2, $zero, 0x100
     /* 109E4 0089E364 2D200000 */  daddu      $a0, $zero, $zero
   .L0089E368:
@@ -66,11 +66,11 @@ glabel func_0089E320
     /* 10A6C 0089E3EC 870183A0 */   sb        $v1, 0x187($a0)
     /* 10A70 0089E3F0 80030426 */  addiu      $a0, $s0, 0x380
     /* 10A74 0089E3F4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 10A78 0089E3F8 9A39150C */  jal        memset.NON_MATCHING
+    /* 10A78 0089E3F8 9A39150C */  jal        memset
     /* 10A7C 0089E3FC 80010624 */   addiu     $a2, $zero, 0x180
     /* 10A80 0089E400 2001258E */  lw         $a1, 0x120($s1)
     /* 10A84 0089E404 00050426 */  addiu      $a0, $s0, 0x500
-    /* 10A88 0089E408 2C39150C */  jal        memcpy.NON_MATCHING
+    /* 10A88 0089E408 2C39150C */  jal        memcpy
     /* 10A8C 0089E40C 80000624 */   addiu     $a2, $zero, 0x80
     /* 10A90 0089E410 2000BFDF */  ld         $ra, 0x20($sp)
     /* 10A94 0089E414 1000B17B */  lq         $s1, 0x10($sp)

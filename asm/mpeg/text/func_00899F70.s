@@ -15,13 +15,13 @@ glabel func_00899F70
     /* C5F8 00899F78 0000BFFF */  sd         $ra, 0x0($sp)
     /* C5FC 00899F7C 00334434 */  ori        $a0, $v0, (0x673300 & 0xFFFF)
     /* C600 00899F80 40000524 */  addiu      $a1, $zero, 0x40
-    /* C604 00899F84 5003040C */  jal        func_00100D40.NON_MATCHING
+    /* C604 00899F84 5003040C */  jal        func_00100D40
     /* C608 00899F88 2D300000 */   daddu     $a2, $zero, $zero
     /* C60C 00899F8C 641A82AF */  sw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C610 00899F90 6700013C */  lui        $at, (0x6730AC >> 16)
     /* C614 00899F94 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C618 00899F98 01000324 */  addiu      $v1, $zero, 0x1
-    /* C61C 00899F9C 9CDC8527 */  addiu      $a1, $gp, %gp_rel(D_00668E8C.NON_MATCHING)
+    /* C61C 00899F9C 9CDC8527 */  addiu      $a1, $gp, %gp_rel(D_00668E8C)
     /* C620 00899FA0 000840AC */  sw         $zero, 0x800($v0)
     /* C624 00899FA4 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C628 00899FA8 040840AC */  sw         $zero, 0x804($v0)
@@ -37,7 +37,7 @@ glabel func_00899F70
     /* C650 00899FD0 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C654 00899FD4 6700013C */  lui        $at, (0x6730B4 >> 16)
     /* C658 00899FD8 B4302134 */  ori        $at, $at, (0x6730B4 & 0xFFFF)
-    /* C65C 00899FDC E845150C */  jal        strcpy.NON_MATCHING
+    /* C65C 00899FDC E845150C */  jal        strcpy
     /* C660 00899FE0 21204100 */   addu      $a0, $v0, $at
     /* C664 00899FE4 641A838F */  lw         $v1, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C668 00899FE8 6700013C */  lui        $at, (0x6730B0 >> 16)

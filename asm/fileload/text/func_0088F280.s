@@ -19,7 +19,7 @@ glabel func_0088F280
     /* 1918 0088F298 5C00A2AF */  sw         $v0, 0x5C($sp)
     /* 191C 0088F29C 5C00A627 */  addiu      $a2, $sp, 0x5C
     /* 1920 0088F2A0 4000A727 */  addiu      $a3, $sp, 0x40
-    /* 1924 0088F2A4 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 1924 0088F2A4 2A44150C */  jal        func_005510A8
     /* 1928 0088F2A8 2000A827 */   addiu     $t0, $sp, 0x20
     /* 192C 0088F2AC 03000324 */  addiu      $v1, $zero, 0x3
     /* 1930 0088F2B0 03004310 */  beq        $v0, $v1, .L0088F2C0
@@ -27,19 +27,19 @@ glabel func_0088F280
     /* 1938 0088F2B8 11000010 */  b          .L0088F300
     /* 193C 0088F2BC FFFF0224 */   addiu     $v0, $zero, -0x1
   .L0088F2C0:
-    /* 1940 0088F2C0 2C2F0A0C */  jal        func_0028BCB0.NON_MATCHING
+    /* 1940 0088F2C0 2C2F0A0C */  jal        func_0028BCB0
     /* 1944 0088F2C4 5C00A48F */   lw        $a0, 0x5C($sp)
     /* 1948 0088F2C8 2D804000 */  daddu      $s0, $v0, $zero
-    /* 194C 0088F2CC A858130C */  jal        func_004D62A0.NON_MATCHING
+    /* 194C 0088F2CC A858130C */  jal        func_004D62A0
     /* 1950 0088F2D0 4000A427 */   addiu     $a0, $sp, 0x40
     /* 1954 0088F2D4 040002AE */  sw         $v0, 0x4($s0)
     /* 1958 0088F2D8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 195C 0088F2DC 10410A0C */  jal        func_00290440.NON_MATCHING
+    /* 195C 0088F2DC 10410A0C */  jal        func_00290440
     /* 1960 0088F2E0 2000A527 */   addiu     $a1, $sp, 0x20
-    /* 1964 0088F2E4 6800053C */  lui        $a1, %hi(D_00685CE0.NON_MATCHING)
+    /* 1964 0088F2E4 6800053C */  lui        $a1, %hi(D_00685CE0)
     /* 1968 0088F2E8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 196C 0088F2EC E05CA524 */  addiu      $a1, $a1, %lo(D_00685CE0.NON_MATCHING)
-    /* 1970 0088F2F0 44410A0C */  jal        func_00290510.NON_MATCHING
+    /* 196C 0088F2EC E05CA524 */  addiu      $a1, $a1, %lo(D_00685CE0)
+    /* 1970 0088F2F0 44410A0C */  jal        func_00290510
     /* 1974 0088F2F4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1978 0088F2F8 5C00A28F */  lw         $v0, 0x5C($sp)
     /* 197C 0088F2FC 00000000 */  nop

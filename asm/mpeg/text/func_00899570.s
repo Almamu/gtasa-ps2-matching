@@ -23,14 +23,14 @@ glabel func_00899570
     /* BC14 00899594 3000A5AF */  sw         $a1, 0x30($sp)
     /* BC18 00899598 2D200000 */  daddu      $a0, $zero, $zero
     /* BC1C 0089959C 3800B1AF */  sw         $s1, 0x38($sp)
-    /* BC20 008995A0 C8EE140C */  jal        func_0053BB20.NON_MATCHING
+    /* BC20 008995A0 C8EE140C */  jal        func_0053BB20
     /* BC24 008995A4 3C00A0AF */   sw        $zero, 0x3C($sp)
     /* BC28 008995A8 3000A427 */  addiu      $a0, $sp, 0x30
-    /* BC2C 008995AC 18EF140C */  jal        func_0053BC60.NON_MATCHING
+    /* BC2C 008995AC 18EF140C */  jal        func_0053BC60
     /* BC30 008995B0 01000524 */   addiu     $a1, $zero, 0x1
     /* BC34 008995B4 2D804000 */  daddu      $s0, $v0, $zero
   .L008995B8:
-    /* BC38 008995B8 10EF140C */  jal        func_0053BC40.NON_MATCHING
+    /* BC38 008995B8 10EF140C */  jal        func_0053BC40
     /* BC3C 008995BC 2D200002 */   daddu     $a0, $s0, $zero
     /* BC40 008995C0 00000000 */  nop
     /* BC44 008995C4 00000000 */  nop

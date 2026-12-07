@@ -25,17 +25,17 @@ glabel func_00890600
     /* 2CB0 00890630 00000000 */   nop
     /* 2CB4 00890634 00000000 */  nop
   .L00890638:
-    /* 2CB8 00890638 C0F98327 */  addiu      $v1, $gp, %gp_rel(D_0066ABB0.NON_MATCHING)
+    /* 2CB8 00890638 C0F98327 */  addiu      $v1, $gp, %gp_rel(D_0066ABB0)
     /* 2CBC 0089063C 0C000010 */  b          .L00890670
     /* 2CC0 00890640 840C83AC */   sw        $v1, 0xC84($a0)
     /* 2CC4 00890644 00000000 */  nop
   .L00890648:
-    /* 2CC8 00890648 C8F98327 */  addiu      $v1, $gp, %gp_rel(D_0066ABB8.NON_MATCHING)
+    /* 2CC8 00890648 C8F98327 */  addiu      $v1, $gp, %gp_rel(D_0066ABB8)
     /* 2CCC 0089064C 08000010 */  b          .L00890670
     /* 2CD0 00890650 840C83AC */   sw        $v1, 0xC84($a0)
     /* 2CD4 00890654 00000000 */  nop
   .L00890658:
-    /* 2CD8 00890658 D0F98327 */  addiu      $v1, $gp, %gp_rel(D_0066ABC0.NON_MATCHING)
+    /* 2CD8 00890658 D0F98327 */  addiu      $v1, $gp, %gp_rel(D_0066ABC0)
     /* 2CDC 0089065C 04000010 */  b          .L00890670
     /* 2CE0 00890660 840C83AC */   sw        $v1, 0xC84($a0)
     /* 2CE4 00890664 00000000 */  nop

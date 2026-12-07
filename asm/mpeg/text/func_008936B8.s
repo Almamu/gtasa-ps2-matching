@@ -20,7 +20,7 @@ glabel func_008936B8
     /* 5D54 008936D4 2000B2FF */  sd         $s2, 0x20($sp)
     /* 5D58 008936D8 2D200002 */  daddu      $a0, $s0, $zero
     /* 5D5C 008936DC 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 5D60 008936E0 9A39150C */  jal        memset.NON_MATCHING
+    /* 5D60 008936E0 9A39150C */  jal        memset
     /* 5D64 008936E4 2D280000 */   daddu     $a1, $zero, $zero
     /* 5D68 008936E8 03000326 */  addiu      $v1, $s0, 0x3
     /* 5D6C 008936EC 82180300 */  srl        $v1, $v1, 2

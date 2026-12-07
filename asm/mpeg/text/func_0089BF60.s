@@ -30,7 +30,7 @@ glabel func_0089BF60
     /* E624 0089BFA4 2020328C */  lw         $s2, (0x10002020 & 0xFFFF)($at)
     /* E628 0089BFA8 7F007630 */  andi       $s6, $v1, 0x7F
     /* E62C 0089BFAC 4000848C */  lw         $a0, 0x40($a0)
-    /* E630 0089BFB0 38EE140C */  jal        func_0053B8E0.NON_MATCHING
+    /* E630 0089BFB0 38EE140C */  jal        func_0053B8E0
     /* E634 0089BFB4 C08A0200 */   sll       $s1, $v0, 11
     /* E638 0089BFB8 021C1200 */  srl        $v1, $s2, 16
     /* E63C 0089BFBC FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -118,7 +118,7 @@ glabel func_0089BF60
     /* E770 0089C0F0 00000000 */   nop
     /* E774 0089C0F4 00000000 */  nop
   .L0089C0F8:
-    /* E778 0089C0F8 30EE140C */  jal        func_0053B8C0.NON_MATCHING
+    /* E778 0089C0F8 30EE140C */  jal        func_0053B8C0
     /* E77C 0089C0FC 4000A48E */   lw        $a0, 0x40($s5)
     /* E780 0089C100 7000BFDF */  ld         $ra, 0x70($sp)
     /* E784 0089C104 01000224 */  addiu      $v0, $zero, 0x1

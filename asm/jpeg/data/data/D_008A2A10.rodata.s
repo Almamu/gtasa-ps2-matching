@@ -7,5 +7,5 @@
 nonmatching D_008A2A10
 
 dlabel D_008A2A10
-    /* 15090 008A2A10 00000000 */ .word elf_header_VRAM
+    /* 15090 008A2A10 00000000 */ .word 0x00000000
 enddlabel D_008A2A10

@@ -10,7 +10,7 @@
 nonmatching func_0089A000, 0x8
 
 glabel func_0089A000
-    /* C680 0089A000 C0030408 */  j          func_00100F00.NON_MATCHING
+    /* C680 0089A000 C0030408 */  j          func_00100F00
     /* C684 0089A004 641A848F */   lw        $a0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
 endlabel func_0089A000
     /* C688 0089A008 00000000 */  nop

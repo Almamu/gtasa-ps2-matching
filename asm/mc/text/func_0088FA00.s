@@ -34,11 +34,11 @@ glabel func_0088FA00
     /* 20D4 0088FA54 80110200 */  sll        $v0, $v0, 6
     /* 20D8 0088FA58 21105000 */  addu       $v0, $v0, $s0
     /* 20DC 0088FA5C 0400448C */  lw         $a0, 0x4($v0)
-    /* 20E0 0088FA60 72D2140C */  jal        sceMcGetDir.NON_MATCHING
+    /* 20E0 0088FA60 72D2140C */  jal        sceMcGetDir
     /* 20E4 0088FA64 40004924 */   addiu     $t1, $v0, 0x40
     /* 20E8 0088FA68 2D200000 */  daddu      $a0, $zero, $zero
     /* 20EC 0088FA6C 4800A527 */  addiu      $a1, $sp, 0x48
-    /* 20F0 0088FA70 AED1140C */  jal        sceMcSync.NON_MATCHING
+    /* 20F0 0088FA70 AED1140C */  jal        sceMcSync
     /* 20F4 0088FA74 4C00A627 */   addiu     $a2, $sp, 0x4C
     /* 20F8 0088FA78 4C00A38F */  lw         $v1, 0x4C($sp)
     /* 20FC 0088FA7C 04006004 */  bltz       $v1, .L0088FA90

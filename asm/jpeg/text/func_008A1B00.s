@@ -17,7 +17,7 @@ glabel func_008A1B00
     /* 14190 008A1B10 0000B07F */  sq         $s0, 0x0($sp)
     /* 14194 008A1B14 2D808000 */  daddu      $s0, $a0, $zero
     /* 14198 008A1B18 B41A848F */  lw         $a0, 0x1AB4($gp) /* Failed to symbolize address 0x0066CCA4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1419C 008A1B1C 805E0F0C */  jal        func_003D7A00.NON_MATCHING
+    /* 1419C 008A1B1C 805E0F0C */  jal        func_003D7A00
     /* 141A0 008A1B20 00040624 */   addiu     $a2, $zero, 0x400
     /* 141A4 008A1B24 0400401C */  bgtz       $v0, .L008A1B38
     /* 141A8 008A1B28 00000000 */   nop

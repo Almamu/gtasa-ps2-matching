@@ -17,20 +17,20 @@ glabel func_00894D10
     /* 73A0 00894D20 4000B47F */  sq         $s4, 0x40($sp)
     /* 73A4 00894D24 70798424 */  addiu      $a0, $a0, %lo(D_00897970)
     /* 73A8 00894D28 3000B37F */  sq         $s3, 0x30($sp)
-    /* 73AC 00894D2C DCF88527 */  addiu      $a1, $gp, %gp_rel(D_0066AACC.NON_MATCHING)
+    /* 73AC 00894D2C DCF88527 */  addiu      $a1, $gp, %gp_rel(D_0066AACC)
     /* 73B0 00894D30 2000B27F */  sq         $s2, 0x20($sp)
     /* 73B4 00894D34 2D980000 */  daddu      $s3, $zero, $zero
     /* 73B8 00894D38 1000B17F */  sq         $s1, 0x10($sp)
     /* 73BC 00894D3C 0000B07F */  sq         $s0, 0x0($sp)
     /* 73C0 00894D40 D8F880C7 */  lwc1       $f0, -0x728($gp) /* Failed to symbolize address 0x0066AAC8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 73C4 00894D44 84CC080C */  jal        func_00233210.NON_MATCHING
+    /* 73C4 00894D44 84CC080C */  jal        func_00233210
     /* 73C8 00894D48 000040E4 */   swc1      $f0, 0x0($v0)
     /* 73CC 00894D4C 2D904000 */  daddu      $s2, $v0, $zero
     /* 73D0 00894D50 D80980A7 */  sh         $zero, 0x9D8($gp) /* Failed to symbolize address 0x0066BBC8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 73D4 00894D54 2D204002 */  daddu      $a0, $s2, $zero
     /* 73D8 00894D58 DA0980A7 */  sh         $zero, 0x9DA($gp) /* Failed to symbolize address 0x0066BBCA for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 73DC 00894D5C DC0980A7 */  sh         $zero, 0x9DC($gp) /* Failed to symbolize address 0x0066BBCC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 73E0 00894D60 641C0F0C */  jal        func_003C7190.NON_MATCHING
+    /* 73E0 00894D60 641C0F0C */  jal        func_003C7190
     /* 73E4 00894D64 DE0980A7 */   sh        $zero, 0x9DE($gp) /* Failed to symbolize address 0x0066BBCE for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 73E8 00894D68 AB004010 */  beqz       $v0, .L00895018
     /* 73EC 00894D6C 2D804000 */   daddu     $s0, $v0, $zero
@@ -42,9 +42,9 @@ glabel func_00894D10
     /* 7400 00894D80 A1006010 */  beqz       $v1, .L00895008
     /* 7404 00894D84 00000000 */   nop
     /* 7408 00894D88 19006016 */  bnez       $s3, .L00894DF0
-    /* 740C 00894D8C E0F88427 */   addiu     $a0, $gp, %gp_rel(D_0066AAD0.NON_MATCHING)
+    /* 740C 00894D8C E0F88427 */   addiu     $a0, $gp, %gp_rel(D_0066AAD0)
     /* 7410 00894D90 2D280002 */  daddu      $a1, $s0, $zero
-    /* 7414 00894D94 3247150C */  jal        func_00551CC8.NON_MATCHING
+    /* 7414 00894D94 3247150C */  jal        func_00551CC8
     /* 7418 00894D98 04000624 */   addiu     $a2, $zero, 0x4
     /* 741C 00894D9C 04004014 */  bnez       $v0, .L00894DB0
     /* 7420 00894DA0 00000000 */   nop
@@ -52,9 +52,9 @@ glabel func_00894D10
     /* 7428 00894DA8 01001324 */   addiu     $s3, $zero, 0x1
     /* 742C 00894DAC 00000000 */  nop
   .L00894DB0:
-    /* 7430 00894DB0 E8F88427 */  addiu      $a0, $gp, %gp_rel(D_0066AAD8.NON_MATCHING)
+    /* 7430 00894DB0 E8F88427 */  addiu      $a0, $gp, %gp_rel(D_0066AAD8)
     /* 7434 00894DB4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 7438 00894DB8 3247150C */  jal        func_00551CC8.NON_MATCHING
+    /* 7438 00894DB8 3247150C */  jal        func_00551CC8
     /* 743C 00894DBC 04000624 */   addiu     $a2, $zero, 0x4
     /* 7440 00894DC0 03004014 */  bnez       $v0, .L00894DD0
     /* 7444 00894DC4 00000000 */   nop
@@ -62,17 +62,17 @@ glabel func_00894D10
     /* 744C 00894DCC 02001324 */   addiu     $s3, $zero, 0x2
   .L00894DD0:
     /* 7450 00894DD0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 7454 00894DD4 F0F88427 */  addiu      $a0, $gp, %gp_rel(D_0066AAE0.NON_MATCHING)
-    /* 7458 00894DD8 3247150C */  jal        func_00551CC8.NON_MATCHING
+    /* 7454 00894DD4 F0F88427 */  addiu      $a0, $gp, %gp_rel(D_0066AAE0)
+    /* 7458 00894DD8 3247150C */  jal        func_00551CC8
     /* 745C 00894DDC 05000624 */   addiu     $a2, $zero, 0x5
     /* 7460 00894DE0 89004014 */  bnez       $v0, .L00895008
     /* 7464 00894DE4 00000000 */   nop
     /* 7468 00894DE8 87000010 */  b          .L00895008
     /* 746C 00894DEC 03001324 */   addiu     $s3, $zero, 0x3
   .L00894DF0:
-    /* 7470 00894DF0 F8F88427 */  addiu      $a0, $gp, %gp_rel(D_0066AAE8.NON_MATCHING)
+    /* 7470 00894DF0 F8F88427 */  addiu      $a0, $gp, %gp_rel(D_0066AAE8)
     /* 7474 00894DF4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 7478 00894DF8 3247150C */  jal        func_00551CC8.NON_MATCHING
+    /* 7478 00894DF8 3247150C */  jal        func_00551CC8
     /* 747C 00894DFC 03000624 */   addiu     $a2, $zero, 0x3
     /* 7480 00894E00 03004014 */  bnez       $v0, .L00894E10
     /* 7484 00894E04 00000000 */   nop
@@ -91,27 +91,27 @@ glabel func_00894D10
     /* 74B4 00894E34 00000000 */   nop
   .L00894E38:
     /* 74B8 00894E38 2D200002 */  daddu      $a0, $s0, $zero
-    /* 74BC 00894E3C 204C150C */  jal        func_00553080.NON_MATCHING
+    /* 74BC 00894E3C 204C150C */  jal        func_00553080
     /* 74C0 00894E40 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 74C4 00894E44 70004010 */  beqz       $v0, .L00895008
     /* 74C8 00894E48 FFFF0324 */   addiu     $v1, $zero, -0x1
     /* 74CC 00894E4C 2D204000 */  daddu      $a0, $v0, $zero
     /* 74D0 00894E50 7800A3AF */  sw         $v1, 0x78($sp)
     /* 74D4 00894E54 7800A527 */  addiu      $a1, $sp, 0x78
-    /* 74D8 00894E58 F42D0A0C */  jal        func_0028B7D0.NON_MATCHING
+    /* 74D8 00894E58 F42D0A0C */  jal        func_0028B7D0
     /* 74DC 00894E5C 2D880000 */   daddu     $s1, $zero, $zero
     /* 74E0 00894E60 2D804000 */  daddu      $s0, $v0, $zero
     /* 74E4 00894E64 2D200000 */  daddu      $a0, $zero, $zero
-    /* 74E8 00894E68 204C150C */  jal        func_00553080.NON_MATCHING
+    /* 74E8 00894E68 204C150C */  jal        func_00553080
     /* 74EC 00894E6C 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 74F0 00894E70 11004010 */  beqz       $v0, .L00894EB8
     /* 74F4 00894E74 2DA04000 */   daddu     $s4, $v0, $zero
   .L00894E78:
     /* 74F8 00894E78 2D208002 */  daddu      $a0, $s4, $zero
-    /* 74FC 00894E7C F42D0A0C */  jal        func_0028B7D0.NON_MATCHING
+    /* 74FC 00894E7C F42D0A0C */  jal        func_0028B7D0
     /* 7500 00894E80 7800A527 */   addiu     $a1, $sp, 0x78
     /* 7504 00894E84 2D204000 */  daddu      $a0, $v0, $zero
-    /* 7508 00894E88 585C0F0C */  jal        func_003D7160.NON_MATCHING
+    /* 7508 00894E88 585C0F0C */  jal        func_003D7160
     /* 750C 00894E8C 2D288002 */   daddu     $a1, $s4, $zero
     /* 7510 00894E90 7800A38F */  lw         $v1, 0x78($sp)
     /* 7514 00894E94 40101100 */  sll        $v0, $s1, 1
@@ -119,29 +119,29 @@ glabel func_00894D10
     /* 751C 00894E9C 2D200000 */  daddu      $a0, $zero, $zero
     /* 7520 00894EA0 7C00A527 */  addiu      $a1, $sp, 0x7C
     /* 7524 00894EA4 01003126 */  addiu      $s1, $s1, 0x1
-    /* 7528 00894EA8 204C150C */  jal        func_00553080.NON_MATCHING
+    /* 7528 00894EA8 204C150C */  jal        func_00553080
     /* 752C 00894EAC 860043A4 */   sh        $v1, 0x86($v0)
     /* 7530 00894EB0 F1FF4014 */  bnez       $v0, .L00894E78
     /* 7534 00894EB4 2DA04000 */   daddu     $s4, $v0, $zero
   .L00894EB8:
     /* 7538 00894EB8 8900043C */  lui        $a0, %hi(D_00897988)
     /* 753C 00894EBC 88798424 */  addiu      $a0, $a0, %lo(D_00897988)
-    /* 7540 00894EC0 F42D0A0C */  jal        func_0028B7D0.NON_MATCHING
+    /* 7540 00894EC0 F42D0A0C */  jal        func_0028B7D0
     /* 7544 00894EC4 7800A527 */   addiu     $a1, $sp, 0x78
     /* 7548 00894EC8 8900053C */  lui        $a1, %hi(D_00897998)
     /* 754C 00894ECC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 7550 00894ED0 585C0F0C */  jal        func_003D7160.NON_MATCHING
+    /* 7550 00894ED0 585C0F0C */  jal        func_003D7160
     /* 7554 00894ED4 9879A524 */   addiu     $a1, $a1, %lo(D_00897998)
     /* 7558 00894ED8 7800A38F */  lw         $v1, 0x78($sp)
     /* 755C 00894EDC 40101100 */  sll        $v0, $s1, 1
     /* 7560 00894EE0 21100202 */  addu       $v0, $s0, $v0
-    /* 7564 00894EE4 00F98427 */  addiu      $a0, $gp, %gp_rel(D_0066AAF0.NON_MATCHING)
+    /* 7564 00894EE4 00F98427 */  addiu      $a0, $gp, %gp_rel(D_0066AAF0)
     /* 7568 00894EE8 7800A527 */  addiu      $a1, $sp, 0x78
-    /* 756C 00894EEC F42D0A0C */  jal        func_0028B7D0.NON_MATCHING
+    /* 756C 00894EEC F42D0A0C */  jal        func_0028B7D0
     /* 7570 00894EF0 860043A4 */   sh        $v1, 0x86($v0)
     /* 7574 00894EF4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 7578 00894EF8 585C0F0C */  jal        func_003D7160.NON_MATCHING
-    /* 757C 00894EFC 08F98527 */   addiu     $a1, $gp, %gp_rel(D_0066AAF8.NON_MATCHING)
+    /* 7578 00894EF8 585C0F0C */  jal        func_003D7160
+    /* 757C 00894EFC 08F98527 */   addiu     $a1, $gp, %gp_rel(D_0066AAF8)
     /* 7580 00894F00 7800A38F */  lw         $v1, 0x78($sp)
     /* 7584 00894F04 01002226 */  addiu      $v0, $s1, 0x1
     /* 7588 00894F08 40100200 */  sll        $v0, $v0, 1
@@ -153,31 +153,31 @@ glabel func_00894D10
     /* 759C 00894F1C 2D200002 */  daddu      $a0, $s0, $zero
     /* 75A0 00894F20 7C00A527 */  addiu      $a1, $sp, 0x7C
     /* 75A4 00894F24 7400A2AF */  sw         $v0, 0x74($sp)
-    /* 75A8 00894F28 204C150C */  jal        func_00553080.NON_MATCHING
+    /* 75A8 00894F28 204C150C */  jal        func_00553080
     /* 75AC 00894F2C 7000A2AF */   sw        $v0, 0x70($sp)
     /* 75B0 00894F30 2D804000 */  daddu      $s0, $v0, $zero
     /* 75B4 00894F34 34000012 */  beqz       $s0, .L00895008
     /* 75B8 00894F38 2D200002 */   daddu     $a0, $s0, $zero
-    /* 75BC 00894F3C F42D0A0C */  jal        func_0028B7D0.NON_MATCHING
+    /* 75BC 00894F3C F42D0A0C */  jal        func_0028B7D0
     /* 75C0 00894F40 7400A527 */   addiu     $a1, $sp, 0x74
     /* 75C4 00894F44 2D204000 */  daddu      $a0, $v0, $zero
-    /* 75C8 00894F48 585C0F0C */  jal        func_003D7160.NON_MATCHING
+    /* 75C8 00894F48 585C0F0C */  jal        func_003D7160
     /* 75CC 00894F4C 2D280002 */   daddu     $a1, $s0, $zero
     /* 75D0 00894F50 2D200000 */  daddu      $a0, $zero, $zero
-    /* 75D4 00894F54 204C150C */  jal        func_00553080.NON_MATCHING
+    /* 75D4 00894F54 204C150C */  jal        func_00553080
     /* 75D8 00894F58 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 75DC 00894F5C 2D804000 */  daddu      $s0, $v0, $zero
     /* 75E0 00894F60 7000A527 */  addiu      $a1, $sp, 0x70
-    /* 75E4 00894F64 F42D0A0C */  jal        func_0028B7D0.NON_MATCHING
+    /* 75E4 00894F64 F42D0A0C */  jal        func_0028B7D0
     /* 75E8 00894F68 2D200002 */   daddu     $a0, $s0, $zero
     /* 75EC 00894F6C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 75F0 00894F70 585C0F0C */  jal        func_003D7160.NON_MATCHING
+    /* 75F0 00894F70 585C0F0C */  jal        func_003D7160
     /* 75F4 00894F74 2D280002 */   daddu     $a1, $s0, $zero
     /* 75F8 00894F78 7400A587 */  lh         $a1, 0x74($sp)
-    /* 75FC 00894F7C 7B00043C */  lui        $a0, %hi(D_007B76A0.NON_MATCHING)
+    /* 75FC 00894F7C 7B00043C */  lui        $a0, %hi(D_007B76A0)
     /* 7600 00894F80 7000A687 */  lh         $a2, 0x70($sp)
-    /* 7604 00894F84 70340A0C */  jal        func_0028D1C0.NON_MATCHING
-    /* 7608 00894F88 A0768424 */   addiu     $a0, $a0, %lo(D_007B76A0.NON_MATCHING)
+    /* 7604 00894F84 70340A0C */  jal        func_0028D1C0
+    /* 7608 00894F88 A0768424 */   addiu     $a0, $a0, %lo(D_007B76A0)
     /* 760C 00894F8C 1E000010 */  b          .L00895008
     /* 7610 00894F90 00000000 */   nop
     /* 7614 00894F94 00000000 */  nop
@@ -185,39 +185,39 @@ glabel func_00894D10
     /* 7618 00894F98 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 761C 00894F9C 6800A2AF */  sw         $v0, 0x68($sp)
     /* 7620 00894FA0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 7624 00894FA4 10F98527 */  addiu      $a1, $gp, %gp_rel(D_0066AB00.NON_MATCHING)
-    /* 7628 00894FA8 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 7624 00894FA4 10F98527 */  addiu      $a1, $gp, %gp_rel(D_0066AB00)
+    /* 7628 00894FA8 2A44150C */  jal        func_005510A8
     /* 762C 00894FAC 6C00A627 */   addiu     $a2, $sp, 0x6C
     /* 7630 00894FB0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 7634 00894FB4 204C150C */  jal        func_00553080.NON_MATCHING
+    /* 7634 00894FB4 204C150C */  jal        func_00553080
     /* 7638 00894FB8 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 763C 00894FBC 2D200000 */  daddu      $a0, $zero, $zero
-    /* 7640 00894FC0 204C150C */  jal        func_00553080.NON_MATCHING
+    /* 7640 00894FC0 204C150C */  jal        func_00553080
     /* 7644 00894FC4 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 7648 00894FC8 0F004010 */  beqz       $v0, .L00895008
     /* 764C 00894FCC 2D804000 */   daddu     $s0, $v0, $zero
   .L00894FD0:
     /* 7650 00894FD0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 7654 00894FD4 F42D0A0C */  jal        func_0028B7D0.NON_MATCHING
+    /* 7654 00894FD4 F42D0A0C */  jal        func_0028B7D0
     /* 7658 00894FD8 6800A527 */   addiu     $a1, $sp, 0x68
     /* 765C 00894FDC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 7660 00894FE0 585C0F0C */  jal        func_003D7160.NON_MATCHING
+    /* 7660 00894FE0 585C0F0C */  jal        func_003D7160
     /* 7664 00894FE4 2D280002 */   daddu     $a1, $s0, $zero
     /* 7668 00894FE8 6800A58F */  lw         $a1, 0x68($sp)
-    /* 766C 00894FEC A03E0A0C */  jal        func_0028FA80.NON_MATCHING
+    /* 766C 00894FEC A03E0A0C */  jal        func_0028FA80
     /* 7670 00894FF0 6C00A48F */   lw        $a0, 0x6C($sp)
     /* 7674 00894FF4 2D200000 */  daddu      $a0, $zero, $zero
-    /* 7678 00894FF8 204C150C */  jal        func_00553080.NON_MATCHING
+    /* 7678 00894FF8 204C150C */  jal        func_00553080
     /* 767C 00894FFC 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 7680 00895000 F3FF4014 */  bnez       $v0, .L00894FD0
     /* 7684 00895004 2D804000 */   daddu     $s0, $v0, $zero
   .L00895008:
-    /* 7688 00895008 641C0F0C */  jal        func_003C7190.NON_MATCHING
+    /* 7688 00895008 641C0F0C */  jal        func_003C7190
     /* 768C 0089500C 2D204002 */   daddu     $a0, $s2, $zero
     /* 7690 00895010 57FF4014 */  bnez       $v0, .L00894D70
     /* 7694 00895014 2D804000 */   daddu     $s0, $v0, $zero
   .L00895018:
-    /* 7698 00895018 DCCC080C */  jal        func_00233370.NON_MATCHING
+    /* 7698 00895018 DCCC080C */  jal        func_00233370
     /* 769C 0089501C 2D204002 */   daddu     $a0, $s2, $zero
     /* 76A0 00895020 5000BFDF */  ld         $ra, 0x50($sp)
     /* 76A4 00895024 4000B47B */  lq         $s4, 0x40($sp)

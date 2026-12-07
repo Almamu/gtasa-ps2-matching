@@ -50,16 +50,16 @@ glabel func_00895478
     /* 7B84 00895504 8900053C */  lui        $a1, %hi(func_00895B10)
     /* 7B88 00895508 03000424 */  addiu      $a0, $zero, 0x3
     /* 7B8C 0089550C 105BA524 */  addiu      $a1, $a1, %lo(func_00895B10)
-    /* 7B90 00895510 70ED140C */  jal        func_0053B5C0.NON_MATCHING
+    /* 7B90 00895510 70ED140C */  jal        func_0053B5C0
     /* 7B94 00895514 2D300000 */   daddu     $a2, $zero, $zero
     /* 7B98 00895518 2D904000 */  daddu      $s2, $v0, $zero
     /* 7B9C 0089551C 08000324 */  addiu      $v1, $zero, 0x8
     /* 7BA0 00895520 0010023C */  lui        $v0, (0x1000E010 >> 16)
     /* 7BA4 00895524 03000424 */  addiu      $a0, $zero, 0x3
     /* 7BA8 00895528 10E04234 */  ori        $v0, $v0, (0x1000E010 & 0xFFFF)
-    /* 7BAC 0089552C 2EF1140C */  jal        func_0053C4B8.NON_MATCHING
+    /* 7BAC 0089552C 2EF1140C */  jal        func_0053C4B8
     /* 7BB0 00895530 000043AC */   sw        $v1, 0x0($v0)
-    /* 7BB4 00895534 5816150C */  jal        DIntr.NON_MATCHING
+    /* 7BB4 00895534 5816150C */  jal        DIntr
     /* 7BB8 00895538 00000000 */   nop
     /* 7BBC 0089553C FF0F033C */  lui        $v1, (0xFFFFFFF >> 16)
     /* 7BC0 00895540 0010043C */  lui        $a0, (0x1000B010 >> 16)
@@ -77,7 +77,7 @@ glabel func_00895478
     /* 7BF0 00895570 000083AC */  sw         $v1, 0x0($a0)
     /* 7BF4 00895574 04004010 */  beqz       $v0, .L00895588
     /* 7BF8 00895578 0010023C */   lui       $v0, (0x10002000 >> 16)
-    /* 7BFC 0089557C 6C16150C */  jal        func_005459B0.NON_MATCHING
+    /* 7BFC 0089557C 6C16150C */  jal        func_005459B0
     /* 7C00 00895580 00000000 */   nop
     /* 7C04 00895584 0010023C */  lui        $v0, (0x10002000 >> 16)
   .L00895588:
@@ -117,10 +117,10 @@ glabel func_00895478
     /* 7C80 00895600 00000000 */  nop
     /* 7C84 00895604 FAFF4004 */  bltz       $v0, .L008955F0
     /* 7C88 00895608 00000000 */   nop
-    /* 7C8C 0089560C 14F1140C */  jal        func_0053C450.NON_MATCHING
+    /* 7C8C 0089560C 14F1140C */  jal        func_0053C450
     /* 7C90 00895610 03000424 */   addiu     $a0, $zero, 0x3
     /* 7C94 00895614 2D284002 */  daddu      $a1, $s2, $zero
-    /* 7C98 00895618 74ED140C */  jal        func_0053B5D0.NON_MATCHING
+    /* 7C98 00895618 74ED140C */  jal        func_0053B5D0
     /* 7C9C 0089561C 03000424 */   addiu     $a0, $zero, 0x3
     /* 7CA0 00895620 7000BFDF */  ld         $ra, 0x70($sp)
     /* 7CA4 00895624 6000B2DF */  ld         $s2, 0x60($sp)

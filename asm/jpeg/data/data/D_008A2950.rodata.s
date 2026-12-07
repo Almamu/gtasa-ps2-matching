@@ -7,6 +7,6 @@
 nonmatching D_008A2950
 
 dlabel D_008A2950
-    /* 14FD0 008A2950 00000000 */ .word elf_header_VRAM
+    /* 14FD0 008A2950 00000000 */ .word 0x00000000
     /* 14FD4 008A2954 0000F03F */ .word 0x3FF00000
 enddlabel D_008A2950

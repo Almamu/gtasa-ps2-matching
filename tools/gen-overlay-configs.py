@@ -62,7 +62,7 @@ options:
 
 segments:
   # MWo3 header: id, load address, section sizes, static initialiser table
-  - [0x0, databin, {name}_header] # its .bin lands in assets/, shared by every target: the name must be unique
+  - [0x0, databin, {name}_header] # build.py links asm/{name}/headers/{name}_header.s (tools/gen-headers.py) in its place
 
   - name: {name}
     type: code
@@ -98,7 +98,7 @@ def main() -> None:
 
         out = ROOT / "config/analysis" / f"{name}.yaml"
         out.write_text(TEMPLATE.format(
-            file=path.name, oid=img.overlay_id, hname=img.name, name=name,
+            file=path.name, oid=img.overlay_id, hname=img.name, name=name, base=base,
             sha1=hashlib.sha1(img.data).hexdigest(),
             text_off=text_off, text_vram=base + text_off, end=end,
             bss_size=f"\n    bss_size: 0x{img.bss_size:X}" if img.bss_size else "",

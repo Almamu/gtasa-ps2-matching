@@ -41,7 +41,7 @@ options:
 
 segments:
   # MWo3 header: id, load address, section sizes, static initialiser table
-  - [0x0, databin, cutscene_header] # its .bin lands in assets/, shared by every target: the name must be unique
+  - [0x0, databin, cutscene_header] # build.py links asm/cutscene/headers/cutscene_header.s (tools/gen-headers.py) in its place
 
   - name: cutscene
     type: code

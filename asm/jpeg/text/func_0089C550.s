@@ -269,12 +269,12 @@ glabel func_0089C550
   .L0089C900:
     /* EF80 0089C900 0000448E */  lw         $a0, 0x0($s2)
     /* EF84 0089C904 A001A527 */  addiu      $a1, $sp, 0x1A0
-    /* EF88 0089C908 2C39150C */  jal        memcpy.NON_MATCHING
+    /* EF88 0089C908 2C39150C */  jal        memcpy
     /* EF8C 0089C90C 11000624 */   addiu     $a2, $zero, 0x11
     /* EF90 0089C910 0000428E */  lw         $v0, 0x0($s2)
     /* EF94 0089C914 A000A527 */  addiu      $a1, $sp, 0xA0
     /* EF98 0089C918 00010624 */  addiu      $a2, $zero, 0x100
-    /* EF9C 0089C91C 2C39150C */  jal        memcpy.NON_MATCHING
+    /* EF9C 0089C91C 2C39150C */  jal        memcpy
     /* EFA0 0089C920 11004424 */   addiu     $a0, $v0, 0x11
     /* EFA4 0089C924 1100E12A */  slti       $at, $s7, 0x11
     /* EFA8 0089C928 39FF2010 */  beqz       $at, .L0089C610

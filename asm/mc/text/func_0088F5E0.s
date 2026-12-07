@@ -10,7 +10,7 @@
 nonmatching func_0088F5E0, 0x8
 
 glabel func_0088F5E0
-    /* 1C60 0088F5E0 505E0F08 */  j          func_003D7940.NON_MATCHING
+    /* 1C60 0088F5E0 505E0F08 */  j          func_003D7940
     /* 1C64 0088F5E4 00000000 */   nop
 endlabel func_0088F5E0
     /* 1C68 0088F5E8 00000000 */  nop

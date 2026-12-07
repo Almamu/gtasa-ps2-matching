@@ -20,13 +20,13 @@ glabel func_00896780
     /* 8E1C 0089679C 0000B07F */  sq         $s0, 0x0($sp)
     /* 8E20 008967A0 2D888000 */  daddu      $s1, $a0, $zero
     /* 8E24 008967A4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 8E28 008967A8 8006040C */  jal        func_00101A00.NON_MATCHING
+    /* 8E28 008967A8 8006040C */  jal        func_00101A00
     /* 8E2C 008967AC 10004424 */   addiu     $a0, $v0, 0x10
     /* 8E30 008967B0 2D204000 */  daddu      $a0, $v0, $zero
     /* 8E34 008967B4 2D280000 */  daddu      $a1, $zero, $zero
     /* 8E38 008967B8 2D300000 */  daddu      $a2, $zero, $zero
     /* 8E3C 008967BC 0C000724 */  addiu      $a3, $zero, 0xC
-    /* 8E40 008967C0 6459150C */  jal        func_00556590.NON_MATCHING
+    /* 8E40 008967C0 6459150C */  jal        func_00556590
     /* 8E44 008967C4 2D400002 */   daddu     $t0, $s0, $zero
     /* 8E48 008967C8 300022AE */  sw         $v0, 0x30($s1)
     /* 8E4C 008967CC 0C002326 */  addiu      $v1, $s1, 0xC

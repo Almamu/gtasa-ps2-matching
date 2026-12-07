@@ -29,7 +29,7 @@ glabel func_00891A00
     /* 40C0 00891A40 1800A2FF */  sd         $v0, 0x18($sp)
     /* 40C4 00891A44 5800AB27 */  addiu      $t3, $sp, 0x58
     /* 40C8 00891A48 4000A227 */  addiu      $v0, $sp, 0x40
-    /* 40CC 00891A4C 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 40CC 00891A4C 2A44150C */  jal        func_005510A8
     /* 40D0 00891A50 2000A2FF */   sd        $v0, 0x20($sp)
     /* 40D4 00891A54 0B000324 */  addiu      $v1, $zero, 0xB
     /* 40D8 00891A58 0F004314 */  bne        $v0, $v1, .L00891A98
@@ -45,7 +45,7 @@ glabel func_00891A00
     /* 4100 00891A80 5800B1C7 */  lwc1       $f17, 0x58($sp)
     /* 4104 00891A84 5400B2C7 */  lwc1       $f18, 0x54($sp)
     /* 4108 00891A88 5000B3C7 */  lwc1       $f19, 0x50($sp)
-    /* 410C 00891A8C F08B0B0C */  jal        func_002E2FC0.NON_MATCHING
+    /* 410C 00891A8C F08B0B0C */  jal        func_002E2FC0
     /* 4110 00891A90 4000A627 */   addiu     $a2, $sp, 0x40
     /* 4114 00891A94 00000000 */  nop
   .L00891A98:

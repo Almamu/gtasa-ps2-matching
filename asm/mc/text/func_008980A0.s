@@ -11,7 +11,7 @@ nonmatching func_008980A0, 0x8C
 
 glabel func_008980A0
     /* A720 008980A0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* A724 008980A4 D0148427 */  addiu      $a0, $gp, %gp_rel(D_0066C6C0.NON_MATCHING)
+    /* A724 008980A4 D0148427 */  addiu      $a0, $gp, %gp_rel(D_0066C6C0)
     /* A728 008980A8 2000BFFF */  sd         $ra, 0x20($sp)
     /* A72C 008980AC 04000524 */  addiu      $a1, $zero, 0x4
     /* A730 008980B0 1000B17F */  sq         $s1, 0x10($sp)
@@ -21,8 +21,8 @@ glabel func_008980A0
     /* A740 008980C0 2B080200 */  sltu       $at, $zero, $v0
     /* A744 008980C4 0C002010 */  beqz       $at, .L008980F8
     /* A748 008980C8 2D880000 */   daddu     $s1, $zero, $zero
-    /* A74C 008980CC 8600103C */  lui        $s0, %hi(D_0085A1D0.NON_MATCHING)
-    /* A750 008980D0 D0A11026 */  addiu      $s0, $s0, %lo(D_0085A1D0.NON_MATCHING)
+    /* A74C 008980CC 8600103C */  lui        $s0, %hi(D_0085A1D0)
+    /* A750 008980D0 D0A11026 */  addiu      $s0, $s0, %lo(D_0085A1D0)
     /* A754 008980D4 00000000 */  nop
   .L008980D8:
     /* A758 008980D8 2D200002 */  daddu      $a0, $s0, $zero
@@ -34,13 +34,13 @@ glabel func_008980A0
     /* A770 008980F0 F9FF4014 */  bnez       $v0, .L008980D8
     /* A774 008980F4 08001026 */   addiu     $s0, $s0, 0x8
   .L008980F8:
-    /* A778 008980F8 D4148427 */  addiu      $a0, $gp, %gp_rel(D_0066C6C4.NON_MATCHING)
+    /* A778 008980F8 D4148427 */  addiu      $a0, $gp, %gp_rel(D_0066C6C4)
     /* A77C 008980FC AC3A220C */  jal        func_0088EAB0
     /* A780 00898100 04000524 */   addiu     $a1, $zero, 0x4
     /* A784 00898104 D414858F */  lw         $a1, 0x14D4($gp) /* Failed to symbolize address 0x0066C6C4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* A788 00898108 8600043C */  lui        $a0, %hi(D_0085B3F0.NON_MATCHING)
+    /* A788 00898108 8600043C */  lui        $a0, %hi(D_0085B3F0)
     /* A78C 0089810C AC3A220C */  jal        func_0088EAB0
-    /* A790 00898110 F0B38424 */   addiu     $a0, $a0, %lo(D_0085B3F0.NON_MATCHING)
+    /* A790 00898110 F0B38424 */   addiu     $a0, $a0, %lo(D_0085B3F0)
     /* A794 00898114 2000BFDF */  ld         $ra, 0x20($sp)
     /* A798 00898118 01000224 */  addiu      $v0, $zero, 0x1
     /* A79C 0089811C 1000B17B */  lq         $s1, 0x10($sp)

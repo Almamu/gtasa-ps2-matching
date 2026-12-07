@@ -16,7 +16,7 @@ glabel func_0088FE90
     /* 251C 0088FE9C 2D808000 */  daddu      $s0, $a0, $zero
     /* 2520 0088FEA0 2D20A000 */  daddu      $a0, $a1, $zero
     /* 2524 0088FEA4 2D28C000 */  daddu      $a1, $a2, $zero
-    /* 2528 0088FEA8 8C5E0F0C */  jal        func_003D7A30.NON_MATCHING
+    /* 2528 0088FEA8 8C5E0F0C */  jal        func_003D7A30
     /* 252C 0088FEAC 2D30E000 */   daddu     $a2, $a3, $zero
     /* 2530 0088FEB0 F8FF0324 */  addiu      $v1, $zero, -0x8
     /* 2534 0088FEB4 1E004310 */  beq        $v0, $v1, .L0088FF30

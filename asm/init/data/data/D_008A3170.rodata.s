@@ -7,8 +7,8 @@
 nonmatching D_008A3170
 
 dlabel D_008A3170
-    /* 157F0 008A3170 00000000 */ .word elf_header_VRAM
-    /* 157F4 008A3174 00000000 */ .word elf_header_VRAM
-    /* 157F8 008A3178 00000000 */ .word elf_header_VRAM
-    /* 157FC 008A317C 00000000 */ .word elf_header_VRAM
+    /* 157F0 008A3170 00000000 */ .word 0x00000000
+    /* 157F4 008A3174 00000000 */ .word 0x00000000
+    /* 157F8 008A3178 00000000 */ .word 0x00000000
+    /* 157FC 008A317C 00000000 */ .word 0x00000000
 enddlabel D_008A3170

@@ -188,7 +188,7 @@ glabel func_00899520
     /* BE18 00899798 FFFF4234 */  ori        $v0, $v0, (0xFFFFF & 0xFFFF)
     /* BE1C 0089979C 2D280000 */  daddu      $a1, $zero, $zero
     /* BE20 008997A0 440002AE */  sw         $v0, 0x44($s0)
-    /* BE24 008997A4 9A39150C */  jal        memset.NON_MATCHING
+    /* BE24 008997A4 9A39150C */  jal        memset
     /* BE28 008997A8 00040624 */   addiu     $a2, $zero, 0x400
     /* BE2C 008997AC 2D400000 */  daddu      $t0, $zero, $zero
     /* BE30 008997B0 01000724 */  addiu      $a3, $zero, 0x1

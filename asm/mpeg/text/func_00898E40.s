@@ -14,9 +14,9 @@ glabel func_00898E40
     /* B4C4 00898E44 1000BFFF */  sd         $ra, 0x10($sp)
     /* B4C8 00898E48 0000B07F */  sq         $s0, 0x0($sp)
     /* B4CC 00898E4C 2D808000 */  daddu      $s0, $a0, $zero
-    /* B4D0 00898E50 500F150C */  jal        func_00543D40.NON_MATCHING
+    /* B4D0 00898E50 500F150C */  jal        func_00543D40
     /* B4D4 00898E54 4400848C */   lw        $a0, 0x44($a0)
-    /* B4D8 00898E58 500F150C */  jal        func_00543D40.NON_MATCHING
+    /* B4D8 00898E58 500F150C */  jal        func_00543D40
     /* B4DC 00898E5C 5800048E */   lw        $a0, 0x58($s0)
     /* B4E0 00898E60 BC63220C */  jal        func_00898EF0
     /* B4E4 00898E64 2D200002 */   daddu     $a0, $s0, $zero

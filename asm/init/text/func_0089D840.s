@@ -43,10 +43,10 @@ glabel func_0089D840
     /* FF2C 0089D8AC 2000A0AF */  sw         $zero, 0x20($sp)
     /* FF30 0089D8B0 02000224 */  addiu      $v0, $zero, 0x2
     /* FF34 0089D8B4 1800A3AF */  sw         $v1, 0x18($sp)
-    /* FF38 0089D8B8 0E060F0C */  jal        func_003C1838.NON_MATCHING
+    /* FF38 0089D8B8 0E060F0C */  jal        func_003C1838
     /* FF3C 0089D8BC 1C00A2AF */   sw        $v0, 0x1C($sp)
     /* FF40 0089D8C0 F253023C */  lui        $v0, (0x53F20084 >> 16)
-    /* FF44 0089D8C4 22060F0C */  jal        func_003C1888.NON_MATCHING
+    /* FF44 0089D8C4 22060F0C */  jal        func_003C1888
     /* FF48 0089D8C8 84004434 */   ori       $a0, $v0, (0x53F20084 & 0xFFFF)
     /* FF4C 0089D8CC 00000000 */  nop
   .L0089D8D0:

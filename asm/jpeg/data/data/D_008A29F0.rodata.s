@@ -8,5 +8,5 @@ nonmatching D_008A29F0
 
 dlabel D_008A29F0
     /* 15070 008A29F0 00248A00 */ .word D_008A2400
-    /* 15074 008A29F4 00000000 */ .word elf_header_VRAM
+    /* 15074 008A29F4 00000000 */ .word 0x00000000
 enddlabel D_008A29F0

@@ -23,11 +23,11 @@ glabel func_00891550
     /* 3BF8 00891578 8A00063C */  lui        $a2, %hi(D_008991E0)
     /* 3BFC 0089157C 3F260400 */  dsra32     $a0, $a0, 24
     /* 3C00 00891580 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3C04 00891584 E6D4140C */  jal        sceMcGetEntSpace.NON_MATCHING
+    /* 3C04 00891584 E6D4140C */  jal        sceMcGetEntSpace
     /* 3C08 00891588 E091C624 */   addiu     $a2, $a2, %lo(D_008991E0)
     /* 3C0C 0089158C 2D200000 */  daddu      $a0, $zero, $zero
     /* 3C10 00891590 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 3C14 00891594 AED1140C */  jal        sceMcSync.NON_MATCHING
+    /* 3C14 00891594 AED1140C */  jal        sceMcSync
     /* 3C18 00891598 2D302002 */   daddu     $a2, $s1, $zero
     /* 3C1C 0089159C 0000238E */  lw         $v1, 0x0($s1)
     /* 3C20 008915A0 05006004 */  bltz       $v1, .L008915B8

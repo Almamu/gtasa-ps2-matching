@@ -11,7 +11,7 @@ nonmatching func_00898400, 0x1B8
 
 glabel func_00898400
     /* AA80 00898400 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* AA84 00898404 34148427 */  addiu      $a0, $gp, %gp_rel(D_0066C624.NON_MATCHING)
+    /* AA84 00898404 34148427 */  addiu      $a0, $gp, %gp_rel(D_0066C624)
     /* AA88 00898408 2000BFFF */  sd         $ra, 0x20($sp)
     /* AA8C 0089840C 04000524 */  addiu      $a1, $zero, 0x4
     /* AA90 00898410 1000B17F */  sq         $s1, 0x10($sp)
@@ -21,8 +21,8 @@ glabel func_00898400
     /* AAA0 00898420 2A080200 */  slt        $at, $zero, $v0
     /* AAA4 00898424 1C002010 */  beqz       $at, .L00898498
     /* AAA8 00898428 2D880000 */   daddu     $s1, $zero, $zero
-    /* AAAC 0089842C 8500103C */  lui        $s0, %hi(D_008566A0.NON_MATCHING)
-    /* AAB0 00898430 A0661026 */  addiu      $s0, $s0, %lo(D_008566A0.NON_MATCHING)
+    /* AAAC 0089842C 8500103C */  lui        $s0, %hi(D_008566A0)
+    /* AAB0 00898430 A0661026 */  addiu      $s0, $s0, %lo(D_008566A0)
     /* AAB4 00898434 00000000 */  nop
   .L00898438:
     /* AAB8 00898438 3E00A427 */  addiu      $a0, $sp, 0x3E

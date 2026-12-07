@@ -40,7 +40,7 @@ glabel func_00890F10
     /* 35F8 00890F78 C812828F */  lw         $v0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 35FC 00890F7C 06004014 */  bnez       $v0, .L00890F98
     /* 3600 00890F80 00040424 */   addiu     $a0, $zero, 0x400
-    /* 3604 00890F84 8006040C */  jal        func_00101A00.NON_MATCHING
+    /* 3604 00890F84 8006040C */  jal        func_00101A00
     /* 3608 00890F88 00000000 */   nop
     /* 360C 00890F8C C81282AF */  sw         $v0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3610 00890F90 01001064 */  daddiu     $s0, $zero, 0x1
@@ -53,7 +53,7 @@ glabel func_00890F10
     /* 3628 00890FA8 00040724 */   addiu     $a3, $zero, 0x400
     /* 362C 00890FAC 04000012 */  beqz       $s0, .L00890FC0
     /* 3630 00890FB0 00000000 */   nop
-    /* 3634 00890FB4 F806040C */  jal        func_00101BE0.NON_MATCHING
+    /* 3634 00890FB4 F806040C */  jal        func_00101BE0
     /* 3638 00890FB8 C812848F */   lw        $a0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 363C 00890FBC C81280AF */  sw         $zero, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L00890FC0:
@@ -64,7 +64,7 @@ glabel func_00890F10
     /* 3650 00890FD0 1F000010 */  b          .L00891050
     /* 3654 00890FD4 00000000 */   nop
   .L00890FD8:
-    /* 3658 00890FD8 A45E0F0C */  jal        func_003D7A90.NON_MATCHING
+    /* 3658 00890FD8 A45E0F0C */  jal        func_003D7A90
     /* 365C 00890FDC 2D202002 */   daddu     $a0, $s1, $zero
     /* 3660 00890FE0 FCFF0324 */  addiu      $v1, $zero, -0x4
     /* 3664 00890FE4 10004310 */  beq        $v0, $v1, .L00891028

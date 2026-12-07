@@ -14,16 +14,16 @@ glabel func_0088E530
     /* BB0 0088E530 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* BB4 0088E534 1000BFFF */  sd         $ra, 0x10($sp)
     /* BB8 0088E538 0000B07F */  sq         $s0, 0x0($sp)
-    /* BBC 0088E53C 248A0C0C */  jal        func_00322890.NON_MATCHING
+    /* BBC 0088E53C 248A0C0C */  jal        func_00322890
     /* BC0 0088E540 2D808000 */   daddu     $s0, $a0, $zero
-    /* BC4 0088E544 7000043C */  lui        $a0, %hi(D_007001D0.NON_MATCHING)
+    /* BC4 0088E544 7000043C */  lui        $a0, %hi(D_007001D0)
     /* BC8 0088E548 2D280002 */  daddu      $a1, $s0, $zero
-    /* BCC 0088E54C E845150C */  jal        strcpy.NON_MATCHING
-    /* BD0 0088E550 D0018424 */   addiu     $a0, $a0, %lo(D_007001D0.NON_MATCHING)
+    /* BCC 0088E54C E845150C */  jal        strcpy
+    /* BD0 0088E550 D0018424 */   addiu     $a0, $a0, %lo(D_007001D0)
     /* BD4 0088E554 5F00013C */  lui        $at, (0x5F7790 >> 16)
-    /* BD8 0088E558 5A00023C */  lui        $v0, %hi(vu_005A2280.NON_MATCHING)
+    /* BD8 0088E558 5A00023C */  lui        $v0, %hi(vu_005A2280)
     /* BDC 0088E55C 9077258C */  lw         $a1, (0x5F7790 & 0xFFFF)($at)
-    /* BE0 0088E560 80224224 */  addiu      $v0, $v0, %lo(vu_005A2280.NON_MATCHING)
+    /* BE0 0088E560 80224224 */  addiu      $v0, $v0, %lo(vu_005A2280)
     /* BE4 0088E564 3C210200 */  dsll32     $a0, $v0, 4
     /* BE8 0088E568 01000324 */  addiu      $v1, $zero, 0x1
     /* BEC 0088E56C 3E210400 */  dsrl32     $a0, $a0, 4
@@ -37,52 +37,52 @@ glabel func_0088E530
     /* C0C 0088E58C 01006334 */  ori        $v1, $v1, 0x1
     /* C10 0088E590 0110013C */  lui        $at, (0x10010000 >> 16)
     /* C14 0088E594 20E023AC */  sw         $v1, -0x1FE0($at)
-    /* C18 0088E598 0098090C */  jal        func_00266000.NON_MATCHING
+    /* C18 0088E598 0098090C */  jal        func_00266000
     /* C1C 0088E59C 0000A2AC */   sw        $v0, 0x0($a1)
-    /* C20 0088E5A0 C47F090C */  jal        func_0025FF10.NON_MATCHING
+    /* C20 0088E5A0 C47F090C */  jal        func_0025FF10
     /* C24 0088E5A4 00000000 */   nop
     /* C28 0088E5A8 0F000424 */  addiu      $a0, $zero, 0xF
     /* C2C 0088E5AC 740780AF */  sw         $zero, 0x774($gp) /* Failed to symbolize address 0x0066B964 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* C30 0088E5B0 9C05040C */  jal        func_00101670.NON_MATCHING
+    /* C30 0088E5B0 9C05040C */  jal        func_00101670
     /* C34 0088E5B4 780780AF */   sw        $zero, 0x778($gp) /* Failed to symbolize address 0x0066B968 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C38 0088E5B8 8A00043C */  lui        $a0, %hi(D_008A1BF0)
     /* C3C 0088E5BC 8A00053C */  lui        $a1, %hi(D_008A1C10)
     /* C40 0088E5C0 F01B8424 */  addiu      $a0, $a0, %lo(D_008A1BF0)
     /* C44 0088E5C4 101CA524 */  addiu      $a1, $a1, %lo(D_008A1C10)
-    /* C48 0088E5C8 B419090C */  jal        func_002466D0.NON_MATCHING
+    /* C48 0088E5C8 B419090C */  jal        func_002466D0
     /* C4C 0088E5CC 2D300000 */   daddu     $a2, $zero, $zero
-    /* C50 0088E5D0 90030C0C */  jal        func_00300E40.NON_MATCHING
-    /* C54 0088E5D4 58EF8427 */   addiu     $a0, $gp, %gp_rel(D_0066A148.NON_MATCHING)
+    /* C50 0088E5D0 90030C0C */  jal        func_00300E40
+    /* C54 0088E5D4 58EF8427 */   addiu     $a0, $gp, %gp_rel(D_0066A148)
     /* C58 0088E5D8 7C0782AF */  sw         $v0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* C5C 0088E5DC 00050C0C */  jal        func_00301400.NON_MATCHING
+    /* C5C 0088E5DC 00050C0C */  jal        func_00301400
     /* C60 0088E5E0 7C07848F */   lw        $a0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* C64 0088E5E4 78050C0C */  jal        func_003015E0.NON_MATCHING
+    /* C64 0088E5E4 78050C0C */  jal        func_003015E0
     /* C68 0088E5E8 7C07848F */   lw        $a0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C6C 0088E5EC 8A00043C */  lui        $a0, %hi(D_008A1C30)
     /* C70 0088E5F0 8A00053C */  lui        $a1, %hi(D_008A1C50)
     /* C74 0088E5F4 301C8424 */  addiu      $a0, $a0, %lo(D_008A1C30)
     /* C78 0088E5F8 501CA524 */  addiu      $a1, $a1, %lo(D_008A1C50)
-    /* C7C 0088E5FC B419090C */  jal        func_002466D0.NON_MATCHING
+    /* C7C 0088E5FC B419090C */  jal        func_002466D0
     /* C80 0088E600 2D300000 */   daddu     $a2, $zero, $zero
     /* C84 0088E604 8A00043C */  lui        $a0, %hi(D_008A1C68)
-    /* C88 0088E608 90030C0C */  jal        func_00300E40.NON_MATCHING
+    /* C88 0088E608 90030C0C */  jal        func_00300E40
     /* C8C 0088E60C 681C8424 */   addiu     $a0, $a0, %lo(D_008A1C68)
     /* C90 0088E610 2D804000 */  daddu      $s0, $v0, $zero
     /* C94 0088E614 8A00053C */  lui        $a1, %hi(D_008A1C80)
     /* C98 0088E618 801CA524 */  addiu      $a1, $a1, %lo(D_008A1C80)
-    /* C9C 0088E61C 20040C0C */  jal        func_00301080.NON_MATCHING
+    /* C9C 0088E61C 20040C0C */  jal        func_00301080
     /* CA0 0088E620 2D200002 */   daddu     $a0, $s0, $zero
-    /* CA4 0088E624 78050C0C */  jal        func_003015E0.NON_MATCHING
+    /* CA4 0088E624 78050C0C */  jal        func_003015E0
     /* CA8 0088E628 2D200002 */   daddu     $a0, $s0, $zero
-    /* CAC 0088E62C 54050C0C */  jal        func_00301550.NON_MATCHING
+    /* CAC 0088E62C 54050C0C */  jal        func_00301550
     /* CB0 0088E630 7C07848F */   lw        $a0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CB4 0088E634 8A00043C */  lui        $a0, %hi(D_008A1CA0)
     /* CB8 0088E638 8A00053C */  lui        $a1, %hi(D_008A1CC0)
     /* CBC 0088E63C A01C8424 */  addiu      $a0, $a0, %lo(D_008A1CA0)
     /* CC0 0088E640 C01CA524 */  addiu      $a1, $a1, %lo(D_008A1CC0)
-    /* CC4 0088E644 B419090C */  jal        func_002466D0.NON_MATCHING
+    /* CC4 0088E644 B419090C */  jal        func_002466D0
     /* CC8 0088E648 2D300000 */   daddu     $a2, $zero, $zero
-    /* CCC 0088E64C B005040C */  jal        func_001016C0.NON_MATCHING
+    /* CCC 0088E64C B005040C */  jal        func_001016C0
     /* CD0 0088E650 00000000 */   nop
     /* CD4 0088E654 5F00013C */  lui        $at, (0x5F7790 >> 16)
     /* CD8 0088E658 9077228C */  lw         $v0, (0x5F7790 & 0xFFFF)($at)
@@ -103,15 +103,15 @@ glabel func_0088E530
     /* D0C 0088E68C 00012931 */  andi       $t1, $t1, 0x100
     /* D10 0088E690 F3FF2015 */  bnez       $t1, .L0088E660
     /* D14 0088E694 00000000 */   nop
-    /* D18 0088E698 D0800A0C */  jal        func_002A0340.NON_MATCHING
+    /* D18 0088E698 D0800A0C */  jal        func_002A0340
     /* D1C 0088E69C 00000000 */   nop
-    /* D20 0088E6A0 CC77140C */  jal        func_0051DF30.NON_MATCHING
+    /* D20 0088E6A0 CC77140C */  jal        func_0051DF30
     /* D24 0088E6A4 00000000 */   nop
-    /* D28 0088E6A8 505A130C */  jal        func_004D6940.NON_MATCHING
+    /* D28 0088E6A8 505A130C */  jal        func_004D6940
     /* D2C 0088E6AC 00000000 */   nop
-    /* D30 0088E6B0 605F130C */  jal        func_004D7D80.NON_MATCHING
+    /* D30 0088E6B0 605F130C */  jal        func_004D7D80
     /* D34 0088E6B4 00000000 */   nop
-    /* D38 0088E6B8 6867130C */  jal        func_004D9DA0.NON_MATCHING
+    /* D38 0088E6B8 6867130C */  jal        func_004D9DA0
     /* D3C 0088E6BC 00000000 */   nop
     /* D40 0088E6C0 4070220C */  jal        func_0089C100
     /* D44 0088E6C4 00000000 */   nop
@@ -120,104 +120,104 @@ glabel func_0088E530
     /* D50 0088E6D0 65000010 */  b          .L0088E868
     /* D54 0088E6D4 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E6D8:
-    /* D58 0088E6D8 94ED130C */  jal        func_004FB650.NON_MATCHING
+    /* D58 0088E6D8 94ED130C */  jal        func_004FB650
     /* D5C 0088E6DC 00000000 */   nop
     /* D60 0088E6E0 03004014 */  bnez       $v0, .L0088E6F0
     /* D64 0088E6E4 00000000 */   nop
     /* D68 0088E6E8 5F000010 */  b          .L0088E868
     /* D6C 0088E6EC 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E6F0:
-    /* D70 0088E6F0 14AE0B0C */  jal        func_002EB850.NON_MATCHING
+    /* D70 0088E6F0 14AE0B0C */  jal        func_002EB850
     /* D74 0088E6F4 00000000 */   nop
-    /* D78 0088E6F8 40B5080C */  jal        func_0022D500.NON_MATCHING
+    /* D78 0088E6F8 40B5080C */  jal        func_0022D500
     /* D7C 0088E6FC 00000000 */   nop
     /* D80 0088E700 2D200000 */  daddu      $a0, $zero, $zero
     /* D84 0088E704 2D280000 */  daddu      $a1, $zero, $zero
-    /* D88 0088E708 B419090C */  jal        func_002466D0.NON_MATCHING
+    /* D88 0088E708 B419090C */  jal        func_002466D0
     /* D8C 0088E70C 2D300000 */   daddu     $a2, $zero, $zero
-    /* D90 0088E710 7405130C */  jal        func_004C15D0.NON_MATCHING
+    /* D90 0088E710 7405130C */  jal        func_004C15D0
     /* D94 0088E714 00000000 */   nop
-    /* D98 0088E718 64F10A0C */  jal        func_002BC590.NON_MATCHING
+    /* D98 0088E718 64F10A0C */  jal        func_002BC590
     /* D9C 0088E71C 00000000 */   nop
-    /* DA0 0088E720 382F140C */  jal        func_0050BCE0.NON_MATCHING
+    /* DA0 0088E720 382F140C */  jal        func_0050BCE0
     /* DA4 0088E724 00000000 */   nop
-    /* DA8 0088E728 7C1A0C0C */  jal        func_003069F0.NON_MATCHING
+    /* DA8 0088E728 7C1A0C0C */  jal        func_003069F0
     /* DAC 0088E72C 00000000 */   nop
-    /* DB0 0088E730 C4C30E0C */  jal        func_003B0F10.NON_MATCHING
+    /* DB0 0088E730 C4C30E0C */  jal        func_003B0F10
     /* DB4 0088E734 00000000 */   nop
-    /* DB8 0088E738 A47B040C */  jal        func_0011EE90.NON_MATCHING
+    /* DB8 0088E738 A47B040C */  jal        func_0011EE90
     /* DBC 0088E73C 00000000 */   nop
-    /* DC0 0088E740 48E5120C */  jal        func_004B9520.NON_MATCHING
+    /* DC0 0088E740 48E5120C */  jal        func_004B9520
     /* DC4 0088E744 00000000 */   nop
-    /* DC8 0088E748 1CEC120C */  jal        func_004BB070.NON_MATCHING
+    /* DC8 0088E748 1CEC120C */  jal        func_004BB070
     /* DCC 0088E74C 00000000 */   nop
-    /* DD0 0088E750 2C37140C */  jal        func_0050DCB0.NON_MATCHING
+    /* DD0 0088E750 2C37140C */  jal        func_0050DCB0
     /* DD4 0088E754 00000000 */   nop
-    /* DD8 0088E758 FCBB0E0C */  jal        func_003AEFF0.NON_MATCHING
+    /* DD8 0088E758 FCBB0E0C */  jal        func_003AEFF0
     /* DDC 0088E75C 00000000 */   nop
-    /* DE0 0088E760 D04C0A0C */  jal        func_00293340.NON_MATCHING
+    /* DE0 0088E760 D04C0A0C */  jal        func_00293340
     /* DE4 0088E764 00000000 */   nop
-    /* DE8 0088E768 48530A0C */  jal        func_00294D20.NON_MATCHING
+    /* DE8 0088E768 48530A0C */  jal        func_00294D20
     /* DEC 0088E76C 00000000 */   nop
-    /* DF0 0088E770 A42B060C */  jal        func_0018AE90.NON_MATCHING
+    /* DF0 0088E770 A42B060C */  jal        func_0018AE90
     /* DF4 0088E774 00000000 */   nop
-    /* DF8 0088E778 7036060C */  jal        func_0018D9C0.NON_MATCHING
+    /* DF8 0088E778 7036060C */  jal        func_0018D9C0
     /* DFC 0088E77C 2D200000 */   daddu     $a0, $zero, $zero
-    /* E00 0088E780 00C0070C */  jal        func_001F0000.NON_MATCHING
+    /* E00 0088E780 00C0070C */  jal        func_001F0000
     /* E04 0088E784 00000000 */   nop
-    /* E08 0088E788 6C7E0A0C */  jal        func_0029F9B0.NON_MATCHING
+    /* E08 0088E788 6C7E0A0C */  jal        func_0029F9B0
     /* E0C 0088E78C 00000000 */   nop
-    /* E10 0088E790 9C05040C */  jal        func_00101670.NON_MATCHING
+    /* E10 0088E790 9C05040C */  jal        func_00101670
     /* E14 0088E794 02000424 */   addiu     $a0, $zero, 0x2
-    /* E18 0088E798 90F7090C */  jal        func_0027DE40.NON_MATCHING
+    /* E18 0088E798 90F7090C */  jal        func_0027DE40
     /* E1C 0088E79C 00000000 */   nop
-    /* E20 0088E7A0 B005040C */  jal        func_001016C0.NON_MATCHING
+    /* E20 0088E7A0 B005040C */  jal        func_001016C0
     /* E24 0088E7A4 00000000 */   nop
-    /* E28 0088E7A8 9C05040C */  jal        func_00101670.NON_MATCHING
+    /* E28 0088E7A8 9C05040C */  jal        func_00101670
     /* E2C 0088E7AC 03000424 */   addiu     $a0, $zero, 0x3
     /* E30 0088E7B0 F452220C */  jal        func_00894BD0
     /* E34 0088E7B4 00000000 */   nop
-    /* E38 0088E7B8 38110C0C */  jal        func_003044E0.NON_MATCHING
+    /* E38 0088E7B8 38110C0C */  jal        func_003044E0
     /* E3C 0088E7BC 00000000 */   nop
-    /* E40 0088E7C0 B005040C */  jal        func_001016C0.NON_MATCHING
+    /* E40 0088E7C0 B005040C */  jal        func_001016C0
     /* E44 0088E7C4 00000000 */   nop
-    /* E48 0088E7C8 9C05040C */  jal        func_00101670.NON_MATCHING
+    /* E48 0088E7C8 9C05040C */  jal        func_00101670
     /* E4C 0088E7CC 14000424 */   addiu     $a0, $zero, 0x14
-    /* E50 0088E7D0 B8F9060C */  jal        func_001BE6E0.NON_MATCHING
+    /* E50 0088E7D0 B8F9060C */  jal        func_001BE6E0
     /* E54 0088E7D4 00000000 */   nop
-    /* E58 0088E7D8 B005040C */  jal        func_001016C0.NON_MATCHING
+    /* E58 0088E7D8 B005040C */  jal        func_001016C0
     /* E5C 0088E7DC 00000000 */   nop
-    /* E60 0088E7E0 9C05040C */  jal        func_00101670.NON_MATCHING
+    /* E60 0088E7E0 9C05040C */  jal        func_00101670
     /* E64 0088E7E4 06000424 */   addiu     $a0, $zero, 0x6
     /* E68 0088E7E8 5453220C */  jal        func_00894D50
     /* E6C 0088E7EC 00000000 */   nop
-    /* E70 0088E7F0 602D0A0C */  jal        func_0028B580.NON_MATCHING
+    /* E70 0088E7F0 602D0A0C */  jal        func_0028B580
     /* E74 0088E7F4 00000000 */   nop
-    /* E78 0088E7F8 B8640B0C */  jal        func_002D92E0.NON_MATCHING
+    /* E78 0088E7F8 B8640B0C */  jal        func_002D92E0
     /* E7C 0088E7FC 00000000 */   nop
-    /* E80 0088E800 7C5A0A0C */  jal        func_002969F0.NON_MATCHING
+    /* E80 0088E800 7C5A0A0C */  jal        func_002969F0
     /* E84 0088E804 00000000 */   nop
-    /* E88 0088E808 008B0B0C */  jal        func_002E2C00.NON_MATCHING
+    /* E88 0088E808 008B0B0C */  jal        func_002E2C00
     /* E8C 0088E80C 00000000 */   nop
-    /* E90 0088E810 C006160C */  jal        func_00581B00.NON_MATCHING
+    /* E90 0088E810 C006160C */  jal        func_00581B00
     /* E94 0088E814 00000000 */   nop
-    /* E98 0088E818 D4FE0A0C */  jal        func_002BFB50.NON_MATCHING
+    /* E98 0088E818 D4FE0A0C */  jal        func_002BFB50
     /* E9C 0088E81C 00000000 */   nop
     /* EA0 0088E820 CC53220C */  jal        func_00894F30
     /* EA4 0088E824 00000000 */   nop
-    /* EA8 0088E828 9C05040C */  jal        func_00101670.NON_MATCHING
+    /* EA8 0088E828 9C05040C */  jal        func_00101670
     /* EAC 0088E82C 1D000424 */   addiu     $a0, $zero, 0x1D
-    /* EB0 0088E830 6A00043C */  lui        $a0, %hi(D_006A6280.NON_MATCHING)
-    /* EB4 0088E834 8494070C */  jal        func_001E5210.NON_MATCHING
-    /* EB8 0088E838 80628424 */   addiu     $a0, $a0, %lo(D_006A6280.NON_MATCHING)
-    /* EBC 0088E83C 6A00043C */  lui        $a0, %hi(D_006A6280.NON_MATCHING)
-    /* EC0 0088E840 A8A9070C */  jal        func_001EA6A0.NON_MATCHING
-    /* EC4 0088E844 80628424 */   addiu     $a0, $a0, %lo(D_006A6280.NON_MATCHING)
-    /* EC8 0088E848 B005040C */  jal        func_001016C0.NON_MATCHING
+    /* EB0 0088E830 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* EB4 0088E834 8494070C */  jal        func_001E5210
+    /* EB8 0088E838 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* EBC 0088E83C 6A00043C */  lui        $a0, %hi(D_006A6280)
+    /* EC0 0088E840 A8A9070C */  jal        func_001EA6A0
+    /* EC4 0088E844 80628424 */   addiu     $a0, $a0, %lo(D_006A6280)
+    /* EC8 0088E848 B005040C */  jal        func_001016C0
     /* ECC 0088E84C 00000000 */   nop
     /* ED0 0088E850 3458220C */  jal        func_008960D0
     /* ED4 0088E854 00000000 */   nop
-    /* ED8 0088E858 D074160C */  jal        func_0059D340.NON_MATCHING
+    /* ED8 0088E858 D074160C */  jal        func_0059D340
     /* EDC 0088E85C 00000000 */   nop
     /* EE0 0088E860 01000224 */  addiu      $v0, $zero, 0x1
     /* EE4 0088E864 00000000 */  nop

@@ -11,19 +11,19 @@ nonmatching func_00894BD0, 0x44
 
 glabel func_00894BD0
     /* 7250 00894BD0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 7254 00894BD4 6800043C */  lui        $a0, %hi(D_00679530.NON_MATCHING)
+    /* 7254 00894BD4 6800043C */  lui        $a0, %hi(D_00679530)
     /* 7258 00894BD8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 725C 00894BDC 76000224 */  addiu      $v0, $zero, 0x76
     /* 7260 00894BE0 C00082AF */  sw         $v0, 0xC0($gp) /* Failed to symbolize address 0x0066B2B0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 7264 00894BE4 30958424 */  addiu      $a0, $a0, %lo(D_00679530.NON_MATCHING)
+    /* 7264 00894BE4 30958424 */  addiu      $a0, $a0, %lo(D_00679530)
     /* 7268 00894BE8 32000524 */  addiu      $a1, $zero, 0x32
     /* 726C 00894BEC B40080AF */  sw         $zero, 0xB4($gp) /* Failed to symbolize address 0x0066B2A4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 7270 00894BF0 E059220C */  jal        func_00896780
     /* 7274 00894BF4 B80080AF */   sw        $zero, 0xB8($gp) /* Failed to symbolize address 0x0066B2A8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 7278 00894BF8 0853220C */  jal        func_00894C20
     /* 727C 00894BFC 00000000 */   nop
-    /* 7280 00894C00 4022040C */  jal        func_00108900.NON_MATCHING
-    /* 7284 00894C04 B0F08427 */   addiu     $a0, $gp, %gp_rel(D_0066A2A0.NON_MATCHING)
+    /* 7280 00894C00 4022040C */  jal        func_00108900
+    /* 7284 00894C04 B0F08427 */   addiu     $a0, $gp, %gp_rel(D_0066A2A0)
     /* 7288 00894C08 0000BFDF */  ld         $ra, 0x0($sp)
     /* 728C 00894C0C 0800E003 */  jr         $ra
     /* 7290 00894C10 1000BD27 */   addiu     $sp, $sp, 0x10

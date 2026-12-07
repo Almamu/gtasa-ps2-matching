@@ -74,7 +74,7 @@ glabel func_00891358
   .L00891448:
     /* 3AC8 00891448 A0051126 */  addiu      $s1, $s0, 0x5A0
   .L0089144C:
-    /* 3ACC 0089144C 5816150C */  jal        DIntr.NON_MATCHING
+    /* 3ACC 0089144C 5816150C */  jal        DIntr
     /* 3AD0 00891450 00000000 */   nop
     /* 3AD4 00891454 0F000000 */  sync
     /* 3AD8 00891458 2008068E */  lw         $a2, 0x820($s0)
@@ -101,7 +101,7 @@ glabel func_00891358
     /* 3B2C 008914AC 2000B2DF */  ld         $s2, 0x20($sp)
     /* 3B30 008914B0 1000B1DF */  ld         $s1, 0x10($sp)
     /* 3B34 008914B4 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 3B38 008914B8 6C161508 */  j          func_005459B0.NON_MATCHING
+    /* 3B38 008914B8 6C161508 */  j          func_005459B0
     /* 3B3C 008914BC 4000BD27 */   addiu     $sp, $sp, 0x40
   .L008914C0:
     /* 3B40 008914C0 2000B2DF */  ld         $s2, 0x20($sp)

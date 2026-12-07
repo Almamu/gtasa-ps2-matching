@@ -17,27 +17,27 @@ glabel func_00893E30
     /* 64C0 00893E40 000E8293 */  lbu        $v0, 0xE00($gp) /* Failed to symbolize address 0x0066BFF0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 64C4 00893E44 08004010 */  beqz       $v0, .L00893E68
     /* 64C8 00893E48 2D808000 */   daddu     $s0, $a0, $zero
-    /* 64CC 00893E4C 6A00043C */  lui        $a0, %hi(D_0069F390.NON_MATCHING)
-    /* 64D0 00893E50 000E8527 */  addiu      $a1, $gp, %gp_rel(D_0066BFF0.NON_MATCHING)
-    /* 64D4 00893E54 643B060C */  jal        func_0018ED90.NON_MATCHING
-    /* 64D8 00893E58 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390.NON_MATCHING)
+    /* 64CC 00893E4C 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 64D0 00893E50 000E8527 */  addiu      $a1, $gp, %gp_rel(D_0066BFF0)
+    /* 64D4 00893E54 643B060C */  jal        func_0018ED90
+    /* 64D8 00893E58 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
     /* 64DC 00893E5C 10000010 */  b          .L00893EA0
     /* 64E0 00893E60 2D884000 */   daddu     $s1, $v0, $zero
     /* 64E4 00893E64 00000000 */  nop
   .L00893E68:
     /* 64E8 00893E68 70078293 */  lbu        $v0, 0x770($gp) /* Failed to symbolize address 0x0066B960 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 64EC 00893E6C 06004010 */  beqz       $v0, .L00893E88
-    /* 64F0 00893E70 6A00043C */   lui       $a0, %hi(D_0069F390.NON_MATCHING)
-    /* 64F4 00893E74 A0FA8527 */  addiu      $a1, $gp, %gp_rel(D_0066AC90.NON_MATCHING)
-    /* 64F8 00893E78 643B060C */  jal        func_0018ED90.NON_MATCHING
-    /* 64FC 00893E7C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390.NON_MATCHING)
+    /* 64F0 00893E70 6A00043C */   lui       $a0, %hi(D_0069F390)
+    /* 64F4 00893E74 A0FA8527 */  addiu      $a1, $gp, %gp_rel(D_0066AC90)
+    /* 64F8 00893E78 643B060C */  jal        func_0018ED90
+    /* 64FC 00893E7C 90F38424 */   addiu     $a0, $a0, %lo(D_0069F390)
     /* 6500 00893E80 07000010 */  b          .L00893EA0
     /* 6504 00893E84 2D884000 */   daddu     $s1, $v0, $zero
   .L00893E88:
-    /* 6508 00893E88 6A00043C */  lui        $a0, %hi(D_0069F390.NON_MATCHING)
-    /* 650C 00893E8C 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390.NON_MATCHING)
-    /* 6510 00893E90 643B060C */  jal        func_0018ED90.NON_MATCHING
-    /* 6514 00893E94 A8FA8527 */   addiu     $a1, $gp, %gp_rel(D_0066AC98.NON_MATCHING)
+    /* 6508 00893E88 6A00043C */  lui        $a0, %hi(D_0069F390)
+    /* 650C 00893E8C 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
+    /* 6510 00893E90 643B060C */  jal        func_0018ED90
+    /* 6514 00893E94 A8FA8527 */   addiu     $a1, $gp, %gp_rel(D_0066AC98)
     /* 6518 00893E98 2D884000 */  daddu      $s1, $v0, $zero
     /* 651C 00893E9C 00000000 */  nop
   .L00893EA0:
@@ -46,28 +46,28 @@ glabel func_00893E30
     /* 6528 00893EA8 3800A427 */  addiu      $a0, $sp, 0x38
     /* 652C 00893EAC 3000A527 */  addiu      $a1, $sp, 0x30
     /* 6530 00893EB0 000080E4 */  swc1       $f0, 0x0($a0)
-    /* 6534 00893EB4 34950A0C */  jal        func_002A54D0.NON_MATCHING
+    /* 6534 00893EB4 34950A0C */  jal        func_002A54D0
     /* 6538 00893EB8 040082A0 */   sb        $v0, 0x4($a0)
     /* 653C 00893EBC 2D282002 */  daddu      $a1, $s1, $zero
     /* 6540 00893EC0 04000426 */  addiu      $a0, $s0, 0x4
-    /* 6544 00893EC4 D437060C */  jal        func_0018DF50.NON_MATCHING
+    /* 6544 00893EC4 D437060C */  jal        func_0018DF50
     /* 6548 00893EC8 3300A0A3 */   sb        $zero, 0x33($sp)
-    /* 654C 00893ECC 70950A0C */  jal        func_002A55C0.NON_MATCHING
+    /* 654C 00893ECC 70950A0C */  jal        func_002A55C0
     /* 6550 00893ED0 04000426 */   addiu     $a0, $s0, 0x4
     /* 6554 00893ED4 21185000 */  addu       $v1, $v0, $s0
     /* 6558 00893ED8 17004128 */  slti       $at, $v0, 0x17
     /* 655C 00893EDC 04002014 */  bnez       $at, .L00893EF0
     /* 6560 00893EE0 040060A0 */   sb        $zero, 0x4($v1)
     /* 6564 00893EE4 16000426 */  addiu      $a0, $s0, 0x16
-    /* 6568 00893EE8 D437060C */  jal        func_0018DF50.NON_MATCHING
+    /* 6568 00893EE8 D437060C */  jal        func_0018DF50
     /* 656C 00893EEC 3000A527 */   addiu     $a1, $sp, 0x30
   .L00893EF0:
     /* 6570 00893EF0 EC3C220C */  jal        func_0088F3B0
     /* 6574 00893EF4 1B0000A2 */   sb        $zero, 0x1B($s0)
     /* 6578 00893EF8 000002AE */  sw         $v0, 0x0($s0)
-    /* 657C 00893EFC 7000033C */  lui        $v1, %hi(D_006FEFE0.NON_MATCHING)
+    /* 657C 00893EFC 7000033C */  lui        $v1, %hi(D_006FEFE0)
     /* 6580 00893F00 70078293 */  lbu        $v0, 0x770($gp) /* Failed to symbolize address 0x0066B960 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 6584 00893F04 E0EF6324 */  addiu      $v1, $v1, %lo(D_006FEFE0.NON_MATCHING)
+    /* 6584 00893F04 E0EF6324 */  addiu      $v1, $v1, %lo(D_006FEFE0)
     /* 6588 00893F08 2D200000 */  daddu      $a0, $zero, $zero
     /* 658C 00893F0C 680002A2 */  sb         $v0, 0x68($s0)
     /* 6590 00893F10 7407828F */  lw         $v0, 0x774($gp) /* Failed to symbolize address 0x0066B964 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -101,12 +101,12 @@ glabel func_00893E30
     /* 6600 00893F80 D8068293 */  lbu        $v0, 0x6D8($gp) /* Failed to symbolize address 0x0066B8C8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6604 00893F84 8C0002A2 */  sb         $v0, 0x8C($s0)
     /* 6608 00893F88 E0068293 */  lbu        $v0, 0x6E0($gp) /* Failed to symbolize address 0x0066B8D0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 660C 00893F8C D823090C */  jal        func_00248F60.NON_MATCHING
+    /* 660C 00893F8C D823090C */  jal        func_00248F60
     /* 6610 00893F90 8D0002A2 */   sb        $v0, 0x8D($s0)
     /* 6614 00893F94 6A004394 */  lhu        $v1, 0x6A($v0)
-    /* 6618 00893F98 7000063C */  lui        $a2, %hi(D_006FFA89.NON_MATCHING)
+    /* 6618 00893F98 7000063C */  lui        $a2, %hi(D_006FFA89)
     /* 661C 00893F9C 7000013C */  lui        $at, (0x700000 >> 16)
-    /* 6620 00893FA0 89FAC624 */  addiu      $a2, $a2, %lo(D_006FFA89.NON_MATCHING)
+    /* 6620 00893FA0 89FAC624 */  addiu      $a2, $a2, %lo(D_006FFA89)
     /* 6624 00893FA4 3B010526 */  addiu      $a1, $s0, 0x13B
     /* 6628 00893FA8 05000424 */  addiu      $a0, $zero, 0x5
     /* 662C 00893FAC 8E0003A6 */  sh         $v1, 0x8E($s0)

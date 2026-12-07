@@ -30,7 +30,7 @@ glabel func_0088FD20
     /* 23E4 0088FD64 21A09300 */  addu       $s4, $a0, $s3
   .L0088FD68:
     /* 23E8 0088FD68 2D202002 */  daddu      $a0, $s1, $zero
-    /* 23EC 0088FD6C 9645150C */  jal        strcmp.NON_MATCHING
+    /* 23EC 0088FD6C 9645150C */  jal        strcmp
     /* 23F0 0088FD70 60008526 */   addiu     $a1, $s4, 0x60
     /* 23F4 0088FD74 06004014 */  bnez       $v0, .L0088FD90
     /* 23F8 0088FD78 21187202 */   addu      $v1, $s3, $s2

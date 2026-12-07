@@ -30,7 +30,7 @@ glabel func_008A03D0
     /* 12A94 008A0414 0000B07F */  sq         $s0, 0x0($sp)
     /* 12A98 008A0418 2DA0C000 */  daddu      $s4, $a2, $zero
     /* 12A9C 008A041C 0400918C */  lw         $s1, 0x4($a0)
-    /* 12AA0 008A0420 24BD140C */  jal        func_0052F490.NON_MATCHING
+    /* 12AA0 008A0420 24BD140C */  jal        func_0052F490
     /* 12AA4 008A0424 F0C94434 */   ori       $a0, $v0, (0x3B9AC9F0 & 0xFFFF)
     /* 12AA8 008A0428 2D804000 */  daddu      $s0, $v0, $zero
     /* 12AAC 008A042C 0800001E */  bgtz       $s0, .L008A0450

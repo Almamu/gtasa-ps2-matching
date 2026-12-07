@@ -24,7 +24,7 @@ glabel func_0088FC20
     /* 22CC 0088FC4C 80110200 */  sll        $v0, $v0, 6
     /* 22D0 0088FC50 21104400 */  addu       $v0, $v0, $a0
     /* 22D4 0088FC54 0400448C */  lw         $a0, 0x4($v0)
-    /* 22D8 0088FC58 705E0F0C */  jal        func_003D79C0.NON_MATCHING
+    /* 22D8 0088FC58 705E0F0C */  jal        func_003D79C0
     /* 22DC 0088FC5C 2D30E000 */   daddu     $a2, $a3, $zero
     /* 22E0 0088FC60 05004004 */  bltz       $v0, .L0088FC78
     /* 22E4 0088FC64 00000000 */   nop

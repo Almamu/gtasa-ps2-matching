@@ -32,7 +32,7 @@ glabel func_0088F900
     /* 1FCC 0088F94C 00000000 */  nop
   .L0088F950:
     /* 1FD0 0088F950 0000028E */  lw         $v0, 0x0($s0)
-    /* 1FD4 0088F954 D016040C */  jal        func_00105B40.NON_MATCHING
+    /* 1FD4 0088F954 D016040C */  jal        func_00105B40
     /* 1FD8 0088F958 1800448C */   lw        $a0, 0x18($v0)
     /* 1FDC 0088F95C 4E004010 */  beqz       $v0, .L0088FA98
     /* 1FE0 0088F960 00000000 */   nop
@@ -153,7 +153,7 @@ glabel func_0088F900
     /* 2188 0088FB08 A03C20C4 */  lwc1       $f0, %lo(D_00893CA0)($at)
     /* 218C 0088FB0C 8C0140E4 */  swc1       $f0, 0x18C($v0)
   .L0088FB10:
-    /* 2190 0088FB10 E4F7090C */  jal        func_0027DF90.NON_MATCHING
+    /* 2190 0088FB10 E4F7090C */  jal        func_0027DF90
     /* 2194 0088FB14 0000048E */   lw        $a0, 0x0($s0)
     /* 2198 0088FB18 0000048E */  lw         $a0, 0x0($s0)
     /* 219C 0088FB1C 02000224 */  addiu      $v0, $zero, 0x2
@@ -161,7 +161,7 @@ glabel func_0088F900
     /* 21A4 0088FB24 00006390 */  lbu        $v1, 0x0($v1)
     /* 21A8 0088FB28 03006214 */  bne        $v1, $v0, .L0088FB38
     /* 21AC 0088FB2C 00000000 */   nop
-    /* 21B0 0088FB30 28BD080C */  jal        func_0022F4A0.NON_MATCHING
+    /* 21B0 0088FB30 28BD080C */  jal        func_0022F4A0
     /* 21B4 0088FB34 00000000 */   nop
   .L0088FB38:
     /* 21B8 0088FB38 2D102002 */  daddu      $v0, $s1, $zero
@@ -169,9 +169,9 @@ glabel func_0088F900
     /* 21C0 0088FB40 83FF4014 */  bnez       $v0, .L0088F950
     /* 21C4 0088FB44 FFFF3126 */   addiu     $s1, $s1, -0x1
   .L0088FB48:
-    /* 21C8 0088FB48 50ED090C */  jal        func_0027B540.NON_MATCHING
+    /* 21C8 0088FB48 50ED090C */  jal        func_0027B540
     /* 21CC 0088FB4C 00000000 */   nop
-    /* 21D0 0088FB50 50ED090C */  jal        func_0027B540.NON_MATCHING
+    /* 21D0 0088FB50 50ED090C */  jal        func_0027B540
     /* 21D4 0088FB54 00000000 */   nop
     /* 21D8 0088FB58 01000324 */  addiu      $v1, $zero, 0x1
     /* 21DC 0088FB5C CC1A80AF */  sw         $zero, 0x1ACC($gp) /* Failed to symbolize address 0x0066CCBC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

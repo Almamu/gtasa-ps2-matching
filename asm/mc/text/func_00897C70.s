@@ -24,7 +24,7 @@ glabel func_00897C70
   .L00897C98:
     /* A318 00897C98 F802828F */  lw         $v0, 0x2F8($gp) /* Failed to symbolize address 0x0066B4E8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* A31C 00897C9C 2D284002 */  daddu      $a1, $s2, $zero
-    /* A320 00897CA0 6080060C */  jal        func_001A0180.NON_MATCHING
+    /* A320 00897CA0 6080060C */  jal        func_001A0180
     /* A324 00897CA4 21205100 */   addu      $a0, $v0, $s1
     /* A328 00897CA8 4C00A2AF */  sw         $v0, 0x4C($sp)
     /* A32C 00897CAC 4C00A427 */  addiu      $a0, $sp, 0x4C

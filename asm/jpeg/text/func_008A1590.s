@@ -10,7 +10,7 @@
 nonmatching func_008A1590, 0x8
 
 glabel func_008A1590
-    /* 13C10 008A1590 E0010408 */  j          func_00100780.NON_MATCHING
+    /* 13C10 008A1590 E0010408 */  j          func_00100780
     /* 13C14 008A1594 2D20A000 */   daddu     $a0, $a1, $zero
 endlabel func_008A1590
     /* 13C18 008A1598 00000000 */  nop

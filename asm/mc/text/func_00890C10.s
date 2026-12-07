@@ -33,7 +33,7 @@ glabel func_00890C10
   .L00890C60:
     /* 32E0 00890C60 8A00053C */  lui        $a1, %hi(D_008991A0)
     /* 32E4 00890C64 FF004432 */  andi       $a0, $s2, 0xFF
-    /* 32E8 00890C68 545E0F0C */  jal        func_003D7950.NON_MATCHING
+    /* 32E8 00890C68 545E0F0C */  jal        func_003D7950
     /* 32EC 00890C6C A091A524 */   addiu     $a1, $a1, %lo(D_008991A0)
     /* 32F0 00890C70 03004010 */  beqz       $v0, .L00890C80
     /* 32F4 00890C74 00000000 */   nop

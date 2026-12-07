@@ -20,28 +20,28 @@ glabel func_0088F1E0
     /* 187C 0088F1FC 2000A927 */  addiu      $t1, $sp, 0x20
     /* 1880 0088F200 7800AA27 */  addiu      $t2, $sp, 0x78
     /* 1884 0088F204 7400AB27 */  addiu      $t3, $sp, 0x74
-    /* 1888 0088F208 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 1888 0088F208 2A44150C */  jal        func_005510A8
     /* 188C 0088F20C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 1890 0088F210 0C2F0A0C */  jal        func_0028BC30.NON_MATCHING
+    /* 1890 0088F210 0C2F0A0C */  jal        func_0028BC30
     /* 1894 0088F214 7C00A48F */   lw        $a0, 0x7C($sp)
     /* 1898 0088F218 2D804000 */  daddu      $s0, $v0, $zero
-    /* 189C 0088F21C A858130C */  jal        func_004D62A0.NON_MATCHING
+    /* 189C 0088F21C A858130C */  jal        func_004D62A0
     /* 18A0 0088F220 5000A427 */   addiu     $a0, $sp, 0x50
     /* 18A4 0088F224 040002AE */  sw         $v0, 0x4($s0)
     /* 18A8 0088F228 2D200002 */  daddu      $a0, $s0, $zero
     /* 18AC 0088F22C 7400A0C7 */  lwc1       $f0, 0x74($sp)
     /* 18B0 0088F230 3000A527 */  addiu      $a1, $sp, 0x30
-    /* 18B4 0088F234 10410A0C */  jal        func_00290440.NON_MATCHING
+    /* 18B4 0088F234 10410A0C */  jal        func_00290440
     /* 18B8 0088F238 180000E6 */   swc1      $f0, 0x18($s0)
     /* 18BC 0088F23C 0000198E */  lw         $t9, 0x0($s0)
     /* 18C0 0088F240 2D200002 */  daddu      $a0, $s0, $zero
     /* 18C4 0088F244 3800398F */  lw         $t9, 0x38($t9)
     /* 18C8 0088F248 09F82003 */  jalr       $t9
     /* 18CC 0088F24C 2000A527 */   addiu     $a1, $sp, 0x20
-    /* 18D0 0088F250 6800053C */  lui        $a1, %hi(D_006862B0.NON_MATCHING)
+    /* 18D0 0088F250 6800053C */  lui        $a1, %hi(D_006862B0)
     /* 18D4 0088F254 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18D8 0088F258 B062A524 */  addiu      $a1, $a1, %lo(D_006862B0.NON_MATCHING)
-    /* 18DC 0088F25C 44410A0C */  jal        func_00290510.NON_MATCHING
+    /* 18D8 0088F258 B062A524 */  addiu      $a1, $a1, %lo(D_006862B0)
+    /* 18DC 0088F25C 44410A0C */  jal        func_00290510
     /* 18E0 0088F260 2D300000 */   daddu     $a2, $zero, $zero
     /* 18E4 0088F264 7C00A28F */  lw         $v0, 0x7C($sp)
     /* 18E8 0088F268 1000BFDF */  ld         $ra, 0x10($sp)

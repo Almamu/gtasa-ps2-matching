@@ -19,12 +19,12 @@ glabel func_00899810
     /* BEA8 00899828 2D808000 */   daddu     $s0, $a0, $zero
     /* BEAC 0089982C 2D202002 */  daddu      $a0, $s1, $zero
     /* BEB0 00899830 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* BEB4 00899834 445B0F0C */  jal        func_003D6D10.NON_MATCHING
+    /* BEB4 00899834 445B0F0C */  jal        func_003D6D10
     /* BEB8 00899838 00010624 */   addiu     $a2, $zero, 0x100
     /* BEBC 0089983C B000A427 */  addiu      $a0, $sp, 0xB0
-    /* BEC0 00899840 00F28527 */  addiu      $a1, $gp, %gp_rel(D_0066A3F0.NON_MATCHING)
+    /* BEC0 00899840 00F28527 */  addiu      $a1, $gp, %gp_rel(D_0066A3F0)
     /* BEC4 00899844 3000A627 */  addiu      $a2, $sp, 0x30
-    /* BEC8 00899848 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* BEC8 00899848 2A44150C */  jal        func_005510A8
     /* BECC 0089984C BC01A727 */   addiu     $a3, $sp, 0x1BC
     /* BED0 00899850 BC01A0C7 */  lwc1       $f0, 0x1BC($sp)
     /* BED4 00899854 8042023C */  lui        $v0, (0x42800000 >> 16)
@@ -35,12 +35,12 @@ glabel func_00899810
     /* BEE8 00899868 02080046 */  mul.s      $f0, $f1, $f0
     /* BEEC 0089986C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* BEF0 00899870 00000244 */  mfc1       $v0, $f0
-    /* BEF4 00899874 445B0F0C */  jal        func_003D6D10.NON_MATCHING
+    /* BEF4 00899874 445B0F0C */  jal        func_003D6D10
     /* BEF8 00899878 380002A6 */   sh        $v0, 0x38($s0)
     /* BEFC 0089987C B000A427 */  addiu      $a0, $sp, 0xB0
-    /* BF00 00899880 08F28527 */  addiu      $a1, $gp, %gp_rel(D_0066A3F8.NON_MATCHING)
+    /* BF00 00899880 08F28527 */  addiu      $a1, $gp, %gp_rel(D_0066A3F8)
     /* BF04 00899884 3000A627 */  addiu      $a2, $sp, 0x30
-    /* BF08 00899888 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* BF08 00899888 2A44150C */  jal        func_005510A8
     /* BF0C 0089988C BC01A727 */   addiu     $a3, $sp, 0x1BC
     /* BF10 00899890 BC01A0C7 */  lwc1       $f0, 0x1BC($sp)
     /* BF14 00899894 8042023C */  lui        $v0, (0x42800000 >> 16)

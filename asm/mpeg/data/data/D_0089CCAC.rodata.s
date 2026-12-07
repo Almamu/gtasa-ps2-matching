@@ -7,5 +7,5 @@
 nonmatching D_0089CCAC
 
 dlabel D_0089CCAC
-    /* F32C 0089CCAC 00000000 */ .word elf_header_VRAM
+    /* F32C 0089CCAC 00000000 */ .word 0x00000000
 enddlabel D_0089CCAC

@@ -42,7 +42,7 @@ glabel func_00892100
     /* 47F4 00892174 9400A227 */  addiu      $v0, $sp, 0x94
     /* 47F8 00892178 3000A2FF */  sd         $v0, 0x30($sp)
     /* 47FC 0089217C 9000A227 */  addiu      $v0, $sp, 0x90
-    /* 4800 00892180 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 4800 00892180 2A44150C */  jal        func_005510A8
     /* 4804 00892184 3800A2FF */   sd        $v0, 0x38($sp)
     /* 4808 00892188 0E000324 */  addiu      $v1, $zero, 0xE
     /* 480C 0089218C 12004314 */  bne        $v0, $v1, .L008921D8
@@ -60,7 +60,7 @@ glabel func_00892100
     /* 483C 008921BC A800B1C7 */  lwc1       $f17, 0xA8($sp)
     /* 4840 008921C0 9000B2C7 */  lwc1       $f18, 0x90($sp)
     /* 4844 008921C4 9C00B3C7 */  lwc1       $f19, 0x9C($sp)
-    /* 4848 008921C8 A01D0C0C */  jal        func_00307680.NON_MATCHING
+    /* 4848 008921C8 A01D0C0C */  jal        func_00307680
     /* 484C 008921CC 8000A427 */   addiu     $a0, $sp, 0x80
     /* 4850 008921D0 1F000010 */  b          .L00892250
     /* 4854 008921D4 00000000 */   nop
@@ -83,7 +83,7 @@ glabel func_00892100
     /* 4894 00892214 8000A627 */  addiu      $a2, $sp, 0x80
     /* 4898 00892218 BC00A927 */  addiu      $t1, $sp, 0xBC
     /* 489C 0089221C B800AA27 */  addiu      $t2, $sp, 0xB8
-    /* 48A0 00892220 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 48A0 00892220 2A44150C */  jal        func_005510A8
     /* 48A4 00892224 B400AB27 */   addiu     $t3, $sp, 0xB4
     /* 48A8 00892228 A400A597 */  lhu        $a1, 0xA4($sp)
     /* 48AC 0089222C BC00ACC7 */  lwc1       $f12, 0xBC($sp)
@@ -93,7 +93,7 @@ glabel func_00892100
     /* 48BC 0089223C B000AFC7 */  lwc1       $f15, 0xB0($sp)
     /* 48C0 00892240 AC00B0C7 */  lwc1       $f16, 0xAC($sp)
     /* 48C4 00892244 A800B1C7 */  lwc1       $f17, 0xA8($sp)
-    /* 48C8 00892248 D81C0C0C */  jal        func_00307360.NON_MATCHING
+    /* 48C8 00892248 D81C0C0C */  jal        func_00307360
     /* 48CC 0089224C 8000A427 */   addiu     $a0, $sp, 0x80
   .L00892250:
     /* 48D0 00892250 7000BFDF */  ld         $ra, 0x70($sp)

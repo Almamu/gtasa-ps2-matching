@@ -33,12 +33,12 @@ glabel func_00891D80
     /* 4450 00891DD0 5800A827 */  addiu      $t0, $sp, 0x58
     /* 4454 00891DD4 5C00A927 */  addiu      $t1, $sp, 0x5C
     /* 4458 00891DD8 6000AA27 */  addiu      $t2, $sp, 0x60
-    /* 445C 00891DDC 2A44150C */  jal        func_005510A8.NON_MATCHING
+    /* 445C 00891DDC 2A44150C */  jal        func_005510A8
     /* 4460 00891DE0 6400AB27 */   addiu     $t3, $sp, 0x64
     /* 4464 00891DE4 0C000324 */  addiu      $v1, $zero, 0xC
     /* 4468 00891DE8 03004314 */  bne        $v0, $v1, .L00891DF8
     /* 446C 00891DEC 2D280002 */   daddu     $a1, $s0, $zero
-    /* 4470 00891DF0 60210F0C */  jal        func_003C8580.NON_MATCHING
+    /* 4470 00891DF0 60210F0C */  jal        func_003C8580
     /* 4474 00891DF4 5000A427 */   addiu     $a0, $sp, 0x50
   .L00891DF8:
     /* 4478 00891DF8 4000BFDF */  ld         $ra, 0x40($sp)

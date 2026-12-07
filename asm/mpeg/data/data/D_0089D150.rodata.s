@@ -7,8 +7,8 @@
 nonmatching D_0089D150
 
 dlabel D_0089D150
-    /* F7D0 0089D150 00000000 */ .word elf_header_VRAM
+    /* F7D0 0089D150 00000000 */ .word 0x00000000
     /* F7D4 0089D154 00000010 */ .word 0x10000000
     /* F7D8 0089D158 0E000000 */ .word 0x0000000E
-    /* F7DC 0089D15C 00000000 */ .word elf_header_VRAM
+    /* F7DC 0089D15C 00000000 */ .word 0x00000000
 enddlabel D_0089D150

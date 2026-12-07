@@ -7,8 +7,8 @@
 nonmatching D_008A3380
 
 dlabel D_008A3380
-    /* 15A00 008A3380 00000000 */ .word elf_header_VRAM
-    /* 15A04 008A3384 00000000 */ .word elf_header_VRAM
-    /* 15A08 008A3388 00000000 */ .word elf_header_VRAM
-    /* 15A0C 008A338C 00000000 */ .word elf_header_VRAM
+    /* 15A00 008A3380 00000000 */ .word 0x00000000
+    /* 15A04 008A3384 00000000 */ .word 0x00000000
+    /* 15A08 008A3388 00000000 */ .word 0x00000000
+    /* 15A0C 008A338C 00000000 */ .word 0x00000000
 enddlabel D_008A3380

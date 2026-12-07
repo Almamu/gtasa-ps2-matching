@@ -53,9 +53,9 @@ glabel func_0088DAE0
   .L0088DB78:
     /* 1F8 0088DB78 6F00C013 */  beqz       $fp, .L0088DD38
     /* 1FC 0088DB7C 00000000 */   nop
-    /* 200 0088DB80 6600023C */  lui        $v0, %hi(D_00663100.NON_MATCHING)
+    /* 200 0088DB80 6600023C */  lui        $v0, %hi(D_00663100)
     /* 204 0088DB84 2DB80000 */  daddu      $s7, $zero, $zero
-    /* 208 0088DB88 00314224 */  addiu      $v0, $v0, %lo(D_00663100.NON_MATCHING)
+    /* 208 0088DB88 00314224 */  addiu      $v0, $v0, %lo(D_00663100)
     /* 20C 0088DB8C 2DB0C003 */  daddu      $s6, $fp, $zero
     /* 210 0088DB90 0000C2AF */  sw         $v0, 0x0($fp)
     /* 214 0088DB94 0400C0AF */  sw         $zero, 0x4($fp)
@@ -84,9 +84,9 @@ glabel func_0088DAE0
     /* 268 0088DBE8 21A84300 */  addu       $s5, $v0, $v1
   .L0088DBEC:
     /* 26C 0088DBEC 4600A012 */  beqz       $s5, .L0088DD08
-    /* 270 0088DBF0 6600023C */   lui       $v0, %hi(D_00663100.NON_MATCHING)
+    /* 270 0088DBF0 6600023C */   lui       $v0, %hi(D_00663100)
     /* 274 0088DBF4 2DA00000 */  daddu      $s4, $zero, $zero
-    /* 278 0088DBF8 00314224 */  addiu      $v0, $v0, %lo(D_00663100.NON_MATCHING)
+    /* 278 0088DBF8 00314224 */  addiu      $v0, $v0, %lo(D_00663100)
     /* 27C 0088DBFC 2D88A002 */  daddu      $s1, $s5, $zero
     /* 280 0088DC00 0000A2AE */  sw         $v0, 0x0($s5)
     /* 284 0088DC04 0400A0AE */  sw         $zero, 0x4($s5)
@@ -115,9 +115,9 @@ glabel func_0088DAE0
     /* 2D8 0088DC58 21984300 */  addu       $s3, $v0, $v1
   .L0088DC5C:
     /* 2DC 0088DC5C 1E006012 */  beqz       $s3, .L0088DCD8
-    /* 2E0 0088DC60 6600023C */   lui       $v0, %hi(D_00663100.NON_MATCHING)
+    /* 2E0 0088DC60 6600023C */   lui       $v0, %hi(D_00663100)
     /* 2E4 0088DC64 2D900000 */  daddu      $s2, $zero, $zero
-    /* 2E8 0088DC68 00314224 */  addiu      $v0, $v0, %lo(D_00663100.NON_MATCHING)
+    /* 2E8 0088DC68 00314224 */  addiu      $v0, $v0, %lo(D_00663100)
     /* 2EC 0088DC6C 2D806002 */  daddu      $s0, $s3, $zero
     /* 2F0 0088DC70 000062AE */  sw         $v0, 0x0($s3)
     /* 2F4 0088DC74 040060AE */  sw         $zero, 0x4($s3)

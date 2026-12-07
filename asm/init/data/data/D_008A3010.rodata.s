@@ -7,8 +7,8 @@
 nonmatching D_008A3010
 
 dlabel D_008A3010
-    /* 15690 008A3010 00000000 */ .word elf_header_VRAM
-    /* 15694 008A3014 00000000 */ .word elf_header_VRAM
-    /* 15698 008A3018 00000000 */ .word elf_header_VRAM
-    /* 1569C 008A301C 00000000 */ .word elf_header_VRAM
+    /* 15690 008A3010 00000000 */ .word 0x00000000
+    /* 15694 008A3014 00000000 */ .word 0x00000000
+    /* 15698 008A3018 00000000 */ .word 0x00000000
+    /* 1569C 008A301C 00000000 */ .word 0x00000000
 enddlabel D_008A3010

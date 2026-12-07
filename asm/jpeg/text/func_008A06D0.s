@@ -30,11 +30,11 @@ glabel func_008A06D0
     /* 12D90 008A0710 00000000 */   nop
     /* 12D94 008A0714 0800B09E */  lwu        $s0, 0x8($s5)
     /* 12D98 008A0718 0C00A49E */  lwu        $a0, 0xC($s5)
-    /* 12D9C 008A071C 06BD140C */  jal        func_0052F418.NON_MATCHING
+    /* 12D9C 008A071C 06BD140C */  jal        func_0052F418
     /* 12DA0 008A0720 2D280002 */   daddu     $a1, $s0, $zero
     /* 12DA4 008A0724 0400A49E */  lwu        $a0, 0x4($s5)
     /* 12DA8 008A0728 2D280002 */  daddu      $a1, $s0, $zero
-    /* 12DAC 008A072C 06BD140C */  jal        func_0052F418.NON_MATCHING
+    /* 12DAC 008A072C 06BD140C */  jal        func_0052F418
     /* 12DB0 008A0730 2DA08202 */   daddu     $s4, $s4, $v0
     /* 12DB4 008A0734 2D986202 */  daddu      $s3, $s3, $v0
   .L008A0738:
@@ -53,12 +53,12 @@ glabel func_008A06D0
     /* 12DE0 008A0760 00000000 */   nop
     /* 12DE4 008A0764 0800159E */  lwu        $s5, 0x8($s0)
     /* 12DE8 008A0768 0C00049E */  lwu        $a0, 0xC($s0)
-    /* 12DEC 008A076C 06BD140C */  jal        func_0052F418.NON_MATCHING
+    /* 12DEC 008A076C 06BD140C */  jal        func_0052F418
     /* 12DF0 008A0770 2D28A002 */   daddu     $a1, $s5, $zero
     /* 12DF4 008A0774 0400049E */  lwu        $a0, 0x4($s0)
     /* 12DF8 008A0778 F8110200 */  dsll       $v0, $v0, 7
     /* 12DFC 008A077C 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 12E00 008A0780 06BD140C */  jal        func_0052F418.NON_MATCHING
+    /* 12E00 008A0780 06BD140C */  jal        func_0052F418
     /* 12E04 008A0784 2DA08202 */   daddu     $s4, $s4, $v0
     /* 12E08 008A0788 F8190200 */  dsll       $v1, $v0, 7
     /* 12E0C 008A078C 2D986302 */  daddu      $s3, $s3, $v1
@@ -83,7 +83,7 @@ glabel func_008A06D0
     /* 12E50 008A07D0 00CA7034 */   ori       $s0, $v1, (0x3B9ACA00 & 0xFFFF)
     /* 12E54 008A07D4 00000000 */  nop
   .L008A07D8:
-    /* 12E58 008A07D8 24BD140C */  jal        func_0052F490.NON_MATCHING
+    /* 12E58 008A07D8 24BD140C */  jal        func_0052F490
     /* 12E5C 008A07DC 2D288002 */   daddu     $a1, $s4, $zero
     /* 12E60 008A07E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 12E64 008A07E4 0200001E */  bgtz       $s0, .L008A07F0
@@ -103,7 +103,7 @@ glabel func_008A06D0
     /* 12E94 008A0814 3C101500 */  dsll32     $v0, $s5, 0
     /* 12E98 008A0818 3E100200 */  dsrl32     $v0, $v0, 0
     /* 12E9C 008A081C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12EA0 008A0820 24BD140C */  jal        func_0052F490.NON_MATCHING
+    /* 12EA0 008A0820 24BD140C */  jal        func_0052F490
     /* 12EA4 008A0824 FFFF4464 */   daddiu    $a0, $v0, -0x1
     /* 12EA8 008A0828 01004264 */  daddiu     $v0, $v0, 0x1
     /* 12EAC 008A082C 2A080202 */  slt        $at, $s0, $v0
@@ -113,7 +113,7 @@ glabel func_008A06D0
     /* 12EBC 008A083C 100075AE */   sw        $s5, 0x10($s3)
   .L008A0840:
     /* 12EC0 008A0840 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12EC4 008A0844 06BD140C */  jal        func_0052F418.NON_MATCHING
+    /* 12EC4 008A0844 06BD140C */  jal        func_0052F418
     /* 12EC8 008A0848 2D200002 */   daddu     $a0, $s0, $zero
     /* 12ECC 008A084C 3C100200 */  dsll32     $v0, $v0, 0
     /* 12ED0 008A0850 2D204002 */  daddu      $a0, $s2, $zero
@@ -166,7 +166,7 @@ glabel func_008A06D0
     /* 12F7C 008A08FC 3C101500 */  dsll32     $v0, $s5, 0
     /* 12F80 008A0900 3E100200 */  dsrl32     $v0, $v0, 0
     /* 12F84 008A0904 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12F88 008A0908 24BD140C */  jal        func_0052F490.NON_MATCHING
+    /* 12F88 008A0908 24BD140C */  jal        func_0052F490
     /* 12F8C 008A090C FFFF4464 */   daddiu    $a0, $v0, -0x1
     /* 12F90 008A0910 01004264 */  daddiu     $v0, $v0, 0x1
     /* 12F94 008A0914 2A080202 */  slt        $at, $s0, $v0
@@ -176,7 +176,7 @@ glabel func_008A06D0
     /* 12FA4 008A0924 100075AE */   sw        $s5, 0x10($s3)
   .L008A0928:
     /* 12FA8 008A0928 2D288002 */  daddu      $a1, $s4, $zero
-    /* 12FAC 008A092C 06BD140C */  jal        func_0052F418.NON_MATCHING
+    /* 12FAC 008A092C 06BD140C */  jal        func_0052F418
     /* 12FB0 008A0930 2D200002 */   daddu     $a0, $s0, $zero
     /* 12FB4 008A0934 3C100200 */  dsll32     $v0, $v0, 0
     /* 12FB8 008A0938 2D204002 */  daddu      $a0, $s2, $zero

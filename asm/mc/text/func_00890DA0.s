@@ -29,11 +29,11 @@ glabel func_00890DA0
   .L00890DE0:
     /* 3460 00890DE0 FF002432 */  andi       $a0, $s1, 0xFF
     /* 3464 00890DE4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3468 00890DE8 705E0F0C */  jal        func_003D79C0.NON_MATCHING
+    /* 3468 00890DE8 705E0F0C */  jal        func_003D79C0
     /* 346C 00890DEC 01000624 */   addiu     $a2, $zero, 0x1
     /* 3470 00890DF0 05004004 */  bltz       $v0, .L00890E08
     /* 3474 00890DF4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3478 00890DF8 A45E0F0C */  jal        func_003D7A90.NON_MATCHING
+    /* 3478 00890DF8 A45E0F0C */  jal        func_003D7A90
     /* 347C 00890DFC 00000000 */   nop
     /* 3480 00890E00 03000010 */  b          .L00890E10
     /* 3484 00890E04 01000224 */   addiu     $v0, $zero, 0x1

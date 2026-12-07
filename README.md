@@ -47,7 +47,7 @@ linker scripts are committed (`linker/`) for that, so only splitting (`--split`,
     python tools/build.py main mc     # only some targets
 
 Each target ends `OK ... matches (<sha1>)` or `MISMATCH` with the first differing offset. Outputs are in
-`build/<target>/` (`.elf`, raw output, `.map`). `asm/` (and the header bytes in `assets/`) is committed, since it is the
+`build/<target>/` (`.elf`, raw output, `.map`). `asm/` is committed, since it is the
 shared state of the work: rerunning splat rewrites it, so check `git diff asm/` afterwards. `build/` is never
 committed, and a fresh clone needs `--split` once to get the linker scripts.
 
@@ -66,7 +66,9 @@ committed, and a fresh clone needs `--split` once to get the linker scripts.
 4. **Build** — `tools/build.py` assembles each file into its own object and gives it the alignment of its
    original address (gas would force 16), links, and compares.
 
-The main executable's `_gp` is derived from `.sdata` and the overlay slot (`_overlay_load`) from the end of `.bss`,
+The executables' headers (the ELF's headers and section table, each overlay's MWo3 header) are assembly too
+(`asm/<target>/headers/`, written once by `tools/gen-headers.py`): their sizes, offsets and addresses are linker
+symbols, so they describe whatever was linked. The main executable's `_gp` is derived from `.sdata` and the overlay slot (`_overlay_load`) from the end of `.bss`,
 so they follow when things move. Overlays are linked against the main executable's symbols (`--just-symbols`) and
 placed at `_overlay_load + 0x40`.
 

@@ -15,8 +15,8 @@ glabel func_00897960
     /* 9FE8 00897968 1000B17F */  sq         $s1, 0x10($sp)
     /* 9FEC 0089796C 0000B07F */  sq         $s0, 0x0($sp)
     /* 9FF0 00897970 2D880000 */  daddu      $s1, $zero, $zero
-    /* 9FF4 00897974 8200103C */  lui        $s0, %hi(D_0081B380.NON_MATCHING)
-    /* 9FF8 00897978 80B31026 */  addiu      $s0, $s0, %lo(D_0081B380.NON_MATCHING)
+    /* 9FF4 00897974 8200103C */  lui        $s0, %hi(D_0081B380)
+    /* 9FF8 00897978 80B31026 */  addiu      $s0, $s0, %lo(D_0081B380)
     /* 9FFC 0089797C 00000000 */  nop
   .L00897980:
     /* A000 00897980 2D200002 */  daddu      $a0, $s0, $zero

@@ -11,9 +11,9 @@ nonmatching func_00892DB0, 0x24
 
 glabel func_00892DB0
     /* 5430 00892DB0 3C260500 */  dsll32     $a0, $a1, 24
-    /* 5434 00892DB4 8400023C */  lui        $v0, %hi(D_0083D660.NON_MATCHING)
+    /* 5434 00892DB4 8400023C */  lui        $v0, %hi(D_0083D660)
     /* 5438 00892DB8 3F260400 */  dsra32     $a0, $a0, 24
-    /* 543C 00892DBC 60D64224 */  addiu      $v0, $v0, %lo(D_0083D660.NON_MATCHING)
+    /* 543C 00892DBC 60D64224 */  addiu      $v0, $v0, %lo(D_0083D660)
     /* 5440 00892DC0 00190400 */  sll        $v1, $a0, 4
     /* 5444 00892DC4 23186400 */  subu       $v1, $v1, $a0
     /* 5448 00892DC8 40180300 */  sll        $v1, $v1, 1
