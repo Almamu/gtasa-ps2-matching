@@ -18,7 +18,7 @@ glabel func_004C1150
     /* 3C12E4 004C1164 B804828C */  lw         $v0, 0x4B8($a0)
     /* 3C12E8 004C1168 0400428C */  lw         $v0, 0x4($v0)
     /* 3C12EC 004C116C 700054C4 */  lwc1       $f20, 0x70($v0)
-    /* 3C12F0 004C1170 9C4A0B0C */  jal        func_002D2A70
+    /* 3C12F0 004C1170 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 3C12F4 004C1174 15000424 */   addiu     $a0, $zero, 0x15
     /* 3C12F8 004C1178 32A00046 */  c.eq.s     $f20, $f0
     /* 3C12FC 004C117C 0A000045 */  bc1f       .L004C11A8
@@ -26,7 +26,7 @@ glabel func_004C1150
     /* 3C1304 004C1184 B804028E */  lw         $v0, 0x4B8($s0)
     /* 3C1308 004C1188 0400428C */  lw         $v0, 0x4($v0)
     /* 3C130C 004C118C 740054C4 */  lwc1       $f20, 0x74($v0)
-    /* 3C1310 004C1190 9C4A0B0C */  jal        func_002D2A70
+    /* 3C1310 004C1190 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 3C1314 004C1194 17000424 */   addiu     $a0, $zero, 0x17
     /* 3C1318 004C1198 32A00046 */  c.eq.s     $f20, $f0
     /* 3C131C 004C119C 04000145 */  bc1t       .L004C11B0

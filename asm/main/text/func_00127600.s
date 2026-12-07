@@ -114,7 +114,7 @@ glabel func_00127600
     /* 278E8 00127768 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 278EC 0012776C 2D300000 */  daddu      $a2, $zero, $zero
     /* 278F0 00127770 2D380000 */  daddu      $a3, $zero, $zero
-    /* 278F4 00127774 38B1040C */  jal        func_0012C4E0
+    /* 278F4 00127774 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 278F8 00127778 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 278FC 0012777C 080086C6 */  lwc1       $f6, 0x8($s4)
     /* 27900 00127780 B000A227 */  addiu      $v0, $sp, 0xB0

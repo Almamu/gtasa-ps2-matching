@@ -32,7 +32,7 @@ glabel func_003C70F0
     /* 2C72B8 003C7138 B0EF8424 */  addiu      $a0, $a0, %lo(D_006FEFB0)
     /* 2C72BC 003C713C 8400ADC7 */  lwc1       $f13, 0x84($sp)
     /* 2C72C0 003C7140 8800AEC7 */  lwc1       $f14, 0x88($sp)
-    /* 2C72C4 003C7144 F03B040C */  jal        func_0010EFC0
+    /* 2C72C4 003C7144 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 2C72C8 003C7148 740782AF */   sw        $v0, %gp_rel(D_0066B964)($gp)
     /* 2C72CC 003C714C 603C220C */  jal        func_88F180
     /* 2C72D0 003C7150 00000000 */   nop

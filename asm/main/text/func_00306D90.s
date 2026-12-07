@@ -119,7 +119,7 @@ glabel func_00306D90
     /* 2070A0 00306F20 11000010 */  b          .L00306F68
     /* 2070A4 00306F24 00000000 */   nop
   .L00306F28:
-    /* 2070A8 00306F28 B80F848F */  lw         $a0, %gp_rel(D_0066C1A8)($gp)
+    /* 2070A8 00306F28 B80F848F */  lw         $a0, %gp_rel(NumTunnelAttributeZones__10CCullZones)($gp)
     /* 2070AC 00306F2C 2A080400 */  slt        $at, $zero, $a0
     /* 2070B0 00306F30 FBFF2010 */  beqz       $at, .L00306F20
     /* 2070B4 00306F34 00000000 */   nop
@@ -128,13 +128,13 @@ glabel func_00306D90
     /* 2070C0 00306F40 0000A727 */  addiu      $a3, $sp, 0x0
     /* 2070C4 00306F44 00108044 */  mtc1       $zero, $f2
     /* 2070C8 00306F48 0000E6FC */  sd         $a2, 0x0($a3)
-    /* 2070CC 00306F4C 8200033C */  lui        $v1, %hi(D_00822140)
+    /* 2070CC 00306F4C 8200033C */  lui        $v1, %hi(aTunnelAttributeZones__10CCullZones)
     /* 2070D0 00306F50 0800E0E4 */  swc1       $f0, 0x8($a3)
     /* 2070D4 00306F54 0800A5C7 */  lwc1       $f5, 0x8($sp)
     /* 2070D8 00306F58 0400A4C7 */  lwc1       $f4, 0x4($sp)
     /* 2070DC 00306F5C 0000A3C7 */  lwc1       $f3, 0x0($sp)
     /* 2070E0 00306F60 EBFF0010 */  b          .L00306F10
-    /* 2070E4 00306F64 40216324 */   addiu     $v1, $v1, %lo(D_00822140)
+    /* 2070E4 00306F64 40216324 */   addiu     $v1, $v1, %lo(aTunnelAttributeZones__10CCullZones)
   .L00306F68:
     /* 2070E8 00306F68 0800E003 */  jr         $ra
     /* 2070EC 00306F6C 2000BD27 */   addiu     $sp, $sp, 0x20

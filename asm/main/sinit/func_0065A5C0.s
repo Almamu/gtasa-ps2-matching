@@ -10,8 +10,8 @@
 nonmatching func_0065A5C0, 0x1C
 
 glabel func_0065A5C0
-    /* 55A740 0065A5C0 8400013C */  lui        $at, %hi(D_00846B10)
-    /* 55A744 0065A5C4 106B20AC */  sw         $zero, %lo(D_00846B10)($at)
+    /* 55A740 0065A5C0 8400013C */  lui        $at, %hi(m_vecCameraPos__14CGrassRenderer)
+    /* 55A744 0065A5C4 106B20AC */  sw         $zero, %lo(m_vecCameraPos__14CGrassRenderer)($at)
     /* 55A748 0065A5C8 8400013C */  lui        $at, %hi(D_00846B14)
     /* 55A74C 0065A5CC 146B20AC */  sw         $zero, %lo(D_00846B14)($at)
     /* 55A750 0065A5D0 8400013C */  lui        $at, %hi(D_00846B18)

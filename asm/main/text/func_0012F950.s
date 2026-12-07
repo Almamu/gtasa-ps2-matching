@@ -81,7 +81,7 @@ glabel func_0012F950
   .L0012FA50:
     /* 2FBD0 0012FA50 4801A327 */  addiu      $v1, $sp, 0x148
     /* 2FBD4 0012FA54 140062C6 */  lwc1       $f2, 0x14($s3)
-    /* 2FBD8 0012FA58 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 2FBD8 0012FA58 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2FBDC 0012FA5C 100060C6 */  lwc1       $f0, 0x10($s3)
     /* 2FBE0 0012FA60 42100146 */  mul.s      $f1, $f2, $f1
     /* 2FBE4 0012FA64 00000146 */  add.s      $f0, $f0, $f1
@@ -213,7 +213,7 @@ glabel func_0012F950
     /* 2FDC8 0012FC48 F47D0A0C */  jal        func_0029F7D0
     /* 2FDCC 0012FC4C 0000E0E6 */   swc1      $f0, 0x0($s7)
   .L0012FC50:
-    /* 2FDD0 0012FC50 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 2FDD0 0012FC50 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 2FDD4 0012FC54 01006330 */  andi       $v1, $v1, 0x1
     /* 2FDD8 0012FC58 A1006010 */  beqz       $v1, .L0012FEE0
     /* 2FDDC 0012FC5C 00000000 */   nop
@@ -242,7 +242,7 @@ glabel func_0012F950
     /* 2FE38 0012FCB8 00000000 */   nop
     /* 2FE3C 0012FCBC 00000000 */  nop
   jlabel .L0012FCC0
-    /* 2FE40 0012FCC0 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 2FE40 0012FCC0 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 2FE44 0012FCC4 01006330 */  andi       $v1, $v1, 0x1
     /* 2FE48 0012FCC8 15006010 */  beqz       $v1, .L0012FD20
     /* 2FE4C 0012FCCC 00000000 */   nop

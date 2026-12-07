@@ -44,10 +44,10 @@ glabel func_003A1A50
     /* 2A1C44 003A1AC4 00000000 */  nop
     /* 2A1C48 003A1AC8 02100046 */  mul.s      $f0, $f2, $f0
     /* 2A1C4C 003A1ACC 000D0046 */  add.s      $f20, $f1, $f0
-    /* 2A1C50 003A1AD0 CEEB140C */  jal        func_0053AF38
+    /* 2A1C50 003A1AD0 CEEB140C */  jal        cosf
     /* 2A1C54 003A1AD4 06A30046 */   mov.s     $f12, $f20
     /* 2A1C58 003A1AD8 06A30046 */  mov.s      $f12, $f20
-    /* 2A1C5C 003A1ADC 9AEC140C */  jal        func_0053B268
+    /* 2A1C5C 003A1ADC 9AEC140C */  jal        sinf
     /* 2A1C60 003A1AE0 46050046 */   mov.s     $f21, $f0
     /* 2A1C64 003A1AE4 D240150C */  jal        func_00550348
     /* 2A1C68 003A1AE8 06050046 */   mov.s     $f20, $f0

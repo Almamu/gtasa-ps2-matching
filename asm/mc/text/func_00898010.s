@@ -11,7 +11,7 @@ nonmatching func_00898010, 0x8C
 
 glabel func_00898010
     /* A690 00898010 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* A694 00898014 D0148427 */  addiu      $a0, $gp, %gp_rel(D_0066C6C0)
+    /* A694 00898014 D0148427 */  addiu      $a0, $gp, %gp_rel(ms_numPriceModifiers__9CShopping)
     /* A698 00898018 2000BFFF */  sd         $ra, 0x20($sp)
     /* A69C 0089801C 04000524 */  addiu      $a1, $zero, 0x4
     /* A6A0 00898020 1000B17F */  sq         $s1, 0x10($sp)
@@ -21,8 +21,8 @@ glabel func_00898010
     /* A6B0 00898030 2B080200 */  sltu       $at, $zero, $v0
     /* A6B4 00898034 0C002010 */  beqz       $at, .L00898068
     /* A6B8 00898038 2D880000 */   daddu     $s1, $zero, $zero
-    /* A6BC 0089803C 8600103C */  lui        $s0, %hi(D_0085A1D0)
-    /* A6C0 00898040 D0A11026 */  addiu      $s0, $s0, %lo(D_0085A1D0)
+    /* A6BC 0089803C 8600103C */  lui        $s0, %hi(ms_priceModifiers__9CShopping)
+    /* A6C0 00898040 D0A11026 */  addiu      $s0, $s0, %lo(ms_priceModifiers__9CShopping)
     /* A6C4 00898044 00000000 */  nop
   .L00898048:
     /* A6C8 00898048 2D200002 */  daddu      $a0, $s0, $zero
@@ -38,9 +38,9 @@ glabel func_00898010
     /* A6EC 0089806C 2039220C */  jal        func_0088E480
     /* A6F0 00898070 04000524 */   addiu     $a1, $zero, 0x4
     /* A6F4 00898074 D414858F */  lw         $a1, 0x14D4($gp) /* Failed to symbolize address 0x0066C6C4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* A6F8 00898078 8600043C */  lui        $a0, %hi(D_0085B3F0)
+    /* A6F8 00898078 8600043C */  lui        $a0, %hi(ms_bHasBought__9CShopping)
     /* A6FC 0089807C 2039220C */  jal        func_0088E480
-    /* A700 00898080 F0B38424 */   addiu     $a0, $a0, %lo(D_0085B3F0)
+    /* A700 00898080 F0B38424 */   addiu     $a0, $a0, %lo(ms_bHasBought__9CShopping)
     /* A704 00898084 2000BFDF */  ld         $ra, 0x20($sp)
     /* A708 00898088 01000224 */  addiu      $v0, $zero, 0x1
     /* A70C 0089808C 1000B17B */  lq         $s1, 0x10($sp)

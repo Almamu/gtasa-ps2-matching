@@ -65,9 +65,9 @@ glabel func_004E38E0
     /* 3E3B1C 004E399C 47030046 */  neg.s      $f13, $f0
   .L004E39A0:
     /* 3E3B20 004E39A0 00708044 */  mtc1       $zero, $f14
-    /* 3E3B24 004E39A4 D013090C */  jal        func_00244F40
+    /* 3E3B24 004E39A4 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3E3B28 004E39A8 C6730046 */   mov.s     $f15, $f14
-    /* 3E3B2C 004E39AC 4C14090C */  jal        func_00245130
+    /* 3E3B2C 004E39AC 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3E3B30 004E39B0 06030046 */   mov.s     $f12, $f0
     /* 3E3B34 004E39B4 0000BFDF */  ld         $ra, 0x0($sp)
     /* 3E3B38 004E39B8 0800E003 */  jr         $ra

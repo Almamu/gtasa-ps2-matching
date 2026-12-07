@@ -25,7 +25,7 @@ glabel func_00128BF0
     /* 28DA0 00128C20 2D90C000 */  daddu      $s2, $a2, $zero
     /* 28DA4 00128C24 0600C590 */  lbu        $a1, 0x6($a2)
     /* 28DA8 00128C28 2D800001 */  daddu      $s0, $t0, $zero
-    /* 28DAC 00128C2C 3CD9090C */  jal        func_002764F0
+    /* 28DAC 00128C2C 3CD9090C */  jal        IsSeeThrough__14SurfaceInfos_cFUi
     /* 28DB0 00128C30 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 28DB4 00128C34 04004010 */  beqz       $v0, .L00128C48
     /* 28DB8 00128C38 00000000 */   nop
@@ -736,7 +736,7 @@ glabel func_00128BF0
     /* 2986C 001296EC 01080046 */  sub.s      $f0, $f1, $f0
     /* 29870 001296F0 7803A4E7 */  swc1       $f4, 0x378($sp)
     /* 29874 001296F4 7403A2E7 */  swc1       $f2, 0x374($sp)
-    /* 29878 001296F8 847B040C */  jal        func_0011EE10
+    /* 29878 001296F8 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 2987C 001296FC 7003A0E7 */   swc1      $f0, 0x370($sp)
     /* 29880 00129700 7801A5C7 */  lwc1       $f5, 0x178($sp)
     /* 29884 00129704 D002A227 */  addiu      $v0, $sp, 0x2D0

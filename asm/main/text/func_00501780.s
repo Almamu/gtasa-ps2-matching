@@ -336,7 +336,7 @@ glabel func_00501780
     /* 401DCC 00501C4C 2D804000 */  daddu      $s0, $v0, $zero
     /* 401DD0 00501C50 B4E024C4 */  lwc1       $f4, %lo(D_006FE0B4)($at)
     /* 401DD4 00501C54 B802A427 */  addiu      $a0, $sp, 0x2B8
-    /* 401DD8 00501C58 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 401DD8 00501C58 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 401DDC 00501C5C 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 401DE0 00501C60 B8E023C4 */  lwc1       $f3, %lo(D_006FE0B8)($at)
     /* 401DE4 00501C64 02210146 */  mul.s      $f4, $f4, $f1
@@ -465,7 +465,7 @@ glabel func_00501780
     /* 401FB0 00501E30 867B0046 */  mov.s      $f14, $f15
     /* 401FB4 00501E34 0C04AFC7 */  lwc1       $f15, 0x40C($sp)
   .L00501E38:
-    /* 401FB8 00501E38 EC70040C */  jal        func_0011C3B0
+    /* 401FB8 00501E38 EC70040C */  jal        RemoveOilInArea__8CShadowsFffff
     /* 401FBC 00501E3C 00000000 */   nop
     /* 401FC0 00501E40 A5090010 */  b          .L005044D8
     /* 401FC4 00501E44 2D100000 */   daddu     $v0, $zero, $zero
@@ -632,7 +632,7 @@ glabel func_00501780
     /* 402218 00502098 F098A524 */  addiu      $a1, $a1, %lo(func_001F98F0)
     /* 40221C 0050209C A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 402220 005020A0 9C090724 */  addiu      $a3, $zero, 0x99C
-    /* 402224 005020A4 1859150C */  jal        func_00556460
+    /* 402224 005020A4 1859150C */  jal        __construct_array
     /* 402228 005020A8 14000824 */   addiu     $t0, $zero, 0x14
     /* 40222C 005020AC B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 402230 005020B0 21900102 */  addu       $s2, $s0, $at
@@ -844,7 +844,7 @@ glabel func_00501780
     /* 402510 00502390 F098A524 */  addiu      $a1, $a1, %lo(func_001F98F0)
     /* 402514 00502394 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 402518 00502398 9C090724 */  addiu      $a3, $zero, 0x99C
-    /* 40251C 0050239C 1859150C */  jal        func_00556460
+    /* 40251C 0050239C 1859150C */  jal        __construct_array
     /* 402520 005023A0 14000824 */   addiu     $t0, $zero, 0x14
     /* 402524 005023A4 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 402528 005023A8 21900102 */  addu       $s2, $s0, $at
@@ -1091,7 +1091,7 @@ glabel func_00501780
     /* 402884 00502704 A080060C */  jal        func_001A0280
     /* 402888 00502708 B8E0308C */   lw        $s0, %lo(D_006FE0B8)($at)
     /* 40288C 0050270C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 402890 00502710 3080060C */  jal        func_001A00C0
+    /* 402890 00502710 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 402894 00502714 2D804000 */   daddu     $s0, $v0, $zero
     /* 402898 00502718 24100202 */  and        $v0, $s0, $v0
     /* 40289C 0050271C 04004010 */  beqz       $v0, .L00502730
@@ -2394,7 +2394,7 @@ glabel func_00501780
   .L005039C0:
     /* 403B40 005039C0 1400228E */  lw         $v0, 0x14($s1)
     /* 403B44 005039C4 04004010 */  beqz       $v0, .L005039D8
-    /* 403B48 005039C8 400981C7 */   lwc1      $f1, %gp_rel(D_0066BB30)($gp)
+    /* 403B48 005039C8 400981C7 */   lwc1      $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 403B4C 005039CC 04000010 */  b          .L005039E0
     /* 403B50 005039D0 30004324 */   addiu     $v1, $v0, 0x30
     /* 403B54 005039D4 00000000 */  nop
@@ -2701,7 +2701,7 @@ glabel func_00501780
     /* 403FAC 00503E2C BCE02790 */  lbu        $a3, %lo(D_006FE0BC)($at)
     /* 403FB0 00503E30 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 403FB4 00503E34 C0E02890 */  lbu        $t0, %lo(D_006FE0C0)($at)
-    /* 403FB8 00503E38 2C950A0C */  jal        func_002A54B0
+    /* 403FB8 00503E38 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 403FBC 00503E3C 0404A427 */   addiu     $a0, $sp, 0x404
     /* 403FC0 00503E40 0404A993 */  lbu        $t1, 0x404($sp)
     /* 403FC4 00503E44 7000053C */  lui        $a1, %hi(D_006F9560)

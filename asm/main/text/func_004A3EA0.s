@@ -45,7 +45,7 @@ glabel func_004A3EA0
     /* 3A40A0 004A3F20 FFFF033C */  lui        $v1, (0xFFFF00FF >> 16)
     /* 3A40A4 004A3F24 6200043C */  lui        $a0, %hi(D_00625C80)
     /* 3A40A8 004A3F28 FF006334 */  ori        $v1, $v1, (0xFFFF00FF & 0xFFFF)
-    /* 3A40AC 004A3F2C 8500013C */  lui        $at, %hi(D_00851560)
+    /* 3A40AC 004A3F2C 8500013C */  lui        $at, %hi(pPlatebackTexTab__18CCustomCarPlateMgr)
     /* 3A40B0 004A3F30 805C8424 */  addiu      $a0, $a0, %lo(D_00625C80)
     /* 3A40B4 004A3F34 2D280000 */  daddu      $a1, $zero, $zero
     /* 3A40B8 004A3F38 2430E600 */  and        $a2, $a3, $a2
@@ -56,7 +56,7 @@ glabel func_004A3EA0
     /* 3A40CC 004A3F4C 00336334 */  ori        $v1, $v1, 0x3300
     /* 3A40D0 004A3F50 500043AC */  sw         $v1, 0x50($v0)
     /* 3A40D4 004A3F54 DC160D0C */  jal        func_00345B70
-    /* 3A40D8 004A3F58 601522AC */   sw        $v0, %lo(D_00851560)($at)
+    /* 3A40D8 004A3F58 601522AC */   sw        $v0, %lo(pPlatebackTexTab__18CCustomCarPlateMgr)($at)
     /* 3A40DC 004A3F5C 5000478C */  lw         $a3, 0x50($v0)
     /* 3A40E0 004A3F60 00FF0624 */  addiu      $a2, $zero, -0x100
     /* 3A40E4 004A3F64 FFFF033C */  lui        $v1, (0xFFFF00FF >> 16)

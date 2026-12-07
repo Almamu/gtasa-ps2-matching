@@ -78,7 +78,7 @@ glabel func_0022DBA0
     /* 12DE1C 0022DC9C 0100632C */  sltiu      $v1, $v1, 0x1
     /* 12DE20 0022DCA0 03006010 */  beqz       $v1, .L0022DCB0
     /* 12DE24 0022DCA4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 12DE28 0022DCA8 8C05130C */  jal        func_004C1630
+    /* 12DE28 0022DCA8 8C05130C */  jal        AddTag__11CTagManagerFP7CEntity
     /* 12DE2C 0022DCAC 00000000 */   nop
   .L0022DCB0:
     /* 12DE30 0022DCB0 2000BFDF */  ld         $ra, 0x20($sp)

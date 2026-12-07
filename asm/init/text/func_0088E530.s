@@ -14,7 +14,7 @@ glabel func_0088E530
     /* BB0 0088E530 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* BB4 0088E534 1000BFFF */  sd         $ra, 0x10($sp)
     /* BB8 0088E538 0000B07F */  sq         $s0, 0x0($sp)
-    /* BBC 0088E53C 248A0C0C */  jal        func_00322890
+    /* BBC 0088E53C 248A0C0C */  jal        InitMathsTables__6CMathsFv
     /* BC0 0088E540 2D808000 */   daddu     $s0, $a0, $zero
     /* BC4 0088E544 7000043C */  lui        $a0, %hi(D_007001D0)
     /* BC8 0088E548 2D280002 */  daddu      $a1, $s0, $zero
@@ -141,13 +141,13 @@ glabel func_0088E530
     /* D9C 0088E71C 00000000 */   nop
     /* DA0 0088E720 382F140C */  jal        func_0050BCE0
     /* DA4 0088E724 00000000 */   nop
-    /* DA8 0088E728 7C1A0C0C */  jal        func_003069F0
+    /* DA8 0088E728 7C1A0C0C */  jal        Init__10CCullZonesFv
     /* DAC 0088E72C 00000000 */   nop
-    /* DB0 0088E730 C4C30E0C */  jal        func_003B0F10
+    /* DB0 0088E730 C4C30E0C */  jal        Init__10COcclusionFv
     /* DB4 0088E734 00000000 */   nop
     /* DB8 0088E738 A47B040C */  jal        func_0011EE90
     /* DBC 0088E73C 00000000 */   nop
-    /* DC0 0088E740 48E5120C */  jal        func_004B9520
+    /* DC0 0088E740 48E5120C */  jal        Init__6CBirdsFv
     /* DC4 0088E744 00000000 */   nop
     /* DC8 0088E748 1CEC120C */  jal        func_004BB070
     /* DCC 0088E74C 00000000 */   nop
@@ -165,7 +165,7 @@ glabel func_0088E530
     /* DFC 0088E77C 2D200000 */   daddu     $a0, $zero, $zero
     /* E00 0088E780 00C0070C */  jal        func_001F0000
     /* E04 0088E784 00000000 */   nop
-    /* E08 0088E788 6C7E0A0C */  jal        func_0029F9B0
+    /* E08 0088E788 6C7E0A0C */  jal        Initialise__8CRestartFv
     /* E0C 0088E78C 00000000 */   nop
     /* E10 0088E790 9C05040C */  jal        func_00101670
     /* E14 0088E794 02000424 */   addiu     $a0, $zero, 0x2
@@ -199,7 +199,7 @@ glabel func_0088E530
     /* E84 0088E804 00000000 */   nop
     /* E88 0088E808 008B0B0C */  jal        func_002E2C00
     /* E8C 0088E80C 00000000 */   nop
-    /* E90 0088E810 C006160C */  jal        func_00581B00
+    /* E90 0088E810 C006160C */  jal        Init__11CAudioZonesFv
     /* E94 0088E814 00000000 */   nop
     /* E98 0088E818 D4FE0A0C */  jal        func_002BFB50
     /* E9C 0088E81C 00000000 */   nop

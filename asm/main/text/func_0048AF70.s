@@ -45,7 +45,7 @@ glabel func_0048AF70
     /* 38B164 0048AFE4 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 38B168 0048AFE8 21905000 */  addu       $s2, $v0, $s0
     /* 38B16C 0048AFEC 06004592 */  lbu        $a1, 0x6($s2)
-    /* 38B170 0048AFF0 F4D9090C */  jal        func_002767D0
+    /* 38B170 0048AFF0 F4D9090C */  jal        CreatesPlants__14SurfaceInfos_cFUi
     /* 38B174 0048AFF4 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 38B178 0048AFF8 2B100200 */  sltu       $v0, $zero, $v0
     /* 38B17C 0048AFFC 01004238 */  xori       $v0, $v0, 0x1
@@ -60,7 +60,7 @@ glabel func_0048AF70
   .L0048B020:
     /* 38B1A0 0048B020 06004592 */  lbu        $a1, 0x6($s2)
     /* 38B1A4 0048B024 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 38B1A8 0048B028 FCD9090C */  jal        func_002767F0
+    /* 38B1A8 0048B028 FCD9090C */  jal        CreatesObjects__14SurfaceInfos_cFUi
     /* 38B1AC 0048B02C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 38B1B0 0048B030 07004010 */  beqz       $v0, .L0048B050
     /* 38B1B4 0048B034 00000000 */   nop

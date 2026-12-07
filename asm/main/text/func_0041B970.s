@@ -20,7 +20,7 @@ glabel func_0041B970
     /* 31BB0C 0041B98C 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 31BB10 0041B990 00608244 */  mtc1       $v0, $f12
     /* 31BB14 0041B994 34010624 */  addiu      $a2, $zero, 0x134
-    /* 31BB18 0041B998 0820040C */  jal        func_00108020
+    /* 31BB18 0041B998 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 31BB1C 0041B99C 35000524 */   addiu     $a1, $zero, 0x35
     /* 31BB20 0041B9A0 08000010 */  b          .L0041B9C4
     /* 31BB24 0041B9A4 0C0002AE */   sw        $v0, 0xC($s0)
@@ -29,14 +29,14 @@ glabel func_0041B970
     /* 31BB2C 0041B9AC 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 31BB30 0041B9B0 00608244 */  mtc1       $v0, $f12
     /* 31BB34 0041B9B4 94000624 */  addiu      $a2, $zero, 0x94
-    /* 31BB38 0041B9B8 0820040C */  jal        func_00108020
+    /* 31BB38 0041B9B8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 31BB3C 0041B9BC 2D280000 */   daddu     $a1, $zero, $zero
     /* 31BB40 0041B9C0 0C0002AE */  sw         $v0, 0xC($s0)
   .L0041B9C4:
     /* 31BB44 0041B9C4 0C00048E */  lw         $a0, 0xC($s0)
     /* 31BB48 0041B9C8 4200053C */  lui        $a1, %hi(func_0041B9F0)
     /* 31BB4C 0041B9CC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 31BB50 0041B9D0 D02A040C */  jal        func_0010AB40
+    /* 31BB50 0041B9D0 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 31BB54 0041B9D4 F0B9A524 */   addiu     $a1, $a1, %lo(func_0041B9F0)
     /* 31BB58 0041B9D8 1000BFDF */  ld         $ra, 0x10($sp)
     /* 31BB5C 0041B9DC 0000B07B */  lq         $s0, 0x0($sp)

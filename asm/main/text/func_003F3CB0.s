@@ -322,13 +322,13 @@ glabel func_003F3CB0
     /* 2F42A0 003F4120 21006214 */  bne        $v1, $v0, .L003F41A8
     /* 2F42A4 003F4124 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 2F42A8 003F4128 0000858E */  lw         $a1, 0x0($s4)
-    /* 2F42AC 003F412C 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 2F42AC 003F412C 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 2F42B0 003F4130 CCEB130C */  jal        func_004FAF30
-    /* 2F42B4 003F4134 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 2F42B4 003F4134 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 2F42B8 003F4138 13004014 */  bnez       $v0, .L003F4188
     /* 2F42BC 003F413C 00000000 */   nop
     /* 2F42C0 003F4140 F4010224 */  addiu      $v0, $zero, 0x1F4
-    /* 2F42C4 003F4144 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 2F42C4 003F4144 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 2F42C8 003F4148 0000A2FF */  sd         $v0, 0x0($sp)
     /* 2F42CC 003F414C 03000324 */  addiu      $v1, $zero, 0x3
     /* 2F42D0 003F4150 0800A3FF */  sd         $v1, 0x8($sp)
@@ -337,7 +337,7 @@ glabel func_003F3CB0
     /* 2F42DC 003F415C 6200053C */  lui        $a1, %hi(D_006250F0)
     /* 2F42E0 003F4160 0000868E */  lw         $a2, 0x0($s4)
     /* 2F42E4 003F4164 00608244 */  mtc1       $v0, $f12
-    /* 2F42E8 003F4168 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 2F42E8 003F4168 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 2F42EC 003F416C F050A524 */  addiu      $a1, $a1, %lo(D_006250F0)
     /* 2F42F0 003F4170 2D38C002 */  daddu      $a3, $s6, $zero
     /* 2F42F4 003F4174 B80B0824 */  addiu      $t0, $zero, 0xBB8
@@ -351,7 +351,7 @@ glabel func_003F3CB0
     /* 2F4310 003F4190 0000828E */  lw         $v0, 0x0($s4)
     /* 2F4314 003F4194 02000524 */  addiu      $a1, $zero, 0x2
     /* 2F4318 003F4198 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2F431C 003F419C C07F110C */  jal        func_0045FF00
+    /* 2F431C 003F419C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 2F4320 003F41A0 04004424 */   addiu     $a0, $v0, 0x4
   .L003F41A4:
     /* 2F4324 003F41A4 4C000424 */  addiu      $a0, $zero, 0x4C

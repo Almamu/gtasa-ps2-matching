@@ -66,7 +66,7 @@ glabel func_004C11D0
     /* 3C141C 004C129C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3C1420 004C12A0 30410A0C */  jal        func_002904C0
     /* 3C1424 004C12A4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C1428 004C12A8 800F0B0C */  jal        func_002C3E00
+    /* 3C1428 004C12A8 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3C142C 004C12AC 01000424 */   addiu     $a0, $zero, 0x1
   .L004C12B0:
     /* 3C1430 004C12B0 34EE090C */  jal        func_0027B8D0

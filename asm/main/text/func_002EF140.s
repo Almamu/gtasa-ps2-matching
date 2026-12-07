@@ -161,7 +161,7 @@ glabel func_002EF140
     /* 1EF4D8 002EF358 803E023C */  lui        $v0, (0x3E800000 >> 16)
     /* 1EF4DC 002EF35C 740C83C7 */  lwc1       $f3, %gp_rel(D_0066BE64)($gp)
     /* 1EF4E0 002EF360 82001E3C */  lui        $fp, %hi(D_008250D0)
-    /* 1EF4E4 002EF364 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 1EF4E4 002EF364 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1EF4E8 002EF368 D050DE27 */  addiu      $fp, $fp, %lo(D_008250D0)
     /* 1EF4EC 002EF36C 00088244 */  mtc1       $v0, $f1
     /* 1EF4F0 002EF370 08000424 */  addiu      $a0, $zero, 0x8

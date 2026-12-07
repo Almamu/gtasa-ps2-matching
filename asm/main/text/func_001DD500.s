@@ -113,10 +113,10 @@ glabel func_001DD500
     /* DD7FC 001DD67C 00080046 */  add.s      $f0, $f1, $f0
     /* DD800 001DD680 4802A4E7 */  swc1       $f4, 0x248($sp)
     /* DD804 001DD684 4402A2E7 */  swc1       $f2, 0x244($sp)
-    /* DD808 001DD688 9AEC140C */  jal        func_0053B268
+    /* DD808 001DD688 9AEC140C */  jal        sinf
     /* DD80C 001DD68C 4002A0E7 */   swc1      $f0, 0x240($sp)
     /* DD810 001DD690 06050046 */  mov.s      $f20, $f0
-    /* DD814 001DD694 CEEB140C */  jal        func_0053AF38
+    /* DD814 001DD694 CEEB140C */  jal        cosf
     /* DD818 001DD698 06C30046 */   mov.s     $f12, $f24
     /* DD81C 001DD69C 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* DD820 001DD6A0 3002A427 */  addiu      $a0, $sp, 0x230
@@ -183,10 +183,10 @@ glabel func_001DD500
     /* DD910 001DD790 28100046 */  max.s      $f0, $f2, $f0
     /* DD914 001DD794 140A40E6 */  swc1       $f0, 0xA14($s2)
   .L001DD798:
-    /* DD918 001DD798 9AEC140C */  jal        func_0053B268
+    /* DD918 001DD798 9AEC140C */  jal        sinf
     /* DD91C 001DD79C 06C30046 */   mov.s     $f12, $f24
     /* DD920 001DD7A0 06050046 */  mov.s      $f20, $f0
-    /* DD924 001DD7A4 CEEB140C */  jal        func_0053AF38
+    /* DD924 001DD7A4 CEEB140C */  jal        cosf
     /* DD928 001DD7A8 06C30046 */   mov.s     $f12, $f24
     /* DD92C 001DD7AC 9001A0E7 */  swc1       $f0, 0x190($sp)
     /* DD930 001DD7B0 44004426 */  addiu      $a0, $s2, 0x44
@@ -583,7 +583,7 @@ glabel func_001DD500
   .L001DDD88:
     /* DDF08 001DDD88 1400428E */  lw         $v0, 0x14($s2)
     /* DDF0C 001DDD8C 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* DDF10 001DDD90 8014090C */  jal        func_00245200
+    /* DDF10 001DDD90 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DDF14 001DDD94 10004CC4 */   lwc1      $f12, 0x10($v0)
     /* DDF18 001DDD98 1400428E */  lw         $v0, 0x14($s2)
     /* DDF1C 001DDD9C 06050046 */  mov.s      $f20, $f0
@@ -1080,7 +1080,7 @@ glabel func_001DD500
     /* DE620 001DE4A0 040081E4 */  swc1       $f1, 0x4($a0)
     /* DE624 001DE4A4 080080E4 */  swc1       $f0, 0x8($a0)
     /* DE628 001DE4A8 D801A0AF */  sw         $zero, 0x1D8($sp)
-    /* DE62C 001DE4AC 400985C7 */  lwc1       $f5, %gp_rel(D_0066BB30)($gp)
+    /* DE62C 001DE4AC 400985C7 */  lwc1       $f5, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* DE630 001DE4B0 E1034382 */  lb         $v1, 0x3E1($s2)
     /* DE634 001DE4B4 D001A2C7 */  lwc1       $f2, 0x1D0($sp)
     /* DE638 001DE4B8 D401A0C7 */  lwc1       $f0, 0x1D4($sp)

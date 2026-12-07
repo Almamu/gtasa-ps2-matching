@@ -12,6 +12,6 @@ nonmatching func_004812B0, 0x10
 glabel func_004812B0
     /* 381430 004812B0 2D38C000 */  daddu      $a3, $a2, $zero
     /* 381434 004812B4 04008424 */  addiu      $a0, $a0, 0x4
-    /* 381438 004812B8 9C7E1108 */  j          func_0045FA70
+    /* 381438 004812B8 9C7E1108 */  j          SetTask__12CTaskManagerFP5CTaskib
     /* 38143C 004812BC 02000624 */   addiu     $a2, $zero, 0x2
 endlabel func_004812B0

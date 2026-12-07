@@ -35,9 +35,9 @@ glabel func_0030B900
     /* 20BAD4 0030B954 2418C300 */  and        $v1, $a2, $v1
     /* 20BAD8 0030B958 25186500 */  or         $v1, $v1, $a1
     /* 20BADC 0030B95C 3C0183A0 */  sb         $v1, 0x13C($a0)
-    /* 20BAE0 0030B960 60038397 */  lhu        $v1, %gp_rel(D_0066B550)($gp)
+    /* 20BAE0 0030B960 60038397 */  lhu        $v1, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 20BAE4 0030B964 01006324 */  addiu      $v1, $v1, 0x1
-    /* 20BAE8 0030B968 600383A7 */  sh         $v1, %gp_rel(D_0066B550)($gp)
+    /* 20BAE8 0030B968 600383A7 */  sh         $v1, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 20BAEC 0030B96C 00000000 */  nop
   .L0030B970:
     /* 20BAF0 0030B970 0800E003 */  jr         $ra

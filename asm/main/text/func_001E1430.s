@@ -340,7 +340,7 @@ glabel func_001E1430
     /* E1A9C 001E191C 30004624 */  addiu      $a2, $v0, 0x30
   .L001E1920:
     /* E1AA0 001E1920 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* E1AA4 001E1924 4080040C */  jal        func_00120100
+    /* E1AA4 001E1924 4080040C */  jal        DistToLine__10CCollisionFPC7CVectorPC7CVectorPC7CVector
     /* E1AA8 001E1928 B000A527 */   addiu     $a1, $sp, 0xB0
     /* E1AAC 001E192C 34001446 */  c.lt.s     $f0, $f20
     /* E1AB0 001E1930 03000045 */  bc1f       .L001E1940

@@ -114,7 +114,7 @@ glabel func_0089F630
     /* 11E38 0089F7B8 2A44150C */  jal        func_005510A8
     /* 11E3C 0089F7BC E401AB27 */   addiu     $t3, $sp, 0x1E4
     /* 11E40 0089F7C0 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 11E44 0089F7C4 F42D0A0C */  jal        func_0028B7D0
+    /* 11E44 0089F7C4 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 11E48 0089F7C8 E001A527 */   addiu     $a1, $sp, 0x1E0
     /* 11E4C 0089F7CC 0E004010 */  beqz       $v0, .L0089F808
     /* 11E50 0089F7D0 00000000 */   nop

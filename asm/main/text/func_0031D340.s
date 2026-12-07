@@ -274,7 +274,7 @@ glabel func_0031D340
     /* 21D890 0031D710 1401A2E7 */  swc1       $f2, 0x114($sp)
     /* 21D894 0031D714 1001A0E7 */  swc1       $f0, 0x110($sp)
     /* 21D898 0031D718 1400868E */  lw         $a2, 0x14($s4)
-    /* 21D89C 0031D71C 5040040C */  jal        func_00110140
+    /* 21D89C 0031D71C 5040040C */  jal        Multiply3x3__FRC7CVectorRC7CMatrix
     /* 21D8A0 0031D720 1001A527 */   addiu     $a1, $sp, 0x110
     /* 21D8A4 0031D724 E000A2C7 */  lwc1       $f2, 0xE0($sp)
     /* 21D8A8 0031D728 7A44033C */  lui        $v1, (0x447A0000 >> 16)
@@ -393,7 +393,7 @@ glabel func_0031D340
     /* 21DA50 0031D8D0 3C2C1000 */  dsll32     $a1, $s0, 16
     /* 21DA54 0031D8D4 EC068424 */  addiu      $a0, $a0, 0x6EC
     /* 21DA58 0031D8D8 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 21DA5C 0031D8DC 9C8E050C */  jal        func_00163A70
+    /* 21DA5C 0031D8DC 9C8E050C */  jal        SetPanel__14CBouncingPanelFssf
     /* 21DA60 0031D8E0 2D300000 */   daddu     $a2, $zero, $zero
     /* 21DA64 0031D8E4 14000010 */  b          .L0031D938
     /* 21DA68 0031D8E8 00000000 */   nop
@@ -496,10 +496,10 @@ glabel func_0031D340
     /* 21DBCC 0031DA4C 0000A2E4 */  swc1       $f2, 0x0($a1)
     /* 21DBD0 0031DA50 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 21DBD4 0031DA54 0800A0E4 */  swc1       $f0, 0x8($a1)
-    /* 21DBD8 0031DA58 08570F0C */  jal        func_003D5C20
+    /* 21DBD8 0031DA58 08570F0C */  jal        SetVelAdd__10FxSystem_cFP5RwV3d
     /* 21DBDC 0031DA5C 600A848E */   lw        $a0, 0xA60($s4)
     /* 21DBE0 0031DA60 600A848E */  lw         $a0, 0xA60($s4)
-    /* 21DBE4 0031DA64 305A0F0C */  jal        func_003D68C0
+    /* 21DBE4 0031DA64 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
     /* 21DBE8 0031DA68 01000524 */   addiu     $a1, $zero, 0x1
     /* 21DBEC 0031DA6C D240150C */  jal        func_00550348
     /* 21DBF0 0031DA70 00000000 */   nop

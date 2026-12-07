@@ -14,7 +14,7 @@ glabel func_002FD720
     /* 1FD8A4 002FD724 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1FD8A8 002FD728 0000B07F */  sq         $s0, 0x0($sp)
     /* 1FD8AC 002FD72C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 1FD8B0 002FD730 3089050C */  jal        func_001624C0
+    /* 1FD8B0 002FD730 3089050C */  jal        ResetDamageStatus__14CDamageManagerFv
     /* 1FD8B4 002FD734 E0050426 */   addiu     $a0, $s0, 0x5E0
     /* 1FD8B8 002FD738 32040592 */  lbu        $a1, 0x432($s0)
     /* 1FD8BC 002FD73C FEFF0324 */  addiu      $v1, $zero, -0x2

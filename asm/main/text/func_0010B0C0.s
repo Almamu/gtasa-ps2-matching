@@ -17,13 +17,13 @@ glabel func_0010B0C0
     /* B250 0010B0D0 2D888000 */  daddu      $s1, $a0, $zero
     /* B254 0010B0D4 0A002012 */  beqz       $s1, .L0010B100
     /* B258 0010B0D8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* B25C 0010B0DC B82D040C */  jal        func_0010B6E0
+    /* B25C 0010B0DC B82D040C */  jal        DestroyAssociations__20CAnimBlendAssocGroupFv
     /* B260 0010B0E0 00000000 */   nop
     /* B264 0010B0E4 3C141000 */  dsll32     $v0, $s0, 16
     /* B268 0010B0E8 3F140200 */  dsra32     $v0, $v0, 16
     /* B26C 0010B0EC 04004018 */  blez       $v0, .L0010B100
     /* B270 0010B0F0 2D202002 */   daddu     $a0, $s1, $zero
-    /* B274 0010B0F4 3806040C */  jal        func_001018E0
+    /* B274 0010B0F4 3806040C */  jal        __dl__FPv
     /* B278 0010B0F8 00000000 */   nop
     /* B27C 0010B0FC 00000000 */  nop
   .L0010B100:

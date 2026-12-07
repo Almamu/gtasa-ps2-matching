@@ -40,7 +40,7 @@ glabel func_004A3480
     /* 3A3668 004A34E8 00000000 */   nop
     /* 3A366C 004A34EC 80110200 */  sll        $v0, $v0, 6
     /* 3A3670 004A34F0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3A3674 004A34F4 7801040C */  jal        func_001005E0
+    /* 3A3674 004A34F4 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 3A3678 004A34F8 04004424 */   addiu     $a0, $v0, 0x4
     /* 3A367C 004A34FC 3C02A38F */  lw         $v1, 0x23C($sp)
     /* 3A3680 004A3500 2DA84000 */  daddu      $s5, $v0, $zero
@@ -264,7 +264,7 @@ glabel func_004A3480
     /* 3A39D0 004A3850 6401A227 */  addiu      $v0, $sp, 0x164
     /* 3A39D4 004A3854 00004294 */  lhu        $v0, 0x0($v0)
     /* 3A39D8 004A3858 240002A6 */  sh         $v0, 0x24($s0)
-    /* 3A39DC 004A385C 7801040C */  jal        func_001005E0
+    /* 3A39DC 004A385C 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 3A39E0 004A3860 2C0000AE */   sw        $zero, 0x2C($s0)
     /* 3A39E4 004A3864 180022AE */  sw         $v0, 0x18($s1)
     /* 3A39E8 004A3868 2D204000 */  daddu      $a0, $v0, $zero

@@ -176,9 +176,9 @@ glabel func_003F02D0
     /* 2F06A0 003F0520 0400ADC4 */  lwc1       $f13, 0x4($a1)
     /* 2F06A4 003F0524 00008EC4 */  lwc1       $f14, 0x0($a0)
     /* 2F06A8 003F0528 04004FC4 */  lwc1       $f15, 0x4($v0)
-    /* 2F06AC 003F052C D013090C */  jal        func_00244F40
+    /* 2F06AC 003F052C D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 2F06B0 003F0530 0000CCC4 */   lwc1      $f12, 0x0($a2)
-    /* 2F06B4 003F0534 4C14090C */  jal        func_00245130
+    /* 2F06B4 003F0534 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 2F06B8 003F0538 06030046 */   mov.s     $f12, $f0
     /* 2F06BC 003F053C 06050046 */  mov.s      $f20, $f0
     /* 2F06C0 003F0540 A4F20F0C */  jal        func_003FCA90
@@ -348,9 +348,9 @@ glabel func_003F02D0
     /* 2F090C 003F078C 0400ADC4 */  lwc1       $f13, 0x4($a1)
     /* 2F0910 003F0790 00008EC4 */  lwc1       $f14, 0x0($a0)
     /* 2F0914 003F0794 04004FC4 */  lwc1       $f15, 0x4($v0)
-    /* 2F0918 003F0798 D013090C */  jal        func_00244F40
+    /* 2F0918 003F0798 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 2F091C 003F079C 0000CCC4 */   lwc1      $f12, 0x0($a2)
-    /* 2F0920 003F07A0 4C14090C */  jal        func_00245130
+    /* 2F0920 003F07A0 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 2F0924 003F07A4 06030046 */   mov.s     $f12, $f0
     /* 2F0928 003F07A8 06050046 */  mov.s      $f20, $f0
     /* 2F092C 003F07AC A4F20F0C */  jal        func_003FCA90
@@ -523,9 +523,9 @@ glabel func_003F02D0
     /* 2F0B7C 003F09FC 0400ADC4 */  lwc1       $f13, 0x4($a1)
     /* 2F0B80 003F0A00 00008EC4 */  lwc1       $f14, 0x0($a0)
     /* 2F0B84 003F0A04 04004FC4 */  lwc1       $f15, 0x4($v0)
-    /* 2F0B88 003F0A08 D013090C */  jal        func_00244F40
+    /* 2F0B88 003F0A08 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 2F0B8C 003F0A0C 0000CCC4 */   lwc1      $f12, 0x0($a2)
-    /* 2F0B90 003F0A10 4C14090C */  jal        func_00245130
+    /* 2F0B90 003F0A10 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 2F0B94 003F0A14 06030046 */   mov.s     $f12, $f0
     /* 2F0B98 003F0A18 06050046 */  mov.s      $f20, $f0
     /* 2F0B9C 003F0A1C A4F20F0C */  jal        func_003FCA90

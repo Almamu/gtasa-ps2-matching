@@ -64,7 +64,7 @@ glabel func_001EE730
     /* EE970 001EE7F0 0004838F */  lw         $v1, %gp_rel(D_0066B5F0)($gp)
     /* EE974 001EE7F4 C0100300 */  sll        $v0, $v1, 3
     /* EE978 001EE7F8 23104300 */  subu       $v0, $v0, $v1
-    /* EE97C 001EE7FC 7801040C */  jal        func_001005E0
+    /* EE97C 001EE7FC 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* EE980 001EE800 80200200 */   sll       $a0, $v0, 2
     /* EE984 001EE804 FC03848F */  lw         $a0, %gp_rel(D_0066B5EC)($gp)
     /* EE988 001EE808 0041033C */  lui        $v1, (0x41000000 >> 16)
@@ -378,21 +378,21 @@ glabel func_001EE730
     /* EEE14 001EEC94 ECFF4014 */  bnez       $v0, .L001EEC48
     /* EEE18 001EEC98 C0000226 */   addiu     $v0, $s0, 0xC0
     /* EEE1C 001EEC9C 2D280000 */  daddu      $a1, $zero, $zero
-    /* EEE20 001EECA0 7801040C */  jal        func_001005E0
+    /* EEE20 001EECA0 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* EEE24 001EECA4 80200200 */   sll       $a0, $v0, 2
     /* EEE28 001EECA8 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
     /* EEE2C 001EECAC C0000426 */  addiu      $a0, $s0, 0xC0
     /* EEE30 001EECB0 2D280000 */  daddu      $a1, $zero, $zero
     /* EEE34 001EECB4 80180300 */  sll        $v1, $v1, 2
     /* EEE38 001EECB8 21187100 */  addu       $v1, $v1, $s1
-    /* EEE3C 001EECBC 7801040C */  jal        func_001005E0
+    /* EEE3C 001EECBC 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* EEE40 001EECC0 440B62AC */   sw        $v0, 0xB44($v1)
     /* EEE44 001EECC4 FC03838F */  lw         $v1, %gp_rel(D_0066B5EC)($gp)
     /* EEE48 001EECC8 C0000426 */  addiu      $a0, $s0, 0xC0
     /* EEE4C 001EECCC 2D280000 */  daddu      $a1, $zero, $zero
     /* EEE50 001EECD0 80180300 */  sll        $v1, $v1, 2
     /* EEE54 001EECD4 21187100 */  addu       $v1, $v1, $s1
-    /* EEE58 001EECD8 7801040C */  jal        func_001005E0
+    /* EEE58 001EECD8 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* EEE5C 001EECDC 640C62AC */   sw        $v0, 0xC64($v1)
     /* EEE60 001EECE0 FC03858F */  lw         $a1, %gp_rel(D_0066B5EC)($gp)
     /* EEE64 001EECE4 003E033C */  lui        $v1, (0x3E000000 >> 16)

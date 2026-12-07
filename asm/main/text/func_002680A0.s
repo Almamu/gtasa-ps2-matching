@@ -39,7 +39,7 @@ glabel func_002680A0
     /* 168280 00268100 2D280000 */  daddu      $a1, $zero, $zero
     /* 168284 00268104 2D300000 */  daddu      $a2, $zero, $zero
     /* 168288 00268108 2D380000 */  daddu      $a3, $zero, $zero
-    /* 16828C 0026810C 2C950A0C */  jal        func_002A54B0
+    /* 16828C 0026810C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 168290 00268110 2D400000 */   daddu     $t0, $zero, $zero
     /* 168294 00268114 FF000432 */  andi       $a0, $s0, 0xFF
     /* 168298 00268118 7000033C */  lui        $v1, %hi(D_00701FE0)

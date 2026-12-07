@@ -35,7 +35,7 @@ glabel func_0020F150
     /* 10F328 0020F1A8 6080090C */  jal        func_00260180
     /* 10F32C 0020F1AC 2D202002 */   daddu     $a0, $s1, $zero
     /* 10F330 0020F1B0 1400258E */  lw         $a1, 0x14($s1)
-    /* 10F334 0020F1B4 EC7E090C */  jal        func_0025FBB0
+    /* 10F334 0020F1B4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 10F338 0020F1B8 04002426 */   addiu     $a0, $s1, 0x4
   .L0020F1BC:
     /* 10F33C 0020F1BC 1400258E */  lw         $a1, 0x14($s1)
@@ -94,7 +94,7 @@ glabel func_0020F150
     /* 10F408 0020F288 6080090C */  jal        func_00260180
     /* 10F40C 0020F28C 00000000 */   nop
     /* 10F410 0020F290 1400258E */  lw         $a1, 0x14($s1)
-    /* 10F414 0020F294 EC7E090C */  jal        func_0025FBB0
+    /* 10F414 0020F294 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 10F418 0020F298 04002426 */   addiu     $a0, $s1, 0x4
   .L0020F29C:
     /* 10F41C 0020F29C 1400258E */  lw         $a1, 0x14($s1)
@@ -245,7 +245,7 @@ glabel func_0020F150
     /* 10F648 0020F4C8 01000524 */  addiu      $a1, $zero, 0x1
     /* 10F64C 0020F4CC A0010DC6 */  lwc1       $f13, 0x1A0($s0)
     /* 10F650 0020F4D0 A4010EC6 */  lwc1       $f14, 0x1A4($s0)
-    /* 10F654 0020F4D4 6003060C */  jal        func_00180D80
+    /* 10F654 0020F4D4 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 10F658 0020F4D8 2D300000 */   daddu     $a2, $zero, $zero
     /* 10F65C 0020F4DC 35004010 */  beqz       $v0, .L0020F5B4
     /* 10F660 0020F4E0 06A30046 */   mov.s     $f12, $f20
@@ -304,7 +304,7 @@ glabel func_0020F150
   .L0020F5B0:
     /* 10F730 0020F5B0 06A30046 */  mov.s      $f12, $f20
   .L0020F5B4:
-    /* 10F734 0020F5B4 9AEC140C */  jal        func_0053B268
+    /* 10F734 0020F5B4 9AEC140C */  jal        sinf
     /* 10F738 0020F5B8 00000000 */   nop
     /* 10F73C 0020F5BC 1801A3C7 */  lwc1       $f3, 0x118($sp)
     /* 10F740 0020F5C0 1401A2C7 */  lwc1       $f2, 0x114($sp)
@@ -315,7 +315,7 @@ glabel func_0020F150
     /* 10F754 0020F5D4 02000146 */  mul.s      $f0, $f0, $f1
     /* 10F758 0020F5D8 4800A3E7 */  swc1       $f3, 0x48($sp)
     /* 10F75C 0020F5DC 4400A2E7 */  swc1       $f2, 0x44($sp)
-    /* 10F760 0020F5E0 CEEB140C */  jal        func_0053AF38
+    /* 10F760 0020F5E0 CEEB140C */  jal        cosf
     /* 10F764 0020F5E4 4000A0E7 */   swc1      $f0, 0x40($sp)
     /* 10F768 0020F5E8 0801A6C7 */  lwc1       $f6, 0x108($sp)
     /* 10F76C 0020F5EC 0401A5C7 */  lwc1       $f5, 0x104($sp)

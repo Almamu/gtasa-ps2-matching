@@ -28,13 +28,13 @@ glabel func_004E6050
     /* 3E620C 004E608C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3E6210 004E6090 803E033C */  lui        $v1, (0x3E800000 >> 16)
     /* 3E6214 004E6094 F041023C */  lui        $v0, (0x41F00000 >> 16)
-    /* 3E6218 004E6098 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3E6218 004E6098 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3E621C 004E609C 6200053C */  lui        $a1, %hi(D_006269A0)
     /* 3E6220 004E60A0 00608344 */  mtc1       $v1, $f12
     /* 3E6224 004E60A4 2D380002 */  daddu      $a3, $s0, $zero
     /* 3E6228 004E60A8 00688244 */  mtc1       $v0, $f13
     /* 3E622C 004E60AC 14002A26 */  addiu      $t2, $s1, 0x14
-    /* 3E6230 004E60B0 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 3E6230 004E60B0 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3E6234 004E60B4 A069A524 */  addiu      $a1, $a1, %lo(D_006269A0)
     /* 3E6238 004E60B8 2D300000 */  daddu      $a2, $zero, $zero
     /* 3E623C 004E60BC 2D400000 */  daddu      $t0, $zero, $zero

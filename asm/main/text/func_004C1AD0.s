@@ -10,16 +10,16 @@
 nonmatching func_004C1AD0, 0x108
 
 glabel func_004C1AD0
-    /* 3C1C50 004C1AD0 4C14868F */  lw         $a2, %gp_rel(D_0066C63C)($gp)
+    /* 3C1C50 004C1AD0 4C14868F */  lw         $a2, %gp_rel(ms_numTags__11CTagManager)($gp)
     /* 3C1C54 004C1AD4 2D400000 */  daddu      $t0, $zero, $zero
     /* 3C1C58 004C1AD8 2D380000 */  daddu      $a3, $zero, $zero
     /* 3C1C5C 004C1ADC 2D10C000 */  daddu      $v0, $a2, $zero
     /* 3C1C60 004C1AE0 2F004010 */  beqz       $v0, .L004C1BA0
     /* 3C1C64 004C1AE4 FFFFC624 */   addiu     $a2, $a2, -0x1
     /* 3C1C68 004C1AE8 000081C4 */  lwc1       $f1, 0x0($a0)
-    /* 3C1C6C 004C1AEC 8500023C */  lui        $v0, %hi(D_008570C0)
+    /* 3C1C6C 004C1AEC 8500023C */  lui        $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C1C70 004C1AF0 C0180600 */  sll        $v1, $a2, 3
-    /* 3C1C74 004C1AF4 C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C1C74 004C1AF4 C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C1C78 004C1AF8 21184300 */  addu       $v1, $v0, $v1
     /* 3C1C7C 004C1AFC 00000000 */  nop
   .L004C1B00:

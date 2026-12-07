@@ -100,7 +100,7 @@ glabel func_004C5CF0
     /* 3C5FC0 004C5E40 1800458E */  lw         $a1, 0x18($s2)
     /* 3C5FC4 004C5E44 0600A210 */  beq        $a1, $v0, .L004C5E60
     /* 3C5FC8 004C5E48 00000000 */   nop
-    /* 3C5FCC 004C5E4C 3409040C */  jal        func_001024D0
+    /* 3C5FCC 004C5E4C 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3C5FD0 004C5E50 1800248E */   lw        $a0, 0x18($s1)
     /* 3C5FD4 004C5E54 02004010 */  beqz       $v0, .L004C5E60
     /* 3C5FD8 004C5E58 7AC4033C */   lui       $v1, (0xC47A0000 >> 16)
@@ -110,7 +110,7 @@ glabel func_004C5CF0
     /* 3C5FE4 004C5E64 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 3C5FE8 004C5E68 0700A210 */  beq        $a1, $v0, .L004C5E88
     /* 3C5FEC 004C5E6C 14000424 */   addiu     $a0, $zero, 0x14
-    /* 3C5FF0 004C5E70 3409040C */  jal        func_001024D0
+    /* 3C5FF0 004C5E70 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3C5FF4 004C5E74 1800248E */   lw        $a0, 0x18($s1)
     /* 3C5FF8 004C5E78 02004010 */  beqz       $v0, .L004C5E84
     /* 3C5FFC 004C5E7C 7AC4033C */   lui       $v1, (0xC47A0000 >> 16)

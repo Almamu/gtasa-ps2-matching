@@ -33,7 +33,7 @@ glabel func_00421F90
     /* 322160 00421FE0 06650046 */   mov.s     $f20, $f12
     /* 322164 00421FE4 03008010 */  beqz       $a0, .L00421FF4
     /* 322168 00421FE8 28002526 */   addiu     $a1, $s1, 0x28
-    /* 32216C 00421FEC 10AF0B0C */  jal        func_002EBC40
+    /* 32216C 00421FEC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 322170 00421FF0 00000000 */   nop
   .L00421FF4:
     /* 322174 00421FF4 280033AE */  sw         $s3, 0x28($s1)

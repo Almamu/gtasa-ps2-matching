@@ -119,7 +119,7 @@ glabel func_00306BB0
     /* 206EC0 00306D40 11000010 */  b          .L00306D88
     /* 206EC4 00306D44 00000000 */   nop
   .L00306D48:
-    /* 206EC8 00306D48 B00F848F */  lw         $a0, %gp_rel(D_0066C1A0)($gp)
+    /* 206EC8 00306D48 B00F848F */  lw         $a0, %gp_rel(NumAttributeZones__10CCullZones)($gp)
     /* 206ECC 00306D4C 2A080400 */  slt        $at, $zero, $a0
     /* 206ED0 00306D50 FBFF2010 */  beqz       $at, .L00306D40
     /* 206ED4 00306D54 00000000 */   nop
@@ -128,13 +128,13 @@ glabel func_00306BB0
     /* 206EE0 00306D60 0000A727 */  addiu      $a3, $sp, 0x0
     /* 206EE4 00306D64 00108044 */  mtc1       $zero, $f2
     /* 206EE8 00306D68 0000E6FC */  sd         $a2, 0x0($a3)
-    /* 206EEC 00306D6C 8200033C */  lui        $v1, %hi(D_0081CEA0)
+    /* 206EEC 00306D6C 8200033C */  lui        $v1, %hi(aAttributeZones__10CCullZones)
     /* 206EF0 00306D70 0800E0E4 */  swc1       $f0, 0x8($a3)
     /* 206EF4 00306D74 0800A5C7 */  lwc1       $f5, 0x8($sp)
     /* 206EF8 00306D78 0400A4C7 */  lwc1       $f4, 0x4($sp)
     /* 206EFC 00306D7C 0000A3C7 */  lwc1       $f3, 0x0($sp)
     /* 206F00 00306D80 EBFF0010 */  b          .L00306D30
-    /* 206F04 00306D84 A0CE6324 */   addiu     $v1, $v1, %lo(D_0081CEA0)
+    /* 206F04 00306D84 A0CE6324 */   addiu     $v1, $v1, %lo(aAttributeZones__10CCullZones)
   .L00306D88:
     /* 206F08 00306D88 0800E003 */  jr         $ra
     /* 206F0C 00306D8C 2000BD27 */   addiu     $sp, $sp, 0x20

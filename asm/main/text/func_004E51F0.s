@@ -57,10 +57,10 @@ glabel func_004E51F0
     /* 3E5418 004E5298 4000ACC7 */  lwc1       $f12, 0x40($sp)
     /* 3E541C 004E529C 4400ADC7 */  lwc1       $f13, 0x44($sp)
     /* 3E5420 004E52A0 00708044 */  mtc1       $zero, $f14
-    /* 3E5424 004E52A4 D013090C */  jal        func_00244F40
+    /* 3E5424 004E52A4 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3E5428 004E52A8 C6730046 */   mov.s     $f15, $f14
     /* 3E542C 004E52AC 06050046 */  mov.s      $f20, $f0
-    /* 3E5430 004E52B0 4C14090C */  jal        func_00245130
+    /* 3E5430 004E52B0 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3E5434 004E52B4 06A30046 */   mov.s     $f12, $f20
     /* 3E5438 004E52B8 A4F20F0C */  jal        func_003FCA90
     /* 3E543C 004E52BC 18000424 */   addiu     $a0, $zero, 0x18

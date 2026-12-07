@@ -10,7 +10,7 @@
 nonmatching func_002A43E0, 0x8
 
 glabel func_002A43E0
-    /* 1A4560 002A43E0 50460408 */  j          func_00111940
+    /* 1A4560 002A43E0 50460408 */  j          RemoveExtraDirectionalLights__FP7RpWorld
     /* 1A4564 002A43E4 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
 endlabel func_002A43E0
     /* 1A4568 002A43E8 00000000 */  nop

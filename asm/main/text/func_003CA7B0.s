@@ -53,7 +53,7 @@ glabel func_003CA7B0
     /* 2CA9C4 003CA844 00000000 */   nop
     /* 2CA9C8 003CA848 0400138E */  lw         $s3, 0x4($s0)
     /* 2CA9CC 003CA84C 20004426 */  addiu      $a0, $s2, 0x20
-    /* 2CA9D0 003CA850 EC4F0F0C */  jal        func_003D3FB0
+    /* 2CA9D0 003CA850 EC4F0F0C */  jal        RemoveItem__6List_cFP10ListItem_c
     /* 2CA9D4 003CA854 2D280002 */   daddu     $a1, $s0, $zero
     /* 2CA9D8 003CA858 8400043C */  lui        $a0, %hi(D_0083E660)
     /* 2CA9DC 003CA85C 2D280002 */  daddu      $a1, $s0, $zero

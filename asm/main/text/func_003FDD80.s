@@ -61,7 +61,7 @@ glabel func_003FDD80
     /* 2FDFAC 003FDE2C 10004014 */  bnez       $v0, .L003FDE70
     /* 2FDFB0 003FDE30 00000000 */   nop
     /* 2FDFB4 003FDE34 1800048E */  lw         $a0, 0x18($s0)
-    /* 2FDFB8 003FDE38 3409040C */  jal        func_001024D0
+    /* 2FDFB8 003FDE38 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 2FDFBC 003FDE3C 1400258E */   lw        $a1, 0x14($s1)
     /* 2FDFC0 003FDE40 0B004014 */  bnez       $v0, .L003FDE70
     /* 2FDFC4 003FDE44 00000000 */   nop

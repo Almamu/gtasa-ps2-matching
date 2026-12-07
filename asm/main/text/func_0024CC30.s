@@ -28,21 +28,21 @@ glabel func_0024CC30
   .L0024CC68:
     /* 14CDE8 0024CC68 1400838C */  lw         $v1, 0x14($a0)
     /* 14CDEC 0024CC6C 440081C4 */  lwc1       $f1, 0x44($a0)
-    /* 14CDF0 0024CC70 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 14CDF0 0024CC70 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14CDF4 0024CC74 42080046 */  mul.s      $f1, $f1, $f0
     /* 14CDF8 0024CC78 300060C4 */  lwc1       $f0, 0x30($v1)
     /* 14CDFC 0024CC7C 00000146 */  add.s      $f0, $f0, $f1
     /* 14CE00 0024CC80 300060E4 */  swc1       $f0, 0x30($v1)
     /* 14CE04 0024CC84 480081C4 */  lwc1       $f1, 0x48($a0)
     /* 14CE08 0024CC88 1400838C */  lw         $v1, 0x14($a0)
-    /* 14CE0C 0024CC8C 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 14CE0C 0024CC8C 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14CE10 0024CC90 42080046 */  mul.s      $f1, $f1, $f0
     /* 14CE14 0024CC94 340060C4 */  lwc1       $f0, 0x34($v1)
     /* 14CE18 0024CC98 00000146 */  add.s      $f0, $f0, $f1
     /* 14CE1C 0024CC9C 340060E4 */  swc1       $f0, 0x34($v1)
     /* 14CE20 0024CCA0 1400838C */  lw         $v1, 0x14($a0)
     /* 14CE24 0024CCA4 4C0082C4 */  lwc1       $f2, 0x4C($a0)
-    /* 14CE28 0024CCA8 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 14CE28 0024CCA8 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14CE2C 0024CCAC 380060C4 */  lwc1       $f0, 0x38($v1)
     /* 14CE30 0024CCB0 42100146 */  mul.s      $f1, $f2, $f1
     /* 14CE34 0024CCB4 00000146 */  add.s      $f0, $f0, $f1

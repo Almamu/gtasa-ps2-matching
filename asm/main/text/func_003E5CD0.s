@@ -93,7 +93,7 @@ glabel func_003E5CD0
     /* 2E5F70 003E5DF0 2D100000 */   daddu     $v0, $zero, $zero
   .L003E5DF4:
     /* 2E5F74 003E5DF4 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 2E5F78 003E5DF8 E07E110C */  jal        func_0045FB80
+    /* 2E5F78 003E5DF8 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2E5F7C 003E5DFC 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E5F80 003E5E00 2D804000 */  daddu      $s0, $v0, $zero
     /* 2E5F84 003E5E04 0E000012 */  beqz       $s0, .L003E5E40

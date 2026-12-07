@@ -373,7 +373,7 @@ glabel func_00563AE0
     /* 464178 00563FF8 2C01848E */  lw         $a0, 0x12C($s4)
     /* 46417C 00563FFC 04008010 */  beqz       $a0, .L00564010
     /* 464180 00564000 2C018526 */   addiu     $a1, $s4, 0x12C
-    /* 464184 00564004 10AF0B0C */  jal        func_002EBC40
+    /* 464184 00564004 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 464188 00564008 00000000 */   nop
     /* 46418C 0056400C 2C0180AE */  sw         $zero, 0x12C($s4)
   .L00564010:

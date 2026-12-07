@@ -14,7 +14,7 @@ glabel func_00107B70
     /* 7CF4 00107B74 21184400 */  addu       $v1, $v0, $a0
     /* 7CF8 00107B78 BC00828F */  lw         $v0, %gp_rel(D_0066B2AC)($gp)
     /* 7CFC 00107B7C 80180300 */  sll        $v1, $v1, 2
-    /* 7D00 00107B80 E82D0408 */  j          func_0010B7A0
+    /* 7D00 00107B80 E82D0408 */  j          GetAnimation__20CAnimBlendAssocGroupFUi
     /* 7D04 00107B84 21204300 */   addu      $a0, $v0, $v1
 endlabel func_00107B70
     /* 7D08 00107B88 00000000 */  nop

@@ -59,7 +59,7 @@ glabel func_003B0C20
     /* 2B0E54 003B0CD4 2D400000 */  daddu      $t0, $zero, $zero
     /* 2B0E58 003B0CD8 2D480000 */  daddu      $t1, $zero, $zero
     /* 2B0E5C 003B0CDC 2D584001 */  daddu      $t3, $t2, $zero
-    /* 2B0E60 003B0CE0 A4140A0C */  jal        func_00285290
+    /* 2B0E60 003B0CE0 A4140A0C */  jal        FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 2B0E64 003B0CE4 0800A0FF */   sd        $zero, 0x8($sp)
     /* 2B0E68 003B0CE8 AE00A287 */  lh         $v0, 0xAE($sp)
     /* 2B0E6C 003B0CEC 18004014 */  bnez       $v0, .L003B0D50

@@ -65,10 +65,10 @@ glabel func_001DE660
     /* DE8A8 001DE728 00000346 */  add.s      $f0, $f0, $f3
     /* DE8AC 001DE72C A800A2E7 */  swc1       $f2, 0xA8($sp)
     /* DE8B0 001DE730 A400A1E7 */  swc1       $f1, 0xA4($sp)
-    /* DE8B4 001DE734 9AEC140C */  jal        func_0053B268
+    /* DE8B4 001DE734 9AEC140C */  jal        sinf
     /* DE8B8 001DE738 A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* DE8BC 001DE73C 06050046 */  mov.s      $f20, $f0
-    /* DE8C0 001DE740 CEEB140C */  jal        func_0053AF38
+    /* DE8C0 001DE740 CEEB140C */  jal        cosf
     /* DE8C4 001DE744 06AB0046 */   mov.s     $f12, $f21
     /* DE8C8 001DE748 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* DE8CC 001DE74C 9000A427 */  addiu      $a0, $sp, 0x90
@@ -125,7 +125,7 @@ glabel func_001DE660
   .L001DE810:
     /* DE990 001DE810 1400028E */  lw         $v0, 0x14($s0)
     /* DE994 001DE814 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* DE998 001DE818 8014090C */  jal        func_00245200
+    /* DE998 001DE818 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DE99C 001DE81C 10004CC4 */   lwc1      $f12, 0x10($v0)
     /* DE9A0 001DE820 1400028E */  lw         $v0, 0x14($s0)
     /* DE9A4 001DE824 06050046 */  mov.s      $f20, $f0

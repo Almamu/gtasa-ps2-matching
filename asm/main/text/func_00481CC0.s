@@ -141,7 +141,7 @@ glabel func_00481CC0
     /* 382020 00481EA0 03000324 */  addiu      $v1, $zero, 0x3
     /* 382024 00481EA4 1E004312 */  beq        $s2, $v1, .L00481F20
     /* 382028 00481EA8 04002426 */   addiu     $a0, $s1, 0x4
-    /* 38202C 00481EAC C07F110C */  jal        func_0045FF00
+    /* 38202C 00481EAC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 382030 00481EB0 2D284002 */   daddu     $a1, $s2, $zero
     /* 382034 00481EB4 2D804000 */  daddu      $s0, $v0, $zero
     /* 382038 00481EB8 0F000012 */  beqz       $s0, .L00481EF8

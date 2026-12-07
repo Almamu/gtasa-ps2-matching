@@ -63,7 +63,7 @@ glabel func_0019DAD0
     /* 9DD14 0019DB94 6080090C */  jal        func_00260180
     /* 9DD18 0019DB98 00000000 */   nop
     /* 9DD1C 0019DB9C 1400058E */  lw         $a1, 0x14($s0)
-    /* 9DD20 0019DBA0 EC7E090C */  jal        func_0025FBB0
+    /* 9DD20 0019DBA0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 9DD24 0019DBA4 04000426 */   addiu     $a0, $s0, 0x4
   .L0019DBA8:
     /* 9DD28 0019DBA8 1400058E */  lw         $a1, 0x14($s0)
@@ -133,10 +133,10 @@ glabel func_0019DAD0
     /* 9DE10 0019DC90 A88280C7 */  lwc1       $f0, %gp_rel(D_00663498)($gp)
     /* 9DE14 0019DC94 01630046 */  sub.s      $f12, $f12, $f0
   .L0019DC98:
-    /* 9DE18 0019DC98 4C14090C */  jal        func_00245130
+    /* 9DE18 0019DC98 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 9DE1C 0019DC9C 00000000 */   nop
     /* 9DE20 0019DCA0 98052CC6 */  lwc1       $f12, 0x598($s1)
-    /* 9DE24 0019DCA4 4C14090C */  jal        func_00245130
+    /* 9DE24 0019DCA4 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 9DE28 0019DCA8 46050046 */   mov.s     $f21, $f0
     /* 9DE2C 0019DCAC 81001546 */  sub.s      $f2, $f0, $f21
     /* 9DE30 0019DCB0 980520E6 */  swc1       $f0, 0x598($s1)
@@ -169,7 +169,7 @@ glabel func_0019DAD0
     /* 9DE90 0019DD10 01A80146 */  sub.s      $f0, $f21, $f1
     /* 9DE94 0019DD14 980520E6 */  swc1       $f0, 0x598($s1)
   .L0019DD18:
-    /* 9DE98 0019DD18 4C14090C */  jal        func_00245130
+    /* 9DE98 0019DD18 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 9DE9C 0019DD1C 98052CC6 */   lwc1      $f12, 0x598($s1)
     /* 9DEA0 0019DD20 980520E6 */  swc1       $f0, 0x598($s1)
   .L0019DD24:

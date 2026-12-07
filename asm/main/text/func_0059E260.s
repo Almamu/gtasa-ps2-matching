@@ -56,11 +56,11 @@ glabel func_0059E260
     /* 49E484 0059E304 20004014 */  bnez       $v0, .L0059E388
     /* 49E488 0059E308 04001124 */   addiu     $s1, $zero, 0x4
   .L0059E30C:
-    /* 49E48C 0059E30C 3080060C */  jal        func_001A00C0
+    /* 49E48C 0059E30C 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 49E490 0059E310 2D202002 */   daddu     $a0, $s1, $zero
     /* 49E494 0059E314 2D304000 */  daddu      $a2, $v0, $zero
     /* 49E498 0059E318 18054426 */  addiu      $a0, $s2, 0x518
-    /* 49E49C 0059E31C 6480060C */  jal        func_001A0190
+    /* 49E49C 0059E31C 6480060C */  jal        SetAsAcquaintance__13CAcquaintanceFiUi
     /* 49E4A0 0059E320 04000524 */   addiu     $a1, $zero, 0x4
     /* 49E4A4 0059E324 01003126 */  addiu      $s1, $s1, 0x1
     /* 49E4A8 0059E328 1700212A */  slti       $at, $s1, 0x17

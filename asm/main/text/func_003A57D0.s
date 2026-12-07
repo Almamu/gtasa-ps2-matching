@@ -368,7 +368,7 @@ glabel func_003A57D0
     /* 2A5E58 003A5CD8 0000E48E */  lw         $a0, 0x0($s7)
     /* 2A5E5C 003A5CDC 04008010 */  beqz       $a0, .L003A5CF0
     /* 2A5E60 003A5CE0 00000000 */   nop
-    /* 2A5E64 003A5CE4 3806040C */  jal        func_001018E0
+    /* 2A5E64 003A5CE4 3806040C */  jal        __dl__FPv
     /* 2A5E68 003A5CE8 00000000 */   nop
     /* 2A5E6C 003A5CEC 00000000 */  nop
   .L003A5CF0:

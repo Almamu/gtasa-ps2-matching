@@ -63,7 +63,7 @@ glabel func_0010CED0
     /* D108 0010CF88 07000012 */  beqz       $s0, .L0010CFA8
     /* D10C 0010CF8C 00000000 */   nop
     /* D110 0010CF90 2D206002 */  daddu      $a0, $s3, $zero
-    /* D114 0010CF94 DC36040C */  jal        func_0010DB70
+    /* D114 0010CF94 DC36040C */  jal        RegisterMalloc__11CMemoryHeapFP13HeapBlockDesc
     /* D118 0010CF98 2D280002 */   daddu     $a1, $s0, $zero
     /* D11C 0010CF9C C0000010 */  b          .L0010D2A0
     /* D120 0010CFA0 10000226 */   addiu     $v0, $s0, 0x10
@@ -155,7 +155,7 @@ glabel func_0010CED0
     /* D254 0010D0D4 2B080202 */  sltu       $at, $s0, $v0
     /* D258 0010D0D8 5F002010 */  beqz       $at, .L0010D258
     /* D25C 0010D0DC 2D206002 */   daddu     $a0, $s3, $zero
-    /* D260 0010D0E0 DC36040C */  jal        func_0010DB70
+    /* D260 0010D0E0 DC36040C */  jal        RegisterMalloc__11CMemoryHeapFP13HeapBlockDesc
     /* D264 0010D0E4 2D284002 */   daddu     $a1, $s2, $zero
     /* D268 0010D0E8 23103002 */  subu       $v0, $s1, $s0
     /* D26C 0010D0EC F0FF4224 */  addiu      $v0, $v0, -0x10
@@ -265,7 +265,7 @@ glabel func_0010CED0
   .L0010D270:
     /* D3F0 0010D270 2D206002 */  daddu      $a0, $s3, $zero
     /* D3F4 0010D274 2D284002 */  daddu      $a1, $s2, $zero
-    /* D3F8 0010D278 DC36040C */  jal        func_0010DB70
+    /* D3F8 0010D278 DC36040C */  jal        RegisterMalloc__11CMemoryHeapFP13HeapBlockDesc
     /* D3FC 0010D27C 0C0032AE */   sw        $s2, 0xC($s1)
   .L0010D280:
     /* D400 0010D280 07000010 */  b          .L0010D2A0

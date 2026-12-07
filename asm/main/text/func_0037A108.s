@@ -19,7 +19,7 @@ glabel func_0037A108
     /* 27A2A0 0037A120 2D280002 */  daddu      $a1, $s0, $zero
     /* 27A2A4 0037A124 56E50D0C */  jal        func_00379558
     /* 27A2A8 0037A128 0000448C */   lw        $a0, 0x0($v0)
-    /* 27A2AC 0037A12C 96F40D0C */  jal        func_0037D258
+    /* 27A2AC 0037A12C 96F40D0C */  jal        RpLightDestroy
     /* 27A2B0 0037A130 2D200002 */   daddu     $a0, $s0, $zero
     /* 27A2B4 0037A134 2D100002 */  daddu      $v0, $s0, $zero
     /* 27A2B8 0037A138 0000BFDF */  ld         $ra, 0x0($sp)

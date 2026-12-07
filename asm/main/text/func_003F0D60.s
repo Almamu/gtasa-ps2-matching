@@ -269,7 +269,7 @@ glabel func_003F0D60
     /* 2F129C 003F111C 7498060C */  jal        func_001A61D0
     /* 2F12A0 003F1120 2D280000 */   daddu     $a1, $zero, $zero
     /* 2F12A4 003F1124 F4010224 */  addiu      $v0, $zero, 0x1F4
-    /* 2F12A8 003F1128 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 2F12A8 003F1128 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 2F12AC 003F112C 0000A2FF */  sd         $v0, 0x0($sp)
     /* 2F12B0 003F1130 03000324 */  addiu      $v1, $zero, 0x3
     /* 2F12B4 003F1134 0800A3FF */  sd         $v1, 0x8($sp)
@@ -278,7 +278,7 @@ glabel func_003F0D60
     /* 2F12C0 003F1140 6200053C */  lui        $a1, %hi(D_00624DF0)
     /* 2F12C4 003F1144 0000468E */  lw         $a2, 0x0($s2)
     /* 2F12C8 003F1148 00608244 */  mtc1       $v0, $f12
-    /* 2F12CC 003F114C 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 2F12CC 003F114C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 2F12D0 003F1150 F04DA524 */  addiu      $a1, $a1, %lo(D_00624DF0)
     /* 2F12D4 003F1154 2D380002 */  daddu      $a3, $s0, $zero
     /* 2F12D8 003F1158 14050824 */  addiu      $t0, $zero, 0x514
@@ -338,7 +338,7 @@ glabel func_003F0D60
   .L003F1224:
     /* 2F13A4 003F1224 F4010224 */  addiu      $v0, $zero, 0x1F4
   .L003F1228:
-    /* 2F13A8 003F1228 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 2F13A8 003F1228 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 2F13AC 003F122C 0000A2FF */  sd         $v0, 0x0($sp)
     /* 2F13B0 003F1230 03000324 */  addiu      $v1, $zero, 0x3
     /* 2F13B4 003F1234 0800A3FF */  sd         $v1, 0x8($sp)
@@ -347,7 +347,7 @@ glabel func_003F0D60
     /* 2F13C0 003F1240 6200053C */  lui        $a1, %hi(D_00624E10)
     /* 2F13C4 003F1244 0000468E */  lw         $a2, 0x0($s2)
     /* 2F13C8 003F1248 00608244 */  mtc1       $v0, $f12
-    /* 2F13CC 003F124C 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 2F13CC 003F124C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 2F13D0 003F1250 104EA524 */  addiu      $a1, $a1, %lo(D_00624E10)
     /* 2F13D4 003F1254 2D380002 */  daddu      $a3, $s0, $zero
     /* 2F13D8 003F1258 20030824 */  addiu      $t0, $zero, 0x320

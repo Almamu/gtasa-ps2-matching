@@ -40,7 +40,7 @@ glabel func_00220130
     /* 12031C 0022019C 5809048E */  lw         $a0, 0x958($s0)
     /* 120320 002201A0 03008010 */  beqz       $a0, .L002201B0
     /* 120324 002201A4 58090526 */   addiu     $a1, $s0, 0x958
-    /* 120328 002201A8 10AF0B0C */  jal        func_002EBC40
+    /* 120328 002201A8 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 12032C 002201AC 00000000 */   nop
   .L002201B0:
     /* 120330 002201B0 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
@@ -65,7 +65,7 @@ glabel func_00220130
     /* 120378 002201F8 5809048E */  lw         $a0, 0x958($s0)
     /* 12037C 002201FC 03008010 */  beqz       $a0, .L0022020C
     /* 120380 00220200 58090526 */   addiu     $a1, $s0, 0x958
-    /* 120384 00220204 10AF0B0C */  jal        func_002EBC40
+    /* 120384 00220204 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 120388 00220208 00000000 */   nop
   .L0022020C:
     /* 12038C 0022020C FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -114,7 +114,7 @@ glabel func_00220130
     /* 120428 002202A8 5809048E */  lw         $a0, 0x958($s0)
     /* 12042C 002202AC 03008010 */  beqz       $a0, .L002202BC
     /* 120430 002202B0 58090526 */   addiu     $a1, $s0, 0x958
-    /* 120434 002202B4 10AF0B0C */  jal        func_002EBC40
+    /* 120434 002202B4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 120438 002202B8 00000000 */   nop
   .L002202BC:
     /* 12043C 002202BC 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
@@ -145,7 +145,7 @@ glabel func_00220130
     /* 12049C 0022031C 5809048E */  lw         $a0, 0x958($s0)
     /* 1204A0 00220320 03008010 */  beqz       $a0, .L00220330
     /* 1204A4 00220324 00000000 */   nop
-    /* 1204A8 00220328 10AF0B0C */  jal        func_002EBC40
+    /* 1204A8 00220328 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1204AC 0022032C 58090526 */   addiu     $a1, $s0, 0x958
   .L00220330:
     /* 1204B0 00220330 7100013C */  lui        $at, %hi(D_007096D0)

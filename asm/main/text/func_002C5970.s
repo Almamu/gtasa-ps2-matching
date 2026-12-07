@@ -158,7 +158,7 @@ glabel func_002C5970
     /* 1C5D04 002C5B84 00000000 */  nop
   .L002C5B88:
     /* 1C5D08 002C5B88 2F002392 */  lbu        $v1, 0x2F($s1)
-    /* 1C5D0C 002C5B8C 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 1C5D0C 002C5B8C 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 1C5D10 002C5B90 05006210 */  beq        $v1, $v0, .L002C5BA8
     /* 1C5D14 002C5B94 00000000 */   nop
     /* 1C5D18 002C5B98 0D000224 */  addiu      $v0, $zero, 0xD

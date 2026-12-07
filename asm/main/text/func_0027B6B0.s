@@ -136,6 +136,6 @@ glabel func_0027B6B0
     /* 17B9EC 0027B86C 00000000 */  nop
     /* 17B9F0 0027B870 29080046 */  min.s      $f0, $f1, $f0
     /* 17B9F4 0027B874 0800E003 */  jr         $ra
-    /* 17B9F8 0027B878 400980E7 */   swc1      $f0, %gp_rel(D_0066BB30)($gp)
+    /* 17B9F8 0027B878 400980E7 */   swc1      $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
 endlabel func_0027B6B0
     /* 17B9FC 0027B87C 00000000 */  nop

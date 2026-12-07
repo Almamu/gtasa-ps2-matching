@@ -98,7 +98,7 @@ glabel func_002D6F40
     /* 1D7210 002D7090 00A50246 */  add.s      $f20, $f20, $f2
     /* 1D7214 002D7094 02000346 */  mul.s      $f0, $f0, $f3
     /* 1D7218 002D7098 00A50146 */  add.s      $f20, $f20, $f1
-    /* 1D721C 002D709C F806130C */  jal        func_004C1BE0
+    /* 1D721C 002D709C F806130C */  jal        GetPercentageTagged__11CTagManagerFv
     /* 1D7220 002D70A0 00A50046 */   add.s     $f20, $f20, $f0
     /* 1D7224 002D70A4 80180200 */  sll        $v1, $v0, 2
     /* 1D7228 002D70A8 21186200 */  addu       $v1, $v1, $v0

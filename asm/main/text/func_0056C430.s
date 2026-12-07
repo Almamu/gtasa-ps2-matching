@@ -27,7 +27,7 @@ glabel func_0056C430
     /* 46C5E8 0056C468 0C00648C */  lw         $a0, 0xC($v1)
     /* 46C5EC 0056C46C 06008010 */  beqz       $a0, .L0056C488
     /* 46C5F0 0056C470 00000000 */   nop
-    /* 46C5F4 0056C474 10AF0B0C */  jal        func_002EBC40
+    /* 46C5F4 0056C474 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46C5F8 0056C478 0C006524 */   addiu     $a1, $v1, 0xC
     /* 46C5FC 0056C47C 21183002 */  addu       $v1, $s1, $s0
     /* 46C600 0056C480 0C0060AC */  sw         $zero, 0xC($v1)

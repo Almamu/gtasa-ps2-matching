@@ -127,7 +127,7 @@ glabel func_004DB3F0
   .L004DB598:
     /* 3DB718 004DB598 8800A48F */  lw         $a0, 0x88($sp)
     /* 3DB71C 004DB59C B0D08527 */  addiu      $a1, $gp, %gp_rel(D_006682A0)
-    /* 3DB720 004DB5A0 3247150C */  jal        func_00551CC8
+    /* 3DB720 004DB5A0 3247150C */  jal        strncmp
     /* 3DB724 004DB5A4 04000624 */   addiu     $a2, $zero, 0x4
     /* 3DB728 004DB5A8 8B004014 */  bnez       $v0, .L004DB7D8
     /* 3DB72C 004DB5AC 00000000 */   nop

@@ -28,7 +28,7 @@ glabel func_00451990
     /* 351B4C 004519CC 6868060C */  jal        func_0019A1A0
     /* 351B50 004519D0 2D204002 */   daddu     $a0, $s2, $zero
     /* 351B54 004519D4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 351B58 004519D8 2C04050C */  jal        func_001410B0
+    /* 351B58 004519D8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 351B5C 004519DC 2D284000 */   daddu     $a1, $v0, $zero
     /* 351B60 004519E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 351B64 004519E4 34006292 */  lbu        $v0, 0x34($s3)
@@ -120,7 +120,7 @@ glabel func_00451990
     /* 351CA0 00451B20 00000000 */   nop
     /* 351CA4 00451B24 B404428E */  lw         $v0, 0x4B4($s2)
     /* 351CA8 00451B28 2D280000 */  daddu      $a1, $zero, $zero
-    /* 351CAC 00451B2C C07F110C */  jal        func_0045FF00
+    /* 351CAC 00451B2C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 351CB0 00451B30 04004424 */   addiu     $a0, $v0, 0x4
     /* 351CB4 00451B34 13004014 */  bnez       $v0, .L00451B84
     /* 351CB8 00451B38 3C000424 */   addiu     $a0, $zero, 0x3C
@@ -162,7 +162,7 @@ glabel func_00451990
     /* 351D40 00451BC0 00000000 */   nop
     /* 351D44 00451BC4 B404428E */  lw         $v0, 0x4B4($s2)
     /* 351D48 00451BC8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 351D4C 00451BCC C07F110C */  jal        func_0045FF00
+    /* 351D4C 00451BCC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 351D50 00451BD0 04004424 */   addiu     $a0, $v0, 0x4
     /* 351D54 00451BD4 1000668E */  lw         $a2, 0x10($s3)
     /* 351D58 00451BD8 2D204000 */  daddu      $a0, $v0, $zero
@@ -174,7 +174,7 @@ glabel func_00451990
   .L00451BF0:
     /* 351D70 00451BF0 B404428E */  lw         $v0, 0x4B4($s2)
     /* 351D74 00451BF4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 351D78 00451BF8 C07F110C */  jal        func_0045FF00
+    /* 351D78 00451BF8 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 351D7C 00451BFC 04004424 */   addiu     $a0, $v0, 0x4
     /* 351D80 00451C00 1000668E */  lw         $a2, 0x10($s3)
     /* 351D84 00451C04 2D204000 */  daddu      $a0, $v0, $zero
@@ -186,7 +186,7 @@ glabel func_00451990
   .L00451C1C:
     /* 351D9C 00451C1C B404428E */  lw         $v0, 0x4B4($s2)
     /* 351DA0 00451C20 2D280000 */  daddu      $a1, $zero, $zero
-    /* 351DA4 00451C24 C07F110C */  jal        func_0045FF00
+    /* 351DA4 00451C24 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 351DA8 00451C28 04004424 */   addiu     $a0, $v0, 0x4
     /* 351DAC 00451C2C 0000598C */  lw         $t9, 0x0($v0)
     /* 351DB0 00451C30 2D284002 */  daddu      $a1, $s2, $zero
@@ -273,7 +273,7 @@ glabel func_00451990
   .L00451D68:
     /* 351EE8 00451D68 B404428E */  lw         $v0, 0x4B4($s2)
     /* 351EEC 00451D6C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 351EF0 00451D70 C07F110C */  jal        func_0045FF00
+    /* 351EF0 00451D70 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 351EF4 00451D74 04004424 */   addiu     $a0, $v0, 0x4
     /* 351EF8 00451D78 2D204000 */  daddu      $a0, $v0, $zero
     /* 351EFC 00451D7C 8016100C */  jal        func_00405A00

@@ -35,7 +35,7 @@ glabel func_0088E2C0
     /* 994 0088E314 CC47040C */  jal        func_00111F30
     /* 998 0088E318 0400048E */   lw        $a0, 0x4($s0)
     /* 99C 0088E31C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 9A0 0088E320 F42D0A0C */  jal        func_0028B7D0
+    /* 9A0 0088E320 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 9A4 0088E324 2D280000 */   daddu     $a1, $zero, $zero
     /* 9A8 0088E328 09004010 */  beqz       $v0, .L0088E350
     /* 9AC 0088E32C 00000000 */   nop

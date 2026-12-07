@@ -59,7 +59,7 @@ glabel func_00891AB0
     /* 41E4 00891B64 6800A3E7 */  swc1       $f3, 0x68($sp)
     /* 41E8 00891B68 7000A2E7 */  swc1       $f2, 0x70($sp)
     /* 41EC 00891B6C 7400A1E7 */  swc1       $f1, 0x74($sp)
-    /* 41F0 00891B70 347B040C */  jal        func_0011ECD0
+    /* 41F0 00891B70 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 41F4 00891B74 7800A0E7 */   swc1      $f0, 0x78($sp)
     /* 41F8 00891B78 AC00A587 */  lh         $a1, 0xAC($sp)
     /* 41FC 00891B7C A400ACC7 */  lwc1       $f12, 0xA4($sp)

@@ -281,9 +281,9 @@ glabel func_002FFB70
     /* 2000F4 002FFF74 64B1050C */  jal        func_0016C590
     /* 2000F8 002FFF78 2D280000 */   daddu     $a1, $zero, $zero
     /* 2000FC 002FFF7C 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
-    /* 200100 002FFF80 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 200100 002FFF80 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 200104 002FFF84 CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 200108 002FFF88 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 200108 002FFF88 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 20010C 002FFF8C 00608244 */  mtc1       $v0, $f12
     /* 200110 002FFF90 2D282002 */  daddu      $a1, $s1, $zero
     /* 200114 002FFF94 2D300002 */  daddu      $a2, $s0, $zero

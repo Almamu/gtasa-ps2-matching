@@ -40,7 +40,7 @@ glabel func_0088F310
     /* 19F8 0088F378 2C2F0A0C */  jal        func_0028BCB0
     /* 19FC 0088F37C 7C00A48F */   lw        $a0, 0x7C($sp)
     /* 1A00 0088F380 2D804000 */  daddu      $s0, $v0, $zero
-    /* 1A04 0088F384 A858130C */  jal        func_004D62A0
+    /* 1A04 0088F384 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 1A08 0088F388 5000A427 */   addiu     $a0, $sp, 0x50
     /* 1A0C 0088F38C 040002AE */  sw         $v0, 0x4($s0)
     /* 1A10 0088F390 2D200002 */  daddu      $a0, $s0, $zero

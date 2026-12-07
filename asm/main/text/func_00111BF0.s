@@ -15,7 +15,7 @@ glabel func_00111BF0
     /* 11D78 00111BF8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 11D7C 00111BFC 6800013C */  lui        $at, %hi(D_006795C0)
     /* 11D80 00111C00 C09525C4 */  lwc1       $f5, %lo(D_006795C0)($at)
-    /* 11D84 00111C04 CC00848F */  lw         $a0, %gp_rel(D_0066B2BC)($gp)
+    /* 11D84 00111C04 CC00848F */  lw         $a0, %gp_rel(pAmbient)($gp)
     /* 11D88 00111C08 E076A524 */  addiu      $a1, $a1, %lo(D_006276E0)
     /* 11D8C 00111C0C 6800013C */  lui        $at, %hi(D_006795C4)
     /* 11D90 00111C10 C49524C4 */  lwc1       $f4, %lo(D_006795C4)($at)
@@ -46,11 +46,11 @@ glabel func_00111BF0
     /* 11DF4 00111C74 6800013C */  lui        $at, %hi(D_00679618)
     /* 11DF8 00111C78 189621E4 */  swc1       $f1, %lo(D_00679618)($at)
     /* 11DFC 00111C7C 6800013C */  lui        $at, %hi(D_0067961C)
-    /* 11E00 00111C80 BEF40D0C */  jal        func_0037D2F8
+    /* 11E00 00111C80 BEF40D0C */  jal        RpLightSetColor
     /* 11E04 00111C84 1C9620E4 */   swc1      $f0, %lo(D_0067961C)($at)
-    /* 11E08 00111C88 D000848F */  lw         $a0, %gp_rel(D_0066B2C0)($gp)
+    /* 11E08 00111C88 D000848F */  lw         $a0, %gp_rel(pDirect)($gp)
     /* 11E0C 00111C8C 6200053C */  lui        $a1, %hi(D_006276E0)
-    /* 11E10 00111C90 BEF40D0C */  jal        func_0037D2F8
+    /* 11E10 00111C90 BEF40D0C */  jal        RpLightSetColor
     /* 11E14 00111C94 E076A524 */   addiu     $a1, $a1, %lo(D_006276E0)
     /* 11E18 00111C98 0000BFDF */  ld         $ra, 0x0($sp)
     /* 11E1C 00111C9C 0800E003 */  jr         $ra

@@ -61,10 +61,10 @@ glabel func_004EE3F0
     /* 3EE628 004EE4A8 00000000 */  nop
     /* 3EE62C 004EE4AC 42100146 */  mul.s      $f1, $f2, $f1
     /* 3EE630 004EE4B0 00050146 */  add.s      $f20, $f0, $f1
-    /* 3EE634 004EE4B4 CEEB140C */  jal        func_0053AF38
+    /* 3EE634 004EE4B4 CEEB140C */  jal        cosf
     /* 3EE638 004EE4B8 06A30046 */   mov.s     $f12, $f20
     /* 3EE63C 004EE4BC 06A30046 */  mov.s      $f12, $f20
-    /* 3EE640 004EE4C0 9AEC140C */  jal        func_0053B268
+    /* 3EE640 004EE4C0 9AEC140C */  jal        sinf
     /* 3EE644 004EE4C4 46050046 */   mov.s     $f21, $f0
     /* 3EE648 004EE4C8 D240150C */  jal        func_00550348
     /* 3EE64C 004EE4CC 06050046 */   mov.s     $f20, $f0

@@ -54,7 +54,7 @@ glabel func_00232930
     /* 132B44 002329C4 2000A427 */  addiu      $a0, $sp, 0x20
     /* 132B48 002329C8 C3F54234 */  ori        $v0, $v0, (0x3BC8F5C3 & 0xFFFF)
     /* 132B4C 002329CC 00008244 */  mtc1       $v0, $f0
-    /* 132B50 002329D0 043C040C */  jal        func_0010F010
+    /* 132B50 002329D0 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 132B54 002329D4 02030146 */   mul.s     $f12, $f0, $f1
     /* 132B58 002329D8 543B040C */  jal        func_0010ED50
     /* 132B5C 002329DC 2000A427 */   addiu     $a0, $sp, 0x20

@@ -13,7 +13,7 @@ glabel func_0028BDC0
     /* 18BF40 0028BDC0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 18BF44 0028BDC4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 18BF48 0028BDC8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 18BF4C 0028BDCC B42A0A0C */  jal        func_0028AAD0
+    /* 18BF4C 0028BDCC B42A0A0C */  jal        Init__15CClumpModelInfoFv
     /* 18BF50 0028BDD0 2D808000 */   daddu     $s0, $a0, $zero
     /* 18BF54 0028BDD4 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 18BF58 0028BDD8 7944033C */  lui        $v1, (0x4479FF5C >> 16)

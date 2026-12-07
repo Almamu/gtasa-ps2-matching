@@ -17,7 +17,7 @@ glabel func_002430F0
     /* 143280 00243100 2D30A000 */  daddu      $a2, $a1, $zero
     /* 143284 00243104 2D38A000 */  daddu      $a3, $a1, $zero
     /* 143288 00243108 2D40A000 */  daddu      $t0, $a1, $zero
-    /* 14328C 0024310C 2C950A0C */  jal        func_002A54B0
+    /* 14328C 0024310C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 143290 00243110 0000B07F */   sq        $s0, 0x0($sp)
     /* 143294 00243114 2CED090C */  jal        func_0027B4B0
     /* 143298 00243118 00000000 */   nop
@@ -124,7 +124,7 @@ glabel func_002430F0
     /* 143418 00243298 200B090C */  jal        func_00242C80
     /* 14341C 0024329C 00000000 */   nop
     /* 143420 002432A0 740780AF */  sw         $zero, %gp_rel(D_0066B964)($gp)
-    /* 143424 002432A4 B47B040C */  jal        func_0011EED0
+    /* 143424 002432A4 B47B040C */  jal        SortOutCollisionAfterLoad__10CCollisionFv
     /* 143428 002432A8 700780A3 */   sb        $zero, %gp_rel(D_0066B960)($gp)
     /* 14342C 002432AC 00000000 */  nop
   .L002432B0:

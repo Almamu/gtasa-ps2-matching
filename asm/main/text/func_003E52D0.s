@@ -29,18 +29,18 @@ glabel func_003E52D0
     /* 2E5488 003E5308 9877060C */  jal        func_0019DE60
     /* 2E548C 003E530C 00000000 */   nop
     /* 2E5490 003E5310 03004014 */  bnez       $v0, .L003E5320
-    /* 2E5494 003E5314 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 2E5494 003E5314 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 2E5498 003E5318 57000010 */  b          .L003E5478
     /* 2E549C 003E531C 2D100000 */   daddu     $v0, $zero, $zero
   .L003E5320:
     /* 2E54A0 003E5320 2D280002 */  daddu      $a1, $s0, $zero
     /* 2E54A4 003E5324 CCEB130C */  jal        func_004FAF30
-    /* 2E54A8 003E5328 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 2E54A8 003E5328 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 2E54AC 003E532C 09004010 */  beqz       $v0, .L003E5354
-    /* 2E54B0 003E5330 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 2E54B0 003E5330 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 2E54B4 003E5334 2D280002 */  daddu      $a1, $s0, $zero
     /* 2E54B8 003E5338 E0EB130C */  jal        func_004FAF80
-    /* 2E54BC 003E533C 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 2E54BC 003E533C 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 2E54C0 003E5340 1400238E */  lw         $v1, 0x14($s1)
     /* 2E54C4 003E5344 03004314 */  bne        $v0, $v1, .L003E5354
     /* 2E54C8 003E5348 00000000 */   nop

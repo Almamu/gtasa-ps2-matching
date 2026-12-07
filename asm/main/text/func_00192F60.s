@@ -39,7 +39,7 @@ glabel func_00192F60
     /* 93144 00192FC4 7807048E */  lw         $a0, 0x778($s0)
     /* 93148 00192FC8 03008010 */  beqz       $a0, .L00192FD8
     /* 9314C 00192FCC 78070526 */   addiu     $a1, $s0, 0x778
-    /* 93150 00192FD0 10AF0B0C */  jal        func_002EBC40
+    /* 93150 00192FD0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 93154 00192FD4 00000000 */   nop
   .L00192FD8:
     /* 93158 00192FD8 780700AE */  sw         $zero, 0x778($s0)

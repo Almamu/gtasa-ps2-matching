@@ -39,7 +39,7 @@ glabel func_00164A50
     /* 64C38 00164AB8 040000AE */  sw         $zero, 0x4($s0)
     /* 64C3C 00164ABC B80062C6 */  lwc1       $f2, 0xB8($s3)
     /* 64C40 00164AC0 680061C6 */  lwc1       $f1, 0x68($s3)
-    /* 64C44 00164AC4 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 64C44 00164AC4 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 64C48 00164AC8 42100146 */  mul.s      $f1, $f2, $f1
     /* 64C4C 00164ACC 42080346 */  mul.s      $f1, $f1, $f3
     /* 64C50 00164AD0 080001E6 */  swc1       $f1, 0x8($s0)

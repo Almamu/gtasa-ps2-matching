@@ -29,7 +29,7 @@ glabel func_002B30D0
     /* 1B3290 002B3110 6868060C */  jal        func_0019A1A0
     /* 1B3294 002B3114 06650046 */   mov.s     $f20, $f12
     /* 1B3298 002B3118 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1B329C 002B311C 2C04050C */  jal        func_001410B0
+    /* 1B329C 002B311C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1B32A0 002B3120 2D284000 */   daddu     $a1, $v0, $zero
     /* 1B32A4 002B3124 0000248E */  lw         $a0, 0x0($s1)
     /* 1B32A8 002B3128 1400838C */  lw         $v1, 0x14($a0)
@@ -148,7 +148,7 @@ glabel func_002B30D0
     /* 1B3454 002B32D4 00000CC6 */  lwc1       $f12, 0x0($s0)
     /* 1B3458 002B32D8 04000DC6 */  lwc1       $f13, 0x4($s0)
     /* 1B345C 002B32DC 7000AEC7 */  lwc1       $f14, 0x70($sp)
-    /* 1B3460 002B32E0 D013090C */  jal        func_00244F40
+    /* 1B3460 002B32E0 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 1B3464 002B32E4 C60B0046 */   mov.s     $f15, $f1
     /* 1B3468 002B32E8 46050046 */  mov.s      $f21, $f0
     /* 1B346C 002B32EC 7000A3C7 */  lwc1       $f3, 0x70($sp)
@@ -162,7 +162,7 @@ glabel func_002B30D0
     /* 1B348C 002B330C 44030046 */  c1         0x344
     /* 1B3490 002B3310 7800AEC7 */  lwc1       $f14, 0x78($sp)
     /* 1B3494 002B3314 00788044 */  mtc1       $zero, $f15
-    /* 1B3498 002B3318 D013090C */  jal        func_00244F40
+    /* 1B3498 002B3318 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 1B349C 002B331C 08000CC6 */   lwc1      $f12, 0x8($s0)
     /* 1B34A0 002B3320 2D202002 */  daddu      $a0, $s1, $zero
     /* 1B34A4 002B3324 2D280000 */  daddu      $a1, $zero, $zero

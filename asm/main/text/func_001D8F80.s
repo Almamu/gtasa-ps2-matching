@@ -100,7 +100,7 @@ glabel func_001D8F80
     /* D9234 001D90B4 06006010 */  beqz       $v1, .L001D90D0
     /* D9238 001D90B8 2D200000 */   daddu     $a0, $zero, $zero
     /* D923C 001D90BC B404628C */  lw         $v0, 0x4B4($v1)
-    /* D9240 001D90C0 E07E110C */  jal        func_0045FB80
+    /* D9240 001D90C0 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* D9244 001D90C4 04004424 */   addiu     $a0, $v0, 0x4
     /* D9248 001D90C8 2D204000 */  daddu      $a0, $v0, $zero
     /* D924C 001D90CC 00000000 */  nop
@@ -167,7 +167,7 @@ glabel func_001D8F80
     /* D9334 001D91B4 00000000 */   nop
     /* D9338 001D91B8 E4040296 */  lhu        $v0, 0x4E4($s0)
     /* D933C 001D91BC 04004004 */  bltz       $v0, .L001D91D0
-    /* D9340 001D91C0 400983C7 */   lwc1      $f3, %gp_rel(D_0066BB30)($gp)
+    /* D9340 001D91C0 400983C7 */   lwc1      $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* D9344 001D91C4 00008244 */  mtc1       $v0, $f0
     /* D9348 001D91C8 08000010 */  b          .L001D91EC
     /* D934C 001D91CC A0008046 */   cvt.s.w   $f2, $f0

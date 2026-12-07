@@ -22,10 +22,10 @@ glabel func_004B4C60
     /* 3B4E04 004B4C84 1400848C */  lw         $a0, 0x14($a0)
     /* 3B4E08 004B4C88 05008010 */  beqz       $a0, .L004B4CA0
     /* 3B4E0C 004B4C8C 06650046 */   mov.s     $f20, $f12
-    /* 3B4E10 004B4C90 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 3B4E10 004B4C90 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3B4E14 004B4C94 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3B4E18 004B4C98 C82A040C */  jal        func_0010AB20
-    /* 3B4E1C 004B4C9C D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 3B4E18 004B4C98 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 3B4E1C 004B4C9C D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L004B4CA0:
     /* 3B4E20 004B4CA0 D240150C */  jal        func_00550348
     /* 3B4E24 004B4CA4 00000000 */   nop
@@ -108,13 +108,13 @@ glabel func_004B4C60
     /* 3B4F4C 004B4DCC 1800248E */  lw         $a0, 0x18($s1)
     /* 3B4F50 004B4DD0 2D300002 */  daddu      $a2, $s0, $zero
     /* 3B4F54 004B4DD4 06A30046 */  mov.s      $f12, $f20
-    /* 3B4F58 004B4DD8 0820040C */  jal        func_00108020
+    /* 3B4F58 004B4DD8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3B4F5C 004B4DDC 55000524 */   addiu     $a1, $zero, 0x55
     /* 3B4F60 004B4DE0 140042AE */  sw         $v0, 0x14($s2)
     /* 3B4F64 004B4DE4 4B00053C */  lui        $a1, %hi(func_004B4F20)
     /* 3B4F68 004B4DE8 1400448E */  lw         $a0, 0x14($s2)
     /* 3B4F6C 004B4DEC 204FA524 */  addiu      $a1, $a1, %lo(func_004B4F20)
-    /* 3B4F70 004B4DF0 D02A040C */  jal        func_0010AB40
+    /* 3B4F70 004B4DF0 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B4F74 004B4DF4 2D304002 */   daddu     $a2, $s2, $zero
     /* 3B4F78 004B4DF8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3B4F7C 004B4DFC 01000324 */  addiu      $v1, $zero, 0x1

@@ -31,7 +31,7 @@ glabel func_004759C0
     /* 375B84 00475A04 2C000010 */  b          .L00475AB8
     /* 375B88 00475A08 1000BD27 */   addiu     $sp, $sp, 0x10
   .L00475A0C:
-    /* 375B8C 00475A0C 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 375B8C 00475A0C 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 375B90 00475A10 4C8380C7 */  lwc1       $f0, %gp_rel(D_0066353C)($gp)
     /* 375B94 00475A14 200082C4 */  lwc1       $f2, 0x20($a0)
     /* 375B98 00475A18 0C00A1C7 */  lwc1       $f1, 0xC($sp)

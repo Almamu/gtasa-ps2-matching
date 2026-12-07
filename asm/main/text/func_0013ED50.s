@@ -91,7 +91,7 @@ glabel func_0013ED50
     /* 3EFF8 0013EE78 8000A527 */  addiu      $a1, $sp, 0x80
     /* 3EFFC 0013EE7C 0000C2E4 */  swc1       $f2, 0x0($a2)
     /* 3F000 0013EE80 0400C1E4 */  swc1       $f1, 0x4($a2)
-    /* 3F004 0013EE84 4080040C */  jal        func_00120100
+    /* 3F004 0013EE84 4080040C */  jal        DistToLine__10CCollisionFPC7CVectorPC7CVectorPC7CVector
     /* 3F008 0013EE88 0800C0E4 */   swc1      $f0, 0x8($a2)
     /* 3F00C 0013EE8C 42001546 */  mul.s      $f1, $f0, $f21
     /* 3F010 0013EE90 34081446 */  c.lt.s     $f1, $f20

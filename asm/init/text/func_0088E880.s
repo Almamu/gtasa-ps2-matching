@@ -86,7 +86,7 @@ glabel func_0088E880
     /* 101C 0088E99C 00000000 */   nop
     /* 1020 0088E9A0 3C210B0C */  jal        func_002C84F0
     /* 1024 0088E9A4 00000000 */   nop
-    /* 1028 0088E9A8 800F0B0C */  jal        func_002C3E00
+    /* 1028 0088E9A8 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 102C 0088E9AC 2D200000 */   daddu     $a0, $zero, $zero
     /* 1030 0088E9B0 8A00043C */  lui        $a0, %hi(D_008A1DA0)
     /* 1034 0088E9B4 8A00053C */  lui        $a1, %hi(D_008A1DC0)
@@ -108,7 +108,7 @@ glabel func_0088E880
     /* 1074 0088E9F4 2D300000 */   daddu     $a2, $zero, $zero
     /* 1078 0088E9F8 48210B0C */  jal        func_002C8520
     /* 107C 0088E9FC 00000000 */   nop
-    /* 1080 0088EA00 800F0B0C */  jal        func_002C3E00
+    /* 1080 0088EA00 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 1084 0088EA04 2D200000 */   daddu     $a0, $zero, $zero
     /* 1088 0088EA08 8A00043C */  lui        $a0, %hi(D_008A1E00)
     /* 108C 0088EA0C 8A00053C */  lui        $a1, %hi(D_008A1E18)
@@ -174,7 +174,7 @@ glabel func_0088E880
     /* 117C 0088EAFC 13000424 */   addiu     $a0, $zero, 0x13
     /* 1180 0088EB00 B4E2070C */  jal        func_001F8AD0
     /* 1184 0088EB04 00000000 */   nop
-    /* 1188 0088EB08 CC000C0C */  jal        func_00300330
+    /* 1188 0088EB08 CC000C0C */  jal        Initialise__6CGangsFv
     /* 118C 0088EB0C 00000000 */   nop
     /* 1190 0088EB10 B005040C */  jal        func_001016C0
     /* 1194 0088EB14 00000000 */   nop
@@ -186,7 +186,7 @@ glabel func_0088E880
     /* 11AC 0088EB2C 2D300000 */   daddu     $a2, $zero, $zero
     /* 11B0 0088EB30 30B3080C */  jal        Initialise__6CClockFUi
     /* 11B4 0088EB34 E8030424 */   addiu     $a0, $zero, 0x3E8
-    /* 11B8 0088EB38 E0F50B0C */  jal        func_002FD780
+    /* 11B8 0088EB38 E0F50B0C */  jal        InitHelis__5CHeliFv
     /* 11BC 0088EB3C 00000000 */   nop
     /* 11C0 0088EB40 C8440B0C */  jal        func_002D1320
     /* 11C4 0088EB44 00000000 */   nop

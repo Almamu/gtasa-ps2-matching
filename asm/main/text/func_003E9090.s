@@ -19,7 +19,7 @@ glabel func_003E9090
     /* 2E9228 003E90A8 2D80A000 */   daddu     $s0, $a1, $zero
     /* 2E922C 003E90AC 03004010 */  beqz       $v0, .L003E90BC
     /* 2E9230 003E90B0 00000000 */   nop
-    /* 2E9234 003E90B4 E480060C */  jal        func_001A0390
+    /* 2E9234 003E90B4 E480060C */  jal        PoliceDontCareAboutCrimesAgainstPedType__8CPedTypeFi
     /* 2E9238 003E90B8 D805048E */   lw        $a0, 0x5D8($s0)
   .L003E90BC:
     /* 2E923C 003E90BC 1000BFDF */  ld         $ra, 0x10($sp)

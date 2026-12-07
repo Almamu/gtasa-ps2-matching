@@ -10,13 +10,13 @@
 nonmatching func_0029FB70, 0x68
 
 glabel func_0029FB70
-    /* 19FCF0 0029FB70 880A8997 */  lhu        $t1, %gp_rel(D_0066BC78)($gp)
-    /* 19FCF4 0029FB74 7C00073C */  lui        $a3, %hi(D_007C1770)
-    /* 19FCF8 0029FB78 7C00063C */  lui        $a2, %hi(D_007C17F0)
+    /* 19FCF0 0029FB70 880A8997 */  lhu        $t1, %gp_rel(NumberOfPoliceRestarts__8CRestart)($gp)
+    /* 19FCF4 0029FB74 7C00073C */  lui        $a3, %hi(PoliceRestartPoints__8CRestart)
+    /* 19FCF8 0029FB78 7C00063C */  lui        $a2, %hi(PoliceRestartHeadings__8CRestart)
     /* 19FCFC 0029FB7C 7C00033C */  lui        $v1, %hi(D_007C1820)
     /* 19FD00 0029FB80 000080C4 */  lwc1       $f0, 0x0($a0)
-    /* 19FD04 0029FB84 7017E724 */  addiu      $a3, $a3, %lo(D_007C1770)
-    /* 19FD08 0029FB88 F017C624 */  addiu      $a2, $a2, %lo(D_007C17F0)
+    /* 19FD04 0029FB84 7017E724 */  addiu      $a3, $a3, %lo(PoliceRestartPoints__8CRestart)
+    /* 19FD08 0029FB88 F017C624 */  addiu      $a2, $a2, %lo(PoliceRestartHeadings__8CRestart)
     /* 19FD0C 0029FB8C 20186324 */  addiu      $v1, $v1, %lo(D_007C1820)
     /* 19FD10 0029FB90 40400900 */  sll        $t0, $t1, 1
     /* 19FD14 0029FB94 80500900 */  sll        $t2, $t1, 2
@@ -32,10 +32,10 @@ glabel func_0029FB70
     /* 19FD3C 0029FBBC 0800E0E4 */  swc1       $f0, 0x8($a3)
     /* 19FD40 0029FBC0 0000CCE4 */  swc1       $f12, 0x0($a2)
     /* 19FD44 0029FBC4 000065AC */  sw         $a1, 0x0($v1)
-    /* 19FD48 0029FBC8 880A8397 */  lhu        $v1, %gp_rel(D_0066BC78)($gp)
+    /* 19FD48 0029FBC8 880A8397 */  lhu        $v1, %gp_rel(NumberOfPoliceRestarts__8CRestart)($gp)
     /* 19FD4C 0029FBCC 01006324 */  addiu      $v1, $v1, 0x1
     /* 19FD50 0029FBD0 0800E003 */  jr         $ra
-    /* 19FD54 0029FBD4 880A83A7 */   sh        $v1, %gp_rel(D_0066BC78)($gp)
+    /* 19FD54 0029FBD4 880A83A7 */   sh        $v1, %gp_rel(NumberOfPoliceRestarts__8CRestart)($gp)
 endlabel func_0029FB70
     /* 19FD58 0029FBD8 00000000 */  nop
     /* 19FD5C 0029FBDC 00000000 */  nop

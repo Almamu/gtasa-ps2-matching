@@ -11,11 +11,11 @@ nonmatching func_0017F0D0, 0x810
 
 glabel func_0017F0D0
     /* 7F250 0017F0D0 90FDBD27 */  addiu      $sp, $sp, -0x270
-    /* 7F254 0017F0D4 6A00043C */  lui        $a0, %hi(D_0069D0D0)
+    /* 7F254 0017F0D4 6A00043C */  lui        $a0, %hi(m_QuadsAndTrianglesInEachBlock__11CWaterLevel)
     /* 7F258 0017F0D8 5001BFFF */  sd         $ra, 0x150($sp)
     /* 7F25C 0017F0DC 2D300000 */  daddu      $a2, $zero, $zero
     /* 7F260 0017F0E0 4001BE7F */  sq         $fp, 0x140($sp)
-    /* 7F264 0017F0E4 D0D08424 */  addiu      $a0, $a0, %lo(D_0069D0D0)
+    /* 7F264 0017F0E4 D0D08424 */  addiu      $a0, $a0, %lo(m_QuadsAndTrianglesInEachBlock__11CWaterLevel)
     /* 7F268 0017F0E8 3001B77F */  sq         $s7, 0x130($sp)
     /* 7F26C 0017F0EC 2001B67F */  sq         $s6, 0x120($sp)
     /* 7F270 0017F0F0 1001B57F */  sq         $s5, 0x110($sp)
@@ -24,10 +24,10 @@ glabel func_0017F0D0
     /* 7F27C 0017F0FC E000B27F */  sq         $s2, 0xE0($sp)
     /* 7F280 0017F100 D000B17F */  sq         $s1, 0xD0($sp)
     /* 7F284 0017F104 C000B07F */  sq         $s0, 0xC0($sp)
-    /* 7F288 0017F108 540280AF */  sw         $zero, %gp_rel(D_0066B444)($gp)
-    /* 7F28C 0017F10C 580280AF */  sw         $zero, %gp_rel(D_0066B448)($gp)
-    /* 7F290 0017F110 5C0280AF */  sw         $zero, %gp_rel(D_0066B44C)($gp)
-    /* 7F294 0017F114 600280AF */  sw         $zero, %gp_rel(D_0066B450)($gp)
+    /* 7F288 0017F108 540280AF */  sw         $zero, %gp_rel(m_nNumOfWaterTriangles__11CWaterLevel)($gp)
+    /* 7F28C 0017F10C 580280AF */  sw         $zero, %gp_rel(m_nNumOfWaterQuads__11CWaterLevel)($gp)
+    /* 7F290 0017F110 5C0280AF */  sw         $zero, %gp_rel(m_nNumOfWaterVertices__11CWaterLevel)($gp)
+    /* 7F294 0017F114 600280AF */  sw         $zero, %gp_rel(m_ElementsOnQuadsAndTrianglesList__11CWaterLevel)($gp)
   .L0017F118:
     /* 7F298 0017F118 2D280000 */  daddu      $a1, $zero, $zero
     /* 7F29C 0017F11C 2D188000 */  daddu      $v1, $a0, $zero
@@ -75,10 +75,10 @@ glabel func_0017F0D0
     /* 7F334 0017F1B4 FAFF8006 */  bltz       $s4, .L0017F1A0
     /* 7F338 0017F1B8 00000000 */   nop
     /* 7F33C 0017F1BC 2D208002 */  daddu      $a0, $s4, $zero
-    /* 7F340 0017F1C0 540280AF */  sw         $zero, %gp_rel(D_0066B444)($gp)
-    /* 7F344 0017F1C4 580280AF */  sw         $zero, %gp_rel(D_0066B448)($gp)
+    /* 7F340 0017F1C0 540280AF */  sw         $zero, %gp_rel(m_nNumOfWaterTriangles__11CWaterLevel)($gp)
+    /* 7F344 0017F1C4 580280AF */  sw         $zero, %gp_rel(m_nNumOfWaterQuads__11CWaterLevel)($gp)
     /* 7F348 0017F1C8 641C0F0C */  jal        func_003C7190
-    /* 7F34C 0017F1CC 5C0280AF */   sw        $zero, %gp_rel(D_0066B44C)($gp)
+    /* 7F34C 0017F1CC 5C0280AF */   sw        $zero, %gp_rel(m_nNumOfWaterVertices__11CWaterLevel)($gp)
     /* 7F350 0017F1D0 8D014010 */  beqz       $v0, .L0017F808
     /* 7F354 0017F1D4 2D984000 */   daddu     $s3, $v0, $zero
     /* 7F358 0017F1D8 9401B227 */  addiu      $s2, $sp, 0x194
@@ -335,7 +335,7 @@ glabel func_0017F0D0
     /* 7F73C 0017F5BC 00200844 */  mfc1       $t0, $f4
     /* 7F740 0017F5C0 00180A44 */  mfc1       $t2, $f3
     /* 7F744 0017F5C4 00100B44 */  mfc1       $t3, $f2
-    /* 7F748 0017F5C8 BC00060C */  jal        func_001802F0
+    /* 7F748 0017F5C8 BC00060C */  jal        AddWaterLevelQuad__11CWaterLevelFii7CRenParii7CRenParii7CRenParii7CRenParUi
     /* 7F74C 0017F5CC 2000A2FF */   sd        $v0, 0x20($sp)
     /* 7F750 0017F5D0 89000010 */  b          .L0017F7F8
     /* 7F754 0017F5D4 00000000 */   nop
@@ -473,7 +473,7 @@ glabel func_0017F0D0
     /* 7F960 0017F7E0 00100844 */  mfc1       $t0, $f2
     /* 7F964 0017F7E4 00080A44 */  mfc1       $t2, $f1
     /* 7F968 0017F7E8 00000B44 */  mfc1       $t3, $f0
-    /* 7F96C 0017F7EC F8FF050C */  jal        func_0017FFE0
+    /* 7F96C 0017F7EC F8FF050C */  jal        AddWaterLevelTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenParUi
     /* 7F970 0017F7F0 0800A2FF */   sd        $v0, 0x8($sp)
     /* 7F974 0017F7F4 00000000 */  nop
   .L0017F7F8:

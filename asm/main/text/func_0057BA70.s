@@ -150,19 +150,19 @@ glabel func_0057BA70
     /* 47BDE8 0057BC68 06AB0046 */  mov.s      $f12, $f21
     /* 47BDEC 0057BC6C 00000000 */  nop
     /* 47BDF0 0057BC70 00000000 */  nop
-    /* 47BDF4 0057BC74 9AEC140C */  jal        func_0053B268
+    /* 47BDF4 0057BC74 9AEC140C */  jal        sinf
     /* 47BDF8 0057BC78 C0150046 */   add.s     $f23, $f2, $f0
     /* 47BDFC 0057BC7C 00088044 */  mtc1       $zero, $f1
     /* 47BE00 0057BC80 00000000 */  nop
     /* 47BE04 0057BC84 34000146 */  c.lt.s     $f0, $f1
     /* 47BE08 0057BC88 05000045 */  bc1f       .L0057BCA0
     /* 47BE0C 0057BC8C 06AB0046 */   mov.s     $f12, $f21
-    /* 47BE10 0057BC90 9AEC140C */  jal        func_0053B268
+    /* 47BE10 0057BC90 9AEC140C */  jal        sinf
     /* 47BE14 0057BC94 00000000 */   nop
     /* 47BE18 0057BC98 03000010 */  b          .L0057BCA8
     /* 47BE1C 0057BC9C 07000046 */   neg.s     $f0, $f0
   .L0057BCA0:
-    /* 47BE20 0057BCA0 9AEC140C */  jal        func_0053B268
+    /* 47BE20 0057BCA0 9AEC140C */  jal        sinf
     /* 47BE24 0057BCA4 06AB0046 */   mov.s     $f12, $f21
   .L0057BCA8:
     /* 47BE28 0057BCA8 1000028E */  lw         $v0, 0x10($s0)

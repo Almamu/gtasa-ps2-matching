@@ -12,7 +12,7 @@ nonmatching func_004F23E0, 0x60
 glabel func_004F23E0
     /* 3F2560 004F23E0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 3F2564 004F23E4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3F2568 004F23E8 E4C8130C */  jal        func_004F2390
+    /* 3F2568 004F23E8 E4C8130C */  jal        FindItem__9CShoppingFUi
     /* 3F256C 004F23EC 00000000 */   nop
     /* 3F2570 004F23F0 40180200 */  sll        $v1, $v0, 1
     /* 3F2574 004F23F4 8600043C */  lui        $a0, %hi(D_008585B4)

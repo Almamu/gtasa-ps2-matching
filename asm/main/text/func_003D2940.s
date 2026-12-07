@@ -33,7 +33,7 @@ glabel func_003D2940
     /* 2D2B0C 003D298C 3F140200 */  dsra32     $v0, $v0, 16
     /* 2D2B10 003D2990 03004018 */  blez       $v0, .L003D29A0
     /* 2D2B14 003D2994 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2D2B18 003D2998 3806040C */  jal        func_001018E0
+    /* 2D2B18 003D2998 3806040C */  jal        __dl__FPv
     /* 2D2B1C 003D299C 00000000 */   nop
   .L003D29A0:
     /* 2D2B20 003D29A0 2D102002 */  daddu      $v0, $s1, $zero

@@ -16,7 +16,7 @@ glabel func_001A79B0
     /* A7B3C 001A79BC 1000B07F */  sq         $s0, 0x10($sp)
     /* A7B40 001A79C0 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* A7B44 001A79C4 2D808000 */  daddu      $s0, $a0, $zero
-    /* A7B48 001A79C8 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* A7B48 001A79C8 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* A7B4C 001A79CC 06650046 */  mov.s      $f20, $f12
     /* A7B50 001A79D0 2700A010 */  beqz       $a1, .L001A7A70
     /* A7B54 001A79D4 82A00046 */   mul.s     $f2, $f20, $f0
@@ -69,7 +69,7 @@ glabel func_001A79B0
     /* A7C00 001A7A80 34080046 */  c.lt.s     $f1, $f0
     /* A7C04 001A7A84 0A000045 */  bc1f       .L001A7AB0
     /* A7C08 001A7A88 00000000 */   nop
-    /* A7C0C 001A7A8C 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* A7C0C 001A7A8C 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* A7C10 001A7A90 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* A7C14 001A7A94 B804038E */  lw         $v1, 0x4B8($s0)
     /* A7C18 001A7A98 00088244 */  mtc1       $v0, $f1

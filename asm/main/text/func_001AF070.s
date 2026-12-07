@@ -78,9 +78,9 @@ glabel func_001AF070
     /* AF2E4 001AF164 FFFF3126 */   addiu     $s1, $s1, -0x1
   .L001AF168:
     /* AF2E8 001AF168 9000A427 */  addiu      $a0, $sp, 0x90
-    /* AF2EC 001AF16C 347E0E0C */  jal        func_0039F8D0
+    /* AF2EC 001AF16C 347E0E0C */  jal        LoadCollision__9CColStoreF7CVectorb
     /* AF2F0 001AF170 01000524 */   addiu     $a1, $zero, 0x1
-    /* AF2F4 001AF174 800F0B0C */  jal        func_002C3E00
+    /* AF2F4 001AF174 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* AF2F8 001AF178 2D200000 */   daddu     $a0, $zero, $zero
     /* AF2FC 001AF17C 7200401A */  blez       $s2, .L001AF348
     /* AF300 001AF180 00000000 */   nop
@@ -152,7 +152,7 @@ glabel func_001AF070
     /* AF400 001AF280 CC1E040C */  jal        func_00107B30
     /* AF404 001AF284 2D208002 */   daddu     $a0, $s4, $zero
     /* AF408 001AF288 20A08427 */  addiu      $a0, $gp, %gp_rel(D_00665210)
-    /* AF40C 001AF28C B044150C */  jal        func_005512C0
+    /* AF40C 001AF28C B044150C */  jal        strcasecmp
     /* AF410 001AF290 2D284000 */   daddu     $a1, $v0, $zero
     /* AF414 001AF294 04004014 */  bnez       $v0, .L001AF2A8
     /* AF418 001AF298 00000000 */   nop
@@ -180,7 +180,7 @@ glabel func_001AF070
     /* AF460 001AF2E0 CC1E040C */  jal        func_00107B30
     /* AF464 001AF2E4 2D208002 */   daddu     $a0, $s4, $zero
     /* AF468 001AF2E8 28A08427 */  addiu      $a0, $gp, %gp_rel(D_00665218)
-    /* AF46C 001AF2EC B044150C */  jal        func_005512C0
+    /* AF46C 001AF2EC B044150C */  jal        strcasecmp
     /* AF470 001AF2F0 2D284000 */   daddu     $a1, $v0, $zero
     /* AF474 001AF2F4 04004014 */  bnez       $v0, .L001AF308
     /* AF478 001AF2F8 00000000 */   nop

@@ -31,7 +31,7 @@ glabel func_0010EBA0
     /* ED64 0010EBE4 3F140200 */  dsra32     $v0, $v0, 16
     /* ED68 0010EBE8 03004018 */  blez       $v0, .L0010EBF8
     /* ED6C 0010EBEC 2D202002 */   daddu     $a0, $s1, $zero
-    /* ED70 0010EBF0 3806040C */  jal        func_001018E0
+    /* ED70 0010EBF0 3806040C */  jal        __dl__FPv
     /* ED74 0010EBF4 00000000 */   nop
   .L0010EBF8:
     /* ED78 0010EBF8 2D102002 */  daddu      $v0, $s1, $zero

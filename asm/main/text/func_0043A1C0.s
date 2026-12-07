@@ -41,7 +41,7 @@ glabel func_0043A1C0
     /* 33A3A4 0043A224 1400648E */  lw         $a0, 0x14($s3)
     /* 33A3A8 0043A228 05008010 */  beqz       $a0, .L0043A240
     /* 33A3AC 0043A22C 06030046 */   mov.s     $f12, $f0
-    /* 33A3B0 0043A230 043C040C */  jal        func_0010F010
+    /* 33A3B0 0043A230 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 33A3B4 0043A234 00000000 */   nop
     /* 33A3B8 0043A238 03000010 */  b          .L0043A248
     /* 33A3BC 0043A23C CC05238E */   lw        $v1, 0x5CC($s1)

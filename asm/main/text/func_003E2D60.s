@@ -159,7 +159,7 @@ glabel func_003E2D60
     /* 2E30FC 003E2F7C 12004010 */  beqz       $v0, .L003E2FC8
     /* 2E3100 003E2F80 00000000 */   nop
     /* 2E3104 003E2F84 1C00448E */  lw         $a0, 0x1C($s2)
-    /* 2E3108 003E2F88 2C04050C */  jal        func_001410B0
+    /* 2E3108 003E2F88 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 2E310C 003E2F8C 01000524 */   addiu     $a1, $zero, 0x1
     /* 2E3110 003E2F90 0000438C */  lw         $v1, 0x0($v0)
     /* 2E3114 003E2F94 01000224 */  addiu      $v0, $zero, 0x1
@@ -219,13 +219,13 @@ glabel func_003E2D60
     /* 2E31D8 003E3058 4E006214 */  bne        $v1, $v0, .L003E3194
     /* 2E31DC 003E305C 00000000 */   nop
     /* 2E31E0 003E3060 B404828C */  lw         $v0, 0x4B4($a0)
-    /* 2E31E4 003E3064 E07E110C */  jal        func_0045FB80
+    /* 2E31E4 003E3064 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2E31E8 003E3068 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E31EC 003E306C 49004010 */  beqz       $v0, .L003E3194
     /* 2E31F0 003E3070 00000000 */   nop
     /* 2E31F4 003E3074 1400428E */  lw         $v0, 0x14($s2)
     /* 2E31F8 003E3078 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2E31FC 003E307C E07E110C */  jal        func_0045FB80
+    /* 2E31FC 003E307C E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2E3200 003E3080 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E3204 003E3084 0000598C */  lw         $t9, 0x0($v0)
     /* 2E3208 003E3088 1800398F */  lw         $t9, 0x18($t9)

@@ -18,7 +18,7 @@ glabel func_0088F710
     /* 1DA4 0088F724 2D808000 */  daddu      $s0, $a0, $zero
     /* 1DA8 0088F728 8900043C */  lui        $a0, %hi(D_00893C80)
     /* 1DAC 0088F72C 803C8424 */  addiu      $a0, $a0, %lo(D_00893C80)
-    /* 1DB0 0088F730 C82D040C */  jal        func_0010B720
+    /* 1DB0 0088F730 C82D040C */  jal        GetAnimation__20CAnimBlendAssocGroupFPCc
     /* 1DB4 0088F734 2D280002 */   daddu     $a1, $s0, $zero
     /* 1DB8 0088F738 2D004010 */  beqz       $v0, .L0088F7F0
     /* 1DBC 0088F73C 00000000 */   nop

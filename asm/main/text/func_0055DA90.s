@@ -32,7 +32,7 @@ glabel func_0055DA90
     /* 45DC5C 0055DADC 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45DC60 0055DAE0 C05F8424 */  addiu      $a0, $a0, %lo(D_00705FC0)
     /* 45DC64 0055DAE4 00008244 */  mtc1       $v0, $f0
-    /* 45DC68 0055DAE8 34DA090C */  jal        func_002768D0
+    /* 45DC68 0055DAE8 34DA090C */  jal        IsAudioWater__14SurfaceInfos_cFUi
     /* 45DC6C 0055DAEC 20058046 */   cvt.s.w   $f20, $f0
     /* 45DC70 0055DAF0 1D004010 */  beqz       $v0, .L0055DB68
     /* 45DC74 0055DAF4 8700043C */   lui       $a0, %hi(D_00876A90)

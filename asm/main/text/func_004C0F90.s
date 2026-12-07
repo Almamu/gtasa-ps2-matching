@@ -20,7 +20,7 @@ glabel func_004C0F90
     /* 3C112C 004C0FAC 2D804000 */  daddu      $s0, $v0, $zero
     /* 3C1130 004C0FB0 05000524 */  addiu      $a1, $zero, 0x5
     /* 3C1134 004C0FB4 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 3C1138 004C0FB8 C07F110C */  jal        func_0045FF00
+    /* 3C1138 004C0FB8 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3C113C 004C0FBC 04004424 */   addiu     $a0, $v0, 0x4
     /* 3C1140 004C0FC0 09004010 */  beqz       $v0, .L004C0FE8
     /* 3C1144 004C0FC4 00000000 */   nop
@@ -46,12 +46,12 @@ glabel func_004C0F90
     /* 3C1190 004C1010 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 3C1194 004C1014 9C05040C */  jal        func_00101670
     /* 3C1198 004C1018 07000424 */   addiu     $a0, $zero, 0x7
-    /* 3C119C 004C101C 9C4A0B0C */  jal        func_002D2A70
+    /* 3C119C 004C101C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 3C11A0 004C1020 15000424 */   addiu     $a0, $zero, 0x15
     /* 3C11A4 004C1024 B804228E */  lw         $v0, 0x4B8($s1)
     /* 3C11A8 004C1028 17000424 */  addiu      $a0, $zero, 0x17
     /* 3C11AC 004C102C 0400428C */  lw         $v0, 0x4($v0)
-    /* 3C11B0 004C1030 9C4A0B0C */  jal        func_002D2A70
+    /* 3C11B0 004C1030 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 3C11B4 004C1034 700040E4 */   swc1      $f0, 0x70($v0)
     /* 3C11B8 004C1038 B804228E */  lw         $v0, 0x4B8($s1)
     /* 3C11BC 004C103C 8500063C */  lui        $a2, %hi(D_00857040)

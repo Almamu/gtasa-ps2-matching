@@ -43,7 +43,7 @@ glabel func_001AD340
     /* AD538 001AD3B8 00000000 */   nop
     /* AD53C 001AD3BC 4300A593 */  lbu        $a1, 0x43($sp)
     /* AD540 001AD3C0 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* AD544 001AD3C4 84D9090C */  jal        func_00276610
+    /* AD544 001AD3C4 84D9090C */  jal        IsSkateable__14SurfaceInfos_cFUi
     /* AD548 001AD3C8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* AD54C 001AD3CC 04000010 */  b          .L001AD3E0
     /* AD550 001AD3D0 2B100200 */   sltu      $v0, $zero, $v0

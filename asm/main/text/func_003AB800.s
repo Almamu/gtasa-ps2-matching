@@ -299,7 +299,7 @@ glabel func_003AB800
     /* 2ABDF0 003ABC70 F8FFC1E5 */  swc1       $f1, -0x8($t6)
     /* 2ABDF4 003ABC74 9801A1C7 */  lwc1       $f1, 0x198($sp)
     /* 2ABDF8 003ABC78 FCFFA1E5 */  swc1       $f1, -0x4($t5)
-    /* 2ABDFC 003ABC7C 400988C7 */  lwc1       $f8, %gp_rel(D_0066BB30)($gp)
+    /* 2ABDFC 003ABC7C 400988C7 */  lwc1       $f8, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2ABE00 003ABC80 FCFF87C5 */  lwc1       $f7, -0x4($t4)
     /* 2ABE04 003ABC84 D801A6C7 */  lwc1       $f6, 0x1D8($sp)
     /* 2ABE08 003ABC88 F8FF45C5 */  lwc1       $f5, -0x8($t2)

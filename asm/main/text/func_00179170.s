@@ -29,7 +29,7 @@ glabel func_00179170
     /* 79330 001791B0 440A638E */  lw         $v1, 0xA44($s3)
     /* 79334 001791B4 03006014 */  bnez       $v1, .L001791C4
     /* 79338 001791B8 2D200000 */   daddu     $a0, $zero, $zero
-    /* 7933C 001791BC D0FD040C */  jal        func_0013F740
+    /* 7933C 001791BC D0FD040C */  jal        ClearCrossHairImmediately__14CWeaponEffectsFi
     /* 79340 001791C0 00000000 */   nop
   .L001791C4:
     /* 79344 001791C4 43006392 */  lbu        $v1, 0x43($s3)
@@ -182,7 +182,7 @@ glabel func_00179170
     /* 79554 001793D4 0400428C */  lw         $v0, 0x4($v0)
     /* 79558 001793D8 10004524 */  addiu      $a1, $v0, 0x10
   .L001793DC:
-    /* 7955C 001793DC C8560F0C */  jal        func_003D5B20
+    /* 7955C 001793DC C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag
     /* 79560 001793E0 00000000 */   nop
   .L001793E4:
     /* 79564 001793E4 01001026 */  addiu      $s0, $s0, 0x1

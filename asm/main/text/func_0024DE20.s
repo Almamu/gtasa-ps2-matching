@@ -27,7 +27,7 @@ glabel func_0024DE20
     /* 14DFD8 0024DE58 17006210 */  beq        $v1, $v0, .L0024DEB8
     /* 14DFDC 0024DE5C 00000000 */   nop
     /* 14DFE0 0024DE60 16ED140C */  jal        func_0053B458
-    /* 14DFE4 0024DE64 40098DC7 */   lwc1      $f13, %gp_rel(D_0066BB30)($gp)
+    /* 14DFE4 0024DE64 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14DFE8 0024DE68 440001C6 */  lwc1       $f1, 0x44($s0)
     /* 14DFEC 0024DE6C 42080046 */  mul.s      $f1, $f1, $f0
     /* 14DFF0 0024DE70 440001E6 */  swc1       $f1, 0x44($s0)
@@ -58,7 +58,7 @@ glabel func_0024DE20
     /* 14E050 0024DED0 5C200446 */  madd.s     $f1, $f4, $f4
     /* 14E054 0024DED4 44000146 */  c1         0x10044
     /* 14E058 0024DED8 980000C6 */  lwc1       $f0, 0x98($s0)
-    /* 14E05C 0024DEDC 341E0C0C */  jal        func_003078D0
+    /* 14E05C 0024DEDC 341E0C0C */  jal        DoExtraAirResistanceForPlayer__10CCullZonesFv
     /* 14E060 0024DEE0 02050146 */   mul.s     $f20, $f0, $f1
     /* 14E064 0024DEE4 0E004010 */  beqz       $v0, .L0024DF20
     /* 14E068 0024DEE8 00000000 */   nop
@@ -79,7 +79,7 @@ glabel func_0024DE20
   .L0024DF20:
     /* 14E0A0 0024DF20 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 14E0A4 0024DF24 00008244 */  mtc1       $v0, $f0
-    /* 14E0A8 0024DF28 40098DC7 */  lwc1       $f13, %gp_rel(D_0066BB30)($gp)
+    /* 14E0A8 0024DF28 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14E0AC 0024DF2C 01051446 */  sub.s      $f20, $f0, $f20
     /* 14E0B0 0024DF30 16ED140C */  jal        func_0053B458
     /* 14E0B4 0024DF34 06A30046 */   mov.s     $f12, $f20

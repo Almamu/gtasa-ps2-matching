@@ -15,10 +15,10 @@ glabel func_0010F180
     /* F308 0010F188 1000B07F */  sq         $s0, 0x10($sp)
     /* F30C 0010F18C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* F310 0010F190 2D808000 */  daddu      $s0, $a0, $zero
-    /* F314 0010F194 CEEB140C */  jal        func_0053AF38
+    /* F314 0010F194 CEEB140C */  jal        cosf
     /* F318 0010F198 06650046 */   mov.s     $f20, $f12
     /* F31C 0010F19C 06A30046 */  mov.s      $f12, $f20
-    /* F320 0010F1A0 9AEC140C */  jal        func_0053B268
+    /* F320 0010F1A0 9AEC140C */  jal        sinf
     /* F324 0010F1A4 06050046 */   mov.s     $f20, $f0
     /* F328 0010F1A8 000014E6 */  swc1       $f20, 0x0($s0)
     /* F32C 0010F1AC 803F033C */  lui        $v1, (0x3F800000 >> 16)

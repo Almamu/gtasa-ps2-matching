@@ -22,19 +22,19 @@ glabel func_00400D40
     /* 300EE4 00400D64 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 300EE8 00400D68 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 300EEC 00400D6C 1800A48C */  lw         $a0, 0x18($a1)
-    /* 300EF0 00400D70 3409040C */  jal        func_001024D0
+    /* 300EF0 00400D70 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 300EF4 00400D74 29000524 */   addiu     $a1, $zero, 0x29
     /* 300EF8 00400D78 1800648E */  lw         $a0, 0x18($s3)
     /* 300EFC 00400D7C 2D904000 */  daddu      $s2, $v0, $zero
-    /* 300F00 00400D80 3409040C */  jal        func_001024D0
+    /* 300F00 00400D80 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 300F04 00400D84 2A000524 */   addiu     $a1, $zero, 0x2A
     /* 300F08 00400D88 1800648E */  lw         $a0, 0x18($s3)
     /* 300F0C 00400D8C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 300F10 00400D90 3409040C */  jal        func_001024D0
+    /* 300F10 00400D90 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 300F14 00400D94 2B000524 */   addiu     $a1, $zero, 0x2B
     /* 300F18 00400D98 1800648E */  lw         $a0, 0x18($s3)
     /* 300F1C 00400D9C 2D804000 */  daddu      $s0, $v0, $zero
-    /* 300F20 00400DA0 3409040C */  jal        func_001024D0
+    /* 300F20 00400DA0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 300F24 00400DA4 2C000524 */   addiu     $a1, $zero, 0x2C
     /* 300F28 00400DA8 26008382 */  lb         $v1, 0x26($s4)
     /* 300F2C 00400DAC 04006014 */  bnez       $v1, .L00400DC0

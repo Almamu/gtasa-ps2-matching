@@ -239,7 +239,7 @@ glabel func_004A25D0
     /* 3A2AAC 004A292C 5400448C */  lw         $a0, 0x54($v0)
     /* 3A2AB0 004A2930 07008010 */  beqz       $a0, .L004A2950
     /* 3A2AB4 004A2934 00000000 */   nop
-    /* 3A2AB8 004A2938 64190D0C */  jal        func_00346590
+    /* 3A2AB8 004A2938 64190D0C */  jal        RwTextureDestroy
     /* 3A2ABC 004A293C 00000000 */   nop
     /* 3A2AC0 004A2940 0800638E */  lw         $v1, 0x8($s3)
     /* 3A2AC4 004A2944 C0111000 */  sll        $v0, $s0, 7

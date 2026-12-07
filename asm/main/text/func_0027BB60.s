@@ -113,7 +113,7 @@ glabel func_0027BB60
     /* 17BE4C 0027BCCC 00000000 */   nop
     /* 17BE50 0027BCD0 3D000012 */  beqz       $s0, .L0027BDC8
     /* 17BE54 0027BCD4 00000000 */   nop
-    /* 17BE58 0027BCD8 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 17BE58 0027BCD8 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 17BE5C 0027BCDC 3A004014 */  bnez       $v0, .L0027BDC8
     /* 17BE60 0027BCE0 00000000 */   nop
     /* 17BE64 0027BCE4 00000000 */  nop

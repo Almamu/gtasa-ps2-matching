@@ -61,7 +61,7 @@ glabel func_00473310
     /* 373544 004733C4 2D100000 */   daddu     $v0, $zero, $zero
     /* 373548 004733C8 2D208002 */  daddu      $a0, $s4, $zero
     /* 37354C 004733CC 2D286002 */  daddu      $a1, $s3, $zero
-    /* 373550 004733D0 54CE110C */  jal        func_00473950
+    /* 373550 004733D0 54CE110C */  jal        DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373554 004733D4 2D300000 */   daddu     $a2, $zero, $zero
     /* 373558 004733D8 2D100000 */  daddu      $v0, $zero, $zero
   .L004733DC:
@@ -161,7 +161,7 @@ glabel func_00473310
     /* 3736B8 00473538 6080090C */  jal        func_00260180
     /* 3736BC 0047353C 00000000 */   nop
     /* 3736C0 00473540 1400058E */  lw         $a1, 0x14($s0)
-    /* 3736C4 00473544 EC7E090C */  jal        func_0025FBB0
+    /* 3736C4 00473544 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3736C8 00473548 04000426 */   addiu     $a0, $s0, 0x4
   .L0047354C:
     /* 3736CC 0047354C 1400048E */  lw         $a0, 0x14($s0)
@@ -249,7 +249,7 @@ glabel func_00473310
     /* 37380C 0047368C 6080090C */  jal        func_00260180
     /* 373810 00473690 00000000 */   nop
     /* 373814 00473694 1400058E */  lw         $a1, 0x14($s0)
-    /* 373818 00473698 EC7E090C */  jal        func_0025FBB0
+    /* 373818 00473698 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 37381C 0047369C 04000426 */   addiu     $a0, $s0, 0x4
   .L004736A0:
     /* 373820 004736A0 1400048E */  lw         $a0, 0x14($s0)
@@ -289,7 +289,7 @@ glabel func_00473310
     /* 37389C 0047371C 04000010 */  b          .L00473730
     /* 3738A0 00473720 0800848E */   lw        $a0, 0x8($s4)
   .L00473724:
-    /* 3738A4 00473724 C47E090C */  jal        func_0025FB10
+    /* 3738A4 00473724 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 3738A8 00473728 04006424 */   addiu     $a0, $v1, 0x4
   .L0047372C:
     /* 3738AC 0047372C 0800848E */  lw         $a0, 0x8($s4)

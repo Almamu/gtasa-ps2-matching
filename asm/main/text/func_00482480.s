@@ -17,7 +17,7 @@ glabel func_00482480
     /* 382610 00482490 0000B07F */  sq         $s0, 0x0($sp)
     /* 382614 00482494 2D808000 */  daddu      $s0, $a0, $zero
     /* 382618 00482498 8900043C */  lui        $a0, %hi(D_0088D2B0)
-    /* 38261C 0048249C 3855160C */  jal        func_005954E0
+    /* 38261C 0048249C 3855160C */  jal        StartTimer__12CLoadMonitorF9ELoadType
     /* 382620 004824A0 B0D28424 */   addiu     $a0, $a0, %lo(D_0088D2B0)
     /* 382624 004824A4 0000118E */  lw         $s1, 0x0($s0)
     /* 382628 004824A8 9877060C */  jal        func_0019DE60
@@ -44,7 +44,7 @@ glabel func_00482480
     /* 382678 004824F8 00000000 */   nop
     /* 38267C 004824FC 04008010 */  beqz       $a0, .L00482510
     /* 382680 00482500 20010526 */   addiu     $a1, $s0, 0x120
-    /* 382684 00482504 10AF0B0C */  jal        func_002EBC40
+    /* 382684 00482504 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 382688 00482508 00000000 */   nop
     /* 38268C 0048250C 00000000 */  nop
   .L00482510:
@@ -89,7 +89,7 @@ glabel func_00482480
     /* 38271C 0048259C 2D200002 */   daddu     $a0, $s0, $zero
     /* 382720 004825A0 8900043C */  lui        $a0, %hi(D_0088D2B0)
     /* 382724 004825A4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 382728 004825A8 4855160C */  jal        func_00595520
+    /* 382728 004825A8 4855160C */  jal        EndTimer__12CLoadMonitorF9ELoadType
     /* 38272C 004825AC B0D28424 */   addiu     $a0, $a0, %lo(D_0088D2B0)
     /* 382730 004825B0 2000BFDF */  ld         $ra, 0x20($sp)
     /* 382734 004825B4 1000B17B */  lq         $s1, 0x10($sp)

@@ -28,7 +28,7 @@ glabel func_0040FD10
     /* 30FECC 0040FD4C 6868060C */  jal        func_0019A1A0
     /* 30FED0 0040FD50 2D204002 */   daddu     $a0, $s2, $zero
     /* 30FED4 0040FD54 2D200002 */  daddu      $a0, $s0, $zero
-    /* 30FED8 0040FD58 2C04050C */  jal        func_001410B0
+    /* 30FED8 0040FD58 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 30FEDC 0040FD5C 2D284000 */   daddu     $a1, $v0, $zero
     /* 30FEE0 0040FD60 1041023C */  lui        $v0, (0x41100000 >> 16)
     /* 30FEE4 0040FD64 00A08244 */  mtc1       $v0, $f20
@@ -42,7 +42,7 @@ glabel func_0040FD10
     /* 30FF04 0040FD84 00000000 */   nop
     /* 30FF08 0040FD88 0F004010 */  beqz       $v0, .L0040FDC8
     /* 30FF0C 0040FD8C 00000000 */   nop
-    /* 30FF10 0040FD90 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 30FF10 0040FD90 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 30FF14 0040FD94 05004014 */  bnez       $v0, .L0040FDAC
     /* 30FF18 0040FD98 00000000 */   nop
     /* 30FF1C 0040FD9C BC044392 */  lbu        $v1, 0x4BC($s2)

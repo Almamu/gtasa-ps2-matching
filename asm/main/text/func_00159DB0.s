@@ -64,7 +64,7 @@ glabel func_00159DB0
     /* 59FF0 00159E70 36080046 */  c.le.s     $f1, $f0
     /* 59FF4 00159E74 2C000145 */  bc1t       .L00159F28
     /* 59FF8 00159E78 00000000 */   nop
-    /* 59FFC 00159E7C 400994C7 */  lwc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 59FFC 00159E7C 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5A000 00159E80 2D206002 */  daddu      $a0, $s3, $zero
     /* 5A004 00159E84 2824090C */  jal        func_002490A0
     /* 5A008 00159E88 FFFF5132 */   andi      $s1, $s2, 0xFFFF
@@ -88,7 +88,7 @@ glabel func_00159DB0
     /* 5A050 00159ED0 13000010 */  b          .L00159F20
     /* 5A054 00159ED4 00000000 */   nop
   .L00159ED8:
-    /* 5A058 00159ED8 400994C7 */  lwc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 5A058 00159ED8 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5A05C 00159EDC 2824090C */  jal        func_002490A0
     /* 5A060 00159EE0 2D206002 */   daddu     $a0, $s3, $zero
     /* 5A064 00159EE4 00088244 */  mtc1       $v0, $f1
@@ -115,7 +115,7 @@ glabel func_00159DB0
     /* 5A0B0 00159F30 2A087100 */  slt        $at, $v1, $s1
     /* 5A0B4 00159F34 2C002010 */  beqz       $at, .L00159FE8
     /* 5A0B8 00159F38 00000000 */   nop
-    /* 5A0BC 00159F3C 400994C7 */  lwc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 5A0BC 00159F3C 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5A0C0 00159F40 2824090C */  jal        func_002490A0
     /* 5A0C4 00159F44 2D206002 */   daddu     $a0, $s3, $zero
     /* 5A0C8 00159F48 00088244 */  mtc1       $v0, $f1
@@ -139,7 +139,7 @@ glabel func_00159DB0
     /* 5A110 00159F90 EC9B8397 */   lhu       $v1, %gp_rel(D_00664DDC)($gp)
     /* 5A114 00159F94 00000000 */  nop
   .L00159F98:
-    /* 5A118 00159F98 400994C7 */  lwc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 5A118 00159F98 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5A11C 00159F9C 2824090C */  jal        func_002490A0
     /* 5A120 00159FA0 2D206002 */   daddu     $a0, $s3, $zero
     /* 5A124 00159FA4 00088244 */  mtc1       $v0, $f1

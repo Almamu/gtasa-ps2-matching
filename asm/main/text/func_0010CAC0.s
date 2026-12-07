@@ -64,7 +64,7 @@ glabel func_0010CAC0
     /* CCF4 0010CB74 0C003126 */   addiu     $s1, $s1, 0xC
   .L0010CB78:
     /* CCF8 0010CB78 2D206002 */  daddu      $a0, $s3, $zero
-    /* CCFC 0010CB7C 7801040C */  jal        func_001005E0
+    /* CCFC 0010CB7C 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* CD00 0010CB80 2D280000 */   daddu     $a1, $zero, $zero
     /* CD04 0010CB84 2D984000 */  daddu      $s3, $v0, $zero
     /* CD08 0010CB88 08000286 */  lh         $v0, 0x8($s0)
@@ -76,7 +76,7 @@ glabel func_0010CAC0
   .L0010CBA0:
     /* CD20 0010CBA0 0400028E */  lw         $v0, 0x4($s0)
     /* CD24 0010CBA4 2D286002 */  daddu      $a1, $s3, $zero
-    /* CD28 0010CBA8 F42F040C */  jal        func_0010BFD0
+    /* CD28 0010CBA8 F42F040C */  jal        RemoveUncompressedData__18CAnimBlendSequenceFPUc
     /* CD2C 0010CBAC 21205100 */   addu      $a0, $v0, $s1
     /* CD30 0010CBB0 0400028E */  lw         $v0, 0x4($s0)
     /* CD34 0010CBB4 01000524 */  addiu      $a1, $zero, 0x1

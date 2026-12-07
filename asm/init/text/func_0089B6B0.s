@@ -70,7 +70,7 @@ glabel func_0089B6B0
     /* DE10 0089B790 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* DE14 0089B794 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* DE18 0089B798 02000624 */  addiu      $a2, $zero, 0x2
-    /* DE1C 0089B79C 74ED130C */  jal        func_004FB5D0
+    /* DE1C 0089B79C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* DE20 0089B7A0 40280200 */   sll       $a1, $v0, 1
     /* DE24 0089B7A4 080082AE */  sw         $v0, 0x8($s4)
   .L0089B7A8:
@@ -78,7 +78,7 @@ glabel func_0089B6B0
     /* DE2C 0089B7AC 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* DE30 0089B7B0 02000624 */  addiu      $a2, $zero, 0x2
     /* DE34 0089B7B4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
-    /* DE38 0089B7B8 74ED130C */  jal        func_004FB5D0
+    /* DE38 0089B7B8 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* DE3C 0089B7BC 40280200 */   sll       $a1, $v0, 1
     /* DE40 0089B7C0 0C00838E */  lw         $v1, 0xC($s4)
     /* DE44 0089B7C4 21187100 */  addu       $v1, $v1, $s1

@@ -11,16 +11,16 @@ nonmatching func_00422410, 0x48
 
 glabel func_00422410
     /* 322590 00422410 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 322594 00422414 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 322594 00422414 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 322598 00422418 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 32259C 0042241C 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 32259C 0042241C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3225A0 00422420 0000B07F */  sq         $s0, 0x0($sp)
     /* 3225A4 00422424 CCEB130C */  jal        func_004FAF30
     /* 3225A8 00422428 2D80A000 */   daddu     $s0, $a1, $zero
     /* 3225AC 0042242C 05004010 */  beqz       $v0, .L00422444
-    /* 3225B0 00422430 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 3225B0 00422430 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 3225B4 00422434 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3225B8 00422438 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 3225B8 00422438 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3225BC 0042243C F8EB130C */  jal        func_004FAFE0
     /* 3225C0 00422440 F4010624 */   addiu     $a2, $zero, 0x1F4
   .L00422444:

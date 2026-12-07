@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -31,7 +32,9 @@ AS_FLAGS = ["-EL", "-march=r5900", "-mabi=o64", "-G", "0", "-no-pad-sections", "
 # the game's compiler (docs/compiler.md), from tools/fetch-compilers.py
 MWCC = "tools/compilers/mwcps2-3.0b52-030722/mwccps2.exe"
 # -gccinc: "..." includes look in the including file's folder first, as the PC version's sources expect
-MWCC_FLAGS = ["-nostdinc", "-gccinc", "-Iinclude", "-Isrc", "-prefix", "ps2_prefix.h"]
+# include/ first (our own), then the PS2 SDK's newlib and gcc headers (the build tools' zip has them)
+MWCC_FLAGS = ["-nostdinc", "-gccinc", "-wchar_t", "on", "-Iinclude", "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/ee/include",
+              "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921/include", "-Isrc", "-prefix", "ps2_prefix.h"]
 DEFAULT_CFLAGS = "-O4,p"
 UNITS = ROOT / "config/units.yaml"
 
@@ -187,7 +190,7 @@ def units(target: str) -> list[dict]:
 def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
     obj.parent.mkdir(parents=True, exist_ok=True)
     src = unit["src"]
-    flags = (unit.get("flags") or DEFAULT_CFLAGS).split()
+    flags = shlex.split(unit.get("flags") or DEFAULT_CFLAGS)
     lang = ["-lang", "c++"] if src.endswith(".cpp") else []
     defines = ["-DNONMATCHING"] if nonmatching else []
     run(["wibo", MWCC, "-c", *flags, *lang, *MWCC_FLAGS, *defines, "-o", str(obj.relative_to(ROOT)), src],
@@ -293,6 +296,8 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
                 raise SystemExit(f"{unit['src']}: 0x{addrs[sym]:08X} ({sym}) isn't the start of an asm file")
             line = re.compile(rf"^(\s*)build/{re.escape(asm)}\.o\({re.escape(own)}\);\n", re.M)
             m = line.search(script)
+            if not m and nonmatching:
+                continue  # an inline function another unit's copy already took the place of
             if not m:
                 raise SystemExit(f"{unit['src']}: {asm} ({sym}) isn't in the linker script")
             script = script[:m.start()] + f"{m.group(1)}{rel}({section});\n" + script[m.end():]
@@ -313,6 +318,7 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     """Split the compiled object into a section per symbol. In the matching build, give each matched symbol the
     alignment of its original address and weaken the rest, which the asm still defines."""
     sections = mwobj.split_sections(obj)
+    mwobj.weaken_inline_copies(obj)
     if nonmatching:
         mwobj.raise_data_alignment(obj)
         return sections

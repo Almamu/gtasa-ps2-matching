@@ -83,7 +83,7 @@ glabel func_002BFDC0
     /* 1C0040 002BFEC0 00000000 */   nop
     /* 1C0044 002BFEC4 00000000 */  nop
   .L002BFEC8:
-    /* 1C0048 002BFEC8 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 1C0048 002BFEC8 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 1C004C 002BFECC 08004014 */  bnez       $v0, .L002BFEF0
     /* 1C0050 002BFED0 00000000 */   nop
     /* 1C0054 002BFED4 03006010 */  beqz       $v1, .L002BFEE4
@@ -96,7 +96,7 @@ glabel func_002BFDC0
     /* 1C0068 002BFEE8 A4030B0C */  jal        func_002C0E90
     /* 1C006C 002BFEEC 2D280000 */   daddu     $a1, $zero, $zero
   .L002BFEF0:
-    /* 1C0070 002BFEF0 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 1C0070 002BFEF0 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1C0074 002BFEF4 6A000224 */  addiu      $v0, $zero, 0x6A
     /* 1C0078 002BFEF8 7F006330 */  andi       $v1, $v1, 0x7F
     /* 1C007C 002BFEFC 1A006214 */  bne        $v1, $v0, .L002BFF68
@@ -137,7 +137,7 @@ glabel func_002BFDC0
     /* 1C00F4 002BFF74 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* 1C00F8 002BFF78 1F004014 */  bnez       $v0, .L002BFFF8
     /* 1C00FC 002BFF7C 00000000 */   nop
-    /* 1C0100 002BFF80 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 1C0100 002BFF80 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 1C0104 002BFF84 1C004014 */  bnez       $v0, .L002BFFF8
     /* 1C0108 002BFF88 4842023C */   lui       $v0, (0x42480000 >> 16)
     /* 1C010C 002BFF8C 00008244 */  mtc1       $v0, $f0
@@ -186,7 +186,7 @@ glabel func_002BFDC0
     /* 1C01B4 002C0034 04006424 */   addiu     $a0, $v1, 0x4
     /* 1C01B8 002C0038 30004424 */  addiu      $a0, $v0, 0x30
   .L002C003C:
-    /* 1C01BC 002C003C 347E0E0C */  jal        func_0039F8D0
+    /* 1C01BC 002C003C 347E0E0C */  jal        LoadCollision__9CColStoreF7CVectorb
     /* 1C01C0 002C0040 2D280000 */   daddu     $a1, $zero, $zero
     /* 1C01C4 002C0044 7100013C */  lui        $at, %hi(D_0070977C)
     /* 1C01C8 002C0048 7C97238C */  lw         $v1, %lo(D_0070977C)($at)
@@ -222,7 +222,7 @@ glabel func_002BFDC0
     /* 1C0234 002C00B4 00000000 */  nop
   .L002C00B8:
     /* 1C0238 002C00B8 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 1C023C 002C00BC 347E0E0C */  jal        func_0039F8D0
+    /* 1C023C 002C00BC 347E0E0C */  jal        LoadCollision__9CColStoreF7CVectorb
     /* 1C0240 002C00C0 2D280000 */   daddu     $a1, $zero, $zero
     /* 1C0244 002C00C4 387F0E0C */  jal        func_0039FCE0
     /* 1C0248 002C00C8 5000A427 */   addiu     $a0, $sp, 0x50

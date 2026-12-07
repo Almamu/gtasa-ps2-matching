@@ -89,7 +89,7 @@ glabel func_00319930
     /* 219BD8 00319A58 E0054426 */  addiu      $a0, $s2, 0x5E0
   .L00319A5C:
     /* 219BDC 00319A5C 02000524 */  addiu      $a1, $zero, 0x2
-    /* 219BE0 00319A60 6889050C */  jal        func_001625A0
+    /* 219BE0 00319A60 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 219BE4 00319A64 2D300000 */   daddu     $a2, $zero, $zero
     /* 219BE8 00319A68 108880C7 */  lwc1       $f0, %gp_rel(D_00663A00)($gp)
     /* 219BEC 00319A6C 01000324 */  addiu      $v1, $zero, 0x1
@@ -106,7 +106,7 @@ glabel func_00319930
     /* 219C14 00319A94 12000216 */  bne        $s0, $v0, .L00319AE0
     /* 219C18 00319A98 E0054426 */   addiu     $a0, $s2, 0x5E0
     /* 219C1C 00319A9C 02000524 */  addiu      $a1, $zero, 0x2
-    /* 219C20 00319AA0 6889050C */  jal        func_001625A0
+    /* 219C20 00319AA0 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 219C24 00319AA4 2D300000 */   daddu     $a2, $zero, $zero
     /* 219C28 00319AA8 7C8280C7 */  lwc1       $f0, %gp_rel(D_0066346C)($gp)
     /* 219C2C 00319AAC 01000324 */  addiu      $v1, $zero, 0x1
@@ -128,7 +128,7 @@ glabel func_00319930
     /* 219C68 00319AE8 1B020224 */   addiu     $v0, $zero, 0x21B
     /* 219C6C 00319AEC E0054426 */  addiu      $a0, $s2, 0x5E0
     /* 219C70 00319AF0 02000524 */  addiu      $a1, $zero, 0x2
-    /* 219C74 00319AF4 6889050C */  jal        func_001625A0
+    /* 219C74 00319AF4 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 219C78 00319AF8 2D300000 */   daddu     $a2, $zero, $zero
     /* 219C7C 00319AFC 648780C7 */  lwc1       $f0, %gp_rel(D_00663954)($gp)
     /* 219C80 00319B00 02000324 */  addiu      $v1, $zero, 0x2
@@ -151,7 +151,7 @@ glabel func_00319930
     /* 219CC0 00319B40 80BE023C */  lui        $v0, (0xBE800000 >> 16)
     /* 219CC4 00319B44 EC064426 */  addiu      $a0, $s2, 0x6EC
     /* 219CC8 00319B48 00608244 */  mtc1       $v0, $f12
-    /* 219CCC 00319B4C 9C8E050C */  jal        func_00163A70
+    /* 219CCC 00319B4C 9C8E050C */  jal        SetPanel__14CBouncingPanelFssf
     /* 219CD0 00319B50 15000524 */   addiu     $a1, $zero, 0x15
     /* 219CD4 00319B54 17000010 */  b          .L00319BB4
     /* 219CD8 00319B58 00000000 */   nop
@@ -160,7 +160,7 @@ glabel func_00319930
     /* 219CE0 00319B60 14000216 */  bne        $s0, $v0, .L00319BB4
     /* 219CE4 00319B64 E0054426 */   addiu     $a0, $s2, 0x5E0
     /* 219CE8 00319B68 02000524 */  addiu      $a1, $zero, 0x2
-    /* 219CEC 00319B6C 6889050C */  jal        func_001625A0
+    /* 219CEC 00319B6C 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 219CF0 00319B70 2D300000 */   daddu     $a2, $zero, $zero
     /* 219CF4 00319B74 108880C7 */  lwc1       $f0, %gp_rel(D_00663A00)($gp)
     /* 219CF8 00319B78 01000324 */  addiu      $v1, $zero, 0x1

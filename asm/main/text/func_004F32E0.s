@@ -47,7 +47,7 @@ glabel func_004F32E0
     /* 3F34DC 004F335C 0F00422A */  slti       $v0, $s2, 0xF
     /* 3F34E0 004F3360 EBFF4014 */  bnez       $v0, .L004F3310
     /* 3F34E4 004F3364 40801200 */   sll       $s0, $s2, 1
-    /* 3F34E8 004F3368 800F0B0C */  jal        func_002C3E00
+    /* 3F34E8 004F3368 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3F34EC 004F336C 2D200000 */   daddu     $a0, $zero, $zero
     /* 3F34F0 004F3370 90E0050C */  jal        func_00178240
     /* 3F34F4 004F3374 2D206002 */   daddu     $a0, $s3, $zero
@@ -144,7 +144,7 @@ glabel func_004F32E0
     /* 3F3640 004F34C0 00006680 */  lb         $a2, 0x0($v1)
     /* 3F3644 004F34C4 2E00C018 */  blez       $a2, .L004F3580
     /* 3F3648 004F34C8 E0056426 */   addiu     $a0, $s3, 0x5E0
-    /* 3F364C 004F34CC 4889050C */  jal        func_00162520
+    /* 3F364C 004F34CC 4889050C */  jal        SetPanelStatus__14CDamageManagerFiUi
     /* 3F3650 004F34D0 05000524 */   addiu     $a1, $zero, 0x5
     /* 3F3654 004F34D4 2D206002 */  daddu      $a0, $s3, $zero
     /* 3F3658 004F34D8 05000524 */  addiu      $a1, $zero, 0x5
@@ -158,7 +158,7 @@ glabel func_004F32E0
     /* 3F3674 004F34F4 00006680 */  lb         $a2, 0x0($v1)
     /* 3F3678 004F34F8 2100C018 */  blez       $a2, .L004F3580
     /* 3F367C 004F34FC E0056426 */   addiu     $a0, $s3, 0x5E0
-    /* 3F3680 004F3500 4889050C */  jal        func_00162520
+    /* 3F3680 004F3500 4889050C */  jal        SetPanelStatus__14CDamageManagerFiUi
     /* 3F3684 004F3504 06000524 */   addiu     $a1, $zero, 0x6
     /* 3F3688 004F3508 2D206002 */  daddu      $a0, $s3, $zero
     /* 3F368C 004F350C 06000524 */  addiu      $a1, $zero, 0x6
@@ -172,7 +172,7 @@ glabel func_004F32E0
     /* 3F36A8 004F3528 00006680 */  lb         $a2, 0x0($v1)
     /* 3F36AC 004F352C 1400C018 */  blez       $a2, .L004F3580
     /* 3F36B0 004F3530 E0056426 */   addiu     $a0, $s3, 0x5E0
-    /* 3F36B4 004F3534 6889050C */  jal        func_001625A0
+    /* 3F36B4 004F3534 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 3F36B8 004F3538 2D280000 */   daddu     $a1, $zero, $zero
     /* 3F36BC 004F353C 2D206002 */  daddu      $a0, $s3, $zero
     /* 3F36C0 004F3540 2D280000 */  daddu      $a1, $zero, $zero
@@ -186,7 +186,7 @@ glabel func_004F32E0
     /* 3F36DC 004F355C 00006680 */  lb         $a2, 0x0($v1)
     /* 3F36E0 004F3560 0700C018 */  blez       $a2, .L004F3580
     /* 3F36E4 004F3564 E0056426 */   addiu     $a0, $s3, 0x5E0
-    /* 3F36E8 004F3568 6889050C */  jal        func_001625A0
+    /* 3F36E8 004F3568 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 3F36EC 004F356C 01000524 */   addiu     $a1, $zero, 0x1
     /* 3F36F0 004F3570 01000524 */  addiu      $a1, $zero, 0x1
     /* 3F36F4 004F3574 2D206002 */  daddu      $a0, $s3, $zero

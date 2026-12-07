@@ -28,7 +28,7 @@ glabel func_0019D880
     /* 9DA3C 0019D8BC 6080090C */  jal        func_00260180
     /* 9DA40 0019D8C0 00000000 */   nop
     /* 9DA44 0019D8C4 1400058E */  lw         $a1, 0x14($s0)
-    /* 9DA48 0019D8C8 EC7E090C */  jal        func_0025FBB0
+    /* 9DA48 0019D8C8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 9DA4C 0019D8CC 04000426 */   addiu     $a0, $s0, 0x4
   .L0019D8D0:
     /* 9DA50 0019D8D0 1400038E */  lw         $v1, 0x14($s0)
@@ -66,7 +66,7 @@ glabel func_0019D880
     /* 9DACC 0019D94C 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 9DAD0 0019D950 0C05258E */  lw         $a1, 0x50C($s1)
     /* 9DAD4 0019D954 00608244 */  mtc1       $v0, $f12
-    /* 9DAD8 0019D958 0820040C */  jal        func_00108020
+    /* 9DAD8 0019D958 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 9DADC 0019D95C 03000624 */   addiu     $a2, $zero, 0x3
     /* 9DAE0 0019D960 1C002792 */  lbu        $a3, 0x1C($s1)
     /* 9DAE4 0019D964 FEFF0424 */  addiu      $a0, $zero, -0x2
@@ -90,7 +90,7 @@ glabel func_0019D880
     /* 9DB2C 0019D9AC 80100200 */  sll        $v0, $v0, 2
     /* 9DB30 0019D9B0 21102202 */  addu       $v0, $s1, $v0
     /* 9DB34 0019D9B4 EC0540AC */  sw         $zero, 0x5EC($v0)
-    /* 9DB38 0019D9B8 2C04050C */  jal        func_001410B0
+    /* 9DB38 0019D9B8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9DB3C 0019D9BC 4C07248E */   lw        $a0, 0x74C($s1)
     /* 9DB40 0019D9C0 1400508C */  lw         $s0, 0x14($v0)
     /* 9DB44 0019D9C4 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -104,7 +104,7 @@ glabel func_0019D880
     /* 9DB64 0019D9E4 E005648C */  lw         $a0, 0x5E0($v1)
     /* 9DB68 0019D9E8 06008010 */  beqz       $a0, .L0019DA04
     /* 9DB6C 0019D9EC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 9DB70 0019D9F0 2C04050C */  jal        func_001410B0
+    /* 9DB70 0019D9F0 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9DB74 0019D9F4 00000000 */   nop
     /* 9DB78 0019D9F8 0C00458C */  lw         $a1, 0xC($v0)
     /* 9DB7C 0019D9FC 4462060C */  jal        func_00198910
@@ -130,7 +130,7 @@ glabel func_0019D880
     /* 9DBC4 0019DA44 80100200 */  sll        $v0, $v0, 2
     /* 9DBC8 0019DA48 21102202 */  addu       $v0, $s1, $v0
     /* 9DBCC 0019DA4C E005448C */  lw         $a0, 0x5E0($v0)
-    /* 9DBD0 0019DA50 2C04050C */  jal        func_001410B0
+    /* 9DBD0 0019DA50 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9DBD4 0019DA54 01000524 */   addiu     $a1, $zero, 0x1
     /* 9DBD8 0019DA58 0C00458C */  lw         $a1, 0xC($v0)
     /* 9DBDC 0019DA5C E061060C */  jal        func_00198780

@@ -55,49 +55,49 @@ glabel func_0032E530
     /* 22E750 0032E5D0 C4000524 */  addiu      $a1, $zero, 0xC4
     /* 22E754 0032E5D4 00B08044 */  mtc1       $zero, $f22
     /* 22E758 0032E5D8 00B88244 */  mtc1       $v0, $f23
-    /* 22E75C 0032E5DC 3409040C */  jal        func_001024D0
+    /* 22E75C 0032E5DC 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 22E760 0032E5E0 46B50046 */   mov.s     $f21, $f22
     /* 22E764 0032E5E4 1800848E */  lw         $a0, 0x18($s4)
     /* 22E768 0032E5E8 2DF04000 */  daddu      $fp, $v0, $zero
-    /* 22E76C 0032E5EC 3409040C */  jal        func_001024D0
+    /* 22E76C 0032E5EC 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 22E770 0032E5F0 C5000524 */   addiu     $a1, $zero, 0xC5
     /* 22E774 0032E5F4 CC00A2AF */  sw         $v0, 0xCC($sp)
     /* 22E778 0032E5F8 1800848E */  lw         $a0, 0x18($s4)
-    /* 22E77C 0032E5FC 3409040C */  jal        func_001024D0
+    /* 22E77C 0032E5FC 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 22E780 0032E600 C3000524 */   addiu     $a1, $zero, 0xC3
     /* 22E784 0032E604 2DA84000 */  daddu      $s5, $v0, $zero
     /* 22E788 0032E608 E000A293 */  lbu        $v0, 0xE0($sp)
     /* 22E78C 0032E60C 0A004010 */  beqz       $v0, .L0032E638
     /* 22E790 0032E610 00000000 */   nop
     /* 22E794 0032E614 1800848E */  lw         $a0, 0x18($s4)
-    /* 22E798 0032E618 3409040C */  jal        func_001024D0
+    /* 22E798 0032E618 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 22E79C 0032E61C C7000524 */   addiu     $a1, $zero, 0xC7
     /* 22E7A0 0032E620 C800A2AF */  sw         $v0, 0xC8($sp)
     /* 22E7A4 0032E624 1800848E */  lw         $a0, 0x18($s4)
-    /* 22E7A8 0032E628 3409040C */  jal        func_001024D0
+    /* 22E7A8 0032E628 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 22E7AC 0032E62C C6000524 */   addiu     $a1, $zero, 0xC6
     /* 22E7B0 0032E630 C400A2AF */  sw         $v0, 0xC4($sp)
     /* 22E7B4 0032E634 00000000 */  nop
   .L0032E638:
     /* 22E7B8 0032E638 1800848E */  lw         $a0, 0x18($s4)
-    /* 22E7BC 0032E63C 3409040C */  jal        func_001024D0
+    /* 22E7BC 0032E63C 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 22E7C0 0032E640 C8000524 */   addiu     $a1, $zero, 0xC8
     /* 22E7C4 0032E644 1800848E */  lw         $a0, 0x18($s4)
     /* 22E7C8 0032E648 2D804000 */  daddu      $s0, $v0, $zero
-    /* 22E7CC 0032E64C 3409040C */  jal        func_001024D0
+    /* 22E7CC 0032E64C 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 22E7D0 0032E650 CA000524 */   addiu     $a1, $zero, 0xCA
     /* 22E7D4 0032E654 2DB04000 */  daddu      $s6, $v0, $zero
     /* 22E7D8 0032E658 0500C016 */  bnez       $s6, .L0032E670
     /* 22E7DC 0032E65C 00000000 */   nop
     /* 22E7E0 0032E660 1800848E */  lw         $a0, 0x18($s4)
-    /* 22E7E4 0032E664 3409040C */  jal        func_001024D0
+    /* 22E7E4 0032E664 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 22E7E8 0032E668 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 22E7EC 0032E66C 2DB04000 */  daddu      $s6, $v0, $zero
   .L0032E670:
     /* 22E7F0 0032E670 0500C016 */  bnez       $s6, .L0032E688
     /* 22E7F4 0032E674 00000000 */   nop
     /* 22E7F8 0032E678 1800848E */  lw         $a0, 0x18($s4)
-    /* 22E7FC 0032E67C 3409040C */  jal        func_001024D0
+    /* 22E7FC 0032E67C 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 22E800 0032E680 CC000524 */   addiu     $a1, $zero, 0xCC
     /* 22E804 0032E684 2DB04000 */  daddu      $s6, $v0, $zero
   .L0032E688:
@@ -232,7 +232,7 @@ glabel func_0032E530
     /* 22E9F4 0032E874 0000458E */  lw         $a1, 0x0($s2)
     /* 22E9F8 0032E878 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 22E9FC 0032E87C 00608244 */  mtc1       $v0, $f12
-    /* 22EA00 0032E880 0820040C */  jal        func_00108020
+    /* 22EA00 0032E880 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 22EA04 0032E884 C3000624 */   addiu     $a2, $zero, 0xC3
     /* 22EA08 0032E888 C1000010 */  b          .L0032EB90
     /* 22EA0C 0032E88C 2DA84000 */   daddu     $s5, $v0, $zero
@@ -380,7 +380,7 @@ glabel func_0032E530
     /* 22EC2C 0032EAAC 0000458E */  lw         $a1, 0x0($s2)
     /* 22EC30 0032EAB0 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 22EC34 0032EAB4 00608244 */  mtc1       $v0, $f12
-    /* 22EC38 0032EAB8 0820040C */  jal        func_00108020
+    /* 22EC38 0032EAB8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 22EC3C 0032EABC C8000624 */   addiu     $a2, $zero, 0xC8
     /* 22EC40 0032EAC0 33000010 */  b          .L0032EB90
     /* 22EC44 0032EAC4 2D804000 */   daddu     $s0, $v0, $zero
@@ -542,7 +542,7 @@ glabel func_0032E530
     /* 22EE74 0032ECF4 F6284234 */  ori        $v0, $v0, (0x3F5C28F6 & 0xFFFF)
     /* 22EE78 0032ECF8 00608244 */  mtc1       $v0, $f12
     /* 22EE7C 0032ECFC 16ED140C */  jal        func_0053B458
-    /* 22EE80 0032ED00 40098DC7 */   lwc1      $f13, %gp_rel(D_0066BB30)($gp)
+    /* 22EE80 0032ED00 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 22EE84 0032ED04 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 22EE88 0032ED08 00088244 */  mtc1       $v0, $f1
     /* 22EE8C 0032ED0C 140042C6 */  lwc1       $f2, 0x14($s2)
@@ -846,7 +846,7 @@ glabel func_0032E530
     /* 22F2E8 0032F168 0AD74234 */  ori        $v0, $v0, (0x3F63D70A & 0xFFFF)
     /* 22F2EC 0032F16C 00608244 */  mtc1       $v0, $f12
     /* 22F2F0 0032F170 16ED140C */  jal        func_0053B458
-    /* 22F2F4 0032F174 40098DC7 */   lwc1      $f13, %gp_rel(D_0066BB30)($gp)
+    /* 22F2F4 0032F174 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 22F2F8 0032F178 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 22F2FC 0032F17C 00108244 */  mtc1       $v0, $f2
     /* 22F300 0032F180 180041C6 */  lwc1       $f1, 0x18($s2)

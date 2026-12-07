@@ -69,7 +69,7 @@ glabel func_001DC760
     /* DC9B0 001DC830 040041C4 */  lwc1       $f1, 0x4($v0)
     /* DC9B4 001DC834 B400A0C7 */  lwc1       $f0, 0xB4($sp)
     /* DC9B8 001DC838 011B0246 */  sub.s      $f12, $f3, $f2
-    /* DC9BC 001DC83C 8014090C */  jal        func_00245200
+    /* DC9BC 001DC83C 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DC9C0 001DC840 41030146 */   sub.s     $f13, $f0, $f1
     /* DC9C4 001DC844 1C0A20E6 */  swc1       $f0, 0xA1C($s1)
     /* DC9C8 001DC848 2D202002 */  daddu      $a0, $s1, $zero

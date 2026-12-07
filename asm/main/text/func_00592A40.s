@@ -105,7 +105,7 @@ glabel func_00592A40
     /* 492D18 00592B98 2D300000 */  daddu      $a2, $zero, $zero
     /* 492D1C 00592B9C 2D380000 */  daddu      $a3, $zero, $zero
     /* 492D20 00592BA0 2D400000 */  daddu      $t0, $zero, $zero
-    /* 492D24 00592BA4 2C950A0C */  jal        func_002A54B0
+    /* 492D24 00592BA4 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 492D28 00592BA8 000040E4 */   swc1      $f0, 0x0($v0)
     /* 492D2C 00592BAC DC198EC7 */  lwc1       $f14, %gp_rel(D_0066CBCC)($gp)
     /* 492D30 00592BB0 CC43023C */  lui        $v0, (0x43CC6667 >> 16)

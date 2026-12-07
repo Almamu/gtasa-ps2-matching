@@ -48,15 +48,15 @@ glabel func_004FA610
     /* 3FA810 004FA690 E9FF4016 */  bnez       $s2, .L004FA638
     /* 3FA814 004FA694 00000000 */   nop
   .L004FA698:
-    /* 3FA818 004FA698 18500F0C */  jal        func_003D4060
+    /* 3FA818 004FA698 18500F0C */  jal        RemoveAll__6List_cFv
     /* 3FA81C 004FA69C 000B6426 */   addiu     $a0, $s3, 0xB00
-    /* 3FA820 004FA6A0 18500F0C */  jal        func_003D4060
+    /* 3FA820 004FA6A0 18500F0C */  jal        RemoveAll__6List_cFv
     /* 3FA824 004FA6A4 0C0B6426 */   addiu     $a0, $s3, 0xB0C
     /* 3FA828 004FA6A8 2D880000 */  daddu      $s1, $zero, $zero
     /* 3FA82C 004FA6AC 2D806002 */  daddu      $s0, $s3, $zero
   .L004FA6B0:
     /* 3FA830 004FA6B0 0C0B6426 */  addiu      $a0, $s3, 0xB0C
-    /* 3FA834 004FA6B4 DC4F0F0C */  jal        func_003D3F70
+    /* 3FA834 004FA6B4 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3FA838 004FA6B8 2D280002 */   daddu     $a1, $s0, $zero
     /* 3FA83C 004FA6BC 01003126 */  addiu      $s1, $s1, 0x1
     /* 3FA840 004FA6C0 2000232A */  slti       $v1, $s1, 0x20

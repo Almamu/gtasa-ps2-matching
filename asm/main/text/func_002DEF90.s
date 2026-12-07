@@ -42,7 +42,7 @@ glabel func_002DEF90
     /* 1DF180 002DF000 00008244 */  mtc1       $v0, $f0
     /* 1DF184 002DF004 00000000 */  nop
     /* 1DF188 002DF008 02050146 */  mul.s      $f20, $f0, $f1
-    /* 1DF18C 002DF00C 9AEC140C */  jal        func_0053B268
+    /* 1DF18C 002DF00C 9AEC140C */  jal        sinf
     /* 1DF190 002DF010 06A30046 */   mov.s     $f12, $f20
     /* 1DF194 002DF014 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1DF198 002DF018 00088244 */  mtc1       $v0, $f1
@@ -50,7 +50,7 @@ glabel func_002DEF90
     /* 1DF1A0 002DF020 02080046 */  mul.s      $f0, $f1, $f0
     /* 1DF1A4 002DF024 00100046 */  add.s      $f0, $f2, $f0
     /* 1DF1A8 002DF028 06A30046 */  mov.s      $f12, $f20
-    /* 1DF1AC 002DF02C CEEB140C */  jal        func_0053AF38
+    /* 1DF1AC 002DF02C CEEB140C */  jal        cosf
     /* 1DF1B0 002DF030 2001A0E7 */   swc1      $f0, 0x120($sp)
     /* 1DF1B4 002DF034 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1DF1B8 002DF038 3F01A427 */  addiu      $a0, $sp, 0x13F

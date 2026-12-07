@@ -43,7 +43,7 @@ glabel func_00495750
     /* 395944 004957C4 04008010 */  beqz       $a0, .L004957D8
     /* 395948 004957C8 0C005024 */   addiu     $s0, $v0, 0xC
     /* 39594C 004957CC 21104302 */  addu       $v0, $s2, $v1
-    /* 395950 004957D0 10AF0B0C */  jal        func_002EBC40
+    /* 395950 004957D0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 395954 004957D4 04004524 */   addiu     $a1, $v0, 0x4
   .L004957D8:
     /* 395958 004957D8 1073060C */  jal        func_0019CC40

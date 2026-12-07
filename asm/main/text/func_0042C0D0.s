@@ -25,7 +25,7 @@ glabel func_0042C0D0
     /* 32C280 0042C100 00000000 */   nop
     /* 32C284 0042C104 03008010 */  beqz       $a0, .L0042C114
     /* 32C288 0042C108 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 32C28C 0042C10C 10AF0B0C */  jal        func_002EBC40
+    /* 32C28C 0042C10C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 32C290 0042C110 00000000 */   nop
   .L0042C114:
     /* 32C294 0042C114 1C00248E */  lw         $a0, 0x1C($s1)
@@ -33,7 +33,7 @@ glabel func_0042C0D0
     /* 32C29C 0042C11C 00000000 */   nop
     /* 32C2A0 0042C120 03008010 */  beqz       $a0, .L0042C130
     /* 32C2A4 0042C124 1C002526 */   addiu     $a1, $s1, 0x1C
-    /* 32C2A8 0042C128 10AF0B0C */  jal        func_002EBC40
+    /* 32C2A8 0042C128 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 32C2AC 0042C12C 00000000 */   nop
   .L0042C130:
     /* 32C2B0 0042C130 2D202002 */  daddu      $a0, $s1, $zero

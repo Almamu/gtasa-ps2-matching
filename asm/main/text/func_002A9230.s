@@ -12,7 +12,7 @@ nonmatching func_002A9230, 0x2C
 glabel func_002A9230
     /* 1A93B0 002A9230 0700A014 */  bnez       $a1, .L002A9250
     /* 1A93B4 002A9234 00000000 */   nop
-    /* 1A93B8 002A9238 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* 1A93B8 002A9238 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 1A93BC 002A923C 05006014 */  bnez       $v1, .L002A9254
     /* 1A93C0 002A9240 00000000 */   nop
     /* 1A93C4 002A9244 240B838F */  lw         $v1, %gp_rel(D_0066BD14)($gp)

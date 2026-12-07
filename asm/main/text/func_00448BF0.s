@@ -41,7 +41,7 @@ glabel func_00448BF0
     /* 348DD8 00448C58 3800248E */  lw         $a0, 0x38($s1)
     /* 348DDC 00448C5C 04008010 */  beqz       $a0, .L00448C70
     /* 348DE0 00448C60 38002526 */   addiu     $a1, $s1, 0x38
-    /* 348DE4 00448C64 10AF0B0C */  jal        func_002EBC40
+    /* 348DE4 00448C64 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 348DE8 00448C68 00000000 */   nop
     /* 348DEC 00448C6C 00000000 */  nop
   .L00448C70:

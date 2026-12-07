@@ -9,6 +9,6 @@ nonmatching D_0065B700
 dlabel D_0065B700
     /* 55B880 0065B700 00000000 */ .word 0x00000000
     /* 55B884 0065B704 00000000 */ .word 0x00000000
-    /* 55B888 0065B708 C0A11000 */ .word func_0010A1C0
+    /* 55B888 0065B708 C0A11000 */ .word __dt__27CAnimBlendStaticAssociationFv
     /* 55B88C 0065B70C 00000000 */ .word 0x00000000
 enddlabel D_0065B700

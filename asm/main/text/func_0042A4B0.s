@@ -23,7 +23,7 @@ glabel func_0042A4B0
     /* 32A658 0042A4D8 0C00248E */  lw         $a0, 0xC($s1)
     /* 32A65C 0042A4DC 03008010 */  beqz       $a0, .L0042A4EC
     /* 32A660 0042A4E0 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 32A664 0042A4E4 10AF0B0C */  jal        func_002EBC40
+    /* 32A664 0042A4E4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 32A668 0042A4E8 00000000 */   nop
   .L0042A4EC:
     /* 32A66C 0042A4EC 2D202002 */  daddu      $a0, $s1, $zero

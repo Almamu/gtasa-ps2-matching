@@ -34,9 +34,9 @@ glabel func_0044DFF0
     /* 34E1C0 0044E040 04006524 */   addiu     $a1, $v1, 0x4
     /* 34E1C4 0044E044 30004524 */  addiu      $a1, $v0, 0x30
   .L0044E048:
-    /* 34E1C8 0044E048 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 34E1C8 0044E048 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 34E1CC 0044E04C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 34E1D0 0044E050 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 34E1D0 0044E050 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 34E1D4 0044E054 0C740A0C */  jal        func_0029D030
     /* 34E1D8 0044E058 2D38C000 */   daddu     $a3, $a2, $zero
     /* 34E1DC 0044E05C 180022AE */  sw         $v0, 0x18($s1)

@@ -24,7 +24,7 @@ glabel func_002E3D80
     /* 1E3F2C 002E3DAC 90AF3126 */  addiu      $s1, $s1, %lo(D_0080AF90)
   .L002E3DB0:
     /* 1E3F30 002E3DB0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1E3F34 002E3DB4 B044150C */  jal        func_005512C0
+    /* 1E3F34 002E3DB4 B044150C */  jal        strcasecmp
     /* 1E3F38 002E3DB8 44002526 */   addiu     $a1, $s1, 0x44
     /* 1E3F3C 002E3DBC 04004014 */  bnez       $v0, .L002E3DD0
     /* 1E3F40 002E3DC0 00000000 */   nop

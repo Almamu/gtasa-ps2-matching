@@ -54,7 +54,7 @@ glabel func_0031DB80
     /* 21DDA4 0031DC24 41100146 */  sub.s      $f1, $f2, $f1
     /* 21DDA8 0031DC28 00000146 */  add.s      $f0, $f0, $f1
     /* 21DDAC 0031DC2C 8400A0E7 */  swc1       $f0, 0x84($sp)
-    /* 21DDB0 0031DC30 F03B040C */  jal        func_0010EFC0
+    /* 21DDB0 0031DC30 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 21DDB4 0031DC34 46030046 */   mov.s     $f13, $f0
     /* 21DDB8 0031DC38 543B040C */  jal        func_0010ED50
     /* 21DDBC 0031DC3C 4000A427 */   addiu     $a0, $sp, 0x40

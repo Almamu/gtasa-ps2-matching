@@ -53,7 +53,7 @@ glabel func_001B5660
     /* B5878 001B56F8 00000000 */   nop
     /* B587C 001B56FC 00000000 */  nop
   .L001B5700:
-    /* B5880 001B5700 C47E090C */  jal        func_0025FB10
+    /* B5880 001B5700 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* B5884 001B5704 04000426 */   addiu     $a0, $s0, 0x4
   .L001B5708:
     /* B5888 001B5708 1CBD080C */  jal        func_0022F470

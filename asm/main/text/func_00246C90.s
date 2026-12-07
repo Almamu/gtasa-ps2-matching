@@ -136,7 +136,7 @@ glabel func_00246C90
     /* 146FE8 00246E68 00AB1446 */   add.s     $f12, $f21, $f20
     /* 146FEC 00246E6C 54F60C0C */  jal        func_0033D950
     /* 146FF0 00246E70 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 146FF4 00246E74 846E040C */  jal        func_0011BA10
+    /* 146FF4 00246E74 846E040C */  jal        UpdateStaticShadows__8CShadowsFv
     /* 146FF8 00246E78 00000000 */   nop
     /* 146FFC 00246E7C C05D040C */  jal        func_00117700
     /* 147000 00246E80 00000000 */   nop

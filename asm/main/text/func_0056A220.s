@@ -19,7 +19,7 @@ glabel func_0056A220
     /* 46A3B8 0056A238 0800848C */  lw         $a0, 0x8($a0)
     /* 46A3BC 0056A23C 04008010 */  beqz       $a0, .L0056A250
     /* 46A3C0 0056A240 08000526 */   addiu     $a1, $s0, 0x8
-    /* 46A3C4 0056A244 10AF0B0C */  jal        func_002EBC40
+    /* 46A3C4 0056A244 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46A3C8 0056A248 00000000 */   nop
     /* 46A3CC 0056A24C 080000AE */  sw         $zero, 0x8($s0)
   .L0056A250:

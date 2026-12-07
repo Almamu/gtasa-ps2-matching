@@ -59,7 +59,7 @@ glabel func_002C09A0
     /* 1C0BD4 002C0A54 9C006014 */  bnez       $v1, .L002C0CC8
     /* 1C0BD8 002C0A58 00000000 */   nop
     /* 1C0BDC 002C0A5C 2F000492 */  lbu        $a0, 0x2F($s0)
-    /* 1C0BE0 002C0A60 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* 1C0BE0 002C0A60 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 1C0BE4 002C0A64 04008310 */  beq        $a0, $v1, .L002C0A78
     /* 1C0BE8 002C0A68 0D000324 */   addiu     $v1, $zero, 0xD
     /* 1C0BEC 002C0A6C 04008314 */  bne        $a0, $v1, .L002C0A80

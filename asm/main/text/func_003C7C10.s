@@ -61,7 +61,7 @@ glabel func_003C7C10
     /* 2C7E50 003C7CD0 59006010 */  beqz       $v1, .L003C7E38
     /* 2C7E54 003C7CD4 290044A2 */   sb        $a0, 0x29($s2)
     /* 2C7E58 003C7CD8 D4FF2426 */  addiu      $a0, $s1, -0x2C
-    /* 2C7E5C 003C7CDC 7801040C */  jal        func_001005E0
+    /* 2C7E5C 003C7CDC 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 2C7E60 003C7CE0 2D280000 */   daddu     $a1, $zero, $zero
     /* 2C7E64 003C7CE4 B4FF2626 */  addiu      $a2, $s1, -0x4C
     /* 2C7E68 003C7CE8 4C006526 */  addiu      $a1, $s3, 0x4C

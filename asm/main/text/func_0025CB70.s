@@ -126,7 +126,7 @@ glabel func_0025CB70
     /* 15CE90 0025CD10 6080090C */  jal        func_00260180
     /* 15CE94 0025CD14 00000000 */   nop
     /* 15CE98 0025CD18 1400058E */  lw         $a1, 0x14($s0)
-    /* 15CE9C 0025CD1C EC7E090C */  jal        func_0025FBB0
+    /* 15CE9C 0025CD1C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 15CEA0 0025CD20 04000426 */   addiu     $a0, $s0, 0x4
     /* 15CEA4 0025CD24 00000000 */  nop
   .L0025CD28:

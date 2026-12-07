@@ -27,7 +27,7 @@ glabel func_004E4A00
   .L004E4A38:
     /* 3E4BB8 004E4A38 B404028E */  lw         $v0, 0x4B4($s0)
     /* 3E4BBC 004E4A3C 04000524 */  addiu      $a1, $zero, 0x4
-    /* 3E4BC0 004E4A40 C07F110C */  jal        func_0045FF00
+    /* 3E4BC0 004E4A40 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3E4BC4 004E4A44 04004424 */   addiu     $a0, $v0, 0x4
     /* 3E4BC8 004E4A48 2D904000 */  daddu      $s2, $v0, $zero
     /* 3E4BCC 004E4A4C 08002292 */  lbu        $v0, 0x8($s1)

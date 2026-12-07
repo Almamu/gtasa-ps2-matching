@@ -43,13 +43,13 @@ glabel func_004363A0
     /* 336590 00436410 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 336594 00436414 00608344 */  mtc1       $v1, $f12
     /* 336598 00436418 2D300002 */  daddu      $a2, $s0, $zero
-    /* 33659C 0043641C 0820040C */  jal        func_00108020
+    /* 33659C 0043641C 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3365A0 00436420 2D284000 */   daddu     $a1, $v0, $zero
     /* 3365A4 00436424 0C0042AE */  sw         $v0, 0xC($s2)
     /* 3365A8 00436428 4300053C */  lui        $a1, %hi(func_00436460)
     /* 3365AC 0043642C 0C00448E */  lw         $a0, 0xC($s2)
     /* 3365B0 00436430 6064A524 */  addiu      $a1, $a1, %lo(func_00436460)
-    /* 3365B4 00436434 D02A040C */  jal        func_0010AB40
+    /* 3365B4 00436434 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3365B8 00436438 2D304002 */   daddu     $a2, $s2, $zero
     /* 3365BC 0043643C 3000BFDF */  ld         $ra, 0x30($sp)
     /* 3365C0 00436440 2000B27B */  lq         $s2, 0x20($sp)

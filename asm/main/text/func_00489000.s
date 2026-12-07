@@ -32,13 +32,13 @@ glabel func_00489000
     /* 3891CC 0048904C 00000000 */   nop
     /* 3891D0 00489050 03004010 */  beqz       $v0, .L00489060
     /* 3891D4 00489054 2D804000 */   daddu     $s0, $v0, $zero
-    /* 3891D8 00489058 A84F0F0C */  jal        func_003D3EA0
+    /* 3891D8 00489058 A84F0F0C */  jal        __ct__10ListItem_cFv
     /* 3891DC 0048905C 2D200002 */   daddu     $a0, $s0, $zero
   .L00489060:
     /* 3891E0 00489060 080011AE */  sw         $s1, 0x8($s0)
     /* 3891E4 00489064 44006426 */  addiu      $a0, $s3, 0x44
     /* 3891E8 00489068 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3891EC 0048906C DC4F0F0C */  jal        func_003D3F70
+    /* 3891EC 0048906C DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3891F0 00489070 0C0012AE */   sw        $s2, 0xC($s0)
     /* 3891F4 00489074 80550F0C */  jal        func_003D5600
     /* 3891F8 00489078 0800048E */   lw        $a0, 0x8($s0)

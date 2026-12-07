@@ -656,7 +656,7 @@ glabel func_001FE500
     /* FEFB0 001FEE30 00000000 */   nop
     /* FEFB4 001FEE34 00000000 */  nop
   .L001FEE38:
-    /* FEFB8 001FEE38 C47E090C */  jal        func_0025FB10
+    /* FEFB8 001FEE38 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* FEFBC 001FEE3C 04004426 */   addiu     $a0, $s2, 0x4
   .L001FEE40:
     /* FEFC0 001FEE40 1CBD080C */  jal        func_0022F470

@@ -113,7 +113,7 @@ glabel func_001C9180
     /* C9470 001C92F0 04008FC4 */  lwc1       $f15, 0x4($a0)
     /* C9474 001C92F4 9000B0C7 */  lwc1       $f16, 0x90($sp)
     /* C9478 001C92F8 9400B1C7 */  lwc1       $f17, 0x94($sp)
-    /* C947C 001C92FC 6C81040C */  jal        func_001205B0
+    /* C947C 001C92FC 6C81040C */  jal        DistAlongLine2D__10CCollisionFffffff
     /* C9480 001C9300 00006CC4 */   lwc1      $f12, 0x0($v1)
     /* C9484 001C9304 1400838E */  lw         $v1, 0x14($s4)
     /* C9488 001C9308 03006010 */  beqz       $v1, .L001C9318
@@ -137,10 +137,10 @@ glabel func_001C9180
     /* C94C8 001C9348 080080E4 */   swc1      $f0, 0x8($a0)
     /* C94CC 001C934C 00000000 */  nop
   .L001C9350:
-    /* C94D0 001C9350 CEEB140C */  jal        func_0053AF38
+    /* C94D0 001C9350 CEEB140C */  jal        cosf
     /* C94D4 001C9354 10008CC6 */   lwc1      $f12, 0x10($s4)
     /* C94D8 001C9358 10008CC6 */  lwc1       $f12, 0x10($s4)
-    /* C94DC 001C935C 9AEC140C */  jal        func_0053B268
+    /* C94DC 001C935C 9AEC140C */  jal        sinf
     /* C94E0 001C9360 86060046 */   mov.s     $f26, $f0
     /* C94E4 001C9364 07000046 */  neg.s      $f0, $f0
     /* C94E8 001C9368 8000A427 */  addiu      $a0, $sp, 0x80

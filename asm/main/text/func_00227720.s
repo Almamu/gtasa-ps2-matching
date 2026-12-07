@@ -147,7 +147,7 @@ glabel func_00227720
     /* 127AA8 00227928 00004CC6 */  lwc1       $f12, 0x0($s2)
     /* 127AAC 0022792C 04004DC6 */  lwc1       $f13, 0x4($s2)
     /* 127AB0 00227930 08004EC6 */  lwc1       $f14, 0x8($s2)
-    /* 127AB4 00227934 6003060C */  jal        func_00180D80
+    /* 127AB4 00227934 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 127AB8 00227938 0100512C */   sltiu     $s1, $v0, 0x1
     /* 127ABC 0022793C 080042C6 */  lwc1       $f2, 0x8($s2)
     /* 127AC0 00227940 FF004330 */  andi       $v1, $v0, 0xFF
@@ -242,7 +242,7 @@ glabel func_00227720
     /* 127C10 00227A90 D08081C7 */  lwc1       $f1, %gp_rel(D_006632C0)($gp)
     /* 127C14 00227A94 3443023C */  lui        $v0, (0x43340000 >> 16)
     /* 127C18 00227A98 00008244 */  mtc1       $v0, $f0
-    /* 127C1C 00227A9C 380694C7 */  lwc1       $f20, %gp_rel(D_0066B828)($gp)
+    /* 127C1C 00227A9C 380694C7 */  lwc1       $f20, %gp_rel(gLastRadiusUsedInCollisionPreventionOfCamera)($gp)
     /* 127C20 00227AA0 C0100400 */  sll        $v0, $a0, 3
     /* 127C24 00227AA4 21104400 */  addu       $v0, $v0, $a0
     /* 127C28 00227AA8 C0100200 */  sll        $v0, $v0, 3
@@ -256,7 +256,7 @@ glabel func_00227720
     /* 127C48 00227AC8 030B0046 */  div.s      $f12, $f1, $f0
     /* 127C4C 00227ACC 00000000 */  nop
     /* 127C50 00227AD0 00000000 */  nop
-    /* 127C54 00227AD4 9AEC140C */  jal        func_0053B268
+    /* 127C54 00227AD4 9AEC140C */  jal        sinf
     /* 127C58 00227AD8 00000000 */   nop
     /* 127C5C 00227ADC 22006386 */  lh         $v1, 0x22($s3)
     /* 127C60 00227AE0 0F00023C */  lui        $v0, (0xF423F >> 16)
@@ -378,7 +378,7 @@ glabel func_00227720
     /* 127E0C 00227C8C 23104300 */  subu       $v0, $v0, $v1
     /* 127E10 00227C90 C0100200 */  sll        $v0, $v0, 3
     /* 127E14 00227C94 21100202 */  addu       $v0, $s0, $v0
-    /* 127E18 00227C98 40A1040C */  jal        func_00128500
+    /* 127E18 00227C98 40A1040C */  jal        CheckPeds__10CCollisionFP7CVectorP7CVectorPf
     /* 127E1C 00227C9C 04034524 */   addiu     $a1, $v0, 0x304
     /* 127E20 00227CA0 6000BFDF */  ld         $ra, 0x60($sp)
     /* 127E24 00227CA4 0400B5C7 */  lwc1       $f21, 0x4($sp)

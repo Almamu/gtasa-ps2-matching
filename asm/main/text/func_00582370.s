@@ -97,7 +97,7 @@ glabel func_00582370
     /* 482634 005824B4 0A000016 */  bnez       $s0, .L005824E0
     /* 482638 005824B8 7000043C */   lui       $a0, %hi(D_00705FC0)
     /* 48263C 005824BC FF006532 */  andi       $a1, $s3, 0xFF
-    /* 482640 005824C0 24D9090C */  jal        func_00276490
+    /* 482640 005824C0 24D9090C */  jal        GetFrictionEffect__14SurfaceInfos_cFUi
     /* 482644 005824C4 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 482648 005824C8 01000324 */  addiu      $v1, $zero, 0x1
     /* 48264C 005824CC 04004310 */  beq        $v0, $v1, .L005824E0
@@ -110,7 +110,7 @@ glabel func_00582370
     /* 482664 005824E4 0A000216 */  bne        $s0, $v0, .L00582510
     /* 482668 005824E8 7000043C */   lui       $a0, %hi(D_00705FC0)
     /* 48266C 005824EC FF008532 */  andi       $a1, $s4, 0xFF
-    /* 482670 005824F0 24D9090C */  jal        func_00276490
+    /* 482670 005824F0 24D9090C */  jal        GetFrictionEffect__14SurfaceInfos_cFUi
     /* 482674 005824F4 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 482678 005824F8 01000324 */  addiu      $v1, $zero, 0x1
     /* 48267C 005824FC 04004310 */  beq        $v0, $v1, .L00582510

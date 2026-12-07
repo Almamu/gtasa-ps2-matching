@@ -70,7 +70,7 @@ glabel func_00229A90
     /* 129CE4 00229B64 39000224 */  addiu      $v0, $zero, 0x39
     /* 129CE8 00229B68 07006214 */  bne        $v1, $v0, .L00229B88
     /* 129CEC 00229B6C 00000000 */   nop
-    /* 129CF0 00229B70 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* 129CF0 00229B70 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 129CF4 00229B74 E8A3838F */  lw         $v1, %gp_rel(D_006655D8)($gp)
     /* 129CF8 00229B78 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 129CFC 00229B7C 2B086200 */  sltu       $at, $v1, $v0
@@ -167,7 +167,7 @@ glabel func_00229A90
     /* 129E5C 00229CDC 6080090C */  jal        func_00260180
     /* 129E60 00229CE0 00000000 */   nop
     /* 129E64 00229CE4 1400858E */  lw         $a1, 0x14($s4)
-    /* 129E68 00229CE8 EC7E090C */  jal        func_0025FBB0
+    /* 129E68 00229CE8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 129E6C 00229CEC 04008426 */   addiu     $a0, $s4, 0x4
   .L00229CF0:
     /* 129E70 00229CF0 1400828E */  lw         $v0, 0x14($s4)
@@ -244,7 +244,7 @@ glabel func_00229A90
     /* 129F84 00229E04 6080090C */  jal        func_00260180
     /* 129F88 00229E08 00000000 */   nop
     /* 129F8C 00229E0C 1400858E */  lw         $a1, 0x14($s4)
-    /* 129F90 00229E10 EC7E090C */  jal        func_0025FBB0
+    /* 129F90 00229E10 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 129F94 00229E14 04008426 */   addiu     $a0, $s4, 0x4
   .L00229E18:
     /* 129F98 00229E18 1400858E */  lw         $a1, 0x14($s4)
@@ -490,7 +490,7 @@ glabel func_00229A90
     /* 12A334 0022A1B4 03030246 */  div.s      $f12, $f0, $f2
     /* 12A338 0022A1B8 00000000 */  nop
     /* 12A33C 0022A1BC 00000000 */  nop
-    /* 12A340 0022A1C0 9AEC140C */  jal        func_0053B268
+    /* 12A340 0022A1C0 9AEC140C */  jal        sinf
     /* 12A344 0022A1C4 00000000 */   nop
     /* 12A348 0022A1C8 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 12A34C 0022A1CC 00188244 */  mtc1       $v0, $f3
@@ -537,7 +537,7 @@ glabel func_00229A90
     /* 12A3E4 0022A264 03030246 */  div.s      $f12, $f0, $f2
     /* 12A3E8 0022A268 00000000 */  nop
     /* 12A3EC 0022A26C 00000000 */  nop
-    /* 12A3F0 0022A270 9AEC140C */  jal        func_0053B268
+    /* 12A3F0 0022A270 9AEC140C */  jal        sinf
     /* 12A3F4 0022A274 00000000 */   nop
     /* 12A3F8 0022A278 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 12A3FC 0022A27C 00108244 */  mtc1       $v0, $f2

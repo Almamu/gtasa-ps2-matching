@@ -36,7 +36,7 @@ glabel func_0032E140
     /* 22E31C 0032E19C 10060426 */  addiu      $a0, $s0, 0x610
     /* 22E320 0032E1A0 1C3F040C */  jal        func_0010FC70
     /* 22E324 0032E1A4 3000A527 */   addiu     $a1, $sp, 0x30
-    /* 22E328 0032E1A8 CEEB140C */  jal        func_0053AF38
+    /* 22E328 0032E1A8 CEEB140C */  jal        cosf
     /* 22E32C 0032E1AC 84060CC6 */   lwc1      $f12, 0x684($s0)
     /* 22E330 0032E1B0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 22E334 0032E1B4 2D200002 */  daddu      $a0, $s0, $zero

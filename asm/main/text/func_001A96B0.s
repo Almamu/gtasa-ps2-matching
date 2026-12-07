@@ -18,7 +18,7 @@ glabel func_001A96B0
     /* A9844 001A96C4 2000B17F */  sq         $s1, 0x20($sp)
     /* A9848 001A96C8 1000B07F */  sq         $s0, 0x10($sp)
     /* A984C 001A96CC 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* A9850 001A96D0 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* A9850 001A96D0 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* A9854 001A96D4 07008430 */  andi       $a0, $a0, 0x7
     /* A9858 001A96D8 59008314 */  bne        $a0, $v1, .L001A9840
     /* A985C 001A96DC 00000000 */   nop

@@ -21,7 +21,7 @@ glabel func_00300E40
     /* 200FE0 00300E60 040040A4 */  sh         $zero, 0x4($v0)
     /* 200FE4 00300E64 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 200FE8 00300E68 2D804000 */  daddu      $s0, $v0, $zero
-    /* 200FEC 00300E6C A858130C */  jal        func_004D62A0
+    /* 200FEC 00300E6C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 200FF0 00300E70 060043A4 */   sh        $v1, 0x6($v0)
     /* 200FF4 00300E74 080002AE */  sw         $v0, 0x8($s0)
     /* 200FF8 00300E78 640F848F */  lw         $a0, %gp_rel(D_0066C154)($gp)

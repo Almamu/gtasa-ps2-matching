@@ -64,14 +64,14 @@ glabel func_003F9DB0
     /* 2F9FF8 003F9E78 2D904000 */  daddu      $s2, $v0, $zero
     /* 2F9FFC 003F9E7C 0000228E */  lw         $v0, 0x0($s1)
     /* 2FA000 003F9E80 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2FA004 003F9E84 D47F110C */  jal        func_0045FF50
+    /* 2FA004 003F9E84 D47F110C */  jal        ClearTaskEventResponse__12CTaskManagerFv
     /* 2FA008 003F9E88 04004424 */   addiu     $a0, $v0, 0x4
     /* 2FA00C 003F9E8C 0000228E */  lw         $v0, 0x0($s1)
     /* 2FA010 003F9E90 2D284002 */  daddu      $a1, $s2, $zero
     /* 2FA014 003F9E94 03000624 */  addiu      $a2, $zero, 0x3
     /* 2FA018 003F9E98 01000724 */  addiu      $a3, $zero, 0x1
     /* 2FA01C 003F9E9C B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2FA020 003F9EA0 9C7E110C */  jal        func_0045FA70
+    /* 2FA020 003F9EA0 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 2FA024 003F9EA4 04004424 */   addiu     $a0, $v0, 0x4
     /* 2FA028 003F9EA8 3038120C */  jal        func_0048E0C0
     /* 2FA02C 003F9EAC 2D200002 */   daddu     $a0, $s0, $zero
@@ -127,14 +127,14 @@ glabel func_003F9DB0
     /* 2FA0EC 003F9F6C 2D904000 */  daddu      $s2, $v0, $zero
     /* 2FA0F0 003F9F70 0000228E */  lw         $v0, 0x0($s1)
     /* 2FA0F4 003F9F74 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2FA0F8 003F9F78 D47F110C */  jal        func_0045FF50
+    /* 2FA0F8 003F9F78 D47F110C */  jal        ClearTaskEventResponse__12CTaskManagerFv
     /* 2FA0FC 003F9F7C 04004424 */   addiu     $a0, $v0, 0x4
     /* 2FA100 003F9F80 0000228E */  lw         $v0, 0x0($s1)
     /* 2FA104 003F9F84 2D284002 */  daddu      $a1, $s2, $zero
     /* 2FA108 003F9F88 04000624 */  addiu      $a2, $zero, 0x4
     /* 2FA10C 003F9F8C 01000724 */  addiu      $a3, $zero, 0x1
     /* 2FA110 003F9F90 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2FA114 003F9F94 9C7E110C */  jal        func_0045FA70
+    /* 2FA114 003F9F94 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 2FA118 003F9F98 04004424 */   addiu     $a0, $v0, 0x4
     /* 2FA11C 003F9F9C 3038120C */  jal        func_0048E0C0
     /* 2FA120 003F9FA0 2D200002 */   daddu     $a0, $s0, $zero

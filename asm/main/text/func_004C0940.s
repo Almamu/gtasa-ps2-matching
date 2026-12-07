@@ -19,7 +19,7 @@ glabel func_004C0940
     /* 3C0AD8 004C0958 40701026 */  addiu      $s0, $s0, %lo(D_00857040)
     /* 3C0ADC 004C095C 00000000 */  nop
   .L004C0960:
-    /* 3C0AE0 004C0960 E404130C */  jal        func_004C1390
+    /* 3C0AE0 004C0960 E404130C */  jal        GetTextureDependency__8CClothesFi
     /* 3C0AE4 004C0964 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C0AE8 004C0968 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 3C0AEC 004C096C 0A000324 */  addiu      $v1, $zero, 0xA

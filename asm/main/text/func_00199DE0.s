@@ -29,7 +29,7 @@ glabel func_00199DE0
     /* 99FA0 00199E20 E005648C */  lw         $a0, 0x5E0($v1)
     /* 99FA4 00199E24 06008010 */  beqz       $a0, .L00199E40
     /* 99FA8 00199E28 01000524 */   addiu     $a1, $zero, 0x1
-    /* 99FAC 00199E2C 2C04050C */  jal        func_001410B0
+    /* 99FAC 00199E2C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99FB0 00199E30 00000000 */   nop
     /* 99FB4 00199E34 0C00458C */  lw         $a1, 0xC($v0)
     /* 99FB8 00199E38 4462060C */  jal        func_00198910
@@ -51,7 +51,7 @@ glabel func_00199DE0
     /* 99FF0 00199E70 80100200 */  sll        $v0, $v0, 2
     /* 99FF4 00199E74 21100202 */  addu       $v0, $s0, $v0
     /* 99FF8 00199E78 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 99FFC 00199E7C 2C04050C */  jal        func_001410B0
+    /* 99FFC 00199E7C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9A000 00199E80 01000524 */   addiu     $a1, $zero, 0x1
     /* 9A004 00199E84 0C00458C */  lw         $a1, 0xC($v0)
     /* 9A008 00199E88 E061060C */  jal        func_00198780

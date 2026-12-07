@@ -87,7 +87,7 @@ glabel func_0044AA20
     /* 34ACB0 0044AB30 6080090C */  jal        func_00260180
     /* 34ACB4 0044AB34 00000000 */   nop
     /* 34ACB8 0044AB38 1400658E */  lw         $a1, 0x14($s3)
-    /* 34ACBC 0044AB3C EC7E090C */  jal        func_0025FBB0
+    /* 34ACBC 0044AB3C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 34ACC0 0044AB40 04006426 */   addiu     $a0, $s3, 0x4
     /* 34ACC4 0044AB44 00000000 */  nop
   .L0044AB48:

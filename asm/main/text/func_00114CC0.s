@@ -265,7 +265,7 @@ glabel func_00114CC0
     /* 151D4 00115054 CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 151D8 00115058 04000046 */  c1         0x4
     /* 151DC 0011505C CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
-    /* 151E0 00115060 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 151E0 00115060 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 151E4 00115064 42000146 */  mul.s      $f1, $f0, $f1
     /* 151E8 00115068 00008244 */  mtc1       $v0, $f0
     /* 151EC 0011506C 00000000 */  nop

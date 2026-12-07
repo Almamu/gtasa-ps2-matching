@@ -133,7 +133,7 @@ glabel func_0013A4C0
     /* 3A818 0013A698 42001446 */  mul.s      $f1, $f0, $f20
     /* 3A81C 0013A69C 01A00146 */  sub.s      $f0, $f20, $f1
     /* 3A820 0013A6A0 02100046 */  mul.s      $f0, $f2, $f0
-    /* 3A824 0013A6A4 CEEB140C */  jal        func_0053AF38
+    /* 3A824 0013A6A4 CEEB140C */  jal        cosf
     /* 3A828 0013A6A8 400D0046 */   add.s     $f21, $f1, $f0
     /* 3A82C 0013A6AC 02A80046 */  mul.s      $f0, $f21, $f0
     /* 3A830 0013A6B0 00C0023C */  lui        $v0, (0xC0000000 >> 16)
@@ -142,7 +142,7 @@ glabel func_0013A4C0
     /* 3A83C 0013A6BC 9001A0E7 */  swc1       $f0, 0x190($sp)
     /* 3A840 0013A6C0 02081446 */  mul.s      $f0, $f1, $f20
     /* 3A844 0013A6C4 06B30046 */  mov.s      $f12, $f22
-    /* 3A848 0013A6C8 9AEC140C */  jal        func_0053B268
+    /* 3A848 0013A6C8 9AEC140C */  jal        sinf
     /* 3A84C 0013A6CC 9401A0E7 */   swc1      $f0, 0x194($sp)
     /* 3A850 0013A6D0 02A80046 */  mul.s      $f0, $f21, $f0
     /* 3A854 0013A6D4 40191100 */  sll        $v1, $s1, 5
@@ -295,7 +295,7 @@ glabel func_0013A4C0
     /* 3AA94 0013A914 6080090C */  jal        func_00260180
     /* 3AA98 0013A918 2D200002 */   daddu     $a0, $s0, $zero
     /* 3AA9C 0013A91C 1400058E */  lw         $a1, 0x14($s0)
-    /* 3AAA0 0013A920 EC7E090C */  jal        func_0025FBB0
+    /* 3AAA0 0013A920 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3AAA4 0013A924 04000426 */   addiu     $a0, $s0, 0x4
   .L0013A928:
     /* 3AAA8 0013A928 1400028E */  lw         $v0, 0x14($s0)

@@ -12,14 +12,14 @@ nonmatching func_00658FD0, 0xBC
 glabel func_00658FD0
     /* 559150 00658FD0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 559154 00658FD4 7000043C */  lui        $a0, %hi(D_00701FE0)
-    /* 559158 00658FD8 2700053C */  lui        $a1, %hi(func_0026F560)
-    /* 55915C 00658FDC 1200063C */  lui        $a2, %hi(func_0011EC80)
+    /* 559158 00658FD8 2700053C */  lui        $a1, %hi(__ct__5CRGBAFv)
+    /* 55915C 00658FDC 1200063C */  lui        $a2, %hi(__dt__5CRGBAFv)
     /* 559160 00658FE0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 559164 00658FE4 E01F8424 */  addiu      $a0, $a0, %lo(D_00701FE0)
-    /* 559168 00658FE8 60F5A524 */  addiu      $a1, $a1, %lo(func_0026F560)
-    /* 55916C 00658FEC 80ECC624 */  addiu      $a2, $a2, %lo(func_0011EC80)
+    /* 559168 00658FE8 60F5A524 */  addiu      $a1, $a1, %lo(__ct__5CRGBAFv)
+    /* 55916C 00658FEC 80ECC624 */  addiu      $a2, $a2, %lo(__dt__5CRGBAFv)
     /* 559170 00658FF0 04000724 */  addiu      $a3, $zero, 0x4
-    /* 559174 00658FF4 1859150C */  jal        func_00556460
+    /* 559174 00658FF4 1859150C */  jal        __construct_array
     /* 559178 00658FF8 06000824 */   addiu     $t0, $zero, 0x6
     /* 55917C 00658FFC 7000043C */  lui        $a0, %hi(D_00702000)
     /* 559180 00659000 2700053C */  lui        $a1, %hi(func_0026F550)
@@ -27,7 +27,7 @@ glabel func_00658FD0
     /* 559188 00659008 50F5A524 */  addiu      $a1, $a1, %lo(func_0026F550)
     /* 55918C 0065900C 2D300000 */  daddu      $a2, $zero, $zero
     /* 559190 00659010 28000724 */  addiu      $a3, $zero, 0x28
-    /* 559194 00659014 1859150C */  jal        func_00556460
+    /* 559194 00659014 1859150C */  jal        __construct_array
     /* 559198 00659018 AF000824 */   addiu     $t0, $zero, 0xAF
     /* 55919C 0065901C 0F00033C */  lui        $v1, (0xF4240 >> 16)
     /* 5591A0 00659020 F0FF023C */  lui        $v0, (0xFFF0BDC0 >> 16)
@@ -52,7 +52,7 @@ glabel func_00658FD0
     /* 5591EC 0065906C 7000013C */  lui        $at, %hi(D_00703B68)
     /* 5591F0 00659070 683B20E4 */  swc1       $f0, %lo(D_00703B68)($at)
     /* 5591F4 00659074 7000013C */  lui        $at, %hi(D_00703B64)
-    /* 5591F8 00659078 1859150C */  jal        func_00556460
+    /* 5591F8 00659078 1859150C */  jal        __construct_array
     /* 5591FC 0065907C 643B20E4 */   swc1      $f0, %lo(D_00703B64)($at)
     /* 559200 00659080 0000BFDF */  ld         $ra, 0x0($sp)
     /* 559204 00659084 0800E003 */  jr         $ra

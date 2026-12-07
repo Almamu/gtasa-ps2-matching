@@ -84,7 +84,7 @@ glabel func_00586410
     /* 486690 00586510 2D380000 */  daddu      $a3, $zero, $zero
     /* 486694 00586514 FF000824 */  addiu      $t0, $zero, 0xFF
     /* 486698 00586518 008280C7 */  lwc1       $f0, %gp_rel(D_006633F0)($gp)
-    /* 48669C 0058651C 38B1040C */  jal        func_0012C4E0
+    /* 48669C 0058651C 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 4866A0 00586520 02630046 */   mul.s     $f12, $f12, $f0
     /* 4866A4 00586524 3000BFDF */  ld         $ra, 0x30($sp)
     /* 4866A8 00586528 2000B27B */  lq         $s2, 0x20($sp)

@@ -113,7 +113,7 @@ glabel func_0040AC30
   .L0040ADA8:
     /* 30AF28 0040ADA8 34000012 */  beqz       $s0, .L0040AE7C
     /* 30AF2C 0040ADAC 00000000 */   nop
-    /* 30AF30 0040ADB0 1C1E0C0C */  jal        func_00307870
+    /* 30AF30 0040ADB0 1C1E0C0C */  jal        NoPolice__10CCullZonesFv
     /* 30AF34 0040ADB4 00000000 */   nop
     /* 30AF38 0040ADB8 0D004014 */  bnez       $v0, .L0040ADF0
     /* 30AF3C 0040ADBC 00000000 */   nop

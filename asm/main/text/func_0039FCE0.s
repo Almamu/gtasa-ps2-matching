@@ -29,10 +29,10 @@ glabel func_0039FCE0
     /* 29FEA0 0039FD20 03000010 */  b          .L0039FD30
     /* 29FEA4 0039FD24 2F004490 */   lbu       $a0, 0x2F($v0)
   .L0039FD28:
-    /* 29FEA8 0039FD28 7807848F */  lw         $a0, %gp_rel(D_0066B968)($gp)
+    /* 29FEA8 0039FD28 7807848F */  lw         $a0, %gp_rel(currArea__5CGame)($gp)
     /* 29FEAC 0039FD2C 00000000 */  nop
   .L0039FD30:
-    /* 29FEB0 0039FD30 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* 29FEB0 0039FD30 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 29FEB4 0039FD34 76008314 */  bne        $a0, $v1, .L0039FF10
     /* 29FEB8 0039FD38 00000000 */   nop
     /* 29FEBC 0039FD3C 4C90090C */  jal        func_00264130
@@ -43,11 +43,11 @@ glabel func_0039FCE0
     /* 29FED0 0039FD50 03000010 */  b          .L0039FD60
     /* 29FED4 0039FD54 301282AF */   sw        $v0, %gp_rel(D_0066C420)($gp)
   .L0039FD58:
-    /* 29FED8 0039FD58 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 29FED8 0039FD58 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 29FEDC 0039FD5C 301282AF */  sw         $v0, %gp_rel(D_0066C420)($gp)
   .L0039FD60:
     /* 29FEE0 0039FD60 3012838F */  lw         $v1, %gp_rel(D_0066C420)($gp)
-    /* 29FEE4 0039FD64 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 29FEE4 0039FD64 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 29FEE8 0039FD68 0D006214 */  bne        $v1, $v0, .L0039FDA0
     /* 29FEEC 0039FD6C 00000000 */   nop
     /* 29FEF0 0039FD70 000080C6 */  lwc1       $f0, 0x0($s4)
@@ -151,7 +151,7 @@ glabel func_0039FCE0
   .L0039FED8:
     /* 2A0058 0039FED8 20EE090C */  jal        func_0027B880
     /* 2A005C 0039FEDC 00000000 */   nop
-    /* 2A0060 0039FEE0 800F0B0C */  jal        func_002C3E00
+    /* 2A0060 0039FEE0 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 2A0064 0039FEE4 01000424 */   addiu     $a0, $zero, 0x1
     /* 2A0068 0039FEE8 34EE090C */  jal        func_0027B8D0
     /* 2A006C 0039FEEC 00000000 */   nop

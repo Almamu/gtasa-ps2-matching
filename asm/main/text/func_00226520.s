@@ -25,7 +25,7 @@ glabel func_00226520
     /* 1266D0 00226550 08000145 */  bc1t       .L00226574
     /* 1266D4 00226554 00000000 */   nop
     /* 1266D8 00226558 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 1266DC 0022655C B09A80A3 */  sb         $zero, %gp_rel(D_00664CA0)($gp)
+    /* 1266DC 0022655C B09A80A3 */  sb         $zero, %gp_rel(bCamCollideWithPeds__10CCollision)($gp)
     /* 1266E0 00226560 B49A83AF */  sw         $v1, %gp_rel(D_00664CA4)($gp)
     /* 1266E4 00226564 01000324 */  addiu      $v1, $zero, 0x1
     /* 1266E8 00226568 A89A80A3 */  sb         $zero, %gp_rel(D_00664C98)($gp)
@@ -35,7 +35,7 @@ glabel func_00226520
     /* 1266F4 00226574 248880C7 */  lwc1       $f0, %gp_rel(D_00663A14)($gp)
     /* 1266F8 00226578 01000324 */  addiu      $v1, $zero, 0x1
     /* 1266FC 0022657C A49A83A3 */  sb         $v1, %gp_rel(D_00664C94)($gp)
-    /* 126700 00226580 B09A83A3 */  sb         $v1, %gp_rel(D_00664CA0)($gp)
+    /* 126700 00226580 B09A83A3 */  sb         $v1, %gp_rel(bCamCollideWithPeds__10CCollision)($gp)
     /* 126704 00226584 A89A83A3 */  sb         $v1, %gp_rel(D_00664C98)($gp)
     /* 126708 00226588 B49A80E7 */  swc1       $f0, %gp_rel(D_00664CA4)($gp)
   .L0022658C:

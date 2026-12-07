@@ -99,7 +99,7 @@ glabel func_002B87A0
     /* 1B8A64 002B88E4 00608044 */  mtc1       $zero, $f12
     /* 1B8A68 002B88E8 00000000 */  nop
     /* 1B8A6C 002B88EC 46630046 */  mov.s      $f13, $f12
-    /* 1B8A70 002B88F0 F03B040C */  jal        func_0010EFC0
+    /* 1B8A70 002B88F0 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 1B8A74 002B88F4 86630046 */   mov.s     $f14, $f12
     /* 1B8A78 002B88F8 D000A293 */  lbu        $v0, 0xD0($sp)
     /* 1B8A7C 002B88FC 07FF0824 */  addiu      $t0, $zero, -0xF9

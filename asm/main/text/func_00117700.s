@@ -45,9 +45,9 @@ glabel func_00117700
     /* 17900 00117780 0000428C */  lw         $v0, 0x0($v0)
     /* 17904 00117784 09F84000 */  jalr       $v0
     /* 17908 00117788 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1790C 0011778C 6800033C */  lui        $v1, %hi(D_00683F80)
+    /* 1790C 0011778C 6800033C */  lui        $v1, %hi(aStaticShadows__8CShadows)
     /* 17910 00117790 2D200000 */  daddu      $a0, $zero, $zero
-    /* 17914 00117794 803F6324 */  addiu      $v1, $v1, %lo(D_00683F80)
+    /* 17914 00117794 803F6324 */  addiu      $v1, $v1, %lo(aStaticShadows__8CShadows)
   .L00117798:
     /* 17918 00117798 3B0060A0 */  sb         $zero, 0x3B($v1)
     /* 1791C 0011779C 7B0060A0 */  sb         $zero, 0x7B($v1)
@@ -61,9 +61,9 @@ glabel func_00117700
     /* 1793C 001177BC FB0160A0 */  sb         $zero, 0x1FB($v1)
     /* 17940 001177C0 F5FF4014 */  bnez       $v0, .L00117798
     /* 17944 001177C4 00026324 */   addiu     $v1, $v1, 0x200
-    /* 17948 001177C8 6800023C */  lui        $v0, %hi(D_00683F80)
+    /* 17948 001177C8 6800023C */  lui        $v0, %hi(aStaticShadows__8CShadows)
     /* 1794C 001177CC E000A0AF */  sw         $zero, 0xE0($sp)
-    /* 17950 001177D0 803F4224 */  addiu      $v0, $v0, %lo(D_00683F80)
+    /* 17950 001177D0 803F4224 */  addiu      $v0, $v0, %lo(aStaticShadows__8CShadows)
     /* 17954 001177D4 F400B527 */  addiu      $s5, $sp, 0xF4
     /* 17958 001177D8 C000A2AF */  sw         $v0, 0xC0($sp)
     /* 1795C 001177DC 4301B627 */  addiu      $s6, $sp, 0x143
@@ -140,8 +140,8 @@ glabel func_00117700
     /* 17A64 001178E4 06012010 */  beqz       $at, .L00117D00
     /* 17A68 001178E8 D000A2AF */   sw        $v0, 0xD0($sp)
     /* 17A6C 001178EC 80190200 */  sll        $v1, $v0, 6
-    /* 17A70 001178F0 6800023C */  lui        $v0, %hi(D_00683F80)
-    /* 17A74 001178F4 803F4224 */  addiu      $v0, $v0, %lo(D_00683F80)
+    /* 17A70 001178F0 6800023C */  lui        $v0, %hi(aStaticShadows__8CShadows)
+    /* 17A74 001178F4 803F4224 */  addiu      $v0, $v0, %lo(aStaticShadows__8CShadows)
     /* 17A78 001178F8 21104300 */  addu       $v0, $v0, $v1
     /* 17A7C 001178FC A000A2AF */  sw         $v0, 0xA0($sp)
   .L00117900:

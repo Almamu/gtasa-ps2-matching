@@ -99,7 +99,7 @@ glabel func_003F71B0
     /* 2F7480 003F7300 04000624 */  addiu      $a2, $zero, 0x4
     /* 2F7484 003F7304 2D380000 */  daddu      $a3, $zero, $zero
     /* 2F7488 003F7308 B404628C */  lw         $v0, 0x4B4($v1)
-    /* 2F748C 003F730C 9C7E110C */  jal        func_0045FA70
+    /* 2F748C 003F730C 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 2F7490 003F7310 04004424 */   addiu     $a0, $v0, 0x4
   .L003F7314:
     /* 2F7494 003F7314 2000BFDF */  ld         $ra, 0x20($sp)

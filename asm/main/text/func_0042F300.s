@@ -11,16 +11,16 @@ nonmatching func_0042F300, 0x44
 
 glabel func_0042F300
     /* 32F480 0042F300 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 32F484 0042F304 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 32F484 0042F304 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 32F488 0042F308 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 32F48C 0042F30C 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 32F48C 0042F30C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 32F490 0042F310 0000B07F */  sq         $s0, 0x0($sp)
     /* 32F494 0042F314 CCEB130C */  jal        func_004FAF30
     /* 32F498 0042F318 2D80A000 */   daddu     $s0, $a1, $zero
     /* 32F49C 0042F31C 05004010 */  beqz       $v0, .L0042F334
-    /* 32F4A0 0042F320 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 32F4A0 0042F320 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 32F4A4 0042F324 2D280002 */  daddu      $a1, $s0, $zero
-    /* 32F4A8 0042F328 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 32F4A8 0042F328 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 32F4AC 0042F32C F8EB130C */  jal        func_004FAFE0
     /* 32F4B0 0042F330 FA000624 */   addiu     $a2, $zero, 0xFA
   .L0042F334:

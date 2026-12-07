@@ -179,7 +179,7 @@ glabel func_001A3900
     /* A3CCC 001A3B4C 21105D00 */  addu       $v0, $v0, $sp
     /* A3CD0 001A3B50 50005124 */  addiu      $s1, $v0, 0x50
     /* A3CD4 001A3B54 0000258E */  lw         $a1, 0x0($s1)
-    /* A3CD8 001A3B58 3409040C */  jal        func_001024D0
+    /* A3CD8 001A3B58 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* A3CDC 001A3B5C 1800048E */   lw        $a0, 0x18($s0)
     /* A3CE0 001A3B60 2D984000 */  daddu      $s3, $v0, $zero
     /* A3CE4 001A3B64 18006012 */  beqz       $s3, .L001A3BC8
@@ -222,7 +222,7 @@ glabel func_001A3900
     /* A3D70 001A3BF0 6868060C */  jal        func_0019A1A0
     /* A3D74 001A3BF4 2D200002 */   daddu     $a0, $s0, $zero
     /* A3D78 001A3BF8 2D202002 */  daddu      $a0, $s1, $zero
-    /* A3D7C 001A3BFC 2C04050C */  jal        func_001410B0
+    /* A3D7C 001A3BFC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* A3D80 001A3C00 2D284000 */   daddu     $a1, $v0, $zero
     /* A3D84 001A3C04 0000438C */  lw         $v1, 0x0($v0)
     /* A3D88 001A3C08 2D980000 */  daddu      $s3, $zero, $zero

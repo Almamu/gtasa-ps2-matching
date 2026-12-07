@@ -16,7 +16,7 @@ glabel func_00580AC0
     /* 480C4C 00580ACC 2D808000 */  daddu      $s0, $a0, $zero
     /* 480C50 00580AD0 CC08160C */  jal        func_00582330
     /* 480C54 00580AD4 D8040426 */   addiu     $a0, $s0, 0x4D8
-    /* 480C58 00580AD8 3058160C */  jal        func_005960C0
+    /* 480C58 00580AD8 3058160C */  jal        Initialise__20CAEWeaponAudioEntityFv
     /* 480C5C 00580ADC A0190426 */   addiu     $a0, $s0, 0x19A0
     /* 480C60 00580AE0 1000BFDF */  ld         $ra, 0x10($sp)
     /* 480C64 00580AE4 0000B07B */  lq         $s0, 0x0($sp)

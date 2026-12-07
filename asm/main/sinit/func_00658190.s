@@ -16,6 +16,6 @@ glabel func_00658190
     /* 55831C 0065819C 002DA524 */  addiu      $a1, $a1, %lo(func_00132D00)
     /* 558320 006581A0 2D300000 */  daddu      $a2, $zero, $zero
     /* 558324 006581A4 24000724 */  addiu      $a3, $zero, 0x24
-    /* 558328 006581A8 18591508 */  j          func_00556460
+    /* 558328 006581A8 18591508 */  j          __construct_array
     /* 55832C 006581AC 20000824 */   addiu     $t0, $zero, 0x20
 endlabel func_00658190

@@ -39,13 +39,13 @@ glabel func_004678D0
     /* 367AB0 00467930 3800248E */  lw         $a0, 0x38($s1)
     /* 367AB4 00467934 03008010 */  beqz       $a0, .L00467944
     /* 367AB8 00467938 38002526 */   addiu     $a1, $s1, 0x38
-    /* 367ABC 0046793C 10AF0B0C */  jal        func_002EBC40
+    /* 367ABC 0046793C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 367AC0 00467940 00000000 */   nop
   .L00467944:
     /* 367AC4 00467944 2000248E */  lw         $a0, 0x20($s1)
     /* 367AC8 00467948 03008010 */  beqz       $a0, .L00467958
     /* 367ACC 0046794C 20002526 */   addiu     $a1, $s1, 0x20
-    /* 367AD0 00467950 10AF0B0C */  jal        func_002EBC40
+    /* 367AD0 00467950 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 367AD4 00467954 00000000 */   nop
   .L00467958:
     /* 367AD8 00467958 2D202002 */  daddu      $a0, $s1, $zero

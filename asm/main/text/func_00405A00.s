@@ -11,7 +11,7 @@ nonmatching func_00405A00, 0x98
 
 glabel func_00405A00
     /* 305B80 00405A00 4C8382C7 */  lwc1       $f2, %gp_rel(D_0066353C)($gp)
-    /* 305B84 00405A04 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 305B84 00405A04 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 305B88 00405A08 0400A3C4 */  lwc1       $f3, 0x4($a1)
     /* 305B8C 00405A0C 180081C4 */  lwc1       $f1, 0x18($a0)
     /* 305B90 00405A10 02110046 */  mul.s      $f4, $f2, $f0

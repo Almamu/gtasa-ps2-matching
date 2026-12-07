@@ -537,7 +537,7 @@ glabel func_002FB4C0
     /* 1FBDB8 002FBC38 2D580000 */   daddu     $t3, $zero, $zero
     /* 1FBDBC 002FBC3C 00000000 */  nop
   .L002FBC40:
-    /* 1FBDC0 002FBC40 1C1E0C0C */  jal        func_00307870
+    /* 1FBDC0 002FBC40 1C1E0C0C */  jal        NoPolice__10CCullZonesFv
     /* 1FBDC4 002FBC44 00000000 */   nop
     /* 1FBDC8 002FBC48 07004010 */  beqz       $v0, .L002FBC68
     /* 1FBDCC 002FBC4C 00000000 */   nop
@@ -798,7 +798,7 @@ glabel func_002FB4C0
     /* 1FC198 002FC018 220A62A0 */  sb         $v0, 0xA22($v1)
     /* 1FC19C 002FC01C 2D282002 */  daddu      $a1, $s1, $zero
     /* 1FC1A0 002FC020 1400338E */  lw         $s3, 0x14($s1)
-    /* 1FC1A4 002FC024 A8FE0B0C */  jal        func_002FFAA0
+    /* 1FC1A4 002FC024 A8FE0B0C */  jal        FindSwatPositionRelativeToHeli__5CHeliFi
     /* 1FC1A8 002FC028 2D304002 */   daddu     $a2, $s2, $zero
     /* 1FC1AC 002FC02C 2D286002 */  daddu      $a1, $s3, $zero
     /* 1FC1B0 002FC030 B000A427 */  addiu      $a0, $sp, 0xB0
@@ -818,7 +818,7 @@ glabel func_002FB4C0
     /* 1FC1E8 002FC068 19004014 */  bnez       $v0, .L002FC0D0
     /* 1FC1EC 002FC06C 8000A427 */   addiu     $a0, $sp, 0x80
     /* 1FC1F0 002FC070 2D282002 */  daddu      $a1, $s1, $zero
-    /* 1FC1F4 002FC074 A8FE0B0C */  jal        func_002FFAA0
+    /* 1FC1F4 002FC074 A8FE0B0C */  jal        FindSwatPositionRelativeToHeli__5CHeliFi
     /* 1FC1F8 002FC078 2D304002 */   daddu     $a2, $s2, $zero
     /* 1FC1FC 002FC07C 8800A2C7 */  lwc1       $f2, 0x88($sp)
     /* 1FC200 002FC080 4C3D023C */  lui        $v0, (0x3D4CCCCD >> 16)
@@ -857,7 +857,7 @@ glabel func_002FB4C0
     /* 1FC27C 002FC0FC 01006330 */  andi       $v1, $v1, 0x1
     /* 1FC280 002FC100 29006010 */  beqz       $v1, .L002FC1A8
     /* 1FC284 002FC104 00000000 */   nop
-    /* 1FC288 002FC108 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 1FC288 002FC108 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1FC28C 002FC10C 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 1FC290 002FC110 00108244 */  mtc1       $v0, $f2
     /* 1FC294 002FC114 2041023C */  lui        $v0, (0x41200000 >> 16)

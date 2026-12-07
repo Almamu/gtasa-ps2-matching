@@ -68,7 +68,7 @@ glabel func_0052ADA0
     /* 42AFE8 0052AE68 8700043C */  lui        $a0, %hi(D_0086BE80)
     /* 42AFEC 0052AE6C 2D284000 */  daddu      $a1, $v0, $zero
     /* 42AFF0 0052AE70 80BE8424 */  addiu      $a0, $a0, %lo(D_0086BE80)
-    /* 42AFF4 0052AE74 96D40C0C */  jal        func_00335258
+    /* 42AFF4 0052AE74 96D40C0C */  jal        RwMatrixMultiply
     /* 42AFF8 0052AE78 6000A627 */   addiu     $a2, $sp, 0x60
     /* 42AFFC 0052AE7C 06000010 */  b          .L0052AE98
     /* 42B000 0052AE80 00000000 */   nop

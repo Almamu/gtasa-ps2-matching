@@ -16,7 +16,7 @@ glabel func_0018AB80
     /* 8AD0C 0018AB8C 2000B27F */  sq         $s2, 0x20($sp)
     /* 8AD10 0018AB90 1000B17F */  sq         $s1, 0x10($sp)
     /* 8AD14 0018AB94 0000B07F */  sq         $s0, 0x0($sp)
-    /* 8AD18 0018AB98 60038297 */  lhu        $v0, %gp_rel(D_0066B550)($gp)
+    /* 8AD18 0018AB98 60038297 */  lhu        $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 8AD1C 0018AB9C 96004228 */  slti       $v0, $v0, 0x96
     /* 8AD20 0018ABA0 03004014 */  bnez       $v0, .L0018ABB0
     /* 8AD24 0018ABA4 2D988000 */   daddu     $s3, $a0, $zero
@@ -59,7 +59,7 @@ glabel func_0018AB80
     /* 8ADA0 0018AC20 07000524 */  addiu      $a1, $zero, 0x7
     /* 8ADA4 0018AC24 00000000 */  nop
   .L0018AC28:
-    /* 8ADA8 0018AC28 60038297 */  lhu        $v0, %gp_rel(D_0066B550)($gp)
+    /* 8ADA8 0018AC28 60038297 */  lhu        $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 8ADAC 0018AC2C 91004228 */  slti       $v0, $v0, 0x91
     /* 8ADB0 0018AC30 17004014 */  bnez       $v0, .L0018AC90
     /* 8ADB4 0018AC34 2D100000 */   daddu     $v0, $zero, $zero
@@ -192,7 +192,7 @@ glabel func_0018AB80
     /* 8AF60 0018ADE0 00000000 */   nop
     /* 8AF64 0018ADE4 00000000 */  nop
   .L0018ADE8:
-    /* 8AF68 0018ADE8 C47E090C */  jal        func_0025FB10
+    /* 8AF68 0018ADE8 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 8AF6C 0018ADEC 04000426 */   addiu     $a0, $s0, 0x4
   .L0018ADF0:
     /* 8AF70 0018ADF0 440000AE */  sw         $zero, 0x44($s0)
@@ -208,14 +208,14 @@ glabel func_0018AB80
     /* 8AF98 0018AE18 1800398F */  lw         $t9, 0x18($t9)
     /* 8AF9C 0018AE1C 09F82003 */  jalr       $t9
     /* 8AFA0 0018AE20 2D200002 */   daddu     $a0, $s0, $zero
-    /* 8AFA4 0018AE24 60038597 */  lhu        $a1, %gp_rel(D_0066B550)($gp)
+    /* 8AFA4 0018AE24 60038597 */  lhu        $a1, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 8AFA8 0018AE28 9302023C */  lui        $v0, (0x2932E00 >> 16)
     /* 8AFAC 0018AE2C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8AFB0 0018AE30 002E4234 */  ori        $v0, $v0, (0x2932E00 & 0xFFFF)
     /* 8AFB4 0018AE34 2D200002 */  daddu      $a0, $s0, $zero
     /* 8AFB8 0018AE38 0100A524 */  addiu      $a1, $a1, 0x1
     /* 8AFBC 0018AE3C 21106200 */  addu       $v0, $v1, $v0
-    /* 8AFC0 0018AE40 600385A7 */  sh         $a1, %gp_rel(D_0066B550)($gp)
+    /* 8AFC0 0018AE40 600385A7 */  sh         $a1, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 8AFC4 0018AE44 E4F7090C */  jal        func_0027DF90
     /* 8AFC8 0018AE48 4C0102AE */   sw        $v0, 0x14C($s0)
     /* 8AFCC 0018AE4C 2D100002 */  daddu      $v0, $s0, $zero

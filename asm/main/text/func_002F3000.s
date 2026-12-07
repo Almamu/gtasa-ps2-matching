@@ -17,7 +17,7 @@ glabel func_002F3000
     /* 1F3190 002F3010 280F848F */  lw         $a0, %gp_rel(D_0066C118)($gp)
     /* 1F3194 002F3014 04008010 */  beqz       $a0, .L002F3028
     /* 1F3198 002F3018 00000000 */   nop
-    /* 1F319C 002F301C 64190D0C */  jal        func_00346590
+    /* 1F319C 002F301C 64190D0C */  jal        RwTextureDestroy
     /* 1F31A0 002F3020 00000000 */   nop
     /* 1F31A4 002F3024 280F80AF */  sw         $zero, %gp_rel(D_0066C118)($gp)
   .L002F3028:

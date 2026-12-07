@@ -28,7 +28,7 @@ glabel func_00489BE0
     /* 389D9C 00489C1C 1000A010 */  beqz       $a1, .L00489C60
     /* 389DA0 00489C20 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 389DA4 00489C24 0A000010 */  b          .L00489C50
-    /* 389DA8 00489C28 4013848F */   lw        $a0, %gp_rel(D_0066C530)($gp)
+    /* 389DA8 00489C28 4013848F */   lw        $a0, %gp_rel(m_CloseColEntListHead__9CPlantMgr)($gp)
     /* 389DAC 00489C2C 00000000 */  nop
   .L00489C30:
     /* 389DB0 00489C30 0000828C */  lw         $v0, 0x0($a0)
@@ -47,7 +47,7 @@ glabel func_00489BE0
     /* 389DDC 00489C5C 00000000 */   nop
   .L00489C60:
     /* 389DE0 00489C60 59000010 */  b          .L00489DC8
-    /* 389DE4 00489C64 4013938F */   lw        $s3, %gp_rel(D_0066C530)($gp)
+    /* 389DE4 00489C64 4013938F */   lw        $s3, %gp_rel(m_CloseColEntListHead__9CPlantMgr)($gp)
   .L00489C68:
     /* 389DE8 00489C68 0000718E */  lw         $s1, 0x0($s3)
     /* 389DEC 00489C6C 06002016 */  bnez       $s1, .L00489C88
@@ -124,7 +124,7 @@ glabel func_00489BE0
     /* 389EF8 00489D78 0F000045 */  bc1f       .L00489DB8
     /* 389EFC 00489D7C 00000000 */   nop
     /* 389F00 00489D80 0000638E */  lw         $v1, 0x0($s3)
-    /* 389F04 00489D84 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 389F04 00489D84 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 389F08 00489D88 2F006390 */  lbu        $v1, 0x2F($v1)
     /* 389F0C 00489D8C 04006210 */  beq        $v1, $v0, .L00489DA0
     /* 389F10 00489D90 0D000224 */   addiu     $v0, $zero, 0xD
@@ -381,7 +381,7 @@ glabel func_00489BE0
     /* 38A28C 0048A10C 0400318E */   lw        $s1, 0x4($s1)
     /* 38A290 0048A110 2C0003A6 */  sh         $v1, 0x2C($s0)
     /* 38A294 0048A114 2F000392 */  lbu        $v1, 0x2F($s0)
-    /* 38A298 0048A118 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 38A298 0048A118 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 38A29C 0048A11C 04006210 */  beq        $v1, $v0, .L0048A130
     /* 38A2A0 0048A120 0D000224 */   addiu     $v0, $zero, 0xD
     /* 38A2A4 0048A124 04006214 */  bne        $v1, $v0, .L0048A138

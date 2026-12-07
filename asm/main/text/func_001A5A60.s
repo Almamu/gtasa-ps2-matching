@@ -69,7 +69,7 @@ glabel func_001A5A60
     /* A5CB0 001A5B30 7068060C */  jal        func_0019A1C0
     /* A5CB4 001A5B34 2D204002 */   daddu     $a0, $s2, $zero
     /* A5CB8 001A5B38 2D206002 */  daddu      $a0, $s3, $zero
-    /* A5CBC 001A5B3C 2C04050C */  jal        func_001410B0
+    /* A5CBC 001A5B3C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* A5CC0 001A5B40 2D284000 */   daddu     $a1, $v0, $zero
     /* A5CC4 001A5B44 040040C4 */  lwc1       $f0, 0x4($v0)
     /* A5CC8 001A5B48 02A00046 */  mul.s      $f0, $f20, $f0

@@ -27,7 +27,7 @@ glabel func_0089F4D0
   .L0089F508:
     /* 11B88 0089F508 FC050426 */  addiu      $a0, $s0, 0x5FC
     /* 11B8C 0089F50C 10002526 */  addiu      $a1, $s1, 0x10
-    /* 11B90 0089F510 DC4F0F0C */  jal        func_003D3F70
+    /* 11B90 0089F510 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 11B94 0089F514 1C0032A2 */   sb        $s2, 0x1C($s1)
     /* 11B98 0089F518 01005226 */  addiu      $s2, $s2, 0x1
     /* 11B9C 0089F51C 0800422A */  slti       $v0, $s2, 0x8

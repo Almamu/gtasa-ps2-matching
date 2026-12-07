@@ -22,22 +22,22 @@ glabel func_0041BAF0
     /* 31BC94 0041BB14 09006010 */  beqz       $v1, .L0041BB3C
     /* 31BC98 0041BB18 00000000 */   nop
     /* 31BC9C 0041BB1C 7AC4023C */  lui        $v0, (0xC47A0000 >> 16)
-    /* 31BCA0 0041BB20 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 31BCA0 0041BB20 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 31BCA4 0041BB24 180062AC */  sw         $v0, 0x18($v1)
-    /* 31BCA8 0041BB28 D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
+    /* 31BCA8 0041BB28 D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 31BCAC 0041BB2C 1000248E */  lw         $a0, 0x10($s1)
-    /* 31BCB0 0041BB30 D02A040C */  jal        func_0010AB40
+    /* 31BCB0 0041BB30 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 31BCB4 0041BB34 2D300000 */   daddu     $a2, $zero, $zero
     /* 31BCB8 0041BB38 100020AE */  sw         $zero, 0x10($s1)
   .L0041BB3C:
-    /* 31BCBC 0041BB3C 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 31BCBC 0041BB3C 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 31BCC0 0041BB40 2D280002 */  daddu      $a1, $s0, $zero
     /* 31BCC4 0041BB44 CCEB130C */  jal        func_004FAF30
-    /* 31BCC8 0041BB48 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 31BCC8 0041BB48 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 31BCCC 0041BB4C 05004010 */  beqz       $v0, .L0041BB64
-    /* 31BCD0 0041BB50 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 31BCD0 0041BB50 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 31BCD4 0041BB54 2D280002 */  daddu      $a1, $s0, $zero
-    /* 31BCD8 0041BB58 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 31BCD8 0041BB58 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 31BCDC 0041BB5C F8EB130C */  jal        func_004FAFE0
     /* 31BCE0 0041BB60 EE020624 */   addiu     $a2, $zero, 0x2EE
   .L0041BB64:

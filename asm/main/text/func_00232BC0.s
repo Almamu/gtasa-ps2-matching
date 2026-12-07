@@ -49,7 +49,7 @@ glabel func_00232BC0
     /* 132DCC 00232C4C 6080090C */  jal        func_00260180
     /* 132DD0 00232C50 00000000 */   nop
     /* 132DD4 00232C54 1400A58E */  lw         $a1, 0x14($s5)
-    /* 132DD8 00232C58 EC7E090C */  jal        func_0025FBB0
+    /* 132DD8 00232C58 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 132DDC 00232C5C 0400A426 */   addiu     $a0, $s5, 0x4
   .L00232C60:
     /* 132DE0 00232C60 1400A58E */  lw         $a1, 0x14($s5)

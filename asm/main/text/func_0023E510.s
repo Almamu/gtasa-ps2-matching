@@ -38,7 +38,7 @@ glabel func_0023E510
     /* 13E6F0 0023E570 FF004530 */  andi       $a1, $v0, 0xFF
     /* 13E6F4 0023E574 FF000824 */  addiu      $t0, $zero, 0xFF
     /* 13E6F8 0023E578 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 13E6FC 0023E57C 2C950A0C */  jal        func_002A54B0
+    /* 13E6FC 0023E57C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 13E700 0023E580 2D38A000 */   daddu     $a3, $a1, $zero
     /* 13E704 0023E584 7CA20A0C */  jal        func_002A89F0
     /* 13E708 0023E588 5C00A427 */   addiu     $a0, $sp, 0x5C
@@ -46,7 +46,7 @@ glabel func_0023E510
     /* 13E710 0023E590 2D280000 */  daddu      $a1, $zero, $zero
     /* 13E714 0023E594 2D300000 */  daddu      $a2, $zero, $zero
     /* 13E718 0023E598 2D380000 */  daddu      $a3, $zero, $zero
-    /* 13E71C 0023E59C 2C950A0C */  jal        func_002A54B0
+    /* 13E71C 0023E59C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 13E720 0023E5A0 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 13E724 0023E5A4 E4A20A0C */  jal        func_002A8B90
     /* 13E728 0023E5A8 5800A427 */   addiu     $a0, $sp, 0x58

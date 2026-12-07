@@ -125,7 +125,7 @@ glabel func_0044E780
     /* 34EAA4 0044E924 00000000 */  nop
   .L0044E928:
     /* 34EAA8 0044E928 443B023C */  lui        $v0, (0x3B449BA6 >> 16)
-    /* 34EAAC 0044E92C 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 34EAAC 0044E92C 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 34EAB0 0044E930 A69B4234 */  ori        $v0, $v0, (0x3B449BA6 & 0xFFFF)
     /* 34EAB4 0044E934 00088244 */  mtc1       $v0, $f1
     /* 34EAB8 0044E938 4000A527 */  addiu      $a1, $sp, 0x40
@@ -157,7 +157,7 @@ glabel func_0044E780
     /* 34EB1C 0044E99C 00000000 */  nop
   .L0044E9A0:
     /* 34EB20 0044E9A0 4CBD023C */  lui        $v0, (0xBD4CCCCD >> 16)
-    /* 34EB24 0044E9A4 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 34EB24 0044E9A4 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 34EB28 0044E9A8 CDCC4334 */  ori        $v1, $v0, (0xBD4CCCCD & 0xFFFF)
     /* 34EB2C 0044E9AC 00088344 */  mtc1       $v1, $f1
     /* 34EB30 0044E9B0 F5BC023C */  lui        $v0, (0xBCF5C28F >> 16)

@@ -81,7 +81,7 @@ glabel func_002223D0
     /* 122648 002224C8 5809648E */  lw         $a0, 0x958($s3)
     /* 12264C 002224CC 03008010 */  beqz       $a0, .L002224DC
     /* 122650 002224D0 58096526 */   addiu     $a1, $s3, 0x958
-    /* 122654 002224D4 10AF0B0C */  jal        func_002EBC40
+    /* 122654 002224D4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 122658 002224D8 00000000 */   nop
   .L002224DC:
     /* 12265C 002224DC 580972AE */  sw         $s2, 0x958($s3)

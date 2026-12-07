@@ -355,7 +355,7 @@ glabel func_002FC750
     /* 1FCDB8 002FCC38 2418C400 */  and        $v1, $a2, $a0
     /* 1FCDBC 002FCC3C 25186500 */  or         $v1, $v1, $a1
     /* 1FCDC0 002FCC40 300423A2 */  sb         $v1, 0x430($s1)
-    /* 1FCDC4 002FCC44 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 1FCDC4 002FCC44 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1FCDC8 002FCC48 A80821C6 */  lwc1       $f1, 0x8A8($s1)
     /* 1FCDCC 002FCC4C 02000246 */  mul.s      $f0, $f0, $f2
     /* 1FCDD0 002FCC50 36080046 */  c.le.s     $f1, $f0

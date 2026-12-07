@@ -58,7 +58,7 @@ glabel func_003C7E60
     /* 2C8090 003C7F10 80100300 */  sll        $v0, $v1, 2
     /* 2C8094 003C7F14 2D280000 */  daddu      $a1, $zero, $zero
     /* 2C8098 003C7F18 21104300 */  addu       $v0, $v0, $v1
-    /* 2C809C 003C7F1C 7801040C */  jal        func_001005E0
+    /* 2C809C 003C7F1C 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 2C80A0 003C7F20 80200200 */   sll       $a0, $v0, 2
     /* 2C80A4 003C7F24 080002AE */  sw         $v0, 0x8($s0)
     /* 2C80A8 003C7F28 00000386 */  lh         $v1, 0x0($s0)
@@ -74,7 +74,7 @@ glabel func_003C7E60
     /* 2C80CC 003C7F4C 11004792 */  lbu        $a3, 0x11($s2)
     /* 2C80D0 003C7F50 04004526 */  addiu      $a1, $s2, 0x4
     /* 2C80D4 003C7F54 13004892 */  lbu        $t0, 0x13($s2)
-    /* 2C80D8 003C7F58 38B1040C */  jal        func_0012C4E0
+    /* 2C80D8 003C7F58 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 2C80DC 003C7F5C 21205300 */   addu      $a0, $v0, $s3
     /* 2C80E0 003C7F60 00000386 */  lh         $v1, 0x0($s0)
     /* 2C80E4 003C7F64 01009426 */  addiu      $s4, $s4, 0x1
@@ -139,7 +139,7 @@ glabel func_003C7E60
     /* 2C81B4 003C8034 C0100300 */  sll        $v0, $v1, 3
     /* 2C81B8 003C8038 2D280000 */  daddu      $a1, $zero, $zero
     /* 2C81BC 003C803C 23104300 */  subu       $v0, $v0, $v1
-    /* 2C81C0 003C8040 7801040C */  jal        func_001005E0
+    /* 2C81C0 003C8040 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 2C81C4 003C8044 80200200 */   sll       $a0, $v0, 2
     /* 2C81C8 003C8048 0C0002AE */  sw         $v0, 0xC($s0)
     /* 2C81CC 003C804C 02000386 */  lh         $v1, 0x2($s0)
@@ -154,7 +154,7 @@ glabel func_003C7E60
     /* 2C81EC 003C806C 19004892 */  lbu        $t0, 0x19($s2)
     /* 2C81F0 003C8070 0C004626 */  addiu      $a2, $s2, 0xC
     /* 2C81F4 003C8074 1B004992 */  lbu        $t1, 0x1B($s2)
-    /* 2C81F8 003C8078 607B040C */  jal        func_0011ED80
+    /* 2C81F8 003C8078 607B040C */  jal        Set__7CColBoxFRC7CVectorRC7CVectorUcUcUc
     /* 2C81FC 003C807C 21205400 */   addu      $a0, $v0, $s4
     /* 2C8200 003C8080 02000386 */  lh         $v1, 0x2($s0)
     /* 2C8204 003C8084 01007326 */  addiu      $s3, $s3, 0x1
@@ -174,7 +174,7 @@ glabel func_003C7E60
     /* 2C8234 003C80B4 40101300 */  sll        $v0, $s3, 1
     /* 2C8238 003C80B8 2D280000 */  daddu      $a1, $zero, $zero
     /* 2C823C 003C80BC 21105300 */  addu       $v0, $v0, $s3
-    /* 2C8240 003C80C0 7801040C */  jal        func_001005E0
+    /* 2C8240 003C80C0 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 2C8244 003C80C4 40200200 */   sll       $a0, $v0, 1
     /* 2C8248 003C80C8 2A081300 */  slt        $at, $zero, $s3
     /* 2C824C 003C80CC 140002AE */  sw         $v0, 0x14($s0)
@@ -397,7 +397,7 @@ glabel func_003C7E60
     /* 2C859C 003C841C 22006018 */  blez       $v1, .L003C84A8
     /* 2C85A0 003C8420 04005226 */   addiu     $s2, $s2, 0x4
     /* 2C85A4 003C8424 C0200300 */  sll        $a0, $v1, 3
-    /* 2C85A8 003C8428 7801040C */  jal        func_001005E0
+    /* 2C85A8 003C8428 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 2C85AC 003C842C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2C85B0 003C8430 180002AE */  sw         $v0, 0x18($s0)
     /* 2C85B4 003C8434 2D580000 */  daddu      $t3, $zero, $zero

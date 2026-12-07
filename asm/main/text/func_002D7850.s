@@ -69,7 +69,7 @@ glabel func_002D7850
     /* 1D7AA0 002D7920 1B000010 */  b          .L002D7990
     /* 1D7AA4 002D7924 0000BFDF */   ld        $ra, 0x0($sp)
   .L002D7928:
-    /* 1D7AA8 002D7928 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 1D7AA8 002D7928 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1D7AAC 002D792C 4842033C */  lui        $v1, (0x42480000 >> 16)
     /* 1D7AB0 002D7930 00108344 */  mtc1       $v1, $f2
     /* 1D7AB4 002D7934 004F033C */  lui        $v1, (0x4F000000 >> 16)

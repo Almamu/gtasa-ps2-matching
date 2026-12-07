@@ -21,7 +21,7 @@ glabel func_00466CD0
     /* 366E70 00466CF0 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 366E74 00466CF4 B404A28C */  lw         $v0, 0x4B4($a1)
     /* 366E78 00466CF8 04004424 */  addiu      $a0, $v0, 0x4
-    /* 366E7C 00466CFC C07F110C */  jal        func_0045FF00
+    /* 366E7C 00466CFC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 366E80 00466D00 01000524 */   addiu     $a1, $zero, 0x1
     /* 366E84 00466D04 2D884000 */  daddu      $s1, $v0, $zero
     /* 366E88 00466D08 27012012 */  beqz       $s1, .L004671A8
@@ -106,7 +106,7 @@ glabel func_00466CD0
     /* 366FBC 00466E3C 1800448E */  lw         $a0, 0x18($s2)
     /* 366FC0 00466E40 F8CD8CC7 */  lwc1       $f12, %gp_rel(D_00667FE8)($gp)
     /* 366FC4 00466E44 2D280000 */  daddu      $a1, $zero, $zero
-    /* 366FC8 00466E48 0820040C */  jal        func_00108020
+    /* 366FC8 00466E48 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 366FCC 00466E4C 32000624 */   addiu     $a2, $zero, 0x32
     /* 366FD0 00466E50 2A004494 */  lhu        $a0, 0x2A($v0)
     /* 366FD4 00466E54 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -139,7 +139,7 @@ glabel func_00466CD0
     /* 367038 00466EB8 1800448E */  lw         $a0, 0x18($s2)
     /* 36703C 00466EBC F8CD8CC7 */  lwc1       $f12, %gp_rel(D_00667FE8)($gp)
     /* 367040 00466EC0 0C05458E */  lw         $a1, 0x50C($s2)
-    /* 367044 00466EC4 0820040C */  jal        func_00108020
+    /* 367044 00466EC4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 367048 00466EC8 01000624 */   addiu     $a2, $zero, 0x1
     /* 36704C 00466ECC 2A004594 */  lhu        $a1, 0x2A($v0)
     /* 367050 00466ED0 C03F043C */  lui        $a0, (0x3FC00000 >> 16)
@@ -162,7 +162,7 @@ glabel func_00466CD0
     /* 36708C 00466F0C 1800448E */  lw         $a0, 0x18($s2)
     /* 367090 00466F10 F8CD8CC7 */  lwc1       $f12, %gp_rel(D_00667FE8)($gp)
     /* 367094 00466F14 0C05458E */  lw         $a1, 0x50C($s2)
-    /* 367098 00466F18 0820040C */  jal        func_00108020
+    /* 367098 00466F18 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 36709C 00466F1C 2D300000 */   daddu     $a2, $zero, $zero
     /* 3670A0 00466F20 2A004594 */  lhu        $a1, 0x2A($v0)
     /* 3670A4 00466F24 C03F043C */  lui        $a0, (0x3FC00000 >> 16)
@@ -197,18 +197,18 @@ glabel func_00466CD0
     /* 367114 00466F94 00608044 */  mtc1       $zero, $f12
     /* 367118 00466F98 00000000 */  nop
     /* 36711C 00466F9C 46630046 */  mov.s      $f13, $f12
-    /* 367120 00466FA0 D013090C */  jal        func_00244F40
+    /* 367120 00466FA0 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 367124 00466FA4 87030046 */   neg.s     $f14, $f0
     /* 367128 00466FA8 7000013C */  lui        $at, %hi(D_006FE780)
     /* 36712C 00466FAC 80E721C4 */  lwc1       $f1, %lo(D_006FE780)($at)
     /* 367130 00466FB0 01050146 */  sub.s      $f20, $f0, $f1
-    /* 367134 00466FB4 4C14090C */  jal        func_00245130
+    /* 367134 00466FB4 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 367138 00466FB8 06A30046 */   mov.s     $f12, $f20
     /* 36713C 00466FBC 06050046 */  mov.s      $f20, $f0
-    /* 367140 00466FC0 CEEB140C */  jal        func_0053AF38
+    /* 367140 00466FC0 CEEB140C */  jal        cosf
     /* 367144 00466FC4 06A30046 */   mov.s     $f12, $f20
     /* 367148 00466FC8 86050046 */  mov.s      $f22, $f0
-    /* 36714C 00466FCC 9AEC140C */  jal        func_0053B268
+    /* 36714C 00466FCC 9AEC140C */  jal        sinf
     /* 367150 00466FD0 06A30046 */   mov.s     $f12, $f20
     /* 367154 00466FD4 07000046 */  neg.s      $f0, $f0
     /* 367158 00466FD8 2D204002 */  daddu      $a0, $s2, $zero
@@ -299,19 +299,19 @@ glabel func_00466CD0
     /* 367290 00467110 9800A0C7 */  lwc1       $f0, 0x98($sp)
     /* 367294 00467114 9C00AFC7 */  lwc1       $f15, 0x9C($sp)
     /* 367298 00467118 46630046 */  mov.s      $f13, $f12
-    /* 36729C 0046711C D013090C */  jal        func_00244F40
+    /* 36729C 0046711C D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3672A0 00467120 87030046 */   neg.s     $f14, $f0
     /* 3672A4 00467124 7000013C */  lui        $at, %hi(D_006FE780)
     /* 3672A8 00467128 80E721C4 */  lwc1       $f1, %lo(D_006FE780)($at)
     /* 3672AC 0046712C 01050146 */  sub.s      $f20, $f0, $f1
-    /* 3672B0 00467130 4C14090C */  jal        func_00245130
+    /* 3672B0 00467130 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3672B4 00467134 06A30046 */   mov.s     $f12, $f20
     /* 3672B8 00467138 06050046 */  mov.s      $f20, $f0
     /* 3672BC 0046713C 9C0540E6 */  swc1       $f0, 0x59C($s2)
-    /* 3672C0 00467140 CEEB140C */  jal        func_0053AF38
+    /* 3672C0 00467140 CEEB140C */  jal        cosf
     /* 3672C4 00467144 06A30046 */   mov.s     $f12, $f20
     /* 3672C8 00467148 06A30046 */  mov.s      $f12, $f20
-    /* 3672CC 0046714C 9AEC140C */  jal        func_0053B268
+    /* 3672CC 0046714C 9AEC140C */  jal        sinf
     /* 3672D0 00467150 06050046 */   mov.s     $f20, $f0
     /* 3672D4 00467154 07000046 */  neg.s      $f0, $f0
     /* 3672D8 00467158 6000A527 */  addiu      $a1, $sp, 0x60

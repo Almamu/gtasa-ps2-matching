@@ -136,7 +136,7 @@ glabel func_008998D0
     /* C138 00899AB8 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* C13C 00899ABC E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* C140 00899AC0 18000524 */  addiu      $a1, $zero, 0x18
-    /* C144 00899AC4 74ED130C */  jal        func_004FB5D0
+    /* C144 00899AC4 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* C148 00899AC8 02000624 */   addiu     $a2, $zero, 0x2
     /* C14C 00899ACC 080082AE */  sw         $v0, 0x8($s4)
     /* C150 00899AD0 2D200000 */  daddu      $a0, $zero, $zero

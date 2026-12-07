@@ -15,7 +15,7 @@ glabel func_0028B930
     /* 18BAB8 0028B938 0000B07F */  sq         $s0, 0x0($sp)
     /* 18BABC 0028B93C 2D80A000 */  daddu      $s0, $a1, $zero
     /* 18BAC0 0028B940 2C00A0AF */  sw         $zero, 0x2C($sp)
-    /* 18BAC4 0028B944 F42D0A0C */  jal        func_0028B7D0
+    /* 18BAC4 0028B944 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 18BAC8 0028B948 2C00A527 */   addiu     $a1, $sp, 0x2C
     /* 18BACC 0028B94C 04000012 */  beqz       $s0, .L0028B960
     /* 18BAD0 0028B950 00000000 */   nop

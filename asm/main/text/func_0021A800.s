@@ -51,7 +51,7 @@ glabel func_0021A800
     /* 11AA10 0021A890 2D280000 */  daddu      $a1, $zero, $zero
     /* 11AA14 0021A894 2D300000 */  daddu      $a2, $zero, $zero
     /* 11AA18 0021A898 2D380000 */  daddu      $a3, $zero, $zero
-    /* 11AA1C 0021A89C 2C950A0C */  jal        func_002A54B0
+    /* 11AA1C 0021A89C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 11AA20 0021A8A0 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 11AA24 0021A8A4 5000A0AF */  sw         $zero, 0x50($sp)
     /* 11AA28 0021A8A8 2044023C */  lui        $v0, (0x44200000 >> 16)
@@ -66,7 +66,7 @@ glabel func_0021A800
     /* 11AA4C 0021A8CC 2D280000 */  daddu      $a1, $zero, $zero
     /* 11AA50 0021A8D0 2D300000 */  daddu      $a2, $zero, $zero
     /* 11AA54 0021A8D4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 11AA58 0021A8D8 2C950A0C */  jal        func_002A54B0
+    /* 11AA58 0021A8D8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 11AA5C 0021A8DC FF000824 */   addiu     $t0, $zero, 0xFF
     /* 11AA60 0021A8E0 E043023C */  lui        $v0, (0x43E00000 >> 16)
     /* 11AA64 0021A8E4 4000A0AF */  sw         $zero, 0x40($sp)

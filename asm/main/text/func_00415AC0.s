@@ -23,15 +23,15 @@ glabel func_00415AC0
     /* 315C68 00415AE8 0C00248E */  lw         $a0, 0xC($s1)
     /* 315C6C 00415AEC 03008010 */  beqz       $a0, .L00415AFC
     /* 315C70 00415AF0 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 315C74 00415AF4 10AF0B0C */  jal        func_002EBC40
+    /* 315C74 00415AF4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 315C78 00415AF8 00000000 */   nop
   .L00415AFC:
     /* 315C7C 00415AFC 1800248E */  lw         $a0, 0x18($s1)
     /* 315C80 00415B00 04008010 */  beqz       $a0, .L00415B14
-    /* 315C84 00415B04 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 315C84 00415B04 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 315C88 00415B08 2D300000 */  daddu      $a2, $zero, $zero
-    /* 315C8C 00415B0C C82A040C */  jal        func_0010AB20
-    /* 315C90 00415B10 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 315C8C 00415B0C C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 315C90 00415B10 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L00415B14:
     /* 315C94 00415B14 2D202002 */  daddu      $a0, $s1, $zero
     /* 315C98 00415B18 B8F20F0C */  jal        func_003FCAE0

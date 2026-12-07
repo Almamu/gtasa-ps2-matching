@@ -45,7 +45,7 @@ glabel func_005103C0
     /* 4105C0 00510440 069D0046 */   mov.s     $f20, $f19
     /* 4105C4 00510444 2D20A002 */  daddu      $a0, $s5, $zero
     /* 4105C8 00510448 000082A2 */  sb         $v0, 0x0($s4)
-    /* 4105CC 0051044C F42D0A0C */  jal        func_0028B7D0
+    /* 4105CC 0051044C F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 4105D0 00510450 04008526 */   addiu     $a1, $s4, 0x4
     /* 4105D4 00510454 04004014 */  bnez       $v0, .L00510468
     /* 4105D8 00510458 00000000 */   nop

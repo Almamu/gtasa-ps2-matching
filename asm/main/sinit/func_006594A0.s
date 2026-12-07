@@ -22,9 +22,9 @@ glabel func_006594A0
     /* 559644 006594C4 28000724 */  addiu      $a3, $zero, 0x28
     /* 559648 006594C8 0000B07F */  sq         $s0, 0x0($sp)
     /* 55964C 006594CC 32000824 */  addiu      $t0, $zero, 0x32
-    /* 559650 006594D0 7C00103C */  lui        $s0, %hi(D_007C0AB0)
-    /* 559654 006594D4 B00A1026 */  addiu      $s0, $s0, %lo(D_007C0AB0)
-    /* 559658 006594D8 1859150C */  jal        func_00556460
+    /* 559650 006594D0 7C00103C */  lui        $s0, %hi(gFireManager)
+    /* 559654 006594D4 B00A1026 */  addiu      $s0, $s0, %lo(gFireManager)
+    /* 559658 006594D8 1859150C */  jal        __construct_array
     /* 55965C 006594DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 559660 006594E0 2D580000 */  daddu      $t3, $zero, $zero
     /* 559664 006594E4 2D500002 */  daddu      $t2, $s0, $zero

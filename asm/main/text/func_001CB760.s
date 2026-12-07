@@ -122,7 +122,7 @@ glabel func_001CB760
     /* CBA6C 001CB8EC 6080090C */  jal        func_00260180
     /* CBA70 001CB8F0 2D206002 */   daddu     $a0, $s3, $zero
     /* CBA74 001CB8F4 1400658E */  lw         $a1, 0x14($s3)
-    /* CBA78 001CB8F8 EC7E090C */  jal        func_0025FBB0
+    /* CBA78 001CB8F8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* CBA7C 001CB8FC 04006426 */   addiu     $a0, $s3, 0x4
   .L001CB900:
     /* CBA80 001CB900 1400628E */  lw         $v0, 0x14($s3)
@@ -131,7 +131,7 @@ glabel func_001CB760
     /* CBA8C 001CB90C 6080090C */  jal        func_00260180
     /* CBA90 001CB910 2D206002 */   daddu     $a0, $s3, $zero
     /* CBA94 001CB914 1400658E */  lw         $a1, 0x14($s3)
-    /* CBA98 001CB918 EC7E090C */  jal        func_0025FBB0
+    /* CBA98 001CB918 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* CBA9C 001CB91C 04006426 */   addiu     $a0, $s3, 0x4
   .L001CB920:
     /* CBAA0 001CB920 1400628E */  lw         $v0, 0x14($s3)
@@ -150,7 +150,7 @@ glabel func_001CB760
     /* CBAD4 001CB954 6080090C */  jal        func_00260180
     /* CBAD8 001CB958 2D206002 */   daddu     $a0, $s3, $zero
     /* CBADC 001CB95C 1400658E */  lw         $a1, 0x14($s3)
-    /* CBAE0 001CB960 EC7E090C */  jal        func_0025FBB0
+    /* CBAE0 001CB960 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* CBAE4 001CB964 04006426 */   addiu     $a0, $s3, 0x4
   .L001CB968:
     /* CBAE8 001CB968 1400628E */  lw         $v0, 0x14($s3)
@@ -159,7 +159,7 @@ glabel func_001CB760
     /* CBAF4 001CB974 6080090C */  jal        func_00260180
     /* CBAF8 001CB978 2D206002 */   daddu     $a0, $s3, $zero
     /* CBAFC 001CB97C 1400658E */  lw         $a1, 0x14($s3)
-    /* CBB00 001CB980 EC7E090C */  jal        func_0025FBB0
+    /* CBB00 001CB980 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* CBB04 001CB984 04006426 */   addiu     $a0, $s3, 0x4
   .L001CB988:
     /* CBB08 001CB988 1400628E */  lw         $v0, 0x14($s3)
@@ -198,7 +198,7 @@ glabel func_001CB760
     /* CBB7C 001CB9FC 7400A0C7 */  lwc1       $f0, 0x74($sp)
     /* CBB80 001CBA00 06AB0046 */  mov.s      $f12, $f21
     /* CBB84 001CBA04 01050146 */  sub.s      $f20, $f0, $f1
-    /* CBB88 001CBA08 8014090C */  jal        func_00245200
+    /* CBB88 001CBA08 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* CBB8C 001CBA0C 46A30046 */   mov.s     $f13, $f20
     /* CBB90 001CBA10 1AA81546 */  mula.s     $f21, $f21
     /* CBB94 001CBA14 22004786 */  lh         $a3, 0x22($s2)

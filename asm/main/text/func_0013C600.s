@@ -121,7 +121,7 @@ glabel func_0013C600
     /* 3C924 0013C7A4 30004624 */  addiu      $a2, $v0, 0x30
   .L0013C7A8:
     /* 3C928 0013C7A8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3C92C 0013C7AC 4080040C */  jal        func_00120100
+    /* 3C92C 0013C7AC 4080040C */  jal        DistToLine__10CCollisionFPC7CVectorPC7CVectorPC7CVector
     /* 3C930 0013C7B0 2D282002 */   daddu     $a1, $s1, $zero
     /* 3C934 0013C7B4 D005638E */  lw         $v1, 0x5D0($s3)
     /* 3C938 0013C7B8 04000224 */  addiu      $v0, $zero, 0x4

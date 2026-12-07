@@ -109,7 +109,7 @@ glabel func_00269AB0
     /* 169D98 00269C18 FF006630 */  andi       $a2, $v1, 0xFF
     /* 169D9C 00269C1C 2C00A427 */  addiu      $a0, $sp, 0x2C
     /* 169DA0 00269C20 FF004730 */  andi       $a3, $v0, 0xFF
-    /* 169DA4 00269C24 2C950A0C */  jal        func_002A54B0
+    /* 169DA4 00269C24 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 169DA8 00269C28 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 169DAC 00269C2C 2C00A793 */  lbu        $a3, 0x2C($sp)
     /* 169DB0 00269C30 23181000 */  negu       $v1, $s0

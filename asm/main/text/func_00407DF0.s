@@ -57,7 +57,7 @@ glabel func_00407DF0
   .L00407E98:
     /* 308018 00407E98 B404028E */  lw         $v0, 0x4B4($s0)
     /* 30801C 00407E9C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 308020 00407EA0 C07F110C */  jal        func_0045FF00
+    /* 308020 00407EA0 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 308024 00407EA4 04004424 */   addiu     $a0, $v0, 0x4
     /* 308028 00407EA8 2D204000 */  daddu      $a0, $v0, $zero
     /* 30802C 00407EAC 2D282002 */  daddu      $a1, $s1, $zero
@@ -77,7 +77,7 @@ glabel func_00407DF0
     /* 308060 00407EE0 B404048E */  lw         $a0, 0x4B4($s0)
     /* 308064 00407EE4 B405120C */  jal        func_004816D0
     /* 308068 00407EE8 01000524 */   addiu     $a1, $zero, 0x1
-    /* 30806C 00407EEC B0D6110C */  jal        func_00475AC0
+    /* 30806C 00407EEC B0D6110C */  jal        ForceStopMove__15CTaskSimpleDuckFv
     /* 308070 00407EF0 2D204000 */   daddu     $a0, $v0, $zero
   .L00407EF4:
     /* 308074 00407EF4 01000224 */  addiu      $v0, $zero, 0x1

@@ -190,7 +190,7 @@ glabel func_0019CD80
     /* 9D184 0019D004 00608044 */  mtc1       $zero, $f12
     /* 9D188 0019D008 4000A427 */  addiu      $a0, $sp, 0x40
     /* 9D18C 0019D00C 87A30046 */  neg.s      $f14, $f20
-    /* 9D190 0019D010 F03B040C */  jal        func_0010EFC0
+    /* 9D190 0019D010 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 9D194 0019D014 46630046 */   mov.s     $f13, $f12
     /* 9D198 0019D018 CC05228E */  lw         $v0, 0x5CC($s1)
     /* 9D19C 0019D01C A8094CC4 */  lwc1       $f12, 0x9A8($v0)
@@ -264,7 +264,7 @@ glabel func_0019CD80
     /* 9D29C 0019D11C 46630046 */  mov.s      $f13, $f12
     /* 9D2A0 0019D120 86630046 */  mov.s      $f14, $f12
     /* 9D2A4 0019D124 01000146 */  sub.s      $f0, $f0, $f1
-    /* 9D2A8 0019D128 F03B040C */  jal        func_0010EFC0
+    /* 9D2A8 0019D128 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 9D2AC 0019D12C 980520E6 */   swc1      $f0, 0x598($s1)
     /* 9D2B0 0019D130 34828CC7 */  lwc1       $f12, %gp_rel(D_00663424)($gp)
     /* 9D2B4 0019D134 503D040C */  jal        func_0010F540
@@ -309,7 +309,7 @@ glabel func_0019CD80
     /* 9D344 0019D1C4 46630046 */  mov.s      $f13, $f12
     /* 9D348 0019D1C8 86630046 */  mov.s      $f14, $f12
     /* 9D34C 0019D1CC 00080046 */  add.s      $f0, $f1, $f0
-    /* 9D350 0019D1D0 F03B040C */  jal        func_0010EFC0
+    /* 9D350 0019D1D0 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 9D354 0019D1D4 980520E6 */   swc1      $f0, 0x598($s1)
     /* 9D358 0019D1D8 D4808CC7 */  lwc1       $f12, %gp_rel(D_006632C4)($gp)
     /* 9D35C 0019D1DC 503D040C */  jal        func_0010F540

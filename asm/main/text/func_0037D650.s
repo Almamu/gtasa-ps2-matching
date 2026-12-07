@@ -12,7 +12,7 @@ nonmatching func_0037D650, 0x1C
 glabel func_0037D650
     /* 27D7D0 0037D650 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 27D7D4 0037D654 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 27D7D8 0037D658 96F40D0C */  jal        func_0037D258
+    /* 27D7D8 0037D658 96F40D0C */  jal        RpLightDestroy
     /* 27D7DC 0037D65C 00000000 */   nop
     /* 27D7E0 0037D660 0000BFDF */  ld         $ra, 0x0($sp)
     /* 27D7E4 0037D664 0800E003 */  jr         $ra

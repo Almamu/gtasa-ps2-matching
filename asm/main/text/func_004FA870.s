@@ -44,7 +44,7 @@ glabel func_004FA870
     /* 3FAA6C 004FA8EC 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 3FAA70 004FA8F0 000042E4 */  swc1       $f2, 0x0($v0)
     /* 3FAA74 004FA8F4 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 3FAA78 004FA8F8 00500F0C */  jal        func_003D4000
+    /* 3FAA78 004FA8F8 00500F0C */  jal        RemoveHead__6List_cFv
     /* 3FAA7C 004FA8FC 080040E4 */   swc1      $f0, 0x8($v0)
     /* 3FAA80 004FA900 2D804000 */  daddu      $s0, $v0, $zero
     /* 3FAA84 004FA904 1C000012 */  beqz       $s0, .L004FA978
@@ -67,14 +67,14 @@ glabel func_004FA870
     /* 3FAAC8 004FA948 1000A2FF */   sd        $v0, 0x10($sp)
     /* 3FAACC 004FA94C 06004010 */  beqz       $v0, .L004FA968
     /* 3FAAD0 004FA950 000BA426 */   addiu     $a0, $s5, 0xB00
-    /* 3FAAD4 004FA954 DC4F0F0C */  jal        func_003D3F70
+    /* 3FAAD4 004FA954 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3FAAD8 004FA958 2D280002 */   daddu     $a1, $s0, $zero
     /* 3FAADC 004FA95C 08000010 */  b          .L004FA980
     /* 3FAAE0 004FA960 2D100002 */   daddu     $v0, $s0, $zero
     /* 3FAAE4 004FA964 00000000 */  nop
   .L004FA968:
     /* 3FAAE8 004FA968 0C0BA426 */  addiu      $a0, $s5, 0xB0C
-    /* 3FAAEC 004FA96C DC4F0F0C */  jal        func_003D3F70
+    /* 3FAAEC 004FA96C DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3FAAF0 004FA970 2D280002 */   daddu     $a1, $s0, $zero
     /* 3FAAF4 004FA974 00000000 */  nop
   .L004FA978:

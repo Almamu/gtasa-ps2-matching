@@ -19,7 +19,7 @@ glabel func_003D4C80
     /* 2D4E18 003D4C98 00000000 */   nop
     /* 2D4E1C 003D4C9C 00000000 */  nop
   .L003D4CA0:
-    /* 2D4E20 003D4CA0 00500F0C */  jal        func_003D4000
+    /* 2D4E20 003D4CA0 00500F0C */  jal        RemoveHead__6List_cFv
     /* 2D4E24 003D4CA4 1C008424 */   addiu     $a0, $a0, 0x1C
     /* 2D4E28 003D4CA8 03000010 */  b          .L003D4CB8
     /* 2D4E2C 003D4CAC 00000000 */   nop

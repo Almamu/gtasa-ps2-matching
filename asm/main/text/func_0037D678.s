@@ -67,7 +67,7 @@ glabel func_0037D678
   .L0037D744:
     /* 27D8C4 0037D744 1B00A010 */  beqz       $a1, .L0037D7B4
     /* 27D8C8 0037D748 00000000 */   nop
-    /* 27D8CC 0037D74C 48F80D0C */  jal        func_0037E120
+    /* 27D8CC 0037D74C 48F80D0C */  jal        RpMaterialSetTexture
     /* 27D8D0 0037D750 2D202002 */   daddu     $a0, $s1, $zero
     /* 27D8D4 0037D754 17004014 */  bnez       $v0, .L0037D7B4
     /* 27D8D8 0037D758 01000224 */   addiu     $v0, $zero, 0x1
@@ -79,7 +79,7 @@ glabel func_0037D678
     /* 27D8F0 0037D770 76E30C0C */  jal        func_00338DD8
     /* 27D8F4 0037D774 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27D8F8 0037D778 2D202002 */  daddu      $a0, $s1, $zero
-    /* 27D8FC 0037D77C 48F80D0C */  jal        func_0037E120
+    /* 27D8FC 0037D77C 48F80D0C */  jal        RpMaterialSetTexture
     /* 27D900 0037D780 2D280000 */   daddu     $a1, $zero, $zero
     /* 27D904 0037D784 C011838F */  lw         $v1, %gp_rel(D_0066C3B0)($gp)
     /* 27D908 0037D788 B0506426 */  addiu      $a0, $s3, %lo(D_008250B0)
@@ -113,7 +113,7 @@ glabel func_0037D678
     /* 27D96C 0037D7EC 76E30C0C */  jal        func_00338DD8
     /* 27D970 0037D7F0 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27D974 0037D7F4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 27D978 0037D7F8 48F80D0C */  jal        func_0037E120
+    /* 27D978 0037D7F8 48F80D0C */  jal        RpMaterialSetTexture
     /* 27D97C 0037D7FC 2D280000 */   daddu     $a1, $zero, $zero
     /* 27D980 0037D800 C011838F */  lw         $v1, %gp_rel(D_0066C3B0)($gp)
     /* 27D984 0037D804 B0506426 */  addiu      $a0, $s3, %lo(D_008250B0)
@@ -149,7 +149,7 @@ glabel func_0037D678
     /* 27D9F0 0037D870 76E30C0C */  jal        func_00338DD8
     /* 27D9F4 0037D874 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27D9F8 0037D878 2D202002 */  daddu      $a0, $s1, $zero
-    /* 27D9FC 0037D87C 48F80D0C */  jal        func_0037E120
+    /* 27D9FC 0037D87C 48F80D0C */  jal        RpMaterialSetTexture
     /* 27DA00 0037D880 2D280000 */   daddu     $a1, $zero, $zero
     /* 27DA04 0037D884 C011838F */  lw         $v1, %gp_rel(D_0066C3B0)($gp)
     /* 27DA08 0037D888 B0506426 */  addiu      $a0, $s3, %lo(D_008250B0)

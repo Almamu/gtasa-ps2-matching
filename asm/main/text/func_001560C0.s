@@ -270,9 +270,9 @@ glabel func_001560C0
     /* 5660C 0015648C 8C470B0C */  jal        func_002D1E30
     /* 56610 00156490 2D280000 */   daddu     $a1, $zero, $zero
     /* 56614 00156494 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
-    /* 56618 00156498 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 56618 00156498 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 5661C 0015649C CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 56620 001564A0 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 56620 001564A0 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 56624 001564A4 00608244 */  mtc1       $v0, $f12
     /* 56628 001564A8 2D280002 */  daddu      $a1, $s0, $zero
     /* 5662C 001564AC 2D300000 */  daddu      $a2, $zero, $zero

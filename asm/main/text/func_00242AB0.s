@@ -36,7 +36,7 @@ glabel func_00242AB0
     /* 142C88 00242B08 00000000 */   nop
     /* 142C8C 00242B0C 2441040C */  jal        func_00110490
     /* 142C90 00242B10 00000000 */   nop
-    /* 142C94 00242B14 9C45040C */  jal        func_00111670
+    /* 142C94 00242B14 9C45040C */  jal        LightsDestroy__FP7RpWorld
     /* 142C98 00242B18 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
     /* 142C9C 00242B1C 0C12858F */  lw         $a1, %gp_rel(D_0066C3FC)($gp)
     /* 142CA0 00242B20 9A2C0E0C */  jal        func_0038B268

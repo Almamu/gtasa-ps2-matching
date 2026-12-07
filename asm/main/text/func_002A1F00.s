@@ -77,7 +77,7 @@ glabel func_002A1F00
     /* 1A2174 002A1FF4 B804228E */  lw         $v0, 0x4B8($s1)
     /* 1A2178 002A1FF8 400040A0 */  sb         $zero, 0x40($v0)
     /* 1A217C 002A1FFC B804228E */  lw         $v0, 0x4B8($s1)
-    /* 1A2180 002A2000 4481160C */  jal        func_005A0510
+    /* 1A2180 002A2000 4481160C */  jal        ClearDrunkBlur__6CMBlurFv
     /* 1A2184 002A2004 410040A0 */   sb        $zero, 0x41($v0)
     /* 1A2188 002A2008 B804228E */  lw         $v0, 0x4B8($s1)
     /* 1A218C 002A200C 2D202002 */  daddu      $a0, $s1, $zero
@@ -111,7 +111,7 @@ glabel func_002A1F00
     /* 1A21F8 002A2078 CC05248E */  lw         $a0, 0x5CC($s1)
     /* 1A21FC 002A207C 04008010 */  beqz       $a0, .L002A2090
     /* 1A2200 002A2080 CC052526 */   addiu     $a1, $s1, 0x5CC
-    /* 1A2204 002A2084 10AF0B0C */  jal        func_002EBC40
+    /* 1A2204 002A2084 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1A2208 002A2088 00000000 */   nop
     /* 1A220C 002A208C 00000000 */  nop
   .L002A2090:
@@ -142,7 +142,7 @@ glabel func_002A1F00
     /* 1A226C 002A20EC 1D0022A2 */   sb        $v0, 0x1D($s1)
     /* 1A2270 002A20F0 5082060C */  jal        func_001A0940
     /* 1A2274 002A20F4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1A2278 002A20F8 9880060C */  jal        func_001A0260
+    /* 1A2278 002A20F8 9880060C */  jal        GetPedTypeAcquaintances__8CPedTypeFi
     /* 1A227C 002A20FC D805248E */   lw        $a0, 0x5D8($s1)
     /* 1A2280 002A2100 0000438C */  lw         $v1, 0x0($v0)
     /* 1A2284 002A2104 180523AE */  sw         $v1, 0x518($s1)
@@ -189,7 +189,7 @@ glabel func_002A1F00
     /* 1A2328 002A21A8 1400248E */  lw         $a0, 0x14($s1)
     /* 1A232C 002A21AC 06008010 */  beqz       $a0, .L002A21C8
     /* 1A2330 002A21B0 00000000 */   nop
-    /* 1A2334 002A21B4 043C040C */  jal        func_0010F010
+    /* 1A2334 002A21B4 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 1A2338 002A21B8 00000000 */   nop
     /* 1A233C 002A21BC 04000010 */  b          .L002A21D0
     /* 1A2340 002A21C0 00000000 */   nop
@@ -210,8 +210,8 @@ glabel func_002A1F00
     /* 1A2374 002A21F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A2378 002A21F8 2F0020A2 */  sb         $zero, 0x2F($s1)
     /* 1A237C 002A21FC CC0720AE */  sw         $zero, 0x7CC($s1)
-    /* 1A2380 002A2200 780780AF */  sw         $zero, %gp_rel(D_0066B968)($gp)
-    /* 1A2384 002A2204 7807848F */  lw         $a0, %gp_rel(D_0066B968)($gp)
+    /* 1A2380 002A2200 780780AF */  sw         $zero, %gp_rel(currArea__5CGame)($gp)
+    /* 1A2384 002A2204 7807848F */  lw         $a0, %gp_rel(currArea__5CGame)($gp)
     /* 1A2388 002A2208 84130B0C */  jal        func_002C4E10
     /* 1A238C 002A220C 341480AF */   sw        $zero, %gp_rel(D_0066C624)($gp)
     /* 1A2390 002A2210 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -227,7 +227,7 @@ glabel func_002A1F00
     /* 1A23B8 002A2238 00608044 */  mtc1       $zero, $f12
     /* 1A23BC 002A223C 004C0B0C */  jal        func_002D3000
     /* 1A23C0 002A2240 B0000424 */   addiu     $a0, $zero, 0xB0
-    /* 1A23C4 002A2244 40C9130C */  jal        func_004F2500
+    /* 1A23C4 002A2244 40C9130C */  jal        RemoveLoadedShop__9CShoppingFv
     /* 1A23C8 002A2248 00000000 */   nop
     /* 1A23CC 002A224C 14F8090C */  jal        func_0027E050
     /* 1A23D0 002A2250 2D202002 */   daddu     $a0, $s1, $zero
@@ -248,7 +248,7 @@ glabel func_002A1F00
     /* 1A240C 002A228C 08004010 */  beqz       $v0, .L002A22B0
     /* 1A2410 002A2290 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A2414 002A2294 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A2418 002A2298 2401130C */  jal        func_004C0490
+    /* 1A2418 002A2298 2401130C */  jal        SetTextureAndModel__15CPedClothesDescFUiUii
     /* 1A241C 002A229C 11000724 */   addiu     $a3, $zero, 0x11
     /* 1A2420 002A22A0 E403130C */  jal        func_004C0F90
     /* 1A2424 002A22A4 2D202002 */   daddu     $a0, $s1, $zero
@@ -265,7 +265,7 @@ glabel func_002A1F00
     /* 1A2448 002A22C8 01000524 */  addiu      $a1, $zero, 0x1
     /* 1A244C 002A22CC 1006160C */  jal        func_00581840
     /* 1A2450 002A22D0 809D8424 */   addiu     $a0, $a0, %lo(D_00889D80)
-    /* 1A2454 002A22D4 C421060C */  jal        func_00188710
+    /* 1A2454 002A22D4 C421060C */  jal        FindNearestWaterAndItsFlow__11CWaterLevelFv
     /* 1A2458 002A22D8 00000000 */   nop
     /* 1A245C 002A22DC 3000BFDF */  ld         $ra, 0x30($sp)
     /* 1A2460 002A22E0 0000B4C7 */  lwc1       $f20, 0x0($sp)

@@ -40,7 +40,7 @@ glabel func_001DFA80
     /* DFC60 001DFAE0 040000C6 */  lwc1       $f0, 0x4($s0)
     /* DFC64 001DFAE4 5400A1C7 */  lwc1       $f1, 0x54($sp)
     /* DFC68 001DFAE8 06A30046 */  mov.s      $f12, $f20
-    /* DFC6C 001DFAEC 8014090C */  jal        func_00245200
+    /* DFC6C 001DFAEC 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DFC70 001DFAF0 410B0046 */   sub.s     $f13, $f1, $f0
     /* DFC74 001DFAF4 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* DFC78 001DFAF8 2D204002 */  daddu      $a0, $s2, $zero

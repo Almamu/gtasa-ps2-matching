@@ -23,7 +23,7 @@ glabel func_001C04C0
     /* C0664 001C04E4 00000000 */   nop
     /* C0668 001C04E8 4F004014 */  bnez       $v0, .L001C0628
     /* C066C 001C04EC 00000000 */   nop
-    /* C0670 001C04F0 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* C0670 001C04F0 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* C0674 001C04F4 4C006014 */  bnez       $v1, .L001C0628
     /* C0678 001C04F8 00000000 */   nop
     /* C067C 001C04FC 808D0A0C */  jal        func_002A3600
@@ -55,7 +55,7 @@ glabel func_001C04C0
     /* C06E4 001C0564 00000000 */  nop
   .L001C0568:
     /* C06E8 001C0568 4842023C */  lui        $v0, (0x42480000 >> 16)
-    /* C06EC 001C056C 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* C06EC 001C056C 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* C06F0 001C0570 00088244 */  mtc1       $v0, $f1
     /* C06F4 001C0574 900382C7 */  lwc1       $f2, %gp_rel(D_0066B580)($gp)
     /* C06F8 001C0578 6803828F */  lw         $v0, %gp_rel(D_0066B558)($gp)

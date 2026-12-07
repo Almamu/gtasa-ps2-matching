@@ -101,12 +101,12 @@ glabel func_00170200
     /* 704D0 00170350 000020E5 */  swc1       $f0, 0x0($t1)
     /* 704D4 00170354 0000E0C4 */  lwc1       $f0, 0x0($a3)
     /* 704D8 00170358 00000146 */  add.s      $f0, $f0, $f1
-    /* 704DC 0017035C 347B040C */  jal        func_0011ECD0
+    /* 704DC 0017035C 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 704E0 00170360 0000E0E4 */   swc1      $f0, 0x0($a3)
     /* 704E4 00170364 6900043C */  lui        $a0, %hi(D_006974A8)
     /* 704E8 00170368 0001A527 */  addiu      $a1, $sp, 0x100
     /* 704EC 0017036C A8748424 */  addiu      $a0, $a0, %lo(D_006974A8)
-    /* 704F0 00170370 30B1040C */  jal        func_0012C4C0
+    /* 704F0 00170370 30B1040C */  jal        Set__7CSphereFfRC7CVector
     /* 704F4 00170374 06AB0046 */   mov.s     $f12, $f21
     /* 704F8 00170378 6900023C */  lui        $v0, %hi(D_006974C0)
     /* 704FC 0017037C 6900043C */  lui        $a0, %hi(D_006974E0)
@@ -118,7 +118,7 @@ glabel func_00170200
     /* 70514 00170394 0001A527 */  addiu      $a1, $sp, 0x100
     /* 70518 00170398 2D300000 */  daddu      $a2, $zero, $zero
     /* 7051C 0017039C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 70520 001703A0 38B1040C */  jal        func_0012C4E0
+    /* 70520 001703A0 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 70524 001703A4 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 70528 001703A8 6900033C */  lui        $v1, %hi(D_006974E0)
     /* 7052C 001703AC 6900013C */  lui        $at, %hi(D_006974C8)

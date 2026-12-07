@@ -38,7 +38,7 @@ glabel func_0010FB60
     /* FD44 0010FBC4 3400A0E4 */  swc1       $f0, 0x34($a1)
     /* FD48 0010FBC8 380080C4 */  lwc1       $f0, 0x38($a0)
     /* FD4C 0010FBCC 3800A0E4 */  swc1       $f0, 0x38($a1)
-    /* FD50 0010FBD0 74D50C0C */  jal        func_003355D0
+    /* FD50 0010FBD0 74D50C0C */  jal        RwMatrixUpdate
     /* FD54 0010FBD4 2D200002 */   daddu     $a0, $s0, $zero
     /* FD58 0010FBD8 2D100002 */  daddu      $v0, $s0, $zero
     /* FD5C 0010FBDC 1000BFDF */  ld         $ra, 0x10($sp)

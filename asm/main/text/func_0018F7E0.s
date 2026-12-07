@@ -20,7 +20,7 @@ glabel func_0018F7E0
     /* 8F97C 0018F7FC 2D80A000 */   daddu     $s0, $a1, $zero
     /* 8F980 0018F800 03008010 */  beqz       $a0, .L0018F810
     /* 8F984 0018F804 EC072526 */   addiu     $a1, $s1, 0x7EC
-    /* 8F988 0018F808 10AF0B0C */  jal        func_002EBC40
+    /* 8F988 0018F808 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 8F98C 0018F80C 00000000 */   nop
   .L0018F810:
     /* 8F990 0018F810 EC0730AE */  sw         $s0, 0x7EC($s1)

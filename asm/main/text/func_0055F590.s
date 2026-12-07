@@ -72,7 +72,7 @@ glabel func_0055F590
     /* 45F7E8 0055F668 2D000224 */  addiu      $v0, $zero, 0x2D
     /* 45F7EC 0055F66C 0E006214 */  bne        $v1, $v0, .L0055F6A8
     /* 45F7F0 0055F670 00000000 */   nop
-    /* 45F7F4 0055F674 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* 45F7F4 0055F674 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 45F7F8 0055F678 3F004230 */  andi       $v0, $v0, 0x3F
     /* 45F7FC 0055F67C 08004014 */  bnez       $v0, .L0055F6A0
     /* 45F800 0055F680 00000000 */   nop

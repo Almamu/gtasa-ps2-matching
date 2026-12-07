@@ -15,7 +15,7 @@ glabel func_004C0600
     /* 3C0788 004C0608 0000B07F */  sq         $s0, 0x0($sp)
     /* 3C078C 004C060C 2400908C */  lw         $s0, 0x24($a0)
     /* 3C0790 004C0610 6200043C */  lui        $a0, %hi(D_006261B0)
-    /* 3C0794 004C0614 A858130C */  jal        func_004D62A0
+    /* 3C0794 004C0614 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 3C0798 004C0618 B0618424 */   addiu     $a0, $a0, %lo(D_006261B0)
     /* 3C079C 004C061C 26100202 */  xor        $v0, $s0, $v0
     /* 3C07A0 004C0620 1000BFDF */  ld         $ra, 0x10($sp)

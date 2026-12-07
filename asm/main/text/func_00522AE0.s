@@ -66,7 +66,7 @@ glabel func_00522AE0
     /* 422D1C 00522B9C 00009244 */  mtc1       $s2, $f0
     /* 422D20 00522BA0 004C0B0C */  jal        func_002D3000
     /* 422D24 00522BA4 20038046 */   cvt.s.w   $f12, $f0
-    /* 422D28 00522BA8 9C4A0B0C */  jal        func_002D2A70
+    /* 422D28 00522BA8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 422D2C 00522BAC ED000424 */   addiu     $a0, $zero, 0xED
     /* 422D30 00522BB0 00089244 */  mtc1       $s2, $f1
     /* 422D34 00522BB4 00000000 */  nop
@@ -77,7 +77,7 @@ glabel func_00522AE0
     /* 422D48 00522BC8 03000010 */  b          .L00522BD8
     /* 422D4C 00522BCC 06080046 */   mov.s     $f0, $f1
   .L00522BD0:
-    /* 422D50 00522BD0 9C4A0B0C */  jal        func_002D2A70
+    /* 422D50 00522BD0 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 422D54 00522BD4 00000000 */   nop
   .L00522BD8:
     /* 422D58 00522BD8 06030046 */  mov.s      $f12, $f0

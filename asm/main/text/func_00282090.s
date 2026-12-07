@@ -116,7 +116,7 @@ glabel func_00282090
     /* 182388 00282208 77001424 */  addiu      $s4, $zero, 0x77
     /* 18238C 0028220C 2D284002 */  daddu      $a1, $s2, $zero
   .L00282210:
-    /* 182390 00282210 847B040C */  jal        func_0011EE10
+    /* 182390 00282210 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 182394 00282214 E000A427 */   addiu     $a0, $sp, 0xE0
     /* 182398 00282218 DF00A393 */  lbu        $v1, 0xDF($sp)
     /* 18239C 0028221C 2D304000 */  daddu      $a2, $v0, $zero

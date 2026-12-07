@@ -61,7 +61,7 @@ glabel func_001DFD40
     /* DFF60 001DFDE0 040061C4 */  lwc1       $f1, 0x4($v1)
     /* DFF64 001DFDE4 040040C4 */  lwc1       $f0, 0x4($v0)
     /* DFF68 001DFDE8 011B0246 */  sub.s      $f12, $f3, $f2
-    /* DFF6C 001DFDEC 8014090C */  jal        func_00245200
+    /* DFF6C 001DFDEC 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DFF70 001DFDF0 410B0046 */   sub.s     $f13, $f1, $f0
     /* DFF74 001DFDF4 2404038E */  lw         $v1, 0x424($s0)
     /* DFF78 001DFDF8 1400628C */  lw         $v0, 0x14($v1)
@@ -191,7 +191,7 @@ glabel func_001DFD40
     /* E011C 001DFF9C 00088244 */  mtc1       $v0, $f1
     /* E0120 001DFFA0 10006CC4 */  lwc1       $f12, 0x10($v1)
     /* E0124 001DFFA4 14006DC4 */  lwc1       $f13, 0x14($v1)
-    /* E0128 001DFFA8 8014090C */  jal        func_00245200
+    /* E0128 001DFFA8 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* E012C 001DFFAC 400D0046 */   add.s     $f21, $f1, $f0
     /* E0130 001DFFB0 C940023C */  lui        $v0, (0x40C90FDB >> 16)
     /* E0134 001DFFB4 DB0F4334 */  ori        $v1, $v0, (0x40C90FDB & 0xFFFF)

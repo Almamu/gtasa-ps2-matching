@@ -133,7 +133,7 @@ glabel func_003B09C0
     /* 2B0D14 003B0B94 0000428C */  lw         $v0, 0x0($v0)
     /* 2B0D18 003B0B98 1400428C */  lw         $v0, 0x14($v0)
     /* 2B0D1C 003B0B9C 24004CC4 */  lwc1       $f12, 0x24($v0)
-    /* 2B0D20 003B0BA0 A4140A0C */  jal        func_00285290
+    /* 2B0D20 003B0BA0 A4140A0C */  jal        FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 2B0D24 003B0BA4 2D584001 */   daddu     $t3, $t2, $zero
     /* 2B0D28 003B0BA8 DE00A287 */  lh         $v0, 0xDE($sp)
     /* 2B0D2C 003B0BAC 08004014 */  bnez       $v0, .L003B0BD0

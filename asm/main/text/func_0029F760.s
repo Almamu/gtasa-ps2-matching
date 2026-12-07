@@ -10,7 +10,7 @@
 nonmatching func_0029F760, 0x70
 
 glabel func_0029F760
-    /* 19F8E0 0029F760 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* 19F8E0 0029F760 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 19F8E4 0029F764 7C00053C */  lui        $a1, %hi(D_007C1290)
     /* 19F8E8 0029F768 9012A524 */  addiu      $a1, $a1, %lo(D_007C1290)
     /* 19F8EC 0029F76C 06000324 */  addiu      $v1, $zero, 0x6

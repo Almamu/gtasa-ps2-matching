@@ -40,7 +40,7 @@ glabel func_00899D20
     /* C40C 00899D8C 090082A2 */  sb         $v0, 0x9($s4)
     /* C410 00899D90 04000624 */  addiu      $a2, $zero, 0x4
     /* C414 00899D94 0000828E */  lw         $v0, 0x0($s4)
-    /* C418 00899D98 74ED130C */  jal        func_004FB5D0
+    /* C418 00899D98 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* C41C 00899D9C 80280200 */   sll       $a1, $v0, 2
     /* C420 00899DA0 040082AE */  sw         $v0, 0x4($s4)
     /* C424 00899DA4 0000858E */  lw         $a1, 0x0($s4)

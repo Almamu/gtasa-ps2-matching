@@ -147,14 +147,14 @@ glabel func_0049AB10
     /* 39AE7C 0049ACFC ECFE070C */  jal        func_001FFBB0
     /* 39AE80 0049AD00 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* 39AE84 0049AD04 2D804000 */  daddu      $s0, $v0, $zero
-    /* 39AE88 0049AD08 8600043C */  lui        $a0, %hi(D_00863B20)
-    /* 39AE8C 0049AD0C 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 39AE88 0049AD08 8600043C */  lui        $a0, %hi(g_ikChainMan)
+    /* 39AE8C 0049AD0C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 39AE90 0049AD10 CCEB130C */  jal        func_004FAF30
     /* 39AE94 0049AD14 2D280002 */   daddu     $a1, $s0, $zero
     /* 39AE98 0049AD18 15004010 */  beqz       $v0, .L0049AD70
-    /* 39AE9C 0049AD1C 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 39AE9C 0049AD1C 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 39AEA0 0049AD20 2D280002 */  daddu      $a1, $s0, $zero
-    /* 39AEA4 0049AD24 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 39AEA4 0049AD24 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 39AEA8 0049AD28 F8EB130C */  jal        func_004FAFE0
     /* 39AEAC 0049AD2C F4010624 */   addiu     $a2, $zero, 0x1F4
     /* 39AEB0 0049AD30 0F000010 */  b          .L0049AD70
@@ -451,7 +451,7 @@ glabel func_0049AB10
     /* 39B2C8 0049B148 F4DD070C */  jal        func_001F77D0
     /* 39B2CC 0049B14C 01000524 */   addiu     $a1, $zero, 0x1
     /* 39B2D0 0049B150 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39B2D4 0049B154 9C4A0B0C */  jal        func_002D2A70
+    /* 39B2D4 0049B154 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 39B2D8 0049B158 B0E02494 */   lhu       $a0, %lo(D_006FE0B0)($at)
     /* 39B2DC 0049B15C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 39B2E0 0049B160 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -466,7 +466,7 @@ glabel func_0049AB10
     /* 39B300 0049B180 F4DD070C */  jal        func_001F77D0
     /* 39B304 0049B184 01000524 */   addiu     $a1, $zero, 0x1
     /* 39B308 0049B188 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39B30C 0049B18C 9C4A0B0C */  jal        func_002D2A70
+    /* 39B30C 0049B18C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 39B310 0049B190 B0E02494 */   lhu       $a0, %lo(D_006FE0B0)($at)
     /* 39B314 0049B194 8C04A0E7 */  swc1       $f0, 0x48C($sp)
     /* 39B318 0049B198 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -539,7 +539,7 @@ glabel func_0049AB10
     /* 39B40C 0049B28C ECFE070C */  jal        func_001FFBB0
     /* 39B410 0049B290 2D284002 */   daddu     $a1, $s2, $zero
     /* 39B414 0049B294 2D304000 */  daddu      $a2, $v0, $zero
-    /* 39B418 0049B298 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 39B418 0049B298 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 39B41C 0049B29C F4010224 */  addiu      $v0, $zero, 0x1F4
     /* 39B420 0049B2A0 6200053C */  lui        $a1, %hi(D_00625BF0)
     /* 39B424 0049B2A4 0000A2FF */  sd         $v0, 0x0($sp)
@@ -547,7 +547,7 @@ glabel func_0049AB10
     /* 39B42C 0049B2AC 06000224 */  addiu      $v0, $zero, 0x6
     /* 39B430 0049B2B0 2D402002 */  daddu      $t0, $s1, $zero
     /* 39B434 0049B2B4 0800A2FF */  sd         $v0, 0x8($sp)
-    /* 39B438 0049B2B8 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 39B438 0049B2B8 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 39B43C 0049B2BC 01000224 */  addiu      $v0, $zero, 0x1
     /* 39B440 0049B2C0 F05BA524 */  addiu      $a1, $a1, %lo(D_00625BF0)
     /* 39B444 0049B2C4 1000A2FF */  sd         $v0, 0x10($sp)
@@ -932,7 +932,7 @@ glabel func_0049AB10
     /* 39B9B0 0049B830 80180300 */  sll        $v1, $v1, 2
     /* 39B9B4 0049B834 21104300 */  addu       $v0, $v0, $v1
     /* 39B9B8 0049B838 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 39B9BC 0049B83C 2C04050C */  jal        func_001410B0
+    /* 39B9BC 0049B83C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 39B9C0 0049B840 01000524 */   addiu     $a1, $zero, 0x1
     /* 39B9C4 0049B844 1800428C */  lw         $v0, 0x18($v0)
     /* 39B9C8 0049B848 00014230 */  andi       $v0, $v0, 0x100

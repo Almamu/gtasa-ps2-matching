@@ -55,7 +55,7 @@ glabel func_004CB520
     /* 3CB738 004CB5B8 6000248E */  lw         $a0, 0x60($s1)
     /* 3CB73C 004CB5BC 03008010 */  beqz       $a0, .L004CB5CC
     /* 3CB740 004CB5C0 60002526 */   addiu     $a1, $s1, 0x60
-    /* 3CB744 004CB5C4 10AF0B0C */  jal        func_002EBC40
+    /* 3CB744 004CB5C4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3CB748 004CB5C8 00000000 */   nop
   .L004CB5CC:
     /* 3CB74C 004CB5CC 2D202002 */  daddu      $a0, $s1, $zero

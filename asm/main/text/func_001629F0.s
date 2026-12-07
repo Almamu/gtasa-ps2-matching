@@ -31,7 +31,7 @@ glabel func_001629F0
   .L00162A38:
     /* 62BB8 00162A38 2D280002 */  daddu      $a1, $s0, $zero
     /* 62BBC 00162A3C 6800A627 */  addiu      $a2, $sp, 0x68
-    /* 62BC0 00162A40 FC88050C */  jal        func_001623F0
+    /* 62BC0 00162A40 FC88050C */  jal        GetComponentGroup__14CDamageManagerF10tComponentP15tComponentGroupPUc
     /* 62BC4 00162A44 6F00A727 */   addiu     $a3, $sp, 0x6F
     /* 62BC8 00162A48 6800A58F */  lw         $a1, 0x68($sp)
     /* 62BCC 00162A4C 5F00033C */  lui        $v1, %hi(D_005F7D30)

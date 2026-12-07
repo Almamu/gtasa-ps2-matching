@@ -1007,7 +1007,7 @@ glabel func_00586580
     /* 4875AC 0058742C 6080090C */  jal        func_00260180
     /* 4875B0 00587430 00000000 */   nop
     /* 4875B4 00587434 1400C58F */  lw         $a1, 0x14($fp)
-    /* 4875B8 00587438 EC7E090C */  jal        func_0025FBB0
+    /* 4875B8 00587438 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 4875BC 0058743C 0400C427 */   addiu     $a0, $fp, 0x4
   .L00587440:
     /* 4875C0 00587440 0800C6C6 */  lwc1       $f6, 0x8($s6)
@@ -1227,7 +1227,7 @@ glabel func_00586580
     /* 4878F4 00587774 6080090C */  jal        func_00260180
     /* 4878F8 00587778 00000000 */   nop
     /* 4878FC 0058777C 1400C58F */  lw         $a1, 0x14($fp)
-    /* 487900 00587780 EC7E090C */  jal        func_0025FBB0
+    /* 487900 00587780 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 487904 00587784 0400C427 */   addiu     $a0, $fp, 0x4
   .L00587788:
     /* 487908 00587788 0800C6C6 */  lwc1       $f6, 0x8($s6)

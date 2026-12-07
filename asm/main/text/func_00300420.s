@@ -11,9 +11,9 @@ nonmatching func_00300420, 0x1EC
 
 glabel func_00300420
     /* 2005A0 00300420 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 2005A4 00300424 8200023C */  lui        $v0, %hi(D_0081B380)
+    /* 2005A4 00300424 8200023C */  lui        $v0, %hi(Gang__6CGangs)
     /* 2005A8 00300428 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 2005AC 0030042C 80B34224 */  addiu      $v0, $v0, %lo(D_0081B380)
+    /* 2005AC 0030042C 80B34224 */  addiu      $v0, $v0, %lo(Gang__6CGangs)
     /* 2005B0 00300430 3000B37F */  sq         $s3, 0x30($sp)
     /* 2005B4 00300434 2000B27F */  sq         $s2, 0x20($sp)
     /* 2005B8 00300438 1000B17F */  sq         $s1, 0x10($sp)

@@ -400,7 +400,7 @@ glabel func_0046E7C0
     /* 36EEC8 0046ED48 34080046 */  c.lt.s     $f1, $f0
     /* 36EECC 0046ED4C 49000045 */  bc1f       .L0046EE74
     /* 36EED0 0046ED50 803F023C */   lui       $v0, (0x3F800000 >> 16)
-    /* 36EED4 0046ED54 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 36EED4 0046ED54 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 36EED8 0046ED58 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 36EEDC 0046ED5C 00188244 */  mtc1       $v0, $f3
     /* 36EEE0 0046ED60 140081C6 */  lwc1       $f1, 0x14($s4)
@@ -1368,7 +1368,7 @@ glabel func_0046E7C0
     /* 36FCAC 0046FB2C 2D284000 */  daddu      $a1, $v0, $zero
     /* 36FCB0 0046FB30 03000624 */  addiu      $a2, $zero, 0x3
     /* 36FCB4 0046FB34 2D380000 */  daddu      $a3, $zero, $zero
-    /* 36FCB8 0046FB38 9C7E110C */  jal        func_0045FA70
+    /* 36FCB8 0046FB38 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 36FCBC 0046FB3C 04006424 */   addiu     $a0, $v1, 0x4
   .L0046FB40:
     /* 36FCC0 0046FB40 01003126 */  addiu      $s1, $s1, 0x1

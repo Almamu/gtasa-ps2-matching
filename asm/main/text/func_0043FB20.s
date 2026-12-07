@@ -62,7 +62,7 @@ glabel func_0043FB20
     /* 33FD50 0043FBD0 B404828E */  lw         $v0, 0x4B4($s4)
     /* 33FD54 0043FBD4 2D800000 */  daddu      $s0, $zero, $zero
     /* 33FD58 0043FBD8 2DA80000 */  daddu      $s5, $zero, $zero
-    /* 33FD5C 0043FBDC E07E110C */  jal        func_0045FB80
+    /* 33FD5C 0043FBDC E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 33FD60 0043FBE0 04004424 */   addiu     $a0, $v0, 0x4
     /* 33FD64 0043FBE4 0000598C */  lw         $t9, 0x0($v0)
     /* 33FD68 0043FBE8 1800398F */  lw         $t9, 0x18($t9)

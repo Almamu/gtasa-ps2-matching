@@ -14,7 +14,7 @@ glabel func_002264B0
     /* 126634 002264B4 A49A83A3 */  sb         $v1, %gp_rel(D_00664C94)($gp)
     /* 126638 002264B8 A89A83A3 */  sb         $v1, %gp_rel(D_00664C98)($gp)
     /* 12663C 002264BC 0800E003 */  jr         $ra
-    /* 126640 002264C0 B09A83A3 */   sb        $v1, %gp_rel(D_00664CA0)($gp)
+    /* 126640 002264C0 B09A83A3 */   sb        $v1, %gp_rel(bCamCollideWithPeds__10CCollision)($gp)
 endlabel func_002264B0
     /* 126644 002264C4 00000000 */  nop
     /* 126648 002264C8 00000000 */  nop

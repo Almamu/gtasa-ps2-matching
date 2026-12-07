@@ -168,14 +168,14 @@ glabel func_0048B090
     /* 38B47C 0048B2FC 01006230 */  andi       $v0, $v1, 0x1
     /* 38B480 0048B300 07004014 */  bnez       $v0, .L0048B320
     /* 38B484 0048B304 8400053C */   lui       $a1, %hi(D_008407CC)
-    /* 38B488 0048B308 38138427 */  addiu      $a0, $gp, %gp_rel(D_0066C528)
+    /* 38B488 0048B308 38138427 */  addiu      $a0, $gp, %gp_rel(m_UnusedLocTriListHead__9CPlantMgr)
     /* 38B48C 0048B30C CC07A524 */  addiu      $a1, $a1, %lo(D_008407CC)
-    /* 38B490 0048B310 9C2B120C */  jal        func_0048AE70
+    /* 38B490 0048B310 9C2B120C */  jal        MoveLocTriToList__9CPlantMgrFPP12CPlantLocTriPP12CPlantLocTriP12CPlantLocTri
     /* 38B494 0048B314 2D300002 */   daddu     $a2, $s0, $zero
     /* 38B498 0048B318 B5000010 */  b          .L0048B5F0
     /* 38B49C 0048B31C 2D100002 */   daddu     $v0, $s0, $zero
   .L0048B320:
-    /* 38B4A0 0048B320 0C37120C */  jal        func_0048DC30
+    /* 38B4A0 0048B320 0C37120C */  jal        GetSurfProperties__17CPlantSurfPropMgrFUs
     /* 38B4A4 0048B324 FF000431 */   andi      $a0, $t0, 0xFF
     /* 38B4A8 0048B328 140005C6 */  lwc1       $f5, 0x14($s0)
     /* 38B4AC 0048B32C 2DA04000 */  daddu      $s4, $v0, $zero
@@ -318,15 +318,15 @@ glabel func_0048B090
     /* 38B6B8 0048B538 380000E6 */   swc1      $f0, 0x38($s0)
     /* 38B6BC 0048B53C 00088244 */  mtc1       $v0, $f1
     /* 38B6C0 0048B540 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 38B6C4 0048B544 38138427 */  addiu      $a0, $gp, %gp_rel(D_0066C528)
+    /* 38B6C4 0048B544 38138427 */  addiu      $a0, $gp, %gp_rel(m_UnusedLocTriListHead__9CPlantMgr)
     /* 38B6C8 0048B548 2D300002 */  daddu      $a2, $s0, $zero
     /* 38B6CC 0048B54C 60088046 */  cvt.s.w    $f1, $f1
     /* 38B6D0 0048B550 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 38B6D4 0048B554 00008244 */  mtc1       $v0, $f0
     /* 38B6D8 0048B558 00000000 */  nop
     /* 38B6DC 0048B55C 83080046 */  div.s      $f2, $f1, $f0
-    /* 38B6E0 0048B560 8400023C */  lui        $v0, %hi(D_008407C0)
-    /* 38B6E4 0048B564 C0074224 */  addiu      $v0, $v0, %lo(D_008407C0)
+    /* 38B6E0 0048B560 8400023C */  lui        $v0, %hi(m_CloseLocTriListHead__9CPlantMgr)
+    /* 38B6E4 0048B564 C0074224 */  addiu      $v0, $v0, %lo(m_CloseLocTriListHead__9CPlantMgr)
     /* 38B6E8 0048B568 00008344 */  mtc1       $v1, $f0
     /* 38B6EC 0048B56C 00088044 */  mtc1       $zero, $f1
     /* 38B6F0 0048B570 00000000 */  nop
@@ -338,7 +338,7 @@ glabel func_0048B090
     /* 38B708 0048B588 440011A6 */  sh         $s1, 0x44($s0)
     /* 38B70C 0048B58C 00008396 */  lhu        $v1, 0x0($s4)
     /* 38B710 0048B590 80180300 */  sll        $v1, $v1, 2
-    /* 38B714 0048B594 9C2B120C */  jal        func_0048AE70
+    /* 38B714 0048B594 9C2B120C */  jal        MoveLocTriToList__9CPlantMgrFPP12CPlantLocTriPP12CPlantLocTriP12CPlantLocTri
     /* 38B718 0048B598 21284300 */   addu      $a1, $v0, $v1
     /* 38B71C 0048B59C 14000010 */  b          .L0048B5F0
     /* 38B720 0048B5A0 2D100002 */   daddu     $v0, $s0, $zero
@@ -353,10 +353,10 @@ glabel func_0048B090
     /* 38B740 0048B5C0 24108200 */  and        $v0, $a0, $v0
     /* 38B744 0048B5C4 01000330 */  andi       $v1, $zero, 0x1
     /* 38B748 0048B5C8 25104300 */  or         $v0, $v0, $v1
-    /* 38B74C 0048B5CC 38138427 */  addiu      $a0, $gp, %gp_rel(D_0066C528)
+    /* 38B74C 0048B5CC 38138427 */  addiu      $a0, $gp, %gp_rel(m_UnusedLocTriListHead__9CPlantMgr)
     /* 38B750 0048B5D0 CC07A524 */  addiu      $a1, $a1, %lo(D_008407CC)
     /* 38B754 0048B5D4 480002A2 */  sb         $v0, 0x48($s0)
-    /* 38B758 0048B5D8 9C2B120C */  jal        func_0048AE70
+    /* 38B758 0048B5D8 9C2B120C */  jal        MoveLocTriToList__9CPlantMgrFPP12CPlantLocTriPP12CPlantLocTriP12CPlantLocTri
     /* 38B75C 0048B5DC 2D300002 */   daddu     $a2, $s0, $zero
     /* 38B760 0048B5E0 03000010 */  b          .L0048B5F0
     /* 38B764 0048B5E4 2D100002 */   daddu     $v0, $s0, $zero

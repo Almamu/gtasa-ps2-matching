@@ -193,7 +193,7 @@ glabel func_0052BAA0
     /* 42BEB0 0052BD30 20005324 */   addiu     $s3, $v0, 0x20
     /* 42BEB4 0052BD34 0000248E */  lw         $a0, 0x0($s1)
     /* 42BEB8 0052BD38 2D284000 */  daddu      $a1, $v0, $zero
-    /* 42BEBC 0052BD3C 96D40C0C */  jal        func_00335258
+    /* 42BEBC 0052BD3C 96D40C0C */  jal        RwMatrixMultiply
     /* 42BEC0 0052BD40 2D306002 */   daddu     $a2, $s3, $zero
     /* 42BEC4 0052BD44 02000224 */  addiu      $v0, $zero, 0x2
     /* 42BEC8 0052BD48 2D200002 */  daddu      $a0, $s0, $zero

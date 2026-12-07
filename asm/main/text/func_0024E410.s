@@ -70,7 +70,7 @@ glabel func_0024E410
     /* 14E670 0024E4F0 DC00048E */  lw         $a0, 0xDC($s0)
     /* 14E674 0024E4F4 04008010 */  beqz       $a0, .L0024E508
     /* 14E678 0024E4F8 DC000526 */   addiu     $a1, $s0, 0xDC
-    /* 14E67C 0024E4FC 10AF0B0C */  jal        func_002EBC40
+    /* 14E67C 0024E4FC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 14E680 0024E500 00000000 */   nop
     /* 14E684 0024E504 00000000 */  nop
   .L0024E508:

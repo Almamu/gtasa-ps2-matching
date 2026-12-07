@@ -52,7 +52,7 @@ glabel func_004FA2D0
     /* 3FA4E8 004FA368 C0100200 */  sll        $v0, $v0, 3
     /* 3FA4EC 004FA36C 21106202 */  addu       $v0, $s3, $v0
     /* 3FA4F0 004FA370 1000468C */  lw         $a2, 0x10($v0)
-    /* 3FA4F4 004FA374 D8E2130C */  jal        func_004F8B60
+    /* 3FA4F4 004FA374 D8E2130C */  jal        Init__10BoneNode_cFiP23RpHAnimBlendInterpFrame
     /* 3FA4F8 004FA378 2D28A002 */   daddu     $a1, $s5, $zero
     /* 3FA4FC 004FA37C 0C00028E */  lw         $v0, 0xC($s0)
     /* 3FA500 004FA380 2D20A002 */  daddu      $a0, $s5, $zero
@@ -60,12 +60,12 @@ glabel func_004FA2D0
     /* 3FA508 004FA388 80100200 */  sll        $v0, $v0, 2
     /* 3FA50C 004FA38C 0C0003AE */  sw         $v1, 0xC($s0)
     /* 3FA510 004FA390 21105D00 */  addu       $v0, $v0, $sp
-    /* 3FA514 004FA394 20E5130C */  jal        func_004F9480
+    /* 3FA514 004FA394 20E5130C */  jal        GetIdFromBoneTag__10BoneNode_cFi
     /* 3FA518 004FA398 700051AC */   sw        $s1, 0x70($v0)
     /* 3FA51C 004FA39C 80200200 */  sll        $a0, $v0, 2
-    /* 3FA520 004FA3A0 6200033C */  lui        $v1, %hi(D_00626D40)
+    /* 3FA520 004FA3A0 6200033C */  lui        $v1, %hi(ms_boneInfos__17BoneNodeManager_c)
     /* 3FA524 004FA3A4 21108200 */  addu       $v0, $a0, $v0
-    /* 3FA528 004FA3A8 406D6324 */  addiu      $v1, $v1, %lo(D_00626D40)
+    /* 3FA528 004FA3A8 406D6324 */  addiu      $v1, $v1, %lo(ms_boneInfos__17BoneNodeManager_c)
     /* 3FA52C 004FA3AC C0100200 */  sll        $v0, $v0, 3
     /* 3FA530 004FA3B0 21106200 */  addu       $v0, $v1, $v0
     /* 3FA534 004FA3B4 02005584 */  lh         $s5, 0x2($v0)
@@ -102,12 +102,12 @@ glabel func_004FA2D0
     /* 3FA5A0 004FA420 1000028E */  lw         $v0, 0x10($s0)
     /* 3FA5A4 004FA424 21105100 */  addu       $v0, $v0, $s1
     /* 3FA5A8 004FA428 0000428C */  lw         $v0, 0x0($v0)
-    /* 3FA5AC 004FA42C 20E5130C */  jal        func_004F9480
+    /* 3FA5AC 004FA42C 20E5130C */  jal        GetIdFromBoneTag__10BoneNode_cFi
     /* 3FA5B0 004FA430 0800448C */   lw        $a0, 0x8($v0)
     /* 3FA5B4 004FA434 80200200 */  sll        $a0, $v0, 2
-    /* 3FA5B8 004FA438 6200033C */  lui        $v1, %hi(D_00626D40)
+    /* 3FA5B8 004FA438 6200033C */  lui        $v1, %hi(ms_boneInfos__17BoneNodeManager_c)
     /* 3FA5BC 004FA43C 21208200 */  addu       $a0, $a0, $v0
-    /* 3FA5C0 004FA440 406D6324 */  addiu      $v1, $v1, %lo(D_00626D40)
+    /* 3FA5C0 004FA440 406D6324 */  addiu      $v1, $v1, %lo(ms_boneInfos__17BoneNodeManager_c)
     /* 3FA5C4 004FA444 C0200400 */  sll        $a0, $a0, 3
     /* 3FA5C8 004FA448 21186400 */  addu       $v1, $v1, $a0
     /* 3FA5CC 004FA44C 02006884 */  lh         $t0, 0x2($v1)

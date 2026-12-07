@@ -23,7 +23,7 @@ glabel func_00561D50
     /* 461EF8 00561D78 004E3126 */  addiu      $s1, $s1, %lo(D_00644E00)
     /* 461EFC 00561D7C 00000000 */  nop
   .L00561D80:
-    /* 461F00 00561D80 A858130C */  jal        func_004D62A0
+    /* 461F00 00561D80 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 461F04 00561D84 2D202002 */   daddu     $a0, $s1, $zero
     /* 461F08 00561D88 07006212 */  beq        $s3, $v0, .L00561DA8
     /* 461F0C 00561D8C 00000000 */   nop

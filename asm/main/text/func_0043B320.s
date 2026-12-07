@@ -49,7 +49,7 @@ glabel func_0043B320
     /* 33B524 0043B3A4 FCEC100C */  jal        func_0043B3F0
     /* 33B528 0043B3A8 3800A627 */   addiu     $a2, $sp, 0x38
     /* 33B52C 0043B3AC 1800048E */  lw         $a0, 0x18($s0)
-    /* 33B530 0043B3B0 3409040C */  jal        func_001024D0
+    /* 33B530 0043B3B0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 33B534 0043B3B4 3800A58F */   lw        $a1, 0x38($sp)
     /* 33B538 0043B3B8 0C0022AE */  sw         $v0, 0xC($s1)
     /* 33B53C 0043B3BC 1C00248E */  lw         $a0, 0x1C($s1)

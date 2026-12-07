@@ -25,7 +25,7 @@ glabel func_0043A140
     /* 33A2F0 0043A170 00000000 */   nop
     /* 33A2F4 0043A174 03008010 */  beqz       $a0, .L0043A184
     /* 33A2F8 0043A178 08002526 */   addiu     $a1, $s1, 0x8
-    /* 33A2FC 0043A17C 10AF0B0C */  jal        func_002EBC40
+    /* 33A2FC 0043A17C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 33A300 0043A180 00000000 */   nop
   .L0043A184:
     /* 33A304 0043A184 2D202002 */  daddu      $a0, $s1, $zero

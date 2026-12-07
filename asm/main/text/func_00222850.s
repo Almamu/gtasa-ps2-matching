@@ -1549,14 +1549,14 @@ glabel func_00222850
     /* 124088 00223F08 E440040C */  jal        func_00110390
     /* 12408C 00223F0C C805A0AF */   sw        $zero, 0x5C8($sp)
     /* 124090 00223F10 C405ADC7 */  lwc1       $f13, 0x5C4($sp)
-    /* 124094 00223F14 8014090C */  jal        func_00245200
+    /* 124094 00223F14 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* 124098 00223F18 C005ACC7 */   lwc1      $f12, 0x5C0($sp)
     /* 12409C 00223F1C 388981C7 */  lwc1       $f1, %gp_rel(D_00663B28)($gp)
     /* 1240A0 00223F20 000D0046 */  add.s      $f20, $f1, $f0
-    /* 1240A4 00223F24 9AEC140C */  jal        func_0053B268
+    /* 1240A4 00223F24 9AEC140C */  jal        sinf
     /* 1240A8 00223F28 06A30046 */   mov.s     $f12, $f20
     /* 1240AC 00223F2C 06A30046 */  mov.s      $f12, $f20
-    /* 1240B0 00223F30 CEEB140C */  jal        func_0053AF38
+    /* 1240B0 00223F30 CEEB140C */  jal        cosf
     /* 1240B4 00223F34 06050046 */   mov.s     $f20, $f0
     /* 1240B8 00223F38 5002A0E7 */  swc1       $f0, 0x250($sp)
     /* 1240BC 00223F3C 5802A0AF */  sw         $zero, 0x258($sp)
@@ -1630,7 +1630,7 @@ glabel func_00222850
     /* 1241C8 00224048 D405ADC7 */  lwc1       $f13, 0x5D4($sp)
     /* 1241CC 0022404C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1241D0 00224050 D805AEC7 */  lwc1       $f14, 0x5D8($sp)
-    /* 1241D4 00224054 9803060C */  jal        func_00180E60
+    /* 1241D4 00224054 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 1241D8 00224058 2D300000 */   daddu     $a2, $zero, $zero
     /* 1241DC 0022405C 16004010 */  beqz       $v0, .L002240B8
     /* 1241E0 00224060 2002A427 */   addiu     $a0, $sp, 0x220
@@ -1773,14 +1773,14 @@ glabel func_00222850
     /* 1243E4 00224264 E440040C */  jal        func_00110390
     /* 1243E8 00224268 C805A0AF */   sw        $zero, 0x5C8($sp)
     /* 1243EC 0022426C C405ADC7 */  lwc1       $f13, 0x5C4($sp)
-    /* 1243F0 00224270 8014090C */  jal        func_00245200
+    /* 1243F0 00224270 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* 1243F4 00224274 C005ACC7 */   lwc1      $f12, 0x5C0($sp)
     /* 1243F8 00224278 3C8981C7 */  lwc1       $f1, %gp_rel(D_00663B2C)($gp)
     /* 1243FC 0022427C 000D0046 */  add.s      $f20, $f1, $f0
-    /* 124400 00224280 9AEC140C */  jal        func_0053B268
+    /* 124400 00224280 9AEC140C */  jal        sinf
     /* 124404 00224284 06A30046 */   mov.s     $f12, $f20
     /* 124408 00224288 06A30046 */  mov.s      $f12, $f20
-    /* 12440C 0022428C CEEB140C */  jal        func_0053AF38
+    /* 12440C 0022428C CEEB140C */  jal        cosf
     /* 124410 00224290 06050046 */   mov.s     $f20, $f0
     /* 124414 00224294 E001A0E7 */  swc1       $f0, 0x1E0($sp)
     /* 124418 00224298 E801A0AF */  sw         $zero, 0x1E8($sp)
@@ -1854,7 +1854,7 @@ glabel func_00222850
     /* 124524 002243A4 D405ADC7 */  lwc1       $f13, 0x5D4($sp)
     /* 124528 002243A8 2D280000 */  daddu      $a1, $zero, $zero
     /* 12452C 002243AC D805AEC7 */  lwc1       $f14, 0x5D8($sp)
-    /* 124530 002243B0 9803060C */  jal        func_00180E60
+    /* 124530 002243B0 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 124534 002243B4 2D300000 */   daddu     $a2, $zero, $zero
     /* 124538 002243B8 16004010 */  beqz       $v0, .L00224414
     /* 12453C 002243BC B001A427 */   addiu     $a0, $sp, 0x1B0
@@ -2066,14 +2066,14 @@ glabel func_00222850
     /* 124848 002246C8 C405A0E7 */  swc1       $f0, 0x5C4($sp)
     /* 12484C 002246CC 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 124850 002246D0 C405ADC7 */  lwc1       $f13, 0x5C4($sp)
-    /* 124854 002246D4 8014090C */  jal        func_00245200
+    /* 124854 002246D4 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* 124858 002246D8 C805A0E7 */   swc1      $f0, 0x5C8($sp)
     /* 12485C 002246DC 408981C7 */  lwc1       $f1, %gp_rel(D_00663B30)($gp)
     /* 124860 002246E0 000D0046 */  add.s      $f20, $f1, $f0
-    /* 124864 002246E4 9AEC140C */  jal        func_0053B268
+    /* 124864 002246E4 9AEC140C */  jal        sinf
     /* 124868 002246E8 06A30046 */   mov.s     $f12, $f20
     /* 12486C 002246EC 06A30046 */  mov.s      $f12, $f20
-    /* 124870 002246F0 CEEB140C */  jal        func_0053AF38
+    /* 124870 002246F0 CEEB140C */  jal        cosf
     /* 124874 002246F4 06050046 */   mov.s     $f20, $f0
     /* 124878 002246F8 4001A0E7 */  swc1       $f0, 0x140($sp)
     /* 12487C 002246FC C005A427 */  addiu      $a0, $sp, 0x5C0
@@ -2143,7 +2143,7 @@ glabel func_00222850
     /* 124978 002247F8 D405ADC7 */  lwc1       $f13, 0x5D4($sp)
     /* 12497C 002247FC 2D280000 */  daddu      $a1, $zero, $zero
     /* 124980 00224800 D805AEC7 */  lwc1       $f14, 0x5D8($sp)
-    /* 124984 00224804 9803060C */  jal        func_00180E60
+    /* 124984 00224804 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 124988 00224808 2D300000 */   daddu     $a2, $zero, $zero
     /* 12498C 0022480C 15004010 */  beqz       $v0, .L00224864
     /* 124990 00224810 00000000 */   nop
@@ -2307,14 +2307,14 @@ glabel func_00222850
     /* 124BE0 00224A60 C405A0E7 */  swc1       $f0, 0x5C4($sp)
     /* 124BE4 00224A64 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 124BE8 00224A68 C405ADC7 */  lwc1       $f13, 0x5C4($sp)
-    /* 124BEC 00224A6C 8014090C */  jal        func_00245200
+    /* 124BEC 00224A6C 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* 124BF0 00224A70 C805A0E7 */   swc1      $f0, 0x5C8($sp)
     /* 124BF4 00224A74 448981C7 */  lwc1       $f1, %gp_rel(D_00663B34)($gp)
     /* 124BF8 00224A78 000D0046 */  add.s      $f20, $f1, $f0
-    /* 124BFC 00224A7C 9AEC140C */  jal        func_0053B268
+    /* 124BFC 00224A7C 9AEC140C */  jal        sinf
     /* 124C00 00224A80 06A30046 */   mov.s     $f12, $f20
     /* 124C04 00224A84 06A30046 */  mov.s      $f12, $f20
-    /* 124C08 00224A88 CEEB140C */  jal        func_0053AF38
+    /* 124C08 00224A88 CEEB140C */  jal        cosf
     /* 124C0C 00224A8C 06050046 */   mov.s     $f20, $f0
     /* 124C10 00224A90 E000A0E7 */  swc1       $f0, 0xE0($sp)
     /* 124C14 00224A94 C005A427 */  addiu      $a0, $sp, 0x5C0
@@ -2384,7 +2384,7 @@ glabel func_00222850
     /* 124D10 00224B90 D405ADC7 */  lwc1       $f13, 0x5D4($sp)
     /* 124D14 00224B94 2D280000 */  daddu      $a1, $zero, $zero
     /* 124D18 00224B98 D805AEC7 */  lwc1       $f14, 0x5D8($sp)
-    /* 124D1C 00224B9C 9803060C */  jal        func_00180E60
+    /* 124D1C 00224B9C 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 124D20 00224BA0 2D300000 */   daddu     $a2, $zero, $zero
     /* 124D24 00224BA4 15004010 */  beqz       $v0, .L00224BFC
     /* 124D28 00224BA8 00000000 */   nop

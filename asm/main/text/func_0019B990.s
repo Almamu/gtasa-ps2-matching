@@ -318,7 +318,7 @@ glabel func_0019B990
     /* 9BF8C 0019BE0C 80100200 */  sll        $v0, $v0, 2
     /* 9BF90 0019BE10 21100202 */  addu       $v0, $s0, $v0
     /* 9BF94 0019BE14 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 9BF98 0019BE18 2C04050C */  jal        func_001410B0
+    /* 9BF98 0019BE18 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9BF9C 0019BE1C 3F2E0500 */   dsra32    $a1, $a1, 24
     /* 9BFA0 0019BE20 1800428C */  lw         $v0, 0x18($v0)
     /* 9BFA4 0019BE24 00084230 */  andi       $v0, $v0, 0x800

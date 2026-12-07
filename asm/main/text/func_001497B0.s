@@ -223,7 +223,7 @@ glabel func_001497B0
     /* 49C4C 00149ACC 2410A300 */  and        $v0, $a1, $v1
     /* 49C50 00149AD0 25104400 */  or         $v0, $v0, $a0
     /* 49C54 00149AD4 430002A2 */  sb         $v0, 0x43($s0)
-    /* 49C58 00149AD8 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 49C58 00149AD8 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 49C5C 00149ADC 36200046 */  c.le.s     $f4, $f0
     /* 49C60 00149AE0 03000145 */  bc1t       .L00149AF0
     /* 49C64 00149AE4 00000000 */   nop
@@ -266,7 +266,7 @@ glabel func_001497B0
     /* 49CE8 00149B68 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 49CEC 00149B6C 00108244 */  mtc1       $v0, $f2
     /* 49CF0 00149B70 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 49CF4 00149B74 40098DC7 */  lwc1       $f13, %gp_rel(D_0066BB30)($gp)
+    /* 49CF4 00149B74 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 49CF8 00149B78 4C3D023C */  lui        $v0, (0x3D4CCCCD >> 16)
     /* 49CFC 00149B7C CDCC4234 */  ori        $v0, $v0, (0x3D4CCCCD & 0xFFFF)
     /* 49D00 00149B80 00008244 */  mtc1       $v0, $f0
@@ -728,7 +728,7 @@ glabel func_001497B0
     /* 4A3D4 0014A254 00000000 */  nop
   .L0014A258:
     /* 4A3D8 0014A258 8001A427 */  addiu      $a0, $sp, 0x180
-    /* 4A3DC 0014A25C 40098CC7 */  lwc1       $f12, %gp_rel(D_0066BB30)($gp)
+    /* 4A3DC 0014A25C 40098CC7 */  lwc1       $f12, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 4A3E0 0014A260 2D280002 */  daddu      $a1, $s0, $zero
     /* 4A3E4 0014A264 35000624 */  addiu      $a2, $zero, 0x35
     /* 4A3E8 0014A268 03000724 */  addiu      $a3, $zero, 0x3
@@ -898,7 +898,7 @@ glabel func_001497B0
     /* 4A65C 0014A4DC 00000000 */   nop
   .L0014A4E0:
     /* 4A660 0014A4E0 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 4A664 0014A4E4 40098CC7 */  lwc1       $f12, %gp_rel(D_0066BB30)($gp)
+    /* 4A664 0014A4E4 40098CC7 */  lwc1       $f12, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 4A668 0014A4E8 2D280002 */  daddu      $a1, $s0, $zero
     /* 4A66C 0014A4EC 35000624 */  addiu      $a2, $zero, 0x35
     /* 4A670 0014A4F0 03000724 */  addiu      $a3, $zero, 0x3
@@ -1021,7 +1021,7 @@ glabel func_001497B0
     /* 4A828 0014A6A8 00110200 */  sll        $v0, $v0, 4
     /* 4A82C 0014A6AC 21105000 */  addu       $v0, $v0, $s0
     /* 4A830 0014A6B0 93074590 */  lbu        $a1, 0x793($v0)
-    /* 4A834 0014A6B4 54D9090C */  jal        func_00276550
+    /* 4A834 0014A6B4 54D9090C */  jal        IsWater__14SurfaceInfos_cFUi
     /* 4A838 0014A6B8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 4A83C 0014A6BC 98004010 */  beqz       $v0, .L0014A920
     /* 4A840 0014A6C0 00000000 */   nop

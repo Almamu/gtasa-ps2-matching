@@ -786,7 +786,7 @@ glabel func_00428E80
     /* 329B3C 004299BC 70174824 */  addiu      $t0, $v0, 0x1770
   .L004299C0:
     /* 329B40 004299C0 5E010324 */  addiu      $v1, $zero, 0x15E
-    /* 329B44 004299C4 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 329B44 004299C4 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 329B48 004299C8 0000A3FF */  sd         $v1, 0x0($sp)
     /* 329B4C 004299CC 03000224 */  addiu      $v0, $zero, 0x3
     /* 329B50 004299D0 0800A2FF */  sd         $v0, 0x8($sp)
@@ -795,7 +795,7 @@ glabel func_00428E80
     /* 329B5C 004299DC 1000A0FF */  sd         $zero, 0x10($sp)
     /* 329B60 004299E0 00608244 */  mtc1       $v0, $f12
     /* 329B64 004299E4 80181200 */  sll        $v1, $s2, 2
-    /* 329B68 004299E8 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 329B68 004299E8 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 329B6C 004299EC E854A524 */  addiu      $a1, $a1, %lo(D_006254E8)
     /* 329B70 004299F0 0C00228E */  lw         $v0, 0xC($s1)
     /* 329B74 004299F4 2D380002 */  daddu      $a3, $s0, $zero
@@ -863,13 +863,13 @@ glabel func_00428E80
     /* 329C5C 00429ADC 70174824 */  addiu      $t0, $v0, 0x1770
   .L00429AE0:
     /* 329C60 00429AE0 5E010224 */  addiu      $v0, $zero, 0x15E
-    /* 329C64 00429AE4 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 329C64 00429AE4 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 329C68 00429AE8 0000A2FF */  sd         $v0, 0x0($sp)
     /* 329C6C 00429AEC 6200053C */  lui        $a1, %hi(D_006254F8)
     /* 329C70 00429AF0 03000224 */  addiu      $v0, $zero, 0x3
     /* 329C74 00429AF4 2D380002 */  daddu      $a3, $s0, $zero
     /* 329C78 00429AF8 0800A2FF */  sd         $v0, 0x8($sp)
-    /* 329C7C 00429AFC 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 329C7C 00429AFC 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 329C80 00429B00 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 329C84 00429B04 1000A0FF */  sd         $zero, 0x10($sp)
     /* 329C88 00429B08 00608244 */  mtc1       $v0, $f12

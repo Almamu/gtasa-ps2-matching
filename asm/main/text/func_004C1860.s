@@ -15,26 +15,26 @@ glabel func_004C1860
     /* 3C19E8 004C1868 1800828C */  lw         $v0, 0x18($a0)
     /* 3C19EC 004C186C 06004010 */  beqz       $v0, .L004C1888
     /* 3C19F0 004C1870 00000000 */   nop
-    /* 3C19F4 004C1874 4006130C */  jal        func_004C1900
+    /* 3C19F4 004C1874 4006130C */  jal        TestLineBox__10CCollisionFRC8CColLineRC4CBox
     /* 3C19F8 004C1878 2D204000 */   daddu     $a0, $v0, $zero
     /* 3C19FC 004C187C 1A000010 */  b          .L004C18E8
     /* 3C1A00 004C1880 00000000 */   nop
     /* 3C1A04 004C1884 00000000 */  nop
   .L004C1888:
-    /* 3C1A08 004C1888 4C14858F */  lw         $a1, %gp_rel(D_0066C63C)($gp)
+    /* 3C1A08 004C1888 4C14858F */  lw         $a1, %gp_rel(ms_numTags__11CTagManager)($gp)
     /* 3C1A0C 004C188C 2D10A000 */  daddu      $v0, $a1, $zero
     /* 3C1A10 004C1890 11004010 */  beqz       $v0, .L004C18D8
     /* 3C1A14 004C1894 FFFFA524 */   addiu     $a1, $a1, -0x1
-    /* 3C1A18 004C1898 8500023C */  lui        $v0, %hi(D_008570C0)
+    /* 3C1A18 004C1898 8500023C */  lui        $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C1A1C 004C189C C0180500 */  sll        $v1, $a1, 3
-    /* 3C1A20 004C18A0 C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C1A20 004C18A0 C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C1A24 004C18A4 21184300 */  addu       $v1, $v0, $v1
   .L004C18A8:
     /* 3C1A28 004C18A8 0000628C */  lw         $v0, 0x0($v1)
     /* 3C1A2C 004C18AC 06004414 */  bne        $v0, $a0, .L004C18C8
-    /* 3C1A30 004C18B0 8500023C */   lui       $v0, %hi(D_008570C0)
+    /* 3C1A30 004C18B0 8500023C */   lui       $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C1A34 004C18B4 C0180500 */  sll        $v1, $a1, 3
-    /* 3C1A38 004C18B8 C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C1A38 004C18B8 C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C1A3C 004C18BC 08000010 */  b          .L004C18E0
     /* 3C1A40 004C18C0 21104300 */   addu      $v0, $v0, $v1
     /* 3C1A44 004C18C4 00000000 */  nop

@@ -14,23 +14,23 @@ glabel func_003D8D30
     /* 2D8EB4 003D8D34 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2D8EB8 003D8D38 0000B07F */  sq         $s0, 0x0($sp)
     /* 2D8EBC 003D8D3C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2D8EC0 003D8D40 3089050C */  jal        func_001624C0
+    /* 2D8EC0 003D8D40 3089050C */  jal        ResetDamageStatus__14CDamageManagerFv
     /* 2D8EC4 003D8D44 E0050426 */   addiu     $a0, $s0, 0x5E0
     /* 2D8EC8 003D8D48 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 2D8ECC 003D8D4C 02000524 */  addiu      $a1, $zero, 0x2
-    /* 2D8ED0 003D8D50 6889050C */  jal        func_001625A0
+    /* 2D8ED0 003D8D50 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 2D8ED4 003D8D54 04000624 */   addiu     $a2, $zero, 0x4
     /* 2D8ED8 003D8D58 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 2D8EDC 003D8D5C 03000524 */  addiu      $a1, $zero, 0x3
-    /* 2D8EE0 003D8D60 6889050C */  jal        func_001625A0
+    /* 2D8EE0 003D8D60 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 2D8EE4 003D8D64 04000624 */   addiu     $a2, $zero, 0x4
     /* 2D8EE8 003D8D68 04000524 */  addiu      $a1, $zero, 0x4
     /* 2D8EEC 003D8D6C E0050426 */  addiu      $a0, $s0, 0x5E0
-    /* 2D8EF0 003D8D70 6889050C */  jal        func_001625A0
+    /* 2D8EF0 003D8D70 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 2D8EF4 003D8D74 2D30A000 */   daddu     $a2, $a1, $zero
     /* 2D8EF8 003D8D78 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 2D8EFC 003D8D7C 05000524 */  addiu      $a1, $zero, 0x5
-    /* 2D8F00 003D8D80 6889050C */  jal        func_001625A0
+    /* 2D8F00 003D8D80 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 2D8F04 003D8D84 04000624 */   addiu     $a2, $zero, 0x4
     /* 2D8F08 003D8D88 32040492 */  lbu        $a0, 0x432($s0)
     /* 2D8F0C 003D8D8C FEFF0224 */  addiu      $v0, $zero, -0x2

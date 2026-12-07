@@ -74,7 +74,7 @@ glabel func_0044CBF0
     /* 34CE58 0044CCD8 04002526 */  addiu      $a1, $s1, 0x4
     /* 34CE5C 0044CCDC 00000000 */  nop
   .L0044CCE0:
-    /* 34CE60 0044CCE0 1034110C */  jal        func_0044D040
+    /* 34CE60 0044CCE0 1034110C */  jal        GetNearestAccident__32CTaskComplexMedicTreatInjuredPedFRC7CVector
     /* 34CE64 0044CCE4 2D204002 */   daddu     $a0, $s2, $zero
     /* 34CE68 0044CCE8 1800438E */  lw         $v1, 0x18($s2)
     /* 34CE6C 0044CCEC 0C006010 */  beqz       $v1, .L0044CD20
@@ -108,7 +108,7 @@ glabel func_0044CBF0
     /* 34CED0 0044CD50 04002526 */  addiu      $a1, $s1, 0x4
     /* 34CED4 0044CD54 00000000 */  nop
   .L0044CD58:
-    /* 34CED8 0044CD58 1034110C */  jal        func_0044D040
+    /* 34CED8 0044CD58 1034110C */  jal        GetNearestAccident__32CTaskComplexMedicTreatInjuredPedFRC7CVector
     /* 34CEDC 0044CD5C 2D204002 */   daddu     $a0, $s2, $zero
     /* 34CEE0 0044CD60 1800438E */  lw         $v1, 0x18($s2)
     /* 34CEE4 0044CD64 0C006010 */  beqz       $v1, .L0044CD98
@@ -215,7 +215,7 @@ glabel func_0044CBF0
     /* 34D050 0044CED0 04002526 */  addiu      $a1, $s1, 0x4
     /* 34D054 0044CED4 00000000 */  nop
   .L0044CED8:
-    /* 34D058 0044CED8 1034110C */  jal        func_0044D040
+    /* 34D058 0044CED8 1034110C */  jal        GetNearestAccident__32CTaskComplexMedicTreatInjuredPedFRC7CVector
     /* 34D05C 0044CEDC 2D204002 */   daddu     $a0, $s2, $zero
     /* 34D060 0044CEE0 1800438E */  lw         $v1, 0x18($s2)
     /* 34D064 0044CEE4 0C006010 */  beqz       $v1, .L0044CF18

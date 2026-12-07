@@ -23,7 +23,7 @@ glabel func_0048C690
     /* 38C838 0048C6B8 5013828F */  lw         $v0, %gp_rel(D_0066C540)($gp)
     /* 38C83C 0048C6BC 24004014 */  bnez       $v0, .L0048C750
     /* 38C840 0048C6C0 2D808000 */   daddu     $s0, $a0, $zero
-    /* 38C844 0048C6C4 72D40C0C */  jal        func_003351C8
+    /* 38C844 0048C6C4 72D40C0C */  jal        RwMatrixCreate
     /* 38C848 0048C6C8 00000000 */   nop
     /* 38C84C 0048C6CC 501382AF */  sw         $v0, %gp_rel(D_0066C540)($gp)
     /* 38C850 0048C6D0 803F043C */  lui        $a0, (0x3F800000 >> 16)

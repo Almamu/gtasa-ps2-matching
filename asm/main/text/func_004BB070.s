@@ -25,7 +25,7 @@ glabel func_004BB070
     /* 3BB220 004BB0A0 05004010 */  beqz       $v0, .L004BB0B8
     /* 3BB224 004BB0A4 2D204000 */   daddu     $a0, $v0, $zero
     /* 3BB228 004BB0A8 1000A527 */  addiu      $a1, $sp, 0x10
-    /* 3BB22C 004BB0AC 8067130C */  jal        func_004D9E00
+    /* 3BB22C 004BB0AC 8067130C */  jal        __ct__13CQuadTreeNodeFRC5CRecti
     /* 3BB230 004BB0B0 04000624 */   addiu     $a2, $zero, 0x4
     /* 3BB234 004BB0B4 00000000 */  nop
   .L004BB0B8:

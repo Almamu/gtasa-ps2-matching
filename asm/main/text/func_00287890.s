@@ -160,9 +160,9 @@ glabel func_00287890
     /* 187C14 00287A94 0C000045 */  bc1f       .L00287AC8
     /* 187C18 00287A98 00000000 */   nop
     /* 187C1C 00287A9C 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
-    /* 187C20 00287AA0 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 187C20 00287AA0 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 187C24 00287AA4 CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 187C28 00287AA8 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 187C28 00287AA8 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 187C2C 00287AAC 00608244 */  mtc1       $v0, $f12
     /* 187C30 00287AB0 2D306002 */  daddu      $a2, $s3, $zero
     /* 187C34 00287AB4 01000724 */  addiu      $a3, $zero, 0x1

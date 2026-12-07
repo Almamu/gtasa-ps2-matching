@@ -45,7 +45,7 @@ glabel func_00891B40
     /* 4238 00891BB8 8400A2AF */  sw         $v0, 0x84($sp)
     /* 423C 00891BBC 8000A2AF */  sw         $v0, 0x80($sp)
     /* 4240 00891BC0 3400048E */  lw         $a0, 0x34($s0)
-    /* 4244 00891BC4 BEF40D0C */  jal        func_0037D2F8
+    /* 4244 00891BC4 BEF40D0C */  jal        RpLightSetColor
     /* 4248 00891BC8 8000A527 */   addiu     $a1, $sp, 0x80
     /* 424C 00891BCC 78FE0C0C */  jal        func_0033F9E0
     /* 4250 00891BD0 00000000 */   nop
@@ -214,7 +214,7 @@ glabel func_00891B40
     /* 44AC 00891E2C 340040C4 */  lwc1       $f0, 0x34($v0)
     /* 44B0 00891E30 340020E6 */  swc1       $f0, 0x34($s1)
     /* 44B4 00891E34 380040C4 */  lwc1       $f0, 0x38($v0)
-    /* 44B8 00891E38 74D50C0C */  jal        func_003355D0
+    /* 44B8 00891E38 74D50C0C */  jal        RwMatrixUpdate
     /* 44BC 00891E3C 380020E6 */   swc1      $f0, 0x38($s1)
     /* 44C0 00891E40 5CFE0C0C */  jal        func_0033F970
     /* 44C4 00891E44 2D202002 */   daddu     $a0, $s1, $zero
@@ -311,7 +311,7 @@ glabel func_00891B40
     /* 4624 00891FA4 82180246 */  mul.s      $f2, $f3, $f2
     /* 4628 00891FA8 42080246 */  mul.s      $f1, $f1, $f2
     /* 462C 00891FAC 00000146 */  add.s      $f0, $f0, $f1
-    /* 4630 00891FB0 74D50C0C */  jal        func_003355D0
+    /* 4630 00891FB0 74D50C0C */  jal        RwMatrixUpdate
     /* 4634 00891FB4 480020E6 */   swc1      $f0, 0x48($s1)
     /* 4638 00891FB8 5CFE0C0C */  jal        func_0033F970
     /* 463C 00891FBC 2D202002 */   daddu     $a0, $s1, $zero

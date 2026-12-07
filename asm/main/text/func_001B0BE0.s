@@ -39,7 +39,7 @@ glabel func_001B0BE0
     /* B0DC4 001B0C44 6080090C */  jal        func_00260180
     /* B0DC8 001B0C48 00000000 */   nop
     /* B0DCC 001B0C4C 1400258E */  lw         $a1, 0x14($s1)
-    /* B0DD0 001B0C50 EC7E090C */  jal        func_0025FBB0
+    /* B0DD0 001B0C50 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* B0DD4 001B0C54 04002426 */   addiu     $a0, $s1, 0x4
   .L001B0C58:
     /* B0DD8 001B0C58 1400258E */  lw         $a1, 0x14($s1)

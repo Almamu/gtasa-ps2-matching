@@ -85,7 +85,7 @@ glabel func_00521E30
     /* 4220C4 00521F44 2D300000 */  daddu      $a2, $zero, $zero
     /* 4220C8 00521F48 2CB60F0C */  jal        func_003ED8B0
     /* 4220CC 00521F4C 68004424 */   addiu     $a0, $v0, 0x68
-    /* 4220D0 00521F50 9880060C */  jal        func_001A0260
+    /* 4220D0 00521F50 9880060C */  jal        GetPedTypeAcquaintances__8CPedTypeFi
     /* 4220D4 00521F54 D805248E */   lw        $a0, 0x5D8($s1)
     /* 4220D8 00521F58 0000438C */  lw         $v1, 0x0($v0)
     /* 4220DC 00521F5C 8000A427 */  addiu      $a0, $sp, 0x80

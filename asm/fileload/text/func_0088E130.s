@@ -24,7 +24,7 @@ glabel func_0088E130
     /* 7DC 0088E15C CC1C0F0C */  jal        func_003C7330
     /* 7E0 0088E160 5F00A627 */   addiu     $a2, $sp, 0x5F
     /* 7E4 0088E164 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 7E8 0088E168 F42D0A0C */  jal        func_0028B7D0
+    /* 7E8 0088E168 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 7EC 0088E16C 5800A527 */   addiu     $a1, $sp, 0x58
     /* 7F0 0088E170 27004010 */  beqz       $v0, .L0088E210
     /* 7F4 0088E174 00000000 */   nop

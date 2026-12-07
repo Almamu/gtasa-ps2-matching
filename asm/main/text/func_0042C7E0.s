@@ -382,7 +382,7 @@ glabel func_0042C7E0
     /* 32CECC 0042CD4C 1800448E */  lw         $a0, 0x18($s2)
     /* 32CED0 0042CD50 06A30046 */  mov.s      $f12, $f20
     /* 32CED4 0042CD54 2D280000 */  daddu      $a1, $zero, $zero
-    /* 32CED8 0042CD58 0820040C */  jal        func_00108020
+    /* 32CED8 0042CD58 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 32CEDC 0042CD5C 7D000624 */   addiu     $a2, $zero, 0x7D
     /* 32CEE0 0042CD60 17000010 */  b          .L0042CDC0
     /* 32CEE4 0042CD64 00000000 */   nop

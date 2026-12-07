@@ -57,21 +57,21 @@ glabel func_001819C0
     /* 81BF0 00181A70 28080046 */  max.s      $f0, $f1, $f0
     /* 81BF4 00181A74 FA43023C */  lui        $v0, (0x43FA0000 >> 16)
     /* 81BF8 00181A78 00388244 */  mtc1       $v0, $f7
-    /* 81BFC 00181A7C 6A00073C */  lui        $a3, %hi(D_0069D0D0)
+    /* 81BFC 00181A7C 6A00073C */  lui        $a3, %hi(m_QuadsAndTrianglesInEachBlock__11CWaterLevel)
     /* 81C00 00181A80 3401A4C7 */  lwc1       $f4, 0x134($sp)
     /* 81C04 00181A84 6A00153C */  lui        $s5, %hi(D_00698102)
     /* 81C08 00181A88 C040023C */  lui        $v0, (0x40C00000 >> 16)
-    /* 81C0C 00181A8C 6900043C */  lui        $a0, %hi(D_00697530)
+    /* 81C0C 00181A8C 6900043C */  lui        $a0, %hi(m_aQuads__11CWaterLevel)
     /* 81C10 00181A90 00308244 */  mtc1       $v0, $f6
     /* 81C14 00181A94 6A000F3C */  lui        $t7, %hi(D_00698102)
     /* 81C18 00181A98 2001A0E7 */  swc1       $f0, 0x120($sp)
-    /* 81C1C 00181A9C 6A00103C */  lui        $s0, %hi(D_00698100)
+    /* 81C1C 00181A9C 6A00103C */  lui        $s0, %hi(m_aVertices__11CWaterLevel)
     /* 81C20 00181AA0 FA43023C */  lui        $v0, (0x43FA0000 >> 16)
-    /* 81C24 00181AA4 6900123C */  lui        $s2, %hi(D_00697530)
+    /* 81C24 00181AA4 6900123C */  lui        $s2, %hi(m_aQuads__11CWaterLevel)
     /* 81C28 00181AA8 00288244 */  mtc1       $v0, $f5
-    /* 81C2C 00181AAC 6A00143C */  lui        $s4, %hi(D_0069D1F0)
+    /* 81C2C 00181AAC 6A00143C */  lui        $s4, %hi(m_QuadsAndTrianglesList__11CWaterLevel)
     /* 81C30 00181AB0 3001A0C7 */  lwc1       $f0, 0x130($sp)
-    /* 81C34 00181AB4 6A000E3C */  lui        $t6, %hi(D_0069D1F0)
+    /* 81C34 00181AB4 6A000E3C */  lui        $t6, %hi(m_QuadsAndTrianglesList__11CWaterLevel)
     /* 81C38 00181AB8 03210546 */  div.s      $f4, $f4, $f5
     /* 81C3C 00181ABC C040033C */  lui        $v1, (0x40C00000 >> 16)
     /* 81C40 00181AC0 FA43023C */  lui        $v0, (0x43FA0000 >> 16)
@@ -80,22 +80,22 @@ glabel func_001819C0
     /* 81C4C 00181ACC C040093C */  lui        $t1, (0x40C00000 >> 16)
     /* 81C50 00181AD0 FA43083C */  lui        $t0, (0x43FA0000 >> 16)
     /* 81C54 00181AD4 C040053C */  lui        $a1, (0x40C00000 >> 16)
-    /* 81C58 00181AD8 D0D0E724 */  addiu      $a3, $a3, %lo(D_0069D0D0)
+    /* 81C58 00181AD8 D0D0E724 */  addiu      $a3, $a3, %lo(m_QuadsAndTrianglesInEachBlock__11CWaterLevel)
     /* 81C5C 00181ADC 03001724 */  addiu      $s7, $zero, 0x3
     /* 81C60 00181AE0 0281B526 */  addiu      $s5, $s5, %lo(D_00698102)
-    /* 81C64 00181AE4 30758424 */  addiu      $a0, $a0, %lo(D_00697530)
+    /* 81C64 00181AE4 30758424 */  addiu      $a0, $a0, %lo(m_aQuads__11CWaterLevel)
     /* 81C68 00181AE8 02001E24 */  addiu      $fp, $zero, 0x2
     /* 81C6C 00181AEC 01001324 */  addiu      $s3, $zero, 0x1
     /* 81C70 00181AF0 0281EF25 */  addiu      $t7, $t7, %lo(D_00698102)
-    /* 81C74 00181AF4 00811026 */  addiu      $s0, $s0, %lo(D_00698100)
-    /* 81C78 00181AF8 30755226 */  addiu      $s2, $s2, %lo(D_00697530)
-    /* 81C7C 00181AFC F0D19426 */  addiu      $s4, $s4, %lo(D_0069D1F0)
-    /* 81C80 00181B00 F0D1CE25 */  addiu      $t6, $t6, %lo(D_0069D1F0)
+    /* 81C74 00181AF4 00811026 */  addiu      $s0, $s0, %lo(m_aVertices__11CWaterLevel)
+    /* 81C78 00181AF8 30755226 */  addiu      $s2, $s2, %lo(m_aQuads__11CWaterLevel)
+    /* 81C7C 00181AFC F0D19426 */  addiu      $s4, $s4, %lo(m_QuadsAndTrianglesList__11CWaterLevel)
+    /* 81C80 00181B00 F0D1CE25 */  addiu      $t6, $t6, %lo(m_QuadsAndTrianglesList__11CWaterLevel)
     /* 81C84 00181B04 2401A3E7 */  swc1       $f3, 0x124($sp)
     /* 81C88 00181B08 00188344 */  mtc1       $v1, $f3
     /* 81C8C 00181B0C C3010746 */  div.s      $f7, $f0, $f7
-    /* 81C90 00181B10 6A00033C */  lui        $v1, %hi(D_00698100)
-    /* 81C94 00181B14 00816324 */  addiu      $v1, $v1, %lo(D_00698100)
+    /* 81C90 00181B10 6A00033C */  lui        $v1, %hi(m_aVertices__11CWaterLevel)
+    /* 81C94 00181B14 00816324 */  addiu      $v1, $v1, %lo(m_aVertices__11CWaterLevel)
     /* 81C98 00181B18 2801A2E7 */  swc1       $f2, 0x128($sp)
     /* 81C9C 00181B1C 00108244 */  mtc1       $v0, $f2
     /* 81CA0 00181B20 2001A1C7 */  lwc1       $f1, 0x120($sp)

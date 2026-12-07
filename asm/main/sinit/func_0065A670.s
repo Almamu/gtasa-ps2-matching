@@ -35,7 +35,7 @@ glabel func_0065A670
     /* 55A848 0065A6C8 901382AF */  sw         $v0, %gp_rel(D_0066C580)($gp)
     /* 55A84C 0065A6CC 6600023C */  lui        $v0, %hi(D_00661EA0)
     /* 55A850 0065A6D0 A01E4224 */  addiu      $v0, $v0, %lo(D_00661EA0)
-    /* 55A854 0065A6D4 18591508 */  j          func_00556460
+    /* 55A854 0065A6D4 18591508 */  j          __construct_array
     /* 55A858 0065A6D8 941382AF */   sw        $v0, %gp_rel(D_0066C584)($gp)
 endlabel func_0065A670
     /* 55A85C 0065A6DC 00000000 */  nop

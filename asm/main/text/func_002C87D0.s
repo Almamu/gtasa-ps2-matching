@@ -18,7 +18,7 @@ glabel func_002C87D0
     /* 1C8964 002C87E4 2000B27F */  sq         $s2, 0x20($sp)
     /* 1C8968 002C87E8 1000B17F */  sq         $s1, 0x10($sp)
     /* 1C896C 002C87EC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1C8970 002C87F0 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* 1C8970 002C87F0 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 1C8974 002C87F4 54016014 */  bnez       $v1, .L002C8D48
     /* 1C8978 002C87F8 2DA88000 */   daddu     $s5, $a0, $zero
     /* 1C897C 002C87FC 5C90090C */  jal        func_00264170

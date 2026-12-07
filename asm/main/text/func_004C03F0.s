@@ -13,7 +13,7 @@ glabel func_004C03F0
     /* 3C0570 004C03F0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3C0574 004C03F4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3C0578 004C03F8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3C057C 004C03FC 0801130C */  jal        func_004C0420
+    /* 3C057C 004C03FC 0801130C */  jal        Initialise__15CPedClothesDescFv
     /* 3C0580 004C0400 2D808000 */   daddu     $s0, $a0, $zero
     /* 3C0584 004C0404 2D100002 */  daddu      $v0, $s0, $zero
     /* 3C0588 004C0408 1000BFDF */  ld         $ra, 0x10($sp)

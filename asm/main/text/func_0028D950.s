@@ -49,7 +49,7 @@ glabel func_0028D950
     /* 18DB58 0028D9D8 6000053C */  lui        $a1, %hi(D_005FE1D0)
     /* 18DB5C 0028D9DC 2D202002 */  daddu      $a0, $s1, $zero
     /* 18DB60 0028D9E0 D0E1A524 */  addiu      $a1, $a1, %lo(D_005FE1D0)
-    /* 18DB64 0028D9E4 3247150C */  jal        func_00551CC8
+    /* 18DB64 0028D9E4 3247150C */  jal        strncmp
     /* 18DB68 0028D9E8 0A000624 */   addiu     $a2, $zero, 0xA
     /* 18DB6C 0028D9EC 06004014 */  bnez       $v0, .L0028DA08
     /* 18DB70 0028D9F0 2900053C */   lui       $a1, %hi(func_002911E0)

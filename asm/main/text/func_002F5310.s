@@ -439,11 +439,11 @@ glabel func_002F5310
     /* 1F5AC0 002F5940 00000000 */  nop
     /* 1F5AC4 002F5944 20008046 */  cvt.s.w    $f0, $f0
     /* 1F5AC8 002F5948 020D0046 */  mul.s      $f20, $f1, $f0
-    /* 1F5ACC 002F594C 9AEC140C */  jal        func_0053B268
+    /* 1F5ACC 002F594C 9AEC140C */  jal        sinf
     /* 1F5AD0 002F5950 06A30046 */   mov.s     $f12, $f20
     /* 1F5AD4 002F5954 50C381C7 */  lwc1       $f1, %gp_rel(D_00667540)($gp)
     /* 1F5AD8 002F5958 06A30046 */  mov.s      $f12, $f20
-    /* 1F5ADC 002F595C CEEB140C */  jal        func_0053AF38
+    /* 1F5ADC 002F595C CEEB140C */  jal        cosf
     /* 1F5AE0 002F5960 020D0046 */   mul.s     $f20, $f1, $f0
     /* 1F5AE4 002F5964 5801838F */  lw         $v1, %gp_rel(D_0066B348)($gp)
     /* 1F5AE8 002F5968 50C381C7 */  lwc1       $f1, %gp_rel(D_00667540)($gp)

@@ -57,7 +57,7 @@ glabel func_0045B250
     /* 35B468 0045B2E8 00000DC6 */  lwc1       $f13, 0x0($s0)
     /* 35B46C 0045B2EC 2000ACC7 */  lwc1       $f12, 0x20($sp)
     /* 35B470 0045B2F0 00708044 */  mtc1       $zero, $f14
-    /* 35B474 0045B2F4 D013090C */  jal        func_00244F40
+    /* 35B474 0045B2F4 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 35B478 0045B2F8 C6730046 */   mov.s     $f15, $f14
     /* 35B47C 0045B2FC 1000BFDF */  ld         $ra, 0x10($sp)
     /* 35B480 0045B300 0000B07B */  lq         $s0, 0x0($sp)

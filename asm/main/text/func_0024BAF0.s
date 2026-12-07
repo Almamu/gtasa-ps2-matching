@@ -32,7 +32,7 @@ glabel func_0024BAF0
     /* 14BCB8 0024BB38 3F140200 */  dsra32     $v0, $v0, 16
     /* 14BCBC 0024BB3C 04004018 */  blez       $v0, .L0024BB50
     /* 14BCC0 0024BB40 2D202002 */   daddu     $a0, $s1, $zero
-    /* 14BCC4 0024BB44 3806040C */  jal        func_001018E0
+    /* 14BCC4 0024BB44 3806040C */  jal        __dl__FPv
     /* 14BCC8 0024BB48 00000000 */   nop
     /* 14BCCC 0024BB4C 00000000 */  nop
   .L0024BB50:

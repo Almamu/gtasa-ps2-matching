@@ -92,10 +92,10 @@ glabel func_0029BDA0
     /* 19C050 0029BED0 00088344 */  mtc1       $v1, $f1
     /* 19C054 0029BED4 00000000 */  nop
     /* 19C058 0029BED8 02100046 */  mul.s      $f0, $f2, $f0
-    /* 19C05C 0029BEDC CEEB140C */  jal        func_0053AF38
+    /* 19C05C 0029BEDC CEEB140C */  jal        cosf
     /* 19C060 0029BEE0 400D0046 */   add.s     $f21, $f1, $f0
     /* 19C064 0029BEE4 06A30046 */  mov.s      $f12, $f20
-    /* 19C068 0029BEE8 9AEC140C */  jal        func_0053B268
+    /* 19C068 0029BEE8 9AEC140C */  jal        sinf
     /* 19C06C 0029BEEC 02AD0046 */   mul.s     $f20, $f21, $f0
     /* 19C070 0029BEF0 7000013C */  lui        $at, %hi(D_006FE644)
     /* 19C074 0029BEF4 2041033C */  lui        $v1, (0x41200000 >> 16)
@@ -167,11 +167,11 @@ glabel func_0029BDA0
     /* 19C16C 0029BFEC 080060E4 */   swc1      $f0, 0x8($v1)
   .L0029BFF0:
     /* 19C170 0029BFF0 7000013C */  lui        $at, %hi(D_006FE640)
-    /* 19C174 0029BFF4 CEEB140C */  jal        func_0053AF38
+    /* 19C174 0029BFF4 CEEB140C */  jal        cosf
     /* 19C178 0029BFF8 40E62CC4 */   lwc1      $f12, %lo(D_006FE640)($at)
     /* 19C17C 0029BFFC 7000013C */  lui        $at, %hi(D_006FE640)
     /* 19C180 0029C000 40E62CC4 */  lwc1       $f12, %lo(D_006FE640)($at)
-    /* 19C184 0029C004 9AEC140C */  jal        func_0053B268
+    /* 19C184 0029C004 9AEC140C */  jal        sinf
     /* 19C188 0029C008 06050046 */   mov.s     $f20, $f0
     /* 19C18C 0029C00C 07000046 */  neg.s      $f0, $f0
     /* 19C190 0029C010 5001A0AF */  sw         $zero, 0x150($sp)
@@ -266,7 +266,7 @@ glabel func_0029BDA0
     /* 19C2E0 0029C160 00088344 */  mtc1       $v1, $f1
     /* 19C2E4 0029C164 00000000 */  nop
     /* 19C2E8 0029C168 02100046 */  mul.s      $f0, $f2, $f0
-    /* 19C2EC 0029C16C 50740A0C */  jal        func_0029D140
+    /* 19C2EC 0029C16C 50740A0C */  jal        StartFire__12CFireManagerF7CVectorfUcP7CEntityUiScUc
     /* 19C2F0 0029C170 000B0046 */   add.s     $f12, $f1, $f0
     /* 19C2F4 0029C174 00000000 */  nop
   .L0029C178:

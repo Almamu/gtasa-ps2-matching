@@ -144,7 +144,7 @@ glabel func_0050DD40
     /* 40E0B4 0050DF34 6000A0AF */  sw         $zero, 0x60($sp)
     /* 40E0B8 0050DF38 6400A0AF */  sw         $zero, 0x64($sp)
     /* 40E0BC 0050DF3C 6800A0AF */  sw         $zero, 0x68($sp)
-    /* 40E0C0 0050DF40 380980E7 */  swc1       $f0, %gp_rel(D_0066BB28)($gp)
+    /* 40E0C0 0050DF40 380980E7 */  swc1       $f0, %gp_rel(ms_fTimeScale__6CTimer)($gp)
     /* 40E0C4 0050DF44 7C81080C */  jal        func_002205F0
     /* 40E0C8 0050DF48 30004524 */   addiu     $a1, $v0, 0x30
     /* 40E0CC 0050DF4C 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -229,7 +229,7 @@ glabel func_0050DD40
     /* 40E1D4 0050E054 F01580AF */  sw         $zero, %gp_rel(D_0066C7E0)($gp)
     /* 40E1D8 0050E058 F41583AF */  sw         $v1, %gp_rel(D_0066C7E4)($gp)
   .L0050E05C:
-    /* 40E1DC 0050E05C 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 40E1DC 0050E05C 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 40E1E0 0050E060 4842033C */  lui        $v1, (0x42480000 >> 16)
     /* 40E1E4 0050E064 00188344 */  mtc1       $v1, $f3
     /* 40E1E8 0050E068 7A44043C */  lui        $a0, (0x447A0000 >> 16)
@@ -286,7 +286,7 @@ glabel func_0050DD40
     /* 40E2AC 0050E12C 71000010 */  b          .L0050E2F4
     /* 40E2B0 0050E130 00000000 */   nop
   .L0050E134:
-    /* 40E2B4 0050E134 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 40E2B4 0050E134 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 40E2B8 0050E138 4842033C */  lui        $v1, (0x42480000 >> 16)
     /* 40E2BC 0050E13C 00188344 */  mtc1       $v1, $f3
     /* 40E2C0 0050E140 7A44033C */  lui        $v1, (0x447A0000 >> 16)
@@ -322,7 +322,7 @@ glabel func_0050DD40
     /* 40E330 0050E1B0 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 40E334 0050E1B4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 40E338 0050E1B8 4C80080C */  jal        func_00220130
-    /* 40E33C 0050E1BC 380982AF */   sw        $v0, %gp_rel(D_0066BB28)($gp)
+    /* 40E33C 0050E1BC 380982AF */   sw        $v0, %gp_rel(ms_fTimeScale__6CTimer)($gp)
     /* 40E340 0050E1C0 EC158393 */  lbu        $v1, %gp_rel(D_0066C7DC)($gp)
     /* 40E344 0050E1C4 49006010 */  beqz       $v1, .L0050E2EC
     /* 40E348 0050E1C8 00000000 */   nop

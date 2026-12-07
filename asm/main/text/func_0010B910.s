@@ -31,7 +31,7 @@ glabel func_0010B910
     /* BAD4 0010B954 3F140200 */  dsra32     $v0, $v0, 16
     /* BAD8 0010B958 03004018 */  blez       $v0, .L0010B968
     /* BADC 0010B95C 2D202002 */   daddu     $a0, $s1, $zero
-    /* BAE0 0010B960 3806040C */  jal        func_001018E0
+    /* BAE0 0010B960 3806040C */  jal        __dl__FPv
     /* BAE4 0010B964 00000000 */   nop
   .L0010B968:
     /* BAE8 0010B968 2D102002 */  daddu      $v0, $s1, $zero

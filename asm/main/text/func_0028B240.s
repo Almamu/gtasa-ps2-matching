@@ -22,7 +22,7 @@ glabel func_0028B240
     /* 18B3E4 0028B264 CC47040C */  jal        func_00111F30
     /* 18B3E8 0028B268 00000000 */   nop
     /* 18B3EC 0028B26C 0000048E */  lw         $a0, 0x0($s0)
-    /* 18B3F0 0028B270 B044150C */  jal        func_005512C0
+    /* 18B3F0 0028B270 B044150C */  jal        strcasecmp
     /* 18B3F4 0028B274 2D284000 */   daddu     $a1, $v0, $zero
     /* 18B3F8 0028B278 05004014 */  bnez       $v0, .L0028B290
     /* 18B3FC 0028B27C 00000000 */   nop

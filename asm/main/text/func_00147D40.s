@@ -39,7 +39,7 @@ glabel func_00147D40
     /* 47F24 00147DA4 36080046 */  c.le.s     $f1, $f0
     /* 47F28 00147DA8 0F000145 */  bc1t       .L00147DE8
     /* 47F2C 00147DAC 00000000 */   nop
-    /* 47F30 00147DB0 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 47F30 00147DB0 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 47F34 00147DB4 36080046 */  c.le.s     $f1, $f0
     /* 47F38 00147DB8 0B000145 */  bc1t       .L00147DE8
     /* 47F3C 00147DBC 00000000 */   nop

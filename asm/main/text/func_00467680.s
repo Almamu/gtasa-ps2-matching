@@ -102,7 +102,7 @@ glabel func_00467680
     /* 367944 004677C4 288F110C */  jal        func_00463CA0
     /* 367948 004677C8 2D204002 */   daddu     $a0, $s2, $zero
   .L004677CC:
-    /* 36794C 004677CC 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 36794C 004677CC 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 367950 004677D0 2D100000 */  daddu      $v0, $zero, $zero
     /* 367954 004677D4 0C0043AE */  sw         $v1, 0xC($s2)
     /* 367958 004677D8 3000BFDF */  ld         $ra, 0x30($sp)

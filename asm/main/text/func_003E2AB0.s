@@ -25,7 +25,7 @@ glabel func_003E2AB0
     /* 2E2C60 003E2AE0 1400438E */  lw         $v1, 0x14($s2)
     /* 2E2C64 003E2AE4 81006010 */  beqz       $v1, .L003E2CEC
     /* 2E2C68 003E2AE8 00000000 */   nop
-    /* 2E2C6C 003E2AEC E480060C */  jal        func_001A0390
+    /* 2E2C6C 003E2AEC E480060C */  jal        PoliceDontCareAboutCrimesAgainstPedType__8CPedTypeFi
     /* 2E2C70 003E2AF0 D805248E */   lw        $a0, 0x5D8($s1)
     /* 2E2C74 003E2AF4 1C00448E */  lw         $a0, 0x1C($s2)
     /* 2E2C78 003E2AF8 0A008128 */  slti       $at, $a0, 0xA

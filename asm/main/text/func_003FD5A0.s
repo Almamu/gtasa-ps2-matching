@@ -177,10 +177,10 @@ glabel func_003FD5A0
   .L003FD800:
     /* 2FD980 003FD800 0800448E */  lw         $a0, 0x8($s2)
     /* 2FD984 003FD804 04008010 */  beqz       $a0, .L003FD818
-    /* 2FD988 003FD808 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 2FD988 003FD808 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 2FD98C 003FD80C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2FD990 003FD810 D02A040C */  jal        func_0010AB40
-    /* 2FD994 003FD814 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 2FD990 003FD810 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 2FD994 003FD814 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L003FD818:
     /* 2FD998 003FD818 0C004582 */  lb         $a1, 0xC($s2)
     /* 2FD99C 003FD81C FEFF0324 */  addiu      $v1, $zero, -0x2

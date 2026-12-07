@@ -27,7 +27,7 @@ glabel func_004F1BC0
     /* 3F1D78 004F1BF8 00000000 */   nop
   .L004F1BFC:
     /* 3F1D7C 004F1BFC C81490AF */  sw         $s0, %gp_rel(D_0066C6B8)($gp)
-    /* 3F1D80 004F1C00 CC1480AF */  sw         $zero, %gp_rel(D_0066C6BC)($gp)
+    /* 3F1D80 004F1C00 CC1480AF */  sw         $zero, %gp_rel(ms_numPrices__9CShopping)($gp)
     /* 3F1D84 004F1C04 20EE090C */  jal        func_0027B880
     /* 3F1D88 004F1C08 D81480AF */   sw        $zero, %gp_rel(D_0066C6C8)($gp)
     /* 3F1D8C 004F1C0C 6200043C */  lui        $a0, %hi(D_00626BE0)
@@ -37,7 +37,7 @@ glabel func_004F1BC0
     /* 3F1D9C 004F1C1C 2D884000 */  daddu      $s1, $v0, $zero
     /* 3F1DA0 004F1C20 2D304002 */  daddu      $a2, $s2, $zero
     /* 3F1DA4 004F1C24 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3F1DA8 004F1C28 BCC9130C */  jal        func_004F26F0
+    /* 3F1DA8 004F1C28 BCC9130C */  jal        FindSectionInSection__9CShoppingFiPCcPCc
     /* 3F1DAC 004F1C2C D8D28527 */   addiu     $a1, $gp, %gp_rel(D_006684C8)
     /* 3F1DB0 004F1C30 BC000010 */  b          .L004F1F24
     /* 3F1DB4 004F1C34 2D202002 */   daddu     $a0, $s1, $zero
@@ -64,11 +64,11 @@ glabel func_004F1BC0
     /* 3F1DFC 004F1C7C 204C150C */  jal        func_00553080
     /* 3F1E00 004F1C80 00000000 */   nop
     /* 3F1E04 004F1C84 C814858F */  lw         $a1, %gp_rel(D_0066C6B8)($gp)
-    /* 3F1E08 004F1C88 F8C5130C */  jal        func_004F17E0
+    /* 3F1E08 004F1C88 F8C5130C */  jal        GetKey__9CShoppingFPCci
     /* 3F1E0C 004F1C8C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3F1E10 004F1C90 CC14878F */  lw         $a3, %gp_rel(D_0066C6BC)($gp)
-    /* 3F1E14 004F1C94 8600033C */  lui        $v1, %hi(D_008585B0)
-    /* 3F1E18 004F1C98 B0856324 */  addiu      $v1, $v1, %lo(D_008585B0)
+    /* 3F1E10 004F1C90 CC14878F */  lw         $a3, %gp_rel(ms_numPrices__9CShopping)($gp)
+    /* 3F1E14 004F1C94 8600033C */  lui        $v1, %hi(ms_prices__9CShopping)
+    /* 3F1E18 004F1C98 B0856324 */  addiu      $v1, $v1, %lo(ms_prices__9CShopping)
     /* 3F1E1C 004F1C9C 2D200000 */  daddu      $a0, $zero, $zero
     /* 3F1E20 004F1CA0 E4D28527 */  addiu      $a1, $gp, %gp_rel(D_006684D4)
     /* 3F1E24 004F1CA4 40300700 */  sll        $a2, $a3, 1
@@ -77,11 +77,11 @@ glabel func_004F1BC0
     /* 3F1E30 004F1CB0 21186600 */  addu       $v1, $v1, $a2
     /* 3F1E34 004F1CB4 204C150C */  jal        func_00553080
     /* 3F1E38 004F1CB8 000062AC */   sw        $v0, 0x0($v1)
-    /* 3F1E3C 004F1CBC CC14848F */  lw         $a0, %gp_rel(D_0066C6BC)($gp)
+    /* 3F1E3C 004F1CBC CC14848F */  lw         $a0, %gp_rel(ms_numPrices__9CShopping)($gp)
     /* 3F1E40 004F1CC0 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3F1E44 004F1CC4 8600023C */  lui        $v0, %hi(D_008585B0)
+    /* 3F1E44 004F1CC4 8600023C */  lui        $v0, %hi(ms_prices__9CShopping)
     /* 3F1E48 004F1CC8 08000624 */  addiu      $a2, $zero, 0x8
-    /* 3F1E4C 004F1CCC B0854224 */  addiu      $v0, $v0, %lo(D_008585B0)
+    /* 3F1E4C 004F1CCC B0854224 */  addiu      $v0, $v0, %lo(ms_prices__9CShopping)
     /* 3F1E50 004F1CD0 40180400 */  sll        $v1, $a0, 1
     /* 3F1E54 004F1CD4 21186400 */  addu       $v1, $v1, $a0
     /* 3F1E58 004F1CD8 C0180300 */  sll        $v1, $v1, 3
@@ -108,9 +108,9 @@ glabel func_004F1BC0
     /* 3F1EA8 004F1D28 E8D28527 */   addiu     $a1, $gp, %gp_rel(D_006684D8)
     /* 3F1EAC 004F1D2C 1629150C */  jal        func_0054A458
     /* 3F1EB0 004F1D30 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3F1EB4 004F1D34 CC14858F */  lw         $a1, %gp_rel(D_0066C6BC)($gp)
-    /* 3F1EB8 004F1D38 8600033C */  lui        $v1, %hi(D_008585B0)
-    /* 3F1EBC 004F1D3C B0856324 */  addiu      $v1, $v1, %lo(D_008585B0)
+    /* 3F1EB4 004F1D34 CC14858F */  lw         $a1, %gp_rel(ms_numPrices__9CShopping)($gp)
+    /* 3F1EB8 004F1D38 8600033C */  lui        $v1, %hi(ms_prices__9CShopping)
+    /* 3F1EBC 004F1D3C B0856324 */  addiu      $v1, $v1, %lo(ms_prices__9CShopping)
     /* 3F1EC0 004F1D40 40200500 */  sll        $a0, $a1, 1
     /* 3F1EC4 004F1D44 21208500 */  addu       $a0, $a0, $a1
     /* 3F1EC8 004F1D48 C0200400 */  sll        $a0, $a0, 3
@@ -127,11 +127,11 @@ glabel func_004F1BC0
     /* 3F1EEC 004F1D6C 204C150C */  jal        func_00553080
     /* 3F1EF0 004F1D70 F0D28527 */   addiu     $a1, $gp, %gp_rel(D_006684E0)
     /* 3F1EF4 004F1D74 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3F1EF8 004F1D78 A858130C */  jal        func_004D62A0
+    /* 3F1EF8 004F1D78 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 3F1EFC 004F1D7C 2D804000 */   daddu     $s0, $v0, $zero
-    /* 3F1F00 004F1D80 CC14868F */  lw         $a2, %gp_rel(D_0066C6BC)($gp)
-    /* 3F1F04 004F1D84 8600033C */  lui        $v1, %hi(D_008585B0)
-    /* 3F1F08 004F1D88 B0856324 */  addiu      $v1, $v1, %lo(D_008585B0)
+    /* 3F1F00 004F1D80 CC14868F */  lw         $a2, %gp_rel(ms_numPrices__9CShopping)($gp)
+    /* 3F1F04 004F1D84 8600033C */  lui        $v1, %hi(ms_prices__9CShopping)
+    /* 3F1F08 004F1D88 B0856324 */  addiu      $v1, $v1, %lo(ms_prices__9CShopping)
     /* 3F1F0C 004F1D8C 2D200002 */  daddu      $a0, $s0, $zero
     /* 3F1F10 004F1D90 40280600 */  sll        $a1, $a2, 1
     /* 3F1F14 004F1D94 2128A600 */  addu       $a1, $a1, $a2
@@ -139,9 +139,9 @@ glabel func_004F1BC0
     /* 3F1F1C 004F1D9C 21186500 */  addu       $v1, $v1, $a1
     /* 3F1F20 004F1DA0 1629150C */  jal        func_0054A458
     /* 3F1F24 004F1DA4 080062AC */   sw        $v0, 0x8($v1)
-    /* 3F1F28 004F1DA8 CC14858F */  lw         $a1, %gp_rel(D_0066C6BC)($gp)
-    /* 3F1F2C 004F1DAC 8600033C */  lui        $v1, %hi(D_008585B0)
-    /* 3F1F30 004F1DB0 B0856324 */  addiu      $v1, $v1, %lo(D_008585B0)
+    /* 3F1F28 004F1DA8 CC14858F */  lw         $a1, %gp_rel(ms_numPrices__9CShopping)($gp)
+    /* 3F1F2C 004F1DAC 8600033C */  lui        $v1, %hi(ms_prices__9CShopping)
+    /* 3F1F30 004F1DB0 B0856324 */  addiu      $v1, $v1, %lo(ms_prices__9CShopping)
     /* 3F1F34 004F1DB4 40200500 */  sll        $a0, $a1, 1
     /* 3F1F38 004F1DB8 21208500 */  addu       $a0, $a0, $a1
     /* 3F1F3C 004F1DBC C0200400 */  sll        $a0, $a0, 3
@@ -160,9 +160,9 @@ glabel func_004F1BC0
     /* 3F1F6C 004F1DEC 2D000224 */  addiu      $v0, $zero, 0x2D
     /* 3F1F70 004F1DF0 0B006214 */  bne        $v1, $v0, .L004F1E20
     /* 3F1F74 004F1DF4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3F1F78 004F1DF8 CC14848F */  lw         $a0, %gp_rel(D_0066C6BC)($gp)
-    /* 3F1F7C 004F1DFC 8600023C */  lui        $v0, %hi(D_008585B0)
-    /* 3F1F80 004F1E00 B0854224 */  addiu      $v0, $v0, %lo(D_008585B0)
+    /* 3F1F78 004F1DF8 CC14848F */  lw         $a0, %gp_rel(ms_numPrices__9CShopping)($gp)
+    /* 3F1F7C 004F1DFC 8600023C */  lui        $v0, %hi(ms_prices__9CShopping)
+    /* 3F1F80 004F1E00 B0854224 */  addiu      $v0, $v0, %lo(ms_prices__9CShopping)
     /* 3F1F84 004F1E04 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 3F1F88 004F1E08 40180400 */  sll        $v1, $a0, 1
     /* 3F1F8C 004F1E0C 21186400 */  addu       $v1, $v1, $a0
@@ -173,20 +173,20 @@ glabel func_004F1BC0
   .L004F1E20:
     /* 3F1FA0 004F1E20 1629150C */  jal        func_0054A458
     /* 3F1FA4 004F1E24 00000000 */   nop
-    /* 3F1FA8 004F1E28 CC14858F */  lw         $a1, %gp_rel(D_0066C6BC)($gp)
-    /* 3F1FAC 004F1E2C 8600033C */  lui        $v1, %hi(D_008585B0)
-    /* 3F1FB0 004F1E30 B0856324 */  addiu      $v1, $v1, %lo(D_008585B0)
+    /* 3F1FA8 004F1E28 CC14858F */  lw         $a1, %gp_rel(ms_numPrices__9CShopping)($gp)
+    /* 3F1FAC 004F1E2C 8600033C */  lui        $v1, %hi(ms_prices__9CShopping)
+    /* 3F1FB0 004F1E30 B0856324 */  addiu      $v1, $v1, %lo(ms_prices__9CShopping)
     /* 3F1FB4 004F1E34 40200500 */  sll        $a0, $a1, 1
     /* 3F1FB8 004F1E38 21208500 */  addu       $a0, $a0, $a1
     /* 3F1FBC 004F1E3C C0200400 */  sll        $a0, $a0, 3
     /* 3F1FC0 004F1E40 21186400 */  addu       $v1, $v1, $a0
     /* 3F1FC4 004F1E44 080062AC */  sw         $v0, 0x8($v1)
   .L004F1E48:
-    /* 3F1FC8 004F1E48 A858130C */  jal        func_004D62A0
+    /* 3F1FC8 004F1E48 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 3F1FCC 004F1E4C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3F1FD0 004F1E50 CC14858F */  lw         $a1, %gp_rel(D_0066C6BC)($gp)
-    /* 3F1FD4 004F1E54 8600033C */  lui        $v1, %hi(D_008585B0)
-    /* 3F1FD8 004F1E58 B0856324 */  addiu      $v1, $v1, %lo(D_008585B0)
+    /* 3F1FD0 004F1E50 CC14858F */  lw         $a1, %gp_rel(ms_numPrices__9CShopping)($gp)
+    /* 3F1FD4 004F1E54 8600033C */  lui        $v1, %hi(ms_prices__9CShopping)
+    /* 3F1FD8 004F1E58 B0856324 */  addiu      $v1, $v1, %lo(ms_prices__9CShopping)
     /* 3F1FDC 004F1E5C 40200500 */  sll        $a0, $a1, 1
     /* 3F1FE0 004F1E60 21208500 */  addu       $a0, $a0, $a1
     /* 3F1FE4 004F1E64 C0200400 */  sll        $a0, $a0, 3
@@ -209,21 +209,21 @@ glabel func_004F1BC0
     /* 3F2020 004F1EA0 2D200000 */  daddu      $a0, $zero, $zero
     /* 3F2024 004F1EA4 204C150C */  jal        func_00553080
     /* 3F2028 004F1EA8 0CD38527 */   addiu     $a1, $gp, %gp_rel(D_006684FC)
-    /* 3F202C 004F1EAC CC14858F */  lw         $a1, %gp_rel(D_0066C6BC)($gp)
+    /* 3F202C 004F1EAC CC14858F */  lw         $a1, %gp_rel(ms_numPrices__9CShopping)($gp)
     /* 3F2030 004F1EB0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3F2034 004F1EB4 8600033C */  lui        $v1, %hi(D_008585B0)
-    /* 3F2038 004F1EB8 B0856324 */  addiu      $v1, $v1, %lo(D_008585B0)
+    /* 3F2034 004F1EB4 8600033C */  lui        $v1, %hi(ms_prices__9CShopping)
+    /* 3F2038 004F1EB8 B0856324 */  addiu      $v1, $v1, %lo(ms_prices__9CShopping)
     /* 3F203C 004F1EBC 40100500 */  sll        $v0, $a1, 1
     /* 3F2040 004F1EC0 21104500 */  addu       $v0, $v0, $a1
     /* 3F2044 004F1EC4 C0100200 */  sll        $v0, $v0, 3
     /* 3F2048 004F1EC8 1629150C */  jal        func_0054A458
     /* 3F204C 004F1ECC 21806200 */   addu      $s0, $v1, $v0
     /* 3F2050 004F1ED0 040002AE */  sw         $v0, 0x4($s0)
-    /* 3F2054 004F1ED4 8600043C */  lui        $a0, %hi(D_0085A1D0)
-    /* 3F2058 004F1ED8 D014868F */  lw         $a2, %gp_rel(D_0066C6C0)($gp)
+    /* 3F2054 004F1ED4 8600043C */  lui        $a0, %hi(ms_priceModifiers__9CShopping)
+    /* 3F2058 004F1ED8 D014868F */  lw         $a2, %gp_rel(ms_numPriceModifiers__9CShopping)($gp)
     /* 3F205C 004F1EDC 2D380000 */  daddu      $a3, $zero, $zero
     /* 3F2060 004F1EE0 09000010 */  b          .L004F1F08
-    /* 3F2064 004F1EE4 D0A18424 */   addiu     $a0, $a0, %lo(D_0085A1D0)
+    /* 3F2064 004F1EE4 D0A18424 */   addiu     $a0, $a0, %lo(ms_priceModifiers__9CShopping)
   .L004F1EE8:
     /* 3F2068 004F1EE8 0000038E */  lw         $v1, 0x0($s0)
     /* 3F206C 004F1EEC 21288200 */  addu       $a1, $a0, $v0
@@ -238,9 +238,9 @@ glabel func_004F1BC0
     /* 3F2088 004F1F08 2A10E600 */  slt        $v0, $a3, $a2
     /* 3F208C 004F1F0C F6FF4014 */  bnez       $v0, .L004F1EE8
     /* 3F2090 004F1F10 C0100700 */   sll       $v0, $a3, 3
-    /* 3F2094 004F1F14 CC14828F */  lw         $v0, %gp_rel(D_0066C6BC)($gp)
+    /* 3F2094 004F1F14 CC14828F */  lw         $v0, %gp_rel(ms_numPrices__9CShopping)($gp)
     /* 3F2098 004F1F18 01004224 */  addiu      $v0, $v0, 0x1
-    /* 3F209C 004F1F1C CC1482AF */  sw         $v0, %gp_rel(D_0066C6BC)($gp)
+    /* 3F209C 004F1F1C CC1482AF */  sw         $v0, %gp_rel(ms_numPrices__9CShopping)($gp)
   .L004F1F20:
     /* 3F20A0 004F1F20 2D202002 */  daddu      $a0, $s1, $zero
   .L004F1F24:
@@ -263,7 +263,7 @@ glabel func_004F1BC0
     /* 3F20E0 004F1F60 414B4424 */   addiu     $a0, $v0, 0x4B41
     /* 3F20E4 004F1F64 44050B0C */  jal        func_002C1510
     /* 3F20E8 004F1F68 68000524 */   addiu     $a1, $zero, 0x68
-    /* 3F20EC 004F1F6C 800F0B0C */  jal        func_002C3E00
+    /* 3F20EC 004F1F6C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3F20F0 004F1F70 01000424 */   addiu     $a0, $zero, 0x1
   .L004F1F74:
     /* 3F20F4 004F1F74 34EE090C */  jal        func_0027B8D0

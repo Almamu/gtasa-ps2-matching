@@ -187,7 +187,7 @@ glabel func_0030DF30
     /* 20E360 0030E1E0 00000000 */   nop
     /* 20E364 0030E1E4 93072592 */  lbu        $a1, 0x793($s1)
     /* 20E368 0030E1E8 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 20E36C 0030E1EC 5CD9090C */  jal        func_00276570
+    /* 20E36C 0030E1EC 5CD9090C */  jal        IsShallowWater__14SurfaceInfos_cFUi
     /* 20E370 0030E1F0 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 20E374 0030E1F4 02004010 */  beqz       $v0, .L0030E200
     /* 20E378 0030E1F8 00000000 */   nop
@@ -1219,10 +1219,10 @@ glabel func_0030DF30
     /* 20F24C 0030F0CC BCE02880 */  lb         $t0, %lo(D_006FE0BC)($at)
     /* 20F250 0030F0D0 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 20F254 0030F0D4 CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 20F258 0030F0D8 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 20F258 0030F0D8 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 20F25C 0030F0DC 00608244 */  mtc1       $v0, $f12
     /* 20F260 0030F0E0 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 20F264 0030F0E4 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 20F264 0030F0E4 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 20F268 0030F0E8 2D300000 */  daddu      $a2, $zero, $zero
     /* 20F26C 0030F0EC 01000724 */  addiu      $a3, $zero, 0x1
     /* 20F270 0030F0F0 1001B6E7 */  swc1       $f22, 0x110($sp)
@@ -1251,10 +1251,10 @@ glabel func_0030DF30
     /* 20F2C8 0030F148 32004128 */  slti       $at, $v0, 0x32
     /* 20F2CC 0030F14C 08002010 */  beqz       $at, .L0030F170
     /* 20F2D0 0030F150 3C2C0200 */   dsll32    $a1, $v0, 16
-    /* 20F2D4 0030F154 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 20F2D4 0030F154 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 20F2D8 0030F158 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 20F2DC 0030F15C FC7C0A0C */  jal        func_0029F3F0
-    /* 20F2E0 0030F160 B00A8424 */   addiu     $a0, $a0, %lo(D_007C0AB0)
+    /* 20F2E0 0030F160 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 20F2E4 0030F164 02004010 */  beqz       $v0, .L0030F170
     /* 20F2E8 0030F168 00000000 */   nop
     /* 20F2EC 0030F16C 01001264 */  daddiu     $s2, $zero, 0x1
@@ -1276,10 +1276,10 @@ glabel func_0030DF30
     /* 20F324 0030F1A4 32004128 */   slti      $at, $v0, 0x32
     /* 20F328 0030F1A8 05002010 */  beqz       $at, .L0030F1C0
     /* 20F32C 0030F1AC 3C2C0200 */   dsll32    $a1, $v0, 16
-    /* 20F330 0030F1B0 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 20F330 0030F1B0 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 20F334 0030F1B4 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 20F338 0030F1B8 087D0A0C */  jal        func_0029F420
-    /* 20F33C 0030F1BC B00A8424 */   addiu     $a0, $a0, %lo(D_007C0AB0)
+    /* 20F33C 0030F1BC B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
   .L0030F1C0:
     /* 20F340 0030F1C0 2B040010 */  b          .L00310270
     /* 20F344 0030F1C4 2D100000 */   daddu     $v0, $zero, $zero
@@ -1306,7 +1306,7 @@ glabel func_0030DF30
     /* 20F394 0030F214 06B30046 */  mov.s      $f12, $f22
     /* 20F398 0030F218 01000524 */  addiu      $a1, $zero, 0x1
     /* 20F39C 0030F21C 46AB0046 */  mov.s      $f13, $f21
-    /* 20F3A0 0030F220 6003060C */  jal        func_00180D80
+    /* 20F3A0 0030F220 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 20F3A4 0030F224 2D300000 */   daddu     $a2, $zero, $zero
   .L0030F228:
     /* 20F3A8 0030F228 C2032382 */  lb         $v1, 0x3C2($s1)
@@ -1986,7 +1986,7 @@ glabel func_0030DF30
     /* 20FD5C 0030FBDC 030B0046 */  div.s      $f12, $f1, $f0
     /* 20FD60 0030FBE0 00000000 */  nop
     /* 20FD64 0030FBE4 00000000 */  nop
-    /* 20FD68 0030FBE8 9AEC140C */  jal        func_0053B268
+    /* 20FD68 0030FBE8 9AEC140C */  jal        sinf
     /* 20FD6C 0030FBEC 00000000 */   nop
     /* 20FD70 0030FBF0 1402A0E7 */  swc1       $f0, 0x214($sp)
     /* 20FD74 0030FBF4 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -2013,7 +2013,7 @@ glabel func_0030DF30
     /* 20FDC4 0030FC44 030B0046 */  div.s      $f12, $f1, $f0
     /* 20FDC8 0030FC48 00000000 */  nop
     /* 20FDCC 0030FC4C 00000000 */  nop
-    /* 20FDD0 0030FC50 CEEB140C */  jal        func_0053AF38
+    /* 20FDD0 0030FC50 CEEB140C */  jal        cosf
     /* 20FDD4 0030FC54 00000000 */   nop
     /* 20FDD8 0030FC58 1402A0E7 */  swc1       $f0, 0x214($sp)
     /* 20FDDC 0030FC5C 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -2327,7 +2327,7 @@ glabel func_0030DF30
     /* 210278 003100F8 00608244 */  mtc1       $v0, $f12
     /* 21027C 003100FC C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 210280 00310100 93000424 */   addiu     $a0, $zero, 0x93
-    /* 210284 00310104 9C4A0B0C */  jal        func_002D2A70
+    /* 210284 00310104 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 210288 00310108 B0000424 */   addiu     $a0, $zero, 0xB0
     /* 21028C 0031010C 06030046 */  mov.s      $f12, $f0
     /* 210290 00310110 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
@@ -2344,9 +2344,9 @@ glabel func_0030DF30
     /* 2102B8 00310138 4D000010 */  b          .L00310270
     /* 2102BC 0031013C 2D100000 */   daddu     $v0, $zero, $zero
   .L00310140:
-    /* 2102C0 00310140 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 2102C0 00310140 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 2102C4 00310144 207D0A0C */  jal        func_0029F480
-    /* 2102C8 00310148 B00A8424 */   addiu     $a0, $a0, %lo(D_007C0AB0)
+    /* 2102C8 00310148 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 2102CC 0031014C 48000010 */  b          .L00310270
     /* 2102D0 00310150 2D100000 */   daddu     $v0, $zero, $zero
     /* 2102D4 00310154 00000000 */  nop

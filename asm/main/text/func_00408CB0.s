@@ -21,10 +21,10 @@ glabel func_00408CB0
     /* 308E50 00408CD0 0C00048E */  lw         $a0, 0xC($s0)
     /* 308E54 00408CD4 0A008010 */  beqz       $a0, .L00408D00
     /* 308E58 00408CD8 01000224 */   addiu     $v0, $zero, 0x1
-    /* 308E5C 00408CDC 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 308E5C 00408CDC 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 308E60 00408CE0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 308E64 00408CE4 D02A040C */  jal        func_0010AB40
-    /* 308E68 00408CE8 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 308E64 00408CE4 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 308E68 00408CE8 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 308E6C 00408CEC 0C00028E */  lw         $v0, 0xC($s0)
     /* 308E70 00408CF0 7AC4033C */  lui        $v1, (0xC47A0000 >> 16)
     /* 308E74 00408CF4 180043AC */  sw         $v1, 0x18($v0)
@@ -61,10 +61,10 @@ glabel func_00408CB0
     /* 308EE0 00408D60 0C00048E */  lw         $a0, 0xC($s0)
     /* 308EE4 00408D64 0A008010 */  beqz       $a0, .L00408D90
     /* 308EE8 00408D68 01000224 */   addiu     $v0, $zero, 0x1
-    /* 308EEC 00408D6C 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 308EEC 00408D6C 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 308EF0 00408D70 2D300000 */  daddu      $a2, $zero, $zero
-    /* 308EF4 00408D74 D02A040C */  jal        func_0010AB40
-    /* 308EF8 00408D78 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 308EF4 00408D74 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 308EF8 00408D78 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 308EFC 00408D7C 0C00028E */  lw         $v0, 0xC($s0)
     /* 308F00 00408D80 80C0033C */  lui        $v1, (0xC0800000 >> 16)
     /* 308F04 00408D84 180043AC */  sw         $v1, 0x18($v0)

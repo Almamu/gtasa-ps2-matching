@@ -83,12 +83,12 @@ glabel func_00472290
     /* 37251C 0047239C 2D100002 */   daddu     $v0, $s0, $zero
   .L004723A0:
     /* 372520 004723A0 1800048E */  lw         $a0, 0x18($s0)
-    /* 372524 004723A4 3409040C */  jal        func_001024D0
+    /* 372524 004723A4 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 372528 004723A8 0C000524 */   addiu     $a1, $zero, 0xC
     /* 37252C 004723AC 15004010 */  beqz       $v0, .L00472404
     /* 372530 004723B0 00000000 */   nop
     /* 372534 004723B4 1800048E */  lw         $a0, 0x18($s0)
-    /* 372538 004723B8 3409040C */  jal        func_001024D0
+    /* 372538 004723B8 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 37253C 004723BC A0000524 */   addiu     $a1, $zero, 0xA0
     /* 372540 004723C0 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 372544 004723C4 01000324 */  addiu      $v1, $zero, 0x1

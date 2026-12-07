@@ -10,13 +10,13 @@
 nonmatching func_0029FB00, 0x68
 
 glabel func_0029FB00
-    /* 19FC80 0029FB00 840A8997 */  lhu        $t1, %gp_rel(D_0066BC74)($gp)
-    /* 19FC84 0029FB04 7C00073C */  lui        $a3, %hi(D_007C1690)
-    /* 19FC88 0029FB08 7C00063C */  lui        $a2, %hi(D_007C1710)
+    /* 19FC80 0029FB00 840A8997 */  lhu        $t1, %gp_rel(NumberOfHospitalRestarts__8CRestart)($gp)
+    /* 19FC84 0029FB04 7C00073C */  lui        $a3, %hi(HospitalRestartPoints__8CRestart)
+    /* 19FC88 0029FB08 7C00063C */  lui        $a2, %hi(HospitalRestartHeadings__8CRestart)
     /* 19FC8C 0029FB0C 7C00033C */  lui        $v1, %hi(D_007C1740)
     /* 19FC90 0029FB10 000080C4 */  lwc1       $f0, 0x0($a0)
-    /* 19FC94 0029FB14 9016E724 */  addiu      $a3, $a3, %lo(D_007C1690)
-    /* 19FC98 0029FB18 1017C624 */  addiu      $a2, $a2, %lo(D_007C1710)
+    /* 19FC94 0029FB14 9016E724 */  addiu      $a3, $a3, %lo(HospitalRestartPoints__8CRestart)
+    /* 19FC98 0029FB18 1017C624 */  addiu      $a2, $a2, %lo(HospitalRestartHeadings__8CRestart)
     /* 19FC9C 0029FB1C 40176324 */  addiu      $v1, $v1, %lo(D_007C1740)
     /* 19FCA0 0029FB20 40400900 */  sll        $t0, $t1, 1
     /* 19FCA4 0029FB24 80500900 */  sll        $t2, $t1, 2
@@ -32,10 +32,10 @@ glabel func_0029FB00
     /* 19FCCC 0029FB4C 0800E0E4 */  swc1       $f0, 0x8($a3)
     /* 19FCD0 0029FB50 0000CCE4 */  swc1       $f12, 0x0($a2)
     /* 19FCD4 0029FB54 000065AC */  sw         $a1, 0x0($v1)
-    /* 19FCD8 0029FB58 840A8397 */  lhu        $v1, %gp_rel(D_0066BC74)($gp)
+    /* 19FCD8 0029FB58 840A8397 */  lhu        $v1, %gp_rel(NumberOfHospitalRestarts__8CRestart)($gp)
     /* 19FCDC 0029FB5C 01006324 */  addiu      $v1, $v1, 0x1
     /* 19FCE0 0029FB60 0800E003 */  jr         $ra
-    /* 19FCE4 0029FB64 840A83A7 */   sh        $v1, %gp_rel(D_0066BC74)($gp)
+    /* 19FCE4 0029FB64 840A83A7 */   sh        $v1, %gp_rel(NumberOfHospitalRestarts__8CRestart)($gp)
 endlabel func_0029FB00
     /* 19FCE8 0029FB68 00000000 */  nop
     /* 19FCEC 0029FB6C 00000000 */  nop

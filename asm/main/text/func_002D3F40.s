@@ -676,9 +676,9 @@ glabel func_002D3F40
   .L002D4884:
     /* 1D4A04 002D4884 0E003216 */  bne        $s1, $s2, .L002D48C0
     /* 1D4A08 002D4888 00000000 */   nop
-    /* 1D4A0C 002D488C 5014838F */  lw         $v1, %gp_rel(D_0066C640)($gp)
+    /* 1D4A0C 002D488C 5014838F */  lw         $v1, %gp_rel(ms_numTagged__11CTagManager)($gp)
     /* 1D4A10 002D4890 7000043C */  lui        $a0, %hi(D_006FF700)
-    /* 1D4A14 002D4894 4C14828F */  lw         $v0, %gp_rel(D_0066C63C)($gp)
+    /* 1D4A14 002D4894 4C14828F */  lw         $v0, %gp_rel(ms_numTags__11CTagManager)($gp)
     /* 1D4A18 002D4898 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
     /* 1D4A1C 002D489C F800A527 */  addiu      $a1, $sp, 0xF8
     /* 1D4A20 002D48A0 2D300000 */  daddu      $a2, $zero, $zero

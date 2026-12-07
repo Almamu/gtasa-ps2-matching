@@ -84,10 +84,10 @@ glabel func_004B2620
     /* 3B28AC 004B272C 6400A0E7 */  swc1       $f0, 0x64($sp)
     /* 3B28B0 004B2730 180040C4 */  lwc1       $f0, 0x18($v0)
     /* 3B28B4 004B2734 6400ADC7 */  lwc1       $f13, 0x64($sp)
-    /* 3B28B8 004B2738 D013090C */  jal        func_00244F40
+    /* 3B28B8 004B2738 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3B28BC 004B273C 6800A0E7 */   swc1      $f0, 0x68($sp)
     /* 3B28C0 004B2740 06050046 */  mov.s      $f20, $f0
-    /* 3B28C4 004B2744 4C14090C */  jal        func_00245130
+    /* 3B28C4 004B2744 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3B28C8 004B2748 06A30046 */   mov.s     $f12, $f20
     /* 3B28CC 004B274C 06050046 */  mov.s      $f20, $f0
     /* 3B28D0 004B2750 A4F20F0C */  jal        func_003FCA90

@@ -122,7 +122,7 @@ glabel func_00499580
     /* 3998A8 00499728 0000848E */  lw         $a0, 0x0($s4)
     /* 3998AC 0049972C 04008010 */  beqz       $a0, .L00499740
     /* 3998B0 00499730 48002526 */   addiu     $a1, $s1, 0x48
-    /* 3998B4 00499734 10AF0B0C */  jal        func_002EBC40
+    /* 3998B4 00499734 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3998B8 00499738 00000000 */   nop
     /* 3998BC 0049973C 00000000 */  nop
   .L00499740:
@@ -133,7 +133,7 @@ glabel func_00499580
     /* 3998D0 00499750 0000848E */  lw         $a0, 0x0($s4)
     /* 3998D4 00499754 04008010 */  beqz       $a0, .L00499768
     /* 3998D8 00499758 44002526 */   addiu     $a1, $s1, 0x44
-    /* 3998DC 0049975C 10AF0B0C */  jal        func_002EBC40
+    /* 3998DC 0049975C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3998E0 00499760 00000000 */   nop
     /* 3998E4 00499764 00000000 */  nop
   .L00499768:
@@ -150,7 +150,7 @@ glabel func_00499580
     /* 39990C 0049978C 0000648E */  lw         $a0, 0x0($s3)
     /* 399910 00499790 03008010 */  beqz       $a0, .L004997A0
     /* 399914 00499794 4C002526 */   addiu     $a1, $s1, 0x4C
-    /* 399918 00499798 10AF0B0C */  jal        func_002EBC40
+    /* 399918 00499798 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 39991C 0049979C 00000000 */   nop
   .L004997A0:
     /* 399920 004997A0 7000023C */  lui        $v0, %hi(D_006FD920)
@@ -160,7 +160,7 @@ glabel func_00499580
     /* 399930 004997B0 0000648E */  lw         $a0, 0x0($s3)
     /* 399934 004997B4 04008010 */  beqz       $a0, .L004997C8
     /* 399938 004997B8 50002526 */   addiu     $a1, $s1, 0x50
-    /* 39993C 004997BC 10AF0B0C */  jal        func_002EBC40
+    /* 39993C 004997BC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 399940 004997C0 00000000 */   nop
     /* 399944 004997C4 00000000 */  nop
   .L004997C8:
@@ -171,7 +171,7 @@ glabel func_00499580
     /* 399958 004997D8 0000048E */  lw         $a0, 0x0($s0)
     /* 39995C 004997DC 04008010 */  beqz       $a0, .L004997F0
     /* 399960 004997E0 54002526 */   addiu     $a1, $s1, 0x54
-    /* 399964 004997E4 10AF0B0C */  jal        func_002EBC40
+    /* 399964 004997E4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 399968 004997E8 00000000 */   nop
     /* 39996C 004997EC 00000000 */  nop
   .L004997F0:

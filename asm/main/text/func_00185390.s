@@ -328,7 +328,7 @@ glabel func_00185390
     /* 859B4 00185834 2538E200 */  or         $a3, $a3, $v0
     /* 859B8 00185838 CC00A427 */  addiu      $a0, $sp, 0xCC
   .L0018583C:
-    /* 859BC 0018583C 2C950A0C */  jal        func_002A54B0
+    /* 859BC 0018583C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 859C0 00185840 00000000 */   nop
     /* 859C4 00185844 9800A227 */  addiu      $v0, $sp, 0x98
     /* 859C8 00185848 9000A327 */  addiu      $v1, $sp, 0x90

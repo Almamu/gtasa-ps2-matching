@@ -360,7 +360,7 @@ glabel func_001AE2B0
     /* AE934 001AE7B4 2D40E000 */  daddu      $t0, $a3, $zero
     /* AE938 001AE7B8 1400428C */  lw         $v0, 0x14($v0)
     /* AE93C 001AE7BC 24004CC4 */  lwc1       $f12, 0x24($v0)
-    /* AE940 001AE7C0 6CCA0A0C */  jal        func_002B29B0
+    /* AE940 001AE7C0 6CCA0A0C */  jal        IsPositionClearForPed__13CPedPlacementFRC7CVectorfiPP7CEntityUcUcUc
     /* AE944 001AE7C4 2D48E000 */   daddu     $t1, $a3, $zero
     /* AE948 001AE7C8 3D014010 */  beqz       $v0, .L001AECC0
     /* AE94C 001AE7CC 00000000 */   nop
@@ -480,7 +480,7 @@ glabel func_001AE2B0
     /* AEB04 001AE984 B404628E */  lw         $v0, 0x4B4($s3)
     /* AEB08 001AE988 03000624 */  addiu      $a2, $zero, 0x3
     /* AEB0C 001AE98C 2D380000 */  daddu      $a3, $zero, $zero
-    /* AEB10 001AE990 9C7E110C */  jal        func_0045FA70
+    /* AEB10 001AE990 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AEB14 001AE994 04004424 */   addiu     $a0, $v0, 0x4
     /* AEB18 001AE998 A4F20F0C */  jal        func_003FCA90
     /* AEB1C 001AE99C 20000424 */   addiu     $a0, $zero, 0x20
@@ -499,7 +499,7 @@ glabel func_001AE2B0
     /* AEB4C 001AE9CC B404428E */  lw         $v0, 0x4B4($s2)
     /* AEB50 001AE9D0 03000624 */  addiu      $a2, $zero, 0x3
     /* AEB54 001AE9D4 2D380000 */  daddu      $a3, $zero, $zero
-    /* AEB58 001AE9D8 9C7E110C */  jal        func_0045FA70
+    /* AEB58 001AE9D8 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AEB5C 001AE9DC 04004424 */   addiu     $a0, $v0, 0x4
     /* AEB60 001AE9E0 25000010 */  b          .L001AEA78
     /* AEB64 001AE9E4 00000000 */   nop
@@ -521,7 +521,7 @@ glabel func_001AE2B0
     /* AEB9C 001AEA1C B404428E */  lw         $v0, 0x4B4($s2)
     /* AEBA0 001AEA20 03000624 */  addiu      $a2, $zero, 0x3
     /* AEBA4 001AEA24 2D380000 */  daddu      $a3, $zero, $zero
-    /* AEBA8 001AEA28 9C7E110C */  jal        func_0045FA70
+    /* AEBA8 001AEA28 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AEBAC 001AEA2C 04004424 */   addiu     $a0, $v0, 0x4
     /* AEBB0 001AEA30 A4F20F0C */  jal        func_003FCA90
     /* AEBB4 001AEA34 20000424 */   addiu     $a0, $zero, 0x20
@@ -540,7 +540,7 @@ glabel func_001AE2B0
     /* AEBE4 001AEA64 B404628E */  lw         $v0, 0x4B4($s3)
     /* AEBE8 001AEA68 03000624 */  addiu      $a2, $zero, 0x3
     /* AEBEC 001AEA6C 2D380000 */  daddu      $a3, $zero, $zero
-    /* AEBF0 001AEA70 9C7E110C */  jal        func_0045FA70
+    /* AEBF0 001AEA70 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AEBF4 001AEA74 04004424 */   addiu     $a0, $v0, 0x4
   .L001AEA78:
     /* AEBF8 001AEA78 040020C6 */  lwc1       $f0, 0x4($s1)
@@ -655,7 +655,7 @@ glabel func_001AE2B0
     /* AED84 001AEC04 2D40E000 */  daddu      $t0, $a3, $zero
     /* AED88 001AEC08 1400428C */  lw         $v0, 0x14($v0)
     /* AED8C 001AEC0C 24004CC4 */  lwc1       $f12, 0x24($v0)
-    /* AED90 001AEC10 6CCA0A0C */  jal        func_002B29B0
+    /* AED90 001AEC10 6CCA0A0C */  jal        IsPositionClearForPed__13CPedPlacementFRC7CVectorfiPP7CEntityUcUcUc
     /* AED94 001AEC14 2D48E000 */   daddu     $t1, $a3, $zero
     /* AED98 001AEC18 23000010 */  b          .L001AECA8
     /* AED9C 001AEC1C 2D180000 */   daddu     $v1, $zero, $zero

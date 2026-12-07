@@ -29,13 +29,13 @@ glabel func_005610D0
     /* 461290 00561110 05000224 */   addiu     $v0, $zero, 0x5
     /* 461294 00561114 00000000 */  nop
   .L00561118:
-    /* 461298 00561118 9C4A0B0C */  jal        func_002D2A70
+    /* 461298 00561118 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 46129C 0056111C 42000424 */   addiu     $a0, $zero, 0x42
     /* 4612A0 00561120 50D781C7 */  lwc1       $f1, %gp_rel(D_00668940)($gp)
     /* 4612A4 00561124 34000146 */  c.lt.s     $f0, $f1
     /* 4612A8 00561128 09000145 */  bc1t       .L00561150
     /* 4612AC 0056112C 0E000424 */   addiu     $a0, $zero, 0xE
-    /* 4612B0 00561130 9C4A0B0C */  jal        func_002D2A70
+    /* 4612B0 00561130 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 4612B4 00561134 00000000 */   nop
     /* 4612B8 00561138 54D781C7 */  lwc1       $f1, %gp_rel(D_00668944)($gp)
     /* 4612BC 0056113C 34000146 */  c.lt.s     $f0, $f1
@@ -142,16 +142,16 @@ glabel func_005610D0
     /* 461428 005612A8 01001464 */  daddiu     $s4, $zero, 0x1
     /* 46142C 005612AC 00000000 */  nop
   .L005612B0:
-    /* 461430 005612B0 9C4A0B0C */  jal        func_002D2A70
+    /* 461430 005612B0 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 461434 005612B4 15000424 */   addiu     $a0, $zero, 0x15
     /* 461438 005612B8 58D781C7 */  lwc1       $f1, %gp_rel(D_00668948)($gp)
     /* 46143C 005612BC 34000146 */  c.lt.s     $f0, $f1
     /* 461440 005612C0 0D000145 */  bc1t       .L005612F8
     /* 461444 005612C4 17000424 */   addiu     $a0, $zero, 0x17
-    /* 461448 005612C8 9C4A0B0C */  jal        func_002D2A70
+    /* 461448 005612C8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 46144C 005612CC 00000000 */   nop
     /* 461450 005612D0 06050046 */  mov.s      $f20, $f0
-    /* 461454 005612D4 9C4A0B0C */  jal        func_002D2A70
+    /* 461454 005612D4 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 461458 005612D8 15000424 */   addiu     $a0, $zero, 0x15
     /* 46145C 005612DC 5CD781C7 */  lwc1       $f1, %gp_rel(D_0066894C)($gp)
     /* 461460 005612E0 01000146 */  sub.s      $f0, $f0, $f1

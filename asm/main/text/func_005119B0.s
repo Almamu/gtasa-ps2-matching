@@ -10,7 +10,7 @@
 nonmatching func_005119B0, 0x8
 
 glabel func_005119B0
-    /* 411B30 005119B0 00500F08 */  j          func_003D4000
+    /* 411B30 005119B0 00500F08 */  j          RemoveHead__6List_cFv
     /* 411B34 005119B4 084C8424 */   addiu     $a0, $a0, 0x4C08
 endlabel func_005119B0
     /* 411B38 005119B8 00000000 */  nop

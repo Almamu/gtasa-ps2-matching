@@ -17,7 +17,7 @@ glabel func_00199490
     /* 99620 001994A0 0000B07F */  sq         $s0, 0x0($sp)
     /* 99624 001994A4 2D20A000 */  daddu      $a0, $a1, $zero
     /* 99628 001994A8 2D80C000 */  daddu      $s0, $a2, $zero
-    /* 9962C 001994AC 2C04050C */  jal        func_001410B0
+    /* 9962C 001994AC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99630 001994B0 01000524 */   addiu     $a1, $zero, 0x1
     /* 99634 001994B4 1400448C */  lw         $a0, 0x14($v0)
     /* 99638 001994B8 FFFF0324 */  addiu      $v1, $zero, -0x1

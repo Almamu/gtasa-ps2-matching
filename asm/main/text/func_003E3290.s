@@ -34,13 +34,13 @@ glabel func_003E3290
     /* 2E3460 003E32E0 59006214 */  bne        $v1, $v0, .L003E3448
     /* 2E3464 003E32E4 00000000 */   nop
     /* 2E3468 003E32E8 B404828C */  lw         $v0, 0x4B4($a0)
-    /* 2E346C 003E32EC E07E110C */  jal        func_0045FB80
+    /* 2E346C 003E32EC E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2E3470 003E32F0 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E3474 003E32F4 54004010 */  beqz       $v0, .L003E3448
     /* 2E3478 003E32F8 00000000 */   nop
     /* 2E347C 003E32FC 1400828E */  lw         $v0, 0x14($s4)
     /* 2E3480 003E3300 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2E3484 003E3304 E07E110C */  jal        func_0045FB80
+    /* 2E3484 003E3304 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2E3488 003E3308 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E348C 003E330C 0000598C */  lw         $t9, 0x0($v0)
     /* 2E3490 003E3310 1800398F */  lw         $t9, 0x18($t9)

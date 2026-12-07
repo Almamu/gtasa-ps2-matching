@@ -248,7 +248,7 @@ glabel func_00441DD0
     /* 3422A8 00442128 06000046 */  mov.s      $f0, $f0
     /* 3422AC 0044212C AC00AFC7 */  lwc1       $f15, 0xAC($sp)
     /* 3422B0 00442130 46630046 */  mov.s      $f13, $f12
-    /* 3422B4 00442134 D013090C */  jal        func_00244F40
+    /* 3422B4 00442134 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3422B8 00442138 87030046 */   neg.s     $f14, $f0
     /* 3422BC 0044213C 7000013C */  lui        $at, %hi(D_006FE780)
     /* 3422C0 00442140 80E723C4 */  lwc1       $f3, %lo(D_006FE780)($at)

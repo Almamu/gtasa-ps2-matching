@@ -41,9 +41,9 @@ glabel func_003CA4D0
     /* 2CA6BC 003CA53C 2538E300 */  or         $a3, $a3, $v1
     /* 2CA6C0 003CA540 FF00E330 */  andi       $v1, $a3, 0xFF
   .L003CA544:
-    /* 2CA6C4 003CA544 8200073C */  lui        $a3, %hi(D_00824540)
+    /* 2CA6C4 003CA544 8200073C */  lui        $a3, %hi(ms_SinTable__6CMaths)
     /* 2CA6C8 003CA548 80400300 */  sll        $t0, $v1, 2
-    /* 2CA6CC 003CA54C 4045E724 */  addiu      $a3, $a3, %lo(D_00824540)
+    /* 2CA6CC 003CA54C 4045E724 */  addiu      $a3, $a3, %lo(ms_SinTable__6CMaths)
     /* 2CA6D0 003CA550 004F033C */  lui        $v1, (0x4F000000 >> 16)
     /* 2CA6D4 003CA554 2138E800 */  addu       $a3, $a3, $t0
     /* 2CA6D8 003CA558 00008344 */  mtc1       $v1, $f0
@@ -65,9 +65,9 @@ glabel func_003CA4D0
     /* 2CA714 003CA594 FF00E330 */  andi       $v1, $a3, 0xFF
   .L003CA598:
     /* 2CA718 003CA598 80400300 */  sll        $t0, $v1, 2
-    /* 2CA71C 003CA59C 8200073C */  lui        $a3, %hi(D_00824540)
+    /* 2CA71C 003CA59C 8200073C */  lui        $a3, %hi(ms_SinTable__6CMaths)
     /* 2CA720 003CA5A0 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 2CA724 003CA5A4 4045E724 */  addiu      $a3, $a3, %lo(D_00824540)
+    /* 2CA724 003CA5A4 4045E724 */  addiu      $a3, $a3, %lo(ms_SinTable__6CMaths)
     /* 2CA728 003CA5A8 00008344 */  mtc1       $v1, $f0
     /* 2CA72C 003CA5AC 2138E800 */  addu       $a3, $a3, $t0
     /* 2CA730 003CA5B0 0000C4C4 */  lwc1       $f4, 0x0($a2)

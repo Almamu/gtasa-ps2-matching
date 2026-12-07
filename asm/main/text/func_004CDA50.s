@@ -72,12 +72,12 @@ glabel func_004CDA50
   .L004CDB34:
     /* 3CDCB4 004CDB34 00608044 */  mtc1       $zero, $f12
     /* 3CDCB8 004CDB38 87A30046 */  neg.s      $f14, $f20
-    /* 3CDCBC 004CDB3C D013090C */  jal        func_00244F40
+    /* 3CDCBC 004CDB3C D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3CDCC0 004CDB40 46630046 */   mov.s     $f13, $f12
     /* 3CDCC4 004CDB44 7000013C */  lui        $at, %hi(D_006FE780)
     /* 3CDCC8 004CDB48 80E721C4 */  lwc1       $f1, %lo(D_006FE780)($at)
     /* 3CDCCC 004CDB4C 01000146 */  sub.s      $f0, $f0, $f1
-    /* 3CDCD0 004CDB50 4C14090C */  jal        func_00245130
+    /* 3CDCD0 004CDB50 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3CDCD4 004CDB54 06030046 */   mov.s     $f12, $f0
     /* 3CDCD8 004CDB58 9C0540E6 */  swc1       $f0, 0x59C($s2)
     /* 3CDCDC 004CDB5C 2D200002 */  daddu      $a0, $s0, $zero
@@ -108,7 +108,7 @@ glabel func_004CDA50
     /* 3CDD38 004CDBB8 A50442A2 */   sb        $v0, 0x4A5($s2)
   .L004CDBBC:
     /* 3CDD3C 004CDBBC 1800448E */  lw         $a0, 0x18($s2)
-    /* 3CDD40 004CDBC0 3409040C */  jal        func_001024D0
+    /* 3CDD40 004CDBC0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3CDD44 004CDBC4 2D280002 */   daddu     $a1, $s0, $zero
     /* 3CDD48 004CDBC8 0C004010 */  beqz       $v0, .L004CDBFC
     /* 3CDD4C 004CDBCC 00000000 */   nop

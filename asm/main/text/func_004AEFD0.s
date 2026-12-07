@@ -56,7 +56,7 @@ glabel func_004AEFD0
     /* 3AF1EC 004AF06C 1C250446 */  madd.s     $f20, $f4, $f4
     /* 3AF1F0 004AF070 B404228E */  lw         $v0, 0x4B4($s1)
     /* 3AF1F4 004AF074 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3AF1F8 004AF078 C07F110C */  jal        func_0045FF00
+    /* 3AF1F8 004AF078 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3AF1FC 004AF07C 04004424 */   addiu     $a0, $v0, 0x4
     /* 3AF200 004AF080 0800448E */  lw         $a0, 0x8($s2)
     /* 3AF204 004AF084 0000998C */  lw         $t9, 0x0($a0)

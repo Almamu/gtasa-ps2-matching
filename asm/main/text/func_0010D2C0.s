@@ -30,7 +30,7 @@ glabel func_0010D2C0
     /* D484 0010D304 00000000 */  nop
   .L0010D308:
     /* D488 0010D308 2D202002 */  daddu      $a0, $s1, $zero
-    /* D48C 0010D30C E836040C */  jal        func_0010DBA0
+    /* D48C 0010D30C E836040C */  jal        RegisterFree__11CMemoryHeapFP17HeapFreeBlockDesc
     /* D490 0010D310 2D280002 */   daddu     $a1, $s0, $zero
     /* D494 0010D314 040000A2 */  sb         $zero, 0x4($s0)
     /* D498 0010D318 0000038E */  lw         $v1, 0x0($s0)

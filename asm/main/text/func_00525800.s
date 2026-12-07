@@ -921,7 +921,7 @@ glabel func_00525800
     /* 426680 00526500 00708044 */  mtc1       $zero, $f14
     /* 426684 00526504 3C01A427 */  addiu      $a0, $sp, 0x13C
     /* 426688 00526508 01000524 */  addiu      $a1, $zero, 0x1
-    /* 42668C 0052650C 6003060C */  jal        func_00180D80
+    /* 42668C 0052650C 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 426690 00526510 2D300000 */   daddu     $a2, $zero, $zero
     /* 426694 00526514 FF004230 */  andi       $v0, $v0, 0xFF
     /* 426698 00526518 0F004014 */  bnez       $v0, .L00526558
@@ -934,7 +934,7 @@ glabel func_00525800
     /* 4266B0 00526530 3C01A427 */  addiu      $a0, $sp, 0x13C
     /* 4266B4 00526534 00708044 */  mtc1       $zero, $f14
     /* 4266B8 00526538 2D280000 */  daddu      $a1, $zero, $zero
-    /* 4266BC 0052653C 9803060C */  jal        func_00180E60
+    /* 4266BC 0052653C 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 4266C0 00526540 2D300000 */   daddu     $a2, $zero, $zero
     /* 4266C4 00526544 FF004230 */  andi       $v0, $v0, 0xFF
     /* 4266C8 00526548 03004014 */  bnez       $v0, .L00526558
@@ -1093,7 +1093,7 @@ glabel func_00525800
     /* 4268EC 0052676C 08000624 */   addiu     $a2, $zero, 0x8
     /* 4268F0 00526770 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 4268F4 00526774 30D68527 */  addiu      $a1, $gp, %gp_rel(D_00668820)
-    /* 4268F8 00526778 B044150C */  jal        func_005512C0
+    /* 4268F8 00526778 B044150C */  jal        strcasecmp
     /* 4268FC 0052677C 9000A0A3 */   sb        $zero, 0x90($sp)
     /* 426900 00526780 03004010 */  beqz       $v0, .L00526790
     /* 426904 00526784 9000A427 */   addiu     $a0, $sp, 0x90
@@ -1143,7 +1143,7 @@ glabel func_00525800
     /* 4269B0 00526830 2D300000 */  daddu      $a2, $zero, $zero
     /* 4269B4 00526834 2D380000 */  daddu      $a3, $zero, $zero
     /* 4269B8 00526838 BE000824 */  addiu      $t0, $zero, 0xBE
-    /* 4269BC 0052683C 2C950A0C */  jal        func_002A54B0
+    /* 4269BC 0052683C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 4269C0 00526840 000040AC */   sw        $zero, 0x0($v0)
     /* 4269C4 00526844 44048697 */  lhu        $a2, %gp_rel(D_0066B634)($gp)
     /* 4269C8 00526848 7000043C */  lui        $a0, %hi(D_006FAEE0)
@@ -1382,7 +1382,7 @@ glabel func_00525800
     /* 426D30 00526BB0 F4DD070C */  jal        func_001F77D0
     /* 426D34 00526BB4 01000524 */   addiu     $a1, $zero, 0x1
     /* 426D38 00526BB8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 426D3C 00526BBC 6CCD130C */  jal        func_004F35B0
+    /* 426D3C 00526BBC 6CCD130C */  jal        HasPlayerBought__9CShoppingFUi
     /* 426D40 00526BC0 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 426D44 00526BC4 2D204002 */  daddu      $a0, $s2, $zero
     /* 426D48 00526BC8 381E0C0C */  jal        func_003078E0
@@ -1904,7 +1904,7 @@ glabel func_00525800
     /* 4274CC 0052734C D8E030C4 */  lwc1       $f16, %lo(D_006FE0D8)($at)
     /* 4274D0 00527350 7000013C */  lui        $at, %hi(D_006FE0DC)
     /* 4274D4 00527354 DCE032C4 */  lwc1       $f18, %lo(D_006FE0DC)($at)
-    /* 4274D8 00527358 585B0F0C */  jal        func_003D6D60
+    /* 4274D8 00527358 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 4274DC 0052735C 1801A0E7 */   swc1      $f0, 0x118($sp)
     /* 4274E0 00527360 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 4274E4 00527364 8400013C */  lui        $at, %hi(D_00840780)
@@ -1964,12 +1964,12 @@ glabel func_00525800
     /* 4275B4 00527434 21105200 */  addu       $v0, $v0, $s2
     /* 4275B8 00527438 C0100200 */  sll        $v0, $v0, 3
     /* 4275BC 0052743C 21100202 */  addu       $v0, $s0, $v0
-    /* 4275C0 00527440 548E050C */  jal        func_00163950
+    /* 4275C0 00527440 548E050C */  jal        Open__5CDoorFf
     /* 4275C4 00527444 F8054424 */   addiu     $a0, $v0, 0x5F8
   .L00527448:
     /* 4275C8 00527448 2D302002 */  daddu      $a2, $s1, $zero
     /* 4275CC 0052744C E0050426 */  addiu      $a0, $s0, 0x5E0
-    /* 4275D0 00527450 6889050C */  jal        func_001625A0
+    /* 4275D0 00527450 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 4275D4 00527454 2D284002 */   daddu     $a1, $s2, $zero
     /* 4275D8 00527458 2D200002 */  daddu      $a0, $s0, $zero
     /* 4275DC 0052745C 2D284002 */  daddu      $a1, $s2, $zero
@@ -1983,7 +1983,7 @@ glabel func_00525800
     /* 4275F8 00527478 34600046 */  c.lt.s     $f12, $f0
     /* 4275FC 0052747C 04000145 */  bc1t       .L00527490
     /* 427600 00527480 4C070426 */   addiu     $a0, $s0, 0x74C
-    /* 427604 00527484 548E050C */  jal        func_00163950
+    /* 427604 00527484 548E050C */  jal        Open__5CDoorFf
     /* 427608 00527488 00000000 */   nop
     /* 42760C 0052748C 00000000 */  nop
   .L00527490:

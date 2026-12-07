@@ -59,7 +59,7 @@ glabel func_004A5C90
     /* 3A5EC8 004A5D48 10004624 */  addiu      $a2, $v0, 0x10
   .L004A5D4C:
     /* 3A5ECC 004A5D4C 20002426 */  addiu      $a0, $s1, 0x20
-    /* 3A5ED0 004A5D50 96D40C0C */  jal        func_00335258
+    /* 3A5ED0 004A5D50 96D40C0C */  jal        RwMatrixMultiply
     /* 3A5ED4 004A5D54 2D288000 */   daddu     $a1, $a0, $zero
     /* 3A5ED8 004A5D58 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3A5EDC 004A5D5C 1000B17B */  lq         $s1, 0x10($sp)

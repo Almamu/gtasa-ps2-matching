@@ -273,7 +273,7 @@ glabel func_00331190
     /* 231700 00331580 00000000 */   nop
     /* 231704 00331584 00000000 */  nop
   .L00331588:
-    /* 231708 00331588 C47E090C */  jal        func_0025FB10
+    /* 231708 00331588 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 23170C 0033158C 04000426 */   addiu     $a0, $s0, 0x4
   .L00331590:
     /* 231710 00331590 1CBD080C */  jal        func_0022F470

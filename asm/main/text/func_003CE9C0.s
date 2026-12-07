@@ -98,7 +98,7 @@ glabel func_003CE9C0
     /* 2CEC90 003CEB10 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEC94 003CEB14 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEC98 003CEB18 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEC9C 003CEB1C 74ED130C */  jal        func_004FB5D0
+    /* 2CEC9C 003CEB1C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CECA0 003CEB20 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CECA4 003CEB24 04004010 */  beqz       $v0, .L003CEB38
     /* 2CECA8 003CEB28 2D204000 */   daddu     $a0, $v0, $zero
@@ -112,7 +112,7 @@ glabel func_003CE9C0
     /* 2CECC0 003CEB40 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CECC4 003CEB44 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CECC8 003CEB48 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CECCC 003CEB4C 74ED130C */  jal        func_004FB5D0
+    /* 2CECCC 003CEB4C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CECD0 003CEB50 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CECD4 003CEB54 04004010 */  beqz       $v0, .L003CEB68
     /* 2CECD8 003CEB58 2D204000 */   daddu     $a0, $v0, $zero
@@ -126,7 +126,7 @@ glabel func_003CE9C0
     /* 2CECF0 003CEB70 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CECF4 003CEB74 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CECF8 003CEB78 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CECFC 003CEB7C 74ED130C */  jal        func_004FB5D0
+    /* 2CECFC 003CEB7C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CED00 003CEB80 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CED04 003CEB84 04004010 */  beqz       $v0, .L003CEB98
     /* 2CED08 003CEB88 2D204000 */   daddu     $a0, $v0, $zero
@@ -140,7 +140,7 @@ glabel func_003CE9C0
     /* 2CED20 003CEBA0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CED24 003CEBA4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CED28 003CEBA8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CED2C 003CEBAC 74ED130C */  jal        func_004FB5D0
+    /* 2CED2C 003CEBAC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CED30 003CEBB0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CED34 003CEBB4 04004010 */  beqz       $v0, .L003CEBC8
     /* 2CED38 003CEBB8 2D204000 */   daddu     $a0, $v0, $zero
@@ -154,7 +154,7 @@ glabel func_003CE9C0
     /* 2CED50 003CEBD0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CED54 003CEBD4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CED58 003CEBD8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CED5C 003CEBDC 74ED130C */  jal        func_004FB5D0
+    /* 2CED5C 003CEBDC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CED60 003CEBE0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CED64 003CEBE4 04004010 */  beqz       $v0, .L003CEBF8
     /* 2CED68 003CEBE8 2D204000 */   daddu     $a0, $v0, $zero
@@ -168,7 +168,7 @@ glabel func_003CE9C0
     /* 2CED80 003CEC00 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CED84 003CEC04 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CED88 003CEC08 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CED8C 003CEC0C 74ED130C */  jal        func_004FB5D0
+    /* 2CED8C 003CEC0C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CED90 003CEC10 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CED94 003CEC14 04004010 */  beqz       $v0, .L003CEC28
     /* 2CED98 003CEC18 2D204000 */   daddu     $a0, $v0, $zero
@@ -182,7 +182,7 @@ glabel func_003CE9C0
     /* 2CEDB0 003CEC30 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEDB4 003CEC34 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEDB8 003CEC38 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEDBC 003CEC3C 74ED130C */  jal        func_004FB5D0
+    /* 2CEDBC 003CEC3C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEDC0 003CEC40 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEDC4 003CEC44 04004010 */  beqz       $v0, .L003CEC58
     /* 2CEDC8 003CEC48 2D204000 */   daddu     $a0, $v0, $zero
@@ -196,7 +196,7 @@ glabel func_003CE9C0
     /* 2CEDE0 003CEC60 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEDE4 003CEC64 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEDE8 003CEC68 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEDEC 003CEC6C 74ED130C */  jal        func_004FB5D0
+    /* 2CEDEC 003CEC6C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEDF0 003CEC70 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEDF4 003CEC74 04004010 */  beqz       $v0, .L003CEC88
     /* 2CEDF8 003CEC78 2D204000 */   daddu     $a0, $v0, $zero
@@ -210,7 +210,7 @@ glabel func_003CE9C0
     /* 2CEE10 003CEC90 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEE14 003CEC94 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEE18 003CEC98 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEE1C 003CEC9C 74ED130C */  jal        func_004FB5D0
+    /* 2CEE1C 003CEC9C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEE20 003CECA0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEE24 003CECA4 04004010 */  beqz       $v0, .L003CECB8
     /* 2CEE28 003CECA8 2D204000 */   daddu     $a0, $v0, $zero
@@ -224,7 +224,7 @@ glabel func_003CE9C0
     /* 2CEE40 003CECC0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEE44 003CECC4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEE48 003CECC8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEE4C 003CECCC 74ED130C */  jal        func_004FB5D0
+    /* 2CEE4C 003CECCC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEE50 003CECD0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEE54 003CECD4 04004010 */  beqz       $v0, .L003CECE8
     /* 2CEE58 003CECD8 2D204000 */   daddu     $a0, $v0, $zero
@@ -238,7 +238,7 @@ glabel func_003CE9C0
     /* 2CEE70 003CECF0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEE74 003CECF4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEE78 003CECF8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEE7C 003CECFC 74ED130C */  jal        func_004FB5D0
+    /* 2CEE7C 003CECFC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEE80 003CED00 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEE84 003CED04 04004010 */  beqz       $v0, .L003CED18
     /* 2CEE88 003CED08 2D204000 */   daddu     $a0, $v0, $zero
@@ -252,7 +252,7 @@ glabel func_003CE9C0
     /* 2CEEA0 003CED20 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEEA4 003CED24 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEEA8 003CED28 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEEAC 003CED2C 74ED130C */  jal        func_004FB5D0
+    /* 2CEEAC 003CED2C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEEB0 003CED30 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEEB4 003CED34 04004010 */  beqz       $v0, .L003CED48
     /* 2CEEB8 003CED38 2D204000 */   daddu     $a0, $v0, $zero
@@ -266,7 +266,7 @@ glabel func_003CE9C0
     /* 2CEED0 003CED50 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEED4 003CED54 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEED8 003CED58 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEEDC 003CED5C 74ED130C */  jal        func_004FB5D0
+    /* 2CEEDC 003CED5C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEEE0 003CED60 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEEE4 003CED64 04004010 */  beqz       $v0, .L003CED78
     /* 2CEEE8 003CED68 2D204000 */   daddu     $a0, $v0, $zero
@@ -280,7 +280,7 @@ glabel func_003CE9C0
     /* 2CEF00 003CED80 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEF04 003CED84 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEF08 003CED88 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEF0C 003CED8C 74ED130C */  jal        func_004FB5D0
+    /* 2CEF0C 003CED8C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEF10 003CED90 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEF14 003CED94 04004010 */  beqz       $v0, .L003CEDA8
     /* 2CEF18 003CED98 2D204000 */   daddu     $a0, $v0, $zero
@@ -294,7 +294,7 @@ glabel func_003CE9C0
     /* 2CEF30 003CEDB0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEF34 003CEDB4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEF38 003CEDB8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEF3C 003CEDBC 74ED130C */  jal        func_004FB5D0
+    /* 2CEF3C 003CEDBC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEF40 003CEDC0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEF44 003CEDC4 04004010 */  beqz       $v0, .L003CEDD8
     /* 2CEF48 003CEDC8 2D204000 */   daddu     $a0, $v0, $zero
@@ -308,7 +308,7 @@ glabel func_003CE9C0
     /* 2CEF60 003CEDE0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEF64 003CEDE4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEF68 003CEDE8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEF6C 003CEDEC 74ED130C */  jal        func_004FB5D0
+    /* 2CEF6C 003CEDEC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEF70 003CEDF0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEF74 003CEDF4 04004010 */  beqz       $v0, .L003CEE08
     /* 2CEF78 003CEDF8 2D204000 */   daddu     $a0, $v0, $zero
@@ -322,7 +322,7 @@ glabel func_003CE9C0
     /* 2CEF90 003CEE10 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEF94 003CEE14 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEF98 003CEE18 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEF9C 003CEE1C 74ED130C */  jal        func_004FB5D0
+    /* 2CEF9C 003CEE1C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEFA0 003CEE20 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEFA4 003CEE24 04004010 */  beqz       $v0, .L003CEE38
     /* 2CEFA8 003CEE28 2D204000 */   daddu     $a0, $v0, $zero
@@ -336,7 +336,7 @@ glabel func_003CE9C0
     /* 2CEFC0 003CEE40 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEFC4 003CEE44 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEFC8 003CEE48 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEFCC 003CEE4C 74ED130C */  jal        func_004FB5D0
+    /* 2CEFCC 003CEE4C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CEFD0 003CEE50 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CEFD4 003CEE54 04004010 */  beqz       $v0, .L003CEE68
     /* 2CEFD8 003CEE58 2D204000 */   daddu     $a0, $v0, $zero
@@ -350,7 +350,7 @@ glabel func_003CE9C0
     /* 2CEFF0 003CEE70 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CEFF4 003CEE74 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CEFF8 003CEE78 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CEFFC 003CEE7C 74ED130C */  jal        func_004FB5D0
+    /* 2CEFFC 003CEE7C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF000 003CEE80 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF004 003CEE84 04004010 */  beqz       $v0, .L003CEE98
     /* 2CF008 003CEE88 2D204000 */   daddu     $a0, $v0, $zero
@@ -364,7 +364,7 @@ glabel func_003CE9C0
     /* 2CF020 003CEEA0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF024 003CEEA4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF028 003CEEA8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF02C 003CEEAC 74ED130C */  jal        func_004FB5D0
+    /* 2CF02C 003CEEAC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF030 003CEEB0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF034 003CEEB4 04004010 */  beqz       $v0, .L003CEEC8
     /* 2CF038 003CEEB8 2D204000 */   daddu     $a0, $v0, $zero
@@ -378,7 +378,7 @@ glabel func_003CE9C0
     /* 2CF050 003CEED0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF054 003CEED4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF058 003CEED8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF05C 003CEEDC 74ED130C */  jal        func_004FB5D0
+    /* 2CF05C 003CEEDC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF060 003CEEE0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF064 003CEEE4 04004010 */  beqz       $v0, .L003CEEF8
     /* 2CF068 003CEEE8 2D204000 */   daddu     $a0, $v0, $zero
@@ -392,7 +392,7 @@ glabel func_003CE9C0
     /* 2CF080 003CEF00 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF084 003CEF04 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF088 003CEF08 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF08C 003CEF0C 74ED130C */  jal        func_004FB5D0
+    /* 2CF08C 003CEF0C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF090 003CEF10 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF094 003CEF14 04004010 */  beqz       $v0, .L003CEF28
     /* 2CF098 003CEF18 2D204000 */   daddu     $a0, $v0, $zero
@@ -406,7 +406,7 @@ glabel func_003CE9C0
     /* 2CF0B0 003CEF30 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF0B4 003CEF34 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF0B8 003CEF38 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF0BC 003CEF3C 74ED130C */  jal        func_004FB5D0
+    /* 2CF0BC 003CEF3C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF0C0 003CEF40 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF0C4 003CEF44 04004010 */  beqz       $v0, .L003CEF58
     /* 2CF0C8 003CEF48 2D204000 */   daddu     $a0, $v0, $zero
@@ -420,7 +420,7 @@ glabel func_003CE9C0
     /* 2CF0E0 003CEF60 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF0E4 003CEF64 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF0E8 003CEF68 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF0EC 003CEF6C 74ED130C */  jal        func_004FB5D0
+    /* 2CF0EC 003CEF6C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF0F0 003CEF70 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF0F4 003CEF74 04004010 */  beqz       $v0, .L003CEF88
     /* 2CF0F8 003CEF78 2D204000 */   daddu     $a0, $v0, $zero
@@ -434,7 +434,7 @@ glabel func_003CE9C0
     /* 2CF110 003CEF90 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF114 003CEF94 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF118 003CEF98 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF11C 003CEF9C 74ED130C */  jal        func_004FB5D0
+    /* 2CF11C 003CEF9C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF120 003CEFA0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF124 003CEFA4 04004010 */  beqz       $v0, .L003CEFB8
     /* 2CF128 003CEFA8 2D204000 */   daddu     $a0, $v0, $zero
@@ -448,7 +448,7 @@ glabel func_003CE9C0
     /* 2CF140 003CEFC0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF144 003CEFC4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF148 003CEFC8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF14C 003CEFCC 74ED130C */  jal        func_004FB5D0
+    /* 2CF14C 003CEFCC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF150 003CEFD0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF154 003CEFD4 04004010 */  beqz       $v0, .L003CEFE8
     /* 2CF158 003CEFD8 2D204000 */   daddu     $a0, $v0, $zero
@@ -462,7 +462,7 @@ glabel func_003CE9C0
     /* 2CF170 003CEFF0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF174 003CEFF4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF178 003CEFF8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF17C 003CEFFC 74ED130C */  jal        func_004FB5D0
+    /* 2CF17C 003CEFFC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF180 003CF000 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF184 003CF004 04004010 */  beqz       $v0, .L003CF018
     /* 2CF188 003CF008 2D204000 */   daddu     $a0, $v0, $zero
@@ -476,7 +476,7 @@ glabel func_003CE9C0
     /* 2CF1A0 003CF020 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF1A4 003CF024 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF1A8 003CF028 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF1AC 003CF02C 74ED130C */  jal        func_004FB5D0
+    /* 2CF1AC 003CF02C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF1B0 003CF030 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF1B4 003CF034 04004010 */  beqz       $v0, .L003CF048
     /* 2CF1B8 003CF038 2D204000 */   daddu     $a0, $v0, $zero
@@ -490,7 +490,7 @@ glabel func_003CE9C0
     /* 2CF1D0 003CF050 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF1D4 003CF054 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF1D8 003CF058 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF1DC 003CF05C 74ED130C */  jal        func_004FB5D0
+    /* 2CF1DC 003CF05C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF1E0 003CF060 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF1E4 003CF064 04004010 */  beqz       $v0, .L003CF078
     /* 2CF1E8 003CF068 2D204000 */   daddu     $a0, $v0, $zero
@@ -504,7 +504,7 @@ glabel func_003CE9C0
     /* 2CF200 003CF080 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF204 003CF084 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF208 003CF088 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF20C 003CF08C 74ED130C */  jal        func_004FB5D0
+    /* 2CF20C 003CF08C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF210 003CF090 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF214 003CF094 04004010 */  beqz       $v0, .L003CF0A8
     /* 2CF218 003CF098 2D204000 */   daddu     $a0, $v0, $zero
@@ -518,7 +518,7 @@ glabel func_003CE9C0
     /* 2CF230 003CF0B0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF234 003CF0B4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF238 003CF0B8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF23C 003CF0BC 74ED130C */  jal        func_004FB5D0
+    /* 2CF23C 003CF0BC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF240 003CF0C0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF244 003CF0C4 04004010 */  beqz       $v0, .L003CF0D8
     /* 2CF248 003CF0C8 2D204000 */   daddu     $a0, $v0, $zero
@@ -532,7 +532,7 @@ glabel func_003CE9C0
     /* 2CF260 003CF0E0 8400043C */  lui        $a0, %hi(D_0083E6E8)
     /* 2CF264 003CF0E4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2CF268 003CF0E8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 2CF26C 003CF0EC 74ED130C */  jal        func_004FB5D0
+    /* 2CF26C 003CF0EC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2CF270 003CF0F0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF274 003CF0F4 04004010 */  beqz       $v0, .L003CF108
     /* 2CF278 003CF0F8 2D204000 */   daddu     $a0, $v0, $zero

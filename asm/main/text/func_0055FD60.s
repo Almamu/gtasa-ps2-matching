@@ -102,14 +102,14 @@ glabel func_0055FD60
     /* 460030 0055FEB0 B404428C */  lw         $v0, 0x4B4($v0)
     /* 460034 0055FEB4 3C004010 */  beqz       $v0, .L0055FFA8
     /* 460038 0055FEB8 04004424 */   addiu     $a0, $v0, 0x4
-    /* 46003C 0055FEBC C07F110C */  jal        func_0045FF00
+    /* 46003C 0055FEBC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 460040 0055FEC0 03000524 */   addiu     $a1, $zero, 0x3
     /* 460044 0055FEC4 38004010 */  beqz       $v0, .L0055FFA8
     /* 460048 0055FEC8 00000000 */   nop
     /* 46004C 0055FECC 0400028E */  lw         $v0, 0x4($s0)
     /* 460050 0055FED0 03000524 */  addiu      $a1, $zero, 0x3
     /* 460054 0055FED4 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 460058 0055FED8 C07F110C */  jal        func_0045FF00
+    /* 460058 0055FED8 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 46005C 0055FEDC 04004424 */   addiu     $a0, $v0, 0x4
     /* 460060 0055FEE0 54C9110C */  jal        func_00472550
     /* 460064 0055FEE4 2D204000 */   daddu     $a0, $v0, $zero

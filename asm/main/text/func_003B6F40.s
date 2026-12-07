@@ -107,15 +107,15 @@ glabel func_003B6F40
     /* 2B7228 003B70A8 00000000 */   nop
     /* 2B722C 003B70AC A801ACC7 */  lwc1       $f12, 0x1A8($sp)
     /* 2B7230 003B70B0 AC01ADC7 */  lwc1       $f13, 0x1AC($sp)
-    /* 2B7234 003B70B4 D013090C */  jal        func_00244F40
+    /* 2B7234 003B70B4 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 2B7238 003B70B8 C6730046 */   mov.s     $f15, $f14
-    /* 2B723C 003B70BC 4C14090C */  jal        func_00245130
+    /* 2B723C 003B70BC 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 2B7240 003B70C0 06030046 */   mov.s     $f12, $f0
     /* 2B7244 003B70C4 0800228E */  lw         $v0, 0x8($s1)
     /* 2B7248 003B70C8 1400448C */  lw         $a0, 0x14($v0)
     /* 2B724C 003B70CC 06008010 */  beqz       $a0, .L003B70E8
     /* 2B7250 003B70D0 06030046 */   mov.s     $f12, $f0
-    /* 2B7254 003B70D4 043C040C */  jal        func_0010F010
+    /* 2B7254 003B70D4 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 2B7258 003B70D8 00000000 */   nop
     /* 2B725C 003B70DC 04000010 */  b          .L003B70F0
     /* 2B7260 003B70E0 00000000 */   nop
@@ -245,10 +245,10 @@ glabel func_003B6F40
     /* 2B7420 003B72A0 0B000010 */  b          .L003B72D0
     /* 2B7424 003B72A4 080040E4 */   swc1      $f0, 0x8($v0)
   .L003B72A8:
-    /* 2B7428 003B72A8 CEEB140C */  jal        func_0053AF38
+    /* 2B7428 003B72A8 CEEB140C */  jal        cosf
     /* 2B742C 003B72AC 10000CC6 */   lwc1      $f12, 0x10($s0)
     /* 2B7430 003B72B0 10000CC6 */  lwc1       $f12, 0x10($s0)
-    /* 2B7434 003B72B4 9AEC140C */  jal        func_0053B268
+    /* 2B7434 003B72B4 9AEC140C */  jal        sinf
     /* 2B7438 003B72B8 86050046 */   mov.s     $f22, $f0
     /* 2B743C 003B72BC 07000046 */  neg.s      $f0, $f0
     /* 2B7440 003B72C0 2001A0AF */  sw         $zero, 0x120($sp)
@@ -412,10 +412,10 @@ glabel func_003B6F40
     /* 2B7698 003B7518 0B000010 */  b          .L003B7548
     /* 2B769C 003B751C 080040E4 */   swc1      $f0, 0x8($v0)
   .L003B7520:
-    /* 2B76A0 003B7520 CEEB140C */  jal        func_0053AF38
+    /* 2B76A0 003B7520 CEEB140C */  jal        cosf
     /* 2B76A4 003B7524 10000CC6 */   lwc1      $f12, 0x10($s0)
     /* 2B76A8 003B7528 10000CC6 */  lwc1       $f12, 0x10($s0)
-    /* 2B76AC 003B752C 9AEC140C */  jal        func_0053B268
+    /* 2B76AC 003B752C 9AEC140C */  jal        sinf
     /* 2B76B0 003B7530 06050046 */   mov.s     $f20, $f0
     /* 2B76B4 003B7534 07000046 */  neg.s      $f0, $f0
     /* 2B76B8 003B7538 0001A0AF */  sw         $zero, 0x100($sp)
@@ -480,9 +480,9 @@ glabel func_003B6F40
     /* 2B7798 003B7618 080040E4 */  swc1       $f0, 0x8($v0)
     /* 2B779C 003B761C 6801ACC7 */  lwc1       $f12, 0x168($sp)
     /* 2B77A0 003B7620 6C01ADC7 */  lwc1       $f13, 0x16C($sp)
-    /* 2B77A4 003B7624 D013090C */  jal        func_00244F40
+    /* 2B77A4 003B7624 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 2B77A8 003B7628 C6730046 */   mov.s     $f15, $f14
-    /* 2B77AC 003B762C 4C14090C */  jal        func_00245130
+    /* 2B77AC 003B762C 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 2B77B0 003B7630 06030046 */   mov.s     $f12, $f0
     /* 2B77B4 003B7634 2C0020E6 */  swc1       $f0, 0x2C($s1)
     /* 2B77B8 003B7638 01000224 */  addiu      $v0, $zero, 0x1
@@ -567,7 +567,7 @@ glabel func_003B6F40
     /* 2B78CC 003B774C 1400448C */  lw         $a0, 0x14($v0)
     /* 2B78D0 003B7750 05008010 */  beqz       $a0, .L003B7768
     /* 2B78D4 003B7754 06030046 */   mov.s     $f12, $f0
-    /* 2B78D8 003B7758 043C040C */  jal        func_0010F010
+    /* 2B78D8 003B7758 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 2B78DC 003B775C 00000000 */   nop
     /* 2B78E0 003B7760 03000010 */  b          .L003B7770
     /* 2B78E4 003B7764 00000000 */   nop
@@ -649,9 +649,9 @@ glabel func_003B6F40
     /* 2B7A04 003B7884 120022A6 */  sh         $v0, 0x12($s1)
     /* 2B7A08 003B7888 5801ACC7 */  lwc1       $f12, 0x158($sp)
     /* 2B7A0C 003B788C 5C01ADC7 */  lwc1       $f13, 0x15C($sp)
-    /* 2B7A10 003B7890 D013090C */  jal        func_00244F40
+    /* 2B7A10 003B7890 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 2B7A14 003B7894 C6730046 */   mov.s     $f15, $f14
-    /* 2B7A18 003B7898 4C14090C */  jal        func_00245130
+    /* 2B7A18 003B7898 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 2B7A1C 003B789C 06030046 */   mov.s     $f12, $f0
     /* 2B7A20 003B78A0 2C0020E6 */  swc1       $f0, 0x2C($s1)
     /* 2B7A24 003B78A4 0C002392 */  lbu        $v1, 0xC($s1)
@@ -668,7 +668,7 @@ glabel func_003B6F40
     /* 2B7A4C 003B78CC 1400448C */  lw         $a0, 0x14($v0)
     /* 2B7A50 003B78D0 05008010 */  beqz       $a0, .L003B78E8
     /* 2B7A54 003B78D4 2C002CC6 */   lwc1      $f12, 0x2C($s1)
-    /* 2B7A58 003B78D8 043C040C */  jal        func_0010F010
+    /* 2B7A58 003B78D8 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 2B7A5C 003B78DC 00000000 */   nop
     /* 2B7A60 003B78E0 3F000010 */  b          .L003B79E0
     /* 2B7A64 003B78E4 00000000 */   nop
@@ -932,7 +932,7 @@ glabel func_003B6F40
     /* 2B7E1C 003B7C9C 4801ACC7 */  lwc1       $f12, 0x148($sp)
     /* 2B7E20 003B7CA0 4C01ADC7 */  lwc1       $f13, 0x14C($sp)
     /* 2B7E24 003B7CA4 5001AEC7 */  lwc1       $f14, 0x150($sp)
-    /* 2B7E28 003B7CA8 6003060C */  jal        func_00180D80
+    /* 2B7E28 003B7CA8 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 2B7E2C 003B7CAC 2D300000 */   daddu     $a2, $zero, $zero
     /* 2B7E30 003B7CB0 17004010 */  beqz       $v0, .L003B7D10
     /* 2B7E34 003B7CB4 00000000 */   nop
@@ -973,7 +973,7 @@ glabel func_003B6F40
     /* 2B7EB8 003B7D38 03000010 */  b          .L003B7D48
     /* 2B7EBC 003B7D3C 00000000 */   nop
   .L003B7D40:
-    /* 2B7EC0 003B7D40 C47E090C */  jal        func_0025FB10
+    /* 2B7EC0 003B7D40 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 2B7EC4 003B7D44 04006424 */   addiu     $a0, $v1, 0x4
   .L003B7D48:
     /* 2B7EC8 003B7D48 1CBD080C */  jal        func_0022F470

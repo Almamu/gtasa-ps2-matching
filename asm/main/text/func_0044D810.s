@@ -25,7 +25,7 @@ glabel func_0044D810
   .L0044D840:
     /* 34D9C0 0044D840 0400B224 */  addiu      $s2, $a1, 0x4
   .L0044D844:
-    /* 34D9C4 0044D844 1C100C0C */  jal        func_00304070
+    /* 34D9C4 0044D844 1C100C0C */  jal        GetAccidentManager__Fv
     /* 34D9C8 0044D848 180020AE */   sw        $zero, 0x18($s1)
     /* 34D9CC 0044D84C 2D284002 */  daddu      $a1, $s2, $zero
     /* 34D9D0 0044D850 2D306002 */  daddu      $a2, $s3, $zero

@@ -75,10 +75,10 @@ glabel func_0011E550
     /* 1E7C8 0011E648 FF007430 */  andi       $s4, $v1, 0xFF
     /* 1E7CC 0011E64C FF005230 */  andi       $s2, $v0, 0xFF
   .L0011E650:
-    /* 1E7D0 0011E650 9AEC140C */  jal        func_0053B268
+    /* 1E7D0 0011E650 9AEC140C */  jal        sinf
     /* 1E7D4 0011E654 06A30046 */   mov.s     $f12, $f20
     /* 1E7D8 0011E658 06A30046 */  mov.s      $f12, $f20
-    /* 1E7DC 0011E65C CEEB140C */  jal        func_0053AF38
+    /* 1E7DC 0011E65C CEEB140C */  jal        cosf
     /* 1E7E0 0011E660 06050046 */   mov.s     $f20, $f0
     /* 1E7E4 0011E664 47000046 */  neg.s      $f1, $f0
     /* 1E7E8 0011E668 81081446 */  sub.s      $f2, $f1, $f20

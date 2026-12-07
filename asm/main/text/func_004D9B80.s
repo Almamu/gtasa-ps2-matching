@@ -122,7 +122,7 @@ glabel func_004D9B80
     /* 3D9E98 004D9D18 03000010 */  b          .L004D9D28
     /* 3D9E9C 004D9D1C 00000000 */   nop
   .L004D9D20:
-    /* 3D9EA0 004D9D20 C47E090C */  jal        func_0025FB10
+    /* 3D9EA0 004D9D20 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 3D9EA4 004D9D24 04004426 */   addiu     $a0, $s2, 0x4
   .L004D9D28:
     /* 3D9EA8 004D9D28 1CBD080C */  jal        func_0022F470

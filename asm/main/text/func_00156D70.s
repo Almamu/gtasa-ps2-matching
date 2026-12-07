@@ -18,7 +18,7 @@ glabel func_00156D70
     /* 56F04 00156D84 2D808000 */  daddu      $s0, $a0, $zero
     /* 56F08 00156D88 2D28C000 */  daddu      $a1, $a2, $zero
     /* 56F0C 00156D8C E0050426 */  addiu      $a0, $s0, 0x5E0
-    /* 56F10 00156D90 4889050C */  jal        func_00162520
+    /* 56F10 00156D90 4889050C */  jal        SetPanelStatus__14CDamageManagerFiUi
     /* 56F14 00156D94 2D300000 */   daddu     $a2, $zero, $zero
     /* 56F18 00156D98 2D300000 */  daddu      $a2, $zero, $zero
     /* 56F1C 00156D9C 2D280002 */  daddu      $a1, $s0, $zero
@@ -51,7 +51,7 @@ glabel func_00156D70
     /* 56F80 00156E00 00004CC4 */  lwc1       $f12, 0x0($v0)
     /* 56F84 00156E04 04004DC4 */  lwc1       $f13, 0x4($v0)
     /* 56F88 00156E08 08004EC4 */  lwc1       $f14, 0x8($v0)
-    /* 56F8C 00156E0C F03B040C */  jal        func_0010EFC0
+    /* 56F8C 00156E0C F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 56F90 00156E10 3000A427 */   addiu     $a0, $sp, 0x30
     /* 56F94 00156E14 543B040C */  jal        func_0010ED50
     /* 56F98 00156E18 3000A427 */   addiu     $a0, $sp, 0x30

@@ -20,7 +20,7 @@ glabel func_0088F850
     /* 1EEC 0088F86C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 1EF0 0088F870 2D80E000 */  daddu      $s0, $a3, $zero
     /* 1EF4 0088F874 700094C4 */  lwc1       $f20, 0x70($a0)
-    /* 1EF8 0088F878 9C4A0B0C */  jal        func_002D2A70
+    /* 1EF8 0088F878 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1EFC 0088F87C 17000424 */   addiu     $a0, $zero, 0x17
     /* 1F00 0088F880 4843033C */  lui        $v1, (0x43480000 >> 16)
     /* 1F04 0088F884 00108344 */  mtc1       $v1, $f2

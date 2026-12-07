@@ -99,7 +99,7 @@ glabel func_003D9D60
     /* 2DA030 003D9EB0 00000000 */   nop
     /* 2DA034 003D9EB4 86230046 */  mov.s      $f14, $f4
   .L003D9EB8:
-    /* 2DA038 003D9EB8 F03B040C */  jal        func_0010EFC0
+    /* 2DA038 003D9EB8 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 2DA03C 003D9EBC 3000A427 */   addiu     $a0, $sp, 0x30
     /* 2DA040 003D9EC0 543B040C */  jal        func_0010ED50
     /* 2DA044 003D9EC4 3000A427 */   addiu     $a0, $sp, 0x30
@@ -173,7 +173,7 @@ glabel func_003D9D60
     /* 2DA13C 003D9FBC 00000000 */  nop
   .L003D9FC0:
     /* 2DA140 003D9FC0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2DA144 003D9FC4 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 2DA144 003D9FC4 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2DA148 003D9FC8 2D300000 */  daddu      $a2, $zero, $zero
     /* 2DA14C 003D9FCC B40901C6 */  lwc1       $f1, 0x9B4($s0)
     /* 2DA150 003D9FD0 02000646 */  mul.s      $f0, $f0, $f6

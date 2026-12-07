@@ -129,14 +129,14 @@ glabel func_00419180
     /* 3194B4 00419334 00000000 */   nop
     /* 3194B8 00419338 03002012 */  beqz       $s1, .L00419348
     /* 3194BC 0041933C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3194C0 00419340 08D5110C */  jal        func_00475420
+    /* 3194C0 00419340 08D5110C */  jal        AbortBecauseOfOtherDuck__15CTaskSimpleDuckFP4CPed
     /* 3194C4 00419344 2D280002 */   daddu     $a1, $s0, $zero
   .L00419348:
     /* 3194C8 00419348 B404048E */  lw         $a0, 0x4B4($s0)
     /* 3194CC 0041934C B405120C */  jal        func_004816D0
     /* 3194D0 00419350 01000524 */   addiu     $a1, $zero, 0x1
     /* 3194D4 00419354 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3194D8 00419358 4CD7110C */  jal        func_00475D30
+    /* 3194D8 00419358 4CD7110C */  jal        SetControlType__15CTaskSimpleDuckFUc
     /* 3194DC 0041935C 04000524 */   addiu     $a1, $zero, 0x4
     /* 3194E0 00419360 14004014 */  bnez       $v0, .L004193B4
     /* 3194E4 00419364 00000000 */   nop
@@ -144,7 +144,7 @@ glabel func_00419180
     /* 3194EC 0041936C B405120C */  jal        func_004816D0
     /* 3194F0 00419370 01000524 */   addiu     $a1, $zero, 0x1
     /* 3194F4 00419374 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3194F8 00419378 08D5110C */  jal        func_00475420
+    /* 3194F8 00419378 08D5110C */  jal        AbortBecauseOfOtherDuck__15CTaskSimpleDuckFP4CPed
     /* 3194FC 0041937C 2D280002 */   daddu     $a1, $s0, $zero
     /* 319500 00419380 A4F20F0C */  jal        func_003FCA90
     /* 319504 00419384 28000424 */   addiu     $a0, $zero, 0x28

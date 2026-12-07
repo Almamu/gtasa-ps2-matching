@@ -429,10 +429,10 @@ glabel func_002E0000
     /* 1E079C 002E061C 00608244 */  mtc1       $v0, $f12
     /* 1E07A0 002E0620 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 1E07A4 002E0624 E7000424 */   addiu     $a0, $zero, 0xE7
-    /* 1E07A8 002E0628 9C4A0B0C */  jal        func_002D2A70
+    /* 1E07A8 002E0628 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1E07AC 002E062C E7000424 */   addiu     $a0, $zero, 0xE7
     /* 1E07B0 002E0630 06050046 */  mov.s      $f20, $f0
-    /* 1E07B4 002E0634 9C4A0B0C */  jal        func_002D2A70
+    /* 1E07B4 002E0634 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1E07B8 002E0638 E8000424 */   addiu     $a0, $zero, 0xE8
     /* 1E07BC 002E063C 32A00046 */  c.eq.s     $f20, $f0
     /* 1E07C0 002E0640 15000045 */  bc1f       .L002E0698
@@ -458,11 +458,11 @@ glabel func_002E0000
     /* 1E0810 002E0690 0000A3AC */   sw        $v1, 0x0($a1)
     /* 1E0814 002E0694 00000000 */  nop
   .L002E0698:
-    /* 1E0818 002E0698 9C4A0B0C */  jal        func_002D2A70
+    /* 1E0818 002E0698 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1E081C 002E069C E7000424 */   addiu     $a0, $zero, 0xE7
     /* 1E0820 002E06A0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1E0824 002E06A4 00001044 */  mfc1       $s0, $f0
-    /* 1E0828 002E06A8 9C4A0B0C */  jal        func_002D2A70
+    /* 1E0828 002E06A8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1E082C 002E06AC E8000424 */   addiu     $a0, $zero, 0xE8
     /* 1E0830 002E06B0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1E0834 002E06B4 2D280002 */  daddu      $a1, $s0, $zero

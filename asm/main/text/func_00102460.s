@@ -16,7 +16,7 @@ glabel func_00102460
     /* 25EC 0010246C C800828F */  lw         $v0, %gp_rel(D_0066B2B8)($gp)
     /* 25F0 00102470 21108200 */  addu       $v0, $a0, $v0
     /* 25F4 00102474 0000508C */  lw         $s0, 0x0($v0)
-    /* 25F8 00102478 A858130C */  jal        func_004D62A0
+    /* 25F8 00102478 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 25FC 0010247C 2D20A000 */   daddu     $a0, $a1, $zero
     /* 2600 00102480 0000048E */  lw         $a0, 0x0($s0)
     /* 2604 00102484 0C008010 */  beqz       $a0, .L001024B8

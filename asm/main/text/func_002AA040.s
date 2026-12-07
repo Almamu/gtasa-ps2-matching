@@ -31,7 +31,7 @@ glabel func_002AA040
     /* 1AA208 002AA088 6868060C */  jal        func_0019A1A0
     /* 1AA20C 002AA08C 06650046 */   mov.s     $f20, $f12
     /* 1AA210 002AA090 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1AA214 002AA094 2C04050C */  jal        func_001410B0
+    /* 1AA214 002AA094 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1AA218 002AA098 2D284000 */   daddu     $a1, $v0, $zero
     /* 1AA21C 002AA09C 20004284 */  lh         $v0, 0x20($v0)
     /* 1AA220 002AA0A0 02004128 */  slti       $at, $v0, 0x2
@@ -118,7 +118,7 @@ glabel func_002AA040
     /* 1AA34C 002AA1CC 2D280000 */  daddu      $a1, $zero, $zero
     /* 1AA350 002AA1D0 2D300000 */  daddu      $a2, $zero, $zero
     /* 1AA354 002AA1D4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1AA358 002AA1D8 2C950A0C */  jal        func_002A54B0
+    /* 1AA358 002AA1D8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1AA35C 002AA1DC FF000824 */   addiu     $t0, $zero, 0xFF
     /* 1AA360 002AA1E0 E4A20A0C */  jal        func_002A8B90
     /* 1AA364 002AA1E4 7C00A427 */   addiu     $a0, $sp, 0x7C
@@ -179,7 +179,7 @@ glabel func_002AA040
     /* 1AA43C 002AA2BC E005648C */  lw         $a0, 0x5E0($v1)
     /* 1AA440 002AA2C0 31008210 */  beq        $a0, $v0, .L002AA388
     /* 1AA444 002AA2C4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 1AA448 002AA2C8 2C04050C */  jal        func_001410B0
+    /* 1AA448 002AA2C8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1AA44C 002AA2CC 00000000 */   nop
     /* 1AA450 002AA2D0 0000438C */  lw         $v1, 0x0($v0)
     /* 1AA454 002AA2D4 05000224 */  addiu      $v0, $zero, 0x5
@@ -191,7 +191,7 @@ glabel func_002AA040
     /* 1AA46C 002AA2EC 80100200 */  sll        $v0, $v0, 2
     /* 1AA470 002AA2F0 21106202 */  addu       $v0, $s3, $v0
     /* 1AA474 002AA2F4 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 1AA478 002AA2F8 2C04050C */  jal        func_001410B0
+    /* 1AA478 002AA2F8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1AA47C 002AA2FC 01000524 */   addiu     $a1, $zero, 0x1
     /* 1AA480 002AA300 1400428C */  lw         $v0, 0x14($v0)
     /* 1AA484 002AA304 02004128 */  slti       $at, $v0, 0x2

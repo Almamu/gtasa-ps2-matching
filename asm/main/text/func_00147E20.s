@@ -82,7 +82,7 @@ glabel func_00147E20
     /* 480B0 00147F30 00008244 */  mtc1       $v0, $f0
     /* 480B4 00147F34 00000000 */  nop
     /* 480B8 00147F38 42100146 */  mul.s      $f1, $f2, $f1
-    /* 480BC 00147F3C 9C8E050C */  jal        func_00163A70
+    /* 480BC 00147F3C 9C8E050C */  jal        SetPanel__14CBouncingPanelFssf
     /* 480C0 00147F40 00030146 */   add.s     $f12, $f0, $f1
     /* 480C4 00147F44 1E000010 */  b          .L00147FC0
     /* 480C8 00147F48 00000000 */   nop

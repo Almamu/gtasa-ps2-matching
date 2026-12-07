@@ -32,7 +32,7 @@ glabel func_00304D10
     /* 204ED8 00304D58 0000A28E */  lw         $v0, 0x0($s5)
     /* 204EDC 00304D5C 2D288002 */  daddu      $a1, $s4, $zero
     /* 204EE0 00304D60 21105000 */  addu       $v0, $v0, $s0
-    /* 204EE4 00304D64 B044150C */  jal        func_005512C0
+    /* 204EE4 00304D64 B044150C */  jal        strcasecmp
     /* 204EE8 00304D68 08004424 */   addiu     $a0, $v0, 0x8
     /* 204EEC 00304D6C 06004014 */  bnez       $v0, .L00304D88
     /* 204EF0 00304D70 00000000 */   nop

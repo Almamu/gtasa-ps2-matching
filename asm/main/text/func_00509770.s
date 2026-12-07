@@ -100,7 +100,7 @@ glabel func_00509770
     /* 409A48 005098C8 6080090C */  jal        func_00260180
     /* 409A4C 005098CC 00000000 */   nop
     /* 409A50 005098D0 1400658E */  lw         $a1, 0x14($s3)
-    /* 409A54 005098D4 EC7E090C */  jal        func_0025FBB0
+    /* 409A54 005098D4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 409A58 005098D8 04006426 */   addiu     $a0, $s3, 0x4
     /* 409A5C 005098DC 00000000 */  nop
   .L005098E0:

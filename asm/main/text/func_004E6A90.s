@@ -29,7 +29,7 @@ glabel func_004E6A90
     /* 3E6C50 004E6AD0 00000000 */   nop
     /* 3E6C54 004E6AD4 03008010 */  beqz       $a0, .L004E6AE4
     /* 3E6C58 004E6AD8 A0004526 */   addiu     $a1, $s2, 0xA0
-    /* 3E6C5C 004E6ADC 10AF0B0C */  jal        func_002EBC40
+    /* 3E6C5C 004E6ADC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3E6C60 004E6AE0 00000000 */   nop
   .L004E6AE4:
     /* 3E6C64 004E6AE4 A00040AE */  sw         $zero, 0xA0($s2)

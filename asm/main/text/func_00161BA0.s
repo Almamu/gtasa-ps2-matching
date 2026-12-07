@@ -19,7 +19,7 @@ glabel func_00161BA0
     /* 61D34 00161BB4 36100146 */  c.le.s     $f2, $f1
     /* 61D38 00161BB8 0F000145 */  bc1t       .L00161BF8
     /* 61D3C 00161BBC 00000000 */   nop
-    /* 61D40 00161BC0 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 61D40 00161BC0 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 61D44 00161BC4 36100046 */  c.le.s     $f2, $f0
     /* 61D48 00161BC8 05000145 */  bc1t       .L00161BE0
     /* 61D4C 00161BCC 00000000 */   nop

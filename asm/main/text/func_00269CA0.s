@@ -493,7 +493,7 @@ glabel func_00269CA0
     /* 16A49C 0026A31C 8800A427 */  addiu      $a0, $sp, 0x88
     /* 16A4A0 0026A320 2D30A000 */  daddu      $a2, $a1, $zero
     /* 16A4A4 0026A324 2D38A000 */  daddu      $a3, $a1, $zero
-    /* 16A4A8 0026A328 2C950A0C */  jal        func_002A54B0
+    /* 16A4A8 0026A328 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 16A4AC 0026A32C 2D40A000 */   daddu     $t0, $a1, $zero
     /* 16A4B0 0026A330 00009144 */  mtc1       $s1, $f0
     /* 16A4B4 0026A334 7000023C */  lui        $v0, %hi(D_00703B70)
@@ -575,7 +575,7 @@ glabel func_00269CA0
     /* 16A5D4 0026A454 2D280000 */  daddu      $a1, $zero, $zero
     /* 16A5D8 0026A458 2D300000 */  daddu      $a2, $zero, $zero
     /* 16A5DC 0026A45C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 16A5E0 0026A460 2C950A0C */  jal        func_002A54B0
+    /* 16A5E0 0026A460 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 16A5E4 0026A464 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 16A5E8 0026A468 00009144 */  mtc1       $s1, $f0
     /* 16A5EC 0026A46C E040023C */  lui        $v0, (0x40E00000 >> 16)
@@ -618,7 +618,7 @@ glabel func_00269CA0
     /* 16A67C 0026A4FC 2D280000 */  daddu      $a1, $zero, $zero
     /* 16A680 0026A500 2D300000 */  daddu      $a2, $zero, $zero
     /* 16A684 0026A504 2D380000 */  daddu      $a3, $zero, $zero
-    /* 16A688 0026A508 2C950A0C */  jal        func_002A54B0
+    /* 16A688 0026A508 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 16A68C 0026A50C FF000824 */   addiu     $t0, $zero, 0xFF
     /* 16A690 0026A510 00089144 */  mtc1       $s1, $f1
     /* 16A694 0026A514 C040023C */  lui        $v0, (0x40C00000 >> 16)
@@ -661,7 +661,7 @@ glabel func_00269CA0
     /* 16A724 0026A5A4 2D280000 */  daddu      $a1, $zero, $zero
     /* 16A728 0026A5A8 2D300000 */  daddu      $a2, $zero, $zero
     /* 16A72C 0026A5AC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 16A730 0026A5B0 2C950A0C */  jal        func_002A54B0
+    /* 16A730 0026A5B0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 16A734 0026A5B4 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 16A738 0026A5B8 00009244 */  mtc1       $s2, $f0
     /* 16A73C 0026A5BC A040023C */  lui        $v0, (0x40A00000 >> 16)

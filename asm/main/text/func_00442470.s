@@ -35,7 +35,7 @@ glabel func_00442470
     /* 342640 004424C0 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 342644 004424C4 0C05058E */  lw         $a1, 0x50C($s0)
     /* 342648 004424C8 00608244 */  mtc1       $v0, $f12
-    /* 34264C 004424CC 0820040C */  jal        func_00108020
+    /* 34264C 004424CC 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 342650 004424D0 03000624 */   addiu     $a2, $zero, 0x3
     /* 342654 004424D4 1000BFDF */  ld         $ra, 0x10($sp)
     /* 342658 004424D8 0000B07B */  lq         $s0, 0x0($sp)

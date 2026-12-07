@@ -20,7 +20,7 @@ glabel func_00260520
     /* 1606BC 0026053C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 1606C0 00260540 03008010 */  beqz       $a0, .L00260550
     /* 1606C4 00260544 04012526 */   addiu     $a1, $s1, 0x104
-    /* 1606C8 00260548 10AF0B0C */  jal        func_002EBC40
+    /* 1606C8 00260548 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1606CC 0026054C 00000000 */   nop
   .L00260550:
     /* 1606D0 00260550 040130AE */  sw         $s0, 0x104($s1)

@@ -21,7 +21,7 @@ glabel func_003FA460
     /* 2FA600 003FA480 0000028E */  lw         $v0, 0x0($s0)
     /* 2FA604 003FA484 04000524 */  addiu      $a1, $zero, 0x4
     /* 2FA608 003FA488 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2FA60C 003FA48C C07F110C */  jal        func_0045FF00
+    /* 2FA60C 003FA48C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 2FA610 003FA490 04004424 */   addiu     $a0, $v0, 0x4
     /* 2FA614 003FA494 14004014 */  bnez       $v0, .L003FA4E8
     /* 2FA618 003FA498 18000424 */   addiu     $a0, $zero, 0x18

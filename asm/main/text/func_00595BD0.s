@@ -31,7 +31,7 @@ glabel func_00595BD0
     /* 495D98 00595C18 0800A000 */  jr         $a1
     /* 495D9C 00595C1C 00000000 */   nop
   jlabel .L00595C20
-    /* 495DA0 00595C20 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* 495DA0 00595C20 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 495DA4 00595C24 1E016010 */  beqz       $v1, .L005960A0
     /* 495DA8 00595C28 00000000 */   nop
     /* 495DAC 00595C2C 140001C6 */  lwc1       $f1, 0x14($s0)

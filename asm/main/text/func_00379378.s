@@ -63,7 +63,7 @@ glabel func_00379378
     /* 2795BC 0037943C F8E50D0C */  jal        func_003797E0
     /* 2795C0 00379440 2D200002 */   daddu     $a0, $s0, $zero
   .L00379444:
-    /* 2795C4 00379444 C4FE0C0C */  jal        func_0033FB10
+    /* 2795C4 00379444 C4FE0C0C */  jal        RwFrameDestroy
     /* 2795C8 00379448 2D204002 */   daddu     $a0, $s2, $zero
   .L0037944C:
     /* 2795CC 0037944C 7CF20D0C */  jal        func_0037C9F0

@@ -10,7 +10,7 @@
 nonmatching func_0048C9E0, 0x8
 
 glabel func_0048C9E0
-    /* 38CB60 0048C9E0 04321208 */  j          func_0048C810
+    /* 38CB60 0048C9E0 04321208 */  j          SetGlobalCameraPos__14CGrassRendererFRC7CVector
     /* 38CB64 0048C9E4 00000000 */   nop
 endlabel func_0048C9E0
     /* 38CB68 0048C9E8 00000000 */  nop

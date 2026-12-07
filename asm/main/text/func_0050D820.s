@@ -33,11 +33,11 @@ glabel func_0050D820
     /* 40D9EC 0050D86C 00000046 */  add.s      $f0, $f0, $f0
   .L0050D870:
     /* 40D9F0 0050D870 020D0046 */  mul.s      $f20, $f1, $f0
-    /* 40D9F4 0050D874 9AEC140C */  jal        func_0053B268
+    /* 40D9F4 0050D874 9AEC140C */  jal        sinf
     /* 40D9F8 0050D878 06A30046 */   mov.s     $f12, $f20
     /* 40D9FC 0050D87C 07000046 */  neg.s      $f0, $f0
     /* 40DA00 0050D880 06A30046 */  mov.s      $f12, $f20
-    /* 40DA04 0050D884 CEEB140C */  jal        func_0053AF38
+    /* 40DA04 0050D884 CEEB140C */  jal        cosf
     /* 40DA08 0050D888 3000A0E7 */   swc1      $f0, 0x30($sp)
     /* 40DA0C 0050D88C 3400A0E7 */  swc1       $f0, 0x34($sp)
     /* 40DA10 0050D890 3000A327 */  addiu      $v1, $sp, 0x30

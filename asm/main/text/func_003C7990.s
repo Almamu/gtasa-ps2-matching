@@ -76,7 +76,7 @@ glabel func_003C7990
     /* 2C7C00 003C7A80 07000012 */  beqz       $s0, .L003C7AA0
     /* 2C7C04 003C7A84 00000000 */   nop
     /* 2C7C08 003C7A88 0400148E */  lw         $s4, 0x4($s0)
-    /* 2C7C0C 003C7A8C A858130C */  jal        func_004D62A0
+    /* 2C7C0C 003C7A8C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2C7C10 003C7A90 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 2C7C14 003C7A94 18008212 */  beq        $s4, $v0, .L003C7AF8
     /* 2C7C18 003C7A98 00000000 */   nop

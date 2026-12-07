@@ -236,14 +236,14 @@ glabel func_002BB6A0
     /* 1BBB60 002BB9E0 7000A527 */   addiu     $a1, $sp, 0x70
     /* 1BBB64 002BB9E4 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 1BBB68 002BB9E8 7000A527 */  addiu      $a1, $sp, 0x70
-    /* 1BBB6C 002BB9EC A040040C */  jal        func_00110280
+    /* 1BBB6C 002BB9EC A040040C */  jal        FromMultiply3X3__7CVectorFRC7CMatrixRC7CVector
     /* 1BBB70 002BB9F0 1001A627 */   addiu     $a2, $sp, 0x110
     /* 1BBB74 002BB9F4 0001ACC7 */  lwc1       $f12, 0x100($sp)
     /* 1BBB78 002BB9F8 0401ADC7 */  lwc1       $f13, 0x104($sp)
     /* 1BBB7C 002BB9FC 00708044 */  mtc1       $zero, $f14
-    /* 1BBB80 002BBA00 D013090C */  jal        func_00244F40
+    /* 1BBB80 002BBA00 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 1BBB84 002BBA04 C6730046 */   mov.s     $f15, $f14
-    /* 1BBB88 002BBA08 4C14090C */  jal        func_00245130
+    /* 1BBB88 002BBA08 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 1BBB8C 002BBA0C 06030046 */   mov.s     $f12, $f0
     /* 1BBB90 002BBA10 58076382 */  lb         $v1, 0x758($s3)
     /* 1BBB94 002BBA14 004F023C */  lui        $v0, (0x4F000000 >> 16)
@@ -594,7 +594,7 @@ glabel func_002BB6A0
     /* 1BC09C 002BBF1C 00000000 */   nop
   .L002BBF20:
     /* 1BC0A0 002BBF20 20006396 */  lhu        $v1, 0x20($s3)
-    /* 1BC0A4 002BBF24 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* 1BC0A4 002BBF24 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1BC0A8 002BBF28 21104300 */  addu       $v0, $v0, $v1
     /* 1BC0AC 002BBF2C FF3F4230 */  andi       $v0, $v0, 0x3FFF
     /* 1BC0B0 002BBF30 09004014 */  bnez       $v0, .L002BBF58

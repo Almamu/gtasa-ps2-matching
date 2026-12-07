@@ -16,7 +16,7 @@ glabel func_003E94B0
     /* 2E963C 003E94BC 0000B07F */  sq         $s0, 0x0($sp)
     /* 2E9640 003E94C0 B404A28C */  lw         $v0, 0x4B4($a1)
     /* 2E9644 003E94C4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2E9648 003E94C8 E07E110C */  jal        func_0045FB80
+    /* 2E9648 003E94C8 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2E964C 003E94CC 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E9650 003E94D0 2D884000 */  daddu      $s1, $v0, $zero
     /* 2E9654 003E94D4 18002012 */  beqz       $s1, .L003E9538

@@ -42,7 +42,7 @@ glabel func_0059D5F0
     /* 49D7E4 0059D664 6D010424 */  addiu      $a0, $zero, 0x16D
     /* 49D7E8 0059D668 44050B0C */  jal        func_002C1510
     /* 49D7EC 0059D66C 08000524 */   addiu     $a1, $zero, 0x8
-    /* 49D7F0 0059D670 800F0B0C */  jal        func_002C3E00
+    /* 49D7F0 0059D670 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 49D7F4 0059D674 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D7F8 0059D678 4C90090C */  jal        func_00264130
     /* 49D7FC 0059D67C FFFF0424 */   addiu     $a0, $zero, -0x1

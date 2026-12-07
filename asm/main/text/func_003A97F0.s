@@ -17,7 +17,7 @@ glabel func_003A97F0
     /* 2A9980 003A9800 20006330 */  andi       $v1, $v1, 0x20
     /* 2A9984 003A9804 9C006010 */  beqz       $v1, .L003A9A78
     /* 2A9988 003A9808 00000000 */   nop
-    /* 2A998C 003A980C D000838F */  lw         $v1, %gp_rel(D_0066B2C0)($gp)
+    /* 2A998C 003A980C D000838F */  lw         $v1, %gp_rel(pDirect)($gp)
     /* 2A9990 003A9810 02006390 */  lbu        $v1, 0x2($v1)
     /* 2A9994 003A9814 01006330 */  andi       $v1, $v1, 0x1
     /* 2A9998 003A9818 7D006010 */  beqz       $v1, .L003A9A10
@@ -28,7 +28,7 @@ glabel func_003A97F0
     /* 2A99AC 003A982C 50004424 */   addiu     $a0, $v0, 0x50
     /* 2A99B0 003A9830 98A50E0C */  jal        func_003A9660
     /* 2A99B4 003A9834 1000A427 */   addiu     $a0, $sp, 0x10
-    /* 2A99B8 003A9838 CC00878F */  lw         $a3, %gp_rel(D_0066B2BC)($gp)
+    /* 2A99B8 003A9838 CC00878F */  lw         $a3, %gp_rel(pAmbient)($gp)
     /* 2A99BC 003A983C 02000624 */  addiu      $a2, $zero, 0x2
     /* 2A99C0 003A9840 F011848F */  lw         $a0, %gp_rel(D_0066C3E0)($gp)
     /* 2A99C4 003A9844 01000324 */  addiu      $v1, $zero, 0x1
@@ -45,7 +45,7 @@ glabel func_003A97F0
     /* 2A99F0 003A9870 0C0086AC */  sw         $a2, 0xC($a0)
     /* 2A99F4 003A9874 F011868F */  lw         $a2, %gp_rel(D_0066C3E0)($gp)
     /* 2A99F8 003A9878 F411848F */  lw         $a0, %gp_rel(D_0066C3E4)($gp)
-    /* 2A99FC 003A987C D000878F */  lw         $a3, %gp_rel(D_0066B2C0)($gp)
+    /* 2A99FC 003A987C D000878F */  lw         $a3, %gp_rel(pDirect)($gp)
     /* 2A9A00 003A9880 1000C624 */  addiu      $a2, $a2, 0x10
     /* 2A9A04 003A9884 01008424 */  addiu      $a0, $a0, 0x1
     /* 2A9A08 003A9888 F01186AF */  sw         $a2, %gp_rel(D_0066C3E0)($gp)
@@ -87,15 +87,15 @@ glabel func_003A97F0
     /* 2A9A98 003A9918 000080AC */  sw         $zero, 0x0($a0)
     /* 2A9A9C 003A991C F011878F */  lw         $a3, %gp_rel(D_0066C3E0)($gp)
     /* 2A9AA0 003A9920 F411868F */  lw         $a2, %gp_rel(D_0066C3E4)($gp)
-    /* 2A9AA4 003A9924 D400848F */  lw         $a0, %gp_rel(D_0066B2C4)($gp)
+    /* 2A9AA4 003A9924 D400848F */  lw         $a0, %gp_rel(NumExtraDirLightsInWorld)($gp)
     /* 2A9AA8 003A9928 0400E724 */  addiu      $a3, $a3, 0x4
     /* 2A9AAC 003A992C 0200C624 */  addiu      $a2, $a2, 0x2
     /* 2A9AB0 003A9930 F01187AF */  sw         $a3, %gp_rel(D_0066C3E0)($gp)
     /* 2A9AB4 003A9934 2A080400 */  slt        $at, $zero, $a0
     /* 2A9AB8 003A9938 4F002010 */  beqz       $at, .L003A9A78
     /* 2A9ABC 003A993C F41186AF */   sw        $a2, %gp_rel(D_0066C3E4)($gp)
-    /* 2A9AC0 003A9940 6800043C */  lui        $a0, %hi(D_00679570)
-    /* 2A9AC4 003A9944 70958424 */  addiu      $a0, $a0, %lo(D_00679570)
+    /* 2A9AC0 003A9940 6800043C */  lui        $a0, %hi(pExtraDirectionals)
+    /* 2A9AC4 003A9944 70958424 */  addiu      $a0, $a0, %lo(pExtraDirectionals)
   .L003A9948:
     /* 2A9AC8 003A9948 0000888C */  lw         $t0, 0x0($a0)
     /* 2A9ACC 003A994C F011868F */  lw         $a2, %gp_rel(D_0066C3E0)($gp)
@@ -137,7 +137,7 @@ glabel func_003A97F0
     /* 2A9B5C 003A99DC 0000C0AC */  sw         $zero, 0x0($a2)
     /* 2A9B60 003A99E0 F011888F */  lw         $t0, %gp_rel(D_0066C3E0)($gp)
     /* 2A9B64 003A99E4 F411878F */  lw         $a3, %gp_rel(D_0066C3E4)($gp)
-    /* 2A9B68 003A99E8 D400868F */  lw         $a2, %gp_rel(D_0066B2C4)($gp)
+    /* 2A9B68 003A99E8 D400868F */  lw         $a2, %gp_rel(NumExtraDirLightsInWorld)($gp)
     /* 2A9B6C 003A99EC 04000825 */  addiu      $t0, $t0, 0x4
     /* 2A9B70 003A99F0 0200E724 */  addiu      $a3, $a3, 0x2
     /* 2A9B74 003A99F4 F01188AF */  sw         $t0, %gp_rel(D_0066C3E0)($gp)
@@ -151,7 +151,7 @@ glabel func_003A97F0
     /* 2A9B90 003A9A10 F011868F */  lw         $a2, %gp_rel(D_0066C3E0)($gp)
     /* 2A9B94 003A9A14 F411838F */  lw         $v1, %gp_rel(D_0066C3E4)($gp)
     /* 2A9B98 003A9A18 02000424 */  addiu      $a0, $zero, 0x2
-    /* 2A9B9C 003A9A1C CC00858F */  lw         $a1, %gp_rel(D_0066B2BC)($gp)
+    /* 2A9B9C 003A9A1C CC00858F */  lw         $a1, %gp_rel(pAmbient)($gp)
     /* 2A9BA0 003A9A20 4000C624 */  addiu      $a2, $a2, 0x40
     /* 2A9BA4 003A9A24 04006324 */  addiu      $v1, $v1, 0x4
     /* 2A9BA8 003A9A28 F01186AF */  sw         $a2, %gp_rel(D_0066C3E0)($gp)

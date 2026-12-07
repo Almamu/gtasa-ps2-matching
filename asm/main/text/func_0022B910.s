@@ -25,7 +25,7 @@ glabel func_0022B910
     /* 12BAC0 0022B940 030B0046 */  div.s      $f12, $f1, $f0
     /* 12BAC4 0022B944 00000000 */  nop
     /* 12BAC8 0022B948 00000000 */  nop
-    /* 12BACC 0022B94C 9AEC1408 */  j          func_0053B268
+    /* 12BACC 0022B94C 9AEC1408 */  j          sinf
     /* 12BAD0 0022B950 00000000 */   nop
 endlabel func_0022B910
     /* 12BAD4 0022B954 00000000 */  nop

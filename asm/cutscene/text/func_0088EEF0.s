@@ -50,7 +50,7 @@ glabel func_0088EEF0
     /* 15F8 0088EF78 00000000 */   nop
     /* 15FC 0088EF7C 04008010 */  beqz       $a0, .L0088EF90
     /* 1600 0088EF80 2D280002 */   daddu     $a1, $s0, $zero
-    /* 1604 0088EF84 10AF0B0C */  jal        func_002EBC40
+    /* 1604 0088EF84 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1608 0088EF88 00000000 */   nop
     /* 160C 0088EF8C 00000000 */  nop
   .L0088EF90:
@@ -157,7 +157,7 @@ glabel func_0088EEF0
   .L0088F100:
     /* 1780 0088F100 8900043C */  lui        $a0, %hi(D_00893C80)
     /* 1784 0088F104 803C8424 */  addiu      $a0, $a0, %lo(D_00893C80)
-    /* 1788 0088F108 B82D040C */  jal        func_0010B6E0
+    /* 1788 0088F108 B82D040C */  jal        DestroyAssociations__20CAnimBlendAssocGroupFv
     /* 178C 0088F10C 840F80A3 */   sb        $zero, 0xF84($gp) /* Failed to symbolize address 0x0066C174 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1790 0088F110 041B8293 */  lbu        $v0, 0x1B04($gp) /* Failed to symbolize address 0x0066CCF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1794 0088F114 8900013C */  lui        $at, %hi(D_00894ED0)
@@ -207,7 +207,7 @@ glabel func_0088EEF0
     /* 1840 0088F1C0 F092090C */  jal        func_00264BC0
     /* 1844 0088F1C4 6E0043A4 */   sh        $v1, 0x6E($v0)
     /* 1848 0088F1C8 30008527 */  addiu      $a1, $gp, %gp_rel(D_0066B220)
-    /* 184C 0088F1CC B044150C */  jal        func_005512C0
+    /* 184C 0088F1CC B044150C */  jal        strcasecmp
     /* 1850 0088F1D0 C01A8427 */   addiu     $a0, $gp, %gp_rel(D_0066CCB0)
     /* 1854 0088F1D4 0A004010 */  beqz       $v0, .L0088F200
     /* 1858 0088F1D8 8900043C */   lui       $a0, %hi(D_00889D80)
@@ -269,7 +269,7 @@ glabel func_0088EEF0
     /* 192C 0088F2AC 00000000 */  nop
   .L0088F2B0:
     /* 1930 0088F2B0 0000248E */  lw         $a0, 0x0($s1)
-    /* 1934 0088F2B4 2C04050C */  jal        func_001410B0
+    /* 1934 0088F2B4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1938 0088F2B8 01000524 */   addiu     $a1, $zero, 0x1
     /* 193C 0088F2BC 0C00528C */  lw         $s2, 0xC($v0)
     /* 1940 0088F2C0 7C00033C */  lui        $v1, %hi(D_007C3D70)
@@ -285,22 +285,22 @@ glabel func_0088EEF0
     /* 1968 0088F2E8 24106200 */  and        $v0, $v1, $v0
     /* 196C 0088F2EC 44050B0C */  jal        func_002C1510
     /* 1970 0088F2F0 FF005330 */   andi      $s3, $v0, 0xFF
-    /* 1974 0088F2F4 800F0B0C */  jal        func_002C3E00
+    /* 1974 0088F2F4 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 1978 0088F2F8 2D200000 */   daddu     $a0, $zero, $zero
     /* 197C 0088F2FC 0000248E */  lw         $a0, 0x0($s1)
-    /* 1980 0088F300 2C04050C */  jal        func_001410B0
+    /* 1980 0088F300 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1984 0088F304 01000524 */   addiu     $a1, $zero, 0x1
     /* 1988 0088F308 1000438C */  lw         $v1, 0x10($v0)
     /* 198C 0088F30C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1990 0088F310 09006210 */  beq        $v1, $v0, .L0088F338
     /* 1994 0088F314 00000000 */   nop
     /* 1998 0088F318 0000248E */  lw         $a0, 0x0($s1)
-    /* 199C 0088F31C 2C04050C */  jal        func_001410B0
+    /* 199C 0088F31C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 19A0 0088F320 01000524 */   addiu     $a1, $zero, 0x1
     /* 19A4 0088F324 1000448C */  lw         $a0, 0x10($v0)
     /* 19A8 0088F328 44050B0C */  jal        func_002C1510
     /* 19AC 0088F32C 2D280000 */   daddu     $a1, $zero, $zero
-    /* 19B0 0088F330 800F0B0C */  jal        func_002C3E00
+    /* 19B0 0088F330 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 19B4 0088F334 2D200000 */   daddu     $a0, $zero, $zero
   .L0088F338:
     /* 19B8 0088F338 08006232 */  andi       $v0, $s3, 0x8

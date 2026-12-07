@@ -25,15 +25,15 @@ glabel func_004890A0
     /* 38924C 004890CC 0C007214 */  bne        $v1, $s2, .L00489100
     /* 389250 004890D0 0400308E */   lw        $s0, 0x4($s1)
     /* 389254 004890D4 44006426 */  addiu      $a0, $s3, 0x44
-    /* 389258 004890D8 EC4F0F0C */  jal        func_003D3FB0
+    /* 389258 004890D8 EC4F0F0C */  jal        RemoveItem__6List_cFP10ListItem_c
     /* 38925C 004890DC 2D282002 */   daddu     $a1, $s1, $zero
     /* 389260 004890E0 3C560F0C */  jal        func_003D58F0
     /* 389264 004890E4 0800248E */   lw        $a0, 0x8($s1)
     /* 389268 004890E8 05002012 */  beqz       $s1, .L00489100
     /* 38926C 004890EC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 389270 004890F0 AC4F0F0C */  jal        func_003D3EB0
+    /* 389270 004890F0 AC4F0F0C */  jal        __dt__10ListItem_cFv
     /* 389274 004890F4 2D280000 */   daddu     $a1, $zero, $zero
-    /* 389278 004890F8 3806040C */  jal        func_001018E0
+    /* 389278 004890F8 3806040C */  jal        __dl__FPv
     /* 38927C 004890FC 2D202002 */   daddu     $a0, $s1, $zero
   .L00489100:
     /* 389280 00489100 F1FF0016 */  bnez       $s0, .L004890C8

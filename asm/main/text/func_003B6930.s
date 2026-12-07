@@ -13,7 +13,7 @@ glabel func_003B6930
     /* 2B6AB0 003B6930 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2B6AB4 003B6934 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2B6AB8 003B6938 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2B6ABC 003B693C A84F0F0C */  jal        func_003D3EA0
+    /* 2B6ABC 003B693C A84F0F0C */  jal        __ct__10ListItem_cFv
     /* 2B6AC0 003B6940 2D808000 */   daddu     $s0, $a0, $zero
     /* 2B6AC4 003B6944 080000AE */  sw         $zero, 0x8($s0)
     /* 2B6AC8 003B6948 2D100002 */  daddu      $v0, $s0, $zero

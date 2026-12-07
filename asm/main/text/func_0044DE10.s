@@ -25,7 +25,7 @@ glabel func_0044DE10
     /* 34DFC0 0044DE40 00000000 */   nop
     /* 34DFC4 0044DE44 04008010 */  beqz       $a0, .L0044DE58
     /* 34DFC8 0044DE48 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 34DFCC 0044DE4C 10AF0B0C */  jal        func_002EBC40
+    /* 34DFCC 0044DE4C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 34DFD0 0044DE50 00000000 */   nop
     /* 34DFD4 0044DE54 00000000 */  nop
   .L0044DE58:
@@ -34,7 +34,7 @@ glabel func_0044DE10
     /* 34DFE0 0044DE60 00000000 */   nop
     /* 34DFE4 0044DE64 04008010 */  beqz       $a0, .L0044DE78
     /* 34DFE8 0044DE68 14002526 */   addiu     $a1, $s1, 0x14
-    /* 34DFEC 0044DE6C 10AF0B0C */  jal        func_002EBC40
+    /* 34DFEC 0044DE6C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 34DFF0 0044DE70 00000000 */   nop
     /* 34DFF4 0044DE74 00000000 */  nop
   .L0044DE78:

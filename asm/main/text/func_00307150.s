@@ -15,16 +15,16 @@ glabel func_00307150
     /* 2072D8 00307158 0000BFFF */  sd         $ra, 0x0($sp)
     /* 2072DC 0030715C 608F090C */  jal        func_00263D80
     /* 2072E0 00307160 3000A427 */   addiu     $a0, $sp, 0x30
-    /* 2072E4 00307164 B00F838F */  lw         $v1, %gp_rel(D_0066C1A0)($gp)
+    /* 2072E4 00307164 B00F838F */  lw         $v1, %gp_rel(NumAttributeZones__10CCullZones)($gp)
     /* 2072E8 00307168 2A080300 */  slt        $at, $zero, $v1
     /* 2072EC 0030716C 74002010 */  beqz       $at, .L00307340
     /* 2072F0 00307170 2D380000 */   daddu     $a3, $zero, $zero
     /* 2072F4 00307174 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 2072F8 00307178 8200063C */  lui        $a2, %hi(D_0081CEA0)
+    /* 2072F8 00307178 8200063C */  lui        $a2, %hi(aAttributeZones__10CCullZones)
     /* 2072FC 0030717C 000088DC */  ld         $t0, 0x0($a0)
     /* 207300 00307180 080080C4 */  lwc1       $f0, 0x8($a0)
     /* 207304 00307184 1000A227 */  addiu      $v0, $sp, 0x10
-    /* 207308 00307188 A0CEC624 */  addiu      $a2, $a2, %lo(D_0081CEA0)
+    /* 207308 00307188 A0CEC624 */  addiu      $a2, $a2, %lo(aAttributeZones__10CCullZones)
     /* 20730C 0030718C 2800A527 */  addiu      $a1, $sp, 0x28
     /* 207310 00307190 000048FC */  sd         $t0, 0x0($v0)
     /* 207314 00307194 2400A427 */  addiu      $a0, $sp, 0x24
@@ -126,9 +126,9 @@ glabel func_00307150
     /* 207488 00307308 09000011 */  beqz       $t0, .L00307330
     /* 20748C 0030730C 00000000 */   nop
     /* 207490 00307310 C0180700 */  sll        $v1, $a3, 3
-    /* 207494 00307314 8200023C */  lui        $v0, %hi(D_0081CEA0)
+    /* 207494 00307314 8200023C */  lui        $v0, %hi(aAttributeZones__10CCullZones)
     /* 207498 00307318 21186700 */  addu       $v1, $v1, $a3
-    /* 20749C 0030731C A0CE4224 */  addiu      $v0, $v0, %lo(D_0081CEA0)
+    /* 20749C 0030731C A0CE4224 */  addiu      $v0, $v0, %lo(aAttributeZones__10CCullZones)
     /* 2074A0 00307320 40180300 */  sll        $v1, $v1, 1
     /* 2074A4 00307324 08000010 */  b          .L00307348
     /* 2074A8 00307328 21104300 */   addu      $v0, $v0, $v1

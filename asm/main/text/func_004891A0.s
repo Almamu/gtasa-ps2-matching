@@ -48,7 +48,7 @@ glabel func_004891A0
     /* 3893A4 00489224 2D200002 */  daddu      $a0, $s0, $zero
     /* 3893A8 00489228 07004530 */  andi       $a1, $v0, 0x7
     /* 3893AC 0048922C 01004224 */  addiu      $v0, $v0, 0x1
-    /* 3893B0 00489230 802B120C */  jal        func_0048AE00
+    /* 3893B0 00489230 802B120C */  jal        _UpdateLocTris__9CPlantMgrFRC7CVectori
     /* 3893B4 00489234 481382A3 */   sb        $v0, %gp_rel(D_0066C538)($gp)
     /* 3893B8 00489238 1000BFDF */  ld         $ra, 0x10($sp)
     /* 3893BC 0048923C 01000224 */  addiu      $v0, $zero, 0x1

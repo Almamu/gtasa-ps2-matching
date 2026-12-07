@@ -43,9 +43,9 @@ glabel func_0088EC20
     /* 1318 0088EC98 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
     /* 131C 0088EC9C B005040C */  jal        func_001016C0
     /* 1320 0088ECA0 00000000 */   nop
-    /* 1324 0088ECA4 8600043C */  lui        $a0, %hi(D_00865370)
+    /* 1324 0088ECA4 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 1328 0088ECA8 9445140C */  jal        func_00511650
-    /* 132C 0088ECAC 70538424 */   addiu     $a0, $a0, %lo(D_00865370)
+    /* 132C 0088ECAC 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
     /* 1330 0088ECB0 8300043C */  lui        $a0, %hi(D_008344E0)
     /* 1334 0088ECB4 90DF0E0C */  jal        func_003B7E40
     /* 1338 0088ECB8 E0448424 */   addiu     $a0, $a0, %lo(D_008344E0)

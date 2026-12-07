@@ -41,7 +41,7 @@ glabel func_004E2110
     /* 3E22F8 004E2178 6080090C */  jal        func_00260180
     /* 3E22FC 004E217C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3E2300 004E2180 1400458E */  lw         $a1, 0x14($s2)
-    /* 3E2304 004E2184 EC7E090C */  jal        func_0025FBB0
+    /* 3E2304 004E2184 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3E2308 004E2188 04004426 */   addiu     $a0, $s2, 0x4
   .L004E218C:
     /* 3E230C 004E218C 1400448E */  lw         $a0, 0x14($s2)
@@ -59,7 +59,7 @@ glabel func_004E2110
     /* 3E233C 004E21BC 6080090C */  jal        func_00260180
     /* 3E2340 004E21C0 2D204002 */   daddu     $a0, $s2, $zero
     /* 3E2344 004E21C4 1400458E */  lw         $a1, 0x14($s2)
-    /* 3E2348 004E21C8 EC7E090C */  jal        func_0025FBB0
+    /* 3E2348 004E21C8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3E234C 004E21CC 04004426 */   addiu     $a0, $s2, 0x4
   .L004E21D0:
     /* 3E2350 004E21D0 1400448E */  lw         $a0, 0x14($s2)
@@ -131,7 +131,7 @@ glabel func_004E2110
     /* 3E2450 004E22D0 07008430 */  andi       $a0, $a0, 0x7
     /* 3E2454 004E22D4 19008314 */  bne        $a0, $v1, .L004E233C
     /* 3E2458 004E22D8 03000324 */   addiu     $v1, $zero, 0x3
-    /* 3E245C 004E22DC 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 3E245C 004E22DC 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3E2460 004E22E0 4C00A2C4 */  lwc1       $f2, 0x4C($a1)
     /* 3E2464 004E22E4 4800A1C4 */  lwc1       $f1, 0x48($a1)
     /* 3E2468 004E22E8 4400A0C4 */  lwc1       $f0, 0x44($a1)
@@ -158,7 +158,7 @@ glabel func_004E2110
   .L004E233C:
     /* 3E24BC 004E233C 17008314 */  bne        $a0, $v1, .L004E239C
     /* 3E24C0 004E2340 00000000 */   nop
-    /* 3E24C4 004E2344 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 3E24C4 004E2344 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3E24C8 004E2348 4C00A2C4 */  lwc1       $f2, 0x4C($a1)
     /* 3E24CC 004E234C 4800A1C4 */  lwc1       $f1, 0x48($a1)
     /* 3E24D0 004E2350 4400A0C4 */  lwc1       $f0, 0x44($a1)

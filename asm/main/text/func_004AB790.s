@@ -37,14 +37,14 @@ glabel func_004AB790
   .L004AB7F0:
     /* 3AB970 004AB7F0 0000428E */  lw         $v0, 0x0($s2)
     /* 3AB974 004AB7F4 04004426 */  addiu      $a0, $s2, 0x4
-    /* 3AB978 004AB7F8 DC4F0F0C */  jal        func_003D3F70
+    /* 3AB978 004AB7F8 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3AB97C 004AB7FC 21285000 */   addu      $a1, $v0, $s0
     /* 3AB980 004AB800 01003126 */  addiu      $s1, $s1, 0x1
     /* 3AB984 004AB804 0800222A */  slti       $v0, $s1, 0x8
     /* 3AB988 004AB808 F9FF4014 */  bnez       $v0, .L004AB7F0
     /* 3AB98C 004AB80C A0071026 */   addiu     $s0, $s0, 0x7A0
   .L004AB810:
-    /* 3AB990 004AB810 00500F0C */  jal        func_003D4000
+    /* 3AB990 004AB810 00500F0C */  jal        RemoveHead__6List_cFv
     /* 3AB994 004AB814 04004426 */   addiu     $a0, $s2, 0x4
     /* 3AB998 004AB818 3000BFDF */  ld         $ra, 0x30($sp)
     /* 3AB99C 004AB81C 2000B27B */  lq         $s2, 0x20($sp)

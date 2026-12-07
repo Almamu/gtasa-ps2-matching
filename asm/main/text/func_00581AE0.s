@@ -16,6 +16,6 @@ glabel func_00581AE0
     /* 481C6C 00581AEC 2110A200 */  addu       $v0, $a1, $v0
     /* 481C70 00581AF0 01004690 */  lbu        $a2, 0x1($v0)
     /* 481C74 00581AF4 02004790 */  lbu        $a3, 0x2($v0)
-    /* 481C78 00581AF8 2C950A08 */  j          func_002A54B0
+    /* 481C78 00581AF8 2C950A08 */  j          __ct__5CRGBAFUcUcUcUc
     /* 481C7C 00581AFC 00004590 */   lbu       $a1, 0x0($v0)
 endlabel func_00581AE0

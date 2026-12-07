@@ -44,7 +44,7 @@ glabel func_001A03D0
     /* A05CC 001A044C 5C07248E */  lw         $a0, 0x75C($s1)
     /* A05D0 001A0450 03008010 */  beqz       $a0, .L001A0460
     /* A05D4 001A0454 5C072526 */   addiu     $a1, $s1, 0x75C
-    /* A05D8 001A0458 10AF0B0C */  jal        func_002EBC40
+    /* A05D8 001A0458 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* A05DC 001A045C 00000000 */   nop
   .L001A0460:
     /* A05E0 001A0460 2D202002 */  daddu      $a0, $s1, $zero

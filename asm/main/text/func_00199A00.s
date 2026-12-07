@@ -105,7 +105,7 @@ glabel func_00199A00
     /* 99CCC 00199B4C 80100200 */  sll        $v0, $v0, 2
     /* 99CD0 00199B50 21105200 */  addu       $v0, $v0, $s2
     /* 99CD4 00199B54 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 99CD8 00199B58 2C04050C */  jal        func_001410B0
+    /* 99CD8 00199B58 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99CDC 00199B5C 01000524 */   addiu     $a1, $zero, 0x1
     /* 99CE0 00199B60 1400508C */  lw         $s0, 0x14($v0)
     /* 99CE4 00199B64 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -119,7 +119,7 @@ glabel func_00199A00
     /* 99D04 00199B84 E005648C */  lw         $a0, 0x5E0($v1)
     /* 99D08 00199B88 06008010 */  beqz       $a0, .L00199BA4
     /* 99D0C 00199B8C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 99D10 00199B90 2C04050C */  jal        func_001410B0
+    /* 99D10 00199B90 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99D14 00199B94 00000000 */   nop
     /* 99D18 00199B98 0C00458C */  lw         $a1, 0xC($v0)
     /* 99D1C 00199B9C 4462060C */  jal        func_00198910
@@ -145,7 +145,7 @@ glabel func_00199A00
     /* 99D64 00199BE4 80100200 */  sll        $v0, $v0, 2
     /* 99D68 00199BE8 21104202 */  addu       $v0, $s2, $v0
     /* 99D6C 00199BEC E005448C */  lw         $a0, 0x5E0($v0)
-    /* 99D70 00199BF0 2C04050C */  jal        func_001410B0
+    /* 99D70 00199BF0 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99D74 00199BF4 01000524 */   addiu     $a1, $zero, 0x1
     /* 99D78 00199BF8 0C00458C */  lw         $a1, 0xC($v0)
     /* 99D7C 00199BFC E061060C */  jal        func_00198780
@@ -159,7 +159,7 @@ glabel func_00199A00
     /* 99D98 00199C18 80100200 */  sll        $v0, $v0, 2
     /* 99D9C 00199C1C 21104202 */  addu       $v0, $s2, $v0
     /* 99DA0 00199C20 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 99DA4 00199C24 2C04050C */  jal        func_001410B0
+    /* 99DA4 00199C24 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99DA8 00199C28 01000524 */   addiu     $a1, $zero, 0x1
     /* 99DAC 00199C2C 0C00458C */  lw         $a1, 0xC($v0)
     /* 99DB0 00199C30 4462060C */  jal        func_00198910

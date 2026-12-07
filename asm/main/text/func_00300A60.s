@@ -134,7 +134,7 @@ glabel func_00300A60
     /* 200DAC 00300C2C 7100023C */   lui       $v0, %hi(D_007096D0)
     /* 200DB0 00300C30 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 200DB4 00300C34 21104300 */  addu       $v0, $v0, $v1
-    /* 200DB8 00300C38 10AF0B0C */  jal        func_002EBC40
+    /* 200DB8 00300C38 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 200DBC 00300C3C AC004524 */   addiu     $a1, $v0, 0xAC
   .L00300C40:
     /* 200DC0 00300C40 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)

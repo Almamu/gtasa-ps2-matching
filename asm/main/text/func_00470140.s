@@ -85,7 +85,7 @@ glabel func_00470140
     /* 3703C8 00470248 00000000 */   nop
     /* 3703CC 0047024C 03008010 */  beqz       $a0, .L0047025C
     /* 3703D0 00470250 0C004526 */   addiu     $a1, $s2, 0xC
-    /* 3703D4 00470254 10AF0B0C */  jal        func_002EBC40
+    /* 3703D4 00470254 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3703D8 00470258 00000000 */   nop
   .L0047025C:
     /* 3703DC 0047025C 0C0053AE */  sw         $s3, 0xC($s2)

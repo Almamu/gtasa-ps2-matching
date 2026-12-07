@@ -119,7 +119,7 @@ glabel func_0088E8F0
   .L0088EA7C:
     /* 10FC 0088EA7C 2D804000 */  daddu      $s0, $v0, $zero
     /* 1100 0088EA80 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 1104 0088EA84 A858130C */  jal        func_004D62A0
+    /* 1104 0088EA84 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 1108 0088EA88 180040E4 */   swc1      $f0, 0x18($v0)
     /* 110C 0088EA8C 040002AE */  sw         $v0, 0x4($s0)
     /* 1110 0088EA90 2D200002 */  daddu      $a0, $s0, $zero

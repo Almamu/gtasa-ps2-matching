@@ -42,7 +42,7 @@ glabel func_002BAB00
     /* 1BACEC 002BAB6C B8500A0C */  jal        func_002942E0
     /* 1BACF0 002BAB70 21204300 */   addu      $a0, $v0, $v1
     /* 1BACF4 002BAB74 2D804000 */  daddu      $s0, $v0, $zero
-    /* 1BACF8 002BAB78 9C4A0B0C */  jal        func_002D2A70
+    /* 1BACF8 002BAB78 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1BACFC 002BAB7C B5000424 */   addiu     $a0, $zero, 0xB5
     /* 1BAD00 002BAB80 00089044 */  mtc1       $s0, $f1
     /* 1BAD04 002BAB84 803F023C */  lui        $v0, (0x3F800000 >> 16)

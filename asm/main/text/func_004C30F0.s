@@ -23,13 +23,13 @@ glabel func_004C30F0
     /* 3C3298 004C3118 2D88E000 */  daddu      $s1, $a3, $zero
     /* 3C329C 004C311C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 3C32A0 004C3120 1800A48C */  lw         $a0, 0x18($a1)
-    /* 3C32A4 004C3124 3409040C */  jal        func_001024D0
+    /* 3C32A4 004C3124 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3C32A8 004C3128 7D000524 */   addiu     $a1, $zero, 0x7D
     /* 3C32AC 004C312C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3C32B0 004C3130 05000016 */  bnez       $s0, .L004C3148
     /* 3C32B4 004C3134 00000000 */   nop
     /* 3C32B8 004C3138 1800448E */  lw         $a0, 0x18($s2)
-    /* 3C32BC 004C313C 3409040C */  jal        func_001024D0
+    /* 3C32BC 004C313C 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3C32C0 004C3140 7C000524 */   addiu     $a1, $zero, 0x7C
     /* 3C32C4 004C3144 2D804000 */  daddu      $s0, $v0, $zero
   .L004C3148:
@@ -37,7 +37,7 @@ glabel func_004C30F0
     /* 3C32CC 004C314C 0F008216 */  bne        $s4, $v0, .L004C318C
     /* 3C32D0 004C3150 01000224 */   addiu     $v0, $zero, 0x1
     /* 3C32D4 004C3154 0C00658E */  lw         $a1, 0xC($s3)
-    /* 3C32D8 004C3158 3409040C */  jal        func_001024D0
+    /* 3C32D8 004C3158 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3C32DC 004C315C 1800448E */   lw        $a0, 0x18($s2)
     /* 3C32E0 004C3160 02004010 */  beqz       $v0, .L004C316C
     /* 3C32E4 004C3164 7AC4033C */   lui       $v1, (0xC47A0000 >> 16)
@@ -122,10 +122,10 @@ glabel func_004C30F0
     /* 3C3400 004C3280 07004010 */  beqz       $v0, .L004C32A0
     /* 3C3404 004C3284 00000000 */   nop
     /* 3C3408 004C3288 180054E4 */  swc1       $f20, 0x18($v0)
-    /* 3C340C 004C328C 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 3C340C 004C328C 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3C3410 004C3290 1400648E */  lw         $a0, 0x14($s3)
-    /* 3C3414 004C3294 D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
-    /* 3C3418 004C3298 D02A040C */  jal        func_0010AB40
+    /* 3C3414 004C3294 D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
+    /* 3C3418 004C3298 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3C341C 004C329C 2D300000 */   daddu     $a2, $zero, $zero
   .L004C32A0:
     /* 3C3420 004C32A0 140060AE */  sw         $zero, 0x14($s3)

@@ -45,7 +45,7 @@ glabel func_001DD370
   .L001DD3D8:
     /* DD558 001DD3D8 040041C4 */  lwc1       $f1, 0x4($v0)
     /* DD55C 001DD3DC 040060C4 */  lwc1       $f0, 0x4($v1)
-    /* DD560 001DD3E0 8014090C */  jal        func_00245200
+    /* DD560 001DD3E0 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DD564 001DD3E4 41030146 */   sub.s     $f13, $f0, $f1
     /* DD568 001DD3E8 1C0A00E6 */  swc1       $f0, 0xA1C($s0)
     /* DD56C 001DD3EC 2404038E */  lw         $v1, 0x424($s0)

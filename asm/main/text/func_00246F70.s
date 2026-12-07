@@ -34,7 +34,7 @@ glabel func_00246F70
     /* 147144 00246FC4 2D300000 */   daddu     $a2, $zero, $zero
     /* 147148 00246FC8 3C0D0C0C */  jal        func_003034F0
     /* 14714C 00246FCC 00000000 */   nop
-    /* 147150 00246FD0 580F828F */  lw         $v0, %gp_rel(D_0066C148)($gp)
+    /* 147150 00246FD0 580F828F */  lw         $v0, %gp_rel(NumberOfSearchLights__5CHeli)($gp)
     /* 147154 00246FD4 04004014 */  bnez       $v0, .L00246FE8
     /* 147158 00246FD8 00000000 */   nop
     /* 14715C 00246FDC D0048297 */  lhu        $v0, %gp_rel(D_0066B6C0)($gp)
@@ -43,7 +43,7 @@ glabel func_00246F70
   .L00246FE8:
     /* 147168 00246FE8 24FD0B0C */  jal        func_002FF490
     /* 14716C 00246FEC 00000000 */   nop
-    /* 147170 00246FF0 54F70B0C */  jal        func_002FDD50
+    /* 147170 00246FF0 54F70B0C */  jal        RenderAllHeliSearchLights__5CHeliFv
     /* 147174 00246FF4 00000000 */   nop
     /* 147178 00246FF8 A469120C */  jal        func_0049A690
     /* 14717C 00246FFC 00000000 */   nop

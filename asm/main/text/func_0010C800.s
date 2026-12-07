@@ -56,7 +56,7 @@ glabel func_0010C800
     /* CA1C 0010C89C 0C003126 */   addiu     $s1, $s1, 0xC
   .L0010C8A0:
     /* CA20 0010C8A0 2D206002 */  daddu      $a0, $s3, $zero
-    /* CA24 0010C8A4 7801040C */  jal        func_001005E0
+    /* CA24 0010C8A4 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* CA28 0010C8A8 2D280000 */   daddu     $a1, $zero, $zero
     /* CA2C 0010C8AC 2D984000 */  daddu      $s3, $v0, $zero
     /* CA30 0010C8B0 08000286 */  lh         $v0, 0x8($s0)
@@ -102,7 +102,7 @@ glabel func_0010C800
     /* CAC4 0010C944 00000000 */  nop
   .L0010C948:
     /* CAC8 0010C948 0400028E */  lw         $v0, 0x4($s0)
-    /* CACC 0010C94C D42E040C */  jal        func_0010BB50
+    /* CACC 0010C94C D42E040C */  jal        RemoveQuaternionFlips__18CAnimBlendSequenceFv
     /* CAD0 0010C950 21205100 */   addu      $a0, $v0, $s1
     /* CAD4 0010C954 08000386 */  lh         $v1, 0x8($s0)
     /* CAD8 0010C958 01005226 */  addiu      $s2, $s2, 0x1

@@ -251,9 +251,9 @@ glabel func_00155AA0
     /* 55FB4 00155E34 64B1050C */  jal        func_0016C590
     /* 55FB8 00155E38 2D280000 */   daddu     $a1, $zero, $zero
     /* 55FBC 00155E3C 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
-    /* 55FC0 00155E40 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 55FC0 00155E40 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 55FC4 00155E44 CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 55FC8 00155E48 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 55FC8 00155E48 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 55FCC 00155E4C 00608244 */  mtc1       $v0, $f12
     /* 55FD0 00155E50 2D284002 */  daddu      $a1, $s2, $zero
     /* 55FD4 00155E54 2D302002 */  daddu      $a2, $s1, $zero

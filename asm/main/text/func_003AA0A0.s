@@ -157,7 +157,7 @@ glabel func_003AA0A0
     /* 2AA438 003AA2B8 20005224 */   addiu     $s2, $v0, 0x20
     /* 2AA43C 003AA2BC 0000A48E */  lw         $a0, 0x0($s5)
     /* 2AA440 003AA2C0 2D284000 */  daddu      $a1, $v0, $zero
-    /* 2AA444 003AA2C4 96D40C0C */  jal        func_00335258
+    /* 2AA444 003AA2C4 96D40C0C */  jal        RwMatrixMultiply
     /* 2AA448 003AA2C8 2D304002 */   daddu     $a2, $s2, $zero
     /* 2AA44C 003AA2CC 2D200002 */  daddu      $a0, $s0, $zero
     /* 2AA450 003AA2D0 6823140C */  jal        func_00508DA0

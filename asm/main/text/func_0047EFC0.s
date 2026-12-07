@@ -268,7 +268,7 @@ glabel func_0047EFC0
     /* 37F50C 0047F38C 460B0046 */  mov.s      $f13, $f1
     /* 37F510 0047F390 0AED140C */  jal        func_0053B428
     /* 37F514 0047F394 07030046 */   neg.s     $f12, $f0
-    /* 37F518 0047F398 4C14090C */  jal        func_00245130
+    /* 37F518 0047F398 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 37F51C 0047F39C 01A30046 */   sub.s     $f12, $f20, $f0
     /* 37F520 0047F3A0 46050046 */  mov.s      $f21, $f0
     /* 37F524 0047F3A4 A404A3C7 */  lwc1       $f3, 0x4A4($sp)
@@ -712,10 +712,10 @@ glabel func_0047EFC0
     /* 37FBA4 0047FA24 48B00B0C */  jal        func_002EC120
     /* 37FBA8 0047FA28 2D480000 */   daddu     $t1, $zero, $zero
     /* 37FBAC 0047FA2C 18058426 */  addiu      $a0, $s4, 0x518
-    /* 37FBB0 0047FA30 6080060C */  jal        func_001A0180
+    /* 37FBB0 0047FA30 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 37FBB4 0047FA34 04000524 */   addiu     $a1, $zero, 0x4
     /* 37FBB8 0047FA38 D805248E */  lw         $a0, 0x5D8($s1)
-    /* 37FBBC 0047FA3C 3080060C */  jal        func_001A00C0
+    /* 37FBBC 0047FA3C 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 37FBC0 0047FA40 2DB04000 */   daddu     $s6, $v0, $zero
     /* 37FBC4 0047FA44 2410C202 */  and        $v0, $s6, $v0
     /* 37FBC8 0047FA48 13004010 */  beqz       $v0, .L0047FA98
@@ -877,10 +877,10 @@ glabel func_0047EFC0
     /* 37FE1C 0047FC9C 00000000 */  nop
   .L0047FCA0:
     /* 37FE20 0047FCA0 18052426 */  addiu      $a0, $s1, 0x518
-    /* 37FE24 0047FCA4 6080060C */  jal        func_001A0180
+    /* 37FE24 0047FCA4 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 37FE28 0047FCA8 04000524 */   addiu     $a1, $zero, 0x4
     /* 37FE2C 0047FCAC D805848E */  lw         $a0, 0x5D8($s4)
-    /* 37FE30 0047FCB0 3080060C */  jal        func_001A00C0
+    /* 37FE30 0047FCB0 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 37FE34 0047FCB4 2D804000 */   daddu     $s0, $v0, $zero
     /* 37FE38 0047FCB8 24100202 */  and        $v0, $s0, $v0
     /* 37FE3C 0047FCBC 14004010 */  beqz       $v0, .L0047FD10
@@ -1226,7 +1226,7 @@ glabel func_0047EFC0
     /* 380338 004801B8 9000A2AF */   sw        $v0, 0x90($sp)
     /* 38033C 004801BC 04008010 */  beqz       $a0, .L004801D0
     /* 380340 004801C0 A400A527 */   addiu     $a1, $sp, 0xA4
-    /* 380344 004801C4 10AF0B0C */  jal        func_002EBC40
+    /* 380344 004801C4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 380348 004801C8 00000000 */   nop
     /* 38034C 004801CC 00000000 */  nop
   .L004801D0:

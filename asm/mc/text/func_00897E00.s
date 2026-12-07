@@ -11,7 +11,7 @@ nonmatching func_00897E00, 0x70
 
 glabel func_00897E00
     /* A480 00897E00 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* A484 00897E04 4C148427 */  addiu      $a0, $gp, %gp_rel(D_0066C63C)
+    /* A484 00897E04 4C148427 */  addiu      $a0, $gp, %gp_rel(ms_numTags__11CTagManager)
     /* A488 00897E08 2000BFFF */  sd         $ra, 0x20($sp)
     /* A48C 00897E0C 04000524 */  addiu      $a1, $zero, 0x4
     /* A490 00897E10 1000B17F */  sq         $s1, 0x10($sp)
@@ -21,8 +21,8 @@ glabel func_00897E00
     /* A4A0 00897E20 2B080200 */  sltu       $at, $zero, $v0
     /* A4A4 00897E24 0C002010 */  beqz       $at, .L00897E58
     /* A4A8 00897E28 2D880000 */   daddu     $s1, $zero, $zero
-    /* A4AC 00897E2C 8500103C */  lui        $s0, %hi(D_008570C0)
-    /* A4B0 00897E30 C0701026 */  addiu      $s0, $s0, %lo(D_008570C0)
+    /* A4AC 00897E2C 8500103C */  lui        $s0, %hi(ms_tagDesc__11CTagManager)
+    /* A4B0 00897E30 C0701026 */  addiu      $s0, $s0, %lo(ms_tagDesc__11CTagManager)
     /* A4B4 00897E34 00000000 */  nop
   .L00897E38:
     /* A4B8 00897E38 04000426 */  addiu      $a0, $s0, 0x4

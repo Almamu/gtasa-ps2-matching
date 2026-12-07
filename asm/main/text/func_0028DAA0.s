@@ -75,7 +75,7 @@ glabel func_0028DAA0
     /* 18DD08 0028DB88 6000053C */  lui        $a1, %hi(D_005FE200)
     /* 18DD0C 0028DB8C 2D202002 */  daddu      $a0, $s1, $zero
     /* 18DD10 0028DB90 00E2A524 */  addiu      $a1, $a1, %lo(D_005FE200)
-    /* 18DD14 0028DB94 3247150C */  jal        func_00551CC8
+    /* 18DD14 0028DB94 3247150C */  jal        strncmp
     /* 18DD18 0028DB98 0A000624 */   addiu     $a2, $zero, 0xA
     /* 18DD1C 0028DB9C 06004014 */  bnez       $v0, .L0028DBB8
     /* 18DD20 0028DBA0 2900053C */   lui       $a1, %hi(func_002911E0)

@@ -99,9 +99,9 @@ glabel func_00198780
     /* 98A4C 001988CC 1800048E */  lw         $a0, 0x18($s0)
     /* 98A50 001988D0 07008010 */  beqz       $a0, .L001988F0
     /* 98A54 001988D4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 98A58 001988D8 305A0F0C */  jal        func_003D68C0
+    /* 98A58 001988D8 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
     /* 98A5C 001988DC 00000000 */   nop
-    /* 98A60 001988E0 C8590F0C */  jal        func_003D6720
+    /* 98A60 001988E0 C8590F0C */  jal        CopyParentMatrix__10FxSystem_cFv
     /* 98A64 001988E4 1800048E */   lw        $a0, 0x18($s0)
     /* 98A68 001988E8 80550F0C */  jal        func_003D5600
     /* 98A6C 001988EC 1800048E */   lw        $a0, 0x18($s0)

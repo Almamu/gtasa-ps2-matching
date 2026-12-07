@@ -11,7 +11,7 @@ nonmatching func_00300060, 0x8
 
 glabel func_00300060
     /* 2001E0 00300060 0800E003 */  jr         $ra
-    /* 2001E4 00300064 6CC384A3 */   sb        $a0, %gp_rel(D_0066755C)($gp)
+    /* 2001E4 00300064 6CC384A3 */   sb        $a0, %gp_rel(bPoliceHelisAllowed__5CHeli)($gp)
 endlabel func_00300060
     /* 2001E8 00300068 00000000 */  nop
     /* 2001EC 0030006C 00000000 */  nop

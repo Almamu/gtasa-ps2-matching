@@ -130,7 +130,7 @@ glabel func_001CB540
     /* CB860 001CB6E0 6080090C */  jal        func_00260180
     /* CB864 001CB6E4 00000000 */   nop
     /* CB868 001CB6E8 1400058E */  lw         $a1, 0x14($s0)
-    /* CB86C 001CB6EC EC7E090C */  jal        func_0025FBB0
+    /* CB86C 001CB6EC EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* CB870 001CB6F0 04000426 */   addiu     $a0, $s0, 0x4
     /* CB874 001CB6F4 00000000 */  nop
   .L001CB6F8:

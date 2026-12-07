@@ -236,10 +236,10 @@ glabel func_00113780
   .L00113AAC:
     /* 13C2C 00113AAC 00000000 */  nop
   .L00113AB0:
-    /* 13C30 00113AB0 6800043C */  lui        $a0, %hi(D_00683F80)
+    /* 13C30 00113AB0 6800043C */  lui        $a0, %hi(aStaticShadows__8CShadows)
     /* 13C34 00113AB4 6800033C */  lui        $v1, %hi(D_00683F84)
     /* 13C38 00113AB8 2D800000 */  daddu      $s0, $zero, $zero
-    /* 13C3C 00113ABC 803F8424 */  addiu      $a0, $a0, %lo(D_00683F80)
+    /* 13C3C 00113ABC 803F8424 */  addiu      $a0, $a0, %lo(aStaticShadows__8CShadows)
     /* 13C40 00113AC0 05000010 */  b          .L00113AD8
     /* 13C44 00113AC4 843F6324 */   addiu     $v1, $v1, %lo(D_00683F84)
   .L00113AC8:
@@ -425,9 +425,9 @@ glabel func_00113780
     /* 13F00 00113D80 3C141000 */  dsll32     $v0, $s0, 16
     /* 13F04 00113D84 3F140200 */  dsra32     $v0, $v0, 16
     /* 13F08 00113D88 80190200 */  sll        $v1, $v0, 6
-    /* 13F0C 00113D8C 6800023C */  lui        $v0, %hi(D_00683F80)
-    /* 13F10 00113D90 803F4224 */  addiu      $v0, $v0, %lo(D_00683F80)
-    /* 13F14 00113D94 7871040C */  jal        func_0011C5E0
+    /* 13F0C 00113D8C 6800023C */  lui        $v0, %hi(aStaticShadows__8CShadows)
+    /* 13F10 00113D90 803F4224 */  addiu      $v0, $v0, %lo(aStaticShadows__8CShadows)
+    /* 13F14 00113D94 7871040C */  jal        Free__13CStaticShadowFv
     /* 13F18 00113D98 21204300 */   addu      $a0, $v0, $v1
     /* 13F1C 00113D9C 1C000010 */  b          .L00113E10
     /* 13F20 00113DA0 00000000 */   nop
@@ -465,9 +465,9 @@ glabel func_00113780
   .L00113E10:
     /* 13F90 00113E10 3C141000 */  dsll32     $v0, $s0, 16
     /* 13F94 00113E14 3F140200 */  dsra32     $v0, $v0, 16
-    /* 13F98 00113E18 6800033C */  lui        $v1, %hi(D_00683F80)
+    /* 13F98 00113E18 6800033C */  lui        $v1, %hi(aStaticShadows__8CShadows)
     /* 13F9C 00113E1C 80110200 */  sll        $v0, $v0, 6
-    /* 13FA0 00113E20 803F6324 */  addiu      $v1, $v1, %lo(D_00683F80)
+    /* 13FA0 00113E20 803F6324 */  addiu      $v1, $v1, %lo(aStaticShadows__8CShadows)
     /* 13FA4 00113E24 21206200 */  addu       $a0, $v1, $v0
     /* 13FA8 00113E28 01000724 */  addiu      $a3, $zero, 0x1
     /* 13FAC 00113E2C 6800033C */  lui        $v1, %hi(D_00683FB6)

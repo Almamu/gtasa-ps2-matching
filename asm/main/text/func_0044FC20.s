@@ -188,7 +188,7 @@ glabel func_0044FC20
     /* 350038 0044FEB8 80100200 */  sll        $v0, $v0, 2
     /* 35003C 0044FEBC 21106202 */  addu       $v0, $s3, $v0
     /* 350040 0044FEC0 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 350044 0044FEC4 2C04050C */  jal        func_001410B0
+    /* 350044 0044FEC4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 350048 0044FEC8 2D800000 */   daddu     $s0, $zero, $zero
     /* 35004C 0044FECC 1800428C */  lw         $v0, 0x18($v0)
     /* 350050 0044FED0 00024230 */  andi       $v0, $v0, 0x200
@@ -217,15 +217,15 @@ glabel func_0044FC20
     /* 3500A8 0044FF28 21A86400 */   addu      $s5, $v1, $a0
     /* 3500AC 0044FF2C BA006592 */  lbu        $a1, 0xBA($s3)
     /* 3500B0 0044FF30 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 3500B4 0044FF34 9CD9090C */  jal        func_00276670
+    /* 3500B4 0044FF34 9CD9090C */  jal        CantSprintOn__14SurfaceInfos_cFUi
     /* 3500B8 0044FF38 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 3500BC 0044FF3C 0B004014 */  bnez       $v0, .L0044FF6C
     /* 3500C0 0044FF40 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 3500C4 0044FF44 E82D040C */  jal        func_0010B7A0
+    /* 3500C4 0044FF44 E82D040C */  jal        GetAnimation__20CAnimBlendAssocGroupFUi
     /* 3500C8 0044FF48 02000524 */   addiu     $a1, $zero, 0x2
     /* 3500CC 0044FF4C 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3500D0 0044FF50 0C00558C */  lw         $s5, 0xC($v0)
-    /* 3500D4 0044FF54 E82D040C */  jal        func_0010B7A0
+    /* 3500D4 0044FF54 E82D040C */  jal        GetAnimation__20CAnimBlendAssocGroupFUi
     /* 3500D8 0044FF58 01000524 */   addiu     $a1, $zero, 0x1
     /* 3500DC 0044FF5C 0C00428C */  lw         $v0, 0xC($v0)
     /* 3500E0 0044FF60 02005510 */  beq        $v0, $s5, .L0044FF6C
@@ -362,7 +362,7 @@ glabel func_0044FC20
     /* 3502B4 00450134 FE170200 */  dsrl32     $v0, $v0, 31
     /* 3502B8 00450138 3A004014 */  bnez       $v0, .L00450224
     /* 3502BC 0045013C 00000000 */   nop
-    /* 3502C0 00450140 400986C7 */  lwc1       $f6, %gp_rel(D_0066BB30)($gp)
+    /* 3502C0 00450140 400986C7 */  lwc1       $f6, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3502C4 00450144 4C0065C6 */  lwc1       $f5, 0x4C($s3)
     /* 3502C8 00450148 440061C6 */  lwc1       $f1, 0x44($s3)
     /* 3502CC 0045014C 480064C6 */  lwc1       $f4, 0x48($s3)
@@ -433,9 +433,9 @@ glabel func_0044FC20
     /* 3503C8 00450248 B800ACC7 */  lwc1       $f12, 0xB8($sp)
     /* 3503CC 0045024C BC00ADC7 */  lwc1       $f13, 0xBC($sp)
     /* 3503D0 00450250 00708044 */  mtc1       $zero, $f14
-    /* 3503D4 00450254 D013090C */  jal        func_00244F40
+    /* 3503D4 00450254 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3503D8 00450258 C6730046 */   mov.s     $f15, $f14
-    /* 3503DC 0045025C 4C14090C */  jal        func_00245130
+    /* 3503DC 0045025C 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3503E0 00450260 06030046 */   mov.s     $f12, $f0
     /* 3503E4 00450264 9C0560E6 */  swc1       $f0, 0x59C($s3)
   .L00450268:

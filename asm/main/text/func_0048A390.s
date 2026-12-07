@@ -14,7 +14,7 @@ glabel func_0048A390
     /* 38A514 0048A394 1000BFFF */  sd         $ra, 0x10($sp)
     /* 38A518 0048A398 1700A010 */  beqz       $a1, .L0048A3F8
     /* 38A51C 0048A39C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 38A520 0048A3A0 4013828F */  lw         $v0, %gp_rel(D_0066C530)($gp)
+    /* 38A520 0048A3A0 4013828F */  lw         $v0, %gp_rel(m_CloseColEntListHead__9CPlantMgr)($gp)
     /* 38A524 0048A3A4 0E004010 */  beqz       $v0, .L0048A3E0
     /* 38A528 0048A3A8 00000000 */   nop
     /* 38A52C 0048A3AC 0C004010 */  beqz       $v0, .L0048A3E0

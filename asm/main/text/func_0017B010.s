@@ -149,12 +149,12 @@ glabel func_0017B010
     /* 7B380 0017B200 2D38C000 */  daddu      $a3, $a2, $zero
     /* 7B384 0017B204 2D40C000 */  daddu      $t0, $a2, $zero
     /* 7B388 0017B208 64000924 */  addiu      $t1, $zero, 0x64
-    /* 7B38C 0017B20C 78FD040C */  jal        func_0013F5E0
+    /* 7B38C 0017B20C 78FD040C */  jal        MarkTarget__14CWeaponEffectsFi7CVectorUcUcUcUcfUc
     /* 7B390 0017B210 01000A24 */   addiu     $t2, $zero, 0x1
     /* 7B394 0017B214 04000010 */  b          .L0017B228
     /* 7B398 0017B218 2D102002 */   daddu     $v0, $s1, $zero
   .L0017B21C:
-    /* 7B39C 0017B21C D0FD040C */  jal        func_0013F740
+    /* 7B39C 0017B21C D0FD040C */  jal        ClearCrossHairImmediately__14CWeaponEffectsFi
     /* 7B3A0 0017B220 00000000 */   nop
     /* 7B3A4 0017B224 2D102002 */  daddu      $v0, $s1, $zero
   .L0017B228:

@@ -19,7 +19,7 @@ glabel func_00273BF0
     /* 173D88 00273C08 2D88A000 */  daddu      $s1, $a1, $zero
     /* 173D8C 00273C0C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 173D90 00273C10 2F008390 */  lbu        $v1, 0x2F($a0)
-    /* 173D94 00273C14 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 173D94 00273C14 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 173D98 00273C18 05006210 */  beq        $v1, $v0, .L00273C30
     /* 173D9C 00273C1C 06650046 */   mov.s     $f20, $f12
     /* 173DA0 00273C20 0D000224 */  addiu      $v0, $zero, 0xD

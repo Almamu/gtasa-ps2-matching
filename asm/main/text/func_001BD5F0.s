@@ -41,7 +41,7 @@ glabel func_001BD5F0
     /* BD7DC 001BD65C B404228E */  lw         $v0, 0x4B4($s1)
     /* BD7E0 001BD660 04000624 */  addiu      $a2, $zero, 0x4
     /* BD7E4 001BD664 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD7E8 001BD668 9C7E110C */  jal        func_0045FA70
+    /* BD7E8 001BD668 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* BD7EC 001BD66C 04004424 */   addiu     $a0, $v0, 0x4
     /* BD7F0 001BD670 A4F20F0C */  jal        func_003FCA90
     /* BD7F4 001BD674 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -56,7 +56,7 @@ glabel func_001BD5F0
     /* BD814 001BD694 B404228E */  lw         $v0, 0x4B4($s1)
     /* BD818 001BD698 03000624 */  addiu      $a2, $zero, 0x3
     /* BD81C 001BD69C 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD820 001BD6A0 9C7E110C */  jal        func_0045FA70
+    /* BD820 001BD6A0 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* BD824 001BD6A4 04004424 */   addiu     $a0, $v0, 0x4
     /* BD828 001BD6A8 A4F20F0C */  jal        func_003FCA90
     /* BD82C 001BD6AC 60000424 */   addiu     $a0, $zero, 0x60
@@ -71,7 +71,7 @@ glabel func_001BD5F0
     /* BD84C 001BD6CC B404028E */  lw         $v0, 0x4B4($s0)
     /* BD850 001BD6D0 04000624 */  addiu      $a2, $zero, 0x4
     /* BD854 001BD6D4 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD858 001BD6D8 9C7E110C */  jal        func_0045FA70
+    /* BD858 001BD6D8 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* BD85C 001BD6DC 04004424 */   addiu     $a0, $v0, 0x4
     /* BD860 001BD6E0 A4F20F0C */  jal        func_003FCA90
     /* BD864 001BD6E4 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -86,7 +86,7 @@ glabel func_001BD5F0
     /* BD884 001BD704 2D284000 */  daddu      $a1, $v0, $zero
     /* BD888 001BD708 03000624 */  addiu      $a2, $zero, 0x3
     /* BD88C 001BD70C 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD890 001BD710 9C7E110C */  jal        func_0045FA70
+    /* BD890 001BD710 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* BD894 001BD714 04006424 */   addiu     $a0, $v1, 0x4
     /* BD898 001BD718 3000BFDF */  ld         $ra, 0x30($sp)
     /* BD89C 001BD71C 2000B27B */  lq         $s2, 0x20($sp)

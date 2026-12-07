@@ -19,7 +19,7 @@ glabel func_002A2D20
     /* 1A2EB8 002A2D38 2D808000 */  daddu      $s0, $a0, $zero
     /* 1A2EBC 002A2D3C 06000016 */  bnez       $s0, .L002A2D58
     /* 1A2EC0 002A2D40 0000B4E7 */   swc1      $f20, 0x0($sp)
-    /* 1A2EC4 002A2D44 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* 1A2EC4 002A2D44 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1A2EC8 002A2D48 12000324 */  addiu      $v1, $zero, 0x12
     /* 1A2ECC 002A2D4C 1F008430 */  andi       $a0, $a0, 0x1F
     /* 1A2ED0 002A2D50 A3008314 */  bne        $a0, $v1, .L002A2FE0
@@ -56,7 +56,7 @@ glabel func_002A2D20
     /* 1A2F40 002A2DC0 04006128 */  slti       $at, $v1, 0x4
     /* 1A2F44 002A2DC4 86002010 */  beqz       $at, .L002A2FE0
     /* 1A2F48 002A2DC8 B5000424 */   addiu     $a0, $zero, 0xB5
-    /* 1A2F4C 002A2DCC 9C4A0B0C */  jal        func_002D2A70
+    /* 1A2F4C 002A2DCC 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1A2F50 002A2DD0 00000000 */   nop
     /* 1A2F54 002A2DD4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1A2F58 002A2DD8 00088244 */  mtc1       $v0, $f1
@@ -101,7 +101,7 @@ glabel func_002A2D20
     /* 1A2FF0 002A2E70 000041C4 */  lwc1       $f1, 0x0($v0)
     /* 1A2FF4 002A2E74 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 1A2FF8 002A2E78 810C1046 */  sub.s      $f18, $f1, $f16
-    /* 1A2FFC 002A2E7C EC84040C */  jal        func_001213B0
+    /* 1A2FFC 002A2E7C EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* 1A3000 002A2E80 C1041146 */   sub.s     $f19, $f0, $f17
     /* 1A3004 002A2E84 02004010 */  beqz       $v0, .L002A2E90
     /* 1A3008 002A2E88 00000000 */   nop
@@ -126,7 +126,7 @@ glabel func_002A2D20
     /* 1A3050 002A2ED0 0C0040AC */  sw         $zero, 0xC($v0)
     /* 1A3054 002A2ED4 00000000 */  nop
   .L002A2ED8:
-    /* 1A3058 002A2ED8 9C4A0B0C */  jal        func_002D2A70
+    /* 1A3058 002A2ED8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1A305C 002A2EDC B5000424 */   addiu     $a0, $zero, 0xB5
     /* 1A3060 002A2EE0 00088044 */  mtc1       $zero, $f1
     /* 1A3064 002A2EE4 00000000 */  nop
@@ -170,7 +170,7 @@ glabel func_002A2D20
     /* 1A30F8 002A2F78 000041C4 */  lwc1       $f1, 0x0($v0)
     /* 1A30FC 002A2F7C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 1A3100 002A2F80 810C1046 */  sub.s      $f18, $f1, $f16
-    /* 1A3104 002A2F84 EC84040C */  jal        func_001213B0
+    /* 1A3104 002A2F84 EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* 1A3108 002A2F88 C1041146 */   sub.s     $f19, $f0, $f17
     /* 1A310C 002A2F8C 02004010 */  beqz       $v0, .L002A2F98
     /* 1A3110 002A2F90 00000000 */   nop

@@ -58,22 +58,22 @@ glabel func_00556BD0
     /* 456E00 00556C80 87B50046 */  neg.s      $f22, $f22
     /* 456E04 00556C84 07A50046 */  neg.s      $f20, $f20
   .L00556C88:
-    /* 456E08 00556C88 CEEB140C */  jal        func_0053AF38
+    /* 456E08 00556C88 CEEB140C */  jal        cosf
     /* 456E0C 00556C8C 06BB0046 */   mov.s     $f12, $f23
     /* 456E10 00556C90 06060046 */  mov.s      $f24, $f0
-    /* 456E14 00556C94 CEEB140C */  jal        func_0053AF38
+    /* 456E14 00556C94 CEEB140C */  jal        cosf
     /* 456E18 00556C98 06B30046 */   mov.s     $f12, $f22
     /* 456E1C 00556C9C 46050046 */  mov.s      $f21, $f0
-    /* 456E20 00556CA0 CEEB140C */  jal        func_0053AF38
+    /* 456E20 00556CA0 CEEB140C */  jal        cosf
     /* 456E24 00556CA4 06A30046 */   mov.s     $f12, $f20
     /* 456E28 00556CA8 06BB0046 */  mov.s      $f12, $f23
-    /* 456E2C 00556CAC 9AEC140C */  jal        func_0053B268
+    /* 456E2C 00556CAC 9AEC140C */  jal        sinf
     /* 456E30 00556CB0 C6050046 */   mov.s     $f23, $f0
     /* 456E34 00556CB4 06B30046 */  mov.s      $f12, $f22
-    /* 456E38 00556CB8 9AEC140C */  jal        func_0053B268
+    /* 456E38 00556CB8 9AEC140C */  jal        sinf
     /* 456E3C 00556CBC 86050046 */   mov.s     $f22, $f0
     /* 456E40 00556CC0 06A30046 */  mov.s      $f12, $f20
-    /* 456E44 00556CC4 9AEC140C */  jal        func_0053B268
+    /* 456E44 00556CC4 9AEC140C */  jal        sinf
     /* 456E48 00556CC8 06050046 */   mov.s     $f20, $f0
     /* 456E4C 00556CCC 42C01746 */  mul.s      $f1, $f24, $f23
     /* 456E50 00556CD0 01000324 */  addiu      $v1, $zero, 0x1

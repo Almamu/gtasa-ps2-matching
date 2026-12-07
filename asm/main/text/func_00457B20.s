@@ -112,7 +112,7 @@ glabel func_00457B20
     /* 357E04 00457C84 2D380000 */  daddu      $a3, $zero, $zero
     /* 357E08 00457C88 FF000824 */  addiu      $t0, $zero, 0xFF
     /* 357E0C 00457C8C 9C8680C7 */  lwc1       $f0, %gp_rel(D_0066388C)($gp)
-    /* 357E10 00457C90 38B1040C */  jal        func_0012C4E0
+    /* 357E10 00457C90 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 357E14 00457C94 00630046 */   add.s     $f12, $f12, $f0
     /* 357E18 00457C98 0000BFDF */  ld         $ra, 0x0($sp)
     /* 357E1C 00457C9C 0800E003 */  jr         $ra

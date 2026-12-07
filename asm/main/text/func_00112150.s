@@ -22,7 +22,7 @@ glabel func_00112150
     /* 122F4 00112174 2D280000 */   daddu     $a1, $zero, $zero
     /* 122F8 00112178 E21A0D0C */  jal        func_00346B88
     /* 122FC 0011217C 00000000 */   nop
-    /* 12300 00112180 C4FE0C0C */  jal        func_0033FB10
+    /* 12300 00112180 C4FE0C0C */  jal        RwFrameDestroy
     /* 12304 00112184 2D200002 */   daddu     $a0, $s0, $zero
   .L00112188:
     /* 12308 00112188 6000518E */  lw         $s1, 0x60($s2)

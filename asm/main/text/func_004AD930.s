@@ -33,10 +33,10 @@ glabel func_004AD930
     /* 3ADB00 004AD980 080040E4 */   swc1      $f0, 0x8($v0)
     /* 3ADB04 004AD984 00000000 */  nop
   .L004AD988:
-    /* 3ADB08 004AD988 CEEB140C */  jal        func_0053AF38
+    /* 3ADB08 004AD988 CEEB140C */  jal        cosf
     /* 3ADB0C 004AD98C 10004CC6 */   lwc1      $f12, 0x10($s2)
     /* 3ADB10 004AD990 10004CC6 */  lwc1       $f12, 0x10($s2)
-    /* 3ADB14 004AD994 9AEC140C */  jal        func_0053B268
+    /* 3ADB14 004AD994 9AEC140C */  jal        sinf
     /* 3ADB18 004AD998 06050046 */   mov.s     $f20, $f0
     /* 3ADB1C 004AD99C 07000046 */  neg.s      $f0, $f0
     /* 3ADB20 004AD9A0 7800A0AF */  sw         $zero, 0x78($sp)
@@ -47,18 +47,18 @@ glabel func_004AD930
     /* 3ADB30 004AD9B0 7000ACC7 */  lwc1       $f12, 0x70($sp)
     /* 3ADB34 004AD9B4 7400ADC7 */  lwc1       $f13, 0x74($sp)
     /* 3ADB38 004AD9B8 00708044 */  mtc1       $zero, $f14
-    /* 3ADB3C 004AD9BC D013090C */  jal        func_00244F40
+    /* 3ADB3C 004AD9BC D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3ADB40 004AD9C0 C6730046 */   mov.s     $f15, $f14
-    /* 3ADB44 004AD9C4 4C14090C */  jal        func_00245130
+    /* 3ADB44 004AD9C4 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3ADB48 004AD9C8 06030046 */   mov.s     $f12, $f0
     /* 3ADB4C 004AD9CC 080061C6 */  lwc1       $f1, 0x8($s3)
-    /* 3ADB50 004AD9D0 4C14090C */  jal        func_00245130
+    /* 3ADB50 004AD9D0 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3ADB54 004AD9D4 00030146 */   add.s     $f12, $f0, $f1
     /* 3ADB58 004AD9D8 06050046 */  mov.s      $f20, $f0
-    /* 3ADB5C 004AD9DC 9AEC140C */  jal        func_0053B268
+    /* 3ADB5C 004AD9DC 9AEC140C */  jal        sinf
     /* 3ADB60 004AD9E0 06A30046 */   mov.s     $f12, $f20
     /* 3ADB64 004AD9E4 06A30046 */  mov.s      $f12, $f20
-    /* 3ADB68 004AD9E8 CEEB140C */  jal        func_0053AF38
+    /* 3ADB68 004AD9E8 CEEB140C */  jal        cosf
     /* 3ADB6C 004AD9EC 07050046 */   neg.s     $f20, $f0
     /* 3ADB70 004AD9F0 040061C6 */  lwc1       $f1, 0x4($s3)
     /* 3ADB74 004AD9F4 1400428E */  lw         $v0, 0x14($s2)

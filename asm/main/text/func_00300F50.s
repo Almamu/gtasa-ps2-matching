@@ -12,7 +12,7 @@ nonmatching func_00300F50, 0x124
 glabel func_00300F50
     /* 2010D0 00300F50 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 2010D4 00300F54 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2010D8 00300F58 A858130C */  jal        func_004D62A0
+    /* 2010D8 00300F58 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2010DC 00300F5C 00000000 */   nop
     /* 2010E0 00300F60 6C0F848F */  lw         $a0, %gp_rel(D_0066C15C)($gp)
     /* 2010E4 00300F64 1C008004 */  bltz       $a0, .L00300FD8

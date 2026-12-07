@@ -191,7 +191,7 @@ glabel func_00148570
     /* 48984 00148804 2D202002 */   daddu     $a0, $s1, $zero
     /* 48988 00148808 2D904000 */  daddu      $s2, $v0, $zero
     /* 4898C 0014880C E005A426 */  addiu      $a0, $s5, 0x5E0
-    /* 48990 00148810 8889050C */  jal        func_00162620
+    /* 48990 00148810 8889050C */  jal        GetDoorStatus__14CDamageManagerCF6eDoors
     /* 48994 00148814 2D282002 */   daddu     $a1, $s1, $zero
     /* 48998 00148818 17004014 */  bnez       $v0, .L00148878
     /* 4899C 0014881C 00000000 */   nop
@@ -209,7 +209,7 @@ glabel func_00148570
     /* 489CC 0014884C 0A006010 */  beqz       $v1, .L00148878
     /* 489D0 00148850 E005A426 */   addiu     $a0, $s5, 0x5E0
     /* 489D4 00148854 2D282002 */  daddu      $a1, $s1, $zero
-    /* 489D8 00148858 6889050C */  jal        func_001625A0
+    /* 489D8 00148858 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 489DC 0014885C 02000624 */   addiu     $a2, $zero, 0x2
     /* 489E0 00148860 80101200 */  sll        $v0, $s2, 2
     /* 489E4 00148864 2D20A002 */  daddu      $a0, $s5, $zero
@@ -286,7 +286,7 @@ glabel func_00148570
     /* 48AE8 00148968 24186400 */  and        $v1, $v1, $a0
     /* 48AEC 0014896C 0A006010 */  beqz       $v1, .L00148998
     /* 48AF0 00148970 E005A426 */   addiu     $a0, $s5, 0x5E0
-    /* 48AF4 00148974 4889050C */  jal        func_00162520
+    /* 48AF4 00148974 4889050C */  jal        SetPanelStatus__14CDamageManagerFiUi
     /* 48AF8 00148978 2D284002 */   daddu     $a1, $s2, $zero
     /* 48AFC 0014897C 80101100 */  sll        $v0, $s1, 2
     /* 48B00 00148980 2D20A002 */  daddu      $a0, $s5, $zero

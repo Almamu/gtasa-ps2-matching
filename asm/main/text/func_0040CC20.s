@@ -24,7 +24,7 @@ glabel func_0040CC20
     /* 30CDCC 0040CC4C 8400013C */   lui       $at, %hi(D_0083E7F4)
     /* 30CDD0 0040CC50 B404028E */  lw         $v0, 0x4B4($s0)
     /* 30CDD4 0040CC54 2D280000 */  daddu      $a1, $zero, $zero
-    /* 30CDD8 0040CC58 C07F110C */  jal        func_0045FF00
+    /* 30CDD8 0040CC58 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 30CDDC 0040CC5C 04004424 */   addiu     $a0, $v0, 0x4
     /* 30CDE0 0040CC60 4000100C */  jal        func_00400100
     /* 30CDE4 0040CC64 2D204000 */   daddu     $a0, $v0, $zero

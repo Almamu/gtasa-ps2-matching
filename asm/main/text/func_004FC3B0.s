@@ -46,7 +46,7 @@ glabel func_004FC3B0
     /* 3FC5A4 004FC424 0400048E */  lw         $a0, 0x4($s0)
     /* 3FC5A8 004FC428 07008010 */  beqz       $a0, .L004FC448
     /* 3FC5AC 004FC42C 00000000 */   nop
-    /* 3FC5B0 004FC430 C4FE0C0C */  jal        func_0033FB10
+    /* 3FC5B0 004FC430 C4FE0C0C */  jal        RwFrameDestroy
     /* 3FC5B4 004FC434 00000000 */   nop
     /* 3FC5B8 004FC438 2D200002 */  daddu      $a0, $s0, $zero
     /* 3FC5BC 004FC43C D0E40D0C */  jal        func_00379340

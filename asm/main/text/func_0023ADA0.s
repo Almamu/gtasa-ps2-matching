@@ -193,7 +193,7 @@ glabel func_0023ADA0
     /* 13B1B0 0023B030 040081E4 */  swc1       $f1, 0x4($a0)
     /* 13B1B4 0023B034 34BC090C */  jal        func_0026F0D0
     /* 13B1B8 0023B038 080080E4 */   swc1      $f0, 0x8($a0)
-    /* 13B1BC 0023B03C 800F0B0C */  jal        func_002C3E00
+    /* 13B1BC 0023B03C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 13B1C0 0023B040 2D200000 */   daddu     $a0, $zero, $zero
     /* 13B1C4 0023B044 1643023C */  lui        $v0, (0x43160000 >> 16)
   .L0023B048:

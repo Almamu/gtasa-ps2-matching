@@ -66,7 +66,7 @@ glabel func_00139320
     /* 39570 001393F0 6000BFDF */   ld        $ra, 0x60($sp)
   .L001393F4:
     /* 39574 001393F4 0000848E */  lw         $a0, 0x0($s4)
-    /* 39578 001393F8 2C04050C */  jal        func_001410B0
+    /* 39578 001393F8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3957C 001393FC 01000524 */   addiu     $a1, $zero, 0x1
     /* 39580 00139400 1B000012 */  beqz       $s0, .L00139470
     /* 39584 00139404 7000013C */   lui       $at, %hi(D_006FE689)

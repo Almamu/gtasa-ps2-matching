@@ -89,7 +89,7 @@ glabel func_001CFA80
   .L001CFBA0:
     /* CFD20 001CFBA0 03004010 */  beqz       $v0, .L001CFBB0
     /* CFD24 001CFBA4 00000000 */   nop
-    /* CFD28 001CFBA8 F0DA060C */  jal        func_001B6BC0
+    /* CFD28 001CFBA8 F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* CFD2C 001CFBAC 98034426 */   addiu     $a0, $s2, 0x398
   .L001CFBB0:
     /* CFD30 001CFBB0 9C034396 */  lhu        $v1, 0x39C($s2)
@@ -105,7 +105,7 @@ glabel func_001CFA80
   .L001CFBD8:
     /* CFD58 001CFBD8 03004010 */  beqz       $v0, .L001CFBE8
     /* CFD5C 001CFBDC 00000000 */   nop
-    /* CFD60 001CFBE0 F0DA060C */  jal        func_001B6BC0
+    /* CFD60 001CFBE0 F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* CFD64 001CFBE4 98034426 */   addiu     $a0, $s2, 0x398
   .L001CFBE8:
     /* CFD68 001CFBE8 20044286 */  lh         $v0, 0x420($s2)
@@ -127,7 +127,7 @@ glabel func_001CFA80
     /* CFDA4 001CFC24 00044296 */  lhu        $v0, 0x400($s2)
     /* CFDA8 001CFC28 9C0342A6 */  sh         $v0, 0x39C($s2)
     /* CFDAC 001CFC2C 02044296 */  lhu        $v0, 0x402($s2)
-    /* CFDB0 001CFC30 F0DA060C */  jal        func_001B6BC0
+    /* CFDB0 001CFC30 F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* CFDB4 001CFC34 9E0342A6 */   sh        $v0, 0x39E($s2)
     /* CFDB8 001CFC38 A403468E */  lw         $a2, 0x3A4($s2)
     /* CFDBC 001CFC3C 6A00033C */  lui        $v1, %hi(D_006A6280)

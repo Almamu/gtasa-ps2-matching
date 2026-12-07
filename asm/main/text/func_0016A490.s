@@ -538,7 +538,7 @@ glabel func_0016A490
     /* 6ADA8 0016AC28 CC05438E */  lw         $v1, 0x5CC($s2)
     /* 6ADAC 0016AC2C 44006014 */  bnez       $v1, .L0016AD40
     /* 6ADB0 0016AC30 E0054426 */   addiu     $a0, $s2, 0x5E0
-    /* 6ADB4 0016AC34 AC89050C */  jal        func_001626B0
+    /* 6ADB4 0016AC34 AC89050C */  jal        SetEngineStatus__14CDamageManagerFUi
     /* 6ADB8 0016AC38 E1000524 */   addiu     $a1, $zero, 0xE1
     /* 6ADBC 0016AC3C 40002012 */  beqz       $s1, .L0016AD40
     /* 6ADC0 0016AC40 840951AE */   sw        $s1, 0x984($s2)

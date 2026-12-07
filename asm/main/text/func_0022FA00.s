@@ -255,7 +255,7 @@ glabel func_0022FA00
     /* 12FEE0 0022FD60 00000000 */   nop
     /* 12FEE4 0022FD64 00000000 */  nop
   .L0022FD68:
-    /* 12FEE8 0022FD68 C47E090C */  jal        func_0025FB10
+    /* 12FEE8 0022FD68 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 12FEEC 0022FD6C 04004426 */   addiu     $a0, $s2, 0x4
   .L0022FD70:
     /* 12FEF0 0022FD70 1800438E */  lw         $v1, 0x18($s2)
@@ -284,7 +284,7 @@ glabel func_0022FA00
     /* 12FF48 0022FDC8 03000010 */  b          .L0022FDD8
     /* 12FF4C 0022FDCC 00000000 */   nop
   .L0022FDD0:
-    /* 12FF50 0022FDD0 C47E090C */  jal        func_0025FB10
+    /* 12FF50 0022FDD0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 12FF54 0022FDD4 04004426 */   addiu     $a0, $s2, 0x4
   .L0022FDD8:
     /* 12FF58 0022FDD8 1800438E */  lw         $v1, 0x18($s2)
@@ -326,7 +326,7 @@ glabel func_0022FA00
     /* 12FFE0 0022FE60 00000000 */   nop
     /* 12FFE4 0022FE64 00000000 */  nop
   .L0022FE68:
-    /* 12FFE8 0022FE68 C47E090C */  jal        func_0025FB10
+    /* 12FFE8 0022FE68 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 12FFEC 0022FE6C 04004426 */   addiu     $a0, $s2, 0x4
   .L0022FE70:
     /* 12FFF0 0022FE70 1800438E */  lw         $v1, 0x18($s2)
@@ -846,7 +846,7 @@ glabel func_0022FA00
     /* 130768 002305E8 00000000 */   nop
     /* 13076C 002305EC 00000000 */  nop
   .L002305F0:
-    /* 130770 002305F0 C47E090C */  jal        func_0025FB10
+    /* 130770 002305F0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 130774 002305F4 04004426 */   addiu     $a0, $s2, 0x4
   .L002305F8:
     /* 130778 002305F8 1800438E */  lw         $v1, 0x18($s2)
@@ -1108,7 +1108,7 @@ glabel func_0022FA00
     /* 130B38 002309B8 2D300000 */  daddu      $a2, $zero, $zero
     /* 130B3C 002309BC 04006DC4 */  lwc1       $f13, 0x4($v1)
     /* 130B40 002309C0 08004EC4 */  lwc1       $f14, 0x8($v0)
-    /* 130B44 002309C4 9803060C */  jal        func_00180E60
+    /* 130B44 002309C4 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 130B48 002309C8 DC01A427 */   addiu     $a0, $sp, 0x1DC
     /* 130B4C 002309CC 0E004010 */  beqz       $v0, .L00230A08
     /* 130B50 002309D0 00000000 */   nop

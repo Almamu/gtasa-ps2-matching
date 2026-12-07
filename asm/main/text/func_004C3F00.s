@@ -47,13 +47,13 @@ glabel func_004C3F00
     /* 3C4104 004C3F84 1C00448C */  lw         $a0, 0x1C($v0)
     /* 3C4108 004C3F88 0B008010 */  beqz       $a0, .L004C3FB8
     /* 3C410C 004C3F8C 00C1023C */   lui       $v0, (0xC1000000 >> 16)
-    /* 3C4110 004C3F90 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 3C4110 004C3F90 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3C4114 004C3F94 180082AC */  sw         $v0, 0x18($a0)
-    /* 3C4118 004C3F98 D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
+    /* 3C4118 004C3F98 D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3C411C 004C3F9C 2A008294 */  lhu        $v0, 0x2A($a0)
     /* 3C4120 004C3FA0 2D300000 */  daddu      $a2, $zero, $zero
     /* 3C4124 004C3FA4 04004234 */  ori        $v0, $v0, 0x4
-    /* 3C4128 004C3FA8 D02A040C */  jal        func_0010AB40
+    /* 3C4128 004C3FA8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3C412C 004C3FAC 2A0082A4 */   sh        $v0, 0x2A($a0)
     /* 3C4130 004C3FB0 0800428E */  lw         $v0, 0x8($s2)
     /* 3C4134 004C3FB4 1C0040AC */  sw         $zero, 0x1C($v0)
@@ -213,7 +213,7 @@ glabel func_004C3F00
     /* 3C4364 004C41E4 00000000 */   nop
     /* 3C4368 004C41E8 03008010 */  beqz       $a0, .L004C41F8
     /* 3C436C 004C41EC 2D284002 */   daddu     $a1, $s2, $zero
-    /* 3C4370 004C41F0 10AF0B0C */  jal        func_002EBC40
+    /* 3C4370 004C41F0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3C4374 004C41F4 00000000 */   nop
   .L004C41F8:
     /* 3C4378 004C41F8 9000A427 */  addiu      $a0, $sp, 0x90
@@ -403,7 +403,7 @@ glabel func_004C3F00
     /* 3C4618 004C4498 00000000 */   nop
     /* 3C461C 004C449C 03008010 */  beqz       $a0, .L004C44AC
     /* 3C4620 004C44A0 2D284002 */   daddu     $a1, $s2, $zero
-    /* 3C4624 004C44A4 10AF0B0C */  jal        func_002EBC40
+    /* 3C4624 004C44A4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3C4628 004C44A8 00000000 */   nop
   .L004C44AC:
     /* 3C462C 004C44AC 6000A427 */  addiu      $a0, $sp, 0x60

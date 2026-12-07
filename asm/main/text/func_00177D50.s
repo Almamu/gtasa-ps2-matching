@@ -60,7 +60,7 @@ glabel func_00177D50
     /* 77F88 00177E08 400060AE */  sw         $zero, 0x40($s3)
     /* 77F8C 00177E0C 1C00638E */  lw         $v1, 0x1C($s3)
     /* 77F90 00177E10 25106200 */  or         $v0, $v1, $v0
-    /* 77F94 00177E14 74D50C0C */  jal        func_003355D0
+    /* 77F94 00177E14 74D50C0C */  jal        RwMatrixUpdate
     /* 77F98 00177E18 1C0062AE */   sw        $v0, 0x1C($s3)
     /* 77F9C 00177E1C 2D206002 */  daddu      $a0, $s3, $zero
     /* 77FA0 00177E20 CC470A0C */  jal        func_00291F30
@@ -73,7 +73,7 @@ glabel func_00177D50
   .L00177E3C:
     /* 77FBC 00177E3C D0E40D0C */  jal        func_00379340
     /* 77FC0 00177E40 2D200002 */   daddu     $a0, $s0, $zero
-    /* 77FC4 00177E44 C4FE0C0C */  jal        func_0033FB10
+    /* 77FC4 00177E44 C4FE0C0C */  jal        RwFrameDestroy
     /* 77FC8 00177E48 2D206002 */   daddu     $a0, $s3, $zero
     /* 77FCC 00177E4C FCFF0224 */  addiu      $v0, $zero, -0x4
   .L00177E50:

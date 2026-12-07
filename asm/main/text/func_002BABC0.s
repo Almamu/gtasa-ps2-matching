@@ -45,7 +45,7 @@ glabel func_002BABC0
     /* 1BADB4 002BAC34 B8500A0C */  jal        func_002942E0
     /* 1BADB8 002BAC38 21204300 */   addu      $a0, $v0, $v1
     /* 1BADBC 002BAC3C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 1BADC0 002BAC40 9C4A0B0C */  jal        func_002D2A70
+    /* 1BADC0 002BAC40 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1BADC4 002BAC44 B5000424 */   addiu     $a0, $zero, 0xB5
     /* 1BADC8 002BAC48 00089144 */  mtc1       $s1, $f1
     /* 1BADCC 002BAC4C 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -89,7 +89,7 @@ glabel func_002BABC0
     /* 1BAE5C 002BACDC 80180300 */  sll        $v1, $v1, 2
     /* 1BAE60 002BACE0 A4100B0C */  jal        func_002C4290
     /* 1BAE64 002BACE4 21204300 */   addu      $a0, $v0, $v1
-    /* 1BAE68 002BACE8 800F0B0C */  jal        func_002C3E00
+    /* 1BAE68 002BACE8 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 1BAE6C 002BACEC 2D200000 */   daddu     $a0, $zero, $zero
     /* 1BAE70 002BACF0 1400028E */  lw         $v0, 0x14($s0)
     /* 1BAE74 002BACF4 02004010 */  beqz       $v0, .L002BAD00

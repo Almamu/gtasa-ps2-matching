@@ -171,14 +171,14 @@ glabel func_00465E10
     /* 3661E4 00466064 6400658C */  lw         $a1, 0x64($v1)
     /* 3661E8 00466068 00608244 */  mtc1       $v0, $f12
     /* 3661EC 0046606C 6000668C */  lw         $a2, 0x60($v1)
-    /* 3661F0 00466070 0820040C */  jal        func_00108020
+    /* 3661F0 00466070 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3661F4 00466074 1800048E */   lw        $a0, 0x18($s0)
     /* 3661F8 00466078 2A004394 */  lhu        $v1, 0x2A($v0)
     /* 3661FC 0046607C 2F010424 */  addiu      $a0, $zero, 0x12F
     /* 366200 00466080 00026334 */  ori        $v1, $v1, 0x200
     /* 366204 00466084 2A0043A4 */  sh         $v1, 0x2A($v0)
     /* 366208 00466088 0C1392AF */  sw         $s2, %gp_rel(D_0066C4FC)($gp)
-    /* 36620C 0046608C 9C4A0B0C */  jal        func_002D2A70
+    /* 36620C 0046608C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 366210 00466090 F4CD91AF */   sw        $s1, %gp_rel(D_00667FE4)($gp)
     /* 366214 00466094 00088044 */  mtc1       $zero, $f1
     /* 366218 00466098 00000000 */  nop

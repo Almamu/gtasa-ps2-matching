@@ -236,7 +236,7 @@ glabel func_001E6950
     /* E6E24 001E6CA4 20008046 */  cvt.s.w    $f0, $f0
     /* E6E28 001E6CA8 00000046 */  add.s      $f0, $f0, $f0
   .L001E6CAC:
-    /* E6E2C 001E6CAC 9AEC140C */  jal        func_0053B268
+    /* E6E2C 001E6CAC 9AEC140C */  jal        sinf
     /* E6E30 001E6CB0 020B0046 */   mul.s     $f12, $f1, $f0
     /* E6E34 001E6CB4 493F023C */  lui        $v0, (0x3F490FDB >> 16)
     /* E6E38 001E6CB8 DB0F4234 */  ori        $v0, $v0, (0x3F490FDB & 0xFFFF)
@@ -255,7 +255,7 @@ glabel func_001E6950
     /* E6E68 001E6CE8 20008046 */  cvt.s.w    $f0, $f0
     /* E6E6C 001E6CEC 00000046 */  add.s      $f0, $f0, $f0
   .L001E6CF0:
-    /* E6E70 001E6CF0 CEEB140C */  jal        func_0053AF38
+    /* E6E70 001E6CF0 CEEB140C */  jal        cosf
     /* E6E74 001E6CF4 020B0046 */   mul.s     $f12, $f1, $f0
     /* E6E78 001E6CF8 FFFF0434 */  ori        $a0, $zero, 0xFFFF
     /* E6E7C 001E6CFC 74C9033C */  lui        $v1, (0xC97423F0 >> 16)

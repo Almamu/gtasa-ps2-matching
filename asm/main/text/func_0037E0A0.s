@@ -23,7 +23,7 @@ glabel func_0037E0A0
     /* 27E248 0037E0C8 76E30C0C */  jal        func_00338DD8
     /* 27E24C 0037E0CC 50128424 */   addiu     $a0, $a0, %lo(D_00601250)
     /* 27E250 0037E0D0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 27E254 0037E0D4 48F80D0C */  jal        func_0037E120
+    /* 27E254 0037E0D4 48F80D0C */  jal        RpMaterialSetTexture
     /* 27E258 0037E0D8 2D280000 */   daddu     $a1, $zero, $zero
     /* 27E25C 0037E0DC 8200033C */  lui        $v1, %hi(D_008250B0)
     /* 27E260 0037E0E0 C011868F */  lw         $a2, %gp_rel(D_0066C3B0)($gp)

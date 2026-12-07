@@ -21,7 +21,7 @@ glabel func_00304A30
     /* 204BD0 00304A50 01000424 */  addiu      $a0, $zero, 0x1
     /* 204BD4 00304A54 44050B0C */  jal        func_002C1510
     /* 204BD8 00304A58 70000524 */   addiu     $a1, $zero, 0x70
-    /* 204BDC 00304A5C 800F0B0C */  jal        func_002C3E00
+    /* 204BDC 00304A5C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 204BE0 00304A60 01000424 */   addiu     $a0, $zero, 0x1
     /* 204BE4 00304A64 2D200002 */  daddu      $a0, $s0, $zero
     /* 204BE8 00304A68 BC03130C */  jal        func_004C0EF0

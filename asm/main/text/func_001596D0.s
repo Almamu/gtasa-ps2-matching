@@ -46,7 +46,7 @@ glabel func_001596D0
     /* 598D4 00159754 6C00ADC7 */  lwc1       $f13, 0x6C($sp)
     /* 598D8 00159758 01000524 */  addiu      $a1, $zero, 0x1
     /* 598DC 0015975C 7000AEC7 */  lwc1       $f14, 0x70($sp)
-    /* 598E0 00159760 6003060C */  jal        func_00180D80
+    /* 598E0 00159760 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 598E4 00159764 2D300000 */   daddu     $a2, $zero, $zero
     /* 598E8 00159768 07004010 */  beqz       $v0, .L00159788
     /* 598EC 0015976C 00000000 */   nop
@@ -87,7 +87,7 @@ glabel func_001596D0
     /* 59974 001597F4 5C00ADC7 */  lwc1       $f13, 0x5C($sp)
     /* 59978 001597F8 01000524 */  addiu      $a1, $zero, 0x1
     /* 5997C 001597FC 6000AEC7 */  lwc1       $f14, 0x60($sp)
-    /* 59980 00159800 6003060C */  jal        func_00180D80
+    /* 59980 00159800 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 59984 00159804 2D300000 */   daddu     $a2, $zero, $zero
     /* 59988 00159808 07004010 */  beqz       $v0, .L00159828
     /* 5998C 0015980C 00000000 */   nop
@@ -124,7 +124,7 @@ glabel func_001596D0
     /* 599FC 0015987C D409448E */  lw         $a0, 0x9D4($s2)
     /* 59A00 00159880 23008010 */  beqz       $a0, .L00159910
     /* 59A04 00159884 01000524 */   addiu     $a1, $zero, 0x1
-    /* 59A08 00159888 305A0F0C */  jal        func_003D68C0
+    /* 59A08 00159888 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
     /* 59A0C 0015988C 00000000 */   nop
     /* 59A10 00159890 80550F0C */  jal        func_003D5600
     /* 59A14 00159894 D409448E */   lw        $a0, 0x9D4($s2)
@@ -191,7 +191,7 @@ glabel func_001596D0
     /* 59AF4 00159974 D809448E */  lw         $a0, 0x9D8($s2)
     /* 59AF8 00159978 23008010 */  beqz       $a0, .L00159A08
     /* 59AFC 0015997C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 59B00 00159980 305A0F0C */  jal        func_003D68C0
+    /* 59B00 00159980 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
     /* 59B04 00159984 00000000 */   nop
     /* 59B08 00159988 80550F0C */  jal        func_003D5600
     /* 59B0C 0015998C D809448E */   lw        $a0, 0x9D8($s2)

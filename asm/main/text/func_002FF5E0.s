@@ -130,7 +130,7 @@ glabel func_002FF5E0
     /* 1FF90C 002FF78C 210A6292 */  lbu        $v0, 0xA21($s3)
     /* 1FF910 002FF790 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 1FF914 002FF794 2D286002 */  daddu      $a1, $s3, $zero
-    /* 1FF918 002FF798 A8FE0B0C */  jal        func_002FFAA0
+    /* 1FF918 002FF798 A8FE0B0C */  jal        FindSwatPositionRelativeToHeli__5CHeliFi
     /* 1FF91C 002FF79C FFFF4624 */   addiu     $a2, $v0, -0x1
     /* 1FF920 002FF7A0 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 1FF924 002FF7A4 6000A527 */  addiu      $a1, $sp, 0x60
@@ -192,7 +192,7 @@ glabel func_002FF5E0
     /* 1FF9F8 002FF878 D400ADC7 */  lwc1       $f13, 0xD4($sp)
     /* 1FF9FC 002FF87C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1FFA00 002FF880 D800AEC7 */  lwc1       $f14, 0xD8($sp)
-    /* 1FFA04 002FF884 9803060C */  jal        func_00180E60
+    /* 1FFA04 002FF884 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 1FFA08 002FF888 2D300000 */   daddu     $a2, $zero, $zero
     /* 1FFA0C 002FF88C 06004010 */  beqz       $v0, .L002FF8A8
     /* 1FFA10 002FF890 00000000 */   nop
@@ -290,7 +290,7 @@ glabel func_002FF5E0
     /* 1FFB70 002FF9F0 2D282002 */  daddu      $a1, $s1, $zero
     /* 1FFB74 002FF9F4 03000624 */  addiu      $a2, $zero, 0x3
     /* 1FFB78 002FF9F8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1FFB7C 002FF9FC 9C7E110C */  jal        func_0045FA70
+    /* 1FFB7C 002FF9FC 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 1FFB80 002FFA00 04004424 */   addiu     $a0, $v0, 0x4
     /* 1FFB84 002FFA04 1C004892 */  lbu        $t0, 0x1C($s2)
     /* 1FFB88 002FFA08 8040023C */  lui        $v0, (0x40800000 >> 16)
@@ -309,7 +309,7 @@ glabel func_002FF5E0
     /* 1FFBBC 002FFA3C 21105300 */  addu       $v0, $v0, $s3
     /* 1FFBC0 002FFA40 220A43A0 */  sb         $v1, 0xA22($v0)
     /* 1FFBC4 002FFA44 1800448E */  lw         $a0, 0x18($s2)
-    /* 1FFBC8 002FFA48 0820040C */  jal        func_00108020
+    /* 1FFBC8 002FFA48 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 1FFBCC 002FFA4C 98000624 */   addiu     $a2, $zero, 0x98
     /* 1FFBD0 002FFA50 6000A427 */  addiu      $a0, $sp, 0x60
     /* 1FFBD4 002FFA54 FFFF0524 */  addiu      $a1, $zero, -0x1

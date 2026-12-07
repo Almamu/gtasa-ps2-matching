@@ -38,7 +38,7 @@ glabel func_003DFC00
   .L003DFC60:
     /* 2DFDE0 003DFC60 18058426 */  addiu      $a0, $s4, 0x518
     /* 2DFDE4 003DFC64 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2DFDE8 003DFC68 6080060C */  jal        func_001A0180
+    /* 2DFDE8 003DFC68 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 2DFDEC 003DFC6C 2D980000 */   daddu     $s3, $zero, $zero
     /* 2DFDF0 003DFC70 2DB84000 */  daddu      $s7, $v0, $zero
     /* 2DFDF4 003DFC74 2D900000 */  daddu      $s2, $zero, $zero
@@ -77,15 +77,15 @@ glabel func_003DFC00
     /* 2DFE68 003DFCE8 2D208002 */   daddu     $a0, $s4, $zero
     /* 2DFE6C 003DFCEC 08004010 */  beqz       $v0, .L003DFD10
     /* 2DFE70 003DFCF0 18052426 */   addiu     $a0, $s1, 0x518
-    /* 2DFE74 003DFCF4 6080060C */  jal        func_001A0180
+    /* 2DFE74 003DFCF4 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 2DFE78 003DFCF8 2D280000 */   daddu     $a1, $zero, $zero
     /* 2DFE7C 003DFCFC D805848E */  lw         $a0, 0x5D8($s4)
-    /* 2DFE80 003DFD00 3080060C */  jal        func_001A00C0
+    /* 2DFE80 003DFD00 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 2DFE84 003DFD04 2D804000 */   daddu     $s0, $v0, $zero
     /* 2DFE88 003DFD08 04000010 */  b          .L003DFD1C
     /* 2DFE8C 003DFD0C 24800202 */   and       $s0, $s0, $v0
   .L003DFD10:
-    /* 2DFE90 003DFD10 3080060C */  jal        func_001A00C0
+    /* 2DFE90 003DFD10 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 2DFE94 003DFD14 D805248E */   lw        $a0, 0x5D8($s1)
     /* 2DFE98 003DFD18 2480E202 */  and        $s0, $s7, $v0
   .L003DFD1C:

@@ -30,7 +30,7 @@ glabel func_0022EAF0
     /* 12ECB4 0022EB34 6080090C */  jal        func_00260180
     /* 12ECB8 0022EB38 00000000 */   nop
     /* 12ECBC 0022EB3C 1400058E */  lw         $a1, 0x14($s0)
-    /* 12ECC0 0022EB40 EC7E090C */  jal        func_0025FBB0
+    /* 12ECC0 0022EB40 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 12ECC4 0022EB44 04000426 */   addiu     $a0, $s0, 0x4
   .L0022EB48:
     /* 12ECC8 0022EB48 1800028E */  lw         $v0, 0x18($s0)

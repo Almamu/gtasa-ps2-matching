@@ -86,7 +86,7 @@ glabel func_00169940
     /* 69BD0 00169A50 340283A3 */  sb         $v1, %gp_rel(D_0066B424)($gp)
   .L00169A54:
     /* 69BD4 00169A54 000000AE */  sw         $zero, 0x0($s0)
-    /* 69BD8 00169A58 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 69BD8 00169A58 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 69BDC 00169A5C 34028393 */  lbu        $v1, %gp_rel(D_0066B424)($gp)
     /* 69BE0 00169A60 04006010 */  beqz       $v1, .L00169A74
     /* 69BE4 00169A64 42CE0046 */   mul.s     $f25, $f25, $f0

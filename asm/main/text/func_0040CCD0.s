@@ -28,7 +28,7 @@ glabel func_0040CCD0
     /* 30CE8C 0040CD0C 80100200 */  sll        $v0, $v0, 2
     /* 30CE90 0040CD10 21100202 */  addu       $v0, $s0, $v0
     /* 30CE94 0040CD14 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 30CE98 0040CD18 2C04050C */  jal        func_001410B0
+    /* 30CE98 0040CD18 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 30CE9C 0040CD1C 01000524 */   addiu     $a1, $zero, 0x1
     /* 30CEA0 0040CD20 0C00228E */  lw         $v0, 0xC($s1)
     /* 30CEA4 0040CD24 03004014 */  bnez       $v0, .L0040CD34

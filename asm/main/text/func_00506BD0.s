@@ -44,7 +44,7 @@ glabel func_00506BD0
     /* 406DC8 00506C48 8600063C */  lui        $a2, %hi(D_008646E0)
     /* 406DCC 00506C4C 2D284000 */  daddu      $a1, $v0, $zero
     /* 406DD0 00506C50 F0478424 */  addiu      $a0, $a0, %lo(D_008647F0)
-    /* 406DD4 00506C54 96D40C0C */  jal        func_00335258
+    /* 406DD4 00506C54 96D40C0C */  jal        RwMatrixMultiply
     /* 406DD8 00506C58 E046C624 */   addiu     $a2, $a2, %lo(D_008646E0)
     /* 406DDC 00506C5C 00000000 */  nop
   .L00506C60:

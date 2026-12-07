@@ -130,7 +130,7 @@ glabel func_0088ED30
     /* 156C 0088EEEC A800A0C7 */  lwc1       $f0, 0xA8($sp)
     /* 1570 0088EEF0 2D804000 */  daddu      $s0, $v0, $zero
     /* 1574 0088EEF4 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 1578 0088EEF8 A858130C */  jal        func_004D62A0
+    /* 1578 0088EEF8 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 157C 0088EEFC 180020E6 */   swc1      $f0, 0x18($s1)
     /* 1580 0088EF00 040022AE */  sw         $v0, 0x4($s1)
     /* 1584 0088EF04 2D202002 */  daddu      $a0, $s1, $zero

@@ -26,7 +26,7 @@ glabel func_0056A5B0
     /* 46A760 0056A5E0 0C22048E */  lw         $a0, 0x220C($s0)
     /* 46A764 0056A5E4 04008010 */  beqz       $a0, .L0056A5F8
     /* 46A768 0056A5E8 0C220526 */   addiu     $a1, $s0, 0x220C
-    /* 46A76C 0056A5EC 10AF0B0C */  jal        func_002EBC40
+    /* 46A76C 0056A5EC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46A770 0056A5F0 00000000 */   nop
     /* 46A774 0056A5F4 0C2200AE */  sw         $zero, 0x220C($s0)
   .L0056A5F8:
@@ -49,7 +49,7 @@ glabel func_0056A5B0
     /* 46A7B4 0056A634 0C00248E */  lw         $a0, 0xC($s1)
     /* 46A7B8 0056A638 05008010 */  beqz       $a0, .L0056A650
     /* 46A7BC 0056A63C 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 46A7C0 0056A640 10AF0B0C */  jal        func_002EBC40
+    /* 46A7C0 0056A640 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46A7C4 0056A644 00000000 */   nop
     /* 46A7C8 0056A648 0C0020AE */  sw         $zero, 0xC($s1)
     /* 46A7CC 0056A64C 00000000 */  nop

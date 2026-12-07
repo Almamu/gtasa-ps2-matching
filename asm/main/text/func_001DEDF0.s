@@ -52,7 +52,7 @@ glabel func_001DEDF0
     /* DEFFC 001DEE7C 040000C6 */  lwc1       $f0, 0x4($s0)
     /* DF000 001DEE80 E400A1C7 */  lwc1       $f1, 0xE4($sp)
     /* DF004 001DEE84 06A30046 */  mov.s      $f12, $f20
-    /* DF008 001DEE88 8014090C */  jal        func_00245200
+    /* DF008 001DEE88 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DF00C 001DEE8C 410B0046 */   sub.s     $f13, $f1, $f0
     /* DF010 001DEE90 1400428E */  lw         $v0, 0x14($s2)
     /* DF014 001DEE94 04004010 */  beqz       $v0, .L001DEEA8

@@ -23,7 +23,7 @@ glabel func_0044B6D0
     /* 34B878 0044B6F8 2D80C000 */  daddu      $s0, $a2, $zero
     /* 34B87C 0044B6FC 4000A427 */  addiu      $a0, $sp, 0x40
     /* 34B880 0044B700 10004526 */  addiu      $a1, $s2, 0x10
-    /* 34B884 0044B704 38B1040C */  jal        func_0012C4E0
+    /* 34B884 0044B704 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 34B888 0044B708 2D300000 */   daddu     $a2, $zero, $zero
     /* 34B88C 0044B70C 2D202002 */  daddu      $a0, $s1, $zero
     /* 34B890 0044B710 2D480002 */  daddu      $t1, $s0, $zero

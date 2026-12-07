@@ -66,7 +66,7 @@ glabel func_003CD430
     /* 2CD684 003CD504 040060C6 */  lwc1       $f0, 0x4($s3)
     /* 2CD688 003CD508 0000C0E4 */  swc1       $f0, 0x0($a2)
     /* 2CD68C 003CD50C 080060C6 */  lwc1       $f0, 0x8($s3)
-    /* 2CD690 003CD510 74D50C0C */  jal        func_003355D0
+    /* 2CD690 003CD510 74D50C0C */  jal        RwMatrixUpdate
     /* 2CD694 003CD514 0000A0E4 */   swc1      $f0, 0x0($a1)
     /* 2CD698 003CD518 0800828E */  lw         $v0, 0x8($s4)
     /* 2CD69C 003CD51C 0C00468C */  lw         $a2, 0xC($v0)
@@ -112,7 +112,7 @@ glabel func_003CD430
     /* 2CD73C 003CD5BC 2C01A2AF */   sw        $v0, 0x12C($sp)
   .L003CD5C0:
     /* 2CD740 003CD5C0 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 2CD744 003CD5C4 96D40C0C */  jal        func_00335258
+    /* 2CD744 003CD5C4 96D40C0C */  jal        RwMatrixMultiply
     /* 2CD748 003CD5C8 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 2CD74C 003CD5CC 00000000 */  nop
   .L003CD5D0:
@@ -121,7 +121,7 @@ glabel func_003CD430
     /* 2CD758 003CD5D8 7000A527 */   addiu     $a1, $sp, 0x70
     /* 2CD75C 003CD5DC 3001A427 */  addiu      $a0, $sp, 0x130
     /* 2CD760 003CD5E0 7000A527 */  addiu      $a1, $sp, 0x70
-    /* 2CD764 003CD5E4 96D40C0C */  jal        func_00335258
+    /* 2CD764 003CD5E4 96D40C0C */  jal        RwMatrixMultiply
     /* 2CD768 003CD5E8 F000A627 */   addiu     $a2, $sp, 0xF0
     /* 2CD76C 003CD5EC 2D208002 */  daddu      $a0, $s4, $zero
     /* 2CD770 003CD5F0 2D384002 */  daddu      $a3, $s2, $zero

@@ -17,13 +17,13 @@ glabel func_00457790
     /* 357920 004577A0 01006330 */  andi       $v1, $v1, 0x1
     /* 357924 004577A4 0A006010 */  beqz       $v1, .L004577D0
     /* 357928 004577A8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 35792C 004577AC 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 35792C 004577AC 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 357930 004577B0 CCEB130C */  jal        func_004FAF30
-    /* 357934 004577B4 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 357934 004577B4 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 357938 004577B8 05004010 */  beqz       $v0, .L004577D0
-    /* 35793C 004577BC 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 35793C 004577BC 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 357940 004577C0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 357944 004577C4 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 357944 004577C4 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 357948 004577C8 F8EB130C */  jal        func_004FAFE0
     /* 35794C 004577CC FA000624 */   addiu     $a2, $zero, 0xFA
   .L004577D0:

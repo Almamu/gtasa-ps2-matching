@@ -70,10 +70,10 @@ glabel func_003C4490
     /* 2C46F4 003C4574 1C0045A0 */  sb         $a1, 0x1C($v0)
     /* 2C46F8 003C4578 1D0044A0 */  sb         $a0, 0x1D($v0)
     /* 2C46FC 003C457C 1E0043A0 */  sb         $v1, 0x1E($v0)
-    /* 2C4700 003C4580 9AEC140C */  jal        func_0053B268
+    /* 2C4700 003C4580 9AEC140C */  jal        sinf
     /* 2C4704 003C4584 1F0053A0 */   sb        $s3, 0x1F($v0)
     /* 2C4708 003C4588 06A30046 */  mov.s      $f12, $f20
-    /* 2C470C 003C458C CEEB140C */  jal        func_0053AF38
+    /* 2C470C 003C458C CEEB140C */  jal        cosf
     /* 2C4710 003C4590 200040E6 */   swc1      $f0, 0x20($s2)
     /* 2C4714 003C4594 8300043C */  lui        $a0, %hi(D_00836270)
     /* 2C4718 003C4598 2D282002 */  daddu      $a1, $s1, $zero

@@ -300,8 +300,8 @@ glabel func_0031F000
     /* 21F5C0 0031F440 64B1050C */  jal        func_0016C590
     /* 21F5C4 0031F444 2D280000 */   daddu     $a1, $zero, $zero
     /* 21F5C8 0031F448 18818CC7 */  lwc1       $f12, %gp_rel(D_00663308)($gp)
-    /* 21F5CC 0031F44C 7C00043C */  lui        $a0, %hi(D_007C0AB0)
-    /* 21F5D0 0031F450 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 21F5CC 0031F44C 7C00043C */  lui        $a0, %hi(gFireManager)
+    /* 21F5D0 0031F450 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 21F5D4 0031F454 2D282002 */  daddu      $a1, $s1, $zero
     /* 21F5D8 0031F458 2D300002 */  daddu      $a2, $s0, $zero
     /* 21F5DC 0031F45C 01000724 */  addiu      $a3, $zero, 0x1

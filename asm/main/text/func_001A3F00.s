@@ -23,14 +23,14 @@ glabel func_001A3F00
     /* A40A4 001A3F24 5C07048E */  lw         $a0, 0x75C($s0)
     /* A40A8 001A3F28 03008010 */  beqz       $a0, .L001A3F38
     /* A40AC 001A3F2C 5C070526 */   addiu     $a1, $s0, 0x75C
-    /* A40B0 001A3F30 10AF0B0C */  jal        func_002EBC40
+    /* A40B0 001A3F30 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* A40B4 001A3F34 00000000 */   nop
   .L001A3F38:
     /* A40B8 001A3F38 7000043C */  lui        $a0, %hi(D_006FE630)
     /* A40BC 001A3F3C 5C0700AE */  sw         $zero, 0x75C($s0)
     /* A40C0 001A3F40 D069080C */  jal        func_0021A740
     /* A40C4 001A3F44 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* A40C8 001A3F48 BCFD040C */  jal        func_0013F6F0
+    /* A40C8 001A3F48 BCFD040C */  jal        ClearCrossHair__14CWeaponEffectsFi
     /* A40CC 001A3F4C D805048E */   lw        $a0, 0x5D8($s0)
   .L001A3F50:
     /* A40D0 001A3F50 1000BFDF */  ld         $ra, 0x10($sp)

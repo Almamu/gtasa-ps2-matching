@@ -127,7 +127,7 @@ glabel func_0047AA90
     /* 37ADBC 0047AC3C 00608244 */  mtc1       $v0, $f12
     /* 37ADC0 0047AC40 2D300000 */  daddu      $a2, $zero, $zero
     /* 37ADC4 0047AC44 2D380000 */  daddu      $a3, $zero, $zero
-    /* 37ADC8 0047AC48 38B1040C */  jal        func_0012C4E0
+    /* 37ADC8 0047AC48 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 37ADCC 0047AC4C FF000824 */   addiu     $t0, $zero, 0xFF
     /* 37ADD0 0047AC50 1400A28E */  lw         $v0, 0x14($s5)
     /* 37ADD4 0047AC54 04004010 */  beqz       $v0, .L0047AC68

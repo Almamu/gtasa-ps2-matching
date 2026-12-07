@@ -107,7 +107,7 @@ glabel func_005643C0
     /* 46469C 0056451C 64A8150C */  jal        func_0056A190
     /* 4646A0 00564520 00000000 */   nop
     /* 4646A4 00564524 2C01048E */  lw         $a0, 0x12C($s0)
-    /* 4646A8 00564528 10AF0B0C */  jal        func_002EBC40
+    /* 4646A8 00564528 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 4646AC 0056452C 2C010526 */   addiu     $a1, $s0, 0x12C
     /* 4646B0 00564530 2C0100AE */  sw         $zero, 0x12C($s0)
     /* 4646B4 00564534 00000000 */  nop

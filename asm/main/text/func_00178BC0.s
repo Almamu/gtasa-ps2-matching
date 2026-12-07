@@ -153,7 +153,7 @@ glabel func_00178BC0
     /* 78F58 00178DD8 C400A1E7 */  swc1       $f1, 0xC4($sp)
     /* 78F5C 00178DDC 27000012 */  beqz       $s0, .L00178E7C
     /* 78F60 00178DE0 C800A0E7 */   swc1      $f0, 0xC8($sp)
-    /* 78F64 00178DE4 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 78F64 00178DE4 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 78F68 00178DE8 28320046 */  max.s      $f8, $f6, $f0
     /* 78F6C 00178DEC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 78F70 00178DF0 00008244 */  mtc1       $v0, $f0

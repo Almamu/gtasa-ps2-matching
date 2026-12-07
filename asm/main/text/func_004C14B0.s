@@ -12,7 +12,7 @@ nonmatching func_004C14B0, 0x74
 glabel func_004C14B0
     /* 3C1630 004C14B0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 3C1634 004C14B4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3C1638 004C14B8 4C05130C */  jal        func_004C1530
+    /* 3C1638 004C14B8 4C05130C */  jal        GetPlayerMotionGroupToLoad__8CClothesFv
     /* 3C163C 004C14BC 00000000 */   nop
     /* 3C1640 004C14C0 36000324 */  addiu      $v1, $zero, 0x36
     /* 3C1644 004C14C4 04004314 */  bne        $v0, $v1, .L004C14D8

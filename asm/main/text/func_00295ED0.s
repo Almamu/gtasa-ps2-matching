@@ -55,7 +55,7 @@ glabel func_00295ED0
     /* 1960F0 00295F70 7800A2E7 */  swc1       $f2, 0x78($sp)
     /* 1960F4 00295F74 7000A0E7 */  swc1       $f0, 0x70($sp)
     /* 1960F8 00295F78 0000A0FF */  sd         $zero, 0x0($sp)
-    /* 1960FC 00295F7C A4140A0C */  jal        func_00285290
+    /* 1960FC 00295F7C A4140A0C */  jal        FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 196100 00295F80 0800A0FF */   sd        $zero, 0x8($sp)
     /* 196104 00295F84 7E00A887 */  lh         $t0, 0x7E($sp)
     /* 196108 00295F88 2A080800 */  slt        $at, $zero, $t0

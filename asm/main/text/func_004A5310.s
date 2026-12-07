@@ -27,7 +27,7 @@ glabel func_004A5310
     /* 3A54C8 004A5348 6080090C */  jal        func_00260180
     /* 3A54CC 004A534C 00000000 */   nop
     /* 3A54D0 004A5350 1400258E */  lw         $a1, 0x14($s1)
-    /* 3A54D4 004A5354 EC7E090C */  jal        func_0025FBB0
+    /* 3A54D4 004A5354 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3A54D8 004A5358 04002426 */   addiu     $a0, $s1, 0x4
     /* 3A54DC 004A535C 00000000 */  nop
   .L004A5360:

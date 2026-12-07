@@ -67,7 +67,7 @@ glabel func_004AB320
     /* 3AB568 004AB3E8 6080090C */  jal        func_00260180
     /* 3AB56C 004AB3EC 00000000 */   nop
     /* 3AB570 004AB3F0 1400658E */  lw         $a1, 0x14($s3)
-    /* 3AB574 004AB3F4 EC7E090C */  jal        func_0025FBB0
+    /* 3AB574 004AB3F4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3AB578 004AB3F8 04006426 */   addiu     $a0, $s3, 0x4
     /* 3AB57C 004AB3FC 00000000 */  nop
   .L004AB400:

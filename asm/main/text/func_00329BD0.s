@@ -197,7 +197,7 @@ glabel func_00329BD0
     /* 22A018 00329E98 7000A627 */  addiu      $a2, $sp, 0x70
     /* 22A01C 00329E9C 8000A527 */  addiu      $a1, $sp, 0x80
     /* 22A020 00329EA0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 22A024 00329EA4 400987C7 */  lwc1       $f7, %gp_rel(D_0066BB30)($gp)
+    /* 22A024 00329EA4 400987C7 */  lwc1       $f7, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 22A028 00329EA8 07A00046 */  neg.s      $f0, $f20
     /* 22A02C 00329EAC AC0046C6 */  lwc1       $f6, 0xAC($s2)
     /* 22A030 00329EB0 180045C4 */  lwc1       $f5, 0x18($v0)
@@ -285,7 +285,7 @@ glabel func_00329BD0
     /* 22A170 00329FF0 5000A627 */  addiu      $a2, $sp, 0x50
     /* 22A174 00329FF4 6000A527 */  addiu      $a1, $sp, 0x60
     /* 22A178 00329FF8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 22A17C 00329FFC 400987C7 */  lwc1       $f7, %gp_rel(D_0066BB30)($gp)
+    /* 22A17C 00329FFC 400987C7 */  lwc1       $f7, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 22A180 0032A000 07A00046 */  neg.s      $f0, $f20
     /* 22A184 0032A004 AC0046C6 */  lwc1       $f6, 0xAC($s2)
     /* 22A188 0032A008 180045C4 */  lwc1       $f5, 0x18($v0)
@@ -365,13 +365,13 @@ glabel func_00329BD0
     /* 22A29C 0032A11C 2C004424 */  addiu      $a0, $v0, 0x2C
     /* 22A2A0 0032A120 00000000 */  nop
     /* 22A2A4 0032A124 00000000 */  nop
-    /* 22A2A8 0032A128 909B050C */  jal        func_00166E40
+    /* 22A2A8 0032A128 909B050C */  jal        CalculateGearForSimpleCar__13cTransmissionFfRUc
     /* 22A2AC 0032A12C 00000000 */   nop
     /* 22A2B0 0032A130 400001C6 */  lwc1       $f1, 0x40($s0)
     /* 22A2B4 0032A134 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 22A2B8 0032A138 00008244 */  mtc1       $v0, $f0
     /* 22A2BC 0032A13C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 22A2C0 0032A140 400994C7 */  lwc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 22A2C0 0032A140 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 22A2C4 0032A144 2D280000 */  daddu      $a1, $zero, $zero
     /* 22A2C8 0032A148 1400428E */  lw         $v0, 0x14($s2)
     /* 22A2CC 0032A14C 44004726 */  addiu      $a3, $s2, 0x44
@@ -388,7 +388,7 @@ glabel func_00329BD0
     /* 22A2F8 0032A178 A00741E6 */  swc1       $f1, 0x7A0($s2)
     /* 22A2FC 0032A17C 440001C6 */  lwc1       $f1, 0x44($s0)
     /* 22A300 0032A180 00008244 */  mtc1       $v0, $f0
-    /* 22A304 0032A184 400994C7 */  lwc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 22A304 0032A184 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 22A308 0032A188 1400428E */  lw         $v0, 0x14($s2)
     /* 22A30C 0032A18C 02030146 */  mul.s      $f12, $f0, $f1
     /* 22A310 0032A190 E8A3050C */  jal        func_00168FA0

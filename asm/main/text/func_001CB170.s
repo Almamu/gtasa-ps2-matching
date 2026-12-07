@@ -86,7 +86,7 @@ glabel func_001CB170
     /* CB3EC 001CB26C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* CB3F0 001CB270 06AB0046 */  mov.s      $f12, $f21
     /* CB3F4 001CB274 010D0046 */  sub.s      $f20, $f1, $f0
-    /* CB3F8 001CB278 8014090C */  jal        func_00245200
+    /* CB3F8 001CB278 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* CB3FC 001CB27C 46A30046 */   mov.s     $f13, $f20
     /* CB400 001CB280 1AA81546 */  mula.s     $f21, $f21
     /* CB404 001CB284 5CA01446 */  madd.s     $f1, $f20, $f20

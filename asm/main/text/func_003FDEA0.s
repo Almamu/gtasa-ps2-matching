@@ -17,13 +17,13 @@ glabel func_003FDEA0
     /* 2FE030 003FDEB0 1800A48C */  lw         $a0, 0x18($a1)
     /* 2FE034 003FDEB4 1400068E */  lw         $a2, 0x14($s0)
     /* 2FE038 003FDEB8 1000058E */  lw         $a1, 0x10($s0)
-    /* 2FE03C 003FDEBC 0820040C */  jal        func_00108020
+    /* 2FE03C 003FDEBC 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 2FE040 003FDEC0 18000CC6 */   lwc1      $f12, 0x18($s0)
     /* 2FE044 003FDEC4 080002AE */  sw         $v0, 0x8($s0)
-    /* 2FE048 003FDEC8 4000053C */  lui        $a1, %hi(func_003FD110)
+    /* 2FE048 003FDEC8 4000053C */  lui        $a1, %hi(FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv)
     /* 2FE04C 003FDECC 0800048E */  lw         $a0, 0x8($s0)
-    /* 2FE050 003FDED0 10D1A524 */  addiu      $a1, $a1, %lo(func_003FD110)
-    /* 2FE054 003FDED4 C82A040C */  jal        func_0010AB20
+    /* 2FE050 003FDED0 10D1A524 */  addiu      $a1, $a1, %lo(FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv)
+    /* 2FE054 003FDED4 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 2FE058 003FDED8 2D300002 */   daddu     $a2, $s0, $zero
     /* 2FE05C 003FDEDC 1000BFDF */  ld         $ra, 0x10($sp)
     /* 2FE060 003FDEE0 0000B07B */  lq         $s0, 0x0($sp)

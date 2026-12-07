@@ -118,11 +118,11 @@ glabel func_0047AED0
     /* 37B1CC 0047B04C 2DA04000 */  daddu      $s4, $v0, $zero
     /* 37B1D0 0047B050 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 37B1D4 0047B054 2D308002 */  daddu      $a2, $s4, $zero
-    /* 37B1D8 0047B058 7840040C */  jal        func_001101E0
+    /* 37B1D8 0047B058 7840040C */  jal        FromMultiply__7CVectorFRC7CMatrixRC7CVector
     /* 37B1DC 0047B05C 2D286002 */   daddu     $a1, $s3, $zero
     /* 37B1E0 0047B060 0C008626 */  addiu      $a2, $s4, 0xC
     /* 37B1E4 0047B064 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 37B1E8 0047B068 7840040C */  jal        func_001101E0
+    /* 37B1E8 0047B068 7840040C */  jal        FromMultiply__7CVectorFRC7CMatrixRC7CVector
     /* 37B1EC 0047B06C 2D286002 */   daddu     $a1, $s3, $zero
     /* 37B1F0 0047B070 200062C6 */  lwc1       $f2, 0x20($s3)
     /* 37B1F4 0047B074 80BF033C */  lui        $v1, (0xBF800000 >> 16)

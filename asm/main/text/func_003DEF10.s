@@ -51,7 +51,7 @@ glabel func_003DEF10
     /* 2DF128 003DEFA8 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 2DF12C 003DEFAC 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 2DF130 003DEFB0 14000824 */  addiu      $t0, $zero, 0x14
-    /* 2DF134 003DEFB4 1859150C */  jal        func_00556460
+    /* 2DF134 003DEFB4 1859150C */  jal        __construct_array
     /* 2DF138 003DEFB8 000000AE */   sw        $zero, 0x0($s0)
     /* 2DF13C 003DEFBC B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 2DF140 003DEFC0 21A00102 */  addu       $s4, $s0, $at

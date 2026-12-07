@@ -110,7 +110,7 @@ glabel func_00895E80
     /* 865C 00895FDC 21103D02 */  addu       $v0, $s1, $sp
     /* 8660 00895FE0 9000A427 */  addiu      $a0, $sp, 0x90
     /* 8664 00895FE4 900040A0 */  sb         $zero, 0x90($v0)
-    /* 8668 00895FE8 F42D0A0C */  jal        func_0028B7D0
+    /* 8668 00895FE8 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 866C 00895FEC 9C05A527 */   addiu     $a1, $sp, 0x59C
     /* 8670 00895FF0 05004010 */  beqz       $v0, .L00896008
     /* 8674 00895FF4 00000000 */   nop

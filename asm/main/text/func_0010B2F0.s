@@ -36,7 +36,7 @@ glabel func_0010B2F0
     /* B4C8 0010B348 0400828E */  lw         $v0, 0x4($s4)
     /* B4CC 0010B34C 04004010 */  beqz       $v0, .L0010B360
     /* B4D0 0010B350 00000000 */   nop
-    /* B4D4 0010B354 B82D040C */  jal        func_0010B6E0
+    /* B4D4 0010B354 B82D040C */  jal        DestroyAssociations__20CAnimBlendAssocGroupFv
     /* B4D8 0010B358 00000000 */   nop
     /* B4DC 0010B35C 00000000 */  nop
   .L0010B360:
@@ -51,11 +51,11 @@ glabel func_0010B2F0
     /* B500 0010B380 8006040C */  jal        func_00101A00
     /* B504 0010B384 10004424 */   addiu     $a0, $v0, 0x10
     /* B508 0010B388 1100053C */  lui        $a1, %hi(func_0010A190)
-    /* B50C 0010B38C 1100063C */  lui        $a2, %hi(func_0010A1C0)
+    /* B50C 0010B38C 1100063C */  lui        $a2, %hi(__dt__27CAnimBlendStaticAssociationFv)
     /* B510 0010B390 2D400002 */  daddu      $t0, $s0, $zero
     /* B514 0010B394 2D204000 */  daddu      $a0, $v0, $zero
     /* B518 0010B398 90A1A524 */  addiu      $a1, $a1, %lo(func_0010A190)
-    /* B51C 0010B39C C0A1C624 */  addiu      $a2, $a2, %lo(func_0010A1C0)
+    /* B51C 0010B39C C0A1C624 */  addiu      $a2, $a2, %lo(__dt__27CAnimBlendStaticAssociationFv)
     /* B520 0010B3A0 6459150C */  jal        func_00556590
     /* B524 0010B3A4 14000724 */   addiu     $a3, $zero, 0x14
     /* B528 0010B3A8 040082AE */  sw         $v0, 0x4($s4)
@@ -83,7 +83,7 @@ glabel func_0010B2F0
     /* B57C 0010B3FC 00000000 */  nop
   .L0010B400:
     /* B580 0010B400 0000F58E */  lw         $s5, 0x0($s7)
-    /* B584 0010B404 A858130C */  jal        func_004D62A0
+    /* B584 0010B404 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* B588 0010B408 2D202002 */   daddu     $a0, $s1, $zero
     /* B58C 0010B40C 02005514 */  bne        $v0, $s5, .L0010B418
     /* B590 0010B410 00000000 */   nop
@@ -102,7 +102,7 @@ glabel func_0010B2F0
     /* B5BC 0010B43C 18107002 */  mult       $v0, $s3, $s0
     /* B5C0 0010B440 2D280000 */  daddu      $a1, $zero, $zero
     /* B5C4 0010B444 C00980AF */  sw         $zero, %gp_rel(D_0066BBB0)($gp)
-    /* B5C8 0010B448 F42D0A0C */  jal        func_0028B7D0
+    /* B5C8 0010B448 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* B5CC 0010B44C 2120C203 */   addu      $a0, $fp, $v0
     /* B5D0 0010B450 2D204000 */  daddu      $a0, $v0, $zero
     /* B5D4 0010B454 38008010 */  beqz       $a0, .L0010B538

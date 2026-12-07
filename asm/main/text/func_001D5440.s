@@ -363,7 +363,7 @@ glabel func_001D5440
     /* D5AFC 001D597C 20048286 */  lh         $v0, 0x420($s4)
     /* D5B00 001D5980 03004018 */  blez       $v0, .L001D5990
     /* D5B04 001D5984 98038426 */   addiu     $a0, $s4, 0x398
-    /* D5B08 001D5988 F0DA060C */  jal        func_001B6BC0
+    /* D5B08 001D5988 F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* D5B0C 001D598C 00000000 */   nop
   .L001D5990:
     /* D5B10 001D5990 20048286 */  lh         $v0, 0x420($s4)
@@ -381,7 +381,7 @@ glabel func_001D5440
   .L001D59C0:
     /* D5B40 001D59C0 03008010 */  beqz       $a0, .L001D59D0
     /* D5B44 001D59C4 00000000 */   nop
-    /* D5B48 001D59C8 F0DA060C */  jal        func_001B6BC0
+    /* D5B48 001D59C8 F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* D5B4C 001D59CC 98038426 */   addiu     $a0, $s4, 0x398
   .L001D59D0:
     /* D5B50 001D59D0 20048286 */  lh         $v0, 0x420($s4)
@@ -413,7 +413,7 @@ glabel func_001D5440
     /* D5BB4 001D5A34 00048296 */  lhu        $v0, 0x400($s4)
     /* D5BB8 001D5A38 9C0382A6 */  sh         $v0, 0x39C($s4)
     /* D5BBC 001D5A3C 02048296 */  lhu        $v0, 0x402($s4)
-    /* D5BC0 001D5A40 F0DA060C */  jal        func_001B6BC0
+    /* D5BC0 001D5A40 F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* D5BC4 001D5A44 9E0382A6 */   sh        $v0, 0x39E($s4)
     /* D5BC8 001D5A48 AC038496 */  lhu        $a0, 0x3AC($s4)
     /* D5BCC 001D5A4C 6A00023C */  lui        $v0, %hi(D_006A6A84)
@@ -726,7 +726,7 @@ glabel func_001D5440
     /* D6044 001D5EC4 00000000 */  nop
   .L001D5EC8:
     /* D6048 001D5EC8 06B30046 */  mov.s      $f12, $f22
-    /* D604C 001D5ECC 8014090C */  jal        func_00245200
+    /* D604C 001D5ECC 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* D6050 001D5ED0 46AB0046 */   mov.s     $f13, $f21
     /* D6054 001D5ED4 9801A397 */  lhu        $v1, 0x198($sp)
     /* D6058 001D5ED8 FFFF0234 */  ori        $v0, $zero, 0xFFFF

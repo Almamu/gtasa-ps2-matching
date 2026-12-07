@@ -15,7 +15,7 @@ glabel func_0026BC70
     /* 16BDF8 0026BC78 1000B17F */  sq         $s1, 0x10($sp)
     /* 16BDFC 0026BC7C 0000B07F */  sq         $s0, 0x0($sp)
     /* 16BE00 0026BC80 2D888000 */  daddu      $s1, $a0, $zero
-    /* 16BE04 0026BC84 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 16BE04 0026BC84 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 16BE08 0026BC88 06004014 */  bnez       $v0, .L0026BCA4
     /* 16BE0C 0026BC8C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 16BE10 0026BC90 4C90090C */  jal        func_00264130

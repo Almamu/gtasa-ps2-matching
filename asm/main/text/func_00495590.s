@@ -50,7 +50,7 @@ glabel func_00495590
     /* 39579C 0049561C 04008010 */  beqz       $a0, .L00495630
     /* 3957A0 00495620 0C005024 */   addiu     $s0, $v0, 0xC
     /* 3957A4 00495624 21102302 */  addu       $v0, $s1, $v1
-    /* 3957A8 00495628 10AF0B0C */  jal        func_002EBC40
+    /* 3957A8 00495628 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3957AC 0049562C 04004524 */   addiu     $a1, $v0, 0x4
   .L00495630:
     /* 3957B0 00495630 1073060C */  jal        func_0019CC40

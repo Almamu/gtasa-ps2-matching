@@ -43,7 +43,7 @@ glabel func_004DB1F0
     /* 3DB3E0 004DB260 2D204000 */  daddu      $a0, $v0, $zero
     /* 3DB3E4 004DB264 04008010 */  beqz       $a0, .L004DB278
     /* 3DB3E8 004DB268 1000A527 */   addiu     $a1, $sp, 0x10
-    /* 3DB3EC 004DB26C 8067130C */  jal        func_004D9E00
+    /* 3DB3EC 004DB26C 8067130C */  jal        __ct__13CQuadTreeNodeFRC5CRecti
     /* 3DB3F0 004DB270 03000624 */   addiu     $a2, $zero, 0x3
     /* 3DB3F4 004DB274 2D204000 */  daddu      $a0, $v0, $zero
   .L004DB278:

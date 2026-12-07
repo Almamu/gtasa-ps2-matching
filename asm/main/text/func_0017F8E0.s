@@ -38,16 +38,16 @@ glabel func_0017F8E0
     /* 7FABC 0017F93C 00008344 */  mtc1       $v1, $f0
     /* 7FAC0 0017F940 00000000 */  nop
     /* 7FAC4 0017F944 81150146 */  sub.s      $f22, $f2, $f1
-    /* 7FAC8 0017F948 5802838F */  lw         $v1, %gp_rel(D_0066B448)($gp)
+    /* 7FAC8 0017F948 5802838F */  lw         $v1, %gp_rel(m_nNumOfWaterQuads__11CWaterLevel)($gp)
     /* 7FACC 0017F94C 2A080300 */  slt        $at, $zero, $v1
     /* 7FAD0 0017F950 3B002010 */  beqz       $at, .L0017FA40
     /* 7FAD4 0017F954 00051646 */   add.s     $f20, $f0, $f22
-    /* 7FAD8 0017F958 6900123C */  lui        $s2, %hi(D_00697530)
-    /* 7FADC 0017F95C 30755226 */  addiu      $s2, $s2, %lo(D_00697530)
+    /* 7FAD8 0017F958 6900123C */  lui        $s2, %hi(m_aQuads__11CWaterLevel)
+    /* 7FADC 0017F95C 30755226 */  addiu      $s2, $s2, %lo(m_aQuads__11CWaterLevel)
   .L0017F960:
     /* 7FAE0 0017F960 02004486 */  lh         $a0, 0x2($s2)
-    /* 7FAE4 0017F964 6A00053C */  lui        $a1, %hi(D_00698100)
-    /* 7FAE8 0017F968 0081A524 */  addiu      $a1, $a1, %lo(D_00698100)
+    /* 7FAE4 0017F964 6A00053C */  lui        $a1, %hi(m_aVertices__11CWaterLevel)
+    /* 7FAE8 0017F968 0081A524 */  addiu      $a1, $a1, %lo(m_aVertices__11CWaterLevel)
     /* 7FAEC 0017F96C 80180400 */  sll        $v1, $a0, 2
     /* 7FAF0 0017F970 21186400 */  addu       $v1, $v1, $a0
     /* 7FAF4 0017F974 80180300 */  sll        $v1, $v1, 2
@@ -93,27 +93,27 @@ glabel func_0017F8E0
     /* 7FB94 0017FA14 2D202002 */  daddu      $a0, $s1, $zero
     /* 7FB98 0017FA18 2D280002 */  daddu      $a1, $s0, $zero
     /* 7FB9C 0017FA1C 2D30A002 */  daddu      $a2, $s5, $zero
-    /* 7FBA0 0017FA20 F8FE050C */  jal        func_0017FBE0
+    /* 7FBA0 0017FA20 F8FE050C */  jal        AddToQuadsAndTrianglesList__11CWaterLevelFiiiUi
     /* 7FBA4 0017FA24 01000724 */   addiu     $a3, $zero, 0x1
   .L0017FA28:
-    /* 7FBA8 0017FA28 5802838F */  lw         $v1, %gp_rel(D_0066B448)($gp)
+    /* 7FBA8 0017FA28 5802838F */  lw         $v1, %gp_rel(m_nNumOfWaterQuads__11CWaterLevel)($gp)
     /* 7FBAC 0017FA2C 0100B526 */  addiu      $s5, $s5, 0x1
     /* 7FBB0 0017FA30 2A18A302 */  slt        $v1, $s5, $v1
     /* 7FBB4 0017FA34 CAFF6014 */  bnez       $v1, .L0017F960
     /* 7FBB8 0017FA38 0A005226 */   addiu     $s2, $s2, 0xA
     /* 7FBBC 0017FA3C 00000000 */  nop
   .L0017FA40:
-    /* 7FBC0 0017FA40 5402838F */  lw         $v1, %gp_rel(D_0066B444)($gp)
+    /* 7FBC0 0017FA40 5402838F */  lw         $v1, %gp_rel(m_nNumOfWaterTriangles__11CWaterLevel)($gp)
     /* 7FBC4 0017FA44 2A080300 */  slt        $at, $zero, $v1
     /* 7FBC8 0017FA48 3F002010 */  beqz       $at, .L0017FB48
     /* 7FBCC 0017FA4C 2DA80000 */   daddu     $s5, $zero, $zero
-    /* 7FBD0 0017FA50 6900123C */  lui        $s2, %hi(D_00697500)
-    /* 7FBD4 0017FA54 00755226 */  addiu      $s2, $s2, %lo(D_00697500)
+    /* 7FBD0 0017FA50 6900123C */  lui        $s2, %hi(m_aTriangles__11CWaterLevel)
+    /* 7FBD4 0017FA54 00755226 */  addiu      $s2, $s2, %lo(m_aTriangles__11CWaterLevel)
   .L0017FA58:
     /* 7FBD8 0017FA58 00004686 */  lh         $a2, 0x0($s2)
-    /* 7FBDC 0017FA5C 6A00073C */  lui        $a3, %hi(D_00698100)
+    /* 7FBDC 0017FA5C 6A00073C */  lui        $a3, %hi(m_aVertices__11CWaterLevel)
     /* 7FBE0 0017FA60 02004586 */  lh         $a1, 0x2($s2)
-    /* 7FBE4 0017FA64 0081E724 */  addiu      $a3, $a3, %lo(D_00698100)
+    /* 7FBE4 0017FA64 0081E724 */  addiu      $a3, $a3, %lo(m_aVertices__11CWaterLevel)
     /* 7FBE8 0017FA68 04004486 */  lh         $a0, 0x4($s2)
     /* 7FBEC 0017FA6C 80180600 */  sll        $v1, $a2, 2
     /* 7FBF0 0017FA70 21306600 */  addu       $a2, $v1, $a2
@@ -163,11 +163,11 @@ glabel func_0017F8E0
     /* 7FC98 0017FB18 2D202002 */  daddu      $a0, $s1, $zero
     /* 7FC9C 0017FB1C 2D280002 */  daddu      $a1, $s0, $zero
     /* 7FCA0 0017FB20 2D30A002 */  daddu      $a2, $s5, $zero
-    /* 7FCA4 0017FB24 F8FE050C */  jal        func_0017FBE0
+    /* 7FCA4 0017FB24 F8FE050C */  jal        AddToQuadsAndTrianglesList__11CWaterLevelFiiiUi
     /* 7FCA8 0017FB28 02000724 */   addiu     $a3, $zero, 0x2
     /* 7FCAC 0017FB2C 00000000 */  nop
   .L0017FB30:
-    /* 7FCB0 0017FB30 5402838F */  lw         $v1, %gp_rel(D_0066B444)($gp)
+    /* 7FCB0 0017FB30 5402838F */  lw         $v1, %gp_rel(m_nNumOfWaterTriangles__11CWaterLevel)($gp)
     /* 7FCB4 0017FB34 0100B526 */  addiu      $s5, $s5, 0x1
     /* 7FCB8 0017FB38 2A18A302 */  slt        $v1, $s5, $v1
     /* 7FCBC 0017FB3C C6FF6014 */  bnez       $v1, .L0017FA58

@@ -41,7 +41,7 @@ glabel func_008923A0
     /* 4A90 00892410 6800AFC7 */  lwc1       $f15, 0x68($sp)
     /* 4A94 00892414 6400B0C7 */  lwc1       $f16, 0x64($sp)
     /* 4A98 00892418 6000B1C7 */  lwc1       $f17, 0x60($sp)
-    /* 4A9C 0089241C 0408160C */  jal        func_00582010
+    /* 4A9C 0089241C 0408160C */  jal        RegisterAudioBox__11CAudioZonesFPcibffffff
     /* 4AA0 00892420 2B300200 */   sltu      $a2, $zero, $v0
     /* 4AA4 00892424 18000010 */  b          .L00892488
     /* 4AA8 00892428 00000000 */   nop
@@ -66,7 +66,7 @@ glabel func_008923A0
     /* 4AF0 00892470 6C00AEC7 */  lwc1       $f14, 0x6C($sp)
     /* 4AF4 00892474 4000A427 */  addiu      $a0, $sp, 0x40
     /* 4AF8 00892478 5C00AFC7 */  lwc1       $f15, 0x5C($sp)
-    /* 4AFC 0089247C C007160C */  jal        func_00581F00
+    /* 4AFC 0089247C C007160C */  jal        RegisterAudioSphere__11CAudioZonesFPcibffff
     /* 4B00 00892480 2B300200 */   sltu      $a2, $zero, $v0
     /* 4B04 00892484 00000000 */  nop
   .L00892488:

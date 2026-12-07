@@ -25,7 +25,7 @@ glabel func_002704D0
     /* 17067C 002704FC 383E023C */  lui        $v0, (0x3E3851EC >> 16)
     /* 170680 00270500 EC514234 */  ori        $v0, $v0, (0x3E3851EC & 0xFFFF)
     /* 170684 00270504 00608244 */  mtc1       $v0, $f12
-    /* 170688 00270508 D845040C */  jal        func_00111760
+    /* 170688 00270508 D845040C */  jal        WorldReplaceNormalLightsWithScorched__FP7RpWorldf
     /* 17068C 0027050C 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
     /* 170690 00270510 31000010 */  b          .L002705D8
     /* 170694 00270514 00000000 */   nop

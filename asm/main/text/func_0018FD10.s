@@ -103,7 +103,7 @@ glabel func_0018FD10
     /* 8FFF4 0018FE74 1095C624 */  addiu      $a2, $a2, %lo(func_00159510)
     /* 8FFF8 0018FE78 1C000724 */  addiu      $a3, $zero, 0x1C
     /* 8FFFC 0018FE7C 0D000824 */  addiu      $t0, $zero, 0xD
-    /* 90000 0018FE80 1859150C */  jal        func_00556460
+    /* 90000 0018FE80 1859150C */  jal        __construct_array
     /* 90004 0018FE84 D80511AE */   sw        $s1, 0x5D8($s0)
     /* 90008 0018FE88 36000792 */  lbu        $a3, 0x36($s0)
     /* 9000C 0018FE8C 01001430 */  andi       $s4, $zero, 0x1
@@ -675,12 +675,12 @@ glabel func_0018FD10
     /* 908E4 00190764 B2040292 */  lbu        $v0, 0x4B2($s0)
     /* 908E8 00190768 24104E00 */  and        $v0, $v0, $t6
     /* 908EC 0019076C 25104F00 */  or         $v0, $v0, $t7
-    /* 908F0 00190770 0092150C */  jal        func_00564800
+    /* 908F0 00190770 0092150C */  jal        Initialise__23CAEPedWeaponAudioEntityFP7CEntity
     /* 908F4 00190774 B20402A2 */   sb        $v0, 0x4B2($s0)
     /* 908F8 00190778 34010426 */  addiu      $a0, $s0, 0x134
     /* 908FC 0019077C 6472150C */  jal        func_0055C990
     /* 90900 00190780 2D280002 */   daddu     $a1, $s0, $zero
-    /* 90904 00190784 9880060C */  jal        func_001A0260
+    /* 90904 00190784 9880060C */  jal        GetPedTypeAcquaintances__8CPedTypeFi
     /* 90908 00190788 D805048E */   lw        $a0, 0x5D8($s0)
     /* 9090C 0019078C 2D300000 */  daddu      $a2, $zero, $zero
   .L00190790:
@@ -791,7 +791,7 @@ glabel func_0018FD10
     /* 90A9C 0019091C 04000624 */  addiu      $a2, $zero, 0x4
     /* 90AA0 00190920 B404028E */  lw         $v0, 0x4B4($s0)
     /* 90AA4 00190924 2D380000 */  daddu      $a3, $zero, $zero
-    /* 90AA8 00190928 9C7E110C */  jal        func_0045FA70
+    /* 90AA8 00190928 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 90AAC 0019092C 04004424 */   addiu     $a0, $v0, 0x4
     /* 90AB0 00190930 980700AE */  sw         $zero, 0x798($s0)
     /* 90AB4 00190934 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -820,11 +820,11 @@ glabel func_0018FD10
     /* 90B10 00190990 2D200002 */   daddu     $a0, $s0, $zero
     /* 90B14 00190994 1C004014 */  bnez       $v0, .L00190A08
     /* 90B18 00190998 2D200000 */   daddu     $a0, $zero, $zero
-    /* 90B1C 0019099C 3080060C */  jal        func_001A00C0
+    /* 90B1C 0019099C 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 90B20 001909A0 00000000 */   nop
     /* 90B24 001909A4 2D304000 */  daddu      $a2, $v0, $zero
     /* 90B28 001909A8 18050426 */  addiu      $a0, $s0, 0x518
-    /* 90B2C 001909AC 6480060C */  jal        func_001A0190
+    /* 90B2C 001909AC 6480060C */  jal        SetAsAcquaintance__13CAcquaintanceFiUi
     /* 90B30 001909B0 04000524 */   addiu     $a1, $zero, 0x4
     /* 90B34 001909B4 4C90090C */  jal        func_00264130
     /* 90B38 001909B8 FFFF0424 */   addiu     $a0, $zero, -0x1

@@ -93,7 +93,7 @@ glabel func_00146610
     /* 468C8 00146748 05000324 */  addiu      $v1, $zero, 0x5
     /* 468CC 0014674C 12008310 */  beq        $a0, $v1, .L00146798
     /* 468D0 00146750 00000000 */   nop
-    /* 468D4 00146754 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 468D4 00146754 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 468D8 00146758 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 468DC 0014675C 00008344 */  mtc1       $v1, $f0
     /* 468E0 00146760 C80481C6 */  lwc1       $f1, 0x4C8($s4)
@@ -177,7 +177,7 @@ glabel func_00146610
     /* 46A08 00146888 C40383AE */  sw         $v1, 0x3C4($s4)
     /* 46A0C 0014688C 00000000 */  nop
   .L00146890:
-    /* 46A10 00146890 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* 46A10 00146890 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 46A14 00146894 12006010 */  beqz       $v1, .L001468E0
     /* 46A18 00146898 00000000 */   nop
     /* 46A1C 0014689C 209C80C7 */  lwc1       $f0, %gp_rel(D_00664E10)($gp)
@@ -1391,7 +1391,7 @@ glabel func_00146610
     /* 47BAC 00147A2C E100412C */  sltiu      $at, $v0, 0xE1
     /* 47BB0 00147A30 31002010 */  beqz       $at, .L00147AF8
     /* 47BB4 00147A34 E0058426 */   addiu     $a0, $s4, 0x5E0
-    /* 47BB8 00147A38 AC89050C */  jal        func_001626B0
+    /* 47BB8 00147A38 AC89050C */  jal        SetEngineStatus__14CDamageManagerFUi
     /* 47BBC 00147A3C E1000524 */   addiu     $a1, $zero, 0xE1
     /* 47BC0 00147A40 400980AE */  sw         $zero, 0x940($s4)
     /* 47BC4 00147A44 DC00828E */  lw         $v0, 0xDC($s4)
@@ -1428,7 +1428,7 @@ glabel func_00146610
     /* 47C38 00147AB8 34080046 */  c.lt.s     $f1, $f0
     /* 47C3C 00147ABC 06000045 */  bc1f       .L00147AD8
     /* 47C40 00147AC0 E0058426 */   addiu     $a0, $s4, 0x5E0
-    /* 47C44 00147AC4 AC89050C */  jal        func_001626B0
+    /* 47C44 00147AC4 AC89050C */  jal        SetEngineStatus__14CDamageManagerFUi
     /* 47C48 00147AC8 C8000524 */   addiu     $a1, $zero, 0xC8
     /* 47C4C 00147ACC 0A000010 */  b          .L00147AF8
     /* 47C50 00147AD0 00000000 */   nop
@@ -1440,7 +1440,7 @@ glabel func_00146610
     /* 47C64 00147AE4 34080046 */  c.lt.s     $f1, $f0
     /* 47C68 00147AE8 03000045 */  bc1f       .L00147AF8
     /* 47C6C 00147AEC E0058426 */   addiu     $a0, $s4, 0x5E0
-    /* 47C70 00147AF0 AC89050C */  jal        func_001626B0
+    /* 47C70 00147AF0 AC89050C */  jal        SetEngineStatus__14CDamageManagerFUi
     /* 47C74 00147AF4 64000524 */   addiu     $a1, $zero, 0x64
   .L00147AF8:
     /* 47C78 00147AF8 A000BFDF */  ld         $ra, 0xA0($sp)

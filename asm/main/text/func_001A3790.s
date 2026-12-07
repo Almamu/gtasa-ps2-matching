@@ -53,7 +53,7 @@ glabel func_001A3790
     /* A39A8 001A3828 6868060C */  jal        func_0019A1A0
     /* A39AC 001A382C 2D202002 */   daddu     $a0, $s1, $zero
     /* A39B0 001A3830 2D200002 */  daddu      $a0, $s0, $zero
-    /* A39B4 001A3834 2C04050C */  jal        func_001410B0
+    /* A39B4 001A3834 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* A39B8 001A3838 2D284000 */   daddu     $a1, $v0, $zero
     /* A39BC 001A383C 20004484 */  lh         $a0, 0x20($v0)
     /* A39C0 001A3840 2D804000 */  daddu      $s0, $v0, $zero
@@ -87,7 +87,7 @@ glabel func_001A3790
     /* A3A2C 001A38AC 3400A2A0 */  sb         $v0, 0x34($a1)
   .L001A38B0:
     /* A3A30 001A38B0 1800248E */  lw         $a0, 0x18($s1)
-    /* A3A34 001A38B4 3409040C */  jal        func_001024D0
+    /* A3A34 001A38B4 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* A3A38 001A38B8 E0000524 */   addiu     $a1, $zero, 0xE0
     /* A3A3C 001A38BC 07004010 */  beqz       $v0, .L001A38DC
     /* A3A40 001A38C0 00000000 */   nop

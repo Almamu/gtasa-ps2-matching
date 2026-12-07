@@ -401,7 +401,7 @@ glabel func_0024E540
     /* 14EC80 0024EB00 040041E4 */  swc1       $f1, 0x4($v0)
     /* 14EC84 0024EB04 080040E4 */  swc1       $f0, 0x8($v0)
     /* 14EC88 0024EB08 1400058E */  lw         $a1, 0x14($s0)
-    /* 14EC8C 0024EB0C 400994C7 */  lwc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 14EC8C 0024EB0C 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14EC90 0024EB10 D03A040C */  jal        func_0010EB40
     /* 14EC94 0024EB14 9000A427 */   addiu     $a0, $sp, 0x90
     /* 14EC98 0024EB18 0000198E */  lw         $t9, 0x0($s0)
@@ -543,7 +543,7 @@ glabel func_0024E540
     /* 14EE9C 0024ED1C 02001546 */  mul.s      $f0, $f0, $f21
     /* 14EEA0 0024ED20 2D200002 */  daddu      $a0, $s0, $zero
     /* 14EEA4 0024ED24 CC33090C */  jal        func_0024CF30
-    /* 14EEA8 0024ED28 400980E7 */   swc1      $f0, %gp_rel(D_0066BB30)($gp)
+    /* 14EEA8 0024ED28 400980E7 */   swc1      $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14EEAC 0024ED2C 803C090C */  jal        func_0024F200
     /* 14EEB0 0024ED30 2D200002 */   daddu     $a0, $s0, $zero
     /* 14EEB4 0024ED34 20004010 */  beqz       $v0, .L0024EDB8
@@ -573,7 +573,7 @@ glabel func_0024E540
     /* 14EF10 0024ED90 1400048E */  lw         $a0, 0x14($s0)
     /* 14EF14 0024ED94 7C3B040C */  jal        func_0010EDF0
     /* 14EF18 0024ED98 9000A527 */   addiu     $a1, $sp, 0x90
-    /* 14EF1C 0024ED9C 400994E7 */  swc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 14EF1C 0024ED9C 400994E7 */  swc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14EF20 0024EDA0 9000A427 */  addiu      $a0, $sp, 0x90
     /* 14EF24 0024EDA4 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 14EF28 0024EDA8 E83A040C */  jal        func_0010EBA0
@@ -607,7 +607,7 @@ glabel func_0024E540
     /* 14EF90 0024EE10 1400048E */  lw         $a0, 0x14($s0)
     /* 14EF94 0024EE14 7C3B040C */  jal        func_0010EDF0
     /* 14EF98 0024EE18 9000A527 */   addiu     $a1, $sp, 0x90
-    /* 14EF9C 0024EE1C 400994E7 */  swc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 14EF9C 0024EE1C 400994E7 */  swc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14EFA0 0024EE20 02000224 */  addiu      $v0, $zero, 0x2
     /* 14EFA4 0024EE24 36000392 */  lbu        $v1, 0x36($s0)
     /* 14EFA8 0024EE28 07006330 */  andi       $v1, $v1, 0x7

@@ -14,7 +14,7 @@ glabel func_0010B7C0
     /* B944 0010B7C4 1000BFFF */  sd         $ra, 0x10($sp)
     /* B948 0010B7C8 0000B07F */  sq         $s0, 0x0($sp)
     /* B94C 0010B7CC 2D808000 */  daddu      $s0, $a0, $zero
-    /* B950 0010B7D0 A858130C */  jal        func_004D62A0
+    /* B950 0010B7D0 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* B954 0010B7D4 2D20A000 */   daddu     $a0, $a1, $zero
     /* B958 0010B7D8 0800048E */  lw         $a0, 0x8($s0)
     /* B95C 0010B7DC 2A080400 */  slt        $at, $zero, $a0

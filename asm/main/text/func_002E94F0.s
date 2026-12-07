@@ -112,7 +112,7 @@ glabel func_002E94F0
     /* 1E97E0 002E9660 6080090C */  jal        func_00260180
     /* 1E97E4 002E9664 2D206002 */   daddu     $a0, $s3, $zero
     /* 1E97E8 002E9668 0000058E */  lw         $a1, 0x0($s0)
-    /* 1E97EC 002E966C EC7E090C */  jal        func_0025FBB0
+    /* 1E97EC 002E966C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 1E97F0 002E9670 2D20C002 */   daddu     $a0, $s6, $zero
     /* 1E97F4 002E9674 00000000 */  nop
   .L002E9678:

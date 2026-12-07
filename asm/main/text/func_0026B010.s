@@ -54,7 +54,7 @@ glabel func_0026B010
     /* 16B230 0026B0B0 6080090C */  jal        func_00260180
     /* 16B234 0026B0B4 2D200002 */   daddu     $a0, $s0, $zero
     /* 16B238 0026B0B8 1400058E */  lw         $a1, 0x14($s0)
-    /* 16B23C 0026B0BC EC7E090C */  jal        func_0025FBB0
+    /* 16B23C 0026B0BC EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 16B240 0026B0C0 04000426 */   addiu     $a0, $s0, 0x4
   .L0026B0C4:
     /* 16B244 0026B0C4 1400028E */  lw         $v0, 0x14($s0)
@@ -122,7 +122,7 @@ glabel func_0026B010
     /* 16B32C 0026B1AC 6080090C */  jal        func_00260180
     /* 16B330 0026B1B0 00000000 */   nop
     /* 16B334 0026B1B4 1400458E */  lw         $a1, 0x14($s2)
-    /* 16B338 0026B1B8 EC7E090C */  jal        func_0025FBB0
+    /* 16B338 0026B1B8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 16B33C 0026B1BC 04004426 */   addiu     $a0, $s2, 0x4
   .L0026B1C0:
     /* 16B340 0026B1C0 1400428E */  lw         $v0, 0x14($s2)
@@ -140,10 +140,10 @@ glabel func_0026B010
     /* 16B36C 0026B1EC 0AED140C */  jal        func_0053B428
     /* 16B370 0026B1F0 07030046 */   neg.s     $f12, $f0
     /* 16B374 0026B1F4 06050046 */  mov.s      $f20, $f0
-    /* 16B378 0026B1F8 9AEC140C */  jal        func_0053B268
+    /* 16B378 0026B1F8 9AEC140C */  jal        sinf
     /* 16B37C 0026B1FC 06A30046 */   mov.s     $f12, $f20
     /* 16B380 0026B200 700880E7 */  swc1       $f0, %gp_rel(D_0066BA60)($gp)
-    /* 16B384 0026B204 CEEB140C */  jal        func_0053AF38
+    /* 16B384 0026B204 CEEB140C */  jal        cosf
     /* 16B388 0026B208 06A30046 */   mov.s     $f12, $f20
     /* 16B38C 0026B20C 740880E7 */  swc1       $f0, %gp_rel(D_0066BA64)($gp)
     /* 16B390 0026B210 13000010 */  b          .L0026B260
@@ -163,10 +163,10 @@ glabel func_0026B010
     /* 16B3C0 0026B240 40E620C4 */  lwc1       $f0, %lo(D_006FE640)($at)
     /* 16B3C4 0026B244 6C0880E7 */  swc1       $f0, %gp_rel(D_0066BA5C)($gp)
   .L0026B248:
-    /* 16B3C8 0026B248 9AEC140C */  jal        func_0053B268
+    /* 16B3C8 0026B248 9AEC140C */  jal        sinf
     /* 16B3CC 0026B24C 06030046 */   mov.s     $f12, $f0
     /* 16B3D0 0026B250 6C088CC7 */  lwc1       $f12, %gp_rel(D_0066BA5C)($gp)
-    /* 16B3D4 0026B254 CEEB140C */  jal        func_0053AF38
+    /* 16B3D4 0026B254 CEEB140C */  jal        cosf
     /* 16B3D8 0026B258 700880E7 */   swc1      $f0, %gp_rel(D_0066BA60)($gp)
     /* 16B3DC 0026B25C 740880E7 */  swc1       $f0, %gp_rel(D_0066BA64)($gp)
   .L0026B260:

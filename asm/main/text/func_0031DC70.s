@@ -79,13 +79,13 @@ glabel func_0031DC70
     /* 21DEEC 0031DD6C 40A00146 */  add.s      $f1, $f20, $f1
     /* 21DEF0 0031DD70 00000146 */  add.s      $f0, $f0, $f1
     /* 21DEF4 0031DD74 06B30046 */  mov.s      $f12, $f22
-    /* 21DEF8 0031DD78 CEEB140C */  jal        func_0053AF38
+    /* 21DEF8 0031DD78 CEEB140C */  jal        cosf
     /* 21DEFC 0031DD7C 000040E6 */   swc1      $f0, 0x0($s2)
     /* 21DF00 0031DD80 000081C6 */  lwc1       $f1, 0x0($s4)
     /* 21DF04 0031DD84 02A80046 */  mul.s      $f0, $f21, $f0
     /* 21DF08 0031DD88 00080046 */  add.s      $f0, $f1, $f0
     /* 21DF0C 0031DD8C 06B30046 */  mov.s      $f12, $f22
-    /* 21DF10 0031DD90 9AEC140C */  jal        func_0053B268
+    /* 21DF10 0031DD90 9AEC140C */  jal        sinf
     /* 21DF14 0031DD94 000080E6 */   swc1      $f0, 0x0($s4)
     /* 21DF18 0031DD98 040081C6 */  lwc1       $f1, 0x4($s4)
     /* 21DF1C 0031DD9C E000A427 */  addiu      $a0, $sp, 0xE0
@@ -136,7 +136,7 @@ glabel func_0031DC70
     /* 21DFD0 0031DE50 040061C6 */  lwc1       $f1, 0x4($s3)
     /* 21DFD4 0031DE54 040080C6 */  lwc1       $f0, 0x4($s4)
     /* 21DFD8 0031DE58 011B0246 */  sub.s      $f12, $f3, $f2
-    /* 21DFDC 0031DE5C 8014090C */  jal        func_00245200
+    /* 21DFDC 0031DE5C 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* 21DFE0 0031DE60 410B0046 */   sub.s     $f13, $f1, $f0
     /* 21DFE4 0031DE64 0000C0E6 */  swc1       $f0, 0x0($s6)
     /* 21DFE8 0031DE68 FFFF0134 */  ori        $at, $zero, 0xFFFF
@@ -173,7 +173,7 @@ glabel func_0031DC70
     /* 21E05C 0031DEDC 2D288002 */  daddu      $a1, $s4, $zero
     /* 21E060 0031DEE0 2D300000 */  daddu      $a2, $zero, $zero
     /* 21E064 0031DEE4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 21E068 0031DEE8 38B1040C */  jal        func_0012C4E0
+    /* 21E068 0031DEE8 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 21E06C 0031DEEC FF000824 */   addiu     $t0, $zero, 0xFF
     /* 21E070 0031DEF0 2D208002 */  daddu      $a0, $s4, $zero
     /* 21E074 0031DEF4 0001A527 */  addiu      $a1, $sp, 0x100

@@ -17,7 +17,7 @@ glabel func_0022F9A0
     /* 12FB30 0022F9B0 2D808000 */   daddu     $s0, $a0, $zero
     /* 12FB34 0022F9B4 0C004010 */  beqz       $v0, .L0022F9E8
     /* 12FB38 0022F9B8 00000000 */   nop
-    /* 12FB3C 0022F9BC 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 12FB3C 0022F9BC 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 12FB40 0022F9C0 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 12FB44 0022F9C4 00088244 */  mtc1       $v0, $f1
     /* 12FB48 0022F9C8 2D200002 */  daddu      $a0, $s0, $zero

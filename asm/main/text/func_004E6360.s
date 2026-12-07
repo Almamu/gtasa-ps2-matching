@@ -59,7 +59,7 @@ glabel func_004E6360
     /* 3E658C 004E640C 0800528C */  lw         $s2, 0x8($v0)
     /* 3E6590 004E6410 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E6594 004E6414 0C00258E */  lw         $a1, 0xC($s1)
-    /* 3E6598 004E6418 54CE110C */  jal        func_00473950
+    /* 3E6598 004E6418 54CE110C */  jal        DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 3E659C 004E641C 2D300000 */   daddu     $a2, $zero, $zero
     /* 3E65A0 004E6420 3C000424 */  addiu      $a0, $zero, 0x3C
     /* 3E65A4 004E6424 4000A0AF */  sw         $zero, 0x40($sp)

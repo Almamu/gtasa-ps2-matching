@@ -31,7 +31,7 @@ glabel func_0028EB00
     /* 18ECC8 0028EB48 2D884000 */   daddu     $s1, $v0, $zero
     /* 18ECCC 0028EB4C 3E000016 */  bnez       $s0, .L0028EC48
     /* 18ECD0 0028EB50 00000000 */   nop
-    /* 18ECD4 0028EB54 72D40C0C */  jal        func_003351C8
+    /* 18ECD4 0028EB54 72D40C0C */  jal        RwMatrixCreate
     /* 18ECD8 0028EB58 00000000 */   nop
     /* 18ECDC 0028EB5C 100022C6 */  lwc1       $f2, 0x10($s1)
     /* 18ECE0 0028EB60 140021C6 */  lwc1       $f1, 0x14($s1)

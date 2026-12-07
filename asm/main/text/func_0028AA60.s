@@ -27,7 +27,7 @@ glabel func_0028AA60
     /* 18AC18 0028AA98 3F140200 */  dsra32     $v0, $v0, 16
     /* 18AC1C 0028AA9C 04004018 */  blez       $v0, .L0028AAB0
     /* 18AC20 0028AAA0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 18AC24 0028AAA4 3806040C */  jal        func_001018E0
+    /* 18AC24 0028AAA4 3806040C */  jal        __dl__FPv
     /* 18AC28 0028AAA8 00000000 */   nop
     /* 18AC2C 0028AAAC 00000000 */  nop
   .L0028AAB0:

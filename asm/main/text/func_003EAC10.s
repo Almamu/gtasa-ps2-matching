@@ -51,7 +51,7 @@ glabel func_003EAC10
     /* 2EAE18 003EAC98 2D300000 */  daddu      $a2, $zero, $zero
     /* 2EAE1C 003EAC9C 2D380000 */  daddu      $a3, $zero, $zero
     /* 2EAE20 003EACA0 FF000824 */  addiu      $t0, $zero, 0xFF
-    /* 2EAE24 003EACA4 38B1040C */  jal        func_0012C4E0
+    /* 2EAE24 003EACA4 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 2EAE28 003EACA8 0C005226 */   addiu     $s2, $s2, 0xC
     /* 2EAE2C 003EACAC 1400028E */  lw         $v0, 0x14($s0)
     /* 2EAE30 003EACB0 02004010 */  beqz       $v0, .L003EACBC

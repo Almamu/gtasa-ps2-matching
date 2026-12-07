@@ -58,7 +58,7 @@ glabel func_0049A690
     /* 39A8B4 0049A734 6080090C */  jal        func_00260180
     /* 39A8B8 0049A738 00000000 */   nop
     /* 39A8BC 0049A73C 1400858E */  lw         $a1, 0x14($s4)
-    /* 39A8C0 0049A740 EC7E090C */  jal        func_0025FBB0
+    /* 39A8C0 0049A740 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 39A8C4 0049A744 04008426 */   addiu     $a0, $s4, 0x4
   .L0049A748:
     /* 39A8C8 0049A748 1400858E */  lw         $a1, 0x14($s4)
@@ -105,7 +105,7 @@ glabel func_0049A690
     /* 39A968 0049A7E8 01006792 */  lbu        $a3, 0x1($s3)
     /* 39A96C 0049A7EC 02006892 */  lbu        $t0, 0x2($s3)
     /* 39A970 0049A7F0 24006EC6 */  lwc1       $f14, 0x24($s3)
-    /* 39A974 0049A7F4 80F70B0C */  jal        func_002FDE00
+    /* 39A974 0049A7F4 80F70B0C */  jal        SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVectorbffff
     /* 39A978 0049A7F8 70006B26 */   addiu     $t3, $s3, 0x70
     /* 39A97C 0049A7FC 16000010 */  b          .L0049A858
     /* 39A980 0049A800 00000000 */   nop
@@ -128,7 +128,7 @@ glabel func_0049A690
     /* 39A9C0 0049A840 64006A26 */  addiu      $t2, $s3, 0x64
     /* 39A9C4 0049A844 466C0046 */  mov.s      $f17, $f13
     /* 39A9C8 0049A848 70006B26 */  addiu      $t3, $s3, 0x70
-    /* 39A9CC 0049A84C 80F70B0C */  jal        func_002FDE00
+    /* 39A9CC 0049A84C 80F70B0C */  jal        SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVectorbffff
     /* 39A9D0 0049A850 067C0046 */   mov.s     $f16, $f15
     /* 39A9D4 0049A854 00000000 */  nop
   .L0049A858:

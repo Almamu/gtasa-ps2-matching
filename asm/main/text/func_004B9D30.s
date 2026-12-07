@@ -77,10 +77,10 @@ glabel func_004B9D30
     /* 3B9FA0 004B9E20 1401B027 */  addiu      $s0, $sp, 0x114
     /* 3B9FA4 004B9E24 00000000 */  nop
   .L004B9E28:
-    /* 3B9FA8 004B9E28 8500043C */  lui        $a0, %hi(D_00856470)
+    /* 3B9FA8 004B9E28 8500043C */  lui        $a0, %hi(aBirds__6CBirds)
     /* 3B9FAC 004B9E2C 2D280000 */  daddu      $a1, $zero, $zero
     /* 3B9FB0 004B9E30 03000010 */  b          .L004B9E40
-    /* 3B9FB4 004B9E34 70648424 */   addiu     $a0, $a0, %lo(D_00856470)
+    /* 3B9FB4 004B9E34 70648424 */   addiu     $a0, $a0, %lo(aBirds__6CBirds)
   .L004B9E38:
     /* 3B9FB8 004B9E38 44008424 */  addiu      $a0, $a0, 0x44
     /* 3B9FBC 004B9E3C 0100A524 */  addiu      $a1, $a1, 0x1
@@ -97,9 +97,9 @@ glabel func_004B9D30
     /* 3B9FE0 004B9E60 00000000 */   nop
     /* 3B9FE4 004B9E64 3001A0C7 */  lwc1       $f0, 0x130($sp)
     /* 3B9FE8 004B9E68 00190500 */  sll        $v1, $a1, 4
-    /* 3B9FEC 004B9E6C 8500023C */  lui        $v0, %hi(D_00856470)
+    /* 3B9FEC 004B9E6C 8500023C */  lui        $v0, %hi(aBirds__6CBirds)
     /* 3B9FF0 004B9E70 21186500 */  addu       $v1, $v1, $a1
-    /* 3B9FF4 004B9E74 70644224 */  addiu      $v0, $v0, %lo(D_00856470)
+    /* 3B9FF4 004B9E74 70644224 */  addiu      $v0, $v0, %lo(aBirds__6CBirds)
     /* 3B9FF8 004B9E78 80180300 */  sll        $v1, $v1, 2
     /* 3B9FFC 004B9E7C 21904300 */  addu       $s2, $v0, $v1
     /* 3BA000 004B9E80 1001A427 */  addiu      $a0, $sp, 0x110
@@ -424,9 +424,9 @@ glabel func_004B9D30
     /* 3BA4E8 004BA368 300040E6 */  swc1       $f0, 0x30($s2)
     /* 3BA4EC 004BA36C 2C0043AE */  sw         $v1, 0x2C($s2)
   .L004BA370:
-    /* 3BA4F0 004BA370 0014838F */  lw         $v1, %gp_rel(D_0066C5F0)($gp)
+    /* 3BA4F0 004BA370 0014838F */  lw         $v1, %gp_rel(NumberOfBirds__6CBirds)($gp)
     /* 3BA4F4 004BA374 01006324 */  addiu      $v1, $v1, 0x1
-    /* 3BA4F8 004BA378 001483AF */  sw         $v1, %gp_rel(D_0066C5F0)($gp)
+    /* 3BA4F8 004BA378 001483AF */  sw         $v1, %gp_rel(NumberOfBirds__6CBirds)($gp)
     /* 3BA4FC 004BA37C 00000000 */  nop
   .L004BA380:
     /* 3BA500 004BA380 DC00A38F */  lw         $v1, 0xDC($sp)

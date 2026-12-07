@@ -21,7 +21,7 @@ glabel func_0038C620
     /* 28C7C0 0038C640 0000428C */  lw         $v0, 0x0($v0)
     /* 28C7C4 0038C644 04008214 */  bne        $a0, $v0, .L0038C658
     /* 28C7C8 0038C648 2D100002 */   daddu     $v0, $s0, $zero
-    /* 28C7CC 0038C64C AA2D0E0C */  jal        func_0038B6A8
+    /* 28C7CC 0038C64C AA2D0E0C */  jal        RpWorldRemoveLight
     /* 28C7D0 0038C650 2D280002 */   daddu     $a1, $s0, $zero
   .L0038C654:
     /* 28C7D4 0038C654 2D100002 */  daddu      $v0, $s0, $zero

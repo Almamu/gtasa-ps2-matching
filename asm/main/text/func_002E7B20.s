@@ -138,7 +138,7 @@ glabel func_002E7B20
     /* 1E7E74 002E7CF4 0AD76334 */  ori        $v1, $v1, (0x3CA3D70A & 0xFFFF)
     /* 1E7E78 002E7CF8 0000E4C6 */  lwc1       $f4, 0x0($s7)
     /* 1E7E7C 002E7CFC 00288344 */  mtc1       $v1, $f5
-    /* 1E7E80 002E7D00 400987C7 */  lwc1       $f7, %gp_rel(D_0066BB30)($gp)
+    /* 1E7E80 002E7D00 400987C7 */  lwc1       $f7, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1E7E84 002E7D04 440061C6 */  lwc1       $f1, 0x44($s3)
     /* 1E7E88 002E7D08 02280046 */  mul.s      $f0, $f5, $f0
     /* 1E7E8C 002E7D0C 82280246 */  mul.s      $f2, $f5, $f2

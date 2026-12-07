@@ -51,7 +51,7 @@ glabel func_00156E40
   .L00156ED0:
     /* 57050 00156ED0 2D282002 */  daddu      $a1, $s1, $zero
     /* 57054 00156ED4 E0050426 */  addiu      $a0, $s0, 0x5E0
-    /* 57058 00156ED8 4889050C */  jal        func_00162520
+    /* 57058 00156ED8 4889050C */  jal        SetPanelStatus__14CDamageManagerFiUi
     /* 5705C 00156EDC 03000624 */   addiu     $a2, $zero, 0x3
     /* 57060 00156EE0 80101300 */  sll        $v0, $s3, 2
     /* 57064 00156EE4 2D200002 */  daddu      $a0, $s0, $zero

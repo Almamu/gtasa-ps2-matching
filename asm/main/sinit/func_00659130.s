@@ -19,7 +19,7 @@ glabel func_00659130
     /* 5592C8 00659148 7003A524 */  addiu      $a1, $a1, %lo(func_00260370)
     /* 5592CC 0065914C 60AAC624 */  addiu      $a2, $a2, %lo(func_0028AA60)
     /* 5592D0 00659150 BC010724 */  addiu      $a3, $zero, 0x1BC
-    /* 5592D4 00659154 1859150C */  jal        func_00556460
+    /* 5592D4 00659154 1859150C */  jal        __construct_array
     /* 5592D8 00659158 02000824 */   addiu     $t0, $zero, 0x2
     /* 5592DC 0065915C 1C45033C */  lui        $v1, (0x451C1CAE >> 16)
     /* 5592E0 00659160 2900053C */  lui        $a1, %hi(func_0028AA50)
@@ -51,7 +51,7 @@ glabel func_00659130
     /* 559348 006591C8 50AAA524 */  addiu      $a1, $a1, %lo(func_0028AA50)
     /* 55934C 006591CC E0A9C624 */  addiu      $a2, $a2, %lo(func_0028A9E0)
     /* 559350 006591D0 08000724 */  addiu      $a3, $zero, 0x8
-    /* 559354 006591D4 1859150C */  jal        func_00556460
+    /* 559354 006591D4 1859150C */  jal        __construct_array
     /* 559358 006591D8 40380824 */   addiu     $t0, $zero, 0x3840
     /* 55935C 006591DC 7200043C */  lui        $a0, %hi(D_00725C70)
     /* 559360 006591E0 2900053C */  lui        $a1, %hi(func_0028A990)
@@ -60,7 +60,7 @@ glabel func_00659130
     /* 55936C 006591EC 90A9A524 */  addiu      $a1, $a1, %lo(func_0028A990)
     /* 559370 006591F0 D0A8C624 */  addiu      $a2, $a2, %lo(func_0028A8D0)
     /* 559374 006591F4 0C000724 */  addiu      $a3, $zero, 0xC
-    /* 559378 006591F8 1859150C */  jal        func_00556460
+    /* 559378 006591F8 1859150C */  jal        __construct_array
     /* 55937C 006591FC 00010824 */   addiu     $t0, $zero, 0x100
     /* 559380 00659200 7200043C */  lui        $a0, %hi(D_00726870)
     /* 559384 00659204 2900053C */  lui        $a1, %hi(func_0028A8C0)
@@ -69,7 +69,7 @@ glabel func_00659130
     /* 559390 00659210 C0A8A524 */  addiu      $a1, $a1, %lo(func_0028A8C0)
     /* 559394 00659214 60A8C624 */  addiu      $a2, $a2, %lo(func_0028A860)
     /* 559398 00659218 04000724 */  addiu      $a3, $zero, 0x4
-    /* 55939C 0065921C 1859150C */  jal        func_00556460
+    /* 55939C 0065921C 1859150C */  jal        __construct_array
     /* 5593A0 00659220 84030824 */   addiu     $t0, $zero, 0x384
     /* 5593A4 00659224 7200043C */  lui        $a0, %hi(D_00727680)
     /* 5593A8 00659228 1600053C */  lui        $a1, %hi(func_0015ECC0)
@@ -79,7 +79,7 @@ glabel func_00659130
     /* 5593B8 00659238 30000724 */  addiu      $a3, $zero, 0x30
     /* 5593BC 0065923C 20000824 */  addiu      $t0, $zero, 0x20
     /* 5593C0 00659240 B40980AF */  sw         $zero, %gp_rel(D_0066BBA4)($gp)
-    /* 5593C4 00659244 1859150C */  jal        func_00556460
+    /* 5593C4 00659244 1859150C */  jal        __construct_array
     /* 5593C8 00659248 B80980AF */   sw        $zero, %gp_rel(D_0066BBA8)($gp)
     /* 5593CC 0065924C 7200043C */  lui        $a0, %hi(D_00727C80)
     /* 5593D0 00659250 1600053C */  lui        $a1, %hi(func_0015ECC0)
@@ -87,7 +87,7 @@ glabel func_00659130
     /* 5593D8 00659258 C0ECA524 */  addiu      $a1, $a1, %lo(func_0015ECC0)
     /* 5593DC 0065925C 2D300000 */  daddu      $a2, $zero, $zero
     /* 5593E0 00659260 30000724 */  addiu      $a3, $zero, 0x30
-    /* 5593E4 00659264 1859150C */  jal        func_00556460
+    /* 5593E4 00659264 1859150C */  jal        __construct_array
     /* 5593E8 00659268 20000824 */   addiu     $t0, $zero, 0x20
     /* 5593EC 0065926C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 5593F0 00659270 0800E003 */  jr         $ra

@@ -7,8 +7,8 @@
 nonmatching D_00601620
 
 dlabel D_00601620
-    /* 5017A0 00601620 E0051000 */ .word func_001005E0
+    /* 5017A0 00601620 E0051000 */ .word Malloc__10CMemoryMgrFUiUi
     /* 5017A4 00601624 80071000 */ .word func_00100780
-    /* 5017A8 00601628 50081000 */ .word func_00100850
+    /* 5017A8 00601628 50081000 */ .word Realloc__10CMemoryMgrFPvUiUi
     /* 5017AC 0060162C 100B1000 */ .word func_00100B10
 enddlabel D_00601620

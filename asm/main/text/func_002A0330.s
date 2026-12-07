@@ -11,7 +11,7 @@ nonmatching func_002A0330, 0x8
 
 glabel func_002A0330
     /* 1A04B0 002A0330 0800E003 */  jr         $ra
-    /* 1A04B4 002A0334 AC0A80A3 */   sb        $zero, %gp_rel(D_0066BC9C)($gp)
+    /* 1A04B4 002A0334 AC0A80A3 */   sb        $zero, %gp_rel(bOverrideRespawnBasePointForMission__8CRestart)($gp)
 endlabel func_002A0330
     /* 1A04B8 002A0338 00000000 */  nop
     /* 1A04BC 002A033C 00000000 */  nop

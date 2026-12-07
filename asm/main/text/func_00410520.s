@@ -26,7 +26,7 @@ glabel func_00410520
     /* 3106D4 00410554 6868060C */  jal        func_0019A1A0
     /* 3106D8 00410558 2D200002 */   daddu     $a0, $s0, $zero
     /* 3106DC 0041055C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3106E0 00410560 2C04050C */  jal        func_001410B0
+    /* 3106E0 00410560 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3106E4 00410564 2D284000 */   daddu     $a1, $v0, $zero
     /* 3106E8 00410568 07004010 */  beqz       $v0, .L00410588
     /* 3106EC 0041056C 00000000 */   nop
@@ -88,7 +88,7 @@ glabel func_00410520
     /* 3107BC 0041063C 6868060C */  jal        func_0019A1A0
     /* 3107C0 00410640 2D200002 */   daddu     $a0, $s0, $zero
     /* 3107C4 00410644 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3107C8 00410648 2C04050C */  jal        func_001410B0
+    /* 3107C8 00410648 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3107CC 0041064C 2D284000 */   daddu     $a1, $v0, $zero
     /* 3107D0 00410650 300022AE */  sw         $v0, 0x30($s1)
   .L00410654:
@@ -205,7 +205,7 @@ glabel func_00410520
     /* 310954 004107D4 80100200 */  sll        $v0, $v0, 2
     /* 310958 004107D8 21100202 */  addu       $v0, $s0, $v0
     /* 31095C 004107DC E005448C */  lw         $a0, 0x5E0($v0)
-    /* 310960 004107E0 2C04050C */  jal        func_001410B0
+    /* 310960 004107E0 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 310964 004107E4 01000524 */   addiu     $a1, $zero, 0x1
     /* 310968 004107E8 0C00458C */  lw         $a1, 0xC($v0)
     /* 31096C 004107EC E061060C */  jal        func_00198780
@@ -565,7 +565,7 @@ glabel func_00410520
     /* 310E94 00410D14 1D000010 */  b          .L00410D8C
     /* 310E98 00410D18 160022A6 */   sh        $v0, 0x16($s1)
   .L00410D1C:
-    /* 310E9C 00410D1C 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 310E9C 00410D1C 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 310EA0 00410D20 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 310EA4 00410D24 00188244 */  mtc1       $v0, $f3
     /* 310EA8 00410D28 7A44023C */  lui        $v0, (0x447A0000 >> 16)
@@ -657,7 +657,7 @@ glabel func_00410520
     /* 310FDC 00410E5C 16002286 */  lh         $v0, 0x16($s1)
     /* 310FE0 00410E60 2C00401C */  bgtz       $v0, .L00410F14
     /* 310FE4 00410E64 00000000 */   nop
-    /* 310FE8 00410E68 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 310FE8 00410E68 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 310FEC 00410E6C 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 310FF0 00410E70 00188244 */  mtc1       $v0, $f3
     /* 310FF4 00410E74 7A44023C */  lui        $v0, (0x447A0000 >> 16)

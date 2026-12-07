@@ -28,7 +28,7 @@ glabel func_004639B0
     /* 363B6C 004639EC 140060AC */  sw         $zero, 0x14($v1)
     /* 363B70 004639F0 1800648E */  lw         $a0, 0x18($s3)
     /* 363B74 004639F4 0C05658E */  lw         $a1, 0x50C($s3)
-    /* 363B78 004639F8 0820040C */  jal        func_00108020
+    /* 363B78 004639F8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 363B7C 004639FC 03000624 */   addiu     $a2, $zero, 0x3
     /* 363B80 00463A00 52000010 */  b          .L00463B4C
     /* 363B84 00463A04 01001164 */   daddiu    $s1, $zero, 0x1
@@ -38,7 +38,7 @@ glabel func_004639B0
     /* 363B90 00463A10 FF002332 */   andi      $v1, $s1, 0xFF
     /* 363B94 00463A14 B404628E */  lw         $v0, 0x4B4($s3)
     /* 363B98 00463A18 2D280000 */  daddu      $a1, $zero, $zero
-    /* 363B9C 00463A1C C07F110C */  jal        func_0045FF00
+    /* 363B9C 00463A1C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 363BA0 00463A20 04004424 */   addiu     $a0, $v0, 0x4
     /* 363BA4 00463A24 48004010 */  beqz       $v0, .L00463B48
     /* 363BA8 00463A28 00000000 */   nop
@@ -65,7 +65,7 @@ glabel func_004639B0
     /* 363BF8 00463A78 00000000 */   nop
     /* 363BFC 00463A7C B404628E */  lw         $v0, 0x4B4($s3)
     /* 363C00 00463A80 2D280000 */  daddu      $a1, $zero, $zero
-    /* 363C04 00463A84 C07F110C */  jal        func_0045FF00
+    /* 363C04 00463A84 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 363C08 00463A88 04004424 */   addiu     $a0, $v0, 0x4
     /* 363C0C 00463A8C 0000598C */  lw         $t9, 0x0($v0)
     /* 363C10 00463A90 1800398F */  lw         $t9, 0x18($t9)
@@ -82,7 +82,7 @@ glabel func_004639B0
   .L00463ABC:
     /* 363C3C 00463ABC B404628E */  lw         $v0, 0x4B4($s3)
     /* 363C40 00463AC0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 363C44 00463AC4 C07F110C */  jal        func_0045FF00
+    /* 363C44 00463AC4 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 363C48 00463AC8 04004424 */   addiu     $a0, $v0, 0x4
     /* 363C4C 00463ACC 0000598C */  lw         $t9, 0x0($v0)
     /* 363C50 00463AD0 2D300002 */  daddu      $a2, $s0, $zero
@@ -98,13 +98,13 @@ glabel func_004639B0
   .L00463AF4:
     /* 363C74 00463AF4 B404628E */  lw         $v0, 0x4B4($s3)
     /* 363C78 00463AF8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 363C7C 00463AFC C07F110C */  jal        func_0045FF00
+    /* 363C7C 00463AFC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 363C80 00463B00 04004424 */   addiu     $a0, $v0, 0x4
     /* 363C84 00463B04 0E004010 */  beqz       $v0, .L00463B40
     /* 363C88 00463B08 01001164 */   daddiu    $s1, $zero, 0x1
     /* 363C8C 00463B0C B404628E */  lw         $v0, 0x4B4($s3)
     /* 363C90 00463B10 2D280000 */  daddu      $a1, $zero, $zero
-    /* 363C94 00463B14 C07F110C */  jal        func_0045FF00
+    /* 363C94 00463B14 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 363C98 00463B18 04004424 */   addiu     $a0, $v0, 0x4
     /* 363C9C 00463B1C 0000598C */  lw         $t9, 0x0($v0)
     /* 363CA0 00463B20 2D300002 */  daddu      $a2, $s0, $zero
@@ -196,12 +196,12 @@ glabel func_004639B0
     /* 363DD4 00463C54 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 363DD8 00463C58 D069080C */  jal        func_0021A740
     /* 363DDC 00463C5C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 363DE0 00463C60 BCFD040C */  jal        func_0013F6F0
+    /* 363DE0 00463C60 BCFD040C */  jal        ClearCrossHair__14CWeaponEffectsFi
     /* 363DE4 00463C64 D805648E */   lw        $a0, 0x5D8($s3)
     /* 363DE8 00463C68 5C07648E */  lw         $a0, 0x75C($s3)
     /* 363DEC 00463C6C 03008010 */  beqz       $a0, .L00463C7C
     /* 363DF0 00463C70 5C076526 */   addiu     $a1, $s3, 0x75C
-    /* 363DF4 00463C74 10AF0B0C */  jal        func_002EBC40
+    /* 363DF4 00463C74 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 363DF8 00463C78 00000000 */   nop
   .L00463C7C:
     /* 363DFC 00463C7C 5C0760AE */  sw         $zero, 0x75C($s3)

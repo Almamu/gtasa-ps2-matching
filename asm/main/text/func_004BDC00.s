@@ -303,9 +303,9 @@ glabel func_004BDC00
     /* 3BE198 004BE018 D000ACC7 */  lwc1       $f12, 0xD0($sp)
     /* 3BE19C 004BE01C 0000CDC7 */  lwc1       $f13, 0x0($fp)
     /* 3BE1A0 004BE020 00708044 */  mtc1       $zero, $f14
-    /* 3BE1A4 004BE024 D013090C */  jal        func_00244F40
+    /* 3BE1A4 004BE024 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3BE1A8 004BE028 C6730046 */   mov.s     $f15, $f14
-    /* 3BE1AC 004BE02C 4C14090C */  jal        func_00245130
+    /* 3BE1AC 004BE02C 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3BE1B0 004BE030 06030046 */   mov.s     $f12, $f0
     /* 3BE1B4 004BE034 B404248E */  lw         $a0, 0x4B4($s1)
     /* 3BE1B8 004BE038 06050046 */  mov.s      $f20, $f0
@@ -322,7 +322,7 @@ glabel func_004BDC00
     /* 3BE1E4 004BE064 1400248E */  lw         $a0, 0x14($s1)
     /* 3BE1E8 004BE068 05008010 */  beqz       $a0, .L004BE080
     /* 3BE1EC 004BE06C 06A30046 */   mov.s     $f12, $f20
-    /* 3BE1F0 004BE070 043C040C */  jal        func_0010F010
+    /* 3BE1F0 004BE070 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 3BE1F4 004BE074 00000000 */   nop
     /* 3BE1F8 004BE078 03000010 */  b          .L004BE088
     /* 3BE1FC 004BE07C 00000000 */   nop

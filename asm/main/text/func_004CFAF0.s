@@ -30,7 +30,7 @@ glabel func_004CFAF0
   .L004CFB30:
     /* 3CFCB0 004CFB30 1400828C */  lw         $v0, 0x14($a0)
     /* 3CFCB4 004CFB34 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3CFCB8 004CFB38 7801040C */  jal        func_001005E0
+    /* 3CFCB8 004CFB38 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 3CFCBC 004CFB3C 80200200 */   sll       $a0, $v0, 2
     /* 3CFCC0 004CFB40 000002AE */  sw         $v0, 0x0($s0)
     /* 3CFCC4 004CFB44 0000028E */  lw         $v0, 0x0($s0)

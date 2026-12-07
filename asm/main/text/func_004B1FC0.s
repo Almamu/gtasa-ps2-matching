@@ -90,13 +90,13 @@ glabel func_004B1FC0
     /* 3B2270 004B20F0 BC00A38F */   lw        $v1, 0xBC($sp)
   .L004B20F4:
     /* 3B2274 004B20F4 F4010224 */  addiu      $v0, $zero, 0x1F4
-    /* 3B2278 004B20F8 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3B2278 004B20F8 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3B227C 004B20FC 0000A2FF */  sd         $v0, 0x0($sp)
     /* 3B2280 004B2100 6200053C */  lui        $a1, %hi(D_00625F20)
     /* 3B2284 004B2104 03000224 */  addiu      $v0, $zero, 0x3
     /* 3B2288 004B2108 2D300002 */  daddu      $a2, $s0, $zero
     /* 3B228C 004B210C 0800A2FF */  sd         $v0, 0x8($sp)
-    /* 3B2290 004B2110 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 3B2290 004B2110 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3B2294 004B2114 803E023C */  lui        $v0, (0x3E800000 >> 16)
     /* 3B2298 004B2118 1000A0FF */  sd         $zero, 0x10($sp)
     /* 3B229C 004B211C 00608244 */  mtc1       $v0, $f12

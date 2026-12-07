@@ -11,7 +11,7 @@ nonmatching func_008A1580, 0xC
 
 glabel func_008A1580
     /* 13C00 008A1580 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 13C04 008A1584 78010408 */  j          func_001005E0
+    /* 13C04 008A1584 78010408 */  j          Malloc__10CMemoryMgrFUiUi
     /* 13C08 008A1588 2D280000 */   daddu     $a1, $zero, $zero
 endlabel func_008A1580
     /* 13C0C 008A158C 00000000 */  nop

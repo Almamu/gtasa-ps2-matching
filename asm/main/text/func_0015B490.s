@@ -91,7 +91,7 @@ glabel func_0015B490
     /* 5B734 0015B5B4 46A30046 */  mov.s      $f13, $f20
     /* 5B738 0015B5B8 2D280000 */  daddu      $a1, $zero, $zero
     /* 5B73C 0015B5BC 86C30046 */  mov.s      $f14, $f24
-    /* 5B740 0015B5C0 6003060C */  jal        func_00180D80
+    /* 5B740 0015B5C0 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 5B744 0015B5C4 2D300000 */   daddu     $a2, $zero, $zero
     /* 5B748 0015B5C8 2D004010 */  beqz       $v0, .L0015B680
     /* 5B74C 0015B5CC 00000000 */   nop

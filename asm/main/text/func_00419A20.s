@@ -28,14 +28,14 @@ glabel func_00419A20
     /* 319BD8 00419A58 18002CC6 */  lwc1       $f12, 0x18($s1)
     /* 319BDC 00419A5C 0800258E */  lw         $a1, 0x8($s1)
     /* 319BE0 00419A60 0C00268E */  lw         $a2, 0xC($s1)
-    /* 319BE4 00419A64 0820040C */  jal        func_00108020
+    /* 319BE4 00419A64 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 319BE8 00419A68 1800048E */   lw        $a0, 0x18($s0)
     /* 319BEC 00419A6C 240022AE */  sw         $v0, 0x24($s1)
   .L00419A70:
     /* 319BF0 00419A70 2400248E */  lw         $a0, 0x24($s1)
     /* 319BF4 00419A74 4200053C */  lui        $a1, %hi(func_00419AE0)
     /* 319BF8 00419A78 E09AA524 */  addiu      $a1, $a1, %lo(func_00419AE0)
-    /* 319BFC 00419A7C D02A040C */  jal        func_0010AB40
+    /* 319BFC 00419A7C D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 319C00 00419A80 2D302002 */   daddu     $a2, $s1, $zero
     /* 319C04 00419A84 2400238E */  lw         $v1, 0x24($s1)
     /* 319C08 00419A88 00008044 */  mtc1       $zero, $f0

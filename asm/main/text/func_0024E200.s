@@ -74,7 +74,7 @@ glabel func_0024E200
     /* 14E470 0024E2F0 DC00048E */  lw         $a0, 0xDC($s0)
     /* 14E474 0024E2F4 04008010 */  beqz       $a0, .L0024E308
     /* 14E478 0024E2F8 DC000526 */   addiu     $a1, $s0, 0xDC
-    /* 14E47C 0024E2FC 10AF0B0C */  jal        func_002EBC40
+    /* 14E47C 0024E2FC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 14E480 0024E300 00000000 */   nop
     /* 14E484 0024E304 00000000 */  nop
   .L0024E308:
@@ -103,7 +103,7 @@ glabel func_0024E200
     /* 14E4DC 0024E35C FE170200 */  dsrl32     $v0, $v0, 31
     /* 14E4E0 0024E360 17004010 */  beqz       $v0, .L0024E3C0
     /* 14E4E4 0024E364 00000000 */   nop
-    /* 14E4E8 0024E368 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 14E4E8 0024E368 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14E4EC 0024E36C 03BC023C */  lui        $v0, (0xBC03126F >> 16)
     /* 14E4F0 0024E370 8C0000C6 */  lwc1       $f0, 0x8C($s0)
     /* 14E4F4 0024E374 6F124234 */  ori        $v0, $v0, (0xBC03126F & 0xFFFF)
@@ -130,7 +130,7 @@ glabel func_0024E200
     /* 14E544 0024E3C4 01004230 */  andi       $v0, $v0, 0x1
     /* 14E548 0024E3C8 09004010 */  beqz       $v0, .L0024E3F0
     /* 14E54C 0024E3CC 00000000 */   nop
-    /* 14E550 0024E3D0 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 14E550 0024E3D0 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14E554 0024E3D4 033C023C */  lui        $v0, (0x3C03126F >> 16)
     /* 14E558 0024E3D8 6F124234 */  ori        $v0, $v0, (0x3C03126F & 0xFFFF)
     /* 14E55C 0024E3DC 00088244 */  mtc1       $v0, $f1

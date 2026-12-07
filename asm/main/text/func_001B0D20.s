@@ -92,11 +92,11 @@ glabel func_001B0D20
     /* B0FCC 001B0E4C 03000224 */  addiu      $v0, $zero, 0x3
     /* B0FD0 001B0E50 07006214 */  bne        $v1, $v0, .L001B0E70
     /* B0FD4 001B0E54 00000000 */   nop
-    /* B0FD8 001B0E58 60038297 */  lhu        $v0, %gp_rel(D_0066B550)($gp)
+    /* B0FD8 001B0E58 60038297 */  lhu        $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* B0FDC 001B0E5C 04004018 */  blez       $v0, .L001B0E70
     /* B0FE0 001B0E60 00000000 */   nop
     /* B0FE4 001B0E64 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* B0FE8 001B0E68 600382A7 */  sh         $v0, %gp_rel(D_0066B550)($gp)
+    /* B0FE8 001B0E68 600382A7 */  sh         $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* B0FEC 001B0E6C 00000000 */  nop
   .L001B0E70:
     /* B0FF0 001B0E70 40D7060C */  jal        func_001B5D00

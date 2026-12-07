@@ -13,7 +13,7 @@ glabel func_002A2550
     /* 1A26D0 002A2550 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1A26D4 002A2554 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1A26D8 002A2558 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1A26DC 002A255C 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 1A26DC 002A255C 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 1A26E0 002A2560 03004010 */  beqz       $v0, .L002A2570
     /* 1A26E4 002A2564 2D100000 */   daddu     $v0, $zero, $zero
     /* 1A26E8 002A2568 47000010 */  b          .L002A2688

@@ -18,13 +18,13 @@ glabel func_0044F9D0
     /* 34FB64 0044F9E4 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 34FB68 0044F9E8 0A006010 */  beqz       $v1, .L0044FA14
     /* 34FB6C 0044F9EC 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 34FB70 0044F9F0 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 34FB70 0044F9F0 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 34FB74 0044F9F4 CCEB130C */  jal        func_004FAF30
-    /* 34FB78 0044F9F8 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 34FB78 0044F9F8 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 34FB7C 0044F9FC 05004010 */  beqz       $v0, .L0044FA14
-    /* 34FB80 0044FA00 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 34FB80 0044FA00 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 34FB84 0044FA04 2D280002 */  daddu      $a1, $s0, $zero
-    /* 34FB88 0044FA08 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 34FB88 0044FA08 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 34FB8C 0044FA0C F8EB130C */  jal        func_004FAFE0
     /* 34FB90 0044FA10 FA000624 */   addiu     $a2, $zero, 0xFA
   .L0044FA14:

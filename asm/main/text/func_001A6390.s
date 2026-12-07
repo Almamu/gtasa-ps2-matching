@@ -107,7 +107,7 @@ glabel func_001A6390
     /* A6674 001A64F4 B000A0E7 */  swc1       $f0, 0xB0($sp)
     /* A6678 001A64F8 040040C4 */  lwc1       $f0, 0x4($v0)
     /* A667C 001A64FC B400A0E7 */  swc1       $f0, 0xB4($sp)
-    /* A6680 001A6500 4080040C */  jal        func_00120100
+    /* A6680 001A6500 4080040C */  jal        DistToLine__10CCollisionFPC7CVectorPC7CVectorPC7CVector
     /* A6684 001A6504 B800A0AF */   sw        $zero, 0xB8($sp)
     /* A6688 001A6508 B800A6C7 */  lwc1       $f6, 0xB8($sp)
     /* A668C 001A650C 7000A227 */  addiu      $v0, $sp, 0x70

@@ -552,7 +552,7 @@ glabel func_001142A0
     /* 14BF4 00114A74 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
     /* 14BF8 00114A78 04000046 */  c1         0x4
     /* 14BFC 00114A7C CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
-    /* 14C00 00114A80 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 14C00 00114A80 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14C04 00114A84 00988244 */  mtc1       $v0, $f19
     /* 14C08 00114A88 02000146 */  mul.s      $f0, $f0, $f1
     /* 14C0C 00114A8C 36001346 */  c.le.s     $f0, $f19

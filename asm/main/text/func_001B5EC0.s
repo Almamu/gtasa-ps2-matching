@@ -47,7 +47,7 @@ glabel func_001B5EC0
     /* B60C8 001B5F48 1400048E */  lw         $a0, 0x14($s0)
     /* B60CC 001B5F4C 06008010 */  beqz       $a0, .L001B5F68
     /* B60D0 001B5F50 00000000 */   nop
-    /* B60D4 001B5F54 043C040C */  jal        func_0010F010
+    /* B60D4 001B5F54 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* B60D8 001B5F58 00000000 */   nop
     /* B60DC 001B5F5C 04000010 */  b          .L001B5F70
     /* B60E0 001B5F60 00000000 */   nop
@@ -91,7 +91,7 @@ glabel func_001B5EC0
     /* B6170 001B5FF0 03000010 */  b          .L001B6000
     /* B6174 001B5FF4 00000000 */   nop
   .L001B5FF8:
-    /* B6178 001B5FF8 C47E090C */  jal        func_0025FB10
+    /* B6178 001B5FF8 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* B617C 001B5FFC 04000426 */   addiu     $a0, $s0, 0x4
   .L001B6000:
     /* B6180 001B6000 1CBD080C */  jal        func_0022F470

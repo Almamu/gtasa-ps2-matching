@@ -36,7 +36,7 @@ glabel func_004ABAF0
     /* 3ABCCC 004ABB4C 02080046 */  mul.s      $f0, $f1, $f0
     /* 3ABCD0 004ABB50 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3ABCD4 004ABB54 00000644 */  mfc1       $a2, $f0
-    /* 3ABCD8 004ABB58 24500F0C */  jal        func_003D4090
+    /* 3ABCD8 004ABB58 24500F0C */  jal        GetItemOffset__6List_cFUci
     /* 3ABCDC 004ABB5C 01000524 */   addiu     $a1, $zero, 0x1
     /* 3ABCE0 004ABB60 3B000010 */  b          .L004ABC50
     /* 3ABCE4 004ABB64 0A004284 */   lh        $v0, 0xA($v0)

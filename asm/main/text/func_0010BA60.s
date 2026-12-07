@@ -29,13 +29,13 @@ glabel func_0010BA60
   .L0010BAA0:
     /* BC20 0010BAA0 05000012 */  beqz       $s0, .L0010BAB8
     /* BC24 0010BAA4 00211100 */   sll       $a0, $s1, 4
-    /* BC28 0010BAA8 7801040C */  jal        func_001005E0
+    /* BC28 0010BAA8 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* BC2C 0010BAAC 2D280000 */   daddu     $a1, $zero, $zero
     /* BC30 0010BAB0 1B000010 */  b          .L0010BB20
     /* BC34 0010BAB4 080042AE */   sw        $v0, 0x8($s2)
   .L0010BAB8:
     /* BC38 0010BAB8 40211100 */  sll        $a0, $s1, 5
-    /* BC3C 0010BABC 7801040C */  jal        func_001005E0
+    /* BC3C 0010BABC 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* BC40 0010BAC0 2D280000 */   daddu     $a1, $zero, $zero
     /* BC44 0010BAC4 16000010 */  b          .L0010BB20
     /* BC48 0010BAC8 080042AE */   sw        $v0, 0x8($s2)
@@ -52,7 +52,7 @@ glabel func_0010BA60
     /* BC6C 0010BAEC 80101100 */   sll       $v0, $s1, 2
     /* BC70 0010BAF0 2D280000 */  daddu      $a1, $zero, $zero
     /* BC74 0010BAF4 21105100 */  addu       $v0, $v0, $s1
-    /* BC78 0010BAF8 7801040C */  jal        func_001005E0
+    /* BC78 0010BAF8 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* BC7C 0010BAFC 40200200 */   sll       $a0, $v0, 1
     /* BC80 0010BB00 07000010 */  b          .L0010BB20
     /* BC84 0010BB04 080042AE */   sw        $v0, 0x8($s2)
@@ -60,7 +60,7 @@ glabel func_0010BA60
     /* BC88 0010BB08 80101100 */  sll        $v0, $s1, 2
     /* BC8C 0010BB0C 21105100 */  addu       $v0, $v0, $s1
     /* BC90 0010BB10 2D280000 */  daddu      $a1, $zero, $zero
-    /* BC94 0010BB14 7801040C */  jal        func_001005E0
+    /* BC94 0010BB14 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* BC98 0010BB18 80200200 */   sll       $a0, $v0, 2
     /* BC9C 0010BB1C 080042AE */  sw         $v0, 0x8($s2)
   .L0010BB20:

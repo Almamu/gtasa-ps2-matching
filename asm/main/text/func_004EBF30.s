@@ -43,12 +43,12 @@ glabel func_004EBF30
     /* 3EC124 004EBFA4 0800A28E */   lw        $v0, 0x8($s5)
   .L004EBFA8:
     /* 3EC128 004EBFA8 1800848E */  lw         $a0, 0x18($s4)
-    /* 3EC12C 004EBFAC 3409040C */  jal        func_001024D0
+    /* 3EC12C 004EBFAC 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3EC130 004EBFB0 2D280000 */   daddu     $a1, $zero, $zero
     /* 3EC134 004EBFB4 2D984000 */  daddu      $s3, $v0, $zero
     /* 3EC138 004EBFB8 0C00A28E */  lw         $v0, 0xC($s5)
     /* 3EC13C 004EBFBC 1800448C */  lw         $a0, 0x18($v0)
-    /* 3EC140 004EBFC0 3409040C */  jal        func_001024D0
+    /* 3EC140 004EBFC0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3EC144 004EBFC4 2D280000 */   daddu     $a1, $zero, $zero
     /* 3EC148 004EBFC8 2D904000 */  daddu      $s2, $v0, $zero
     /* 3EC14C 004EBFCC 0C00A28E */  lw         $v0, 0xC($s5)

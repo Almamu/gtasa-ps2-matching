@@ -19,7 +19,7 @@ glabel func_004A3E20
     /* 3A3FB8 004A3E38 3F140200 */  dsra32     $v0, $v0, 16
     /* 3A3FBC 004A3E3C 04004018 */  blez       $v0, .L004A3E50
     /* 3A3FC0 004A3E40 00000000 */   nop
-    /* 3A3FC4 004A3E44 3806040C */  jal        func_001018E0
+    /* 3A3FC4 004A3E44 3806040C */  jal        __dl__FPv
     /* 3A3FC8 004A3E48 00000000 */   nop
     /* 3A3FCC 004A3E4C 00000000 */  nop
   .L004A3E50:

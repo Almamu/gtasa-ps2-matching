@@ -24,7 +24,7 @@ glabel func_0022EDB0
     /* 12EF5C 0022EDDC 00000000 */   nop
     /* 12EF60 0022EDE0 F8E50D0C */  jal        func_003797E0
     /* 12EF64 0022EDE4 0400918C */   lw        $s1, 0x4($a0)
-    /* 12EF68 0022EDE8 C4FE0C0C */  jal        func_0033FB10
+    /* 12EF68 0022EDE8 C4FE0C0C */  jal        RwFrameDestroy
     /* 12EF6C 0022EDEC 2D202002 */   daddu     $a0, $s1, $zero
     /* 12EF70 0022EDF0 17000010 */  b          .L0022EE50
     /* 12EF74 0022EDF4 00000000 */   nop

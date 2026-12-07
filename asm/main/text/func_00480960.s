@@ -18,7 +18,7 @@ glabel func_00480960
     /* 380AF4 00480974 0000B07F */  sq         $s0, 0x0($sp)
     /* 380AF8 00480978 2D88A000 */  daddu      $s1, $a1, $zero
     /* 380AFC 0048097C 000091AC */  sw         $s1, 0x0($a0)
-    /* 380B00 00480980 507E110C */  jal        func_0045F940
+    /* 380B00 00480980 507E110C */  jal        __ct__12CTaskManagerFP4CPed
     /* 380B04 00480984 04004426 */   addiu     $a0, $s2, 0x4
     /* 380B08 00480988 34004426 */  addiu      $a0, $s2, 0x34
     /* 380B0C 0048098C 20BA0F0C */  jal        func_003EE880

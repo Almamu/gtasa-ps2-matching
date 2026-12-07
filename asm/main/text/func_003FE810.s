@@ -16,10 +16,10 @@ glabel func_003FE810
     /* 2FE99C 003FE81C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2FE9A0 003FE820 2D888000 */  daddu      $s1, $a0, $zero
     /* 2FE9A4 003FE824 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2FE9A8 003FE828 8600043C */  lui        $a0, %hi(D_00863B20)
-    /* 2FE9AC 003FE82C 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 2FE9A8 003FE828 8600043C */  lui        $a0, %hi(g_ikChainMan)
+    /* 2FE9AC 003FE82C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 2FE9B0 003FE830 01000524 */  addiu      $a1, $zero, 0x1
-    /* 2FE9B4 003FE834 CCEC130C */  jal        func_004FB330
+    /* 2FE9B4 003FE834 CCEC130C */  jal        IsArmPointing__16IKChainManager_cFiP4CPed
     /* 2FE9B8 003FE838 2D300002 */   daddu     $a2, $s0, $zero
     /* 2FE9BC 003FE83C 04004010 */  beqz       $v0, .L003FE850
     /* 2FE9C0 003FE840 00000000 */   nop

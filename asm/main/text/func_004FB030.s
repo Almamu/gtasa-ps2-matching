@@ -129,7 +129,7 @@ glabel func_004FB030
     /* 3FB354 004FB1D4 00000000 */   nop
     /* 3FB358 004FB1D8 B404628E */  lw         $v0, 0x4B4($s3)
     /* 3FB35C 004FB1DC 05000524 */  addiu      $a1, $zero, 0x5
-    /* 3FB360 004FB1E0 C07F110C */  jal        func_0045FF00
+    /* 3FB360 004FB1E0 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3FB364 004FB1E4 04004424 */   addiu     $a0, $v0, 0x4
     /* 3FB368 004FB1E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3FB36C 004FB1EC 12000016 */  bnez       $s0, .L004FB238
@@ -149,7 +149,7 @@ glabel func_004FB030
     /* 3FB3A0 004FB220 04004424 */   addiu     $a0, $v0, 0x4
     /* 3FB3A4 004FB224 B404628E */  lw         $v0, 0x4B4($s3)
     /* 3FB3A8 004FB228 05000524 */  addiu      $a1, $zero, 0x5
-    /* 3FB3AC 004FB22C C07F110C */  jal        func_0045FF00
+    /* 3FB3AC 004FB22C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3FB3B0 004FB230 04004424 */   addiu     $a0, $v0, 0x4
     /* 3FB3B4 004FB234 2D804000 */  daddu      $s0, $v0, $zero
   .L004FB238:

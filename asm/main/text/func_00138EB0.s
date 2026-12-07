@@ -25,7 +25,7 @@ glabel func_00138EB0
     /* 39060 00138EE0 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 39064 00138EE4 2D800001 */  daddu      $s0, $t0, $zero
     /* 39068 00138EE8 0000848C */  lw         $a0, 0x0($a0)
-    /* 3906C 00138EEC 2C04050C */  jal        func_001410B0
+    /* 3906C 00138EEC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 39070 00138EF0 01000524 */   addiu     $a1, $zero, 0x1
     /* 39074 00138EF4 000042C6 */  lwc1       $f2, 0x0($s2)
     /* 39078 00138EF8 2DA84000 */  daddu      $s5, $v0, $zero
@@ -51,7 +51,7 @@ glabel func_00138EB0
     /* 390BC 00138F3C 04004DC4 */  lwc1       $f13, 0x4($v0)
     /* 390C0 00138F40 A000AEC7 */  lwc1       $f14, 0xA0($sp)
     /* 390C4 00138F44 A400AFC7 */  lwc1       $f15, 0xA4($sp)
-    /* 390C8 00138F48 C413090C */  jal        func_00244F10
+    /* 390C8 00138F48 C413090C */  jal        GetAngleBetweenPoints__8CGeneralFffff
     /* 390CC 00138F4C 00006CC4 */   lwc1      $f12, 0x0($v1)
     /* 390D0 00138F50 19000010 */  b          .L00138FB8
     /* 390D4 00138F54 06050046 */   mov.s     $f20, $f0
@@ -61,7 +61,7 @@ glabel func_00138EB0
     /* 390E0 00138F60 04000DC6 */  lwc1       $f13, 0x4($s0)
     /* 390E4 00138F64 A000AEC7 */  lwc1       $f14, 0xA0($sp)
     /* 390E8 00138F68 A400AFC7 */  lwc1       $f15, 0xA4($sp)
-    /* 390EC 00138F6C C413090C */  jal        func_00244F10
+    /* 390EC 00138F6C C413090C */  jal        GetAngleBetweenPoints__8CGeneralFffff
     /* 390F0 00138F70 00000CC6 */   lwc1      $f12, 0x0($s0)
     /* 390F4 00138F74 10000010 */  b          .L00138FB8
     /* 390F8 00138F78 06050046 */   mov.s     $f20, $f0
@@ -194,11 +194,11 @@ glabel func_00138EB0
   .L00139144:
     /* 392C4 00139144 848280C7 */  lwc1       $f0, %gp_rel(D_00663474)($gp)
     /* 392C8 00139148 02051446 */  mul.s      $f20, $f0, $f20
-    /* 392CC 0013914C 9AEC140C */  jal        func_0053B268
+    /* 392CC 0013914C 9AEC140C */  jal        sinf
     /* 392D0 00139150 06A30046 */   mov.s     $f12, $f20
     /* 392D4 00139154 07000046 */  neg.s      $f0, $f0
     /* 392D8 00139158 06A30046 */  mov.s      $f12, $f20
-    /* 392DC 0013915C CEEB140C */  jal        func_0053AF38
+    /* 392DC 0013915C CEEB140C */  jal        cosf
     /* 392E0 00139160 C000A0E7 */   swc1      $f0, 0xC0($sp)
     /* 392E4 00139164 C400A0E7 */  swc1       $f0, 0xC4($sp)
     /* 392E8 00139168 C800B027 */  addiu      $s0, $sp, 0xC8

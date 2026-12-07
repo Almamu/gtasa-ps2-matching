@@ -60,10 +60,10 @@ glabel func_0047BD70
     /* 37BFA0 0047BE20 09008014 */  bnez       $a0, .L0047BE48
     /* 37BFA4 0047BE24 00000000 */   nop
     /* 37BFA8 0047BE28 18058426 */  addiu      $a0, $s4, 0x518
-    /* 37BFAC 0047BE2C 6080060C */  jal        func_001A0180
+    /* 37BFAC 0047BE2C 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 37BFB0 0047BE30 2D280002 */   daddu     $a1, $s0, $zero
     /* 37BFB4 0047BE34 D805448E */  lw         $a0, 0x5D8($s2)
-    /* 37BFB8 0047BE38 3080060C */  jal        func_001A00C0
+    /* 37BFB8 0047BE38 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 37BFBC 0047BE3C 2DB04000 */   daddu     $s6, $v0, $zero
     /* 37BFC0 0047BE40 2410C202 */  and        $v0, $s6, $v0
     /* 37BFC4 0047BE44 2B200200 */  sltu       $a0, $zero, $v0

@@ -30,7 +30,7 @@ glabel func_0048B880
     /* 38BA40 0048B8C0 0000448C */  lw         $a0, 0x0($v0)
     /* 38BA44 0048B8C4 04008010 */  beqz       $a0, .L0048B8D8
     /* 38BA48 0048B8C8 00000000 */   nop
-    /* 38BA4C 0048B8CC 842D120C */  jal        func_0048B610
+    /* 38BA4C 0048B8CC 842D120C */  jal        Release__12CPlantLocTriFv
     /* 38BA50 0048B8D0 00000000 */   nop
     /* 38BA54 0048B8D4 00000000 */  nop
   .L0048B8D8:
@@ -51,7 +51,7 @@ glabel func_0048B880
     /* 38BA88 0048B908 00000000 */   nop
     /* 38BA8C 0048B90C 04008010 */  beqz       $a0, .L0048B920
     /* 38BA90 0048B910 2D284002 */   daddu     $a1, $s2, $zero
-    /* 38BA94 0048B914 10AF0B0C */  jal        func_002EBC40
+    /* 38BA94 0048B914 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 38BA98 0048B918 00000000 */   nop
     /* 38BA9C 0048B91C 00000000 */  nop
   .L0048B920:
@@ -59,8 +59,8 @@ glabel func_0048B880
     /* 38BAA4 0048B924 00000000 */  nop
   .L0048B928:
     /* 38BAA8 0048B928 2D304002 */  daddu      $a2, $s2, $zero
-    /* 38BAAC 0048B92C 40138427 */  addiu      $a0, $gp, %gp_rel(D_0066C530)
-    /* 38BAB0 0048B930 BC2B120C */  jal        func_0048AEF0
+    /* 38BAAC 0048B92C 40138427 */  addiu      $a0, $gp, %gp_rel(m_CloseColEntListHead__9CPlantMgr)
+    /* 38BAB0 0048B930 BC2B120C */  jal        MoveColEntToList__9CPlantMgrFPP17CPlantColEntEntryPP17CPlantColEntEntryP17CPlantColEntEntry
     /* 38BAB4 0048B934 3C138527 */   addiu     $a1, $gp, %gp_rel(D_0066C52C)
     /* 38BAB8 0048B938 3000BFDF */  ld         $ra, 0x30($sp)
     /* 38BABC 0048B93C 2000B27B */  lq         $s2, 0x20($sp)

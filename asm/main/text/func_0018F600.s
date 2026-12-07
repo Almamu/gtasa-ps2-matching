@@ -80,7 +80,7 @@ glabel func_0018F600
     /* 8F884 0018F704 00000000 */  nop
   .L0018F708:
     /* 8F888 0018F708 20000596 */  lhu        $a1, 0x20($s0)
-    /* 8F88C 0018F70C 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* 8F88C 0018F70C 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 8F890 0018F710 11000324 */  addiu      $v1, $zero, 0x11
     /* 8F894 0018F714 21208500 */  addu       $a0, $a0, $a1
     /* 8F898 0018F718 1F008430 */  andi       $a0, $a0, 0x1F

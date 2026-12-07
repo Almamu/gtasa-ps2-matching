@@ -54,7 +54,7 @@ glabel func_002E8160
     /* 1E8384 002E8204 2D280000 */  daddu      $a1, $zero, $zero
     /* 1E8388 002E8208 2D300000 */  daddu      $a2, $zero, $zero
     /* 1E838C 002E820C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1E8390 002E8210 2C950A0C */  jal        func_002A54B0
+    /* 1E8390 002E8210 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1E8394 002E8214 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 1E8398 002E8218 E4A20A0C */  jal        func_002A8B90
     /* 1E839C 002E821C 1800A427 */   addiu     $a0, $sp, 0x18

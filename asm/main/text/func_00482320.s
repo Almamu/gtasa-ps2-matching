@@ -16,7 +16,7 @@ glabel func_00482320
     /* 3824AC 0048232C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3824B0 00482330 2D808000 */  daddu      $s0, $a0, $zero
     /* 3824B4 00482334 8900043C */  lui        $a0, %hi(D_0088D2B0)
-    /* 3824B8 00482338 3855160C */  jal        func_005954E0
+    /* 3824B8 00482338 3855160C */  jal        StartTimer__12CLoadMonitorF9ELoadType
     /* 3824BC 0048233C B0D28424 */   addiu     $a0, $a0, %lo(D_0088D2B0)
     /* 3824C0 00482340 3C0B120C */  jal        func_00482CF0
     /* 3824C4 00482344 2D200002 */   daddu     $a0, $s0, $zero
@@ -94,7 +94,7 @@ glabel func_00482320
     /* 3825D8 00482458 B204E690 */  lbu        $a2, 0x4B2($a3)
     /* 3825DC 0048245C 2410C200 */  and        $v0, $a2, $v0
     /* 3825E0 00482460 25104300 */  or         $v0, $v0, $v1
-    /* 3825E4 00482464 4855160C */  jal        func_00595520
+    /* 3825E4 00482464 4855160C */  jal        EndTimer__12CLoadMonitorF9ELoadType
     /* 3825E8 00482468 B204E2A0 */   sb        $v0, 0x4B2($a3)
     /* 3825EC 0048246C 1000BFDF */  ld         $ra, 0x10($sp)
     /* 3825F0 00482470 0000B07B */  lq         $s0, 0x0($sp)

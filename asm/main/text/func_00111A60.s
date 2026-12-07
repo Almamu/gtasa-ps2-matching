@@ -10,8 +10,8 @@
 nonmatching func_00111A60, 0x10
 
 glabel func_00111A60
-    /* 11BE0 00111A60 CC00848F */  lw         $a0, %gp_rel(D_0066B2BC)($gp)
+    /* 11BE0 00111A60 CC00848F */  lw         $a0, %gp_rel(pAmbient)($gp)
     /* 11BE4 00111A64 6800053C */  lui        $a1, %hi(D_00679590)
-    /* 11BE8 00111A68 BEF40D08 */  j          func_0037D2F8
+    /* 11BE8 00111A68 BEF40D08 */  j          RpLightSetColor
     /* 11BEC 00111A6C 9095A524 */   addiu     $a1, $a1, %lo(D_00679590)
 endlabel func_00111A60

@@ -116,9 +116,9 @@ glabel func_00410350
     /* 310648 004104C8 180062AC */  sw         $v0, 0x18($v1)
   .L004104CC:
     /* 31064C 004104CC 2C00648E */  lw         $a0, 0x2C($s3)
-    /* 310650 004104D0 1000053C */  lui        $a1, %hi(func_001027D0)
-    /* 310654 004104D4 D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
-    /* 310658 004104D8 C82A040C */  jal        func_0010AB20
+    /* 310650 004104D0 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
+    /* 310654 004104D4 D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
+    /* 310658 004104D8 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 31065C 004104DC 2D300000 */   daddu     $a2, $zero, $zero
     /* 310660 004104E0 2C0060AE */  sw         $zero, 0x2C($s3)
     /* 310664 004104E4 01000224 */  addiu      $v0, $zero, 0x1

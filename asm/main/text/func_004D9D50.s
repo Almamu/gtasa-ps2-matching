@@ -19,7 +19,7 @@ glabel func_004D9D50
     /* 3D9EE8 004D9D68 1800428C */  lw         $v0, 0x18($v0)
     /* 3D9EEC 004D9D6C 2000428C */  lw         $v0, 0x20($v0)
     /* 3D9EF0 004D9D70 0000448C */  lw         $a0, 0x0($v0)
-    /* 3D9EF4 004D9D74 48F80D0C */  jal        func_0037E120
+    /* 3D9EF4 004D9D74 48F80D0C */  jal        RpMaterialSetTexture
     /* 3D9EF8 004D9D78 8001058E */   lw        $a1, 0x180($s0)
     /* 3D9EFC 004D9D7C 64CB060C */  jal        func_001B2D90
     /* 3D9F00 004D9D80 2D200002 */   daddu     $a0, $s0, $zero

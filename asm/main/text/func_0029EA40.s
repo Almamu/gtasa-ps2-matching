@@ -58,7 +58,7 @@ glabel func_0029EA40
     /* 19EC70 0029EAF0 BF000045 */  bc1f       .L0029EDF0
     /* 19EC74 0029EAF4 4842023C */   lui       $v0, (0x42480000 >> 16)
     /* 19EC78 0029EAF8 00088244 */  mtc1       $v0, $f1
-    /* 19EC7C 0029EAFC 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 19EC7C 0029EAFC 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 19EC80 0029EB00 43C00146 */  div.s      $f1, $f24, $f1
     /* 19EC84 0029EB04 B000A227 */  addiu      $v0, $sp, 0xB0
     /* 19EC88 0029EB08 1C0057C6 */  lwc1       $f23, 0x1C($s2)
@@ -133,7 +133,7 @@ glabel func_0029EA40
     /* 19ED9C 0029EC1C 000002DD */  ld         $v0, 0x0($t0)
     /* 19EDA0 0029EC20 080000C5 */  lwc1       $f0, 0x8($t0)
     /* 19EDA4 0029EC24 0000E2FC */  sd         $v0, 0x0($a3)
-    /* 19EDA8 0029EC28 585B0F0C */  jal        func_003D6D60
+    /* 19EDA8 0029EC28 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 19EDAC 0029EC2C 0800E0E4 */   swc1      $f0, 0x8($a3)
     /* 19EDB0 0029EC30 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 19EDB4 0029EC34 8400013C */  lui        $at, %hi(D_00840784)

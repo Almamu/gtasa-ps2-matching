@@ -30,7 +30,7 @@ glabel func_008996B0
     /* BD74 008996F4 00004278 */  lq         $v0, 0x0($v0)
     /* BD78 008996F8 60000424 */  addiu      $a0, $zero, 0x60
     /* BD7C 008996FC 2D280000 */  daddu      $a1, $zero, $zero
-    /* BD80 00899700 7801040C */  jal        func_001005E0
+    /* BD80 00899700 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* BD84 00899704 0000627C */   sq        $v0, 0x0($v1)
     /* BD88 00899708 2D804000 */  daddu      $s0, $v0, $zero
     /* BD8C 0089970C 4827150C */  jal        sceDmaGetChan

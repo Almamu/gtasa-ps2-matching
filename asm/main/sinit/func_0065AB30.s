@@ -12,17 +12,17 @@ nonmatching func_0065AB30, 0x44
 glabel func_0065AB30
     /* 55ACB0 0065AB30 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 55ACB4 0065AB34 8600043C */  lui        $a0, %hi(D_0085EB10)
-    /* 55ACB8 0065AB38 5000053C */  lui        $a1, %hi(func_004F8AC0)
-    /* 55ACBC 0065AB3C 5000063C */  lui        $a2, %hi(func_004F8AF0)
+    /* 55ACB8 0065AB38 5000053C */  lui        $a1, %hi(__ct__10BoneNode_cFv)
+    /* 55ACBC 0065AB3C 5000063C */  lui        $a2, %hi(__dt__10BoneNode_cFv)
     /* 55ACC0 0065AB40 0000BFFF */  sd         $ra, 0x0($sp)
     /* 55ACC4 0065AB44 10EB8424 */  addiu      $a0, $a0, %lo(D_0085EB10)
-    /* 55ACC8 0065AB48 C08AA524 */  addiu      $a1, $a1, %lo(func_004F8AC0)
-    /* 55ACCC 0065AB4C F08AC624 */  addiu      $a2, $a2, %lo(func_004F8AF0)
+    /* 55ACC8 0065AB48 C08AA524 */  addiu      $a1, $a1, %lo(__ct__10BoneNode_cFv)
+    /* 55ACCC 0065AB4C F08AC624 */  addiu      $a2, $a2, %lo(__dt__10BoneNode_cFv)
     /* 55ACD0 0065AB50 A0000724 */  addiu      $a3, $zero, 0xA0
-    /* 55ACD4 0065AB54 1859150C */  jal        func_00556460
+    /* 55ACD4 0065AB54 1859150C */  jal        __construct_array
     /* 55ACD8 0065AB58 80000824 */   addiu     $t0, $zero, 0x80
     /* 55ACDC 0065AB5C 8600043C */  lui        $a0, %hi(D_00863B10)
-    /* 55ACE0 0065AB60 C04F0F0C */  jal        func_003D3F00
+    /* 55ACE0 0065AB60 C04F0F0C */  jal        __ct__6List_cFv
     /* 55ACE4 0065AB64 103B8424 */   addiu     $a0, $a0, %lo(D_00863B10)
     /* 55ACE8 0065AB68 0000BFDF */  ld         $ra, 0x0($sp)
     /* 55ACEC 0065AB6C 0800E003 */  jr         $ra

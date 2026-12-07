@@ -100,7 +100,7 @@ glabel func_002AA3C0
   .L002AA504:
     /* 1AA684 002AA504 2D280000 */  daddu      $a1, $zero, $zero
     /* 1AA688 002AA508 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1AA68C 002AA50C 2C950A0C */  jal        func_002A54B0
+    /* 1AA68C 002AA50C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1AA690 002AA510 2D380000 */   daddu     $a3, $zero, $zero
     /* 1AA694 002AA514 E4A20A0C */  jal        func_002A8B90
     /* 1AA698 002AA518 AC00A427 */   addiu     $a0, $sp, 0xAC
@@ -118,7 +118,7 @@ glabel func_002AA3C0
     /* 1AA6C8 002AA548 2B085000 */  sltu       $at, $v0, $s0
     /* 1AA6CC 002AA54C 05002014 */  bnez       $at, .L002AA564
     /* 1AA6D0 002AA550 00000000 */   nop
-    /* 1AA6D4 002AA554 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* 1AA6D4 002AA554 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1AA6D8 002AA558 04004230 */  andi       $v0, $v0, 0x4
     /* 1AA6DC 002AA55C 22004010 */  beqz       $v0, .L002AA5E8
     /* 1AA6E0 002AA560 00000000 */   nop
@@ -163,7 +163,7 @@ glabel func_002AA3C0
   .L002AA5EC:
     /* 1AA76C 002AA5EC 81002010 */  beqz       $at, .L002AA7F4
     /* 1AA770 002AA5F0 2A083302 */   slt       $at, $s1, $s3
-    /* 1AA774 002AA5F4 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* 1AA774 002AA5F4 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1AA778 002AA5F8 04004230 */  andi       $v0, $v0, 0x4
     /* 1AA77C 002AA5FC 7D004010 */  beqz       $v0, .L002AA7F4
     /* 1AA780 002AA600 00000000 */   nop
@@ -291,7 +291,7 @@ glabel func_002AA3C0
     /* 1AA934 002AA7B4 25400201 */  or         $t0, $t0, $v0
     /* 1AA938 002AA7B8 A400A427 */  addiu      $a0, $sp, 0xA4
   .L002AA7BC:
-    /* 1AA93C 002AA7BC 2C950A0C */  jal        func_002A54B0
+    /* 1AA93C 002AA7BC 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1AA940 002AA7C0 00000000 */   nop
     /* 1AA944 002AA7C4 7CA20A0C */  jal        func_002A89F0
     /* 1AA948 002AA7C8 A400A427 */   addiu     $a0, $sp, 0xA4
@@ -331,7 +331,7 @@ glabel func_002AA3C0
   .L002AA848:
     /* 1AA9C8 002AA848 2D280000 */  daddu      $a1, $zero, $zero
     /* 1AA9CC 002AA84C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1AA9D0 002AA850 2C950A0C */  jal        func_002A54B0
+    /* 1AA9D0 002AA850 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1AA9D4 002AA854 2D380000 */   daddu     $a3, $zero, $zero
     /* 1AA9D8 002AA858 7CA20A0C */  jal        func_002A89F0
     /* 1AA9DC 002AA85C A000A427 */   addiu     $a0, $sp, 0xA0

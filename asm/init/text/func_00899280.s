@@ -46,7 +46,7 @@ glabel func_00899280
     /* B980 00899300 1005A627 */  addiu      $a2, $sp, 0x510
     /* B984 00899304 2A44150C */  jal        func_005510A8
     /* B988 00899308 7004A727 */   addiu     $a3, $sp, 0x470
-    /* B98C 0089930C A858130C */  jal        func_004D62A0
+    /* B98C 0089930C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* B990 00899310 7004A427 */   addiu     $a0, $sp, 0x470
     /* B994 00899314 080082AE */  sw         $v0, 0x8($s4)
     /* B998 00899318 2D206002 */  daddu      $a0, $s3, $zero
@@ -149,7 +149,7 @@ glabel func_00899280
     /* BB10 00899490 04000624 */  addiu      $a2, $zero, 0x4
     /* BB14 00899494 1B0082A2 */  sb         $v0, 0x1B($s4)
     /* BB18 00899498 1B008282 */  lb         $v0, 0x1B($s4)
-    /* BB1C 0089949C 74ED130C */  jal        func_004FB5D0
+    /* BB1C 0089949C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* BB20 008994A0 80280200 */   sll       $a1, $v0, 2
     /* BB24 008994A4 1C0082AE */  sw         $v0, 0x1C($s4)
     /* BB28 008994A8 1B008282 */  lb         $v0, 0x1B($s4)

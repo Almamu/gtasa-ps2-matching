@@ -19,7 +19,7 @@ glabel func_00581B20
     /* 481CB8 00581B38 040061E4 */  swc1       $f1, 0x4($v1)
     /* 481CBC 00581B3C 22008014 */  bnez       $a0, .L00581BC8
     /* 481CC0 00581B40 080060E4 */   swc1      $f0, 0x8($v1)
-    /* 481CC4 00581B44 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* 481CC4 00581B44 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 481CC8 00581B48 06000324 */  addiu      $v1, $zero, 0x6
     /* 481CCC 00581B4C 0F008430 */  andi       $a0, $a0, 0xF
     /* 481CD0 00581B50 1D008310 */  beq        $a0, $v1, .L00581BC8
@@ -62,9 +62,9 @@ glabel func_00581B20
     /* 481D60 00581BE0 89000B3C */  lui        $t3, %hi(D_0088B9CC)
     /* 481D64 00581BE4 2800A0C7 */  lwc1       $f0, 0x28($sp)
     /* 481D68 00581BE8 89000A3C */  lui        $t2, %hi(D_0088B9D8)
-    /* 481D6C 00581BEC 8900053C */  lui        $a1, %hi(D_0088B9C0)
-    /* 481D70 00581BF0 481980AF */  sw         $zero, %gp_rel(D_0066CB38)($gp)
-    /* 481D74 00581BF4 4C1980AF */  sw         $zero, %gp_rel(D_0066CB3C)($gp)
+    /* 481D6C 00581BEC 8900053C */  lui        $a1, %hi(m_aSpheres__11CAudioZones)
+    /* 481D70 00581BF0 481980AF */  sw         $zero, %gp_rel(m_NumActiveSpheres__11CAudioZones)($gp)
+    /* 481D74 00581BF4 4C1980AF */  sw         $zero, %gp_rel(m_NumActiveBoxes__11CAudioZones)($gp)
     /* 481D78 00581BF8 2D380000 */  daddu      $a3, $zero, $zero
     /* 481D7C 00581BFC 58C822E4 */  swc1       $f2, %lo(D_0088C858)($at)
     /* 481D80 00581C00 00C82925 */  addiu      $t1, $t1, %lo(D_0088C800)
@@ -76,7 +76,7 @@ glabel func_00581B20
     /* 481D98 00581C18 CCB96B25 */  addiu      $t3, $t3, %lo(D_0088B9CC)
     /* 481D9C 00581C1C 0000A627 */  addiu      $a2, $sp, 0x0
     /* 481DA0 00581C20 D8B94A25 */  addiu      $t2, $t2, %lo(D_0088B9D8)
-    /* 481DA4 00581C24 C0B9A524 */  addiu      $a1, $a1, %lo(D_0088B9C0)
+    /* 481DA4 00581C24 C0B9A524 */  addiu      $a1, $a1, %lo(m_aSpheres__11CAudioZones)
     /* 481DA8 00581C28 3D000010 */  b          .L00581D20
     /* 481DAC 00581C2C 60C820E4 */   swc1      $f0, %lo(D_0088C860)($at)
   .L00581C30:
@@ -127,22 +127,22 @@ glabel func_00581B20
     /* 481E60 00581CE0 34080046 */  c.lt.s     $f1, $f0
     /* 481E64 00581CE4 0C000045 */  bc1f       .L00581D18
     /* 481E68 00581CE8 00000000 */   nop
-    /* 481E6C 00581CEC 4819888F */  lw         $t0, %gp_rel(D_0066CB38)($gp)
+    /* 481E6C 00581CEC 4819888F */  lw         $t0, %gp_rel(m_NumActiveSpheres__11CAudioZones)($gp)
     /* 481E70 00581CF0 0A000129 */  slti       $at, $t0, 0xA
     /* 481E74 00581CF4 08002010 */  beqz       $at, .L00581D18
     /* 481E78 00581CF8 00000000 */   nop
     /* 481E7C 00581CFC 80400800 */  sll        $t0, $t0, 2
     /* 481E80 00581D00 21402801 */  addu       $t0, $t1, $t0
     /* 481E84 00581D04 000007AD */  sw         $a3, 0x0($t0)
-    /* 481E88 00581D08 4819888F */  lw         $t0, %gp_rel(D_0066CB38)($gp)
+    /* 481E88 00581D08 4819888F */  lw         $t0, %gp_rel(m_NumActiveSpheres__11CAudioZones)($gp)
     /* 481E8C 00581D0C 01000825 */  addiu      $t0, $t0, 0x1
-    /* 481E90 00581D10 481988AF */  sw         $t0, %gp_rel(D_0066CB38)($gp)
+    /* 481E90 00581D10 481988AF */  sw         $t0, %gp_rel(m_NumActiveSpheres__11CAudioZones)($gp)
     /* 481E94 00581D14 00000000 */  nop
   .L00581D18:
     /* 481E98 00581D18 0100E724 */  addiu      $a3, $a3, 0x1
     /* 481E9C 00581D1C 00000000 */  nop
   .L00581D20:
-    /* 481EA0 00581D20 4019888F */  lw         $t0, %gp_rel(D_0066CB30)($gp)
+    /* 481EA0 00581D20 4019888F */  lw         $t0, %gp_rel(m_NumSpheres__11CAudioZones)($gp)
     /* 481EA4 00581D24 2A40E800 */  slt        $t0, $a3, $t0
     /* 481EA8 00581D28 C1FF0015 */  bnez       $t0, .L00581C30
     /* 481EAC 00581D2C 0041083C */   lui       $t0, (0x41000000 >> 16)
@@ -153,7 +153,7 @@ glabel func_00581B20
     /* 481EC0 00581D40 8900043C */  lui        $a0, %hi(D_0088BA2E)
     /* 481EC4 00581D44 8900053C */  lui        $a1, %hi(D_0088BA32)
     /* 481EC8 00581D48 8900063C */  lui        $a2, %hi(D_0088BA2C)
-    /* 481ECC 00581D4C 8900073C */  lui        $a3, %hi(D_0088BA20)
+    /* 481ECC 00581D4C 8900073C */  lui        $a3, %hi(m_aBoxes__11CAudioZones)
     /* 481ED0 00581D50 2D480000 */  daddu      $t1, $zero, $zero
     /* 481ED4 00581D54 00108844 */  mtc1       $t0, $f2
     /* 481ED8 00581D58 30C84A25 */  addiu      $t2, $t2, %lo(D_0088C830)
@@ -164,7 +164,7 @@ glabel func_00581B20
     /* 481EEC 00581D6C 32BAA524 */  addiu      $a1, $a1, %lo(D_0088BA32)
     /* 481EF0 00581D70 2CBAC624 */  addiu      $a2, $a2, %lo(D_0088BA2C)
     /* 481EF4 00581D74 5A000010 */  b          .L00581EE0
-    /* 481EF8 00581D78 20BAE724 */   addiu     $a3, $a3, %lo(D_0088BA20)
+    /* 481EF8 00581D78 20BAE724 */   addiu     $a3, $a3, %lo(m_aBoxes__11CAudioZones)
     /* 481EFC 00581D7C 00000000 */  nop
   .L00581D80:
     /* 481F00 00581D80 40400900 */  sll        $t0, $t1, 1
@@ -242,22 +242,22 @@ glabel func_00581B20
     /* 482020 00581EA0 34080046 */  c.lt.s     $f1, $f0
     /* 482024 00581EA4 0C000045 */  bc1f       .L00581ED8
     /* 482028 00581EA8 00000000 */   nop
-    /* 48202C 00581EAC 4C19888F */  lw         $t0, %gp_rel(D_0066CB3C)($gp)
+    /* 48202C 00581EAC 4C19888F */  lw         $t0, %gp_rel(m_NumActiveBoxes__11CAudioZones)($gp)
     /* 482030 00581EB0 0A000129 */  slti       $at, $t0, 0xA
     /* 482034 00581EB4 08002010 */  beqz       $at, .L00581ED8
     /* 482038 00581EB8 00000000 */   nop
     /* 48203C 00581EBC 80400800 */  sll        $t0, $t0, 2
     /* 482040 00581EC0 21404801 */  addu       $t0, $t2, $t0
     /* 482044 00581EC4 000009AD */  sw         $t1, 0x0($t0)
-    /* 482048 00581EC8 4C19888F */  lw         $t0, %gp_rel(D_0066CB3C)($gp)
+    /* 482048 00581EC8 4C19888F */  lw         $t0, %gp_rel(m_NumActiveBoxes__11CAudioZones)($gp)
     /* 48204C 00581ECC 01000825 */  addiu      $t0, $t0, 0x1
-    /* 482050 00581ED0 4C1988AF */  sw         $t0, %gp_rel(D_0066CB3C)($gp)
+    /* 482050 00581ED0 4C1988AF */  sw         $t0, %gp_rel(m_NumActiveBoxes__11CAudioZones)($gp)
     /* 482054 00581ED4 00000000 */  nop
   .L00581ED8:
     /* 482058 00581ED8 01002925 */  addiu      $t1, $t1, 0x1
     /* 48205C 00581EDC 00000000 */  nop
   .L00581EE0:
-    /* 482060 00581EE0 4419888F */  lw         $t0, %gp_rel(D_0066CB34)($gp)
+    /* 482060 00581EE0 4419888F */  lw         $t0, %gp_rel(m_NumBoxes__11CAudioZones)($gp)
     /* 482064 00581EE4 2A402801 */  slt        $t0, $t1, $t0
     /* 482068 00581EE8 A5FF0015 */  bnez       $t0, .L00581D80
     /* 48206C 00581EEC 00000000 */   nop

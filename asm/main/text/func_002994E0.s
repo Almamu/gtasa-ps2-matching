@@ -45,7 +45,7 @@ glabel func_002994E0
     /* 1996E0 00299560 6080090C */  jal        func_00260180
     /* 1996E4 00299564 00000000 */   nop
     /* 1996E8 00299568 1400658E */  lw         $a1, 0x14($s3)
-    /* 1996EC 0029956C EC7E090C */  jal        func_0025FBB0
+    /* 1996EC 0029956C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 1996F0 00299570 04006426 */   addiu     $a0, $s3, 0x4
     /* 1996F4 00299574 00000000 */  nop
   .L00299578:

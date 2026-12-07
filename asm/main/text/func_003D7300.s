@@ -47,7 +47,7 @@ glabel func_003D7300
     /* 2D7500 003D7380 21000010 */  b          .L003D7408
     /* 2D7504 003D7384 2D100000 */   daddu     $v0, $zero, $zero
   .L003D7388:
-    /* 2D7508 003D7388 A858130C */  jal        func_004D62A0
+    /* 2D7508 003D7388 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D750C 003D738C 7000A427 */   addiu     $a0, $sp, 0x70
     /* 2D7510 003D7390 7B00143C */  lui        $s4, %hi(D_007A8880)
     /* 2D7514 003D7394 2D804000 */  daddu      $s0, $v0, $zero

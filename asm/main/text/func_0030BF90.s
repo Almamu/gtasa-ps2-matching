@@ -275,7 +275,7 @@ glabel func_0030BF90
     /* 20C4F4 0030C374 80DC070C */  jal        func_001F7200
     /* 20C4F8 0030C378 08000624 */   addiu     $a2, $zero, 0x8
     /* 20C4FC 0030C37C 2801A427 */  addiu      $a0, $sp, 0x128
-    /* 20C500 0030C380 B044150C */  jal        func_005512C0
+    /* 20C500 0030C380 B044150C */  jal        strcasecmp
     /* 20C504 0030C384 20C68527 */   addiu     $a1, $gp, %gp_rel(D_00667810)
     /* 20C508 0030C388 03004014 */  bnez       $v0, .L0030C398
     /* 20C50C 0030C38C 2D800000 */   daddu     $s0, $zero, $zero
@@ -947,7 +947,7 @@ glabel func_0030BF90
     /* 20CE98 0030CD18 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 20CE9C 0030CD1C B8E0268C */  lw         $a2, %lo(D_006FE0B8)($at)
     /* 20CEA0 0030CD20 7000013C */  lui        $at, %hi(D_006FE0BC)
-    /* 20CEA4 0030CD24 F4000C0C */  jal        func_003003D0
+    /* 20CEA4 0030CD24 F4000C0C */  jal        SetGangWeapons__6CGangsFsiii
     /* 20CEA8 0030CD28 BCE0278C */   lw        $a3, %lo(D_006FE0BC)($at)
     /* 20CEAC 0030CD2C A0010010 */  b          .L0030D3B0
     /* 20CEB0 0030CD30 2D100000 */   daddu     $v0, $zero, $zero
@@ -1131,7 +1131,7 @@ glabel func_0030BF90
     /* 20D138 0030CFB8 CC1E040C */  jal        func_00107B30
     /* 20D13C 0030CFBC FFFF4432 */   andi      $a0, $s2, 0xFFFF
     /* 20D140 0030CFC0 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 20D144 0030CFC4 B044150C */  jal        func_005512C0
+    /* 20D144 0030CFC4 B044150C */  jal        strcasecmp
     /* 20D148 0030CFC8 2D284000 */   daddu     $a1, $v0, $zero
     /* 20D14C 0030CFCC 04004014 */  bnez       $v0, .L0030CFE0
     /* 20D150 0030CFD0 00000000 */   nop

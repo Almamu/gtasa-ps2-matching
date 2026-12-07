@@ -11,11 +11,11 @@ nonmatching func_00113560, 0x21C
 
 glabel func_00113560
     /* 136E0 00113560 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 136E4 00113564 68000C3C */  lui        $t4, %hi(D_00684B80)
+    /* 136E4 00113564 68000C3C */  lui        $t4, %hi(aPermanentShadows__8CShadows)
     /* 136E8 00113568 4000B47F */  sq         $s4, 0x40($sp)
     /* 136EC 0011356C 2D780000 */  daddu      $t7, $zero, $zero
     /* 136F0 00113570 3000B37F */  sq         $s3, 0x30($sp)
-    /* 136F4 00113574 804B8C25 */  addiu      $t4, $t4, %lo(D_00684B80)
+    /* 136F4 00113574 804B8C25 */  addiu      $t4, $t4, %lo(aPermanentShadows__8CShadows)
     /* 136F8 00113578 2000B27F */  sq         $s2, 0x20($sp)
     /* 136FC 0011357C 1000B17F */  sq         $s1, 0x10($sp)
     /* 13700 00113580 03000010 */  b          .L00113590
@@ -33,10 +33,10 @@ glabel func_00113560
   .L001135A8:
     /* 13728 001135A8 3000E329 */  slti       $v1, $t7, 0x30
     /* 1372C 001135AC 1E006014 */  bnez       $v1, .L00113628
-    /* 13730 001135B0 68000C3C */   lui       $t4, %hi(D_00684B80)
+    /* 13730 001135B0 68000C3C */   lui       $t4, %hi(aPermanentShadows__8CShadows)
     /* 13734 001135B4 FFFF0E24 */  addiu      $t6, $zero, -0x1
     /* 13738 001135B8 2D680000 */  daddu      $t5, $zero, $zero
-    /* 1373C 001135BC 804B8C25 */  addiu      $t4, $t4, %lo(D_00684B80)
+    /* 1373C 001135BC 804B8C25 */  addiu      $t4, $t4, %lo(aPermanentShadows__8CShadows)
     /* 13740 001135C0 803E033C */  lui        $v1, (0x3E800000 >> 16)
     /* 13744 001135C4 00088344 */  mtc1       $v1, $f1
   .L001135C8:
@@ -79,9 +79,9 @@ glabel func_00113560
     /* 137D0 00113650 0000C4A1 */  sb         $a0, 0x0($t6)
     /* 137D4 00113654 21689201 */  addu       $t5, $t4, $s2
     /* 137D8 00113658 0000A5AD */  sw         $a1, 0x0($t5)
-    /* 137DC 0011365C 6800033C */  lui        $v1, %hi(D_00684B80)
+    /* 137DC 0011365C 6800033C */  lui        $v1, %hi(aPermanentShadows__8CShadows)
     /* 137E0 00113660 0000C0C4 */  lwc1       $f0, 0x0($a2)
-    /* 137E4 00113664 804B6324 */  addiu      $v1, $v1, %lo(D_00684B80)
+    /* 137E4 00113664 804B6324 */  addiu      $v1, $v1, %lo(aPermanentShadows__8CShadows)
     /* 137E8 00113668 21607200 */  addu       $t4, $v1, $s2
     /* 137EC 0011366C 6800043C */  lui        $a0, %hi(D_00684B88)
     /* 137F0 00113670 6800033C */  lui        $v1, %hi(D_00684B84)

@@ -99,7 +99,7 @@ glabel func_001A6AE0
     /* A6DA4 001A6C24 2A084300 */  slt        $at, $v0, $v1
     /* A6DA8 001A6C28 0A106100 */  movz       $v0, $v1, $at
     /* A6DAC 001A6C2C 2D804000 */  daddu      $s0, $v0, $zero
-    /* A6DB0 001A6C30 9C4A0B0C */  jal        func_002D2A70
+    /* A6DB0 001A6C30 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* A6DB4 001A6C34 B5000424 */   addiu     $a0, $zero, 0xB5
     /* A6DB8 001A6C38 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* A6DBC 001A6C3C 00088244 */  mtc1       $v0, $f1
@@ -107,7 +107,7 @@ glabel func_001A6AE0
     /* A6DC4 001A6C44 32080046 */  c.eq.s     $f1, $f0
     /* A6DC8 001A6C48 09000145 */  bc1t       .L001A6C70
     /* A6DCC 001A6C4C 00000000 */   nop
-    /* A6DD0 001A6C50 9C4A0B0C */  jal        func_002D2A70
+    /* A6DD0 001A6C50 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* A6DD4 001A6C54 B5000424 */   addiu     $a0, $zero, 0xB5
     /* A6DD8 001A6C58 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* A6DDC 001A6C5C 00088244 */  mtc1       $v0, $f1
@@ -380,7 +380,7 @@ glabel func_001A6AE0
     /* A71D8 001A7058 00000000 */   nop
     /* A71DC 001A705C 03008010 */  beqz       $a0, .L001A706C
     /* A71E0 001A7060 00000000 */   nop
-    /* A71E4 001A7064 10AF0B0C */  jal        func_002EBC40
+    /* A71E4 001A7064 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* A71E8 001A7068 2D280002 */   daddu     $a1, $s0, $zero
   .L001A706C:
     /* A71EC 001A706C 5000A427 */  addiu      $a0, $sp, 0x50

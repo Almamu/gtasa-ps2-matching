@@ -40,7 +40,7 @@ glabel func_0041AC60
     /* 31AE48 0041ACC8 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 31AE4C 0041ACCC 00608244 */  mtc1       $v0, $f12
     /* 31AE50 0041ACD0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 31AE54 0041ACD4 0820040C */  jal        func_00108020
+    /* 31AE54 0041ACD4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 31AE58 0041ACD8 BB000624 */   addiu     $a2, $zero, 0xBB
     /* 31AE5C 0041ACDC 07000010 */  b          .L0041ACFC
     /* 31AE60 0041ACE0 00000000 */   nop
@@ -49,7 +49,7 @@ glabel func_0041AC60
     /* 31AE68 0041ACE8 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 31AE6C 0041ACEC 00608244 */  mtc1       $v0, $f12
     /* 31AE70 0041ACF0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 31AE74 0041ACF4 0820040C */  jal        func_00108020
+    /* 31AE74 0041ACF4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 31AE78 0041ACF8 BC000624 */   addiu     $a2, $zero, 0xBC
   .L0041ACFC:
     /* 31AE7C 0041ACFC 2D204002 */  daddu      $a0, $s2, $zero
@@ -114,7 +114,7 @@ glabel func_0041AC60
     /* 31AF50 0041ADD0 80100200 */  sll        $v0, $v0, 2
     /* 31AF54 0041ADD4 21104202 */  addu       $v0, $s2, $v0
     /* 31AF58 0041ADD8 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 31AF5C 0041ADDC 2C04050C */  jal        func_001410B0
+    /* 31AF5C 0041ADDC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 31AF60 0041ADE0 01000524 */   addiu     $a1, $zero, 0x1
     /* 31AF64 0041ADE4 0C00458C */  lw         $a1, 0xC($v0)
     /* 31AF68 0041ADE8 4462060C */  jal        func_00198910
@@ -148,7 +148,7 @@ glabel func_0041AC60
     /* 31AFD4 0041AE54 7000A527 */  addiu      $a1, $sp, 0x70
     /* 31AFD8 0041AE58 2CB60F0C */  jal        func_003ED8B0
     /* 31AFDC 0041AE5C 2D300000 */   daddu     $a2, $zero, $zero
-    /* 31AFE0 0041AE60 1C100C0C */  jal        func_00304070
+    /* 31AFE0 0041AE60 1C100C0C */  jal        GetAccidentManager__Fv
     /* 31AFE4 0041AE64 00000000 */   nop
     /* 31AFE8 0041AE68 2D204000 */  daddu      $a0, $v0, $zero
     /* 31AFEC 0041AE6C 7C100C0C */  jal        func_003041F0
@@ -185,7 +185,7 @@ glabel func_0041AC60
     /* 31B064 0041AEE4 25104400 */  or         $v0, $v0, $a0
     /* 31B068 0041AEE8 0C0062A2 */  sb         $v0, 0xC($s3)
     /* 31B06C 0041AEEC 1800448E */  lw         $a0, 0x18($s2)
-    /* 31B070 0041AEF0 0820040C */  jal        func_00108020
+    /* 31B070 0041AEF0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 31B074 0041AEF4 01001164 */   daddiu    $s1, $zero, 0x1
     /* 31B078 0041AEF8 2A004394 */  lhu        $v1, 0x2A($v0)
     /* 31B07C 0041AEFC F7FF6330 */  andi       $v1, $v1, 0xFFF7
@@ -470,7 +470,7 @@ glabel func_0041AC60
     /* 31B460 0041B2E0 04006DC4 */  lwc1       $f13, 0x4($v1)
     /* 31B464 0041B2E4 2D300000 */  daddu      $a2, $zero, $zero
     /* 31B468 0041B2E8 08004EC4 */  lwc1       $f14, 0x8($v0)
-    /* 31B46C 0041B2EC 9803060C */  jal        func_00180E60
+    /* 31B46C 0041B2EC 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 31B470 0041B2F0 BC00A427 */   addiu     $a0, $sp, 0xBC
     /* 31B474 0041B2F4 12004010 */  beqz       $v0, .L0041B340
     /* 31B478 0041B2F8 00000000 */   nop

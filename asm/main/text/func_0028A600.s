@@ -78,7 +78,7 @@ glabel func_0028A600
     /* 18A874 0028A6F4 00000000 */  nop
   .L0028A6F8:
     /* 18A878 0028A6F8 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 18A87C 0028A6FC E07E110C */  jal        func_0045FB80
+    /* 18A87C 0028A6FC E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 18A880 0028A700 04004424 */   addiu     $a0, $v0, 0x4
     /* 18A884 0028A704 08004010 */  beqz       $v0, .L0028A728
     /* 18A888 0028A708 00000000 */   nop

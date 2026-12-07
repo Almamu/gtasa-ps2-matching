@@ -24,7 +24,7 @@ glabel func_004C9570
     /* 3C971C 004C959C 06650046 */  mov.s      $f20, $f12
     /* 3C9720 004C95A0 000042E4 */  swc1       $f2, 0x0($v0)
     /* 3C9724 004C95A4 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 3C9728 004C95A8 9AEC140C */  jal        func_0053B268
+    /* 3C9728 004C95A8 9AEC140C */  jal        sinf
     /* 3C972C 004C95AC 080040E4 */   swc1      $f0, 0x8($v0)
     /* 3C9730 004C95B0 18D081C7 */  lwc1       $f1, %gp_rel(D_00668208)($gp)
     /* 3C9734 004C95B4 87000046 */  neg.s      $f2, $f0
@@ -32,7 +32,7 @@ glabel func_004C9570
     /* 3C973C 004C95BC 06A30046 */  mov.s      $f12, $f20
     /* 3C9740 004C95C0 42080246 */  mul.s      $f1, $f1, $f2
     /* 3C9744 004C95C4 00000146 */  add.s      $f0, $f0, $f1
-    /* 3C9748 004C95C8 CEEB140C */  jal        func_0053AF38
+    /* 3C9748 004C95C8 CEEB140C */  jal        cosf
     /* 3C974C 004C95CC 4800A0E7 */   swc1      $f0, 0x48($sp)
     /* 3C9750 004C95D0 18D083C7 */  lwc1       $f3, %gp_rel(D_00668208)($gp)
     /* 3C9754 004C95D4 02000224 */  addiu      $v0, $zero, 0x2

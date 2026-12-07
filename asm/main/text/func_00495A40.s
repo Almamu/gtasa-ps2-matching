@@ -41,7 +41,7 @@ glabel func_00495A40
     /* 395C28 00495AA8 0C00448C */  lw         $a0, 0xC($v0)
     /* 395C2C 00495AAC 04008010 */  beqz       $a0, .L00495AC0
     /* 395C30 00495AB0 0C005024 */   addiu     $s0, $v0, 0xC
-    /* 395C34 00495AB4 10AF0B0C */  jal        func_002EBC40
+    /* 395C34 00495AB4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 395C38 00495AB8 2D280002 */   daddu     $a1, $s0, $zero
     /* 395C3C 00495ABC 00000000 */  nop
   .L00495AC0:

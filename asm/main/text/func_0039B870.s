@@ -58,7 +58,7 @@ glabel func_0039B870
   .L0039B918:
     /* 29BA98 0039B918 4CEE090C */  jal        func_0027B930
     /* 29BA9C 0039B91C 00000000 */   nop
-    /* 29BAA0 0039B920 50EE090C */  jal        func_0027B940
+    /* 29BAA0 0039B920 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 29BAA4 0039B924 00000000 */   nop
     /* 29BAA8 0039B928 5000A68F */  lw         $a2, 0x50($sp)
     /* 29BAAC 0039B92C 2D200002 */  daddu      $a0, $s0, $zero

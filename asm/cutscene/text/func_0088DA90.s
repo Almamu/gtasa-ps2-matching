@@ -29,7 +29,7 @@ glabel func_0088DA90
     /* 150 0088DAD0 0C00B7E7 */  swc1       $f23, 0xC($sp)
     /* 154 0088DAD4 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 158 0088DAD8 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 15C 0088DADC B044150C */  jal        func_005512C0
+    /* 15C 0088DADC B044150C */  jal        strcasecmp
     /* 160 0088DAE0 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 164 0088DAE4 1A004010 */  beqz       $v0, .L0088DB50
     /* 168 0088DAE8 8900013C */   lui       $at, %hi(D_00893600)
@@ -39,7 +39,7 @@ glabel func_0088DA90
     /* 178 0088DAF8 00361026 */   addiu     $s0, $s0, %lo(D_00893600)
     /* 17C 0088DAFC 00000000 */  nop
   .L0088DB00:
-    /* 180 0088DB00 B044150C */  jal        func_005512C0
+    /* 180 0088DB00 B044150C */  jal        strcasecmp
     /* 184 0088DB04 C01A8427 */   addiu     $a0, $gp, %gp_rel(D_0066CCB0)
     /* 188 0088DB08 03004014 */  bnez       $v0, .L0088DB18
     /* 18C 0088DB0C 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_0088DA90
     /* 214 0088DB94 00000000 */  nop
   .L0088DB98:
     /* 218 0088DB98 0000338E */  lw         $s3, 0x0($s1)
-    /* 21C 0088DB9C A858130C */  jal        func_004D62A0
+    /* 21C 0088DB9C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 220 0088DBA0 70FF8427 */   addiu     $a0, $gp, %gp_rel(D_0066B160)
     /* 224 0088DBA4 040062AE */  sw         $v0, 0x4($s3)
   .L0088DBA8:
@@ -359,7 +359,7 @@ glabel func_0088DA90
   jlabel .L0088DF98
     /* 618 0088DF98 C0FF8527 */  addiu      $a1, $gp, %gp_rel(D_0066B1B0)
     /* 61C 0088DF9C 8001A427 */  addiu      $a0, $sp, 0x180
-    /* 620 0088DFA0 3247150C */  jal        func_00551CC8
+    /* 620 0088DFA0 3247150C */  jal        strncmp
     /* 624 0088DFA4 06000624 */   addiu     $a2, $zero, 0x6
     /* 628 0088DFA8 7D014014 */  bnez       $v0, .L0088E5A0
     /* 62C 0088DFAC 8900053C */   lui       $a1, %hi(D_00893AF0)
@@ -830,7 +830,7 @@ glabel func_0088DA90
     /* D24 0088E6A4 00000000 */  nop
   .L0088E6A8:
     /* D28 0088E6A8 2D204002 */  daddu      $a0, $s2, $zero
-    /* D2C 0088E6AC B044150C */  jal        func_005512C0
+    /* D2C 0088E6AC B044150C */  jal        strcasecmp
     /* D30 0088E6B0 10008527 */   addiu     $a1, $gp, %gp_rel(D_0066B200)
     /* D34 0088E6B4 04004014 */  bnez       $v0, .L0088E6C8
     /* D38 0088E6B8 00000000 */   nop
@@ -842,7 +842,7 @@ glabel func_0088DA90
     /* D4C 0088E6CC 02000224 */  addiu      $v0, $zero, 0x2
     /* D50 0088E6D0 29006214 */  bne        $v1, $v0, .L0088E778
     /* D54 0088E6D4 2D204002 */   daddu     $a0, $s2, $zero
-    /* D58 0088E6D8 F42D0A0C */  jal        func_0028B7D0
+    /* D58 0088E6D8 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* D5C 0088E6DC A005A527 */   addiu     $a1, $sp, 0x5A0
     /* D60 0088E6E0 09004010 */  beqz       $v0, .L0088E708
     /* D64 0088E6E4 00000000 */   nop
@@ -899,7 +899,7 @@ glabel func_0088DA90
     /* E20 0088E7A0 C1FF4014 */  bnez       $v0, .L0088E6A8
     /* E24 0088E7A4 04003126 */   addiu     $s1, $s1, 0x4
   .L0088E7A8:
-    /* E28 0088E7A8 800F0B0C */  jal        func_002C3E00
+    /* E28 0088E7A8 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* E2C 0088E7AC 01000424 */   addiu     $a0, $zero, 0x1
     /* E30 0088E7B0 01000324 */  addiu      $v1, $zero, 0x1
     /* E34 0088E7B4 800F83AF */  sw         $v1, 0xF80($gp) /* Failed to symbolize address 0x0066C170 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

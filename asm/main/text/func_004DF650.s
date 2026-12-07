@@ -83,7 +83,7 @@ glabel func_004DF650
     /* 3DF8E0 004DF760 2D280002 */  daddu      $a1, $s0, $zero
     /* 3DF8E4 004DF764 04000624 */  addiu      $a2, $zero, 0x4
     /* 3DF8E8 004DF768 2D380000 */  daddu      $a3, $zero, $zero
-    /* 3DF8EC 004DF76C 9C7E110C */  jal        func_0045FA70
+    /* 3DF8EC 004DF76C 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 3DF8F0 004DF770 04004424 */   addiu     $a0, $v0, 0x4
     /* 3DF8F4 004DF774 B2042592 */  lbu        $a1, 0x4B2($s1)
     /* 3DF8F8 004DF778 FEFF0324 */  addiu      $v1, $zero, -0x2

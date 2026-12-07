@@ -51,11 +51,11 @@ glabel func_0044D130
     /* 34D340 0044D1C0 04003126 */  addiu      $s1, $s1, 0x4
     /* 34D344 0044D1C4 00000000 */  nop
   .L0044D1C8:
-    /* 34D348 0044D1C8 1C100C0C */  jal        func_00304070
+    /* 34D348 0044D1C8 1C100C0C */  jal        GetAccidentManager__Fv
     /* 34D34C 0044D1CC 180040AE */   sw        $zero, 0x18($s2)
     /* 34D350 0044D1D0 2D282002 */  daddu      $a1, $s1, $zero
     /* 34D354 0044D1D4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 34D358 0044D1D8 D4100C0C */  jal        func_00304350
+    /* 34D358 0044D1D8 D4100C0C */  jal        GetNearestFreeAccident__16CAccidentManagerFRC7CVectorb
     /* 34D35C 0044D1DC 01000624 */   addiu     $a2, $zero, 0x1
     /* 34D360 0044D1E0 180042AE */  sw         $v0, 0x18($s2)
     /* 34D364 0044D1E4 1800438E */  lw         $v1, 0x18($s2)
@@ -388,7 +388,7 @@ glabel func_0044D130
     /* 34D838 0044D6B8 1B004010 */  beqz       $v0, .L0044D728
     /* 34D83C 0044D6BC 2DA00000 */   daddu     $s4, $zero, $zero
     /* 34D840 0044D6C0 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 34D844 0044D6C4 E07E110C */  jal        func_0045FB80
+    /* 34D844 0044D6C4 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 34D848 0044D6C8 04004424 */   addiu     $a0, $v0, 0x4
     /* 34D84C 0044D6CC 2D984000 */  daddu      $s3, $v0, $zero
     /* 34D850 0044D6D0 15006012 */  beqz       $s3, .L0044D728

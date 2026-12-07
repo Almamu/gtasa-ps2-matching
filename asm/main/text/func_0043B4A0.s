@@ -26,13 +26,13 @@ glabel func_0043B4A0
     /* 33B654 0043B4D4 3C00A58F */  lw         $a1, 0x3C($sp)
     /* 33B658 0043B4D8 00608244 */  mtc1       $v0, $f12
     /* 33B65C 0043B4DC 3800A68F */  lw         $a2, 0x38($sp)
-    /* 33B660 0043B4E0 0820040C */  jal        func_00108020
+    /* 33B660 0043B4E0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 33B664 0043B4E4 1800248E */   lw        $a0, 0x18($s1)
     /* 33B668 0043B4E8 0C0002AE */  sw         $v0, 0xC($s0)
     /* 33B66C 0043B4EC 4400053C */  lui        $a1, %hi(func_0043B530)
     /* 33B670 0043B4F0 0C00048E */  lw         $a0, 0xC($s0)
     /* 33B674 0043B4F4 30B5A524 */  addiu      $a1, $a1, %lo(func_0043B530)
-    /* 33B678 0043B4F8 D02A040C */  jal        func_0010AB40
+    /* 33B678 0043B4F8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 33B67C 0043B4FC 2D300002 */   daddu     $a2, $s0, $zero
     /* 33B680 0043B500 0C00038E */  lw         $v1, 0xC($s0)
     /* 33B684 0043B504 2A006394 */  lhu        $v1, 0x2A($v1)

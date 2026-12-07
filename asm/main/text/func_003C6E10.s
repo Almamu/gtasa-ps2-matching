@@ -16,7 +16,7 @@ glabel func_003C6E10
     /* 2C6F9C 003C6E1C 90F38424 */  addiu      $a0, $a0, %lo(D_0069F390)
     /* 2C6FA0 003C6E20 E437060C */  jal        func_0018DF90
     /* 2C6FA4 003C6E24 2D280000 */   daddu     $a1, $zero, $zero
-    /* 2C6FA8 003C6E28 B47B040C */  jal        func_0011EED0
+    /* 2C6FA8 003C6E28 B47B040C */  jal        SortOutCollisionAfterLoad__10CCollisionFv
     /* 2C6FAC 003C6E2C 00000000 */   nop
     /* 2C6FB0 003C6E30 7000013C */  lui        $at, %hi(D_006FE644)
     /* 2C6FB4 003C6E34 44E6228C */  lw         $v0, %lo(D_006FE644)($at)
@@ -40,7 +40,7 @@ glabel func_003C6E10
   .L003C6E70:
     /* 2C6FF0 003C6E70 A4100B0C */  jal        func_002C4290
     /* 2C6FF4 003C6E74 00000000 */   nop
-    /* 2C6FF8 003C6E78 800F0B0C */  jal        func_002C3E00
+    /* 2C6FF8 003C6E78 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 2C6FFC 003C6E7C 2D200000 */   daddu     $a0, $zero, $zero
     /* 2C7000 003C6E80 01000424 */  addiu      $a0, $zero, 0x1
     /* 2C7004 003C6E84 4C11090C */  jal        func_00244530
@@ -66,7 +66,7 @@ glabel func_003C6E10
     /* 2C704C 003C6ECC 2D280000 */   daddu     $a1, $zero, $zero
     /* 2C7050 003C6ED0 74E7070C */  jal        func_001F9DD0
     /* 2C7054 003C6ED4 00000000 */   nop
-    /* 2C7058 003C6ED8 1C07130C */  jal        func_004C1C70
+    /* 2C7058 003C6ED8 1C07130C */  jal        UpdateNumTagged__11CTagManagerFv
     /* 2C705C 003C6EDC 00000000 */   nop
     /* 2C7060 003C6EE0 7100013C */  lui        $at, %hi(D_007096D0)
     /* 2C7064 003C6EE4 E403130C */  jal        func_004C0F90

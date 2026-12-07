@@ -28,10 +28,10 @@ glabel func_0041BB90
     /* 31BD4C 0041BBCC 2C70100C */  jal        func_0041C0B0
     /* 31BD50 0041BBD0 00000000 */   nop
   .L0041BBD4:
-    /* 31BD54 0041BBD4 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 31BD54 0041BBD4 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 31BD58 0041BBD8 2D280002 */  daddu      $a1, $s0, $zero
     /* 31BD5C 0041BBDC CCEB130C */  jal        func_004FAF30
-    /* 31BD60 0041BBE0 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 31BD60 0041BBE0 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 31BD64 0041BBE4 06014014 */  bnez       $v0, .L0041C000
     /* 31BD68 0041BBE8 00000000 */   nop
     /* 31BD6C 0041BBEC D240150C */  jal        func_00550348
@@ -111,10 +111,10 @@ glabel func_0041BB90
     /* 31BE88 0041BD08 0A000010 */  b          .L0041BD34
     /* 31BE8C 0041BD0C 080040E4 */   swc1      $f0, 0x8($v0)
   .L0041BD10:
-    /* 31BE90 0041BD10 CEEB140C */  jal        func_0053AF38
+    /* 31BE90 0041BD10 CEEB140C */  jal        cosf
     /* 31BE94 0041BD14 10000CC6 */   lwc1      $f12, 0x10($s0)
     /* 31BE98 0041BD18 10000CC6 */  lwc1       $f12, 0x10($s0)
-    /* 31BE9C 0041BD1C 9AEC140C */  jal        func_0053B268
+    /* 31BE9C 0041BD1C 9AEC140C */  jal        sinf
     /* 31BEA0 0041BD20 C6050046 */   mov.s     $f23, $f0
     /* 31BEA4 0041BD24 07000046 */  neg.s      $f0, $f0
     /* 31BEA8 0041BD28 B800A0AF */  sw         $zero, 0xB8($sp)
@@ -154,13 +154,13 @@ glabel func_0041BB90
     /* 31BF2C 0041BDAC 24B00046 */   .word     0x4600B024                     # cvt.w.s   $f0, $f22 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 31BF30 0041BDB0 EE020224 */  addiu      $v0, $zero, 0x2EE
     /* 31BF34 0041BDB4 0000A2FF */  sd         $v0, 0x0($sp)
-    /* 31BF38 0041BDB8 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 31BF38 0041BDB8 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 31BF3C 0041BDBC 03000224 */  addiu      $v0, $zero, 0x3
     /* 31BF40 0041BDC0 6200053C */  lui        $a1, %hi(D_006253A8)
     /* 31BF44 0041BDC4 0800A2FF */  sd         $v0, 0x8($sp)
     /* 31BF48 0041BDC8 2D384002 */  daddu      $a3, $s2, $zero
     /* 31BF4C 0041BDCC 803E023C */  lui        $v0, (0x3E800000 >> 16)
-    /* 31BF50 0041BDD0 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 31BF50 0041BDD0 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 31BF54 0041BDD4 A853A524 */  addiu      $a1, $a1, %lo(D_006253A8)
     /* 31BF58 0041BDD8 2D300002 */  daddu      $a2, $s0, $zero
     /* 31BF5C 0041BDDC 00000844 */  mfc1       $t0, $f0
@@ -211,10 +211,10 @@ glabel func_0041BB90
     /* 31C008 0041BE88 0A000010 */  b          .L0041BEB4
     /* 31C00C 0041BE8C 080040E4 */   swc1      $f0, 0x8($v0)
   .L0041BE90:
-    /* 31C010 0041BE90 CEEB140C */  jal        func_0053AF38
+    /* 31C010 0041BE90 CEEB140C */  jal        cosf
     /* 31C014 0041BE94 10000CC6 */   lwc1      $f12, 0x10($s0)
     /* 31C018 0041BE98 10000CC6 */  lwc1       $f12, 0x10($s0)
-    /* 31C01C 0041BE9C 9AEC140C */  jal        func_0053B268
+    /* 31C01C 0041BE9C 9AEC140C */  jal        sinf
     /* 31C020 0041BEA0 46050046 */   mov.s     $f21, $f0
     /* 31C024 0041BEA4 07000046 */  neg.s      $f0, $f0
     /* 31C028 0041BEA8 A800A0AF */  sw         $zero, 0xA8($sp)
@@ -263,10 +263,10 @@ glabel func_0041BB90
     /* 31C0D0 0041BF50 09000010 */  b          .L0041BF78
     /* 31C0D4 0041BF54 080040E4 */   swc1      $f0, 0x8($v0)
   .L0041BF58:
-    /* 31C0D8 0041BF58 9AEC140C */  jal        func_0053B268
+    /* 31C0D8 0041BF58 9AEC140C */  jal        sinf
     /* 31C0DC 0041BF5C 10000CC6 */   lwc1      $f12, 0x10($s0)
     /* 31C0E0 0041BF60 10000CC6 */  lwc1       $f12, 0x10($s0)
-    /* 31C0E4 0041BF64 CEEB140C */  jal        func_0053AF38
+    /* 31C0E4 0041BF64 CEEB140C */  jal        cosf
     /* 31C0E8 0041BF68 46050046 */   mov.s     $f21, $f0
     /* 31C0EC 0041BF6C 9000A0E7 */  swc1       $f0, 0x90($sp)
     /* 31C0F0 0041BF70 9800A0AF */  sw         $zero, 0x98($sp)
@@ -275,11 +275,11 @@ glabel func_0041BB90
     /* 31C0F8 0041BF78 9000A3C7 */  lwc1       $f3, 0x90($sp)
     /* 31C0FC 0041BF7C 803E023C */  lui        $v0, (0x3E800000 >> 16)
     /* 31C100 0041BF80 24B00046 */  .word      0x4600B024                    # cvt.w.s    $f0, $f22 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 31C104 0041BF84 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 31C104 0041BF84 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 31C108 0041BF88 6200053C */  lui        $a1, %hi(D_006253B8)
     /* 31C10C 0041BF8C EE020C24 */  addiu      $t4, $zero, 0x2EE
     /* 31C110 0041BF90 03000324 */  addiu      $v1, $zero, 0x3
-    /* 31C114 0041BF94 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 31C114 0041BF94 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 31C118 0041BF98 B853A524 */  addiu      $a1, $a1, %lo(D_006253B8)
     /* 31C11C 0041BF9C 2D300002 */  daddu      $a2, $s0, $zero
     /* 31C120 0041BFA0 2D380000 */  daddu      $a3, $zero, $zero
@@ -325,14 +325,14 @@ glabel func_0041BB90
     /* 31C1B8 0041C038 01004238 */  xori       $v0, $v0, 0x1
   .L0041C03C:
     /* 31C1BC 0041C03C 0C004010 */  beqz       $v0, .L0041C070
-    /* 31C1C0 0041C040 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 31C1C0 0041C040 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 31C1C4 0041C044 2D280002 */  daddu      $a1, $s0, $zero
     /* 31C1C8 0041C048 CCEB130C */  jal        func_004FAF30
-    /* 31C1CC 0041C04C 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 31C1CC 0041C04C 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 31C1D0 0041C050 05004010 */  beqz       $v0, .L0041C068
-    /* 31C1D4 0041C054 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 31C1D4 0041C054 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 31C1D8 0041C058 2D280002 */  daddu      $a1, $s0, $zero
-    /* 31C1DC 0041C05C 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 31C1DC 0041C05C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 31C1E0 0041C060 F8EB130C */  jal        func_004FAFE0
     /* 31C1E4 0041C064 EE020624 */   addiu     $a2, $zero, 0x2EE
   .L0041C068:

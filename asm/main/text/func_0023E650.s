@@ -92,7 +92,7 @@ glabel func_0023E650
     /* 13E90C 0023E78C 9000A1E7 */  swc1       $f1, 0x90($sp)
     /* 13E910 0023E790 000021C6 */  lwc1       $f1, 0x0($s1)
     /* 13E914 0023E794 00080046 */  add.s      $f0, $f1, $f0
-    /* 13E918 0023E798 2C950A0C */  jal        func_002A54B0
+    /* 13E918 0023E798 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 13E91C 0023E79C 000020E6 */   swc1      $f0, 0x0($s1)
     /* 13E920 0023E7A0 9000A427 */  addiu      $a0, $sp, 0x90
     /* 13E924 0023E7A4 60C80A0C */  jal        func_002B2180
@@ -101,7 +101,7 @@ glabel func_0023E650
     /* 13E930 0023E7B0 B800A427 */  addiu      $a0, $sp, 0xB8
     /* 13E934 0023E7B4 2D30A000 */  daddu      $a2, $a1, $zero
     /* 13E938 0023E7B8 2D38A000 */  daddu      $a3, $a1, $zero
-    /* 13E93C 0023E7BC 2C950A0C */  jal        func_002A54B0
+    /* 13E93C 0023E7BC 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 13E940 0023E7C0 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 13E944 0023E7C4 7CA20A0C */  jal        func_002A89F0
     /* 13E948 0023E7C8 B800A427 */   addiu     $a0, $sp, 0xB8
@@ -109,7 +109,7 @@ glabel func_0023E650
     /* 13E950 0023E7D0 2D280000 */  daddu      $a1, $zero, $zero
     /* 13E954 0023E7D4 2D300000 */  daddu      $a2, $zero, $zero
     /* 13E958 0023E7D8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 13E95C 0023E7DC 2C950A0C */  jal        func_002A54B0
+    /* 13E95C 0023E7DC 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 13E960 0023E7E0 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 13E964 0023E7E4 E4A20A0C */  jal        func_002A8B90
     /* 13E968 0023E7E8 B400A427 */   addiu     $a0, $sp, 0xB4
@@ -177,7 +177,7 @@ glabel func_0023E650
     /* 13EA5C 0023E8DC 2D280000 */  daddu      $a1, $zero, $zero
     /* 13EA60 0023E8E0 2D300000 */  daddu      $a2, $zero, $zero
     /* 13EA64 0023E8E4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 13EA68 0023E8E8 2C950A0C */  jal        func_002A54B0
+    /* 13EA68 0023E8E8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 13EA6C 0023E8EC FF000824 */   addiu     $t0, $zero, 0xFF
     /* 13EA70 0023E8F0 E4A20A0C */  jal        func_002A8B90
     /* 13EA74 0023E8F4 AC00A427 */   addiu     $a0, $sp, 0xAC

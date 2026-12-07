@@ -123,7 +123,7 @@ glabel func_0028E370
     /* 18E6A0 0028E520 F1FF4014 */  bnez       $v0, .L0028E4E8
     /* 18E6A4 0028E524 04007424 */   addiu     $s4, $v1, 0x4
   .L0028E528:
-    /* 18E6A8 0028E528 C4FE0C0C */  jal        func_0033FB10
+    /* 18E6A8 0028E528 C4FE0C0C */  jal        RwFrameDestroy
     /* 18E6AC 0028E52C 0000A48E */   lw        $a0, 0x0($s5)
     /* 18E6B0 0028E530 3F000010 */  b          .L0028E630
     /* 18E6B4 0028E534 00000000 */   nop

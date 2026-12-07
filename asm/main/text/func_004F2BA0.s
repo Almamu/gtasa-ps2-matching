@@ -18,15 +18,15 @@ glabel func_004F2BA0
     /* 3F2D34 004F2BB4 2000B27F */  sq         $s2, 0x20($sp)
     /* 3F2D38 004F2BB8 1000B17F */  sq         $s1, 0x10($sp)
     /* 3F2D3C 004F2BBC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3F2D40 004F2BC0 E4C8130C */  jal        func_004F2390
+    /* 3F2D40 004F2BC0 E4C8130C */  jal        FindItem__9CShoppingFUi
     /* 3F2D44 004F2BC4 2D808000 */   daddu     $s0, $a0, $zero
     /* 3F2D48 004F2BC8 40200200 */  sll        $a0, $v0, 1
-    /* 3F2D4C 004F2BCC 8600033C */  lui        $v1, %hi(D_008585B0)
+    /* 3F2D4C 004F2BCC 8600033C */  lui        $v1, %hi(ms_prices__9CShopping)
     /* 3F2D50 004F2BD0 21108200 */  addu       $v0, $a0, $v0
-    /* 3F2D54 004F2BD4 B0856324 */  addiu      $v1, $v1, %lo(D_008585B0)
+    /* 3F2D54 004F2BD4 B0856324 */  addiu      $v1, $v1, %lo(ms_prices__9CShopping)
     /* 3F2D58 004F2BD8 C0880200 */  sll        $s1, $v0, 3
     /* 3F2D5C 004F2BDC 21107100 */  addu       $v0, $v1, $s1
-    /* 3F2D60 004F2BE0 E4C5130C */  jal        func_004F1790
+    /* 3F2D60 004F2BE0 E4C5130C */  jal        GetItemIndex__9CShoppingFUi
     /* 3F2D64 004F2BE4 0000448C */   lw        $a0, 0x0($v0)
     /* 3F2D68 004F2BE8 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
     /* 3F2D6C 004F2BEC 7100033C */  lui        $v1, %hi(D_007096D0)
@@ -62,15 +62,15 @@ glabel func_004F2BA0
     /* 3F2DE0 004F2C60 21184300 */  addu       $v1, $v0, $v1
     /* 3F2DE4 004F2C64 0000628C */  lw         $v0, 0x0($v1)
     /* 3F2DE8 004F2C68 23105200 */  subu       $v0, $v0, $s2
-    /* 3F2DEC 004F2C6C FCC9130C */  jal        func_004F27F0
+    /* 3F2DEC 004F2C6C FCC9130C */  jal        UpdateStats__9CShoppingFib
     /* 3F2DF0 004F2C70 000062AC */   sw        $v0, 0x0($v1)
     /* 3F2DF4 004F2C74 00009244 */  mtc1       $s2, $f0
     /* 3F2DF8 004F2C78 3E000424 */  addiu      $a0, $zero, 0x3E
-    /* 3F2DFC 004F2C7C B04A0B0C */  jal        func_002D2AC0
+    /* 3F2DFC 004F2C7C B04A0B0C */  jal        ModifyStat__6CStatsFUsf
     /* 3F2E00 004F2C80 20038046 */   cvt.s.w   $f12, $f0
-    /* 3F2E04 004F2C84 8600033C */  lui        $v1, %hi(D_0085B3F0)
+    /* 3F2E04 004F2C84 8600033C */  lui        $v1, %hi(ms_bHasBought__9CShopping)
     /* 3F2E08 004F2C88 01000424 */  addiu      $a0, $zero, 0x1
-    /* 3F2E0C 004F2C8C F0B36324 */  addiu      $v1, $v1, %lo(D_0085B3F0)
+    /* 3F2E0C 004F2C8C F0B36324 */  addiu      $v1, $v1, %lo(ms_bHasBought__9CShopping)
     /* 3F2E10 004F2C90 21187500 */  addu       $v1, $v1, $s5
     /* 3F2E14 004F2C94 000064A0 */  sb         $a0, 0x0($v1)
     /* 3F2E18 004F2C98 C814838F */  lw         $v1, %gp_rel(D_0066C6B8)($gp)
@@ -86,7 +86,7 @@ glabel func_004F2BA0
   jlabel .L004F2CC0
     /* 3F2E40 004F2CC0 00009244 */  mtc1       $s2, $f0
     /* 3F2E44 004F2CC4 37000424 */  addiu      $a0, $zero, 0x37
-    /* 3F2E48 004F2CC8 B04A0B0C */  jal        func_002D2AC0
+    /* 3F2E48 004F2CC8 B04A0B0C */  jal        ModifyStat__6CStatsFUsf
     /* 3F2E4C 004F2CCC 20038046 */   cvt.s.w   $f12, $f0
     /* 3F2E50 004F2CD0 88CA130C */  jal        func_004F2A20
     /* 3F2E54 004F2CD4 2D200002 */   daddu     $a0, $s0, $zero
@@ -95,14 +95,14 @@ glabel func_004F2BA0
   jlabel .L004F2CE0
     /* 3F2E60 004F2CE0 00009244 */  mtc1       $s2, $f0
     /* 3F2E64 004F2CE4 37000424 */  addiu      $a0, $zero, 0x37
-    /* 3F2E68 004F2CE8 B04A0B0C */  jal        func_002D2AC0
+    /* 3F2E68 004F2CE8 B04A0B0C */  jal        ModifyStat__6CStatsFUsf
     /* 3F2E6C 004F2CEC 20038046 */   cvt.s.w   $f12, $f0
     /* 3F2E70 004F2CF0 A0000010 */  b          .L004F2F74
     /* 3F2E74 004F2CF4 00000000 */   nop
   jlabel .L004F2CF8
     /* 3F2E78 004F2CF8 00009244 */  mtc1       $s2, $f0
     /* 3F2E7C 004F2CFC 0E000424 */  addiu      $a0, $zero, 0xE
-    /* 3F2E80 004F2D00 B04A0B0C */  jal        func_002D2AC0
+    /* 3F2E80 004F2D00 B04A0B0C */  jal        ModifyStat__6CStatsFUsf
     /* 3F2E84 004F2D04 20038046 */   cvt.s.w   $f12, $f0
     /* 3F2E88 004F2D08 8600023C */  lui        $v0, %hi(D_008585BC)
     /* 3F2E8C 004F2D0C BC854224 */  addiu      $v0, $v0, %lo(D_008585BC)
@@ -113,10 +113,10 @@ glabel func_004F2BA0
     /* 3F2EA0 004F2D20 2800448C */  lw         $a0, 0x28($v0)
     /* 3F2EA4 004F2D24 06008010 */  beqz       $a0, .L004F2D40
     /* 3F2EA8 004F2D28 00000000 */   nop
-    /* 3F2EAC 004F2D2C E4C5130C */  jal        func_004F1790
+    /* 3F2EAC 004F2D2C E4C5130C */  jal        GetItemIndex__9CShoppingFUi
     /* 3F2EB0 004F2D30 00000000 */   nop
     /* 3F2EB4 004F2D34 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3F2EB8 004F2D38 FCC9130C */  jal        func_004F27F0
+    /* 3F2EB8 004F2D38 FCC9130C */  jal        UpdateStats__9CShoppingFib
     /* 3F2EBC 004F2D3C 2D280000 */   daddu     $a1, $zero, $zero
   .L004F2D40:
     /* 3F2EC0 004F2D40 B804838E */  lw         $v1, 0x4B8($s4)
@@ -129,9 +129,9 @@ glabel func_004F2BA0
     /* 3F2EDC 004F2D5C 21105100 */  addu       $v0, $v0, $s1
     /* 3F2EE0 004F2D60 0000078E */  lw         $a3, 0x0($s0)
     /* 3F2EE4 004F2D64 0400648C */  lw         $a0, 0x4($v1)
-    /* 3F2EE8 004F2D68 2401130C */  jal        func_004C0490
+    /* 3F2EE8 004F2D68 2401130C */  jal        SetTextureAndModel__15CPedClothesDescFUiUii
     /* 3F2EEC 004F2D6C 0000468C */   lw        $a2, 0x0($v0)
-    /* 3F2EF0 004F2D70 E404130C */  jal        func_004C1390
+    /* 3F2EF0 004F2D70 E404130C */  jal        GetTextureDependency__8CClothesFi
     /* 3F2EF4 004F2D74 0000048E */   lw        $a0, 0x0($s0)
     /* 3F2EF8 004F2D78 03000324 */  addiu      $v1, $zero, 0x3
     /* 3F2EFC 004F2D7C 0A004310 */  beq        $v0, $v1, .L004F2DA8
@@ -156,7 +156,7 @@ glabel func_004F2BA0
   jlabel .L004F2DC0
     /* 3F2F40 004F2DC0 00009244 */  mtc1       $s2, $f0
     /* 3F2F44 004F2DC4 1F000424 */  addiu      $a0, $zero, 0x1F
-    /* 3F2F48 004F2DC8 B04A0B0C */  jal        func_002D2AC0
+    /* 3F2F48 004F2DC8 B04A0B0C */  jal        ModifyStat__6CStatsFUsf
     /* 3F2F4C 004F2DCC 20038046 */   cvt.s.w   $f12, $f0
     /* 3F2F50 004F2DD0 8600023C */  lui        $v0, %hi(D_008585BC)
     /* 3F2F54 004F2DD4 BC854224 */  addiu      $v0, $v0, %lo(D_008585BC)
@@ -167,10 +167,10 @@ glabel func_004F2BA0
     /* 3F2F68 004F2DE8 2800448C */  lw         $a0, 0x28($v0)
     /* 3F2F6C 004F2DEC 06008010 */  beqz       $a0, .L004F2E08
     /* 3F2F70 004F2DF0 00000000 */   nop
-    /* 3F2F74 004F2DF4 E4C5130C */  jal        func_004F1790
+    /* 3F2F74 004F2DF4 E4C5130C */  jal        GetItemIndex__9CShoppingFUi
     /* 3F2F78 004F2DF8 00000000 */   nop
     /* 3F2F7C 004F2DFC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3F2F80 004F2E00 FCC9130C */  jal        func_004F27F0
+    /* 3F2F80 004F2E00 FCC9130C */  jal        UpdateStats__9CShoppingFib
     /* 3F2F84 004F2E04 2D280000 */   daddu     $a1, $zero, $zero
   .L004F2E08:
     /* 3F2F88 004F2E08 B804838E */  lw         $v1, 0x4B8($s4)
@@ -180,7 +180,7 @@ glabel func_004F2BA0
     /* 3F2F98 004F2E18 21105100 */  addu       $v0, $v0, $s1
     /* 3F2F9C 004F2E1C 0000468C */  lw         $a2, 0x0($v0)
     /* 3F2FA0 004F2E20 0400648C */  lw         $a0, 0x4($v1)
-    /* 3F2FA4 004F2E24 2401130C */  jal        func_004C0490
+    /* 3F2FA4 004F2E24 2401130C */  jal        SetTextureAndModel__15CPedClothesDescFUiUii
     /* 3F2FA8 004F2E28 2D280002 */   daddu     $a1, $s0, $zero
     /* 3F2FAC 004F2E2C 5C90090C */  jal        func_00264170
     /* 3F2FB0 004F2E30 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -191,7 +191,7 @@ glabel func_004F2BA0
   jlabel .L004F2E44
     /* 3F2FC4 004F2E44 00009244 */  mtc1       $s2, $f0
     /* 3F2FC8 004F2E48 1E000424 */  addiu      $a0, $zero, 0x1E
-    /* 3F2FCC 004F2E4C B04A0B0C */  jal        func_002D2AC0
+    /* 3F2FCC 004F2E4C B04A0B0C */  jal        ModifyStat__6CStatsFUsf
     /* 3F2FD0 004F2E50 20038046 */   cvt.s.w   $f12, $f0
     /* 3F2FD4 004F2E54 B804838E */  lw         $v1, 0x4B8($s4)
     /* 3F2FD8 004F2E58 8600023C */  lui        $v0, %hi(D_008585B8)
@@ -200,7 +200,7 @@ glabel func_004F2BA0
     /* 3F2FE4 004F2E64 21105100 */  addu       $v0, $v0, $s1
     /* 3F2FE8 004F2E68 0000478C */  lw         $a3, 0x0($v0)
     /* 3F2FEC 004F2E6C 0400648C */  lw         $a0, 0x4($v1)
-    /* 3F2FF0 004F2E70 2401130C */  jal        func_004C0490
+    /* 3F2FF0 004F2E70 2401130C */  jal        SetTextureAndModel__15CPedClothesDescFUiUii
     /* 3F2FF4 004F2E74 2D300000 */   daddu     $a2, $zero, $zero
     /* 3F2FF8 004F2E78 3E000010 */  b          .L004F2F74
     /* 3F2FFC 004F2E7C 00000000 */   nop
@@ -215,18 +215,18 @@ glabel func_004F2BA0
   jlabel .L004F2E9C
     /* 3F301C 004F2E9C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3F3020 004F2EA0 00608244 */  mtc1       $v0, $f12
-    /* 3F3024 004F2EA4 B04A0B0C */  jal        func_002D2AC0
+    /* 3F3024 004F2EA4 B04A0B0C */  jal        ModifyStat__6CStatsFUsf
     /* 3F3028 004F2EA8 C8000424 */   addiu     $a0, $zero, 0xC8
     /* 3F302C 004F2EAC 00009244 */  mtc1       $s2, $f0
     /* 3F3030 004F2EB0 14000424 */  addiu      $a0, $zero, 0x14
-    /* 3F3034 004F2EB4 B04A0B0C */  jal        func_002D2AC0
+    /* 3F3034 004F2EB4 B04A0B0C */  jal        ModifyStat__6CStatsFUsf
     /* 3F3038 004F2EB8 20038046 */   cvt.s.w   $f12, $f0
     /* 3F303C 004F2EBC 2D000010 */  b          .L004F2F74
     /* 3F3040 004F2EC0 00000000 */   nop
   jlabel .L004F2EC4
     /* 3F3044 004F2EC4 00009244 */  mtc1       $s2, $f0
     /* 3F3048 004F2EC8 0D000424 */  addiu      $a0, $zero, 0xD
-    /* 3F304C 004F2ECC B04A0B0C */  jal        func_002D2AC0
+    /* 3F304C 004F2ECC B04A0B0C */  jal        ModifyStat__6CStatsFUsf
     /* 3F3050 004F2ED0 20038046 */   cvt.s.w   $f12, $f0
     /* 3F3054 004F2ED4 30000324 */  addiu      $v1, $zero, 0x30
     /* 3F3058 004F2ED8 18000316 */  bne        $s0, $v1, .L004F2F3C

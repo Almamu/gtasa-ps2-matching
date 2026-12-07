@@ -82,12 +82,12 @@ glabel func_0013EF50
     /* 3F1D8 0013F058 1800048E */  lw         $a0, 0x18($s0)
     /* 3F1DC 0013F05C 20008010 */  beqz       $a0, .L0013F0E0
     /* 3F1E0 0013F060 00000000 */   nop
-    /* 3F1E4 0013F064 C8590F0C */  jal        func_003D6720
+    /* 3F1E4 0013F064 C8590F0C */  jal        CopyParentMatrix__10FxSystem_cFv
     /* 3F1E8 0013F068 00000000 */   nop
     /* 3F1EC 0013F06C 80550F0C */  jal        func_003D5600
     /* 3F1F0 0013F070 1800048E */   lw        $a0, 0x18($s0)
     /* 3F1F4 0013F074 1800048E */  lw         $a0, 0x18($s0)
-    /* 3F1F8 0013F078 805A0F0C */  jal        func_003D6A00
+    /* 3F1F8 0013F078 805A0F0C */  jal        SetMustCreatePrts__10FxSystem_cFUc
     /* 3F1FC 0013F07C 01000524 */   addiu     $a1, $zero, 0x1
     /* 3F200 0013F080 1800048E */  lw         $a0, 0x18($s0)
     /* 3F204 0013F084 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -103,7 +103,7 @@ glabel func_0013EF50
     /* 3F228 0013F0A8 A423120C */  jal        func_00488E90
     /* 3F22C 0013F0AC D000A727 */   addiu     $a3, $sp, 0xD0
     /* 3F230 0013F0B0 1800048E */  lw         $a0, 0x18($s0)
-    /* 3F234 0013F0B4 C8560F0C */  jal        func_003D5B20
+    /* 3F234 0013F0B4 C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag
     /* 3F238 0013F0B8 2000A527 */   addiu     $a1, $sp, 0x20
     /* 3F23C 0013F0BC 1800048E */  lw         $a0, 0x18($s0)
     /* 3F240 0013F0C0 803F023C */  lui        $v0, (0x3F800000 >> 16)

@@ -40,7 +40,7 @@ glabel func_002E2D70
     /* 1E2F54 002E2DD4 3200232A */  slti       $v1, $s1, 0x32
     /* 1E2F58 002E2DD8 F7FF6014 */  bnez       $v1, .L002E2DB8
     /* 1E2F5C 002E2DDC D8001026 */   addiu     $s0, $s0, 0xD8
-    /* 1E2F60 002E2DE0 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* 1E2F60 002E2DE0 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1E2F64 002E2DE4 0C000324 */  addiu      $v1, $zero, 0xC
     /* 1E2F68 002E2DE8 0F008430 */  andi       $a0, $a0, 0xF
     /* 1E2F6C 002E2DEC 6C008314 */  bne        $a0, $v1, .L002E2FA0

@@ -66,7 +66,7 @@ glabel func_00241E90
     /* 1420DC 00241F5C 05000624 */   addiu     $a2, $zero, 0x5
     /* 1420E0 00241F60 5800A427 */  addiu      $a0, $sp, 0x58
     /* 1420E4 00241F64 C8AE8527 */  addiu      $a1, $gp, %gp_rel(D_006660B8)
-    /* 1420E8 00241F68 3247150C */  jal        func_00551CC8
+    /* 1420E8 00241F68 3247150C */  jal        strncmp
     /* 1420EC 00241F6C 05000624 */   addiu     $a2, $zero, 0x5
     /* 1420F0 00241F70 02004010 */  beqz       $v0, .L00241F7C
     /* 1420F4 00241F74 00000000 */   nop

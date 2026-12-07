@@ -522,7 +522,7 @@ glabel func_00892AF0
     /* 595C 008932DC E802A28F */  lw         $v0, 0x2E8($sp)
     /* 5960 008932E0 1E0002A2 */  sb         $v0, 0x1E($s0)
     /* 5964 008932E4 F802A28F */  lw         $v0, 0x2F8($sp)
-    /* 5968 008932E8 F42D0A0C */  jal        func_0028B7D0
+    /* 5968 008932E8 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 596C 008932EC 1F0002A2 */   sb        $v0, 0x1F($s0)
     /* 5970 008932F0 AF004010 */  beqz       $v0, .L008935B0
     /* 5974 008932F4 6A00013C */   lui       $at, (0x6A3070 >> 16)

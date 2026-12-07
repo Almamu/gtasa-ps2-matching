@@ -17,7 +17,7 @@ glabel func_00156A10
     /* 56BA0 00156A20 1000B17F */  sq         $s1, 0x10($sp)
     /* 56BA4 00156A24 0000B07F */  sq         $s0, 0x0($sp)
     /* 56BA8 00156A28 2D808000 */  daddu      $s0, $a0, $zero
-    /* 56BAC 00156A2C 3089050C */  jal        func_001624C0
+    /* 56BAC 00156A2C 3089050C */  jal        ResetDamageStatus__14CDamageManagerFv
     /* 56BB0 00156A30 E0050426 */   addiu     $a0, $s0, 0x5E0
     /* 56BB4 00156A34 8C03028E */  lw         $v0, 0x38C($s0)
     /* 56BB8 00156A38 CC00428C */  lw         $v0, 0xCC($v0)
@@ -25,19 +25,19 @@ glabel func_00156A10
     /* 56BC0 00156A40 11004010 */  beqz       $v0, .L00156A88
     /* 56BC4 00156A44 E0050426 */   addiu     $a0, $s0, 0x5E0
     /* 56BC8 00156A48 02000524 */  addiu      $a1, $zero, 0x2
-    /* 56BCC 00156A4C 6889050C */  jal        func_001625A0
+    /* 56BCC 00156A4C 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 56BD0 00156A50 04000624 */   addiu     $a2, $zero, 0x4
     /* 56BD4 00156A54 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 56BD8 00156A58 03000524 */  addiu      $a1, $zero, 0x3
-    /* 56BDC 00156A5C 6889050C */  jal        func_001625A0
+    /* 56BDC 00156A5C 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 56BE0 00156A60 04000624 */   addiu     $a2, $zero, 0x4
     /* 56BE4 00156A64 04000524 */  addiu      $a1, $zero, 0x4
     /* 56BE8 00156A68 E0050426 */  addiu      $a0, $s0, 0x5E0
-    /* 56BEC 00156A6C 6889050C */  jal        func_001625A0
+    /* 56BEC 00156A6C 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 56BF0 00156A70 2D30A000 */   daddu     $a2, $a1, $zero
     /* 56BF4 00156A74 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 56BF8 00156A78 05000524 */  addiu      $a1, $zero, 0x5
-    /* 56BFC 00156A7C 6889050C */  jal        func_001625A0
+    /* 56BFC 00156A7C 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 56C00 00156A80 04000624 */   addiu     $a2, $zero, 0x4
     /* 56C04 00156A84 00000000 */  nop
   .L00156A88:
@@ -65,7 +65,7 @@ glabel func_00156A10
     /* 56C58 00156AD8 00004CC6 */  lwc1       $f12, 0x0($s2)
     /* 56C5C 00156ADC 04004DC6 */  lwc1       $f13, 0x4($s2)
     /* 56C60 00156AE0 08004EC6 */  lwc1       $f14, 0x8($s2)
-    /* 56C64 00156AE4 F03B040C */  jal        func_0010EFC0
+    /* 56C64 00156AE4 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 56C68 00156AE8 5000A427 */   addiu     $a0, $sp, 0x50
     /* 56C6C 00156AEC 543B040C */  jal        func_0010ED50
     /* 56C70 00156AF0 5000A427 */   addiu     $a0, $sp, 0x50

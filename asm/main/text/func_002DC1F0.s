@@ -71,7 +71,7 @@ glabel func_002DC1F0
     /* 1DC444 002DC2C4 00000000 */  nop
   .L002DC2C8:
     /* 1DC448 002DC2C8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1DC44C 002DC2CC 2C04050C */  jal        func_001410B0
+    /* 1DC44C 002DC2CC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1DC450 002DC2D0 01000524 */   addiu     $a1, $zero, 0x1
     /* 1DC454 002DC2D4 1C004492 */  lbu        $a0, 0x1C($s2)
     /* 1DC458 002DC2D8 01000324 */  addiu      $v1, $zero, 0x1

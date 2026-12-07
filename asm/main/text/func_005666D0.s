@@ -53,7 +53,7 @@ glabel func_005666D0
     /* 4668E8 00566768 03000224 */   addiu     $v0, $zero, 0x3
     /* 4668EC 0056676C E01782A3 */  sb         $v0, %gp_rel(D_0066C9D0)($gp)
   .L00566770:
-    /* 4668F0 00566770 9C4A0B0C */  jal        func_002D2A70
+    /* 4668F0 00566770 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 4668F4 00566774 B5000424 */   addiu     $a0, $zero, 0xB5
     /* 4668F8 00566778 E8178283 */  lb         $v0, %gp_rel(D_0066C9D8)($gp)
     /* 4668FC 0056677C 00088244 */  mtc1       $v0, $f1
@@ -62,7 +62,7 @@ glabel func_005666D0
     /* 466908 00566788 36000146 */  c.le.s     $f0, $f1
     /* 46690C 0056678C 18000145 */  bc1t       .L005667F0
     /* 466910 00566790 B5000424 */   addiu     $a0, $zero, 0xB5
-    /* 466914 00566794 9C4A0B0C */  jal        func_002D2A70
+    /* 466914 00566794 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466918 00566798 00000000 */   nop
     /* 46691C 0056679C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466920 005667A0 01000224 */  addiu      $v0, $zero, 0x1
@@ -87,7 +87,7 @@ glabel func_005666D0
     /* 466968 005667E8 441883A3 */  sb         $v1, %gp_rel(D_0066CA34)($gp)
     /* 46696C 005667EC 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
   .L005667F0:
-    /* 466970 005667F0 9C4A0B0C */  jal        func_002D2A70
+    /* 466970 005667F0 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466974 005667F4 47010424 */   addiu     $a0, $zero, 0x147
     /* 466978 005667F8 EC178283 */  lb         $v0, %gp_rel(D_0066C9DC)($gp)
     /* 46697C 005667FC 00088244 */  mtc1       $v0, $f1
@@ -96,7 +96,7 @@ glabel func_005666D0
     /* 466988 00566808 36000146 */  c.le.s     $f0, $f1
     /* 46698C 0056680C 14000145 */  bc1t       .L00566860
     /* 466990 00566810 47010424 */   addiu     $a0, $zero, 0x147
-    /* 466994 00566814 9C4A0B0C */  jal        func_002D2A70
+    /* 466994 00566814 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466998 00566818 00000000 */   nop
     /* 46699C 0056681C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 4669A0 00566820 01000224 */  addiu      $v0, $zero, 0x1
@@ -116,7 +116,7 @@ glabel func_005666D0
     /* 4669D8 00566858 441883A3 */  sb         $v1, %gp_rel(D_0066CA34)($gp)
     /* 4669DC 0056685C 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
   .L00566860:
-    /* 4669E0 00566860 9C4A0B0C */  jal        func_002D2A70
+    /* 4669E0 00566860 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 4669E4 00566864 48010424 */   addiu     $a0, $zero, 0x148
     /* 4669E8 00566868 F0178283 */  lb         $v0, %gp_rel(D_0066C9E0)($gp)
     /* 4669EC 0056686C 00088244 */  mtc1       $v0, $f1
@@ -125,7 +125,7 @@ glabel func_005666D0
     /* 4669F8 00566878 36000146 */  c.le.s     $f0, $f1
     /* 4669FC 0056687C 16000145 */  bc1t       .L005668D8
     /* 466A00 00566880 48010424 */   addiu     $a0, $zero, 0x148
-    /* 466A04 00566884 9C4A0B0C */  jal        func_002D2A70
+    /* 466A04 00566884 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466A08 00566888 00000000 */   nop
     /* 466A0C 0056688C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466A10 00566890 01000224 */  addiu      $v0, $zero, 0x1
@@ -147,7 +147,7 @@ glabel func_005666D0
     /* 466A50 005668D0 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466A54 005668D4 00000000 */  nop
   .L005668D8:
-    /* 466A58 005668D8 9C4A0B0C */  jal        func_002D2A70
+    /* 466A58 005668D8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466A5C 005668DC 49010424 */   addiu     $a0, $zero, 0x149
     /* 466A60 005668E0 F4178283 */  lb         $v0, %gp_rel(D_0066C9E4)($gp)
     /* 466A64 005668E4 00088244 */  mtc1       $v0, $f1
@@ -156,7 +156,7 @@ glabel func_005666D0
     /* 466A70 005668F0 36000146 */  c.le.s     $f0, $f1
     /* 466A74 005668F4 14000145 */  bc1t       .L00566948
     /* 466A78 005668F8 49010424 */   addiu     $a0, $zero, 0x149
-    /* 466A7C 005668FC 9C4A0B0C */  jal        func_002D2A70
+    /* 466A7C 005668FC 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466A80 00566900 00000000 */   nop
     /* 466A84 00566904 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466A88 00566908 01000224 */  addiu      $v0, $zero, 0x1
@@ -176,7 +176,7 @@ glabel func_005666D0
     /* 466AC0 00566940 441883A3 */  sb         $v1, %gp_rel(D_0066CA34)($gp)
     /* 466AC4 00566944 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
   .L00566948:
-    /* 466AC8 00566948 9C4A0B0C */  jal        func_002D2A70
+    /* 466AC8 00566948 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466ACC 0056694C 3E010424 */   addiu     $a0, $zero, 0x13E
     /* 466AD0 00566950 F8178283 */  lb         $v0, %gp_rel(D_0066C9E8)($gp)
     /* 466AD4 00566954 00088244 */  mtc1       $v0, $f1
@@ -185,7 +185,7 @@ glabel func_005666D0
     /* 466AE0 00566960 36000146 */  c.le.s     $f0, $f1
     /* 466AE4 00566964 16000145 */  bc1t       .L005669C0
     /* 466AE8 00566968 3E010424 */   addiu     $a0, $zero, 0x13E
-    /* 466AEC 0056696C 9C4A0B0C */  jal        func_002D2A70
+    /* 466AEC 0056696C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466AF0 00566970 00000000 */   nop
     /* 466AF4 00566974 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466AF8 00566978 01000224 */  addiu      $v0, $zero, 0x1
@@ -207,7 +207,7 @@ glabel func_005666D0
     /* 466B38 005669B8 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466B3C 005669BC 00000000 */  nop
   .L005669C0:
-    /* 466B40 005669C0 9C4A0B0C */  jal        func_002D2A70
+    /* 466B40 005669C0 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466B44 005669C4 40010424 */   addiu     $a0, $zero, 0x140
     /* 466B48 005669C8 FC178283 */  lb         $v0, %gp_rel(D_0066C9EC)($gp)
     /* 466B4C 005669CC 00088244 */  mtc1       $v0, $f1
@@ -216,7 +216,7 @@ glabel func_005666D0
     /* 466B58 005669D8 36000146 */  c.le.s     $f0, $f1
     /* 466B5C 005669DC 16000145 */  bc1t       .L00566A38
     /* 466B60 005669E0 40010424 */   addiu     $a0, $zero, 0x140
-    /* 466B64 005669E4 9C4A0B0C */  jal        func_002D2A70
+    /* 466B64 005669E4 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466B68 005669E8 00000000 */   nop
     /* 466B6C 005669EC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466B70 005669F0 01000224 */  addiu      $v0, $zero, 0x1
@@ -238,7 +238,7 @@ glabel func_005666D0
     /* 466BB0 00566A30 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466BB4 00566A34 00000000 */  nop
   .L00566A38:
-    /* 466BB8 00566A38 9C4A0B0C */  jal        func_002D2A70
+    /* 466BB8 00566A38 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466BBC 00566A3C 4A010424 */   addiu     $a0, $zero, 0x14A
     /* 466BC0 00566A40 00188283 */  lb         $v0, %gp_rel(D_0066C9F0)($gp)
     /* 466BC4 00566A44 00088244 */  mtc1       $v0, $f1
@@ -247,7 +247,7 @@ glabel func_005666D0
     /* 466BD0 00566A50 36000146 */  c.le.s     $f0, $f1
     /* 466BD4 00566A54 16000145 */  bc1t       .L00566AB0
     /* 466BD8 00566A58 4A010424 */   addiu     $a0, $zero, 0x14A
-    /* 466BDC 00566A5C 9C4A0B0C */  jal        func_002D2A70
+    /* 466BDC 00566A5C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466BE0 00566A60 00000000 */   nop
     /* 466BE4 00566A64 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466BE8 00566A68 01000224 */  addiu      $v0, $zero, 0x1
@@ -269,7 +269,7 @@ glabel func_005666D0
     /* 466C28 00566AA8 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466C2C 00566AAC 00000000 */  nop
   .L00566AB0:
-    /* 466C30 00566AB0 9C4A0B0C */  jal        func_002D2A70
+    /* 466C30 00566AB0 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466C34 00566AB4 4B010424 */   addiu     $a0, $zero, 0x14B
     /* 466C38 00566AB8 04188283 */  lb         $v0, %gp_rel(D_0066C9F4)($gp)
     /* 466C3C 00566ABC 00088244 */  mtc1       $v0, $f1
@@ -278,7 +278,7 @@ glabel func_005666D0
     /* 466C48 00566AC8 36000146 */  c.le.s     $f0, $f1
     /* 466C4C 00566ACC 16000145 */  bc1t       .L00566B28
     /* 466C50 00566AD0 4B010424 */   addiu     $a0, $zero, 0x14B
-    /* 466C54 00566AD4 9C4A0B0C */  jal        func_002D2A70
+    /* 466C54 00566AD4 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466C58 00566AD8 00000000 */   nop
     /* 466C5C 00566ADC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466C60 00566AE0 01000224 */  addiu      $v0, $zero, 0x1
@@ -300,7 +300,7 @@ glabel func_005666D0
     /* 466CA0 00566B20 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466CA4 00566B24 00000000 */  nop
   .L00566B28:
-    /* 466CA8 00566B28 9C4A0B0C */  jal        func_002D2A70
+    /* 466CA8 00566B28 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466CAC 00566B2C 4C010424 */   addiu     $a0, $zero, 0x14C
     /* 466CB0 00566B30 08188283 */  lb         $v0, %gp_rel(D_0066C9F8)($gp)
     /* 466CB4 00566B34 00088244 */  mtc1       $v0, $f1
@@ -309,7 +309,7 @@ glabel func_005666D0
     /* 466CC0 00566B40 36000146 */  c.le.s     $f0, $f1
     /* 466CC4 00566B44 16000145 */  bc1t       .L00566BA0
     /* 466CC8 00566B48 4C010424 */   addiu     $a0, $zero, 0x14C
-    /* 466CCC 00566B4C 9C4A0B0C */  jal        func_002D2A70
+    /* 466CCC 00566B4C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466CD0 00566B50 00000000 */   nop
     /* 466CD4 00566B54 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466CD8 00566B58 01000224 */  addiu      $v0, $zero, 0x1
@@ -331,7 +331,7 @@ glabel func_005666D0
     /* 466D18 00566B98 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466D1C 00566B9C 00000000 */  nop
   .L00566BA0:
-    /* 466D20 00566BA0 9C4A0B0C */  jal        func_002D2A70
+    /* 466D20 00566BA0 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466D24 00566BA4 4D010424 */   addiu     $a0, $zero, 0x14D
     /* 466D28 00566BA8 0C188283 */  lb         $v0, %gp_rel(D_0066C9FC)($gp)
     /* 466D2C 00566BAC 00088244 */  mtc1       $v0, $f1
@@ -340,7 +340,7 @@ glabel func_005666D0
     /* 466D38 00566BB8 36000146 */  c.le.s     $f0, $f1
     /* 466D3C 00566BBC 16000145 */  bc1t       .L00566C18
     /* 466D40 00566BC0 4D010424 */   addiu     $a0, $zero, 0x14D
-    /* 466D44 00566BC4 9C4A0B0C */  jal        func_002D2A70
+    /* 466D44 00566BC4 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466D48 00566BC8 00000000 */   nop
     /* 466D4C 00566BCC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466D50 00566BD0 01000224 */  addiu      $v0, $zero, 0x1
@@ -362,7 +362,7 @@ glabel func_005666D0
     /* 466D90 00566C10 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466D94 00566C14 00000000 */  nop
   .L00566C18:
-    /* 466D98 00566C18 9C4A0B0C */  jal        func_002D2A70
+    /* 466D98 00566C18 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466D9C 00566C1C 37010424 */   addiu     $a0, $zero, 0x137
     /* 466DA0 00566C20 10188283 */  lb         $v0, %gp_rel(D_0066CA00)($gp)
     /* 466DA4 00566C24 00088244 */  mtc1       $v0, $f1
@@ -371,7 +371,7 @@ glabel func_005666D0
     /* 466DB0 00566C30 36000146 */  c.le.s     $f0, $f1
     /* 466DB4 00566C34 16000145 */  bc1t       .L00566C90
     /* 466DB8 00566C38 37010424 */   addiu     $a0, $zero, 0x137
-    /* 466DBC 00566C3C 9C4A0B0C */  jal        func_002D2A70
+    /* 466DBC 00566C3C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466DC0 00566C40 00000000 */   nop
     /* 466DC4 00566C44 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466DC8 00566C48 01000224 */  addiu      $v0, $zero, 0x1
@@ -393,7 +393,7 @@ glabel func_005666D0
     /* 466E08 00566C88 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466E0C 00566C8C 00000000 */  nop
   .L00566C90:
-    /* 466E10 00566C90 9C4A0B0C */  jal        func_002D2A70
+    /* 466E10 00566C90 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466E14 00566C94 43010424 */   addiu     $a0, $zero, 0x143
     /* 466E18 00566C98 14188283 */  lb         $v0, %gp_rel(D_0066CA04)($gp)
     /* 466E1C 00566C9C 00088244 */  mtc1       $v0, $f1
@@ -402,7 +402,7 @@ glabel func_005666D0
     /* 466E28 00566CA8 36000146 */  c.le.s     $f0, $f1
     /* 466E2C 00566CAC 16000145 */  bc1t       .L00566D08
     /* 466E30 00566CB0 43010424 */   addiu     $a0, $zero, 0x143
-    /* 466E34 00566CB4 9C4A0B0C */  jal        func_002D2A70
+    /* 466E34 00566CB4 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466E38 00566CB8 00000000 */   nop
     /* 466E3C 00566CBC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466E40 00566CC0 01000224 */  addiu      $v0, $zero, 0x1
@@ -424,7 +424,7 @@ glabel func_005666D0
     /* 466E80 00566D00 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466E84 00566D04 00000000 */  nop
   .L00566D08:
-    /* 466E88 00566D08 9C4A0B0C */  jal        func_002D2A70
+    /* 466E88 00566D08 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466E8C 00566D0C 34010424 */   addiu     $a0, $zero, 0x134
     /* 466E90 00566D10 18188283 */  lb         $v0, %gp_rel(D_0066CA08)($gp)
     /* 466E94 00566D14 00088244 */  mtc1       $v0, $f1
@@ -433,7 +433,7 @@ glabel func_005666D0
     /* 466EA0 00566D20 36000146 */  c.le.s     $f0, $f1
     /* 466EA4 00566D24 16000145 */  bc1t       .L00566D80
     /* 466EA8 00566D28 34010424 */   addiu     $a0, $zero, 0x134
-    /* 466EAC 00566D2C 9C4A0B0C */  jal        func_002D2A70
+    /* 466EAC 00566D2C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466EB0 00566D30 00000000 */   nop
     /* 466EB4 00566D34 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466EB8 00566D38 01000224 */  addiu      $v0, $zero, 0x1
@@ -455,7 +455,7 @@ glabel func_005666D0
     /* 466EF8 00566D78 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466EFC 00566D7C 00000000 */  nop
   .L00566D80:
-    /* 466F00 00566D80 9C4A0B0C */  jal        func_002D2A70
+    /* 466F00 00566D80 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466F04 00566D84 36010424 */   addiu     $a0, $zero, 0x136
     /* 466F08 00566D88 1C188283 */  lb         $v0, %gp_rel(D_0066CA0C)($gp)
     /* 466F0C 00566D8C 00088244 */  mtc1       $v0, $f1
@@ -464,7 +464,7 @@ glabel func_005666D0
     /* 466F18 00566D98 36000146 */  c.le.s     $f0, $f1
     /* 466F1C 00566D9C 16000145 */  bc1t       .L00566DF8
     /* 466F20 00566DA0 36010424 */   addiu     $a0, $zero, 0x136
-    /* 466F24 00566DA4 9C4A0B0C */  jal        func_002D2A70
+    /* 466F24 00566DA4 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466F28 00566DA8 00000000 */   nop
     /* 466F2C 00566DAC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466F30 00566DB0 01000224 */  addiu      $v0, $zero, 0x1
@@ -486,7 +486,7 @@ glabel func_005666D0
     /* 466F70 00566DF0 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466F74 00566DF4 00000000 */  nop
   .L00566DF8:
-    /* 466F78 00566DF8 9C4A0B0C */  jal        func_002D2A70
+    /* 466F78 00566DF8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466F7C 00566DFC 4F010424 */   addiu     $a0, $zero, 0x14F
     /* 466F80 00566E00 20188283 */  lb         $v0, %gp_rel(D_0066CA10)($gp)
     /* 466F84 00566E04 00088244 */  mtc1       $v0, $f1
@@ -495,7 +495,7 @@ glabel func_005666D0
     /* 466F90 00566E10 36000146 */  c.le.s     $f0, $f1
     /* 466F94 00566E14 16000145 */  bc1t       .L00566E70
     /* 466F98 00566E18 4F010424 */   addiu     $a0, $zero, 0x14F
-    /* 466F9C 00566E1C 9C4A0B0C */  jal        func_002D2A70
+    /* 466F9C 00566E1C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466FA0 00566E20 00000000 */   nop
     /* 466FA4 00566E24 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 466FA8 00566E28 01000224 */  addiu      $v0, $zero, 0x1
@@ -517,7 +517,7 @@ glabel func_005666D0
     /* 466FE8 00566E68 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 466FEC 00566E6C 00000000 */  nop
   .L00566E70:
-    /* 466FF0 00566E70 9C4A0B0C */  jal        func_002D2A70
+    /* 466FF0 00566E70 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 466FF4 00566E74 50010424 */   addiu     $a0, $zero, 0x150
     /* 466FF8 00566E78 24188283 */  lb         $v0, %gp_rel(D_0066CA14)($gp)
     /* 466FFC 00566E7C 00088244 */  mtc1       $v0, $f1
@@ -526,7 +526,7 @@ glabel func_005666D0
     /* 467008 00566E88 36000146 */  c.le.s     $f0, $f1
     /* 46700C 00566E8C 16000145 */  bc1t       .L00566EE8
     /* 467010 00566E90 50010424 */   addiu     $a0, $zero, 0x150
-    /* 467014 00566E94 9C4A0B0C */  jal        func_002D2A70
+    /* 467014 00566E94 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 467018 00566E98 00000000 */   nop
     /* 46701C 00566E9C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 467020 00566EA0 01000224 */  addiu      $v0, $zero, 0x1
@@ -548,7 +548,7 @@ glabel func_005666D0
     /* 467060 00566EE0 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 467064 00566EE4 00000000 */  nop
   .L00566EE8:
-    /* 467068 00566EE8 9C4A0B0C */  jal        func_002D2A70
+    /* 467068 00566EE8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 46706C 00566EEC 51010424 */   addiu     $a0, $zero, 0x151
     /* 467070 00566EF0 28188283 */  lb         $v0, %gp_rel(D_0066CA18)($gp)
     /* 467074 00566EF4 00088244 */  mtc1       $v0, $f1
@@ -557,7 +557,7 @@ glabel func_005666D0
     /* 467080 00566F00 36000146 */  c.le.s     $f0, $f1
     /* 467084 00566F04 16000145 */  bc1t       .L00566F60
     /* 467088 00566F08 51010424 */   addiu     $a0, $zero, 0x151
-    /* 46708C 00566F0C 9C4A0B0C */  jal        func_002D2A70
+    /* 46708C 00566F0C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 467090 00566F10 00000000 */   nop
     /* 467094 00566F14 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 467098 00566F18 01000224 */  addiu      $v0, $zero, 0x1
@@ -579,7 +579,7 @@ glabel func_005666D0
     /* 4670D8 00566F58 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 4670DC 00566F5C 00000000 */  nop
   .L00566F60:
-    /* 4670E0 00566F60 9C4A0B0C */  jal        func_002D2A70
+    /* 4670E0 00566F60 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 4670E4 00566F64 2E010424 */   addiu     $a0, $zero, 0x12E
     /* 4670E8 00566F68 2C188283 */  lb         $v0, %gp_rel(D_0066CA1C)($gp)
     /* 4670EC 00566F6C 00088244 */  mtc1       $v0, $f1
@@ -588,7 +588,7 @@ glabel func_005666D0
     /* 4670F8 00566F78 36000146 */  c.le.s     $f0, $f1
     /* 4670FC 00566F7C 16000145 */  bc1t       .L00566FD8
     /* 467100 00566F80 2E010424 */   addiu     $a0, $zero, 0x12E
-    /* 467104 00566F84 9C4A0B0C */  jal        func_002D2A70
+    /* 467104 00566F84 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 467108 00566F88 00000000 */   nop
     /* 46710C 00566F8C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 467110 00566F90 01000224 */  addiu      $v0, $zero, 0x1
@@ -610,7 +610,7 @@ glabel func_005666D0
     /* 467150 00566FD0 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 467154 00566FD4 00000000 */  nop
   .L00566FD8:
-    /* 467158 00566FD8 9C4A0B0C */  jal        func_002D2A70
+    /* 467158 00566FD8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 46715C 00566FDC 52010424 */   addiu     $a0, $zero, 0x152
     /* 467160 00566FE0 30188283 */  lb         $v0, %gp_rel(D_0066CA20)($gp)
     /* 467164 00566FE4 00088244 */  mtc1       $v0, $f1
@@ -619,7 +619,7 @@ glabel func_005666D0
     /* 467170 00566FF0 36000146 */  c.le.s     $f0, $f1
     /* 467174 00566FF4 16000145 */  bc1t       .L00567050
     /* 467178 00566FF8 52010424 */   addiu     $a0, $zero, 0x152
-    /* 46717C 00566FFC 9C4A0B0C */  jal        func_002D2A70
+    /* 46717C 00566FFC 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 467180 00567000 00000000 */   nop
     /* 467184 00567004 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 467188 00567008 01000224 */  addiu      $v0, $zero, 0x1
@@ -641,7 +641,7 @@ glabel func_005666D0
     /* 4671C8 00567048 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 4671CC 0056704C 00000000 */  nop
   .L00567050:
-    /* 4671D0 00567050 9C4A0B0C */  jal        func_002D2A70
+    /* 4671D0 00567050 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 4671D4 00567054 53010424 */   addiu     $a0, $zero, 0x153
     /* 4671D8 00567058 34188283 */  lb         $v0, %gp_rel(D_0066CA24)($gp)
     /* 4671DC 0056705C 00088244 */  mtc1       $v0, $f1
@@ -650,7 +650,7 @@ glabel func_005666D0
     /* 4671E8 00567068 36000146 */  c.le.s     $f0, $f1
     /* 4671EC 0056706C 16000145 */  bc1t       .L005670C8
     /* 4671F0 00567070 53010424 */   addiu     $a0, $zero, 0x153
-    /* 4671F4 00567074 9C4A0B0C */  jal        func_002D2A70
+    /* 4671F4 00567074 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 4671F8 00567078 00000000 */   nop
     /* 4671FC 0056707C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 467200 00567080 01000224 */  addiu      $v0, $zero, 0x1
@@ -672,7 +672,7 @@ glabel func_005666D0
     /* 467240 005670C0 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 467244 005670C4 00000000 */  nop
   .L005670C8:
-    /* 467248 005670C8 9C4A0B0C */  jal        func_002D2A70
+    /* 467248 005670C8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 46724C 005670CC 54010424 */   addiu     $a0, $zero, 0x154
     /* 467250 005670D0 38188283 */  lb         $v0, %gp_rel(D_0066CA28)($gp)
     /* 467254 005670D4 00088244 */  mtc1       $v0, $f1
@@ -681,7 +681,7 @@ glabel func_005666D0
     /* 467260 005670E0 36000146 */  c.le.s     $f0, $f1
     /* 467264 005670E4 16000145 */  bc1t       .L00567140
     /* 467268 005670E8 54010424 */   addiu     $a0, $zero, 0x154
-    /* 46726C 005670EC 9C4A0B0C */  jal        func_002D2A70
+    /* 46726C 005670EC 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 467270 005670F0 00000000 */   nop
     /* 467274 005670F4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 467278 005670F8 01000224 */  addiu      $v0, $zero, 0x1
@@ -703,7 +703,7 @@ glabel func_005666D0
     /* 4672B8 00567138 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 4672BC 0056713C 00000000 */  nop
   .L00567140:
-    /* 4672C0 00567140 9C4A0B0C */  jal        func_002D2A70
+    /* 4672C0 00567140 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 4672C4 00567144 55010424 */   addiu     $a0, $zero, 0x155
     /* 4672C8 00567148 3C188283 */  lb         $v0, %gp_rel(D_0066CA2C)($gp)
     /* 4672CC 0056714C 00088244 */  mtc1       $v0, $f1
@@ -712,7 +712,7 @@ glabel func_005666D0
     /* 4672D8 00567158 36000146 */  c.le.s     $f0, $f1
     /* 4672DC 0056715C 16000145 */  bc1t       .L005671B8
     /* 4672E0 00567160 55010424 */   addiu     $a0, $zero, 0x155
-    /* 4672E4 00567164 9C4A0B0C */  jal        func_002D2A70
+    /* 4672E4 00567164 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 4672E8 00567168 00000000 */   nop
     /* 4672EC 0056716C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 4672F0 00567170 01000224 */  addiu      $v0, $zero, 0x1
@@ -734,7 +734,7 @@ glabel func_005666D0
     /* 467330 005671B0 481882A3 */  sb         $v0, %gp_rel(D_0066CA38)($gp)
     /* 467334 005671B4 00000000 */  nop
   .L005671B8:
-    /* 467338 005671B8 9C4A0B0C */  jal        func_002D2A70
+    /* 467338 005671B8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 46733C 005671BC 56010424 */   addiu     $a0, $zero, 0x156
     /* 467340 005671C0 40188383 */  lb         $v1, %gp_rel(D_0066CA30)($gp)
     /* 467344 005671C4 00088344 */  mtc1       $v1, $f1
@@ -743,7 +743,7 @@ glabel func_005666D0
     /* 467350 005671D0 36000146 */  c.le.s     $f0, $f1
     /* 467354 005671D4 16000145 */  bc1t       .L00567230
     /* 467358 005671D8 56010424 */   addiu     $a0, $zero, 0x156
-    /* 46735C 005671DC 9C4A0B0C */  jal        func_002D2A70
+    /* 46735C 005671DC 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 467360 005671E0 00000000 */   nop
     /* 467364 005671E4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 467368 005671E8 01000324 */  addiu      $v1, $zero, 0x1

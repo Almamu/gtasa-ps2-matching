@@ -10,7 +10,7 @@
 nonmatching func_0027B990, 0x28
 
 glabel func_0027B990
-    /* 17BB10 0027B990 380981C7 */  lwc1       $f1, %gp_rel(D_0066BB28)($gp)
+    /* 17BB10 0027B990 380981C7 */  lwc1       $f1, %gp_rel(ms_fTimeScale__6CTimer)($gp)
     /* 17BB14 0027B994 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 17BB18 0027B998 00008344 */  mtc1       $v1, $f0
     /* 17BB1C 0027B99C 00000000 */  nop

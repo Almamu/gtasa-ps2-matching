@@ -70,7 +70,7 @@ glabel func_0046B090
     /* 36B2D8 0046B158 04004FC4 */  lwc1       $f15, 0x4($v0)
     /* 36B2DC 0046B15C 4000ACC7 */  lwc1       $f12, 0x40($sp)
     /* 36B2E0 0046B160 4400ADC7 */  lwc1       $f13, 0x44($sp)
-    /* 36B2E4 0046B164 D013090C */  jal        func_00244F40
+    /* 36B2E4 0046B164 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 36B2E8 0046B168 00006EC4 */   lwc1      $f14, 0x0($v1)
     /* 36B2EC 0046B16C 9C0500E6 */  swc1       $f0, 0x59C($s0)
     /* 36B2F0 0046B170 980500E6 */  swc1       $f0, 0x598($s0)

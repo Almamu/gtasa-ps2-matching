@@ -11,7 +11,7 @@ nonmatching func_002A02C0, 0x8
 
 glabel func_002A02C0
     /* 1A0440 002A02C0 0800E003 */  jr         $ra
-    /* 1A0444 002A02C4 8C0A80A3 */   sb        $zero, %gp_rel(D_0066BC7C)($gp)
+    /* 1A0444 002A02C4 8C0A80A3 */   sb        $zero, %gp_rel(bOverrideRestart__8CRestart)($gp)
 endlabel func_002A02C0
     /* 1A0448 002A02C8 00000000 */  nop
     /* 1A044C 002A02CC 00000000 */  nop

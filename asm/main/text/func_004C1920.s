@@ -15,21 +15,21 @@ glabel func_004C1920
     /* 3C1AA8 004C1928 1800868C */  lw         $a2, 0x18($a0)
     /* 3C1AAC 004C192C 1C00C010 */  beqz       $a2, .L004C19A0
     /* 3C1AB0 004C1930 00000000 */   nop
-    /* 3C1AB4 004C1934 4C14858F */  lw         $a1, %gp_rel(D_0066C63C)($gp)
+    /* 3C1AB4 004C1934 4C14858F */  lw         $a1, %gp_rel(ms_numTags__11CTagManager)($gp)
     /* 3C1AB8 004C1938 2D10A000 */  daddu      $v0, $a1, $zero
     /* 3C1ABC 004C193C 12004010 */  beqz       $v0, .L004C1988
     /* 3C1AC0 004C1940 FFFFA524 */   addiu     $a1, $a1, -0x1
-    /* 3C1AC4 004C1944 8500023C */  lui        $v0, %hi(D_008570C0)
+    /* 3C1AC4 004C1944 8500023C */  lui        $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C1AC8 004C1948 C0180500 */  sll        $v1, $a1, 3
-    /* 3C1ACC 004C194C C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C1ACC 004C194C C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C1AD0 004C1950 21184300 */  addu       $v1, $v0, $v1
     /* 3C1AD4 004C1954 00000000 */  nop
   .L004C1958:
     /* 3C1AD8 004C1958 0000628C */  lw         $v0, 0x0($v1)
     /* 3C1ADC 004C195C 06004414 */  bne        $v0, $a0, .L004C1978
-    /* 3C1AE0 004C1960 8500023C */   lui       $v0, %hi(D_008570C0)
+    /* 3C1AE0 004C1960 8500023C */   lui       $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C1AE4 004C1964 C0180500 */  sll        $v1, $a1, 3
-    /* 3C1AE8 004C1968 C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C1AE8 004C1968 C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C1AEC 004C196C 08000010 */  b          .L004C1990
     /* 3C1AF0 004C1970 21104300 */   addu      $v0, $v0, $v1
     /* 3C1AF4 004C1974 00000000 */  nop

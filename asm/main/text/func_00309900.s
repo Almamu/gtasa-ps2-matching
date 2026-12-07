@@ -97,7 +97,7 @@ glabel func_00309900
     /* 209BB0 00309A30 06E30046 */  mov.s      $f12, $f28
     /* 209BB4 00309A34 46DB0046 */  mov.s      $f13, $f27
     /* 209BB8 00309A38 86CB0046 */  mov.s      $f14, $f25
-    /* 209BBC 00309A3C D013090C */  jal        func_00244F40
+    /* 209BBC 00309A3C D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 209BC0 00309A40 C6C30046 */   mov.s     $f15, $f24
     /* 209BC4 00309A44 C93F033C */  lui        $v1, (0x3FC90FDB >> 16)
     /* 209BC8 00309A48 C940023C */  lui        $v0, (0x40C90FDB >> 16)
@@ -136,20 +136,20 @@ glabel func_00309900
     /* 209C3C 00309ABC 00000000 */  nop
     /* 209C40 00309AC0 F9FF0045 */  bc1f       .L00309AA8
     /* 209C44 00309AC4 00000000 */   nop
-    /* 209C48 00309AC8 9AEC140C */  jal        func_0053B268
+    /* 209C48 00309AC8 9AEC140C */  jal        sinf
     /* 209C4C 00309ACC 06A30046 */   mov.s     $f12, $f20
     /* 209C50 00309AD0 02E80046 */  mul.s      $f0, $f29, $f0
     /* 209C54 00309AD4 80CD0046 */  add.s      $f22, $f25, $f0
-    /* 209C58 00309AD8 CEEB140C */  jal        func_0053AF38
+    /* 209C58 00309AD8 CEEB140C */  jal        cosf
     /* 209C5C 00309ADC 06A30046 */   mov.s     $f12, $f20
     /* 209C60 00309AE0 07000046 */  neg.s      $f0, $f0
     /* 209C64 00309AE4 02E80046 */  mul.s      $f0, $f29, $f0
     /* 209C68 00309AE8 40C50046 */  add.s      $f21, $f24, $f0
-    /* 209C6C 00309AEC 9AEC140C */  jal        func_0053B268
+    /* 209C6C 00309AEC 9AEC140C */  jal        sinf
     /* 209C70 00309AF0 06A30046 */   mov.s     $f12, $f20
     /* 209C74 00309AF4 02E80046 */  mul.s      $f0, $f29, $f0
     /* 209C78 00309AF8 06A30046 */  mov.s      $f12, $f20
-    /* 209C7C 00309AFC CEEB140C */  jal        func_0053AF38
+    /* 209C7C 00309AFC CEEB140C */  jal        cosf
     /* 209C80 00309B00 00E50046 */   add.s     $f20, $f28, $f0
     /* 209C84 00309B04 07000046 */  neg.s      $f0, $f0
     /* 209C88 00309B08 02E80046 */  mul.s      $f0, $f29, $f0

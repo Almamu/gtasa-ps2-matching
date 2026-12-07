@@ -35,7 +35,7 @@ glabel func_00133AE0
     /* 33CB8 00133B38 2401A0AF */  sw         $zero, 0x124($sp)
     /* 33CBC 00133B3C 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* 33CC0 00133B40 0000848C */  lw         $a0, 0x0($a0)
-    /* 33CC4 00133B44 2C04050C */  jal        func_001410B0
+    /* 33CC4 00133B44 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 33CC8 00133B48 01000524 */   addiu     $a1, $zero, 0x1
     /* 33CCC 00133B4C C800A2AF */  sw         $v0, 0xC8($sp)
     /* 33CD0 00133B50 0E006012 */  beqz       $s3, .L00133B8C
@@ -50,7 +50,7 @@ glabel func_00133AE0
     /* 33CF4 00133B74 7068060C */  jal        func_0019A1C0
     /* 33CF8 00133B78 2DB86002 */   daddu     $s7, $s3, $zero
     /* 33CFC 00133B7C 0000848E */  lw         $a0, 0x0($s4)
-    /* 33D00 00133B80 2C04050C */  jal        func_001410B0
+    /* 33D00 00133B80 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 33D04 00133B84 2D284000 */   daddu     $a1, $v0, $zero
     /* 33D08 00133B88 C800A2AF */  sw         $v0, 0xC8($sp)
   .L00133B8C:
@@ -62,7 +62,7 @@ glabel func_00133AE0
     /* 33D20 00133BA0 6080090C */  jal        func_00260180
     /* 33D24 00133BA4 00000000 */   nop
     /* 33D28 00133BA8 1400658E */  lw         $a1, 0x14($s3)
-    /* 33D2C 00133BAC EC7E090C */  jal        func_0025FBB0
+    /* 33D2C 00133BAC EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 33D30 00133BB0 04006426 */   addiu     $a0, $s3, 0x4
   .L00133BB4:
     /* 33D34 00133BB4 1400658E */  lw         $a1, 0x14($s3)
@@ -101,7 +101,7 @@ glabel func_00133AE0
     /* 33DAC 00133C2C 848281C7 */  lwc1       $f1, %gp_rel(D_00663474)($gp)
     /* 33DB0 00133C30 00000000 */  nop
     /* 33DB4 00133C34 00000000 */  nop
-    /* 33DB8 00133C38 9AEC140C */  jal        func_0053B268
+    /* 33DB8 00133C38 9AEC140C */  jal        sinf
     /* 33DBC 00133C3C 020B1446 */   mul.s     $f12, $f1, $f20
     /* 33DC0 00133C40 888281C7 */  lwc1       $f1, %gp_rel(D_00663478)($gp)
     /* 33DC4 00133C44 87000046 */  neg.s      $f2, $f0
@@ -110,7 +110,7 @@ glabel func_00133AE0
     /* 33DD0 00133C50 00000146 */  add.s      $f0, $f0, $f1
     /* 33DD4 00133C54 0000C0E6 */  swc1       $f0, 0x0($s6)
     /* 33DD8 00133C58 848280C7 */  lwc1       $f0, %gp_rel(D_00663474)($gp)
-    /* 33DDC 00133C5C CEEB140C */  jal        func_0053AF38
+    /* 33DDC 00133C5C CEEB140C */  jal        cosf
     /* 33DE0 00133C60 02031446 */   mul.s     $f12, $f0, $f20
     /* 33DE4 00133C64 888282C7 */  lwc1       $f2, %gp_rel(D_00663478)($gp)
     /* 33DE8 00133C68 0400C1C6 */  lwc1       $f1, 0x4($s6)
@@ -242,12 +242,12 @@ glabel func_00133AE0
     /* 33FAC 00133E2C 10004010 */  beqz       $v0, .L00133E70
     /* 33FB0 00133E30 00000000 */   nop
     /* 33FB4 00133E34 B404E28E */  lw         $v0, 0x4B4($s7)
-    /* 33FB8 00133E38 E07E110C */  jal        func_0045FB80
+    /* 33FB8 00133E38 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 33FBC 00133E3C 04004424 */   addiu     $a0, $v0, 0x4
     /* 33FC0 00133E40 D5004010 */  beqz       $v0, .L00134198
     /* 33FC4 00133E44 00000000 */   nop
     /* 33FC8 00133E48 B404E28E */  lw         $v0, 0x4B4($s7)
-    /* 33FCC 00133E4C E07E110C */  jal        func_0045FB80
+    /* 33FCC 00133E4C E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 33FD0 00133E50 04004424 */   addiu     $a0, $v0, 0x4
     /* 33FD4 00133E54 0000598C */  lw         $t9, 0x0($v0)
     /* 33FD8 00133E58 1800398F */  lw         $t9, 0x18($t9)

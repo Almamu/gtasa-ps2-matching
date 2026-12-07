@@ -18,10 +18,10 @@ glabel func_004B4E30
     /* 3B4FC4 004B4E44 1400848C */  lw         $a0, 0x14($a0)
     /* 3B4FC8 004B4E48 05008010 */  beqz       $a0, .L004B4E60
     /* 3B4FCC 004B4E4C 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3B4FD0 004B4E50 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 3B4FD0 004B4E50 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3B4FD4 004B4E54 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3B4FD8 004B4E58 C82A040C */  jal        func_0010AB20
-    /* 3B4FDC 004B4E5C D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 3B4FD8 004B4E58 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 3B4FDC 004B4E5C D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L004B4E60:
     /* 3B4FE0 004B4E60 D240150C */  jal        func_00550348
     /* 3B4FE4 004B4E64 00000000 */   nop
@@ -59,13 +59,13 @@ glabel func_004B4E30
   .L004B4ED8:
     /* 3B5058 004B4ED8 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 3B505C 004B4EDC 00608244 */  mtc1       $v0, $f12
-    /* 3B5060 004B4EE0 0820040C */  jal        func_00108020
+    /* 3B5060 004B4EE0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3B5064 004B4EE4 55000524 */   addiu     $a1, $zero, 0x55
     /* 3B5068 004B4EE8 140022AE */  sw         $v0, 0x14($s1)
     /* 3B506C 004B4EEC 4B00053C */  lui        $a1, %hi(func_004B4F20)
     /* 3B5070 004B4EF0 1400248E */  lw         $a0, 0x14($s1)
     /* 3B5074 004B4EF4 204FA524 */  addiu      $a1, $a1, %lo(func_004B4F20)
-    /* 3B5078 004B4EF8 D02A040C */  jal        func_0010AB40
+    /* 3B5078 004B4EF8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B507C 004B4EFC 2D302002 */   daddu     $a2, $s1, $zero
     /* 3B5080 004B4F00 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3B5084 004B4F04 1000B17B */  lq         $s1, 0x10($sp)

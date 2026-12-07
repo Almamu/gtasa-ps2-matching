@@ -35,7 +35,7 @@ glabel func_0025FC30
     /* 15FE04 0025FC84 70196324 */  addiu      $v1, $v1, %lo(D_00701970)
     /* 15FE08 0025FC88 03004018 */  blez       $v0, .L0025FC98
     /* 15FE0C 0025FC8C 140003AE */   sw        $v1, 0x14($s0)
-    /* 15FE10 0025FC90 3806040C */  jal        func_001018E0
+    /* 15FE10 0025FC90 3806040C */  jal        __dl__FPv
     /* 15FE14 0025FC94 2D200002 */   daddu     $a0, $s0, $zero
   .L0025FC98:
     /* 15FE18 0025FC98 2D100002 */  daddu      $v0, $s0, $zero

@@ -36,7 +36,7 @@ glabel func_0059DBF0
     /* 49DDCC 0059DC4C 6C010424 */  addiu      $a0, $zero, 0x16C
     /* 49DDD0 0059DC50 44050B0C */  jal        func_002C1510
     /* 49DDD4 0059DC54 08000524 */   addiu     $a1, $zero, 0x8
-    /* 49DDD8 0059DC58 800F0B0C */  jal        func_002C3E00
+    /* 49DDD8 0059DC58 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 49DDDC 0059DC5C 2D200000 */   daddu     $a0, $zero, $zero
     /* 49DDE0 0059DC60 4C90090C */  jal        func_00264130
     /* 49DDE4 0059DC64 FFFF0424 */   addiu     $a0, $zero, -0x1

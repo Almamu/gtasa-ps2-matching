@@ -942,7 +942,7 @@ glabel func_00599E90
     /* 49AD9C 0059AC1C B404228E */  lw         $v0, 0x4B4($s1)
     /* 49ADA0 0059AC20 03000624 */  addiu      $a2, $zero, 0x3
     /* 49ADA4 0059AC24 2D380000 */  daddu      $a3, $zero, $zero
-    /* 49ADA8 0059AC28 9C7E110C */  jal        func_0045FA70
+    /* 49ADA8 0059AC28 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 49ADAC 0059AC2C 04004424 */   addiu     $a0, $v0, 0x4
     /* 49ADB0 0059AC30 B804238E */  lw         $v1, 0x4B8($s1)
     /* 49ADB4 0059AC34 06006010 */  beqz       $v1, .L0059AC50
@@ -1073,7 +1073,7 @@ glabel func_00599E90
     /* 49AF84 0059AE04 F098A524 */  addiu      $a1, $a1, %lo(func_001F98F0)
     /* 49AF88 0059AE08 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 49AF8C 0059AE0C 9C090724 */  addiu      $a3, $zero, 0x99C
-    /* 49AF90 0059AE10 1859150C */  jal        func_00556460
+    /* 49AF90 0059AE10 1859150C */  jal        __construct_array
     /* 49AF94 0059AE14 14000824 */   addiu     $t0, $zero, 0x14
     /* 49AF98 0059AE18 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 49AF9C 0059AE1C 21A00102 */  addu       $s4, $s0, $at
@@ -1424,7 +1424,7 @@ glabel func_00599E90
     /* 49B468 0059B2E8 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 49B46C 0059B2EC B8E020C4 */  lwc1       $f0, %lo(D_006FE0B8)($at)
     /* 49B470 0059B2F0 4402A1E7 */  swc1       $f1, 0x244($sp)
-    /* 49B474 0059B2F4 B4800A0C */  jal        func_002A02D0
+    /* 49B474 0059B2F4 B4800A0C */  jal        SetRespawnPointForDurationOfMission__8CRestartF7CVector
     /* 49B478 0059B2F8 4802A0E7 */   swc1      $f0, 0x248($sp)
     /* 49B47C 0059B2FC F6020010 */  b          .L0059BED8
     /* 49B480 0059B300 2D100000 */   daddu     $v0, $zero, $zero

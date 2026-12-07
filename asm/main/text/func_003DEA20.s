@@ -19,7 +19,7 @@ glabel func_003DEA20
     /* 2DEBB8 003DEA38 00000000 */   nop
     /* 2DEBBC 003DEA3C 03008010 */  beqz       $a0, .L003DEA4C
     /* 2DEBC0 003DEA40 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2DEBC4 003DEA44 10AF0B0C */  jal        func_002EBC40
+    /* 2DEBC4 003DEA44 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 2DEBC8 003DEA48 00000000 */   nop
   .L003DEA4C:
     /* 2DEBCC 003DEA4C 000000AE */  sw         $zero, 0x0($s0)

@@ -35,7 +35,7 @@ glabel func_0018A490
     /* 8A668 0018A4E8 200B8046 */  cvt.s.w    $f12, $f1
     /* 8A66C 0018A4EC 6400A627 */  addiu      $a2, $sp, 0x64
     /* 8A670 0018A4F0 00708044 */  mtc1       $zero, $f14
-    /* 8A674 0018A4F4 9803060C */  jal        func_00180E60
+    /* 8A674 0018A4F4 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 8A678 0018A4F8 60038046 */   cvt.s.w   $f13, $f0
     /* 8A67C 0018A4FC FF004330 */  andi       $v1, $v0, 0xFF
     /* 8A680 0018A500 03006014 */  bnez       $v1, .L0018A510

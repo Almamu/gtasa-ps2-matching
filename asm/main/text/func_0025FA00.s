@@ -23,7 +23,7 @@ glabel func_0025FA00
     /* 15FBA8 0025FA28 3F140200 */  dsra32     $v0, $v0, 16
     /* 15FBAC 0025FA2C 04004018 */  blez       $v0, .L0025FA40
     /* 15FBB0 0025FA30 2D202002 */   daddu     $a0, $s1, $zero
-    /* 15FBB4 0025FA34 3806040C */  jal        func_001018E0
+    /* 15FBB4 0025FA34 3806040C */  jal        __dl__FPv
     /* 15FBB8 0025FA38 00000000 */   nop
     /* 15FBBC 0025FA3C 00000000 */  nop
   .L0025FA40:

@@ -141,7 +141,7 @@ glabel func_005889C0
     /* 488D24 00588BA4 3C01A2E7 */  swc1       $f2, 0x13C($sp)
     /* 488D28 00588BA8 46130046 */  mov.s      $f13, $f2
     /* 488D2C 00588BAC 3801A0E7 */  swc1       $f0, 0x138($sp)
-    /* 488D30 00588BB0 6003060C */  jal        func_00180D80
+    /* 488D30 00588BB0 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 488D34 00588BB4 06030046 */   mov.s     $f12, $f0
     /* 488D38 00588BB8 1F004010 */  beqz       $v0, .L00588C38
     /* 488D3C 00588BBC 00000000 */   nop

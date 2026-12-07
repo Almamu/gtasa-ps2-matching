@@ -10,7 +10,7 @@
 nonmatching func_004F9A60, 0x8
 
 glabel func_004F9A60
-    /* 3F9BE0 004F9A60 DC4F0F08 */  j          func_003D3F70
+    /* 3F9BE0 004F9A60 DC4F0F08 */  j          AddItem__6List_cFP10ListItem_c
     /* 3F9BE4 004F9A64 00508424 */   addiu     $a0, $a0, 0x5000
 endlabel func_004F9A60
     /* 3F9BE8 004F9A68 00000000 */  nop

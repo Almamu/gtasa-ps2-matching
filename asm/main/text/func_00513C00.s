@@ -356,7 +356,7 @@ glabel func_00513C00
     /* 414248 005140C8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 41424C 005140CC 34004010 */  beqz       $v0, .L005141A0
     /* 414250 005140D0 00000000 */   nop
-    /* 414254 005140D4 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 414254 005140D4 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 414258 005140D8 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 41425C 005140DC D0D480C7 */  lwc1       $f0, %gp_rel(D_006686C0)($gp)
     /* 414260 005140E0 4C90090C */  jal        func_00264130
@@ -2185,7 +2185,7 @@ glabel func_00513C00
     /* 415BF4 00515A74 36080046 */  c.le.s     $f1, $f0
     /* 415BF8 00515A78 19000045 */  bc1f       .L00515AE0
     /* 415BFC 00515A7C 00000000 */   nop
-    /* 415C00 00515A80 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 415C00 00515A80 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 415C04 00515A84 16004014 */  bnez       $v0, .L00515AE0
     /* 415C08 00515A88 7000013C */   lui       $at, %hi(D_006FE644)
     /* 415C0C 00515A8C 44E6228C */  lw         $v0, %lo(D_006FE644)($at)
@@ -2482,7 +2482,7 @@ glabel func_00513C00
     /* 41601C 00515E9C 0100023C */  lui        $v0, (0x14000 >> 16)
     /* 416020 00515EA0 2D280000 */  daddu      $a1, $zero, $zero
     /* 416024 00515EA4 00404434 */  ori        $a0, $v0, (0x14000 & 0xFFFF)
-    /* 416028 00515EA8 7801040C */  jal        func_001005E0
+    /* 416028 00515EA8 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 41602C 00515EAC 2C00A4AF */   sw        $a0, 0x2C($sp)
     /* 416030 00515EB0 7000013C */  lui        $at, %hi(D_006FFA40)
     /* 416034 00515EB4 7000053C */  lui        $a1, %hi(D_006FFA40)

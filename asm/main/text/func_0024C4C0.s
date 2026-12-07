@@ -29,7 +29,7 @@ glabel func_0024C4C0
     /* 14C680 0024C500 DC00448E */  lw         $a0, 0xDC($s2)
     /* 14C684 0024C504 04008010 */  beqz       $a0, .L0024C518
     /* 14C688 0024C508 DC004526 */   addiu     $a1, $s2, 0xDC
-    /* 14C68C 0024C50C 10AF0B0C */  jal        func_002EBC40
+    /* 14C68C 0024C50C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 14C690 0024C510 00000000 */   nop
     /* 14C694 0024C514 00000000 */  nop
   .L0024C518:

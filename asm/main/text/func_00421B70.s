@@ -35,7 +35,7 @@ glabel func_00421B70
     /* 321D48 00421BC8 06650046 */   mov.s     $f20, $f12
     /* 321D4C 00421BCC 03008010 */  beqz       $a0, .L00421BDC
     /* 321D50 00421BD0 28008526 */   addiu     $a1, $s4, 0x28
-    /* 321D54 00421BD4 10AF0B0C */  jal        func_002EBC40
+    /* 321D54 00421BD4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 321D58 00421BD8 00000000 */   nop
   .L00421BDC:
     /* 321D5C 00421BDC 280093AE */  sw         $s3, 0x28($s4)

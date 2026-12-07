@@ -54,10 +54,10 @@ glabel func_004BDA30
     /* 3BDC50 004BDAD0 030D0046 */  div.s      $f20, $f1, $f0
     /* 3BDC54 004BDAD4 00000000 */  nop
     /* 3BDC58 004BDAD8 00000000 */  nop
-    /* 3BDC5C 004BDADC CEEB140C */  jal        func_0053AF38
+    /* 3BDC5C 004BDADC CEEB140C */  jal        cosf
     /* 3BDC60 004BDAE0 06A30046 */   mov.s     $f12, $f20
     /* 3BDC64 004BDAE4 06A30046 */  mov.s      $f12, $f20
-    /* 3BDC68 004BDAE8 CEEB140C */  jal        func_0053AF38
+    /* 3BDC68 004BDAE8 CEEB140C */  jal        cosf
     /* 3BDC6C 004BDAEC 06050046 */   mov.s     $f20, $f0
     /* 3BDC70 004BDAF0 000025C6 */  lwc1       $f5, 0x0($s1)
     /* 3BDC74 004BDAF4 01000624 */  addiu      $a2, $zero, 0x1

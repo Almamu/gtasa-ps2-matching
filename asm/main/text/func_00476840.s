@@ -71,7 +71,7 @@ glabel func_00476840
     /* 376A8C 0047690C 04008DC4 */  lwc1       $f13, 0x4($a0)
     /* 376A90 00476910 00006EC4 */  lwc1       $f14, 0x0($v1)
     /* 376A94 00476914 04004FC4 */  lwc1       $f15, 0x4($v0)
-    /* 376A98 00476918 D013090C */  jal        func_00244F40
+    /* 376A98 00476918 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 376A9C 0047691C 0000ACC4 */   lwc1      $f12, 0x0($a1)
     /* 376AA0 00476920 280020E6 */  swc1       $f0, 0x28($s1)
     /* 376AA4 00476924 2D202002 */  daddu      $a0, $s1, $zero
@@ -84,11 +84,11 @@ glabel func_00476840
   .L00476940:
     /* 376AC0 00476940 F4010224 */  addiu      $v0, $zero, 0x1F4
     /* 376AC4 00476944 0000A2FF */  sd         $v0, 0x0($sp)
-    /* 376AC8 00476948 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 376AC8 00476948 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 376ACC 0047694C 03000224 */  addiu      $v0, $zero, 0x3
     /* 376AD0 00476950 6200053C */  lui        $a1, %hi(D_006256C0)
     /* 376AD4 00476954 0800A2FF */  sd         $v0, 0x8($sp)
-    /* 376AD8 00476958 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 376AD8 00476958 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 376ADC 0047695C 1000A0FF */  sd         $zero, 0x10($sp)
     /* 376AE0 00476960 803E023C */  lui        $v0, (0x3E800000 >> 16)
     /* 376AE4 00476964 0C00278E */  lw         $a3, 0xC($s1)

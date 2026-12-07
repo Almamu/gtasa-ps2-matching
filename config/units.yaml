@@ -11,28 +11,468 @@
 # and places all of their symbols, matched or not.
 
 main:
-  - src: src/Game/Core/Clock.cpp
-    matched:
-      - daysInMonth__6CClock
-      - Initialise__6CClockFUi
-      - NormaliseGameClock__6CClockFv
-      - GetGameClockMinutesUntil__6CClockFUcUc
-      - GetIsTimeInRange__6CClockFUcUc
-      - Update__6CClockFv
-      - StoreClock__6CClockFv
-      - RestoreClock__6CClockFv
-      - OffsetClockByADay__6CClockFUi
-      - ms_nMillisecondsPerGameMinute__6CClock
-      - ms_nLastClockTick__6CClock
-      - ms_nGameClockMonths__6CClock
-      - ms_nGameClockDays__6CClock
-      - ms_nGameClockHours__6CClock
-      - ms_nGameClockMinutes__6CClock
-      - ms_nGameClockSeconds__6CClock
-      - CurrentDay__6CClock
-      - ms_Stored_nGameClockMonths__6CClock
-      - ms_Stored_nGameClockDays__6CClock
-      - ms_Stored_nGameClockHours__6CClock
-      - ms_Stored_nGameClockMinutes__6CClock
-      - ms_Stored_nGameClockSeconds__6CClock
-      - bClockHasBeenStored__6CClock
+- src: src/Game/Core/Clock.cpp
+  matched:
+  - CurrentDay__6CClock
+  - GetGameClockMinutesUntil__6CClockFUcUc
+  - GetIsTimeInRange__6CClockFUcUc
+  - Initialise__6CClockFUi
+  - NormaliseGameClock__6CClockFv
+  - OffsetClockByADay__6CClockFUi
+  - RestoreClock__6CClockFv
+  - StoreClock__6CClockFv
+  - Update__6CClockFv
+  - bClockHasBeenStored__6CClock
+  - daysInMonth__6CClock
+  - ms_Stored_nGameClockDays__6CClock
+  - ms_Stored_nGameClockHours__6CClock
+  - ms_Stored_nGameClockMinutes__6CClock
+  - ms_Stored_nGameClockMonths__6CClock
+  - ms_Stored_nGameClockSeconds__6CClock
+  - ms_nGameClockDays__6CClock
+  - ms_nGameClockHours__6CClock
+  - ms_nGameClockMinutes__6CClock
+  - ms_nGameClockMonths__6CClock
+  - ms_nGameClockSeconds__6CClock
+  - ms_nLastClockTick__6CClock
+  - ms_nMillisecondsPerGameMinute__6CClock
+- src: src/Game/Collision/ColBox.cpp
+  matched:
+  - Recalc__4CBoxFv
+  - Set__4CBoxFRC7CVectorRC7CVector
+  - Set__7CColBoxFRC7CVectorRC7CVectorUcUcUc
+  - __as__7CColBoxFRC7CColBox
+- src: src/Game/Collision/ColLine.cpp
+  matched:
+  - Set__8CColLineFRC7CVectorRC7CVector
+  - __ct__8CColLineFRC7CVectorRC7CVector
+- src: src/Game/Control/restart.cpp
+  matched:
+  - Initialise__8CRestartFv
+  - OverrideNextRestart__8CRestartFRC7CVectorf
+  - SetRespawnPointForDurationOfMission__8CRestartF7CVector
+- src: src/Game/Effects/fxList.cpp
+  matched:
+  - AddItem__6List_cFP10ListItem_c
+  - GetItemOffset__6List_cFUci
+  - RemoveAll__6List_cFv
+  - RemoveHead__6List_cFv
+  - RemoveItem__6List_cFP10ListItem_c
+  - __ct__10ListItem_cFv
+  - __ct__6List_cFv
+  - __dt__10ListItem_cFv
+  - __dt__6List_cFv
+- src: src/Game/Effects/fxMem.cpp
+  matched:
+  - GetMem__14FxMemoryPool_cFii
+  - Init__14FxMemoryPool_cFv
+  - Optimise__14FxMemoryPool_cFv
+- src: src/Game/Effects/fxUtils.cpp
+  matched:
+  - SetUp__11FxPrtMult_cFfffffff
+  - __ct__11FxPrtMult_cFfffffff
+  - __ct__11FxPrtMult_cFv
+- src: src/Game/FrontEnd/hud_colour.cpp
+  matched:
+  - GetIntColour__11CHudColoursFUc
+  - SetRGBAValue__11CHudColoursFUcUcUcUcUc
+  - __ct__11CHudColoursFv
+- src: src/Game/Maths/Maths.cpp
+  matched:
+  - InitMathsTables__6CMathsFv
+- src: src/Game/Maths/Vector.cpp
+  matched:
+  - FromMultiply3X3__7CVectorFRC7CMatrixRC7CVector
+  - FromMultiply__7CVectorFRC7CMatrixRC7CVector
+  - Multiply3x3__FRC7CVectorRC7CMatrix
+- src: src/Game/ModelInfo/ModelInfoAccel.cpp
+  matched:
+  - GetNextModelInfoId__21CModelInfoAcceleratorFv
+- src: src/Game/Renderer/color.cpp
+  matched:
+  - __ct__5CRGBAFUcUcUcUc
+- src: src/Game/Renderer/mblur.cpp
+  matched:
+  - ClearDrunkBlur__6CMBlurFv
+  - SetDrunkBlur__6CMBlurFf
+- src: src/Game/Task/TaskManager.cpp
+  matched:
+  - ClearTaskEventResponse__12CTaskManagerFv
+  - GetActiveTask__12CTaskManagerCFv
+  - GetTaskSecondary__12CTaskManagerCFi
+  - HasTaskSecondary__12CTaskManagerCFPC5CTask
+  - __ct__12CTaskManagerFP4CPed
+- src: src/Game/VU/CustomGrassPipe/PlantSurfPropMgr.cpp
+  matched:
+  - GetSurfProperties__17CPlantSurfPropMgrFUs
+- src: src/Game/Vehicles/handlingMgr.cpp
+  matched:
+  - ConvertBikeDataToGameUnits__16cHandlingDataMgrFP17tBikeHandlingData
+  - FindExactWord__16cHandlingDataMgrFPcPcii
+  - GetFlyingPointer__16cHandlingDataMgrFUc
+  - GetHandlingId__16cHandlingDataMgrFPCc
+- src: src/Game/Animation/AnimBlendAssocGroup.cpp
+  matched:
+  - DestroyAssociations__20CAnimBlendAssocGroupFv
+  - GetAnimation__20CAnimBlendAssocGroupFPCc
+  - GetAnimation__20CAnimBlendAssocGroupFUi
+  - __ct__20CAnimBlendAssocGroupFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Animation/AnimBlendHierarchy.cpp
+  matched:
+  - RemoveQuaternionFlips__19CAnimBlendHierarchyFv
+  - Shutdown__19CAnimBlendHierarchyFv
+  - __ct__19CAnimBlendHierarchyFv
+- src: src/Game/Animation/AnimBlendNode.cpp
+  matched:
+  - Init__14CAnimBlendNodeFv
+- src: src/Game/Animation/AnimBlendSequence.cpp
+  matched:
+  - RemoveQuaternionFlips__18CAnimBlendSequenceFv
+  - RemoveUncompressedData__18CAnimBlendSequenceFPUc
+  - __ct__18CAnimBlendSequenceFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Animation/MemoryHeap.cpp
+  matched:
+  - RegisterFree__11CMemoryHeapFP17HeapFreeBlockDesc
+  - RegisterMalloc__11CMemoryHeapFP13HeapBlockDesc
+- src: src/Game/Audio/AEPedWeaponAudioEntity.cpp
+  matched:
+  - Initialise__23CAEPedWeaponAudioEntityFP7CEntity
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Audio/audiozones.cpp
+  matched:
+  - Init__11CAudioZonesFv
+  - RegisterAudioBox__11CAudioZonesFPcibffffff
+  - RegisterAudioSphere__11CAudioZonesFPcibffff
+- src: src/Game/Clothes/clothes.cpp
+  matched:
+  - GetPlayerMotionGroupToLoad__8CClothesFv
+  - HasVisibleTattoo__15CPedClothesDescFv
+  - Initialise__15CPedClothesDescFv
+  - SetModel__15CPedClothesDescFUii
+  - SetTextureAndModel__15CPedClothesDescFUiUii
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Collision/ColSphere.cpp
+  matched:
+  - Set__10CColSphereFfRC7CVectorUcUcUc
+  - Set__7CSphereFfRC7CVector
+  - Set__8CColDiskFfRC7CVectorRC7CVectorfUcUcUc
+- src: src/Game/Collision/Collision.cpp
+  matched:
+  - CameraConeCastVsWorldCollision__10CCollisionFP10CColSphereP10CColSpherePff
+  - CheckPeds__10CCollisionFP7CVectorP7CVectorPf
+  - DistAlongLine2D__10CCollisionFffffff
+  - GetBoundingBoxFromTwoSpheres__10CCollisionFP7CColBoxP10CColSphereP10CColSphere
+  - ResetMadeInvisibleObjects__Fv
+  - SortOutCollisionAfterLoad__10CCollisionFv
+  - Test2DLineAgainst2DLine__10CCollisionFffffffff
+  - TestLineBox__10CCollisionFRC8CColLineRC4CBox
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Control/autopilot.cpp
+  matched:
+  - RemoveOnePathNode__10CAutoPilotFv
+- src: src/Game/Control/setpieces.cpp
+  matched:
+  - Update__10CSetPiecesFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Control/shopping.cpp
+  flags: -O4 -pragma 'cpp_extensions on'
+  matched:
+  - AddPriceModifier__9CShoppingFUii
+  - FindItem__9CShoppingFUi
+  - FindSectionInSection__9CShoppingFiPCcPCc
+  - GetExtraInfo__9CShoppingFUii
+  - GetItemIndex__9CShoppingFUi
+  - GetKey__9CShoppingFPCci
+  - GetNameTag__9CShoppingFUi
+  - HasPlayerBought__9CShoppingFUi
+  - IncrementStat2__9CShoppingFii
+  - IncrementStat__9CShoppingFii
+  - RemovePriceModifier__9CShoppingFUi
+  - ShutdownForRestart__9CShoppingFv
+  - UpdateStats__9CShoppingFib
+- src: src/Game/Control/tag.cpp
+  matched:
+  - AddTag__11CTagManagerFP7CEntity
+  - GetPercentageTagged__11CTagManagerFv
+  - ShutdownForRestart__11CTagManagerFv
+  - UpdateNumTagged__11CTagManagerFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Core/Crime.cpp
+  matched:
+  - FindImmediateDetectionRange__6CCrimeF10eCrimeType
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Core/Directory.cpp
+  matched:
+  - FindItem__10CDirectoryFUiRUiRUi
+  - Init__10CDirectoryFiPv
+  - __ct__10CDirectoryFv
+- src: src/Game/Core/General.cpp
+  matched:
+  - GetATanOfXY__8CGeneralFff
+  - GetAngleBetweenPoints__8CGeneralFffff
+  - LimitAngle__8CGeneralFf
+  - LimitRadianAngle__8CGeneralFf
+- src: src/Game/Core/LoadMonitor.cpp
+  matched:
+  - BeginFrame__12CLoadMonitorFv
+  - EndTimer__12CLoadMonitorF9ELoadType
+  - StartTimer__12CLoadMonitorF9ELoadType
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Core/Placeable.cpp
+  matched:
+  - UpdateMatrix__16CSimpleTransformCFP7CMatrix
+  - UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
+- src: src/Game/Core/QuadTree.cpp
+  matched:
+  - __ct__13CQuadTreeNodeFRC5CRecti
+- src: src/Game/Core/SurfaceTable.cpp
+  matched:
+  - CanClimb__14SurfaceInfos_cFUi
+  - CantSprintOn__14SurfaceInfos_cFUi
+  - CreatesObjects__14SurfaceInfos_cFUi
+  - CreatesPlants__14SurfaceInfos_cFUi
+  - CreatesWheelDust__14SurfaceInfos_cFUi
+  - CreatesWheelGrass__14SurfaceInfos_cFUi
+  - CreatesWheelGravel__14SurfaceInfos_cFUi
+  - CreatesWheelMud__14SurfaceInfos_cFUi
+  - CreatesWheelSand__14SurfaceInfos_cFUi
+  - CreatesWheelSpray__14SurfaceInfos_cFUi
+  - GetAdhesionGroup__14SurfaceInfos_cFUi
+  - GetBulletFx__14SurfaceInfos_cFUi
+  - GetFrictionEffect__14SurfaceInfos_cFUi
+  - GetRoughness__14SurfaceInfos_cFUi
+  - GetSkidmarkType__14SurfaceInfos_cFUi
+  - IsAudioConcrete__14SurfaceInfos_cFUi
+  - IsAudioGrass__14SurfaceInfos_cFUi
+  - IsAudioGravel__14SurfaceInfos_cFUi
+  - IsAudioLongGrass__14SurfaceInfos_cFUi
+  - IsAudioMetal__14SurfaceInfos_cFUi
+  - IsAudioSand__14SurfaceInfos_cFUi
+  - IsAudioTile__14SurfaceInfos_cFUi
+  - IsAudioWater__14SurfaceInfos_cFUi
+  - IsAudioWood__14SurfaceInfos_cFUi
+  - IsBeach__14SurfaceInfos_cFUi
+  - IsGlass__14SurfaceInfos_cFUi
+  - IsPavement__14SurfaceInfos_cFUi
+  - IsSand__14SurfaceInfos_cFUi
+  - IsSeeThrough__14SurfaceInfos_cFUi
+  - IsShallowWater__14SurfaceInfos_cFUi
+  - IsShootThrough__14SurfaceInfos_cFUi
+  - IsSkateable__14SurfaceInfos_cFUi
+  - IsSoftLanding__14SurfaceInfos_cFUi
+  - IsStairs__14SurfaceInfos_cFUi
+  - IsSteepSlope__14SurfaceInfos_cFUi
+  - IsWater__14SurfaceInfos_cFUi
+  - LeavesFootsteps__14SurfaceInfos_cFUi
+  - MakesCarClean__14SurfaceInfos_cFUi
+  - MakesCarDirty__14SurfaceInfos_cFUi
+  - ProducesFootDust__14SurfaceInfos_cFUi
+- src: src/Game/Core/accident.cpp
+  matched:
+  - __ct__16CAccidentManagerFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Effects/fxInfo.cpp
+  matched:
+  - GetValue__13FxInfoEmDir_cFffffUcPv
+  - GetValue__13FxInfoEmPos_cFffffUcPv
+  - GetValue__14FxInfoEmLife_cFffffUcPv
+  - GetValue__14FxInfoEmSize_cFffffUcPv
+  - GetValue__15FxInfoEmAngle_cFffffUcPv
+  - GetValue__15FxInfoEmSpeed_cFffffUcPv
+  - GetValue__17FxInfoEmWeather_cFffffUcPv
+  - GetValue__18FxInfoEmRotation_cFffffUcPv
+- src: src/Game/Effects/fxSystem.cpp
+  matched:
+  - CopyParentMatrix__10FxSystem_cFv
+  - GetCompositeMatrix__10FxSystem_cFP11RwMatrixTag
+  - SetLocalParticles__10FxSystem_cFUc
+  - SetMatrix__10FxSystem_cFP11RwMatrixTag
+  - SetMustCreatePrts__10FxSystem_cFUc
+  - SetVelAdd__10FxSystem_cFP5RwV3d
+  - __ct__12FxSystemBP_cFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/ModelInfo/PedModelInfo.cpp
+  matched:
+  - IncrementVoice__13CPedModelInfoFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/ModelInfo/WeaponModelInfo.cpp
+  matched:
+  - Init__16CWeaponModelInfoFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Peds/Gangs.cpp
+  matched:
+  - Initialise__6CGangsFv
+  - SetGangWeapons__6CGangsFsiii
+  - __ct__9CGangInfoFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Peds/PedType.cpp
+  matched:
+  - ClearAcquaintances__13CAcquaintanceFi
+  - ClearAsAcquaintance__13CAcquaintanceFiUi
+  - GetAcquaintances__13CAcquaintanceCFi
+  - GetPedFlag__8CPedTypeFi
+  - GetPedStatType__9CPedStatsFPc
+  - GetPedTypeAcquaintances__8CPedTypeFi
+  - PoliceDontCareAboutCrimesAgainstPedType__8CPedTypeFi
+  - SetAcquaintances__13CAcquaintanceFiUi
+  - SetAsAcquaintance__13CAcquaintanceFiUi
+- src: src/Game/Peds/pedplacement.cpp
+  matched:
+  - IsPositionClearForPed__13CPedPlacementFRC7CVectorfiPP7CEntityUcUcUc
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Pipes/PC_GrassRenderer.cpp
+  matched:
+  - SetGlobalCameraPos__14CGrassRendererFRC7CVector
+- src: src/Game/Pipes/PC_PlantsMgr.cpp
+  matched:
+  - MoveColEntToList__9CPlantMgrFPP17CPlantColEntEntryPP17CPlantColEntEntryP17CPlantColEntEntry
+  - MoveLocTriToList__9CPlantMgrFPP12CPlantLocTriPP12CPlantLocTriP12CPlantLocTri
+  - Release__12CPlantLocTriFv
+  - _UpdateLocTris__9CPlantMgrFRC7CVectori
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Ragdoll/BoneNode.cpp
+  matched:
+  - GetIdFromBoneTag__10BoneNode_cFi
+  - InitLimits__10BoneNode_cFv
+  - Init__10BoneNode_cFiP23RpHAnimBlendInterpFrame
+  - Init__17BoneNodeManager_cFv
+  - __ct__10BoneNode_cFv
+  - __dt__10BoneNode_cFv
+- src: src/Game/Renderer/CustomCarPlateMgr.cpp
+  matched:
+  - SetupMaterialPlateTexture__18CCustomCarPlateMgrFP10RpMaterialPcUc
+  - SetupMaterialPlatebackTexture__18CCustomCarPlateMgrFP10RpMaterialUc
+- src: src/Game/Renderer/Shadows.cpp
+  matched:
+  - GunShotSetsOilOnFire__8CShadowsFPC7CVectorPC7CVector
+  - RemoveOilInArea__8CShadowsFffff
+  - TidyUpShadows__8CShadowsFv
+  - UpdateStaticShadows__8CShadowsFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Renderer/birds.cpp
+  matched:
+  - Init__6CBirdsFv
+- src: src/Game/Renderer/clouds.cpp
+  matched:
+  - MovingFogInit__7CCloudsFv
+  - VolumetricCloudsInit__7CCloudsFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Renderer/occlusion.cpp
+  matched:
+  - Init__10COcclusionFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Renderer/zonecull.cpp
+  matched:
+  - AddCullZone__10CCullZonesFRC7CVectorffffffUss
+  - AddMirrorAttributeZone__10CCullZonesFRC7CVectorffffffUsffff
+  - AddTunnelAttributeZone__10CCullZonesFRC7CVectorffffffUs
+  - Cam1stPersonForPlayer__10CCullZonesFv
+  - CamCloseInForPlayer__10CCullZonesFv
+  - CamStairsForPlayer__10CCullZonesFv
+  - DoExtraAirResistanceForPlayer__10CCullZonesFv
+  - FewerCars__10CCullZonesFv
+  - FewerPeds__10CCullZonesFv
+  - FindCenter__8CZoneDefFv
+  - Init__10CCullZonesFv
+  - NoPolice__10CCullZonesFv
+  - PoliceAbandonCars__10CCullZonesFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/RwStuff/lights.cpp
+  matched:
+  - ActivateDirectional__Fv
+  - LightsDestroy__FP7RpWorld
+  - RemoveExtraDirectionalLights__FP7RpWorld
+  - WorldReplaceNormalLightsWithScorched__FP7RpWorldf
+- src: src/Game/Task/PlayerRelationships.cpp
+  matched:
+  - ClearRelationshipWithPlayer__27CPlayerRelationshipRecorderFPC4CPed
+  - Flush__27CPlayerRelationshipRecorderFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Task/TaskAnims.cpp
+  matched:
+  - FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv
+  - ProcessPed__18CTaskSimpleRunAnimFP4CPed
+  - ProcessPed__29CTaskSimplePlayHandSignalAnimFP4CPed
+  - StartAnim__18CTaskSimpleRunAnimFP4CPed
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Task/TaskEmergencyServices.cpp
+  matched:
+  - FinishGiveCPRAnimCB__18CTaskSimpleGiveCPRFP21CAnimBlendAssociationPv
+  - GetNearestAccident__32CTaskComplexMedicTreatInjuredPedFRC7CVector
+  - StartAnim__18CTaskSimpleGiveCPRFP4CPed
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Task/TaskSecondary.cpp
+  flags: -O4 -pragma 'cpp_extensions on'
+  matched:
+  - AbortBecauseOfOtherDuck__15CTaskSimpleDuckFP4CPed
+  - FinishAnimShakeFistCB__20CTaskSimpleShakeFistFP21CAnimBlendAssociationPv
+  - ForceStopMove__15CTaskSimpleDuckFv
+  - MakeAbortable__17CTaskSimpleFacialFP4CPediPC6CEvent
+  - MakeAbortable__20CTaskSimpleShakeFistFP4CPediPC6CEvent
+  - MakeAbortable__21CTaskSimpleHoldEntityFP4CPediPC6CEvent
+  - ProcessPed__20CTaskSimpleShakeFistFP4CPed
+  - SetControlType__15CTaskSimpleDuckFUc
+  - SetDuckTimer__15CTaskSimpleDuckFUs
+  - SetRequest__18CTaskComplexFacialFiiii
+  - StartAnim__20CTaskSimpleShakeFistFP4CPed
+- src: src/Game/Vehicles/Bmx.cpp
+  matched:
+  - FindWheelWidth__4CBmxFb
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Vehicles/DamageMgr.cpp
+  matched:
+  - GetComponentGroup__14CDamageManagerF10tComponentP15tComponentGroupPUc
+  - GetDoorStatus__14CDamageManagerCF6eDoors
+  - ResetDamageStatus__14CDamageManagerFv
+  - SetAeroplaneCompStatus__14CDamageManagerFiUi
+  - SetDoorStatus__14CDamageManagerF6eDoorsUi
+  - SetEngineStatus__14CDamageManagerFUi
+  - SetPanelStatus__14CDamageManagerFiUi
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Vehicles/Heli.cpp
+  matched:
+  - AddHeliSearchLight__5CHeliFRC7CVectorRC7CVectorffUiUcUc
+  - FindSwatPositionRelativeToHeli__5CHeliFi
+  - InitHelis__5CHeliFv
+  - RenderAllHeliSearchLights__5CHeliFv
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Vehicles/Transmission.cpp
+  matched:
+  - CalculateGearForSimpleCar__13cTransmissionFfRUc
+- src: src/Game/Vehicles/WaterLevel.cpp
+  matched:
+  - AddToQuadsAndTrianglesList__11CWaterLevelFiiiUi
+  - AddWaterLevelQuad__11CWaterLevelFii7CRenParii7CRenParii7CRenParii7CRenParUi
+  - AddWaterLevelTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenParUi
+  - AddWaterLevelVertex__11CWaterLevelFii7CRenPar
+  - BlockHit__11CWaterLevelFii
+  - GetWaterLevel__11CWaterLevelFfffPfbP7CVector
+  - PreRenderWater__11CWaterLevelFv
+  - SplitWaterRectangleAlongXLine__11CWaterLevelFiiiii7CRenPar7CRenPar7CRenPar7CRenPar
+  - SplitWaterRectangleAlongYLine__11CWaterLevelFiiiii7CRenPar7CRenPar7CRenPar7CRenPar
+  - SplitWaterTriangleAlongXLine__11CWaterLevelFiii7CRenParii7CRenParii7CRenPar
+  - SplitWaterTriangleAlongYLine__11CWaterLevelFiii7CRenParii7CRenParii7CRenPar
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Vehicles/door.cpp
+  matched:
+  - GetAngleOpenRatio__5CDoorCFv
+  - IsClosed__5CDoorCFv
+  - Open__5CDoorFf
+  - SetPanel__14CBouncingPanelFssf
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Weapons/WeaponEffects.cpp
+  matched:
+  - ClearCrossHairImmediately__14CWeaponEffectsFi
+  - ClearCrossHair__14CWeaponEffectsFi
+  - ClearCrossHairs__14CWeaponEffectsFv
+  - IsLockedOn__14CWeaponEffectsFi
+  - MarkTarget__14CWeaponEffectsFi7CVectorUcUcUcUcfUc
+  flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Weapons/WeaponInfo.cpp
+  matched:
+  - FindWeaponType__11CWeaponInfoFPCc
+  - GetTargetHeadRange__11CWeaponInfoFv
+  - GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
+  flags: -O4,p -pragma 'cpp_extensions on'

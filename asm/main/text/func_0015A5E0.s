@@ -109,7 +109,7 @@ glabel func_0015A5E0
     /* 5A8C0 0015A740 1400648E */  lw         $a0, 0x14($s3)
     /* 5A8C4 0015A744 06008010 */  beqz       $a0, .L0015A760
     /* 5A8C8 0015A748 06030046 */   mov.s     $f12, $f0
-    /* 5A8CC 0015A74C 043C040C */  jal        func_0010F010
+    /* 5A8CC 0015A74C 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 5A8D0 0015A750 00000000 */   nop
     /* 5A8D4 0015A754 04000010 */  b          .L0015A768
     /* 5A8D8 0015A758 00000000 */   nop

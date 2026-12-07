@@ -142,10 +142,10 @@ glabel func_004CB750
     /* 3CBAA8 004CB928 030B0046 */  div.s      $f12, $f1, $f0
     /* 3CBAAC 004CB92C 00000000 */  nop
     /* 3CBAB0 004CB930 00000000 */  nop
-    /* 3CBAB4 004CB934 9AEC140C */  jal        func_0053B268
+    /* 3CBAB4 004CB934 9AEC140C */  jal        sinf
     /* 3CBAB8 004CB938 00000000 */   nop
     /* 3CBABC 004CB93C 4CD082C7 */  lwc1       $f2, %gp_rel(D_0066823C)($gp)
-    /* 3CBAC0 004CB940 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 3CBAC0 004CB940 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CBAC4 004CB944 9C0501C6 */  lwc1       $f1, 0x59C($s0)
     /* 3CBAC8 004CB948 02100046 */  mul.s      $f0, $f2, $f0
     /* 3CBACC 004CB94C 02001446 */  mul.s      $f0, $f0, $f20

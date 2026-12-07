@@ -33,7 +33,7 @@ glabel func_0012BEC0
   .L0012BF10:
     /* 2C090 0012BF10 18AD040C */  jal        func_0012B460
     /* 2C094 0012BF14 00000000 */   nop
-    /* 2C098 0012BF18 3806040C */  jal        func_001018E0
+    /* 2C098 0012BF18 3806040C */  jal        __dl__FPv
     /* 2C09C 0012BF1C 2C00248E */   lw        $a0, 0x2C($s1)
   .L0012BF20:
     /* 2C0A0 0012BF20 3C141000 */  dsll32     $v0, $s0, 16

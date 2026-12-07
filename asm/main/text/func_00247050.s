@@ -106,7 +106,7 @@ glabel func_00247050
     /* 147330 002471B0 2D280000 */  daddu      $a1, $zero, $zero
     /* 147334 002471B4 2D300000 */  daddu      $a2, $zero, $zero
     /* 147338 002471B8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 14733C 002471BC 2C950A0C */  jal        func_002A54B0
+    /* 14733C 002471BC 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 147340 002471C0 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 147344 002471C4 13000224 */  addiu      $v0, $zero, 0x13
     /* 147348 002471C8 17002216 */  bne        $s1, $v0, .L00247228

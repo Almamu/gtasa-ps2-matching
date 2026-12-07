@@ -25,7 +25,7 @@ glabel func_002BB090
     /* 1BB240 002BB0C0 40002326 */   addiu     $v1, $s1, 0x40
     /* 1BB244 002BB0C4 03008010 */  beqz       $a0, .L002BB0D4
     /* 1BB248 002BB0C8 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 1BB24C 002BB0CC 10AF0B0C */  jal        func_002EBC40
+    /* 1BB24C 002BB0CC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1BB250 002BB0D0 00000000 */   nop
   .L002BB0D4:
     /* 1BB254 002BB0D4 40002326 */  addiu      $v1, $s1, 0x40

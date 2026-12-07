@@ -1,0 +1,16 @@
+/* <stddef.h> for Metrowerks: the EE has 32-bit pointers (gcc's falls back to `unsigned long` for size_t, which
+   changes C++ mangled names). */
+#ifndef STDDEF_H
+#define STDDEF_H
+
+typedef unsigned int size_t;
+typedef int ptrdiff_t;
+#ifndef __cplusplus
+typedef unsigned short wchar_t;
+#endif
+#ifndef NULL
+#define NULL 0
+#endif
+#define offsetof(type, member) ((size_t) & (((type *)0)->member))
+
+#endif

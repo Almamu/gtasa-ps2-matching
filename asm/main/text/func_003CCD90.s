@@ -105,7 +105,7 @@ glabel func_003CCD90
     /* 2CD078 003CCEF8 01000524 */  addiu      $a1, $zero, 0x1
     /* 2CD07C 003CCEFC 14000DC6 */  lwc1       $f13, 0x14($s0)
     /* 2CD080 003CCF00 18000EC6 */  lwc1       $f14, 0x18($s0)
-    /* 2CD084 003CCF04 6003060C */  jal        func_00180D80
+    /* 2CD084 003CCF04 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 2CD088 003CCF08 2D300000 */   daddu     $a2, $zero, $zero
     /* 2CD08C 003CCF0C FF004330 */  andi       $v1, $v0, 0xFF
     /* 2CD090 003CCF10 00002292 */  lbu        $v0, 0x0($s1)

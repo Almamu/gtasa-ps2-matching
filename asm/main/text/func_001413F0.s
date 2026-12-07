@@ -25,7 +25,7 @@ glabel func_001413F0
     /* 415A0 00141420 6600023C */  lui        $v0, %hi(D_0065B760)
     /* 415A4 00141424 E0054426 */  addiu      $a0, $s2, 0x5E0
     /* 415A8 00141428 60B74224 */  addiu      $v0, $v0, %lo(D_0065B760)
-    /* 415AC 0014142C 3089050C */  jal        func_001624C0
+    /* 415AC 0014142C 3089050C */  jal        ResetDamageStatus__14CDamageManagerFv
     /* 415B0 00141430 000042AE */   sw        $v0, 0x0($s2)
     /* 415B4 00141434 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 415B8 00141438 F8055326 */  addiu      $s3, $s2, 0x5F8
@@ -157,7 +157,7 @@ glabel func_001413F0
   .L00141620:
     /* 417A0 00141620 6900043C */  lui        $a0, %hi(D_0068ACF0)
     /* 417A4 00141624 FF006532 */  andi       $a1, $s3, 0xFF
-    /* 417A8 00141628 3899050C */  jal        func_001664E0
+    /* 417A8 00141628 3899050C */  jal        GetFlyingPointer__16cHandlingDataMgrFUc
     /* 417AC 0014162C F0AC8424 */   addiu     $a0, $a0, %lo(D_0068ACF0)
     /* 417B0 00141630 900342AE */  sw         $v0, 0x390($s2)
     /* 417B4 00141634 2D208002 */  daddu      $a0, $s4, $zero
@@ -439,19 +439,19 @@ glabel func_001413F0
     /* 41BCC 00141A4C 10004010 */  beqz       $v0, .L00141A90
     /* 41BD0 00141A50 E0054426 */   addiu     $a0, $s2, 0x5E0
     /* 41BD4 00141A54 02000524 */  addiu      $a1, $zero, 0x2
-    /* 41BD8 00141A58 6889050C */  jal        func_001625A0
+    /* 41BD8 00141A58 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 41BDC 00141A5C 04000624 */   addiu     $a2, $zero, 0x4
     /* 41BE0 00141A60 E0054426 */  addiu      $a0, $s2, 0x5E0
     /* 41BE4 00141A64 03000524 */  addiu      $a1, $zero, 0x3
-    /* 41BE8 00141A68 6889050C */  jal        func_001625A0
+    /* 41BE8 00141A68 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 41BEC 00141A6C 04000624 */   addiu     $a2, $zero, 0x4
     /* 41BF0 00141A70 04000524 */  addiu      $a1, $zero, 0x4
     /* 41BF4 00141A74 E0054426 */  addiu      $a0, $s2, 0x5E0
-    /* 41BF8 00141A78 6889050C */  jal        func_001625A0
+    /* 41BF8 00141A78 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 41BFC 00141A7C 2D30A000 */   daddu     $a2, $a1, $zero
     /* 41C00 00141A80 E0054426 */  addiu      $a0, $s2, 0x5E0
     /* 41C04 00141A84 05000524 */  addiu      $a1, $zero, 0x5
-    /* 41C08 00141A88 6889050C */  jal        func_001625A0
+    /* 41C08 00141A88 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 41C0C 00141A8C 04000624 */   addiu     $a2, $zero, 0x4
   .L00141A90:
     /* 41C10 00141A90 2D980000 */  daddu      $s3, $zero, $zero
@@ -494,7 +494,7 @@ glabel func_001413F0
     /* 41CA0 00141B20 EC064426 */  addiu      $a0, $s2, 0x6EC
     /* 41CA4 00141B24 00608244 */  mtc1       $v0, $f12
     /* 41CA8 00141B28 15000524 */  addiu      $a1, $zero, 0x15
-    /* 41CAC 00141B2C 9C8E050C */  jal        func_00163A70
+    /* 41CAC 00141B2C 9C8E050C */  jal        SetPanel__14CBouncingPanelFssf
     /* 41CB0 00141B30 02000624 */   addiu     $a2, $zero, 0x2
     /* 41CB4 00141B34 12000010 */  b          .L00141B80
     /* 41CB8 00141B38 00000000 */   nop
@@ -513,7 +513,7 @@ glabel func_001413F0
     /* 41CE8 00141B68 EC064426 */  addiu      $a0, $s2, 0x6EC
     /* 41CEC 00141B6C 00608244 */  mtc1       $v0, $f12
     /* 41CF0 00141B70 11000524 */  addiu      $a1, $zero, 0x11
-    /* 41CF4 00141B74 9C8E050C */  jal        func_00163A70
+    /* 41CF4 00141B74 9C8E050C */  jal        SetPanel__14CBouncingPanelFssf
     /* 41CF8 00141B78 01000624 */   addiu     $a2, $zero, 0x1
     /* 41CFC 00141B7C 00000000 */  nop
   .L00141B80:
@@ -754,7 +754,7 @@ glabel func_001413F0
     /* 42080 00141F00 E800AEC7 */  lwc1       $f14, 0xE8($sp)
     /* 42084 00141F04 00080046 */  add.s      $f0, $f1, $f0
     /* 42088 00141F08 E000A0E7 */  swc1       $f0, 0xE0($sp)
-    /* 4208C 00141F0C F03B040C */  jal        func_0010EFC0
+    /* 4208C 00141F0C F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 42090 00141F10 06030046 */   mov.s     $f12, $f0
     /* 42094 00141F14 543B040C */  jal        func_0010ED50
     /* 42098 00141F18 A000A427 */   addiu     $a0, $sp, 0xA0

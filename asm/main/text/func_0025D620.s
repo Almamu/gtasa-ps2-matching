@@ -34,7 +34,7 @@ glabel func_0025D620
     /* 15D7F4 0025D674 6080090C */  jal        func_00260180
     /* 15D7F8 0025D678 2D204002 */   daddu     $a0, $s2, $zero
     /* 15D7FC 0025D67C 1400458E */  lw         $a1, 0x14($s2)
-    /* 15D800 0025D680 EC7E090C */  jal        func_0025FBB0
+    /* 15D800 0025D680 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 15D804 0025D684 04004426 */   addiu     $a0, $s2, 0x4
   .L0025D688:
     /* 15D808 0025D688 1400558E */  lw         $s5, 0x14($s2)

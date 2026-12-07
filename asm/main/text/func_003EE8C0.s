@@ -60,7 +60,7 @@ glabel func_003EE8C0
     /* 2EEAEC 003EE96C 3F140200 */  dsra32     $v0, $v0, 16
     /* 2EEAF0 003EE970 03004018 */  blez       $v0, .L003EE980
     /* 2EEAF4 003EE974 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2EEAF8 003EE978 3806040C */  jal        func_001018E0
+    /* 2EEAF8 003EE978 3806040C */  jal        __dl__FPv
     /* 2EEAFC 003EE97C 00000000 */   nop
   .L003EE980:
     /* 2EEB00 003EE980 2D102002 */  daddu      $v0, $s1, $zero

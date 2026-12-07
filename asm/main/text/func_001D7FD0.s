@@ -258,7 +258,7 @@ glabel func_001D7FD0
     /* D84EC 001D836C 00000000 */   nop
     /* D84F0 001D8370 1400A28E */  lw         $v0, 0x14($s5)
     /* D84F4 001D8374 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* D84F8 001D8378 8014090C */  jal        func_00245200
+    /* D84F8 001D8378 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* D84FC 001D837C 10004CC4 */   lwc1      $f12, 0x10($v0)
     /* D8500 001D8380 1400A28E */  lw         $v0, 0x14($s5)
     /* D8504 001D8384 04004010 */  beqz       $v0, .L001D8398
@@ -285,7 +285,7 @@ glabel func_001D7FD0
     /* D8548 001D83C8 040040C4 */  lwc1       $f0, 0x4($v0)
     /* D854C 001D83CC 180001C6 */  lwc1       $f1, 0x18($s0)
     /* D8550 001D83D0 011B0246 */  sub.s      $f12, $f3, $f2
-    /* D8554 001D83D4 8014090C */  jal        func_00245200
+    /* D8554 001D83D4 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* D8558 001D83D8 410B0046 */   sub.s     $f13, $f1, $f0
     /* D855C 001D83DC 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* D8560 001D83E0 2D20A002 */  daddu      $a0, $s5, $zero

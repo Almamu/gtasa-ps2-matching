@@ -20,11 +20,11 @@ glabel func_0041B870
     /* 31BA0C 0041B88C 0A006010 */  beqz       $v1, .L0041B8B8
     /* 31BA10 0041B890 01000224 */   addiu     $v0, $zero, 0x1
     /* 31BA14 0041B894 7AC4023C */  lui        $v0, (0xC47A0000 >> 16)
-    /* 31BA18 0041B898 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 31BA18 0041B898 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 31BA1C 0041B89C 180062AC */  sw         $v0, 0x18($v1)
-    /* 31BA20 0041B8A0 D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
+    /* 31BA20 0041B8A0 D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 31BA24 0041B8A4 0C00048E */  lw         $a0, 0xC($s0)
-    /* 31BA28 0041B8A8 D02A040C */  jal        func_0010AB40
+    /* 31BA28 0041B8A8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 31BA2C 0041B8AC 2D300000 */   daddu     $a2, $zero, $zero
     /* 31BA30 0041B8B0 0C0000AE */  sw         $zero, 0xC($s0)
     /* 31BA34 0041B8B4 01000224 */  addiu      $v0, $zero, 0x1
@@ -38,10 +38,10 @@ glabel func_0041B870
     /* 31BA4C 0041B8CC 0C00048E */  lw         $a0, 0xC($s0)
     /* 31BA50 0041B8D0 07008010 */  beqz       $a0, .L0041B8F0
     /* 31BA54 0041B8D4 01000224 */   addiu     $v0, $zero, 0x1
-    /* 31BA58 0041B8D8 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 31BA58 0041B8D8 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 31BA5C 0041B8DC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 31BA60 0041B8E0 D02A040C */  jal        func_0010AB40
-    /* 31BA64 0041B8E4 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 31BA60 0041B8E0 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 31BA64 0041B8E4 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 31BA68 0041B8E8 0C0000AE */  sw         $zero, 0xC($s0)
     /* 31BA6C 0041B8EC 01000224 */  addiu      $v0, $zero, 0x1
   .L0041B8F0:

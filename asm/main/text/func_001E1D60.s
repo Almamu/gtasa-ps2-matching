@@ -91,7 +91,7 @@ glabel func_001E1D60
     /* E2014 001E1E94 2D480000 */  daddu      $t1, $zero, $zero
     /* E2018 001E1E98 2D50A000 */  daddu      $t2, $a1, $zero
     /* E201C 001E1E9C 2D58A000 */  daddu      $t3, $a1, $zero
-    /* E2020 001E1EA0 A4140A0C */  jal        func_00285290
+    /* E2020 001E1EA0 A4140A0C */  jal        FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* E2024 001E1EA4 0800A0FF */   sd        $zero, 0x8($sp)
     /* E2028 001E1EA8 4E01A287 */  lh         $v0, 0x14E($sp)
     /* E202C 001E1EAC 02004014 */  bnez       $v0, .L001E1EB8

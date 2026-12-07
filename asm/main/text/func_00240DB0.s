@@ -92,13 +92,13 @@ glabel func_00240DB0
     /* 141064 00240EE4 AC00A427 */  addiu      $a0, $sp, 0xAC
     /* 141068 00240EE8 2D30A000 */  daddu      $a2, $a1, $zero
     /* 14106C 00240EEC 2D38A000 */  daddu      $a3, $a1, $zero
-    /* 141070 00240EF0 2C950A0C */  jal        func_002A54B0
+    /* 141070 00240EF0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 141074 00240EF4 2D40A000 */   daddu     $t0, $a1, $zero
     /* 141078 00240EF8 A800A427 */  addiu      $a0, $sp, 0xA8
     /* 14107C 00240EFC 2D280000 */  daddu      $a1, $zero, $zero
     /* 141080 00240F00 2D300000 */  daddu      $a2, $zero, $zero
     /* 141084 00240F04 2D380000 */  daddu      $a3, $zero, $zero
-    /* 141088 00240F08 2C950A0C */  jal        func_002A54B0
+    /* 141088 00240F08 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 14108C 00240F0C FF000824 */   addiu     $t0, $zero, 0xFF
     /* 141090 00240F10 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 141094 00240F14 9000A427 */  addiu      $a0, $sp, 0x90

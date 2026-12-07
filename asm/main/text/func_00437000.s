@@ -199,7 +199,7 @@ glabel func_00437000
     /* 337424 004372A4 4300053C */  lui        $a1, %hi(func_00437390)
     /* 337428 004372A8 0C00648E */  lw         $a0, 0xC($s3)
     /* 33742C 004372AC 9073A524 */  addiu      $a1, $a1, %lo(func_00437390)
-    /* 337430 004372B0 D02A040C */  jal        func_0010AB40
+    /* 337430 004372B0 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 337434 004372B4 2D306002 */   daddu     $a2, $s3, $zero
   .L004372B8:
     /* 337438 004372B8 4000BFDF */  ld         $ra, 0x40($sp)

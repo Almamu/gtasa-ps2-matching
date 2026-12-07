@@ -23,7 +23,7 @@ glabel func_002A9B50
     /* 1A9CF8 002A9B78 0C0B8587 */  lh         $a1, %gp_rel(D_0066BCFC)($gp)
     /* 1A9CFC 002A9B7C 0500A314 */  bne        $a1, $v1, .L002A9B94
     /* 1A9D00 002A9B80 2D98C000 */   daddu     $s3, $a2, $zero
-    /* 1A9D04 002A9B84 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 1A9D04 002A9B84 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1A9D08 002A9B88 08006330 */  andi       $v1, $v1, 0x8
     /* 1A9D0C 002A9B8C 1B006014 */  bnez       $v1, .L002A9BFC
     /* 1A9D10 002A9B90 00000000 */   nop
@@ -50,7 +50,7 @@ glabel func_002A9B50
     /* 1A9D60 002A9BE0 0A006128 */  slti       $at, $v1, 0xA
     /* 1A9D64 002A9BE4 7E002010 */  beqz       $at, .L002A9DE0
     /* 1A9D68 002A9BE8 00000000 */   nop
-    /* 1A9D6C 002A9BEC 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 1A9D6C 002A9BEC 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1A9D70 002A9BF0 08006330 */  andi       $v1, $v1, 0x8
     /* 1A9D74 002A9BF4 7A006010 */  beqz       $v1, .L002A9DE0
     /* 1A9D78 002A9BF8 00000000 */   nop
@@ -75,7 +75,7 @@ glabel func_002A9B50
     /* 1A9DC0 002A9C40 0A006128 */   slti      $at, $v1, 0xA
     /* 1A9DC4 002A9C44 66002010 */  beqz       $at, .L002A9DE0
     /* 1A9DC8 002A9C48 00000000 */   nop
-    /* 1A9DCC 002A9C4C 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 1A9DCC 002A9C4C 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1A9DD0 002A9C50 08006330 */  andi       $v1, $v1, 0x8
     /* 1A9DD4 002A9C54 62006010 */  beqz       $v1, .L002A9DE0
     /* 1A9DD8 002A9C58 00000000 */   nop
@@ -153,7 +153,7 @@ glabel func_002A9B50
     /* 1A9EDC 002A9D5C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A9EE0 002A9D60 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A9EE4 002A9D64 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1A9EE8 002A9D68 2C950A0C */  jal        func_002A54B0
+    /* 1A9EE8 002A9D68 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1A9EEC 002A9D6C 2D400000 */   daddu     $t0, $zero, $zero
     /* 1A9EF0 002A9D70 00009444 */  mtc1       $s4, $f0
     /* 1A9EF4 002A9D74 DA42023C */  lui        $v0, (0x42DA0000 >> 16)

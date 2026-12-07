@@ -85,7 +85,7 @@ glabel func_004FEEF0
     /* 3FF174 004FEFF4 00000000 */   nop
     /* 3FF178 004FEFF8 0D000055 */  bnel       $t0, $zero, .L004FF030
     /* 3FF17C 004FEFFC 01003126 */   addiu     $s1, $s1, 0x1
-    /* 3FF180 004FF000 72D40C0C */  jal        func_003351C8
+    /* 3FF180 004FF000 72D40C0C */  jal        RwMatrixCreate
     /* 3FF184 004FF004 00000000 */   nop
     /* 3FF188 004FF008 08004014 */  bnez       $v0, .L004FF02C
     /* 3FF18C 004FF00C 000002AE */   sw        $v0, 0x0($s0)

@@ -163,9 +163,9 @@ glabel func_004FB8C0
     /* 3FBC5C 004FBADC 2D100000 */   daddu     $v0, $zero, $zero
   .L004FBAE0:
     /* 3FBC60 004FBAE0 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3FBC64 004FBAE4 48F80D0C */  jal        func_0037E120
+    /* 3FBC64 004FBAE4 48F80D0C */  jal        RpMaterialSetTexture
     /* 3FBC68 004FBAE8 2D288002 */   daddu     $a1, $s4, $zero
-    /* 3FBC6C 004FBAEC 64190D0C */  jal        func_00346590
+    /* 3FBC6C 004FBAEC 64190D0C */  jal        RwTextureDestroy
     /* 3FBC70 004FBAF0 2D208002 */   daddu     $a0, $s4, $zero
     /* 3FBC74 004FBAF4 993E033C */  lui        $v1, (0x3E99999A >> 16)
     /* 3FBC78 004FBAF8 333F023C */  lui        $v0, (0x3F333333 >> 16)

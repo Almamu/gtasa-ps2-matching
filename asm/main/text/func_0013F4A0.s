@@ -11,10 +11,10 @@ nonmatching func_0013F4A0, 0xD0
 
 glabel func_0013F4A0
     /* 3F620 0013F4A0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 3F624 0013F4A4 6900063C */  lui        $a2, %hi(D_00688350)
+    /* 3F624 0013F4A4 6900063C */  lui        $a2, %hi(gCrossHair)
     /* 3F628 0013F4A8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 3F62C 0013F4AC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 3F630 0013F4B0 5083C624 */  addiu      $a2, $a2, %lo(D_00688350)
+    /* 3F630 0013F4B0 5083C624 */  addiu      $a2, $a2, %lo(gCrossHair)
     /* 3F634 0013F4B4 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 3F638 0013F4B8 7F000424 */  addiu      $a0, $zero, 0x7F
     /* 3F63C 0013F4BC 803F033C */  lui        $v1, (0x3F800000 >> 16)

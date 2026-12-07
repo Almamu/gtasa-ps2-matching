@@ -66,7 +66,7 @@ glabel func_00127C00
     /* 27E50 00127CD0 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 27E54 00127CD4 2D300000 */  daddu      $a2, $zero, $zero
     /* 27E58 00127CD8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 27E5C 00127CDC 38B1040C */  jal        func_0012C4E0
+    /* 27E5C 00127CDC 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 27E60 00127CE0 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 27E64 00127CE4 080086C6 */  lwc1       $f6, 0x8($s4)
     /* 27E68 00127CE8 A000A227 */  addiu      $v0, $sp, 0xA0

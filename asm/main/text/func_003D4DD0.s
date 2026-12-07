@@ -23,28 +23,28 @@ glabel func_003D4DD0
     /* 2D4F78 003D4DF8 0C00248E */  lw         $a0, 0xC($s1)
     /* 2D4F7C 003D4DFC 04008010 */  beqz       $a0, .L003D4E10
     /* 2D4F80 003D4E00 00000000 */   nop
-    /* 2D4F84 003D4E04 64190D0C */  jal        func_00346590
+    /* 2D4F84 003D4E04 64190D0C */  jal        RwTextureDestroy
     /* 2D4F88 003D4E08 00000000 */   nop
     /* 2D4F8C 003D4E0C 0C0020AE */  sw         $zero, 0xC($s1)
   .L003D4E10:
     /* 2D4F90 003D4E10 1000248E */  lw         $a0, 0x10($s1)
     /* 2D4F94 003D4E14 04008010 */  beqz       $a0, .L003D4E28
     /* 2D4F98 003D4E18 00000000 */   nop
-    /* 2D4F9C 003D4E1C 64190D0C */  jal        func_00346590
+    /* 2D4F9C 003D4E1C 64190D0C */  jal        RwTextureDestroy
     /* 2D4FA0 003D4E20 00000000 */   nop
     /* 2D4FA4 003D4E24 100020AE */  sw         $zero, 0x10($s1)
   .L003D4E28:
     /* 2D4FA8 003D4E28 1400248E */  lw         $a0, 0x14($s1)
     /* 2D4FAC 003D4E2C 04008010 */  beqz       $a0, .L003D4E40
     /* 2D4FB0 003D4E30 00000000 */   nop
-    /* 2D4FB4 003D4E34 64190D0C */  jal        func_00346590
+    /* 2D4FB4 003D4E34 64190D0C */  jal        RwTextureDestroy
     /* 2D4FB8 003D4E38 00000000 */   nop
     /* 2D4FBC 003D4E3C 140020AE */  sw         $zero, 0x14($s1)
   .L003D4E40:
     /* 2D4FC0 003D4E40 1400248E */  lw         $a0, 0x14($s1)
     /* 2D4FC4 003D4E44 04008010 */  beqz       $a0, .L003D4E58
     /* 2D4FC8 003D4E48 00000000 */   nop
-    /* 2D4FCC 003D4E4C 64190D0C */  jal        func_00346590
+    /* 2D4FCC 003D4E4C 64190D0C */  jal        RwTextureDestroy
     /* 2D4FD0 003D4E50 00000000 */   nop
     /* 2D4FD4 003D4E54 140020AE */  sw         $zero, 0x14($s1)
   .L003D4E58:
@@ -52,13 +52,13 @@ glabel func_003D4DD0
     /* 2D4FDC 003D4E5C 5C3A0F0C */  jal        func_003CE970
     /* 2D4FE0 003D4E60 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2D4FE4 003D4E64 20002426 */  addiu      $a0, $s1, 0x20
-    /* 2D4FE8 003D4E68 C84F0F0C */  jal        func_003D3F20
+    /* 2D4FE8 003D4E68 C84F0F0C */  jal        __dt__6List_cFv
     /* 2D4FEC 003D4E6C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 2D4FF0 003D4E70 3C141000 */  dsll32     $v0, $s0, 16
     /* 2D4FF4 003D4E74 3F140200 */  dsra32     $v0, $v0, 16
     /* 2D4FF8 003D4E78 03004018 */  blez       $v0, .L003D4E88
     /* 2D4FFC 003D4E7C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2D5000 003D4E80 3806040C */  jal        func_001018E0
+    /* 2D5000 003D4E80 3806040C */  jal        __dl__FPv
     /* 2D5004 003D4E84 00000000 */   nop
   .L003D4E88:
     /* 2D5008 003D4E88 2D102002 */  daddu      $v0, $s1, $zero

@@ -62,7 +62,7 @@ glabel func_00121770
     /* 219A8 00121828 80100200 */  sll        $v0, $v0, 2
     /* 219AC 0012182C 21104300 */  addu       $v0, $v0, $v1
     /* 219B0 00121830 10004590 */  lbu        $a1, 0x10($v0)
-    /* 219B4 00121834 3CD9090C */  jal        func_002764F0
+    /* 219B4 00121834 3CD9090C */  jal        IsSeeThrough__14SurfaceInfos_cFUi
     /* 219B8 00121838 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 219BC 0012183C 92004014 */  bnez       $v0, .L00121A88
     /* 219C0 00121840 00000000 */   nop
@@ -77,7 +77,7 @@ glabel func_00121770
     /* 219E0 00121860 80100200 */  sll        $v0, $v0, 2
     /* 219E4 00121864 21104300 */  addu       $v0, $v0, $v1
     /* 219E8 00121868 10004590 */  lbu        $a1, 0x10($v0)
-    /* 219EC 0012186C 44D9090C */  jal        func_00276510
+    /* 219EC 0012186C 44D9090C */  jal        IsShootThrough__14SurfaceInfos_cFUi
     /* 219F0 00121870 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 219F4 00121874 84004014 */  bnez       $v0, .L00121A88
     /* 219F8 00121878 00000000 */   nop
@@ -237,7 +237,7 @@ glabel func_00121770
     /* 21C40 00121AC0 80100200 */  sll        $v0, $v0, 2
     /* 21C44 00121AC4 21104300 */  addu       $v0, $v0, $v1
     /* 21C48 00121AC8 18004590 */  lbu        $a1, 0x18($v0)
-    /* 21C4C 00121ACC 3CD9090C */  jal        func_002764F0
+    /* 21C4C 00121ACC 3CD9090C */  jal        IsSeeThrough__14SurfaceInfos_cFUi
     /* 21C50 00121AD0 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 21C54 00121AD4 20004014 */  bnez       $v0, .L00121B58
     /* 21C58 00121AD8 00000000 */   nop
@@ -252,7 +252,7 @@ glabel func_00121770
     /* 21C78 00121AF8 80100200 */  sll        $v0, $v0, 2
     /* 21C7C 00121AFC 21104300 */  addu       $v0, $v0, $v1
     /* 21C80 00121B00 18004590 */  lbu        $a1, 0x18($v0)
-    /* 21C84 00121B04 44D9090C */  jal        func_00276510
+    /* 21C84 00121B04 44D9090C */  jal        IsShootThrough__14SurfaceInfos_cFUi
     /* 21C88 00121B08 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 21C8C 00121B0C 12004014 */  bnez       $v0, .L00121B58
     /* 21C90 00121B10 00000000 */   nop

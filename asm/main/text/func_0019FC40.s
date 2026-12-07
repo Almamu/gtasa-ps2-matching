@@ -22,12 +22,12 @@ glabel func_0019FC40
     /* 9FDE4 0019FC64 14000724 */  addiu      $a3, $zero, 0x14
     /* 9FDE8 0019FC68 6459150C */  jal        func_00556590
     /* 9FDEC 0019FC6C 20000824 */   addiu     $t0, $zero, 0x20
-    /* 9FDF0 0019FC70 F80282AF */  sw         $v0, %gp_rel(D_0066B4E8)($gp)
+    /* 9FDF0 0019FC70 F80282AF */  sw         $v0, %gp_rel(ms_apPedTypes__8CPedType)($gp)
     /* 9FDF4 0019FC74 2D280000 */  daddu      $a1, $zero, $zero
     /* 9FDF8 0019FC78 2D200000 */  daddu      $a0, $zero, $zero
     /* 9FDFC 0019FC7C 00000000 */  nop
   .L0019FC80:
-    /* 9FE00 0019FC80 F802838F */  lw         $v1, %gp_rel(D_0066B4E8)($gp)
+    /* 9FE00 0019FC80 F802838F */  lw         $v1, %gp_rel(ms_apPedTypes__8CPedType)($gp)
     /* 9FE04 0019FC84 0100A524 */  addiu      $a1, $a1, 0x1
     /* 9FE08 0019FC88 2000A228 */  slti       $v0, $a1, 0x20
     /* 9FE0C 0019FC8C 21186400 */  addu       $v1, $v1, $a0

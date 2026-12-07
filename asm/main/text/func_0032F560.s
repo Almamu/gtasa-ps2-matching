@@ -158,7 +158,7 @@ glabel func_0032F560
     /* 22F90C 0032F78C 5002A1E7 */  swc1       $f1, 0x250($sp)
     /* 22F910 0032F790 000080E6 */  swc1       $f0, 0x0($s4)
     /* 22F914 0032F794 4802A0C7 */  lwc1       $f0, 0x248($sp)
-    /* 22F918 0032F798 5040040C */  jal        func_00110140
+    /* 22F918 0032F798 5040040C */  jal        Multiply3x3__FRC7CVectorRC7CMatrix
     /* 22F91C 0032F79C 000060E6 */   swc1      $f0, 0x0($s3)
     /* 22F920 0032F7A0 3002A1C7 */  lwc1       $f1, 0x230($sp)
     /* 22F924 0032F7A4 7000A427 */  addiu      $a0, $sp, 0x70

@@ -80,13 +80,13 @@ glabel func_004359C0
     /* 335C2C 00435AAC 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 335C30 00435AB0 00608344 */  mtc1       $v1, $f12
     /* 335C34 00435AB4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 335C38 00435AB8 0820040C */  jal        func_00108020
+    /* 335C38 00435AB8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 335C3C 00435ABC 2D284000 */   daddu     $a1, $v0, $zero
     /* 335C40 00435AC0 0C0042AE */  sw         $v0, 0xC($s2)
     /* 335C44 00435AC4 4300053C */  lui        $a1, %hi(func_00435AF0)
     /* 335C48 00435AC8 0C00448E */  lw         $a0, 0xC($s2)
     /* 335C4C 00435ACC F05AA524 */  addiu      $a1, $a1, %lo(func_00435AF0)
-    /* 335C50 00435AD0 D02A040C */  jal        func_0010AB40
+    /* 335C50 00435AD0 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 335C54 00435AD4 2D304002 */   daddu     $a2, $s2, $zero
     /* 335C58 00435AD8 3000BFDF */  ld         $ra, 0x30($sp)
     /* 335C5C 00435ADC 2000B27B */  lq         $s2, 0x20($sp)

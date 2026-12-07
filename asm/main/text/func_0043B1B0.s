@@ -25,12 +25,12 @@ glabel func_0043B1B0
     /* 33B35C 0043B1DC 21004010 */  beqz       $v0, .L0043B264
     /* 33B360 0043B1E0 00000000 */   nop
     /* 33B364 0043B1E4 1800048E */  lw         $a0, 0x18($s0)
-    /* 33B368 0043B1E8 3409040C */  jal        func_001024D0
+    /* 33B368 0043B1E8 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 33B36C 0043B1EC 27000524 */   addiu     $a1, $zero, 0x27
     /* 33B370 0043B1F0 06004014 */  bnez       $v0, .L0043B20C
     /* 33B374 0043B1F4 00000000 */   nop
     /* 33B378 0043B1F8 1800048E */  lw         $a0, 0x18($s0)
-    /* 33B37C 0043B1FC 3409040C */  jal        func_001024D0
+    /* 33B37C 0043B1FC 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 33B380 0043B200 24000524 */   addiu     $a1, $zero, 0x24
     /* 33B384 0043B204 03004010 */  beqz       $v0, .L0043B214
     /* 33B388 0043B208 00000000 */   nop
@@ -45,7 +45,7 @@ glabel func_0043B1B0
     /* 33B3A4 0043B224 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 33B3A8 0043B228 00608244 */  mtc1       $v0, $f12
     /* 33B3AC 0043B22C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 33B3B0 0043B230 0820040C */  jal        func_00108020
+    /* 33B3B0 0043B230 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 33B3B4 0043B234 27000624 */   addiu     $a2, $zero, 0x27
     /* 33B3B8 0043B238 08000010 */  b          .L0043B25C
     /* 33B3BC 0043B23C 2D100000 */   daddu     $v0, $zero, $zero
@@ -54,7 +54,7 @@ glabel func_0043B1B0
     /* 33B3C4 0043B244 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 33B3C8 0043B248 00608244 */  mtc1       $v0, $f12
     /* 33B3CC 0043B24C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 33B3D0 0043B250 0820040C */  jal        func_00108020
+    /* 33B3D0 0043B250 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 33B3D4 0043B254 24000624 */   addiu     $a2, $zero, 0x24
     /* 33B3D8 0043B258 2D100000 */  daddu      $v0, $zero, $zero
   .L0043B25C:

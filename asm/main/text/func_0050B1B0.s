@@ -16,7 +16,7 @@ glabel func_0050B1B0
     /* 40B33C 0050B1BC 2D808000 */  daddu      $s0, $a0, $zero
     /* 40B340 0050B1C0 E0390B0C */  jal        func_002CE780
     /* 40B344 0050B1C4 02000424 */   addiu     $a0, $zero, 0x2
-    /* 40B348 0050B1C8 800F0B0C */  jal        func_002C3E00
+    /* 40B348 0050B1C8 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 40B34C 0050B1CC 2D200000 */   daddu     $a0, $zero, $zero
     /* 40B350 0050B1D0 360000A2 */  sb         $zero, 0x36($s0)
     /* 40B354 0050B1D4 1000BFDF */  ld         $ra, 0x10($sp)

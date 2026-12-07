@@ -20,7 +20,7 @@ glabel func_00511650
     /* 4117EC 0051166C 2D804002 */  daddu      $s0, $s2, $zero
   .L00511670:
     /* 4117F0 00511670 084C4426 */  addiu      $a0, $s2, 0x4C08
-    /* 4117F4 00511674 DC4F0F0C */  jal        func_003D3F70
+    /* 4117F4 00511674 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 4117F8 00511678 08240526 */   addiu     $a1, $s0, 0x2408
     /* 4117FC 0051167C 01003126 */  addiu      $s1, $s1, 0x1
     /* 411800 00511680 0002222A */  slti       $v0, $s1, 0x200

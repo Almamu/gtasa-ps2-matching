@@ -26,7 +26,7 @@ glabel func_0013E6C0
     /* 3E874 0013E6F4 D4EB120C */  jal        func_004BAF50
     /* 3E878 0013E6F8 2D806001 */   daddu     $s0, $t3, $zero
     /* 3E87C 0013E6FC 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 3E880 0013E700 1071040C */  jal        func_0011C440
+    /* 3E880 0013E700 1071040C */  jal        GunShotSetsOilOnFire__8CShadowsFPC7CVectorPC7CVector
     /* 3E884 0013E704 2D288002 */   daddu     $a1, $s4, $zero
     /* 3E888 0013E708 A000A393 */  lbu        $v1, 0xA0($sp)
     /* 3E88C 0013E70C 01000224 */  addiu      $v0, $zero, 0x1

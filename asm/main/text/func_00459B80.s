@@ -59,12 +59,12 @@ glabel func_00459B80
     /* 359DA8 00459C28 00000000 */   nop
   .L00459C2C:
     /* 359DAC 00459C2C B404028E */  lw         $v0, 0x4B4($s0)
-    /* 359DB0 00459C30 E07E110C */  jal        func_0045FB80
+    /* 359DB0 00459C30 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 359DB4 00459C34 04004424 */   addiu     $a0, $v0, 0x4
     /* 359DB8 00459C38 61004010 */  beqz       $v0, .L00459DC0
     /* 359DBC 00459C3C 00000000 */   nop
     /* 359DC0 00459C40 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 359DC4 00459C44 E07E110C */  jal        func_0045FB80
+    /* 359DC4 00459C44 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 359DC8 00459C48 04004424 */   addiu     $a0, $v0, 0x4
     /* 359DCC 00459C4C 0000598C */  lw         $t9, 0x0($v0)
     /* 359DD0 00459C50 1800398F */  lw         $t9, 0x18($t9)

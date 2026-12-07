@@ -57,7 +57,7 @@ glabel func_001A0BD0
   .L001A0C70:
     /* A0DF0 001A0C70 B404028E */  lw         $v0, 0x4B4($s0)
     /* A0DF4 001A0C74 2D280000 */  daddu      $a1, $zero, $zero
-    /* A0DF8 001A0C78 C07F110C */  jal        func_0045FF00
+    /* A0DF8 001A0C78 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* A0DFC 001A0C7C 04004424 */   addiu     $a0, $v0, 0x4
     /* A0E00 001A0C80 05004014 */  bnez       $v0, .L001A0C98
     /* A0E04 001A0C84 2D200002 */   daddu     $a0, $s0, $zero

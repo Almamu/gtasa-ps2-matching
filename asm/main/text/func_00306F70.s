@@ -18,13 +18,13 @@ glabel func_00306F70
     /* 207104 00306F84 000042E4 */  swc1       $f2, 0x0($v0)
     /* 207108 00306F88 040041E4 */  swc1       $f1, 0x4($v0)
     /* 20710C 00306F8C 080040E4 */  swc1       $f0, 0x8($v0)
-    /* 207110 00306F90 B40F838F */  lw         $v1, %gp_rel(D_0066C1A4)($gp)
+    /* 207110 00306F90 B40F838F */  lw         $v1, %gp_rel(NumMirrorAttributeZones__10CCullZones)($gp)
     /* 207114 00306F94 2A080300 */  slt        $at, $zero, $v1
     /* 207118 00306F98 69002010 */  beqz       $at, .L00307140
     /* 20711C 00306F9C 2D380000 */   daddu     $a3, $zero, $zero
-    /* 207120 00306FA0 8200063C */  lui        $a2, %hi(D_00822410)
+    /* 207120 00306FA0 8200063C */  lui        $a2, %hi(aMirrorAttributeZones__10CCullZones)
     /* 207124 00306FA4 0800A527 */  addiu      $a1, $sp, 0x8
-    /* 207128 00306FA8 1024C624 */  addiu      $a2, $a2, %lo(D_00822410)
+    /* 207128 00306FA8 1024C624 */  addiu      $a2, $a2, %lo(aMirrorAttributeZones__10CCullZones)
     /* 20712C 00306FAC 0400A427 */  addiu      $a0, $sp, 0x4
     /* 207130 00306FB0 00108044 */  mtc1       $zero, $f2
     /* 207134 00306FB4 0000AC27 */  addiu      $t4, $sp, 0x0
@@ -118,9 +118,9 @@ glabel func_00306F70
     /* 207288 00307108 09000011 */  beqz       $t0, .L00307130
     /* 20728C 0030710C 00000000 */   nop
     /* 207290 00307110 40180700 */  sll        $v1, $a3, 1
-    /* 207294 00307114 8200023C */  lui        $v0, %hi(D_00822410)
+    /* 207294 00307114 8200023C */  lui        $v0, %hi(aMirrorAttributeZones__10CCullZones)
     /* 207298 00307118 21186700 */  addu       $v1, $v1, $a3
-    /* 20729C 0030711C 10244224 */  addiu      $v0, $v0, %lo(D_00822410)
+    /* 20729C 0030711C 10244224 */  addiu      $v0, $v0, %lo(aMirrorAttributeZones__10CCullZones)
     /* 2072A0 00307120 C0180300 */  sll        $v1, $v1, 3
     /* 2072A4 00307124 08000010 */  b          .L00307148
     /* 2072A8 00307128 21104300 */   addu      $v0, $v0, $v1

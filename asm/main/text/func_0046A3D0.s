@@ -51,7 +51,7 @@ glabel func_0046A3D0
     /* 36A5DC 0046A45C 3C00A0AF */  sw         $zero, 0x3C($sp)
     /* 36A5E0 0046A460 46630046 */  mov.s      $f13, $f12
     /* 36A5E4 0046A464 4C00A0AF */  sw         $zero, 0x4C($sp)
-    /* 36A5E8 0046A468 F03B040C */  jal        func_0010EFC0
+    /* 36A5E8 0046A468 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 36A5EC 0046A46C 86630046 */   mov.s     $f14, $f12
     /* 36A5F0 0046A470 28002CC6 */  lwc1       $f12, 0x28($s1)
     /* 36A5F4 0046A474 203D040C */  jal        func_0010F480

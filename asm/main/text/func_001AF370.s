@@ -77,7 +77,7 @@ glabel func_001AF370
     /* AF5E0 001AF460 6D014010 */  beqz       $v0, .L001AFA18
     /* AF5E4 001AF464 00000000 */   nop
     /* AF5E8 001AF468 2F008390 */  lbu        $v1, 0x2F($a0)
-    /* AF5EC 001AF46C 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* AF5EC 001AF46C 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* AF5F0 001AF470 69014314 */  bne        $v0, $v1, .L001AFA18
     /* AF5F4 001AF474 03000524 */   addiu     $a1, $zero, 0x3
     /* AF5F8 001AF478 30CB080C */  jal        func_00232CC0
@@ -147,7 +147,7 @@ glabel func_001AF370
     /* AF6E4 001AF564 6080090C */  jal        func_00260180
     /* AF6E8 001AF568 00000000 */   nop
     /* AF6EC 001AF56C 1400058E */  lw         $a1, 0x14($s0)
-    /* AF6F0 001AF570 EC7E090C */  jal        func_0025FBB0
+    /* AF6F0 001AF570 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* AF6F4 001AF574 04000426 */   addiu     $a0, $s0, 0x4
   .L001AF578:
     /* AF6F8 001AF578 1400058E */  lw         $a1, 0x14($s0)

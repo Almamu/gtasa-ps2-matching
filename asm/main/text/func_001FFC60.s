@@ -19,7 +19,7 @@ glabel func_001FFC60
     /* FFDF8 001FFC78 3F140200 */  dsra32     $v0, $v0, 16
     /* FFDFC 001FFC7C 04004018 */  blez       $v0, .L001FFC90
     /* FFE00 001FFC80 00000000 */   nop
-    /* FFE04 001FFC84 3806040C */  jal        func_001018E0
+    /* FFE04 001FFC84 3806040C */  jal        __dl__FPv
     /* FFE08 001FFC88 00000000 */   nop
     /* FFE0C 001FFC8C 00000000 */  nop
   .L001FFC90:

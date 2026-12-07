@@ -11,7 +11,7 @@ nonmatching func_001A00E0, 0x8
 
 glabel func_001A00E0
     /* A0260 001A00E0 F8060408 */  j          func_00101BE0
-    /* A0264 001A00E4 FC02848F */   lw        $a0, %gp_rel(D_0066B4EC)($gp)
+    /* A0264 001A00E4 FC02848F */   lw        $a0, %gp_rel(ms_apPedStats__9CPedStats)($gp)
 endlabel func_001A00E0
     /* A0268 001A00E8 00000000 */  nop
     /* A026C 001A00EC 00000000 */  nop

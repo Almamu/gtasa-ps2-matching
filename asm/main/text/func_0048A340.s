@@ -10,7 +10,7 @@
 nonmatching func_0048A340, 0x50
 
 glabel func_0048A340
-    /* 38A4C0 0048A340 4013828F */  lw         $v0, %gp_rel(D_0066C530)($gp)
+    /* 38A4C0 0048A340 4013828F */  lw         $v0, %gp_rel(m_CloseColEntListHead__9CPlantMgr)($gp)
     /* 38A4C4 0048A344 0E004010 */  beqz       $v0, .L0048A380
     /* 38A4C8 0048A348 00000000 */   nop
     /* 38A4CC 0048A34C 0C004010 */  beqz       $v0, .L0048A380

@@ -123,7 +123,7 @@ glabel func_0051DF50
     /* 41E278 0051E0F8 02000224 */  addiu      $v0, $zero, 0x2
   .L0051E0FC:
     /* 41E27C 0051E0FC E41682AF */  sw         $v0, %gp_rel(D_0066C8D4)($gp)
-    /* 41E280 0051E100 9C4A0B0C */  jal        func_002D2A70
+    /* 41E280 0051E100 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 41E284 0051E104 B5000424 */   addiu     $a0, $zero, 0xB5
     /* 41E288 0051E108 00088044 */  mtc1       $zero, $f1
     /* 41E28C 0051E10C 00000000 */  nop

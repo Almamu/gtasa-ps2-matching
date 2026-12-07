@@ -101,7 +101,7 @@ glabel func_001A90F0
     /* A93B0 001A9230 45008010 */  beqz       $a0, .L001A9348
     /* A93B4 001A9234 00000000 */   nop
     /* A93B8 001A9238 2F008590 */  lbu        $a1, 0x2F($a0)
-    /* A93BC 001A923C 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* A93BC 001A923C 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* A93C0 001A9240 0300A310 */  beq        $a1, $v1, .L001A9250
     /* A93C4 001A9244 0D000324 */   addiu     $v1, $zero, 0xD
     /* A93C8 001A9248 0300A314 */  bne        $a1, $v1, .L001A9258

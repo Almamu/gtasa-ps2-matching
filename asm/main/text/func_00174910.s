@@ -69,7 +69,7 @@ glabel func_00174910
     /* 74B64 001749E4 07000145 */  bc1t       .L00174A04
     /* 74B68 001749E8 00000000 */   nop
     /* 74B6C 001749EC 22000486 */  lh         $a0, 0x22($s0)
-    /* 74B70 001749F0 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 74B70 001749F0 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 74B74 001749F4 21186400 */  addu       $v1, $v1, $a0
     /* 74B78 001749F8 01006330 */  andi       $v1, $v1, 0x1
     /* 74B7C 001749FC B3016010 */  beqz       $v1, .L001750CC
@@ -255,7 +255,7 @@ glabel func_00174910
     /* 74E1C 00174C9C 0C01ADC7 */  lwc1       $f13, 0x10C($sp)
     /* 74E20 00174CA0 01000524 */  addiu      $a1, $zero, 0x1
     /* 74E24 00174CA4 1001AEC7 */  lwc1       $f14, 0x110($sp)
-    /* 74E28 00174CA8 6003060C */  jal        func_00180D80
+    /* 74E28 00174CA8 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 74E2C 00174CAC 2D300000 */   daddu     $a2, $zero, $zero
     /* 74E30 00174CB0 07004010 */  beqz       $v0, .L00174CD0
     /* 74E34 00174CB4 00000000 */   nop
@@ -287,7 +287,7 @@ glabel func_00174910
     /* 74E98 00174D18 FC00ADC7 */  lwc1       $f13, 0xFC($sp)
     /* 74E9C 00174D1C 01000524 */  addiu      $a1, $zero, 0x1
     /* 74EA0 00174D20 0001AEC7 */  lwc1       $f14, 0x100($sp)
-    /* 74EA4 00174D24 6003060C */  jal        func_00180D80
+    /* 74EA4 00174D24 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 74EA8 00174D28 2D300000 */   daddu     $a2, $zero, $zero
     /* 74EAC 00174D2C 07004010 */  beqz       $v0, .L00174D4C
     /* 74EB0 00174D30 00000000 */   nop
@@ -367,7 +367,7 @@ glabel func_00174910
     /* 74FC4 00174E44 00708244 */  mtc1       $v0, $f14
     /* 74FC8 00174E48 C6A30046 */  mov.s      $f15, $f20
     /* 74FCC 00174E4C 46740046 */  mov.s      $f17, $f14
-    /* 74FD0 00174E50 585B0F0C */  jal        func_003D6D60
+    /* 74FD0 00174E50 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 74FD4 00174E54 46630046 */   mov.s     $f13, $f12
     /* 74FD8 00174E58 96000010 */  b          .L001750B4
     /* 74FDC 00174E5C 2D880000 */   daddu     $s1, $zero, $zero

@@ -35,11 +35,11 @@ glabel func_002EDD30
     /* 1EDF04 002EDD84 00000000 */  nop
   .L002EDD88:
     /* 1EDF08 002EDD88 7000013C */  lui        $at, %hi(D_006FE640)
-    /* 1EDF0C 002EDD8C CEEB140C */  jal        func_0053AF38
+    /* 1EDF0C 002EDD8C CEEB140C */  jal        cosf
     /* 1EDF10 002EDD90 40E62CC4 */   lwc1      $f12, %lo(D_006FE640)($at)
     /* 1EDF14 002EDD94 7000013C */  lui        $at, %hi(D_006FE640)
     /* 1EDF18 002EDD98 40E62CC4 */  lwc1       $f12, %lo(D_006FE640)($at)
-    /* 1EDF1C 002EDD9C 9AEC140C */  jal        func_0053B268
+    /* 1EDF1C 002EDD9C 9AEC140C */  jal        sinf
     /* 1EDF20 002EDDA0 06050046 */   mov.s     $f20, $f0
     /* 1EDF24 002EDDA4 07000046 */  neg.s      $f0, $f0
     /* 1EDF28 002EDDA8 A807A0AF */  sw         $zero, 0x7A8($sp)

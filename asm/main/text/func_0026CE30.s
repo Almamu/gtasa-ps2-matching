@@ -26,13 +26,13 @@ glabel func_0026CE30
     /* 16CFE0 0026CE60 8900043C */   lui       $a0, %hi(D_0088B980)
     /* 16CFE4 0026CE64 8900043C */  lui        $a0, %hi(D_0088B980)
     /* 16CFE8 0026CE68 2D280000 */  daddu      $a1, $zero, $zero
-    /* 16CFEC 0026CE6C A806160C */  jal        func_00581AA0
+    /* 16CFEC 0026CE6C A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16CFF0 0026CE70 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
     /* 16CFF4 0026CE74 04000010 */  b          .L0026CE88
     /* 16CFF8 0026CE78 00000000 */   nop
   .L0026CE7C:
     /* 16CFFC 0026CE7C 09000524 */  addiu      $a1, $zero, 0x9
-    /* 16D000 0026CE80 A806160C */  jal        func_00581AA0
+    /* 16D000 0026CE80 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D004 0026CE84 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
   .L0026CE88:
     /* 16D008 0026CE88 64000010 */  b          .L0026D01C
@@ -42,13 +42,13 @@ glabel func_0026CE30
     /* 16D014 0026CE94 8900043C */   lui       $a0, %hi(D_0088B980)
     /* 16D018 0026CE98 8900043C */  lui        $a0, %hi(D_0088B980)
     /* 16D01C 0026CE9C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 16D020 0026CEA0 A806160C */  jal        func_00581AA0
+    /* 16D020 0026CEA0 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D024 0026CEA4 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
     /* 16D028 0026CEA8 04000010 */  b          .L0026CEBC
     /* 16D02C 0026CEAC 00000000 */   nop
   .L0026CEB0:
     /* 16D030 0026CEB0 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 16D034 0026CEB4 A806160C */  jal        func_00581AA0
+    /* 16D034 0026CEB4 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D038 0026CEB8 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
   .L0026CEBC:
     /* 16D03C 0026CEBC 56000010 */  b          .L0026D018
@@ -58,13 +58,13 @@ glabel func_0026CE30
     /* 16D048 0026CEC8 8900043C */   lui       $a0, %hi(D_0088B980)
     /* 16D04C 0026CECC 8900043C */  lui        $a0, %hi(D_0088B980)
     /* 16D050 0026CED0 03000524 */  addiu      $a1, $zero, 0x3
-    /* 16D054 0026CED4 A806160C */  jal        func_00581AA0
+    /* 16D054 0026CED4 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D058 0026CED8 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
     /* 16D05C 0026CEDC 04000010 */  b          .L0026CEF0
     /* 16D060 0026CEE0 00000000 */   nop
   .L0026CEE4:
     /* 16D064 0026CEE4 0D000524 */  addiu      $a1, $zero, 0xD
-    /* 16D068 0026CEE8 A806160C */  jal        func_00581AA0
+    /* 16D068 0026CEE8 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D06C 0026CEEC 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
   .L0026CEF0:
     /* 16D070 0026CEF0 49000010 */  b          .L0026D018
@@ -74,13 +74,13 @@ glabel func_0026CE30
     /* 16D07C 0026CEFC 8900043C */   lui       $a0, %hi(D_0088B980)
     /* 16D080 0026CF00 8900043C */  lui        $a0, %hi(D_0088B980)
     /* 16D084 0026CF04 04000524 */  addiu      $a1, $zero, 0x4
-    /* 16D088 0026CF08 A806160C */  jal        func_00581AA0
+    /* 16D088 0026CF08 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D08C 0026CF0C 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
     /* 16D090 0026CF10 04000010 */  b          .L0026CF24
     /* 16D094 0026CF14 00000000 */   nop
   .L0026CF18:
     /* 16D098 0026CF18 08000524 */  addiu      $a1, $zero, 0x8
-    /* 16D09C 0026CF1C A806160C */  jal        func_00581AA0
+    /* 16D09C 0026CF1C A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D0A0 0026CF20 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
   .L0026CF24:
     /* 16D0A4 0026CF24 3C000010 */  b          .L0026D018
@@ -90,13 +90,13 @@ glabel func_0026CE30
     /* 16D0B0 0026CF30 8900043C */   lui       $a0, %hi(D_0088B980)
     /* 16D0B4 0026CF34 8900043C */  lui        $a0, %hi(D_0088B980)
     /* 16D0B8 0026CF38 0B000524 */  addiu      $a1, $zero, 0xB
-    /* 16D0BC 0026CF3C A806160C */  jal        func_00581AA0
+    /* 16D0BC 0026CF3C A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D0C0 0026CF40 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
     /* 16D0C4 0026CF44 04000010 */  b          .L0026CF58
     /* 16D0C8 0026CF48 00000000 */   nop
   .L0026CF4C:
     /* 16D0CC 0026CF4C 06000524 */  addiu      $a1, $zero, 0x6
-    /* 16D0D0 0026CF50 A806160C */  jal        func_00581AA0
+    /* 16D0D0 0026CF50 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D0D4 0026CF54 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
   .L0026CF58:
     /* 16D0D8 0026CF58 2F000010 */  b          .L0026D018
@@ -106,13 +106,13 @@ glabel func_0026CE30
     /* 16D0E4 0026CF64 8900043C */   lui       $a0, %hi(D_0088B980)
     /* 16D0E8 0026CF68 8900043C */  lui        $a0, %hi(D_0088B980)
     /* 16D0EC 0026CF6C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 16D0F0 0026CF70 A806160C */  jal        func_00581AA0
+    /* 16D0F0 0026CF70 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D0F4 0026CF74 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
     /* 16D0F8 0026CF78 04000010 */  b          .L0026CF8C
     /* 16D0FC 0026CF7C 00000000 */   nop
   .L0026CF80:
     /* 16D100 0026CF80 09000524 */  addiu      $a1, $zero, 0x9
-    /* 16D104 0026CF84 A806160C */  jal        func_00581AA0
+    /* 16D104 0026CF84 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D108 0026CF88 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
   .L0026CF8C:
     /* 16D10C 0026CF8C 22000010 */  b          .L0026D018
@@ -122,13 +122,13 @@ glabel func_0026CE30
     /* 16D118 0026CF98 8900043C */   lui       $a0, %hi(D_0088B980)
     /* 16D11C 0026CF9C 8900043C */  lui        $a0, %hi(D_0088B980)
     /* 16D120 0026CFA0 03000524 */  addiu      $a1, $zero, 0x3
-    /* 16D124 0026CFA4 A806160C */  jal        func_00581AA0
+    /* 16D124 0026CFA4 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D128 0026CFA8 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
     /* 16D12C 0026CFAC 04000010 */  b          .L0026CFC0
     /* 16D130 0026CFB0 00000000 */   nop
   .L0026CFB4:
     /* 16D134 0026CFB4 0D000524 */  addiu      $a1, $zero, 0xD
-    /* 16D138 0026CFB8 A806160C */  jal        func_00581AA0
+    /* 16D138 0026CFB8 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D13C 0026CFBC 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
   .L0026CFC0:
     /* 16D140 0026CFC0 15000010 */  b          .L0026D018
@@ -138,13 +138,13 @@ glabel func_0026CE30
     /* 16D14C 0026CFCC 8900043C */   lui       $a0, %hi(D_0088B980)
     /* 16D150 0026CFD0 8900043C */  lui        $a0, %hi(D_0088B980)
     /* 16D154 0026CFD4 0D000524 */  addiu      $a1, $zero, 0xD
-    /* 16D158 0026CFD8 A806160C */  jal        func_00581AA0
+    /* 16D158 0026CFD8 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D15C 0026CFDC 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
     /* 16D160 0026CFE0 04000010 */  b          .L0026CFF4
     /* 16D164 0026CFE4 00000000 */   nop
   .L0026CFE8:
     /* 16D168 0026CFE8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 16D16C 0026CFEC A806160C */  jal        func_00581AA0
+    /* 16D16C 0026CFEC A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D170 0026CFF0 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
   .L0026CFF4:
     /* 16D174 0026CFF4 08000010 */  b          .L0026D018
@@ -152,7 +152,7 @@ glabel func_0026CE30
   jlabel .L0026CFFC
     /* 16D17C 0026CFFC 8900043C */  lui        $a0, %hi(D_0088B980)
     /* 16D180 0026D000 0B000524 */  addiu      $a1, $zero, 0xB
-    /* 16D184 0026D004 A806160C */  jal        func_00581AA0
+    /* 16D184 0026D004 A806160C */  jal        GetIntColour__11CHudColoursFUc
     /* 16D188 0026D008 80B98424 */   addiu     $a0, $a0, %lo(D_0088B980)
     /* 16D18C 0026D00C 02000010 */  b          .L0026D018
     /* 16D190 0026D010 00000000 */   nop

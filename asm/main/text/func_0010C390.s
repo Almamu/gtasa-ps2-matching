@@ -17,13 +17,13 @@ glabel func_0010C390
     /* C520 0010C3A0 2D888000 */  daddu      $s1, $a0, $zero
     /* C524 0010C3A4 0A002012 */  beqz       $s1, .L0010C3D0
     /* C528 0010C3A8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* C52C 0010C3AC D831040C */  jal        func_0010C760
+    /* C52C 0010C3AC D831040C */  jal        RemoveAnimSequences__19CAnimBlendHierarchyFv
     /* C530 0010C3B0 00000000 */   nop
     /* C534 0010C3B4 3C141000 */  dsll32     $v0, $s0, 16
     /* C538 0010C3B8 3F140200 */  dsra32     $v0, $v0, 16
     /* C53C 0010C3BC 04004018 */  blez       $v0, .L0010C3D0
     /* C540 0010C3C0 2D202002 */   daddu     $a0, $s1, $zero
-    /* C544 0010C3C4 3806040C */  jal        func_001018E0
+    /* C544 0010C3C4 3806040C */  jal        __dl__FPv
     /* C548 0010C3C8 00000000 */   nop
     /* C54C 0010C3CC 00000000 */  nop
   .L0010C3D0:

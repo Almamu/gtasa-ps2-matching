@@ -101,7 +101,7 @@ glabel func_001A5780
     /* A5A3C 001A58BC 040061C4 */  lwc1       $f1, 0x4($v1)
     /* A5A40 001A58C0 040040C4 */  lwc1       $f0, 0x4($v0)
     /* A5A44 001A58C4 011B0246 */  sub.s      $f12, $f3, $f2
-    /* A5A48 001A58C8 8014090C */  jal        func_00245200
+    /* A5A48 001A58C8 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* A5A4C 001A58CC 410B0046 */   sub.s     $f13, $f1, $f0
     /* A5A50 001A58D0 81001446 */  sub.s      $f2, $f0, $f20
     /* A5A54 001A58D4 D08080C7 */  lwc1       $f0, %gp_rel(D_006632C0)($gp)

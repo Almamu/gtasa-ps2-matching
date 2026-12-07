@@ -32,7 +32,7 @@ glabel func_004385A0
     /* 338768 004385E8 CC05448E */  lw         $a0, 0x5CC($s2)
     /* 33876C 004385EC 03008010 */  beqz       $a0, .L004385FC
     /* 338770 004385F0 CC054526 */   addiu     $a1, $s2, 0x5CC
-    /* 338774 004385F4 10AF0B0C */  jal        func_002EBC40
+    /* 338774 004385F4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 338778 004385F8 00000000 */   nop
   .L004385FC:
     /* 33877C 004385FC 1000628E */  lw         $v0, 0x10($s3)
@@ -298,7 +298,7 @@ glabel func_004385A0
     /* 338B40 004389C0 2D284000 */  daddu      $a1, $v0, $zero
     /* 338B44 004389C4 04000624 */  addiu      $a2, $zero, 0x4
     /* 338B48 004389C8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 338B4C 004389CC 9C7E110C */  jal        func_0045FA70
+    /* 338B4C 004389CC 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 338B50 004389D0 04006424 */   addiu     $a0, $v1, 0x4
     /* 338B54 004389D4 4000BFDF */  ld         $ra, 0x40($sp)
     /* 338B58 004389D8 01000224 */  addiu      $v0, $zero, 0x1

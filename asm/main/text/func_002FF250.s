@@ -54,7 +54,7 @@ glabel func_002FF250
     /* 1FF474 002FF2F4 00000000 */  nop
   .L002FF2F8:
     /* 1FF478 002FF2F8 80181000 */  sll        $v1, $s0, 2
-    /* 1FF47C 002FF2FC 500F8227 */  addiu      $v0, $gp, %gp_rel(D_0066C140)
+    /* 1FF47C 002FF2FC 500F8227 */  addiu      $v0, $gp, %gp_rel(pHelis__5CHeli)
     /* 1FF480 002FF300 21284300 */  addu       $a1, $v0, $v1
     /* 1FF484 002FF304 0000A28C */  lw         $v0, 0x0($a1)
     /* 1FF488 002FF308 53004010 */  beqz       $v0, .L002FF458
@@ -78,7 +78,7 @@ glabel func_002FF250
     /* 1FF4D0 002FF350 7000A427 */   addiu     $a0, $sp, 0x70
     /* 1FF4D4 002FF354 2D206002 */  daddu      $a0, $s3, $zero
     /* 1FF4D8 002FF358 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1FF4DC 002FF35C 4080040C */  jal        func_00120100
+    /* 1FF4DC 002FF35C 4080040C */  jal        DistToLine__10CCollisionFPC7CVectorPC7CVectorPC7CVector
     /* 1FF4E0 002FF360 7000A627 */   addiu     $a2, $sp, 0x70
     /* 1FF4E4 002FF364 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 1FF4E8 002FF368 CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
@@ -121,7 +121,7 @@ glabel func_002FF250
     /* 1FF56C 002FF3EC 4CBD023C */  lui        $v0, (0xBD4CCCCD >> 16)
     /* 1FF570 002FF3F0 CDCC4534 */  ori        $a1, $v0, (0xBD4CCCCD & 0xFFFF)
     /* 1FF574 002FF3F4 80181000 */  sll        $v1, $s0, 2
-    /* 1FF578 002FF3F8 500F8227 */  addiu      $v0, $gp, %gp_rel(D_0066C140)
+    /* 1FF578 002FF3F8 500F8227 */  addiu      $v0, $gp, %gp_rel(pHelis__5CHeli)
     /* 1FF57C 002FF3FC FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1FF580 002FF400 21104300 */  addu       $v0, $v0, $v1
     /* 1FF584 002FF404 0000428C */  lw         $v0, 0x0($v0)
@@ -132,7 +132,7 @@ glabel func_002FF250
     /* 1FF598 002FF418 080940E4 */   swc1      $f0, 0x908($v0)
     /* 1FF59C 002FF41C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1FF5A0 002FF420 80181000 */  sll        $v1, $s0, 2
-    /* 1FF5A4 002FF424 500F8227 */  addiu      $v0, $gp, %gp_rel(D_0066C140)
+    /* 1FF5A4 002FF424 500F8227 */  addiu      $v0, $gp, %gp_rel(pHelis__5CHeli)
     /* 1FF5A8 002FF428 21104300 */  addu       $v0, $v0, $v1
     /* 1FF5AC 002FF42C 0000448C */  lw         $a0, 0x0($v0)
     /* 1FF5B0 002FF430 0000998C */  lw         $t9, 0x0($a0)
@@ -140,7 +140,7 @@ glabel func_002FF250
     /* 1FF5B8 002FF438 09F82003 */  jalr       $t9
     /* 1FF5BC 002FF43C 2D300000 */   daddu     $a2, $zero, $zero
     /* 1FF5C0 002FF440 80181000 */  sll        $v1, $s0, 2
-    /* 1FF5C4 002FF444 500F8227 */  addiu      $v0, $gp, %gp_rel(D_0066C140)
+    /* 1FF5C4 002FF444 500F8227 */  addiu      $v0, $gp, %gp_rel(pHelis__5CHeli)
     /* 1FF5C8 002FF448 21104300 */  addu       $v0, $v0, $v1
     /* 1FF5CC 002FF44C 01001164 */  daddiu     $s1, $zero, 0x1
     /* 1FF5D0 002FF450 0000428C */  lw         $v0, 0x0($v0)

@@ -25,7 +25,7 @@ glabel func_004DC820
     /* 3DC9D0 004DC850 07000010 */  b          .L004DC870
     /* 3DC9D4 004DC854 C41482AF */   sw        $v0, %gp_rel(D_0066C6B4)($gp)
   .L004DC858:
-    /* 3DC9D8 004DC858 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 3DC9D8 004DC858 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3DC9DC 004DC85C 04000010 */  b          .L004DC870
     /* 3DC9E0 004DC860 C41482AF */   sw        $v0, %gp_rel(D_0066C6B4)($gp)
     /* 3DC9E4 004DC864 00000000 */  nop
@@ -56,7 +56,7 @@ glabel func_004DC820
     /* 3DCA40 004DC8C0 00000000 */   nop
     /* 3DCA44 004DC8C4 00000000 */  nop
   .L004DC8C8:
-    /* 3DCA48 004DC8C8 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 3DCA48 004DC8C8 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3DCA4C 004DC8CC 0C006214 */  bne        $v1, $v0, .L004DC900
     /* 3DCA50 004DC8D0 00000000 */   nop
     /* 3DCA54 004DC8D4 000000C6 */  lwc1       $f0, 0x0($s0)

@@ -165,9 +165,9 @@ glabel func_00449F60
     /* 34A310 0044A190 00000DC6 */  lwc1       $f13, 0x0($s0)
     /* 34A314 0044A194 3000ACC7 */  lwc1       $f12, 0x30($sp)
     /* 34A318 0044A198 00708044 */  mtc1       $zero, $f14
-    /* 34A31C 0044A19C D013090C */  jal        func_00244F40
+    /* 34A31C 0044A19C D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 34A320 0044A1A0 C6730046 */   mov.s     $f15, $f14
-    /* 34A324 0044A1A4 4C14090C */  jal        func_00245130
+    /* 34A324 0044A1A4 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 34A328 0044A1A8 06030046 */   mov.s     $f12, $f0
     /* 34A32C 0044A1AC 06050046 */  mov.s      $f20, $f0
     /* 34A330 0044A1B0 A4F20F0C */  jal        func_003FCA90

@@ -18,7 +18,7 @@ glabel func_004FB3E0
     /* 3FB574 004FB3F4 B404A28C */  lw         $v0, 0x4B4($a1)
     /* 3FB578 004FB3F8 2D80C000 */  daddu      $s0, $a2, $zero
     /* 3FB57C 004FB3FC 04004424 */  addiu      $a0, $v0, 0x4
-    /* 3FB580 004FB400 C07F110C */  jal        func_0045FF00
+    /* 3FB580 004FB400 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3FB584 004FB404 05000524 */   addiu     $a1, $zero, 0x5
     /* 3FB588 004FB408 03004014 */  bnez       $v0, .L004FB418
     /* 3FB58C 004FB40C 00000000 */   nop

@@ -46,7 +46,7 @@ glabel func_00561CB0
     /* 461EA8 00561D28 00000000 */   nop
     /* 461EAC 00561D2C 00000000 */  nop
   .L00561D30:
-    /* 461EB0 00561D30 FC330A0C */  jal        func_0028CFF0
+    /* 461EB0 00561D30 FC330A0C */  jal        IncrementVoice__13CPedModelInfoFv
     /* 461EB4 00561D34 2D20A000 */   daddu     $a0, $a1, $zero
     /* 461EB8 00561D38 01000224 */  addiu      $v0, $zero, 0x1
     /* 461EBC 00561D3C 00000000 */  nop

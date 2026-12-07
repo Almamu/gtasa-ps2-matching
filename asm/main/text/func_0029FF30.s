@@ -28,11 +28,11 @@ glabel func_0029FF30
     /* 1A00EC 0029FF6C 000062E4 */  swc1       $f2, 0x0($v1)
     /* 1A00F0 0029FF70 040061E4 */  swc1       $f1, 0x4($v1)
     /* 1A00F4 0029FF74 080060E4 */  swc1       $f0, 0x8($v1)
-    /* 1A00F8 0029FF78 8C0A8393 */  lbu        $v1, %gp_rel(D_0066BC7C)($gp)
+    /* 1A00F8 0029FF78 8C0A8393 */  lbu        $v1, %gp_rel(bOverrideRestart__8CRestart)($gp)
     /* 1A00FC 0029FF7C 0E006010 */  beqz       $v1, .L0029FFB8
     /* 1A0100 0029FF80 FFFF1224 */   addiu     $s2, $zero, -0x1
-    /* 1A0104 0029FF84 7C00013C */  lui        $at, %hi(D_007C1848)
-    /* 1A0108 0029FF88 481820C4 */  lwc1       $f0, %lo(D_007C1848)($at)
+    /* 1A0104 0029FF84 7C00013C */  lui        $at, %hi(OverridePosition__8CRestart)
+    /* 1A0108 0029FF88 481820C4 */  lwc1       $f0, %lo(OverridePosition__8CRestart)($at)
     /* 1A010C 0029FF8C 000080E6 */  swc1       $f0, 0x0($s4)
     /* 1A0110 0029FF90 7C00013C */  lui        $at, %hi(D_007C184C)
     /* 1A0114 0029FF94 4C1820C4 */  lwc1       $f0, %lo(D_007C184C)($at)
@@ -40,16 +40,16 @@ glabel func_0029FF30
     /* 1A011C 0029FF9C 7C00013C */  lui        $at, %hi(D_007C1850)
     /* 1A0120 0029FFA0 501820C4 */  lwc1       $f0, %lo(D_007C1850)($at)
     /* 1A0124 0029FFA4 080080E6 */  swc1       $f0, 0x8($s4)
-    /* 1A0128 0029FFA8 900A80C7 */  lwc1       $f0, %gp_rel(D_0066BC80)($gp)
+    /* 1A0128 0029FFA8 900A80C7 */  lwc1       $f0, %gp_rel(OverrideHeading__8CRestart)($gp)
     /* 1A012C 0029FFAC 000060E6 */  swc1       $f0, 0x0($s3)
     /* 1A0130 0029FFB0 A9000010 */  b          .L002A0258
-    /* 1A0134 0029FFB4 8C0A80A3 */   sb        $zero, %gp_rel(D_0066BC7C)($gp)
+    /* 1A0134 0029FFB4 8C0A80A3 */   sb        $zero, %gp_rel(bOverrideRestart__8CRestart)($gp)
   .L0029FFB8:
-    /* 1A0138 0029FFB8 AC0A8393 */  lbu        $v1, %gp_rel(D_0066BC9C)($gp)
+    /* 1A0138 0029FFB8 AC0A8393 */  lbu        $v1, %gp_rel(bOverrideRespawnBasePointForMission__8CRestart)($gp)
     /* 1A013C 0029FFBC 0A006010 */  beqz       $v1, .L0029FFE8
-    /* 1A0140 0029FFC0 7C00013C */   lui       $at, %hi(D_007C1878)
-    /* 1A0144 0029FFC4 AC0A80A3 */  sb         $zero, %gp_rel(D_0066BC9C)($gp)
-    /* 1A0148 0029FFC8 781822C4 */  lwc1       $f2, %lo(D_007C1878)($at)
+    /* 1A0140 0029FFC0 7C00013C */   lui       $at, %hi(OverrideRespawnBasePointForMission__8CRestart)
+    /* 1A0144 0029FFC4 AC0A80A3 */  sb         $zero, %gp_rel(bOverrideRespawnBasePointForMission__8CRestart)($gp)
+    /* 1A0148 0029FFC8 781822C4 */  lwc1       $f2, %lo(OverrideRespawnBasePointForMission__8CRestart)($at)
     /* 1A014C 0029FFCC 7C00013C */  lui        $at, %hi(D_007C187C)
     /* 1A0150 0029FFD0 7C1821C4 */  lwc1       $f1, %lo(D_007C187C)($at)
     /* 1A0154 0029FFD4 A000A2E7 */  swc1       $f2, 0xA0($sp)
@@ -58,7 +58,7 @@ glabel func_0029FF30
     /* 1A0160 0029FFE0 A400A1E7 */  swc1       $f1, 0xA4($sp)
     /* 1A0164 0029FFE4 A800A0E7 */  swc1       $f0, 0xA8($sp)
   .L0029FFE8:
-    /* 1A0168 0029FFE8 A40A81C7 */  lwc1       $f1, %gp_rel(D_0066BC94)($gp)
+    /* 1A0168 0029FFE8 A40A81C7 */  lwc1       $f1, %gp_rel(ExtraPoliceStationRestartRadius__8CRestart)($gp)
     /* 1A016C 0029FFEC 00008044 */  mtc1       $zero, $f0
     /* 1A0170 0029FFF0 00000000 */  nop
     /* 1A0174 0029FFF4 36080046 */  c.le.s     $f1, $f0
@@ -84,7 +84,7 @@ glabel func_0029FF30
     /* 1A01C4 002A0044 1A080146 */  mula.s     $f1, $f1
     /* 1A01C8 002A0048 1C000046 */  madd.s     $f0, $f0, $f0
     /* 1A01CC 002A004C 44000046 */  c1         0x44
-    /* 1A01D0 002A0050 A40A80C7 */  lwc1       $f0, %gp_rel(D_0066BC94)($gp)
+    /* 1A01D0 002A0050 A40A80C7 */  lwc1       $f0, %gp_rel(ExtraPoliceStationRestartRadius__8CRestart)($gp)
     /* 1A01D4 002A0054 34080046 */  c.lt.s     $f1, $f0
     /* 1A01D8 002A0058 0B000045 */  bc1f       .L002A0088
     /* 1A01DC 002A005C 00000000 */   nop
@@ -108,7 +108,7 @@ glabel func_0029FF30
     /* 1A0220 002A00A0 4D000010 */  b          .L002A01D8
     /* 1A0224 002A00A4 2D880000 */   daddu     $s1, $zero, $zero
   .L002A00A8:
-    /* 1A0228 002A00A8 9C4A0B0C */  jal        func_002D2A70
+    /* 1A0228 002A00A8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1A022C 002A00AC B5000424 */   addiu     $a0, $zero, 0xB5
     /* 1A0230 002A00B0 FFFF2432 */  andi       $a0, $s1, 0xFFFF
     /* 1A0234 002A00B4 7C00033C */  lui        $v1, %hi(D_007C1820)
@@ -141,9 +141,9 @@ glabel func_0029FF30
     /* 1A02A0 002A0120 A000A0C7 */  lwc1       $f0, 0xA0($sp)
     /* 1A02A4 002A0124 40180400 */  sll        $v1, $a0, 1
     /* 1A02A8 002A0128 21206400 */  addu       $a0, $v1, $a0
-    /* 1A02AC 002A012C 7C00033C */  lui        $v1, %hi(D_007C1770)
+    /* 1A02AC 002A012C 7C00033C */  lui        $v1, %hi(PoliceRestartPoints__8CRestart)
     /* 1A02B0 002A0130 80200400 */  sll        $a0, $a0, 2
-    /* 1A02B4 002A0134 70176324 */  addiu      $v1, $v1, %lo(D_007C1770)
+    /* 1A02B4 002A0134 70176324 */  addiu      $v1, $v1, %lo(PoliceRestartPoints__8CRestart)
     /* 1A02B8 002A0138 21206400 */  addu       $a0, $v1, $a0
     /* 1A02BC 002A013C 01090446 */  sub.s      $f4, $f1, $f4
     /* 1A02C0 002A0140 9000A327 */  addiu      $v1, $sp, 0x90
@@ -187,7 +187,7 @@ glabel func_0029FF30
     /* 1A0350 002A01D0 01002326 */  addiu      $v1, $s1, 0x1
     /* 1A0354 002A01D4 FFFF7130 */  andi       $s1, $v1, 0xFFFF
   .L002A01D8:
-    /* 1A0358 002A01D8 880A8397 */  lhu        $v1, %gp_rel(D_0066BC78)($gp)
+    /* 1A0358 002A01D8 880A8397 */  lhu        $v1, %gp_rel(NumberOfPoliceRestarts__8CRestart)($gp)
     /* 1A035C 002A01DC FFFF2432 */  andi       $a0, $s1, 0xFFFF
     /* 1A0360 002A01E0 2A188300 */  slt        $v1, $a0, $v1
     /* 1A0364 002A01E4 B0FF6014 */  bnez       $v1, .L002A00A8
@@ -195,9 +195,9 @@ glabel func_0029FF30
     /* 1A036C 002A01EC 3F240400 */  dsra32     $a0, $a0, 16
     /* 1A0370 002A01F0 19008004 */  bltz       $a0, .L002A0258
     /* 1A0374 002A01F4 40180400 */   sll       $v1, $a0, 1
-    /* 1A0378 002A01F8 7C00053C */  lui        $a1, %hi(D_007C1770)
+    /* 1A0378 002A01F8 7C00053C */  lui        $a1, %hi(PoliceRestartPoints__8CRestart)
     /* 1A037C 002A01FC 21186400 */  addu       $v1, $v1, $a0
-    /* 1A0380 002A0200 7017A524 */  addiu      $a1, $a1, %lo(D_007C1770)
+    /* 1A0380 002A0200 7017A524 */  addiu      $a1, $a1, %lo(PoliceRestartPoints__8CRestart)
     /* 1A0384 002A0204 80380300 */  sll        $a3, $v1, 2
     /* 1A0388 002A0208 80200400 */  sll        $a0, $a0, 2
     /* 1A038C 002A020C 2128A700 */  addu       $a1, $a1, $a3
@@ -210,8 +210,8 @@ glabel func_0029FF30
     /* 1A03A8 002A0228 000080E6 */  swc1       $f0, 0x0($s4)
     /* 1A03AC 002A022C 21286700 */  addu       $a1, $v1, $a3
     /* 1A03B0 002A0230 0000C0C4 */  lwc1       $f0, 0x0($a2)
-    /* 1A03B4 002A0234 7C00033C */  lui        $v1, %hi(D_007C17F0)
-    /* 1A03B8 002A0238 F0176324 */  addiu      $v1, $v1, %lo(D_007C17F0)
+    /* 1A03B4 002A0234 7C00033C */  lui        $v1, %hi(PoliceRestartHeadings__8CRestart)
+    /* 1A03B8 002A0238 F0176324 */  addiu      $v1, $v1, %lo(PoliceRestartHeadings__8CRestart)
     /* 1A03BC 002A023C 21186400 */  addu       $v1, $v1, $a0
     /* 1A03C0 002A0240 040080E6 */  swc1       $f0, 0x4($s4)
     /* 1A03C4 002A0244 0000A0C4 */  lwc1       $f0, 0x0($a1)

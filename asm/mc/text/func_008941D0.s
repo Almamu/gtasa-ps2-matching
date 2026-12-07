@@ -25,7 +25,7 @@ glabel func_008941D0
     /* 6880 00894200 70000CC6 */  lwc1       $f12, 0x70($s0)
     /* 6884 00894204 74000DC6 */  lwc1       $f13, 0x74($s0)
     /* 6888 00894208 78000EC6 */  lwc1       $f14, 0x78($s0)
-    /* 688C 0089420C F03B040C */  jal        func_0010EFC0
+    /* 688C 0089420C F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 6890 00894210 B0EF8424 */   addiu     $a0, $a0, %lo(D_006FEFB0)
     /* 6894 00894214 7C00028E */  lw         $v0, 0x7C($s0)
     /* 6898 00894218 AC0682AF */  sw         $v0, 0x6AC($gp) /* Failed to symbolize address 0x0066B89C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

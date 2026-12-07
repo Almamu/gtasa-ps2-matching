@@ -17,7 +17,7 @@ glabel func_0016ADA0
     /* 6AF30 0016ADB0 00000000 */   nop
     /* 6AF34 0016ADB4 708582C7 */  lwc1       $f2, %gp_rel(D_00663760)($gp)
     /* 6AF38 0016ADB8 004F033C */  lui        $v1, (0x4F000000 >> 16)
-    /* 6AF3C 0016ADBC 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 6AF3C 0016ADBC 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 6AF40 0016ADC0 00008344 */  mtc1       $v1, $f0
     /* 6AF44 0016ADC4 00000000 */  nop
     /* 6AF48 0016ADC8 42100146 */  mul.s      $f1, $f2, $f1

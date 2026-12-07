@@ -13,7 +13,7 @@ glabel func_00476460
     /* 3765E0 00476460 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3765E4 00476464 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3765E8 00476468 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3765EC 0047646C 24D9110C */  jal        func_00476490
+    /* 3765EC 0047646C 24D9110C */  jal        Flush__27CPlayerRelationshipRecorderFv
     /* 3765F0 00476470 2D808000 */   daddu     $s0, $a0, $zero
     /* 3765F4 00476474 2D100002 */  daddu      $v0, $s0, $zero
     /* 3765F8 00476478 1000BFDF */  ld         $ra, 0x10($sp)

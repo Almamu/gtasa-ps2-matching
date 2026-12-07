@@ -21,7 +21,7 @@ glabel func_00101D50
     /* 1EF0 00101D70 2D204000 */  daddu      $a0, $v0, $zero
     /* 1EF4 00101D74 06008010 */  beqz       $a0, .L00101D90
     /* 1EF8 00101D78 00000000 */   nop
-    /* 1EFC 00101D7C A858130C */  jal        func_004D62A0
+    /* 1EFC 00101D7C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 1F00 00101D80 00000000 */   nop
     /* 1F04 00101D84 02000216 */  bne        $s0, $v0, .L00101D90
     /* 1F08 00101D88 00000000 */   nop

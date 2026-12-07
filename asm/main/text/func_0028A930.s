@@ -23,7 +23,7 @@ glabel func_0028A930
     /* 18AAD8 0028A958 3F140200 */  dsra32     $v0, $v0, 16
     /* 18AADC 0028A95C 04004018 */  blez       $v0, .L0028A970
     /* 18AAE0 0028A960 2D202002 */   daddu     $a0, $s1, $zero
-    /* 18AAE4 0028A964 3806040C */  jal        func_001018E0
+    /* 18AAE4 0028A964 3806040C */  jal        __dl__FPv
     /* 18AAE8 0028A968 00000000 */   nop
     /* 18AAEC 0028A96C 00000000 */  nop
   .L0028A970:

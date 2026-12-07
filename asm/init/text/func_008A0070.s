@@ -156,7 +156,7 @@ glabel func_008A0070
     /* 1290C 008A028C 110043A0 */  sb         $v1, 0x11($v0)
     /* 12910 008A0290 1A008390 */  lbu        $v1, 0x1A($a0)
     /* 12914 008A0294 120043A0 */  sb         $v1, 0x12($v0)
-    /* 12918 008A0298 DC4F0F0C */  jal        func_003D3F70
+    /* 12918 008A0298 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 1291C 008A029C 0C008424 */   addiu     $a0, $a0, 0xC
     /* 12920 008A02A0 03000010 */  b          .L008A02B0
     /* 12924 008A02A4 01000224 */   addiu     $v0, $zero, 0x1

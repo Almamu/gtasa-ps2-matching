@@ -57,7 +57,7 @@ glabel func_004E6FB0
     /* 3E71D8 004E7058 2D100002 */   daddu     $v0, $s0, $zero
   .L004E705C:
     /* 3E71DC 004E705C F4010224 */  addiu      $v0, $zero, 0x1F4
-    /* 3E71E0 004E7060 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3E71E0 004E7060 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3E71E4 004E7064 0000A2FF */  sd         $v0, 0x0($sp)
     /* 3E71E8 004E7068 03000324 */  addiu      $v1, $zero, 0x3
     /* 3E71EC 004E706C 0800A3FF */  sd         $v1, 0x8($sp)
@@ -66,7 +66,7 @@ glabel func_004E6FB0
     /* 3E71F8 004E7078 6200053C */  lui        $a1, %hi(D_006269B8)
     /* 3E71FC 004E707C 0C00478E */  lw         $a3, 0xC($s2)
     /* 3E7200 004E7080 00608244 */  mtc1       $v0, $f12
-    /* 3E7204 004E7084 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 3E7204 004E7084 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3E7208 004E7088 B869A524 */  addiu      $a1, $a1, %lo(D_006269B8)
     /* 3E720C 004E708C 2D302002 */  daddu      $a2, $s1, $zero
     /* 3E7210 004E7090 88130824 */  addiu      $t0, $zero, 0x1388
@@ -202,7 +202,7 @@ glabel func_004E6FB0
     /* 3E73F4 004E7274 2D804000 */   daddu     $s0, $v0, $zero
   .L004E7278:
     /* 3E73F8 004E7278 F4010224 */  addiu      $v0, $zero, 0x1F4
-    /* 3E73FC 004E727C 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3E73FC 004E727C 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3E7400 004E7280 0000A2FF */  sd         $v0, 0x0($sp)
     /* 3E7404 004E7284 03000324 */  addiu      $v1, $zero, 0x3
     /* 3E7408 004E7288 0800A3FF */  sd         $v1, 0x8($sp)
@@ -211,7 +211,7 @@ glabel func_004E6FB0
     /* 3E7414 004E7294 6200053C */  lui        $a1, %hi(D_006269C8)
     /* 3E7418 004E7298 0C00478E */  lw         $a3, 0xC($s2)
     /* 3E741C 004E729C 00608244 */  mtc1       $v0, $f12
-    /* 3E7420 004E72A0 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 3E7420 004E72A0 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3E7424 004E72A4 C869A524 */  addiu      $a1, $a1, %lo(D_006269C8)
     /* 3E7428 004E72A8 2D302002 */  daddu      $a2, $s1, $zero
     /* 3E742C 004E72AC C4090824 */  addiu      $t0, $zero, 0x9C4

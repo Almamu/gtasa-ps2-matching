@@ -16,7 +16,7 @@ glabel func_004F1FA0
     /* 3F212C 004F1FAC 20B6A524 */  addiu      $a1, $a1, %lo(D_0085B620)
     /* 3F2130 004F1FB0 1000B17F */  sq         $s1, 0x10($sp)
     /* 3F2134 004F1FB4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3F2138 004F1FB8 B044150C */  jal        func_005512C0
+    /* 3F2138 004F1FB8 B044150C */  jal        strcasecmp
     /* 3F213C 004F1FBC 2D808000 */   daddu     $s0, $a0, $zero
     /* 3F2140 004F1FC0 80004010 */  beqz       $v0, .L004F21C4
     /* 3F2144 004F1FC4 8600043C */   lui       $a0, %hi(D_0085B620)
@@ -27,22 +27,22 @@ glabel func_004F1FA0
     /* 3F2158 004F1FD8 00000000 */   nop
     /* 3F215C 004F1FDC 10D38427 */  addiu      $a0, $gp, %gp_rel(D_00668500)
     /* 3F2160 004F1FE0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3F2164 004F1FE4 B044150C */  jal        func_005512C0
+    /* 3F2164 004F1FE4 B044150C */  jal        strcasecmp
     /* 3F2168 004F1FE8 D81480AF */   sw        $zero, %gp_rel(D_0066C6C8)($gp)
     /* 3F216C 004F1FEC 21004014 */  bnez       $v0, .L004F2074
     /* 3F2170 004F1FF0 6200043C */   lui       $a0, %hi(D_00626C00)
     /* 3F2174 004F1FF4 19000010 */  b          .L004F205C
     /* 3F2178 004F1FF8 2D800000 */   daddu     $s0, $zero, $zero
   .L004F1FFC:
-    /* 3F217C 004F1FFC 8600023C */  lui        $v0, %hi(D_008585B0)
+    /* 3F217C 004F1FFC 8600023C */  lui        $v0, %hi(ms_prices__9CShopping)
     /* 3F2180 004F2000 21187000 */  addu       $v1, $v1, $s0
-    /* 3F2184 004F2004 B0854224 */  addiu      $v0, $v0, %lo(D_008585B0)
+    /* 3F2184 004F2004 B0854224 */  addiu      $v0, $v0, %lo(ms_prices__9CShopping)
     /* 3F2188 004F2008 C0180300 */  sll        $v1, $v1, 3
     /* 3F218C 004F200C 21884300 */  addu       $s1, $v0, $v1
-    /* 3F2190 004F2010 E4C5130C */  jal        func_004F1790
+    /* 3F2190 004F2010 E4C5130C */  jal        GetItemIndex__9CShoppingFUi
     /* 3F2194 004F2014 0000248E */   lw        $a0, 0x0($s1)
-    /* 3F2198 004F2018 8600033C */  lui        $v1, %hi(D_0085B3F0)
-    /* 3F219C 004F201C F0B36324 */  addiu      $v1, $v1, %lo(D_0085B3F0)
+    /* 3F2198 004F2018 8600033C */  lui        $v1, %hi(ms_bHasBought__9CShopping)
+    /* 3F219C 004F201C F0B36324 */  addiu      $v1, $v1, %lo(ms_bHasBought__9CShopping)
     /* 3F21A0 004F2020 21186200 */  addu       $v1, $v1, $v0
     /* 3F21A4 004F2024 00006390 */  lbu        $v1, 0x0($v1)
     /* 3F21A8 004F2028 0B006010 */  beqz       $v1, .L004F2058
@@ -60,7 +60,7 @@ glabel func_004F1FA0
   .L004F2058:
     /* 3F21D8 004F2058 01001026 */  addiu      $s0, $s0, 0x1
   .L004F205C:
-    /* 3F21DC 004F205C CC14838F */  lw         $v1, %gp_rel(D_0066C6BC)($gp)
+    /* 3F21DC 004F205C CC14838F */  lw         $v1, %gp_rel(ms_numPrices__9CShopping)($gp)
     /* 3F21E0 004F2060 2A180302 */  slt        $v1, $s0, $v1
     /* 3F21E4 004F2064 E5FF6014 */  bnez       $v1, .L004F1FFC
     /* 3F21E8 004F2068 40181000 */   sll       $v1, $s0, 1
@@ -73,7 +73,7 @@ glabel func_004F1FA0
     /* 3F2200 004F2080 2D884000 */  daddu      $s1, $v0, $zero
     /* 3F2204 004F2084 2D300002 */  daddu      $a2, $s0, $zero
     /* 3F2208 004F2088 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3F220C 004F208C BCC9130C */  jal        func_004F26F0
+    /* 3F220C 004F208C BCC9130C */  jal        FindSectionInSection__9CShoppingFiPCcPCc
     /* 3F2210 004F2090 20D38527 */   addiu     $a1, $gp, %gp_rel(D_00668510)
     /* 3F2214 004F2094 43000010 */  b          .L004F21A4
     /* 3F2218 004F2098 2D202002 */   daddu     $a0, $s1, $zero
@@ -123,7 +123,7 @@ glabel func_004F1FA0
     /* 3F22B8 004F2138 204C150C */  jal        func_00553080
     /* 3F22BC 004F213C 48D38527 */   addiu     $a1, $gp, %gp_rel(D_00668538)
     /* 3F22C0 004F2140 C814858F */  lw         $a1, %gp_rel(D_0066C6B8)($gp)
-    /* 3F22C4 004F2144 F8C5130C */  jal        func_004F17E0
+    /* 3F22C4 004F2144 F8C5130C */  jal        GetKey__9CShoppingFPCci
     /* 3F22C8 004F2148 2D204000 */   daddu     $a0, $v0, $zero
     /* 3F22CC 004F214C C814838F */  lw         $v1, %gp_rel(D_0066C6B8)($gp)
     /* 3F22D0 004F2150 2D804000 */  daddu      $s0, $v0, $zero

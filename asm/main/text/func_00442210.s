@@ -39,11 +39,11 @@ glabel func_00442210
     /* 3423F4 00442274 30004624 */  addiu      $a2, $v0, 0x30
   .L00442278:
     /* 3423F8 00442278 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 3423FC 0044227C 7840040C */  jal        func_001101E0
+    /* 3423FC 0044227C 7840040C */  jal        FromMultiply__7CVectorFRC7CMatrixRC7CVector
     /* 342400 00442280 9000A527 */   addiu     $a1, $sp, 0x90
     /* 342404 00442284 2D304002 */  daddu      $a2, $s2, $zero
     /* 342408 00442288 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 34240C 0044228C 7840040C */  jal        func_001101E0
+    /* 34240C 0044228C 7840040C */  jal        FromMultiply__7CVectorFRC7CMatrixRC7CVector
     /* 342410 00442290 9000A527 */   addiu     $a1, $sp, 0x90
     /* 342414 00442294 E000A2C7 */  lwc1       $f2, 0xE0($sp)
     /* 342418 00442298 5800B027 */  addiu      $s0, $sp, 0x58

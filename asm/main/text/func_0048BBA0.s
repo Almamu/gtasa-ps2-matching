@@ -28,7 +28,7 @@ glabel func_0048BBA0
     /* 38BD5C 0048BBDC 0001033C */  lui        $v1, (0x1000404 >> 16)
     /* 38BD60 0048BBE0 DD020A35 */  ori        $t2, $t0, (0x6C0302DD & 0xFFFF)
     /* 38BD64 0048BBE4 04000824 */  addiu      $t0, $zero, 0x4
-    /* 38BD68 0048BBE8 84000D3C */  lui        $t5, %hi(D_00846B10)
+    /* 38BD68 0048BBE8 84000D3C */  lui        $t5, %hi(m_vecCameraPos__14CGrassRenderer)
     /* 38BD6C 0048BBEC 3C480800 */  dsll32     $t1, $t0, 0
     /* 38BD70 0048BBF0 2800A627 */  addiu      $a2, $sp, 0x28
     /* 38BD74 0048BBF4 04046334 */  ori        $v1, $v1, (0x1000404 & 0xFFFF)
@@ -44,7 +44,7 @@ glabel func_0048BBA0
     /* 38BD9C 0048BC1C 3E90093C */  lui        $t1, (0x903E4000 >> 16)
     /* 38BDA0 0048BC20 80BF083C */  lui        $t0, (0xBF800000 >> 16)
     /* 38BDA4 0048BC24 00402935 */  ori        $t1, $t1, (0x903E4000 & 0xFFFF)
-    /* 38BDA8 0048BC28 106BAD25 */  addiu      $t5, $t5, %lo(D_00846B10)
+    /* 38BDA8 0048BC28 106BAD25 */  addiu      $t5, $t5, %lo(m_vecCameraPos__14CGrassRenderer)
     /* 38BDAC 0048BC2C 3C480900 */  dsll32     $t1, $t1, 0
     /* 38BDB0 0048BC30 3000AC27 */  addiu      $t4, $sp, 0x30
     /* 38BDB4 0048BC34 00008844 */  mtc1       $t0, $f0

@@ -166,7 +166,7 @@ glabel func_0017B250
     /* 7B5E8 0017B468 480045C6 */  lwc1       $f5, 0x48($s2)
     /* 7B5EC 0017B46C 440044C6 */  lwc1       $f4, 0x44($s2)
     /* 7B5F0 0017B470 4C0043C6 */  lwc1       $f3, 0x4C($s2)
-    /* 7B5F4 0017B474 40098AC7 */  lwc1       $f10, %gp_rel(D_0066BB30)($gp)
+    /* 7B5F4 0017B474 40098AC7 */  lwc1       $f10, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 7B5F8 0017B478 100042C4 */  lwc1       $f2, 0x10($v0)
     /* 7B5FC 0017B47C 140041C4 */  lwc1       $f1, 0x14($v0)
     /* 7B600 0017B480 180040C4 */  lwc1       $f0, 0x18($v0)

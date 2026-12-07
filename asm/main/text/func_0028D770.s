@@ -32,7 +32,7 @@ glabel func_0028D770
     /* 18D938 0028D7B8 2004648E */  lw         $a0, 0x420($s3)
     /* 18D93C 0028D7BC F8E50D0C */  jal        func_003797E0
     /* 18D940 0028D7C0 0400948C */   lw        $s4, 0x4($a0)
-    /* 18D944 0028D7C4 C4FE0C0C */  jal        func_0033FB10
+    /* 18D944 0028D7C4 C4FE0C0C */  jal        RwFrameDestroy
     /* 18D948 0028D7C8 2D208002 */   daddu     $a0, $s4, $zero
     /* 18D94C 0028D7CC 38042282 */  lb         $v0, 0x438($s1)
     /* 18D950 0028D7D0 01001026 */  addiu      $s0, $s0, 0x1

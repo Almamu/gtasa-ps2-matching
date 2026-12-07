@@ -22,7 +22,7 @@ glabel func_0089F5A0
     /* 11C44 0089F5C4 2D880002 */  daddu      $s1, $s0, $zero
   .L0089F5C8:
     /* 11C48 0089F5C8 6C200426 */  addiu      $a0, $s0, 0x206C
-    /* 11C4C 0089F5CC DC4F0F0C */  jal        func_003D3F70
+    /* 11C4C 0089F5CC DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 11C50 0089F5D0 6C002526 */   addiu     $a1, $s1, 0x6C
     /* 11C54 0089F5D4 01005226 */  addiu      $s2, $s2, 0x1
     /* 11C58 0089F5D8 0002422A */  slti       $v0, $s2, 0x200

@@ -10,7 +10,7 @@
 nonmatching func_004C1CD0, 0xA8
 
 glabel func_004C1CD0
-    /* 3C1E50 004C1CD0 4C14858F */  lw         $a1, %gp_rel(D_0066C63C)($gp)
+    /* 3C1E50 004C1CD0 4C14858F */  lw         $a1, %gp_rel(ms_numTags__11CTagManager)($gp)
     /* 3C1E54 004C1CD4 7F7F023C */  lui        $v0, (0x7F7FFFFF >> 16)
     /* 3C1E58 004C1CD8 FFFF4234 */  ori        $v0, $v0, (0x7F7FFFFF & 0xFFFF)
     /* 3C1E5C 004C1CDC FFFF0624 */  addiu      $a2, $zero, -0x1
@@ -19,10 +19,10 @@ glabel func_004C1CD0
     /* 3C1E68 004C1CE8 1D004010 */  beqz       $v0, .L004C1D60
     /* 3C1E6C 004C1CEC FFFFA524 */   addiu     $a1, $a1, -0x1
     /* 3C1E70 004C1CF0 000083C4 */  lwc1       $f3, 0x0($a0)
-    /* 3C1E74 004C1CF4 8500023C */  lui        $v0, %hi(D_008570C0)
+    /* 3C1E74 004C1CF4 8500023C */  lui        $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C1E78 004C1CF8 040082C4 */  lwc1       $f2, 0x4($a0)
     /* 3C1E7C 004C1CFC C0180500 */  sll        $v1, $a1, 3
-    /* 3C1E80 004C1D00 C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C1E80 004C1D00 C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C1E84 004C1D04 21184300 */  addu       $v1, $v0, $v1
   .L004C1D08:
     /* 3C1E88 004C1D08 0000648C */  lw         $a0, 0x0($v1)
@@ -51,9 +51,9 @@ glabel func_004C1CD0
     /* 3C1ED8 004C1D58 EBFF4014 */  bnez       $v0, .L004C1D08
     /* 3C1EDC 004C1D5C FFFFA524 */   addiu     $a1, $a1, -0x1
   .L004C1D60:
-    /* 3C1EE0 004C1D60 8500023C */  lui        $v0, %hi(D_008570C0)
+    /* 3C1EE0 004C1D60 8500023C */  lui        $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C1EE4 004C1D64 C0180600 */  sll        $v1, $a2, 3
-    /* 3C1EE8 004C1D68 C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C1EE8 004C1D68 C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C1EEC 004C1D6C 21104300 */  addu       $v0, $v0, $v1
     /* 3C1EF0 004C1D70 0800E003 */  jr         $ra
     /* 3C1EF4 004C1D74 0000428C */   lw        $v0, 0x0($v0)

@@ -24,7 +24,7 @@ glabel func_004638F0
     /* 363A9C 0046391C 080002AE */  sw         $v0, 0x8($s0)
     /* 363AA0 00463920 140000AE */  sw         $zero, 0x14($s0)
     /* 363AA4 00463924 2D100002 */  daddu      $v0, $s0, $zero
-    /* 363AA8 00463928 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 363AA8 00463928 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 363AAC 0046392C 0C0003AE */  sw         $v1, 0xC($s0)
     /* 363AB0 00463930 100000AE */  sw         $zero, 0x10($s0)
     /* 363AB4 00463934 180000AE */  sw         $zero, 0x18($s0)

@@ -59,7 +59,7 @@ glabel func_00244410
     /* 144640 002444C0 608F090C */  jal        func_00263D80
     /* 144644 002444C4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 144648 002444C8 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 14464C 002444CC 347E0E0C */  jal        func_0039F8D0
+    /* 14464C 002444CC 347E0E0C */  jal        LoadCollision__9CColStoreF7CVectorb
     /* 144650 002444D0 01000524 */   addiu     $a1, $zero, 0x1
     /* 144654 002444D4 00000000 */  nop
   .L002444D8:
@@ -76,7 +76,7 @@ glabel func_00244410
     /* 144678 002444F8 48130B0C */  jal        func_002C4D20
     /* 14467C 002444FC 00000000 */   nop
   .L00244500:
-    /* 144680 00244500 800F0B0C */  jal        func_002C3E00
+    /* 144680 00244500 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 144684 00244504 2D200000 */   daddu     $a0, $zero, $zero
     /* 144688 00244508 840780A3 */  sb         $zero, %gp_rel(D_0066B974)($gp)
     /* 14468C 0024450C 00000000 */  nop

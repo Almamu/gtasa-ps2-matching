@@ -43,7 +43,7 @@ glabel func_0039F150
     /* 29F340 0039F1C0 2D204000 */  daddu      $a0, $v0, $zero
     /* 29F344 0039F1C4 04008010 */  beqz       $a0, .L0039F1D8
     /* 29F348 0039F1C8 1000A527 */   addiu     $a1, $sp, 0x10
-    /* 29F34C 0039F1CC 8067130C */  jal        func_004D9E00
+    /* 29F34C 0039F1CC 8067130C */  jal        __ct__13CQuadTreeNodeFRC5CRecti
     /* 29F350 0039F1D0 03000624 */   addiu     $a2, $zero, 0x3
     /* 29F354 0039F1D4 2D204000 */  daddu      $a0, $v0, $zero
   .L0039F1D8:

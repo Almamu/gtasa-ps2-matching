@@ -17,7 +17,7 @@ glabel func_003C9740
   .L003C9750:
     /* 2C98D0 003C9750 CCCB83C7 */  lwc1       $f3, %gp_rel(D_00667DBC)($gp)
     /* 2C98D4 003C9754 000A82C4 */  lwc1       $f2, 0xA00($a0)
-    /* 2C98D8 003C9758 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 2C98D8 003C9758 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2C98DC 003C975C 9408C0C4 */  lwc1       $f0, 0x894($a2)
     /* 2C98E0 003C9760 82180246 */  mul.s      $f2, $f3, $f2
     /* 2C98E4 003C9764 42100146 */  mul.s      $f1, $f2, $f1

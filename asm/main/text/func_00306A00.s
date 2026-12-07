@@ -13,7 +13,7 @@ glabel func_00306A00
     /* 206B80 00306A00 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 206B84 00306A04 06000324 */  addiu      $v1, $zero, 0x6
     /* 206B88 00306A08 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 206B8C 00306A0C 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* 206B8C 00306A0C 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 206B90 00306A10 07008430 */  andi       $a0, $a0, 0x7
     /* 206B94 00306A14 16008310 */  beq        $a0, $v1, .L00306A70
     /* 206B98 00306A18 04000324 */   addiu     $v1, $zero, 0x4
@@ -37,7 +37,7 @@ glabel func_00306A00
     /* 206BDC 00306A5C EC1A0C0C */  jal        func_00306BB0
     /* 206BE0 00306A60 2800A0E7 */   swc1      $f0, 0x28($sp)
     /* 206BE4 00306A64 20000010 */  b          .L00306AE8
-    /* 206BE8 00306A68 BC0F82AF */   sw        $v0, %gp_rel(D_0066C1AC)($gp)
+    /* 206BE8 00306A68 BC0F82AF */   sw        $v0, %gp_rel(CurrentFlags_Camera__10CCullZones)($gp)
     /* 206BEC 00306A6C 00000000 */  nop
   .L00306A70:
     /* 206BF0 00306A70 1000A427 */  addiu      $a0, $sp, 0x10
@@ -53,8 +53,8 @@ glabel func_00306A00
     /* 206C18 00306A98 2800A0E7 */   swc1      $f0, 0x28($sp)
     /* 206C1C 00306A9C C40F8393 */  lbu        $v1, %gp_rel(D_0066C1B4)($gp)
     /* 206C20 00306AA0 11006014 */  bnez       $v1, .L00306AE8
-    /* 206C24 00306AA4 C00F82AF */   sw        $v0, %gp_rel(D_0066C1B0)($gp)
-    /* 206C28 00306AA8 C00F838F */  lw         $v1, %gp_rel(D_0066C1B0)($gp)
+    /* 206C24 00306AA4 C00F82AF */   sw        $v0, %gp_rel(CurrentFlags_Player__10CCullZones)($gp)
+    /* 206C28 00306AA8 C00F838F */  lw         $v1, %gp_rel(CurrentFlags_Player__10CCullZones)($gp)
     /* 206C2C 00306AAC 00106330 */  andi       $v1, $v1, 0x1000
     /* 206C30 00306AB0 0D006010 */  beqz       $v1, .L00306AE8
     /* 206C34 00306AB4 FFFF0424 */   addiu     $a0, $zero, -0x1

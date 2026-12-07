@@ -25,7 +25,7 @@ glabel func_001A82D0
     /* A8480 001A8300 00000000 */   nop
     /* A8484 001A8304 04008010 */  beqz       $a0, .L001A8318
     /* A8488 001A8308 0C002526 */   addiu     $a1, $s1, 0xC
-    /* A848C 001A830C 10AF0B0C */  jal        func_002EBC40
+    /* A848C 001A830C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* A8490 001A8310 00000000 */   nop
     /* A8494 001A8314 00000000 */  nop
   .L001A8318:

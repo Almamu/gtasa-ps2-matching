@@ -95,7 +95,7 @@ glabel func_002108B0
     /* 110B60 002109E0 80B50046 */  add.s      $f22, $f22, $f0
     /* 110B64 002109E4 2C01A0AF */  sw         $zero, 0x12C($sp)
     /* 110B68 002109E8 46BB0046 */  mov.s      $f13, $f23
-    /* 110B6C 002109EC 9803060C */  jal        func_00180E60
+    /* 110B6C 002109EC 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 110B70 002109F0 86B30046 */   mov.s     $f14, $f22
     /* 110B74 002109F4 0A004010 */  beqz       $v0, .L00210A20
     /* 110B78 002109F8 00000000 */   nop
@@ -117,7 +117,7 @@ glabel func_002108B0
     /* 110BB4 00210A34 6080090C */  jal        func_00260180
     /* 110BB8 00210A38 2D206002 */   daddu     $a0, $s3, $zero
     /* 110BBC 00210A3C 1400658E */  lw         $a1, 0x14($s3)
-    /* 110BC0 00210A40 EC7E090C */  jal        func_0025FBB0
+    /* 110BC0 00210A40 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 110BC4 00210A44 04006426 */   addiu     $a0, $s3, 0x4
   .L00210A48:
     /* 110BC8 00210A48 1400638E */  lw         $v1, 0x14($s3)
@@ -190,7 +190,7 @@ glabel func_002108B0
     /* 110CD0 00210B50 05004014 */  bnez       $v0, .L00210B68
     /* 110CD4 00210B54 00000000 */   nop
     /* 110CD8 00210B58 84A281C7 */  lwc1       $f1, %gp_rel(D_00665474)($gp)
-    /* 110CDC 00210B5C 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 110CDC 00210B5C 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 110CE0 00210B60 02080046 */  mul.s      $f0, $f1, $f0
     /* 110CE4 00210B64 80B50046 */  add.s      $f22, $f22, $f0
   .L00210B68:
@@ -202,7 +202,7 @@ glabel func_002108B0
     /* 110CFC 00210B7C 6080090C */  jal        func_00260180
     /* 110D00 00210B80 2D200002 */   daddu     $a0, $s0, $zero
     /* 110D04 00210B84 1400058E */  lw         $a1, 0x14($s0)
-    /* 110D08 00210B88 EC7E090C */  jal        func_0025FBB0
+    /* 110D08 00210B88 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 110D0C 00210B8C 04000426 */   addiu     $a0, $s0, 0x4
   .L00210B90:
     /* 110D10 00210B90 1400038E */  lw         $v1, 0x14($s0)
@@ -247,7 +247,7 @@ glabel func_002108B0
     /* 110DA4 00210C24 03CB0046 */  div.s      $f12, $f25, $f0
     /* 110DA8 00210C28 00000000 */  nop
     /* 110DAC 00210C2C 00000000 */  nop
-    /* 110DB0 00210C30 9AEC140C */  jal        func_0053B268
+    /* 110DB0 00210C30 9AEC140C */  jal        sinf
     /* 110DB4 00210C34 00000000 */   nop
     /* 110DB8 00210C38 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 110DBC 00210C3C 00308244 */  mtc1       $v0, $f6
@@ -322,7 +322,7 @@ glabel func_002108B0
     /* 110EC4 00210D44 03CB0046 */  div.s      $f12, $f25, $f0
     /* 110EC8 00210D48 00000000 */  nop
     /* 110ECC 00210D4C 00000000 */  nop
-    /* 110ED0 00210D50 CEEB140C */  jal        func_0053AF38
+    /* 110ED0 00210D50 CEEB140C */  jal        cosf
     /* 110ED4 00210D54 00000000 */   nop
     /* 110ED8 00210D58 000024C6 */  lwc1       $f4, 0x0($s1)
     /* 110EDC 00210D5C FA44023C */  lui        $v0, (0x44FA0000 >> 16)

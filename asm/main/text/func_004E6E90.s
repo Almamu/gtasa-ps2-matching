@@ -64,7 +64,7 @@ glabel func_004E6E90
     /* 3E70D0 004E6F50 00000000 */   nop
     /* 3E70D4 004E6F54 03008010 */  beqz       $a0, .L004E6F64
     /* 3E70D8 004E6F58 00000000 */   nop
-    /* 3E70DC 004E6F5C 10AF0B0C */  jal        func_002EBC40
+    /* 3E70DC 004E6F5C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3E70E0 004E6F60 00000000 */   nop
   .L004E6F64:
     /* 3E70E4 004E6F64 0C00228E */  lw         $v0, 0xC($s1)

@@ -99,7 +99,7 @@ glabel func_003D4850
   .L003D49A0:
     /* 2D4B20 003D49A0 7000A427 */  addiu      $a0, $sp, 0x70
     /* 2D4B24 003D49A4 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 2D4B28 003D49A8 96D40C0C */  jal        func_00335258
+    /* 2D4B28 003D49A8 96D40C0C */  jal        RwMatrixMultiply
     /* 2D4B2C 003D49AC 2D300002 */   daddu     $a2, $s0, $zero
   .L003D49B0:
     /* 2D4B30 003D49B0 3C540F0C */  jal        func_003D50F0
@@ -144,7 +144,7 @@ glabel func_003D4850
     /* 2D4BBC 003D4A3C 10570F0C */  jal        func_003D5C40
     /* 2D4BC0 003D4A40 B000A627 */   addiu     $a2, $sp, 0xB0
     /* 2D4BC4 003D4A44 0C004426 */  addiu      $a0, $s2, 0xC
-    /* 2D4BC8 003D4A48 DC4F0F0C */  jal        func_003D3F70
+    /* 2D4BC8 003D4A48 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 2D4BCC 003D4A4C 2D286002 */   daddu     $a1, $s3, $zero
     /* 2D4BD0 003D4A50 2D106002 */  daddu      $v0, $s3, $zero
     /* 2D4BD4 003D4A54 00000000 */  nop

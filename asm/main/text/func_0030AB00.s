@@ -44,7 +44,7 @@ glabel func_0030AB00
     /* 20ACF8 0030AB78 24004CC4 */  lwc1       $f12, 0x24($v0)
     /* 20ACFC 0030AB7C FE00A0A7 */  sh         $zero, 0xFE($sp)
     /* 20AD00 0030AB80 0000A0FF */  sd         $zero, 0x0($sp)
-    /* 20AD04 0030AB84 A4140A0C */  jal        func_00285290
+    /* 20AD04 0030AB84 A4140A0C */  jal        FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 20AD08 0030AB88 0800A0FF */   sd        $zero, 0x8($sp)
     /* 20AD0C 0030AB8C FE00A587 */  lh         $a1, 0xFE($sp)
     /* 20AD10 0030AB90 A900A018 */  blez       $a1, .L0030AE38
@@ -107,7 +107,7 @@ glabel func_0030AB00
     /* 20ADDC 0030AC5C 6080090C */  jal        func_00260180
     /* 20ADE0 0030AC60 00000000 */   nop
     /* 20ADE4 0030AC64 1400058E */  lw         $a1, 0x14($s0)
-    /* 20ADE8 0030AC68 EC7E090C */  jal        func_0025FBB0
+    /* 20ADE8 0030AC68 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 20ADEC 0030AC6C 04000426 */   addiu     $a0, $s0, 0x4
   .L0030AC70:
     /* 20ADF0 0030AC70 1400A28E */  lw         $v0, 0x14($s5)
@@ -116,7 +116,7 @@ glabel func_0030AB00
     /* 20ADFC 0030AC7C 6080090C */  jal        func_00260180
     /* 20AE00 0030AC80 2D20A002 */   daddu     $a0, $s5, $zero
     /* 20AE04 0030AC84 1400A58E */  lw         $a1, 0x14($s5)
-    /* 20AE08 0030AC88 EC7E090C */  jal        func_0025FBB0
+    /* 20AE08 0030AC88 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 20AE0C 0030AC8C 0400A426 */   addiu     $a0, $s5, 0x4
   .L0030AC90:
     /* 20AE10 0030AC90 1400B78E */  lw         $s7, 0x14($s5)
@@ -172,7 +172,7 @@ glabel func_0030AB00
     /* 20AED0 0030AD50 6804A48E */  lw         $a0, 0x468($s5)
     /* 20AED4 0030AD54 04008010 */  beqz       $a0, .L0030AD68
     /* 20AED8 0030AD58 6804A526 */   addiu     $a1, $s5, 0x468
-    /* 20AEDC 0030AD5C 10AF0B0C */  jal        func_002EBC40
+    /* 20AEDC 0030AD5C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 20AEE0 0030AD60 00000000 */   nop
     /* 20AEE4 0030AD64 00000000 */  nop
   .L0030AD68:

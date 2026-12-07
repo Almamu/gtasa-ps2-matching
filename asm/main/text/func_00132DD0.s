@@ -37,7 +37,7 @@ glabel func_00132DD0
     /* 32FB0 00132E30 0800E0C4 */  lwc1       $f0, 0x8($a3)
     /* 32FB4 00132E34 000042E4 */  swc1       $f2, 0x0($v0)
     /* 32FB8 00132E38 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 32FBC 00132E3C 2C04050C */  jal        func_001410B0
+    /* 32FBC 00132E3C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 32FC0 00132E40 080040E4 */   swc1      $f0, 0x8($v0)
     /* 32FC4 00132E44 6800033C */  lui        $v1, %hi(D_006871A0)
     /* 32FC8 00132E48 2DA04000 */  daddu      $s4, $v0, $zero

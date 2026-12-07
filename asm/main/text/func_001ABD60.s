@@ -97,7 +97,7 @@ glabel func_001ABD60
     /* AC00C 001ABE8C B863060C */  jal        func_00198EE0
     /* AC010 001ABE90 A9610624 */   addiu     $a2, $zero, 0x61A9
     /* AC014 001ABE94 2D204002 */  daddu      $a0, $s2, $zero
-    /* AC018 001ABE98 2C04050C */  jal        func_001410B0
+    /* AC018 001ABE98 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* AC01C 001ABE9C 01000524 */   addiu     $a1, $zero, 0x1
     /* AC020 001ABEA0 1400458C */  lw         $a1, 0x14($v0)
     /* AC024 001ABEA4 B864060C */  jal        func_001992E0
@@ -248,7 +248,7 @@ glabel func_001ABD60
     /* AC22C 001AC0AC B863060C */  jal        func_00198EE0
     /* AC230 001AC0B0 A9610624 */   addiu     $a2, $zero, 0x61A9
     /* AC234 001AC0B4 2D202002 */  daddu      $a0, $s1, $zero
-    /* AC238 001AC0B8 2C04050C */  jal        func_001410B0
+    /* AC238 001AC0B8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* AC23C 001AC0BC 01000524 */   addiu     $a1, $zero, 0x1
     /* AC240 001AC0C0 1400458C */  lw         $a1, 0x14($v0)
     /* AC244 001AC0C4 B864060C */  jal        func_001992E0
@@ -384,7 +384,7 @@ glabel func_001ABD60
     /* AC424 001AC2A4 2D282002 */  daddu      $a1, $s1, $zero
     /* AC428 001AC2A8 03000624 */  addiu      $a2, $zero, 0x3
     /* AC42C 001AC2AC 2D380000 */  daddu      $a3, $zero, $zero
-    /* AC430 001AC2B0 9C7E110C */  jal        func_0045FA70
+    /* AC430 001AC2B0 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AC434 001AC2B4 04004424 */   addiu     $a0, $v0, 0x4
     /* AC438 001AC2B8 A4F20F0C */  jal        func_003FCA90
     /* AC43C 001AC2BC 20000424 */   addiu     $a0, $zero, 0x20
@@ -401,7 +401,7 @@ glabel func_001ABD60
     /* AC464 001AC2E4 B404628E */  lw         $v0, 0x4B4($s3)
     /* AC468 001AC2E8 04000624 */  addiu      $a2, $zero, 0x4
     /* AC46C 001AC2EC 2D380000 */  daddu      $a3, $zero, $zero
-    /* AC470 001AC2F0 9C7E110C */  jal        func_0045FA70
+    /* AC470 001AC2F0 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AC474 001AC2F4 04004424 */   addiu     $a0, $v0, 0x4
     /* AC478 001AC2F8 09000010 */  b          .L001AC320
     /* AC47C 001AC2FC 00000000 */   nop
@@ -412,7 +412,7 @@ glabel func_001ABD60
     /* AC48C 001AC30C 04000624 */  addiu      $a2, $zero, 0x4
     /* AC490 001AC310 B404628E */  lw         $v0, 0x4B4($s3)
     /* AC494 001AC314 2D380000 */  daddu      $a3, $zero, $zero
-    /* AC498 001AC318 9C7E110C */  jal        func_0045FA70
+    /* AC498 001AC318 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AC49C 001AC31C 04004424 */   addiu     $a0, $v0, 0x4
   .L001AC320:
     /* AC4A0 001AC320 8900013C */  lui        $at, %hi(D_0088D82D)

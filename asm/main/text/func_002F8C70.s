@@ -39,7 +39,7 @@ glabel func_002F8C70
     /* 1F8E54 002F8CD4 14008DC6 */  lwc1       $f13, 0x14($s4)
     /* 1F8E58 002F8CD8 2D300000 */  daddu      $a2, $zero, $zero
     /* 1F8E5C 002F8CDC 18008EC6 */  lwc1       $f14, 0x18($s4)
-    /* 1F8E60 002F8CE0 9803060C */  jal        func_00180E60
+    /* 1F8E60 002F8CE0 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 1F8E64 002F8CE4 01001364 */   daddiu    $s3, $zero, 0x1
     /* 1F8E68 002F8CE8 09004010 */  beqz       $v0, .L002F8D10
     /* 1F8E6C 002F8CEC 00000000 */   nop

@@ -72,14 +72,14 @@ glabel func_00892640
     /* 4DA0 00892720 07002012 */  beqz       $s1, .L00892740
     /* 4DA4 00892724 00000000 */   nop
     /* 4DA8 00892728 0400358E */  lw         $s5, 0x4($s1)
-    /* 4DAC 0089272C A858130C */  jal        func_004D62A0
+    /* 4DAC 0089272C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 4DB0 00892730 9000A427 */   addiu     $a0, $sp, 0x90
     /* 4DB4 00892734 0600A212 */  beq        $s5, $v0, .L00892750
     /* 4DB8 00892738 00000000 */   nop
     /* 4DBC 0089273C 00000000 */  nop
   .L00892740:
     /* 4DC0 00892740 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 4DC4 00892744 F42D0A0C */  jal        func_0028B7D0
+    /* 4DC4 00892744 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 4DC8 00892748 BC00A527 */   addiu     $a1, $sp, 0xBC
     /* 4DCC 0089274C 2D884000 */  daddu      $s1, $v0, $zero
   .L00892750:

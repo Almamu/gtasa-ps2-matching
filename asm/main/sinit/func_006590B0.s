@@ -18,7 +18,7 @@ glabel func_006590B0
     /* 559244 006590C4 90B4A524 */  addiu      $a1, $a1, %lo(func_0027B490)
     /* 559248 006590C8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55924C 006590CC 28000724 */  addiu      $a3, $zero, 0x28
-    /* 559250 006590D0 1859150C */  jal        func_00556460
+    /* 559250 006590D0 1859150C */  jal        __construct_array
     /* 559254 006590D4 20000824 */   addiu     $t0, $zero, 0x20
     /* 559258 006590D8 7100043C */  lui        $a0, %hi(D_00709480)
     /* 55925C 006590DC 2800053C */  lui        $a1, %hi(func_0027B480)
@@ -26,13 +26,13 @@ glabel func_006590B0
     /* 559264 006590E4 80B4A524 */  addiu      $a1, $a1, %lo(func_0027B480)
     /* 559268 006590E8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55926C 006590EC 0C000724 */  addiu      $a3, $zero, 0xC
-    /* 559270 006590F0 1859150C */  jal        func_00556460
+    /* 559270 006590F0 1859150C */  jal        __construct_array
     /* 559274 006590F4 10000824 */   addiu     $t0, $zero, 0x10
     /* 559278 006590F8 46000524 */  addiu      $a1, $zero, 0x46
     /* 55927C 006590FC 0C098427 */  addiu      $a0, $gp, %gp_rel(D_0066BAFC)
     /* 559280 00659100 2D30A000 */  daddu      $a2, $a1, $zero
     /* 559284 00659104 2D38A000 */  daddu      $a3, $a1, $zero
-    /* 559288 00659108 2C950A0C */  jal        func_002A54B0
+    /* 559288 00659108 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 55928C 0065910C FF000824 */   addiu     $t0, $zero, 0xFF
     /* 559290 00659110 340C8487 */  lh         $a0, %gp_rel(D_0066BE24)($gp)
     /* 559294 00659114 380C8387 */  lh         $v1, %gp_rel(D_0066BE28)($gp)

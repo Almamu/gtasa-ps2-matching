@@ -45,7 +45,7 @@ glabel func_00242C80
     /* 142E7C 00242CFC 00000000 */   nop
     /* 142E80 00242D00 A42B060C */  jal        func_0018AE90
     /* 142E84 00242D04 00000000 */   nop
-    /* 142E88 00242D08 6C7E0A0C */  jal        func_0029F9B0
+    /* 142E88 00242D08 6C7E0A0C */  jal        Initialise__8CRestartFv
     /* 142E8C 00242D0C 00000000 */   nop
     /* 142E90 00242D10 804C140C */  jal        func_00513200
     /* 142E94 00242D14 00000000 */   nop
@@ -67,7 +67,7 @@ glabel func_00242C80
     /* 142ED4 00242D54 304C040C */  jal        func_001130C0
     /* 142ED8 00242D58 00000000 */   nop
     /* 142EDC 00242D5C FA43023C */  lui        $v0, (0x43FA0000 >> 16)
-    /* 142EE0 00242D60 780780AF */  sw         $zero, %gp_rel(D_0066B968)($gp)
+    /* 142EE0 00242D60 780780AF */  sw         $zero, %gp_rel(currArea__5CGame)($gp)
     /* 142EE4 00242D64 5C43060C */  jal        func_00190D70
     /* 142EE8 00242D68 F80082AF */   sw        $v0, %gp_rel(D_0066B2E8)($gp)
     /* 142EEC 00242D6C 34CE040C */  jal        func_001338D0
@@ -100,7 +100,7 @@ glabel func_00242C80
     /* 142F54 00242DD4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 142F58 00242DD8 04B0140C */  jal        func_0052C010
     /* 142F5C 00242DDC 00000000 */   nop
-    /* 142F60 00242DE0 CC000C0C */  jal        func_00300330
+    /* 142F60 00242DE0 CC000C0C */  jal        Initialise__6CGangsFv
     /* 142F64 00242DE4 00000000 */   nop
     /* 142F68 00242DE8 B005040C */  jal        func_001016C0
     /* 142F6C 00242DEC 00000000 */   nop
@@ -110,7 +110,7 @@ glabel func_00242C80
     /* 142F7C 00242DFC E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 142F80 00242E00 7C5A0A0C */  jal        func_002969F0
     /* 142F84 00242E04 00000000 */   nop
-    /* 142F88 00242E08 E0F50B0C */  jal        func_002FD780
+    /* 142F88 00242E08 E0F50B0C */  jal        InitHelis__5CHeliFv
     /* 142F8C 00242E0C 00000000 */   nop
     /* 142F90 00242E10 80830B0C */  jal        func_002E0E00
     /* 142F94 00242E14 00000000 */   nop
@@ -134,15 +134,15 @@ glabel func_00242C80
     /* 142FDC 00242E5C 00000000 */   nop
     /* 142FE0 00242E60 00C0070C */  jal        func_001F0000
     /* 142FE4 00242E64 00000000 */   nop
-    /* 142FE8 00242E68 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 142FE8 00242E68 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 142FEC 00242E6C BC6E0A0C */  jal        func_0029BAF0
-    /* 142FF0 00242E70 B00A8424 */   addiu     $a0, $a0, %lo(D_007C0AB0)
+    /* 142FF0 00242E70 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 142FF4 00242E74 8500043C */  lui        $a0, %hi(D_00851600)
     /* 142FF8 00242E78 347D220C */  jal        func_89F4D0
     /* 142FFC 00242E7C 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
-    /* 143000 00242E80 8600043C */  lui        $a0, %hi(D_00865370)
+    /* 143000 00242E80 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 143004 00242E84 9445140C */  jal        func_00511650
-    /* 143008 00242E88 70538424 */   addiu     $a0, $a0, %lo(D_00865370)
+    /* 143008 00242E88 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
     /* 14300C 00242E8C 8300043C */  lui        $a0, %hi(D_008344E0)
     /* 143010 00242E90 90DF0E0C */  jal        func_003B7E40
     /* 143014 00242E94 E0448424 */   addiu     $a0, $a0, %lo(D_008344E0)

@@ -34,7 +34,7 @@ glabel func_00408A90
     /* 308C60 00408AE0 00000000 */   nop
     /* 308C64 00408AE4 03009210 */  beq        $a0, $s2, .L00408AF4
     /* 308C68 00408AE8 0C006526 */   addiu     $a1, $s3, 0xC
-    /* 308C6C 00408AEC 10AF0B0C */  jal        func_002EBC40
+    /* 308C6C 00408AEC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 308C70 00408AF0 00000000 */   nop
   .L00408AF4:
     /* 308C74 00408AF4 0C0072AE */  sw         $s2, 0xC($s3)

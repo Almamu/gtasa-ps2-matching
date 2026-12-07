@@ -29,7 +29,7 @@ glabel func_0021F7F0
     /* 11F9B0 0021F830 10034CC4 */  lwc1       $f12, 0x310($v0)
     /* 11F9B4 0021F834 14034DC4 */  lwc1       $f13, 0x314($v0)
     /* 11F9B8 0021F838 18034EC4 */  lwc1       $f14, 0x318($v0)
-    /* 11F9BC 0021F83C 6003060C */  jal        func_00180D80
+    /* 11F9BC 0021F83C 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 11F9C0 0021F840 10035024 */   addiu     $s0, $v0, 0x310
     /* 11F9C4 0021F844 FF004230 */  andi       $v0, $v0, 0xFF
     /* 11F9C8 0021F848 03004014 */  bnez       $v0, .L0021F858

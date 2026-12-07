@@ -18,16 +18,16 @@ glabel func_004A52A0
     /* 3A5434 004A52B4 0E002012 */  beqz       $s1, .L004A52F0
     /* 3A5438 004A52B8 2D80A000 */   daddu     $s0, $a1, $zero
     /* 3A543C 004A52BC 64002426 */  addiu      $a0, $s1, 0x64
-    /* 3A5440 004A52C0 C84F0F0C */  jal        func_003D3F20
+    /* 3A5440 004A52C0 C84F0F0C */  jal        __dt__6List_cFv
     /* 3A5444 004A52C4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3A5448 004A52C8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3A544C 004A52CC AC4F0F0C */  jal        func_003D3EB0
+    /* 3A544C 004A52CC AC4F0F0C */  jal        __dt__10ListItem_cFv
     /* 3A5450 004A52D0 2D280000 */   daddu     $a1, $zero, $zero
     /* 3A5454 004A52D4 3C141000 */  dsll32     $v0, $s0, 16
     /* 3A5458 004A52D8 3F140200 */  dsra32     $v0, $v0, 16
     /* 3A545C 004A52DC 04004018 */  blez       $v0, .L004A52F0
     /* 3A5460 004A52E0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3A5464 004A52E4 3806040C */  jal        func_001018E0
+    /* 3A5464 004A52E4 3806040C */  jal        __dl__FPv
     /* 3A5468 004A52E8 00000000 */   nop
     /* 3A546C 004A52EC 00000000 */  nop
   .L004A52F0:

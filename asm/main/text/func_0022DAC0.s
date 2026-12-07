@@ -40,7 +40,7 @@ glabel func_0022DAC0
     /* 12DCA8 0022DB28 3F140200 */  dsra32     $v0, $v0, 16
     /* 12DCAC 0022DB2C 04004018 */  blez       $v0, .L0022DB40
     /* 12DCB0 0022DB30 2D202002 */   daddu     $a0, $s1, $zero
-    /* 12DCB4 0022DB34 3806040C */  jal        func_001018E0
+    /* 12DCB4 0022DB34 3806040C */  jal        __dl__FPv
     /* 12DCB8 0022DB38 00000000 */   nop
     /* 12DCBC 0022DB3C 00000000 */  nop
   .L0022DB40:

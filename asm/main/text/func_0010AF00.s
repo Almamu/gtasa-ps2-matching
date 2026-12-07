@@ -43,7 +43,7 @@ glabel func_0010AF00
     /* B0EC 0010AF6C 3F140200 */  dsra32     $v0, $v0, 16
     /* B0F0 0010AF70 03004018 */  blez       $v0, .L0010AF80
     /* B0F4 0010AF74 2D202002 */   daddu     $a0, $s1, $zero
-    /* B0F8 0010AF78 3806040C */  jal        func_001018E0
+    /* B0F8 0010AF78 3806040C */  jal        __dl__FPv
     /* B0FC 0010AF7C 00000000 */   nop
   .L0010AF80:
     /* B100 0010AF80 2D102002 */  daddu      $v0, $s1, $zero

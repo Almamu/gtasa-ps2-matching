@@ -44,7 +44,7 @@ glabel func_0059F430
   .L0059F4AC:
     /* 49F62C 0059F4AC 44050B0C */  jal        func_002C1510
     /* 49F630 0059F4B0 08000524 */   addiu     $a1, $zero, 0x8
-    /* 49F634 0059F4B4 800F0B0C */  jal        func_002C3E00
+    /* 49F634 0059F4B4 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 49F638 0059F4B8 2D200000 */   daddu     $a0, $zero, $zero
     /* 49F63C 0059F4BC 4C90090C */  jal        func_00264130
     /* 49F640 0059F4C0 FFFF0424 */   addiu     $a0, $zero, -0x1

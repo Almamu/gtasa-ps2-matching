@@ -43,7 +43,7 @@ glabel func_001DB610
     /* DB808 001DB688 00000000 */   nop
     /* DB80C 001DB68C 1400628E */  lw         $v0, 0x14($s3)
     /* DB810 001DB690 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* DB814 001DB694 8014090C */  jal        func_00245200
+    /* DB814 001DB694 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DB818 001DB698 10004CC4 */   lwc1      $f12, 0x10($v0)
     /* DB81C 001DB69C C3036382 */  lb         $v1, 0x3C3($s3)
     /* DB820 001DB6A0 12000224 */  addiu      $v0, $zero, 0x12
@@ -257,17 +257,17 @@ glabel func_001DB610
     /* DBAF4 001DB974 00080046 */  add.s      $f0, $f1, $f0
     /* DBAF8 001DB978 4801A4E7 */  swc1       $f4, 0x148($sp)
     /* DBAFC 001DB97C 4401A2E7 */  swc1       $f2, 0x144($sp)
-    /* DBB00 001DB980 9AEC140C */  jal        func_0053B268
+    /* DBB00 001DB980 9AEC140C */  jal        sinf
     /* DBB04 001DB984 4001A0E7 */   swc1      $f0, 0x140($sp)
     /* DBB08 001DB988 C6060046 */  mov.s      $f27, $f0
-    /* DBB0C 001DB98C CEEB140C */  jal        func_0053AF38
+    /* DBB0C 001DB98C CEEB140C */  jal        cosf
     /* DBB10 001DB990 06BB0046 */   mov.s     $f12, $f23
     /* DBB14 001DB994 3001A0E7 */  swc1       $f0, 0x130($sp)
     /* DBB18 001DB998 3001A427 */  addiu      $a0, $sp, 0x130
     /* DBB1C 001DB99C 3401BBE7 */  swc1       $f27, 0x134($sp)
     /* DBB20 001DB9A0 E440040C */  jal        func_00110390
     /* DBB24 001DB9A4 3801A0AF */   sw        $zero, 0x138($sp)
-    /* DBB28 001DB9A8 9AEC140C */  jal        func_0053B268
+    /* DBB28 001DB9A8 9AEC140C */  jal        sinf
     /* DBB2C 001DB9AC 06A30046 */   mov.s     $f12, $f20
     /* DBB30 001DB9B0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* DBB34 001DB9B4 D400A0AF */  sw         $zero, 0xD4($sp)
@@ -282,7 +282,7 @@ glabel func_001DB610
     /* DBB58 001DB9D8 06A30046 */  mov.s      $f12, $f20
     /* DBB5C 001DB9DC E800A3E7 */  swc1       $f3, 0xE8($sp)
     /* DBB60 001DB9E0 E400A2E7 */  swc1       $f2, 0xE4($sp)
-    /* DBB64 001DB9E4 CEEB140C */  jal        func_0053AF38
+    /* DBB64 001DB9E4 CEEB140C */  jal        cosf
     /* DBB68 001DB9E8 E000A0E7 */   swc1      $f0, 0xE0($sp)
     /* DBB6C 001DB9EC 3801A1C7 */  lwc1       $f1, 0x138($sp)
     /* DBB70 001DB9F0 4843023C */  lui        $v0, (0x43480000 >> 16)
@@ -433,7 +433,7 @@ glabel func_001DB610
   .L001DBBF8:
     /* DBD78 001DBBF8 1400628E */  lw         $v0, 0x14($s3)
     /* DBD7C 001DBBFC 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* DBD80 001DBC00 8014090C */  jal        func_00245200
+    /* DBD80 001DBC00 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DBD84 001DBC04 10004CC4 */   lwc1      $f12, 0x10($v0)
     /* DBD88 001DBC08 1400648E */  lw         $a0, 0x14($s3)
     /* DBD8C 001DBC0C 06050046 */  mov.s      $f20, $f0
@@ -540,7 +540,7 @@ glabel func_001DB610
     /* DBF00 001DBD80 1400628E */  lw         $v0, 0x14($s3)
     /* DBF04 001DBD84 04ED140C */  jal        func_0053B410
     /* DBF08 001DBD88 18004CC4 */   lwc1      $f12, 0x18($v0)
-    /* DBF0C 001DBD8C 400984C7 */  lwc1       $f4, %gp_rel(D_0066BB30)($gp)
+    /* DBF0C 001DBD8C 400984C7 */  lwc1       $f4, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* DBF10 001DBD90 C842033C */  lui        $v1, (0x42C80000 >> 16)
     /* DBF14 001DBD94 00188344 */  mtc1       $v1, $f3
     /* DBF18 001DBD98 F041043C */  lui        $a0, (0x41F00000 >> 16)
@@ -811,7 +811,7 @@ glabel func_001DB610
     /* DC2D4 001DC154 00000000 */  nop
   .L001DC158:
     /* DC2D8 001DC158 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* DC2DC 001DC15C 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* DC2DC 001DC15C 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* DC2E0 001DC160 00008344 */  mtc1       $v1, $f0
     /* DC2E4 001DC164 00000000 */  nop
     /* DC2E8 001DC168 28010146 */  max.s      $f4, $f0, $f1

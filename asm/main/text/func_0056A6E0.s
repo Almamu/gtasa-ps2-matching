@@ -427,7 +427,7 @@ glabel func_0056A6E0
     /* 46AE58 0056ACD8 0C22A48C */  lw         $a0, 0x220C($a1)
     /* 46AE5C 0056ACDC 0C008010 */  beqz       $a0, .L0056AD10
     /* 46AE60 0056ACE0 00000000 */   nop
-    /* 46AE64 0056ACE4 10AF0B0C */  jal        func_002EBC40
+    /* 46AE64 0056ACE4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46AE68 0056ACE8 0C22A524 */   addiu     $a1, $a1, 0x220C
     /* 46AE6C 0056ACEC 3C1C1200 */  dsll32     $v1, $s2, 16
     /* 46AE70 0056ACF0 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -504,7 +504,7 @@ glabel func_0056A6E0
     /* 46AF7C 0056ADFC 0C22448C */  lw         $a0, 0x220C($v0)
     /* 46AF80 0056AE00 0D008010 */  beqz       $a0, .L0056AE38
     /* 46AF84 0056AE04 0C224524 */   addiu     $a1, $v0, 0x220C
-    /* 46AF88 0056AE08 10AF0B0C */  jal        func_002EBC40
+    /* 46AF88 0056AE08 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46AF8C 0056AE0C 00000000 */   nop
     /* 46AF90 0056AE10 3C1C1200 */  dsll32     $v1, $s2, 16
     /* 46AF94 0056AE14 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -604,7 +604,7 @@ glabel func_0056A6E0
     /* 46B0E8 0056AF68 0C22A48C */  lw         $a0, 0x220C($a1)
     /* 46B0EC 0056AF6C 0C008010 */  beqz       $a0, .L0056AFA0
     /* 46B0F0 0056AF70 00000000 */   nop
-    /* 46B0F4 0056AF74 10AF0B0C */  jal        func_002EBC40
+    /* 46B0F4 0056AF74 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46B0F8 0056AF78 0C22A524 */   addiu     $a1, $a1, 0x220C
     /* 46B0FC 0056AF7C 3C1C1200 */  dsll32     $v1, $s2, 16
     /* 46B100 0056AF80 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -718,7 +718,7 @@ glabel func_0056A6E0
     /* 46B298 0056B118 0C00448C */  lw         $a0, 0xC($v0)
     /* 46B29C 0056B11C 0C008010 */  beqz       $a0, .L0056B150
     /* 46B2A0 0056B120 0C004524 */   addiu     $a1, $v0, 0xC
-    /* 46B2A4 0056B124 10AF0B0C */  jal        func_002EBC40
+    /* 46B2A4 0056B124 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46B2A8 0056B128 00000000 */   nop
     /* 46B2AC 0056B12C 3C1C1000 */  dsll32     $v1, $s0, 16
     /* 46B2B0 0056B130 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -890,7 +890,7 @@ glabel func_0056A6E0
     /* 46B520 0056B3A0 0C00448C */  lw         $a0, 0xC($v0)
     /* 46B524 0056B3A4 0C008010 */  beqz       $a0, .L0056B3D8
     /* 46B528 0056B3A8 0C004524 */   addiu     $a1, $v0, 0xC
-    /* 46B52C 0056B3AC 10AF0B0C */  jal        func_002EBC40
+    /* 46B52C 0056B3AC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46B530 0056B3B0 00000000 */   nop
     /* 46B534 0056B3B4 3C1C1000 */  dsll32     $v1, $s0, 16
     /* 46B538 0056B3B8 3F1C0300 */  dsra32     $v1, $v1, 16

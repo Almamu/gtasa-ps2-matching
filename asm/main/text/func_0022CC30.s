@@ -24,7 +24,7 @@ glabel func_0022CC30
     /* 12CDDC 0022CC5C 3F140200 */  dsra32     $v0, $v0, 16
     /* 12CDE0 0022CC60 03004018 */  blez       $v0, .L0022CC70
     /* 12CDE4 0022CC64 2D202002 */   daddu     $a0, $s1, $zero
-    /* 12CDE8 0022CC68 3806040C */  jal        func_001018E0
+    /* 12CDE8 0022CC68 3806040C */  jal        __dl__FPv
     /* 12CDEC 0022CC6C 00000000 */   nop
   .L0022CC70:
     /* 12CDF0 0022CC70 2D102002 */  daddu      $v0, $s1, $zero

@@ -188,11 +188,11 @@ glabel func_0026ECF0
     /* 16F110 0026EF90 030D0046 */  div.s      $f20, $f1, $f0
     /* 16F114 0026EF94 00000000 */  nop
     /* 16F118 0026EF98 00000000 */  nop
-    /* 16F11C 0026EF9C CEEB140C */  jal        func_0053AF38
+    /* 16F11C 0026EF9C CEEB140C */  jal        cosf
     /* 16F120 0026EFA0 06A30046 */   mov.s     $f12, $f20
     /* 16F124 0026EFA4 000041C6 */  lwc1       $f1, 0x0($s2)
     /* 16F128 0026EFA8 06A30046 */  mov.s      $f12, $f20
-    /* 16F12C 0026EFAC 9AEC140C */  jal        func_0053B268
+    /* 16F12C 0026EFAC 9AEC140C */  jal        sinf
     /* 16F130 0026EFB0 020D0046 */   mul.s     $f20, $f1, $f0
     /* 16F134 0026EFB4 040041C6 */  lwc1       $f1, 0x4($s2)
     /* 16F138 0026EFB8 7000013C */  lui        $at, %hi(D_006FFAA5)

@@ -24,8 +24,8 @@ glabel func_004BAF50
     /* 3BB0FC 004BAF7C 1000B17F */  sq         $s1, 0x10($sp)
     /* 3BB100 004BAF80 2D900000 */  daddu      $s2, $zero, $zero
     /* 3BB104 004BAF84 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3BB108 004BAF88 8500113C */  lui        $s1, %hi(D_00856470)
-    /* 3BB10C 004BAF8C 70643126 */  addiu      $s1, $s1, %lo(D_00856470)
+    /* 3BB108 004BAF88 8500113C */  lui        $s1, %hi(aBirds__6CBirds)
+    /* 3BB10C 004BAF8C 70643126 */  addiu      $s1, $s1, %lo(aBirds__6CBirds)
     /* 3BB110 004BAF90 8400B027 */  addiu      $s0, $sp, 0x84
     /* 3BB114 004BAF94 00000000 */  nop
   .L004BAF98:
@@ -33,7 +33,7 @@ glabel func_004BAF50
     /* 3BB11C 004BAF9C 20006010 */  beqz       $v1, .L004BB020
     /* 3BB120 004BAFA0 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 3BB124 004BAFA4 2D288002 */  daddu      $a1, $s4, $zero
-    /* 3BB128 004BAFA8 847B040C */  jal        func_0011EE10
+    /* 3BB128 004BAFA8 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 3BB12C 004BAFAC 2D306002 */   daddu     $a2, $s3, $zero
     /* 3BB130 004BAFB0 000020C6 */  lwc1       $f0, 0x0($s1)
     /* 3BB134 004BAFB4 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -49,7 +49,7 @@ glabel func_004BAF50
     /* 3BB15C 004BAFDC 10004010 */  beqz       $v0, .L004BB020
     /* 3BB160 004BAFE0 01000324 */   addiu     $v1, $zero, 0x1
     /* 3BB164 004BAFE4 8500013C */  lui        $at, %hi(D_00856608)
-    /* 3BB168 004BAFE8 041483A3 */  sb         $v1, %gp_rel(D_0066C5F4)($gp)
+    /* 3BB168 004BAFE8 041483A3 */  sb         $v1, %gp_rel(bHasBirdBeenShot__6CBirds)($gp)
     /* 3BB16C 004BAFEC 000020C6 */  lwc1       $f0, 0x0($s1)
     /* 3BB170 004BAFF0 086620E4 */  swc1       $f0, %lo(D_00856608)($at)
     /* 3BB174 004BAFF4 040020C6 */  lwc1       $f0, 0x4($s1)
@@ -59,9 +59,9 @@ glabel func_004BAF50
     /* 3BB184 004BB004 8500013C */  lui        $at, %hi(D_00856610)
     /* 3BB188 004BB008 106620E4 */  swc1       $f0, %lo(D_00856610)($at)
     /* 3BB18C 004BB00C 3F0020A2 */  sb         $zero, 0x3F($s1)
-    /* 3BB190 004BB010 0014838F */  lw         $v1, %gp_rel(D_0066C5F0)($gp)
+    /* 3BB190 004BB010 0014838F */  lw         $v1, %gp_rel(NumberOfBirds__6CBirds)($gp)
     /* 3BB194 004BB014 FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* 3BB198 004BB018 001483AF */  sw         $v1, %gp_rel(D_0066C5F0)($gp)
+    /* 3BB198 004BB018 001483AF */  sw         $v1, %gp_rel(NumberOfBirds__6CBirds)($gp)
     /* 3BB19C 004BB01C 00000000 */  nop
   .L004BB020:
     /* 3BB1A0 004BB020 01005226 */  addiu      $s2, $s2, 0x1

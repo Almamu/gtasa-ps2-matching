@@ -11,7 +11,7 @@ nonmatching func_00111A70, 0xC
 
 glabel func_00111A70
     /* 11BF0 00111A70 2D288000 */  daddu      $a1, $a0, $zero
-    /* 11BF4 00111A74 BEF40D08 */  j          func_0037D2F8
-    /* 11BF8 00111A78 CC00848F */   lw        $a0, %gp_rel(D_0066B2BC)($gp)
+    /* 11BF4 00111A74 BEF40D08 */  j          RpLightSetColor
+    /* 11BF8 00111A78 CC00848F */   lw        $a0, %gp_rel(pAmbient)($gp)
 endlabel func_00111A70
     /* 11BFC 00111A7C 00000000 */  nop

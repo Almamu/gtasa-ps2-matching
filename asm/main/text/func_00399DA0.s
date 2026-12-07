@@ -41,14 +41,14 @@ glabel func_00399DA0
     /* 299F88 00399E08 0800448E */  lw         $a0, 0x8($s2)
     /* 299F8C 00399E0C 05008050 */  beql       $a0, $zero, .L00399E24
     /* 299F90 00399E10 0400448E */   lw        $a0, 0x4($s2)
-    /* 299F94 00399E14 64190D0C */  jal        func_00346590
+    /* 299F94 00399E14 64190D0C */  jal        RwTextureDestroy
     /* 299F98 00399E18 00000000 */   nop
     /* 299F9C 00399E1C 080040AE */  sw         $zero, 0x8($s2)
     /* 299FA0 00399E20 0400448E */  lw         $a0, 0x4($s2)
   .L00399E24:
     /* 299FA4 00399E24 05008010 */  beqz       $a0, .L00399E3C
     /* 299FA8 00399E28 00000000 */   nop
-    /* 299FAC 00399E2C 64190D0C */  jal        func_00346590
+    /* 299FAC 00399E2C 64190D0C */  jal        RwTextureDestroy
     /* 299FB0 00399E30 00000000 */   nop
     /* 299FB4 00399E34 040040AE */  sw         $zero, 0x4($s2)
     /* 299FB8 00399E38 100040AE */  sw         $zero, 0x10($s2)

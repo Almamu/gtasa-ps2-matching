@@ -58,19 +58,19 @@ glabel func_00226160
     /* 126384 00226204 06AB0046 */  mov.s      $f12, $f21
     /* 126388 00226208 2D300000 */  daddu      $a2, $zero, $zero
     /* 12638C 0022620C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 126390 00226210 38B1040C */  jal        func_0012C4E0
+    /* 126390 00226210 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 126394 00226214 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 126398 00226218 06AB0046 */  mov.s      $f12, $f21
     /* 12639C 0022621C 6000A427 */  addiu      $a0, $sp, 0x60
     /* 1263A0 00226220 2D286002 */  daddu      $a1, $s3, $zero
     /* 1263A4 00226224 2D300000 */  daddu      $a2, $zero, $zero
     /* 1263A8 00226228 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1263AC 0022622C 38B1040C */  jal        func_0012C4E0
+    /* 1263AC 0022622C 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 1263B0 00226230 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 1263B4 00226234 06A30046 */  mov.s      $f12, $f20
     /* 1263B8 00226238 8000A427 */  addiu      $a0, $sp, 0x80
     /* 1263BC 0022623C 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 1263C0 00226240 A8A1040C */  jal        func_001286A0
+    /* 1263C0 00226240 A8A1040C */  jal        CameraConeCastVsWorldCollision__10CCollisionFP10CColSphereP10CColSpherePff
     /* 1263C4 00226244 2D300002 */   daddu     $a2, $s0, $zero
     /* 1263C8 00226248 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1263CC 0022624C 15004010 */  beqz       $v0, .L002262A4

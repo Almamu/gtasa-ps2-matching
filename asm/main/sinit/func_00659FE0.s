@@ -16,6 +16,6 @@ glabel func_00659FE0
     /* 55A16C 00659FEC 40F1A524 */  addiu      $a1, $a1, %lo(func_0039F140)
     /* 55A170 00659FF0 2D300000 */  daddu      $a2, $zero, $zero
     /* 55A174 00659FF4 14000724 */  addiu      $a3, $zero, 0x14
-    /* 55A178 00659FF8 18591508 */  j          func_00556460
+    /* 55A178 00659FF8 18591508 */  j          __construct_array
     /* 55A17C 00659FFC 10000824 */   addiu     $t0, $zero, 0x10
 endlabel func_00659FE0

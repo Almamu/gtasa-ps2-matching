@@ -16,7 +16,7 @@ glabel func_0065A790
     /* 55A91C 0065A79C 04168424 */  addiu      $a0, $a0, %lo(D_00851604)
     /* 55A920 0065A7A0 0000B07F */  sq         $s0, 0x0($sp)
     /* 55A924 0065A7A4 8500103C */  lui        $s0, %hi(D_00851600)
-    /* 55A928 0065A7A8 C04F0F0C */  jal        func_003D3F00
+    /* 55A928 0065A7A8 C04F0F0C */  jal        __ct__6List_cFv
     /* 55A92C 0065A7AC 00161026 */   addiu     $s0, $s0, %lo(D_00851600)
     /* 55A930 0065A7B0 8500043C */  lui        $a0, %hi(D_00851610)
     /* 55A934 0065A7B4 4B00053C */  lui        $a1, %hi(func_004AB8F0)
@@ -25,11 +25,11 @@ glabel func_0065A790
     /* 55A940 0065A7C0 F0B8A524 */  addiu      $a1, $a1, %lo(func_004AB8F0)
     /* 55A944 0065A7C4 90B8C624 */  addiu      $a2, $a2, %lo(func_004AB890)
     /* 55A948 0065A7C8 BC000724 */  addiu      $a3, $zero, 0xBC
-    /* 55A94C 0065A7CC 1859150C */  jal        func_00556460
+    /* 55A94C 0065A7CC 1859150C */  jal        __construct_array
     /* 55A950 0065A7D0 08000824 */   addiu     $t0, $zero, 0x8
-    /* 55A954 0065A7D4 C04F0F0C */  jal        func_003D3F00
+    /* 55A954 0065A7D4 C04F0F0C */  jal        __ct__6List_cFv
     /* 55A958 0065A7D8 F0050426 */   addiu     $a0, $s0, 0x5F0
-    /* 55A95C 0065A7DC C04F0F0C */  jal        func_003D3F00
+    /* 55A95C 0065A7DC C04F0F0C */  jal        __ct__6List_cFv
     /* 55A960 0065A7E0 FC050426 */   addiu     $a0, $s0, 0x5FC
     /* 55A964 0065A7E4 7449043C */  lui        $a0, (0x49742400 >> 16)
     /* 55A968 0065A7E8 74C9033C */  lui        $v1, (0xC9742400 >> 16)

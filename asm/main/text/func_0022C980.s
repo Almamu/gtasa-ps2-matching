@@ -116,7 +116,7 @@ glabel func_0022C980
     /* 12CC9C 0022CB1C 6868060C */  jal        func_0019A1A0
     /* 12CCA0 0022CB20 2D200002 */   daddu     $a0, $s0, $zero
     /* 12CCA4 0022CB24 2D202002 */  daddu      $a0, $s1, $zero
-    /* 12CCA8 0022CB28 2C04050C */  jal        func_001410B0
+    /* 12CCA8 0022CB28 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 12CCAC 0022CB2C 2D284000 */   daddu     $a1, $v0, $zero
     /* 12CCB0 0022CB30 37004010 */  beqz       $v0, .L0022CC10
     /* 12CCB4 0022CB34 00000000 */   nop
@@ -160,7 +160,7 @@ glabel func_0022C980
     /* 12CD3C 0022CBBC 1400048E */  lw         $a0, 0x14($s0)
     /* 12CD40 0022CBC0 05008010 */  beqz       $a0, .L0022CBD8
     /* 12CD44 0022CBC4 06030046 */   mov.s     $f12, $f0
-    /* 12CD48 0022CBC8 043C040C */  jal        func_0010F010
+    /* 12CD48 0022CBC8 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 12CD4C 0022CBCC 00000000 */   nop
     /* 12CD50 0022CBD0 03000010 */  b          .L0022CBE0
     /* 12CD54 0022CBD4 1800038E */   lw        $v1, 0x18($s0)
@@ -179,7 +179,7 @@ glabel func_0022C980
     /* 12CD80 0022CC00 04000010 */  b          .L0022CC14
     /* 12CD84 0022CC04 2000BFDF */   ld        $ra, 0x20($sp)
   .L0022CC08:
-    /* 12CD88 0022CC08 C47E090C */  jal        func_0025FB10
+    /* 12CD88 0022CC08 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 12CD8C 0022CC0C 04000426 */   addiu     $a0, $s0, 0x4
   .L0022CC10:
     /* 12CD90 0022CC10 2000BFDF */  ld         $ra, 0x20($sp)

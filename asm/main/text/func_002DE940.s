@@ -61,7 +61,7 @@ glabel func_002DE940
     /* 1DEB74 002DE9F4 DB0F4234 */  ori        $v0, $v0, (0x3CC90FDB & 0xFFFF)
     /* 1DEB78 002DE9F8 60088046 */  cvt.s.w    $f1, $f1
     /* 1DEB7C 002DE9FC 00008244 */  mtc1       $v0, $f0
-    /* 1DEB80 002DEA00 9AEC140C */  jal        func_0053B268
+    /* 1DEB80 002DEA00 9AEC140C */  jal        sinf
     /* 1DEB84 002DEA04 02030146 */   mul.s     $f12, $f0, $f1
     /* 1DEB88 002DEA08 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1DEB8C 002DEA0C 00088244 */  mtc1       $v0, $f1
@@ -76,7 +76,7 @@ glabel func_002DE940
     /* 1DEBB0 002DEA30 DB0F4234 */  ori        $v0, $v0, (0x3CC90FDB & 0xFFFF)
     /* 1DEBB4 002DEA34 60088046 */  cvt.s.w    $f1, $f1
     /* 1DEBB8 002DEA38 00008244 */  mtc1       $v0, $f0
-    /* 1DEBBC 002DEA3C CEEB140C */  jal        func_0053AF38
+    /* 1DEBBC 002DEA3C CEEB140C */  jal        cosf
     /* 1DEBC0 002DEA40 02030146 */   mul.s     $f12, $f0, $f1
     /* 1DEBC4 002DEA44 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1DEBC8 002DEA48 6F00A427 */  addiu      $a0, $sp, 0x6F

@@ -43,7 +43,7 @@ glabel func_002DFA30
     /* 1DFC28 002DFAA8 21104300 */  addu       $v0, $v0, $v1
     /* 1DFC2C 002DFAAC 0000428C */  lw         $v0, 0x0($v0)
     /* 1DFC30 002DFAB0 2400448C */  lw         $a0, 0x24($v0)
-    /* 1DFC34 002DFAB4 2C04050C */  jal        func_001410B0
+    /* 1DFC34 002DFAB4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1DFC38 002DFAB8 01000524 */   addiu     $a1, $zero, 0x1
     /* 1DFC3C 002DFABC 00000000 */  nop
   .L002DFAC0:
@@ -181,7 +181,7 @@ glabel func_002DFA30
     /* 1DFE28 002DFCA8 03000010 */  b          .L002DFCB8
     /* 1DFE2C 002DFCAC 00000000 */   nop
   .L002DFCB0:
-    /* 1DFE30 002DFCB0 C47E090C */  jal        func_0025FB10
+    /* 1DFE30 002DFCB0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 1DFE34 002DFCB4 04006424 */   addiu     $a0, $v1, 0x4
   .L002DFCB8:
     /* 1DFE38 002DFCB8 1CBD080C */  jal        func_0022F470

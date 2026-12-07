@@ -26,7 +26,7 @@ glabel func_0041C0B0
     /* 31C264 0041C0E4 8043023C */  lui        $v0, (0x43800000 >> 16)
     /* 31C268 0041C0E8 00608244 */  mtc1       $v0, $f12
     /* 31C26C 0041C0EC 36010624 */  addiu      $a2, $zero, 0x136
-    /* 31C270 0041C0F0 0820040C */  jal        func_00108020
+    /* 31C270 0041C0F0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 31C274 0041C0F4 35000524 */   addiu     $a1, $zero, 0x35
     /* 31C278 0041C0F8 08000010 */  b          .L0041C11C
     /* 31C27C 0041C0FC 100002AE */   sw        $v0, 0x10($s0)
@@ -35,7 +35,7 @@ glabel func_0041C0B0
     /* 31C284 0041C104 8043023C */  lui        $v0, (0x43800000 >> 16)
     /* 31C288 0041C108 00608244 */  mtc1       $v0, $f12
     /* 31C28C 0041C10C 96000624 */  addiu      $a2, $zero, 0x96
-    /* 31C290 0041C110 0820040C */  jal        func_00108020
+    /* 31C290 0041C110 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 31C294 0041C114 2D280000 */   daddu     $a1, $zero, $zero
     /* 31C298 0041C118 100002AE */  sw         $v0, 0x10($s0)
   .L0041C11C:

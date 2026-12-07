@@ -78,7 +78,7 @@ glabel func_0022E580
     /* 12E7F8 0022E678 0400048E */  lw         $a0, 0x4($s0)
     /* 12E7FC 0022E67C 06008010 */  beqz       $a0, .L0022E698
     /* 12E800 0022E680 00000000 */   nop
-    /* 12E804 0022E684 C4FE0C0C */  jal        func_0033FB10
+    /* 12E804 0022E684 C4FE0C0C */  jal        RwFrameDestroy
     /* 12E808 0022E688 00000000 */   nop
     /* 12E80C 0022E68C 2D200002 */  daddu      $a0, $s0, $zero
     /* 12E810 0022E690 D0E40D0C */  jal        func_00379340

@@ -310,7 +310,7 @@ glabel func_002D9E40
     /* 1DA414 002DA294 380041C4 */  lwc1       $f1, 0x38($v0)
     /* 1DA418 002DA298 30004CC4 */  lwc1       $f12, 0x30($v0)
     /* 1DA41C 002DA29C 34004DC4 */  lwc1       $f13, 0x34($v0)
-    /* 1DA420 002DA2A0 6003060C */  jal        func_00180D80
+    /* 1DA420 002DA2A0 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 1DA424 002DA2A4 80030146 */   add.s     $f14, $f0, $f1
     /* 1DA428 002DA2A8 09004010 */  beqz       $v0, .L002DA2D0
     /* 1DA42C 002DA2AC 00000000 */   nop
@@ -336,7 +336,7 @@ glabel func_002D9E40
     /* 1DA478 002DA2F8 03000010 */  b          .L002DA308
     /* 1DA47C 002DA2FC 00000000 */   nop
   .L002DA300:
-    /* 1DA480 002DA300 C47E090C */  jal        func_0025FB10
+    /* 1DA480 002DA300 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 1DA484 002DA304 04006424 */   addiu     $a0, $v1, 0x4
   .L002DA308:
     /* 1DA488 002DA308 1CBD080C */  jal        func_0022F470
@@ -456,7 +456,7 @@ glabel func_002D9E40
     /* 1DA614 002DA494 380041C4 */  lwc1       $f1, 0x38($v0)
     /* 1DA618 002DA498 30004CC4 */  lwc1       $f12, 0x30($v0)
     /* 1DA61C 002DA49C 34004DC4 */  lwc1       $f13, 0x34($v0)
-    /* 1DA620 002DA4A0 6003060C */  jal        func_00180D80
+    /* 1DA620 002DA4A0 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 1DA624 002DA4A4 80030146 */   add.s     $f14, $f0, $f1
     /* 1DA628 002DA4A8 09004010 */  beqz       $v0, .L002DA4D0
     /* 1DA62C 002DA4AC 00000000 */   nop
@@ -482,7 +482,7 @@ glabel func_002D9E40
     /* 1DA678 002DA4F8 03000010 */  b          .L002DA508
     /* 1DA67C 002DA4FC 00000000 */   nop
   .L002DA500:
-    /* 1DA680 002DA500 C47E090C */  jal        func_0025FB10
+    /* 1DA680 002DA500 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 1DA684 002DA504 04006424 */   addiu     $a0, $v1, 0x4
   .L002DA508:
     /* 1DA688 002DA508 1CBD080C */  jal        func_0022F470
@@ -567,7 +567,7 @@ glabel func_002D9E40
     /* 1DA79C 002DA61C 00000000 */  nop
   jlabel .L002DA620
     /* 1DA7A0 002DA620 233C023C */  lui        $v0, (0x3C23D70A >> 16)
-    /* 1DA7A4 002DA624 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 1DA7A4 002DA624 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1DA7A8 002DA628 0AD74234 */  ori        $v0, $v0, (0x3C23D70A & 0xFFFF)
     /* 1DA7AC 002DA62C 00008244 */  mtc1       $v0, $f0
     /* 1DA7B0 002DA630 0400838E */  lw         $v1, 0x4($s4)
@@ -576,7 +576,7 @@ glabel func_002D9E40
     /* 1DA7BC 002DA63C 01080046 */  sub.s      $f0, $f1, $f0
     /* 1DA7C0 002DA640 4C0060E4 */  swc1       $f0, 0x4C($v1)
     /* 1DA7C4 002DA644 0400828E */  lw         $v0, 0x4($s4)
-    /* 1DA7C8 002DA648 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 1DA7C8 002DA648 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1DA7CC 002DA64C 4C0042C4 */  lwc1       $f2, 0x4C($v0)
     /* 1DA7D0 002DA650 480041C4 */  lwc1       $f1, 0x48($v0)
     /* 1DA7D4 002DA654 440040C4 */  lwc1       $f0, 0x44($v0)
@@ -639,7 +639,7 @@ glabel func_002D9E40
     /* 1DA8A8 002DA728 03000010 */  b          .L002DA738
     /* 1DA8AC 002DA72C 00000000 */   nop
   .L002DA730:
-    /* 1DA8B0 002DA730 C47E090C */  jal        func_0025FB10
+    /* 1DA8B0 002DA730 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 1DA8B4 002DA734 04006424 */   addiu     $a0, $v1, 0x4
   .L002DA738:
     /* 1DA8B8 002DA738 1CBD080C */  jal        func_0022F470
@@ -654,7 +654,7 @@ glabel func_002D9E40
     /* 1DA8DC 002DA75C 380041C4 */  lwc1       $f1, 0x38($v0)
     /* 1DA8E0 002DA760 30004CC4 */  lwc1       $f12, 0x30($v0)
     /* 1DA8E4 002DA764 34004DC4 */  lwc1       $f13, 0x34($v0)
-    /* 1DA8E8 002DA768 6003060C */  jal        func_00180D80
+    /* 1DA8E8 002DA768 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 1DA8EC 002DA76C 80030146 */   add.s     $f14, $f0, $f1
     /* 1DA8F0 002DA770 09064010 */  beqz       $v0, .L002DBF98
     /* 1DA8F4 002DA774 00000000 */   nop
@@ -679,7 +679,7 @@ glabel func_002D9E40
     /* 1DA93C 002DA7BC 380041C4 */  lwc1       $f1, 0x38($v0)
     /* 1DA940 002DA7C0 30004CC4 */  lwc1       $f12, 0x30($v0)
     /* 1DA944 002DA7C4 34004DC4 */  lwc1       $f13, 0x34($v0)
-    /* 1DA948 002DA7C8 6003060C */  jal        func_00180D80
+    /* 1DA948 002DA7C8 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 1DA94C 002DA7CC 80030146 */   add.s     $f14, $f0, $f1
     /* 1DA950 002DA7D0 05004010 */  beqz       $v0, .L002DA7E8
     /* 1DA954 002DA7D4 00000000 */   nop
@@ -701,7 +701,7 @@ glabel func_002D9E40
     /* 1DA990 002DA810 03000010 */  b          .L002DA820
     /* 1DA994 002DA814 00000000 */   nop
   .L002DA818:
-    /* 1DA998 002DA818 C47E090C */  jal        func_0025FB10
+    /* 1DA998 002DA818 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 1DA99C 002DA81C 04006424 */   addiu     $a0, $v1, 0x4
   .L002DA820:
     /* 1DA9A0 002DA820 1CBD080C */  jal        func_0022F470
@@ -1345,7 +1345,7 @@ glabel func_002D9E40
     /* 1DB23C 002DB0BC B2000012 */  beqz       $s0, .L002DB388
     /* 1DB240 002DB0C0 00000000 */   nop
     /* 1DB244 002DB0C4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1DB248 002DB0C8 2C04050C */  jal        func_001410B0
+    /* 1DB248 002DB0C8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1DB24C 002DB0CC 01000524 */   addiu     $a1, $zero, 0x1
     /* 1DB250 002DB0D0 1400568C */  lw         $s6, 0x14($v0)
     /* 1DB254 002DB0D4 C0101600 */  sll        $v0, $s6, 3

@@ -27,7 +27,7 @@ glabel func_003D4CE0
     /* 2D4E94 003D4D14 0C002426 */  addiu      $a0, $s1, 0xC
     /* 2D4E98 003D4D18 00000000 */  nop
     /* 2D4E9C 003D4D1C 10300000 */  mfhi       $a2
-    /* 2D4EA0 003D4D20 24500F0C */  jal        func_003D4090
+    /* 2D4EA0 003D4D20 24500F0C */  jal        GetItemOffset__6List_cFUci
     /* 2D4EA4 003D4D24 01000524 */   addiu     $a1, $zero, 0x1
     /* 2D4EA8 003D4D28 62004390 */  lbu        $v1, 0x62($v0)
     /* 2D4EAC 003D4D2C BC1E0300 */  dsll32     $v1, $v1, 26

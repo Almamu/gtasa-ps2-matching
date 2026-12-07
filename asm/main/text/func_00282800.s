@@ -504,14 +504,14 @@ glabel func_00282800
     /* 1830B0 00282F30 07000046 */  neg.s      $f0, $f0
     /* 1830B4 00282F34 B002A2E7 */  swc1       $f2, 0x2B0($sp)
     /* 1830B8 00282F38 AC02A1E7 */  swc1       $f1, 0x2AC($sp)
-    /* 1830BC 00282F3C 5040040C */  jal        func_00110140
+    /* 1830BC 00282F3C 5040040C */  jal        Multiply3x3__FRC7CVectorRC7CMatrix
     /* 1830C0 00282F40 A802A0E7 */   swc1      $f0, 0x2A8($sp)
     /* 1830C4 00282F44 06AB0046 */  mov.s      $f12, $f21
     /* 1830C8 00282F48 E001A427 */  addiu      $a0, $sp, 0x1E0
     /* 1830CC 00282F4C B802A527 */  addiu      $a1, $sp, 0x2B8
     /* 1830D0 00282F50 2D300000 */  daddu      $a2, $zero, $zero
     /* 1830D4 00282F54 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1830D8 00282F58 38B1040C */  jal        func_0012C4E0
+    /* 1830D8 00282F58 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 1830DC 00282F5C FF000824 */   addiu     $t0, $zero, 0xFF
     /* 1830E0 00282F60 D4CA080C */  jal        func_00232B50
     /* 1830E4 00282F64 2D200002 */   daddu     $a0, $s0, $zero
@@ -523,7 +523,7 @@ glabel func_00282800
     /* 1830FC 00282F7C C001A427 */  addiu      $a0, $sp, 0x1C0
     /* 183100 00282F80 2D380000 */  daddu      $a3, $zero, $zero
     /* 183104 00282F84 2D400000 */  daddu      $t0, $zero, $zero
-    /* 183108 00282F88 607B040C */  jal        func_0011ED80
+    /* 183108 00282F88 607B040C */  jal        Set__7CColBoxFRC7CVectorRC7CVectorUcUcUc
     /* 18310C 00282F8C FF000924 */   addiu     $t1, $zero, 0xFF
     /* 183110 00282F90 C347023C */  lui        $v0, (0x47C35000 >> 16)
     /* 183114 00282F94 E001A427 */  addiu      $a0, $sp, 0x1E0
@@ -897,7 +897,7 @@ glabel func_00282800
     /* 183694 00283514 8C0001C6 */  lwc1       $f1, 0x8C($s0)
     /* 183698 00283518 6F124234 */  ori        $v0, $v0, (0x3C03126F & 0xFFFF)
     /* 18369C 0028351C 00108244 */  mtc1       $v0, $f2
-    /* 1836A0 00283520 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 1836A0 00283520 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1836A4 00283524 1803A0C7 */  lwc1       $f0, 0x318($sp)
     /* 1836A8 00283528 42100146 */  mul.s      $f1, $f2, $f1
     /* 1836AC 0028352C 42080346 */  mul.s      $f1, $f1, $f3

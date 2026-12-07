@@ -23,7 +23,7 @@ glabel func_00890BD0
     /* 3278 00890BF8 2D280000 */   daddu     $a1, $zero, $zero
     /* 327C 00890BFC E21A0D0C */  jal        func_00346B88
     /* 3280 00890C00 00000000 */   nop
-    /* 3284 00890C04 C4FE0C0C */  jal        func_0033FB10
+    /* 3284 00890C04 C4FE0C0C */  jal        RwFrameDestroy
     /* 3288 00890C08 2D200002 */   daddu     $a0, $s0, $zero
     /* 328C 00890C0C 00000000 */  nop
   .L00890C10:
@@ -50,7 +50,7 @@ glabel func_00890BD0
     /* 32D8 00890C58 2D280000 */   daddu     $a1, $zero, $zero
     /* 32DC 00890C5C 90190D0C */  jal        func_00346640
     /* 32E0 00890C60 00000000 */   nop
-    /* 32E4 00890C64 64190D0C */  jal        func_00346590
+    /* 32E4 00890C64 64190D0C */  jal        RwTextureDestroy
     /* 32E8 00890C68 0400248E */   lw        $a0, 0x4($s1)
     /* 32EC 00890C6C 040020AE */  sw         $zero, 0x4($s1)
   .L00890C70:

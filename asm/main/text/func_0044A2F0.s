@@ -25,7 +25,7 @@ glabel func_0044A2F0
     /* 34A4A0 0044A320 00000000 */   nop
     /* 34A4A4 0044A324 04008010 */  beqz       $a0, .L0044A338
     /* 34A4A8 0044A328 1C002526 */   addiu     $a1, $s1, 0x1C
-    /* 34A4AC 0044A32C 10AF0B0C */  jal        func_002EBC40
+    /* 34A4AC 0044A32C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 34A4B0 0044A330 00000000 */   nop
     /* 34A4B4 0044A334 00000000 */  nop
   .L0044A338:

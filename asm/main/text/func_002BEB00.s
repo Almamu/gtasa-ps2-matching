@@ -79,7 +79,7 @@ glabel func_002BEB00
     /* 1BED7C 002BEBFC 36080046 */  c.le.s     $f1, $f0
     /* 1BED80 002BEC00 13000045 */  bc1f       .L002BEC50
     /* 1BED84 002BEC04 00000000 */   nop
-    /* 1BED88 002BEC08 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* 1BED88 002BEC08 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 1BED8C 002BEC0C 10006014 */  bnez       $v1, .L002BEC50
     /* 1BED90 002BEC10 7000013C */   lui       $at, %hi(D_006FE644)
     /* 1BED94 002BEC14 44E6238C */  lw         $v1, %lo(D_006FE644)($at)

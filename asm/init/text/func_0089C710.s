@@ -84,7 +84,7 @@ glabel func_0089C710
     /* EEA0 0089C820 A3000010 */  b          .L0089CAB0
     /* EEA4 0089C824 2D100000 */   daddu     $v0, $zero, $zero
   .L0089C828:
-    /* EEA8 0089C828 0C37120C */  jal        func_0048DC30
+    /* EEA8 0089C828 0C37120C */  jal        GetSurfProperties__17CPlantSurfPropMgrFUs
     /* EEAC 0089C82C 2D204002 */   daddu     $a0, $s2, $zero
     /* EEB0 0089C830 2D884000 */  daddu      $s1, $v0, $zero
     /* EEB4 0089C834 18002016 */  bnez       $s1, .L0089C898
@@ -108,9 +108,9 @@ glabel func_0089C710
     /* EEF8 0089C878 2128A600 */  addu       $a1, $a1, $a2
     /* EEFC 0089C87C 6C1382AF */  sw         $v0, 0x136C($gp) /* Failed to symbolize address 0x0066C55C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* EF00 0089C880 80280500 */  sll        $a1, $a1, 2
-    /* EF04 0089C884 8400023C */  lui        $v0, %hi(D_00847B60)
+    /* EF04 0089C884 8400023C */  lui        $v0, %hi(m_SurfPropPtrTab__17CPlantSurfPropMgr)
     /* EF08 0089C888 21888500 */  addu       $s1, $a0, $a1
-    /* EF0C 0089C88C 607B4224 */  addiu      $v0, $v0, %lo(D_00847B60)
+    /* EF0C 0089C88C 607B4224 */  addiu      $v0, $v0, %lo(m_SurfPropPtrTab__17CPlantSurfPropMgr)
     /* EF10 0089C890 21104300 */  addu       $v0, $v0, $v1
     /* EF14 0089C894 000051AC */  sw         $s1, 0x0($v0)
   .L0089C898:

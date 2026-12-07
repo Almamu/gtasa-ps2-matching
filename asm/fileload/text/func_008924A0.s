@@ -49,7 +49,7 @@ glabel func_008924A0
     /* 4BAC 0089252C 94CC080C */  jal        func_00233250
     /* 4BB0 00892530 E8FF4624 */   addiu     $a2, $v0, -0x18
     /* 4BB4 00892534 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 4BB8 00892538 F42D0A0C */  jal        func_0028B7D0
+    /* 4BB8 00892538 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 4BBC 0089253C 2D280000 */   daddu     $a1, $zero, $zero
     /* 4BC0 00892540 2DA04000 */  daddu      $s4, $v0, $zero
     /* 4BC4 00892544 28008012 */  beqz       $s4, .L008925E8

@@ -15,7 +15,7 @@ glabel func_00133A40
     /* 33BC8 00133A48 0000B07F */  sq         $s0, 0x0($sp)
     /* 33BCC 00133A4C 2D808000 */  daddu      $s0, $a0, $zero
     /* 33BD0 00133A50 0000848C */  lw         $a0, 0x0($a0)
-    /* 33BD4 00133A54 2C04050C */  jal        func_001410B0
+    /* 33BD4 00133A54 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 33BD8 00133A58 01000524 */   addiu     $a1, $zero, 0x1
     /* 33BDC 00133A5C 0C00438C */  lw         $v1, 0xC($v0)
     /* 33BE0 00133A60 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -29,7 +29,7 @@ glabel func_00133A40
     /* 33C00 00133A80 0000448C */   lw        $a0, 0x0($v0)
   .L00133A84:
     /* 33C04 00133A84 0000048E */  lw         $a0, 0x0($s0)
-    /* 33C08 00133A88 2C04050C */  jal        func_001410B0
+    /* 33C08 00133A88 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 33C0C 00133A8C 01000524 */   addiu     $a1, $zero, 0x1
     /* 33C10 00133A90 1000448C */  lw         $a0, 0x10($v0)
     /* 33C14 00133A94 FFFF0324 */  addiu      $v1, $zero, -0x1

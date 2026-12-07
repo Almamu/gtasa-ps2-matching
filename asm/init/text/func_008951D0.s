@@ -10,9 +10,9 @@
 nonmatching func_008951D0, 0x1B0
 
 glabel func_008951D0
-    /* 7850 008951D0 6900073C */  lui        $a3, %hi(D_006883B0)
+    /* 7850 008951D0 6900073C */  lui        $a3, %hi(aWeaponInfo)
     /* 7854 008951D4 2D400000 */  daddu      $t0, $zero, $zero
-    /* 7858 008951D8 B083E724 */  addiu      $a3, $a3, %lo(D_006883B0)
+    /* 7858 008951D8 B083E724 */  addiu      $a3, $a3, %lo(aWeaponInfo)
     /* 785C 008951DC FFFF0624 */  addiu      $a2, $zero, -0x1
     /* 7860 008951E0 01000524 */  addiu      $a1, $zero, 0x1
     /* 7864 008951E4 803F043C */  lui        $a0, (0x3F800000 >> 16)

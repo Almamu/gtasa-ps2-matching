@@ -212,7 +212,7 @@ glabel func_00288E90
     /* 1892E4 00289164 6804A48E */  lw         $a0, 0x468($s5)
     /* 1892E8 00289168 03008010 */  beqz       $a0, .L00289178
     /* 1892EC 0028916C 6804A526 */   addiu     $a1, $s5, 0x468
-    /* 1892F0 00289170 10AF0B0C */  jal        func_002EBC40
+    /* 1892F0 00289170 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1892F4 00289174 00000000 */   nop
   .L00289178:
     /* 1892F8 00289178 6804A0AE */  sw         $zero, 0x468($s5)
@@ -295,9 +295,9 @@ glabel func_00288E90
     /* 189408 00289288 2D200002 */  daddu      $a0, $s0, $zero
     /* 18940C 0028928C 78D6060C */  jal        func_001B59E0
     /* 189410 00289290 06A30046 */   mov.s     $f12, $f20
-    /* 189414 00289294 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 189414 00289294 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 189418 00289298 2D280002 */  daddu      $a1, $s0, $zero
-    /* 18941C 0028929C B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 18941C 0028929C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 189420 002892A0 547A0A0C */  jal        func_0029E950
     /* 189424 002892A4 06A30046 */   mov.s     $f12, $f20
     /* 189428 002892A8 2D200002 */  daddu      $a0, $s0, $zero
@@ -311,7 +311,7 @@ glabel func_00288E90
     /* 189448 002892C8 00000000 */   nop
     /* 18944C 002892CC BCCA040C */  jal        func_00132AF0
     /* 189450 002892D0 00000000 */   nop
-    /* 189454 002892D4 1C73040C */  jal        func_0011CC70
+    /* 189454 002892D4 1C73040C */  jal        TidyUpShadows__8CShadowsFv
     /* 189458 002892D8 00000000 */   nop
     /* 18945C 002892DC 00000000 */  nop
   .L002892E0:

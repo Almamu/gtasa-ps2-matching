@@ -10,7 +10,7 @@
 nonmatching func_0030B2E0, 0x30
 
 glabel func_0030B2E0
-    /* 20B460 0030B2E0 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 20B460 0030B2E0 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 20B464 0030B2E4 233C023C */  lui        $v0, (0x3C23D70A >> 16)
     /* 20B468 0030B2E8 0AD74334 */  ori        $v1, $v0, (0x3C23D70A & 0xFFFF)
     /* 20B46C 0030B2EC 00088344 */  mtc1       $v1, $f1

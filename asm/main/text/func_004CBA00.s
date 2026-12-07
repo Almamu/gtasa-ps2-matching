@@ -64,7 +64,7 @@ glabel func_004CBA00
     /* 3CBC38 004CBAB8 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 3CBC3C 004CBABC 0C05058E */  lw         $a1, 0x50C($s0)
     /* 3CBC40 004CBAC0 00608244 */  mtc1       $v0, $f12
-    /* 3CBC44 004CBAC4 0820040C */  jal        func_00108020
+    /* 3CBC44 004CBAC4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3CBC48 004CBAC8 03000624 */   addiu     $a2, $zero, 0x3
     /* 3CBC4C 004CBACC 2D200002 */  daddu      $a0, $s0, $zero
     /* 3CBC50 004CBAD0 744A060C */  jal        func_001929D0

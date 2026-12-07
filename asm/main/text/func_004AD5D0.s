@@ -71,7 +71,7 @@ glabel func_004AD5D0
     /* 3AD834 004AD6B4 0400058E */  lw         $a1, 0x4($s0)
     /* 3AD838 004AD6B8 0500A010 */  beqz       $a1, .L004AD6D0
     /* 3AD83C 004AD6BC 20004624 */   addiu     $a2, $v0, 0x20
-    /* 3AD840 004AD6C0 96D40C0C */  jal        func_00335258
+    /* 3AD840 004AD6C0 96D40C0C */  jal        RwMatrixMultiply
     /* 3AD844 004AD6C4 0000248E */   lw        $a0, 0x0($s1)
     /* 3AD848 004AD6C8 03000010 */  b          .L004AD6D8
     /* 3AD84C 004AD6CC 00000000 */   nop

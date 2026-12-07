@@ -82,10 +82,10 @@ glabel func_004E57A0
     /* 3E5A24 004E58A4 09000010 */  b          .L004E58CC
     /* 3E5A28 004E58A8 080040E4 */   swc1      $f0, 0x8($v0)
   .L004E58AC:
-    /* 3E5A2C 004E58AC 9AEC140C */  jal        func_0053B268
+    /* 3E5A2C 004E58AC 9AEC140C */  jal        sinf
     /* 3E5A30 004E58B0 10004CC6 */   lwc1      $f12, 0x10($s2)
     /* 3E5A34 004E58B4 10004CC6 */  lwc1       $f12, 0x10($s2)
-    /* 3E5A38 004E58B8 CEEB140C */  jal        func_0053AF38
+    /* 3E5A38 004E58B8 CEEB140C */  jal        cosf
     /* 3E5A3C 004E58BC 86050046 */   mov.s     $f22, $f0
     /* 3E5A40 004E58C0 5000A0E7 */  swc1       $f0, 0x50($sp)
     /* 3E5A44 004E58C4 5800A0AF */  sw         $zero, 0x58($sp)

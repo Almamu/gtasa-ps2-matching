@@ -45,7 +45,7 @@ glabel func_004C53C0
   .L004C5440:
     /* 3C55C0 004C5440 21105D00 */  addu       $v0, $v0, $sp
     /* 3C55C4 004C5444 5000458C */  lw         $a1, 0x50($v0)
-    /* 3C55C8 004C5448 3409040C */  jal        func_001024D0
+    /* 3C55C8 004C5448 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3C55CC 004C544C 1800248E */   lw        $a0, 0x18($s1)
     /* 3C55D0 004C5450 080042AE */  sw         $v0, 0x8($s2)
     /* 3C55D4 004C5454 0800448E */  lw         $a0, 0x8($s2)
@@ -75,13 +75,13 @@ glabel func_004C53C0
     /* 3C5628 004C54A8 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 3C562C 004C54AC 0C00468E */  lw         $a2, 0xC($s2)
     /* 3C5630 004C54B0 00608244 */  mtc1       $v0, $f12
-    /* 3C5634 004C54B4 0820040C */  jal        func_00108020
+    /* 3C5634 004C54B4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3C5638 004C54B8 2D280000 */   daddu     $a1, $zero, $zero
     /* 3C563C 004C54BC 080042AE */  sw         $v0, 0x8($s2)
     /* 3C5640 004C54C0 4C00053C */  lui        $a1, %hi(func_004C5650)
     /* 3C5644 004C54C4 0800448E */  lw         $a0, 0x8($s2)
     /* 3C5648 004C54C8 5056A524 */  addiu      $a1, $a1, %lo(func_004C5650)
-    /* 3C564C 004C54CC D02A040C */  jal        func_0010AB40
+    /* 3C564C 004C54CC D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3C5650 004C54D0 2D304002 */   daddu     $a2, $s2, $zero
   .L004C54D4:
     /* 3C5654 004C54D4 10004292 */  lbu        $v0, 0x10($s2)
@@ -117,7 +117,7 @@ glabel func_004C53C0
     /* 3C56C8 004C5548 1400248E */  lw         $a0, 0x14($s1)
     /* 3C56CC 004C554C 05008010 */  beqz       $a0, .L004C5564
     /* 3C56D0 004C5550 98052CC6 */   lwc1      $f12, 0x598($s1)
-    /* 3C56D4 004C5554 043C040C */  jal        func_0010F010
+    /* 3C56D4 004C5554 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 3C56D8 004C5558 00000000 */   nop
     /* 3C56DC 004C555C 03000010 */  b          .L004C556C
     /* 3C56E0 004C5560 A5042592 */   lbu       $a1, 0x4A5($s1)

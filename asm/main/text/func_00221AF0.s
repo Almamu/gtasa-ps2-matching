@@ -105,7 +105,7 @@ glabel func_00221AF0
     /* 121DC8 00221C48 8000A0E7 */  swc1       $f0, 0x80($sp)
     /* 121DCC 00221C4C 000002E6 */  swc1       $f2, 0x0($s0)
   .L00221C50:
-    /* 121DD0 00221C50 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* 121DD0 00221C50 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 121DD4 00221C54 0C000324 */  addiu      $v1, $zero, 0xC
     /* 121DD8 00221C58 1B008300 */  divu       $zero, $a0, $v1
     /* 121DDC 00221C5C 00000000 */  nop

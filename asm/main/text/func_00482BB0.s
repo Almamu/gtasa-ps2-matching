@@ -24,15 +24,15 @@ glabel func_00482BB0
     /* 382D5C 00482BDC B404918C */  lw         $s1, 0x4B4($a0)
     /* 382D60 00482BE0 2D808000 */  daddu      $s0, $a0, $zero
     /* 382D64 00482BE4 0000228E */  lw         $v0, 0x0($s1)
-    /* 382D68 00482BE8 6080060C */  jal        func_001A0180
+    /* 382D68 00482BE8 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 382D6C 00482BEC 18054424 */   addiu     $a0, $v0, 0x518
     /* 382D70 00482BF0 2DA04000 */  daddu      $s4, $v0, $zero
     /* 382D74 00482BF4 01000524 */  addiu      $a1, $zero, 0x1
     /* 382D78 00482BF8 0000228E */  lw         $v0, 0x0($s1)
-    /* 382D7C 00482BFC 6080060C */  jal        func_001A0180
+    /* 382D7C 00482BFC 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 382D80 00482C00 18054424 */   addiu     $a0, $v0, 0x518
     /* 382D84 00482C04 D805A48E */  lw         $a0, 0x5D8($s5)
-    /* 382D88 00482C08 3080060C */  jal        func_001A00C0
+    /* 382D88 00482C08 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 382D8C 00482C0C 2D984000 */   daddu     $s3, $v0, $zero
     /* 382D90 00482C10 0000248E */  lw         $a0, 0x0($s1)
     /* 382D94 00482C14 D805A38E */  lw         $v1, 0x5D8($s5)
@@ -54,15 +54,15 @@ glabel func_00482BB0
     /* 382DCC 00482C4C B404B48E */  lw         $s4, 0x4B4($s5)
     /* 382DD0 00482C50 2D280000 */  daddu      $a1, $zero, $zero
     /* 382DD4 00482C54 0000828E */  lw         $v0, 0x0($s4)
-    /* 382DD8 00482C58 6080060C */  jal        func_001A0180
+    /* 382DD8 00482C58 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 382DDC 00482C5C 18054424 */   addiu     $a0, $v0, 0x518
     /* 382DE0 00482C60 2D984000 */  daddu      $s3, $v0, $zero
     /* 382DE4 00482C64 01000524 */  addiu      $a1, $zero, 0x1
     /* 382DE8 00482C68 0000828E */  lw         $v0, 0x0($s4)
-    /* 382DEC 00482C6C 6080060C */  jal        func_001A0180
+    /* 382DEC 00482C6C 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 382DF0 00482C70 18054424 */   addiu     $a0, $v0, 0x518
     /* 382DF4 00482C74 D805048E */  lw         $a0, 0x5D8($s0)
-    /* 382DF8 00482C78 3080060C */  jal        func_001A00C0
+    /* 382DF8 00482C78 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 382DFC 00482C7C 2D884000 */   daddu     $s1, $v0, $zero
     /* 382E00 00482C80 0000848E */  lw         $a0, 0x0($s4)
     /* 382E04 00482C84 D805038E */  lw         $v1, 0x5D8($s0)

@@ -32,7 +32,7 @@ glabel func_00414540
     /* 314708 00414588 6868060C */  jal        func_0019A1A0
     /* 31470C 0041458C 2D200002 */   daddu     $a0, $s0, $zero
     /* 314710 00414590 2D204002 */  daddu      $a0, $s2, $zero
-    /* 314714 00414594 2C04050C */  jal        func_001410B0
+    /* 314714 00414594 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 314718 00414598 2D284000 */   daddu     $a1, $v0, $zero
     /* 31471C 0041459C 2D202002 */  daddu      $a0, $s1, $zero
     /* 314720 004145A0 F050100C */  jal        func_004143C0
@@ -72,7 +72,7 @@ glabel func_00414540
     /* 31479C 0041461C 24002DC6 */  lwc1       $f13, 0x24($s1)
     /* 3147A0 00414620 14002EC6 */  lwc1       $f14, 0x14($s1)
     /* 3147A4 00414624 18002FC6 */  lwc1       $f15, 0x18($s1)
-    /* 3147A8 00414628 D013090C */  jal        func_00244F40
+    /* 3147A8 00414628 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3147AC 0041462C 20002CC6 */   lwc1      $f12, 0x20($s1)
     /* 3147B0 00414630 9C0500E6 */  swc1       $f0, 0x59C($s0)
     /* 3147B4 00414634 2D202002 */  daddu      $a0, $s1, $zero

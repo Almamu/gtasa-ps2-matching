@@ -45,14 +45,14 @@ glabel func_0055CFE0
     /* 45D1E0 0055D060 FB014314 */  bne        $v0, $v1, .L0055D850
     /* 45D1E4 0055D064 7000043C */   lui       $a0, %hi(D_00705FC0)
     /* 45D1E8 0055D068 FF002532 */  andi       $a1, $s1, 0xFF
-    /* 45D1EC 0055D06C 34DA090C */  jal        func_002768D0
+    /* 45D1EC 0055D06C 34DA090C */  jal        IsAudioWater__14SurfaceInfos_cFUi
     /* 45D1F0 0055D070 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D1F4 0055D074 08004014 */  bnez       $v0, .L0055D098
     /* 45D1F8 0055D078 00000000 */   nop
     /* 45D1FC 0055D07C 9400428E */  lw         $v0, 0x94($s2)
     /* 45D200 0055D080 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45D204 0055D084 BA004590 */  lbu        $a1, 0xBA($v0)
-    /* 45D208 0055D088 34DA090C */  jal        func_002768D0
+    /* 45D208 0055D088 34DA090C */  jal        IsAudioWater__14SurfaceInfos_cFUi
     /* 45D20C 0055D08C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D210 0055D090 29004010 */  beqz       $v0, .L0055D138
     /* 45D214 0055D094 00000000 */   nop
@@ -103,7 +103,7 @@ glabel func_0055CFE0
     /* 45D2B8 0055D138 9400428E */  lw         $v0, 0x94($s2)
     /* 45D2BC 0055D13C 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45D2C0 0055D140 BA004590 */  lbu        $a1, 0xBA($v0)
-    /* 45D2C4 0055D144 0CDA090C */  jal        func_00276830
+    /* 45D2C4 0055D144 0CDA090C */  jal        IsAudioConcrete__14SurfaceInfos_cFUi
     /* 45D2C8 0055D148 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D2CC 0055D14C 16004010 */  beqz       $v0, .L0055D1A8
     /* 45D2D0 0055D150 8700043C */   lui       $a0, %hi(D_00876A90)
@@ -133,14 +133,14 @@ glabel func_0055CFE0
     /* 45D328 0055D1A8 9400428E */  lw         $v0, 0x94($s2)
     /* 45D32C 0055D1AC 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45D330 0055D1B0 BA004590 */  lbu        $a1, 0xBA($v0)
-    /* 45D334 0055D1B4 14DA090C */  jal        func_00276850
+    /* 45D334 0055D1B4 14DA090C */  jal        IsAudioGrass__14SurfaceInfos_cFUi
     /* 45D338 0055D1B8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D33C 0055D1BC 08004014 */  bnez       $v0, .L0055D1E0
     /* 45D340 0055D1C0 00000000 */   nop
     /* 45D344 0055D1C4 9400428E */  lw         $v0, 0x94($s2)
     /* 45D348 0055D1C8 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45D34C 0055D1CC BA004590 */  lbu        $a1, 0xBA($v0)
-    /* 45D350 0055D1D0 44DA090C */  jal        func_00276910
+    /* 45D350 0055D1D0 44DA090C */  jal        IsAudioLongGrass__14SurfaceInfos_cFUi
     /* 45D354 0055D1D4 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D358 0055D1D8 3D004010 */  beqz       $v0, .L0055D2D0
     /* 45D35C 0055D1DC 00000000 */   nop
@@ -213,7 +213,7 @@ glabel func_0055CFE0
     /* 45D450 0055D2D0 9400428E */  lw         $v0, 0x94($s2)
     /* 45D454 0055D2D4 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45D458 0055D2D8 BA004590 */  lbu        $a1, 0xBA($v0)
-    /* 45D45C 0055D2DC 1CDA090C */  jal        func_00276870
+    /* 45D45C 0055D2DC 1CDA090C */  jal        IsAudioSand__14SurfaceInfos_cFUi
     /* 45D460 0055D2E0 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D464 0055D2E4 3C004010 */  beqz       $v0, .L0055D3D8
     /* 45D468 0055D2E8 8700043C */   lui       $a0, %hi(D_00876A90)
@@ -284,7 +284,7 @@ glabel func_0055CFE0
     /* 45D558 0055D3D8 9400428E */  lw         $v0, 0x94($s2)
     /* 45D55C 0055D3DC 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45D560 0055D3E0 BA004590 */  lbu        $a1, 0xBA($v0)
-    /* 45D564 0055D3E4 24DA090C */  jal        func_00276890
+    /* 45D564 0055D3E4 24DA090C */  jal        IsAudioGravel__14SurfaceInfos_cFUi
     /* 45D568 0055D3E8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D56C 0055D3EC 3C004010 */  beqz       $v0, .L0055D4E0
     /* 45D570 0055D3F0 8700043C */   lui       $a0, %hi(D_00876A90)
@@ -355,7 +355,7 @@ glabel func_0055CFE0
     /* 45D660 0055D4E0 9400428E */  lw         $v0, 0x94($s2)
     /* 45D664 0055D4E4 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45D668 0055D4E8 BA004590 */  lbu        $a1, 0xBA($v0)
-    /* 45D66C 0055D4EC 2CDA090C */  jal        func_002768B0
+    /* 45D66C 0055D4EC 2CDA090C */  jal        IsAudioWood__14SurfaceInfos_cFUi
     /* 45D670 0055D4F0 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D674 0055D4F4 3C004010 */  beqz       $v0, .L0055D5E8
     /* 45D678 0055D4F8 8700043C */   lui       $a0, %hi(D_00876A90)
@@ -426,7 +426,7 @@ glabel func_0055CFE0
     /* 45D768 0055D5E8 9400428E */  lw         $v0, 0x94($s2)
     /* 45D76C 0055D5EC 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45D770 0055D5F0 BA004590 */  lbu        $a1, 0xBA($v0)
-    /* 45D774 0055D5F4 4CDA090C */  jal        func_00276930
+    /* 45D774 0055D5F4 4CDA090C */  jal        IsAudioTile__14SurfaceInfos_cFUi
     /* 45D778 0055D5F8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D77C 0055D5FC 3C004010 */  beqz       $v0, .L0055D6F0
     /* 45D780 0055D600 8700043C */   lui       $a0, %hi(D_00876A90)
@@ -497,7 +497,7 @@ glabel func_0055CFE0
     /* 45D870 0055D6F0 9400428E */  lw         $v0, 0x94($s2)
     /* 45D874 0055D6F4 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 45D878 0055D6F8 BA004590 */  lbu        $a1, 0xBA($v0)
-    /* 45D87C 0055D6FC 3CDA090C */  jal        func_002768F0
+    /* 45D87C 0055D6FC 3CDA090C */  jal        IsAudioMetal__14SurfaceInfos_cFUi
     /* 45D880 0055D700 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 45D884 0055D704 3C004010 */  beqz       $v0, .L0055D7F8
     /* 45D888 0055D708 8700043C */   lui       $a0, %hi(D_00876A90)

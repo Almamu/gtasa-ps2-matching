@@ -39,7 +39,7 @@ glabel func_0056CC50
     /* 46CE34 0056CCB4 0C22048E */  lw         $a0, 0x220C($s0)
     /* 46CE38 0056CCB8 0D008010 */  beqz       $a0, .L0056CCF0
     /* 46CE3C 0056CCBC 0C220526 */   addiu     $a1, $s0, 0x220C
-    /* 46CE40 0056CCC0 10AF0B0C */  jal        func_002EBC40
+    /* 46CE40 0056CCC0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46CE44 0056CCC4 00000000 */   nop
     /* 46CE48 0056CCC8 09000010 */  b          .L0056CCF0
     /* 46CE4C 0056CCCC 0C2200AE */   sw        $zero, 0x220C($s0)
@@ -49,7 +49,7 @@ glabel func_0056CC50
     /* 46CE58 0056CCD8 0C22048E */  lw         $a0, 0x220C($s0)
     /* 46CE5C 0056CCDC 04008010 */  beqz       $a0, .L0056CCF0
     /* 46CE60 0056CCE0 0C220526 */   addiu     $a1, $s0, 0x220C
-    /* 46CE64 0056CCE4 10AF0B0C */  jal        func_002EBC40
+    /* 46CE64 0056CCE4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46CE68 0056CCE8 00000000 */   nop
     /* 46CE6C 0056CCEC 0C2200AE */  sw         $zero, 0x220C($s0)
   .L0056CCF0:
@@ -75,7 +75,7 @@ glabel func_0056CC50
     /* 46CEB8 0056CD38 0C00248E */  lw         $a0, 0xC($s1)
     /* 46CEBC 0056CD3C 04008010 */  beqz       $a0, .L0056CD50
     /* 46CEC0 0056CD40 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 46CEC4 0056CD44 10AF0B0C */  jal        func_002EBC40
+    /* 46CEC4 0056CD44 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46CEC8 0056CD48 00000000 */   nop
     /* 46CECC 0056CD4C 0C0020AE */  sw         $zero, 0xC($s1)
   .L0056CD50:
@@ -98,7 +98,7 @@ glabel func_0056CC50
     /* 46CF0C 0056CD8C 0C00248E */  lw         $a0, 0xC($s1)
     /* 46CF10 0056CD90 05008010 */  beqz       $a0, .L0056CDA8
     /* 46CF14 0056CD94 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 46CF18 0056CD98 10AF0B0C */  jal        func_002EBC40
+    /* 46CF18 0056CD98 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 46CF1C 0056CD9C 00000000 */   nop
     /* 46CF20 0056CDA0 0C0020AE */  sw         $zero, 0xC($s1)
     /* 46CF24 0056CDA4 00000000 */  nop

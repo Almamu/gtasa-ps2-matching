@@ -28,7 +28,7 @@ glabel func_001B41F0
     /* B43AC 001B422C 5000A0AF */  sw         $zero, 0x50($sp)
     /* B43B0 001B4230 1840040C */  jal        func_00110060
     /* B43B4 001B4234 5400A0AF */   sw        $zero, 0x54($sp)
-    /* B43B8 001B4238 CEEB140C */  jal        func_0053AF38
+    /* B43B8 001B4238 CEEB140C */  jal        cosf
     /* B43BC 001B423C 06A30046 */   mov.s     $f12, $f20
     /* B43C0 001B4240 8400A2C7 */  lwc1       $f2, 0x84($sp)
     /* B43C4 001B4244 8000A1C7 */  lwc1       $f1, 0x80($sp)
@@ -36,7 +36,7 @@ glabel func_001B41F0
     /* B43CC 001B424C 06A30046 */  mov.s      $f12, $f20
     /* B43D0 001B4250 42050246 */  mul.s      $f21, $f0, $f2
     /* B43D4 001B4254 02050346 */  mul.s      $f20, $f0, $f3
-    /* B43D8 001B4258 9AEC140C */  jal        func_0053B268
+    /* B43D8 001B4258 9AEC140C */  jal        sinf
     /* B43DC 001B425C 82050146 */   mul.s     $f22, $f0, $f1
     /* B43E0 001B4260 00088044 */  mtc1       $zero, $f1
     /* B43E4 001B4264 7400B127 */  addiu      $s1, $sp, 0x74

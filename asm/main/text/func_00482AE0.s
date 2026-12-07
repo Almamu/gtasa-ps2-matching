@@ -18,15 +18,15 @@ glabel func_00482AE0
     /* 382C74 00482AF4 0000828C */  lw         $v0, 0x0($a0)
     /* 382C78 00482AF8 2D80A000 */  daddu      $s0, $a1, $zero
     /* 382C7C 00482AFC 03000524 */  addiu      $a1, $zero, 0x3
-    /* 382C80 00482B00 6080060C */  jal        func_001A0180
+    /* 382C80 00482B00 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 382C84 00482B04 18054424 */   addiu     $a0, $v0, 0x518
     /* 382C88 00482B08 0000238E */  lw         $v1, 0x0($s1)
     /* 382C8C 00482B0C 04000524 */  addiu      $a1, $zero, 0x4
     /* 382C90 00482B10 2D884000 */  daddu      $s1, $v0, $zero
-    /* 382C94 00482B14 6080060C */  jal        func_001A0180
+    /* 382C94 00482B14 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 382C98 00482B18 18056424 */   addiu     $a0, $v1, 0x518
     /* 382C9C 00482B1C D805048E */  lw         $a0, 0x5D8($s0)
-    /* 382CA0 00482B20 3080060C */  jal        func_001A00C0
+    /* 382CA0 00482B20 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 382CA4 00482B24 2D804000 */   daddu     $s0, $v0, $zero
     /* 382CA8 00482B28 24182202 */  and        $v1, $s1, $v0
     /* 382CAC 00482B2C 2B180300 */  sltu       $v1, $zero, $v1

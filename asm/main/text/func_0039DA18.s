@@ -131,7 +131,7 @@ glabel func_0039DA18
     /* 29DD58 0039DBD8 0001A87F */  sq         $t0, 0x100($sp)
     /* 29DD5C 0039DBDC 1001A77F */  sq         $a3, 0x110($sp)
     /* 29DD60 0039DBE0 2001A37F */  sq         $v1, 0x120($sp)
-    /* 29DD64 0039DBE4 96D40C0C */  jal        func_00335258
+    /* 29DD64 0039DBE4 96D40C0C */  jal        RwMatrixMultiply
     /* 29DD68 0039DBE8 3001A27F */   sq        $v0, 0x130($sp)
     /* 29DD6C 0039DBEC 0400108E */  lw         $s0, 0x4($s0)
     /* 29DD70 0039DBF0 F3FF0016 */  bnez       $s0, .L0039DBC0
@@ -283,7 +283,7 @@ glabel func_0039DA18
   .L0039DE1C:
     /* 29DF9C 0039DE1C 4001A527 */  addiu      $a1, $sp, 0x140
     /* 29DFA0 0039DE20 2D206002 */  daddu      $a0, $s3, $zero
-    /* 29DFA4 0039DE24 96D40C0C */  jal        func_00335258
+    /* 29DFA4 0039DE24 96D40C0C */  jal        RwMatrixMultiply
     /* 29DFA8 0039DE28 2D30E002 */   daddu     $a2, $s7, $zero
     /* 29DFAC 0039DE2C 0400D08E */  lw         $s0, 0x4($s6)
     /* 29DFB0 0039DE30 26000052 */  beql       $s0, $zero, .L0039DECC
@@ -310,7 +310,7 @@ glabel func_0039DA18
     /* 29DFFC 0039DE7C 06002011 */  beqz       $t1, .L0039DE98
     /* 29E000 0039DE80 50000426 */   addiu     $a0, $s0, 0x50
     /* 29E004 0039DE84 2D286002 */  daddu      $a1, $s3, $zero
-    /* 29E008 0039DE88 96D40C0C */  jal        func_00335258
+    /* 29E008 0039DE88 96D40C0C */  jal        RwMatrixMultiply
     /* 29E00C 0039DE8C 2D30A003 */   daddu     $a2, $sp, $zero
     /* 29E010 0039DE90 0A000010 */  b          .L0039DEBC
     /* 29E014 0039DE94 03000292 */   lbu       $v0, 0x3($s0)

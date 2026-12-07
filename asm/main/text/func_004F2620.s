@@ -26,7 +26,7 @@ glabel func_004F2620
     /* 3F27D0 004F2650 1B006010 */  beqz       $v1, .L004F26C0
     /* 3F27D4 004F2654 2D200002 */   daddu     $a0, $s0, $zero
     /* 3F27D8 004F2658 60D38527 */  addiu      $a1, $gp, %gp_rel(D_00668550)
-    /* 3F27DC 004F265C 3247150C */  jal        func_00551CC8
+    /* 3F27DC 004F265C 3247150C */  jal        strncmp
     /* 3F27E0 004F2660 07000624 */   addiu     $a2, $zero, 0x7
     /* 3F27E4 004F2664 08004014 */  bnez       $v0, .L004F2688
     /* 3F27E8 004F2668 2D200002 */   daddu     $a0, $s0, $zero

@@ -22,9 +22,9 @@ glabel func_0089C510
     /* EBB4 0089C534 1000B17F */  sq         $s1, 0x10($sp)
     /* EBB8 0089C538 A471220C */  jal        func_0089C690
     /* EBBC 0089C53C 0000B07F */   sq        $s0, 0x0($sp)
-    /* EBC0 0089C540 8400033C */  lui        $v1, %hi(D_00847B60)
+    /* EBC0 0089C540 8400033C */  lui        $v1, %hi(m_SurfPropPtrTab__17CPlantSurfPropMgr)
     /* EBC4 0089C544 2D200000 */  daddu      $a0, $zero, $zero
-    /* EBC8 0089C548 607B6324 */  addiu      $v1, $v1, %lo(D_00847B60)
+    /* EBC8 0089C548 607B6324 */  addiu      $v1, $v1, %lo(m_SurfPropPtrTab__17CPlantSurfPropMgr)
     /* EBCC 0089C54C 00000000 */  nop
   .L0089C550:
     /* EBD0 0089C550 000060AC */  sw         $zero, 0x0($v1)
@@ -39,10 +39,10 @@ glabel func_0089C510
     /* EBF4 0089C574 1C0060AC */  sw         $zero, 0x1C($v1)
     /* EBF8 0089C578 F5FF4014 */  bnez       $v0, .L0089C550
     /* EBFC 0089C57C 20006324 */   addiu     $v1, $v1, 0x20
-    /* EC00 0089C580 8400023C */  lui        $v0, %hi(D_00847B60)
+    /* EC00 0089C580 8400023C */  lui        $v0, %hi(m_SurfPropPtrTab__17CPlantSurfPropMgr)
     /* EC04 0089C584 8400163C */  lui        $s6, %hi(D_00847E30)
     /* EC08 0089C588 80180400 */  sll        $v1, $a0, 2
-    /* EC0C 0089C58C 607B4224 */  addiu      $v0, $v0, %lo(D_00847B60)
+    /* EC0C 0089C58C 607B4224 */  addiu      $v0, $v0, %lo(m_SurfPropPtrTab__17CPlantSurfPropMgr)
     /* EC10 0089C590 21104300 */  addu       $v0, $v0, $v1
     /* EC14 0089C594 2DA80000 */  daddu      $s5, $zero, $zero
     /* EC18 0089C598 000040AC */  sw         $zero, 0x0($v0)
@@ -65,7 +65,7 @@ glabel func_0089C510
     /* EC54 0089C5D4 2D30A000 */  daddu      $a2, $a1, $zero
     /* EC58 0089C5D8 2D38A000 */  daddu      $a3, $a1, $zero
     /* EC5C 0089C5DC 2D40A000 */  daddu      $t0, $a1, $zero
-    /* EC60 0089C5E0 2C950A0C */  jal        func_002A54B0
+    /* EC60 0089C5E0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* EC64 0089C5E4 0C0000AE */   sw        $zero, 0xC($s0)
     /* EC68 0089C5E8 8C00A593 */  lbu        $a1, 0x8C($sp)
     /* EC6C 0089C5EC 01009426 */  addiu      $s4, $s4, 0x1

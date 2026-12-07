@@ -48,7 +48,7 @@ glabel func_0047A4C0
     /* 37A6C0 0047A540 8F004012 */  beqz       $s2, .L0047A780
     /* 37A6C4 0047A544 00000000 */   nop
     /* 37A6C8 0047A548 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 37A6CC 0047A54C E07E110C */  jal        func_0045FB80
+    /* 37A6CC 0047A54C E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 37A6D0 0047A550 04004424 */   addiu     $a0, $v0, 0x4
     /* 37A6D4 0047A554 0A004010 */  beqz       $v0, .L0047A580
     /* 37A6D8 0047A558 00000000 */   nop

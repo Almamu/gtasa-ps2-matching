@@ -13,12 +13,12 @@ glabel func_00111CB0
     /* 11E30 00111CB0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 11E34 00111CB4 6800053C */  lui        $a1, %hi(D_00679600)
     /* 11E38 00111CB8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 11E3C 00111CBC CC00848F */  lw         $a0, %gp_rel(D_0066B2BC)($gp)
-    /* 11E40 00111CC0 BEF40D0C */  jal        func_0037D2F8
+    /* 11E3C 00111CBC CC00848F */  lw         $a0, %gp_rel(pAmbient)($gp)
+    /* 11E40 00111CC0 BEF40D0C */  jal        RpLightSetColor
     /* 11E44 00111CC4 0096A524 */   addiu     $a1, $a1, %lo(D_00679600)
-    /* 11E48 00111CC8 D000848F */  lw         $a0, %gp_rel(D_0066B2C0)($gp)
+    /* 11E48 00111CC8 D000848F */  lw         $a0, %gp_rel(pDirect)($gp)
     /* 11E4C 00111CCC 6800053C */  lui        $a1, %hi(D_00679610)
-    /* 11E50 00111CD0 BEF40D0C */  jal        func_0037D2F8
+    /* 11E50 00111CD0 BEF40D0C */  jal        RpLightSetColor
     /* 11E54 00111CD4 1096A524 */   addiu     $a1, $a1, %lo(D_00679610)
     /* 11E58 00111CD8 0000BFDF */  ld         $ra, 0x0($sp)
     /* 11E5C 00111CDC 0800E003 */  jr         $ra

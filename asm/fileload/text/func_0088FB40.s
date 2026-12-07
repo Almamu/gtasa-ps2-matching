@@ -46,7 +46,7 @@ glabel func_0088FB40
     /* 2244 0088FBC4 802F0A0C */  jal        func_0028BE00
     /* 2248 0088FBC8 DC01A48F */   lw        $a0, 0x1DC($sp)
     /* 224C 0088FBCC 2D904000 */  daddu      $s2, $v0, $zero
-    /* 2250 0088FBD0 A858130C */  jal        func_004D62A0
+    /* 2250 0088FBD0 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2254 0088FBD4 B001A427 */   addiu     $a0, $sp, 0x1B0
     /* 2258 0088FBD8 040042AE */  sw         $v0, 0x4($s2)
     /* 225C 0088FBDC 2D204002 */  daddu      $a0, $s2, $zero
@@ -65,7 +65,7 @@ glabel func_0088FB40
     /* 2290 0088FC10 0480060C */  jal        func_001A0010
     /* 2294 0088FC14 4001A427 */   addiu     $a0, $sp, 0x140
     /* 2298 0088FC18 280042AE */  sw         $v0, 0x28($s2)
-    /* 229C 0088FC1C 3C80060C */  jal        func_001A00F0
+    /* 229C 0088FC1C 3C80060C */  jal        GetPedStatType__9CPedStatsFPc
     /* 22A0 0088FC20 2001A427 */   addiu     $a0, $sp, 0x120
     /* 22A4 0088FC24 2C0042AE */  sw         $v0, 0x2C($s2)
     /* 22A8 0088FC28 C000828F */  lw         $v0, 0xC0($gp) /* Failed to symbolize address 0x0066B2B0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

@@ -125,7 +125,7 @@ glabel func_0046CDB0
     /* 36D0D4 0046CF54 00000000 */   nop
     /* 36D0D8 0046CF58 03008010 */  beqz       $a0, .L0046CF68
     /* 36D0DC 0046CF5C 14004526 */   addiu     $a1, $s2, 0x14
-    /* 36D0E0 0046CF60 10AF0B0C */  jal        func_002EBC40
+    /* 36D0E0 0046CF60 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 36D0E4 0046CF64 00000000 */   nop
   .L0046CF68:
     /* 36D0E8 0046CF68 5C90090C */  jal        func_00264170

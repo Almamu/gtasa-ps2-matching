@@ -64,7 +64,7 @@ glabel func_003D5F20
     /* 2D616C 003D5FEC CC00A2AF */   sw        $v0, 0xCC($sp)
   .L003D5FF0:
     /* 2D6170 003D5FF0 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 2D6174 003D5FF4 96D40C0C */  jal        func_00335258
+    /* 2D6174 003D5FF4 96D40C0C */  jal        RwMatrixMultiply
     /* 2D6178 003D5FF8 10004526 */   addiu     $a1, $s2, 0x10
     /* 2D617C 003D5FFC 00000000 */  nop
   .L003D6000:

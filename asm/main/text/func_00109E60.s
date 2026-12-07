@@ -42,7 +42,7 @@ glabel func_00109E60
     /* A050 00109ED0 40180400 */  sll        $v1, $a0, 1
     /* A054 00109ED4 21186400 */  addu       $v1, $v1, $a0
     /* A058 00109ED8 C0180300 */  sll        $v1, $v1, 3
-    /* A05C 00109EDC FC30040C */  jal        func_0010C3F0
+    /* A05C 00109EDC FC30040C */  jal        Shutdown__19CAnimBlendHierarchyFv
     /* A060 00109EE0 21204300 */   addu      $a0, $v0, $v1
     /* A064 00109EE4 B800868F */  lw         $a2, %gp_rel(D_0066B2A8)($gp)
     /* A068 00109EE8 6700033C */  lui        $v1, %hi(D_00677EB0)

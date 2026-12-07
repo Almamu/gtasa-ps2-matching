@@ -43,7 +43,7 @@ glabel func_003C90F0
     /* 2C92E8 003C9168 2418E300 */  and        $v1, $a3, $v1
     /* 2C92EC 003C916C 25186600 */  or         $v1, $v1, $a2
     /* 2C92F0 003C9170 070023A2 */  sb         $v1, 0x7($s1)
-    /* 2C92F4 003C9174 7801040C */  jal        func_001005E0
+    /* 2C92F4 003C9174 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 2C92F8 003C9178 060022A2 */   sb        $v0, 0x6($s1)
     /* 2C92FC 003C917C 14000010 */  b          .L003C91D0
     /* 2C9300 003C9180 100022AE */   sw        $v0, 0x10($s1)
@@ -64,7 +64,7 @@ glabel func_003C90F0
     /* 2C9338 003C91B8 2418E300 */  and        $v1, $a3, $v1
     /* 2C933C 003C91BC 25186600 */  or         $v1, $v1, $a2
     /* 2C9340 003C91C0 070023A2 */  sb         $v1, 0x7($s1)
-    /* 2C9344 003C91C4 7801040C */  jal        func_001005E0
+    /* 2C9344 003C91C4 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 2C9348 003C91C8 060022A2 */   sb        $v0, 0x6($s1)
     /* 2C934C 003C91CC 100022AE */  sw         $v0, 0x10($s1)
   .L003C91D0:
@@ -109,7 +109,7 @@ glabel func_003C90F0
     /* 2C93DC 003C925C 00008244 */  mtc1       $v0, $f0
     /* 2C93E0 003C9260 21206400 */  addu       $a0, $v1, $a0
     /* 2C93E4 003C9264 FF000924 */  addiu      $t1, $zero, 0xFF
-    /* 2C93E8 003C9268 C0B2040C */  jal        func_0012CB00
+    /* 2C93E8 003C9268 C0B2040C */  jal        Set__8CColDiskFfRC7CVectorRC7CVectorfUcUcUc
     /* 2C93EC 003C926C 42030C46 */   mul.s     $f13, $f0, $f12
     /* 2C93F0 003C9270 3C341000 */  dsll32     $a2, $s0, 16
     /* 2C93F4 003C9274 03000324 */  addiu      $v1, $zero, 0x3

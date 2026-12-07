@@ -116,7 +116,7 @@ glabel func_001B2760
     /* B2A78 001B28F8 000000C6 */  lwc1       $f0, 0x0($s0)
     /* B2A7C 001B28FC 000040E6 */  swc1       $f0, 0x0($s2)
     /* B2A80 001B2900 0000C0C6 */  lwc1       $f0, 0x0($s6)
-    /* B2A84 001B2904 4C5B0F0C */  jal        func_003D6D30
+    /* B2A84 001B2904 4C5B0F0C */  jal        __ct__11FxPrtMult_cFv
     /* B2A88 001B2908 000020E6 */   swc1      $f0, 0x0($s1)
     /* B2A8C 001B290C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* B2A90 001B2910 C000A427 */  addiu      $a0, $sp, 0xC0
@@ -128,7 +128,7 @@ glabel func_001B2760
     /* B2AA8 001B2928 46630046 */  mov.s      $f13, $f12
     /* B2AAC 001B292C 86630046 */  mov.s      $f14, $f12
     /* B2AB0 001B2930 067C0046 */  mov.s      $f16, $f15
-    /* B2AB4 001B2934 585B0F0C */  jal        func_003D6D60
+    /* B2AB4 001B2934 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* B2AB8 001B2938 467C0046 */   mov.s     $f17, $f15
     /* B2ABC 001B293C C000A0C7 */  lwc1       $f0, 0xC0($sp)
     /* B2AC0 001B2940 993F033C */  lui        $v1, (0x3F99999A >> 16)

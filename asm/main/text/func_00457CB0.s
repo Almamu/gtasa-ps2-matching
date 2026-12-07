@@ -36,7 +36,7 @@ glabel func_00457CB0
     /* 357E84 00457D04 2D200002 */  daddu      $a0, $s0, $zero
     /* 357E88 00457D08 2D300000 */  daddu      $a2, $zero, $zero
     /* 357E8C 00457D0C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 357E90 00457D10 38B1040C */  jal        func_0012C4E0
+    /* 357E90 00457D10 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 357E94 00457D14 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 357E98 00457D18 2DA80000 */  daddu      $s5, $zero, $zero
   .L00457D1C:

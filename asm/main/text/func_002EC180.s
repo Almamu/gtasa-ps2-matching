@@ -40,9 +40,9 @@ glabel func_002EC180
     /* 1EC36C 002EC1EC 8100013C */  lui        $at, %hi(D_00814938)
     /* 1EC370 002EC1F0 70050C0C */  jal        func_003015C0
     /* 1EC374 002EC1F4 384922AC */   sw        $v0, %lo(D_00814938)($at)
-    /* 1EC378 002EC1F8 94C00B0C */  jal        func_002F0250
+    /* 1EC378 002EC1F8 94C00B0C */  jal        VolumetricCloudsInit__7CCloudsFv
     /* 1EC37C 002EC1FC DC0E80AF */   sw        $zero, %gp_rel(D_0066C0CC)($gp)
-    /* 1EC380 002EC200 ECC50B0C */  jal        func_002F17B0
+    /* 1EC380 002EC200 ECC50B0C */  jal        MovingFogInit__7CCloudsFv
     /* 1EC384 002EC204 00000000 */   nop
     /* 1EC388 002EC208 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1EC38C 002EC20C 0800E003 */  jr         $ra

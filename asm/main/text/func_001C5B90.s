@@ -18,7 +18,7 @@ glabel func_001C5B90
     /* C5D24 001C5BA4 2000B17F */  sq         $s1, 0x20($sp)
     /* C5D28 001C5BA8 1000B07F */  sq         $s0, 0x10($sp)
     /* C5D2C 001C5BAC 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* C5D30 001C5BB0 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* C5D30 001C5BB0 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* C5D34 001C5BB4 07008430 */  andi       $a0, $a0, 0x7
     /* C5D38 001C5BB8 67008314 */  bne        $a0, $v1, .L001C5D58
     /* C5D3C 001C5BBC 00000000 */   nop

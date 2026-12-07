@@ -74,7 +74,7 @@ glabel func_00475550
   .L00475634:
     /* 3757B4 00475634 B404228E */  lw         $v0, 0x4B4($s1)
     /* 3757B8 00475638 01000524 */  addiu      $a1, $zero, 0x1
-    /* 3757BC 0047563C C07F110C */  jal        func_0045FF00
+    /* 3757BC 0047563C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3757C0 00475640 04004424 */   addiu     $a0, $v0, 0x4
     /* 3757C4 00475644 2D984000 */  daddu      $s3, $v0, $zero
     /* 3757C8 00475648 09006012 */  beqz       $s3, .L00475670
@@ -92,7 +92,7 @@ glabel func_00475550
     /* 3757F4 00475674 00000000 */   nop
     /* 3757F8 00475678 05000012 */  beqz       $s0, .L00475690
     /* 3757FC 0047567C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 375800 00475680 08D5110C */  jal        func_00475420
+    /* 375800 00475680 08D5110C */  jal        AbortBecauseOfOtherDuck__15CTaskSimpleDuckFP4CPed
     /* 375804 00475684 2D282002 */   daddu     $a1, $s1, $zero
     /* 375808 00475688 0F000010 */  b          .L004756C8
     /* 37580C 0047568C B404248E */   lw        $a0, 0x4B4($s1)
@@ -197,7 +197,7 @@ glabel func_00475550
     /* 37596C 004757EC 0E004286 */  lh         $v0, 0xE($s2)
     /* 375970 004757F0 1B004018 */  blez       $v0, .L00475860
     /* 375974 004757F4 00000000 */   nop
-    /* 375978 004757F8 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 375978 004757F8 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 37597C 004757FC 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 375980 00475800 00188244 */  mtc1       $v0, $f3
     /* 375984 00475804 7A44033C */  lui        $v1, (0x447A0000 >> 16)
@@ -230,7 +230,7 @@ glabel func_00475550
     /* 3759E4 00475864 35004014 */  bnez       $v0, .L0047593C
     /* 3759E8 00475868 00000000 */   nop
     /* 3759EC 0047586C 1800248E */  lw         $a0, 0x18($s1)
-    /* 3759F0 00475870 3409040C */  jal        func_001024D0
+    /* 3759F0 00475870 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3759F4 00475874 0A000524 */   addiu     $a1, $zero, 0xA
     /* 3759F8 00475878 02004010 */  beqz       $v0, .L00475884
     /* 3759FC 0047587C 00C0033C */   lui       $v1, (0xC0000000 >> 16)
@@ -246,16 +246,16 @@ glabel func_00475550
     /* 375A1C 0047589C 1800248E */  lw         $a0, 0x18($s1)
     /* 375A20 004758A0 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 375A24 004758A4 00608244 */  mtc1       $v0, $f12
-    /* 375A28 004758A8 0820040C */  jal        func_00108020
+    /* 375A28 004758A8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 375A2C 004758AC 2D280000 */   daddu     $a1, $zero, $zero
     /* 375A30 004758B0 100042AE */  sw         $v0, 0x10($s2)
     /* 375A34 004758B4 4700053C */  lui        $a1, %hi(func_00475DB0)
     /* 375A38 004758B8 1000448E */  lw         $a0, 0x10($s2)
     /* 375A3C 004758BC B05DA524 */  addiu      $a1, $a1, %lo(func_00475DB0)
-    /* 375A40 004758C0 C82A040C */  jal        func_0010AB20
+    /* 375A40 004758C0 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 375A44 004758C4 2D304002 */   daddu     $a2, $s2, $zero
     /* 375A48 004758C8 1800248E */  lw         $a0, 0x18($s1)
-    /* 375A4C 004758CC 3409040C */  jal        func_001024D0
+    /* 375A4C 004758CC 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 375A50 004758D0 2D280002 */   daddu     $a1, $s0, $zero
     /* 375A54 004758D4 27004010 */  beqz       $v0, .L00475974
     /* 375A58 004758D8 00000000 */   nop
@@ -280,7 +280,7 @@ glabel func_00475550
     /* 375AA0 00475920 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 375AA4 00475924 00608244 */  mtc1       $v0, $f12
     /* 375AA8 00475928 2D280000 */  daddu      $a1, $zero, $zero
-    /* 375AAC 0047592C 0820040C */  jal        func_00108020
+    /* 375AAC 0047592C 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 375AB0 00475930 03000624 */   addiu     $a2, $zero, 0x3
     /* 375AB4 00475934 10000010 */  b          .L00475978
     /* 375AB8 00475938 24004392 */   lbu       $v1, 0x24($s2)

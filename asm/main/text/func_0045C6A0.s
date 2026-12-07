@@ -216,7 +216,7 @@ glabel func_0045C6A0
     /* 35CB2C 0045C9AC 400082A0 */  sb         $v0, 0x40($a0)
   .L0045C9B0:
     /* 35CB30 0045C9B0 1800048E */  lw         $a0, 0x18($s0)
-    /* 35CB34 0045C9B4 3409040C */  jal        func_001024D0
+    /* 35CB34 0045C9B4 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 35CB38 0045C9B8 02000524 */   addiu     $a1, $zero, 0x2
     /* 35CB3C 0045C9BC 08004010 */  beqz       $v0, .L0045C9E0
     /* 35CB40 0045C9C0 30000424 */   addiu     $a0, $zero, 0x30
@@ -224,7 +224,7 @@ glabel func_0045C6A0
     /* 35CB48 0045C9C8 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 35CB4C 0045C9CC 0C05058E */  lw         $a1, 0x50C($s0)
     /* 35CB50 0045C9D0 00608244 */  mtc1       $v0, $f12
-    /* 35CB54 0045C9D4 0820040C */  jal        func_00108020
+    /* 35CB54 0045C9D4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 35CB58 0045C9D8 2D300000 */   daddu     $a2, $zero, $zero
     /* 35CB5C 0045C9DC 30000424 */  addiu      $a0, $zero, 0x30
   .L0045C9E0:

@@ -28,7 +28,7 @@ glabel func_002C7FA0
     /* 1C815C 002C7FDC 2D888000 */  daddu      $s1, $a0, $zero
     /* 1C8160 002C7FE0 0000508C */  lw         $s0, 0x0($v0)
     /* 1C8164 002C7FE4 0400128E */  lw         $s2, 0x4($s0)
-    /* 1C8168 002C7FE8 A858130C */  jal        func_004D62A0
+    /* 1C8168 002C7FE8 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 1C816C 002C7FEC 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1C8170 002C7FF0 23005214 */  bne        $v0, $s2, .L002C8080
     /* 1C8174 002C7FF4 40181100 */   sll       $v1, $s1, 1
@@ -172,7 +172,7 @@ glabel func_002C7FA0
     /* 1C836C 002C81EC 00000000 */   nop
   .L002C81F0:
     /* 1C8370 002C81F0 0400128E */  lw         $s2, 0x4($s0)
-    /* 1C8374 002C81F4 A858130C */  jal        func_004D62A0
+    /* 1C8374 002C81F4 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 1C8378 002C81F8 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1C837C 002C81FC 7B00043C */  lui        $a0, %hi(D_007A8880)
     /* 1C8380 002C8200 040002AE */  sw         $v0, 0x4($s0)

@@ -16,7 +16,7 @@ glabel func_0015B200
     /* 5B38C 0015B20C 1000B17F */  sq         $s1, 0x10($sp)
     /* 5B390 0015B210 2D888000 */  daddu      $s1, $a0, $zero
     /* 5B394 0015B214 0000B07F */  sq         $s0, 0x0($sp)
-    /* 5B398 0015B218 8889050C */  jal        func_00162620
+    /* 5B398 0015B218 8889050C */  jal        GetDoorStatus__14CDamageManagerCF6eDoors
     /* 5B39C 0015B21C E0052426 */   addiu     $a0, $s1, 0x5E0
     /* 5B3A0 0015B220 02000324 */  addiu      $v1, $zero, 0x2
     /* 5B3A4 0015B224 06004310 */  beq        $v0, $v1, .L0015B240

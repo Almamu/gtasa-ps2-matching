@@ -36,7 +36,7 @@ glabel func_00241290
     /* 14146C 002412EC 2D280000 */  daddu      $a1, $zero, $zero
     /* 141470 002412F0 2D300000 */  daddu      $a2, $zero, $zero
     /* 141474 002412F4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 141478 002412F8 2C950A0C */  jal        func_002A54B0
+    /* 141478 002412F8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 14147C 002412FC FF000824 */   addiu     $t0, $zero, 0xFF
     /* 141480 00241300 E4A20A0C */  jal        func_002A8B90
     /* 141484 00241304 5C00A427 */   addiu     $a0, $sp, 0x5C

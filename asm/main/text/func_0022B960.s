@@ -65,7 +65,7 @@ glabel func_0022B960
     /* 12BBA4 0022BA24 3E000224 */  addiu      $v0, $zero, 0x3E
     /* 12BBA8 0022BA28 07006214 */  bne        $v1, $v0, .L0022BA48
     /* 12BBAC 0022BA2C 00000000 */   nop
-    /* 12BBB0 0022BA30 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* 12BBB0 0022BA30 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 12BBB4 0022BA34 E8A3838F */  lw         $v1, %gp_rel(D_006655D8)($gp)
     /* 12BBB8 0022BA38 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 12BBBC 0022BA3C 2B086200 */  sltu       $at, $v1, $v0

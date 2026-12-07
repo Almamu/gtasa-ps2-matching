@@ -120,7 +120,7 @@ glabel func_002DE400
     /* 1DE710 002DE590 15000692 */  lbu        $a2, 0x15($s0)
     /* 1DE714 002DE594 16000792 */  lbu        $a3, 0x16($s0)
     /* 1DE718 002DE598 17000892 */  lbu        $t0, 0x17($s0)
-    /* 1DE71C 002DE59C 2C950A0C */  jal        func_002A54B0
+    /* 1DE71C 002DE59C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1DE720 002DE5A0 4C00A427 */   addiu     $a0, $sp, 0x4C
     /* 1DE724 002DE5A4 7CA20A0C */  jal        func_002A89F0
     /* 1DE728 002DE5A8 4C00A427 */   addiu     $a0, $sp, 0x4C

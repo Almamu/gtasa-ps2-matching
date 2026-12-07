@@ -27,7 +27,7 @@ glabel func_004C6440
     /* 3C65F8 004C6478 0A004010 */  beqz       $v0, .L004C64A4
     /* 3C65FC 004C647C 00000000 */   nop
   .L004C6480:
-    /* 3C6600 004C6480 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 3C6600 004C6480 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3C6604 004C6484 07004014 */  bnez       $v0, .L004C64A4
     /* 3C6608 004C6488 2D204002 */   daddu     $a0, $s2, $zero
     /* 3C660C 004C648C 08000526 */  addiu      $a1, $s0, 0x8
@@ -121,7 +121,7 @@ glabel func_004C6440
     /* 3C6750 004C65D0 00000000 */   nop
     /* 3C6754 004C65D4 03008010 */  beqz       $a0, .L004C65E4
     /* 3C6758 004C65D8 2D280002 */   daddu     $a1, $s0, $zero
-    /* 3C675C 004C65DC 10AF0B0C */  jal        func_002EBC40
+    /* 3C675C 004C65DC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3C6760 004C65E0 00000000 */   nop
   .L004C65E4:
     /* 3C6764 004C65E4 4000A427 */  addiu      $a0, $sp, 0x40

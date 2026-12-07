@@ -39,7 +39,7 @@ glabel func_0044C2A0
     /* 34C480 0044C300 1000828C */  lw         $v0, 0x10($a0)
     /* 34C484 0044C304 04004014 */  bnez       $v0, .L0044C318
     /* 34C488 0044C308 00000000 */   nop
-    /* 34C48C 0044C30C EC30110C */  jal        func_0044C3B0
+    /* 34C48C 0044C30C EC30110C */  jal        StartAnim__18CTaskSimpleGiveCPRFP4CPed
     /* 34C490 0044C310 00000000 */   nop
     /* 34C494 0044C314 00000000 */  nop
   .L0044C318:

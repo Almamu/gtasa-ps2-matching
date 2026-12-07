@@ -34,7 +34,7 @@ glabel func_0010ED80
     /* EF54 0010EDD4 3400A0E4 */  swc1       $f0, 0x34($a1)
     /* EF58 0010EDD8 380080C4 */  lwc1       $f0, 0x38($a0)
     /* EF5C 0010EDDC 3800A0E4 */  swc1       $f0, 0x38($a1)
-    /* EF60 0010EDE0 74D50C08 */  j          func_003355D0
+    /* EF60 0010EDE0 74D50C08 */  j          RwMatrixUpdate
     /* EF64 0010EDE4 2D20A000 */   daddu     $a0, $a1, $zero
 endlabel func_0010ED80
     /* EF68 0010EDE8 00000000 */  nop

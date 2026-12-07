@@ -71,7 +71,7 @@ glabel func_002A5A10
     /* 1A5C68 002A5AE8 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 1A5C6C 002A5AEC 8C00A427 */  addiu      $a0, $sp, 0x8C
     /* 1A5C70 002A5AF0 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 1A5C74 002A5AF4 2C950A0C */  jal        func_002A54B0
+    /* 1A5C74 002A5AF4 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1A5C78 002A5AF8 2D38A000 */   daddu     $a3, $a1, $zero
     /* 1A5C7C 002A5AFC 7C00013C */  lui        $at, %hi(D_007C2460)
     /* 1A5C80 002A5B00 0040023C */  lui        $v0, (0x40000000 >> 16)

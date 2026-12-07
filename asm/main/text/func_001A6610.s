@@ -126,7 +126,7 @@ glabel func_001A6610
     /* A692C 001A67AC 849A060C */  jal        func_001A6A10
     /* A6930 001A67B0 00000000 */   nop
     /* A6934 001A67B4 21000010 */  b          .L001A683C
-    /* A6938 001A67B8 4809848F */   lw        $a0, %gp_rel(D_0066BB38)($gp)
+    /* A6938 001A67B8 4809848F */   lw        $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
   .L001A67BC:
     /* A693C 001A67BC B804238E */  lw         $v1, 0x4B8($s1)
     /* A6940 001A67C0 87006390 */  lbu        $v1, 0x87($v1)
@@ -163,7 +163,7 @@ glabel func_001A6610
   .L001A6834:
     /* A69B4 001A6834 870060A0 */  sb         $zero, 0x87($v1)
   .L001A6838:
-    /* A69B8 001A6838 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* A69B8 001A6838 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
   .L001A683C:
     /* A69BC 001A683C 06000324 */  addiu      $v1, $zero, 0x6
     /* A69C0 001A6840 1F008430 */  andi       $a0, $a0, 0x1F
@@ -207,20 +207,20 @@ glabel func_001A6610
     /* A6A44 001A68C4 2C00428C */  lw         $v0, 0x2C($v0)
     /* A6A48 001A68C8 09004018 */  blez       $v0, .L001A68F0
     /* A6A4C 001A68CC 06000424 */   addiu     $a0, $zero, 0x6
-    /* A6A50 001A68D0 3080060C */  jal        func_001A00C0
+    /* A6A50 001A68D0 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* A6A54 001A68D4 06000424 */   addiu     $a0, $zero, 0x6
     /* A6A58 001A68D8 18050426 */  addiu      $a0, $s0, 0x518
     /* A6A5C 001A68DC 04000524 */  addiu      $a1, $zero, 0x4
-    /* A6A60 001A68E0 6480060C */  jal        func_001A0190
+    /* A6A60 001A68E0 6480060C */  jal        SetAsAcquaintance__13CAcquaintanceFiUi
     /* A6A64 001A68E4 2D304000 */   daddu     $a2, $v0, $zero
     /* A6A68 001A68E8 07000010 */  b          .L001A6908
     /* A6A6C 001A68EC 00000000 */   nop
   .L001A68F0:
-    /* A6A70 001A68F0 3080060C */  jal        func_001A00C0
+    /* A6A70 001A68F0 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* A6A74 001A68F4 00000000 */   nop
     /* A6A78 001A68F8 18050426 */  addiu      $a0, $s0, 0x518
     /* A6A7C 001A68FC 04000524 */  addiu      $a1, $zero, 0x4
-    /* A6A80 001A6900 8880060C */  jal        func_001A0220
+    /* A6A80 001A6900 8880060C */  jal        ClearAsAcquaintance__13CAcquaintanceFiUi
     /* A6A84 001A6904 2D304000 */   daddu     $a2, $v0, $zero
   .L001A6908:
     /* A6A88 001A6908 2D182002 */  daddu      $v1, $s1, $zero

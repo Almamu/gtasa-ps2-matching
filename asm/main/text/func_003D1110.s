@@ -25,7 +25,7 @@ glabel func_003D1110
     /* 2D12BC 003D113C 066B0046 */  mov.s      $f12, $f13
   .L003D1140:
     /* 2D12C0 003D1140 08008424 */  addiu      $a0, $a0, 0x8
-    /* 2D12C4 003D1144 984D0F0C */  jal        func_003D3660
+    /* 2D12C4 003D1144 984D0F0C */  jal        GetVal__18FxInterpInfoU255_cFPff
     /* 2D12C8 003D1148 2000A527 */   addiu     $a1, $sp, 0x20
     /* 2D12CC 003D114C 2000A0C7 */  lwc1       $f0, 0x20($sp)
     /* 2D12D0 003D1150 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>

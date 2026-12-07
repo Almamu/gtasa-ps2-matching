@@ -39,7 +39,7 @@ glabel func_001D9330
     /* D9518 001D9398 6080090C */  jal        func_00260180
     /* D951C 001D939C 00000000 */   nop
     /* D9520 001D93A0 1400858E */  lw         $a1, 0x14($s4)
-    /* D9524 001D93A4 EC7E090C */  jal        func_0025FBB0
+    /* D9524 001D93A4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* D9528 001D93A8 04008426 */   addiu     $a0, $s4, 0x4
     /* D952C 001D93AC 00000000 */  nop
   .L001D93B0:

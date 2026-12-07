@@ -287,7 +287,7 @@ glabel func_0049D820
     /* 39DDB0 0049DC30 E802B6E7 */  swc1       $f22, 0x2E8($sp)
     /* 39DDB4 0049DC34 F4010224 */  addiu      $v0, $zero, 0x1F4
     /* 39DDB8 0049DC38 EC02B5E7 */  swc1       $f21, 0x2EC($sp)
-    /* 39DDBC 0049DC3C 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 39DDBC 0049DC3C 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 39DDC0 0049DC40 F002B4E7 */  swc1       $f20, 0x2F0($sp)
     /* 39DDC4 0049DC44 6200053C */  lui        $a1, %hi(D_00625C30)
     /* 39DDC8 0049DC48 0000A2FF */  sd         $v0, 0x0($sp)
@@ -295,7 +295,7 @@ glabel func_0049D820
     /* 39DDD0 0049DC50 06000224 */  addiu      $v0, $zero, 0x6
     /* 39DDD4 0049DC54 2D400002 */  daddu      $t0, $s0, $zero
     /* 39DDD8 0049DC58 0800A2FF */  sd         $v0, 0x8($sp)
-    /* 39DDDC 0049DC5C 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 39DDDC 0049DC5C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 39DDE0 0049DC60 01000224 */  addiu      $v0, $zero, 0x1
     /* 39DDE4 0049DC64 305CA524 */  addiu      $a1, $a1, %lo(D_00625C30)
     /* 39DDE8 0049DC68 1000A2FF */  sd         $v0, 0x10($sp)
@@ -738,7 +738,7 @@ glabel func_0049D820
     /* 39E434 0049E2B4 4800048E */  lw         $a0, 0x48($s0)
     /* 39E438 0049E2B8 03008010 */  beqz       $a0, .L0049E2C8
     /* 39E43C 0049E2BC 00000000 */   nop
-    /* 39E440 0049E2C0 10AF0B0C */  jal        func_002EBC40
+    /* 39E440 0049E2C0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 39E444 0049E2C4 48000526 */   addiu     $a1, $s0, 0x48
   .L0049E2C8:
     /* 39E448 0049E2C8 480000AE */  sw         $zero, 0x48($s0)
@@ -780,7 +780,7 @@ glabel func_0049D820
     /* 39E4D0 0049E350 4800048E */  lw         $a0, 0x48($s0)
     /* 39E4D4 0049E354 04008010 */  beqz       $a0, .L0049E368
     /* 39E4D8 0049E358 00000000 */   nop
-    /* 39E4DC 0049E35C 10AF0B0C */  jal        func_002EBC40
+    /* 39E4DC 0049E35C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 39E4E0 0049E360 48000526 */   addiu     $a1, $s0, 0x48
     /* 39E4E4 0049E364 00000000 */  nop
   .L0049E368:
@@ -1061,7 +1061,7 @@ glabel func_0049D820
     /* 39E8E8 0049E768 4800248E */  lw         $a0, 0x48($s1)
     /* 39E8EC 0049E76C 04008010 */  beqz       $a0, .L0049E780
     /* 39E8F0 0049E770 00000000 */   nop
-    /* 39E8F4 0049E774 10AF0B0C */  jal        func_002EBC40
+    /* 39E8F4 0049E774 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 39E8F8 0049E778 48002526 */   addiu     $a1, $s1, 0x48
     /* 39E8FC 0049E77C 00000000 */  nop
   .L0049E780:
@@ -1242,9 +1242,9 @@ glabel func_0049D820
     /* 39EB80 0049EA00 F4DD070C */  jal        func_001F77D0
     /* 39EB84 0049EA04 04000524 */   addiu     $a1, $zero, 0x4
     /* 39EB88 0049EA08 7000013C */  lui        $at, %hi(D_006FE0B8)
-    /* 39EB8C 0049EA0C 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 39EB8C 0049EA0C 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 39EB90 0049EA10 B8E020C4 */  lwc1       $f0, %lo(D_006FE0B8)($at)
-    /* 39EB94 0049EA14 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 39EB94 0049EA14 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 39EB98 0049EA18 3803A527 */  addiu      $a1, $sp, 0x338
     /* 39EB9C 0049EA1C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39EBA0 0049EA20 B4E021C4 */  lwc1       $f1, %lo(D_006FE0B4)($at)
@@ -2394,10 +2394,10 @@ glabel func_0049D820
     /* 39FBF4 0049FA74 16002010 */  beqz       $at, .L0049FAD0
     /* 39FBF8 0049FA78 00000000 */   nop
     /* 39FBFC 0049FA7C 3C2C0200 */  dsll32     $a1, $v0, 16
-    /* 39FC00 0049FA80 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 39FC00 0049FA80 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 39FC04 0049FA84 3F2C0500 */  dsra32     $a1, $a1, 16
     /* 39FC08 0049FA88 747D0A0C */  jal        func_0029F5D0
-    /* 39FC0C 0049FA8C B00A8424 */   addiu     $a0, $a0, %lo(D_007C0AB0)
+    /* 39FC0C 0049FA8C B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 39FC10 0049FA90 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 39FC14 0049FA94 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 39FC18 0049FA98 3803A0E7 */  swc1       $f0, 0x338($sp)

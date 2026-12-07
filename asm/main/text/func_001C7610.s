@@ -14,7 +14,7 @@ glabel func_001C7610
     /* C7794 001C7614 1000BFFF */  sd         $ra, 0x10($sp)
     /* C7798 001C7618 0000B07F */  sq         $s0, 0x0($sp)
     /* C779C 001C761C 20008594 */  lhu        $a1, 0x20($a0)
-    /* C77A0 001C7620 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* C77A0 001C7620 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* C77A4 001C7624 21186500 */  addu       $v1, $v1, $a1
     /* C77A8 001C7628 03006330 */  andi       $v1, $v1, 0x3
     /* C77AC 001C762C 12006014 */  bnez       $v1, .L001C7678
@@ -65,7 +65,7 @@ glabel func_001C7610
     /* C7854 001C76D4 00000000 */  nop
   .L001C76D8:
     /* C7858 001C76D8 333F023C */  lui        $v0, (0x3F333333 >> 16)
-    /* C785C 001C76DC 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* C785C 001C76DC 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* C7860 001C76E0 33334234 */  ori        $v0, $v0, (0x3F333333 & 0xFFFF)
     /* C7864 001C76E4 00088244 */  mtc1       $v0, $f1
     /* C7868 001C76E8 00000000 */  nop
@@ -88,7 +88,7 @@ glabel func_001C7610
     /* C78A0 001C7720 36180246 */  c.le.s     $f3, $f2
     /* C78A4 001C7724 12000145 */  bc1t       .L001C7770
     /* C78A8 001C7728 00000000 */   nop
-    /* C78AC 001C772C 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* C78AC 001C772C 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* C78B0 001C7730 4C3D023C */  lui        $v0, (0x3D4CCCCD >> 16)
     /* C78B4 001C7734 CDCC4234 */  ori        $v0, $v0, (0x3D4CCCCD & 0xFFFF)
     /* C78B8 001C7738 00088244 */  mtc1       $v0, $f1

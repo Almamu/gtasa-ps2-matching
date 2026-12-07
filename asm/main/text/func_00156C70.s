@@ -21,7 +21,7 @@ glabel func_00156C70
     /* 56E10 00156C90 2D88C000 */  daddu      $s1, $a2, $zero
     /* 56E14 00156C94 2D80E000 */  daddu      $s0, $a3, $zero
     /* 56E18 00156C98 E0056426 */  addiu      $a0, $s3, 0x5E0
-    /* 56E1C 00156C9C 8889050C */  jal        func_00162620
+    /* 56E1C 00156C9C 8889050C */  jal        GetDoorStatus__14CDamageManagerCF6eDoors
     /* 56E20 00156CA0 2D282002 */   daddu     $a1, $s1, $zero
     /* 56E24 00156CA4 FF004330 */  andi       $v1, $v0, 0xFF
     /* 56E28 00156CA8 04000624 */  addiu      $a2, $zero, 0x4
@@ -62,7 +62,7 @@ glabel func_00156C70
   .L00156D28:
     /* 56EA8 00156D28 2D282002 */  daddu      $a1, $s1, $zero
     /* 56EAC 00156D2C E0056426 */  addiu      $a0, $s3, 0x5E0
-    /* 56EB0 00156D30 6889050C */  jal        func_001625A0
+    /* 56EB0 00156D30 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 56EB4 00156D34 04000624 */   addiu     $a2, $zero, 0x4
     /* 56EB8 00156D38 80101200 */  sll        $v0, $s2, 2
     /* 56EBC 00156D3C 2D206002 */  daddu      $a0, $s3, $zero

@@ -113,7 +113,7 @@ glabel func_0020C310
     /* 10C618 0020C498 01000524 */  addiu      $a1, $zero, 0x1
     /* 10C61C 0020C49C A0012DC6 */  lwc1       $f13, 0x1A0($s1)
     /* 10C620 0020C4A0 A4012EC6 */  lwc1       $f14, 0x1A4($s1)
-    /* 10C624 0020C4A4 6003060C */  jal        func_00180D80
+    /* 10C624 0020C4A4 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 10C628 0020C4A8 2D300000 */   daddu     $a2, $zero, $zero
     /* 10C62C 0020C4AC 32004010 */  beqz       $v0, .L0020C578
     /* 10C630 0020C4B0 00000000 */   nop

@@ -58,7 +58,7 @@ glabel func_00444EB0
     /* 3450D8 00444F58 03000624 */  addiu      $a2, $zero, 0x3
     /* 3450DC 00444F5C B404828E */  lw         $v0, 0x4B4($s4)
     /* 3450E0 00444F60 2D380000 */  daddu      $a3, $zero, $zero
-    /* 3450E4 00444F64 9C7E110C */  jal        func_0045FA70
+    /* 3450E4 00444F64 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 3450E8 00444F68 04004424 */   addiu     $a0, $v0, 0x4
     /* 3450EC 00444F6C 8000A427 */  addiu      $a0, $sp, 0x80
     /* 3450F0 00444F70 A0E2100C */  jal        func_00438A80
@@ -96,7 +96,7 @@ glabel func_00444EB0
     /* 345168 00444FE8 B404828E */  lw         $v0, 0x4B4($s4)
     /* 34516C 00444FEC 03000624 */  addiu      $a2, $zero, 0x3
     /* 345170 00444FF0 2D380000 */  daddu      $a3, $zero, $zero
-    /* 345174 00444FF4 9C7E110C */  jal        func_0045FA70
+    /* 345174 00444FF4 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 345178 00444FF8 04004424 */   addiu     $a0, $v0, 0x4
   .L00444FFC:
     /* 34517C 00444FFC 6804648E */  lw         $a0, 0x468($s3)
@@ -106,11 +106,11 @@ glabel func_00444EB0
     /* 34518C 0044500C 02000224 */  addiu      $v0, $zero, 0x2
     /* 345190 00445010 07006210 */  beq        $v1, $v0, .L00445030
     /* 345194 00445014 00000000 */   nop
-    /* 345198 00445018 3080060C */  jal        func_001A00C0
+    /* 345198 00445018 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 34519C 0044501C D805848C */   lw        $a0, 0x5D8($a0)
     /* 3451A0 00445020 2D304000 */  daddu      $a2, $v0, $zero
     /* 3451A4 00445024 18058426 */  addiu      $a0, $s4, 0x518
-    /* 3451A8 00445028 6480060C */  jal        func_001A0190
+    /* 3451A8 00445028 6480060C */  jal        SetAsAcquaintance__13CAcquaintanceFiUi
     /* 3451AC 0044502C 2D280000 */   daddu     $a1, $zero, $zero
   .L00445030:
     /* 3451B0 00445030 6804628E */  lw         $v0, 0x468($s3)
@@ -120,12 +120,12 @@ glabel func_00444EB0
     /* 3451C0 00445040 02000224 */  addiu      $v0, $zero, 0x2
     /* 3451C4 00445044 08006210 */  beq        $v1, $v0, .L00445068
     /* 3451C8 00445048 00000000 */   nop
-    /* 3451CC 0044504C 3080060C */  jal        func_001A00C0
+    /* 3451CC 0044504C 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 3451D0 00445050 D805848E */   lw        $a0, 0x5D8($s4)
     /* 3451D4 00445054 2D304000 */  daddu      $a2, $v0, $zero
     /* 3451D8 00445058 2D280000 */  daddu      $a1, $zero, $zero
     /* 3451DC 0044505C 6804628E */  lw         $v0, 0x468($s3)
-    /* 3451E0 00445060 6480060C */  jal        func_001A0190
+    /* 3451E0 00445060 6480060C */  jal        SetAsAcquaintance__13CAcquaintanceFiUi
     /* 3451E4 00445064 18054424 */   addiu     $a0, $v0, 0x518
   .L00445068:
     /* 3451E8 00445068 2D880000 */  daddu      $s1, $zero, $zero
@@ -141,11 +141,11 @@ glabel func_00444EB0
     /* 345208 00445088 02000224 */  addiu      $v0, $zero, 0x2
     /* 34520C 0044508C 07006210 */  beq        $v1, $v0, .L004450AC
     /* 345210 00445090 00000000 */   nop
-    /* 345214 00445094 3080060C */  jal        func_001A00C0
+    /* 345214 00445094 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 345218 00445098 D805048E */   lw        $a0, 0x5D8($s0)
     /* 34521C 0044509C 2D304000 */  daddu      $a2, $v0, $zero
     /* 345220 004450A0 18058426 */  addiu      $a0, $s4, 0x518
-    /* 345224 004450A4 6480060C */  jal        func_001A0190
+    /* 345224 004450A4 6480060C */  jal        SetAsAcquaintance__13CAcquaintanceFiUi
     /* 345228 004450A8 2D280000 */   daddu     $a1, $zero, $zero
   .L004450AC:
     /* 34522C 004450AC 0B000012 */  beqz       $s0, .L004450DC
@@ -154,11 +154,11 @@ glabel func_00444EB0
     /* 345238 004450B8 02000224 */  addiu      $v0, $zero, 0x2
     /* 34523C 004450BC 07006210 */  beq        $v1, $v0, .L004450DC
     /* 345240 004450C0 00000000 */   nop
-    /* 345244 004450C4 3080060C */  jal        func_001A00C0
+    /* 345244 004450C4 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 345248 004450C8 D805848E */   lw        $a0, 0x5D8($s4)
     /* 34524C 004450CC 18050426 */  addiu      $a0, $s0, 0x518
     /* 345250 004450D0 2D304000 */  daddu      $a2, $v0, $zero
-    /* 345254 004450D4 6480060C */  jal        func_001A0190
+    /* 345254 004450D4 6480060C */  jal        SetAsAcquaintance__13CAcquaintanceFiUi
     /* 345258 004450D8 2D280000 */   daddu     $a1, $zero, $zero
   .L004450DC:
     /* 34525C 004450DC 01003126 */  addiu      $s1, $s1, 0x1

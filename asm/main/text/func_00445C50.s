@@ -47,7 +47,7 @@ glabel func_00445C50
     /* 345E50 00445CD0 2D804000 */   daddu     $s0, $v0, $zero
     /* 345E54 00445CD4 00000000 */  nop
   .L00445CD8:
-    /* 345E58 00445CD8 4C14090C */  jal        func_00245130
+    /* 345E58 00445CD8 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 345E5C 00445CDC 98052CC6 */   lwc1      $f12, 0x598($s1)
     /* 345E60 00445CE0 C93F023C */  lui        $v0, (0x3FC90FDB >> 16)
     /* 345E64 00445CE4 2D204002 */  daddu      $a0, $s2, $zero

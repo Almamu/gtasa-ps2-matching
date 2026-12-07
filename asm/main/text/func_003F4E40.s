@@ -620,12 +620,12 @@ glabel func_003F4E40
     /* 2F586C 003F56EC 24004012 */  beqz       $s2, .L003F5780
     /* 2F5870 003F56F0 00000000 */   nop
     /* 2F5874 003F56F4 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 2F5878 003F56F8 E07E110C */  jal        func_0045FB80
+    /* 2F5878 003F56F8 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2F587C 003F56FC 04004424 */   addiu     $a0, $v0, 0x4
     /* 2F5880 003F5700 1F004010 */  beqz       $v0, .L003F5780
     /* 2F5884 003F5704 00000000 */   nop
     /* 2F5888 003F5708 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 2F588C 003F570C E07E110C */  jal        func_0045FB80
+    /* 2F588C 003F570C E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2F5890 003F5710 04004424 */   addiu     $a0, $v0, 0x4
     /* 2F5894 003F5714 0000598C */  lw         $t9, 0x0($v0)
     /* 2F5898 003F5718 1800398F */  lw         $t9, 0x18($t9)
@@ -640,7 +640,7 @@ glabel func_003F4E40
     /* 2F58BC 003F573C 0A000012 */  beqz       $s0, .L003F5768
     /* 2F58C0 003F5740 00000000 */   nop
     /* 2F58C4 003F5744 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 2F58C8 003F5748 E07E110C */  jal        func_0045FB80
+    /* 2F58C8 003F5748 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2F58CC 003F574C 04004424 */   addiu     $a0, $v0, 0x4
     /* 2F58D0 003F5750 1000478C */  lw         $a3, 0x10($v0)
     /* 2F58D4 003F5754 2D200002 */  daddu      $a0, $s0, $zero
@@ -791,7 +791,7 @@ glabel func_003F4E40
     /* 2F5AE4 003F5964 00000000 */   nop
     /* 2F5AE8 003F5968 0000A28E */  lw         $v0, 0x0($s5)
     /* 2F5AEC 003F596C 1800448C */  lw         $a0, 0x18($v0)
-    /* 2F5AF0 003F5970 3409040C */  jal        func_001024D0
+    /* 2F5AF0 003F5970 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 2F5AF4 003F5974 2D28C000 */   daddu     $a1, $a2, $zero
     /* 2F5AF8 003F5978 06004014 */  bnez       $v0, .L003F5994
     /* 2F5AFC 003F597C 00000000 */   nop
@@ -820,7 +820,7 @@ glabel func_003F4E40
     /* 2F5B50 003F59D0 0000A28E */  lw         $v0, 0x0($s5)
     /* 2F5B54 003F59D4 2800858E */  lw         $a1, 0x28($s4)
     /* 2F5B58 003F59D8 1800448C */  lw         $a0, 0x18($v0)
-    /* 2F5B5C 003F59DC 0820040C */  jal        func_00108020
+    /* 2F5B5C 003F59DC 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 2F5B60 003F59E0 30008CC6 */   lwc1      $f12, 0x30($s4)
     /* 2F5B64 003F59E4 340080C6 */  lwc1       $f0, 0x34($s4)
     /* 2F5B68 003F59E8 2D204000 */  daddu      $a0, $v0, $zero

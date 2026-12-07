@@ -18,13 +18,13 @@ glabel func_004B3210
     /* 3B33A4 004B3224 2D888000 */  daddu      $s1, $a0, $zero
     /* 3B33A8 004B3228 1800C214 */  bne        $a2, $v0, .L004B328C
     /* 3B33AC 004B322C 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3B33B0 004B3230 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3B33B0 004B3230 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3B33B4 004B3234 CCEB130C */  jal        func_004FAF30
-    /* 3B33B8 004B3238 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 3B33B8 004B3238 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 3B33BC 004B323C 05004010 */  beqz       $v0, .L004B3254
-    /* 3B33C0 004B3240 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 3B33C0 004B3240 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 3B33C4 004B3244 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3B33C8 004B3248 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 3B33C8 004B3248 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3B33CC 004B324C F8EB130C */  jal        func_004FAFE0
     /* 3B33D0 004B3250 FA000624 */   addiu     $a2, $zero, 0xFA
   .L004B3254:
@@ -32,11 +32,11 @@ glabel func_004B3210
     /* 3B33D8 004B3258 0A006010 */  beqz       $v1, .L004B3284
     /* 3B33DC 004B325C 01000224 */   addiu     $v0, $zero, 0x1
     /* 3B33E0 004B3260 7AC4023C */  lui        $v0, (0xC47A0000 >> 16)
-    /* 3B33E4 004B3264 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 3B33E4 004B3264 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3B33E8 004B3268 180062AC */  sw         $v0, 0x18($v1)
-    /* 3B33EC 004B326C D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
+    /* 3B33EC 004B326C D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3B33F0 004B3270 1400248E */  lw         $a0, 0x14($s1)
-    /* 3B33F4 004B3274 C82A040C */  jal        func_0010AB20
+    /* 3B33F4 004B3274 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3B33F8 004B3278 2D300000 */   daddu     $a2, $zero, $zero
     /* 3B33FC 004B327C 140020AE */  sw         $zero, 0x14($s1)
     /* 3B3400 004B3280 01000224 */  addiu      $v0, $zero, 0x1

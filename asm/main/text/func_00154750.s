@@ -16,9 +16,9 @@ glabel func_00154750
     /* 548DC 0015475C 2B180400 */  sltu       $v1, $zero, $a0
     /* 548E0 00154760 07006010 */  beqz       $v1, .L00154780
     /* 548E4 00154764 00000000 */   nop
-    /* 548E8 00154768 48F80D0C */  jal        func_0037E120
+    /* 548E8 00154768 48F80D0C */  jal        RpMaterialSetTexture
     /* 548EC 0015476C DC01858F */   lw        $a1, %gp_rel(D_0066B3CC)($gp)
-    /* 548F0 00154770 64190D0C */  jal        func_00346590
+    /* 548F0 00154770 64190D0C */  jal        RwTextureDestroy
     /* 548F4 00154774 DC01848F */   lw        $a0, %gp_rel(D_0066B3CC)($gp)
     /* 548F8 00154778 DC0180AF */  sw         $zero, %gp_rel(D_0066B3CC)($gp)
     /* 548FC 0015477C 00000000 */  nop

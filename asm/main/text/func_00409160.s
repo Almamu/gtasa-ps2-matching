@@ -22,7 +22,7 @@ glabel func_00409160
     /* 309304 00409184 80100200 */  sll        $v0, $v0, 2
     /* 309308 00409188 2110A200 */  addu       $v0, $a1, $v0
     /* 30930C 0040918C E005448C */  lw         $a0, 0x5E0($v0)
-    /* 309310 00409190 2C04050C */  jal        func_001410B0
+    /* 309310 00409190 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 309314 00409194 01000524 */   addiu     $a1, $zero, 0x1
     /* 309318 00409198 09002392 */  lbu        $v1, 0x9($s1)
     /* 30931C 0040919C 09006014 */  bnez       $v1, .L004091C4
@@ -31,7 +31,7 @@ glabel func_00409160
     /* 309328 004091A8 8041033C */  lui        $v1, (0x41800000 >> 16)
     /* 30932C 004091AC 1C00458C */  lw         $a1, 0x1C($v0)
     /* 309330 004091B0 00608344 */  mtc1       $v1, $f12
-    /* 309334 004091B4 0820040C */  jal        func_00108020
+    /* 309334 004091B4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 309338 004091B8 E4000624 */   addiu     $a2, $zero, 0xE4
     /* 30933C 004091BC 7C000010 */  b          .L004093B0
     /* 309340 004091C0 0C0022AE */   sw        $v0, 0xC($s1)
@@ -158,7 +158,7 @@ glabel func_00409160
     /* 3094F8 00409378 7A44033C */  lui        $v1, (0x447A0000 >> 16)
     /* 3094FC 0040937C 1C00458C */  lw         $a1, 0x1C($v0)
     /* 309500 00409380 00608344 */  mtc1       $v1, $f12
-    /* 309504 00409384 0820040C */  jal        func_00108020
+    /* 309504 00409384 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 309508 00409388 E6000624 */   addiu     $a2, $zero, 0xE6
     /* 30950C 0040938C 08000010 */  b          .L004093B0
     /* 309510 00409390 0C0022AE */   sw        $v0, 0xC($s1)
@@ -167,14 +167,14 @@ glabel func_00409160
     /* 309518 00409398 7A44033C */  lui        $v1, (0x447A0000 >> 16)
     /* 30951C 0040939C 1C00458C */  lw         $a1, 0x1C($v0)
     /* 309520 004093A0 00608344 */  mtc1       $v1, $f12
-    /* 309524 004093A4 0820040C */  jal        func_00108020
+    /* 309524 004093A4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 309528 004093A8 E5000624 */   addiu     $a2, $zero, 0xE5
     /* 30952C 004093AC 0C0022AE */  sw         $v0, 0xC($s1)
   .L004093B0:
     /* 309530 004093B0 0C00248E */  lw         $a0, 0xC($s1)
     /* 309534 004093B4 4100053C */  lui        $a1, %hi(func_004093E0)
     /* 309538 004093B8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30953C 004093BC D02A040C */  jal        func_0010AB40
+    /* 30953C 004093BC D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 309540 004093C0 E093A524 */   addiu     $a1, $a1, %lo(func_004093E0)
     /* 309544 004093C4 2000BFDF */  ld         $ra, 0x20($sp)
     /* 309548 004093C8 1000B17B */  lq         $s1, 0x10($sp)

@@ -284,7 +284,7 @@ glabel func_001CBEE0
     /* CC464 001CC2E4 8800A2E7 */  swc1       $f2, 0x88($sp)
     /* CC468 001CC2E8 8000A0E7 */  swc1       $f0, 0x80($sp)
     /* CC46C 001CC2EC 0000A0FF */  sd         $zero, 0x0($sp)
-    /* CC470 001CC2F0 A4140A0C */  jal        func_00285290
+    /* CC470 001CC2F0 A4140A0C */  jal        FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* CC474 001CC2F4 0800A0FF */   sd        $zero, 0x8($sp)
     /* CC478 001CC2F8 CE00A287 */  lh         $v0, 0xCE($sp)
     /* CC47C 001CC2FC 26104000 */  xor        $v0, $v0, $zero
@@ -347,10 +347,10 @@ glabel func_001CBEE0
     /* CC550 001CC3D0 080040E4 */   swc1      $f0, 0x8($v0)
     /* CC554 001CC3D4 00000000 */  nop
   .L001CC3D8:
-    /* CC558 001CC3D8 9AEC140C */  jal        func_0053B268
+    /* CC558 001CC3D8 9AEC140C */  jal        sinf
     /* CC55C 001CC3DC 10002CC6 */   lwc1      $f12, 0x10($s1)
     /* CC560 001CC3E0 10002CC6 */  lwc1       $f12, 0x10($s1)
-    /* CC564 001CC3E4 CEEB140C */  jal        func_0053AF38
+    /* CC564 001CC3E4 CEEB140C */  jal        cosf
     /* CC568 001CC3E8 86050046 */   mov.s     $f22, $f0
     /* CC56C 001CC3EC 7000A0E7 */  swc1       $f0, 0x70($sp)
     /* CC570 001CC3F0 7800A0AF */  sw         $zero, 0x78($sp)
@@ -437,7 +437,7 @@ glabel func_001CBEE0
     /* CC69C 001CC51C 6800A2E7 */  swc1       $f2, 0x68($sp)
     /* CC6A0 001CC520 6000A0E7 */  swc1       $f0, 0x60($sp)
     /* CC6A4 001CC524 0000A0FF */  sd         $zero, 0x0($sp)
-    /* CC6A8 001CC528 A4140A0C */  jal        func_00285290
+    /* CC6A8 001CC528 A4140A0C */  jal        FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* CC6AC 001CC52C 0800A0FF */   sd        $zero, 0x8($sp)
     /* CC6B0 001CC530 CE00A287 */  lh         $v0, 0xCE($sp)
     /* CC6B4 001CC534 26104000 */  xor        $v0, $v0, $zero

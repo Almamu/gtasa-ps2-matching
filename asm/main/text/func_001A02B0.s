@@ -12,7 +12,7 @@ nonmatching func_001A02B0, 0x70
 glabel func_001A02B0
     /* A0430 001A02B0 80180500 */  sll        $v1, $a1, 2
     /* A0434 001A02B4 21186500 */  addu       $v1, $v1, $a1
-    /* A0438 001A02B8 F802858F */  lw         $a1, %gp_rel(D_0066B4E8)($gp)
+    /* A0438 001A02B8 F802858F */  lw         $a1, %gp_rel(ms_apPedTypes__8CPedType)($gp)
     /* A043C 001A02BC 80380300 */  sll        $a3, $v1, 2
     /* A0440 001A02C0 80180400 */  sll        $v1, $a0, 2
     /* A0444 001A02C4 2148A700 */  addu       $t1, $a1, $a3

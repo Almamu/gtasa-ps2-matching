@@ -18,7 +18,7 @@ glabel func_0065ABE0
     /* 55AD74 0065ABF4 20DCA524 */  addiu      $a1, $a1, %lo(func_0050DC20)
     /* 55AD78 0065ABF8 2D300000 */  daddu      $a2, $zero, $zero
     /* 55AD7C 0065ABFC 1C000724 */  addiu      $a3, $zero, 0x1C
-    /* 55AD80 0065AC00 1859150C */  jal        func_00556460
+    /* 55AD80 0065AC00 1859150C */  jal        __construct_array
     /* 55AD84 0065AC04 64000824 */   addiu     $t0, $zero, 0x64
     /* 55AD88 0065AC08 DC1580AF */  sw         $zero, %gp_rel(D_0066C7CC)($gp)
     /* 55AD8C 0065AC0C 0000BFDF */  ld         $ra, 0x0($sp)

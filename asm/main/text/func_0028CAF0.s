@@ -34,9 +34,9 @@ glabel func_0028CAF0
     /* 18CCC0 0028CB40 2C00578C */  lw         $s7, 0x2C($v0)
     /* 18CCC4 0028CB44 2043040C */  jal        func_00110C80
     /* 18CCC8 0028CB48 2D200002 */   daddu     $a0, $s0, $zero
-    /* 18CCCC 0028CB4C 72D40C0C */  jal        func_003351C8
+    /* 18CCCC 0028CB4C 72D40C0C */  jal        RwMatrixCreate
     /* 18CCD0 0028CB50 2DB04000 */   daddu     $s6, $v0, $zero
-    /* 18CCD4 0028CB54 72D40C0C */  jal        func_003351C8
+    /* 18CCD4 0028CB54 72D40C0C */  jal        RwMatrixCreate
     /* 18CCD8 0028CB58 2DA84000 */   daddu     $s5, $v0, $zero
     /* 18CCDC 0028CB5C 2DA04000 */  daddu      $s4, $v0, $zero
     /* 18CCE0 0028CB60 2D20A002 */  daddu      $a0, $s5, $zero
@@ -175,7 +175,7 @@ glabel func_0028CAF0
     /* 18CEF0 0028CD70 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 18CEF4 0028CD74 00608244 */  mtc1       $v0, $f12
     /* 18CEF8 0028CD78 C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 18CEFC 0028CD7C 30B1040C */  jal        func_0012C4C0
+    /* 18CEFC 0028CD7C 30B1040C */  jal        Set__7CSphereFfRC7CVector
     /* 18CF00 0028CD80 18006424 */   addiu     $a0, $v1, 0x18
     /* 18CF04 0028CD84 C000A1C7 */  lwc1       $f1, 0xC0($sp)
     /* 18CF08 0028CD88 993F023C */  lui        $v0, (0x3F99999A >> 16)
@@ -197,7 +197,7 @@ glabel func_0028CAF0
     /* 18CF48 0028CDC8 A800A1E7 */  swc1       $f1, 0xA8($sp)
     /* 18CF4C 0028CDCC B800A0E7 */  swc1       $f0, 0xB8($sp)
     /* 18CF50 0028CDD0 3400C48F */  lw         $a0, 0x34($fp)
-    /* 18CF54 0028CDD4 347B040C */  jal        func_0011ECD0
+    /* 18CF54 0028CDD4 347B040C */  jal        Set__4CBoxFRC7CVectorRC7CVector
     /* 18CF58 0028CDD8 A000A627 */   addiu     $a2, $sp, 0xA0
     /* 18CF5C 0028CDDC 64D40C0C */  jal        func_00335190
     /* 18CF60 0028CDE0 2D20A002 */   daddu     $a0, $s5, $zero

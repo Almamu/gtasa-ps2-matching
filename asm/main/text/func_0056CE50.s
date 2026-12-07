@@ -40,7 +40,7 @@ glabel func_0056CE50
     /* 46D034 0056CEB4 3F140200 */  dsra32     $v0, $v0, 16
     /* 46D038 0056CEB8 03004018 */  blez       $v0, .L0056CEC8
     /* 46D03C 0056CEBC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 46D040 0056CEC0 3806040C */  jal        func_001018E0
+    /* 46D040 0056CEC0 3806040C */  jal        __dl__FPv
     /* 46D044 0056CEC4 00000000 */   nop
   .L0056CEC8:
     /* 46D048 0056CEC8 2D102002 */  daddu      $v0, $s1, $zero

@@ -23,7 +23,7 @@ glabel func_00890620
     /* 2CC8 00890648 0000B07F */  sq         $s0, 0x0($sp)
     /* 2CCC 0089064C 4A008212 */  beq        $s4, $v0, .L00890778
     /* 2CD0 00890650 2D808000 */   daddu     $s0, $a0, $zero
-    /* 2CD4 00890654 800F0B0C */  jal        func_002C3E00
+    /* 2CD4 00890654 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 2CD8 00890658 01000424 */   addiu     $a0, $zero, 0x1
     /* 2CDC 0089065C 24006012 */  beqz       $s3, .L008906F0
     /* 2CE0 00890660 00000000 */   nop
@@ -51,7 +51,7 @@ glabel func_00890620
     /* 2D30 008906B0 2D284000 */  daddu      $a1, $v0, $zero
     /* 2D34 008906B4 908D8424 */  addiu      $a0, $a0, %lo(D_00898D90)
     /* 2D38 008906B8 6C00A627 */  addiu      $a2, $sp, 0x6C
-    /* 2D3C 008906BC 80130C0C */  jal        func_00304E00
+    /* 2D3C 008906BC 80130C0C */  jal        FindItem__10CDirectoryFUiRUiRUi
     /* 2D40 008906C0 6800A727 */   addiu     $a3, $sp, 0x68
     /* 2D44 008906C4 6C00A58F */  lw         $a1, 0x6C($sp)
     /* 2D48 008906C8 E83A2426 */  addiu      $a0, $s1, 0x3AE8
@@ -131,7 +131,7 @@ glabel func_00890620
     /* 2E48 008907C8 2D284000 */  daddu      $a1, $v0, $zero
     /* 2E4C 008907CC 908D8424 */  addiu      $a0, $a0, %lo(D_00898D90)
     /* 2E50 008907D0 6400A627 */  addiu      $a2, $sp, 0x64
-    /* 2E54 008907D4 80130C0C */  jal        func_00304E00
+    /* 2E54 008907D4 80130C0C */  jal        FindItem__10CDirectoryFUiRUiRUi
     /* 2E58 008907D8 6000A727 */   addiu     $a3, $sp, 0x60
     /* 2E5C 008907DC 6400A58F */  lw         $a1, 0x64($sp)
     /* 2E60 008907E0 E83A2426 */  addiu      $a0, $s1, 0x3AE8

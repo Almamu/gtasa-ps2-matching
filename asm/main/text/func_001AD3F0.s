@@ -243,7 +243,7 @@ glabel func_001AD3F0
     /* AD8D0 001AD750 03000010 */  b          .L001AD760
     /* AD8D4 001AD754 00000000 */   nop
   .L001AD758:
-    /* AD8D8 001AD758 C47E090C */  jal        func_0025FB10
+    /* AD8D8 001AD758 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* AD8DC 001AD75C 04008426 */   addiu     $a0, $s4, 0x4
   .L001AD760:
     /* AD8E0 001AD760 8082070C */  jal        func_001E0A00
@@ -327,13 +327,13 @@ glabel func_001AD3F0
     /* ADA08 001AD888 02100046 */  mul.s      $f0, $f2, $f0
     /* ADA0C 001AD88C 00280046 */  add.s      $f0, $f5, $f0
     /* ADA10 001AD890 80AD0046 */  add.s      $f22, $f21, $f0
-    /* ADA14 001AD894 9AEC140C */  jal        func_0053B268
+    /* ADA14 001AD894 9AEC140C */  jal        sinf
     /* ADA18 001AD898 06B30046 */   mov.s     $f12, $f22
     /* ADA1C 001AD89C 1001A1C7 */  lwc1       $f1, 0x110($sp)
     /* ADA20 001AD8A0 02A00046 */  mul.s      $f0, $f20, $f0
     /* ADA24 001AD8A4 00080046 */  add.s      $f0, $f1, $f0
     /* ADA28 001AD8A8 06B30046 */  mov.s      $f12, $f22
-    /* ADA2C 001AD8AC CEEB140C */  jal        func_0053AF38
+    /* ADA2C 001AD8AC CEEB140C */  jal        cosf
     /* ADA30 001AD8B0 1001A0E7 */   swc1      $f0, 0x110($sp)
     /* ADA34 001AD8B4 000041C6 */  lwc1       $f1, 0x0($s2)
     /* ADA38 001AD8B8 01000624 */  addiu      $a2, $zero, 0x1
@@ -433,7 +433,7 @@ glabel func_001AD3F0
     /* ADBA4 001ADA24 1400648E */  lw         $a0, 0x14($s3)
     /* ADBA8 001ADA28 05008010 */  beqz       $a0, .L001ADA40
     /* ADBAC 001ADA2C 06030046 */   mov.s     $f12, $f0
-    /* ADBB0 001ADA30 043C040C */  jal        func_0010F010
+    /* ADBB0 001ADA30 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* ADBB4 001ADA34 00000000 */   nop
     /* ADBB8 001ADA38 03000010 */  b          .L001ADA48
     /* ADBBC 001ADA3C 00000000 */   nop

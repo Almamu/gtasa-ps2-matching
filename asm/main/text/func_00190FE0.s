@@ -12,7 +12,7 @@ nonmatching func_00190FE0, 0x24
 glabel func_00190FE0
     /* 91160 00190FE0 40180500 */  sll        $v1, $a1, 1
     /* 91164 00190FE4 21306500 */  addu       $a2, $v1, $a1
-    /* 91168 00190FE8 FC02838F */  lw         $v1, %gp_rel(D_0066B4EC)($gp)
+    /* 91168 00190FE8 FC02838F */  lw         $v1, %gp_rel(ms_apPedStats__9CPedStats)($gp)
     /* 9116C 00190FEC 80300600 */  sll        $a2, $a2, 2
     /* 91170 00190FF0 2128C500 */  addu       $a1, $a2, $a1
     /* 91174 00190FF4 80280500 */  sll        $a1, $a1, 2

@@ -283,7 +283,7 @@ glabel func_002A0500
     /* 1A0A78 002A08F8 F1020010 */  b          .L002A14C0
     /* 1A0A7C 002A08FC 00000000 */   nop
   .L002A0900:
-    /* 1A0A80 002A0900 C8FD040C */  jal        func_0013F720
+    /* 1A0A80 002A0900 C8FD040C */  jal        ClearCrossHairs__14CWeaponEffectsFv
     /* 1A0A84 002A0904 00000000 */   nop
     /* 1A0A88 002A0908 B80A838F */  lw         $v1, %gp_rel(D_0066BCA8)($gp)
     /* 1A0A8C 002A090C 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -359,7 +359,7 @@ glabel func_002A0500
     /* 1A0B90 002A0A10 00000000 */   nop
     /* 1A0B94 002A0A14 04008010 */  beqz       $a0, .L002A0A28
     /* 1A0B98 002A0A18 68044524 */   addiu     $a1, $v0, 0x468
-    /* 1A0B9C 002A0A1C 10AF0B0C */  jal        func_002EBC40
+    /* 1A0B9C 002A0A1C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1A0BA0 002A0A20 00000000 */   nop
     /* 1A0BA4 002A0A24 00000000 */  nop
   .L002A0A28:
@@ -531,7 +531,7 @@ glabel func_002A0500
     /* 1A0E14 002A0C94 D823090C */  jal        func_00248F60
     /* 1A0E18 002A0C98 380382A3 */   sb        $v0, %gp_rel(D_0066B528)($gp)
     /* 1A0E1C 002A0C9C 6E0040A4 */  sh         $zero, 0x6E($v0)
-    /* 1A0E20 002A0CA0 940A8393 */  lbu        $v1, %gp_rel(D_0066BC84)($gp)
+    /* 1A0E20 002A0CA0 940A8393 */  lbu        $v1, %gp_rel(bFadeInAfterNextDeath__8CRestart)($gp)
     /* 1A0E24 002A0CA4 0E006010 */  beqz       $v1, .L002A0CE0
     /* 1A0E28 002A0CA8 7000043C */   lui       $a0, %hi(D_006FE630)
     /* 1A0E2C 002A0CAC 2D280000 */  daddu      $a1, $zero, $zero
@@ -550,10 +550,10 @@ glabel func_002A0500
   .L002A0CE0:
     /* 1A0E60 002A0CE0 01000324 */  addiu      $v1, $zero, 0x1
     /* 1A0E64 002A0CE4 F6010010 */  b          .L002A14C0
-    /* 1A0E68 002A0CE8 940A83A3 */   sb        $v1, %gp_rel(D_0066BC84)($gp)
+    /* 1A0E68 002A0CE8 940A83A3 */   sb        $v1, %gp_rel(bFadeInAfterNextDeath__8CRestart)($gp)
     /* 1A0E6C 002A0CEC 00000000 */  nop
   .L002A0CF0:
-    /* 1A0E70 002A0CF0 C8FD040C */  jal        func_0013F720
+    /* 1A0E70 002A0CF0 C8FD040C */  jal        ClearCrossHairs__14CWeaponEffectsFv
     /* 1A0E74 002A0CF4 00000000 */   nop
     /* 1A0E78 002A0CF8 B80A828F */  lw         $v0, %gp_rel(D_0066BCA8)($gp)
     /* 1A0E7C 002A0CFC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -698,7 +698,7 @@ glabel func_002A0500
     /* 1A1070 002A0EF0 00000000 */   nop
     /* 1A1074 002A0EF4 04008010 */  beqz       $a0, .L002A0F08
     /* 1A1078 002A0EF8 68044524 */   addiu     $a1, $v0, 0x468
-    /* 1A107C 002A0EFC 10AF0B0C */  jal        func_002EBC40
+    /* 1A107C 002A0EFC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1A1080 002A0F00 00000000 */   nop
     /* 1A1084 002A0F04 00000000 */  nop
   .L002A0F08:
@@ -860,7 +860,7 @@ glabel func_002A0500
     /* 1A12CC 002A114C D823090C */  jal        func_00248F60
     /* 1A12D0 002A1150 380382A3 */   sb        $v0, %gp_rel(D_0066B528)($gp)
     /* 1A12D4 002A1154 6E0040A4 */  sh         $zero, 0x6E($v0)
-    /* 1A12D8 002A1158 980A8393 */  lbu        $v1, %gp_rel(D_0066BC88)($gp)
+    /* 1A12D8 002A1158 980A8393 */  lbu        $v1, %gp_rel(bFadeInAfterNextArrest__8CRestart)($gp)
     /* 1A12DC 002A115C 0E006010 */  beqz       $v1, .L002A1198
     /* 1A12E0 002A1160 7000043C */   lui       $a0, %hi(D_006FE630)
     /* 1A12E4 002A1164 2D280000 */  daddu      $a1, $zero, $zero
@@ -879,7 +879,7 @@ glabel func_002A0500
   .L002A1198:
     /* 1A1318 002A1198 01000324 */  addiu      $v1, $zero, 0x1
     /* 1A131C 002A119C C8000010 */  b          .L002A14C0
-    /* 1A1320 002A11A0 980A83A3 */   sb        $v1, %gp_rel(D_0066BC88)($gp)
+    /* 1A1320 002A11A0 980A83A3 */   sb        $v1, %gp_rel(bFadeInAfterNextArrest__8CRestart)($gp)
     /* 1A1324 002A11A4 00000000 */  nop
   .L002A11A8:
     /* 1A1328 002A11A8 B80A838F */  lw         $v1, %gp_rel(D_0066BCA8)($gp)
@@ -926,7 +926,7 @@ glabel func_002A0500
     /* 1A13C8 002A1248 00000000 */   nop
     /* 1A13CC 002A124C 04008010 */  beqz       $a0, .L002A1260
     /* 1A13D0 002A1250 68044524 */   addiu     $a1, $v0, 0x468
-    /* 1A13D4 002A1254 10AF0B0C */  jal        func_002EBC40
+    /* 1A13D4 002A1254 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 1A13D8 002A1258 00000000 */   nop
     /* 1A13DC 002A125C 00000000 */  nop
   .L002A1260:

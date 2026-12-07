@@ -41,22 +41,22 @@ glabel func_004F9810
     /* 3F9A00 004F9880 02150346 */  mul.s      $f20, $f2, $f3
     /* 3F9A04 004F9884 42150146 */  mul.s      $f21, $f2, $f1
     /* 3F9A08 004F9888 42160046 */  mul.s      $f25, $f2, $f0
-    /* 3F9A0C 004F988C CEEB140C */  jal        func_0053AF38
+    /* 3F9A0C 004F988C CEEB140C */  jal        cosf
     /* 3F9A10 004F9890 06A30046 */   mov.s     $f12, $f20
     /* 3F9A14 004F9894 06060046 */  mov.s      $f24, $f0
-    /* 3F9A18 004F9898 CEEB140C */  jal        func_0053AF38
+    /* 3F9A18 004F9898 CEEB140C */  jal        cosf
     /* 3F9A1C 004F989C 06AB0046 */   mov.s     $f12, $f21
     /* 3F9A20 004F98A0 C6050046 */  mov.s      $f23, $f0
-    /* 3F9A24 004F98A4 CEEB140C */  jal        func_0053AF38
+    /* 3F9A24 004F98A4 CEEB140C */  jal        cosf
     /* 3F9A28 004F98A8 06CB0046 */   mov.s     $f12, $f25
     /* 3F9A2C 004F98AC 06A30046 */  mov.s      $f12, $f20
-    /* 3F9A30 004F98B0 9AEC140C */  jal        func_0053B268
+    /* 3F9A30 004F98B0 9AEC140C */  jal        sinf
     /* 3F9A34 004F98B4 86050046 */   mov.s     $f22, $f0
     /* 3F9A38 004F98B8 06AB0046 */  mov.s      $f12, $f21
-    /* 3F9A3C 004F98BC 9AEC140C */  jal        func_0053B268
+    /* 3F9A3C 004F98BC 9AEC140C */  jal        sinf
     /* 3F9A40 004F98C0 46050046 */   mov.s     $f21, $f0
     /* 3F9A44 004F98C4 06CB0046 */  mov.s      $f12, $f25
-    /* 3F9A48 004F98C8 9AEC140C */  jal        func_0053B268
+    /* 3F9A48 004F98C8 9AEC140C */  jal        sinf
     /* 3F9A4C 004F98CC 06050046 */   mov.s     $f20, $f0
     /* 3F9A50 004F98D0 82A81646 */  mul.s      $f2, $f21, $f22
     /* 3F9A54 004F98D4 C2C00046 */  mul.s      $f3, $f24, $f0

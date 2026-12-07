@@ -22,10 +22,10 @@ glabel func_003FF710
     /* 2FF8B4 003FF734 2000448E */  lw         $a0, 0x20($s2)
     /* 2FF8B8 003FF738 17008010 */  beqz       $a0, .L003FF798
     /* 2FF8BC 003FF73C 01000224 */   addiu     $v0, $zero, 0x1
-    /* 2FF8C0 003FF740 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 2FF8C0 003FF740 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 2FF8C4 003FF744 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2FF8C8 003FF748 C82A040C */  jal        func_0010AB20
-    /* 2FF8CC 003FF74C D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 2FF8C8 003FF748 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 2FF8CC 003FF74C D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 2FF8D0 003FF750 2000428E */  lw         $v0, 0x20($s2)
     /* 2FF8D4 003FF754 00088044 */  mtc1       $zero, $f1
     /* 2FF8D8 003FF758 140040C4 */  lwc1       $f0, 0x14($v0)
@@ -40,7 +40,7 @@ glabel func_003FF710
     /* 2FF8FC 003FF77C 0041023C */  lui        $v0, (0x41000000 >> 16)
     /* 2FF900 003FF780 0C05258E */  lw         $a1, 0x50C($s1)
     /* 2FF904 003FF784 00608244 */  mtc1       $v0, $f12
-    /* 2FF908 003FF788 0820040C */  jal        func_00108020
+    /* 2FF908 003FF788 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 2FF90C 003FF78C 03000624 */   addiu     $a2, $zero, 0x3
   .L003FF790:
     /* 2FF910 003FF790 200040AE */  sw         $zero, 0x20($s2)
@@ -56,7 +56,7 @@ glabel func_003FF710
     /* 2FF930 003FF7B0 1D004014 */  bnez       $v0, .L003FF828
     /* 2FF934 003FF7B4 00000000 */   nop
   .L003FF7B8:
-    /* 2FF938 003FF7B8 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 2FF938 003FF7B8 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2FF93C 003FF7BC 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 2FF940 003FF7C0 00188244 */  mtc1       $v0, $f3
     /* 2FF944 003FF7C4 7A44023C */  lui        $v0, (0x447A0000 >> 16)
@@ -156,13 +156,13 @@ glabel func_003FF710
     /* 2FFA94 003FF914 C0100200 */  sll        $v0, $v0, 3
     /* 2FFA98 003FF918 21106200 */  addu       $v0, $v1, $v0
     /* 2FFA9C 003FF91C 0000458C */  lw         $a1, 0x0($v0)
-    /* 2FFAA0 003FF920 0820040C */  jal        func_00108020
+    /* 2FFAA0 003FF920 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 2FFAA4 003FF924 DF000624 */   addiu     $a2, $zero, 0xDF
     /* 2FFAA8 003FF928 200042AE */  sw         $v0, 0x20($s2)
     /* 2FFAAC 003FF92C 4000053C */  lui        $a1, %hi(func_00403520)
     /* 2FFAB0 003FF930 2000448E */  lw         $a0, 0x20($s2)
     /* 2FFAB4 003FF934 2035A524 */  addiu      $a1, $a1, %lo(func_00403520)
-    /* 2FFAB8 003FF938 C82A040C */  jal        func_0010AB20
+    /* 2FFAB8 003FF938 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 2FFABC 003FF93C 2D304002 */   daddu     $a2, $s2, $zero
     /* 2FFAC0 003FF940 2D202002 */  daddu      $a0, $s1, $zero
     /* 2FFAC4 003FF944 744A060C */  jal        func_001929D0
@@ -395,9 +395,9 @@ glabel func_003FF710
     /* 2FFE08 003FFC88 07004014 */  bnez       $v0, .L003FFCA8
     /* 2FFE0C 003FFC8C 00000000 */   nop
     /* 2FFE10 003FFC90 1C00448E */  lw         $a0, 0x1C($s2)
-    /* 2FFE14 003FFC94 1000053C */  lui        $a1, %hi(func_001027D0)
-    /* 2FFE18 003FFC98 D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
-    /* 2FFE1C 003FFC9C C82A040C */  jal        func_0010AB20
+    /* 2FFE14 003FFC94 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
+    /* 2FFE18 003FFC98 D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
+    /* 2FFE1C 003FFC9C C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 2FFE20 003FFCA0 2D300000 */   daddu     $a2, $zero, $zero
     /* 2FFE24 003FFCA4 1C0040AE */  sw         $zero, 0x1C($s2)
   .L003FFCA8:
@@ -494,7 +494,7 @@ glabel func_003FF710
     /* 2FFF80 003FFE00 04000224 */  addiu      $v0, $zero, 0x4
     /* 2FFF84 003FFE04 12006214 */  bne        $v1, $v0, .L003FFE50
     /* 2FFF88 003FFE08 2D204002 */   daddu     $a0, $s2, $zero
-    /* 2FFF8C 003FFE0C 400986C7 */  lwc1       $f6, %gp_rel(D_0066BB30)($gp)
+    /* 2FFF8C 003FFE0C 400986C7 */  lwc1       $f6, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2FFF90 003FFE10 4C0025C6 */  lwc1       $f5, 0x4C($s1)
     /* 2FFF94 003FFE14 480024C6 */  lwc1       $f4, 0x48($s1)
     /* 2FFF98 003FFE18 4800A0C7 */  lwc1       $f0, 0x48($sp)

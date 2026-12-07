@@ -19,13 +19,13 @@ glabel func_004C19B0
     /* 3C1B48 004C19C8 2D98A000 */  daddu      $s3, $a1, $zero
     /* 3C1B4C 004C19CC 1000B17F */  sq         $s1, 0x10($sp)
     /* 3C1B50 004C19D0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3C1B54 004C19D4 4C14928F */  lw         $s2, %gp_rel(D_0066C63C)($gp)
+    /* 3C1B54 004C19D4 4C14928F */  lw         $s2, %gp_rel(ms_numTags__11CTagManager)($gp)
     /* 3C1B58 004C19D8 2D104002 */  daddu      $v0, $s2, $zero
     /* 3C1B5C 004C19DC 30004010 */  beqz       $v0, .L004C1AA0
     /* 3C1B60 004C19E0 FFFF5226 */   addiu     $s2, $s2, -0x1
-    /* 3C1B64 004C19E4 8500023C */  lui        $v0, %hi(D_008570C0)
+    /* 3C1B64 004C19E4 8500023C */  lui        $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C1B68 004C19E8 C0181200 */  sll        $v1, $s2, 3
-    /* 3C1B6C 004C19EC C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C1B6C 004C19EC C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C1B70 004C19F0 FF007032 */  andi       $s0, $s3, 0xFF
     /* 3C1B74 004C19F4 21884300 */  addu       $s1, $v0, $v1
   .L004C19F8:
@@ -79,7 +79,7 @@ glabel func_004C19B0
     /* 3C1C18 004C1A98 D7FF4014 */  bnez       $v0, .L004C19F8
     /* 3C1C1C 004C1A9C FFFF5226 */   addiu     $s2, $s2, -0x1
   .L004C1AA0:
-    /* 3C1C20 004C1AA0 1C07130C */  jal        func_004C1C70
+    /* 3C1C20 004C1AA0 1C07130C */  jal        UpdateNumTagged__11CTagManagerFv
     /* 3C1C24 004C1AA4 00000000 */   nop
     /* 3C1C28 004C1AA8 5000BFDF */  ld         $ra, 0x50($sp)
     /* 3C1C2C 004C1AAC 4000B47B */  lq         $s4, 0x40($sp)

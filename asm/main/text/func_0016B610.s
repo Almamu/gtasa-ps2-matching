@@ -128,7 +128,7 @@ glabel func_0016B610
   .L0016B7B8:
     /* 6B938 0016B7B8 03008010 */  beqz       $a0, .L0016B7C8
     /* 6B93C 0016B7BC 68042526 */   addiu     $a1, $s1, 0x468
-    /* 6B940 0016B7C0 10AF0B0C */  jal        func_002EBC40
+    /* 6B940 0016B7C0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 6B944 0016B7C4 00000000 */   nop
   .L0016B7C8:
     /* 6B948 0016B7C8 680420AE */  sw         $zero, 0x468($s1)

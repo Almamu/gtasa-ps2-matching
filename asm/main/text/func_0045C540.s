@@ -25,7 +25,7 @@ glabel func_0045C540
     /* 35C6F0 0045C570 00000000 */   nop
     /* 35C6F4 0045C574 03008010 */  beqz       $a0, .L0045C584
     /* 35C6F8 0045C578 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 35C6FC 0045C57C 10AF0B0C */  jal        func_002EBC40
+    /* 35C6FC 0045C57C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 35C700 0045C580 00000000 */   nop
   .L0045C584:
     /* 35C704 0045C584 34002292 */  lbu        $v0, 0x34($s1)

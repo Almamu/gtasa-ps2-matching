@@ -13,7 +13,7 @@ glabel func_003CA740
     /* 2CA8C0 003CA740 2D288000 */  daddu      $a1, $a0, $zero
     /* 2CA8C4 003CA744 04000624 */  addiu      $a2, $zero, 0x4
     /* 2CA8C8 003CA748 8400043C */  lui        $a0, %hi(D_0083E6E8)
-    /* 2CA8CC 003CA74C 74ED1308 */  j          func_004FB5D0
+    /* 2CA8CC 003CA74C 74ED1308 */  j          GetMem__14FxMemoryPool_cFii
     /* 2CA8D0 003CA750 E8E68424 */   addiu     $a0, $a0, %lo(D_0083E6E8)
 endlabel func_003CA740
     /* 2CA8D4 003CA754 00000000 */  nop

@@ -412,7 +412,7 @@ glabel func_002537E0
     /* 153F6C 00253DEC 6F126334 */  ori        $v1, $v1, (0x3C03126F & 0xFFFF)
     /* 153F70 00253DF0 00208244 */  mtc1       $v0, $f4
     /* 153F74 00253DF4 36008692 */  lbu        $a2, 0x36($s4)
-    /* 153F78 00253DF8 400985C7 */  lwc1       $f5, %gp_rel(D_0066BB30)($gp)
+    /* 153F78 00253DF8 400985C7 */  lwc1       $f5, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 153F7C 00253DFC 04000424 */  addiu      $a0, $zero, 0x4
     /* 153F80 00253E00 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 153F84 00253E04 00088244 */  mtc1       $v0, $f1

@@ -30,7 +30,7 @@ glabel func_00136AF0
     /* 36CB4 00136B34 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 36CB8 00136B38 2D802001 */  daddu      $s0, $t1, $zero
     /* 36CBC 00136B3C 0000848C */  lw         $a0, 0x0($a0)
-    /* 36CC0 00136B40 2C04050C */  jal        func_001410B0
+    /* 36CC0 00136B40 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 36CC4 00136B44 01000524 */   addiu     $a1, $zero, 0x1
     /* 36CC8 00136B48 0C006012 */  beqz       $s3, .L00136B7C
     /* 36CCC 00136B4C BC00A2AF */   sw        $v0, 0xBC($sp)
@@ -42,7 +42,7 @@ glabel func_00136AF0
     /* 36CE4 00136B64 6868060C */  jal        func_0019A1A0
     /* 36CE8 00136B68 2D206002 */   daddu     $a0, $s3, $zero
     /* 36CEC 00136B6C 0000848E */  lw         $a0, 0x0($s4)
-    /* 36CF0 00136B70 2C04050C */  jal        func_001410B0
+    /* 36CF0 00136B70 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 36CF4 00136B74 2D284000 */   daddu     $a1, $v0, $zero
     /* 36CF8 00136B78 BC00A2AF */  sw         $v0, 0xBC($sp)
   .L00136B7C:
@@ -150,10 +150,10 @@ glabel func_00136AF0
     /* 36E78 00136CF8 0D008314 */  bne        $a0, $v1, .L00136D30
     /* 36E7C 00136CFC 00000000 */   nop
   .L00136D00:
-    /* 36E80 00136D00 9C4A0B0C */  jal        func_002D2A70
+    /* 36E80 00136D00 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 36E84 00136D04 80000424 */   addiu     $a0, $zero, 0x80
     /* 36E88 00136D08 06050046 */  mov.s      $f20, $f0
-    /* 36E8C 00136D0C 9C4A0B0C */  jal        func_002D2A70
+    /* 36E8C 00136D0C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 36E90 00136D10 7E000424 */   addiu     $a0, $zero, 0x7E
     /* 36E94 00136D14 36A00046 */  c.le.s     $f20, $f0
     /* 36E98 00136D18 05000045 */  bc1f       .L00136D30

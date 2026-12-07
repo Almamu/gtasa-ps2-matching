@@ -63,13 +63,13 @@ glabel func_001939D0
   .L00193A8C:
     /* 93C0C 00193A8C B804308E */  lw         $s0, 0x4B8($s1)
     /* 93C10 00193A90 87A30046 */  neg.s      $f14, $f20
-    /* 93C14 00193A94 D013090C */  jal        func_00244F40
+    /* 93C14 00193A94 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 93C18 00193A98 46630046 */   mov.s     $f13, $f12
     /* 93C1C 00193A9C 500000E6 */  swc1       $f0, 0x50($s0)
   .L00193AA0:
     /* 93C20 00193AA0 B804228E */  lw         $v0, 0x4B8($s1)
     /* 93C24 00193AA4 500040C4 */  lwc1       $f0, 0x50($v0)
-    /* 93C28 00193AA8 4C14090C */  jal        func_00245130
+    /* 93C28 00193AA8 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 93C2C 00193AAC 00AB0046 */   add.s     $f12, $f21, $f0
     /* 93C30 00193AB0 3000BFDF */  ld         $ra, 0x30($sp)
   .L00193AB4:

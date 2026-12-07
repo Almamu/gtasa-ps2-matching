@@ -23,18 +23,18 @@ glabel func_004C0500
     /* 3C06A8 004C0528 2D880000 */  daddu      $s1, $zero, $zero
     /* 3C06AC 004C052C 0400A010 */  beqz       $a1, .L004C0540
     /* 3C06B0 004C0530 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3C06B4 004C0534 A858130C */  jal        func_004D62A0
+    /* 3C06B4 004C0534 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 3C06B8 004C0538 2D20A000 */   daddu     $a0, $a1, $zero
     /* 3C06BC 004C053C 2D904000 */  daddu      $s2, $v0, $zero
   .L004C0540:
     /* 3C06C0 004C0540 05008012 */  beqz       $s4, .L004C0558
     /* 3C06C4 004C0544 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3C06C8 004C0548 A858130C */  jal        func_004D62A0
+    /* 3C06C8 004C0548 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 3C06CC 004C054C 00000000 */   nop
     /* 3C06D0 004C0550 2D884000 */  daddu      $s1, $v0, $zero
     /* 3C06D4 004C0554 00000000 */  nop
   .L004C0558:
-    /* 3C06D8 004C0558 E404130C */  jal        func_004C1390
+    /* 3C06D8 004C0558 E404130C */  jal        GetTextureDependency__8CClothesFi
     /* 3C06DC 004C055C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3C06E0 004C0560 80201300 */  sll        $a0, $s3, 2
     /* 3C06E4 004C0564 0A000324 */  addiu      $v1, $zero, 0xA

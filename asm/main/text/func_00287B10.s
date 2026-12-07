@@ -28,24 +28,24 @@ glabel func_00287B10
     /* 187CCC 00287B4C 16004010 */  beqz       $v0, .L00287BA8
     /* 187CD0 00287B50 00000000 */   nop
     /* 187CD4 00287B54 0040023C */  lui        $v0, (0x40000000 >> 16)
-    /* 187CD8 00287B58 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 187CD8 00287B58 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 187CDC 00287B5C 00608244 */  mtc1       $v0, $f12
-    /* 187CE0 00287B60 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 187CE0 00287B60 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 187CE4 00287B64 7C7D0A0C */  jal        func_0029F5F0
     /* 187CE8 00287B68 1000A527 */   addiu     $a1, $sp, 0x10
     /* 187CEC 00287B6C 0E004014 */  bnez       $v0, .L00287BA8
     /* 187CF0 00287B70 00000000 */   nop
     /* 187CF4 00287B74 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
-    /* 187CF8 00287B78 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 187CF8 00287B78 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 187CFC 00287B7C CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
     /* 187D00 00287B80 01000624 */  addiu      $a2, $zero, 0x1
     /* 187D04 00287B84 00608244 */  mtc1       $v0, $f12
-    /* 187D08 00287B88 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 187D08 00287B88 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 187D0C 00287B8C 1000A527 */  addiu      $a1, $sp, 0x10
     /* 187D10 00287B90 2D380000 */  daddu      $a3, $zero, $zero
     /* 187D14 00287B94 581B0824 */  addiu      $t0, $zero, 0x1B58
     /* 187D18 00287B98 64000924 */  addiu      $t1, $zero, 0x64
-    /* 187D1C 00287B9C 50740A0C */  jal        func_0029D140
+    /* 187D1C 00287B9C 50740A0C */  jal        StartFire__12CFireManagerF7CVectorfUcP7CEntityUiScUc
     /* 187D20 00287BA0 2D50C000 */   daddu     $t2, $a2, $zero
     /* 187D24 00287BA4 00000000 */  nop
   .L00287BA8:

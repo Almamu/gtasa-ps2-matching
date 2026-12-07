@@ -80,7 +80,7 @@ glabel func_001DCCE0
     /* DCF50 001DCDD0 040040C4 */  lwc1       $f0, 0x4($v0)
     /* DCF54 001DCDD4 F80321C6 */  lwc1       $f1, 0x3F8($s1)
     /* DCF58 001DCDD8 011B0246 */  sub.s      $f12, $f3, $f2
-    /* DCF5C 001DCDDC 8014090C */  jal        func_00245200
+    /* DCF5C 001DCDDC 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DCF60 001DCDE0 410B0046 */   sub.s     $f13, $f1, $f0
     /* DCF64 001DCDE4 1C0A20E6 */  swc1       $f0, 0xA1C($s1)
     /* DCF68 001DCDE8 FC0320C6 */  lwc1       $f0, 0x3FC($s1)
@@ -147,7 +147,7 @@ glabel func_001DCCE0
     /* DD040 001DCEC0 040041C4 */  lwc1       $f1, 0x4($v0)
     /* DD044 001DCEC4 B400A0C7 */  lwc1       $f0, 0xB4($sp)
     /* DD048 001DCEC8 011B0246 */  sub.s      $f12, $f3, $f2
-    /* DD04C 001DCECC 8014090C */  jal        func_00245200
+    /* DD04C 001DCECC 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DD050 001DCED0 41030146 */   sub.s     $f13, $f0, $f1
     /* DD054 001DCED4 1C0A20E6 */  swc1       $f0, 0xA1C($s1)
     /* DD058 001DCED8 B800A0C7 */  lwc1       $f0, 0xB8($sp)

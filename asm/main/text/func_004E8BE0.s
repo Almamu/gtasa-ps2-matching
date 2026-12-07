@@ -25,7 +25,7 @@ glabel func_004E8BE0
     /* 3E8D90 004E8C10 00000000 */   nop
     /* 3E8D94 004E8C14 04008010 */  beqz       $a0, .L004E8C28
     /* 3E8D98 004E8C18 38002526 */   addiu     $a1, $s1, 0x38
-    /* 3E8D9C 004E8C1C 10AF0B0C */  jal        func_002EBC40
+    /* 3E8D9C 004E8C1C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3E8DA0 004E8C20 00000000 */   nop
     /* 3E8DA4 004E8C24 00000000 */  nop
   .L004E8C28:

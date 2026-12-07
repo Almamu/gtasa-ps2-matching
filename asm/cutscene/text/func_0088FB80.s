@@ -68,7 +68,7 @@ glabel func_0088FB80
   .L0088FC50:
     /* 22D0 0088FC50 38008527 */  addiu      $a1, $gp, %gp_rel(D_0066B228)
     /* 22D4 0088FC54 C01A8427 */  addiu      $a0, $gp, %gp_rel(D_0066CCB0)
-    /* 22D8 0088FC58 B044150C */  jal        func_005512C0
+    /* 22D8 0088FC58 B044150C */  jal        strcasecmp
     /* 22DC 0088FC5C C81A80AF */   sw        $zero, 0x1AC8($gp) /* Failed to symbolize address 0x0066CCB8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 22E0 0088FC60 03004010 */  beqz       $v0, .L0088FC70
     /* 22E4 0088FC64 8900043C */   lui       $a0, %hi(D_00889D80)
@@ -242,7 +242,7 @@ glabel func_0088FB80
     /* 2558 0088FED8 041B8393 */  lbu        $v1, 0x1B04($gp) /* Failed to symbolize address 0x0066CCF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 255C 0088FEDC 30006010 */  beqz       $v1, .L0088FFA0
     /* 2560 0088FEE0 40008527 */   addiu     $a1, $gp, %gp_rel(D_0066B230)
-    /* 2564 0088FEE4 B044150C */  jal        func_005512C0
+    /* 2564 0088FEE4 B044150C */  jal        strcasecmp
     /* 2568 0088FEE8 C01A8427 */   addiu     $a0, $gp, %gp_rel(D_0066CCB0)
     /* 256C 0088FEEC 2C004010 */  beqz       $v0, .L0088FFA0
     /* 2570 0088FEF0 7000013C */   lui       $at, (0x700000 >> 16)

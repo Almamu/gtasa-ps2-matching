@@ -11,14 +11,14 @@ nonmatching func_00897BF0, 0x34
 
 glabel func_00897BF0
     /* A270 00897BF0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* A274 00897BF4 4C128427 */  addiu      $a0, $gp, %gp_rel(D_0066C43C)
+    /* A274 00897BF4 4C128427 */  addiu      $a0, $gp, %gp_rel(NumSetPieces__10CSetPieces)
     /* A278 00897BF8 0000BFFF */  sd         $ra, 0x0($sp)
     /* A27C 00897BFC 2039220C */  jal        func_0088E480
     /* A280 00897C00 04000524 */   addiu     $a1, $zero, 0x4
-    /* A284 00897C04 8300043C */  lui        $a0, %hi(D_0082CDA0)
+    /* A284 00897C04 8300043C */  lui        $a0, %hi(aSetPieces__10CSetPieces)
     /* A288 00897C08 401A0524 */  addiu      $a1, $zero, 0x1A40
     /* A28C 00897C0C 2039220C */  jal        func_0088E480
-    /* A290 00897C10 A0CD8424 */   addiu     $a0, $a0, %lo(D_0082CDA0)
+    /* A290 00897C10 A0CD8424 */   addiu     $a0, $a0, %lo(aSetPieces__10CSetPieces)
     /* A294 00897C14 0000BFDF */  ld         $ra, 0x0($sp)
     /* A298 00897C18 01000224 */  addiu      $v0, $zero, 0x1
     /* A29C 00897C1C 0800E003 */  jr         $ra

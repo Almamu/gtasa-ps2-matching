@@ -18,7 +18,7 @@ glabel func_00588920
     /* 488AB4 00588934 3000A427 */  addiu      $a0, $sp, 0x30
     /* 488AB8 00588938 0000B07F */  sq         $s0, 0x0($sp)
     /* 488ABC 0058893C 2D80C000 */  daddu      $s0, $a2, $zero
-    /* 488AC0 00588940 847B040C */  jal        func_0011EE10
+    /* 488AC0 00588940 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 488AC4 00588944 2D304000 */   daddu     $a2, $v0, $zero
     /* 488AC8 00588948 22000486 */  lh         $a0, 0x22($s0)
     /* 488ACC 0058894C 7B00033C */  lui        $v1, %hi(D_007A8880)
@@ -32,7 +32,7 @@ glabel func_00588920
     /* 488AEC 0058896C 6080090C */  jal        func_00260180
     /* 488AF0 00588970 2D200002 */   daddu     $a0, $s0, $zero
     /* 488AF4 00588974 1400058E */  lw         $a1, 0x14($s0)
-    /* 488AF8 00588978 EC7E090C */  jal        func_0025FBB0
+    /* 488AF8 00588978 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 488AFC 0058897C 04000426 */   addiu     $a0, $s0, 0x4
   .L00588980:
     /* 488B00 00588980 1400058E */  lw         $a1, 0x14($s0)

@@ -18,29 +18,29 @@ glabel func_00404640
     /* 3047D4 00404654 39008390 */  lbu        $v1, 0x39($a0)
     /* 3047D8 00404658 1B006010 */  beqz       $v1, .L004046C8
     /* 3047DC 0040465C 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3047E0 00404660 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3047E0 00404660 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3047E4 00404664 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3047E8 00404668 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
-    /* 3047EC 0040466C CCEC130C */  jal        func_004FB330
+    /* 3047E8 00404668 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
+    /* 3047EC 0040466C CCEC130C */  jal        IsArmPointing__16IKChainManager_cFiP4CPed
     /* 3047F0 00404670 2D300002 */   daddu     $a2, $s0, $zero
     /* 3047F4 00404674 07004010 */  beqz       $v0, .L00404694
     /* 3047F8 00404678 00000000 */   nop
-    /* 3047FC 0040467C 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3047FC 0040467C 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 304800 00404680 2D280000 */  daddu      $a1, $zero, $zero
-    /* 304804 00404684 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 304804 00404684 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 304808 00404688 2D300002 */  daddu      $a2, $s0, $zero
     /* 30480C 0040468C E0EC130C */  jal        func_004FB380
     /* 304810 00404690 FA000724 */   addiu     $a3, $zero, 0xFA
   .L00404694:
-    /* 304814 00404694 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 304814 00404694 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 304818 00404698 01000524 */  addiu      $a1, $zero, 0x1
-    /* 30481C 0040469C 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
-    /* 304820 004046A0 CCEC130C */  jal        func_004FB330
+    /* 30481C 0040469C 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
+    /* 304820 004046A0 CCEC130C */  jal        IsArmPointing__16IKChainManager_cFiP4CPed
     /* 304824 004046A4 2D300002 */   daddu     $a2, $s0, $zero
     /* 304828 004046A8 06004010 */  beqz       $v0, .L004046C4
-    /* 30482C 004046AC 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 30482C 004046AC 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 304830 004046B0 01000524 */  addiu      $a1, $zero, 0x1
-    /* 304834 004046B4 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 304834 004046B4 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 304838 004046B8 2D300002 */  daddu      $a2, $s0, $zero
     /* 30483C 004046BC E0EC130C */  jal        func_004FB380
     /* 304840 004046C0 FA000724 */   addiu     $a3, $zero, 0xFA
@@ -49,14 +49,14 @@ glabel func_00404640
   .L004046C8:
     /* 304848 004046C8 3A002392 */  lbu        $v1, 0x3A($s1)
     /* 30484C 004046CC 0B006010 */  beqz       $v1, .L004046FC
-    /* 304850 004046D0 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 304850 004046D0 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 304854 004046D4 2D280002 */  daddu      $a1, $s0, $zero
     /* 304858 004046D8 CCEB130C */  jal        func_004FAF30
-    /* 30485C 004046DC 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 30485C 004046DC 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 304860 004046E0 05004010 */  beqz       $v0, .L004046F8
-    /* 304864 004046E4 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 304864 004046E4 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 304868 004046E8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 30486C 004046EC 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 30486C 004046EC 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 304870 004046F0 F8EB130C */  jal        func_004FAFE0
     /* 304874 004046F4 FA000624 */   addiu     $a2, $zero, 0xFA
   .L004046F8:

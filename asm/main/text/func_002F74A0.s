@@ -15,13 +15,13 @@ glabel func_002F74A0
     /* 1F7628 002F74A8 4C00A527 */  addiu      $a1, $sp, 0x4C
     /* 1F762C 002F74AC 2000B27F */  sq         $s2, 0x20($sp)
     /* 1F7630 002F74B0 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1F7634 002F74B4 F42D0A0C */  jal        func_0028B7D0
+    /* 1F7634 002F74B4 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 1F7638 002F74B8 0000B07F */   sq        $s0, 0x0($sp)
     /* 1F763C 002F74BC 4C00A48F */  lw         $a0, 0x4C($sp)
     /* 1F7640 002F74C0 2D804000 */  daddu      $s0, $v0, $zero
     /* 1F7644 002F74C4 44050B0C */  jal        func_002C1510
     /* 1F7648 002F74C8 08000524 */   addiu     $a1, $zero, 0x8
-    /* 1F764C 002F74CC 800F0B0C */  jal        func_002C3E00
+    /* 1F764C 002F74CC 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 1F7650 002F74D0 2D200000 */   daddu     $a0, $zero, $zero
     /* 1F7654 002F74D4 0000198E */  lw         $t9, 0x0($s0)
     /* 1F7658 002F74D8 3000398F */  lw         $t9, 0x30($t9)

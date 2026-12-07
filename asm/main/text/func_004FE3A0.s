@@ -41,7 +41,7 @@ glabel func_004FE3A0
     /* 3FE590 004FE410 300000E6 */  swc1       $f0, 0x30($s0)
     /* 3FE594 004FE414 140061C4 */  lwc1       $f1, 0x14($v1)
     /* 3FE598 004FE418 380000AE */  sw         $zero, 0x38($s0)
-    /* 3FE59C 004FE41C 74D50C0C */  jal        func_003355D0
+    /* 3FE59C 004FE41C 74D50C0C */  jal        RwMatrixUpdate
     /* 3FE5A0 004FE420 340001E6 */   swc1      $f1, 0x34($s0)
     /* 3FE5A4 004FE424 6500053C */  lui        $a1, %hi(D_00652130)
     /* 3FE5A8 004FE428 2D200002 */  daddu      $a0, $s0, $zero

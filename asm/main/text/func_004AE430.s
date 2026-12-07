@@ -201,7 +201,7 @@ glabel func_004AE430
     /* 3AE874 004AE6F4 00000DC6 */  lwc1       $f13, 0x0($s0)
     /* 3AE878 004AE6F8 6000ACC7 */  lwc1       $f12, 0x60($sp)
     /* 3AE87C 004AE6FC 00708044 */  mtc1       $zero, $f14
-    /* 3AE880 004AE700 D013090C */  jal        func_00244F40
+    /* 3AE880 004AE700 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3AE884 004AE704 C6730046 */   mov.s     $f15, $f14
     /* 3AE888 004AE708 06050046 */  mov.s      $f20, $f0
     /* 3AE88C 004AE70C A4F20F0C */  jal        func_003FCA90
@@ -209,7 +209,7 @@ glabel func_004AE430
     /* 3AE894 004AE714 2D804000 */  daddu      $s0, $v0, $zero
     /* 3AE898 004AE718 0B000012 */  beqz       $s0, .L004AE748
     /* 3AE89C 004AE71C 06A30046 */   mov.s     $f12, $f20
-    /* 3AE8A0 004AE720 4C14090C */  jal        func_00245130
+    /* 3AE8A0 004AE720 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3AE8A4 004AE724 00000000 */   nop
     /* 3AE8A8 004AE728 6500013C */  lui        $at, %hi(D_006512F8)
     /* 3AE8AC 004AE72C 2D200002 */  daddu      $a0, $s0, $zero

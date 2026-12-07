@@ -318,7 +318,7 @@ glabel func_003EEBB0
   .L003EEFE8:
     /* 2EF168 003EEFE8 6D004010 */  beqz       $v0, .L003EF1A0
     /* 2EF16C 003EEFEC 04006426 */   addiu     $a0, $s3, 0x4
-    /* 2EF170 003EEFF0 E07E110C */  jal        func_0045FB80
+    /* 2EF170 003EEFF0 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2EF174 003EEFF4 01001664 */   daddiu    $s6, $zero, 0x1
     /* 2EF178 003EEFF8 2D804000 */  daddu      $s0, $v0, $zero
     /* 2EF17C 003EEFFC 0C000012 */  beqz       $s0, .L003EF030

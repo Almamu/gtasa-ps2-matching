@@ -186,10 +186,10 @@ glabel func_002872F0
   .L00287558:
     /* 1876D8 00287558 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 1876DC 0028755C CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 1876E0 00287560 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 1876E0 00287560 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 1876E4 00287564 00608244 */  mtc1       $v0, $f12
     /* 1876E8 00287568 2D282002 */  daddu      $a1, $s1, $zero
-    /* 1876EC 0028756C B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 1876EC 0028756C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 1876F0 00287570 2D308002 */  daddu      $a2, $s4, $zero
     /* 1876F4 00287574 01000724 */  addiu      $a3, $zero, 0x1
     /* 1876F8 00287578 581B0824 */  addiu      $t0, $zero, 0x1B58

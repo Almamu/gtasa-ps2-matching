@@ -57,7 +57,7 @@ glabel func_00265F40
     /* 166160 00265FE0 040002AE */  sw         $v0, 0x4($s0)
     /* 166164 00265FE4 00000000 */  nop
   .L00265FE8:
-    /* 166168 00265FE8 0801130C */  jal        func_004C0420
+    /* 166168 00265FE8 0801130C */  jal        Initialise__15CPedClothesDescFv
     /* 16616C 00265FEC 0400048E */   lw        $a0, 0x4($s0)
     /* 166170 00265FF0 1000BFDF */  ld         $ra, 0x10($sp)
     /* 166174 00265FF4 0000B07B */  lq         $s0, 0x0($sp)

@@ -195,18 +195,18 @@ glabel func_0088DA60
     /* 38C 0088DD0C 00000000 */  nop
   .L0088DD10:
     /* 390 0088DD10 CC00A48F */  lw         $a0, 0xCC($sp)
-    /* 394 0088DD14 B044150C */  jal        func_005512C0
+    /* 394 0088DD14 B044150C */  jal        strcasecmp
     /* 398 0088DD18 28EF8527 */   addiu     $a1, $gp, %gp_rel(D_0066A118)
     /* 39C 0088DD1C 06004014 */  bnez       $v0, .L0088DD38
     /* 3A0 0088DD20 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3A4 0088DD24 B044150C */  jal        func_005512C0
+    /* 3A4 0088DD24 B044150C */  jal        strcasecmp
     /* 3A8 0088DD28 30EF8527 */   addiu     $a1, $gp, %gp_rel(D_0066A120)
     /* 3AC 0088DD2C 16004014 */  bnez       $v0, .L0088DD88
     /* 3B0 0088DD30 00000000 */   nop
     /* 3B4 0088DD34 00000000 */  nop
   .L0088DD38:
     /* 3B8 0088DD38 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3BC 0088DD3C B044150C */  jal        func_005512C0
+    /* 3BC 0088DD3C B044150C */  jal        strcasecmp
     /* 3C0 0088DD40 38EF8527 */   addiu     $a1, $gp, %gp_rel(D_0066A128)
     /* 3C4 0088DD44 10004010 */  beqz       $v0, .L0088DD88
     /* 3C8 0088DD48 00000000 */   nop

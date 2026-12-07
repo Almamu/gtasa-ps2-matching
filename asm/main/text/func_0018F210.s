@@ -195,7 +195,7 @@ glabel func_0018F210
     /* 8F648 0018F4C8 5C07248E */  lw         $a0, 0x75C($s1)
     /* 8F64C 0018F4CC 04008010 */  beqz       $a0, .L0018F4E0
     /* 8F650 0018F4D0 5C072526 */   addiu     $a1, $s1, 0x75C
-    /* 8F654 0018F4D4 10AF0B0C */  jal        func_002EBC40
+    /* 8F654 0018F4D4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 8F658 0018F4D8 00000000 */   nop
     /* 8F65C 0018F4DC 00000000 */  nop
   .L0018F4E0:

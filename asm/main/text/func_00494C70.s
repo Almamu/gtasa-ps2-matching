@@ -39,7 +39,7 @@ glabel func_00494C70
     /* 394E50 00494CD0 0C00448C */  lw         $a0, 0xC($v0)
     /* 394E54 00494CD4 04008010 */  beqz       $a0, .L00494CE8
     /* 394E58 00494CD8 0C005024 */   addiu     $s0, $v0, 0xC
-    /* 394E5C 00494CDC 10AF0B0C */  jal        func_002EBC40
+    /* 394E5C 00494CDC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 394E60 00494CE0 2D280002 */   daddu     $a1, $s0, $zero
     /* 394E64 00494CE4 00000000 */  nop
   .L00494CE8:
@@ -97,7 +97,7 @@ glabel func_00494C70
     /* 394F24 00494DA4 3F140200 */  dsra32     $v0, $v0, 16
     /* 394F28 00494DA8 03004018 */  blez       $v0, .L00494DB8
     /* 394F2C 00494DAC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 394F30 00494DB0 3806040C */  jal        func_001018E0
+    /* 394F30 00494DB0 3806040C */  jal        __dl__FPv
     /* 394F34 00494DB4 00000000 */   nop
   .L00494DB8:
     /* 394F38 00494DB8 2D108002 */  daddu      $v0, $s4, $zero

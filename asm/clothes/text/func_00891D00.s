@@ -48,7 +48,7 @@ glabel func_00891D00
     /* 4408 00891D88 2D284000 */  daddu      $a1, $v0, $zero
     /* 440C 00891D8C 908D8424 */  addiu      $a0, $a0, %lo(D_00898D90)
     /* 4410 00891D90 AC00A627 */  addiu      $a2, $sp, 0xAC
-    /* 4414 00891D94 80130C0C */  jal        func_00304E00
+    /* 4414 00891D94 80130C0C */  jal        FindItem__10CDirectoryFUiRUiRUi
     /* 4418 00891D98 A800A727 */   addiu     $a3, $sp, 0xA8
     /* 441C 00891D9C AC00A58F */  lw         $a1, 0xAC($sp)
     /* 4420 00891DA0 80018426 */  addiu      $a0, $s4, 0x180
@@ -56,7 +56,7 @@ glabel func_00891D00
     /* 4428 00891DA8 4814878F */  lw         $a3, 0x1448($gp) /* Failed to symbolize address 0x0066C638 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 442C 00891DAC F0200B0C */  jal        func_002C83C0
     /* 4430 00891DB0 48000824 */   addiu     $t0, $zero, 0x48
-    /* 4434 00891DB4 800F0B0C */  jal        func_002C3E00
+    /* 4434 00891DB4 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 4438 00891DB8 01000424 */   addiu     $a0, $zero, 0x1
     /* 443C 00891DBC 01008226 */  addiu      $v0, $s4, 0x1
     /* 4440 00891DC0 0A004128 */  slti       $at, $v0, 0xA
@@ -75,7 +75,7 @@ glabel func_00891D00
     /* 4474 00891DF4 2D284000 */  daddu      $a1, $v0, $zero
     /* 4478 00891DF8 908D8424 */  addiu      $a0, $a0, %lo(D_00898D90)
     /* 447C 00891DFC A400A627 */  addiu      $a2, $sp, 0xA4
-    /* 4480 00891E00 80130C0C */  jal        func_00304E00
+    /* 4480 00891E00 80130C0C */  jal        FindItem__10CDirectoryFUiRUiRUi
     /* 4484 00891E04 A000A727 */   addiu     $a3, $sp, 0xA0
     /* 4488 00891E08 A400A58F */  lw         $a1, 0xA4($sp)
     /* 448C 00891E0C 81018426 */  addiu      $a0, $s4, 0x181

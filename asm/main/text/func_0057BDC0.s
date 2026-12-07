@@ -142,19 +142,19 @@ glabel func_0057BDC0
     /* 47C120 0057BFA0 06AB0046 */  mov.s      $f12, $f21
     /* 47C124 0057BFA4 00000000 */  nop
     /* 47C128 0057BFA8 00000000 */  nop
-    /* 47C12C 0057BFAC 9AEC140C */  jal        func_0053B268
+    /* 47C12C 0057BFAC 9AEC140C */  jal        sinf
     /* 47C130 0057BFB0 C0150046 */   add.s     $f23, $f2, $f0
     /* 47C134 0057BFB4 00088044 */  mtc1       $zero, $f1
     /* 47C138 0057BFB8 00000000 */  nop
     /* 47C13C 0057BFBC 34000146 */  c.lt.s     $f0, $f1
     /* 47C140 0057BFC0 05000045 */  bc1f       .L0057BFD8
     /* 47C144 0057BFC4 06AB0046 */   mov.s     $f12, $f21
-    /* 47C148 0057BFC8 9AEC140C */  jal        func_0053B268
+    /* 47C148 0057BFC8 9AEC140C */  jal        sinf
     /* 47C14C 0057BFCC 00000000 */   nop
     /* 47C150 0057BFD0 03000010 */  b          .L0057BFE0
     /* 47C154 0057BFD4 07000046 */   neg.s     $f0, $f0
   .L0057BFD8:
-    /* 47C158 0057BFD8 9AEC140C */  jal        func_0053B268
+    /* 47C158 0057BFD8 9AEC140C */  jal        sinf
     /* 47C15C 0057BFDC 06AB0046 */   mov.s     $f12, $f21
   .L0057BFE0:
     /* 47C160 0057BFE0 1000228E */  lw         $v0, 0x10($s1)

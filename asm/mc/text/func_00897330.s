@@ -15,20 +15,20 @@ glabel func_00897330
     /* 99B8 00897338 3000B37F */  sq         $s3, 0x30($sp)
     /* 99BC 0089733C 2000B27F */  sq         $s2, 0x20($sp)
     /* 99C0 00897340 1000B17F */  sq         $s1, 0x10($sp)
-    /* 99C4 00897344 6C7E0A0C */  jal        func_0029F9B0
+    /* 99C4 00897344 6C7E0A0C */  jal        Initialise__8CRestartFv
     /* 99C8 00897348 0000B07F */   sq        $s0, 0x0($sp)
-    /* 99CC 0089734C 840A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC74)
+    /* 99CC 0089734C 840A8427 */  addiu      $a0, $gp, %gp_rel(NumberOfHospitalRestarts__8CRestart)
     /* 99D0 00897350 AC3A220C */  jal        func_0088EAB0
     /* 99D4 00897354 02000524 */   addiu     $a1, $zero, 0x2
     /* 99D8 00897358 840A8297 */  lhu        $v0, 0xA84($gp) /* Failed to symbolize address 0x0066BC74 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 99DC 0089735C 2A080200 */  slt        $at, $zero, $v0
     /* 99E0 00897360 19002010 */  beqz       $at, .L008973C8
     /* 99E4 00897364 2D980000 */   daddu     $s3, $zero, $zero
-    /* 99E8 00897368 7C00123C */  lui        $s2, %hi(D_007C1690)
-    /* 99EC 0089736C 7C00113C */  lui        $s1, %hi(D_007C1710)
+    /* 99E8 00897368 7C00123C */  lui        $s2, %hi(HospitalRestartPoints__8CRestart)
+    /* 99EC 0089736C 7C00113C */  lui        $s1, %hi(HospitalRestartHeadings__8CRestart)
     /* 99F0 00897370 7C00103C */  lui        $s0, %hi(D_007C1740)
-    /* 99F4 00897374 90165226 */  addiu      $s2, $s2, %lo(D_007C1690)
-    /* 99F8 00897378 10173126 */  addiu      $s1, $s1, %lo(D_007C1710)
+    /* 99F4 00897374 90165226 */  addiu      $s2, $s2, %lo(HospitalRestartPoints__8CRestart)
+    /* 99F8 00897378 10173126 */  addiu      $s1, $s1, %lo(HospitalRestartHeadings__8CRestart)
     /* 99FC 0089737C 40171026 */  addiu      $s0, $s0, %lo(D_007C1740)
   .L00897380:
     /* 9A00 00897380 2D204002 */  daddu      $a0, $s2, $zero
@@ -50,18 +50,18 @@ glabel func_00897330
     /* 9A40 008973C0 04001026 */   addiu     $s0, $s0, 0x4
     /* 9A44 008973C4 00000000 */  nop
   .L008973C8:
-    /* 9A48 008973C8 880A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC78)
+    /* 9A48 008973C8 880A8427 */  addiu      $a0, $gp, %gp_rel(NumberOfPoliceRestarts__8CRestart)
     /* 9A4C 008973CC AC3A220C */  jal        func_0088EAB0
     /* 9A50 008973D0 02000524 */   addiu     $a1, $zero, 0x2
     /* 9A54 008973D4 880A8297 */  lhu        $v0, 0xA88($gp) /* Failed to symbolize address 0x0066BC78 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 9A58 008973D8 2A080200 */  slt        $at, $zero, $v0
     /* 9A5C 008973DC 1A002010 */  beqz       $at, .L00897448
     /* 9A60 008973E0 2D800000 */   daddu     $s0, $zero, $zero
-    /* 9A64 008973E4 7C00133C */  lui        $s3, %hi(D_007C1770)
-    /* 9A68 008973E8 7C00123C */  lui        $s2, %hi(D_007C17F0)
+    /* 9A64 008973E4 7C00133C */  lui        $s3, %hi(PoliceRestartPoints__8CRestart)
+    /* 9A68 008973E8 7C00123C */  lui        $s2, %hi(PoliceRestartHeadings__8CRestart)
     /* 9A6C 008973EC 7C00113C */  lui        $s1, %hi(D_007C1820)
-    /* 9A70 008973F0 70177326 */  addiu      $s3, $s3, %lo(D_007C1770)
-    /* 9A74 008973F4 F0175226 */  addiu      $s2, $s2, %lo(D_007C17F0)
+    /* 9A70 008973F0 70177326 */  addiu      $s3, $s3, %lo(PoliceRestartPoints__8CRestart)
+    /* 9A74 008973F4 F0175226 */  addiu      $s2, $s2, %lo(PoliceRestartHeadings__8CRestart)
     /* 9A78 008973F8 20183126 */  addiu      $s1, $s1, %lo(D_007C1820)
     /* 9A7C 008973FC 00000000 */  nop
   .L00897400:
@@ -84,24 +84,24 @@ glabel func_00897330
     /* 9AC0 00897440 04003126 */   addiu     $s1, $s1, 0x4
     /* 9AC4 00897444 00000000 */  nop
   .L00897448:
-    /* 9AC8 00897448 8C0A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC7C)
+    /* 9AC8 00897448 8C0A8427 */  addiu      $a0, $gp, %gp_rel(bOverrideRestart__8CRestart)
     /* 9ACC 0089744C AC3A220C */  jal        func_0088EAB0
     /* 9AD0 00897450 01000524 */   addiu     $a1, $zero, 0x1
-    /* 9AD4 00897454 7C00043C */  lui        $a0, %hi(D_007C1848)
+    /* 9AD4 00897454 7C00043C */  lui        $a0, %hi(OverridePosition__8CRestart)
     /* 9AD8 00897458 0C000524 */  addiu      $a1, $zero, 0xC
     /* 9ADC 0089745C AC3A220C */  jal        func_0088EAB0
-    /* 9AE0 00897460 48188424 */   addiu     $a0, $a0, %lo(D_007C1848)
-    /* 9AE4 00897464 940A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC84)
+    /* 9AE0 00897460 48188424 */   addiu     $a0, $a0, %lo(OverridePosition__8CRestart)
+    /* 9AE4 00897464 940A8427 */  addiu      $a0, $gp, %gp_rel(bFadeInAfterNextDeath__8CRestart)
     /* 9AE8 00897468 AC3A220C */  jal        func_0088EAB0
     /* 9AEC 0089746C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 9AF0 00897470 980A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC88)
+    /* 9AF0 00897470 980A8427 */  addiu      $a0, $gp, %gp_rel(bFadeInAfterNextArrest__8CRestart)
     /* 9AF4 00897474 AC3A220C */  jal        func_0088EAB0
     /* 9AF8 00897478 01000524 */   addiu     $a1, $zero, 0x1
     /* 9AFC 0089747C 7C00043C */  lui        $a0, %hi(D_007C1858)
     /* 9B00 00897480 0C000524 */  addiu      $a1, $zero, 0xC
     /* 9B04 00897484 AC3A220C */  jal        func_0088EAB0
     /* 9B08 00897488 58188424 */   addiu     $a0, $a0, %lo(D_007C1858)
-    /* 9B0C 0089748C 9C0A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC8C)
+    /* 9B0C 0089748C 9C0A8427 */  addiu      $a0, $gp, %gp_rel(ExtraHospitalRestartRadius__8CRestart)
     /* 9B10 00897490 AC3A220C */  jal        func_0088EAB0
     /* 9B14 00897494 04000524 */   addiu     $a1, $zero, 0x4
     /* 9B18 00897498 A00A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC90)
@@ -111,7 +111,7 @@ glabel func_00897330
     /* 9B28 008974A8 0C000524 */  addiu      $a1, $zero, 0xC
     /* 9B2C 008974AC AC3A220C */  jal        func_0088EAB0
     /* 9B30 008974B0 68188424 */   addiu     $a0, $a0, %lo(D_007C1868)
-    /* 9B34 008974B4 A40A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC94)
+    /* 9B34 008974B4 A40A8427 */  addiu      $a0, $gp, %gp_rel(ExtraPoliceStationRestartRadius__8CRestart)
     /* 9B38 008974B8 AC3A220C */  jal        func_0088EAB0
     /* 9B3C 008974BC 04000524 */   addiu     $a1, $zero, 0x4
     /* 9B40 008974C0 A80A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC98)

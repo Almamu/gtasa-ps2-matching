@@ -21,7 +21,7 @@ glabel func_00293620
     /* 1937C0 00293640 78EC8324 */  addiu      $v1, $a0, -0x1388
     /* 1937C4 00293644 480A83AF */  sw         $v1, %gp_rel(D_0066BC38)($gp)
   .L00293648:
-    /* 1937C8 00293648 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* 1937C8 00293648 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 1937CC 0029364C 0C006014 */  bnez       $v1, .L00293680
     /* 1937D0 00293650 00000000 */   nop
     /* 1937D4 00293654 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

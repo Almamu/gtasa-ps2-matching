@@ -103,7 +103,7 @@ glabel func_00225AD0
     /* 125DA4 00225C24 6080090C */  jal        func_00260180
     /* 125DA8 00225C28 00000000 */   nop
     /* 125DAC 00225C2C 1400058E */  lw         $a1, 0x14($s0)
-    /* 125DB0 00225C30 EC7E090C */  jal        func_0025FBB0
+    /* 125DB0 00225C30 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 125DB4 00225C34 04000426 */   addiu     $a0, $s0, 0x4
   .L00225C38:
     /* 125DB8 00225C38 1400038E */  lw         $v1, 0x14($s0)
@@ -320,7 +320,7 @@ glabel func_00225AD0
     /* 1260AC 00225F2C D000A727 */  addiu      $a3, $sp, 0xD0
     /* 1260B0 00225F30 DC00A827 */  addiu      $t0, $sp, 0xDC
     /* 1260B4 00225F34 5898080C */  jal        func_00226160
-    /* 1260B8 00225F38 380694E7 */   swc1      $f20, %gp_rel(D_0066B828)($gp)
+    /* 1260B8 00225F38 380694E7 */   swc1      $f20, %gp_rel(gLastRadiusUsedInCollisionPreventionOfCamera)($gp)
     /* 1260BC 00225F3C 0A004010 */  beqz       $v0, .L00225F68
     /* 1260C0 00225F40 00000000 */   nop
     /* 1260C4 00225F44 3406828F */  lw         $v0, %gp_rel(D_0066B824)($gp)
@@ -384,7 +384,7 @@ glabel func_00225AD0
     /* 1261A0 00226020 3406828F */  lw         $v0, %gp_rel(D_0066B824)($gp)
     /* 1261A4 00226024 DC00A2C7 */  lwc1       $f2, 0xDC($sp)
     /* 1261A8 00226028 74A381C7 */  lwc1       $f1, %gp_rel(D_00665564)($gp)
-    /* 1261AC 0022602C 400984C7 */  lwc1       $f4, %gp_rel(D_0066BB30)($gp)
+    /* 1261AC 0022602C 400984C7 */  lwc1       $f4, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1261B0 00226030 94A380C7 */  lwc1       $f0, %gp_rel(D_00665584)($gp)
     /* 1261B4 00226034 140043C4 */  lwc1       $f3, 0x14($v0)
     /* 1261B8 00226038 41100146 */  sub.s      $f1, $f2, $f1

@@ -22,8 +22,8 @@ glabel func_00477E00
     /* 377FA0 00477E20 04000526 */  addiu      $a1, $s0, 0x4
     /* 377FA4 00477E24 00000000 */  nop
   .L00477E28:
-    /* 377FA8 00477E28 7C00043C */  lui        $a0, %hi(D_007C0AB0)
-    /* 377FAC 00477E2C B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 377FA8 00477E28 7C00043C */  lui        $a0, %hi(gFireManager)
+    /* 377FAC 00477E2C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 377FB0 00477E30 2D300000 */  daddu      $a2, $zero, $zero
     /* 377FB4 00477E34 0C740A0C */  jal        func_0029D030
     /* 377FB8 00477E38 2D380000 */   daddu     $a3, $zero, $zero

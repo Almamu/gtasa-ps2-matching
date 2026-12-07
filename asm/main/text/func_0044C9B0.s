@@ -53,9 +53,9 @@ glabel func_0044C9B0
     /* 34CBC4 0044CA44 04000226 */  addiu      $v0, $s0, 0x4
   .L0044CA48:
     /* 34CBC8 0044CA48 04004FC4 */  lwc1       $f15, 0x4($v0)
-    /* 34CBCC 0044CA4C D013090C */  jal        func_00244F40
+    /* 34CBCC 0044CA4C D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 34CBD0 0044CA50 00006EC4 */   lwc1      $f14, 0x0($v1)
-    /* 34CBD4 0044CA54 4C14090C */  jal        func_00245130
+    /* 34CBD4 0044CA54 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 34CBD8 0044CA58 06030046 */   mov.s     $f12, $f0
     /* 34CBDC 0044CA5C 2000BFDF */  ld         $ra, 0x20($sp)
     /* 34CBE0 0044CA60 1000B17B */  lq         $s1, 0x10($sp)

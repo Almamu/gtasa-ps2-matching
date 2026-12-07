@@ -15,7 +15,7 @@ glabel func_0088FB40
     /* 21C8 0088FB48 0000B07F */  sq         $s0, 0x0($sp)
     /* 21CC 0088FB4C B8190D0C */  jal        func_003466E0
     /* 21D0 0088FB50 2D808000 */   daddu     $s0, $a0, $zero
-    /* 21D4 0088FB54 64190D0C */  jal        func_00346590
+    /* 21D4 0088FB54 64190D0C */  jal        RwTextureDestroy
     /* 21D8 0088FB58 2D200002 */   daddu     $a0, $s0, $zero
     /* 21DC 0088FB5C 2D100002 */  daddu      $v0, $s0, $zero
     /* 21E0 0088FB60 1000BFDF */  ld         $ra, 0x10($sp)

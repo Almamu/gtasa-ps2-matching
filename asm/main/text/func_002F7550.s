@@ -15,7 +15,7 @@ glabel func_002F7550
     /* 1F76D8 002F7558 2000B27F */  sq         $s2, 0x20($sp)
     /* 1F76DC 002F755C 1000B17F */  sq         $s1, 0x10($sp)
     /* 1F76E0 002F7560 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1F76E4 002F7564 9446040C */  jal        func_00111A50
+    /* 1F76E4 002F7564 9446040C */  jal        ActivateDirectional__Fv
     /* 1F76E8 002F7568 080F80AF */   sw        $zero, %gp_rel(D_0066C0F8)($gp)
     /* 1F76EC 002F756C 8200043C */  lui        $a0, %hi(D_0081B050)
     /* 1F76F0 002F7570 9C46040C */  jal        func_00111A70
@@ -179,7 +179,7 @@ glabel func_002F7550
     /* 1F7934 002F77B4 4000048E */  lw         $a0, 0x40($s0)
     /* 1F7938 002F77B8 F8E50D0C */  jal        func_003797E0
     /* 1F793C 002F77BC 0400928C */   lw        $s2, 0x4($a0)
-    /* 1F7940 002F77C0 C4FE0C0C */  jal        func_0033FB10
+    /* 1F7940 002F77C0 C4FE0C0C */  jal        RwFrameDestroy
     /* 1F7944 002F77C4 2D204002 */   daddu     $a0, $s2, $zero
     /* 1F7948 002F77C8 400000AE */  sw         $zero, 0x40($s0)
     /* 1F794C 002F77CC 00000000 */  nop

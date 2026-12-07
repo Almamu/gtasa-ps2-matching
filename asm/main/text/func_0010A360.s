@@ -17,7 +17,7 @@ glabel func_0010A360
     /* A4F0 0010A370 2D888000 */  daddu      $s1, $a0, $zero
     /* A4F4 0010A374 2D80A000 */  daddu      $s0, $a1, $zero
     /* A4F8 0010A378 80200500 */  sll        $a0, $a1, 2
-    /* A4FC 0010A37C 7801040C */  jal        func_001005E0
+    /* A4FC 0010A37C 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* A500 0010A380 2D280000 */   daddu     $a1, $zero, $zero
     /* A504 0010A384 2A081000 */  slt        $at, $zero, $s0
     /* A508 0010A388 080022AE */  sw         $v0, 0x8($s1)

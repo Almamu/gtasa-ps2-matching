@@ -99,7 +99,7 @@ glabel func_0043B630
     /* 33B8E0 0043B760 04000624 */  addiu      $a2, $zero, 0x4
     /* 33B8E4 0043B764 B404228E */  lw         $v0, 0x4B4($s1)
     /* 33B8E8 0043B768 2D380000 */  daddu      $a3, $zero, $zero
-    /* 33B8EC 0043B76C 9C7E110C */  jal        func_0045FA70
+    /* 33B8EC 0043B76C 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 33B8F0 0043B770 04004424 */   addiu     $a0, $v0, 0x4
     /* 33B8F4 0043B774 22000010 */  b          .L0043B800
     /* 33B8F8 0043B778 2D202002 */   daddu     $a0, $s1, $zero
@@ -125,7 +125,7 @@ glabel func_0043B630
     /* 33B940 0043B7C0 04000624 */  addiu      $a2, $zero, 0x4
     /* 33B944 0043B7C4 B404228E */  lw         $v0, 0x4B4($s1)
     /* 33B948 0043B7C8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 33B94C 0043B7CC 9C7E110C */  jal        func_0045FA70
+    /* 33B94C 0043B7CC 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 33B950 0043B7D0 04004424 */   addiu     $a0, $v0, 0x4
     /* 33B954 0043B7D4 09000010 */  b          .L0043B7FC
     /* 33B958 0043B7D8 00000000 */   nop
@@ -136,7 +136,7 @@ glabel func_0043B630
     /* 33B968 0043B7E8 04000624 */  addiu      $a2, $zero, 0x4
     /* 33B96C 0043B7EC B404228E */  lw         $v0, 0x4B4($s1)
     /* 33B970 0043B7F0 2D380000 */  daddu      $a3, $zero, $zero
-    /* 33B974 0043B7F4 9C7E110C */  jal        func_0045FA70
+    /* 33B974 0043B7F4 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 33B978 0043B7F8 04004424 */   addiu     $a0, $v0, 0x4
   .L0043B7FC:
     /* 33B97C 0043B7FC 2D202002 */  daddu      $a0, $s1, $zero

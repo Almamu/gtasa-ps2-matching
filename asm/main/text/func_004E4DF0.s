@@ -30,13 +30,13 @@ glabel func_004E4DF0
     /* 3E4FAC 004E4E2C D87D060C */  jal        func_0019F760
     /* 3E4FB0 004E4E30 00000000 */   nop
     /* 3E4FB4 004E4E34 F4010224 */  addiu      $v0, $zero, 0x1F4
-    /* 3E4FB8 004E4E38 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3E4FB8 004E4E38 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3E4FBC 004E4E3C 0000A2FF */  sd         $v0, 0x0($sp)
     /* 3E4FC0 004E4E40 6200053C */  lui        $a1, %hi(D_00626990)
     /* 3E4FC4 004E4E44 03000224 */  addiu      $v0, $zero, 0x3
     /* 3E4FC8 004E4E48 2D302002 */  daddu      $a2, $s1, $zero
     /* 3E4FCC 004E4E4C 0800A2FF */  sd         $v0, 0x8($sp)
-    /* 3E4FD0 004E4E50 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 3E4FD0 004E4E50 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3E4FD4 004E4E54 1000A0FF */  sd         $zero, 0x10($sp)
     /* 3E4FD8 004E4E58 9069A524 */  addiu      $a1, $a1, %lo(D_00626990)
     /* 3E4FDC 004E4E5C 0C00078E */  lw         $a3, 0xC($s0)

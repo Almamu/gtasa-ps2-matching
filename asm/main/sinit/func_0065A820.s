@@ -21,7 +21,7 @@ glabel func_0065A820
     /* 55A9C0 0065A840 C0201026 */  addiu      $s0, $s0, %lo(D_008520C0)
     /* 55A9C4 0065A844 0C000724 */  addiu      $a3, $zero, 0xC
     /* 55A9C8 0065A848 2D200002 */  daddu      $a0, $s0, $zero
-    /* 55A9CC 0065A84C 1859150C */  jal        func_00556460
+    /* 55A9CC 0065A84C 1859150C */  jal        __construct_array
     /* 55A9D0 0065A850 09000824 */   addiu     $t0, $zero, 0x9
     /* 55A9D4 0065A854 8500043C */  lui        $a0, %hi(D_0085212C)
     /* 55A9D8 0065A858 4B00053C */  lui        $a1, %hi(func_004ABFF0)
@@ -30,9 +30,9 @@ glabel func_0065A820
     /* 55A9E4 0065A864 F0BFA524 */  addiu      $a1, $a1, %lo(func_004ABFF0)
     /* 55A9E8 0065A868 90BFC624 */  addiu      $a2, $a2, %lo(func_004ABF90)
     /* 55A9EC 0065A86C 10000724 */  addiu      $a3, $zero, 0x10
-    /* 55A9F0 0065A870 1859150C */  jal        func_00556460
+    /* 55A9F0 0065A870 1859150C */  jal        __construct_array
     /* 55A9F4 0065A874 00020824 */   addiu     $t0, $zero, 0x200
-    /* 55A9F8 0065A878 C04F0F0C */  jal        func_003D3F00
+    /* 55A9F8 0065A878 C04F0F0C */  jal        __ct__6List_cFv
     /* 55A9FC 0065A87C 6C200426 */   addiu     $a0, $s0, 0x206C
     /* 55AA00 0065A880 8500043C */  lui        $a0, %hi(D_00854140)
     /* 55AA04 0065A884 4B00053C */  lui        $a1, %hi(func_004ABF60)
@@ -41,7 +41,7 @@ glabel func_0065A820
     /* 55AA10 0065A890 60BFA524 */  addiu      $a1, $a1, %lo(func_004ABF60)
     /* 55AA14 0065A894 F0BEC624 */  addiu      $a2, $a2, %lo(func_004ABEF0)
     /* 55AA18 0065A898 1C000724 */  addiu      $a3, $zero, 0x1C
-    /* 55AA1C 0065A89C 1859150C */  jal        func_00556460
+    /* 55AA1C 0065A89C 1859150C */  jal        __construct_array
     /* 55AA20 0065A8A0 80000824 */   addiu     $t0, $zero, 0x80
     /* 55AA24 0065A8A4 8500043C */  lui        $a0, %hi(D_00854F40)
     /* 55AA28 0065A8A8 4B00053C */  lui        $a1, %hi(func_004ABEC0)
@@ -50,7 +50,7 @@ glabel func_0065A820
     /* 55AA34 0065A8B4 C0BEA524 */  addiu      $a1, $a1, %lo(func_004ABEC0)
     /* 55AA38 0065A8B8 60BEC624 */  addiu      $a2, $a2, %lo(func_004ABE60)
     /* 55AA3C 0065A8BC 14000724 */  addiu      $a3, $zero, 0x14
-    /* 55AA40 0065A8C0 1859150C */  jal        func_00556460
+    /* 55AA40 0065A8C0 1859150C */  jal        __construct_array
     /* 55AA44 0065A8C4 00010824 */   addiu     $t0, $zero, 0x100
     /* 55AA48 0065A8C8 1000BFDF */  ld         $ra, 0x10($sp)
     /* 55AA4C 0065A8CC 0000B07B */  lq         $s0, 0x0($sp)

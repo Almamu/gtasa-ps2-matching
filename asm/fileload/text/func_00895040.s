@@ -224,7 +224,7 @@ glabel func_00895040
     /* 79CC 0089534C 5000B2FF */   sd        $s2, 0x50($sp)
     /* 79D0 00895350 2D884000 */  daddu      $s1, $v0, $zero
     /* 79D4 00895354 0002A427 */  addiu      $a0, $sp, 0x200
-    /* 79D8 00895358 F42D0A0C */  jal        func_0028B7D0
+    /* 79D8 00895358 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 79DC 0089535C 2D280000 */   daddu     $a1, $zero, $zero
     /* 79E0 00895360 FFFF2426 */  addiu      $a0, $s1, -0x1
     /* 79E4 00895364 03008104 */  bgez       $a0, .L00895374
@@ -319,7 +319,7 @@ glabel func_00895040
     /* 7B3C 008954BC D000A2FF */   sd        $v0, 0xD0($sp)
     /* 7B40 008954C0 2D884000 */  daddu      $s1, $v0, $zero
     /* 7B44 008954C4 0002A427 */  addiu      $a0, $sp, 0x200
-    /* 7B48 008954C8 F42D0A0C */  jal        func_0028B7D0
+    /* 7B48 008954C8 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 7B4C 008954CC 2D280000 */   daddu     $a1, $zero, $zero
     /* 7B50 008954D0 FFFF2426 */  addiu      $a0, $s1, -0x1
     /* 7B54 008954D4 03008104 */  bgez       $a0, .L008954E4

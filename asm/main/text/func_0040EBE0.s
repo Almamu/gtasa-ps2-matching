@@ -31,7 +31,7 @@ glabel func_0040EBE0
     /* 30EDA8 0040EC28 6868060C */  jal        func_0019A1A0
     /* 30EDAC 0040EC2C 2D206002 */   daddu     $a0, $s3, $zero
     /* 30EDB0 0040EC30 2D200002 */  daddu      $a0, $s0, $zero
-    /* 30EDB4 0040EC34 2C04050C */  jal        func_001410B0
+    /* 30EDB4 0040EC34 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 30EDB8 0040EC38 2D284000 */   daddu     $a1, $v0, $zero
     /* 30EDBC 0040EC3C 2D884000 */  daddu      $s1, $v0, $zero
     /* 30EDC0 0040EC40 34008292 */  lbu        $v0, 0x34($s4)
@@ -178,7 +178,7 @@ glabel func_0040EBE0
     /* 30EFD4 0040EE54 B405120C */  jal        func_004816D0
     /* 30EFD8 0040EE58 01000524 */   addiu     $a1, $zero, 0x1
     /* 30EFDC 0040EE5C 20008596 */  lhu        $a1, 0x20($s4)
-    /* 30EFE0 0040EE60 60D7110C */  jal        func_00475D80
+    /* 30EFE0 0040EE60 60D7110C */  jal        SetDuckTimer__15CTaskSimpleDuckFUs
     /* 30EFE4 0040EE64 2D204000 */   daddu     $a0, $v0, $zero
     /* 30EFE8 0040EE68 05000010 */  b          .L0040EE80
     /* 30EFEC 0040EE6C B404648E */   lw        $a0, 0x4B4($s3)

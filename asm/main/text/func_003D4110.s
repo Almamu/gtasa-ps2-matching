@@ -16,7 +16,7 @@ glabel func_003D4110
     /* 2D429C 003D411C 2D908000 */  daddu      $s2, $a0, $zero
     /* 2D42A0 003D4120 1000B17F */  sq         $s1, 0x10($sp)
     /* 2D42A4 003D4124 88004426 */  addiu      $a0, $s2, 0x88
-    /* 2D42A8 003D4128 5CED130C */  jal        func_004FB570
+    /* 2D42A8 003D4128 5CED130C */  jal        Init__14FxMemoryPool_cFv
     /* 2D42AC 003D412C 0000B07F */   sq        $s0, 0x0($sp)
     /* 2D42B0 003D4130 A0290F0C */  jal        func_003CA680
     /* 2D42B4 003D4134 90BB0434 */   ori       $a0, $zero, 0xBB90
@@ -35,7 +35,7 @@ glabel func_003D4110
   .L003D4168:
     /* 2D42E8 003D4168 1800428E */  lw         $v0, 0x18($s2)
     /* 2D42EC 003D416C 1C004426 */  addiu      $a0, $s2, 0x1C
-    /* 2D42F0 003D4170 DC4F0F0C */  jal        func_003D3F70
+    /* 2D42F0 003D4170 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 2D42F4 003D4174 21285000 */   addu      $a1, $v0, $s0
     /* 2D42F8 003D4178 01003126 */  addiu      $s1, $s1, 0x1
     /* 2D42FC 003D417C 2003222A */  slti       $v0, $s1, 0x320

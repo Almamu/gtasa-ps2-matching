@@ -24,7 +24,7 @@ glabel func_001079D0
     /* 7B7C 001079FC B07E1026 */  addiu      $s0, $s0, %lo(D_00677EB0)
   .L00107A00:
     /* 7B80 00107A00 2D200002 */  daddu      $a0, $s0, $zero
-    /* 7B84 00107A04 B044150C */  jal        func_005512C0
+    /* 7B84 00107A04 B044150C */  jal        strcasecmp
     /* 7B88 00107A08 2D284002 */   daddu     $a1, $s2, $zero
     /* 7B8C 00107A0C 06004014 */  bnez       $v0, .L00107A28
     /* 7B90 00107A10 00000000 */   nop

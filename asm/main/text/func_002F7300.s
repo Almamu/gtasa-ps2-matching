@@ -31,7 +31,7 @@ glabel func_002F7300
     /* 1F74C4 002F7344 4000048E */  lw         $a0, 0x40($s0)
     /* 1F74C8 002F7348 F8E50D0C */  jal        func_003797E0
     /* 1F74CC 002F734C 0400918C */   lw        $s1, 0x4($a0)
-    /* 1F74D0 002F7350 C4FE0C0C */  jal        func_0033FB10
+    /* 1F74D0 002F7350 C4FE0C0C */  jal        RwFrameDestroy
     /* 1F74D4 002F7354 2D202002 */   daddu     $a0, $s1, $zero
     /* 1F74D8 002F7358 400000AE */  sw         $zero, 0x40($s0)
     /* 1F74DC 002F735C 00000000 */  nop

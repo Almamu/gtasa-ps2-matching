@@ -43,7 +43,7 @@ glabel func_0039A430
     /* 29A61C 0039A49C 01004224 */  addiu      $v0, $v0, 0x1
     /* 29A620 0039A4A0 04008010 */  beqz       $a0, .L0039A4B4
     /* 29A624 0039A4A4 540022AE */   sw        $v0, 0x54($s1)
-    /* 29A628 0039A4A8 64190D0C */  jal        func_00346590
+    /* 29A628 0039A4A8 64190D0C */  jal        RwTextureDestroy
     /* 29A62C 0039A4AC 00000000 */   nop
     /* 29A630 0039A4B0 040000AE */  sw         $zero, 0x4($s0)
   .L0039A4B4:

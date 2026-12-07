@@ -41,7 +41,7 @@ glabel func_004D0A90
     /* 3D0C74 004D0AF4 05000324 */  addiu      $v1, $zero, 0x5
     /* 3D0C78 004D0AF8 07008314 */  bne        $a0, $v1, .L004D0B18
     /* 3D0C7C 004D0AFC 0C000426 */   addiu     $a0, $s0, 0xC
-    /* 3D0C80 004D0B00 B044150C */  jal        func_005512C0
+    /* 3D0C80 004D0B00 B044150C */  jal        strcasecmp
     /* 3D0C84 004D0B04 2D288002 */   daddu     $a1, $s4, $zero
     /* 3D0C88 004D0B08 03004014 */  bnez       $v0, .L004D0B18
     /* 3D0C8C 004D0B0C 3C241100 */   dsll32    $a0, $s1, 16

@@ -12,6 +12,6 @@ nonmatching func_003A3DF0, 0x10
 glabel func_003A3DF0
     /* 2A3F70 003A3DF0 2D108000 */  daddu      $v0, $a0, $zero
     /* 2A3F74 003A3DF4 2D20C000 */  daddu      $a0, $a2, $zero
-    /* 2A3F78 003A3DF8 78400408 */  j          func_001101E0
+    /* 2A3F78 003A3DF8 78400408 */  j          FromMultiply__7CVectorFRC7CMatrixRC7CVector
     /* 2A3F7C 003A3DFC 2D304000 */   daddu     $a2, $v0, $zero
 endlabel func_003A3DF0

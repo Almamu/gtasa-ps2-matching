@@ -66,7 +66,7 @@ glabel func_00164B30
     /* 64D7C 00164BFC 2001ACC7 */  lwc1       $f12, 0x120($sp)
     /* 64D80 00164C00 0000ADC6 */  lwc1       $f13, 0x0($s5)
     /* 64D84 00164C04 08008EC6 */  lwc1       $f14, 0x8($s4)
-    /* 64D88 00164C08 6003060C */  jal        func_00180D80
+    /* 64D88 00164C08 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 64D8C 00164C0C 2D300000 */   daddu     $a2, $zero, $zero
     /* 64D90 00164C10 0000C2C7 */  lwc1       $f2, 0x0($fp)
     /* 64D94 00164C14 5C0081C6 */  lwc1       $f1, 0x5C($s4)

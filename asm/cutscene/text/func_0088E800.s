@@ -30,7 +30,7 @@ glabel func_0088E800
     /* EC4 0088E844 3001B627 */  addiu      $s6, $sp, 0x130
   .L0088E848:
     /* EC8 0088E848 0C002426 */  addiu      $a0, $s1, 0xC
-    /* ECC 0088E84C F42D0A0C */  jal        func_0028B7D0
+    /* ECC 0088E84C F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* ED0 0088E850 3801A527 */   addiu     $a1, $sp, 0x138
     /* ED4 0088E854 3E004010 */  beqz       $v0, .L0088E950
     /* ED8 0088E858 00000000 */   nop

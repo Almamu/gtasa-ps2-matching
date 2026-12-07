@@ -22,7 +22,7 @@ glabel func_00239880
     /* 139A24 002398A4 2D888000 */  daddu      $s1, $a0, $zero
     /* 139A28 002398A8 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 139A2C 002398AC 5C00A427 */  addiu      $a0, $sp, 0x5C
-    /* 139A30 002398B0 2C950A0C */  jal        func_002A54B0
+    /* 139A30 002398B0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 139A34 002398B4 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 139A38 002398B8 7CA20A0C */  jal        func_002A89F0
     /* 139A3C 002398BC 5C00A427 */   addiu     $a0, $sp, 0x5C
@@ -30,7 +30,7 @@ glabel func_00239880
     /* 139A44 002398C4 2D280000 */  daddu      $a1, $zero, $zero
     /* 139A48 002398C8 2D300000 */  daddu      $a2, $zero, $zero
     /* 139A4C 002398CC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 139A50 002398D0 2C950A0C */  jal        func_002A54B0
+    /* 139A50 002398D0 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 139A54 002398D4 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 139A58 002398D8 E4A20A0C */  jal        func_002A8B90
     /* 139A5C 002398DC 5800A427 */   addiu     $a0, $sp, 0x58
@@ -144,7 +144,7 @@ glabel func_00239880
     /* 139BFC 00239A7C 5400A427 */  addiu      $a0, $sp, 0x54
     /* 139C00 00239A80 2D30A000 */  daddu      $a2, $a1, $zero
     /* 139C04 00239A84 2D38A000 */  daddu      $a3, $a1, $zero
-    /* 139C08 00239A88 2C950A0C */  jal        func_002A54B0
+    /* 139C08 00239A88 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 139C0C 00239A8C FF000824 */   addiu     $t0, $zero, 0xFF
     /* 139C10 00239A90 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 139C14 00239A94 C842033C */  lui        $v1, (0x42C80000 >> 16)
@@ -169,7 +169,7 @@ glabel func_00239880
     /* 139C5C 00239ADC 5000A427 */  addiu      $a0, $sp, 0x50
     /* 139C60 00239AE0 2D30A000 */  daddu      $a2, $a1, $zero
     /* 139C64 00239AE4 2D38A000 */  daddu      $a3, $a1, $zero
-    /* 139C68 00239AE8 2C950A0C */  jal        func_002A54B0
+    /* 139C68 00239AE8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 139C6C 00239AEC FF000824 */   addiu     $t0, $zero, 0xFF
     /* 139C70 00239AF0 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 139C74 00239AF4 AE43033C */  lui        $v1, (0x43AE0000 >> 16)

@@ -46,7 +46,7 @@ glabel func_00588F40
   .L00588FBC:
     /* 48913C 00588FBC BA002592 */  lbu        $a1, 0xBA($s1)
     /* 489140 00588FC0 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 489144 00588FC4 5CD9090C */  jal        func_00276570
+    /* 489144 00588FC4 5CD9090C */  jal        IsShallowWater__14SurfaceInfos_cFUi
     /* 489148 00588FC8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 48914C 00588FCC 03004010 */  beqz       $v0, .L00588FDC
     /* 489150 00588FD0 00000000 */   nop

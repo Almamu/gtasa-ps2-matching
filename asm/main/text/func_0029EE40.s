@@ -72,7 +72,7 @@ glabel func_0029EE40
     /* 19F0A4 0029EF24 04004014 */  bnez       $v0, .L0029EF38
     /* 19F0A8 0029EF28 00000000 */   nop
     /* 19F0AC 0029EF2C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 19F0B0 0029EF30 AC89050C */  jal        func_001626B0
+    /* 19F0B0 0029EF30 AC89050C */  jal        SetEngineStatus__14CDamageManagerFUi
     /* 19F0B4 0029EF34 D7000524 */   addiu     $a1, $zero, 0xD7
   .L0029EF38:
     /* 19F0B8 0029EF38 2D206002 */  daddu      $a0, $s3, $zero
@@ -131,7 +131,7 @@ glabel func_0029EE40
     /* 19F188 0029F008 1000848E */  lw         $a0, 0x10($s4)
     /* 19F18C 0029F00C 04008010 */  beqz       $a0, .L0029F020
     /* 19F190 0029F010 00000000 */   nop
-    /* 19F194 0029F014 10AF0B0C */  jal        func_002EBC40
+    /* 19F194 0029F014 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 19F198 0029F018 10008526 */   addiu     $a1, $s4, 0x10
     /* 19F19C 0029F01C 00000000 */  nop
   .L0029F020:
@@ -145,7 +145,7 @@ glabel func_0029EE40
     /* 19F1B8 0029F038 1400848E */  lw         $a0, 0x14($s4)
     /* 19F1BC 0029F03C 04008010 */  beqz       $a0, .L0029F050
     /* 19F1C0 0029F040 00000000 */   nop
-    /* 19F1C4 0029F044 10AF0B0C */  jal        func_002EBC40
+    /* 19F1C4 0029F044 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 19F1C8 0029F048 14008526 */   addiu     $a1, $s4, 0x14
     /* 19F1CC 0029F04C 00000000 */  nop
   .L0029F050:

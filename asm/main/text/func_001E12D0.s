@@ -78,13 +78,13 @@ glabel func_001E12D0
     /* E1548 001E13C8 00040296 */  lhu        $v0, 0x400($s0)
     /* E154C 001E13CC 980302A6 */  sh         $v0, 0x398($s0)
     /* E1550 001E13D0 02040296 */  lhu        $v0, 0x402($s0)
-    /* E1554 001E13D4 F0DA060C */  jal        func_001B6BC0
+    /* E1554 001E13D4 F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* E1558 001E13D8 9A0302A6 */   sh        $v0, 0x39A($s0)
     /* E155C 001E13DC 00040296 */  lhu        $v0, 0x400($s0)
     /* E1560 001E13E0 98030426 */  addiu      $a0, $s0, 0x398
     /* E1564 001E13E4 9C0302A6 */  sh         $v0, 0x39C($s0)
     /* E1568 001E13E8 02040296 */  lhu        $v0, 0x402($s0)
-    /* E156C 001E13EC F0DA060C */  jal        func_001B6BC0
+    /* E156C 001E13EC F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* E1570 001E13F0 9E0302A6 */   sh        $v0, 0x39E($s0)
     /* E1574 001E13F4 0C85070C */  jal        func_001E1430
     /* E1578 001E13F8 2D200002 */   daddu     $a0, $s0, $zero

@@ -63,7 +63,7 @@ glabel func_003D68E0
     /* 2D6B24 003D69A4 6C00A2AF */   sw        $v0, 0x6C($sp)
   .L003D69A8:
     /* 2D6B28 003D69A8 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 2D6B2C 003D69AC 96D40C0C */  jal        func_00335258
+    /* 2D6B2C 003D69AC 96D40C0C */  jal        RwMatrixMultiply
     /* 2D6B30 003D69B0 10002526 */   addiu     $a1, $s1, 0x10
     /* 2D6B34 003D69B4 00000000 */  nop
   .L003D69B8:

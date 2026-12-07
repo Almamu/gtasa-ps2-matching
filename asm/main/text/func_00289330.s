@@ -109,7 +109,7 @@ glabel func_00289330
     /* 189618 00289498 6804A48E */  lw         $a0, 0x468($s5)
     /* 18961C 0028949C 04008010 */  beqz       $a0, .L002894B0
     /* 189620 002894A0 6804A526 */   addiu     $a1, $s5, 0x468
-    /* 189624 002894A4 10AF0B0C */  jal        func_002EBC40
+    /* 189624 002894A4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 189628 002894A8 00000000 */   nop
     /* 18962C 002894AC 00000000 */  nop
   .L002894B0:

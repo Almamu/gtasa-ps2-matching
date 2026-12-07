@@ -110,7 +110,7 @@ glabel func_00264920
     /* 164C14 00264A94 00000000 */  nop
   .L00264A98:
     /* 164C18 00264A98 15000424 */  addiu      $a0, $zero, 0x15
-    /* 164C1C 00264A9C 9C4A0B0C */  jal        func_002D2A70
+    /* 164C1C 00264A9C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 164C20 00264AA0 2D800000 */   daddu     $s0, $zero, $zero
     /* 164C24 00264AA4 00088044 */  mtc1       $zero, $f1
     /* 164C28 00264AA8 00000000 */  nop
@@ -132,7 +132,7 @@ glabel func_00264920
     /* 164C68 00264AE8 18004224 */  addiu      $v0, $v0, 0x18
     /* 164C6C 00264AEC 180882A3 */  sb         $v0, %gp_rel(D_0066BA08)($gp)
   .L00264AF0:
-    /* 164C70 00264AF0 9C4A0B0C */  jal        func_002D2A70
+    /* 164C70 00264AF0 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 164C74 00264AF4 17000424 */   addiu     $a0, $zero, 0x17
     /* 164C78 00264AF8 00088044 */  mtc1       $zero, $f1
     /* 164C7C 00264AFC 00000000 */  nop

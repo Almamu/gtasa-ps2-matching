@@ -47,7 +47,7 @@ glabel func_001958B0
     /* 95AB8 00195938 00C08244 */  mtc1       $v0, $f24
     /* 95ABC 0019593C 0000E6FC */  sd         $a2, 0x0($a3)
     /* 95AC0 00195940 8002A5AF */  sw         $a1, 0x280($sp)
-    /* 95AC4 00195944 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 95AC4 00195944 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 95AC8 00195948 7802A0AF */  sw         $zero, 0x278($sp)
     /* 95ACC 0019594C 7C02A0AF */  sw         $zero, 0x27C($sp)
     /* 95AD0 00195950 22008584 */  lh         $a1, 0x22($a0)
@@ -133,7 +133,7 @@ glabel func_001958B0
     /* 95C08 00195A88 1400848E */  lw         $a0, 0x14($s4)
     /* 95C0C 00195A8C 06008010 */  beqz       $a0, .L00195AA8
     /* 95C10 00195A90 00000000 */   nop
-    /* 95C14 00195A94 043C040C */  jal        func_0010F010
+    /* 95C14 00195A94 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 95C18 00195A98 06030046 */   mov.s     $f12, $f0
     /* 95C1C 00195A9C 04000010 */  b          .L00195AB0
     /* 95C20 00195AA0 00000000 */   nop
@@ -315,7 +315,7 @@ glabel func_001958B0
     /* 95EAC 00195D2C 6080090C */  jal        func_00260180
     /* 95EB0 00195D30 2D206002 */   daddu     $a0, $s3, $zero
     /* 95EB4 00195D34 1400658E */  lw         $a1, 0x14($s3)
-    /* 95EB8 00195D38 EC7E090C */  jal        func_0025FBB0
+    /* 95EB8 00195D38 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 95EBC 00195D3C 04006426 */   addiu     $a0, $s3, 0x4
   .L00195D40:
     /* 95EC0 00195D40 1400628E */  lw         $v0, 0x14($s3)
@@ -397,7 +397,7 @@ glabel func_001958B0
     /* 95FE0 00195E60 2D208002 */   daddu     $a0, $s4, $zero
     /* 95FE4 00195E64 20004010 */  beqz       $v0, .L00195EE8
     /* 95FE8 00195E68 00000000 */   nop
-    /* 95FEC 00195E6C 400984C7 */  lwc1       $f4, %gp_rel(D_0066BB30)($gp)
+    /* 95FEC 00195E6C 400984C7 */  lwc1       $f4, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 95FF0 00195E70 D501A393 */  lbu        $v1, 0x1D5($sp)
     /* 95FF4 00195E74 909E81C7 */  lwc1       $f1, %gp_rel(D_00665080)($gp)
     /* 95FF8 00195E78 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -737,7 +737,7 @@ glabel func_001958B0
     /* 964E8 00196368 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 964EC 0019636C C00580E6 */  swc1       $f0, 0x5C0($s4)
     /* 964F0 00196370 BA008592 */  lbu        $a1, 0xBA($s4)
-    /* 964F4 00196374 6CD9090C */  jal        func_002765B0
+    /* 964F4 00196374 6CD9090C */  jal        IsSteepSlope__14SurfaceInfos_cFUi
     /* 964F8 00196378 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 964FC 0019637C 08004010 */  beqz       $v0, .L001963A0
     /* 96500 00196380 00000000 */   nop
@@ -767,7 +767,7 @@ glabel func_001958B0
     /* 9655C 001963DC 02A50046 */  mul.s      $f20, $f20, $f0
   .L001963E0:
     /* 96560 001963E0 1800848E */  lw         $a0, 0x18($s4)
-    /* 96564 001963E4 3409040C */  jal        func_001024D0
+    /* 96564 001963E4 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 96568 001963E8 78000524 */   addiu     $a1, $zero, 0x78
     /* 9656C 001963EC 440082C6 */  lwc1       $f2, 0x44($s4)
     /* 96570 001963F0 6802A327 */  addiu      $v1, $sp, 0x268
@@ -842,7 +842,7 @@ glabel func_001958B0
     /* 96674 001964F4 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 96678 001964F8 00A88344 */  mtc1       $v1, $f21
     /* 9667C 001964FC 00A08244 */  mtc1       $v0, $f20
-    /* 96680 00196500 34D9090C */  jal        func_002764D0
+    /* 96680 00196500 34D9090C */  jal        IsSoftLanding__14SurfaceInfos_cFUi
     /* 96684 00196504 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 96688 00196508 07004010 */  beqz       $v0, .L00196528
     /* 9668C 0019650C 00000000 */   nop
@@ -975,7 +975,7 @@ glabel func_001958B0
     /* 96870 001966F0 00000000 */   nop
     /* 96874 001966F4 34004010 */  beqz       $v0, .L001967C8
     /* 96878 001966F8 00000000 */   nop
-    /* 9687C 001966FC 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 9687C 001966FC 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 96880 00196700 83BC023C */  lui        $v0, (0xBC83126F >> 16)
     /* 96884 00196704 6F124234 */  ori        $v0, $v0, (0xBC83126F & 0xFFFF)
     /* 96888 00196708 00008244 */  mtc1       $v0, $f0
@@ -1057,7 +1057,7 @@ glabel func_001958B0
     /* 969B0 00196830 6080090C */  jal        func_00260180
     /* 969B4 00196834 2D206002 */   daddu     $a0, $s3, $zero
     /* 969B8 00196838 1400658E */  lw         $a1, 0x14($s3)
-    /* 969BC 0019683C EC7E090C */  jal        func_0025FBB0
+    /* 969BC 0019683C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 969C0 00196840 04006426 */   addiu     $a0, $s3, 0x4
     /* 969C4 00196844 00000000 */  nop
   .L00196848:
@@ -1337,7 +1337,7 @@ glabel func_001958B0
     /* 96DBC 00196C3C 1400848E */  lw         $a0, 0x14($s4)
     /* 96DC0 00196C40 05008010 */  beqz       $a0, .L00196C58
     /* 96DC4 00196C44 00000000 */   nop
-    /* 96DC8 00196C48 043C040C */  jal        func_0010F010
+    /* 96DC8 00196C48 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 96DCC 00196C4C 06C30046 */   mov.s     $f12, $f24
     /* 96DD0 00196C50 03000010 */  b          .L00196C60
     /* 96DD4 00196C54 00000000 */   nop
@@ -1479,7 +1479,7 @@ glabel func_001958B0
     /* 96FD4 00196E54 6002A0C7 */  lwc1       $f0, 0x260($sp)
     /* 96FD8 00196E58 180040E4 */  swc1       $f0, 0x18($v0)
     /* 96FDC 00196E5C 23004590 */  lbu        $a1, 0x23($v0)
-    /* 96FE0 00196E60 6CD9090C */  jal        func_002765B0
+    /* 96FE0 00196E60 6CD9090C */  jal        IsSteepSlope__14SurfaceInfos_cFUi
     /* 96FE4 00196E64 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 96FE8 00196E68 07004010 */  beqz       $v0, .L00196E88
     /* 96FEC 00196E6C 00000000 */   nop

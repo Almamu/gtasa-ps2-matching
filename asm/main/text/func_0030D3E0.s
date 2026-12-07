@@ -296,7 +296,7 @@ glabel func_0030D3E0
     /* 20D978 0030D7F8 00000000 */   nop
     /* 20D97C 0030D7FC 00000000 */  nop
   .L0030D800:
-    /* 20D980 0030D800 C47E090C */  jal        func_0025FB10
+    /* 20D980 0030D800 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 20D984 0030D804 04002426 */   addiu     $a0, $s1, 0x4
   .L0030D808:
     /* 20D988 0030D808 1CBD080C */  jal        func_0022F470

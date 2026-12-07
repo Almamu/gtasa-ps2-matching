@@ -25,7 +25,7 @@ glabel func_004D08D0
     /* 3D0A7C 004D08FC 05000324 */  addiu      $v1, $zero, 0x5
     /* 3D0A80 004D0900 07008314 */  bne        $a0, $v1, .L004D0920
     /* 3D0A84 004D0904 0C004426 */   addiu     $a0, $s2, 0xC
-    /* 3D0A88 004D0908 B044150C */  jal        func_005512C0
+    /* 3D0A88 004D0908 B044150C */  jal        strcasecmp
     /* 3D0A8C 004D090C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3D0A90 004D0910 03004014 */  bnez       $v0, .L004D0920
     /* 3D0A94 004D0914 3C1C1300 */   dsll32    $v1, $s3, 16

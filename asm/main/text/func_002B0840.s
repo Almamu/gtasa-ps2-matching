@@ -17,7 +17,7 @@ glabel func_002B0840
     /* 1B09D0 002B0850 0000848C */  lw         $a0, 0x0($a0)
     /* 1B09D4 002B0854 04008010 */  beqz       $a0, .L002B0868
     /* 1B09D8 002B0858 00000000 */   nop
-    /* 1B09DC 002B085C 64190D0C */  jal        func_00346590
+    /* 1B09DC 002B085C 64190D0C */  jal        RwTextureDestroy
     /* 1B09E0 002B0860 00000000 */   nop
     /* 1B09E4 002B0864 000000AE */  sw         $zero, 0x0($s0)
   .L002B0868:

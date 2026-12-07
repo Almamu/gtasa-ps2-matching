@@ -33,7 +33,7 @@ glabel func_0026BF80
     /* 16C150 0026BFD0 1B020324 */  addiu      $v1, $zero, 0x21B
     /* 16C154 0026BFD4 AD008310 */  beq        $a0, $v1, .L0026C28C
     /* 16C158 0026BFD8 00000000 */   nop
-    /* 16C15C 0026BFDC 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 16C15C 0026BFDC 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 16C160 0026BFE0 04006330 */  andi       $v1, $v1, 0x4
     /* 16C164 0026BFE4 91006010 */  beqz       $v1, .L0026C22C
     /* 16C168 0026BFE8 2D980000 */   daddu     $s3, $zero, $zero

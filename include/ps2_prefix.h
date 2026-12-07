@@ -14,4 +14,24 @@
 #define __thiscall
 #define __declspec(x)
 
+/* what the PC version got from the Windows headers */
+#ifndef NULL
+#define NULL 0
+#endif
+
+/* MSVC's case-insensitive compares, which the PC version calls by these names */
+#ifdef __cplusplus
+extern "C" {
+#endif
+int stricmp(const char *, const char *);
+int strnicmp(const char *, const char *, unsigned int);
+#ifdef __cplusplus
+}
+#endif
+#define _stricmp stricmp
+#define _strnicmp strnicmp
+
+/* gcc keywords in the SDK's newlib headers */
+#define __extension__
+
 #endif

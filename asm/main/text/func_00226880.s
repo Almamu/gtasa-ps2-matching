@@ -52,7 +52,7 @@ glabel func_00226880
   .L00226918:
     /* 126A98 00226918 D48994C7 */  lwc1       $f20, %gp_rel(D_00663BC4)($gp)
   .L0022691C:
-    /* 126A9C 0022691C 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 126A9C 0022691C 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 126AA0 00226920 D88980C7 */  lwc1       $f0, %gp_rel(D_00663BC8)($gp)
     /* 126AA4 00226924 640C61C6 */  lwc1       $f1, 0xC64($s3)
     /* 126AA8 00226928 82000246 */  mul.s      $f2, $f0, $f2

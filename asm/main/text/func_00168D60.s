@@ -25,7 +25,7 @@ glabel func_00168D60
     /* 68F10 00168D90 0B004010 */  beqz       $v0, .L00168DC0
     /* 68F14 00168D94 00000000 */   nop
     /* 68F18 00168D98 31002592 */  lbu        $a1, 0x31($s1)
-    /* 68F1C 00168D9C 0C92120C */  jal        func_004A4830
+    /* 68F1C 00168D9C 0C92120C */  jal        CreatePlateTexture__18CCustomCarPlateMgrFPcUc
     /* 68F20 00168DA0 2D204000 */   daddu     $a0, $v0, $zero
     /* 68F24 00168DA4 C40502AE */  sw         $v0, 0x5C4($s0)
     /* 68F28 00168DA8 2D202002 */  daddu      $a0, $s1, $zero

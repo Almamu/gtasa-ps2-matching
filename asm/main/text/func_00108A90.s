@@ -29,12 +29,12 @@ glabel func_00108A90
     /* 8C50 00108AD0 08000624 */   addiu     $a2, $zero, 0x8
     /* 8C54 00108AD4 A803A427 */  addiu      $a0, $sp, 0x3A8
     /* 8C58 00108AD8 108C8527 */  addiu      $a1, $gp, %gp_rel(D_00663E00)
-    /* 8C5C 00108ADC 3247150C */  jal        func_00551CC8
+    /* 8C5C 00108ADC 3247150C */  jal        strncmp
     /* 8C60 00108AE0 04000624 */   addiu     $a2, $zero, 0x4
     /* 8C64 00108AE4 06004010 */  beqz       $v0, .L00108B00
     /* 8C68 00108AE8 A803A427 */   addiu     $a0, $sp, 0x3A8
     /* 8C6C 00108AEC 188C8527 */  addiu      $a1, $gp, %gp_rel(D_00663E08)
-    /* 8C70 00108AF0 3247150C */  jal        func_00551CC8
+    /* 8C70 00108AF0 3247150C */  jal        strncmp
     /* 8C74 00108AF4 04000624 */   addiu     $a2, $zero, 0x4
     /* 8C78 00108AF8 59014014 */  bnez       $v0, .L00109060
     /* 8C7C 00108AFC 00000000 */   nop
@@ -42,7 +42,7 @@ glabel func_00108A90
     /* 8C80 00108B00 A803A427 */  addiu      $a0, $sp, 0x3A8
     /* 8C84 00108B04 208C8527 */  addiu      $a1, $gp, %gp_rel(D_00663E10)
     /* 8C88 00108B08 04000624 */  addiu      $a2, $zero, 0x4
-    /* 8C8C 00108B0C 3247150C */  jal        func_00551CC8
+    /* 8C8C 00108B0C 3247150C */  jal        strncmp
     /* 8C90 00108B10 2D980000 */   daddu     $s3, $zero, $zero
     /* 8C94 00108B14 02004014 */  bnez       $v0, .L00108B20
     /* 8C98 00108B18 00000000 */   nop
@@ -64,7 +64,7 @@ glabel func_00108A90
     /* 8CD4 00108B54 B07E1026 */  addiu      $s0, $s0, %lo(D_00677EB0)
   .L00108B58:
     /* 8CD8 00108B58 2D200002 */  daddu      $a0, $s0, $zero
-    /* 8CDC 00108B5C B044150C */  jal        func_005512C0
+    /* 8CDC 00108B5C B044150C */  jal        strcasecmp
     /* 8CE0 00108B60 7002A527 */   addiu     $a1, $sp, 0x270
     /* 8CE4 00108B64 06004014 */  bnez       $v0, .L00108B80
     /* 8CE8 00108B68 6700033C */   lui       $v1, %hi(D_00677EB0)
@@ -106,7 +106,7 @@ glabel func_00108A90
     /* 8D6C 00108BEC 140002AE */  sw         $v0, 0x14($s0)
   .L00108BF0:
     /* 8D70 00108BF0 10002426 */  addiu      $a0, $s1, 0x10
-    /* 8D74 00108BF4 B044150C */  jal        func_005512C0
+    /* 8D74 00108BF4 B044150C */  jal        strcasecmp
     /* 8D78 00108BF8 2D280002 */   daddu     $a1, $s0, $zero
     /* 8D7C 00108BFC 04004014 */  bnez       $v0, .L00108C10
     /* 8D80 00108C00 00000000 */   nop
@@ -198,7 +198,7 @@ glabel func_00108A90
     /* 8EBC 00108D3C 00000000 */  nop
   .L00108D40:
     /* 8EC0 00108D40 C403A48F */  lw         $a0, 0x3C4($sp)
-    /* 8EC4 00108D44 7801040C */  jal        func_001005E0
+    /* 8EC4 00108D44 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 8EC8 00108D48 2D280000 */   daddu     $a1, $zero, $zero
     /* 8ECC 00108D4C 2D904000 */  daddu      $s2, $v0, $zero
   .L00108D50:
@@ -216,11 +216,11 @@ glabel func_00108A90
     /* 8EFC 00108D7C 80100200 */  sll        $v0, $v0, 2
     /* 8F00 00108D80 8006040C */  jal        func_00101A00
     /* 8F04 00108D84 10004424 */   addiu     $a0, $v0, 0x10
-    /* 8F08 00108D88 1100053C */  lui        $a1, %hi(func_0010B8F0)
+    /* 8F08 00108D88 1100053C */  lui        $a1, %hi(__ct__18CAnimBlendSequenceFv)
     /* 8F0C 00108D8C 1100063C */  lui        $a2, %hi(func_0010B910)
     /* 8F10 00108D90 2D400002 */  daddu      $t0, $s0, $zero
     /* 8F14 00108D94 2D204000 */  daddu      $a0, $v0, $zero
-    /* 8F18 00108D98 F0B8A524 */  addiu      $a1, $a1, %lo(func_0010B8F0)
+    /* 8F18 00108D98 F0B8A524 */  addiu      $a1, $a1, %lo(__ct__18CAnimBlendSequenceFv)
     /* 8F1C 00108D9C 10B9C624 */  addiu      $a2, $a2, %lo(func_0010B910)
     /* 8F20 00108DA0 6459150C */  jal        func_00556590
     /* 8F24 00108DA4 0C000724 */   addiu     $a3, $zero, 0xC
@@ -390,7 +390,7 @@ glabel func_00108A90
     /* 9188 00109008 01006338 */  xori       $v1, $v1, 0x1
     /* 918C 0010900C 06006010 */  beqz       $v1, .L00109028
     /* 9190 00109010 2D202002 */   daddu     $a0, $s1, $zero
-    /* 9194 00109014 BC31040C */  jal        func_0010C6F0
+    /* 9194 00109014 BC31040C */  jal        RemoveQuaternionFlips__19CAnimBlendHierarchyFv
     /* 9198 00109018 00000000 */   nop
     /* 919C 0010901C 1431040C */  jal        func_0010C450
     /* 91A0 00109020 2D202002 */   daddu     $a0, $s1, $zero
@@ -459,7 +459,7 @@ glabel func_00108A90
     /* 9284 00109104 00000000 */  nop
   .L00109108:
     /* 9288 00109108 2D202002 */  daddu      $a0, $s1, $zero
-    /* 928C 0010910C B044150C */  jal        func_005512C0
+    /* 928C 0010910C B044150C */  jal        strcasecmp
     /* 9290 00109110 2D280002 */   daddu     $a1, $s0, $zero
     /* 9294 00109114 06004014 */  bnez       $v0, .L00109130
     /* 9298 00109118 6700033C */   lui       $v1, %hi(D_00677EB0)
@@ -505,7 +505,7 @@ glabel func_00108A90
     /* 932C 001091AC 140043AC */  sw         $v1, 0x14($v0)
   .L001091B0:
     /* 9330 001091B0 6001A58F */  lw         $a1, 0x160($sp)
-    /* 9334 001091B4 B044150C */  jal        func_005512C0
+    /* 9334 001091B4 B044150C */  jal        strcasecmp
     /* 9338 001091B8 10000426 */   addiu     $a0, $s0, 0x10
     /* 933C 001091BC 04004014 */  bnez       $v0, .L001091D0
     /* 9340 001091C0 00000000 */   nop
@@ -626,7 +626,7 @@ glabel func_00108A90
   .L00109370:
     /* 94F0 00109370 4C01A28F */  lw         $v0, 0x14C($sp)
     /* 94F4 00109374 0000538C */  lw         $s3, 0x0($v0)
-    /* 94F8 00109378 A858130C */  jal        func_004D62A0
+    /* 94F8 00109378 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 94FC 0010937C 2D202002 */   daddu     $a0, $s1, $zero
     /* 9500 00109380 03005314 */  bne        $v0, $s3, .L00109390
     /* 9504 00109384 00000000 */   nop
@@ -696,10 +696,10 @@ glabel func_00108A90
     /* 95F4 00109474 8006040C */  jal        func_00101A00
     /* 95F8 00109478 10004424 */   addiu     $a0, $v0, 0x10
     /* 95FC 0010947C 3001A88F */  lw         $t0, 0x130($sp)
-    /* 9600 00109480 1100053C */  lui        $a1, %hi(func_0010B8F0)
+    /* 9600 00109480 1100053C */  lui        $a1, %hi(__ct__18CAnimBlendSequenceFv)
     /* 9604 00109484 1100063C */  lui        $a2, %hi(func_0010B910)
     /* 9608 00109488 2D204000 */  daddu      $a0, $v0, $zero
-    /* 960C 0010948C F0B8A524 */  addiu      $a1, $a1, %lo(func_0010B8F0)
+    /* 960C 0010948C F0B8A524 */  addiu      $a1, $a1, %lo(__ct__18CAnimBlendSequenceFv)
     /* 9610 00109490 10B9C624 */  addiu      $a2, $a2, %lo(func_0010B910)
     /* 9614 00109494 6459150C */  jal        func_00556590
     /* 9618 00109498 0C000724 */   addiu     $a3, $zero, 0xC
@@ -778,7 +778,7 @@ glabel func_00108A90
     /* 972C 001095AC 21986202 */  addu       $s3, $s3, $v0
     /* 9730 001095B0 9803A427 */  addiu      $a0, $sp, 0x398
     /* 9734 001095B4 288C8527 */  addiu      $a1, $gp, %gp_rel(D_00663E18)
-    /* 9738 001095B8 3247150C */  jal        func_00551CC8
+    /* 9738 001095B8 3247150C */  jal        strncmp
     /* 973C 001095BC 04000624 */   addiu     $a2, $zero, 0x4
     /* 9740 001095C0 0D004014 */  bnez       $v0, .L001095F8
     /* 9744 001095C4 00000000 */   nop
@@ -797,7 +797,7 @@ glabel func_00108A90
   .L001095F8:
     /* 9778 001095F8 9803A427 */  addiu      $a0, $sp, 0x398
     /* 977C 001095FC 308C8527 */  addiu      $a1, $gp, %gp_rel(D_00663E20)
-    /* 9780 00109600 3247150C */  jal        func_00551CC8
+    /* 9780 00109600 3247150C */  jal        strncmp
     /* 9784 00109604 04000624 */   addiu     $a2, $zero, 0x4
     /* 9788 00109608 0D004014 */  bnez       $v0, .L00109640
     /* 978C 0010960C 00000000 */   nop
@@ -816,7 +816,7 @@ glabel func_00108A90
   .L00109640:
     /* 97C0 00109640 9803A427 */  addiu      $a0, $sp, 0x398
     /* 97C4 00109644 388C8527 */  addiu      $a1, $gp, %gp_rel(D_00663E28)
-    /* 97C8 00109648 3247150C */  jal        func_00551CC8
+    /* 97C8 00109648 3247150C */  jal        strncmp
     /* 97CC 0010964C 04000624 */   addiu     $a2, $zero, 0x4
     /* 97D0 00109650 09004014 */  bnez       $v0, .L00109678
     /* 97D4 00109654 00000000 */   nop
@@ -1315,7 +1315,7 @@ glabel func_00108A90
     /* 9F2C 00109DAC 21187300 */  addu       $v1, $v1, $s3
     /* 9F30 00109DB0 05004016 */  bnez       $s2, .L00109DC8
     /* 9F34 00109DB4 8001A3AF */   sw        $v1, 0x180($sp)
-    /* 9F38 00109DB8 BC31040C */  jal        func_0010C6F0
+    /* 9F38 00109DB8 BC31040C */  jal        RemoveQuaternionFlips__19CAnimBlendHierarchyFv
     /* 9F3C 00109DBC 4C01A48F */   lw        $a0, 0x14C($sp)
     /* 9F40 00109DC0 1431040C */  jal        func_0010C450
     /* 9F44 00109DC4 4C01A48F */   lw        $a0, 0x14C($sp)

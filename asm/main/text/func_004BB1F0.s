@@ -123,7 +123,7 @@ glabel func_004BB1F0
     /* 3BB510 004BB390 05004010 */  beqz       $v0, .L004BB3A8
     /* 3BB514 004BB394 00000000 */   nop
     /* 3BB518 004BB398 32002392 */  lbu        $v1, 0x32($s1)
-    /* 3BB51C 004BB39C 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 3BB51C 004BB39C 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3BB520 004BB3A0 09006210 */  beq        $v1, $v0, .L004BB3C8
     /* 3BB524 004BB3A4 00000000 */   nop
   .L004BB3A8:
@@ -131,7 +131,7 @@ glabel func_004BB1F0
     /* 3BB52C 004BB3AC 08014014 */  bnez       $v0, .L004BB7D0
     /* 3BB530 004BB3B0 00000000 */   nop
     /* 3BB534 004BB3B4 32002392 */  lbu        $v1, 0x32($s1)
-    /* 3BB538 004BB3B8 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 3BB538 004BB3B8 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3BB53C 004BB3BC 04016210 */  beq        $v1, $v0, .L004BB7D0
     /* 3BB540 004BB3C0 00000000 */   nop
     /* 3BB544 004BB3C4 00000000 */  nop

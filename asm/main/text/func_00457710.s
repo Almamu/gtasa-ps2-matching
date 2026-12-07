@@ -25,7 +25,7 @@ glabel func_00457710
     /* 3578C0 00457740 00000000 */   nop
     /* 3578C4 00457744 03008010 */  beqz       $a0, .L00457754
     /* 3578C8 00457748 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 3578CC 0045774C 10AF0B0C */  jal        func_002EBC40
+    /* 3578CC 0045774C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3578D0 00457750 00000000 */   nop
   .L00457754:
     /* 3578D4 00457754 2D202002 */  daddu      $a0, $s1, $zero

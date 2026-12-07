@@ -37,7 +37,7 @@ glabel func_0022D1B0
     /* 12D388 0022D208 07008430 */  andi       $a0, $a0, 0x7
     /* 12D38C 0022D20C 04008314 */  bne        $a0, $v1, .L0022D220
     /* 12D390 0022D210 00000000 */   nop
-    /* 12D394 0022D214 E480060C */  jal        func_001A0390
+    /* 12D394 0022D214 E480060C */  jal        PoliceDontCareAboutCrimesAgainstPedType__8CPedTypeFi
     /* 12D398 0022D218 D805448E */   lw        $a0, 0x5D8($s2)
     /* 12D39C 0022D21C FF005030 */  andi       $s0, $v0, 0xFF
   .L0022D220:
@@ -130,7 +130,7 @@ glabel func_0022D1B0
   .L0022D364:
     /* 12D4E4 0022D364 04003126 */  addiu      $s1, $s1, 0x4
   .L0022D368:
-    /* 12D4E8 0022D368 28B5080C */  jal        func_0022D4A0
+    /* 12D4E8 0022D368 28B5080C */  jal        FindImmediateDetectionRange__6CCrimeF10eCrimeType
     /* 12D4EC 0022D36C 2D206002 */   daddu     $a0, $s3, $zero
     /* 12D4F0 0022D370 2D202002 */  daddu      $a0, $s1, $zero
     /* 12D4F4 0022D374 C4F1090C */  jal        func_0027C710

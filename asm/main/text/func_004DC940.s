@@ -69,7 +69,7 @@ glabel func_004DC940
     /* 3DCB9C 004DCA1C B8148393 */  lbu        $v1, %gp_rel(D_0066C6A8)($gp)
     /* 3DCBA0 004DCA20 05006010 */  beqz       $v1, .L004DCA38
     /* 3DCBA4 004DCA24 00000000 */   nop
-    /* 3DCBA8 004DCA28 7807858F */  lw         $a1, %gp_rel(D_0066B968)($gp)
+    /* 3DCBA8 004DCA28 7807858F */  lw         $a1, %gp_rel(currArea__5CGame)($gp)
     /* 3DCBAC 004DCA2C 8600043C */  lui        $a0, %hi(D_008584F8)
     /* 3DCBB0 004DCA30 0872130C */  jal        func_004DC820
     /* 3DCBB4 004DCA34 F8848424 */   addiu     $a0, $a0, %lo(D_008584F8)

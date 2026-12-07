@@ -45,7 +45,7 @@ glabel func_003D8F70
     /* 2D916C 003D8FEC 06000224 */  addiu      $v0, $zero, 0x6
     /* 2D9170 003D8FF0 C0000424 */  addiu      $a0, $zero, 0xC0
     /* 2D9174 003D8FF4 060042A2 */  sb         $v0, 0x6($s2)
-    /* 2D9178 003D8FF8 7801040C */  jal        func_001005E0
+    /* 2D9178 003D8FF8 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 2D917C 003D8FFC 2D280000 */   daddu     $a1, $zero, $zero
     /* 2D9180 003D9000 100042AE */  sw         $v0, 0x10($s2)
     /* 2D9184 003D9004 00000000 */  nop

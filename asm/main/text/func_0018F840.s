@@ -56,7 +56,7 @@ glabel func_0018F840
     /* 8FA60 0018F8E0 00000000 */   nop
     /* 8FA64 0018F8E4 04008010 */  beqz       $a0, .L0018F8F8
     /* 8FA68 0018F8E8 F0076526 */   addiu     $a1, $s3, 0x7F0
-    /* 8FA6C 0018F8EC 10AF0B0C */  jal        func_002EBC40
+    /* 8FA6C 0018F8EC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 8FA70 0018F8F0 00000000 */   nop
     /* 8FA74 0018F8F4 00000000 */  nop
   .L0018F8F8:

@@ -74,7 +74,7 @@ glabel func_00485A30
     /* 385C9C 00485B1C 36080046 */  c.le.s     $f1, $f0
     /* 385CA0 00485B20 05000145 */  bc1t       .L00485B38
     /* 385CA4 00485B24 00000000 */   nop
-    /* 385CA8 00485B28 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 385CA8 00485B28 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 385CAC 00485B2C 01006330 */  andi       $v1, $v1, 0x1
     /* 385CB0 00485B30 AB006014 */  bnez       $v1, .L00485DE0
     /* 385CB4 00485B34 00000000 */   nop
@@ -90,9 +90,9 @@ glabel func_00485A30
     /* 385CD8 00485B58 82040E46 */  mul.s      $f18, $f0, $f14
     /* 385CDC 00485B5C C6630046 */  mov.s      $f15, $f12
     /* 385CE0 00485B60 06640046 */  mov.s      $f16, $f12
-    /* 385CE4 00485B64 585B0F0C */  jal        func_003D6D60
+    /* 385CE4 00485B64 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 385CE8 00485B68 86630046 */   mov.s     $f14, $f12
-    /* 385CEC 00485B6C 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 385CEC 00485B6C 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 385CF0 00485B70 D000A327 */  addiu      $v1, $sp, 0xD0
     /* 385CF4 00485B74 F800A2C7 */  lwc1       $f2, 0xF8($sp)
     /* 385CF8 00485B78 F400A1C7 */  lwc1       $f1, 0xF4($sp)

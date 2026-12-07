@@ -42,10 +42,10 @@ glabel func_004FA9B0
     /* 3FAB9C 004FAA1C 1000448E */   lw        $a0, 0x10($s2)
     /* 3FABA0 004FAA20 000B6426 */  addiu      $a0, $s3, 0xB00
     /* 3FABA4 004FAA24 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3FABA8 004FAA28 EC4F0F0C */  jal        func_003D3FB0
+    /* 3FABA8 004FAA28 EC4F0F0C */  jal        RemoveItem__6List_cFP10ListItem_c
     /* 3FABAC 004FAA2C 100040AE */   sw        $zero, 0x10($s2)
     /* 3FABB0 004FAA30 0C0B6426 */  addiu      $a0, $s3, 0xB0C
-    /* 3FABB4 004FAA34 DC4F0F0C */  jal        func_003D3F70
+    /* 3FABB4 004FAA34 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3FABB8 004FAA38 2D284002 */   daddu     $a1, $s2, $zero
     /* 3FABBC 004FAA3C 4000BFDF */  ld         $ra, 0x40($sp)
     /* 3FABC0 004FAA40 3000B37B */  lq         $s3, 0x30($sp)

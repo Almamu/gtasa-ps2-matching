@@ -127,7 +127,7 @@ glabel func_00165790
     /* 65AD4 00165954 CDCC4234 */  ori        $v0, $v0, (0x3E4CCCCD & 0xFFFF)
     /* 65AD8 00165958 00908244 */  mtc1       $v0, $f18
     /* 65ADC 0016595C 86630046 */  mov.s      $f14, $f12
-    /* 65AE0 00165960 585B0F0C */  jal        func_003D6D60
+    /* 65AE0 00165960 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 65AE4 00165964 46640046 */   mov.s     $f17, $f12
     /* 65AE8 00165968 0B000012 */  beqz       $s0, .L00165998
     /* 65AEC 0016596C 00000000 */   nop
@@ -393,10 +393,10 @@ glabel func_00165790
     /* 65EE0 00165D60 080040E4 */  swc1       $f0, 0x8($v0)
     /* 65EE4 00165D64 A001ACC7 */  lwc1       $f12, 0x1A0($sp)
     /* 65EE8 00165D68 A401ADC7 */  lwc1       $f13, 0x1A4($sp)
-    /* 65EEC 00165D6C C413090C */  jal        func_00244F10
+    /* 65EEC 00165D6C C413090C */  jal        GetAngleBetweenPoints__8CGeneralFffff
     /* 65EF0 00165D70 C6730046 */   mov.s     $f15, $f14
     /* 65EF4 00165D74 06050046 */  mov.s      $f20, $f0
-    /* 65EF8 00165D78 2814090C */  jal        func_002450A0
+    /* 65EF8 00165D78 2814090C */  jal        LimitAngle__8CGeneralFf
     /* 65EFC 00165D7C 06A30046 */   mov.s     $f12, $f20
     /* 65F00 00165D80 3443023C */  lui        $v0, (0x43340000 >> 16)
     /* 65F04 00165D84 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -414,7 +414,7 @@ glabel func_00165790
     /* 65F34 00165DB4 00908244 */  mtc1       $v0, $f18
     /* 65F38 00165DB8 00888044 */  mtc1       $zero, $f17
     /* 65F3C 00165DBC 46630046 */  mov.s      $f13, $f12
-    /* 65F40 00165DC0 585B0F0C */  jal        func_003D6D60
+    /* 65F40 00165DC0 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 65F44 00165DC4 86630046 */   mov.s     $f14, $f12
     /* 65F48 00165DC8 9001A0AF */  sw         $zero, 0x190($sp)
     /* 65F4C 00165DCC 9401A0AF */  sw         $zero, 0x194($sp)
@@ -431,10 +431,10 @@ glabel func_00165790
     /* 65F78 00165DF8 0B000010 */  b          .L00165E28
     /* 65F7C 00165DFC 080040E4 */   swc1      $f0, 0x8($v0)
   .L00165E00:
-    /* 65F80 00165E00 CEEB140C */  jal        func_0053AF38
+    /* 65F80 00165E00 CEEB140C */  jal        cosf
     /* 65F84 00165E04 10004CC6 */   lwc1      $f12, 0x10($s2)
     /* 65F88 00165E08 10004CC6 */  lwc1       $f12, 0x10($s2)
-    /* 65F8C 00165E0C 9AEC140C */  jal        func_0053B268
+    /* 65F8C 00165E0C 9AEC140C */  jal        sinf
     /* 65F90 00165E10 46050046 */   mov.s     $f21, $f0
     /* 65F94 00165E14 07000046 */  neg.s      $f0, $f0
     /* 65F98 00165E18 9800A0AF */  sw         $zero, 0x98($sp)

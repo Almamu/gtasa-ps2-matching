@@ -33,9 +33,9 @@ glabel func_00456EA0
     /* 357068 00456EE8 00000000 */  nop
     /* 35706C 00456EEC C6730046 */  mov.s      $f15, $f14
     /* 357070 00456EF0 011B0246 */  sub.s      $f12, $f3, $f2
-    /* 357074 00456EF4 D013090C */  jal        func_00244F40
+    /* 357074 00456EF4 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 357078 00456EF8 41030146 */   sub.s     $f13, $f0, $f1
-    /* 35707C 00456EFC 4C14090C */  jal        func_00245130
+    /* 35707C 00456EFC 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 357080 00456F00 06030046 */   mov.s     $f12, $f0
     /* 357084 00456F04 1000BFDF */  ld         $ra, 0x10($sp)
     /* 357088 00456F08 0000B07B */  lq         $s0, 0x0($sp)

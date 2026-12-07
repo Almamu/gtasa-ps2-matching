@@ -86,7 +86,7 @@ glabel func_00527550
     /* 4277D8 00527658 08000624 */   addiu     $a2, $zero, 0x8
     /* 4277DC 0052765C D001A427 */  addiu      $a0, $sp, 0x1D0
     /* 4277E0 00527660 38D68527 */  addiu      $a1, $gp, %gp_rel(D_00668828)
-    /* 4277E4 00527664 B044150C */  jal        func_005512C0
+    /* 4277E4 00527664 B044150C */  jal        strcasecmp
     /* 4277E8 00527668 A001A0A3 */   sb        $zero, 0x1A0($sp)
     /* 4277EC 0052766C 04004010 */  beqz       $v0, .L00527680
     /* 4277F0 00527670 A001A427 */   addiu     $a0, $sp, 0x1A0
@@ -173,14 +173,14 @@ glabel func_00527550
     /* 42791C 0052779C 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* 427920 005277A0 B404428C */  lw         $v0, 0x4B4($v0)
     /* 427924 005277A4 03000524 */  addiu      $a1, $zero, 0x3
-    /* 427928 005277A8 C07F110C */  jal        func_0045FF00
+    /* 427928 005277A8 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 42792C 005277AC 04004424 */   addiu     $a0, $v0, 0x4
     /* 427930 005277B0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 427934 005277B4 2D204000 */  daddu      $a0, $v0, $zero
     /* 427938 005277B8 B4E0268C */  lw         $a2, %lo(D_006FE0B4)($at)
     /* 42793C 005277BC 07000524 */  addiu      $a1, $zero, 0x7
     /* 427940 005277C0 FFFF0724 */  addiu      $a3, $zero, -0x1
-    /* 427944 005277C4 4CC9110C */  jal        func_00472530
+    /* 427944 005277C4 4CC9110C */  jal        SetRequest__18CTaskComplexFacialFiiii
     /* 427948 005277C8 2D400000 */   daddu     $t0, $zero, $zero
     /* 42794C 005277CC 0A080010 */  b          .L005297F8
     /* 427950 005277D0 2D100000 */   daddu     $v0, $zero, $zero
@@ -194,7 +194,7 @@ glabel func_00527550
     /* 42796C 005277EC 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* 427970 005277F0 B404428C */  lw         $v0, 0x4B4($v0)
     /* 427974 005277F4 03000524 */  addiu      $a1, $zero, 0x3
-    /* 427978 005277F8 C07F110C */  jal        func_0045FF00
+    /* 427978 005277F8 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 42797C 005277FC 04004424 */   addiu     $a0, $v0, 0x4
     /* 427980 00527800 54C9110C */  jal        func_00472550
     /* 427984 00527804 2D204000 */   daddu     $a0, $v0, $zero
@@ -651,7 +651,7 @@ glabel func_00527550
     /* 427FEC 00527E6C F098A524 */  addiu      $a1, $a1, %lo(func_001F98F0)
     /* 427FF0 00527E70 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 427FF4 00527E74 9C090724 */  addiu      $a3, $zero, 0x99C
-    /* 427FF8 00527E78 1859150C */  jal        func_00556460
+    /* 427FF8 00527E78 1859150C */  jal        __construct_array
     /* 427FFC 00527E7C 14000824 */   addiu     $t0, $zero, 0x14
     /* 428000 00527E80 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 428004 00527E84 21980102 */  addu       $s3, $s0, $at
@@ -926,9 +926,9 @@ glabel func_00527550
     /* 4283C8 00528248 F4DD070C */  jal        func_001F77D0
     /* 4283CC 0052824C 04000524 */   addiu     $a1, $zero, 0x4
     /* 4283D0 00528250 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 4283D4 00528254 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 4283D4 00528254 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 4283D8 00528258 B0E022C4 */  lwc1       $f2, %lo(D_006FE0B0)($at)
-    /* 4283DC 0052825C B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 4283DC 0052825C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 4283E0 00528260 7001A527 */  addiu      $a1, $sp, 0x170
     /* 4283E4 00528264 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 4283E8 00528268 B4E021C4 */  lwc1       $f1, %lo(D_006FE0B4)($at)
@@ -1146,9 +1146,9 @@ glabel func_00527550
     /* 4286F8 00528578 9F040010 */  b          .L005297F8
     /* 4286FC 0052857C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00528580
-    /* 428700 00528580 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 428700 00528580 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 428704 00528584 3C7D0A0C */  jal        func_0029F4F0
-    /* 428708 00528588 B00A8424 */   addiu     $a0, $a0, %lo(D_007C0AB0)
+    /* 428708 00528588 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 42870C 0052858C 9A040010 */  b          .L005297F8
     /* 428710 00528590 2D100000 */   daddu     $v0, $zero, $zero
     /* 428714 00528594 00000000 */  nop
@@ -1564,13 +1564,13 @@ glabel func_00527550
   .L00528B60:
     /* 428CE0 00528B60 B404628E */  lw         $v0, 0x4B4($s3)
     /* 428CE4 00528B64 2D280000 */  daddu      $a1, $zero, $zero
-    /* 428CE8 00528B68 C07F110C */  jal        func_0045FF00
+    /* 428CE8 00528B68 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 428CEC 00528B6C 04004424 */   addiu     $a0, $v0, 0x4
     /* 428CF0 00528B70 1D004010 */  beqz       $v0, .L00528BE8
     /* 428CF4 00528B74 00000000 */   nop
     /* 428CF8 00528B78 B404628E */  lw         $v0, 0x4B4($s3)
     /* 428CFC 00528B7C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 428D00 00528B80 C07F110C */  jal        func_0045FF00
+    /* 428D00 00528B80 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 428D04 00528B84 04004424 */   addiu     $a0, $v0, 0x4
     /* 428D08 00528B88 0000598C */  lw         $t9, 0x0($v0)
     /* 428D0C 00528B8C 1800398F */  lw         $t9, 0x18($t9)
@@ -1581,12 +1581,12 @@ glabel func_00527550
     /* 428D20 00528BA0 00000000 */   nop
     /* 428D24 00528BA4 B404628E */  lw         $v0, 0x4B4($s3)
     /* 428D28 00528BA8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 428D2C 00528BAC C07F110C */  jal        func_0045FF00
+    /* 428D2C 00528BAC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 428D30 00528BB0 04004424 */   addiu     $a0, $v0, 0x4
     /* 428D34 00528BB4 2D884000 */  daddu      $s1, $v0, $zero
     /* 428D38 00528BB8 2D300002 */  daddu      $a2, $s0, $zero
     /* 428D3C 00528BBC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 428D40 00528BC0 54CE110C */  jal        func_00473950
+    /* 428D40 00528BC0 54CE110C */  jal        DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 428D44 00528BC4 2D286002 */   daddu     $a1, $s3, $zero
     /* 428D48 00528BC8 0000398E */  lw         $t9, 0x0($s1)
     /* 428D4C 00528BCC 2D286002 */  daddu      $a1, $s3, $zero
@@ -1742,7 +1742,7 @@ glabel func_00527550
     /* 428F68 00528DE8 2801A527 */  addiu      $a1, $sp, 0x128
     /* 428F6C 00528DEC 80DC070C */  jal        func_001F7200
     /* 428F70 00528DF0 0F000624 */   addiu     $a2, $zero, 0xF
-    /* 428F74 00528DF4 A858130C */  jal        func_004D62A0
+    /* 428F74 00528DF4 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 428F78 00528DF8 2801A427 */   addiu     $a0, $sp, 0x128
     /* 428F7C 00528DFC F401A2AF */  sw         $v0, 0x1F4($sp)
     /* 428F80 00528E00 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -2116,7 +2116,7 @@ glabel func_00527550
     /* 4294D0 00529350 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 4294D4 00529354 2D804000 */  daddu      $s0, $v0, $zero
     /* 4294D8 00529358 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 4294DC 0052935C 8889050C */  jal        func_00162620
+    /* 4294DC 0052935C 8889050C */  jal        GetDoorStatus__14CDamageManagerCF6eDoors
     /* 4294E0 00529360 E0050426 */   addiu     $a0, $s0, 0x5E0
     /* 4294E4 00529364 2B280200 */  sltu       $a1, $zero, $v0
     /* 4294E8 00529368 381E0C0C */  jal        func_003078E0

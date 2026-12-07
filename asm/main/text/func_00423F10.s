@@ -42,7 +42,7 @@ glabel func_00423F10
     /* 3240FC 00423F7C 00000000 */   nop
     /* 324100 00423F80 8400023C */  lui        $v0, %hi(D_0083FFF0)
     /* 324104 00423F84 F0FF4224 */  addiu      $v0, $v0, %lo(D_0083FFF0)
-    /* 324108 00423F88 10AF0B0C */  jal        func_002EBC40
+    /* 324108 00423F88 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 32410C 00423F8C 21285000 */   addu      $a1, $v0, $s0
   .L00423F90:
     /* 324110 00423F90 05000010 */  b          .L00423FA8

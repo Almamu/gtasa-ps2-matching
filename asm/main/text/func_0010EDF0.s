@@ -55,7 +55,7 @@ glabel func_0010EDF0
     /* F018 0010EE98 340000C6 */  lwc1       $f0, 0x34($s0)
     /* F01C 0010EE9C 340080E4 */  swc1       $f0, 0x34($a0)
     /* F020 0010EEA0 380000C6 */  lwc1       $f0, 0x38($s0)
-    /* F024 0010EEA4 74D50C0C */  jal        func_003355D0
+    /* F024 0010EEA4 74D50C0C */  jal        RwMatrixUpdate
     /* F028 0010EEA8 380080E4 */   swc1      $f0, 0x38($a0)
     /* F02C 0010EEAC 00000000 */  nop
   .L0010EEB0:

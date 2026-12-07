@@ -53,7 +53,7 @@ glabel func_0042EC90
     /* 32EEA8 0042ED28 2D284000 */  daddu      $a1, $v0, $zero
     /* 32EEAC 0042ED2C 04000624 */  addiu      $a2, $zero, 0x4
     /* 32EEB0 0042ED30 2D380000 */  daddu      $a3, $zero, $zero
-    /* 32EEB4 0042ED34 9C7E110C */  jal        func_0045FA70
+    /* 32EEB4 0042ED34 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 32EEB8 0042ED38 04006424 */   addiu     $a0, $v1, 0x4
     /* 32EEBC 0042ED3C 40000010 */  b          .L0042EE40
     /* 32EEC0 0042ED40 2D100000 */   daddu     $v0, $zero, $zero

@@ -236,7 +236,7 @@ glabel func_004F39B0
     /* 3F3E78 004F3CF8 00000146 */  add.s      $f0, $f0, $f1
     /* 3F3E7C 004F3CFC 02A50046 */  mul.s      $f20, $f20, $f0
   .L004F3D00:
-    /* 3F3E80 004F3D00 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 3F3E80 004F3D00 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3F3E84 004F3D04 02004010 */  beqz       $v0, .L004F3D10
     /* 3F3E88 004F3D08 20C1023C */   lui       $v0, (0xC1200000 >> 16)
     /* 3F3E8C 004F3D0C 00B88244 */  mtc1       $v0, $f23

@@ -23,7 +23,7 @@ glabel func_004478B0
     /* 347A58 004478D8 1C00248E */  lw         $a0, 0x1C($s1)
     /* 347A5C 004478DC 04008010 */  beqz       $a0, .L004478F0
     /* 347A60 004478E0 1C002526 */   addiu     $a1, $s1, 0x1C
-    /* 347A64 004478E4 10AF0B0C */  jal        func_002EBC40
+    /* 347A64 004478E4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 347A68 004478E8 00000000 */   nop
     /* 347A6C 004478EC 00000000 */  nop
   .L004478F0:

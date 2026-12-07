@@ -34,7 +34,7 @@ glabel func_00475E70
     /* 376040 00475EC0 6868060C */  jal        func_0019A1A0
     /* 376044 00475EC4 2D200002 */   daddu     $a0, $s0, $zero
     /* 376048 00475EC8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 37604C 00475ECC 2C04050C */  jal        func_001410B0
+    /* 37604C 00475ECC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 376050 00475ED0 2D284000 */   daddu     $a1, $v0, $zero
     /* 376054 00475ED4 0000448C */  lw         $a0, 0x0($v0)
     /* 376058 00475ED8 12008010 */  beqz       $a0, .L00475F24

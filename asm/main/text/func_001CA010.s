@@ -43,10 +43,10 @@ glabel func_001CA010
     /* CA208 001CA088 C66D0046 */  mov.s      $f23, $f13
     /* CA20C 001CA08C 86750046 */  mov.s      $f22, $f14
     /* CA210 001CA090 467D0046 */  mov.s      $f21, $f15
-    /* CA214 001CA094 CEEB140C */  jal        func_0053AF38
+    /* CA214 001CA094 CEEB140C */  jal        cosf
     /* CA218 001CA098 06650046 */   mov.s     $f20, $f12
     /* CA21C 001CA09C 06A30046 */  mov.s      $f12, $f20
-    /* CA220 001CA0A0 9AEC140C */  jal        func_0053B268
+    /* CA220 001CA0A0 9AEC140C */  jal        sinf
     /* CA224 001CA0A4 06050046 */   mov.s     $f20, $f0
     /* CA228 001CA0A8 02A80046 */  mul.s      $f0, $f21, $f0
     /* CA22C 001CA0AC C842033C */  lui        $v1, (0x42C80000 >> 16)
@@ -94,7 +94,7 @@ glabel func_001CA010
     /* CA2D0 001CA150 06B40046 */  mov.s      $f16, $f22
     /* CA2D4 001CA154 46BC0046 */  mov.s      $f17, $f23
     /* CA2D8 001CA158 C6AC0046 */  mov.s      $f19, $f21
-    /* CA2DC 001CA15C EC84040C */  jal        func_001213B0
+    /* CA2DC 001CA15C EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA2E0 001CA160 86A40046 */   mov.s     $f18, $f20
     /* CA2E4 001CA164 04004010 */  beqz       $v0, .L001CA178
     /* CA2E8 001CA168 00000000 */   nop
@@ -113,7 +113,7 @@ glabel func_001CA010
     /* CA318 001CA198 EC00B3C7 */  lwc1       $f19, 0xEC($sp)
     /* CA31C 001CA19C E800A0E7 */  swc1       $f0, 0xE8($sp)
     /* CA320 001CA1A0 E800B2C7 */  lwc1       $f18, 0xE8($sp)
-    /* CA324 001CA1A4 EC84040C */  jal        func_001213B0
+    /* CA324 001CA1A4 EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA328 001CA1A8 46F40046 */   mov.s     $f17, $f30
     /* CA32C 001CA1AC 04004010 */  beqz       $v0, .L001CA1C0
     /* CA330 001CA1B0 00000000 */   nop
@@ -132,7 +132,7 @@ glabel func_001CA010
     /* CA360 001CA1E0 E400B3C7 */  lwc1       $f19, 0xE4($sp)
     /* CA364 001CA1E4 E000A0E7 */  swc1       $f0, 0xE0($sp)
     /* CA368 001CA1E8 E000B2C7 */  lwc1       $f18, 0xE0($sp)
-    /* CA36C 001CA1EC EC84040C */  jal        func_001213B0
+    /* CA36C 001CA1EC EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA370 001CA1F0 46E40046 */   mov.s     $f17, $f28
     /* CA374 001CA1F4 04004010 */  beqz       $v0, .L001CA208
     /* CA378 001CA1F8 00000000 */   nop
@@ -151,7 +151,7 @@ glabel func_001CA010
     /* CA3A8 001CA228 DC00B3C7 */  lwc1       $f19, 0xDC($sp)
     /* CA3AC 001CA22C D800A0E7 */  swc1       $f0, 0xD8($sp)
     /* CA3B0 001CA230 D800B2C7 */  lwc1       $f18, 0xD8($sp)
-    /* CA3B4 001CA234 EC84040C */  jal        func_001213B0
+    /* CA3B4 001CA234 EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA3B8 001CA238 46C40046 */   mov.s     $f17, $f24
     /* CA3BC 001CA23C 04004010 */  beqz       $v0, .L001CA250
     /* CA3C0 001CA240 00000000 */   nop
@@ -166,7 +166,7 @@ glabel func_001CA010
     /* CA3E0 001CA260 06B40046 */  mov.s      $f16, $f22
     /* CA3E4 001CA264 46BC0046 */  mov.s      $f17, $f23
     /* CA3E8 001CA268 86A40046 */  mov.s      $f18, $f20
-    /* CA3EC 001CA26C EC84040C */  jal        func_001213B0
+    /* CA3EC 001CA26C EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA3F0 001CA270 C6AC0046 */   mov.s     $f19, $f21
     /* CA3F4 001CA274 04004010 */  beqz       $v0, .L001CA288
     /* CA3F8 001CA278 00000000 */   nop
@@ -181,7 +181,7 @@ glabel func_001CA010
     /* CA418 001CA298 00004EC6 */  lwc1       $f14, 0x0($s2)
     /* CA41C 001CA29C 04004FC6 */  lwc1       $f15, 0x4($s2)
     /* CA420 001CA2A0 06FC0046 */  mov.s      $f16, $f31
-    /* CA424 001CA2A4 EC84040C */  jal        func_001213B0
+    /* CA424 001CA2A4 EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA428 001CA2A8 46F40046 */   mov.s     $f17, $f30
     /* CA42C 001CA2AC 04004010 */  beqz       $v0, .L001CA2C0
     /* CA430 001CA2B0 00000000 */   nop
@@ -196,7 +196,7 @@ glabel func_001CA010
     /* CA450 001CA2D0 00004EC6 */  lwc1       $f14, 0x0($s2)
     /* CA454 001CA2D4 04004FC6 */  lwc1       $f15, 0x4($s2)
     /* CA458 001CA2D8 06EC0046 */  mov.s      $f16, $f29
-    /* CA45C 001CA2DC EC84040C */  jal        func_001213B0
+    /* CA45C 001CA2DC EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA460 001CA2E0 46E40046 */   mov.s     $f17, $f28
     /* CA464 001CA2E4 04004010 */  beqz       $v0, .L001CA2F8
     /* CA468 001CA2E8 00000000 */   nop
@@ -211,7 +211,7 @@ glabel func_001CA010
     /* CA488 001CA308 00004EC6 */  lwc1       $f14, 0x0($s2)
     /* CA48C 001CA30C 04004FC6 */  lwc1       $f15, 0x4($s2)
     /* CA490 001CA310 06DC0046 */  mov.s      $f16, $f27
-    /* CA494 001CA314 EC84040C */  jal        func_001213B0
+    /* CA494 001CA314 EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA498 001CA318 46C40046 */   mov.s     $f17, $f24
     /* CA49C 001CA31C 04004010 */  beqz       $v0, .L001CA330
     /* CA4A0 001CA320 00000000 */   nop
@@ -238,7 +238,7 @@ glabel func_001CA010
     /* CA4F0 001CA370 06EC0046 */  mov.s      $f16, $f29
     /* CA4F4 001CA374 46F40046 */  mov.s      $f17, $f30
     /* CA4F8 001CA378 C6E40046 */  mov.s      $f19, $f28
-    /* CA4FC 001CA37C EC84040C */  jal        func_001213B0
+    /* CA4FC 001CA37C EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA500 001CA380 86DC0046 */   mov.s     $f18, $f27
     /* CA504 001CA384 04004010 */  beqz       $v0, .L001CA398
     /* CA508 001CA388 00000000 */   nop
@@ -255,7 +255,7 @@ glabel func_001CA010
     /* CA530 001CA3B0 06C40046 */  mov.s      $f16, $f24
     /* CA534 001CA3B4 46BC0046 */  mov.s      $f17, $f23
     /* CA538 001CA3B8 C6D40046 */  mov.s      $f19, $f26
-    /* CA53C 001CA3BC EC84040C */  jal        func_001213B0
+    /* CA53C 001CA3BC EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA540 001CA3C0 86CC0046 */   mov.s     $f18, $f25
     /* CA544 001CA3C4 04004010 */  beqz       $v0, .L001CA3D8
     /* CA548 001CA3C8 00000000 */   nop
@@ -274,7 +274,7 @@ glabel func_001CA010
     /* CA578 001CA3F8 D400B3C7 */  lwc1       $f19, 0xD4($sp)
     /* CA57C 001CA3FC D000A0E7 */  swc1       $f0, 0xD0($sp)
     /* CA580 001CA400 D000B2C7 */  lwc1       $f18, 0xD0($sp)
-    /* CA584 001CA404 EC84040C */  jal        func_001213B0
+    /* CA584 001CA404 EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA588 001CA408 46AC0046 */   mov.s     $f17, $f21
     /* CA58C 001CA40C 04004010 */  beqz       $v0, .L001CA420
     /* CA590 001CA410 00000000 */   nop
@@ -293,7 +293,7 @@ glabel func_001CA010
     /* CA5C0 001CA440 CC00B3C7 */  lwc1       $f19, 0xCC($sp)
     /* CA5C4 001CA444 C800A0E7 */  swc1       $f0, 0xC8($sp)
     /* CA5C8 001CA448 C800B2C7 */  lwc1       $f18, 0xC8($sp)
-    /* CA5CC 001CA44C EC84040C */  jal        func_001213B0
+    /* CA5CC 001CA44C EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA5D0 001CA450 46FC0046 */   mov.s     $f17, $f31
     /* CA5D4 001CA454 04004010 */  beqz       $v0, .L001CA468
     /* CA5D8 001CA458 00000000 */   nop
@@ -308,7 +308,7 @@ glabel func_001CA010
     /* CA5F8 001CA478 06EC0046 */  mov.s      $f16, $f29
     /* CA5FC 001CA47C 46F40046 */  mov.s      $f17, $f30
     /* CA600 001CA480 86DC0046 */  mov.s      $f18, $f27
-    /* CA604 001CA484 EC84040C */  jal        func_001213B0
+    /* CA604 001CA484 EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA608 001CA488 C6E40046 */   mov.s     $f19, $f28
     /* CA60C 001CA48C 04004010 */  beqz       $v0, .L001CA4A0
     /* CA610 001CA490 00000000 */   nop
@@ -323,7 +323,7 @@ glabel func_001CA010
     /* CA630 001CA4B0 06C40046 */  mov.s      $f16, $f24
     /* CA634 001CA4B4 46BC0046 */  mov.s      $f17, $f23
     /* CA638 001CA4B8 86CC0046 */  mov.s      $f18, $f25
-    /* CA63C 001CA4BC EC84040C */  jal        func_001213B0
+    /* CA63C 001CA4BC EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA640 001CA4C0 C6D40046 */   mov.s     $f19, $f26
     /* CA644 001CA4C4 04004010 */  beqz       $v0, .L001CA4D8
     /* CA648 001CA4C8 00000000 */   nop
@@ -338,7 +338,7 @@ glabel func_001CA010
     /* CA668 001CA4E8 00004EC6 */  lwc1       $f14, 0x0($s2)
     /* CA66C 001CA4EC 04004FC6 */  lwc1       $f15, 0x4($s2)
     /* CA670 001CA4F0 06B40046 */  mov.s      $f16, $f22
-    /* CA674 001CA4F4 EC84040C */  jal        func_001213B0
+    /* CA674 001CA4F4 EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA678 001CA4F8 46AC0046 */   mov.s     $f17, $f21
     /* CA67C 001CA4FC 04004010 */  beqz       $v0, .L001CA510
     /* CA680 001CA500 00000000 */   nop
@@ -353,7 +353,7 @@ glabel func_001CA010
     /* CA6A0 001CA520 00004EC6 */  lwc1       $f14, 0x0($s2)
     /* CA6A4 001CA524 04004FC6 */  lwc1       $f15, 0x4($s2)
     /* CA6A8 001CA528 06A40046 */  mov.s      $f16, $f20
-    /* CA6AC 001CA52C EC84040C */  jal        func_001213B0
+    /* CA6AC 001CA52C EC84040C */  jal        Test2DLineAgainst2DLine__10CCollisionFffffffff
     /* CA6B0 001CA530 46FC0046 */   mov.s     $f17, $f31
     /* CA6B4 001CA534 00000000 */  nop
   .L001CA538:

@@ -21,7 +21,7 @@ glabel func_001A6230
     /* A63D0 001A6250 3C00A424 */   addiu     $a0, $a1, 0x3C
     /* A63D4 001A6254 000080AC */  sw         $zero, 0x0($a0)
     /* A63D8 001A6258 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* A63DC 001A625C 380983AF */  sw         $v1, %gp_rel(D_0066BB28)($gp)
+    /* A63DC 001A625C 380983AF */  sw         $v1, %gp_rel(ms_fTimeScale__6CTimer)($gp)
   .L001A6260:
     /* A63E0 001A6260 0800E003 */  jr         $ra
     /* A63E4 001A6264 00000000 */   nop

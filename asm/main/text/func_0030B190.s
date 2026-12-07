@@ -21,7 +21,7 @@ glabel func_0030B190
     /* 20B330 0030B1B0 0D004010 */  beqz       $v0, .L0030B1E8
     /* 20B334 0030B1B4 00000000 */   nop
     /* 20B338 0030B1B8 D40042C4 */  lwc1       $f2, 0xD4($v0)
-    /* 20B33C 0030B1BC 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 20B33C 0030B1BC 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 20B340 0030B1C0 233C023C */  lui        $v0, (0x3C23D70A >> 16)
     /* 20B344 0030B1C4 0AD74234 */  ori        $v0, $v0, (0x3C23D70A & 0xFFFF)
     /* 20B348 0030B1C8 00088244 */  mtc1       $v0, $f1
@@ -38,25 +38,25 @@ glabel func_0030B190
     /* 20B370 0030B1F0 19004010 */  beqz       $v0, .L0030B258
     /* 20B374 0030B1F4 00000000 */   nop
     /* 20B378 0030B1F8 1800048E */  lw         $a0, 0x18($s0)
-    /* 20B37C 0030B1FC 3409040C */  jal        func_001024D0
+    /* 20B37C 0030B1FC 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 20B380 0030B200 06000524 */   addiu     $a1, $zero, 0x6
     /* 20B384 0030B204 04004014 */  bnez       $v0, .L0030B218
     /* 20B388 0030B208 00000000 */   nop
     /* 20B38C 0030B20C 1800048E */  lw         $a0, 0x18($s0)
-    /* 20B390 0030B210 3409040C */  jal        func_001024D0
+    /* 20B390 0030B210 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 20B394 0030B214 07000524 */   addiu     $a1, $zero, 0x7
   .L0030B218:
     /* 20B398 0030B218 05004014 */  bnez       $v0, .L0030B230
     /* 20B39C 0030B21C 00000000 */   nop
     /* 20B3A0 0030B220 1800048E */  lw         $a0, 0x18($s0)
-    /* 20B3A4 0030B224 3409040C */  jal        func_001024D0
+    /* 20B3A4 0030B224 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 20B3A8 0030B228 74000524 */   addiu     $a1, $zero, 0x74
     /* 20B3AC 0030B22C 00000000 */  nop
   .L0030B230:
     /* 20B3B0 0030B230 05004014 */  bnez       $v0, .L0030B248
     /* 20B3B4 0030B234 00000000 */   nop
     /* 20B3B8 0030B238 1800048E */  lw         $a0, 0x18($s0)
-    /* 20B3BC 0030B23C 3409040C */  jal        func_001024D0
+    /* 20B3BC 0030B23C 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 20B3C0 0030B240 76000524 */   addiu     $a1, $zero, 0x76
     /* 20B3C4 0030B244 00000000 */  nop
   .L0030B248:

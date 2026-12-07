@@ -35,9 +35,9 @@ glabel func_0089C690
     /* ED60 0089C6E0 21186600 */  addu       $v1, $v1, $a2
     /* ED64 0089C6E4 6C1382AF */  sw         $v0, 0x136C($gp) /* Failed to symbolize address 0x0066C55C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* ED68 0089C6E8 80100300 */  sll        $v0, $v1, 2
-    /* ED6C 0089C6EC 8400033C */  lui        $v1, %hi(D_00847B60)
+    /* ED6C 0089C6EC 8400033C */  lui        $v1, %hi(m_SurfPropPtrTab__17CPlantSurfPropMgr)
     /* ED70 0089C6F0 2110A200 */  addu       $v0, $a1, $v0
-    /* ED74 0089C6F4 607B6324 */  addiu      $v1, $v1, %lo(D_00847B60)
+    /* ED74 0089C6F4 607B6324 */  addiu      $v1, $v1, %lo(m_SurfPropPtrTab__17CPlantSurfPropMgr)
     /* ED78 0089C6F8 21186400 */  addu       $v1, $v1, $a0
     /* ED7C 0089C6FC 000062AC */  sw         $v0, 0x0($v1)
   .L0089C700:

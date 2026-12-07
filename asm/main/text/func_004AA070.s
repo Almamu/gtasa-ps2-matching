@@ -28,9 +28,9 @@ glabel func_004AA070
     /* 3AA228 004AA0A8 00000000 */   nop
     /* 3AA22C 004AA0AC 00000000 */  nop
   .L004AA0B0:
-    /* 3AA230 004AA0B0 18500F0C */  jal        func_003D4060
+    /* 3AA230 004AA0B0 18500F0C */  jal        RemoveAll__6List_cFv
     /* 3AA234 004AA0B4 F0052426 */   addiu     $a0, $s1, 0x5F0
-    /* 3AA238 004AA0B8 18500F0C */  jal        func_003D4060
+    /* 3AA238 004AA0B8 18500F0C */  jal        RemoveAll__6List_cFv
     /* 3AA23C 004AA0BC FC052426 */   addiu     $a0, $s1, 0x5FC
     /* 3AA240 004AA0C0 8500043C */  lui        $a0, %hi(D_008520C0)
     /* 3AA244 004AA0C4 3CAF120C */  jal        func_004ABCF0

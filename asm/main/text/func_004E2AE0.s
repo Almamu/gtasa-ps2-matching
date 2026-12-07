@@ -254,10 +254,10 @@ glabel func_004E2AE0
     /* 3E2FE4 004E2E64 34A00046 */  c.lt.s     $f20, $f0
     /* 3E2FE8 004E2E68 41000045 */  bc1f       .L004E2F70
     /* 3E2FEC 004E2E6C 00000000 */   nop
-    /* 3E2FF0 004E2E70 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3E2FF0 004E2E70 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3E2FF4 004E2E74 2D280002 */  daddu      $a1, $s0, $zero
     /* 3E2FF8 004E2E78 CCEB130C */  jal        func_004FAF30
-    /* 3E2FFC 004E2E7C 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 3E2FFC 004E2E7C 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 3E3000 004E2E80 3B004014 */  bnez       $v0, .L004E2F70
     /* 3E3004 004E2E84 00000000 */   nop
     /* 3E3008 004E2E88 D240150C */  jal        func_00550348
@@ -302,13 +302,13 @@ glabel func_004E2AE0
     /* 3E30A4 004E2F24 1200E010 */  beqz       $a3, .L004E2F70
     /* 3E30A8 004E2F28 20008046 */   cvt.s.w   $f0, $f0
     /* 3E30AC 004E2F2C F4010224 */  addiu      $v0, $zero, 0x1F4
-    /* 3E30B0 004E2F30 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3E30B0 004E2F30 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3E30B4 004E2F34 0000A2FF */  sd         $v0, 0x0($sp)
     /* 3E30B8 004E2F38 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3E30BC 004E2F3C 03000224 */  addiu      $v0, $zero, 0x3
     /* 3E30C0 004E2F40 6200053C */  lui        $a1, %hi(D_00626950)
     /* 3E30C4 004E2F44 0800A2FF */  sd         $v0, 0x8($sp)
-    /* 3E30C8 004E2F48 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 3E30C8 004E2F48 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 3E30CC 004E2F4C 1000A0FF */  sd         $zero, 0x10($sp)
     /* 3E30D0 004E2F50 5069A524 */  addiu      $a1, $a1, %lo(D_00626950)
     /* 3E30D4 004E2F54 2D300002 */  daddu      $a2, $s0, $zero
@@ -367,7 +367,7 @@ glabel func_004E2AE0
     /* 3E319C 004E301C 01000224 */   addiu     $v0, $zero, 0x1
     /* 3E31A0 004E3020 B404028E */  lw         $v0, 0x4B4($s0)
     /* 3E31A4 004E3024 04000524 */  addiu      $a1, $zero, 0x4
-    /* 3E31A8 004E3028 C07F110C */  jal        func_0045FF00
+    /* 3E31A8 004E3028 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3E31AC 004E302C 04004424 */   addiu     $a0, $v0, 0x4
     /* 3E31B0 004E3030 1F004014 */  bnez       $v0, .L004E30B0
     /* 3E31B4 004E3034 00000000 */   nop
@@ -581,7 +581,7 @@ glabel func_004E2AE0
     /* 3E34B0 004E3330 00000000 */   nop
     /* 3E34B4 004E3334 B404028E */  lw         $v0, 0x4B4($s0)
     /* 3E34B8 004E3338 04000524 */  addiu      $a1, $zero, 0x4
-    /* 3E34BC 004E333C C07F110C */  jal        func_0045FF00
+    /* 3E34BC 004E333C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3E34C0 004E3340 04004424 */   addiu     $a0, $v0, 0x4
     /* 3E34C4 004E3344 96004014 */  bnez       $v0, .L004E35A0
     /* 3E34C8 004E3348 00000000 */   nop
@@ -759,21 +759,21 @@ glabel func_004E2AE0
     /* 3E374C 004E35CC 2D380000 */   daddu     $a3, $zero, $zero
   .L004E35D0:
     /* 3E3750 004E35D0 1800048E */  lw         $a0, 0x18($s0)
-    /* 3E3754 004E35D4 3409040C */  jal        func_001024D0
+    /* 3E3754 004E35D4 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3E3758 004E35D8 28010524 */   addiu     $a1, $zero, 0x128
     /* 3E375C 004E35DC 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 3E3760 004E35E0 00108344 */  mtc1       $v1, $f2
     /* 3E3764 004E35E4 05004014 */  bnez       $v0, .L004E35FC
     /* 3E3768 004E35E8 00000000 */   nop
     /* 3E376C 004E35EC 1800048E */  lw         $a0, 0x18($s0)
-    /* 3E3770 004E35F0 3409040C */  jal        func_001024D0
+    /* 3E3770 004E35F0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3E3774 004E35F4 29010524 */   addiu     $a1, $zero, 0x129
     /* 3E3778 004E35F8 688582C7 */  lwc1       $f2, %gp_rel(D_00663758)($gp)
   .L004E35FC:
     /* 3E377C 004E35FC 06004014 */  bnez       $v0, .L004E3618
     /* 3E3780 004E3600 00000000 */   nop
     /* 3E3784 004E3604 1800048E */  lw         $a0, 0x18($s0)
-    /* 3E3788 004E3608 3409040C */  jal        func_001024D0
+    /* 3E3788 004E3608 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3E378C 004E360C 2A010524 */   addiu     $a1, $zero, 0x12A
     /* 3E3790 004E3610 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 3E3794 004E3614 00108344 */  mtc1       $v1, $f2

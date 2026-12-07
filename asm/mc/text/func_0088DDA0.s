@@ -47,7 +47,7 @@ glabel func_0088DDA0
   .L0088DE20:
     /* 4A0 0088DE20 E002A427 */  addiu      $a0, $sp, 0x2E0
     /* 4A4 0088DE24 98CB8527 */  addiu      $a1, $gp, %gp_rel(D_00667D88)
-    /* 4A8 0088DE28 3247150C */  jal        func_00551CC8
+    /* 4A8 0088DE28 3247150C */  jal        strncmp
     /* 4AC 0088DE2C 05000624 */   addiu     $a2, $zero, 0x5
     /* 4B0 0088DE30 11004010 */  beqz       $v0, .L0088DE78
     /* 4B4 0088DE34 00000000 */   nop

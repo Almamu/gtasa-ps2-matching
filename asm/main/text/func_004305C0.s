@@ -105,7 +105,7 @@ glabel func_004305C0
   .L00430724:
     /* 3308A4 00430724 D08081C7 */  lwc1       $f1, %gp_rel(D_006632C0)($gp)
     /* 3308A8 00430728 2C0040C6 */  lwc1       $f0, 0x2C($s2)
-    /* 3308AC 0043072C 9AEC140C */  jal        func_0053B268
+    /* 3308AC 0043072C 9AEC140C */  jal        sinf
     /* 3308B0 00430730 020B0046 */   mul.s     $f12, $f1, $f0
     /* 3308B4 00430734 3400448E */  lw         $a0, 0x34($s2)
     /* 3308B8 00430738 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

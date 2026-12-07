@@ -132,7 +132,7 @@ glabel func_0040A760
     /* 30AA9C 0040A91C 04050046 */  c1         0x504
     /* 30AAA0 0040A920 36004010 */  beqz       $v0, .L0040A9FC
     /* 30AAA4 0040A924 00000000 */   nop
-    /* 30AAA8 0040A928 1C1E0C0C */  jal        func_00307870
+    /* 30AAA8 0040A928 1C1E0C0C */  jal        NoPolice__10CCullZonesFv
     /* 30AAAC 0040A92C 00000000 */   nop
     /* 30AAB0 0040A930 0E004014 */  bnez       $v0, .L0040A96C
     /* 30AAB4 0040A934 00000000 */   nop

@@ -30,7 +30,7 @@ glabel func_0025D820
     /* 15D9E4 0025D864 1400258E */  lw         $a1, 0x14($s1)
     /* 15D9E8 0025D868 C440040C */  jal        func_00110310
     /* 15D9EC 0025D86C 2D304000 */   daddu     $a2, $v0, $zero
-    /* 15D9F0 0025D870 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 15D9F0 0025D870 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 15D9F4 0025D874 663F023C */  lui        $v0, (0x3F666666 >> 16)
     /* 15D9F8 0025D878 66664234 */  ori        $v0, $v0, (0x3F666666 & 0xFFFF)
     /* 15D9FC 0025D87C 2D200002 */  daddu      $a0, $s0, $zero
@@ -87,7 +87,7 @@ glabel func_0025D820
     /* 15DAC0 0025D940 00000000 */   nop
     /* 15DAC4 0025D944 00000000 */  nop
   .L0025D948:
-    /* 15DAC8 0025D948 C47E090C */  jal        func_0025FB10
+    /* 15DAC8 0025D948 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 15DACC 0025D94C 04000426 */   addiu     $a0, $s0, 0x4
   .L0025D950:
     /* 15DAD0 0025D950 1CBD080C */  jal        func_0022F470

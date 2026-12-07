@@ -75,7 +75,7 @@ glabel func_003C9FB0
     /* 2CA21C 003CA09C 6080090C */  jal        func_00260180
     /* 2CA220 003CA0A0 2D208002 */   daddu     $a0, $s4, $zero
     /* 2CA224 003CA0A4 1400858E */  lw         $a1, 0x14($s4)
-    /* 2CA228 003CA0A8 EC7E090C */  jal        func_0025FBB0
+    /* 2CA228 003CA0A8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 2CA22C 003CA0AC 04008426 */   addiu     $a0, $s4, 0x4
   .L003CA0B0:
     /* 2CA230 003CA0B0 1400978E */  lw         $s7, 0x14($s4)

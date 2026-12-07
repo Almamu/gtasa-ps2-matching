@@ -10,8 +10,8 @@
 nonmatching func_004C15D0, 0xC
 
 glabel func_004C15D0
-    /* 3C1750 004C15D0 4C1480AF */  sw         $zero, %gp_rel(D_0066C63C)($gp)
+    /* 3C1750 004C15D0 4C1480AF */  sw         $zero, %gp_rel(ms_numTags__11CTagManager)($gp)
     /* 3C1754 004C15D4 0800E003 */  jr         $ra
-    /* 3C1758 004C15D8 501480AF */   sw        $zero, %gp_rel(D_0066C640)($gp)
+    /* 3C1758 004C15D8 501480AF */   sw        $zero, %gp_rel(ms_numTagged__11CTagManager)($gp)
 endlabel func_004C15D0
     /* 3C175C 004C15DC 00000000 */  nop

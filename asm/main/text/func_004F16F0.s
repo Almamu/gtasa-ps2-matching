@@ -10,15 +10,15 @@
 nonmatching func_004F16F0, 0x50
 
 glabel func_004F16F0
-    /* 3F1870 004F16F0 CC1480AF */  sw         $zero, %gp_rel(D_0066C6BC)($gp)
+    /* 3F1870 004F16F0 CC1480AF */  sw         $zero, %gp_rel(ms_numPrices__9CShopping)($gp)
     /* 3F1874 004F16F4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3F1878 004F16F8 D01480AF */  sw         $zero, %gp_rel(D_0066C6C0)($gp)
+    /* 3F1878 004F16F8 D01480AF */  sw         $zero, %gp_rel(ms_numPriceModifiers__9CShopping)($gp)
     /* 3F187C 004F16FC D41480AF */  sw         $zero, %gp_rel(D_0066C6C4)($gp)
     /* 3F1880 004F1700 DC1480A3 */  sb         $zero, %gp_rel(D_0066C6CC)($gp)
-    /* 3F1884 004F1704 8600053C */  lui        $a1, %hi(D_0085B3F0)
-    /* 3F1888 004F1708 8600033C */  lui        $v1, %hi(D_0085A270)
-    /* 3F188C 004F170C F0B3A524 */  addiu      $a1, $a1, %lo(D_0085B3F0)
-    /* 3F1890 004F1710 70A26324 */  addiu      $v1, $v1, %lo(D_0085A270)
+    /* 3F1884 004F1704 8600053C */  lui        $a1, %hi(ms_bHasBought__9CShopping)
+    /* 3F1888 004F1708 8600033C */  lui        $v1, %hi(ms_keys__9CShopping)
+    /* 3F188C 004F170C F0B3A524 */  addiu      $a1, $a1, %lo(ms_bHasBought__9CShopping)
+    /* 3F1890 004F1710 70A26324 */  addiu      $v1, $v1, %lo(ms_keys__9CShopping)
     /* 3F1894 004F1714 2120A600 */  addu       $a0, $a1, $a2
   .L004F1718:
     /* 3F1898 004F1718 80100600 */  sll        $v0, $a2, 2

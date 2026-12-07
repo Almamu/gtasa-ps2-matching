@@ -63,7 +63,7 @@ glabel func_0015ECF0
     /* 5EF38 0015EDB8 8C0342AE */  sw         $v0, 0x38C($s2)
     /* 5EF3C 0015EDBC 8C03428E */  lw         $v0, 0x38C($s2)
     /* 5EF40 0015EDC0 D000428C */  lw         $v0, 0xD0($v0)
-    /* 5EF44 0015EDC4 3899050C */  jal        func_001664E0
+    /* 5EF44 0015EDC4 3899050C */  jal        GetFlyingPointer__16cHandlingDataMgrFUc
     /* 5EF48 0015EDC8 940342AE */   sw        $v0, 0x394($s2)
     /* 5EF4C 0015EDCC 6900043C */  lui        $a0, %hi(D_0068ACF0)
     /* 5EF50 0015EDD0 FF000532 */  andi       $a1, $s0, 0xFF

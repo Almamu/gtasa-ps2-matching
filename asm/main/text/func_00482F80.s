@@ -36,7 +36,7 @@ glabel func_00482F80
     /* 383158 00482FD8 E000448E */  lw         $a0, 0xE0($s2)
     /* 38315C 00482FDC 04008010 */  beqz       $a0, .L00482FF0
     /* 383160 00482FE0 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 383164 00482FE4 10AF0B0C */  jal        func_002EBC40
+    /* 383164 00482FE4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 383168 00482FE8 00000000 */   nop
     /* 38316C 00482FEC E00040AE */  sw         $zero, 0xE0($s2)
   .L00482FF0:
@@ -48,7 +48,7 @@ glabel func_00482F80
     /* 383184 00483004 2001048E */  lw         $a0, 0x120($s0)
     /* 383188 00483008 05008010 */  beqz       $a0, .L00483020
     /* 38318C 0048300C 20010526 */   addiu     $a1, $s0, 0x120
-    /* 383190 00483010 10AF0B0C */  jal        func_002EBC40
+    /* 383190 00483010 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 383194 00483014 00000000 */   nop
     /* 383198 00483018 200100AE */  sw         $zero, 0x120($s0)
     /* 38319C 0048301C 00000000 */  nop
@@ -61,7 +61,7 @@ glabel func_00482F80
     /* 3831B0 00483030 3001448E */  lw         $a0, 0x130($s2)
     /* 3831B4 00483034 04008010 */  beqz       $a0, .L00483048
     /* 3831B8 00483038 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 3831BC 0048303C 10AF0B0C */  jal        func_002EBC40
+    /* 3831BC 0048303C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3831C0 00483040 00000000 */   nop
     /* 3831C4 00483044 300140AE */  sw         $zero, 0x130($s2)
   .L00483048:
@@ -73,7 +73,7 @@ glabel func_00482F80
     /* 3831DC 0048305C 7001048E */  lw         $a0, 0x170($s0)
     /* 3831E0 00483060 05008010 */  beqz       $a0, .L00483078
     /* 3831E4 00483064 70010526 */   addiu     $a1, $s0, 0x170
-    /* 3831E8 00483068 10AF0B0C */  jal        func_002EBC40
+    /* 3831E8 00483068 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3831EC 0048306C 00000000 */   nop
     /* 3831F0 00483070 700100AE */  sw         $zero, 0x170($s0)
     /* 3831F4 00483074 00000000 */  nop

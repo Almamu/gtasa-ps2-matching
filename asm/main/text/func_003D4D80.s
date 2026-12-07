@@ -17,7 +17,7 @@ glabel func_003D4D80
     /* 2D4F10 003D4D90 0000B07F */  sq         $s0, 0x0($sp)
     /* 2D4F14 003D4D94 2D808000 */  daddu      $s0, $a0, $zero
     /* 2D4F18 003D4D98 000082AC */  sw         $v0, 0x0($a0)
-    /* 2D4F1C 003D4D9C C04F0F0C */  jal        func_003D3F00
+    /* 2D4F1C 003D4D9C C04F0F0C */  jal        __ct__6List_cFv
     /* 2D4F20 003D4DA0 20000426 */   addiu     $a0, $s0, 0x20
     /* 2D4F24 003D4DA4 0C0000AE */  sw         $zero, 0xC($s0)
     /* 2D4F28 003D4DA8 2D100002 */  daddu      $v0, $s0, $zero

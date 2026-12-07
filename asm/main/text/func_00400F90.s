@@ -30,7 +30,7 @@ glabel func_00400F90
     /* 301154 00400FD4 0D004010 */  beqz       $v0, .L0040100C
     /* 301158 00400FD8 00000000 */   nop
     /* 30115C 00400FDC B404428E */  lw         $v0, 0x4B4($s2)
-    /* 301160 00400FE0 E07E110C */  jal        func_0045FB80
+    /* 301160 00400FE0 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 301164 00400FE4 04004424 */   addiu     $a0, $v0, 0x4
     /* 301168 00400FE8 0000598C */  lw         $t9, 0x0($v0)
     /* 30116C 00400FEC 1800398F */  lw         $t9, 0x18($t9)
@@ -114,7 +114,7 @@ glabel func_00400F90
     /* 301294 00401114 80100200 */  sll        $v0, $v0, 2
     /* 301298 00401118 21106202 */  addu       $v0, $s3, $v0
     /* 30129C 0040111C E005448C */  lw         $a0, 0x5E0($v0)
-    /* 3012A0 00401120 2C04050C */  jal        func_001410B0
+    /* 3012A0 00401120 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3012A4 00401124 01000524 */   addiu     $a1, $zero, 0x1
     /* 3012A8 00401128 24008382 */  lb         $v1, 0x24($s4)
     /* 3012AC 0040112C 8400023C */  lui        $v0, %hi(D_0083E7F0)
@@ -548,7 +548,7 @@ glabel func_00400F90
     /* 3018EC 0040176C 00000000 */   nop
     /* 3018F0 00401770 03008010 */  beqz       $a0, .L00401780
     /* 3018F4 00401774 2D280002 */   daddu     $a1, $s0, $zero
-    /* 3018F8 00401778 10AF0B0C */  jal        func_002EBC40
+    /* 3018F8 00401778 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3018FC 0040177C 00000000 */   nop
   .L00401780:
     /* 301900 00401780 9000A427 */  addiu      $a0, $sp, 0x90
@@ -564,7 +564,7 @@ glabel func_00400F90
     /* 301924 004017A4 00000000 */   nop
     /* 301928 004017A8 03008010 */  beqz       $a0, .L004017B8
     /* 30192C 004017AC 2D280002 */   daddu     $a1, $s0, $zero
-    /* 301930 004017B0 10AF0B0C */  jal        func_002EBC40
+    /* 301930 004017B0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 301934 004017B4 00000000 */   nop
   .L004017B8:
     /* 301938 004017B8 9000A427 */  addiu      $a0, $sp, 0x90

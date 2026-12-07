@@ -360,7 +360,7 @@ glabel func_001E2760
     /* E2DE0 001E2C60 46630046 */  mov.s      $f13, $f12
     /* E2DE4 001E2C64 4C96070C */  jal        func_001E5930
     /* E2DE8 001E2C68 08000B24 */   addiu     $t3, $zero, 0x8
-    /* E2DEC 001E2C6C F0DA060C */  jal        func_001B6BC0
+    /* E2DEC 001E2C6C F0DA060C */  jal        RemoveOnePathNode__10CAutoPilotFv
     /* E2DF0 001E2C70 98030426 */   addiu     $a0, $s0, 0x398
     /* E2DF4 001E2C74 00000000 */  nop
   .L001E2C78:

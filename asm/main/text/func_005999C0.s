@@ -22,7 +22,7 @@ glabel func_005999C0
     /* 499B64 005999E4 8C00248E */  lw         $a0, 0x8C($s1)
     /* 499B68 005999E8 0D008010 */  beqz       $a0, .L00599A20
     /* 499B6C 005999EC 3000A527 */   addiu     $a1, $sp, 0x30
-    /* 499B70 005999F0 FC590F0C */  jal        func_003D67F0
+    /* 499B70 005999F0 FC590F0C */  jal        GetCompositeMatrix__10FxSystem_cFP11RwMatrixTag
     /* 499B74 005999F4 00000000 */   nop
     /* 499B78 005999F8 6000A2C7 */  lwc1       $f2, 0x60($sp)
     /* 499B7C 005999FC 2D200002 */  daddu      $a0, $s0, $zero

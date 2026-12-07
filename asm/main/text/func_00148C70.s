@@ -20,7 +20,7 @@ glabel func_00148C70
     /* 48E0C 00148C8C 2000B27F */  sq         $s2, 0x20($sp)
     /* 48E10 00148C90 1000B17F */  sq         $s1, 0x10($sp)
     /* 48E14 00148C94 0000B07F */  sq         $s0, 0x0($sp)
-    /* 48E18 00148C98 60038297 */  lhu        $v0, %gp_rel(D_0066B550)($gp)
+    /* 48E18 00148C98 60038297 */  lhu        $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 48E1C 00148C9C 96004228 */  slti       $v0, $v0, 0x96
     /* 48E20 00148CA0 03004014 */  bnez       $v0, .L00148CB0
     /* 48E24 00148CA4 2D98C000 */   daddu     $s3, $a2, $zero
@@ -333,10 +333,10 @@ glabel func_00148C70
     /* 492B4 00149134 D805858E */  lw         $a1, 0x5D8($s4)
     /* 492B8 00149138 8CD5060C */  jal        func_001B5630
     /* 492BC 0014913C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 492C0 00149140 60038297 */  lhu        $v0, %gp_rel(D_0066B550)($gp)
+    /* 492C0 00149140 60038297 */  lhu        $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 492C4 00149144 01004224 */  addiu      $v0, $v0, 0x1
-    /* 492C8 00149148 600382A7 */  sh         $v0, %gp_rel(D_0066B550)($gp)
-    /* 492CC 0014914C 60038297 */  lhu        $v0, %gp_rel(D_0066B550)($gp)
+    /* 492C8 00149148 600382A7 */  sh         $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
+    /* 492CC 0014914C 60038297 */  lhu        $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 492D0 00149150 15004128 */  slti       $at, $v0, 0x15
     /* 492D4 00149154 24002014 */  bnez       $at, .L001491E8
     /* 492D8 00149158 00000000 */   nop

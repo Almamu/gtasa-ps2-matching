@@ -28,7 +28,7 @@ glabel func_001ACB70
     /* ACD2C 001ACBAC 1000B17F */  sq         $s1, 0x10($sp)
     /* ACD30 001ACBB0 0000B07F */  sq         $s0, 0x0($sp)
     /* ACD34 001ACBB4 B000A2AF */  sw         $v0, 0xB0($sp)
-    /* ACD38 001ACBB8 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* ACD38 001ACBB8 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* ACD3C 001ACBBC E000BE8F */  lw         $fp, 0xE0($sp)
     /* ACD40 001ACBC0 DF00A9A3 */  sb         $t1, 0xDF($sp)
     /* ACD44 001ACBC4 DE00AAA3 */  sb         $t2, 0xDE($sp)
@@ -84,7 +84,7 @@ glabel func_001ACB70
     /* ACDFC 001ACC7C 00000000 */   nop
     /* ACE00 001ACC80 05004014 */  bnez       $v0, .L001ACC98
     /* ACE04 001ACC84 00000000 */   nop
-    /* ACE08 001ACC88 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* ACE08 001ACC88 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* ACE0C 001ACC8C 66004010 */  beqz       $v0, .L001ACE28
     /* ACE10 001ACC90 00000000 */   nop
     /* ACE14 001ACC94 00000000 */  nop
@@ -149,7 +149,7 @@ glabel func_001ACB70
     /* ACEE0 001ACD60 31004010 */  beqz       $v0, .L001ACE28
     /* ACEE4 001ACD64 00000000 */   nop
   .L001ACD68:
-    /* ACEE8 001ACD68 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* ACEE8 001ACD68 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* ACEEC 001ACD6C 14004010 */  beqz       $v0, .L001ACDC0
     /* ACEF0 001ACD70 00000000 */   nop
     /* ACEF4 001ACD74 0000028E */  lw         $v0, 0x0($s0)

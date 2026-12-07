@@ -178,8 +178,8 @@ glabel func_002B22F0
     /* 1B26DC 002B255C 25186200 */  or         $v1, $v1, $v0
     /* 1B26E0 002B2560 FF006330 */  andi       $v1, $v1, 0xFF
   .L002B2564:
-    /* 1B26E4 002B2564 8200023C */  lui        $v0, %hi(D_00824540)
-    /* 1B26E8 002B2568 40454224 */  addiu      $v0, $v0, %lo(D_00824540)
+    /* 1B26E4 002B2564 8200023C */  lui        $v0, %hi(ms_SinTable__6CMaths)
+    /* 1B26E8 002B2568 40454224 */  addiu      $v0, $v0, %lo(ms_SinTable__6CMaths)
     /* 1B26EC 002B256C 80180300 */  sll        $v1, $v1, 2
     /* 1B26F0 002B2570 21184300 */  addu       $v1, $v0, $v1
     /* 1B26F4 002B2574 7C00013C */  lui        $at, %hi(D_007C3430)
@@ -205,8 +205,8 @@ glabel func_002B22F0
     /* 1B2740 002B25C0 25186200 */  or         $v1, $v1, $v0
     /* 1B2744 002B25C4 FF006330 */  andi       $v1, $v1, 0xFF
   .L002B25C8:
-    /* 1B2748 002B25C8 8200023C */  lui        $v0, %hi(D_00824540)
-    /* 1B274C 002B25CC 40454224 */  addiu      $v0, $v0, %lo(D_00824540)
+    /* 1B2748 002B25C8 8200023C */  lui        $v0, %hi(ms_SinTable__6CMaths)
+    /* 1B274C 002B25CC 40454224 */  addiu      $v0, $v0, %lo(ms_SinTable__6CMaths)
     /* 1B2750 002B25D0 80180300 */  sll        $v1, $v1, 2
     /* 1B2754 002B25D4 21104300 */  addu       $v0, $v0, $v1
     /* 1B2758 002B25D8 7C00013C */  lui        $at, (0x7C0000 >> 16)
@@ -329,8 +329,8 @@ glabel func_002B22F0
     /* 1B2908 002B2788 25186200 */  or         $v1, $v1, $v0
     /* 1B290C 002B278C FF006330 */  andi       $v1, $v1, 0xFF
   .L002B2790:
-    /* 1B2910 002B2790 8200023C */  lui        $v0, %hi(D_00824540)
-    /* 1B2914 002B2794 40454224 */  addiu      $v0, $v0, %lo(D_00824540)
+    /* 1B2910 002B2790 8200023C */  lui        $v0, %hi(ms_SinTable__6CMaths)
+    /* 1B2914 002B2794 40454224 */  addiu      $v0, $v0, %lo(ms_SinTable__6CMaths)
     /* 1B2918 002B2798 80180300 */  sll        $v1, $v1, 2
     /* 1B291C 002B279C 21184300 */  addu       $v1, $v0, $v1
     /* 1B2920 002B27A0 7C00013C */  lui        $at, %hi(D_007C3470)
@@ -356,8 +356,8 @@ glabel func_002B22F0
     /* 1B296C 002B27EC 25186200 */  or         $v1, $v1, $v0
     /* 1B2970 002B27F0 FF006330 */  andi       $v1, $v1, 0xFF
   .L002B27F4:
-    /* 1B2974 002B27F4 8200023C */  lui        $v0, %hi(D_00824540)
-    /* 1B2978 002B27F8 40454224 */  addiu      $v0, $v0, %lo(D_00824540)
+    /* 1B2974 002B27F4 8200023C */  lui        $v0, %hi(ms_SinTable__6CMaths)
+    /* 1B2978 002B27F8 40454224 */  addiu      $v0, $v0, %lo(ms_SinTable__6CMaths)
     /* 1B297C 002B27FC 80180300 */  sll        $v1, $v1, 2
     /* 1B2980 002B2800 21104300 */  addu       $v0, $v0, $v1
     /* 1B2984 002B2804 7C00013C */  lui        $at, %hi(D_007C3478)

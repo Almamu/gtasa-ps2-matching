@@ -153,7 +153,7 @@ glabel func_001B2A90
     /* B2E18 001B2C98 00000000 */   nop
     /* B2E1C 001B2C9C 00000000 */  nop
   .L001B2CA0:
-    /* B2E20 001B2CA0 C47E090C */  jal        func_0025FB10
+    /* B2E20 001B2CA0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* B2E24 001B2CA4 04000426 */   addiu     $a0, $s0, 0x4
   .L001B2CA8:
     /* B2E28 001B2CA8 2D202002 */  daddu      $a0, $s1, $zero

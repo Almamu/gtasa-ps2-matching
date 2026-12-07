@@ -1257,7 +1257,7 @@ glabel func_001FAF00
     /* FC238 001FC0B8 A8A08527 */  addiu      $a1, $gp, %gp_rel(D_00665298)
     /* FC23C 001FC0BC E81F0B0C */  jal        func_002C7FA0
     /* FC240 001FC0C0 68000624 */   addiu     $a2, $zero, 0x68
-    /* FC244 001FC0C4 800F0B0C */  jal        func_002C3E00
+    /* FC244 001FC0C4 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* FC248 001FC0C8 01000424 */   addiu     $a0, $zero, 0x1
     /* FC24C 001FC0CC 00000000 */  nop
   .L001FC0D0:
@@ -1336,7 +1336,7 @@ glabel func_001FAF00
     /* FC360 001FC1E0 04000624 */  addiu      $a2, $zero, 0x4
     /* FC364 001FC1E4 2D380000 */  daddu      $a3, $zero, $zero
     /* FC368 001FC1E8 B404628C */  lw         $v0, 0x4B4($v1)
-    /* FC36C 001FC1EC 9C7E110C */  jal        func_0045FA70
+    /* FC36C 001FC1EC 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* FC370 001FC1F0 04004424 */   addiu     $a0, $v0, 0x4
     /* FC374 001FC1F4 94000010 */  b          .L001FC448
     /* FC378 001FC1F8 2D100000 */   daddu     $v0, $zero, $zero

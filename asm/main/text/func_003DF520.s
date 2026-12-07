@@ -79,7 +79,7 @@ glabel func_003DF520
     /* 2DF794 003DF614 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 2DF798 003DF618 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 2DF79C 003DF61C 14000824 */  addiu      $t0, $zero, 0x14
-    /* 2DF7A0 003DF620 1859150C */  jal        func_00556460
+    /* 2DF7A0 003DF620 1859150C */  jal        __construct_array
     /* 2DF7A4 003DF624 000000AE */   sw        $zero, 0x0($s0)
     /* 2DF7A8 003DF628 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 2DF7AC 003DF62C 21A00102 */  addu       $s4, $s0, $at
@@ -272,7 +272,7 @@ glabel func_003DF520
     /* 2DFA5C 003DF8DC A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 2DFA60 003DF8E0 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 2DFA64 003DF8E4 14000824 */  addiu      $t0, $zero, 0x14
-    /* 2DFA68 003DF8E8 1859150C */  jal        func_00556460
+    /* 2DFA68 003DF8E8 1859150C */  jal        __construct_array
     /* 2DFA6C 003DF8EC 000000AE */   sw        $zero, 0x0($s0)
     /* 2DFA70 003DF8F0 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 2DFA74 003DF8F4 21880102 */  addu       $s1, $s0, $at

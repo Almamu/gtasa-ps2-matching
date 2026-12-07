@@ -31,7 +31,7 @@ glabel func_003A0FC0
     /* 2A1184 003A1004 60004DC6 */  lwc1       $f13, 0x60($s2)
   .L003A1008:
     /* 2A1188 003A1008 00708044 */  mtc1       $zero, $f14
-    /* 2A118C 003A100C D013090C */  jal        func_00244F40
+    /* 2A118C 003A100C D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 2A1190 003A1010 C6730046 */   mov.s     $f15, $f14
     /* 2A1194 003A1014 06002012 */  beqz       $s1, .L003A1030
     /* 2A1198 003A1018 000000E6 */   swc1      $f0, 0x0($s0)

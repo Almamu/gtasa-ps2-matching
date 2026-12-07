@@ -571,7 +571,7 @@ glabel func_003A7F90
     /* 2A8948 003A87C8 44006290 */  lbu        $v0, 0x44($v1)
     /* 2A894C 003A87CC 04004014 */  bnez       $v0, .L003A87E0
     /* 2A8950 003A87D0 00000000 */   nop
-    /* 2A8954 003A87D4 4481160C */  jal        func_005A0510
+    /* 2A8954 003A87D4 4481160C */  jal        ClearDrunkBlur__6CMBlurFv
     /* 2A8958 003A87D8 00000000 */   nop
     /* 2A895C 003A87DC 00000000 */  nop
   .L003A87E0:
@@ -728,7 +728,7 @@ glabel func_003A7F90
     /* 2A8B84 003A8A04 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 2A8B88 003A8A08 0000C2FC */  sd         $v0, 0x0($a2)
     /* 2A8B8C 003A8A0C 0800C0E4 */  swc1       $f0, 0x8($a2)
-    /* 2A8B90 003A8A10 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 2A8B90 003A8A10 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2A8B94 003A8A14 1400058E */  lw         $a1, 0x14($s0)
     /* 2A8B98 003A8A18 4C0002C6 */  lwc1       $f2, 0x4C($s0)
     /* 2A8B9C 003A8A1C 480001C6 */  lwc1       $f1, 0x48($s0)
@@ -1092,7 +1092,7 @@ glabel func_003A7F90
     /* 2A90A8 003A8F28 2D280000 */  daddu      $a1, $zero, $zero
     /* 2A90AC 003A8F2C 03000624 */  addiu      $a2, $zero, 0x3
     /* 2A90B0 003A8F30 2D380000 */  daddu      $a3, $zero, $zero
-    /* 2A90B4 003A8F34 9C7E110C */  jal        func_0045FA70
+    /* 2A90B4 003A8F34 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 2A90B8 003A8F38 04004424 */   addiu     $a0, $v0, 0x4
     /* 2A90BC 003A8F3C A7042492 */  lbu        $a0, 0x4A7($s1)
     /* 2A90C0 003A8F40 01000230 */  andi       $v0, $zero, 0x1

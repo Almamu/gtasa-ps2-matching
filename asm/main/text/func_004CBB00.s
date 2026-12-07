@@ -31,7 +31,7 @@ glabel func_004CBB00
     /* 3CBCC8 004CBB48 6868060C */  jal        func_0019A1A0
     /* 3CBCCC 004CBB4C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3CBCD0 004CBB50 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3CBCD4 004CBB54 2C04050C */  jal        func_001410B0
+    /* 3CBCD4 004CBB54 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3CBCD8 004CBB58 2D284000 */   daddu     $a1, $v0, $zero
     /* 3CBCDC 004CBB5C 0000448C */  lw         $a0, 0x0($v0)
     /* 3CBCE0 004CBB60 01000324 */  addiu      $v1, $zero, 0x1
@@ -112,12 +112,12 @@ glabel func_004CBB00
     /* 3CBDFC 004CBC7C B800A0C7 */  lwc1       $f0, 0xB8($sp)
     /* 3CBE00 004CBC80 BC00AFC7 */  lwc1       $f15, 0xBC($sp)
     /* 3CBE04 004CBC84 46630046 */  mov.s      $f13, $f12
-    /* 3CBE08 004CBC88 D013090C */  jal        func_00244F40
+    /* 3CBE08 004CBC88 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 3CBE0C 004CBC8C 87030046 */   neg.s     $f14, $f0
     /* 3CBE10 004CBC90 7000013C */  lui        $at, %hi(D_006FE780)
     /* 3CBE14 004CBC94 80E721C4 */  lwc1       $f1, %lo(D_006FE780)($at)
     /* 3CBE18 004CBC98 01000146 */  sub.s      $f0, $f0, $f1
-    /* 3CBE1C 004CBC9C 4C14090C */  jal        func_00245130
+    /* 3CBE1C 004CBC9C 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3CBE20 004CBCA0 06030046 */   mov.s     $f12, $f0
     /* 3CBE24 004CBCA4 9C0520E6 */  swc1       $f0, 0x59C($s1)
     /* 3CBE28 004CBCA8 40BF023C */  lui        $v0, (0xBF400000 >> 16)
@@ -153,7 +153,7 @@ glabel func_004CBB00
     /* 3CBE98 004CBD18 17000145 */  bc1t       .L004CBD78
     /* 3CBE9C 004CBD1C BC00A1E7 */   swc1      $f1, 0xBC($sp)
     /* 3CBEA0 004CBD20 4CD081C7 */  lwc1       $f1, %gp_rel(D_0066823C)($gp)
-    /* 3CBEA4 004CBD24 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 3CBEA4 004CBD24 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CBEA8 004CBD28 9C0520C6 */  lwc1       $f0, 0x59C($s1)
     /* 3CBEAC 004CBD2C 42080246 */  mul.s      $f1, $f1, $f2
     /* 3CBEB0 004CBD30 42080346 */  mul.s      $f1, $f1, $f3
@@ -178,7 +178,7 @@ glabel func_004CBB00
   .L004CBD78:
     /* 3CBEF8 004CBD78 50D08CC7 */  lwc1       $f12, %gp_rel(D_00668240)($gp)
     /* 3CBEFC 004CBD7C 16ED140C */  jal        func_0053B458
-    /* 3CBF00 004CBD80 40098DC7 */   lwc1      $f13, %gp_rel(D_0066BB30)($gp)
+    /* 3CBF00 004CBD80 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CBF04 004CBD84 140044C6 */  lwc1       $f4, 0x14($s2)
     /* 3CBF08 004CBD88 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3CBF0C 004CBD8C 00188244 */  mtc1       $v0, $f3
@@ -313,7 +313,7 @@ glabel func_004CBB00
     /* 3CC100 004CBF80 6400A6E7 */  swc1       $f6, 0x64($sp)
     /* 3CC104 004CBF84 6400A3C7 */  lwc1       $f3, 0x64($sp)
     /* 3CC108 004CBF88 6000A5E7 */  swc1       $f5, 0x60($sp)
-    /* 3CC10C 004CBF8C 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 3CC10C 004CBF8C 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CC110 004CBF90 02390246 */  mul.s      $f4, $f7, $f2
     /* 3CC114 004CBF94 C2080346 */  mul.s      $f3, $f1, $f3
     /* 3CC118 004CBF98 6800A4E7 */  swc1       $f4, 0x68($sp)
@@ -382,7 +382,7 @@ glabel func_004CBB00
     /* 3CC1FC 004CC07C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3CC200 004CC080 0C004014 */  bnez       $v0, .L004CC0B4
     /* 3CC204 004CC084 00000000 */   nop
-    /* 3CC208 004CC088 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 3CC208 004CC088 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CC20C 004CC08C 80BF033C */  lui        $v1, (0xBF800000 >> 16)
     /* 3CC210 004CC090 988780C7 */  lwc1       $f0, %gp_rel(D_00663988)($gp)
     /* 3CC214 004CC094 100041C6 */  lwc1       $f1, 0x10($s2)
@@ -404,7 +404,7 @@ glabel func_004CBB00
     /* 3CC24C 004CC0CC 00000000 */   nop
     /* 3CC250 004CC0D0 0C004014 */  bnez       $v0, .L004CC104
     /* 3CC254 004CC0D4 00000000 */   nop
-    /* 3CC258 004CC0D8 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 3CC258 004CC0D8 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CC25C 004CC0DC 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 3CC260 004CC0E0 988780C7 */  lwc1       $f0, %gp_rel(D_00663988)($gp)
     /* 3CC264 004CC0E4 100041C6 */  lwc1       $f1, 0x10($s2)
@@ -422,7 +422,7 @@ glabel func_004CBB00
     /* 3CC290 004CC110 36080046 */  c.le.s     $f1, $f0
     /* 3CC294 004CC114 0B000145 */  bc1t       .L004CC144
     /* 3CC298 004CC118 00000000 */   nop
-    /* 3CC29C 004CC11C 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 3CC29C 004CC11C 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CC2A0 004CC120 F88780C7 */  lwc1       $f0, %gp_rel(D_006639E8)($gp)
     /* 3CC2A4 004CC124 100041C6 */  lwc1       $f1, 0x10($s2)
     /* 3CC2A8 004CC128 00108044 */  mtc1       $zero, $f2
@@ -436,7 +436,7 @@ glabel func_004CBB00
     /* 3CC2C4 004CC144 34080046 */  c.lt.s     $f1, $f0
     /* 3CC2C8 004CC148 0A000045 */  bc1f       .L004CC174
     /* 3CC2CC 004CC14C 00000000 */   nop
-    /* 3CC2D0 004CC150 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 3CC2D0 004CC150 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CC2D4 004CC154 F88780C7 */  lwc1       $f0, %gp_rel(D_006639E8)($gp)
     /* 3CC2D8 004CC158 100041C6 */  lwc1       $f1, 0x10($s2)
     /* 3CC2DC 004CC15C 00108044 */  mtc1       $zero, $f2
@@ -452,7 +452,7 @@ glabel func_004CBB00
     /* 3CC300 004CC180 0E000145 */  bc1t       .L004CC1BC
     /* 3CC304 004CC184 00000000 */   nop
     /* 3CC308 004CC188 B804238E */  lw         $v1, 0x4B8($s1)
-    /* 3CC30C 004CC18C 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 3CC30C 004CC18C 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CC310 004CC190 CC8680C7 */  lwc1       $f0, %gp_rel(D_006638BC)($gp)
     /* 3CC314 004CC194 140061C4 */  lwc1       $f1, 0x14($v1)
     /* 3CC318 004CC198 82000246 */  mul.s      $f2, $f0, $f2

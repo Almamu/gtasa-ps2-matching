@@ -1233,11 +1233,11 @@ glabel func_001D3760
     /* D4B18 001D4998 040041C4 */  lwc1       $f1, 0x4($v0)
     /* D4B1C 001D499C 3C01A0C7 */  lwc1       $f0, 0x13C($sp)
     /* D4B20 001D49A0 011B0246 */  sub.s      $f12, $f3, $f2
-    /* D4B24 001D49A4 8014090C */  jal        func_00245200
+    /* D4B24 001D49A4 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* D4B28 001D49A8 41030146 */   sub.s     $f13, $f0, $f1
     /* D4B2C 001D49AC 06B30046 */  mov.s      $f12, $f22
     /* D4B30 001D49B0 46AB0046 */  mov.s      $f13, $f21
-    /* D4B34 001D49B4 8014090C */  jal        func_00245200
+    /* D4B34 001D49B4 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* D4B38 001D49B8 06050046 */   mov.s     $f20, $f0
     /* D4B3C 001D49BC C1038382 */  lb         $v1, 0x3C1($s4)
     /* D4B40 001D49C0 02000224 */  addiu      $v0, $zero, 0x2
@@ -1525,7 +1525,7 @@ glabel func_001D3760
     /* D4F48 001D4DC8 01130146 */  sub.s      $f12, $f2, $f1
     /* D4F4C 001D4DCC 42D01446 */  mul.s      $f1, $f26, $f20
     /* D4F50 001D4DD0 41180146 */  sub.s      $f1, $f3, $f1
-    /* D4F54 001D4DD4 8014090C */  jal        func_00245200
+    /* D4F54 001D4DD4 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* D4F58 001D4DD8 410B0046 */   sub.s     $f13, $f1, $f0
     /* D4F5C 001D4DDC C940023C */  lui        $v0, (0x40C90FDB >> 16)
     /* D4F60 001D4DE0 DB0F4334 */  ori        $v1, $v0, (0x40C90FDB & 0xFFFF)
@@ -1609,11 +1609,11 @@ glabel func_001D3760
     /* D507C 001D4EFC 00000000 */  nop
   .L001D4F00:
     /* D5080 001D4F00 06D30046 */  mov.s      $f12, $f26
-    /* D5084 001D4F04 8014090C */  jal        func_00245200
+    /* D5084 001D4F04 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* D5088 001D4F08 46CB0046 */   mov.s     $f13, $f25
     /* D508C 001D4F0C 46BB0046 */  mov.s      $f13, $f23
     /* D5090 001D4F10 06C30046 */  mov.s      $f12, $f24
-    /* D5094 001D4F14 8014090C */  jal        func_00245200
+    /* D5094 001D4F14 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* D5098 001D4F18 C6050046 */   mov.s     $f23, $f0
     /* D509C 001D4F1C C940033C */  lui        $v1, (0x40C90FDB >> 16)
     /* D50A0 001D4F20 DB0F6434 */  ori        $a0, $v1, (0x40C90FDB & 0xFFFF)

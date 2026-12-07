@@ -14,7 +14,7 @@ glabel func_004C12E0
     /* 3C1464 004C12E4 3000BFFF */  sd         $ra, 0x30($sp)
     /* 3C1468 004C12E8 2000B27F */  sq         $s2, 0x20($sp)
     /* 3C146C 004C12EC 1000B17F */  sq         $s1, 0x10($sp)
-    /* 3C1470 004C12F0 4C05130C */  jal        func_004C1530
+    /* 3C1470 004C12F0 4C05130C */  jal        GetPlayerMotionGroupToLoad__8CClothesFv
     /* 3C1474 004C12F4 0000B07F */   sq        $s0, 0x0($sp)
     /* 3C1478 004C12F8 2D904000 */  daddu      $s2, $v0, $zero
     /* 3C147C 004C12FC 741E040C */  jal        func_001079D0

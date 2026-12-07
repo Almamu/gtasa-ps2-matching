@@ -84,6 +84,24 @@ unchanged. Game code is compiled with Metrowerks CodeWarrior for PS2 3.0 build 5
   under `#ifdef GTA_PS2` / `#ifndef GTA_PS2` (e.g. the PC version's `FAKEMATCH` includes).
 - `include/` for system headers until the PS2 SDK's are set up (`stdint.h` for now).
 
+### Matching the PC sources automatically
+
+`python tools/auto-match.py [files]` compiles the PC sources (all of them by default) and looks for each global
+function in the game, byte for byte with relocated fields masked. A function found at exactly one function start
+is a match. The original's relocated fields then name everything it references: calls, `%hi`/`%lo` and `$gp`
+variables (`config/symbol_addrs.auto.txt`). Matches go into `config/units.yaml`, and `tools/build.py --split`
+rebuilds the executable to confirm them. Each file is tried at `-O4,p` and `-O4`; files that only compile with
+Metrowerks' C++ extensions (the PC headers' anonymous structs) get `-pragma "cpp_extensions on"`, which changes
+some code (`CBox::Recalc` only matches without it), so it's only used where needed.
+
+Not matched yet: functions that use the file's anonymous constants (float pools, string literals: their sections
+aren't placed), inline copies, and functions under 4 instructions.
+
+The headers the PC sources need that the PS2 SDK doesn't provide, or provides only for gcc, are in `include/`:
+RenderWare 3.6's public API (`rwcore.h`, `rwplcore.h`, `rpworld.h`, the animation and skin plugins, written from
+its public API: layouts marked UNVERIFIED are guesses about the PS2 driver), and `math.h`, `stdarg.h`, `stddef.h`
+and `<new>` for Metrowerks. `include/ps2_prefix.h` maps the MSVC extensions the PC sources use.
+
 ### Decompiling a function
 
 Metrowerks emits every function and variable in a section of its own; the build names each after its symbol
@@ -146,6 +164,8 @@ libraries carry the same version strings as 3.0.3's (`PsIIlibgraph 3000`...); 3.
 - IOP modules (`CDSTREAM.IRX`, `IOPAUDIO.IRX`) aren't set up.
 - The ELF header and overlay headers are copied as binary; for non-matching builds they'd need generating
   (sizes, entry point).
+- `--nonmatching` links every function of every unit: those whose references aren't named in the asm yet (575
+  symbols with the current units) don't link. It's not run by the pipeline.
 - A variable can only move into a unit if the asm has it in a file of its own: variables that start unaligned
   in initialised data share a file with the one before them (`tools/gen-split.py`).
 - Floating point constants and string literals a function uses (Metrowerks puts them in .sdata/.rodata pools)

@@ -52,7 +52,7 @@ glabel func_00287BC0
     /* 187DD8 00287C58 6080090C */  jal        func_00260180
     /* 187DDC 00287C5C 2D202002 */   daddu     $a0, $s1, $zero
     /* 187DE0 00287C60 1400258E */  lw         $a1, 0x14($s1)
-    /* 187DE4 00287C64 EC7E090C */  jal        func_0025FBB0
+    /* 187DE4 00287C64 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 187DE8 00287C68 04002426 */   addiu     $a0, $s1, 0x4
     /* 187DEC 00287C6C 00000000 */  nop
   .L00287C70:

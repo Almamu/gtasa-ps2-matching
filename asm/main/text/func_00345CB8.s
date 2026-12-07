@@ -44,7 +44,7 @@ glabel func_00345CB8
     /* 245EB0 00345D30 0000838C */  lw         $v1, 0x0($a0)
     /* 245EB4 00345D34 26006410 */  beq        $v1, $a0, .L00345DD0
     /* 245EB8 00345D38 B0507026 */   addiu     $s0, $s3, %lo(D_008250B0)
-    /* 245EBC 00345D3C 3400053C */  lui        $a1, %hi(func_00346590)
+    /* 245EBC 00345D3C 3400053C */  lui        $a1, %hi(RwTextureDestroy)
     /* 245EC0 00345D40 6000123C */  lui        $s2, %hi(D_00600418)
     /* 245EC4 00345D44 F0FF7024 */  addiu      $s0, $v1, -0x10
   .L00345D48:
@@ -59,7 +59,7 @@ glabel func_00345CB8
     /* 245EE8 00345D68 100060AC */   sw        $zero, 0x10($v1)
   .L00345D6C:
     /* 245EEC 00345D6C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 245EF0 00345D70 9065A524 */  addiu      $a1, $a1, %lo(func_00346590)
+    /* 245EF0 00345D70 9065A524 */  addiu      $a1, $a1, %lo(RwTextureDestroy)
     /* 245EF4 00345D74 101A0D0C */  jal        func_00346840
     /* 245EF8 00345D78 2D200002 */   daddu     $a0, $s0, $zero
     /* 245EFC 00345D7C 18044426 */  addiu      $a0, $s2, %lo(D_00600418)

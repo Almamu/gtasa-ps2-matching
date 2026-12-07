@@ -39,7 +39,7 @@ glabel func_001F9DD0
     /* F9FB8 001F9E38 64080046 */  .word      0x46000864                    # cvt.w.s    $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* F9FBC 001F9E3C 00081344 */  mfc1       $s3, $f1
     /* F9FC0 001F9E40 08000010 */  b          .L001F9E64
-    /* F9FC4 001F9E44 400982C7 */   lwc1      $f2, %gp_rel(D_0066BB30)($gp)
+    /* F9FC4 001F9E44 400982C7 */   lwc1      $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
   .L001F9E48:
     /* F9FC8 001F9E48 41080046 */  sub.s      $f1, $f1, $f0
     /* F9FCC 001F9E4C 0080023C */  lui        $v0, (0x80000000 >> 16)
@@ -47,7 +47,7 @@ glabel func_001F9DD0
     /* F9FD4 001F9E54 00081344 */  mfc1       $s3, $f1
     /* F9FD8 001F9E58 00000000 */  nop
     /* F9FDC 001F9E5C 25986202 */  or         $s3, $s3, $v0
-    /* F9FE0 001F9E60 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* F9FE0 001F9E60 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
   .L001F9E64:
     /* F9FE4 001F9E64 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* F9FE8 001F9E68 00188244 */  mtc1       $v0, $f3
@@ -190,7 +190,7 @@ glabel func_001F9DD0
     /* FA1D4 001FA054 040042AE */  sw         $v0, 0x4($s2)
     /* FA1D8 001FA058 FF000824 */  addiu      $t0, $zero, 0xFF
     /* FA1DC 001FA05C 2D30A000 */  daddu      $a2, $a1, $zero
-    /* FA1E0 001FA060 2C950A0C */  jal        func_002A54B0
+    /* FA1E0 001FA060 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* FA1E4 001FA064 2D38A000 */   daddu     $a3, $a1, $zero
     /* FA1E8 001FA068 AC00A993 */  lbu        $t1, 0xAC($sp)
     /* FA1EC 001FA06C 80000524 */  addiu      $a1, $zero, 0x80
@@ -213,7 +213,7 @@ glabel func_001F9DD0
     /* FA230 001FA0B0 0E0040A2 */  sb         $zero, 0xE($s2)
     /* FA234 001FA0B4 0F0040A2 */  sb         $zero, 0xF($s2)
     /* FA238 001FA0B8 100043AE */  sw         $v1, 0x10($s2)
-    /* FA23C 001FA0BC 2C950A0C */  jal        func_002A54B0
+    /* FA23C 001FA0BC 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* FA240 001FA0C0 140042AE */   sw        $v0, 0x14($s2)
     /* FA244 001FA0C4 A800A393 */  lbu        $v1, 0xA8($sp)
     /* FA248 001FA0C8 01000224 */  addiu      $v0, $zero, 0x1
@@ -229,7 +229,7 @@ glabel func_001F9DD0
     /* FA270 001FA0F0 1A0043A2 */  sb         $v1, 0x1A($s2)
     /* FA274 001FA0F4 0000C393 */  lbu        $v1, 0x0($fp)
     /* FA278 001FA0F8 1B0043A2 */  sb         $v1, 0x1B($s2)
-    /* FA27C 001FA0FC 2C950A0C */  jal        func_002A54B0
+    /* FA27C 001FA0FC 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* FA280 001FA100 1C0042A2 */   sb        $v0, 0x1C($s2)
     /* FA284 001FA104 A400A893 */  lbu        $t0, 0xA4($sp)
     /* FA288 001FA108 01008326 */  addiu      $v1, $s4, 0x1

@@ -323,7 +323,7 @@ glabel func_00184050
     /* 8464C 001844CC 2D488001 */  daddu      $t1, $t4, $zero
     /* 84650 001844D0 2D586000 */  daddu      $t3, $v1, $zero
     /* 84654 001844D4 8000A727 */  addiu      $a3, $sp, 0x80
-    /* 84658 001844D8 901A060C */  jal        func_00186A40
+    /* 84658 001844D8 901A060C */  jal        SplitWaterTriangleAlongXLine__11CWaterLevelFiii7CRenParii7CRenParii7CRenPar
     /* 8465C 001844DC 7000AA27 */   addiu     $t2, $sp, 0x70
     /* 84660 001844E0 15000010 */  b          .L00184538
     /* 84664 001844E4 00000000 */   nop

@@ -53,7 +53,7 @@ glabel func_0013D810
     /* 3DA2C 0013D8AC 80100200 */  sll        $v0, $v0, 2
     /* 3DA30 0013D8B0 21106202 */  addu       $v0, $s3, $v0
     /* 3DA34 0013D8B4 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 3DA38 0013D8B8 2C04050C */  jal        func_001410B0
+    /* 3DA38 0013D8B8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3DA3C 0013D8BC E0055224 */   addiu     $s2, $v0, 0x5E0
     /* 3DA40 0013D8C0 1400448C */  lw         $a0, 0x14($v0)
     /* 3DA44 0013D8C4 04000324 */  addiu      $v1, $zero, 0x4
@@ -201,7 +201,7 @@ glabel func_0013D810
     /* 3DC4C 0013DACC 1500C012 */  beqz       $s6, .L0013DB24
     /* 3DC50 0013DAD0 00000000 */   nop
     /* 3DC54 0013DAD4 1800648E */  lw         $a0, 0x18($s3)
-    /* 3DC58 0013DAD8 3409040C */  jal        func_001024D0
+    /* 3DC58 0013DAD8 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3DC5C 0013DADC D000A58F */   lw        $a1, 0xD0($sp)
     /* 3DC60 0013DAE0 2DA04000 */  daddu      $s4, $v0, $zero
     /* 3DC64 0013DAE4 07008012 */  beqz       $s4, .L0013DB04
@@ -217,7 +217,7 @@ glabel func_0013D810
     /* 3DC88 0013DB08 1800648E */  lw         $a0, 0x18($s3)
     /* 3DC8C 0013DB0C 00608244 */  mtc1       $v0, $f12
     /* 3DC90 0013DB10 D000A68F */  lw         $a2, 0xD0($sp)
-    /* 3DC94 0013DB14 0820040C */  jal        func_00108020
+    /* 3DC94 0013DB14 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3DC98 0013DB18 A000A58F */   lw        $a1, 0xA0($sp)
     /* 3DC9C 0013DB1C 2C000010 */  b          .L0013DBD0
     /* 3DCA0 0013DB20 2DA04000 */   daddu     $s4, $v0, $zero
@@ -225,7 +225,7 @@ glabel func_0013D810
     /* 3DCA4 0013DB24 1500E012 */  beqz       $s7, .L0013DB7C
     /* 3DCA8 0013DB28 00000000 */   nop
     /* 3DCAC 0013DB2C 1800648E */  lw         $a0, 0x18($s3)
-    /* 3DCB0 0013DB30 3409040C */  jal        func_001024D0
+    /* 3DCB0 0013DB30 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3DCB4 0013DB34 0000258E */   lw        $a1, 0x0($s1)
     /* 3DCB8 0013DB38 2DA04000 */  daddu      $s4, $v0, $zero
     /* 3DCBC 0013DB3C 07008012 */  beqz       $s4, .L0013DB5C
@@ -241,7 +241,7 @@ glabel func_0013D810
     /* 3DCE0 0013DB60 0000268E */  lw         $a2, 0x0($s1)
     /* 3DCE4 0013DB64 00608244 */  mtc1       $v0, $f12
     /* 3DCE8 0013DB68 1800648E */  lw         $a0, 0x18($s3)
-    /* 3DCEC 0013DB6C 0820040C */  jal        func_00108020
+    /* 3DCEC 0013DB6C 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3DCF0 0013DB70 A000A58F */   lw        $a1, 0xA0($sp)
     /* 3DCF4 0013DB74 16000010 */  b          .L0013DBD0
     /* 3DCF8 0013DB78 2DA04000 */   daddu     $s4, $v0, $zero
@@ -249,7 +249,7 @@ glabel func_0013D810
     /* 3DCFC 0013DB7C 1400C013 */  beqz       $fp, .L0013DBD0
     /* 3DD00 0013DB80 00000000 */   nop
     /* 3DD04 0013DB84 1800648E */  lw         $a0, 0x18($s3)
-    /* 3DD08 0013DB88 3409040C */  jal        func_001024D0
+    /* 3DD08 0013DB88 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3DD0C 0013DB8C 0000058E */   lw        $a1, 0x0($s0)
     /* 3DD10 0013DB90 2DA04000 */  daddu      $s4, $v0, $zero
     /* 3DD14 0013DB94 07008012 */  beqz       $s4, .L0013DBB4
@@ -265,7 +265,7 @@ glabel func_0013D810
     /* 3DD38 0013DBB8 0000068E */  lw         $a2, 0x0($s0)
     /* 3DD3C 0013DBBC 00608244 */  mtc1       $v0, $f12
     /* 3DD40 0013DBC0 1800648E */  lw         $a0, 0x18($s3)
-    /* 3DD44 0013DBC4 0820040C */  jal        func_00108020
+    /* 3DD44 0013DBC4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3DD48 0013DBC8 A000A58F */   lw        $a1, 0xA0($sp)
     /* 3DD4C 0013DBCC 2DA04000 */  daddu      $s4, $v0, $zero
   .L0013DBD0:
@@ -309,7 +309,7 @@ glabel func_0013D810
     /* 3DDDC 0013DC5C 0C004010 */  beqz       $v0, .L0013DC90
     /* 3DDE0 0013DC60 00000000 */   nop
     /* 3DDE4 0013DC64 0000448E */  lw         $a0, 0x0($s2)
-    /* 3DDE8 0013DC68 2C04050C */  jal        func_001410B0
+    /* 3DDE8 0013DC68 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3DDEC 0013DC6C 01000524 */   addiu     $a1, $zero, 0x1
     /* 3DDF0 0013DC70 20004284 */  lh         $v0, 0x20($v0)
     /* 3DDF4 0013DC74 0C00438E */  lw         $v1, 0xC($s2)
@@ -322,7 +322,7 @@ glabel func_0013D810
     /* 3DE0C 0013DC8C 080042AE */  sw         $v0, 0x8($s2)
   .L0013DC90:
     /* 3DE10 0013DC90 1800648E */  lw         $a0, 0x18($s3)
-    /* 3DE14 0013DC94 3409040C */  jal        func_001024D0
+    /* 3DE14 0013DC94 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3DE18 0013DC98 D000A58F */   lw        $a1, 0xD0($sp)
     /* 3DE1C 0013DC9C 03004010 */  beqz       $v0, .L0013DCAC
     /* 3DE20 0013DCA0 00000000 */   nop
@@ -330,7 +330,7 @@ glabel func_0013D810
     /* 3DE28 0013DCA8 180043AC */  sw         $v1, 0x18($v0)
   .L0013DCAC:
     /* 3DE2C 0013DCAC 1800648E */  lw         $a0, 0x18($s3)
-    /* 3DE30 0013DCB0 3409040C */  jal        func_001024D0
+    /* 3DE30 0013DCB0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3DE34 0013DCB4 0000258E */   lw        $a1, 0x0($s1)
     /* 3DE38 0013DCB8 03004010 */  beqz       $v0, .L0013DCC8
     /* 3DE3C 0013DCBC 00000000 */   nop
@@ -340,7 +340,7 @@ glabel func_0013D810
     /* 3DE48 0013DCC8 0400C013 */  beqz       $fp, .L0013DCDC
     /* 3DE4C 0013DCCC 00000000 */   nop
     /* 3DE50 0013DCD0 1800648E */  lw         $a0, 0x18($s3)
-    /* 3DE54 0013DCD4 3409040C */  jal        func_001024D0
+    /* 3DE54 0013DCD4 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3DE58 0013DCD8 0000058E */   lw        $a1, 0x0($s0)
   .L0013DCDC:
     /* 3DE5C 0013DCDC 03004010 */  beqz       $v0, .L0013DCEC

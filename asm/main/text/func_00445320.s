@@ -22,17 +22,17 @@ glabel func_00445320
     /* 3454C4 00445344 000022AE */  sw         $v0, 0x0($s1)
     /* 3454C8 00445348 1000248E */  lw         $a0, 0x10($s1)
     /* 3454CC 0044534C 04008010 */  beqz       $a0, .L00445360
-    /* 3454D0 00445350 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 3454D0 00445350 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3454D4 00445354 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3454D8 00445358 D02A040C */  jal        func_0010AB40
-    /* 3454DC 0044535C D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 3454D8 00445358 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 3454DC 0044535C D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L00445360:
     /* 3454E0 00445360 0800248E */  lw         $a0, 0x8($s1)
     /* 3454E4 00445364 06008010 */  beqz       $a0, .L00445380
     /* 3454E8 00445368 00000000 */   nop
     /* 3454EC 0044536C 04008010 */  beqz       $a0, .L00445380
     /* 3454F0 00445370 08002526 */   addiu     $a1, $s1, 0x8
-    /* 3454F4 00445374 10AF0B0C */  jal        func_002EBC40
+    /* 3454F4 00445374 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3454F8 00445378 00000000 */   nop
     /* 3454FC 0044537C 00000000 */  nop
   .L00445380:

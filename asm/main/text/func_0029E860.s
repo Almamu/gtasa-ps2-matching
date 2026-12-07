@@ -62,7 +62,7 @@ glabel func_0029E860
     /* 19EA98 0029E918 1000048E */  lw         $a0, 0x10($s0)
     /* 19EA9C 0029E91C 04008010 */  beqz       $a0, .L0029E930
     /* 19EAA0 0029E920 10000526 */   addiu     $a1, $s0, 0x10
-    /* 19EAA4 0029E924 10AF0B0C */  jal        func_002EBC40
+    /* 19EAA4 0029E924 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 19EAA8 0029E928 00000000 */   nop
     /* 19EAAC 0029E92C 00000000 */  nop
   .L0029E930:

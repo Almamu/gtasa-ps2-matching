@@ -25,7 +25,7 @@ glabel func_0037D358
     /* 27D504 0037D384 06000010 */  b          .L0037D3A0
     /* 27D508 0037D388 2D100000 */   daddu     $v0, $zero, $zero
   .L0037D38C:
-    /* 27D50C 0037D38C CEEB140C */  jal        func_0053AF38
+    /* 27D50C 0037D38C CEEB140C */  jal        cosf
     /* 27D510 0037D390 00000000 */   nop
     /* 27D514 0037D394 07000046 */  neg.s      $f0, $f0
     /* 27D518 0037D398 2D100002 */  daddu      $v0, $s0, $zero

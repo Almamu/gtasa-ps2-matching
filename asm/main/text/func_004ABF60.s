@@ -13,9 +13,9 @@ glabel func_004ABF60
     /* 3AC0E0 004ABF60 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3AC0E4 004ABF64 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3AC0E8 004ABF68 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3AC0EC 004ABF6C A84F0F0C */  jal        func_003D3EA0
+    /* 3AC0EC 004ABF6C A84F0F0C */  jal        __ct__10ListItem_cFv
     /* 3AC0F0 004ABF70 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3AC0F4 004ABF74 C04F0F0C */  jal        func_003D3F00
+    /* 3AC0F4 004ABF74 C04F0F0C */  jal        __ct__6List_cFv
     /* 3AC0F8 004ABF78 0C000426 */   addiu     $a0, $s0, 0xC
     /* 3AC0FC 004ABF7C 2D100002 */  daddu      $v0, $s0, $zero
     /* 3AC100 004ABF80 1000BFDF */  ld         $ra, 0x10($sp)

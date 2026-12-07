@@ -25,7 +25,7 @@ glabel func_003D1980
     /* 2D1B2C 003D19AC 066B0046 */  mov.s      $f12, $f13
   .L003D19B0:
     /* 2D1B30 003D19B0 08008424 */  addiu      $a0, $a0, 0x8
-    /* 2D1B34 003D19B4 984D0F0C */  jal        func_003D3660
+    /* 2D1B34 003D19B4 984D0F0C */  jal        GetVal__18FxInterpInfoU255_cFPff
     /* 2D1B38 003D19B8 2000A527 */   addiu     $a1, $sp, 0x20
     /* 2D1B3C 003D19BC 2000A1C7 */  lwc1       $f1, 0x20($sp)
     /* 2D1B40 003D19C0 004F033C */  lui        $v1, (0x4F000000 >> 16)

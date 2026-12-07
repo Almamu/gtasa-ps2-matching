@@ -149,7 +149,7 @@ glabel func_00474B90
     /* 374F08 00474D88 00608044 */  mtc1       $zero, $f12
     /* 374F0C 00474D8C 00000000 */  nop
     /* 374F10 00474D90 46630046 */  mov.s      $f13, $f12
-    /* 374F14 00474D94 D013090C */  jal        func_00244F40
+    /* 374F14 00474D94 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 374F18 00474D98 87030046 */   neg.s     $f14, $f0
     /* 374F1C 00474D9C 7000013C */  lui        $at, %hi(D_006FE780)
     /* 374F20 00474DA0 80E722C4 */  lwc1       $f2, %lo(D_006FE780)($at)

@@ -53,7 +53,7 @@ glabel func_004DB820
   .L004DB8B8:
     /* 3DBA38 004DB8B8 A800A48F */  lw         $a0, 0xA8($sp)
     /* 3DBA3C 004DB8BC B8D08527 */  addiu      $a1, $gp, %gp_rel(D_006682A8)
-    /* 3DBA40 004DB8C0 3247150C */  jal        func_00551CC8
+    /* 3DBA40 004DB8C0 3247150C */  jal        strncmp
     /* 3DBA44 004DB8C4 04000624 */   addiu     $a2, $zero, 0x4
     /* 3DBA48 004DB8C8 E7004014 */  bnez       $v0, .L004DBC68
     /* 3DBA4C 004DB8CC 00000000 */   nop

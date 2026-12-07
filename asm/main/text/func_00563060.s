@@ -127,13 +127,13 @@ glabel func_00563060
     /* 463388 00563208 0400028E */  lw         $v0, 0x4($s0)
     /* 46338C 0056320C 03000524 */  addiu      $a1, $zero, 0x3
     /* 463390 00563210 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 463394 00563214 C07F110C */  jal        func_0045FF00
+    /* 463394 00563214 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 463398 00563218 04004424 */   addiu     $a0, $v0, 0x4
     /* 46339C 0056321C 2D204000 */  daddu      $a0, $v0, $zero
     /* 4633A0 00563220 07000524 */  addiu      $a1, $zero, 0x7
     /* 4633A4 00563224 F00A0624 */  addiu      $a2, $zero, 0xAF0
     /* 4633A8 00563228 FFFF0724 */  addiu      $a3, $zero, -0x1
-    /* 4633AC 0056322C 4CC9110C */  jal        func_00472530
+    /* 4633AC 0056322C 4CC9110C */  jal        SetRequest__18CTaskComplexFacialFiiii
     /* 4633B0 00563230 2D400000 */   daddu     $t0, $zero, $zero
     /* 4633B4 00563234 00000000 */  nop
   .L00563238:

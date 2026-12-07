@@ -13,7 +13,7 @@ glabel func_00107A90
     /* 7C10 00107A90 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 7C14 00107A94 1000BFFF */  sd         $ra, 0x10($sp)
     /* 7C18 00107A98 0000B07F */  sq         $s0, 0x0($sp)
-    /* 7C1C 00107A9C A858130C */  jal        func_004D62A0
+    /* 7C1C 00107A9C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 7C20 00107AA0 2D80A000 */   daddu     $s0, $a1, $zero
     /* 7C24 00107AA4 2D280002 */  daddu      $a1, $s0, $zero
     /* 7C28 00107AA8 B01E040C */  jal        func_00107AC0

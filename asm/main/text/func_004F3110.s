@@ -109,7 +109,7 @@ glabel func_004F3110
     /* 3F33F0 004F3270 12000010 */  b          .L004F32BC
     /* 3F33F4 004F3274 000062A0 */   sb        $v0, 0x0($v1)
   .L004F3278:
-    /* 3F33F8 004F3278 8889050C */  jal        func_00162620
+    /* 3F33F8 004F3278 8889050C */  jal        GetDoorStatus__14CDamageManagerCF6eDoors
     /* 3F33FC 004F327C 2D280000 */   daddu     $a1, $zero, $zero
     /* 3F3400 004F3280 8600033C */  lui        $v1, %hi(D_0085BB90)
     /* 3F3404 004F3284 90BB6324 */  addiu      $v1, $v1, %lo(D_0085BB90)
@@ -117,7 +117,7 @@ glabel func_004F3110
     /* 3F340C 004F328C 0B000010 */  b          .L004F32BC
     /* 3F3410 004F3290 000062A0 */   sb        $v0, 0x0($v1)
   .L004F3294:
-    /* 3F3414 004F3294 8889050C */  jal        func_00162620
+    /* 3F3414 004F3294 8889050C */  jal        GetDoorStatus__14CDamageManagerCF6eDoors
     /* 3F3418 004F3298 01000524 */   addiu     $a1, $zero, 0x1
     /* 3F341C 004F329C 8600033C */  lui        $v1, %hi(D_0085BB90)
     /* 3F3420 004F32A0 90BB6324 */  addiu      $v1, $v1, %lo(D_0085BB90)

@@ -40,7 +40,7 @@ glabel func_00474060
     /* 374248 004740C8 0800048E */  lw         $a0, 0x8($s0)
     /* 37424C 004740CC 04008010 */  beqz       $a0, .L004740E0
     /* 374250 004740D0 08000526 */   addiu     $a1, $s0, 0x8
-    /* 374254 004740D4 10AF0B0C */  jal        func_002EBC40
+    /* 374254 004740D4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 374258 004740D8 00000000 */   nop
     /* 37425C 004740DC 080000AE */  sw         $zero, 0x8($s0)
   .L004740E0:

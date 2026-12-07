@@ -48,12 +48,12 @@ glabel func_00449CA0
     /* 349EA4 00449D24 6080090C */  jal        func_00260180
     /* 349EA8 00449D28 00000000 */   nop
     /* 349EAC 00449D2C 1400458E */  lw         $a1, 0x14($s2)
-    /* 349EB0 00449D30 EC7E090C */  jal        func_0025FBB0
+    /* 349EB0 00449D30 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 349EB4 00449D34 04004426 */   addiu     $a0, $s2, 0x4
   .L00449D38:
     /* 349EB8 00449D38 1400458E */  lw         $a1, 0x14($s2)
     /* 349EBC 00449D3C 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 349EC0 00449D40 7840040C */  jal        func_001101E0
+    /* 349EC0 00449D40 7840040C */  jal        FromMultiply__7CVectorFRC7CMatrixRC7CVector
     /* 349EC4 00449D44 3C002626 */   addiu     $a2, $s1, 0x3C
     /* 349EC8 00449D48 1C0025C6 */  lwc1       $f5, 0x1C($s1)
     /* 349ECC 00449D4C 4000A227 */  addiu      $v0, $sp, 0x40

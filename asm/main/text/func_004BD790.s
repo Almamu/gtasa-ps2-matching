@@ -15,7 +15,7 @@ glabel func_004BD790
     /* 3BD918 004BD798 1000B17F */  sq         $s1, 0x10($sp)
     /* 3BD91C 004BD79C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3BD920 004BD7A0 2D888000 */  daddu      $s1, $a0, $zero
-    /* 3BD924 004BD7A4 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 3BD924 004BD7A4 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3BD928 004BD7A8 13004014 */  bnez       $v0, .L004BD7F8
     /* 3BD92C 004BD7AC 2D80A000 */   daddu     $s0, $a1, $zero
     /* 3BD930 004BD7B0 0814838F */  lw         $v1, %gp_rel(D_0066C5F8)($gp)
@@ -39,19 +39,19 @@ glabel func_004BD790
   .L004BD7F8:
     /* 3BD978 004BD7F8 08CF8427 */  addiu      $a0, $gp, %gp_rel(D_006680F8)
     /* 3BD97C 004BD7FC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3BD980 004BD800 B044150C */  jal        func_005512C0
+    /* 3BD980 004BD800 B044150C */  jal        strcasecmp
     /* 3BD984 004BD804 500380A3 */   sb        $zero, %gp_rel(D_0066B540)($gp)
     /* 3BD988 004BD808 0D004010 */  beqz       $v0, .L004BD840
     /* 3BD98C 004BD80C 10CF8427 */   addiu     $a0, $gp, %gp_rel(D_00668100)
-    /* 3BD990 004BD810 B044150C */  jal        func_005512C0
+    /* 3BD990 004BD810 B044150C */  jal        strcasecmp
     /* 3BD994 004BD814 2D282002 */   daddu     $a1, $s1, $zero
     /* 3BD998 004BD818 09004010 */  beqz       $v0, .L004BD840
     /* 3BD99C 004BD81C 18CF8427 */   addiu     $a0, $gp, %gp_rel(D_00668108)
-    /* 3BD9A0 004BD820 B044150C */  jal        func_005512C0
+    /* 3BD9A0 004BD820 B044150C */  jal        strcasecmp
     /* 3BD9A4 004BD824 2D282002 */   daddu     $a1, $s1, $zero
     /* 3BD9A8 004BD828 05004010 */  beqz       $v0, .L004BD840
     /* 3BD9AC 004BD82C 20CF8427 */   addiu     $a0, $gp, %gp_rel(D_00668110)
-    /* 3BD9B0 004BD830 B044150C */  jal        func_005512C0
+    /* 3BD9B0 004BD830 B044150C */  jal        strcasecmp
     /* 3BD9B4 004BD834 2D282002 */   daddu     $a1, $s1, $zero
     /* 3BD9B8 004BD838 03004014 */  bnez       $v0, .L004BD848
     /* 3BD9BC 004BD83C 00000000 */   nop

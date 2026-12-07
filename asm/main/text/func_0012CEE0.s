@@ -66,7 +66,7 @@ glabel func_0012CEE0
     /* 2D124 0012CFA4 000064AC */  sw         $a0, 0x0($v1)
     /* 2D128 0012CFA8 000045AC */  sw         $a1, 0x0($v0)
     /* 2D12C 0012CFAC 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 2D130 0012CFB0 2C04050C */  jal        func_001410B0
+    /* 2D130 0012CFB0 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 2D134 0012CFB4 01000524 */   addiu     $a1, $zero, 0x1
     /* 2D138 0012CFB8 22004484 */  lh         $a0, 0x22($v0)
     /* 2D13C 0012CFBC 6800023C */  lui        $v0, %hi(D_00686308)

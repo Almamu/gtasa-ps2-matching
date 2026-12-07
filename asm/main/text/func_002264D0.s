@@ -13,7 +13,7 @@ glabel func_002264D0
     /* 126650 002264D0 01000324 */  addiu      $v1, $zero, 0x1
     /* 126654 002264D4 A49A83A3 */  sb         $v1, %gp_rel(D_00664C94)($gp)
     /* 126658 002264D8 A89A83A3 */  sb         $v1, %gp_rel(D_00664C98)($gp)
-    /* 12665C 002264DC B09A83A3 */  sb         $v1, %gp_rel(D_00664CA0)($gp)
+    /* 12665C 002264DC B09A83A3 */  sb         $v1, %gp_rel(bCamCollideWithPeds__10CCollision)($gp)
     /* 126660 002264E0 A504A390 */  lbu        $v1, 0x4A5($a1)
     /* 126664 002264E4 01006330 */  andi       $v1, $v1, 0x1
     /* 126668 002264E8 0A006010 */  beqz       $v1, .L00226514

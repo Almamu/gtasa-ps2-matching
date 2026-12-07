@@ -149,7 +149,7 @@ glabel func_004FE968
     /* 3FECD4 004FEB54 00000000 */   nop
     /* 3FECD8 004FEB58 0D000055 */  bnel       $t0, $zero, .L004FEB90
     /* 3FECDC 004FEB5C 01003126 */   addiu     $s1, $s1, 0x1
-    /* 3FECE0 004FEB60 72D40C0C */  jal        func_003351C8
+    /* 3FECE0 004FEB60 72D40C0C */  jal        RwMatrixCreate
     /* 3FECE4 004FEB64 00000000 */   nop
     /* 3FECE8 004FEB68 08004014 */  bnez       $v0, .L004FEB8C
     /* 3FECEC 004FEB6C 000002AE */   sw        $v0, 0x0($s0)

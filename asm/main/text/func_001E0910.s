@@ -13,7 +13,7 @@ glabel func_001E0910
     /* E0A90 001E0910 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* E0A94 001E0914 13000324 */  addiu      $v1, $zero, 0x13
     /* E0A98 001E0918 0000BFFF */  sd         $ra, 0x0($sp)
-    /* E0A9C 001E091C 4809848F */  lw         $a0, %gp_rel(D_0066BB38)($gp)
+    /* E0A9C 001E091C 4809848F */  lw         $a0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* E0AA0 001E0920 3F008430 */  andi       $a0, $a0, 0x3F
     /* E0AA4 001E0924 22008314 */  bne        $a0, $v1, .L001E09B0
     /* E0AA8 001E0928 1000A427 */   addiu     $a0, $sp, 0x10

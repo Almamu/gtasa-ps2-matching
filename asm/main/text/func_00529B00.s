@@ -68,7 +68,7 @@ glabel func_00529B00
     /* 429D48 00529BC8 8700043C */  lui        $a0, %hi(D_0086BE00)
     /* 429D4C 00529BCC 2D284000 */  daddu      $a1, $v0, $zero
     /* 429D50 00529BD0 00BE8424 */  addiu      $a0, $a0, %lo(D_0086BE00)
-    /* 429D54 00529BD4 96D40C0C */  jal        func_00335258
+    /* 429D54 00529BD4 96D40C0C */  jal        RwMatrixMultiply
     /* 429D58 00529BD8 6000A627 */   addiu     $a2, $sp, 0x60
     /* 429D5C 00529BDC 06000010 */  b          .L00529BF8
     /* 429D60 00529BE0 00000000 */   nop

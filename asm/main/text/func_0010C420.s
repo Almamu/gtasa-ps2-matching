@@ -14,7 +14,7 @@ glabel func_0010C420
     /* C5A4 0010C424 1000BFFF */  sd         $ra, 0x10($sp)
     /* C5A8 0010C428 0000B07F */  sq         $s0, 0x0($sp)
     /* C5AC 0010C42C 2D808000 */  daddu      $s0, $a0, $zero
-    /* C5B0 0010C430 A858130C */  jal        func_004D62A0
+    /* C5B0 0010C430 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* C5B4 0010C434 2D20A000 */   daddu     $a0, $a1, $zero
     /* C5B8 0010C438 000002AE */  sw         $v0, 0x0($s0)
     /* C5BC 0010C43C 1000BFDF */  ld         $ra, 0x10($sp)

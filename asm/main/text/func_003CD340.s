@@ -21,7 +21,7 @@ glabel func_003CD340
     /* 2CD4DC 003CD35C 0A004514 */  bne        $v0, $a1, .L003CD388
     /* 2CD4E0 003CD360 0400038E */   lw        $v1, 0x4($s0)
     /* 2CD4E4 003CD364 20008424 */  addiu      $a0, $a0, 0x20
-    /* 2CD4E8 003CD368 EC4F0F0C */  jal        func_003D3FB0
+    /* 2CD4E8 003CD368 EC4F0F0C */  jal        RemoveItem__6List_cFP10ListItem_c
     /* 2CD4EC 003CD36C 2D280002 */   daddu     $a1, $s0, $zero
     /* 2CD4F0 003CD370 8400043C */  lui        $a0, %hi(D_0083E660)
     /* 2CD4F4 003CD374 2D280002 */  daddu      $a1, $s0, $zero

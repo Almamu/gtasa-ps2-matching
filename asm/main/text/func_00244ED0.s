@@ -10,7 +10,7 @@
 nonmatching func_00244ED0, 0x10
 
 glabel func_00244ED0
-    /* 145050 00244ED0 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 145050 00244ED0 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 145054 00244ED4 26104000 */  xor        $v0, $v0, $zero
     /* 145058 00244ED8 0800E003 */  jr         $ra
     /* 14505C 00244EDC 0100422C */   sltiu     $v0, $v0, 0x1

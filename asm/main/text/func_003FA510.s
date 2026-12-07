@@ -39,7 +39,7 @@ glabel func_003FA510
     /* 2FA6F8 003FA578 2D300000 */   daddu     $a2, $zero, $zero
   .L003FA57C:
     /* 2FA6FC 003FA57C 240022AE */  sw         $v0, 0x24($s1)
-    /* 2FA700 003FA580 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 2FA700 003FA580 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2FA704 003FA584 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 2FA708 003FA588 00008244 */  mtc1       $v0, $f0
     /* 2FA70C 003FA58C 4000A0AF */  sw         $zero, 0x40($sp)

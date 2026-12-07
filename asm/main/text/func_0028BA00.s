@@ -17,7 +17,7 @@ glabel func_0028BA00
     /* 18BB90 0028BA10 1000B17F */  sq         $s1, 0x10($sp)
     /* 18BB94 0028BA14 2D90A000 */  daddu      $s2, $a1, $zero
     /* 18BB98 0028BA18 2D88C000 */  daddu      $s1, $a2, $zero
-    /* 18BB9C 0028BA1C 588D140C */  jal        func_00523560
+    /* 18BB9C 0028BA1C 588D140C */  jal        GetNextModelInfoId__21CModelInfoAcceleratorFv
     /* 18BBA0 0028BA20 0000B07F */   sq        $s0, 0x0($sp)
     /* 18BBA4 0028BA24 FFFF5030 */  andi       $s0, $v0, 0xFFFF
     /* 18BBA8 0028BA28 FFFF0234 */  ori        $v0, $zero, 0xFFFF
@@ -34,7 +34,7 @@ glabel func_0028BA00
     /* 18BBD0 0028BA50 0000538C */  lw         $s3, 0x0($v0)
     /* 18BBD4 0028BA54 0A006012 */  beqz       $s3, .L0028BA80
     /* 18BBD8 0028BA58 2D204002 */   daddu     $a0, $s2, $zero
-    /* 18BBDC 0028BA5C A858130C */  jal        func_004D62A0
+    /* 18BBDC 0028BA5C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 18BBE0 0028BA60 0400728E */   lw        $s2, 0x4($s3)
     /* 18BBE4 0028BA64 06004216 */  bne        $s2, $v0, .L0028BA80
     /* 18BBE8 0028BA68 00000000 */   nop

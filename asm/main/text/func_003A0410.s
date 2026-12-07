@@ -34,7 +34,7 @@ glabel func_003A0410
     /* 2A05D8 003A0458 02492426 */   addiu     $a0, $s1, 0x4902
     /* 2A05DC 003A045C 44050B0C */  jal        func_002C1510
     /* 2A05E0 003A0460 2D280000 */   daddu     $a1, $zero, $zero
-    /* 2A05E4 003A0464 800F0B0C */  jal        func_002C3E00
+    /* 2A05E4 003A0464 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 2A05E8 003A0468 2D200000 */   daddu     $a0, $zero, $zero
     /* 2A05EC 003A046C 4C060B0C */  jal        func_002C1930
     /* 2A05F0 003A0470 02492426 */   addiu     $a0, $s1, 0x4902

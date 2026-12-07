@@ -47,7 +47,7 @@ glabel func_0021ADA0
     /* 11AFA8 0021AE28 43100146 */  div.s      $f1, $f2, $f1
     /* 11AFAC 0021AE2C 00000000 */  nop
     /* 11AFB0 0021AE30 42A00146 */  mul.s      $f1, $f20, $f1
-    /* 11AFB4 0021AE34 E4EA140C */  jal        func_0053AB90
+    /* 11AFB4 0021AE34 E4EA140C */  jal        atanf
     /* 11AFB8 0021AE38 020B0046 */   mul.s     $f12, $f1, $f0
     /* 11AFBC 0021AE3C 59000392 */  lbu        $v1, 0x59($s0)
     /* 11AFC0 0021AE40 0000B4C7 */  lwc1       $f20, 0x0($sp)

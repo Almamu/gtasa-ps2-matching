@@ -264,11 +264,11 @@ glabel func_003102A0
     /* 2107E8 00310668 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 2107EC 0031066C 000060C4 */  lwc1       $f0, 0x0($v1)
     /* 2107F0 00310670 CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 2107F4 00310674 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 2107F4 00310674 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 2107F8 00310678 01000724 */  addiu      $a3, $zero, 0x1
     /* 2107FC 0031067C 00608244 */  mtc1       $v0, $f12
     /* 210800 00310680 2D300002 */  daddu      $a2, $s0, $zero
-    /* 210804 00310684 B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 210804 00310684 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 210808 00310688 F803A527 */  addiu      $a1, $sp, 0x3F8
     /* 21080C 0031068C 2D400000 */  daddu      $t0, $zero, $zero
     /* 210810 00310690 2D48E000 */  daddu      $t1, $a3, $zero
@@ -309,11 +309,11 @@ glabel func_003102A0
     /* 210890 00310710 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 210894 00310714 000060C4 */  lwc1       $f0, 0x0($v1)
     /* 210898 00310718 CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 21089C 0031071C 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 21089C 0031071C 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 2108A0 00310720 01000724 */  addiu      $a3, $zero, 0x1
     /* 2108A4 00310724 00608244 */  mtc1       $v0, $f12
     /* 2108A8 00310728 2D304002 */  daddu      $a2, $s2, $zero
-    /* 2108AC 0031072C B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 2108AC 0031072C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 2108B0 00310730 F803A527 */  addiu      $a1, $sp, 0x3F8
     /* 2108B4 00310734 2D400000 */  daddu      $t0, $zero, $zero
     /* 2108B8 00310738 2D48E000 */  daddu      $t1, $a3, $zero
@@ -940,7 +940,7 @@ glabel func_003102A0
     /* 2111BC 0031103C B8E02790 */  lbu        $a3, %lo(D_006FE0B8)($at)
     /* 2111C0 00311040 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 2111C4 00311044 BCE02890 */  lbu        $t0, %lo(D_006FE0BC)($at)
-    /* 2111C8 00311048 2C950A0C */  jal        func_002A54B0
+    /* 2111C8 00311048 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 2111CC 0031104C 2404A427 */   addiu     $a0, $sp, 0x424
     /* 2111D0 00311050 2404A993 */  lbu        $t1, 0x424($sp)
     /* 2111D4 00311054 7000033C */  lui        $v1, %hi(D_006F9560)
@@ -1718,7 +1718,7 @@ glabel func_003102A0
     /* 211CBC 00311B3C 030B0046 */  div.s      $f12, $f1, $f0
     /* 211CC0 00311B40 00000000 */  nop
     /* 211CC4 00311B44 00000000 */  nop
-    /* 211CC8 00311B48 043C040C */  jal        func_0010F010
+    /* 211CC8 00311B48 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 211CCC 00311B4C 00000000 */   nop
     /* 211CD0 00311B50 0B000010 */  b          .L00311B80
     /* 211CD4 00311B54 00000000 */   nop
@@ -1747,7 +1747,7 @@ glabel func_003102A0
     /* 211D28 00311BA8 00000000 */   nop
     /* 211D2C 00311BAC 00000000 */  nop
   .L00311BB0:
-    /* 211D30 00311BB0 C47E090C */  jal        func_0025FB10
+    /* 211D30 00311BB0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 211D34 00311BB4 04004426 */   addiu     $a0, $s2, 0x4
   .L00311BB8:
     /* 211D38 00311BB8 1CBD080C */  jal        func_0022F470
@@ -2590,7 +2590,7 @@ glabel func_003102A0
     /* 212908 00312788 5C07048E */  lw         $a0, 0x75C($s0)
     /* 21290C 0031278C 04008010 */  beqz       $a0, .L003127A0
     /* 212910 00312790 5C070526 */   addiu     $a1, $s0, 0x75C
-    /* 212914 00312794 10AF0B0C */  jal        func_002EBC40
+    /* 212914 00312794 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 212918 00312798 00000000 */   nop
     /* 21291C 0031279C 00000000 */  nop
   .L003127A0:
@@ -3242,7 +3242,7 @@ glabel func_003102A0
     /* 213274 003130F4 B404428E */  lw         $v0, 0x4B4($s2)
     /* 213278 003130F8 04000624 */  addiu      $a2, $zero, 0x4
     /* 21327C 003130FC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 213280 00313100 9C7E110C */  jal        func_0045FA70
+    /* 213280 00313100 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 213284 00313104 04004424 */   addiu     $a0, $v0, 0x4
     /* 213288 00313108 2D204002 */  daddu      $a0, $s2, $zero
     /* 21328C 0031310C 6843060C */  jal        func_00190DA0

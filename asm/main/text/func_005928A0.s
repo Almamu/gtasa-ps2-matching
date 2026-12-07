@@ -24,7 +24,7 @@ glabel func_005928A0
     /* 492A4C 005928CC 2D38A000 */  daddu      $a3, $a1, $zero
     /* 492A50 005928D0 2D40A000 */  daddu      $t0, $a1, $zero
     /* 492A54 005928D4 2000A0AF */  sw         $zero, 0x20($sp)
-    /* 492A58 005928D8 2C950A0C */  jal        func_002A54B0
+    /* 492A58 005928D8 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 492A5C 005928DC 2C00A0AF */   sw        $zero, 0x2C($sp)
     /* 492A60 005928E0 8200013C */  lui        $at, %hi(D_008250D0)
     /* 492A64 005928E4 02000424 */  addiu      $a0, $zero, 0x2

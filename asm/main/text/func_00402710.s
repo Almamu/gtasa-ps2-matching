@@ -38,7 +38,7 @@ glabel func_00402710
     /* 3028F0 00402770 FF000824 */  addiu      $t0, $zero, 0xFF
     /* 3028F4 00402774 2000A0AF */  sw         $zero, 0x20($sp)
     /* 3028F8 00402778 2400A0AF */  sw         $zero, 0x24($sp)
-    /* 3028FC 0040277C 38B1040C */  jal        func_0012C4E0
+    /* 3028FC 0040277C 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 302900 00402780 2800A0AF */   sw        $zero, 0x28($sp)
     /* 302904 00402784 8400013C */  lui        $at, %hi(D_0083EF64)
     /* 302908 00402788 64EF34E4 */  swc1       $f20, %lo(D_0083EF64)($at)

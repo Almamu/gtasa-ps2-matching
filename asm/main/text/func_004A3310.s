@@ -27,7 +27,7 @@ glabel func_004A3310
     /* 3A34C4 004A3344 3000048E */  lw         $a0, 0x30($s0)
     /* 3A34C8 004A3348 05008010 */  beqz       $a0, .L004A3360
     /* 3A34CC 004A334C 00000000 */   nop
-    /* 3A34D0 004A3350 64190D0C */  jal        func_00346590
+    /* 3A34D0 004A3350 64190D0C */  jal        RwTextureDestroy
     /* 3A34D4 004A3354 00000000 */   nop
     /* 3A34D8 004A3358 300000AE */  sw         $zero, 0x30($s0)
     /* 3A34DC 004A335C 00000000 */  nop
@@ -35,7 +35,7 @@ glabel func_004A3310
     /* 3A34E0 004A3360 3400048E */  lw         $a0, 0x34($s0)
     /* 3A34E4 004A3364 22008010 */  beqz       $a0, .L004A33F0
     /* 3A34E8 004A3368 00000000 */   nop
-    /* 3A34EC 004A336C 64190D0C */  jal        func_00346590
+    /* 3A34EC 004A336C 64190D0C */  jal        RwTextureDestroy
     /* 3A34F0 004A3370 00000000 */   nop
     /* 3A34F4 004A3374 1E000010 */  b          .L004A33F0
     /* 3A34F8 004A3378 340000AE */   sw        $zero, 0x34($s0)
@@ -60,7 +60,7 @@ glabel func_004A3310
     /* 3A353C 004A33BC 0400448C */  lw         $a0, 0x4($v0)
     /* 3A3540 004A33C0 07008010 */  beqz       $a0, .L004A33E0
     /* 3A3544 004A33C4 00000000 */   nop
-    /* 3A3548 004A33C8 C4FE0C0C */  jal        func_0033FB10
+    /* 3A3548 004A33C8 C4FE0C0C */  jal        RwFrameDestroy
     /* 3A354C 004A33CC 00000000 */   nop
     /* 3A3550 004A33D0 2C00048E */  lw         $a0, 0x2C($s0)
     /* 3A3554 004A33D4 D0E40D0C */  jal        func_00379340

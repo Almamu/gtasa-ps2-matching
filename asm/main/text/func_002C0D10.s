@@ -45,7 +45,7 @@ glabel func_002C0D10
     /* 1C0F0C 002C0D8C 36008014 */  bnez       $a0, .L002C0E68
     /* 1C0F10 002C0D90 00000000 */   nop
     /* 1C0F14 002C0D94 2F002592 */  lbu        $a1, 0x2F($s1)
-    /* 1C0F18 002C0D98 7807848F */  lw         $a0, %gp_rel(D_0066B968)($gp)
+    /* 1C0F18 002C0D98 7807848F */  lw         $a0, %gp_rel(currArea__5CGame)($gp)
     /* 1C0F1C 002C0D9C 0400A410 */  beq        $a1, $a0, .L002C0DB0
     /* 1C0F20 002C0DA0 0D000424 */   addiu     $a0, $zero, 0xD
     /* 1C0F24 002C0DA4 0400A414 */  bne        $a1, $a0, .L002C0DB8

@@ -31,7 +31,7 @@ glabel func_00442540
     /* 342708 00442588 1800048E */  lw         $a0, 0x18($s0)
     /* 34270C 0044258C 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 342710 00442590 00608244 */  mtc1       $v0, $f12
-    /* 342714 00442594 0820040C */  jal        func_00108020
+    /* 342714 00442594 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 342718 00442598 C2000624 */   addiu     $a2, $zero, 0xC2
     /* 34271C 0044259C 55000010 */  b          .L004426F4
     /* 342720 004425A0 2D200002 */   daddu     $a0, $s0, $zero
@@ -49,7 +49,7 @@ glabel func_00442540
     /* 34274C 004425CC 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 342750 004425D0 00608244 */  mtc1       $v0, $f12
     /* 342754 004425D4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 342758 004425D8 0820040C */  jal        func_00108020
+    /* 342758 004425D8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 34275C 004425DC 3C000624 */   addiu     $a2, $zero, 0x3C
     /* 342760 004425E0 43000010 */  b          .L004426F0
     /* 342764 004425E4 00000000 */   nop
@@ -58,7 +58,7 @@ glabel func_00442540
     /* 34276C 004425EC 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 342770 004425F0 00608244 */  mtc1       $v0, $f12
     /* 342774 004425F4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 342778 004425F8 0820040C */  jal        func_00108020
+    /* 342778 004425F8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 34277C 004425FC 51000624 */   addiu     $a2, $zero, 0x51
     /* 342780 00442600 3B000010 */  b          .L004426F0
     /* 342784 00442604 00000000 */   nop
@@ -72,7 +72,7 @@ glabel func_00442540
     /* 3427A0 00442620 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 3427A4 00442624 00608244 */  mtc1       $v0, $f12
     /* 3427A8 00442628 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3427AC 0044262C 0820040C */  jal        func_00108020
+    /* 3427AC 0044262C 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3427B0 00442630 3D000624 */   addiu     $a2, $zero, 0x3D
     /* 3427B4 00442634 2E000010 */  b          .L004426F0
     /* 3427B8 00442638 00000000 */   nop
@@ -81,7 +81,7 @@ glabel func_00442540
     /* 3427C0 00442640 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 3427C4 00442644 00608244 */  mtc1       $v0, $f12
     /* 3427C8 00442648 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3427CC 0044264C 0820040C */  jal        func_00108020
+    /* 3427CC 0044264C 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3427D0 00442650 3C000624 */   addiu     $a2, $zero, 0x3C
     /* 3427D4 00442654 26000010 */  b          .L004426F0
     /* 3427D8 00442658 00000000 */   nop
@@ -100,7 +100,7 @@ glabel func_00442540
     /* 342808 00442688 1800048E */  lw         $a0, 0x18($s0)
     /* 34280C 0044268C 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 342810 00442690 00608244 */  mtc1       $v0, $f12
-    /* 342814 00442694 0820040C */  jal        func_00108020
+    /* 342814 00442694 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 342818 00442698 C2000624 */   addiu     $a2, $zero, 0xC2
     /* 34281C 0044269C 14000010 */  b          .L004426F0
     /* 342820 004426A0 00000000 */   nop
@@ -114,7 +114,7 @@ glabel func_00442540
     /* 34283C 004426BC 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 342840 004426C0 00608244 */  mtc1       $v0, $f12
     /* 342844 004426C4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 342848 004426C8 0820040C */  jal        func_00108020
+    /* 342848 004426C8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 34284C 004426CC 41000624 */   addiu     $a2, $zero, 0x41
     /* 342850 004426D0 07000010 */  b          .L004426F0
     /* 342854 004426D4 00000000 */   nop
@@ -123,7 +123,7 @@ glabel func_00442540
     /* 34285C 004426DC 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 342860 004426E0 00608244 */  mtc1       $v0, $f12
     /* 342864 004426E4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 342868 004426E8 0820040C */  jal        func_00108020
+    /* 342868 004426E8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 34286C 004426EC 40000624 */   addiu     $a2, $zero, 0x40
   .L004426F0:
     /* 342870 004426F0 2D200002 */  daddu      $a0, $s0, $zero

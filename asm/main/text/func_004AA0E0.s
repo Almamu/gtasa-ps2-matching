@@ -39,12 +39,12 @@ glabel func_004AA0E0
     /* 3AA2C4 004AA144 14004010 */  beqz       $v0, .L004AA198
     /* 3AA2C8 004AA148 00000000 */   nop
     /* 3AA2CC 004AA14C B404228E */  lw         $v0, 0x4B4($s1)
-    /* 3AA2D0 004AA150 E07E110C */  jal        func_0045FB80
+    /* 3AA2D0 004AA150 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 3AA2D4 004AA154 04004424 */   addiu     $a0, $v0, 0x4
     /* 3AA2D8 004AA158 0F004010 */  beqz       $v0, .L004AA198
     /* 3AA2DC 004AA15C 00000000 */   nop
     /* 3AA2E0 004AA160 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 3AA2E4 004AA164 E07E110C */  jal        func_0045FB80
+    /* 3AA2E4 004AA164 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 3AA2E8 004AA168 04004424 */   addiu     $a0, $v0, 0x4
     /* 3AA2EC 004AA16C 0000598C */  lw         $t9, 0x0($v0)
     /* 3AA2F0 004AA170 1800398F */  lw         $t9, 0x18($t9)
@@ -103,10 +103,10 @@ glabel func_004AA0E0
     /* 3AA3B0 004AA230 5C24140C */  jal        func_00509170
     /* 3AA3B4 004AA234 00000000 */   nop
     /* 3AA3B8 004AA238 F0050426 */  addiu      $a0, $s0, 0x5F0
-    /* 3AA3BC 004AA23C EC4F0F0C */  jal        func_003D3FB0
+    /* 3AA3BC 004AA23C EC4F0F0C */  jal        RemoveItem__6List_cFP10ListItem_c
     /* 3AA3C0 004AA240 2D284002 */   daddu     $a1, $s2, $zero
     /* 3AA3C4 004AA244 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3AA3C8 004AA248 DC4F0F0C */  jal        func_003D3F70
+    /* 3AA3C8 004AA248 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3AA3CC 004AA24C FC050426 */   addiu     $a0, $s0, 0x5FC
   .L004AA250:
     /* 3AA3D0 004AA250 DBFF2016 */  bnez       $s1, .L004AA1C0
@@ -144,7 +144,7 @@ glabel func_004AA0E0
   .L004AA2C0:
     /* 3AA440 004AA2C0 4B00A014 */  bnez       $a1, .L004AA3F0
     /* 3AA444 004AA2C4 FC050426 */   addiu     $a0, $s0, 0x5FC
-    /* 3AA448 004AA2C8 00500F0C */  jal        func_003D4000
+    /* 3AA448 004AA2C8 00500F0C */  jal        RemoveHead__6List_cFv
     /* 3AA44C 004AA2CC 00000000 */   nop
     /* 3AA450 004AA2D0 2D884000 */  daddu      $s1, $v0, $zero
     /* 3AA454 004AA2D4 0000658E */  lw         $a1, 0x0($s3)
@@ -155,7 +155,7 @@ glabel func_004AA0E0
     /* 3AA468 004AA2E8 A00A028E */  lw         $v0, 0xAA0($s0)
     /* 3AA46C 004AA2EC F0050426 */  addiu      $a0, $s0, 0x5F0
     /* 3AA470 004AA2F0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3AA474 004AA2F4 DC4F0F0C */  jal        func_003D3F70
+    /* 3AA474 004AA2F4 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3AA478 004AA2F8 300022AE */   sw        $v0, 0x30($s1)
     /* 3AA47C 004AA2FC 0400628E */  lw         $v0, 0x4($s3)
     /* 3AA480 004AA300 2A080200 */  slt        $at, $zero, $v0

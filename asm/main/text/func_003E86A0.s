@@ -48,7 +48,7 @@ glabel func_003E86A0
     /* 2E88A4 003E8724 100060C4 */  lwc1       $f0, 0x10($v1)
     /* 2E88A8 003E8728 D08081C7 */  lwc1       $f1, %gp_rel(D_006632C0)($gp)
   .L003E872C:
-    /* 2E88AC 003E872C 4C14090C */  jal        func_00245130
+    /* 2E88AC 003E872C 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 2E88B0 003E8730 000B0046 */   add.s     $f12, $f1, $f0
     /* 2E88B4 003E8734 0C000010 */  b          .L003E8768
     /* 2E88B8 003E8738 9C0540E6 */   swc1      $f0, 0x59C($s2)
@@ -71,7 +71,7 @@ glabel func_003E86A0
     /* 2E88F0 003E8770 1400448E */  lw         $a0, 0x14($s2)
     /* 2E88F4 003E8774 05008010 */  beqz       $a0, .L003E878C
     /* 2E88F8 003E8778 00000000 */   nop
-    /* 2E88FC 003E877C 043C040C */  jal        func_0010F010
+    /* 2E88FC 003E877C 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 2E8900 003E8780 00000000 */   nop
     /* 2E8904 003E8784 03000010 */  b          .L003E8794
     /* 2E8908 003E8788 3800648E */   lw        $a0, 0x38($s3)
@@ -374,7 +374,7 @@ glabel func_003E86A0
     /* 2E8D40 003E8BC0 A805448E */  lw         $a0, 0x5A8($s2)
     /* 2E8D44 003E8BC4 04008010 */  beqz       $a0, .L003E8BD8
     /* 2E8D48 003E8BC8 A8054526 */   addiu     $a1, $s2, 0x5A8
-    /* 2E8D4C 003E8BCC 10AF0B0C */  jal        func_002EBC40
+    /* 2E8D4C 003E8BCC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 2E8D50 003E8BD0 00000000 */   nop
     /* 2E8D54 003E8BD4 A80540AE */  sw         $zero, 0x5A8($s2)
   .L003E8BD8:

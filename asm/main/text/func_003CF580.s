@@ -27,7 +27,7 @@ glabel func_003CF580
     /* 2CF738 003CF5B8 01650E46 */  sub.s      $f20, $f12, $f14
     /* 2CF73C 003CF5BC 467D0046 */  mov.s      $f21, $f15
     /* 2CF740 003CF5C0 C6650046 */  mov.s      $f23, $f12
-    /* 2CF744 003CF5C4 284C0F0C */  jal        func_003D30A0
+    /* 2CF744 003CF5C4 284C0F0C */  jal        GetVal__19FxInterpInfoFloat_cFPff
     /* 2CF748 003CF5C8 86750046 */   mov.s     $f22, $f14
     /* 2CF74C 003CF5CC 06002012 */  beqz       $s1, .L003CF5E8
     /* 2CF750 003CF5D0 00000000 */   nop

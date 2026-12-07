@@ -23,7 +23,7 @@ glabel func_0015BC40
     /* 5BDE8 0015BC68 2D80A000 */   daddu     $s0, $a1, $zero
     /* 5BDEC 0015BC6C 93072592 */  lbu        $a1, 0x793($s1)
     /* 5BDF0 0015BC70 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 5BDF4 0015BC74 00D9090C */  jal        func_00276400
+    /* 5BDF4 0015BC74 00D9090C */  jal        GetAdhesionGroup__14SurfaceInfos_cFUi
     /* 5BDF8 0015BC78 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 5BDFC 0015BC7C 04000324 */  addiu      $v1, $zero, 0x4
     /* 5BE00 0015BC80 2B004310 */  beq        $v0, $v1, .L0015BD30
@@ -38,7 +38,7 @@ glabel func_0015BC40
     /* 5BE20 0015BCA0 00000000 */   nop
     /* 5BE24 0015BCA4 C3072592 */  lbu        $a1, 0x7C3($s1)
     /* 5BE28 0015BCA8 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 5BE2C 0015BCAC 00D9090C */  jal        func_00276400
+    /* 5BE2C 0015BCAC 00D9090C */  jal        GetAdhesionGroup__14SurfaceInfos_cFUi
     /* 5BE30 0015BCB0 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 5BE34 0015BCB4 04000324 */  addiu      $v1, $zero, 0x4
     /* 5BE38 0015BCB8 1D004310 */  beq        $v0, $v1, .L0015BD30
@@ -53,7 +53,7 @@ glabel func_0015BC40
     /* 5BE58 0015BCD8 00000000 */   nop
     /* 5BE5C 0015BCDC F3072592 */  lbu        $a1, 0x7F3($s1)
     /* 5BE60 0015BCE0 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 5BE64 0015BCE4 00D9090C */  jal        func_00276400
+    /* 5BE64 0015BCE4 00D9090C */  jal        GetAdhesionGroup__14SurfaceInfos_cFUi
     /* 5BE68 0015BCE8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 5BE6C 0015BCEC 04000324 */  addiu      $v1, $zero, 0x4
     /* 5BE70 0015BCF0 0F004310 */  beq        $v0, $v1, .L0015BD30
@@ -68,7 +68,7 @@ glabel func_0015BC40
     /* 5BE90 0015BD10 00000000 */   nop
     /* 5BE94 0015BD14 23082592 */  lbu        $a1, 0x823($s1)
     /* 5BE98 0015BD18 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 5BE9C 0015BD1C 00D9090C */  jal        func_00276400
+    /* 5BE9C 0015BD1C 00D9090C */  jal        GetAdhesionGroup__14SurfaceInfos_cFUi
     /* 5BEA0 0015BD20 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 5BEA4 0015BD24 04000324 */  addiu      $v1, $zero, 0x4
     /* 5BEA8 0015BD28 B5004314 */  bne        $v0, $v1, .L0015C000
@@ -243,7 +243,7 @@ glabel func_0015BC40
     /* 5C12C 0015BFAC 8C0023C6 */  lwc1       $f3, 0x8C($s1)
     /* 5C130 0015BFB0 5000A527 */  addiu      $a1, $sp, 0x50
     /* 5C134 0015BFB4 07010046 */  neg.s      $f4, $f0
-    /* 5C138 0015BFB8 400985C7 */  lwc1       $f5, %gp_rel(D_0066BB30)($gp)
+    /* 5C138 0015BFB8 400985C7 */  lwc1       $f5, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5C13C 0015BFBC A800A2C7 */  lwc1       $f2, 0xA8($sp)
     /* 5C140 0015BFC0 A400A1C7 */  lwc1       $f1, 0xA4($sp)
     /* 5C144 0015BFC4 A000A0C7 */  lwc1       $f0, 0xA0($sp)
@@ -327,7 +327,7 @@ glabel func_0015BC40
     /* 5C268 0015C0E8 480025C6 */  lwc1       $f5, 0x48($s1)
     /* 5C26C 0015C0EC 2D202002 */  daddu      $a0, $s1, $zero
     /* 5C270 0015C0F0 4C0022C6 */  lwc1       $f2, 0x4C($s1)
-    /* 5C274 0015C0F4 400988C7 */  lwc1       $f8, %gp_rel(D_0066BB30)($gp)
+    /* 5C274 0015C0F4 400988C7 */  lwc1       $f8, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5C278 0015C0F8 200047C4 */  lwc1       $f7, 0x20($v0)
     /* 5C27C 0015C0FC 240043C4 */  lwc1       $f3, 0x24($v0)
     /* 5C280 0015C100 07010046 */  neg.s      $f4, $f0

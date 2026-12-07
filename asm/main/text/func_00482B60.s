@@ -16,10 +16,10 @@ glabel func_00482B60
     /* 382CEC 00482B6C 0000828C */  lw         $v0, 0x0($a0)
     /* 382CF0 00482B70 2D80A000 */  daddu      $s0, $a1, $zero
     /* 382CF4 00482B74 2D280000 */  daddu      $a1, $zero, $zero
-    /* 382CF8 00482B78 6080060C */  jal        func_001A0180
+    /* 382CF8 00482B78 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 382CFC 00482B7C 18054424 */   addiu     $a0, $v0, 0x518
     /* 382D00 00482B80 D805048E */  lw         $a0, 0x5D8($s0)
-    /* 382D04 00482B84 3080060C */  jal        func_001A00C0
+    /* 382D04 00482B84 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 382D08 00482B88 2D804000 */   daddu     $s0, $v0, $zero
     /* 382D0C 00482B8C 24100202 */  and        $v0, $s0, $v0
     /* 382D10 00482B90 1000BFDF */  ld         $ra, 0x10($sp)

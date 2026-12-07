@@ -63,7 +63,7 @@ glabel func_00495BD0
     /* 395E08 00495C88 0C00448C */  lw         $a0, 0xC($v0)
     /* 395E0C 00495C8C 04008010 */  beqz       $a0, .L00495CA0
     /* 395E10 00495C90 0C005024 */   addiu     $s0, $v0, 0xC
-    /* 395E14 00495C94 10AF0B0C */  jal        func_002EBC40
+    /* 395E14 00495C94 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 395E18 00495C98 2D280002 */   daddu     $a1, $s0, $zero
     /* 395E1C 00495C9C 00000000 */  nop
   .L00495CA0:

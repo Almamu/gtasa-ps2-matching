@@ -68,17 +68,17 @@ glabel func_004671D0
   .L004672A8:
     /* 367428 004672A8 00608044 */  mtc1       $zero, $f12
     /* 36742C 004672AC 87B30046 */  neg.s      $f14, $f22
-    /* 367430 004672B0 D013090C */  jal        func_00244F40
+    /* 367430 004672B0 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 367434 004672B4 46630046 */   mov.s     $f13, $f12
     /* 367438 004672B8 01051446 */  sub.s      $f20, $f0, $f20
-    /* 36743C 004672BC 4C14090C */  jal        func_00245130
+    /* 36743C 004672BC 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 367440 004672C0 06A30046 */   mov.s     $f12, $f20
     /* 367444 004672C4 06050046 */  mov.s      $f20, $f0
     /* 367448 004672C8 9C0560E6 */  swc1       $f0, 0x59C($s3)
-    /* 36744C 004672CC CEEB140C */  jal        func_0053AF38
+    /* 36744C 004672CC CEEB140C */  jal        cosf
     /* 367450 004672D0 06A30046 */   mov.s     $f12, $f20
     /* 367454 004672D4 06A30046 */  mov.s      $f12, $f20
-    /* 367458 004672D8 9AEC140C */  jal        func_0053B268
+    /* 367458 004672D8 9AEC140C */  jal        sinf
     /* 36745C 004672DC 06050046 */   mov.s     $f20, $f0
     /* 367460 004672E0 07000046 */  neg.s      $f0, $f0
     /* 367464 004672E4 7000A527 */  addiu      $a1, $sp, 0x70
@@ -90,7 +90,7 @@ glabel func_004671D0
     /* 36747C 004672FC 7400B4E7 */   swc1      $f20, 0x74($sp)
     /* 367480 00467300 0E004010 */  beqz       $v0, .L0046733C
     /* 367484 00467304 00000000 */   nop
-    /* 367488 00467308 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 367488 00467308 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 36748C 0046730C B804628E */  lw         $v0, 0x4B8($s3)
     /* 367490 00467310 4C8380C7 */  lwc1       $f0, %gp_rel(D_0066353C)($gp)
     /* 367494 00467314 82000146 */  mul.s      $f2, $f0, $f1
@@ -118,7 +118,7 @@ glabel func_004671D0
     /* 3674DC 0046735C 80100200 */  sll        $v0, $v0, 2
     /* 3674E0 00467360 21106202 */  addu       $v0, $s3, $v0
     /* 3674E4 00467364 E005448C */  lw         $a0, 0x5E0($v0)
-    /* 3674E8 00467368 2C04050C */  jal        func_001410B0
+    /* 3674E8 00467368 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3674EC 0046736C 01000524 */   addiu     $a1, $zero, 0x1
     /* 3674F0 00467370 1800428C */  lw         $v0, 0x18($v0)
     /* 3674F4 00467374 00024230 */  andi       $v0, $v0, 0x200
@@ -160,16 +160,16 @@ glabel func_004671D0
     /* 36757C 004673FC 21886400 */   addu      $s1, $v1, $a0
     /* 367580 00467400 BA006592 */  lbu        $a1, 0xBA($s3)
     /* 367584 00467404 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 367588 00467408 9CD9090C */  jal        func_00276670
+    /* 367588 00467408 9CD9090C */  jal        CantSprintOn__14SurfaceInfos_cFUi
     /* 36758C 0046740C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 367590 00467410 16004014 */  bnez       $v0, .L0046746C
     /* 367594 00467414 2D200002 */   daddu     $a0, $s0, $zero
     /* 367598 00467418 2D202002 */  daddu      $a0, $s1, $zero
-    /* 36759C 0046741C E82D040C */  jal        func_0010B7A0
+    /* 36759C 0046741C E82D040C */  jal        GetAnimation__20CAnimBlendAssocGroupFUi
     /* 3675A0 00467420 02000524 */   addiu     $a1, $zero, 0x2
     /* 3675A4 00467424 2D202002 */  daddu      $a0, $s1, $zero
     /* 3675A8 00467428 0C00518C */  lw         $s1, 0xC($v0)
-    /* 3675AC 0046742C E82D040C */  jal        func_0010B7A0
+    /* 3675AC 0046742C E82D040C */  jal        GetAnimation__20CAnimBlendAssocGroupFUi
     /* 3675B0 00467430 01000524 */   addiu     $a1, $zero, 0x1
     /* 3675B4 00467434 0C00428C */  lw         $v0, 0xC($v0)
     /* 3675B8 00467438 0B005110 */  beq        $v0, $s1, .L00467468
@@ -199,10 +199,10 @@ glabel func_004671D0
     /* 367608 00467488 7088060C */  jal        func_001A21C0
     /* 36760C 0046748C 00000000 */   nop
     /* 367610 00467490 1800648E */  lw         $a0, 0x18($s3)
-    /* 367614 00467494 3409040C */  jal        func_001024D0
+    /* 367614 00467494 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 367618 00467498 0B000524 */   addiu     $a1, $zero, 0xB
     /* 36761C 0046749C 1800648E */  lw         $a0, 0x18($s3)
-    /* 367620 004674A0 3409040C */  jal        func_001024D0
+    /* 367620 004674A0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 367624 004674A4 0C000524 */   addiu     $a1, $zero, 0xC
     /* 367628 004674A8 C829090C */  jal        func_0024A720
     /* 36762C 004674AC 2D200002 */   daddu     $a0, $s0, $zero
@@ -231,7 +231,7 @@ glabel func_004671D0
     /* 367684 00467504 80100200 */  sll        $v0, $v0, 2
     /* 367688 00467508 21106202 */  addu       $v0, $s3, $v0
     /* 36768C 0046750C E005448C */  lw         $a0, 0x5E0($v0)
-    /* 367690 00467510 2C04050C */  jal        func_001410B0
+    /* 367690 00467510 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 367694 00467514 01000524 */   addiu     $a1, $zero, 0x1
     /* 367698 00467518 1800428C */  lw         $v0, 0x18($v0)
     /* 36769C 0046751C 00024230 */  andi       $v0, $v0, 0x200
@@ -276,12 +276,12 @@ glabel func_004671D0
     /* 367738 004675B8 C08F060C */  jal        func_001A3F00
     /* 36773C 004675BC 00000000 */   nop
     /* 367740 004675C0 B404628E */  lw         $v0, 0x4B4($s3)
-    /* 367744 004675C4 E07E110C */  jal        func_0045FB80
+    /* 367744 004675C4 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 367748 004675C8 04004424 */   addiu     $a0, $v0, 0x4
     /* 36774C 004675CC 18004010 */  beqz       $v0, .L00467630
     /* 367750 004675D0 00000000 */   nop
     /* 367754 004675D4 B404628E */  lw         $v0, 0x4B4($s3)
-    /* 367758 004675D8 E07E110C */  jal        func_0045FB80
+    /* 367758 004675D8 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 36775C 004675DC 04004424 */   addiu     $a0, $v0, 0x4
     /* 367760 004675E0 0000598C */  lw         $t9, 0x0($v0)
     /* 367764 004675E4 1800398F */  lw         $t9, 0x18($t9)
@@ -302,7 +302,7 @@ glabel func_004671D0
     /* 36779C 0046761C 03000624 */  addiu      $a2, $zero, 0x3
     /* 3677A0 00467620 B404628E */  lw         $v0, 0x4B4($s3)
     /* 3677A4 00467624 2D380000 */  daddu      $a3, $zero, $zero
-    /* 3677A8 00467628 9C7E110C */  jal        func_0045FA70
+    /* 3677A8 00467628 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 3677AC 0046762C 04004424 */   addiu     $a0, $v0, 0x4
   .L00467630:
     /* 3677B0 00467630 2D208002 */  daddu      $a0, $s4, $zero

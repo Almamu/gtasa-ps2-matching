@@ -337,7 +337,7 @@ glabel func_00184DF0
     /* 85420 001852A0 2D400002 */  daddu      $t0, $s0, $zero
     /* 85424 001852A4 C000A927 */  addiu      $t1, $sp, 0xC0
     /* 85428 001852A8 B000AA27 */  addiu      $t2, $sp, 0xB0
-    /* 8542C 001852AC 5C20060C */  jal        func_00188170
+    /* 8542C 001852AC 5C20060C */  jal        SplitWaterRectangleAlongXLine__11CWaterLevelFiiiii7CRenPar7CRenPar7CRenPar7CRenPar
     /* 85430 001852B0 A000AB27 */   addiu     $t3, $sp, 0xA0
     /* 85434 001852B4 18000010 */  b          .L00185318
     /* 85438 001852B8 00000000 */   nop
@@ -364,7 +364,7 @@ glabel func_00184DF0
     /* 85480 00185300 2D400002 */  daddu      $t0, $s0, $zero
     /* 85484 00185304 C000A927 */  addiu      $t1, $sp, 0xC0
     /* 85488 00185308 B000AA27 */  addiu      $t2, $sp, 0xB0
-    /* 8548C 0018530C 1021060C */  jal        func_00188440
+    /* 8548C 0018530C 1021060C */  jal        SplitWaterRectangleAlongYLine__11CWaterLevelFiiiii7CRenPar7CRenPar7CRenPar7CRenPar
     /* 85490 00185310 A000AB27 */   addiu     $t3, $sp, 0xA0
     /* 85494 00185314 00000000 */  nop
   .L00185318:

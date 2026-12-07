@@ -18,7 +18,7 @@ glabel func_004C05B0
     /* 3C0744 004C05C4 2D80C000 */  daddu      $s0, $a2, $zero
     /* 3C0748 004C05C8 0500A010 */  beqz       $a1, .L004C05E0
     /* 3C074C 004C05CC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3C0750 004C05D0 A858130C */  jal        func_004D62A0
+    /* 3C0750 004C05D0 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 3C0754 004C05D4 2D20A000 */   daddu     $a0, $a1, $zero
     /* 3C0758 004C05D8 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C075C 004C05DC 00000000 */  nop

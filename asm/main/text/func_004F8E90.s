@@ -53,12 +53,12 @@ glabel func_004F8E90
     /* 3F90A0 004F8F20 940014C6 */  lwc1       $f20, 0x94($s0)
     /* 3F90A4 004F8F24 36008214 */  bne        $a0, $v0, .L004F9000
     /* 3F90A8 004F8F28 880015C6 */   lwc1      $f21, 0x88($s0)
-    /* 3F90AC 004F8F2C 20E5130C */  jal        func_004F9480
+    /* 3F90AC 004F8F2C 20E5130C */  jal        GetIdFromBoneTag__10BoneNode_cFi
     /* 3F90B0 004F8F30 00000000 */   nop
     /* 3F90B4 004F8F34 80200200 */  sll        $a0, $v0, 2
-    /* 3F90B8 004F8F38 6200033C */  lui        $v1, %hi(D_00626D40)
+    /* 3F90B8 004F8F38 6200033C */  lui        $v1, %hi(ms_boneInfos__17BoneNodeManager_c)
     /* 3F90BC 004F8F3C 21208200 */  addu       $a0, $a0, $v0
-    /* 3F90C0 004F8F40 406D6324 */  addiu      $v1, $v1, %lo(D_00626D40)
+    /* 3F90C0 004F8F40 406D6324 */  addiu      $v1, $v1, %lo(ms_boneInfos__17BoneNodeManager_c)
     /* 3F90C4 004F8F44 C0200400 */  sll        $a0, $a0, 3
     /* 3F90C8 004F8F48 3000A227 */  addiu      $v0, $sp, 0x30
     /* 3F90CC 004F8F4C 21186400 */  addu       $v1, $v1, $a0

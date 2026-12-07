@@ -262,10 +262,10 @@ glabel func_00892E00
     /* 581C 0089319C 00000000 */  nop
     /* 5820 008931A0 7C00A1E7 */  swc1       $f1, 0x7C($sp)
     /* 5824 008931A4 000B0046 */  add.s      $f12, $f1, $f0
-    /* 5828 008931A8 CEEB140C */  jal        func_0053AF38
+    /* 5828 008931A8 CEEB140C */  jal        cosf
     /* 582C 008931AC 7C00ACE7 */   swc1      $f12, 0x7C($sp)
     /* 5830 008931B0 B40100E6 */  swc1       $f0, 0x1B4($s0)
-    /* 5834 008931B4 9AEC140C */  jal        func_0053B268
+    /* 5834 008931B4 9AEC140C */  jal        sinf
     /* 5838 008931B8 7C00ACC7 */   lwc1      $f12, 0x7C($sp)
     /* 583C 008931BC BC0100E6 */  swc1       $f0, 0x1BC($s0)
     /* 5840 008931C0 7000013C */  lui        $at, (0x700000 >> 16)
@@ -432,10 +432,10 @@ glabel func_00892E00
     /* 5AB0 00893430 00000000 */  nop
     /* 5AB4 00893434 7C00A1E7 */  swc1       $f1, 0x7C($sp)
     /* 5AB8 00893438 000B0046 */  add.s      $f12, $f1, $f0
-    /* 5ABC 0089343C CEEB140C */  jal        func_0053AF38
+    /* 5ABC 0089343C CEEB140C */  jal        cosf
     /* 5AC0 00893440 7C00ACE7 */   swc1      $f12, 0x7C($sp)
     /* 5AC4 00893444 B40100E6 */  swc1       $f0, 0x1B4($s0)
-    /* 5AC8 00893448 9AEC140C */  jal        func_0053B268
+    /* 5AC8 00893448 9AEC140C */  jal        sinf
     /* 5ACC 0089344C 7C00ACC7 */   lwc1      $f12, 0x7C($sp)
     /* 5AD0 00893450 BC0100E6 */  swc1       $f0, 0x1BC($s0)
     /* 5AD4 00893454 7000013C */  lui        $at, (0x700000 >> 16)

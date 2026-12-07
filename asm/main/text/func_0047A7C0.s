@@ -88,7 +88,7 @@ glabel func_0047A7C0
     /* 37AA5C 0047A8DC 00000000 */   nop
     /* 37AA60 0047A8E0 05006012 */  beqz       $s3, .L0047A8F8
     /* 37AA64 0047A8E4 2D206002 */   daddu     $a0, $s3, $zero
-    /* 37AA68 0047A8E8 B044150C */  jal        func_005512C0
+    /* 37AA68 0047A8E8 B044150C */  jal        strcasecmp
     /* 37AA6C 0047A8EC 38000526 */   addiu     $a1, $s0, 0x38
     /* 37AA70 0047A8F0 4B004014 */  bnez       $v0, .L0047AA20
     /* 37AA74 0047A8F4 00000000 */   nop

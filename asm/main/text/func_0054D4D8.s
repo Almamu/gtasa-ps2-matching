@@ -71,7 +71,7 @@ glabel func_0054D4D8
     /* 44D72C 0054D5AC 00000000 */  nop
   .L0054D5B0:
     /* 44D730 0054D5B0 2D286002 */  daddu      $a1, $s3, $zero
-    /* 44D734 0054D5B4 3247150C */  jal        func_00551CC8
+    /* 44D734 0054D5B4 3247150C */  jal        strncmp
     /* 44D738 0054D5B8 2D304002 */   daddu     $a2, $s2, $zero
     /* 44D73C 0054D5BC 07004054 */  bnel       $v0, $zero, .L0054D5DC
     /* 44D740 0054D5C0 04003126 */   addiu     $s1, $s1, 0x4

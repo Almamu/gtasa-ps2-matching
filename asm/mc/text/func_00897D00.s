@@ -28,7 +28,7 @@ glabel func_00897D00
     /* A3B4 00897D34 F802828F */  lw         $v0, 0x2F8($gp) /* Failed to symbolize address 0x0066B4E8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* A3B8 00897D38 2D284002 */  daddu      $a1, $s2, $zero
     /* A3BC 00897D3C 4C00A68F */  lw         $a2, 0x4C($sp)
-    /* A3C0 00897D40 5C80060C */  jal        func_001A0170
+    /* A3C0 00897D40 5C80060C */  jal        SetAcquaintances__13CAcquaintanceFiUi
     /* A3C4 00897D44 21205100 */   addu      $a0, $v0, $s1
     /* A3C8 00897D48 01005226 */  addiu      $s2, $s2, 0x1
     /* A3CC 00897D4C 0500422E */  sltiu      $v0, $s2, 0x5

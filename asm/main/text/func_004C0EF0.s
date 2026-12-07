@@ -23,12 +23,12 @@ glabel func_004C0EF0
     /* 3C1098 004C0F18 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 3C109C 004C0F1C 9C05040C */  jal        func_00101670
     /* 3C10A0 004C0F20 07000424 */   addiu     $a0, $zero, 0x7
-    /* 3C10A4 004C0F24 9C4A0B0C */  jal        func_002D2A70
+    /* 3C10A4 004C0F24 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 3C10A8 004C0F28 15000424 */   addiu     $a0, $zero, 0x15
     /* 3C10AC 004C0F2C B804228E */  lw         $v0, 0x4B8($s1)
     /* 3C10B0 004C0F30 17000424 */  addiu      $a0, $zero, 0x17
     /* 3C10B4 004C0F34 0400428C */  lw         $v0, 0x4($v0)
-    /* 3C10B8 004C0F38 9C4A0B0C */  jal        func_002D2A70
+    /* 3C10B8 004C0F38 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 3C10BC 004C0F3C 700040E4 */   swc1      $f0, 0x70($v0)
     /* 3C10C0 004C0F40 B804228E */  lw         $v0, 0x4B8($s1)
     /* 3C10C4 004C0F44 2D200002 */  daddu      $a0, $s0, $zero

@@ -36,7 +36,7 @@ glabel func_0041FA30
     /* 31FC0C 0041FA8C 2D804000 */  daddu      $s0, $v0, $zero
     /* 31FC10 0041FA90 B404428E */  lw         $v0, 0x4B4($s2)
     /* 31FC14 0041FA94 2D280002 */  daddu      $a1, $s0, $zero
-    /* 31FC18 0041FA98 C07F110C */  jal        func_0045FF00
+    /* 31FC18 0041FA98 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 31FC1C 0041FA9C 04004424 */   addiu     $a0, $v0, 0x4
     /* 31FC20 0041FAA0 2000668E */  lw         $a2, 0x20($s3)
     /* 31FC24 0041FAA4 0B00C010 */  beqz       $a2, .L0041FAD4
@@ -56,13 +56,13 @@ glabel func_0041FA30
     /* 31FC58 0041FAD8 00000000 */   nop
     /* 31FC5C 0041FADC B404428E */  lw         $v0, 0x4B4($s2)
     /* 31FC60 0041FAE0 2400658E */  lw         $a1, 0x24($s3)
-    /* 31FC64 0041FAE4 C07F110C */  jal        func_0045FF00
+    /* 31FC64 0041FAE4 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 31FC68 0041FAE8 04004424 */   addiu     $a0, $v0, 0x4
     /* 31FC6C 0041FAEC 0C004010 */  beqz       $v0, .L0041FB20
     /* 31FC70 0041FAF0 00000000 */   nop
     /* 31FC74 0041FAF4 B404428E */  lw         $v0, 0x4B4($s2)
     /* 31FC78 0041FAF8 2400658E */  lw         $a1, 0x24($s3)
-    /* 31FC7C 0041FAFC C07F110C */  jal        func_0045FF00
+    /* 31FC7C 0041FAFC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 31FC80 0041FB00 04004424 */   addiu     $a0, $v0, 0x4
     /* 31FC84 0041FB04 0000598C */  lw         $t9, 0x0($v0)
     /* 31FC88 0041FB08 2D204000 */  daddu      $a0, $v0, $zero

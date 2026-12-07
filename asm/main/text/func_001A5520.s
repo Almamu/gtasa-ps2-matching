@@ -97,7 +97,7 @@ glabel func_001A5520
     /* A57D0 001A5650 040061C4 */  lwc1       $f1, 0x4($v1)
     /* A57D4 001A5654 040040C4 */  lwc1       $f0, 0x4($v0)
     /* A57D8 001A5658 011B0246 */  sub.s      $f12, $f3, $f2
-    /* A57DC 001A565C 8014090C */  jal        func_00245200
+    /* A57DC 001A565C 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* A57E0 001A5660 410B0046 */   sub.s     $f13, $f1, $f0
     /* A57E4 001A5664 81001546 */  sub.s      $f2, $f0, $f21
     /* A57E8 001A5668 D08080C7 */  lwc1       $f0, %gp_rel(D_006632C0)($gp)

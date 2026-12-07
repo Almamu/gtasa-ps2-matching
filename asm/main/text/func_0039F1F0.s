@@ -36,17 +36,17 @@ glabel func_0039F1F0
     /* 29F3CC 0039F24C 2D202002 */  daddu      $a0, $s1, $zero
     /* 29F3D0 0039F250 240043A4 */  sh         $v1, 0x24($v0)
     /* 29F3D4 0039F254 B0CA8527 */  addiu      $a1, $gp, %gp_rel(D_00667CA0)
-    /* 29F3D8 0039F258 B044150C */  jal        func_005512C0
+    /* 29F3D8 0039F258 B044150C */  jal        strcasecmp
     /* 29F3DC 0039F25C 260040A4 */   sh        $zero, 0x26($v0)
     /* 29F3E0 0039F260 0B004010 */  beqz       $v0, .L0039F290
     /* 29F3E4 0039F264 6000053C */   lui       $a1, %hi(D_00604760)
     /* 29F3E8 0039F268 2D202002 */  daddu      $a0, $s1, $zero
-    /* 29F3EC 0039F26C B044150C */  jal        func_005512C0
+    /* 29F3EC 0039F26C B044150C */  jal        strcasecmp
     /* 29F3F0 0039F270 6047A524 */   addiu     $a1, $a1, %lo(D_00604760)
     /* 29F3F4 0039F274 06004010 */  beqz       $v0, .L0039F290
     /* 29F3F8 0039F278 6000053C */   lui       $a1, %hi(D_00604770)
     /* 29F3FC 0039F27C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 29F400 0039F280 B044150C */  jal        func_005512C0
+    /* 29F400 0039F280 B044150C */  jal        strcasecmp
     /* 29F404 0039F284 7047A524 */   addiu     $a1, $a1, %lo(D_00604770)
     /* 29F408 0039F288 03004014 */  bnez       $v0, .L0039F298
     /* 29F40C 0039F28C 00000000 */   nop
@@ -118,11 +118,11 @@ glabel func_0039F1F0
     /* 29F50C 0039F38C 08000624 */   addiu     $a2, $zero, 0x8
     /* 29F510 0039F390 15004010 */  beqz       $v0, .L0039F3E8
     /* 29F514 0039F394 2D202002 */   daddu     $a0, $s1, $zero
-    /* 29F518 0039F398 B044150C */  jal        func_005512C0
+    /* 29F518 0039F398 B044150C */  jal        strcasecmp
     /* 29F51C 0039F39C D0CA8527 */   addiu     $a1, $gp, %gp_rel(D_00667CC0)
     /* 29F520 0039F3A0 11004010 */  beqz       $v0, .L0039F3E8
     /* 29F524 0039F3A4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 29F528 0039F3A8 B044150C */  jal        func_005512C0
+    /* 29F528 0039F3A8 B044150C */  jal        strcasecmp
     /* 29F52C 0039F3AC D8CA8527 */   addiu     $a1, $gp, %gp_rel(D_00667CC8)
     /* 29F530 0039F3B0 0D004010 */  beqz       $v0, .L0039F3E8
     /* 29F534 0039F3B4 6000053C */   lui       $a1, %hi(D_00604800)

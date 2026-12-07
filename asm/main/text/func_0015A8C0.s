@@ -19,14 +19,14 @@ glabel func_0015A8C0
     /* 5AA58 0015A8D8 D004448C */  lw         $a0, 0x4D0($v0)
     /* 5AA5C 0015A8DC 06008010 */  beqz       $a0, .L0015A8F8
     /* 5AA60 0015A8E0 D0044524 */   addiu     $a1, $v0, 0x4D0
-    /* 5AA64 0015A8E4 10AF0B0C */  jal        func_002EBC40
+    /* 5AA64 0015A8E4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 5AA68 0015A8E8 00000000 */   nop
     /* 5AA6C 0015A8EC CC04028E */  lw         $v0, 0x4CC($s0)
     /* 5AA70 0015A8F0 D00440AC */  sw         $zero, 0x4D0($v0)
     /* 5AA74 0015A8F4 00000000 */  nop
   .L0015A8F8:
     /* 5AA78 0015A8F8 CC04048E */  lw         $a0, 0x4CC($s0)
-    /* 5AA7C 0015A8FC 10AF0B0C */  jal        func_002EBC40
+    /* 5AA7C 0015A8FC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 5AA80 0015A900 CC040526 */   addiu     $a1, $s0, 0x4CC
     /* 5AA84 0015A904 CC0400AE */  sw         $zero, 0x4CC($s0)
   .L0015A908:

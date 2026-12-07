@@ -109,7 +109,7 @@ glabel func_00286EC0
     /* 187198 00287018 B800A627 */  addiu      $a2, $sp, 0xB8
     /* 18719C 0028701C 000060C6 */  lwc1       $f0, 0x0($s3)
     /* 1871A0 00287020 BC00A0E7 */  swc1       $f0, 0xBC($sp)
-    /* 1871A4 00287024 847B040C */  jal        func_0011EE10
+    /* 1871A4 00287024 847B040C */  jal        __ct__8CColLineFRC7CVectorRC7CVector
     /* 1871A8 00287028 C000A2AF */   sw        $v0, 0xC0($sp)
     /* 1871AC 0028702C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1871B0 00287030 2D208002 */  daddu      $a0, $s4, $zero

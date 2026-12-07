@@ -63,7 +63,7 @@ glabel func_0045F980
     /* 35FBB8 0045FA38 3F140200 */  dsra32     $v0, $v0, 16
     /* 35FBBC 0045FA3C 04004018 */  blez       $v0, .L0045FA50
     /* 35FBC0 0045FA40 2D202002 */   daddu     $a0, $s1, $zero
-    /* 35FBC4 0045FA44 3806040C */  jal        func_001018E0
+    /* 35FBC4 0045FA44 3806040C */  jal        __dl__FPv
     /* 35FBC8 0045FA48 00000000 */   nop
     /* 35FBCC 0045FA4C 00000000 */  nop
   .L0045FA50:

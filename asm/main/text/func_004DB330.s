@@ -38,7 +38,7 @@ glabel func_004DB330
   .L004DB38C:
     /* 3DB50C 004DB38C 08004010 */  beqz       $v0, .L004DB3B0
     /* 3DB510 004DB390 10004524 */   addiu     $a1, $v0, 0x10
-    /* 3DB514 004DB394 B044150C */  jal        func_005512C0
+    /* 3DB514 004DB394 B044150C */  jal        strcasecmp
     /* 3DB518 004DB398 2D204002 */   daddu     $a0, $s2, $zero
     /* 3DB51C 004DB39C 04004014 */  bnez       $v0, .L004DB3B0
     /* 3DB520 004DB3A0 00000000 */   nop

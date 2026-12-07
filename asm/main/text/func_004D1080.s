@@ -66,7 +66,7 @@ glabel func_004D1080
     /* 3D12D0 004D1150 F098A524 */  addiu      $a1, $a1, %lo(func_001F98F0)
     /* 3D12D4 004D1154 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 3D12D8 004D1158 9C090724 */  addiu      $a3, $zero, 0x99C
-    /* 3D12DC 004D115C 1859150C */  jal        func_00556460
+    /* 3D12DC 004D115C 1859150C */  jal        __construct_array
     /* 3D12E0 004D1160 14000824 */   addiu     $t0, $zero, 0x14
     /* 3D12E4 004D1164 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 3D12E8 004D1168 21980102 */  addu       $s3, $s0, $at
@@ -309,7 +309,7 @@ glabel func_004D1080
     /* 3D1638 004D14B8 F098A524 */  addiu      $a1, $a1, %lo(func_001F98F0)
     /* 3D163C 004D14BC A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 3D1640 004D14C0 9C090724 */  addiu      $a3, $zero, 0x99C
-    /* 3D1644 004D14C4 1859150C */  jal        func_00556460
+    /* 3D1644 004D14C4 1859150C */  jal        __construct_array
     /* 3D1648 004D14C8 14000824 */   addiu     $t0, $zero, 0x14
     /* 3D164C 004D14CC B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 3D1650 004D14D0 21A00102 */  addu       $s4, $s0, $at
@@ -505,7 +505,7 @@ glabel func_004D1080
     /* 3D18EC 004D176C 2D280000 */   daddu     $a1, $zero, $zero
     /* 3D18F0 004D1770 2D204000 */  daddu      $a0, $v0, $zero
     /* 3D18F4 004D1774 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3D18F8 004D1778 54CE110C */  jal        func_00473950
+    /* 3D18F8 004D1778 54CE110C */  jal        DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 3D18FC 004D177C 2D300002 */   daddu     $a2, $s0, $zero
   .L004D1780:
     /* 3D1900 004D1780 2B0B0010 */  b          .L004D4430
@@ -651,7 +651,7 @@ glabel func_004D1080
     /* 3D1B08 004D1988 2404048E */  lw         $a0, 0x424($s0)
     /* 3D1B0C 004D198C 04008010 */  beqz       $a0, .L004D19A0
     /* 3D1B10 004D1990 24040526 */   addiu     $a1, $s0, 0x424
-    /* 3D1B14 004D1994 10AF0B0C */  jal        func_002EBC40
+    /* 3D1B14 004D1994 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3D1B18 004D1998 00000000 */   nop
     /* 3D1B1C 004D199C 00000000 */  nop
   .L004D19A0:
@@ -1284,7 +1284,7 @@ glabel func_004D1080
     /* 3D23F8 004D2278 2404048E */  lw         $a0, 0x424($s0)
     /* 3D23FC 004D227C 04008010 */  beqz       $a0, .L004D2290
     /* 3D2400 004D2280 24040526 */   addiu     $a1, $s0, 0x424
-    /* 3D2404 004D2284 10AF0B0C */  jal        func_002EBC40
+    /* 3D2404 004D2284 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3D2408 004D2288 00000000 */   nop
     /* 3D240C 004D228C 00000000 */  nop
   .L004D2290:
@@ -1337,7 +1337,7 @@ glabel func_004D1080
     /* 3D24B8 004D2338 2404048E */  lw         $a0, 0x424($s0)
     /* 3D24BC 004D233C 04008010 */  beqz       $a0, .L004D2350
     /* 3D24C0 004D2340 24040526 */   addiu     $a1, $s0, 0x424
-    /* 3D24C4 004D2344 10AF0B0C */  jal        func_002EBC40
+    /* 3D24C4 004D2344 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3D24C8 004D2348 00000000 */   nop
     /* 3D24CC 004D234C 00000000 */  nop
   .L004D2350:
@@ -2402,7 +2402,7 @@ glabel func_004D1080
     /* 3D33D8 004D3258 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3D33DC 004D325C B4E0308C */  lw         $s0, %lo(D_006FE0B4)($at)
     /* 3D33E0 004D3260 7000013C */  lui        $at, %hi(D_006FE0B8)
-    /* 3D33E4 004D3264 3080060C */  jal        func_001A00C0
+    /* 3D33E4 004D3264 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 3D33E8 004D3268 B8E0248C */   lw        $a0, %lo(D_006FE0B8)($at)
     /* 3D33EC 004D326C 2D202002 */  daddu      $a0, $s1, $zero
     /* 3D33F0 004D3270 2D280002 */  daddu      $a1, $s0, $zero
@@ -2419,7 +2419,7 @@ glabel func_004D1080
     /* 3D3418 004D3298 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3D341C 004D329C B4E0308C */  lw         $s0, %lo(D_006FE0B4)($at)
     /* 3D3420 004D32A0 7000013C */  lui        $at, %hi(D_006FE0B8)
-    /* 3D3424 004D32A4 3080060C */  jal        func_001A00C0
+    /* 3D3424 004D32A4 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 3D3428 004D32A8 B8E0248C */   lw        $a0, %lo(D_006FE0B8)($at)
     /* 3D342C 004D32AC 2D202002 */  daddu      $a0, $s1, $zero
     /* 3D3430 004D32B0 2D280002 */  daddu      $a1, $s0, $zero
@@ -2459,7 +2459,7 @@ glabel func_004D1080
     /* 3D34B0 004D3330 F098A524 */  addiu      $a1, $a1, %lo(func_001F98F0)
     /* 3D34B4 004D3334 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 3D34B8 004D3338 9C090724 */  addiu      $a3, $zero, 0x99C
-    /* 3D34BC 004D333C 1859150C */  jal        func_00556460
+    /* 3D34BC 004D333C 1859150C */  jal        __construct_array
     /* 3D34C0 004D3340 14000824 */   addiu     $t0, $zero, 0x14
     /* 3D34C4 004D3344 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 3D34C8 004D3348 21980102 */  addu       $s3, $s0, $at
@@ -2702,7 +2702,7 @@ glabel func_004D1080
     /* 3D3818 004D3698 F098A524 */  addiu      $a1, $a1, %lo(func_001F98F0)
     /* 3D381C 004D369C A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 3D3820 004D36A0 9C090724 */  addiu      $a3, $zero, 0x99C
-    /* 3D3824 004D36A4 1859150C */  jal        func_00556460
+    /* 3D3824 004D36A4 1859150C */  jal        __construct_array
     /* 3D3828 004D36A8 14000824 */   addiu     $t0, $zero, 0x14
     /* 3D382C 004D36AC B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 3D3830 004D36B0 21A00102 */  addu       $s4, $s0, $at
@@ -2965,7 +2965,7 @@ glabel func_004D1080
     /* 3D3BE0 004D3A60 D0E02790 */  lbu        $a3, %lo(D_006FE0D0)($at)
     /* 3D3BE4 004D3A64 7000013C */  lui        $at, %hi(D_006FE0D4)
     /* 3D3BE8 004D3A68 D4E02890 */  lbu        $t0, %lo(D_006FE0D4)($at)
-    /* 3D3BEC 004D3A6C 2C950A0C */  jal        func_002A54B0
+    /* 3D3BEC 004D3A6C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 3D3BF0 004D3A70 6C02A427 */   addiu     $a0, $sp, 0x26C
     /* 3D3BF4 004D3A74 44048797 */  lhu        $a3, %gp_rel(D_0066B634)($gp)
     /* 3D3BF8 004D3A78 7000053C */  lui        $a1, %hi(D_006FAEE0)

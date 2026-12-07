@@ -152,7 +152,7 @@ glabel func_00154790
     /* 54B14 00154994 6080090C */  jal        func_00260180
     /* 54B18 00154998 2D206002 */   daddu     $a0, $s3, $zero
     /* 54B1C 0015499C 1400658E */  lw         $a1, 0x14($s3)
-    /* 54B20 001549A0 EC7E090C */  jal        func_0025FBB0
+    /* 54B20 001549A0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 54B24 001549A4 04006426 */   addiu     $a0, $s3, 0x4
   .L001549A8:
     /* 54B28 001549A8 1400628E */  lw         $v0, 0x14($s3)
@@ -529,7 +529,7 @@ glabel func_00154790
     /* 55084 00154F04 00110200 */  sll        $v0, $v0, 4
     /* 55088 00154F08 21105400 */  addu       $v0, $v0, $s4
     /* 5508C 00154F0C 93074590 */  lbu        $a1, 0x793($v0)
-    /* 55090 00154F10 00D9090C */  jal        func_00276400
+    /* 55090 00154F10 00D9090C */  jal        GetAdhesionGroup__14SurfaceInfos_cFUi
     /* 55094 00154F14 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 55098 00154F18 04000324 */  addiu      $v1, $zero, 0x4
     /* 5509C 00154F1C 80004310 */  beq        $v0, $v1, .L00155120

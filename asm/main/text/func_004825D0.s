@@ -19,7 +19,7 @@ glabel func_004825D0
     /* 382768 004825E8 0000B07F */  sq         $s0, 0x0($sp)
     /* 38276C 004825EC 2D808000 */  daddu      $s0, $a0, $zero
     /* 382770 004825F0 8900043C */  lui        $a0, %hi(D_0088D2B0)
-    /* 382774 004825F4 3855160C */  jal        func_005954E0
+    /* 382774 004825F4 3855160C */  jal        StartTimer__12CLoadMonitorF9ELoadType
     /* 382778 004825F8 B0D28424 */   addiu     $a0, $a0, %lo(D_0088D2B0)
     /* 38277C 004825FC 04000426 */  addiu      $a0, $s0, 0x4
     /* 382780 00482600 01001364 */  daddiu     $s3, $zero, 0x1
@@ -81,7 +81,7 @@ glabel func_004825D0
     /* 382858 004826D8 03000010 */  b          .L004826E8
     /* 38285C 004826DC 00000000 */   nop
   .L004826E0:
-    /* 382860 004826E0 C47E090C */  jal        func_0025FB10
+    /* 382860 004826E0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 382864 004826E4 04006424 */   addiu     $a0, $v1, 0x4
   .L004826E8:
     /* 382868 004826E8 1CBD080C */  jal        func_0022F470
@@ -97,7 +97,7 @@ glabel func_004825D0
     /* 38288C 0048270C AD04E690 */  lbu        $a2, 0x4AD($a3)
     /* 382890 00482710 2410C200 */  and        $v0, $a2, $v0
     /* 382894 00482714 25104300 */  or         $v0, $v0, $v1
-    /* 382898 00482718 4855160C */  jal        func_00595520
+    /* 382898 00482718 4855160C */  jal        EndTimer__12CLoadMonitorF9ELoadType
     /* 38289C 0048271C AD04E2A0 */   sb        $v0, 0x4AD($a3)
     /* 3828A0 00482720 4000BFDF */  ld         $ra, 0x40($sp)
     /* 3828A4 00482724 3000B37B */  lq         $s3, 0x30($sp)

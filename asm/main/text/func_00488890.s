@@ -95,13 +95,13 @@ glabel func_00488890
     /* 388B48 004889C8 6080090C */  jal        func_00260180
     /* 388B4C 004889CC 00000000 */   nop
     /* 388B50 004889D0 1400258E */  lw         $a1, 0x14($s1)
-    /* 388B54 004889D4 EC7E090C */  jal        func_0025FBB0
+    /* 388B54 004889D4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 388B58 004889D8 04002426 */   addiu     $a0, $s1, 0x4
     /* 388B5C 004889DC 00000000 */  nop
   .L004889E0:
     /* 388B60 004889E0 1400268E */  lw         $a2, 0x14($s1)
     /* 388B64 004889E4 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 388B68 004889E8 5040040C */  jal        func_00110140
+    /* 388B68 004889E8 5040040C */  jal        Multiply3x3__FRC7CVectorRC7CMatrix
     /* 388B6C 004889EC 8000A527 */   addiu     $a1, $sp, 0x80
     /* 388B70 004889F0 9000A227 */  addiu      $v0, $sp, 0x90
     /* 388B74 004889F4 000040C4 */  lwc1       $f0, 0x0($v0)
@@ -116,7 +116,7 @@ glabel func_00488890
     /* 388B98 00488A18 6080090C */  jal        func_00260180
     /* 388B9C 00488A1C 00000000 */   nop
     /* 388BA0 00488A20 1400258E */  lw         $a1, 0x14($s1)
-    /* 388BA4 00488A24 EC7E090C */  jal        func_0025FBB0
+    /* 388BA4 00488A24 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 388BA8 00488A28 04002426 */   addiu     $a0, $s1, 0x4
     /* 388BAC 00488A2C 00000000 */  nop
   .L00488A30:
@@ -144,7 +144,7 @@ glabel func_00488890
     /* 388BFC 00488A7C 00000000 */   nop
     /* 388C00 00488A80 03002016 */  bnez       $s1, .L00488A90
     /* 388C04 00488A84 2D200002 */   daddu     $a0, $s0, $zero
-    /* 388C08 00488A88 C8590F0C */  jal        func_003D6720
+    /* 388C08 00488A88 C8590F0C */  jal        CopyParentMatrix__10FxSystem_cFv
     /* 388C0C 00488A8C 00000000 */   nop
   .L00488A90:
     /* 388C10 00488A90 EC550F0C */  jal        func_003D57B0
@@ -163,7 +163,7 @@ glabel func_00488890
     /* 388C40 00488AC0 00000000 */   nop
     /* 388C44 00488AC4 04002016 */  bnez       $s1, .L00488AD8
     /* 388C48 00488AC8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 388C4C 00488ACC C8590F0C */  jal        func_003D6720
+    /* 388C4C 00488ACC C8590F0C */  jal        CopyParentMatrix__10FxSystem_cFv
     /* 388C50 00488AD0 00000000 */   nop
     /* 388C54 00488AD4 00000000 */  nop
   .L00488AD8:

@@ -23,13 +23,13 @@ glabel func_003E6390
     /* 2E6538 003E63B8 1400248E */  lw         $a0, 0x14($s1)
     /* 2E653C 003E63BC 03008010 */  beqz       $a0, .L003E63CC
     /* 2E6540 003E63C0 14002526 */   addiu     $a1, $s1, 0x14
-    /* 2E6544 003E63C4 10AF0B0C */  jal        func_002EBC40
+    /* 2E6544 003E63C4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 2E6548 003E63C8 00000000 */   nop
   .L003E63CC:
     /* 2E654C 003E63CC 1800248E */  lw         $a0, 0x18($s1)
     /* 2E6550 003E63D0 03008010 */  beqz       $a0, .L003E63E0
     /* 2E6554 003E63D4 18002526 */   addiu     $a1, $s1, 0x18
-    /* 2E6558 003E63D8 10AF0B0C */  jal        func_002EBC40
+    /* 2E6558 003E63D8 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 2E655C 003E63DC 00000000 */   nop
   .L003E63E0:
     /* 2E6560 003E63E0 2D202002 */  daddu      $a0, $s1, $zero

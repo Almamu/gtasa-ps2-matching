@@ -68,7 +68,7 @@ glabel func_0012D090
     /* 2D2DC 0012D15C 0C0040A2 */  sb         $zero, 0xC($s2)
   .L0012D160:
     /* 2D2E0 0012D160 003F033C */  lui        $v1, (0x3F000000 >> 16)
-    /* 2D2E4 0012D164 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 2D2E4 0012D164 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2D2E8 0012D168 00008344 */  mtc1       $v1, $f0
     /* 2D2EC 0012D16C 100041C6 */  lwc1       $f1, 0x10($s2)
     /* 2D2F0 0012D170 3BC5033C */  lui        $v1, (0xC53B8000 >> 16)
@@ -254,7 +254,7 @@ glabel func_0012D090
     /* 2D5A4 0012D424 0041023C */  lui        $v0, (0x41000000 >> 16)
     /* 2D5A8 0012D428 00608244 */  mtc1       $v0, $f12
     /* 2D5AC 0012D42C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2D5B0 0012D430 0820040C */  jal        func_00108020
+    /* 2D5B0 0012D430 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 2D5B4 0012D434 27000624 */   addiu     $a2, $zero, 0x27
     /* 2D5B8 0012D438 09000010 */  b          .L0012D460
     /* 2D5BC 0012D43C 2D884000 */   daddu     $s1, $v0, $zero
@@ -263,7 +263,7 @@ glabel func_0012D090
     /* 2D5C4 0012D444 0041023C */  lui        $v0, (0x41000000 >> 16)
     /* 2D5C8 0012D448 2D280000 */  daddu      $a1, $zero, $zero
     /* 2D5CC 0012D44C 00608244 */  mtc1       $v0, $f12
-    /* 2D5D0 0012D450 0820040C */  jal        func_00108020
+    /* 2D5D0 0012D450 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 2D5D4 0012D454 24000624 */   addiu     $a2, $zero, 0x24
     /* 2D5D8 0012D458 2D884000 */  daddu      $s1, $v0, $zero
     /* 2D5DC 0012D45C 00000000 */  nop
@@ -340,10 +340,10 @@ glabel func_0012D090
     /* 2D6E4 0012D564 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 2D6E8 0012D568 0400468E */  lw         $a2, 0x4($s2)
     /* 2D6EC 0012D56C CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 2D6F0 0012D570 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 2D6F0 0012D570 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 2D6F4 0012D574 01000724 */  addiu      $a3, $zero, 0x1
     /* 2D6F8 0012D578 00608244 */  mtc1       $v0, $f12
-    /* 2D6FC 0012D57C B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 2D6FC 0012D57C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 2D700 0012D580 581B0824 */  addiu      $t0, $zero, 0x1B58
     /* 2D704 0012D584 00750A0C */  jal        func_0029D400
     /* 2D708 0012D588 64000924 */   addiu     $t1, $zero, 0x64

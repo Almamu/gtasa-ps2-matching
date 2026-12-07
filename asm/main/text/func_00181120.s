@@ -11,8 +11,8 @@ nonmatching func_00181120, 0x418
 
 glabel func_00181120
     /* 812A0 00181120 00008884 */  lh         $t0, 0x0($a0)
-    /* 812A4 00181124 6A00023C */  lui        $v0, %hi(D_00698100)
-    /* 812A8 00181128 00814224 */  addiu      $v0, $v0, %lo(D_00698100)
+    /* 812A4 00181124 6A00023C */  lui        $v0, %hi(m_aVertices__11CWaterLevel)
+    /* 812A8 00181128 00814224 */  addiu      $v0, $v0, %lo(m_aVertices__11CWaterLevel)
     /* 812AC 0018112C 80180800 */  sll        $v1, $t0, 2
     /* 812B0 00181130 21186800 */  addu       $v1, $v1, $t0
     /* 812B4 00181134 80180300 */  sll        $v1, $v1, 2

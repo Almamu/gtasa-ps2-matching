@@ -29,7 +29,7 @@ glabel func_00420AE0
     /* 320C9C 00420B1C FA43023C */  lui        $v0, (0x43FA0000 >> 16)
     /* 320CA0 00420B20 00188244 */  mtc1       $v0, $f3
     /* 320CA4 00420B24 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 320CA8 00420B28 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 320CA8 00420B28 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 320CAC 00420B2C 25000624 */  addiu      $a2, $zero, 0x25
     /* 320CB0 00420B30 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 320CB4 00420B34 03000724 */  addiu      $a3, $zero, 0x3

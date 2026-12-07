@@ -66,7 +66,7 @@ glabel func_00499CF0
     /* 399F3C 00499DBC 4800048E */  lw         $a0, 0x48($s0)
     /* 399F40 00499DC0 03008010 */  beqz       $a0, .L00499DD0
     /* 399F44 00499DC4 48000526 */   addiu     $a1, $s0, 0x48
-    /* 399F48 00499DC8 10AF0B0C */  jal        func_002EBC40
+    /* 399F48 00499DC8 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 399F4C 00499DCC 00000000 */   nop
   .L00499DD0:
     /* 399F50 00499DD0 480000AE */  sw         $zero, 0x48($s0)

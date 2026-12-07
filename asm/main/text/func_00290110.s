@@ -26,7 +26,7 @@ glabel func_00290110
     /* 1902C4 00290144 3803040C */  jal        func_00100CE0
     /* 1902C8 00290148 5800A2AF */   sw        $v0, 0x58($sp)
     /* 1902CC 0029014C 5000A2AF */  sw         $v0, 0x50($sp)
-    /* 1902D0 00290150 50EE090C */  jal        func_0027B940
+    /* 1902D0 00290150 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 1902D4 00290154 5400A0AF */   sw        $zero, 0x54($sp)
     /* 1902D8 00290158 2900053C */  lui        $a1, %hi(func_0028FFA0)
     /* 1902DC 0029015C 2D202002 */  daddu      $a0, $s1, $zero
@@ -52,7 +52,7 @@ glabel func_00290110
     /* 190328 002901A8 F7FF4014 */  bnez       $v0, .L00290188
     /* 19032C 002901AC 04001026 */   addiu     $s0, $s0, 0x4
   .L002901B0:
-    /* 190330 002901B0 50EE090C */  jal        func_0027B940
+    /* 190330 002901B0 50EE090C */  jal        GetCurrentTimeInCycles__6CTimerFv
     /* 190334 002901B4 00000000 */   nop
     /* 190338 002901B8 4CEE090C */  jal        func_0027B930
     /* 19033C 002901BC 00000000 */   nop

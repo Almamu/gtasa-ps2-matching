@@ -74,7 +74,7 @@ glabel func_00294B60
     /* 194DB8 00294C38 0000048E */  lw         $a0, 0x0($s0)
     /* 194DBC 00294C3C 04004410 */  beq        $v0, $a0, .L00294C50
     /* 194DC0 00294C40 2D280000 */   daddu     $a1, $zero, $zero
-    /* 194DC4 00294C44 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* 194DC4 00294C44 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 194DC8 00294C48 03006010 */  beqz       $v1, .L00294C58
     /* 194DCC 00294C4C 00000000 */   nop
   .L00294C50:

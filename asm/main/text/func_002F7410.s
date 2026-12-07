@@ -17,7 +17,7 @@ glabel func_002F7410
     /* 1F75A0 002F7420 1000B17F */  sq         $s1, 0x10($sp)
     /* 1F75A4 002F7424 0000B07F */  sq         $s0, 0x0($sp)
     /* 1F75A8 002F7428 2D880000 */  daddu      $s1, $zero, $zero
-    /* 1F75AC 002F742C 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 1F75AC 002F742C 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1F75B0 002F7430 8200103C */  lui        $s0, %hi(D_00818920)
     /* 1F75B4 002F7434 0C0F82C7 */  lwc1       $f2, %gp_rel(D_0066C0FC)($gp)
     /* 1F75B8 002F7438 20891026 */  addiu      $s0, $s0, %lo(D_00818920)

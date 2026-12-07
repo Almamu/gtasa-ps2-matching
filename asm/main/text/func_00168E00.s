@@ -17,7 +17,7 @@ glabel func_00168E00
     /* 68F90 00168E10 C405848C */  lw         $a0, 0x5C4($a0)
     /* 68F94 00168E14 04008010 */  beqz       $a0, .L00168E28
     /* 68F98 00168E18 00000000 */   nop
-    /* 68F9C 00168E1C 64190D0C */  jal        func_00346590
+    /* 68F9C 00168E1C 64190D0C */  jal        RwTextureDestroy
     /* 68FA0 00168E20 00000000 */   nop
     /* 68FA4 00168E24 C40500AE */  sw         $zero, 0x5C4($s0)
   .L00168E28:

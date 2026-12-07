@@ -62,7 +62,7 @@ glabel func_0047CAB0
     /* 37CCE4 0047CB64 B404648E */   lw        $a0, 0x4B4($s3)
     /* 37CCE8 0047CB68 2D904000 */  daddu      $s2, $v0, $zero
     /* 37CCEC 0047CB6C B404628E */  lw         $v0, 0x4B4($s3)
-    /* 37CCF0 0047CB70 E07E110C */  jal        func_0045FB80
+    /* 37CCF0 0047CB70 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 37CCF4 0047CB74 04004424 */   addiu     $a0, $v0, 0x4
     /* 37CCF8 0047CB78 2D884000 */  daddu      $s1, $v0, $zero
     /* 37CCFC 0047CB7C 1400628E */  lw         $v0, 0x14($s3)
@@ -74,8 +74,8 @@ glabel func_0047CAB0
     /* 37CD10 0047CB90 04006526 */  addiu      $a1, $s3, 0x4
     /* 37CD14 0047CB94 00000000 */  nop
   .L0047CB98:
-    /* 37CD18 0047CB98 7C00043C */  lui        $a0, %hi(D_007C0AB0)
-    /* 37CD1C 0047CB9C B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 37CD18 0047CB98 7C00043C */  lui        $a0, %hi(gFireManager)
+    /* 37CD1C 0047CB9C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 37CD20 0047CBA0 2D300000 */  daddu      $a2, $zero, $zero
     /* 37CD24 0047CBA4 0C740A0C */  jal        func_0029D030
     /* 37CD28 0047CBA8 2D380000 */   daddu     $a3, $zero, $zero

@@ -68,11 +68,11 @@ glabel func_0088E420
     /* B7C 0088E4FC B005040C */  jal        func_001016C0
     /* B80 0088E500 00000000 */   nop
     /* B84 0088E504 8600043C */  lui        $a0, %hi(D_0085EB10)
-    /* B88 0088E508 64E6130C */  jal        func_004F9990
+    /* B88 0088E508 64E6130C */  jal        Init__17BoneNodeManager_cFv
     /* B8C 0088E50C 10EB8424 */   addiu     $a0, $a0, %lo(D_0085EB10)
-    /* B90 0088E510 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* B90 0088E510 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* B94 0088E514 6CE9130C */  jal        func_004FA5B0
-    /* B98 0088E518 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* B98 0088E518 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* B9C 0088E51C 0000BFDF */  ld         $ra, 0x0($sp)
     /* BA0 0088E520 01000224 */  addiu      $v0, $zero, 0x1
     /* BA4 0088E524 0800E003 */  jr         $ra

@@ -85,7 +85,7 @@ glabel func_004C5950
     /* 3C5BD0 004C5A50 1800048E */  lw         $a0, 0x18($s0)
     /* 3C5BD4 004C5A54 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 3C5BD8 004C5A58 00608244 */  mtc1       $v0, $f12
-    /* 3C5BDC 004C5A5C 0820040C */  jal        func_00108020
+    /* 3C5BDC 004C5A5C 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3C5BE0 004C5A60 2D280000 */   daddu     $a1, $zero, $zero
   .L004C5A64:
     /* 3C5BE4 004C5A64 3C000424 */  addiu      $a0, $zero, 0x3C

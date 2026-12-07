@@ -44,7 +44,7 @@ glabel func_003FD8C0
     /* 2FDAB4 003FD934 0800048E */  lw         $a0, 0x8($s0)
     /* 2FDAB8 003FD938 4000053C */  lui        $a1, %hi(func_003FD9C0)
     /* 2FDABC 003FD93C C0D9A524 */  addiu      $a1, $a1, %lo(func_003FD9C0)
-    /* 2FDAC0 003FD940 D02A040C */  jal        func_0010AB40
+    /* 2FDAC0 003FD940 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 2FDAC4 003FD944 2D300002 */   daddu     $a2, $s0, $zero
     /* 2FDAC8 003FD948 15000010 */  b          .L003FD9A0
     /* 2FDACC 003FD94C 00000000 */   nop
@@ -57,18 +57,18 @@ glabel func_003FD8C0
     /* 2FDAE4 003FD964 08004014 */  bnez       $v0, .L003FD988
     /* 2FDAE8 003FD968 00000000 */   nop
     /* 2FDAEC 003FD96C 0800048E */  lw         $a0, 0x8($s0)
-    /* 2FDAF0 003FD970 4000053C */  lui        $a1, %hi(func_003FD110)
-    /* 2FDAF4 003FD974 10D1A524 */  addiu      $a1, $a1, %lo(func_003FD110)
-    /* 2FDAF8 003FD978 C82A040C */  jal        func_0010AB20
+    /* 2FDAF0 003FD970 4000053C */  lui        $a1, %hi(FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv)
+    /* 2FDAF4 003FD974 10D1A524 */  addiu      $a1, $a1, %lo(FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv)
+    /* 2FDAF8 003FD978 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 2FDAFC 003FD97C 2D300002 */   daddu     $a2, $s0, $zero
     /* 2FDB00 003FD980 07000010 */  b          .L003FD9A0
     /* 2FDB04 003FD984 00000000 */   nop
   .L003FD988:
     /* 2FDB08 003FD988 0800048E */  lw         $a0, 0x8($s0)
-    /* 2FDB0C 003FD98C 4000053C */  lui        $a1, %hi(func_003FD110)
+    /* 2FDB0C 003FD98C 4000053C */  lui        $a1, %hi(FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv)
     /* 2FDB10 003FD990 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2FDB14 003FD994 D02A040C */  jal        func_0010AB40
-    /* 2FDB18 003FD998 10D1A524 */   addiu     $a1, $a1, %lo(func_003FD110)
+    /* 2FDB14 003FD994 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 2FDB18 003FD998 10D1A524 */   addiu     $a1, $a1, %lo(FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv)
     /* 2FDB1C 003FD99C 00000000 */  nop
   .L003FD9A0:
     /* 2FDB20 003FD9A0 0800038E */  lw         $v1, 0x8($s0)

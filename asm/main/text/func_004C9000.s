@@ -60,7 +60,7 @@ glabel func_004C9000
     /* 3C9238 004C90B8 6080090C */  jal        func_00260180
     /* 3C923C 004C90BC 2D200002 */   daddu     $a0, $s0, $zero
     /* 3C9240 004C90C0 1400058E */  lw         $a1, 0x14($s0)
-    /* 3C9244 004C90C4 EC7E090C */  jal        func_0025FBB0
+    /* 3C9244 004C90C4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3C9248 004C90C8 04000426 */   addiu     $a0, $s0, 0x4
   .L004C90CC:
     /* 3C924C 004C90CC 1400058E */  lw         $a1, 0x14($s0)
@@ -89,7 +89,7 @@ glabel func_004C9000
   .L004C9124:
     /* 3C92A4 004C9124 06A30046 */  mov.s      $f12, $f20
   .L004C9128:
-    /* 3C92A8 004C9128 9AEC140C */  jal        func_0053B268
+    /* 3C92A8 004C9128 9AEC140C */  jal        sinf
     /* 3C92AC 004C912C 00000000 */   nop
     /* 3C92B0 004C9130 24D081C7 */  lwc1       $f1, %gp_rel(D_00668214)($gp)
     /* 3C92B4 004C9134 87000046 */  neg.s      $f2, $f0
@@ -97,7 +97,7 @@ glabel func_004C9000
     /* 3C92BC 004C913C 06A30046 */  mov.s      $f12, $f20
     /* 3C92C0 004C9140 42080246 */  mul.s      $f1, $f1, $f2
     /* 3C92C4 004C9144 00000146 */  add.s      $f0, $f0, $f1
-    /* 3C92C8 004C9148 CEEB140C */  jal        func_0053AF38
+    /* 3C92C8 004C9148 CEEB140C */  jal        cosf
     /* 3C92CC 004C914C C000A0E7 */   swc1      $f0, 0xC0($sp)
     /* 3C92D0 004C9150 24D084C7 */  lwc1       $f4, %gp_rel(D_00668214)($gp)
     /* 3C92D4 004C9154 01000724 */  addiu      $a3, $zero, 0x1

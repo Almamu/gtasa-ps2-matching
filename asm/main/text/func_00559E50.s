@@ -613,7 +613,7 @@ glabel func_00559E50
     /* 45A8F4 0055A774 00000000 */  nop
   .L0055A778:
     /* 45A8F8 0055A778 8400228E */  lw         $v0, 0x84($s1)
-    /* 45A8FC 0055A77C 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 45A8FC 0055A77C 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 45A900 0055A780 05004224 */  addiu      $v0, $v0, 0x5
     /* 45A904 0055A784 2B106200 */  sltu       $v0, $v1, $v0
     /* 45A908 0055A788 87054014 */  bnez       $v0, .L0055BDA8
@@ -681,7 +681,7 @@ glabel func_00559E50
     /* 45A9FC 0055A87C 00000000 */  nop
   .L0055A880:
     /* 45AA00 0055A880 8400228E */  lw         $v0, 0x84($s1)
-    /* 45AA04 0055A884 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 45AA04 0055A884 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 45AA08 0055A888 05004224 */  addiu      $v0, $v0, 0x5
     /* 45AA0C 0055A88C 2B106200 */  sltu       $v0, $v1, $v0
     /* 45AA10 0055A890 45054014 */  bnez       $v0, .L0055BDA8
@@ -831,7 +831,7 @@ glabel func_00559E50
     /* 45AC3C 0055AABC 00000000 */  nop
   .L0055AAC0:
     /* 45AC40 0055AAC0 8400228E */  lw         $v0, 0x84($s1)
-    /* 45AC44 0055AAC4 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 45AC44 0055AAC4 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 45AC48 0055AAC8 05004224 */  addiu      $v0, $v0, 0x5
     /* 45AC4C 0055AACC 2B106200 */  sltu       $v0, $v1, $v0
     /* 45AC50 0055AAD0 B5044014 */  bnez       $v0, .L0055BDA8
@@ -939,7 +939,7 @@ glabel func_00559E50
     /* 45ADDC 0055AC5C 00000000 */   nop
   .L0055AC60:
     /* 45ADE0 0055AC60 8C00228E */  lw         $v0, 0x8C($s1)
-    /* 45ADE4 0055AC64 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 45ADE4 0055AC64 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 45ADE8 0055AC68 05004224 */  addiu      $v0, $v0, 0x5
     /* 45ADEC 0055AC6C 2B106200 */  sltu       $v0, $v1, $v0
     /* 45ADF0 0055AC70 4D044014 */  bnez       $v0, .L0055BDA8
@@ -1021,7 +1021,7 @@ glabel func_00559E50
     /* 45AF14 0055AD94 00000000 */   nop
   .L0055AD98:
     /* 45AF18 0055AD98 8C00228E */  lw         $v0, 0x8C($s1)
-    /* 45AF1C 0055AD9C 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 45AF1C 0055AD9C 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 45AF20 0055ADA0 05004224 */  addiu      $v0, $v0, 0x5
     /* 45AF24 0055ADA4 2B106200 */  sltu       $v0, $v1, $v0
     /* 45AF28 0055ADA8 FF034014 */  bnez       $v0, .L0055BDA8
@@ -1103,7 +1103,7 @@ glabel func_00559E50
     /* 45B04C 0055AECC 00000000 */   nop
   .L0055AED0:
     /* 45B050 0055AED0 8C00228E */  lw         $v0, 0x8C($s1)
-    /* 45B054 0055AED4 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 45B054 0055AED4 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 45B058 0055AED8 05004224 */  addiu      $v0, $v0, 0x5
     /* 45B05C 0055AEDC 2B106200 */  sltu       $v0, $v1, $v0
     /* 45B060 0055AEE0 B1034014 */  bnez       $v0, .L0055BDA8
@@ -1185,7 +1185,7 @@ glabel func_00559E50
     /* 45B184 0055B004 00000000 */   nop
   .L0055B008:
     /* 45B188 0055B008 8C00228E */  lw         $v0, 0x8C($s1)
-    /* 45B18C 0055B00C 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 45B18C 0055B00C 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 45B190 0055B010 05004224 */  addiu      $v0, $v0, 0x5
     /* 45B194 0055B014 2B106200 */  sltu       $v0, $v1, $v0
     /* 45B198 0055B018 63034014 */  bnez       $v0, .L0055BDA8
@@ -1644,7 +1644,7 @@ glabel func_00559E50
     /* 45B84C 0055B6CC 00000000 */  nop
   .L0055B6D0:
     /* 45B850 0055B6D0 8800228E */  lw         $v0, 0x88($s1)
-    /* 45B854 0055B6D4 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 45B854 0055B6D4 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 45B858 0055B6D8 05004224 */  addiu      $v0, $v0, 0x5
     /* 45B85C 0055B6DC 2B106200 */  sltu       $v0, $v1, $v0
     /* 45B860 0055B6E0 B1014014 */  bnez       $v0, .L0055BDA8

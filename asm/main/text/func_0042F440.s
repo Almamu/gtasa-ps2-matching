@@ -42,7 +42,7 @@ glabel func_0042F440
     /* 32F634 0042F4B4 00000000 */   nop
     /* 32F638 0042F4B8 03008010 */  beqz       $a0, .L0042F4C8
     /* 32F63C 0042F4BC 08002526 */   addiu     $a1, $s1, 0x8
-    /* 32F640 0042F4C0 10AF0B0C */  jal        func_002EBC40
+    /* 32F640 0042F4C0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 32F644 0042F4C4 00000000 */   nop
   .L0042F4C8:
     /* 32F648 0042F4C8 CC05028E */  lw         $v0, 0x5CC($s0)
@@ -115,7 +115,7 @@ glabel func_0042F440
     /* 32F744 0042F5C4 2E004010 */  beqz       $v0, .L0042F680
     /* 32F748 0042F5C8 2D200002 */   daddu     $a0, $s0, $zero
   .L0042F5CC:
-    /* 32F74C 0042F5CC 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 32F74C 0042F5CC 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 32F750 0042F5D0 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 32F754 0042F5D4 00188244 */  mtc1       $v0, $f3
     /* 32F758 0042F5D8 7A44023C */  lui        $v0, (0x447A0000 >> 16)
@@ -302,7 +302,7 @@ glabel func_0042F440
     /* 32F9F4 0042F874 06000224 */  addiu      $v0, $zero, 0x6
     /* 32F9F8 0042F878 3B006214 */  bne        $v1, $v0, .L0042F968
     /* 32F9FC 0042F87C 00000000 */   nop
-    /* 32FA00 0042F880 808E050C */  jal        func_00163A00
+    /* 32FA00 0042F880 808E050C */  jal        IsClosed__5CDoorCFv
     /* 32FA04 0042F884 48068424 */   addiu     $a0, $a0, 0x648
     /* 32FA08 0042F888 37004014 */  bnez       $v0, .L0042F968
     /* 32FA0C 0042F88C 00000000 */   nop
@@ -366,7 +366,7 @@ glabel func_0042F440
     /* 32FAEC 0042F96C CC05628C */  lw         $v0, 0x5CC($v1)
     /* 32FAF0 0042F970 65004014 */  bnez       $v0, .L0042FB08
     /* 32FAF4 0042F974 E0056424 */   addiu     $a0, $v1, 0x5E0
-    /* 32FAF8 0042F978 8889050C */  jal        func_00162620
+    /* 32FAF8 0042F978 8889050C */  jal        GetDoorStatus__14CDamageManagerCF6eDoors
     /* 32FAFC 0042F97C 02000524 */   addiu     $a1, $zero, 0x2
     /* 32FB00 0042F980 01000324 */  addiu      $v1, $zero, 0x1
     /* 32FB04 0042F984 60004314 */  bne        $v0, $v1, .L0042FB08
@@ -379,7 +379,7 @@ glabel func_0042F440
     /* 32FB20 0042F9A0 DC004014 */  bnez       $v0, .L0042FD14
     /* 32FB24 0042F9A4 00000000 */   nop
     /* 32FB28 0042F9A8 1800048E */  lw         $a0, 0x18($s0)
-    /* 32FB2C 0042F9AC 3409040C */  jal        func_001024D0
+    /* 32FB2C 0042F9AC 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 32FB30 0042F9B0 82010524 */   addiu     $a1, $zero, 0x182
     /* 32FB34 0042F9B4 CC05038E */  lw         $v1, 0x5CC($s0)
     /* 32FB38 0042F9B8 2D904000 */  daddu      $s2, $v0, $zero
@@ -528,7 +528,7 @@ glabel func_0042F440
     /* 32FD5C 0042FBDC 1800048E */  lw         $a0, 0x18($s0)
     /* 32FD60 0042FBE0 0041023C */  lui        $v0, (0x41000000 >> 16)
     /* 32FD64 0042FBE4 00608244 */  mtc1       $v0, $f12
-    /* 32FD68 0042FBE8 0820040C */  jal        func_00108020
+    /* 32FD68 0042FBE8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 32FD6C 0042FBEC CD000624 */   addiu     $a2, $zero, 0xCD
   .L0042FBF0:
     /* 32FD70 0042FBF0 5C002492 */  lbu        $a0, 0x5C($s1)
@@ -618,10 +618,10 @@ glabel func_0042F440
     /* 32FEA8 0042FD28 22004384 */  lh         $v1, 0x22($v0)
     /* 32FEAC 0042FD2C B4C58297 */  lhu        $v0, %gp_rel(D_006677A4)($gp)
     /* 32FEB0 0042FD30 2E006214 */  bne        $v1, $v0, .L0042FDEC
-    /* 32FEB4 0042FD34 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 32FEB4 0042FD34 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 32FEB8 0042FD38 2D280002 */  daddu      $a1, $s0, $zero
     /* 32FEBC 0042FD3C CCEB130C */  jal        func_004FAF30
-    /* 32FEC0 0042FD40 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 32FEC0 0042FD40 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 32FEC4 0042FD44 29004014 */  bnez       $v0, .L0042FDEC
     /* 32FEC8 0042FD48 00000000 */   nop
     /* 32FECC 0042FD4C D240150C */  jal        func_00550348
@@ -668,7 +668,7 @@ glabel func_0042F440
   .L0042FDEC:
     /* 32FF6C 0042FDEC 1800048E */  lw         $a0, 0x18($s0)
   .L0042FDF0:
-    /* 32FF70 0042FDF0 3409040C */  jal        func_001024D0
+    /* 32FF70 0042FDF0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 32FF74 0042FDF4 A9000524 */   addiu     $a1, $zero, 0xA9
     /* 32FF78 0042FDF8 0C004010 */  beqz       $v0, .L0042FE2C
     /* 32FF7C 0042FDFC 2D202002 */   daddu     $a0, $s1, $zero
@@ -789,7 +789,7 @@ glabel func_0042F440
   .L0042FFA0:
     /* 330120 0042FFA0 20000396 */  lhu        $v1, 0x20($s0)
   .L0042FFA4:
-    /* 330124 0042FFA4 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* 330124 0042FFA4 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 330128 0042FFA8 21104300 */  addu       $v0, $v0, $v1
     /* 33012C 0042FFAC FF3F4230 */  andi       $v0, $v0, 0x3FFF
     /* 330130 0042FFB0 3E004014 */  bnez       $v0, .L004300AC

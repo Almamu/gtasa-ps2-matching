@@ -34,7 +34,7 @@ glabel func_001E1B20
     /* E1CEC 001E1B6C 04006128 */  slti       $at, $v1, 0x4
     /* E1CF0 001E1B70 75002010 */  beqz       $at, .L001E1D48
     /* E1CF4 001E1B74 00000000 */   nop
-    /* E1CF8 001E1B78 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* E1CF8 001E1B78 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* E1CFC 001E1B7C 72006014 */  bnez       $v1, .L001E1D48
     /* E1D00 001E1B80 00000000 */   nop
     /* E1D04 001E1B84 440A838F */  lw         $v1, %gp_rel(D_0066BC34)($gp)
@@ -57,14 +57,14 @@ glabel func_001E1B20
     /* E1D48 001E1BC8 00000000 */   nop
     /* E1D4C 001E1BCC 32002015 */  bnez       $t1, .L001E1C98
     /* E1D50 001E1BD0 00000000 */   nop
-    /* E1D54 001E1BD4 1C100C0C */  jal        func_00304070
+    /* E1D54 001E1BD4 1C100C0C */  jal        GetAccidentManager__Fv
     /* E1D58 001E1BD8 00000000 */   nop
     /* E1D5C 001E1BDC A8100C0C */  jal        func_003042A0
     /* E1D60 001E1BE0 2D204000 */   daddu     $a0, $v0, $zero
     /* E1D64 001E1BE4 02004228 */  slti       $v0, $v0, 0x2
     /* E1D68 001E1BE8 29004014 */  bnez       $v0, .L001E1C90
     /* E1D6C 001E1BEC 00000000 */   nop
-    /* E1D70 001E1BF0 1C100C0C */  jal        func_00304070
+    /* E1D70 001E1BF0 1C100C0C */  jal        GetAccidentManager__Fv
     /* E1D74 001E1BF4 00000000 */   nop
     /* E1D78 001E1BF8 2D804000 */  daddu      $s0, $v0, $zero
     /* E1D7C 001E1BFC 3000A427 */  addiu      $a0, $sp, 0x30
@@ -72,7 +72,7 @@ glabel func_001E1B20
     /* E1D84 001E1C04 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* E1D88 001E1C08 2D200002 */  daddu      $a0, $s0, $zero
     /* E1D8C 001E1C0C 3000A527 */  addiu      $a1, $sp, 0x30
-    /* E1D90 001E1C10 D4100C0C */  jal        func_00304350
+    /* E1D90 001E1C10 D4100C0C */  jal        GetNearestFreeAccident__16CAccidentManagerFRC7CVectorb
     /* E1D94 001E1C14 2D300000 */   daddu     $a2, $zero, $zero
     /* E1D98 001E1C18 2D804000 */  daddu      $s0, $v0, $zero
     /* E1D9C 001E1C1C 1E000012 */  beqz       $s0, .L001E1C98
@@ -112,18 +112,18 @@ glabel func_001E1B20
   .L001E1C98:
     /* E1E18 001E1C98 8003838F */  lw         $v1, %gp_rel(D_0066B570)($gp)
     /* E1E1C 001E1C9C 2A006014 */  bnez       $v1, .L001E1D48
-    /* E1E20 001E1CA0 7C00043C */   lui       $a0, %hi(D_007C0AB0)
+    /* E1E20 001E1CA0 7C00043C */   lui       $a0, %hi(gFireManager)
     /* E1E24 001E1CA4 546F0A0C */  jal        func_0029BD50
-    /* E1E28 001E1CA8 B00A8424 */   addiu     $a0, $a0, %lo(D_007C0AB0)
+    /* E1E28 001E1CA8 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* E1E2C 001E1CAC FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* E1E30 001E1CB0 03004228 */  slti       $v0, $v0, 0x3
     /* E1E34 001E1CB4 22004014 */  bnez       $v0, .L001E1D40
     /* E1E38 001E1CB8 2000A427 */   addiu     $a0, $sp, 0x20
     /* E1E3C 001E1CBC 608F090C */  jal        func_00263D80
     /* E1E40 001E1CC0 FFFF0524 */   addiu     $a1, $zero, -0x1
-    /* E1E44 001E1CC4 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* E1E44 001E1CC4 7C00043C */  lui        $a0, %hi(gFireManager)
     /* E1E48 001E1CC8 01000624 */  addiu      $a2, $zero, 0x1
-    /* E1E4C 001E1CCC B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* E1E4C 001E1CCC B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* E1E50 001E1CD0 2000A527 */  addiu      $a1, $sp, 0x20
     /* E1E54 001E1CD4 0C740A0C */  jal        func_0029D030
     /* E1E58 001E1CD8 2D38C000 */   daddu     $a3, $a2, $zero

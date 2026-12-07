@@ -48,7 +48,7 @@ glabel func_0040DA10
     /* 30DC18 0040DA98 6868060C */  jal        func_0019A1A0
     /* 30DC1C 0040DA9C 2D204002 */   daddu     $a0, $s2, $zero
     /* 30DC20 0040DAA0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 30DC24 0040DAA4 2C04050C */  jal        func_001410B0
+    /* 30DC24 0040DAA4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 30DC28 0040DAA8 2D284000 */   daddu     $a1, $v0, $zero
     /* 30DC2C 0040DAAC 040055C4 */  lwc1       $f21, 0x4($v0)
     /* 30DC30 0040DAB0 2DB04000 */  daddu      $s6, $v0, $zero
@@ -327,7 +327,7 @@ glabel func_0040DA10
     /* 30E034 0040DEB4 00000000 */   nop
     /* 30E038 0040DEB8 B404428E */  lw         $v0, 0x4B4($s2)
     /* 30E03C 0040DEBC 01000524 */  addiu      $a1, $zero, 0x1
-    /* 30E040 0040DEC0 C07F110C */  jal        func_0045FF00
+    /* 30E040 0040DEC0 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 30E044 0040DEC4 04004424 */   addiu     $a0, $v0, 0x4
     /* 30E048 0040DEC8 42004014 */  bnez       $v0, .L0040DFD4
     /* 30E04C 0040DECC 00000000 */   nop
@@ -838,7 +838,7 @@ glabel func_0040DA10
     /* 30E7A4 0040E624 6868060C */  jal        func_0019A1A0
     /* 30E7A8 0040E628 2D204002 */   daddu     $a0, $s2, $zero
     /* 30E7AC 0040E62C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 30E7B0 0040E630 2C04050C */  jal        func_001410B0
+    /* 30E7B0 0040E630 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 30E7B4 0040E634 2D284000 */   daddu     $a1, $v0, $zero
     /* 30E7B8 0040E638 1400438E */  lw         $v1, 0x14($s2)
     /* 30E7BC 0040E63C 02006010 */  beqz       $v1, .L0040E648

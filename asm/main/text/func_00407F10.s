@@ -44,7 +44,7 @@ glabel func_00407F10
     /* 308108 00407F88 B404648E */  lw         $a0, 0x4B4($s3)
     /* 30810C 00407F8C B405120C */  jal        func_004816D0
     /* 308110 00407F90 01000524 */   addiu     $a1, $zero, 0x1
-    /* 308114 00407F94 B0D6110C */  jal        func_00475AC0
+    /* 308114 00407F94 B0D6110C */  jal        ForceStopMove__15CTaskSimpleDuckFv
     /* 308118 00407F98 2D204000 */   daddu     $a0, $v0, $zero
   .L00407F9C:
     /* 30811C 00407F9C 01000224 */  addiu      $v0, $zero, 0x1
@@ -62,7 +62,7 @@ glabel func_00407F10
     /* 308144 00407FC4 2DA80000 */   daddu     $s5, $zero, $zero
     /* 308148 00407FC8 B404628E */  lw         $v0, 0x4B4($s3)
     /* 30814C 00407FCC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 308150 00407FD0 C07F110C */  jal        func_0045FF00
+    /* 308150 00407FD0 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 308154 00407FD4 04004424 */   addiu     $a0, $v0, 0x4
     /* 308158 00407FD8 15004014 */  bnez       $v0, .L00408030
     /* 30815C 00407FDC 00000000 */   nop
@@ -90,7 +90,7 @@ glabel func_00407F10
   .L00408030:
     /* 3081B0 00408030 B404628E */  lw         $v0, 0x4B4($s3)
     /* 3081B4 00408034 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3081B8 00408038 C07F110C */  jal        func_0045FF00
+    /* 3081B8 00408038 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3081BC 0040803C 04004424 */   addiu     $a0, $v0, 0x4
     /* 3081C0 00408040 0000598C */  lw         $t9, 0x0($v0)
     /* 3081C4 00408044 1800398F */  lw         $t9, 0x18($t9)
@@ -101,7 +101,7 @@ glabel func_00407F10
     /* 3081D8 00408058 00000000 */   nop
     /* 3081DC 0040805C B404628E */  lw         $v0, 0x4B4($s3)
     /* 3081E0 00408060 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3081E4 00408064 C07F110C */  jal        func_0045FF00
+    /* 3081E4 00408064 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3081E8 00408068 04004424 */   addiu     $a0, $v0, 0x4
     /* 3081EC 0040806C 0000598C */  lw         $t9, 0x0($v0)
     /* 3081F0 00408070 2D286002 */  daddu      $a1, $s3, $zero
@@ -120,7 +120,7 @@ glabel func_00407F10
     /* 308220 004080A0 2D280000 */  daddu      $a1, $zero, $zero
     /* 308224 004080A4 380080A2 */  sb         $zero, 0x38($s4)
     /* 308228 004080A8 B404628E */  lw         $v0, 0x4B4($s3)
-    /* 30822C 004080AC C07F110C */  jal        func_0045FF00
+    /* 30822C 004080AC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 308230 004080B0 04004424 */   addiu     $a0, $v0, 0x4
     /* 308234 004080B4 0C00868E */  lw         $a2, 0xC($s4)
     /* 308238 004080B8 2D204000 */  daddu      $a0, $v0, $zero
@@ -163,7 +163,7 @@ glabel func_00407F10
     /* 3082C4 00408144 00000000 */   nop
   .L00408148:
     /* 3082C8 00408148 1800648E */  lw         $a0, 0x18($s3)
-    /* 3082CC 0040814C 3409040C */  jal        func_001024D0
+    /* 3082CC 0040814C 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3082D0 00408150 BE000524 */   addiu     $a1, $zero, 0xBE
     /* 3082D4 00408154 0E004010 */  beqz       $v0, .L00408190
     /* 3082D8 00408158 00000000 */   nop
@@ -185,7 +185,7 @@ glabel func_00407F10
     /* 308314 00408194 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 308318 00408198 00608244 */  mtc1       $v0, $f12
     /* 30831C 0040819C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 308320 004081A0 0820040C */  jal        func_00108020
+    /* 308320 004081A0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 308324 004081A4 BE000624 */   addiu     $a2, $zero, 0xBE
   .L004081A8:
     /* 308328 004081A8 08004012 */  beqz       $s2, .L004081CC
@@ -216,7 +216,7 @@ glabel func_00407F10
     /* 308380 00408200 6868060C */  jal        func_0019A1A0
     /* 308384 00408204 2D206002 */   daddu     $a0, $s3, $zero
     /* 308388 00408208 2D200002 */  daddu      $a0, $s0, $zero
-    /* 30838C 0040820C 2C04050C */  jal        func_001410B0
+    /* 30838C 0040820C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 308390 00408210 2D284000 */   daddu     $a1, $v0, $zero
     /* 308394 00408214 2D804000 */  daddu      $s0, $v0, $zero
     /* 308398 00408218 58076482 */  lb         $a0, 0x758($s3)
@@ -387,7 +387,7 @@ glabel func_00407F10
     /* 3085DC 0040845C 00004128 */  slti       $at, $v0, 0x0
     /* 3085E0 00408460 39002014 */  bnez       $at, .L00408548
     /* 3085E4 00408464 00000000 */   nop
-    /* 3085E8 00408468 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 3085E8 00408468 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3085EC 0040846C 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 3085F0 00408470 00188244 */  mtc1       $v0, $f3
     /* 3085F4 00408474 7A44023C */  lui        $v0, (0x447A0000 >> 16)
@@ -420,7 +420,7 @@ glabel func_00407F10
     /* 308658 004084D8 1A000010 */  b          .L00408544
     /* 30865C 004084DC 2D100000 */   daddu     $v0, $zero, $zero
   .L004084E0:
-    /* 308660 004084E0 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 308660 004084E0 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 308664 004084E4 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 308668 004084E8 00188244 */  mtc1       $v0, $f3
     /* 30866C 004084EC 7A44023C */  lui        $v0, (0x447A0000 >> 16)
@@ -516,7 +516,7 @@ glabel func_00407F10
     /* 3087AC 0040862C B404648E */  lw         $a0, 0x4B4($s3)
     /* 3087B0 00408630 B405120C */  jal        func_004816D0
     /* 3087B4 00408634 01000524 */   addiu     $a1, $zero, 0x1
-    /* 3087B8 00408638 B0D6110C */  jal        func_00475AC0
+    /* 3087B8 00408638 B0D6110C */  jal        ForceStopMove__15CTaskSimpleDuckFv
     /* 3087BC 0040863C 2D204000 */   daddu     $a0, $v0, $zero
   .L00408640:
     /* 3087C0 00408640 01000224 */  addiu      $v0, $zero, 0x1

@@ -58,7 +58,7 @@ glabel func_0047DE00
     /* 37E02C 0047DEAC A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 37E030 0047DEB0 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 37E034 0047DEB4 14000824 */  addiu      $t0, $zero, 0x14
-    /* 37E038 0047DEB8 1859150C */  jal        func_00556460
+    /* 37E038 0047DEB8 1859150C */  jal        __construct_array
     /* 37E03C 0047DEBC 000000AE */   sw        $zero, 0x0($s0)
     /* 37E040 0047DEC0 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 37E044 0047DEC4 21980102 */  addu       $s3, $s0, $at

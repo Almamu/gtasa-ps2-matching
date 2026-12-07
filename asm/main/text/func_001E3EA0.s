@@ -201,7 +201,7 @@ glabel func_001E3EA0
     /* E42EC 001E416C 2D58A000 */  daddu      $t3, $a1, $zero
     /* E42F0 001E4170 0000A0FF */  sd         $zero, 0x0($sp)
     /* E42F4 001E4174 06B30046 */  mov.s      $f12, $f22
-    /* E42F8 001E4178 A4140A0C */  jal        func_00285290
+    /* E42F8 001E4178 A4140A0C */  jal        FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* E42FC 001E417C 0800A0FF */   sd        $zero, 0x8($sp)
     /* E4300 001E4180 1E01A287 */  lh         $v0, 0x11E($sp)
     /* E4304 001E4184 AA004014 */  bnez       $v0, .L001E4430
@@ -354,7 +354,7 @@ glabel func_001E3EA0
     /* E4528 001E43A8 04000624 */  addiu      $a2, $zero, 0x4
     /* E452C 001E43AC 2D380000 */  daddu      $a3, $zero, $zero
     /* E4530 001E43B0 B404428C */  lw         $v0, 0x4B4($v0)
-    /* E4534 001E43B4 9C7E110C */  jal        func_0045FA70
+    /* E4534 001E43B4 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* E4538 001E43B8 04004424 */   addiu     $a0, $v0, 0x4
     /* E453C 001E43BC D803A292 */  lbu        $v0, 0x3D8($s5)
     /* E4540 001E43C0 00089444 */  mtc1       $s4, $f1

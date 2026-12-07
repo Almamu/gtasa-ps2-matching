@@ -224,7 +224,7 @@ glabel func_004A2030
     /* 3A24F0 004A2370 9A994234 */  ori        $v0, $v0, (0x3E19999A & 0xFFFF)
     /* 3A24F4 004A2374 00908244 */  mtc1       $v0, $f18
     /* 3A24F8 004A2378 46630046 */  mov.s      $f13, $f12
-    /* 3A24FC 004A237C 585B0F0C */  jal        func_003D6D60
+    /* 3A24FC 004A237C 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 3A2500 004A2380 86630046 */   mov.s     $f14, $f12
     /* 3A2504 004A2384 2DA80000 */  daddu      $s5, $zero, $zero
     /* 3A2508 004A2388 F400B227 */  addiu      $s2, $sp, 0xF4

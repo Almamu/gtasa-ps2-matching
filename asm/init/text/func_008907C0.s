@@ -73,12 +73,12 @@ glabel func_008907C0
     /* 2F28 008908A8 08006000 */  jr         $v1
     /* 2F2C 008908AC 00000000 */   nop
   jlabel .L008908B0
-    /* 2F30 008908B0 5F00063C */  lui        $a2, %hi(D_005F7E10)
+    /* 2F30 008908B0 5F00063C */  lui        $a2, %hi(VehicleNames)
     /* 2F34 008908B4 2D20A002 */  daddu      $a0, $s5, $zero
     /* 2F38 008908B8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 2F3C 008908BC 107EC624 */  addiu      $a2, $a2, %lo(D_005F7E10)
+    /* 2F3C 008908BC 107EC624 */  addiu      $a2, $a2, %lo(VehicleNames)
     /* 2F40 008908C0 0E000724 */  addiu      $a3, $zero, 0xE
-    /* 2F44 008908C4 E497050C */  jal        func_00165F90
+    /* 2F44 008908C4 E497050C */  jal        FindExactWord__16cHandlingDataMgrFPcPcii
     /* 2F48 008908C8 D2000824 */   addiu     $t0, $zero, 0xD2
     /* 2F4C 008908CC 5EFF4324 */  addiu      $v1, $v0, -0xA2
     /* 2F50 008908D0 D4B70134 */  ori        $at, $zero, 0xB7D4
@@ -200,7 +200,7 @@ glabel func_008907C0
     /* 30E0 00890A60 89FF4014 */  bnez       $v0, .L00890888
     /* 30E4 00890A64 FF007030 */   andi      $s0, $v1, 0xFF
     /* 30E8 00890A68 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 30EC 00890A6C 0099050C */  jal        func_00166400
+    /* 30EC 00890A6C 0099050C */  jal        ConvertBikeDataToGameUnits__16cHandlingDataMgrFP17tBikeHandlingData
     /* 30F0 00890A70 2D286002 */   daddu     $a1, $s3, $zero
     /* 30F4 00890A74 2E040010 */  b          .L00891B30
     /* 30F8 00890A78 00000000 */   nop
@@ -230,12 +230,12 @@ glabel func_008907C0
     /* 3150 00890AD0 08006000 */  jr         $v1
     /* 3154 00890AD4 00000000 */   nop
   jlabel .L00890AD8
-    /* 3158 00890AD8 5F00063C */  lui        $a2, %hi(D_005F7E10)
+    /* 3158 00890AD8 5F00063C */  lui        $a2, %hi(VehicleNames)
     /* 315C 00890ADC 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3160 00890AE0 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3164 00890AE4 107EC624 */  addiu      $a2, $a2, %lo(D_005F7E10)
+    /* 3164 00890AE4 107EC624 */  addiu      $a2, $a2, %lo(VehicleNames)
     /* 3168 00890AE8 0E000724 */  addiu      $a3, $zero, 0xE
-    /* 316C 00890AEC E497050C */  jal        func_00165F90
+    /* 316C 00890AEC E497050C */  jal        FindExactWord__16cHandlingDataMgrFPcPcii
     /* 3170 00890AF0 D2000824 */   addiu     $t0, $zero, 0xD2
     /* 3174 00890AF4 46FF4424 */  addiu      $a0, $v0, -0xBA
     /* 3178 00890AF8 14BB0134 */  ori        $at, $zero, 0xBB14
@@ -429,12 +429,12 @@ glabel func_008907C0
     /* 3408 00890D88 08006000 */  jr         $v1
     /* 340C 00890D8C 00000000 */   nop
   jlabel .L00890D90
-    /* 3410 00890D90 5F00063C */  lui        $a2, %hi(D_005F7E10)
+    /* 3410 00890D90 5F00063C */  lui        $a2, %hi(VehicleNames)
     /* 3414 00890D94 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3418 00890D98 2D284000 */  daddu      $a1, $v0, $zero
-    /* 341C 00890D9C 107EC624 */  addiu      $a2, $a2, %lo(D_005F7E10)
+    /* 341C 00890D9C 107EC624 */  addiu      $a2, $a2, %lo(VehicleNames)
     /* 3420 00890DA0 0E000724 */  addiu      $a3, $zero, 0xE
-    /* 3424 00890DA4 E497050C */  jal        func_00165F90
+    /* 3424 00890DA4 E497050C */  jal        FindExactWord__16cHandlingDataMgrFPcPcii
     /* 3428 00890DA8 D2000824 */   addiu     $t0, $zero, 0xD2
     /* 342C 00890DAC 2D884000 */  daddu      $s1, $v0, $zero
     /* 3430 00890DB0 FF004530 */  andi       $a1, $v0, 0xFF
@@ -1129,12 +1129,12 @@ glabel func_008907C0
     /* 3E18 00891798 08006000 */  jr         $v1
     /* 3E1C 0089179C 00000000 */   nop
   jlabel .L008917A0
-    /* 3E20 008917A0 5F00063C */  lui        $a2, %hi(D_005F7E10)
+    /* 3E20 008917A0 5F00063C */  lui        $a2, %hi(VehicleNames)
     /* 3E24 008917A4 2D20A002 */  daddu      $a0, $s5, $zero
     /* 3E28 008917A8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3E2C 008917AC 107EC624 */  addiu      $a2, $a2, %lo(D_005F7E10)
+    /* 3E2C 008917AC 107EC624 */  addiu      $a2, $a2, %lo(VehicleNames)
     /* 3E30 008917B0 0E000724 */  addiu      $a3, $zero, 0xE
-    /* 3E34 008917B4 E497050C */  jal        func_00165F90
+    /* 3E34 008917B4 E497050C */  jal        FindExactWord__16cHandlingDataMgrFPcPcii
     /* 3E38 008917B8 D2000824 */   addiu     $t0, $zero, 0xD2
     /* 3E3C 008917BC C0180200 */  sll        $v1, $v0, 3
     /* 3E40 008917C0 23186200 */  subu       $v1, $v1, $v0

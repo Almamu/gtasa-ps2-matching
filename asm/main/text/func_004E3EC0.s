@@ -126,7 +126,7 @@ glabel func_004E3EC0
     /* 3E41E0 004E4060 00000000 */   nop
     /* 3E41E4 004E4064 B404028E */  lw         $v0, 0x4B4($s0)
     /* 3E41E8 004E4068 04000524 */  addiu      $a1, $zero, 0x4
-    /* 3E41EC 004E406C C07F110C */  jal        func_0045FF00
+    /* 3E41EC 004E406C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 3E41F0 004E4070 04004424 */   addiu     $a0, $v0, 0x4
     /* 3E41F4 004E4074 3F004014 */  bnez       $v0, .L004E4174
     /* 3E41F8 004E4078 00000000 */   nop

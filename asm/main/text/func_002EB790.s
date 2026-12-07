@@ -35,7 +35,7 @@ glabel func_002EB790
     /* 1EB964 002EB7E4 3F140200 */  dsra32     $v0, $v0, 16
     /* 1EB968 002EB7E8 03004018 */  blez       $v0, .L002EB7F8
     /* 1EB96C 002EB7EC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1EB970 002EB7F0 3806040C */  jal        func_001018E0
+    /* 1EB970 002EB7F0 3806040C */  jal        __dl__FPv
     /* 1EB974 002EB7F4 00000000 */   nop
   .L002EB7F8:
     /* 1EB978 002EB7F8 2D102002 */  daddu      $v0, $s1, $zero

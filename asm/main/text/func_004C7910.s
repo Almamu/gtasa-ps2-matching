@@ -36,11 +36,11 @@ glabel func_004C7910
     /* 3C7AE8 004C7968 2C00238E */  lw         $v1, 0x2C($s1)
     /* 3C7AEC 004C796C 08006010 */  beqz       $v1, .L004C7990
     /* 3C7AF0 004C7970 80C0023C */   lui       $v0, (0xC0800000 >> 16)
-    /* 3C7AF4 004C7974 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 3C7AF4 004C7974 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3C7AF8 004C7978 180062AC */  sw         $v0, 0x18($v1)
-    /* 3C7AFC 004C797C D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
+    /* 3C7AFC 004C797C D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3C7B00 004C7980 2C00248E */  lw         $a0, 0x2C($s1)
-    /* 3C7B04 004C7984 C82A040C */  jal        func_0010AB20
+    /* 3C7B04 004C7984 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3C7B08 004C7988 2D300000 */   daddu     $a2, $zero, $zero
     /* 3C7B0C 004C798C 2C0020AE */  sw         $zero, 0x2C($s1)
   .L004C7990:

@@ -114,7 +114,7 @@ glabel func_0042E5B0
     /* 32E8A8 0042E728 2D284000 */  daddu      $a1, $v0, $zero
     /* 32E8AC 0042E72C 04000624 */  addiu      $a2, $zero, 0x4
     /* 32E8B0 0042E730 2D380000 */  daddu      $a3, $zero, $zero
-    /* 32E8B4 0042E734 9C7E110C */  jal        func_0045FA70
+    /* 32E8B4 0042E734 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 32E8B8 0042E738 04006424 */   addiu     $a0, $v1, 0x4
   .L0042E73C:
     /* 32E8BC 0042E73C 2D102002 */  daddu      $v0, $s1, $zero

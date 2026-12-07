@@ -36,7 +36,7 @@ glabel func_003047C0
     /* 20499C 0030481C 00000000 */  nop
   .L00304820:
     /* 2049A0 00304820 0000248E */  lw         $a0, 0x0($s1)
-    /* 2049A4 00304824 2C04050C */  jal        func_001410B0
+    /* 2049A4 00304824 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 2049A8 00304828 01000524 */   addiu     $a1, $zero, 0x1
     /* 2049AC 0030482C 0C00528C */  lw         $s2, 0xC($v0)
     /* 2049B0 00304830 7C00033C */  lui        $v1, %hi(D_007C3D70)
@@ -52,22 +52,22 @@ glabel func_003047C0
     /* 2049D8 00304858 24106200 */  and        $v0, $v1, $v0
     /* 2049DC 0030485C 44050B0C */  jal        func_002C1510
     /* 2049E0 00304860 FF005330 */   andi      $s3, $v0, 0xFF
-    /* 2049E4 00304864 800F0B0C */  jal        func_002C3E00
+    /* 2049E4 00304864 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 2049E8 00304868 2D200000 */   daddu     $a0, $zero, $zero
     /* 2049EC 0030486C 0000248E */  lw         $a0, 0x0($s1)
-    /* 2049F0 00304870 2C04050C */  jal        func_001410B0
+    /* 2049F0 00304870 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 2049F4 00304874 01000524 */   addiu     $a1, $zero, 0x1
     /* 2049F8 00304878 1000438C */  lw         $v1, 0x10($v0)
     /* 2049FC 0030487C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 204A00 00304880 09006210 */  beq        $v1, $v0, .L003048A8
     /* 204A04 00304884 00000000 */   nop
     /* 204A08 00304888 0000248E */  lw         $a0, 0x0($s1)
-    /* 204A0C 0030488C 2C04050C */  jal        func_001410B0
+    /* 204A0C 0030488C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 204A10 00304890 01000524 */   addiu     $a1, $zero, 0x1
     /* 204A14 00304894 1000448C */  lw         $a0, 0x10($v0)
     /* 204A18 00304898 44050B0C */  jal        func_002C1510
     /* 204A1C 0030489C 2D280000 */   daddu     $a1, $zero, $zero
-    /* 204A20 003048A0 800F0B0C */  jal        func_002C3E00
+    /* 204A20 003048A0 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 204A24 003048A4 2D200000 */   daddu     $a0, $zero, $zero
   .L003048A8:
     /* 204A28 003048A8 08006232 */  andi       $v0, $s3, 0x8

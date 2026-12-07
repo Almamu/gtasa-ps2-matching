@@ -51,7 +51,7 @@ glabel func_002CD700
   .L002CD790:
     /* 1CD910 002CD790 1D006014 */  bnez       $v1, .L002CD808
     /* 1CD914 002CD794 00000000 */   nop
-    /* 1CD918 002CD798 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* 1CD918 002CD798 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1CD91C 002CD79C 3F004230 */  andi       $v0, $v0, 0x3F
     /* 1CD920 002CD7A0 09004014 */  bnez       $v0, .L002CD7C8
     /* 1CD924 002CD7A4 6A00043C */   lui       $a0, %hi(D_006A29E0)

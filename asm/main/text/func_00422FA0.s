@@ -33,11 +33,11 @@ glabel func_00422FA0
     /* 32316C 00422FEC 43004310 */  beq        $v0, $v1, .L004230FC
     /* 323170 00422FF0 00000000 */   nop
     /* 323174 00422FF4 1800248E */  lw         $a0, 0x18($s1)
-    /* 323178 00422FF8 3409040C */  jal        func_001024D0
+    /* 323178 00422FF8 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 32317C 00422FFC 91000524 */   addiu     $a1, $zero, 0x91
     /* 323180 00423000 1800248E */  lw         $a0, 0x18($s1)
     /* 323184 00423004 2D984000 */  daddu      $s3, $v0, $zero
-    /* 323188 00423008 3409040C */  jal        func_001024D0
+    /* 323188 00423008 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 32318C 0042300C 92000524 */   addiu     $a1, $zero, 0x92
     /* 323190 00423010 0A006012 */  beqz       $s3, .L0042303C
     /* 323194 00423014 00000000 */   nop

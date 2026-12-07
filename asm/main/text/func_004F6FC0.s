@@ -181,7 +181,7 @@ glabel func_004F6FC0
     /* 3F73C0 004F7240 00000000 */   nop
     /* 3F73C4 004F7244 04008010 */  beqz       $a0, .L004F7258
     /* 3F73C8 004F7248 2D280002 */   daddu     $a1, $s0, $zero
-    /* 3F73CC 004F724C 10AF0B0C */  jal        func_002EBC40
+    /* 3F73CC 004F724C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3F73D0 004F7250 00000000 */   nop
     /* 3F73D4 004F7254 00000000 */  nop
   .L004F7258:

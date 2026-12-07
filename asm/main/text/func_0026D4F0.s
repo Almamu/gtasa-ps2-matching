@@ -51,17 +51,17 @@ glabel func_0026D4F0
     /* 16D700 0026D580 F08581C7 */  lwc1       $f1, %gp_rel(D_006637E0)($gp)
     /* 16D704 0026D584 80150046 */  add.s      $f22, $f2, $f0
     /* 16D708 0026D588 000D1646 */  add.s      $f20, $f1, $f22
-    /* 16D70C 0026D58C CEEB140C */  jal        func_0053AF38
+    /* 16D70C 0026D58C CEEB140C */  jal        cosf
     /* 16D710 0026D590 06A30046 */   mov.s     $f12, $f20
     /* 16D714 0026D594 06A30046 */  mov.s      $f12, $f20
-    /* 16D718 0026D598 9AEC140C */  jal        func_0053B268
+    /* 16D718 0026D598 9AEC140C */  jal        sinf
     /* 16D71C 0026D59C 46050046 */   mov.s     $f21, $f0
     /* 16D720 0026D5A0 FF000524 */  addiu      $a1, $zero, 0xFF
     /* 16D724 0026D5A4 3C00A427 */  addiu      $a0, $sp, 0x3C
     /* 16D728 0026D5A8 06050046 */  mov.s      $f20, $f0
     /* 16D72C 0026D5AC 2D30A000 */  daddu      $a2, $a1, $zero
     /* 16D730 0026D5B0 2D38A000 */  daddu      $a3, $a1, $zero
-    /* 16D734 0026D5B4 2C950A0C */  jal        func_002A54B0
+    /* 16D734 0026D5B4 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 16D738 0026D5B8 2D40A000 */   daddu     $t0, $a1, $zero
     /* 16D73C 0026D5BC 8841023C */  lui        $v0, (0x41880000 >> 16)
     /* 16D740 0026D5C0 7000043C */  lui        $a0, %hi(D_00703B7C)

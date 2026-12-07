@@ -60,7 +60,7 @@ glabel func_0088F530
     /* 1C68 0088F5E8 4C2F0A0C */  jal        func_0028BD30
     /* 1C6C 0088F5EC 2C01A48F */   lw        $a0, 0x12C($sp)
     /* 1C70 0088F5F0 2D884000 */  daddu      $s1, $v0, $zero
-    /* 1C74 0088F5F4 A858130C */  jal        func_004D62A0
+    /* 1C74 0088F5F4 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 1C78 0088F5F8 F000A427 */   addiu     $a0, $sp, 0xF0
     /* 1C7C 0088F5FC 040022AE */  sw         $v0, 0x4($s1)
     /* 1C80 0088F600 2D202002 */  daddu      $a0, $s1, $zero
@@ -284,7 +284,7 @@ glabel func_0088F530
   .L0088F928:
     /* 1FA8 0088F928 6900043C */  lui        $a0, %hi(D_0068ACF0)
     /* 1FAC 0088F92C F0AC8424 */  addiu      $a0, $a0, %lo(D_0068ACF0)
-    /* 1FB0 0088F930 2098050C */  jal        func_00166080
+    /* 1FB0 0088F930 2098050C */  jal        GetHandlingId__16cHandlingDataMgrFPCc
     /* 1FB4 0088F934 C000A527 */   addiu     $a1, $sp, 0xC0
     /* 1FB8 0088F938 4A0022A6 */  sh         $v0, 0x4A($s1)
     /* 1FBC 0088F93C 8000A427 */  addiu      $a0, $sp, 0x80

@@ -19,7 +19,7 @@ glabel func_00658430
     /* 5585C8 00658448 60BEA524 */  addiu      $a1, $a1, %lo(func_0012BE60)
     /* 5585CC 0065844C C0BEC624 */  addiu      $a2, $a2, %lo(func_0012BEC0)
     /* 5585D0 00658450 30000724 */  addiu      $a3, $zero, 0x30
-    /* 5585D4 00658454 1859150C */  jal        func_00556460
+    /* 5585D4 00658454 1859150C */  jal        __construct_array
     /* 5585D8 00658458 04000824 */   addiu     $t0, $zero, 0x4
     /* 5585DC 0065845C 6900043C */  lui        $a0, %hi(D_00697490)
     /* 5585E0 00658460 98AF040C */  jal        func_0012BE60

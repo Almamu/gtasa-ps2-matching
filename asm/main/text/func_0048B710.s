@@ -35,7 +35,7 @@ glabel func_0048B710
     /* 38B8E4 0048B764 9C05040C */  jal        func_00101670
     /* 38B8E8 0048B768 080030A6 */   sh        $s0, 0x8($s1)
     /* 38B8EC 0048B76C 80201000 */  sll        $a0, $s0, 2
-    /* 38B8F0 0048B770 7801040C */  jal        func_001005E0
+    /* 38B8F0 0048B770 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 38B8F4 0048B774 2D280000 */   daddu     $a1, $zero, $zero
     /* 38B8F8 0048B778 B005040C */  jal        func_001016C0
     /* 38B8FC 0048B77C 040022AE */   sw        $v0, 0x4($s1)
@@ -92,8 +92,8 @@ glabel func_0048B710
     /* 38B9BC 0048B83C 00000000 */  nop
   .L0048B840:
     /* 38B9C0 0048B840 3C138427 */  addiu      $a0, $gp, %gp_rel(D_0066C52C)
-    /* 38B9C4 0048B844 40138527 */  addiu      $a1, $gp, %gp_rel(D_0066C530)
-    /* 38B9C8 0048B848 BC2B120C */  jal        func_0048AEF0
+    /* 38B9C4 0048B844 40138527 */  addiu      $a1, $gp, %gp_rel(m_CloseColEntListHead__9CPlantMgr)
+    /* 38B9C8 0048B848 BC2B120C */  jal        MoveColEntToList__9CPlantMgrFPP17CPlantColEntEntryPP17CPlantColEntEntryP17CPlantColEntEntry
     /* 38B9CC 0048B84C 2D302002 */   daddu     $a2, $s1, $zero
     /* 38B9D0 0048B850 03000010 */  b          .L0048B860
     /* 38B9D4 0048B854 2D102002 */   daddu     $v0, $s1, $zero

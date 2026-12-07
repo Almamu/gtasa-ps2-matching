@@ -40,7 +40,7 @@ glabel func_001DF210
     /* DF3F4 001DF274 6080090C */  jal        func_00260180
     /* DF3F8 001DF278 00000000 */   nop
     /* DF3FC 001DF27C 1400258E */  lw         $a1, 0x14($s1)
-    /* DF400 001DF280 EC7E090C */  jal        func_0025FBB0
+    /* DF400 001DF280 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* DF404 001DF284 04002426 */   addiu     $a0, $s1, 0x4
   .L001DF288:
     /* DF408 001DF288 1400238E */  lw         $v1, 0x14($s1)
@@ -103,7 +103,7 @@ glabel func_001DF210
     /* DF4D8 001DF358 040040C4 */  lwc1       $f0, 0x4($v0)
     /* DF4DC 001DF35C F80301C6 */  lwc1       $f1, 0x3F8($s0)
     /* DF4E0 001DF360 011B0246 */  sub.s      $f12, $f3, $f2
-    /* DF4E4 001DF364 8014090C */  jal        func_00245200
+    /* DF4E4 001DF364 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DF4E8 001DF368 410B0046 */   sub.s     $f13, $f1, $f0
     /* DF4EC 001DF36C 2404038E */  lw         $v1, 0x424($s0)
     /* DF4F0 001DF370 1400628C */  lw         $v0, 0x14($v1)
@@ -345,7 +345,7 @@ glabel func_001DF210
     /* DF82C 001DF6AC 1000A314 */  bne        $a1, $v1, .L001DF6F0
     /* DF830 001DF6B0 00000000 */   nop
     /* DF834 001DF6B4 B404C28C */  lw         $v0, 0x4B4($a2)
-    /* DF838 001DF6B8 E07E110C */  jal        func_0045FB80
+    /* DF838 001DF6B8 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* DF83C 001DF6BC 04004424 */   addiu     $a0, $v0, 0x4
     /* DF840 001DF6C0 2D884000 */  daddu      $s1, $v0, $zero
     /* DF844 001DF6C4 0A002012 */  beqz       $s1, .L001DF6F0

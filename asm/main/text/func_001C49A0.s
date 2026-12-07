@@ -10,7 +10,7 @@
 nonmatching func_001C49A0, 0x8
 
 glabel func_001C49A0
-    /* C4B20 001C49A0 CEEB1408 */  j          func_0053AF38
+    /* C4B20 001C49A0 CEEB1408 */  j          cosf
     /* C4B24 001C49A4 00000000 */   nop
 endlabel func_001C49A0
     /* C4B28 001C49A8 00000000 */  nop

@@ -19,7 +19,7 @@ glabel func_0041FE20
     /* 31FFB8 0041FE38 00000000 */   nop
     /* 31FFBC 0041FE3C 03008010 */  beqz       $a0, .L0041FE4C
     /* 31FFC0 0041FE40 10000526 */   addiu     $a1, $s0, 0x10
-    /* 31FFC4 0041FE44 10AF0B0C */  jal        func_002EBC40
+    /* 31FFC4 0041FE44 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 31FFC8 0041FE48 00000000 */   nop
   .L0041FE4C:
     /* 31FFCC 0041FE4C 100000AE */  sw         $zero, 0x10($s0)

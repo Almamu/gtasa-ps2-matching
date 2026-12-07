@@ -22,7 +22,7 @@ glabel func_0050AE60
     /* 40B004 0050AE84 1000B17F */  sq         $s1, 0x10($sp)
     /* 40B008 0050AE88 E0390B0C */  jal        func_002CE780
     /* 40B00C 0050AE8C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 40B010 0050AE90 800F0B0C */  jal        func_002C3E00
+    /* 40B010 0050AE90 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 40B014 0050AE94 2D200000 */   daddu     $a0, $zero, $zero
     /* 40B018 0050AE98 360080A2 */  sb         $zero, 0x36($s4)
     /* 40B01C 0050AE9C 9400B127 */  addiu      $s1, $sp, 0x94
@@ -37,7 +37,7 @@ glabel func_0050AE60
     /* 40B040 0050AEC0 6080090C */  jal        func_00260180
     /* 40B044 0050AEC4 00000000 */   nop
     /* 40B048 0050AEC8 1400458E */  lw         $a1, 0x14($s2)
-    /* 40B04C 0050AECC EC7E090C */  jal        func_0025FBB0
+    /* 40B04C 0050AECC EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 40B050 0050AED0 04004426 */   addiu     $a0, $s2, 0x4
     /* 40B054 0050AED4 00000000 */  nop
   .L0050AED8:
@@ -209,7 +209,7 @@ glabel func_0050AE60
     /* 40B2C0 0050B140 04000624 */  addiu      $a2, $zero, 0x4
     /* 40B2C4 0050B144 2D380000 */  daddu      $a3, $zero, $zero
     /* 40B2C8 0050B148 B404628C */  lw         $v0, 0x4B4($v1)
-    /* 40B2CC 0050B14C 9C7E110C */  jal        func_0045FA70
+    /* 40B2CC 0050B14C 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 40B2D0 0050B150 04004424 */   addiu     $a0, $v0, 0x4
     /* 40B2D4 0050B154 00000000 */  nop
   .L0050B158:

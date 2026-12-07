@@ -32,7 +32,7 @@ glabel func_001DC6F0
   .L001DC730:
     /* DC8B0 001DC730 040041C4 */  lwc1       $f1, 0x4($v0)
     /* DC8B4 001DC734 F80300C6 */  lwc1       $f0, 0x3F8($s0)
-    /* DC8B8 001DC738 8014090C */  jal        func_00245200
+    /* DC8B8 001DC738 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DC8BC 001DC73C 41030146 */   sub.s     $f13, $f0, $f1
     /* DC8C0 001DC740 1C0A00E6 */  swc1       $f0, 0xA1C($s0)
     /* DC8C4 001DC744 846D070C */  jal        func_001DB610

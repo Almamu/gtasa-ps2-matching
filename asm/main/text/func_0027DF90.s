@@ -25,7 +25,7 @@ glabel func_0027DF90
     /* 17E140 0027DFC0 03000010 */  b          .L0027DFD0
     /* 17E144 0027DFC4 00000000 */   nop
   .L0027DFC8:
-    /* 17E148 0027DFC8 C47E090C */  jal        func_0025FB10
+    /* 17E148 0027DFC8 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 17E14C 0027DFCC 04000426 */   addiu     $a0, $s0, 0x4
   .L0027DFD0:
     /* 17E150 0027DFD0 1CBD080C */  jal        func_0022F470

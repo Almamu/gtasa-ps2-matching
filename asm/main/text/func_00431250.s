@@ -139,7 +139,7 @@ glabel func_00431250
     /* 331598 00431418 00000000 */   nop
     /* 33159C 0043141C 03008010 */  beqz       $a0, .L0043142C
     /* 3315A0 00431420 0C004526 */   addiu     $a1, $s2, 0xC
-    /* 3315A4 00431424 10AF0B0C */  jal        func_002EBC40
+    /* 3315A4 00431424 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3315A8 00431428 00000000 */   nop
   .L0043142C:
     /* 3315AC 0043142C CC05228E */  lw         $v0, 0x5CC($s1)

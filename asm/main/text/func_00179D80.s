@@ -163,7 +163,7 @@ glabel func_00179D80
     /* 7A134 00179FB4 02000224 */  addiu      $v0, $zero, 0x2
     /* 7A138 00179FB8 27006214 */  bne        $v1, $v0, .L0017A058
     /* 7A13C 00179FBC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 7A140 00179FC0 5CFD040C */  jal        func_0013F570
+    /* 7A140 00179FC0 5CFD040C */  jal        IsLockedOn__14CWeaponEffectsFi
     /* 7A144 00179FC4 2D200000 */   daddu     $a0, $zero, $zero
     /* 7A148 00179FC8 20004010 */  beqz       $v0, .L0017A04C
     /* 7A14C 00179FCC 00000000 */   nop

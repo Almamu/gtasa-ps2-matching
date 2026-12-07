@@ -568,7 +568,7 @@ glabel func_00444620
     /* 344FA8 00444E28 01000146 */  sub.s      $f0, $f0, $f1
     /* 344FAC 00444E2C 000040E6 */  swc1       $f0, 0x0($s2)
     /* 344FB0 00444E30 1400068E */  lw         $a2, 0x14($s0)
-    /* 344FB4 00444E34 5040040C */  jal        func_00110140
+    /* 344FB4 00444E34 5040040C */  jal        Multiply3x3__FRC7CVectorRC7CMatrix
     /* 344FB8 00444E38 F000A527 */   addiu     $a1, $sp, 0xF0
     /* 344FBC 00444E3C 9000A1C7 */  lwc1       $f1, 0x90($sp)
     /* 344FC0 00444E40 9400A0C7 */  lwc1       $f0, 0x94($sp)

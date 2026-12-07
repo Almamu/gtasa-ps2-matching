@@ -24,19 +24,19 @@ glabel func_00404810
     /* 3049BC 0040483C 3A008290 */  lbu        $v0, 0x3A($a0)
     /* 3049C0 00404840 07004010 */  beqz       $v0, .L00404860
     /* 3049C4 00404844 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3049C8 00404848 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 3049C8 00404848 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 3049CC 0040484C CCEB130C */  jal        func_004FAF30
-    /* 3049D0 00404850 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 3049D0 00404850 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 3049D4 00404854 02004014 */  bnez       $v0, .L00404860
     /* 3049D8 00404858 00000000 */   nop
     /* 3049DC 0040485C 3A0020A2 */  sb         $zero, 0x3A($s1)
   .L00404860:
     /* 3049E0 00404860 39002292 */  lbu        $v0, 0x39($s1)
     /* 3049E4 00404864 08004010 */  beqz       $v0, .L00404888
-    /* 3049E8 00404868 8600043C */   lui       $a0, %hi(D_00863B20)
+    /* 3049E8 00404868 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 3049EC 0040486C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3049F0 00404870 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
-    /* 3049F4 00404874 CCEC130C */  jal        func_004FB330
+    /* 3049F0 00404870 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
+    /* 3049F4 00404874 CCEC130C */  jal        IsArmPointing__16IKChainManager_cFiP4CPed
     /* 3049F8 00404878 2D300002 */   daddu     $a2, $s0, $zero
     /* 3049FC 0040487C 02004014 */  bnez       $v0, .L00404888
     /* 304A00 00404880 00000000 */   nop
@@ -65,7 +65,7 @@ glabel func_00404810
     /* 304A54 004048D4 6868060C */  jal        func_0019A1A0
     /* 304A58 004048D8 2D200002 */   daddu     $a0, $s0, $zero
     /* 304A5C 004048DC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 304A60 004048E0 2C04050C */  jal        func_001410B0
+    /* 304A60 004048E0 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 304A64 004048E4 2D284000 */   daddu     $a1, $v0, $zero
     /* 304A68 004048E8 300022AE */  sw         $v0, 0x30($s1)
     /* 304A6C 004048EC 3000228E */  lw         $v0, 0x30($s1)
@@ -104,7 +104,7 @@ glabel func_00404810
     /* 304AE0 00404960 6868060C */  jal        func_0019A1A0
     /* 304AE4 00404964 2D200002 */   daddu     $a0, $s0, $zero
     /* 304AE8 00404968 2D206002 */  daddu      $a0, $s3, $zero
-    /* 304AEC 0040496C 2C04050C */  jal        func_001410B0
+    /* 304AEC 0040496C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 304AF0 00404970 2D284000 */   daddu     $a1, $v0, $zero
     /* 304AF4 00404974 08004212 */  beq        $s2, $v0, .L00404998
     /* 304AF8 00404978 00000000 */   nop
@@ -159,7 +159,7 @@ glabel func_00404810
     /* 304BA8 00404A28 36080046 */  c.le.s     $f1, $f0
     /* 304BAC 00404A2C 08000145 */  bc1t       .L00404A50
     /* 304BB0 00404A30 00000000 */   nop
-    /* 304BB4 00404A34 40098DC7 */  lwc1       $f13, %gp_rel(D_0066BB30)($gp)
+    /* 304BB4 00404A34 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 304BB8 00404A38 16ED140C */  jal        func_0053B458
     /* 304BBC 00404A3C 60CD8CC7 */   lwc1      $f12, %gp_rel(D_00667F50)($gp)
     /* 304BC0 00404A40 B804028E */  lw         $v0, 0x4B8($s0)
@@ -249,10 +249,10 @@ glabel func_00404810
     /* 304CEC 00404B6C 00000000 */   nop
     /* 304CF0 00404B70 2C00248E */  lw         $a0, 0x2C($s1)
     /* 304CF4 00404B74 04008010 */  beqz       $a0, .L00404B88
-    /* 304CF8 00404B78 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 304CF8 00404B78 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 304CFC 00404B7C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 304D00 00404B80 C82A040C */  jal        func_0010AB20
-    /* 304D04 00404B84 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 304D00 00404B80 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 304D04 00404B84 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L00404B88:
     /* 304D08 00404B88 2D202002 */  daddu      $a0, $s1, $zero
     /* 304D0C 00404B8C 2D280002 */  daddu      $a1, $s0, $zero

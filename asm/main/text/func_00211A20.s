@@ -25,20 +25,20 @@ glabel func_00211A20
     /* 111BD0 00211A50 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 111BD4 00211A54 C6650046 */  mov.s      $f23, $f12
     /* 111BD8 00211A58 AC008CC4 */  lwc1       $f12, 0xAC($a0)
-    /* 111BDC 00211A5C 9AEC140C */  jal        func_0053B268
+    /* 111BDC 00211A5C 9AEC140C */  jal        sinf
     /* 111BE0 00211A60 2D80E000 */   daddu     $s0, $a3, $zero
     /* 111BE4 00211A64 AC006CC6 */  lwc1       $f12, 0xAC($s3)
-    /* 111BE8 00211A68 CEEB140C */  jal        func_0053AF38
+    /* 111BE8 00211A68 CEEB140C */  jal        cosf
     /* 111BEC 00211A6C 46050046 */   mov.s     $f21, $f0
     /* 111BF0 00211A70 06050046 */  mov.s      $f20, $f0
-    /* 111BF4 00211A74 9AEC140C */  jal        func_0053B268
+    /* 111BF4 00211A74 9AEC140C */  jal        sinf
     /* 111BF8 00211A78 06BB0046 */   mov.s     $f12, $f23
     /* 111BFC 00211A7C 07000046 */  neg.s      $f0, $f0
     /* 111C00 00211A80 AC006CC6 */  lwc1       $f12, 0xAC($s3)
-    /* 111C04 00211A84 CEEB140C */  jal        func_0053AF38
+    /* 111C04 00211A84 CEEB140C */  jal        cosf
     /* 111C08 00211A88 82051446 */   mul.s     $f22, $f0, $f20
     /* 111C0C 00211A8C 06BB0046 */  mov.s      $f12, $f23
-    /* 111C10 00211A90 CEEB140C */  jal        func_0053AF38
+    /* 111C10 00211A90 CEEB140C */  jal        cosf
     /* 111C14 00211A94 06050046 */   mov.s     $f20, $f0
     /* 111C18 00211A98 07000046 */  neg.s      $f0, $f0
     /* 111C1C 00211A9C E000A427 */  addiu      $a0, $sp, 0xE0

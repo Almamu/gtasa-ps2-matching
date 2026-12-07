@@ -181,7 +181,7 @@ glabel func_003C2ED8
     /* 2C32BC 003C313C 20001026 */   addiu     $s0, $s0, 0x20
     /* 2C32C0 003C3140 0000648E */  lw         $a0, 0x0($s3)
     /* 2C32C4 003C3144 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2C32C8 003C3148 96D40C0C */  jal        func_00335258
+    /* 2C32C8 003C3148 96D40C0C */  jal        RwMatrixMultiply
     /* 2C32CC 003C314C 2D284000 */   daddu     $a1, $v0, $zero
     /* 2C32D0 003C3150 7000B027 */  addiu      $s0, $sp, 0x70
     /* 2C32D4 003C3154 02000224 */  addiu      $v0, $zero, 0x2

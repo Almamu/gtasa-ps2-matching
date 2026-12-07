@@ -20,7 +20,7 @@ glabel func_004FA5B0
     /* 3FA74C 004FA5CC 2D804002 */  daddu      $s0, $s2, $zero
   .L004FA5D0:
     /* 3FA750 004FA5D0 0C0B4426 */  addiu      $a0, $s2, 0xB0C
-    /* 3FA754 004FA5D4 DC4F0F0C */  jal        func_003D3F70
+    /* 3FA754 004FA5D4 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3FA758 004FA5D8 2D280002 */   daddu     $a1, $s0, $zero
     /* 3FA75C 004FA5DC 01003126 */  addiu      $s1, $s1, 0x1
     /* 3FA760 004FA5E0 2000222A */  slti       $v0, $s1, 0x20

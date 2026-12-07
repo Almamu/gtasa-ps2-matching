@@ -51,7 +51,7 @@ glabel func_00890840
     /* 2F50 008908D0 2D284000 */  daddu      $a1, $v0, $zero
     /* 2F54 008908D4 908D8424 */  addiu      $a0, $a0, %lo(D_00898D90)
     /* 2F58 008908D8 A800A627 */  addiu      $a2, $sp, 0xA8
-    /* 2F5C 008908DC 80130C0C */  jal        func_00304E00
+    /* 2F5C 008908DC 80130C0C */  jal        FindItem__10CDirectoryFUiRUiRUi
     /* 2F60 008908E0 A400A727 */   addiu     $a3, $sp, 0xA4
     /* 2F64 008908E4 A800A58F */  lw         $a1, 0xA8($sp)
     /* 2F68 008908E8 E83A2426 */  addiu      $a0, $s1, 0x3AE8
@@ -77,7 +77,7 @@ glabel func_00890840
     /* 2FB0 00890930 09000010 */  b          .L00890958
     /* 2FB4 00890934 2D904000 */   daddu     $s2, $v0, $zero
   .L00890938:
-    /* 2FB8 00890938 A858130C */  jal        func_004D62A0
+    /* 2FB8 00890938 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2FBC 0089093C A4F5848F */   lw        $a0, -0xA5C($gp) /* Failed to symbolize address 0x0066A794 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2FC0 00890940 B800A58F */  lw         $a1, 0xB8($sp)
     /* 2FC4 00890944 2D204002 */  daddu      $a0, $s2, $zero
@@ -101,7 +101,7 @@ glabel func_00890840
     /* 3008 00890988 46050046 */  mov.s      $f21, $f0
     /* 300C 0089098C 00000000 */  nop
   .L00890990:
-    /* 3010 00890990 800F0B0C */  jal        func_002C3E00
+    /* 3010 00890990 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3014 00890994 01000424 */   addiu     $a0, $zero, 0x1
     /* 3018 00890998 0000708E */  lw         $s0, 0x0($s3)
     /* 301C 0089099C D0050C0C */  jal        func_00301740
@@ -128,7 +128,7 @@ glabel func_00890840
     /* 3068 008909E8 2D284000 */  daddu      $a1, $v0, $zero
     /* 306C 008909EC 908D8424 */  addiu      $a0, $a0, %lo(D_00898D90)
     /* 3070 008909F0 A000A627 */  addiu      $a2, $sp, 0xA0
-    /* 3074 008909F4 80130C0C */  jal        func_00304E00
+    /* 3074 008909F4 80130C0C */  jal        FindItem__10CDirectoryFUiRUiRUi
     /* 3078 008909F8 9C00A727 */   addiu     $a3, $sp, 0x9C
     /* 307C 008909FC A000A58F */  lw         $a1, 0xA0($sp)
     /* 3080 00890A00 E83A2426 */  addiu      $a0, $s1, 0x3AE8
@@ -183,7 +183,7 @@ glabel func_00890840
     /* 3138 00890AB8 46AB0046 */  mov.s      $f13, $f21
     /* 313C 00890ABC 644E220C */  jal        func_00893990
     /* 3140 00890AC0 86A30046 */   mov.s     $f14, $f20
-    /* 3144 00890AC4 64190D0C */  jal        func_00346590
+    /* 3144 00890AC4 64190D0C */  jal        RwTextureDestroy
     /* 3148 00890AC8 2D204002 */   daddu     $a0, $s2, $zero
     /* 314C 00890ACC 0A000010 */  b          .L00890AF8
     /* 3150 00890AD0 00000000 */   nop
@@ -201,7 +201,7 @@ glabel func_00890840
     /* 3178 00890AF8 BC00A28F */  lw         $v0, 0xBC($sp)
     /* 317C 00890AFC 4C060B0C */  jal        func_002C1930
     /* 3180 00890B00 E83A4424 */   addiu     $a0, $v0, 0x3AE8
-    /* 3184 00890B04 A858130C */  jal        func_004D62A0
+    /* 3184 00890B04 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 3188 00890B08 A8F5848F */   lw        $a0, -0xA58($gp) /* Failed to symbolize address 0x0066A798 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 318C 00890B0C B800A58F */  lw         $a1, 0xB8($sp)
     /* 3190 00890B10 2D304000 */  daddu      $a2, $v0, $zero
@@ -215,7 +215,7 @@ glabel func_00890840
     /* 31B0 00890B30 2D282002 */  daddu      $a1, $s1, $zero
     /* 31B4 00890B34 A4190D0C */  jal        func_00346690
     /* 31B8 00890B38 2D208002 */   daddu     $a0, $s4, $zero
-    /* 31BC 00890B3C 800F0B0C */  jal        func_002C3E00
+    /* 31BC 00890B3C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 31C0 00890B40 01000424 */   addiu     $a0, $zero, 0x1
     /* 31C4 00890B44 0800708E */  lw         $s0, 0x8($s3)
     /* 31C8 00890B48 D0050C0C */  jal        func_00301740
@@ -241,7 +241,7 @@ glabel func_00890840
     /* 3210 00890B90 2D284000 */  daddu      $a1, $v0, $zero
     /* 3214 00890B94 908D8424 */  addiu      $a0, $a0, %lo(D_00898D90)
     /* 3218 00890B98 9800A627 */  addiu      $a2, $sp, 0x98
-    /* 321C 00890B9C 80130C0C */  jal        func_00304E00
+    /* 321C 00890B9C 80130C0C */  jal        FindItem__10CDirectoryFUiRUiRUi
     /* 3220 00890BA0 9400A727 */   addiu     $a3, $sp, 0x94
     /* 3224 00890BA4 9800A58F */  lw         $a1, 0x98($sp)
     /* 3228 00890BA8 E83A2426 */  addiu      $a0, $s1, 0x3AE8
@@ -308,7 +308,7 @@ glabel func_00890840
     /* 3310 00890C90 00000000 */   nop
     /* 3314 00890C94 00000000 */  nop
   .L00890C98:
-    /* 3318 00890C98 A858130C */  jal        func_004D62A0
+    /* 3318 00890C98 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 331C 00890C9C ACF5848F */   lw        $a0, -0xA54($gp) /* Failed to symbolize address 0x0066A79C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3320 00890CA0 B800A58F */  lw         $a1, 0xB8($sp)
     /* 3324 00890CA4 2D304000 */  daddu      $a2, $v0, $zero
@@ -324,7 +324,7 @@ glabel func_00890840
     /* 3348 00890CC8 2D280002 */  daddu      $a1, $s0, $zero
     /* 334C 00890CCC A4190D0C */  jal        func_00346690
     /* 3350 00890CD0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3354 00890CD4 800F0B0C */  jal        func_002C3E00
+    /* 3354 00890CD4 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3358 00890CD8 01000424 */   addiu     $a0, $zero, 0x1
     /* 335C 00890CDC 0C00708E */  lw         $s0, 0xC($s3)
     /* 3360 00890CE0 21000012 */  beqz       $s0, .L00890D68
@@ -352,7 +352,7 @@ glabel func_00890840
     /* 33B0 00890D30 2D284000 */  daddu      $a1, $v0, $zero
     /* 33B4 00890D34 908D8424 */  addiu      $a0, $a0, %lo(D_00898D90)
     /* 33B8 00890D38 9000A627 */  addiu      $a2, $sp, 0x90
-    /* 33BC 00890D3C 80130C0C */  jal        func_00304E00
+    /* 33BC 00890D3C 80130C0C */  jal        FindItem__10CDirectoryFUiRUiRUi
     /* 33C0 00890D40 8C00A727 */   addiu     $a3, $sp, 0x8C
     /* 33C4 00890D44 9000A58F */  lw         $a1, 0x90($sp)
     /* 33C8 00890D48 E83A4426 */  addiu      $a0, $s2, 0x3AE8
@@ -365,7 +365,7 @@ glabel func_00890840
     /* 33E0 00890D60 23000010 */  b          .L00890DF0
     /* 33E4 00890D64 00000000 */   nop
   .L00890D68:
-    /* 33E8 00890D68 A858130C */  jal        func_004D62A0
+    /* 33E8 00890D68 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 33EC 00890D6C B0F5848F */   lw        $a0, -0xA50($gp) /* Failed to symbolize address 0x0066A7A0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 33F0 00890D70 A41A848F */  lw         $a0, 0x1AA4($gp) /* Failed to symbolize address 0x0066CC94 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 33F4 00890D74 D0050C0C */  jal        func_00301740
@@ -392,7 +392,7 @@ glabel func_00890840
     /* 3440 00890DC0 2D284000 */  daddu      $a1, $v0, $zero
     /* 3444 00890DC4 908D8424 */  addiu      $a0, $a0, %lo(D_00898D90)
     /* 3448 00890DC8 8800A627 */  addiu      $a2, $sp, 0x88
-    /* 344C 00890DCC 80130C0C */  jal        func_00304E00
+    /* 344C 00890DCC 80130C0C */  jal        FindItem__10CDirectoryFUiRUiRUi
     /* 3450 00890DD0 8400A727 */   addiu     $a3, $sp, 0x84
     /* 3454 00890DD4 8800A58F */  lw         $a1, 0x88($sp)
     /* 3458 00890DD8 E83A4426 */  addiu      $a0, $s2, 0x3AE8

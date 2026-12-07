@@ -21,7 +21,7 @@ glabel func_003D2FC0
     /* 2D3160 003D2FE0 3F140200 */  dsra32     $v0, $v0, 16
     /* 2D3164 003D2FE4 04004018 */  blez       $v0, .L003D2FF8
     /* 2D3168 003D2FE8 000003AE */   sw        $v1, 0x0($s0)
-    /* 2D316C 003D2FEC 3806040C */  jal        func_001018E0
+    /* 2D316C 003D2FEC 3806040C */  jal        __dl__FPv
     /* 2D3170 003D2FF0 00000000 */   nop
     /* 2D3174 003D2FF4 00000000 */  nop
   .L003D2FF8:

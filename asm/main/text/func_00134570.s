@@ -93,7 +93,7 @@ glabel func_00134570
     /* 34810 00134690 040023AE */  sw         $v1, 0x4($s1)
     /* 34814 00134694 0000248E */  lw         $a0, 0x0($s1)
     /* 34818 00134698 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 3481C 0013469C 2C04050C */  jal        func_001410B0
+    /* 3481C 0013469C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 34820 001346A0 2D284000 */   daddu     $a1, $v0, $zero
     /* 34824 001346A4 9C04050C */  jal        func_00141270
     /* 34828 001346A8 2D204000 */   daddu     $a0, $v0, $zero

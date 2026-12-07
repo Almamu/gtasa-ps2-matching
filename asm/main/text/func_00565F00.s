@@ -119,7 +119,7 @@ glabel func_00565F00
     /* 466204 00566084 2D280000 */  daddu      $a1, $zero, $zero
     /* 466208 00566088 2D300000 */  daddu      $a2, $zero, $zero
     /* 46620C 0056608C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 466210 00566090 2C950A0C */  jal        func_002A54B0
+    /* 466210 00566090 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 466214 00566094 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 466218 00566098 E4A20A0C */  jal        func_002A8B90
     /* 46621C 0056609C 4C00A427 */   addiu     $a0, $sp, 0x4C

@@ -11,7 +11,7 @@ nonmatching func_004F8BE0, 0xC
 
 glabel func_004F8BE0
     /* 3F8D60 004F8BE0 2C00A4AC */  sw         $a0, 0x2C($a1)
-    /* 3F8D64 004F8BE4 DC4F0F08 */  j          func_003D3F70
+    /* 3F8D64 004F8BE4 DC4F0F08 */  j          AddItem__6List_cFP10ListItem_c
     /* 3F8D68 004F8BE8 30008424 */   addiu     $a0, $a0, 0x30
 endlabel func_004F8BE0
     /* 3F8D6C 004F8BEC 00000000 */  nop

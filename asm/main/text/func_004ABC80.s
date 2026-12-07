@@ -28,7 +28,7 @@ glabel func_004ABC80
     /* 3ABE3C 004ABCBC 2D286000 */  daddu      $a1, $v1, $zero
     /* 3ABE40 004ABCC0 19006BA0 */  sb         $t3, 0x19($v1)
     /* 3ABE44 004ABCC4 1000A293 */  lbu        $v0, 0x10($sp)
-    /* 3ABE48 004ABCC8 DC4F0F0C */  jal        func_003D3F70
+    /* 3ABE48 004ABCC8 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3ABE4C 004ABCCC 1A0062A0 */   sb        $v0, 0x1A($v1)
     /* 3ABE50 004ABCD0 03000010 */  b          .L004ABCE0
     /* 3ABE54 004ABCD4 01000224 */   addiu     $v0, $zero, 0x1

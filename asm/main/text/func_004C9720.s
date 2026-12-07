@@ -351,7 +351,7 @@ glabel func_004C9720
     /* 3C9D74 004C9BF4 6080090C */  jal        func_00260180
     /* 3C9D78 004C9BF8 00000000 */   nop
     /* 3C9D7C 004C9BFC 1400258E */  lw         $a1, 0x14($s1)
-    /* 3C9D80 004C9C00 EC7E090C */  jal        func_0025FBB0
+    /* 3C9D80 004C9C00 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3C9D84 004C9C04 04002426 */   addiu     $a0, $s1, 0x4
   .L004C9C08:
     /* 3C9D88 004C9C08 1400258E */  lw         $a1, 0x14($s1)

@@ -17,7 +17,7 @@ glabel func_00270640
     /* 1707CC 0027064C 2D808000 */  daddu      $s0, $a0, $zero
     /* 1707D0 00270650 A4AB0E0C */  jal        func_003AAE90
     /* 1707D4 00270654 0000B4E7 */   swc1      $f20, 0x0($sp)
-    /* 1707D8 00270658 9446040C */  jal        func_00111A50
+    /* 1707D8 00270658 9446040C */  jal        ActivateDirectional__Fv
     /* 1707DC 0027065C 00000000 */   nop
     /* 1707E0 00270660 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1707E4 00270664 B0D382AF */  sw         $v0, %gp_rel(D_006685A0)($gp)
@@ -29,7 +29,7 @@ glabel func_00270640
     /* 1707FC 0027067C 383E023C */  lui        $v0, (0x3E3851EC >> 16)
     /* 170800 00270680 EC514234 */  ori        $v0, $v0, (0x3E3851EC & 0xFFFF)
     /* 170804 00270684 00608244 */  mtc1       $v0, $f12
-    /* 170808 00270688 D845040C */  jal        func_00111760
+    /* 170808 00270688 D845040C */  jal        WorldReplaceNormalLightsWithScorched__FP7RpWorldf
     /* 17080C 0027068C 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
     /* 170810 00270690 31000010 */  b          .L00270758
     /* 170814 00270694 00000000 */   nop

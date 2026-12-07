@@ -265,7 +265,7 @@ glabel func_0088FB70
     /* 2580 0088FF00 39004316 */  bne        $s2, $v1, .L0088FFE8
     /* 2584 0088FF04 2D208002 */   daddu     $a0, $s4, $zero
     /* 2588 0088FF08 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 258C 0088FF0C 6801130C */  jal        func_004C05A0
+    /* 258C 0088FF0C 6801130C */  jal        SetModel__15CPedClothesDescFUii
     /* 2590 0088FF10 2D306002 */   daddu     $a2, $s3, $zero
     /* 2594 0088FF14 34000010 */  b          .L0088FFE8
     /* 2598 0088FF18 00000000 */   nop
@@ -294,7 +294,7 @@ glabel func_0088FB70
     /* 25E8 0088FF68 2D208002 */  daddu      $a0, $s4, $zero
     /* 25EC 0088FF6C 2D28E002 */  daddu      $a1, $s7, $zero
     /* 25F0 0088FF70 2D30A002 */  daddu      $a2, $s5, $zero
-    /* 25F4 0088FF74 2401130C */  jal        func_004C0490
+    /* 25F4 0088FF74 2401130C */  jal        SetTextureAndModel__15CPedClothesDescFUiUii
     /* 25F8 0088FF78 2D384000 */   daddu     $a3, $v0, $zero
     /* 25FC 0088FF7C 1A000010 */  b          .L0088FFE8
     /* 2600 0088FF80 00000000 */   nop
@@ -302,7 +302,7 @@ glabel func_0088FB70
   .L0088FF88:
     /* 2608 0088FF88 2D208002 */  daddu      $a0, $s4, $zero
     /* 260C 0088FF8C 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 2610 0088FF90 6801130C */  jal        func_004C05A0
+    /* 2610 0088FF90 6801130C */  jal        SetModel__15CPedClothesDescFUii
     /* 2614 0088FF94 2D302002 */   daddu     $a2, $s1, $zero
     /* 2618 0088FF98 13000010 */  b          .L0088FFE8
     /* 261C 0088FF9C 00000000 */   nop
@@ -315,7 +315,7 @@ glabel func_0088FB70
     /* 2634 0088FFB4 2D208002 */  daddu      $a0, $s4, $zero
     /* 2638 0088FFB8 2D28E002 */  daddu      $a1, $s7, $zero
     /* 263C 0088FFBC 2D304002 */  daddu      $a2, $s2, $zero
-    /* 2640 0088FFC0 2401130C */  jal        func_004C0490
+    /* 2640 0088FFC0 2401130C */  jal        SetTextureAndModel__15CPedClothesDescFUiUii
     /* 2644 0088FFC4 2D384000 */   daddu     $a3, $v0, $zero
     /* 2648 0088FFC8 07000010 */  b          .L0088FFE8
     /* 264C 0088FFCC 00000000 */   nop
@@ -324,7 +324,7 @@ glabel func_0088FB70
     /* 2654 0088FFD4 04004316 */  bne        $s2, $v1, .L0088FFE8
     /* 2658 0088FFD8 2D208002 */   daddu     $a0, $s4, $zero
     /* 265C 0088FFDC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2660 0088FFE0 6801130C */  jal        func_004C05A0
+    /* 2660 0088FFE0 6801130C */  jal        SetModel__15CPedClothesDescFUii
     /* 2664 0088FFE4 2D302002 */   daddu     $a2, $s1, $zero
   .L0088FFE8:
     /* 2668 0088FFE8 01007326 */  addiu      $s3, $s3, 0x1

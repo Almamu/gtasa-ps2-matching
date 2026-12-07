@@ -14,7 +14,7 @@ glabel func_002B7490
     /* 1B7614 002B7494 21104500 */  addu       $v0, $v0, $a1
     /* 1B7618 002B7498 C0100200 */  sll        $v0, $v0, 3
     /* 1B761C 002B749C 21108200 */  addu       $v0, $a0, $v0
-    /* 1B7620 002B74A0 708E0508 */  j          func_001639C0
+    /* 1B7620 002B74A0 708E0508 */  j          GetAngleOpenRatio__5CDoorCFv
     /* 1B7624 002B74A4 18064424 */   addiu     $a0, $v0, 0x618
 endlabel func_002B7490
     /* 1B7628 002B74A8 00000000 */  nop

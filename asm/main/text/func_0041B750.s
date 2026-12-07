@@ -17,7 +17,7 @@ glabel func_0041B750
     /* 31B8E0 0041B760 08000012 */  beqz       $s0, .L0041B784
     /* 31B8E4 0041B764 00000000 */   nop
     /* 31B8E8 0041B768 1800A48C */  lw         $a0, 0x18($a1)
-    /* 31B8EC 0041B76C 3409040C */  jal        func_001024D0
+    /* 31B8EC 0041B76C 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 31B8F0 0041B770 0A000524 */   addiu     $a1, $zero, 0xA
     /* 31B8F4 0041B774 03000216 */  bne        $s0, $v0, .L0041B784
     /* 31B8F8 0041B778 00000000 */   nop

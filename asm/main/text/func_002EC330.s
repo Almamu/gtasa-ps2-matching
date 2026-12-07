@@ -34,9 +34,9 @@ glabel func_002EC330
     /* 1EC504 002EC384 74054010 */  beqz       $v0, .L002ED958
     /* 1EC508 002EC388 00000000 */   nop
     /* 1EC50C 002EC38C DC0E8CC7 */  lwc1       $f12, %gp_rel(D_0066C0CC)($gp)
-    /* 1EC510 002EC390 9AEC140C */  jal        func_0053B268
+    /* 1EC510 002EC390 9AEC140C */  jal        sinf
     /* 1EC514 002EC394 740A80A3 */   sb        $zero, %gp_rel(D_0066BC64)($gp)
-    /* 1EC518 002EC398 CEEB140C */  jal        func_0053AF38
+    /* 1EC518 002EC398 CEEB140C */  jal        cosf
     /* 1EC51C 002EC39C DC0E8CC7 */   lwc1      $f12, %gp_rel(D_0066C0CC)($gp)
     /* 1EC520 002EC3A0 8200013C */  lui        $at, %hi(D_008250D0)
     /* 1EC524 002EC3A4 08000424 */  addiu      $a0, $zero, 0x8

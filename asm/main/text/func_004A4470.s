@@ -23,26 +23,26 @@ glabel func_004A4470
     /* 3A4618 004A4498 17000012 */  beqz       $s0, .L004A44F8
     /* 3A461C 004A449C 6200043C */   lui       $a0, %hi(D_00625CB0)
     /* 3A4620 004A44A0 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3A4624 004A44A4 B044150C */  jal        func_005512C0
+    /* 3A4624 004A44A4 B044150C */  jal        strcasecmp
     /* 3A4628 004A44A8 B05C8424 */   addiu     $a0, $a0, %lo(D_00625CB0)
     /* 3A462C 004A44AC 08004014 */  bnez       $v0, .L004A44D0
     /* 3A4630 004A44B0 00000000 */   nop
     /* 3A4634 004A44B4 BC138693 */  lbu        $a2, %gp_rel(D_0066C5AC)($gp)
     /* 3A4638 004A44B8 2D282002 */  daddu      $a1, $s1, $zero
     /* 3A463C 004A44BC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3A4640 004A44C0 D891120C */  jal        func_004A4760
+    /* 3A4640 004A44C0 D891120C */  jal        SetupMaterialPlateTexture__18CCustomCarPlateMgrFP10RpMaterialPcUc
     /* 3A4644 004A44C4 B81392AF */   sw        $s2, %gp_rel(D_0066C5A8)($gp)
     /* 3A4648 004A44C8 0B000010 */  b          .L004A44F8
     /* 3A464C 004A44CC 00000000 */   nop
   .L004A44D0:
     /* 3A4650 004A44D0 6200043C */  lui        $a0, %hi(D_00625CC0)
     /* 3A4654 004A44D4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3A4658 004A44D8 B044150C */  jal        func_005512C0
+    /* 3A4658 004A44D8 B044150C */  jal        strcasecmp
     /* 3A465C 004A44DC C05C8424 */   addiu     $a0, $a0, %lo(D_00625CC0)
     /* 3A4660 004A44E0 05004014 */  bnez       $v0, .L004A44F8
     /* 3A4664 004A44E4 00000000 */   nop
     /* 3A4668 004A44E8 BC138593 */  lbu        $a1, %gp_rel(D_0066C5AC)($gp)
-    /* 3A466C 004A44EC C091120C */  jal        func_004A4700
+    /* 3A466C 004A44EC C091120C */  jal        SetupMaterialPlatebackTexture__18CCustomCarPlateMgrFP10RpMaterialUc
     /* 3A4670 004A44F0 2D204002 */   daddu     $a0, $s2, $zero
     /* 3A4674 004A44F4 00000000 */  nop
   .L004A44F8:

@@ -48,7 +48,7 @@ glabel func_0048A8C0
     /* 38AAC8 0048A948 0000638C */  lw         $v1, 0x0($v1)
     /* 38AACC 0048A94C 16016014 */  bnez       $v1, .L0048ADA8
     /* 38AAD0 0048A950 00000000 */   nop
-    /* 38AAD4 0048A954 3813838F */  lw         $v1, %gp_rel(D_0066C528)($gp)
+    /* 38AAD4 0048A954 3813838F */  lw         $v1, %gp_rel(m_UnusedLocTriListHead__9CPlantMgr)($gp)
     /* 38AAD8 0048A958 13016010 */  beqz       $v1, .L0048ADA8
     /* 38AADC 0048A95C 00000000 */   nop
     /* 38AAE0 0048A960 1800A28E */  lw         $v0, 0x18($s5)
@@ -71,7 +71,7 @@ glabel func_0048A8C0
     /* 38AB24 0048A9A4 6080090C */  jal        func_00260180
     /* 38AB28 0048A9A8 00000000 */   nop
     /* 38AB2C 0048A9AC 1400658E */  lw         $a1, 0x14($s3)
-    /* 38AB30 0048A9B0 EC7E090C */  jal        func_0025FBB0
+    /* 38AB30 0048A9B0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 38AB34 0048A9B4 04006426 */   addiu     $a0, $s3, 0x4
   .L0048A9B8:
     /* 38AB38 0048A9B8 1400668E */  lw         $a2, 0x14($s3)
@@ -279,12 +279,12 @@ glabel func_0048A8C0
   .L0048ACC8:
     /* 38AE48 0048ACC8 06004592 */  lbu        $a1, 0x6($s2)
     /* 38AE4C 0048ACCC 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 38AE50 0048ACD0 F4D9090C */  jal        func_002767D0
+    /* 38AE50 0048ACD0 F4D9090C */  jal        CreatesPlants__14SurfaceInfos_cFUi
     /* 38AE54 0048ACD4 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 38AE58 0048ACD8 06004592 */  lbu        $a1, 0x6($s2)
     /* 38AE5C 0048ACDC 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 38AE60 0048ACE0 FF005030 */  andi       $s0, $v0, 0xFF
-    /* 38AE64 0048ACE4 FCD9090C */  jal        func_002767F0
+    /* 38AE64 0048ACE4 FCD9090C */  jal        CreatesObjects__14SurfaceInfos_cFUi
     /* 38AE68 0048ACE8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 38AE6C 0048ACEC 04000016 */  bnez       $s0, .L0048AD00
     /* 38AE70 0048ACF0 FF004B30 */   andi      $t3, $v0, 0xFF
@@ -293,7 +293,7 @@ glabel func_0048A8C0
     /* 38AE7C 0048ACFC 00000000 */  nop
   .L0048AD00:
     /* 38AE80 0048AD00 2D500002 */  daddu      $t2, $s0, $zero
-    /* 38AE84 0048AD04 3813908F */  lw         $s0, %gp_rel(D_0066C528)($gp)
+    /* 38AE84 0048AD04 3813908F */  lw         $s0, %gp_rel(m_UnusedLocTriListHead__9CPlantMgr)($gp)
     /* 38AE88 0048AD08 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 38AE8C 0048AD0C 06004892 */  lbu        $t0, 0x6($s2)
     /* 38AE90 0048AD10 D000A627 */  addiu      $a2, $sp, 0xD0
@@ -310,10 +310,10 @@ glabel func_0048A8C0
     /* 38AEBC 0048AD3C BC1F0300 */  dsll32     $v1, $v1, 30
     /* 38AEC0 0048AD40 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 38AEC4 0048AD44 18006010 */  beqz       $v1, .L0048ADA8
-    /* 38AEC8 0048AD48 8600043C */   lui       $a0, %hi(D_00865370)
+    /* 38AEC8 0048AD48 8600043C */   lui       $a0, %hi(g_procObjMan)
     /* 38AECC 0048AD4C 2D280002 */  daddu      $a1, $s0, $zero
     /* 38AED0 0048AD50 F045140C */  jal        func_005117C0
-    /* 38AED4 0048AD54 70538424 */   addiu     $a0, $a0, %lo(D_00865370)
+    /* 38AED4 0048AD54 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
     /* 38AED8 0048AD58 09004010 */  beqz       $v0, .L0048AD80
     /* 38AEDC 0048AD5C 00000000 */   nop
     /* 38AEE0 0048AD60 48000592 */  lbu        $a1, 0x48($s0)
@@ -329,7 +329,7 @@ glabel func_0048A8C0
     /* 38AF04 0048AD84 01006330 */  andi       $v1, $v1, 0x1
     /* 38AF08 0048AD88 07006014 */  bnez       $v1, .L0048ADA8
     /* 38AF0C 0048AD8C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 38AF10 0048AD90 842D120C */  jal        func_0048B610
+    /* 38AF10 0048AD90 842D120C */  jal        Release__12CPlantLocTriFv
     /* 38AF14 0048AD94 00000000 */   nop
     /* 38AF18 0048AD98 0400C38E */  lw         $v1, 0x4($s6)
     /* 38AF1C 0048AD9C 21187100 */  addu       $v1, $v1, $s1

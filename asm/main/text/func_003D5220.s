@@ -13,7 +13,7 @@ glabel func_003D5220
     /* 2D53A0 003D5220 2D288000 */  daddu      $a1, $a0, $zero
     /* 2D53A4 003D5224 04000624 */  addiu      $a2, $zero, 0x4
     /* 2D53A8 003D5228 8400043C */  lui        $a0, %hi(D_0083E6E8)
-    /* 2D53AC 003D522C 74ED1308 */  j          func_004FB5D0
+    /* 2D53AC 003D522C 74ED1308 */  j          GetMem__14FxMemoryPool_cFii
     /* 2D53B0 003D5230 E8E68424 */   addiu     $a0, $a0, %lo(D_0083E6E8)
 endlabel func_003D5220
     /* 2D53B4 003D5234 00000000 */  nop

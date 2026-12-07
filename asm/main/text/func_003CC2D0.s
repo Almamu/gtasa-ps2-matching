@@ -73,7 +73,7 @@ glabel func_003CC2D0
     /* 2CC53C 003CC3BC 0C004010 */  beqz       $v0, .L003CC3F0
     /* 2CC540 003CC3C0 00000000 */   nop
     /* 2CC544 003CC3C4 2800448E */  lw         $a0, 0x28($s2)
-    /* 2CC548 003CC3C8 FC590F0C */  jal        func_003D67F0
+    /* 2CC548 003CC3C8 FC590F0C */  jal        GetCompositeMatrix__10FxSystem_cFP11RwMatrixTag
     /* 2CC54C 003CC3CC B001A527 */   addiu     $a1, $sp, 0x1B0
     /* 2CC550 003CC3D0 6002A427 */  addiu      $a0, $sp, 0x260
     /* 2CC554 003CC3D4 10004526 */  addiu      $a1, $s2, 0x10

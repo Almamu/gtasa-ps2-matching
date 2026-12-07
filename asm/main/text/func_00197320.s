@@ -61,11 +61,11 @@ glabel func_00197320
     /* 97558 001973D8 00000000 */  nop
     /* 9755C 001973DC 46630046 */  mov.s      $f13, $f12
     /* 97560 001973E0 86630046 */  mov.s      $f14, $f12
-    /* 97564 001973E4 585B0F0C */  jal        func_003D6D60
+    /* 97564 001973E4 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 97568 001973E8 86840046 */   mov.s     $f18, $f16
     /* 9756C 001973EC BA000592 */  lbu        $a1, 0xBA($s0)
     /* 97570 001973F0 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 97574 001973F4 ACD9090C */  jal        func_002766B0
+    /* 97574 001973F4 ACD9090C */  jal        ProducesFootDust__14SurfaceInfos_cFUi
     /* 97578 001973F8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 9757C 001973FC 4D004010 */  beqz       $v0, .L00197534
     /* 97580 00197400 2D800000 */   daddu     $s0, $zero, $zero

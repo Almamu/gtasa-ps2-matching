@@ -23,7 +23,7 @@ glabel func_002FB120
     /* 1FB2C8 002FB148 3F140200 */  dsra32     $v0, $v0, 16
     /* 1FB2CC 002FB14C 04004018 */  blez       $v0, .L002FB160
     /* 1FB2D0 002FB150 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1FB2D4 002FB154 3806040C */  jal        func_001018E0
+    /* 1FB2D4 002FB154 3806040C */  jal        __dl__FPv
     /* 1FB2D8 002FB158 00000000 */   nop
     /* 1FB2DC 002FB15C 00000000 */  nop
   .L002FB160:

@@ -11,14 +11,14 @@ nonmatching func_00659DE0, 0x5C
 
 glabel func_00659DE0
     /* 559F60 00659DE0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 559F64 00659DE4 8200043C */  lui        $a0, %hi(D_0081B180)
+    /* 559F64 00659DE4 8200043C */  lui        $a0, %hi(HeliSearchLights__5CHeli)
     /* 559F68 00659DE8 3000053C */  lui        $a1, %hi(func_00300090)
     /* 559F6C 00659DEC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 559F70 00659DF0 80B18424 */  addiu      $a0, $a0, %lo(D_0081B180)
+    /* 559F70 00659DF0 80B18424 */  addiu      $a0, $a0, %lo(HeliSearchLights__5CHeli)
     /* 559F74 00659DF4 9000A524 */  addiu      $a1, $a1, %lo(func_00300090)
     /* 559F78 00659DF8 2D300000 */  daddu      $a2, $zero, $zero
     /* 559F7C 00659DFC 4C000724 */  addiu      $a3, $zero, 0x4C
-    /* 559F80 00659E00 1859150C */  jal        func_00556460
+    /* 559F80 00659E00 1859150C */  jal        __construct_array
     /* 559F84 00659E04 04000824 */   addiu     $t0, $zero, 0x4
     /* 559F88 00659E08 8200013C */  lui        $at, %hi(D_0081B2B0)
     /* 559F8C 00659E0C 9940033C */  lui        $v1, (0x4099999A >> 16)

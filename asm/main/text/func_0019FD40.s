@@ -54,7 +54,7 @@ glabel func_0019FD40
   .L0019FDE0:
     /* 9FF60 0019FDE0 0480060C */  jal        func_001A0010
     /* 9FF64 0019FDE4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 9FF68 0019FDE8 3080060C */  jal        func_001A00C0
+    /* 9FF68 0019FDE8 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 9FF6C 0019FDEC 2D204000 */   daddu     $a0, $v0, $zero
     /* 9FF70 0019FDF0 25904202 */  or         $s2, $s2, $v0
     /* 9FF74 0019FDF4 2D200000 */  daddu      $a0, $zero, $zero
@@ -63,13 +63,13 @@ glabel func_0019FD40
     /* 9FF80 0019FE00 F7FF4014 */  bnez       $v0, .L0019FDE0
     /* 9FF84 0019FE04 00000000 */   nop
   .L0019FE08:
-    /* 9FF88 0019FE08 F802828F */  lw         $v0, %gp_rel(D_0066B4E8)($gp)
+    /* 9FF88 0019FE08 F802828F */  lw         $v0, %gp_rel(ms_apPedTypes__8CPedType)($gp)
     /* 9FF8C 0019FE0C 80181000 */  sll        $v1, $s0, 2
     /* 9FF90 0019FE10 2D304002 */  daddu      $a2, $s2, $zero
     /* 9FF94 0019FE14 21187000 */  addu       $v1, $v1, $s0
     /* 9FF98 0019FE18 04000524 */  addiu      $a1, $zero, 0x4
     /* 9FF9C 0019FE1C 80180300 */  sll        $v1, $v1, 2
-    /* 9FFA0 0019FE20 5C80060C */  jal        func_001A0170
+    /* 9FFA0 0019FE20 5C80060C */  jal        SetAcquaintances__13CAcquaintanceFiUi
     /* 9FFA4 0019FE24 21204300 */   addu      $a0, $v0, $v1
     /* 9FFA8 0019FE28 6B000010 */  b          .L0019FFD8
     /* 9FFAC 0019FE2C 00000000 */   nop
@@ -91,7 +91,7 @@ glabel func_0019FD40
   .L0019FE68:
     /* 9FFE8 0019FE68 0480060C */  jal        func_001A0010
     /* 9FFEC 0019FE6C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 9FFF0 0019FE70 3080060C */  jal        func_001A00C0
+    /* 9FFF0 0019FE70 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 9FFF4 0019FE74 2D204000 */   daddu     $a0, $v0, $zero
     /* 9FFF8 0019FE78 25904202 */  or         $s2, $s2, $v0
     /* 9FFFC 0019FE7C 2D200000 */  daddu      $a0, $zero, $zero
@@ -100,13 +100,13 @@ glabel func_0019FD40
     /* A0008 0019FE88 F7FF4014 */  bnez       $v0, .L0019FE68
     /* A000C 0019FE8C 00000000 */   nop
   .L0019FE90:
-    /* A0010 0019FE90 F802828F */  lw         $v0, %gp_rel(D_0066B4E8)($gp)
+    /* A0010 0019FE90 F802828F */  lw         $v0, %gp_rel(ms_apPedTypes__8CPedType)($gp)
     /* A0014 0019FE94 80181000 */  sll        $v1, $s0, 2
     /* A0018 0019FE98 2D304002 */  daddu      $a2, $s2, $zero
     /* A001C 0019FE9C 21187000 */  addu       $v1, $v1, $s0
     /* A0020 0019FEA0 03000524 */  addiu      $a1, $zero, 0x3
     /* A0024 0019FEA4 80180300 */  sll        $v1, $v1, 2
-    /* A0028 0019FEA8 5C80060C */  jal        func_001A0170
+    /* A0028 0019FEA8 5C80060C */  jal        SetAcquaintances__13CAcquaintanceFiUi
     /* A002C 0019FEAC 21204300 */   addu      $a0, $v0, $v1
     /* A0030 0019FEB0 49000010 */  b          .L0019FFD8
     /* A0034 0019FEB4 00000000 */   nop
@@ -128,7 +128,7 @@ glabel func_0019FD40
   .L0019FEF0:
     /* A0070 0019FEF0 0480060C */  jal        func_001A0010
     /* A0074 0019FEF4 2D204000 */   daddu     $a0, $v0, $zero
-    /* A0078 0019FEF8 3080060C */  jal        func_001A00C0
+    /* A0078 0019FEF8 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* A007C 0019FEFC 2D204000 */   daddu     $a0, $v0, $zero
     /* A0080 0019FF00 25904202 */  or         $s2, $s2, $v0
     /* A0084 0019FF04 2D200000 */  daddu      $a0, $zero, $zero
@@ -137,13 +137,13 @@ glabel func_0019FD40
     /* A0090 0019FF10 F7FF4014 */  bnez       $v0, .L0019FEF0
     /* A0094 0019FF14 00000000 */   nop
   .L0019FF18:
-    /* A0098 0019FF18 F802828F */  lw         $v0, %gp_rel(D_0066B4E8)($gp)
+    /* A0098 0019FF18 F802828F */  lw         $v0, %gp_rel(ms_apPedTypes__8CPedType)($gp)
     /* A009C 0019FF1C 80181000 */  sll        $v1, $s0, 2
     /* A00A0 0019FF20 2D304002 */  daddu      $a2, $s2, $zero
     /* A00A4 0019FF24 21187000 */  addu       $v1, $v1, $s0
     /* A00A8 0019FF28 01000524 */  addiu      $a1, $zero, 0x1
     /* A00AC 0019FF2C 80180300 */  sll        $v1, $v1, 2
-    /* A00B0 0019FF30 5C80060C */  jal        func_001A0170
+    /* A00B0 0019FF30 5C80060C */  jal        SetAcquaintances__13CAcquaintanceFiUi
     /* A00B4 0019FF34 21204300 */   addu      $a0, $v0, $v1
     /* A00B8 0019FF38 27000010 */  b          .L0019FFD8
     /* A00BC 0019FF3C 00000000 */   nop
@@ -165,7 +165,7 @@ glabel func_0019FD40
   .L0019FF78:
     /* A00F8 0019FF78 0480060C */  jal        func_001A0010
     /* A00FC 0019FF7C 2D204000 */   daddu     $a0, $v0, $zero
-    /* A0100 0019FF80 3080060C */  jal        func_001A00C0
+    /* A0100 0019FF80 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* A0104 0019FF84 2D204000 */   daddu     $a0, $v0, $zero
     /* A0108 0019FF88 25904202 */  or         $s2, $s2, $v0
     /* A010C 0019FF8C 2D200000 */  daddu      $a0, $zero, $zero
@@ -174,13 +174,13 @@ glabel func_0019FD40
     /* A0118 0019FF98 F7FF4014 */  bnez       $v0, .L0019FF78
     /* A011C 0019FF9C 00000000 */   nop
   .L0019FFA0:
-    /* A0120 0019FFA0 F802828F */  lw         $v0, %gp_rel(D_0066B4E8)($gp)
+    /* A0120 0019FFA0 F802828F */  lw         $v0, %gp_rel(ms_apPedTypes__8CPedType)($gp)
     /* A0124 0019FFA4 80181000 */  sll        $v1, $s0, 2
     /* A0128 0019FFA8 2D304002 */  daddu      $a2, $s2, $zero
     /* A012C 0019FFAC 21187000 */  addu       $v1, $v1, $s0
     /* A0130 0019FFB0 2D280000 */  daddu      $a1, $zero, $zero
     /* A0134 0019FFB4 80180300 */  sll        $v1, $v1, 2
-    /* A0138 0019FFB8 5C80060C */  jal        func_001A0170
+    /* A0138 0019FFB8 5C80060C */  jal        SetAcquaintances__13CAcquaintanceFiUi
     /* A013C 0019FFBC 21204300 */   addu      $a0, $v0, $v1
     /* A0140 0019FFC0 05000010 */  b          .L0019FFD8
     /* A0144 0019FFC4 00000000 */   nop

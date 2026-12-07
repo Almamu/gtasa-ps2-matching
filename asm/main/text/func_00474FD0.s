@@ -22,10 +22,10 @@ glabel func_00474FD0
     /* 375174 00474FF4 000022AE */  sw         $v0, 0x0($s1)
     /* 375178 00474FF8 1000248E */  lw         $a0, 0x10($s1)
     /* 37517C 00474FFC 13008010 */  beqz       $a0, .L0047504C
-    /* 375180 00475000 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 375180 00475000 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 375184 00475004 2D300000 */  daddu      $a2, $zero, $zero
-    /* 375188 00475008 D02A040C */  jal        func_0010AB40
-    /* 37518C 0047500C D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 375188 00475008 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 37518C 0047500C D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 375190 00475010 1000238E */  lw         $v1, 0x10($s1)
     /* 375194 00475014 00088044 */  mtc1       $zero, $f1
     /* 375198 00475018 140060C4 */  lwc1       $f0, 0x14($v1)
@@ -44,10 +44,10 @@ glabel func_00474FD0
   .L0047504C:
     /* 3751CC 0047504C 1400248E */  lw         $a0, 0x14($s1)
     /* 3751D0 00475050 0F008010 */  beqz       $a0, .L00475090
-    /* 3751D4 00475054 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 3751D4 00475054 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3751D8 00475058 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3751DC 0047505C D02A040C */  jal        func_0010AB40
-    /* 3751E0 00475060 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 3751DC 0047505C D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 3751E0 00475060 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3751E4 00475064 1400238E */  lw         $v1, 0x14($s1)
     /* 3751E8 00475068 00088044 */  mtc1       $zero, $f1
     /* 3751EC 0047506C 140060C4 */  lwc1       $f0, 0x14($v1)

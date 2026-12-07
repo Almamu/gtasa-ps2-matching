@@ -60,7 +60,7 @@ glabel func_00892100
     /* 483C 008921BC A800B1C7 */  lwc1       $f17, 0xA8($sp)
     /* 4840 008921C0 9000B2C7 */  lwc1       $f18, 0x90($sp)
     /* 4844 008921C4 9C00B3C7 */  lwc1       $f19, 0x9C($sp)
-    /* 4848 008921C8 A01D0C0C */  jal        func_00307680
+    /* 4848 008921C8 A01D0C0C */  jal        AddMirrorAttributeZone__10CCullZonesFRC7CVectorffffffUsffff
     /* 484C 008921CC 8000A427 */   addiu     $a0, $sp, 0x80
     /* 4850 008921D0 1F000010 */  b          .L00892250
     /* 4854 008921D4 00000000 */   nop
@@ -93,7 +93,7 @@ glabel func_00892100
     /* 48BC 0089223C B000AFC7 */  lwc1       $f15, 0xB0($sp)
     /* 48C0 00892240 AC00B0C7 */  lwc1       $f16, 0xAC($sp)
     /* 48C4 00892244 A800B1C7 */  lwc1       $f17, 0xA8($sp)
-    /* 48C8 00892248 D81C0C0C */  jal        func_00307360
+    /* 48C8 00892248 D81C0C0C */  jal        AddCullZone__10CCullZonesFRC7CVectorffffffUss
     /* 48CC 0089224C 8000A427 */   addiu     $a0, $sp, 0x80
   .L00892250:
     /* 48D0 00892250 7000BFDF */  ld         $ra, 0x70($sp)

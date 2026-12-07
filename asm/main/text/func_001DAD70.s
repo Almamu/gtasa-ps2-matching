@@ -147,11 +147,11 @@ glabel func_001DAD70
     /* DB0E0 001DAF60 000061C4 */  lwc1       $f1, 0x0($v1)
     /* DB0E4 001DAF64 040040C4 */  lwc1       $f0, 0x4($v0)
     /* DB0E8 001DAF68 01BB0146 */  sub.s      $f12, $f23, $f1
-    /* DB0EC 001DAF6C 8014090C */  jal        func_00245200
+    /* DB0EC 001DAF6C 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DB0F0 001DAF70 41130046 */   sub.s     $f13, $f2, $f0
     /* DB0F4 001DAF74 06B30046 */  mov.s      $f12, $f22
     /* DB0F8 001DAF78 46AB0046 */  mov.s      $f13, $f21
-    /* DB0FC 001DAF7C 8014090C */  jal        func_00245200
+    /* DB0FC 001DAF7C 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DB100 001DAF80 06050046 */   mov.s     $f20, $f0
     /* DB104 001DAF84 C940033C */  lui        $v1, (0x40C90FDB >> 16)
     /* DB108 001DAF88 DB0F6434 */  ori        $a0, $v1, (0x40C90FDB & 0xFFFF)

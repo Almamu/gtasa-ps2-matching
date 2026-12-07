@@ -31,7 +31,7 @@ glabel func_001A4260
     /* A4428 001A42A8 6868060C */  jal        func_0019A1A0
     /* A442C 001A42AC 2D888000 */   daddu     $s1, $a0, $zero
     /* A4430 001A42B0 2D200002 */  daddu      $a0, $s0, $zero
-    /* A4434 001A42B4 2C04050C */  jal        func_001410B0
+    /* A4434 001A42B4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* A4438 001A42B8 2D284000 */   daddu     $a1, $v0, $zero
     /* A443C 001A42BC 040057C4 */  lwc1       $f23, 0x4($v0)
     /* A4440 001A42C0 2D804000 */  daddu      $s0, $v0, $zero
@@ -99,7 +99,7 @@ glabel func_001A4260
     /* A4514 001A4394 5C07248E */  lw         $a0, 0x75C($s1)
     /* A4518 001A4398 03008010 */  beqz       $a0, .L001A43A8
     /* A451C 001A439C 5C072526 */   addiu     $a1, $s1, 0x75C
-    /* A4520 001A43A0 10AF0B0C */  jal        func_002EBC40
+    /* A4520 001A43A0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* A4524 001A43A4 00000000 */   nop
   .L001A43A8:
     /* A4528 001A43A8 04000010 */  b          .L001A43BC
@@ -119,7 +119,7 @@ glabel func_001A4260
     /* A4558 001A43D8 5801A0E7 */  swc1       $f0, 0x158($sp)
     /* A455C 001A43DC 1400228E */  lw         $v0, 0x14($s1)
     /* A4560 001A43E0 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* A4564 001A43E4 8014090C */  jal        func_00245200
+    /* A4564 001A43E4 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* A4568 001A43E8 10004CC4 */   lwc1      $f12, 0x10($v0)
     /* A456C 001A43EC D805228E */  lw         $v0, 0x5D8($s1)
     /* A4570 001A43F0 05004014 */  bnez       $v0, .L001A4408
@@ -180,14 +180,14 @@ glabel func_001A4260
     /* A4638 001A44B8 00608044 */  mtc1       $zero, $f12
     /* A463C 001A44BC E0038046 */  cvt.s.w    $f15, $f0
     /* A4640 001A44C0 86A30046 */  mov.s      $f14, $f20
-    /* A4644 001A44C4 D013090C */  jal        func_00244F40
+    /* A4644 001A44C4 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* A4648 001A44C8 46630046 */   mov.s     $f13, $f12
     /* A464C 001A44CC 7000013C */  lui        $at, %hi(D_006FE780)
     /* A4650 001A44D0 80E722C4 */  lwc1       $f2, %lo(D_006FE780)($at)
     /* A4654 001A44D4 A88281C7 */  lwc1       $f1, %gp_rel(D_00663498)($gp)
     /* A4658 001A44D8 81050246 */  sub.s      $f22, $f0, $f2
     /* A465C 001A44DC 80B50146 */  add.s      $f22, $f22, $f1
-    /* A4660 001A44E0 4C14090C */  jal        func_00245130
+    /* A4660 001A44E0 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* A4664 001A44E4 06B30046 */   mov.s     $f12, $f22
     /* A4668 001A44E8 86050046 */  mov.s      $f22, $f0
   .L001A44EC:
@@ -363,7 +363,7 @@ glabel func_001A4260
     /* A48DC 001A475C 5C07248E */  lw         $a0, 0x75C($s1)
     /* A48E0 001A4760 03008010 */  beqz       $a0, .L001A4770
     /* A48E4 001A4764 5C072526 */   addiu     $a1, $s1, 0x75C
-    /* A48E8 001A4768 10AF0B0C */  jal        func_002EBC40
+    /* A48E8 001A4768 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* A48EC 001A476C 00000000 */   nop
   .L001A4770:
     /* A48F0 001A4770 04006012 */  beqz       $s3, .L001A4784
@@ -483,7 +483,7 @@ glabel func_001A4260
     /* A4A78 001A48F8 040061C4 */  lwc1       $f1, 0x4($v1)
     /* A4A7C 001A48FC 040040C4 */  lwc1       $f0, 0x4($v0)
     /* A4A80 001A4900 011B0246 */  sub.s      $f12, $f3, $f2
-    /* A4A84 001A4904 8014090C */  jal        func_00245200
+    /* A4A84 001A4904 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* A4A88 001A4908 410B0046 */   sub.s     $f13, $f1, $f0
     /* A4A8C 001A490C 81001646 */  sub.s      $f2, $f0, $f22
     /* A4A90 001A4910 D08080C7 */  lwc1       $f0, %gp_rel(D_006632C0)($gp)
@@ -580,7 +580,7 @@ glabel func_001A4260
     /* A4BD4 001A4A54 040041C4 */  lwc1       $f1, 0x4($v0)
     /* A4BD8 001A4A58 0C01A0C7 */  lwc1       $f0, 0x10C($sp)
     /* A4BDC 001A4A5C 011B0246 */  sub.s      $f12, $f3, $f2
-    /* A4BE0 001A4A60 8014090C */  jal        func_00245200
+    /* A4BE0 001A4A60 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* A4BE4 001A4A64 410B0046 */   sub.s     $f13, $f1, $f0
     /* A4BE8 001A4A68 81001646 */  sub.s      $f2, $f0, $f22
     /* A4BEC 001A4A6C D08080C7 */  lwc1       $f0, %gp_rel(D_006632C0)($gp)
@@ -811,7 +811,7 @@ glabel func_001A4260
     /* A4F10 001A4D90 5C07248E */  lw         $a0, 0x75C($s1)
     /* A4F14 001A4D94 03008010 */  beqz       $a0, .L001A4DA4
     /* A4F18 001A4D98 5C072526 */   addiu     $a1, $s1, 0x75C
-    /* A4F1C 001A4D9C 10AF0B0C */  jal        func_002EBC40
+    /* A4F1C 001A4D9C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* A4F20 001A4DA0 00000000 */   nop
   .L001A4DA4:
     /* A4F24 001A4DA4 04000012 */  beqz       $s0, .L001A4DB8
@@ -828,7 +828,7 @@ glabel func_001A4260
     /* A4F48 001A4DC8 5C07248E */  lw         $a0, 0x75C($s1)
     /* A4F4C 001A4DCC 03008010 */  beqz       $a0, .L001A4DDC
     /* A4F50 001A4DD0 5C072526 */   addiu     $a1, $s1, 0x75C
-    /* A4F54 001A4DD4 10AF0B0C */  jal        func_002EBC40
+    /* A4F54 001A4DD4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* A4F58 001A4DD8 00000000 */   nop
   .L001A4DDC:
     /* A4F5C 001A4DDC 04000012 */  beqz       $s0, .L001A4DF0

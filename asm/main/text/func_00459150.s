@@ -19,7 +19,7 @@ glabel func_00459150
     /* 3592E8 00459168 2D90A000 */  daddu      $s2, $a1, $zero
     /* 3592EC 0045916C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3592F0 00459170 B404A28C */  lw         $v0, 0x4B4($a1)
-    /* 3592F4 00459174 E07E110C */  jal        func_0045FB80
+    /* 3592F4 00459174 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 3592F8 00459178 04004424 */   addiu     $a0, $v0, 0x4
     /* 3592FC 0045917C 2D884000 */  daddu      $s1, $v0, $zero
     /* 359300 00459180 1F002012 */  beqz       $s1, .L00459200
@@ -47,7 +47,7 @@ glabel func_00459150
     /* 359358 004591D8 09000216 */  bne        $s0, $v0, .L00459200
     /* 35935C 004591DC 00000000 */   nop
     /* 359360 004591E0 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 359364 004591E4 E07E110C */  jal        func_0045FB80
+    /* 359364 004591E4 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 359368 004591E8 04004424 */   addiu     $a0, $v0, 0x4
     /* 35936C 004591EC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 359370 004591F0 0100033C */  lui        $v1, (0x186A0 >> 16)

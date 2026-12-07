@@ -29,53 +29,53 @@ glabel func_003D6A20
     /* 2D6BE0 003D6A60 0800A0C4 */  lwc1       $f0, 0x8($a1)
     /* 2D6BE4 003D6A64 000042E4 */  swc1       $f2, 0x0($v0)
     /* 2D6BE8 003D6A68 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 2D6BEC 003D6A6C A858130C */  jal        func_004D62A0
+    /* 2D6BEC 003D6A6C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6BF0 003D6A70 080040E4 */   swc1      $f0, 0x8($v0)
     /* 2D6BF4 003D6A74 6200043C */  lui        $a0, %hi(D_00624BD0)
     /* 2D6BF8 003D6A78 2D904000 */  daddu      $s2, $v0, $zero
-    /* 2D6BFC 003D6A7C A858130C */  jal        func_004D62A0
+    /* 2D6BFC 003D6A7C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C00 003D6A80 D04B8424 */   addiu     $a0, $a0, %lo(D_00624BD0)
     /* 2D6C04 003D6A84 6200043C */  lui        $a0, %hi(D_00624BE0)
     /* 2D6C08 003D6A88 2D884000 */  daddu      $s1, $v0, $zero
-    /* 2D6C0C 003D6A8C A858130C */  jal        func_004D62A0
+    /* 2D6C0C 003D6A8C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C10 003D6A90 E04B8424 */   addiu     $a0, $a0, %lo(D_00624BE0)
     /* 2D6C14 003D6A94 6200043C */  lui        $a0, %hi(D_00624BF0)
     /* 2D6C18 003D6A98 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2D6C1C 003D6A9C A858130C */  jal        func_004D62A0
+    /* 2D6C1C 003D6A9C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C20 003D6AA0 F04B8424 */   addiu     $a0, $a0, %lo(D_00624BF0)
     /* 2D6C24 003D6AA4 6200043C */  lui        $a0, %hi(D_00624C00)
     /* 2D6C28 003D6AA8 2DB04000 */  daddu      $s6, $v0, $zero
-    /* 2D6C2C 003D6AAC A858130C */  jal        func_004D62A0
+    /* 2D6C2C 003D6AAC A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C30 003D6AB0 004C8424 */   addiu     $a0, $a0, %lo(D_00624C00)
     /* 2D6C34 003D6AB4 2DB84000 */  daddu      $s7, $v0, $zero
-    /* 2D6C38 003D6AB8 A858130C */  jal        func_004D62A0
+    /* 2D6C38 003D6AB8 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C3C 003D6ABC E8CB8427 */   addiu     $a0, $gp, %gp_rel(D_00667DD8)
     /* 2D6C40 003D6AC0 6200043C */  lui        $a0, %hi(D_00624C10)
     /* 2D6C44 003D6AC4 2DF04000 */  daddu      $fp, $v0, $zero
-    /* 2D6C48 003D6AC8 A858130C */  jal        func_004D62A0
+    /* 2D6C48 003D6AC8 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C4C 003D6ACC 104C8424 */   addiu     $a0, $a0, %lo(D_00624C10)
     /* 2D6C50 003D6AD0 6200043C */  lui        $a0, %hi(D_00624C20)
     /* 2D6C54 003D6AD4 BC00A2AF */  sw         $v0, 0xBC($sp)
-    /* 2D6C58 003D6AD8 A858130C */  jal        func_004D62A0
+    /* 2D6C58 003D6AD8 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C5C 003D6ADC 204C8424 */   addiu     $a0, $a0, %lo(D_00624C20)
     /* 2D6C60 003D6AE0 6200043C */  lui        $a0, %hi(D_00624C30)
     /* 2D6C64 003D6AE4 B800A2AF */  sw         $v0, 0xB8($sp)
-    /* 2D6C68 003D6AE8 A858130C */  jal        func_004D62A0
+    /* 2D6C68 003D6AE8 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C6C 003D6AEC 304C8424 */   addiu     $a0, $a0, %lo(D_00624C30)
     /* 2D6C70 003D6AF0 6200043C */  lui        $a0, %hi(D_00624C40)
     /* 2D6C74 003D6AF4 B400A2AF */  sw         $v0, 0xB4($sp)
-    /* 2D6C78 003D6AF8 A858130C */  jal        func_004D62A0
+    /* 2D6C78 003D6AF8 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C7C 003D6AFC 404C8424 */   addiu     $a0, $a0, %lo(D_00624C40)
     /* 2D6C80 003D6B00 6200043C */  lui        $a0, %hi(D_00624C50)
     /* 2D6C84 003D6B04 B000A2AF */  sw         $v0, 0xB0($sp)
-    /* 2D6C88 003D6B08 A858130C */  jal        func_004D62A0
+    /* 2D6C88 003D6B08 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C8C 003D6B0C 504C8424 */   addiu     $a0, $a0, %lo(D_00624C50)
     /* 2D6C90 003D6B10 AC00A2AF */  sw         $v0, 0xAC($sp)
-    /* 2D6C94 003D6B14 A858130C */  jal        func_004D62A0
+    /* 2D6C94 003D6B14 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6C98 003D6B18 F0CB8427 */   addiu     $a0, $gp, %gp_rel(D_00667DE0)
     /* 2D6C9C 003D6B1C 6200043C */  lui        $a0, %hi(D_00624C60)
     /* 2D6CA0 003D6B20 2DA84000 */  daddu      $s5, $v0, $zero
-    /* 2D6CA4 003D6B24 A858130C */  jal        func_004D62A0
+    /* 2D6CA4 003D6B24 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 2D6CA8 003D6B28 604C8424 */   addiu     $a0, $a0, %lo(D_00624C60)
     /* 2D6CAC 003D6B2C 0800638E */  lw         $v1, 0x8($s3)
     /* 2D6CB0 003D6B30 0800638C */  lw         $v1, 0x8($v1)

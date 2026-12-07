@@ -40,7 +40,7 @@ glabel func_00894F30
     /* 7618 00894F98 CCF08527 */   addiu     $a1, $gp, %gp_rel(D_0066A2BC)
     /* 761C 00894F9C 2D884000 */  daddu      $s1, $v0, $zero
     /* 7620 00894FA0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 7624 00894FA4 B044150C */  jal        func_005512C0
+    /* 7624 00894FA4 B044150C */  jal        strcasecmp
     /* 7628 00894FA8 D0F08527 */   addiu     $a1, $gp, %gp_rel(D_0066A2C0)
     /* 762C 00894FAC 06004014 */  bnez       $v0, .L00894FC8
     /* 7630 00894FB0 2D202002 */   daddu     $a0, $s1, $zero
@@ -52,7 +52,7 @@ glabel func_00894F30
   .L00894FC8:
     /* 7648 00894FC8 8A00053C */  lui        $a1, %hi(D_008A2428)
     /* 764C 00894FCC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 7650 00894FD0 B044150C */  jal        func_005512C0
+    /* 7650 00894FD0 B044150C */  jal        strcasecmp
     /* 7654 00894FD4 2824A524 */   addiu     $a1, $a1, %lo(D_008A2428)
     /* 7658 00894FD8 05004014 */  bnez       $v0, .L00894FF0
     /* 765C 00894FDC 2D202002 */   daddu     $a0, $s1, $zero
@@ -63,7 +63,7 @@ glabel func_00894F30
   .L00894FF0:
     /* 7670 00894FF0 8A00053C */  lui        $a1, %hi(D_008A2438)
     /* 7674 00894FF4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 7678 00894FF8 B044150C */  jal        func_005512C0
+    /* 7678 00894FF8 B044150C */  jal        strcasecmp
     /* 767C 00894FFC 3824A524 */   addiu     $a1, $a1, %lo(D_008A2438)
     /* 7680 00895000 05004014 */  bnez       $v0, .L00895018
     /* 7684 00895004 00000000 */   nop
@@ -74,7 +74,7 @@ glabel func_00894F30
   .L00895018:
     /* 7698 00895018 8A00053C */  lui        $a1, %hi(D_008A2450)
     /* 769C 0089501C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 76A0 00895020 B044150C */  jal        func_005512C0
+    /* 76A0 00895020 B044150C */  jal        strcasecmp
     /* 76A4 00895024 5024A524 */   addiu     $a1, $a1, %lo(D_008A2450)
     /* 76A8 00895028 07004014 */  bnez       $v0, .L00895048
     /* 76AC 0089502C 2D202002 */   daddu     $a0, $s1, $zero
@@ -87,7 +87,7 @@ glabel func_00894F30
   .L00895048:
     /* 76C8 00895048 8A00053C */  lui        $a1, %hi(D_008A2470)
     /* 76CC 0089504C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 76D0 00895050 B044150C */  jal        func_005512C0
+    /* 76D0 00895050 B044150C */  jal        strcasecmp
     /* 76D4 00895054 7024A524 */   addiu     $a1, $a1, %lo(D_008A2470)
     /* 76D8 00895058 07004014 */  bnez       $v0, .L00895078
     /* 76DC 0089505C 2D202002 */   daddu     $a0, $s1, $zero
@@ -100,7 +100,7 @@ glabel func_00894F30
   .L00895078:
     /* 76F8 00895078 8A00053C */  lui        $a1, %hi(D_008A2490)
     /* 76FC 0089507C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 7700 00895080 B044150C */  jal        func_005512C0
+    /* 7700 00895080 B044150C */  jal        strcasecmp
     /* 7704 00895084 9024A524 */   addiu     $a1, $a1, %lo(D_008A2490)
     /* 7708 00895088 07004014 */  bnez       $v0, .L008950A8
     /* 770C 0089508C 2D202002 */   daddu     $a0, $s1, $zero
@@ -113,7 +113,7 @@ glabel func_00894F30
   .L008950A8:
     /* 7728 008950A8 8A00053C */  lui        $a1, %hi(D_008A24A8)
     /* 772C 008950AC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 7730 008950B0 B044150C */  jal        func_005512C0
+    /* 7730 008950B0 B044150C */  jal        strcasecmp
     /* 7734 008950B4 A824A524 */   addiu     $a1, $a1, %lo(D_008A24A8)
     /* 7738 008950B8 05004014 */  bnez       $v0, .L008950D0
     /* 773C 008950BC 2D202002 */   daddu     $a0, $s1, $zero
@@ -124,7 +124,7 @@ glabel func_00894F30
   .L008950D0:
     /* 7750 008950D0 8A00053C */  lui        $a1, %hi(D_008A24B8)
     /* 7754 008950D4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 7758 008950D8 B044150C */  jal        func_005512C0
+    /* 7758 008950D8 B044150C */  jal        strcasecmp
     /* 775C 008950DC B824A524 */   addiu     $a1, $a1, %lo(D_008A24B8)
     /* 7760 008950E0 05004014 */  bnez       $v0, .L008950F8
     /* 7764 008950E4 2D202002 */   daddu     $a0, $s1, $zero
@@ -134,7 +134,7 @@ glabel func_00894F30
     /* 7774 008950F4 BCD482AF */   sw        $v0, -0x2B44($gp) /* Failed to symbolize address 0x006686AC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L008950F8:
     /* 7778 008950F8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 777C 008950FC B044150C */  jal        func_005512C0
+    /* 777C 008950FC B044150C */  jal        strcasecmp
     /* 7780 00895100 D8F08527 */   addiu     $a1, $gp, %gp_rel(D_0066A2C8)
     /* 7784 00895104 06004014 */  bnez       $v0, .L00895120
     /* 7788 00895108 2D202002 */   daddu     $a0, $s1, $zero
@@ -146,7 +146,7 @@ glabel func_00894F30
   .L00895120:
     /* 77A0 00895120 8A00053C */  lui        $a1, %hi(D_008A24C8)
     /* 77A4 00895124 2D204002 */  daddu      $a0, $s2, $zero
-    /* 77A8 00895128 B044150C */  jal        func_005512C0
+    /* 77A8 00895128 B044150C */  jal        strcasecmp
     /* 77AC 0089512C C824A524 */   addiu     $a1, $a1, %lo(D_008A24C8)
     /* 77B0 00895130 05004014 */  bnez       $v0, .L00895148
     /* 77B4 00895134 2D202002 */   daddu     $a0, $s1, $zero
@@ -157,7 +157,7 @@ glabel func_00894F30
   .L00895148:
     /* 77C8 00895148 8A00053C */  lui        $a1, %hi(D_008A24D8)
     /* 77CC 0089514C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 77D0 00895150 B044150C */  jal        func_005512C0
+    /* 77D0 00895150 B044150C */  jal        strcasecmp
     /* 77D4 00895154 D824A524 */   addiu     $a1, $a1, %lo(D_008A24D8)
     /* 77D8 00895158 07004014 */  bnez       $v0, .L00895178
     /* 77DC 0089515C 2D202002 */   daddu     $a0, $s1, $zero
@@ -170,7 +170,7 @@ glabel func_00894F30
   .L00895178:
     /* 77F8 00895178 8A00053C */  lui        $a1, %hi(D_008A24F0)
     /* 77FC 0089517C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 7800 00895180 B044150C */  jal        func_005512C0
+    /* 7800 00895180 B044150C */  jal        strcasecmp
     /* 7804 00895184 F024A524 */   addiu     $a1, $a1, %lo(D_008A24F0)
     /* 7808 00895188 05004014 */  bnez       $v0, .L008951A0
     /* 780C 0089518C 2D202002 */   daddu     $a0, $s1, $zero

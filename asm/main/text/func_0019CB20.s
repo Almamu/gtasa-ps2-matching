@@ -69,7 +69,7 @@ glabel func_0019CB20
     /* 9CD6C 0019CBEC DC00048E */  lw         $a0, 0xDC($s0)
     /* 9CD70 0019CBF0 03008010 */  beqz       $a0, .L0019CC00
     /* 9CD74 0019CBF4 DC000526 */   addiu     $a1, $s0, 0xDC
-    /* 9CD78 0019CBF8 10AF0B0C */  jal        func_002EBC40
+    /* 9CD78 0019CBF8 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 9CD7C 0019CBFC 00000000 */   nop
   .L0019CC00:
     /* 9CD80 0019CC00 2D200002 */  daddu      $a0, $s0, $zero

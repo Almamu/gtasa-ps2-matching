@@ -23,20 +23,20 @@ glabel func_004C1720
     /* 3C18C8 004C1748 1406130C */  jal        func_004C1850
     /* 3C18CC 004C174C 00000000 */   nop
   .L004C1750:
-    /* 3C18D0 004C1750 4C14848F */  lw         $a0, %gp_rel(D_0066C63C)($gp)
+    /* 3C18D0 004C1750 4C14848F */  lw         $a0, %gp_rel(ms_numTags__11CTagManager)($gp)
     /* 3C18D4 004C1754 2D108000 */  daddu      $v0, $a0, $zero
     /* 3C18D8 004C1758 11004010 */  beqz       $v0, .L004C17A0
     /* 3C18DC 004C175C FFFF8424 */   addiu     $a0, $a0, -0x1
-    /* 3C18E0 004C1760 8500023C */  lui        $v0, %hi(D_008570C0)
+    /* 3C18E0 004C1760 8500023C */  lui        $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C18E4 004C1764 C0180400 */  sll        $v1, $a0, 3
-    /* 3C18E8 004C1768 C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C18E8 004C1768 C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C18EC 004C176C 21184300 */  addu       $v1, $v0, $v1
   .L004C1770:
     /* 3C18F0 004C1770 0000628C */  lw         $v0, 0x0($v1)
     /* 3C18F4 004C1774 06005214 */  bne        $v0, $s2, .L004C1790
-    /* 3C18F8 004C1778 8500023C */   lui       $v0, %hi(D_008570C0)
+    /* 3C18F8 004C1778 8500023C */   lui       $v0, %hi(ms_tagDesc__11CTagManager)
     /* 3C18FC 004C177C C0180400 */  sll        $v1, $a0, 3
-    /* 3C1900 004C1780 C0704224 */  addiu      $v0, $v0, %lo(D_008570C0)
+    /* 3C1900 004C1780 C0704224 */  addiu      $v0, $v0, %lo(ms_tagDesc__11CTagManager)
     /* 3C1904 004C1784 08000010 */  b          .L004C17A8
     /* 3C1908 004C1788 21184300 */   addu      $v1, $v0, $v1
     /* 3C190C 004C178C 00000000 */  nop
@@ -60,15 +60,15 @@ glabel func_004C1720
     /* 3C1948 004C17C8 01001064 */  daddiu     $s0, $zero, 0x1
     /* 3C194C 004C17CC 00000000 */  nop
   .L004C17D0:
-    /* 3C1950 004C17D0 1C07130C */  jal        func_004C1C70
+    /* 3C1950 004C17D0 1C07130C */  jal        UpdateNumTagged__11CTagManagerFv
     /* 3C1954 004C17D4 040071A0 */   sb        $s1, 0x4($v1)
     /* 3C1958 004C17D8 17000012 */  beqz       $s0, .L004C1838
     /* 3C195C 004C17DC 7000013C */   lui       $at, %hi(D_006FE66D)
     /* 3C1960 004C17E0 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
     /* 3C1964 004C17E4 14006014 */  bnez       $v1, .L004C1838
     /* 3C1968 004C17E8 00000000 */   nop
-    /* 3C196C 004C17EC 4C14838F */  lw         $v1, %gp_rel(D_0066C63C)($gp)
-    /* 3C1970 004C17F0 5014828F */  lw         $v0, %gp_rel(D_0066C640)($gp)
+    /* 3C196C 004C17EC 4C14838F */  lw         $v1, %gp_rel(ms_numTags__11CTagManager)($gp)
+    /* 3C1970 004C17F0 5014828F */  lw         $v0, %gp_rel(ms_numTagged__11CTagManager)($gp)
     /* 3C1974 004C17F4 08004314 */  bne        $v0, $v1, .L004C1818
     /* 3C1978 004C17F8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3C197C 004C17FC D8CF8427 */  addiu      $a0, $gp, %gp_rel(D_006681C8)

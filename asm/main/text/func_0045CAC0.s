@@ -45,7 +45,7 @@ glabel func_0045CAC0
   .L0045CB3C:
     /* 35CCBC 0045CB3C B404228E */  lw         $v0, 0x4B4($s1)
     /* 35CCC0 0045CB40 04000524 */  addiu      $a1, $zero, 0x4
-    /* 35CCC4 0045CB44 C07F110C */  jal        func_0045FF00
+    /* 35CCC4 0045CB44 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 35CCC8 0045CB48 04004424 */   addiu     $a0, $v0, 0x4
     /* 35CCCC 0045CB4C 11004014 */  bnez       $v0, .L0045CB94
     /* 35CCD0 0045CB50 30000424 */   addiu     $a0, $zero, 0x30

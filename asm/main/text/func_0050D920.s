@@ -88,11 +88,11 @@ glabel func_0050D920
     /* 40DBB4 0050DA34 00008244 */  mtc1       $v0, $f0
     /* 40DBB8 0050DA38 00000000 */  nop
     /* 40DBBC 0050DA3C C2050146 */  mul.s      $f23, $f0, $f1
-    /* 40DBC0 0050DA40 9AEC140C */  jal        func_0053B268
+    /* 40DBC0 0050DA40 9AEC140C */  jal        sinf
     /* 40DBC4 0050DA44 06BB0046 */   mov.s     $f12, $f23
     /* 40DBC8 0050DA48 07000046 */  neg.s      $f0, $f0
     /* 40DBCC 0050DA4C 06BB0046 */  mov.s      $f12, $f23
-    /* 40DBD0 0050DA50 CEEB140C */  jal        func_0053AF38
+    /* 40DBD0 0050DA50 CEEB140C */  jal        cosf
     /* 40DBD4 0050DA54 2000A0E7 */   swc1      $f0, 0x20($sp)
     /* 40DBD8 0050DA58 2400A0E7 */  swc1       $f0, 0x24($sp)
     /* 40DBDC 0050DA5C 2000A427 */  addiu      $a0, $sp, 0x20

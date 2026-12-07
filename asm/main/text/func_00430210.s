@@ -37,7 +37,7 @@ glabel func_00430210
     /* 3303F0 00430270 4300053C */  lui        $a1, %hi(func_004302A0)
     /* 3303F4 00430274 0C00248E */  lw         $a0, 0xC($s1)
     /* 3303F8 00430278 A002A524 */  addiu      $a1, $a1, %lo(func_004302A0)
-    /* 3303FC 0043027C D02A040C */  jal        func_0010AB40
+    /* 3303FC 0043027C D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 330400 00430280 2D302002 */   daddu     $a2, $s1, $zero
     /* 330404 00430284 2000BFDF */  ld         $ra, 0x20($sp)
     /* 330408 00430288 1000B17B */  lq         $s1, 0x10($sp)

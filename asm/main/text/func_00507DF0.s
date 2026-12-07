@@ -24,7 +24,7 @@ glabel func_00507DF0
     /* 407F9C 00507E1C 0400048E */  lw         $a0, 0x4($s0)
     /* 407FA0 00507E20 05008010 */  beqz       $a0, .L00507E38
     /* 407FA4 00507E24 00000000 */   nop
-    /* 407FA8 00507E28 64190D0C */  jal        func_00346590
+    /* 407FA8 00507E28 64190D0C */  jal        RwTextureDestroy
     /* 407FAC 00507E2C 00000000 */   nop
     /* 407FB0 00507E30 040000AE */  sw         $zero, 0x4($s0)
     /* 407FB4 00507E34 00000000 */  nop

@@ -25,10 +25,10 @@ glabel func_0021EDB0
     /* 11EF60 0021EDE0 030D0046 */  div.s      $f20, $f1, $f0
     /* 11EF64 0021EDE4 00000000 */  nop
     /* 11EF68 0021EDE8 00000000 */  nop
-    /* 11EF6C 0021EDEC CEEB140C */  jal        func_0053AF38
+    /* 11EF6C 0021EDEC CEEB140C */  jal        cosf
     /* 11EF70 0021EDF0 06A30046 */   mov.s     $f12, $f20
     /* 11EF74 0021EDF4 06A30046 */  mov.s      $f12, $f20
-    /* 11EF78 0021EDF8 9AEC140C */  jal        func_0053B268
+    /* 11EF78 0021EDF8 9AEC140C */  jal        sinf
     /* 11EF7C 0021EDFC 06050046 */   mov.s     $f20, $f0
     /* 11EF80 0021EE00 47000046 */  neg.s      $f1, $f0
     /* 11EF84 0021EE04 7000A327 */  addiu      $v1, $sp, 0x70

@@ -22,7 +22,7 @@ glabel func_001F1CC0
     /* F1E64 001F1CE4 0000B07F */  sq         $s0, 0x0($sp)
     /* F1E68 001F1CE8 00810500 */  sll        $s0, $a1, 4
     /* F1E6C 001F1CEC 2D280000 */  daddu      $a1, $zero, $zero
-    /* F1E70 001F1CF0 7801040C */  jal        func_001005E0
+    /* F1E70 001F1CF0 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* F1E74 001F1CF4 21905000 */   addu      $s2, $v0, $s0
     /* F1E78 001F1CF8 000042AE */  sw         $v0, 0x0($s2)
     /* F1E7C 001F1CFC 2D206002 */  daddu      $a0, $s3, $zero

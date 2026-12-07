@@ -273,12 +273,12 @@ glabel func_00583D50
     /* 4842A4 00584124 00008244 */  mtc1       $v0, $f0
     /* 4842A8 00584128 FF002532 */  andi       $a1, $s1, 0xFF
     /* 4842AC 0058412C C05F8424 */  addiu      $a0, $a0, %lo(D_00705FC0)
-    /* 4842B0 00584130 14DA090C */  jal        func_00276850
+    /* 4842B0 00584130 14DA090C */  jal        IsAudioGrass__14SurfaceInfos_cFUi
     /* 4842B4 00584134 02051446 */   mul.s     $f20, $f0, $f20
     /* 4842B8 00584138 07004014 */  bnez       $v0, .L00584158
     /* 4842BC 0058413C 7000043C */   lui       $a0, %hi(D_00705FC0)
     /* 4842C0 00584140 FF000532 */  andi       $a1, $s0, 0xFF
-    /* 4842C4 00584144 14DA090C */  jal        func_00276850
+    /* 4842C4 00584144 14DA090C */  jal        IsAudioGrass__14SurfaceInfos_cFUi
     /* 4842C8 00584148 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 4842CC 0058414C 04004010 */  beqz       $v0, .L00584160
     /* 4842D0 00584150 00000000 */   nop
@@ -289,12 +289,12 @@ glabel func_00583D50
   .L00584160:
     /* 4842E0 00584160 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 4842E4 00584164 FF002532 */  andi       $a1, $s1, 0xFF
-    /* 4842E8 00584168 34DA090C */  jal        func_002768D0
+    /* 4842E8 00584168 34DA090C */  jal        IsAudioWater__14SurfaceInfos_cFUi
     /* 4842EC 0058416C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 4842F0 00584170 07004014 */  bnez       $v0, .L00584190
     /* 4842F4 00584174 7000043C */   lui       $a0, %hi(D_00705FC0)
     /* 4842F8 00584178 FF000532 */  andi       $a1, $s0, 0xFF
-    /* 4842FC 0058417C 34DA090C */  jal        func_002768D0
+    /* 4842FC 0058417C 34DA090C */  jal        IsAudioWater__14SurfaceInfos_cFUi
     /* 484300 00584180 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 484304 00584184 04004010 */  beqz       $v0, .L00584198
     /* 484308 00584188 00000000 */   nop
@@ -305,12 +305,12 @@ glabel func_00583D50
   .L00584198:
     /* 484318 00584198 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 48431C 0058419C FF002532 */  andi       $a1, $s1, 0xFF
-    /* 484320 005841A0 3CDA090C */  jal        func_002768F0
+    /* 484320 005841A0 3CDA090C */  jal        IsAudioMetal__14SurfaceInfos_cFUi
     /* 484324 005841A4 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 484328 005841A8 07004014 */  bnez       $v0, .L005841C8
     /* 48432C 005841AC 7000043C */   lui       $a0, %hi(D_00705FC0)
     /* 484330 005841B0 FF000532 */  andi       $a1, $s0, 0xFF
-    /* 484334 005841B4 3CDA090C */  jal        func_002768F0
+    /* 484334 005841B4 3CDA090C */  jal        IsAudioMetal__14SurfaceInfos_cFUi
     /* 484338 005841B8 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 48433C 005841BC 04004010 */  beqz       $v0, .L005841D0
     /* 484340 005841C0 00000000 */   nop

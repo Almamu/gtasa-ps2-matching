@@ -10,7 +10,7 @@
 nonmatching func_00111A40, 0xC
 
 glabel func_00111A40
-    /* 11BC0 00111A40 D000838F */  lw         $v1, %gp_rel(D_0066B2C0)($gp)
+    /* 11BC0 00111A40 D000838F */  lw         $v1, %gp_rel(pDirect)($gp)
     /* 11BC4 00111A44 0800E003 */  jr         $ra
     /* 11BC8 00111A48 020060A0 */   sb        $zero, 0x2($v1)
 endlabel func_00111A40

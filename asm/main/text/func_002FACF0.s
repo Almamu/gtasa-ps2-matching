@@ -180,7 +180,7 @@ glabel func_002FACF0
     /* 1FB0F4 002FAF74 2D200002 */  daddu      $a0, $s0, $zero
     /* 1FB0F8 002FAF78 DB0F4234 */  ori        $v0, $v0, (0x39C90FDB & 0xFFFF)
     /* 1FB0FC 002FAF7C 00008244 */  mtc1       $v0, $f0
-    /* 1FB100 002FAF80 043C040C */  jal        func_0010F010
+    /* 1FB100 002FAF80 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 1FB104 002FAF84 02030146 */   mul.s     $f12, $f0, $f1
     /* 1FB108 002FAF88 AEC4023C */  lui        $v0, (0xC4AEA000 >> 16)
     /* 1FB10C 002FAF8C 5BC3033C */  lui        $v1, (0xC35B0000 >> 16)

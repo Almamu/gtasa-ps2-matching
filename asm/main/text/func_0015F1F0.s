@@ -69,7 +69,7 @@ glabel func_0015F1F0
     /* 5F44C 0015F2CC 00000000 */  nop
   .L0015F2D0:
     /* 5F450 0015F2D0 7F43023C */  lui        $v0, (0x437F0000 >> 16)
-    /* 5F454 0015F2D4 400984C7 */  lwc1       $f4, %gp_rel(D_0066BB30)($gp)
+    /* 5F454 0015F2D4 400984C7 */  lwc1       $f4, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5F458 0015F2D8 08001224 */  addiu      $s2, $zero, 0x8
     /* 5F45C 0015F2DC E40501C6 */  lwc1       $f1, 0x5E4($s0)
     /* 5F460 0015F2E0 00188244 */  mtc1       $v0, $f3
@@ -276,7 +276,7 @@ glabel func_0015F1F0
     /* 5F754 0015F5D4 2D202002 */   daddu     $a0, $s1, $zero
   .L0015F5D8:
     /* 5F758 0015F5D8 A33C023C */  lui        $v0, (0x3CA30000 >> 16)
-    /* 5F75C 0015F5DC 400982C7 */  lwc1       $f2, %gp_rel(D_0066BB30)($gp)
+    /* 5F75C 0015F5DC 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5F760 0015F5E0 0AD74234 */  ori        $v0, $v0, 0xD70A
     /* 5F764 0015F5E4 00008244 */  mtc1       $v0, $f0
     /* 5F768 0015F5E8 E00501C6 */  lwc1       $f1, 0x5E0($s0)
@@ -382,11 +382,11 @@ glabel func_0015F1F0
     /* 5F8F0 0015F770 80101100 */  sll        $v0, $s1, 2
     /* 5F8F4 0015F774 21105000 */  addu       $v0, $v0, $s0
     /* 5F8F8 0015F778 6806448C */  lw         $a0, 0x668($v0)
-    /* 5F8FC 0015F77C 305A0F0C */  jal        func_003D68C0
+    /* 5F8FC 0015F77C 305A0F0C */  jal        SetLocalParticles__10FxSystem_cFUc
     /* 5F900 0015F780 01000524 */   addiu     $a1, $zero, 0x1
     /* 5F904 0015F784 80101100 */  sll        $v0, $s1, 2
     /* 5F908 0015F788 21105000 */  addu       $v0, $v0, $s0
-    /* 5F90C 0015F78C C8590F0C */  jal        func_003D6720
+    /* 5F90C 0015F78C C8590F0C */  jal        CopyParentMatrix__10FxSystem_cFv
     /* 5F910 0015F790 6806448C */   lw        $a0, 0x668($v0)
     /* 5F914 0015F794 00000000 */  nop
   .L0015F798:
@@ -444,7 +444,7 @@ glabel func_0015F1F0
     /* 5F9DC 0015F85C A400A1E7 */  swc1       $f1, 0xA4($sp)
     /* 5F9E0 0015F860 A800A0E7 */  swc1       $f0, 0xA8($sp)
     /* 5F9E4 0015F864 6806448C */  lw         $a0, 0x668($v0)
-    /* 5F9E8 0015F868 C8560F0C */  jal        func_003D5B20
+    /* 5F9E8 0015F868 C8560F0C */  jal        SetMatrix__10FxSystem_cFP11RwMatrixTag
     /* 5F9EC 0015F86C 7000A527 */   addiu     $a1, $sp, 0x70
     /* 5F9F0 0015F870 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 5F9F4 0015F874 803F033C */  lui        $v1, (0x3F800000 >> 16)

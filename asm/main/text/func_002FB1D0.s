@@ -57,7 +57,7 @@ glabel func_002FB1D0
     /* 1FB400 002FB280 430023A2 */   sb        $v1, 0x43($s1)
     /* 1FB404 002FB284 E0052426 */  addiu      $a0, $s1, 0x5E0
     /* 1FB408 002FB288 02000524 */  addiu      $a1, $zero, 0x2
-    /* 1FB40C 002FB28C 6889050C */  jal        func_001625A0
+    /* 1FB40C 002FB28C 6889050C */  jal        SetDoorStatus__14CDamageManagerF6eDoorsUi
     /* 1FB410 002FB290 2D300000 */   daddu     $a2, $zero, $zero
     /* 1FB414 002FB294 713F023C */  lui        $v0, (0x3F71463B >> 16)
     /* 1FB418 002FB298 01000324 */  addiu      $v1, $zero, 0x1

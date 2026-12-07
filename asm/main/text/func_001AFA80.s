@@ -132,7 +132,7 @@ glabel func_001AFA80
     /* AFDC0 001AFC40 04000624 */  addiu      $a2, $zero, 0x4
     /* AFDC4 001AFC44 B404028E */  lw         $v0, 0x4B4($s0)
     /* AFDC8 001AFC48 2D380000 */  daddu      $a3, $zero, $zero
-    /* AFDCC 001AFC4C 9C7E110C */  jal        func_0045FA70
+    /* AFDCC 001AFC4C 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AFDD0 001AFC50 04004424 */   addiu     $a0, $v0, 0x4
     /* AFDD4 001AFC54 A33C023C */  lui        $v0, (0x3CA3D70A >> 16)
     /* AFDD8 001AFC58 2D206002 */  daddu      $a0, $s3, $zero

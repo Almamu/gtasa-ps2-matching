@@ -21,7 +21,7 @@ glabel func_0012BCA0
     /* 2BE40 0012BCC0 04000286 */  lh         $v0, 0x4($s0)
     /* 2BE44 0012BCC4 2D280000 */  daddu      $a1, $zero, $zero
     /* 2BE48 0012BCC8 01004224 */  addiu      $v0, $v0, 0x1
-    /* 2BE4C 0012BCCC 7801040C */  jal        func_001005E0
+    /* 2BE4C 0012BCCC 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 2BE50 0012BCD0 C0200200 */   sll       $a0, $v0, 3
     /* 2BE54 0012BCD4 1C0002AE */  sw         $v0, 0x1C($s0)
     /* 2BE58 0012BCD8 04000286 */  lh         $v0, 0x4($s0)

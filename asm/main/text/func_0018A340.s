@@ -26,7 +26,7 @@ glabel func_0018A340
     /* 8A4F4 0018A374 04008DC4 */  lwc1       $f13, 0x4($a0)
     /* 8A4F8 0018A378 2D300000 */  daddu      $a2, $zero, $zero
     /* 8A4FC 0018A37C 08008EC4 */  lwc1       $f14, 0x8($a0)
-    /* 8A500 0018A380 9803060C */  jal        func_00180E60
+    /* 8A500 0018A380 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 8A504 0018A384 BC00A427 */   addiu     $a0, $sp, 0xBC
     /* 8A508 0018A388 35004010 */  beqz       $v0, .L0018A460
     /* 8A50C 0018A38C 00000000 */   nop

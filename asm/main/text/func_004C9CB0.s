@@ -231,7 +231,7 @@ glabel func_004C9CB0
     /* 3CA168 004C9FE8 6080090C */  jal        func_00260180
     /* 3CA16C 004C9FEC 00000000 */   nop
     /* 3CA170 004C9FF0 1400258E */  lw         $a1, 0x14($s1)
-    /* 3CA174 004C9FF4 EC7E090C */  jal        func_0025FBB0
+    /* 3CA174 004C9FF4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3CA178 004C9FF8 04002426 */   addiu     $a0, $s1, 0x4
   .L004C9FFC:
     /* 3CA17C 004C9FFC 1400228E */  lw         $v0, 0x14($s1)
@@ -328,7 +328,7 @@ glabel func_004C9CB0
   .L004CA158:
     /* 3CA2D8 004CA158 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 3CA2DC 004CA15C A3762590 */  lbu        $a1, %lo(D_007276A3)($at)
-    /* 3CA2E0 004CA160 04DA090C */  jal        func_00276810
+    /* 3CA2E0 004CA160 04DA090C */  jal        CanClimb__14SurfaceInfos_cFUi
     /* 3CA2E4 004CA164 C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 3CA2E8 004CA168 3E014010 */  beqz       $v0, .L004CA664
     /* 3CA2EC 004CA16C 00000000 */   nop
@@ -522,7 +522,7 @@ glabel func_004C9CB0
     /* 3CA5B4 004CA434 6080090C */  jal        func_00260180
     /* 3CA5B8 004CA438 00000000 */   nop
     /* 3CA5BC 004CA43C 1400258E */  lw         $a1, 0x14($s1)
-    /* 3CA5C0 004CA440 EC7E090C */  jal        func_0025FBB0
+    /* 3CA5C0 004CA440 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3CA5C4 004CA444 04002426 */   addiu     $a0, $s1, 0x4
   .L004CA448:
     /* 3CA5C8 004CA448 1400228E */  lw         $v0, 0x14($s1)

@@ -20,7 +20,7 @@ glabel func_0028D070
     /* 18D20C 0028D08C 60D1C624 */  addiu      $a2, $a2, %lo(func_0028D160)
     /* 18D210 0028D090 C0000426 */  addiu      $a0, $s0, 0xC0
     /* 18D214 0028D094 30000724 */  addiu      $a3, $zero, 0x30
-    /* 18D218 0028D098 1859150C */  jal        func_00556460
+    /* 18D218 0028D098 1859150C */  jal        __construct_array
     /* 18D21C 0028D09C 12000824 */   addiu     $t0, $zero, 0x12
     /* 18D220 0028D0A0 2D200000 */  daddu      $a0, $zero, $zero
     /* 18D224 0028D0A4 2D180002 */  daddu      $v1, $s0, $zero

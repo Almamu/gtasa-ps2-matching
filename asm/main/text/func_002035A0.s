@@ -133,7 +133,7 @@ glabel func_002035A0
     /* 1038D8 00203758 6080090C */  jal        func_00260180
     /* 1038DC 0020375C 00000000 */   nop
     /* 1038E0 00203760 1400658E */  lw         $a1, 0x14($s3)
-    /* 1038E4 00203764 EC7E090C */  jal        func_0025FBB0
+    /* 1038E4 00203764 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 1038E8 00203768 04006426 */   addiu     $a0, $s3, 0x4
   .L0020376C:
     /* 1038EC 0020376C 1400628E */  lw         $v0, 0x14($s3)
@@ -226,7 +226,7 @@ glabel func_002035A0
     /* 103A3C 002038BC 6080090C */  jal        func_00260180
     /* 103A40 002038C0 00000000 */   nop
     /* 103A44 002038C4 1400058E */  lw         $a1, 0x14($s0)
-    /* 103A48 002038C8 EC7E090C */  jal        func_0025FBB0
+    /* 103A48 002038C8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 103A4C 002038CC 04000426 */   addiu     $a0, $s0, 0x4
   .L002038D0:
     /* 103A50 002038D0 1400028E */  lw         $v0, 0x14($s0)
@@ -279,7 +279,7 @@ glabel func_002035A0
   .L00203988:
     /* 103B08 00203988 04004324 */  addiu      $v1, $v0, 0x4
   .L0020398C:
-    /* 103B0C 0020398C 400987C7 */  lwc1       $f7, %gp_rel(D_0066BB30)($gp)
+    /* 103B0C 0020398C 400987C7 */  lwc1       $f7, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 103B10 00203990 4C0040C4 */  lwc1       $f0, 0x4C($v0)
     /* 103B14 00203994 440042C4 */  lwc1       $f2, 0x44($v0)
     /* 103B18 00203998 480044C4 */  lwc1       $f4, 0x48($v0)
@@ -308,7 +308,7 @@ glabel func_002035A0
     /* 103B74 002039F4 6080090C */  jal        func_00260180
     /* 103B78 002039F8 00000000 */   nop
     /* 103B7C 002039FC 1400058E */  lw         $a1, 0x14($s0)
-    /* 103B80 00203A00 EC7E090C */  jal        func_0025FBB0
+    /* 103B80 00203A00 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 103B84 00203A04 04000426 */   addiu     $a0, $s0, 0x4
   .L00203A08:
     /* 103B88 00203A08 1400028E */  lw         $v0, 0x14($s0)
@@ -338,7 +338,7 @@ glabel func_002035A0
     /* 103BE4 00203A64 6080090C */  jal        func_00260180
     /* 103BE8 00203A68 00000000 */   nop
     /* 103BEC 00203A6C 1400658E */  lw         $a1, 0x14($s3)
-    /* 103BF0 00203A70 EC7E090C */  jal        func_0025FBB0
+    /* 103BF0 00203A70 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 103BF4 00203A74 04006426 */   addiu     $a0, $s3, 0x4
   .L00203A78:
     /* 103BF8 00203A78 1400628E */  lw         $v0, 0x14($s3)
@@ -395,7 +395,7 @@ glabel func_002035A0
     /* 103CB8 00203B38 6080090C */  jal        func_00260180
     /* 103CBC 00203B3C 00000000 */   nop
     /* 103CC0 00203B40 1400058E */  lw         $a1, 0x14($s0)
-    /* 103CC4 00203B44 EC7E090C */  jal        func_0025FBB0
+    /* 103CC4 00203B44 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 103CC8 00203B48 04000426 */   addiu     $a0, $s0, 0x4
   .L00203B4C:
     /* 103CCC 00203B4C 1400038E */  lw         $v1, 0x14($s0)
@@ -417,7 +417,7 @@ glabel func_002035A0
     /* 103D0C 00203B8C 6080090C */  jal        func_00260180
     /* 103D10 00203B90 00000000 */   nop
     /* 103D14 00203B94 1400058E */  lw         $a1, 0x14($s0)
-    /* 103D18 00203B98 EC7E090C */  jal        func_0025FBB0
+    /* 103D18 00203B98 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 103D1C 00203B9C 04000426 */   addiu     $a0, $s0, 0x4
   .L00203BA0:
     /* 103D20 00203BA0 1400038E */  lw         $v1, 0x14($s0)
@@ -475,10 +475,10 @@ glabel func_002035A0
   .L00203C6C:
     /* 103DEC 00203C6C A1004012 */  beqz       $s2, .L00203EF4
     /* 103DF0 00203C70 01000224 */   addiu     $v0, $zero, 0x1
-    /* 103DF4 00203C74 9AEC140C */  jal        func_0053B268
+    /* 103DF4 00203C74 9AEC140C */  jal        sinf
     /* 103DF8 00203C78 BC008CC6 */   lwc1      $f12, 0xBC($s4)
     /* 103DFC 00203C7C BC008CC6 */  lwc1       $f12, 0xBC($s4)
-    /* 103E00 00203C80 CEEB140C */  jal        func_0053AF38
+    /* 103E00 00203C80 CEEB140C */  jal        cosf
     /* 103E04 00203C84 06050046 */   mov.s     $f20, $f0
     /* 103E08 00203C88 07000046 */  neg.s      $f0, $f0
     /* 103E0C 00203C8C 9C018426 */  addiu      $a0, $s4, 0x19C

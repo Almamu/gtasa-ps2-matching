@@ -76,7 +76,7 @@ glabel func_004F7290
     /* 3F74F8 004F7378 00000000 */   nop
     /* 3F74FC 004F737C 04008010 */  beqz       $a0, .L004F7390
     /* 3F7500 004F7380 2D280002 */   daddu     $a1, $s0, $zero
-    /* 3F7504 004F7384 10AF0B0C */  jal        func_002EBC40
+    /* 3F7504 004F7384 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3F7508 004F7388 00000000 */   nop
     /* 3F750C 004F738C 00000000 */  nop
   .L004F7390:

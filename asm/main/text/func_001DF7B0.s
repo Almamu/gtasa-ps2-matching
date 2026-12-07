@@ -59,7 +59,7 @@ glabel func_001DF7B0
     /* DF9C8 001DF848 040061C4 */  lwc1       $f1, 0x4($v1)
     /* DF9CC 001DF84C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* DF9D0 001DF850 011B0246 */  sub.s      $f12, $f3, $f2
-    /* DF9D4 001DF854 8014090C */  jal        func_00245200
+    /* DF9D4 001DF854 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DF9D8 001DF858 410B0046 */   sub.s     $f13, $f1, $f0
     /* DF9DC 001DF85C 2404038E */  lw         $v1, 0x424($s0)
     /* DF9E0 001DF860 1400628C */  lw         $v0, 0x14($v1)

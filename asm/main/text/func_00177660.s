@@ -40,7 +40,7 @@ glabel func_00177660
     /* 7784C 001776CC 2D202002 */   daddu     $a0, $s1, $zero
     /* 77850 001776D0 03004014 */  bnez       $v0, .L001776E0
     /* 77854 001776D4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 77858 001776D8 C4FE0C0C */  jal        func_0033FB10
+    /* 77858 001776D8 C4FE0C0C */  jal        RwFrameDestroy
     /* 7785C 001776DC 00000000 */   nop
   .L001776E0:
     /* 77860 001776E0 04004012 */  beqz       $s2, .L001776F4

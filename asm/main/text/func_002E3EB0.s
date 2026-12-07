@@ -459,7 +459,7 @@ glabel func_002E3EB0
     /* 1E46B0 002E4530 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1E46B4 002E4534 B0000424 */  addiu      $a0, $zero, 0xB0
     /* 1E46B8 002E4538 D0074224 */  addiu      $v0, $v0, 0x7D0
-    /* 1E46BC 002E453C 9C4A0B0C */  jal        func_002D2A70
+    /* 1E46BC 002E453C 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 1E46C0 002E4540 3C0082AE */   sw        $v0, 0x3C($s4)
     /* 1E46C4 002E4544 06030046 */  mov.s      $f12, $f0
     /* 1E46C8 002E4548 C04A0B0C */  jal        IncrementStat__6CStatsFUsf
@@ -755,7 +755,7 @@ glabel func_002E3EB0
     /* 1E4B24 002E49A4 CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 1E4B28 002E49A8 00908244 */  mtc1       $v0, $f18
     /* 1E4B2C 002E49AC 46640046 */  mov.s      $f17, $f12
-    /* 1E4B30 002E49B0 585B0F0C */  jal        func_003D6D60
+    /* 1E4B30 002E49B0 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 1E4B34 002E49B4 866B0046 */   mov.s     $f14, $f13
     /* 1E4B38 002E49B8 3C042392 */  lbu        $v1, 0x43C($s1)
     /* 1E4B3C 002E49BC 7B00023C */  lui        $v0, %hi(D_007B7420)
@@ -1603,7 +1603,7 @@ glabel func_002E3EB0
     /* 1E578C 002E560C 36A00046 */  c.le.s     $f20, $f0
     /* 1E5790 002E5610 17000145 */  bc1t       .L002E5670
     /* 1E5794 002E5614 00000000 */   nop
-    /* 1E5798 002E5618 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 1E5798 002E5618 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1E579C 002E561C 1F006330 */  andi       $v1, $v1, 0x1F
     /* 1E57A0 002E5620 D3056014 */  bnez       $v1, .L002E6D70
     /* 1E57A4 002E5624 00000000 */   nop
@@ -3020,7 +3020,7 @@ glabel func_002E3EB0
     /* 1E6BF4 002E6A74 36A00046 */  c.le.s     $f20, $f0
     /* 1E6BF8 002E6A78 BD000145 */  bc1t       .L002E6D70
     /* 1E6BFC 002E6A7C 00000000 */   nop
-    /* 1E6C00 002E6A80 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 1E6C00 002E6A80 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1E6C04 002E6A84 1F006330 */  andi       $v1, $v1, 0x1F
     /* 1E6C08 002E6A88 B9006014 */  bnez       $v1, .L002E6D70
     /* 1E6C0C 002E6A8C FFFF0424 */   addiu     $a0, $zero, -0x1

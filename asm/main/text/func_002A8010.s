@@ -247,7 +247,7 @@ glabel func_002A8010
     /* 1A84E4 002A8364 FF008630 */  andi       $a2, $a0, 0xFF
     /* 1A84E8 002A8368 FF00A530 */  andi       $a1, $a1, 0xFF
     /* 1A84EC 002A836C FF006730 */  andi       $a3, $v1, 0xFF
-    /* 1A84F0 002A8370 2C950A0C */  jal        func_002A54B0
+    /* 1A84F0 002A8370 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 1A84F4 002A8374 5C00A427 */   addiu     $a0, $sp, 0x5C
     /* 1A84F8 002A8378 5C00A293 */  lbu        $v0, 0x5C($sp)
     /* 1A84FC 002A837C 000022A2 */  sb         $v0, 0x0($s1)

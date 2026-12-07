@@ -184,7 +184,7 @@ glabel func_0045CF50
     /* 35D350 0045D1D0 00000000 */   nop
     /* 35D354 0045D1D4 9C0521C6 */  lwc1       $f1, 0x59C($s1)
     /* 35D358 0045D1D8 980520C6 */  lwc1       $f0, 0x598($s1)
-    /* 35D35C 0045D1DC 4C14090C */  jal        func_00245130
+    /* 35D35C 0045D1DC 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 35D360 0045D1E0 01030146 */   sub.s     $f12, $f0, $f1
     /* 35D364 0045D1E4 06030046 */  mov.s      $f12, $f0
     /* 35D368 0045D1E8 748580C7 */  lwc1       $f0, %gp_rel(D_00663764)($gp)

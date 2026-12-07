@@ -517,13 +517,13 @@ glabel func_001D0D40
     /* D1654 001D14D4 03031646 */  div.s      $f12, $f0, $f22
     /* D1658 001D14D8 00000000 */  nop
     /* D165C 001D14DC 00000000 */  nop
-    /* D1660 001D14E0 E4EA140C */  jal        func_0053AB90
+    /* D1660 001D14E0 E4EA140C */  jal        atanf
     /* D1664 001D14E4 00000000 */   nop
     /* D1668 001D14E8 06050046 */  mov.s      $f20, $f0
-    /* D166C 001D14EC CEEB140C */  jal        func_0053AF38
+    /* D166C 001D14EC CEEB140C */  jal        cosf
     /* D1670 001D14F0 06A30046 */   mov.s     $f12, $f20
     /* D1674 001D14F4 06A30046 */  mov.s      $f12, $f20
-    /* D1678 001D14F8 9AEC140C */  jal        func_0053B268
+    /* D1678 001D14F8 9AEC140C */  jal        sinf
     /* D167C 001D14FC 06050046 */   mov.s     $f20, $f0
     /* D1680 001D1500 DC01A3C7 */  lwc1       $f3, 0x1DC($sp)
     /* D1684 001D1504 1400028E */  lw         $v0, 0x14($s0)

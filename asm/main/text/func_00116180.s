@@ -615,7 +615,7 @@ glabel func_00116180
     /* 16BD8 00116A58 F402ADC7 */  lwc1       $f13, 0x2F4($sp)
     /* 16BDC 00116A5C 0403A527 */  addiu      $a1, $sp, 0x304
     /* 16BE0 00116A60 F802AEC7 */  lwc1       $f14, 0x2F8($sp)
-    /* 16BE4 00116A64 9803060C */  jal        func_00180E60
+    /* 16BE4 00116A64 9803060C */  jal        GetWaterLevelNoWaves__11CWaterLevelFfffPfPfPf
     /* 16BE8 00116A68 0003A627 */   addiu     $a2, $sp, 0x300
     /* 16BEC 00116A6C FA024010 */  beqz       $v0, .L00117658
     /* 16BF0 00116A70 40181400 */   sll       $v1, $s4, 1

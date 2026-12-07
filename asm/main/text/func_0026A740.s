@@ -318,7 +318,7 @@ glabel func_0026A740
     /* 16AD28 0026ABA8 000083E6 */  swc1       $f3, 0x0($s4)
     /* 16AD2C 0026ABAC 000062E6 */  swc1       $f2, 0x0($s3)
   .L0026ABB0:
-    /* 16AD30 0026ABB0 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
+    /* 16AD30 0026ABB0 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 16AD34 0026ABB4 0F004014 */  bnez       $v0, .L0026ABF4
     /* 16AD38 0026ABB8 00000000 */   nop
     /* 16AD3C 0026ABBC 4C90090C */  jal        func_00264130

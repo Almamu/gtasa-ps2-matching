@@ -506,7 +506,7 @@ glabel func_0029A130
     /* 19A9B4 0029A834 6080090C */  jal        func_00260180
     /* 19A9B8 0029A838 00000000 */   nop
     /* 19A9BC 0029A83C 1400858E */  lw         $a1, 0x14($s4)
-    /* 19A9C0 0029A840 EC7E090C */  jal        func_0025FBB0
+    /* 19A9C0 0029A840 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 19A9C4 0029A844 04008426 */   addiu     $a0, $s4, 0x4
   .L0029A848:
     /* 19A9C8 0029A848 1400858E */  lw         $a1, 0x14($s4)
@@ -579,7 +579,7 @@ glabel func_0029A130
     /* 19AAC4 0029A944 00024230 */  andi       $v0, $v0, 0x200
     /* 19AAC8 0029A948 09004010 */  beqz       $v0, .L0029A970
     /* 19AACC 0029A94C 00000000 */   nop
-    /* 19AAD0 0029A950 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* 19AAD0 0029A950 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 19AAD4 0029A954 FFFF0332 */  andi       $v1, $s0, 0xFFFF
     /* 19AAD8 0029A958 21104300 */  addu       $v0, $v0, $v1
     /* 19AADC 0029A95C 03004230 */  andi       $v0, $v0, 0x3
@@ -592,7 +592,7 @@ glabel func_0029A130
     /* 19AAF4 0029A974 00104230 */  andi       $v0, $v0, 0x1000
     /* 19AAF8 0029A978 13004010 */  beqz       $v0, .L0029A9C8
     /* 19AAFC 0029A97C 00000000 */   nop
-    /* 19AB00 0029A980 4809838F */  lw         $v1, %gp_rel(D_0066BB38)($gp)
+    /* 19AB00 0029A980 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 19AB04 0029A984 FFFF0432 */  andi       $a0, $s0, 0xFFFF
     /* 19AB08 0029A988 01000224 */  addiu      $v0, $zero, 0x1
     /* 19AB0C 0029A98C 21186400 */  addu       $v1, $v1, $a0

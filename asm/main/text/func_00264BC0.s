@@ -143,8 +143,8 @@ glabel func_00264BC0
     /* 164F30 00264DB0 0800A0E4 */  swc1       $f0, 0x8($a1)
     /* 164F34 00264DB4 00000000 */  nop
   .L00264DB8:
-    /* 164F38 00264DB8 7C00043C */  lui        $a0, %hi(D_007C0AB0)
-    /* 164F3C 00264DBC B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 164F38 00264DB8 7C00043C */  lui        $a0, %hi(gFireManager)
+    /* 164F3C 00264DBC B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 164F40 00264DC0 547A0A0C */  jal        func_0029E950
     /* 164F44 00264DC4 06A30046 */   mov.s     $f12, $f20
     /* 164F48 00264DC8 0000248E */  lw         $a0, 0x0($s1)

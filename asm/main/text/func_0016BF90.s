@@ -92,11 +92,11 @@ glabel func_0016BF90
     /* 6C240 0016C0C0 1A100246 */  mula.s     $f2, $f2
     /* 6C244 0016C0C4 1E180346 */  madda.s    $f3, $f3
     /* 6C248 0016C0C8 5C210446 */  madd.s     $f5, $f4, $f4
-    /* 6C24C 0016C0CC 400984C7 */  lwc1       $f4, %gp_rel(D_0066BB30)($gp)
+    /* 6C24C 0016C0CC 400984C7 */  lwc1       $f4, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 6C250 0016C0D0 188582C7 */  lwc1       $f2, %gp_rel(D_00663708)($gp)
     /* 6C254 0016C0D4 EC8480C7 */  lwc1       $f0, %gp_rel(D_006636DC)($gp)
     /* 6C258 0016C0D8 188581C7 */  lwc1       $f1, %gp_rel(D_00663708)($gp)
-    /* 6C25C 0016C0DC 400983C7 */  lwc1       $f3, %gp_rel(D_0066BB30)($gp)
+    /* 6C25C 0016C0DC 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 6C260 0016C0E0 82100446 */  mul.s      $f2, $f2, $f4
     /* 6C264 0016C0E4 42080246 */  mul.s      $f1, $f1, $f2
     /* 6C268 0016C0E8 42080346 */  mul.s      $f1, $f1, $f3
@@ -120,7 +120,7 @@ glabel func_0016BF90
   .L0016C130:
     /* 6C2B0 0016C130 44010546 */  c1         0x50144
     /* 6C2B4 0016C134 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 6C2B8 0016C138 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 6C2B8 0016C138 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 6C2BC 0016C13C 1C8580C7 */  lwc1       $f0, %gp_rel(D_0066370C)($gp)
     /* 6C2C0 0016C140 00108044 */  mtc1       $zero, $f2
     /* 6C2C4 0016C144 02000146 */  mul.s      $f0, $f0, $f1

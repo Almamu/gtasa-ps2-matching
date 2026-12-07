@@ -528,7 +528,7 @@ glabel func_0015AA00
     /* 5B32C 0015B1AC 00000000 */   nop
     /* 5B330 0015B1B0 1400228E */  lw         $v0, 0x14($s1)
     /* 5B334 0015B1B4 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 5B338 0015B1B8 8014090C */  jal        func_00245200
+    /* 5B338 0015B1B8 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* 5B33C 0015B1BC 10004CC4 */   lwc1      $f12, 0x10($v0)
     /* 5B340 0015B1C0 0C0A20E6 */  swc1       $f0, 0xA0C($s1)
     /* 5B344 0015B1C4 00000000 */  nop

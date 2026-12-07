@@ -1561,7 +1561,7 @@ glabel func_00504520
     /* 405CC0 00505B40 3001A527 */  addiu      $a1, $sp, 0x130
     /* 405CC4 00505B44 4001130C */  jal        func_004C0500
     /* 405CC8 00505B48 2001A627 */   addiu     $a2, $sp, 0x120
-    /* 405CCC 00505B4C A858130C */  jal        func_004D62A0
+    /* 405CCC 00505B4C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 405CD0 00505B50 3001A427 */   addiu     $a0, $sp, 0x130
     /* 405CD4 00505B54 78CD130C */  jal        func_004F35E0
     /* 405CD8 00505B58 2D204000 */   daddu     $a0, $v0, $zero
@@ -1569,7 +1569,7 @@ glabel func_00504520
     /* 405CE0 00505B60 2D100000 */   daddu     $v0, $zero, $zero
     /* 405CE4 00505B64 00000000 */  nop
   jlabel .L00505B68
-    /* 405CE8 00505B68 40C9130C */  jal        func_004F2500
+    /* 405CE8 00505B68 40C9130C */  jal        RemoveLoadedShop__9CShoppingFv
     /* 405CEC 00505B6C 00000000 */   nop
     /* 405CF0 00505B70 3B020010 */  b          .L00506460
     /* 405CF4 00505B74 2D100000 */   daddu     $v0, $zero, $zero

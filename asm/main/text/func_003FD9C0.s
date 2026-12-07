@@ -50,11 +50,11 @@ glabel func_003FD9C0
     /* 2FDBD0 003FDA50 07000010 */  b          .L003FDA70
     /* 2FDBD4 003FDA54 080000AE */   sw        $zero, 0x8($s0)
   .L003FDA58:
-    /* 2FDBD8 003FDA58 4000053C */  lui        $a1, %hi(func_003FD110)
+    /* 2FDBD8 003FDA58 4000053C */  lui        $a1, %hi(FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv)
     /* 2FDBDC 003FDA5C 2D202002 */  daddu      $a0, $s1, $zero
     /* 2FDBE0 003FDA60 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2FDBE4 003FDA64 C82A040C */  jal        func_0010AB20
-    /* 2FDBE8 003FDA68 10D1A524 */   addiu     $a1, $a1, %lo(func_003FD110)
+    /* 2FDBE4 003FDA64 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 2FDBE8 003FDA68 10D1A524 */   addiu     $a1, $a1, %lo(FinishRunAnimCB__15CTaskSimpleAnimFP21CAnimBlendAssociationPv)
     /* 2FDBEC 003FDA6C 00000000 */  nop
   .L003FDA70:
     /* 2FDBF0 003FDA70 2000BFDF */  ld         $ra, 0x20($sp)

@@ -99,6 +99,20 @@ def raise_data_alignment(path: Path, minimum: int = 4) -> None:
     obj.save()
 
 
+STB_LOPROC = 13
+
+
+def weaken_inline_copies(path: Path) -> None:
+    """Metrowerks gives the out-of-line copies of inline functions a processor-specific binding (13): one per file
+    that uses them, any of which will do (like COMDAT). GNU ld takes it for global and refuses the duplicates;
+    weak is what it means."""
+    obj = Object(path)
+    for _, name, info, shndx, off in obj.symbols():
+        if info >> 4 == STB_LOPROC:
+            obj.data[off + 12] = (STB_WEAK << 4) | (info & 0xF)
+    obj.path.write_bytes(obj.data)
+
+
 def weaken(path: Path, symbols: set[str]) -> None:
     """Make these global symbols weak, so the asm's definitions take precedence over them."""
     obj = Object(path)

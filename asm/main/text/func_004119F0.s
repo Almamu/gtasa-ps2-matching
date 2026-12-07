@@ -97,10 +97,10 @@ glabel func_004119F0
     /* 311CA4 00411B24 2D800000 */  daddu      $s0, $zero, $zero
   .L00411B28:
     /* 311CA8 00411B28 09008010 */  beqz       $a0, .L00411B50
-    /* 311CAC 00411B2C 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 311CAC 00411B2C 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 311CB0 00411B30 2D300000 */  daddu      $a2, $zero, $zero
-    /* 311CB4 00411B34 C82A040C */  jal        func_0010AB20
-    /* 311CB8 00411B38 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 311CB4 00411B34 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 311CB8 00411B38 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 311CBC 00411B3C 2C00438E */  lw         $v1, 0x2C($s2)
     /* 311CC0 00411B40 01001064 */  daddiu     $s0, $zero, 0x1
     /* 311CC4 00411B44 2A006294 */  lhu        $v0, 0x2A($v1)
@@ -111,13 +111,13 @@ glabel func_004119F0
     /* 311CD4 00411B54 2800458E */  lw         $a1, 0x28($s2)
     /* 311CD8 00411B58 00608244 */  mtc1       $v0, $f12
     /* 311CDC 00411B5C 2400468E */  lw         $a2, 0x24($s2)
-    /* 311CE0 00411B60 0820040C */  jal        func_00108020
+    /* 311CE0 00411B60 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 311CE4 00411B64 1800248E */   lw        $a0, 0x18($s1)
     /* 311CE8 00411B68 2C0042AE */  sw         $v0, 0x2C($s2)
     /* 311CEC 00411B6C 4100053C */  lui        $a1, %hi(func_00412C40)
     /* 311CF0 00411B70 2C00448E */  lw         $a0, 0x2C($s2)
     /* 311CF4 00411B74 402CA524 */  addiu      $a1, $a1, %lo(func_00412C40)
-    /* 311CF8 00411B78 C82A040C */  jal        func_0010AB20
+    /* 311CF8 00411B78 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 311CFC 00411B7C 2D304002 */   daddu     $a2, $s2, $zero
     /* 311D00 00411B80 0F004382 */  lb         $v1, 0xF($s2)
     /* 311D04 00411B84 03000224 */  addiu      $v0, $zero, 0x3

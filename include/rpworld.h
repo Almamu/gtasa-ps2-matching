@@ -1,0 +1,259 @@
+/* RenderWare Graphics 3.6 world plugin: our own header for the PS2 (sky2) build, written from the public API.
+   Only what the game uses; release-build accessors are macros, as in RenderWare's own headers. */
+#ifndef RPWORLD_H
+#define RPWORLD_H
+
+#include "rwcore.h"
+
+typedef struct RpWorld RpWorld;
+typedef struct RpWorldSector RpWorldSector;
+typedef struct RpClump RpClump;
+typedef struct RpAtomic RpAtomic;
+typedef struct RpGeometry RpGeometry;
+typedef struct RpMaterial RpMaterial;
+typedef struct RpLight RpLight;
+typedef struct RpMeshHeader RpMeshHeader;
+
+/* object types (RwObject.type) */
+#define rpATOMIC 1
+#define rpCLUMP 2
+#define rpLIGHT 3
+#define rwCAMERA 4
+#define rwTEXDICTIONARY 6
+#define rpWORLD 7
+#define rpGEOMETRY 8
+
+/* materials */
+typedef struct RwSurfaceProperties { RwReal ambient; RwReal specular; RwReal diffuse; } RwSurfaceProperties;
+struct RpMaterial
+{
+    RwTexture *texture;
+    RwRGBA color;
+    RxPipeline *pipeline;
+    RwSurfaceProperties surfaceProps;
+    RwInt16 refCount;
+    RwInt16 pad;
+};
+typedef RpMaterial *(*RpMaterialCallBack)(RpMaterial *material, void *data);
+typedef struct RpMaterialList { RpMaterial **materials; RwInt32 numMaterials; RwInt32 space; } RpMaterialList;
+
+#define RpMaterialGetTexture(m) ((m)->texture)
+#define RpMaterialGetColor(m) (&((m)->color))
+#define RpMaterialSetColor(m, rgba) (RwRGBAAssign(&((m)->color), (rgba)), (m))
+#define RpMaterialGetSurfaceProperties(m) (&((m)->surfaceProps))
+#define RpMaterialAddRef(m) ((m)->refCount++, (m))
+
+/* geometry */
+typedef struct RpTriangle { RwUInt16 vertIndex[3]; RwUInt16 matIndex; } RpTriangle;
+typedef struct RpMorphTarget
+{
+    RpGeometry *parentGeom;
+    RwSphere boundingSphere;
+    RwV3d *verts;
+    RwV3d *normals;
+} RpMorphTarget;
+enum RpGeometryFlag
+{
+    rpGEOMETRYTRISTRIP = 0x00000001,
+    rpGEOMETRYPOSITIONS = 0x00000002,
+    rpGEOMETRYTEXTURED = 0x00000004,
+    rpGEOMETRYPRELIT = 0x00000008,
+    rpGEOMETRYNORMALS = 0x00000010,
+    rpGEOMETRYLIGHT = 0x00000020,
+    rpGEOMETRYMODULATEMATERIALCOLOR = 0x00000040,
+    rpGEOMETRYTEXTURED2 = 0x00000080,
+    rpGEOMETRYNATIVE = 0x01000000,
+    rpGEOMETRYNATIVEINSTANCE = 0x02000000,
+    rpGEOMETRYFLAGSMASK = 0x000000FF,
+    rpGEOMETRYNATIVEFLAGSMASK = 0x0F000000,
+    rpGEOMETRYFLAGFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
+typedef enum RpGeometryFlag RpGeometryFlag;
+#define rwMAXTEXTURECOORDS 8
+struct RpGeometry
+{
+    RwObject object;
+    RwUInt32 flags;
+    RwUInt16 lockedSinceLastInst;
+    RwInt16 refCount;
+    RwInt32 numTriangles;
+    RwInt32 numVertices;
+    RwInt32 numMorphTargets;
+    RwInt32 numTexCoordSets;
+    RpMaterialList matList;
+    RpTriangle *triangles;
+    RwRGBA *preLitLum;
+    RwTexCoords *texCoords[rwMAXTEXTURECOORDS];
+    RpMeshHeader *mesh;
+    RwResEntry *repEntry;
+    RpMorphTarget *morphTarget;
+};
+typedef RpGeometry *(*RpGeometryCallBack)(RpGeometry *geometry, void *data);
+
+#define RpGeometryGetFlags(g) ((g)->flags)
+#define RpGeometrySetFlags(g, f) ((g)->flags = (f), (g))
+#define RpGeometryGetNumTriangles(g) ((g)->numTriangles)
+#define RpGeometryGetNumVertices(g) ((g)->numVertices)
+#define RpGeometryGetNumMorphTargets(g) ((g)->numMorphTargets)
+#define RpGeometryGetNumMaterials(g) ((g)->matList.numMaterials)
+#define RpGeometryGetMaterial(g, idx) (((g)->matList.materials)[(idx)])
+#define RpGeometryGetMorphTarget(g, idx) (&((g)->morphTarget[(idx)]))
+#define RpGeometryGetPreLightColors(g) ((g)->preLitLum)
+#define RpGeometryGetVertexTexCoords(g, idx) ((g)->texCoords[(idx) - 1])
+#define RpGeometryGetTriangles(g) ((g)->triangles)
+#define RpGeometryAddRef(g) ((g)->refCount++, (g))
+#define RpMorphTargetGetVertices(m) ((m)->verts)
+#define RpMorphTargetGetVertexNormals(m) ((m)->normals)
+#define RpMorphTargetGetBoundingSphere(m) (&((m)->boundingSphere))
+
+/* atomics */
+typedef struct RpInterpolator
+{
+    RwInt32 flags;
+    RwInt16 startMorphTarget;
+    RwInt16 endMorphTarget;
+    RwReal time;
+    RwReal recipTime;
+    RwReal position;
+} RpInterpolator;
+enum RpAtomicFlag
+{
+    rpATOMICCOLLISIONTEST = 0x01,
+    rpATOMICRENDER = 0x04,
+    rpATOMICFLAGFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
+typedef RpAtomic *(*RpAtomicCallBack)(RpAtomic *atomic, void *data);
+typedef RpAtomic *(*RpAtomicCallBackRender)(RpAtomic *atomic);
+struct RpAtomic
+{
+    RwObjectHasFrame object;
+    RwResEntry *repEntry;
+    RpGeometry *geometry;
+    RwSphere boundingSphere;
+    RwSphere worldBoundingSphere;
+    RpClump *clump;
+    RwLLLink inClumpLink;
+    RpAtomicCallBackRender renderCallBack;
+    RpInterpolator interpolator;
+    RwUInt16 renderFrame;
+    RwUInt16 pad;
+    RwLinkList llWorldSectorsInAtomic;
+    RxPipeline *pipeline;
+};
+
+#define RpAtomicGetFrame(a) ((RwFrame *)rwObjectGetParent(a))
+#define RpAtomicGetGeometry(a) ((a)->geometry)
+#define RpAtomicGetFlags(a) (rwObjectGetFlags(a))
+#define RpAtomicSetFlags(a, f) (rwObjectSetFlags((a), (f)), (a))
+#define RpAtomicGetClump(a) ((a)->clump)
+#define RpAtomicGetRenderCallBack(a) ((a)->renderCallBack)
+#define RpAtomicRender(a) ((a)->renderCallBack(a))
+#define RpAtomicGetInterpolator(a) (&((a)->interpolator))
+
+/* clumps */
+typedef RpClump *(*RpClumpCallBack)(RpClump *clump, void *data);
+struct RpClump
+{
+    RwObject object;
+    RwLinkList atomicList;
+    RwLinkList lightList;
+    RwLinkList cameraList;
+    RwLLLink inWorldLink;
+    RpClumpCallBack callback;
+};
+#define RpClumpGetFrame(c) ((RwFrame *)rwObjectGetParent(c))
+#define RpClumpSetFrame(c, f) (rwObjectSetParent((c), (f)), (c))
+#define RpClumpGetCallBack(c) ((c)->callback)
+#define RpClumpSetCallBack(c, cb) ((c)->callback = (cb), (c))
+
+/* lights */
+enum RpLightType
+{
+    rpNALIGHTTYPE = 0,
+    rpLIGHTDIRECTIONAL,
+    rpLIGHTAMBIENT,
+    rpLIGHTPOINT = 0x80,
+    rpLIGHTSPOT,
+    rpLIGHTSPOTSOFT,
+    rpLIGHTTYPEFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
+typedef enum RpLightType RpLightType;
+enum RpLightFlag
+{
+    rpLIGHTLIGHTATOMICS = 0x01,
+    rpLIGHTLIGHTWORLD = 0x02,
+    rpLIGHTFLAGFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+};
+struct RpLight
+{
+    RwObjectHasFrame object;
+    RwReal radius;
+    RwRGBAReal color;
+    RwReal minusCosAngle;
+    RwLinkList WorldSectorsInLight;
+    RwLLLink inWorld;
+    RwUInt16 lightFrame;
+    RwUInt16 pad;
+};
+typedef RpLight *(*RpLightCallBack)(RpLight *light, void *data);
+#define RpLightGetFrame(l) ((RwFrame *)rwObjectGetParent(l))
+#define RpLightGetRadius(l) ((l)->radius)
+#define RpLightGetColor(l) (&((l)->color))
+#define RpLightGetType(l) ((RpLightType)rwObjectGetSubType(l))
+#define RpLightGetFlags(l) (rwObjectGetFlags(l))
+#define RpLightSetFlags(l, f) (rwObjectSetFlags((l), (f)), (l))
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern RpMaterial *RpMaterialCreate(void);
+extern RwBool RpMaterialDestroy(RpMaterial *material);
+extern RpMaterial *RpMaterialSetTexture(RpMaterial *material, RwTexture *texture);
+extern RwInt32 RpMaterialRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                        RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RpGeometry *RpGeometryCreate(RwInt32 numVert, RwInt32 numTriangles, RwUInt32 format);
+extern RwBool RpGeometryDestroy(RpGeometry *geometry);
+extern RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode);
+extern RpGeometry *RpGeometryUnlock(RpGeometry *geometry);
+extern RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack fpCallBack, void *pData);
+extern RwInt32 RpGeometryRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                        RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RpAtomic *RpAtomicCreate(void);
+extern RwBool RpAtomicDestroy(RpAtomic *atomic);
+extern RpAtomic *RpAtomicClone(RpAtomic *atomic);
+extern RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame);
+extern RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwUInt32 flags);
+extern RpAtomic *RpAtomicSetRenderCallBack(RpAtomic *atomic, RpAtomicCallBackRender callback);
+extern const RwSphere *RpAtomicGetBoundingSphere(RpAtomic *atomic);
+extern RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic);
+extern RwInt32 RpAtomicRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                      RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RpClump *RpClumpCreate(void);
+extern RwBool RpClumpDestroy(RpClump *clump);
+extern RpClump *RpClumpClone(RpClump *clump);
+extern RpClump *RpClumpAddAtomic(RpClump *clump, RpAtomic *atomic);
+extern RpClump *RpClumpRemoveAtomic(RpClump *clump, RpAtomic *atomic);
+extern RpClump *RpClumpForAllAtomics(RpClump *clump, RpAtomicCallBack callback, void *pData);
+extern RpClump *RpClumpForAllLights(RpClump *clump, RpLightCallBack callback, void *pData);
+extern RpClump *RpClumpRender(RpClump *clump);
+extern RwInt32 RpClumpGetNumAtomics(RpClump *clump);
+extern RpClump *RpClumpStreamRead(RwStream *stream);
+extern RwInt32 RpClumpRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                     RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RpLight *RpLightCreate(RwInt32 type);
+extern RwBool RpLightDestroy(RpLight *light);
+extern RpLight *RpLightSetRadius(RpLight *light, RwReal radius);
+extern RpLight *RpLightSetColor(RpLight *light, const RwRGBAReal *color);
+extern RpLight *RpLightSetFrame(RpLight *light, RwFrame *frame);
+extern RpWorld *RpWorldAddCamera(RpWorld *world, RwCamera *camera);
+extern RpWorld *RpWorldRemoveCamera(RpWorld *world, RwCamera *camera);
+extern RpWorld *RpWorldAddLight(RpWorld *world, RpLight *light);
+extern RpWorld *RpWorldRemoveLight(RpWorld *world, RpLight *light);
+extern RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump);
+extern RpWorld *RpWorldRemoveClump(RpWorld *world, RpClump *clump);
+extern RwBool RpWorldPluginAttach(void);
+#ifdef __cplusplus
+}
+#endif
+
+#endif

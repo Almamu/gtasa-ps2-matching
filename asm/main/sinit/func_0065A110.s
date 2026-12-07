@@ -21,12 +21,12 @@ glabel func_0065A110
     /* 55A2B0 0065A130 E0441026 */  addiu      $s0, $s0, %lo(D_008344E0)
     /* 55A2B4 0065A134 34000724 */  addiu      $a3, $zero, 0x34
     /* 55A2B8 0065A138 2D200002 */  daddu      $a0, $s0, $zero
-    /* 55A2BC 0065A13C 1859150C */  jal        func_00556460
+    /* 55A2BC 0065A13C 1859150C */  jal        __construct_array
     /* 55A2C0 0065A140 80000824 */   addiu     $t0, $zero, 0x80
     /* 55A2C4 0065A144 8300043C */  lui        $a0, %hi(D_00835EE0)
-    /* 55A2C8 0065A148 C04F0F0C */  jal        func_003D3F00
+    /* 55A2C8 0065A148 C04F0F0C */  jal        __ct__6List_cFv
     /* 55A2CC 0065A14C E05E8424 */   addiu     $a0, $a0, %lo(D_00835EE0)
-    /* 55A2D0 0065A150 C04F0F0C */  jal        func_003D3F00
+    /* 55A2D0 0065A150 C04F0F0C */  jal        __ct__6List_cFv
     /* 55A2D4 0065A154 0C1A0426 */   addiu     $a0, $s0, 0x1A0C
     /* 55A2D8 0065A158 1000BFDF */  ld         $ra, 0x10($sp)
     /* 55A2DC 0065A15C 0000B07B */  lq         $s0, 0x0($sp)

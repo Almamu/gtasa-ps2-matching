@@ -34,7 +34,7 @@ glabel func_00401EA0
     /* 302074 00401EF4 80100200 */  sll        $v0, $v0, 2
     /* 302078 00401EF8 2110A200 */  addu       $v0, $a1, $v0
     /* 30207C 00401EFC E005448C */  lw         $a0, 0x5E0($v0)
-    /* 302080 00401F00 2C04050C */  jal        func_001410B0
+    /* 302080 00401F00 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 302084 00401F04 2D28C000 */   daddu     $a1, $a2, $zero
     /* 302088 00401F08 24008382 */  lb         $v1, 0x24($s4)
     /* 30208C 00401F0C 8400023C */  lui        $v0, %hi(D_0083E7F0)
@@ -389,7 +389,7 @@ glabel func_00401EA0
     /* 3025AC 0040242C 6080090C */  jal        func_00260180
     /* 3025B0 00402430 00000000 */   nop
     /* 3025B4 00402434 1400258E */  lw         $a1, 0x14($s1)
-    /* 3025B8 00402438 EC7E090C */  jal        func_0025FBB0
+    /* 3025B8 00402438 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 3025BC 0040243C 04002426 */   addiu     $a0, $s1, 0x4
   .L00402440:
     /* 3025C0 00402440 1400308E */  lw         $s0, 0x14($s1)
@@ -513,7 +513,7 @@ glabel func_00401EA0
     /* 30277C 004025FC 1001A2AF */   sw        $v0, 0x110($sp)
     /* 302780 00402600 03008010 */  beqz       $a0, .L00402610
     /* 302784 00402604 2401A527 */   addiu     $a1, $sp, 0x124
-    /* 302788 00402608 10AF0B0C */  jal        func_002EBC40
+    /* 302788 00402608 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 30278C 0040260C 00000000 */   nop
   .L00402610:
     /* 302790 00402610 1001A427 */  addiu      $a0, $sp, 0x110
@@ -536,7 +536,7 @@ glabel func_00401EA0
     /* 3027D0 00402650 2D100000 */   daddu     $v0, $zero, $zero
     /* 3027D4 00402654 2D106000 */  daddu      $v0, $v1, $zero
     /* 3027D8 00402658 1800448C */  lw         $a0, 0x18($v0)
-    /* 3027DC 0040265C 3409040C */  jal        func_001024D0
+    /* 3027DC 0040265C 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 3027E0 00402660 DC000524 */   addiu     $a1, $zero, 0xDC
   .L00402664:
     /* 3027E4 00402664 0C004014 */  bnez       $v0, .L00402698

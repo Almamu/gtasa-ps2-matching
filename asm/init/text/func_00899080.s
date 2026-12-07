@@ -87,7 +87,7 @@ glabel func_00899080
     /* B81C 0089919C 2D204002 */   daddu     $a0, $s2, $zero
     /* B820 008991A0 70050C0C */  jal        func_003015C0
     /* B824 008991A4 00000000 */   nop
-    /* B828 008991A8 84ED130C */  jal        func_004FB610
+    /* B828 008991A8 84ED130C */  jal        Optimise__14FxMemoryPool_cFv
     /* B82C 008991AC 88002426 */   addiu     $a0, $s1, 0x88
     /* B830 008991B0 01000224 */  addiu      $v0, $zero, 0x1
     /* B834 008991B4 00000000 */  nop

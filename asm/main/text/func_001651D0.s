@@ -53,7 +53,7 @@ glabel func_001651D0
     /* 653E8 00165268 7801AEC7 */  lwc1       $f14, 0x178($sp)
     /* 653EC 0016526C 3C170200 */  dsll32     $v0, $v0, 28
     /* 653F0 00165270 FE170200 */  dsrl32     $v0, $v0, 31
-    /* 653F4 00165274 6003060C */  jal        func_00180D80
+    /* 653F4 00165274 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 653F8 00165278 2B280200 */   sltu      $a1, $zero, $v0
     /* 653FC 0016527C 30014010 */  beqz       $v0, .L00165740
     /* 65400 00165280 00000000 */   nop
@@ -132,7 +132,7 @@ glabel func_001651D0
     /* 6551C 0016539C E000ACC7 */  lwc1       $f12, 0xE0($sp)
     /* 65520 001653A0 00004DC4 */  lwc1       $f13, 0x0($v0)
     /* 65524 001653A4 08008EC6 */  lwc1       $f14, 0x8($s4)
-    /* 65528 001653A8 6003060C */  jal        func_00180D80
+    /* 65528 001653A8 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 6552C 001653AC 5001A627 */   addiu     $a2, $sp, 0x150
     /* 65530 001653B0 E800A227 */  addiu      $v0, $sp, 0xE8
     /* 65534 001653B4 000042C4 */  lwc1       $f2, 0x0($v0)
@@ -239,7 +239,7 @@ glabel func_001651D0
     /* 656AC 0016552C 3001A427 */  addiu      $a0, $sp, 0x130
     /* 656B0 00165530 4001A627 */  addiu      $a2, $sp, 0x140
     /* 656B4 00165534 680081C6 */  lwc1       $f1, 0x68($s4)
-    /* 656B8 00165538 400980C7 */  lwc1       $f0, %gp_rel(D_0066BB30)($gp)
+    /* 656B8 00165538 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 656BC 0016553C 42100146 */  mul.s      $f1, $f2, $f1
     /* 656C0 00165540 4001B7E7 */  swc1       $f23, 0x140($sp)
     /* 656C4 00165544 000056E4 */  swc1       $f22, 0x0($v0)

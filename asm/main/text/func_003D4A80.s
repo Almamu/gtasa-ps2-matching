@@ -42,7 +42,7 @@ glabel func_003D4A80
     /* 2D4C6C 003D4AEC 1C00428C */  lw         $v0, 0x1C($v0)
     /* 2D4C70 003D4AF0 21100202 */  addu       $v0, $s0, $v0
     /* 2D4C74 003D4AF4 0000428C */  lw         $v0, 0x0($v0)
-    /* 2D4C78 003D4AF8 EC4F0F0C */  jal        func_003D3FB0
+    /* 2D4C78 003D4AF8 EC4F0F0C */  jal        RemoveItem__6List_cFP10ListItem_c
     /* 2D4C7C 003D4AFC 20004424 */   addiu     $a0, $v0, 0x20
     /* 2D4C80 003D4B00 8400043C */  lui        $a0, %hi(D_0083E660)
     /* 2D4C84 003D4B04 2D284002 */  daddu      $a1, $s2, $zero
@@ -60,7 +60,7 @@ glabel func_003D4A80
     /* 2D4CAC 003D4B2C 04001026 */   addiu     $s0, $s0, 0x4
   .L003D4B30:
     /* 2D4CB0 003D4B30 0C00A426 */  addiu      $a0, $s5, 0xC
-    /* 2D4CB4 003D4B34 EC4F0F0C */  jal        func_003D3FB0
+    /* 2D4CB4 003D4B34 EC4F0F0C */  jal        RemoveItem__6List_cFP10ListItem_c
     /* 2D4CB8 003D4B38 2D288002 */   daddu     $a1, $s4, $zero
     /* 2D4CBC 003D4B3C A0570F0C */  jal        func_003D5E80
     /* 2D4CC0 003D4B40 2D208002 */   daddu     $a0, $s4, $zero

@@ -20,7 +20,7 @@ glabel func_003B7E40
     /* 2B7FDC 003B7E5C 2D804002 */  daddu      $s0, $s2, $zero
   .L003B7E60:
     /* 2B7FE0 003B7E60 001A4426 */  addiu      $a0, $s2, 0x1A00
-    /* 2B7FE4 003B7E64 DC4F0F0C */  jal        func_003D3F70
+    /* 2B7FE4 003B7E64 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 2B7FE8 003B7E68 2D280002 */   daddu     $a1, $s0, $zero
     /* 2B7FEC 003B7E6C 01003126 */  addiu      $s1, $s1, 0x1
     /* 2B7FF0 003B7E70 8000222A */  slti       $v0, $s1, 0x80

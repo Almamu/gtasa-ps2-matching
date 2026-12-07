@@ -71,11 +71,11 @@ glabel func_001DAA30
     /* DAC80 001DAB00 000061C4 */  lwc1       $f1, 0x0($v1)
     /* DAC84 001DAB04 040040C4 */  lwc1       $f0, 0x4($v0)
     /* DAC88 001DAB08 01630146 */  sub.s      $f12, $f12, $f1
-    /* DAC8C 001DAB0C 8014090C */  jal        func_00245200
+    /* DAC8C 001DAB0C 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DAC90 001DAB10 416B0046 */   sub.s     $f13, $f13, $f0
     /* DAC94 001DAB14 46A30046 */  mov.s      $f13, $f20
     /* DAC98 001DAB18 06AB0046 */  mov.s      $f12, $f21
-    /* DAC9C 001DAB1C 8014090C */  jal        func_00245200
+    /* DAC9C 001DAB1C 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DACA0 001DAB20 06050046 */   mov.s     $f20, $f0
     /* DACA4 001DAB24 C940033C */  lui        $v1, (0x40C90FDB >> 16)
     /* DACA8 001DAB28 DB0F6434 */  ori        $a0, $v1, (0x40C90FDB & 0xFFFF)

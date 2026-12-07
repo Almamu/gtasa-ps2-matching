@@ -18,7 +18,7 @@ glabel func_0016B330
     /* 6B4C4 0016B344 6804848C */  lw         $a0, 0x468($a0)
     /* 6B4C8 0016B348 03008010 */  beqz       $a0, .L0016B358
     /* 6B4CC 0016B34C 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 6B4D0 0016B350 10AF0B0C */  jal        func_002EBC40
+    /* 6B4D0 0016B350 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 6B4D4 0016B354 68042526 */   addiu     $a1, $s1, 0x468
   .L0016B358:
     /* 6B4D8 0016B358 680430AE */  sw         $s0, 0x468($s1)

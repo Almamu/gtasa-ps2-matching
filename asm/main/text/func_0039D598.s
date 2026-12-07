@@ -67,7 +67,7 @@ glabel func_0039D598
     /* 29D7E8 0039D668 4008A87F */  sq         $t0, 0x840($sp)
     /* 29D7EC 0039D66C 5008A77F */  sq         $a3, 0x850($sp)
     /* 29D7F0 0039D670 6008A37F */  sq         $v1, 0x860($sp)
-    /* 29D7F4 0039D674 96D40C0C */  jal        func_00335258
+    /* 29D7F4 0039D674 96D40C0C */  jal        RwMatrixMultiply
     /* 29D7F8 0039D678 7008A27F */   sq        $v0, 0x870($sp)
     /* 29D7FC 0039D67C 0400108E */  lw         $s0, 0x4($s0)
     /* 29D800 0039D680 F3FF0016 */  bnez       $s0, .L0039D650
@@ -212,7 +212,7 @@ glabel func_0039D598
   .L0039D898:
     /* 29DA18 0039D898 8008A527 */  addiu      $a1, $sp, 0x880
     /* 29DA1C 0039D89C C008A427 */  addiu      $a0, $sp, 0x8C0
-    /* 29DA20 0039D8A0 96D40C0C */  jal        func_00335258
+    /* 29DA20 0039D8A0 96D40C0C */  jal        RwMatrixMultiply
     /* 29DA24 0039D8A4 0008A627 */   addiu     $a2, $sp, 0x800
     /* 29DA28 0039D8A8 0400708E */  lw         $s0, 0x4($s3)
     /* 29DA2C 0039D8AC 1B000012 */  beqz       $s0, .L0039D91C

@@ -32,7 +32,7 @@ glabel func_008991D0
     /* B89C 0089921C 2D804000 */  daddu      $s0, $v0, $zero
     /* B8A0 00899220 05000012 */  beqz       $s0, .L00899238
     /* B8A4 00899224 2D200002 */   daddu     $a0, $s0, $zero
-    /* B8A8 00899228 7C540F0C */  jal        func_003D51F0
+    /* B8A8 00899228 7C540F0C */  jal        __ct__12FxSystemBP_cFv
     /* B8AC 0089922C 00000000 */   nop
     /* B8B0 00899230 2D804000 */  daddu      $s0, $v0, $zero
     /* B8B4 00899234 00000000 */  nop
@@ -43,7 +43,7 @@ glabel func_008991D0
     /* B8C4 00899244 A064220C */  jal        func_00899280
     /* B8C8 00899248 2D200002 */   daddu     $a0, $s0, $zero
     /* B8CC 0089924C 2D206002 */  daddu      $a0, $s3, $zero
-    /* B8D0 00899250 DC4F0F0C */  jal        func_003D3F70
+    /* B8D0 00899250 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* B8D4 00899254 2D280002 */   daddu     $a1, $s0, $zero
     /* B8D8 00899258 2D100002 */  daddu      $v0, $s0, $zero
     /* B8DC 0089925C 4000BFDF */  ld         $ra, 0x40($sp)

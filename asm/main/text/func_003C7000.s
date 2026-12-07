@@ -45,7 +45,7 @@ glabel func_003C7000
     /* 2C71FC 003C707C 2D280000 */  daddu      $a1, $zero, $zero
     /* 2C7200 003C7080 2D300000 */  daddu      $a2, $zero, $zero
     /* 2C7204 003C7084 2D380000 */  daddu      $a3, $zero, $zero
-    /* 2C7208 003C7088 2C950A0C */  jal        func_002A54B0
+    /* 2C7208 003C7088 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 2C720C 003C708C FF000824 */   addiu     $t0, $zero, 0xFF
     /* 2C7210 003C7090 2044023C */  lui        $v0, (0x44200000 >> 16)
     /* 2C7214 003C7094 1000A427 */  addiu      $a0, $sp, 0x10

@@ -10,12 +10,12 @@
 nonmatching func_0065A930, 0x20
 
 glabel func_0065A930
-    /* 55AAB0 0065A930 8500043C */  lui        $a0, %hi(D_00856470)
+    /* 55AAB0 0065A930 8500043C */  lui        $a0, %hi(aBirds__6CBirds)
     /* 55AAB4 0065A934 4C00053C */  lui        $a1, %hi(func_004BB060)
-    /* 55AAB8 0065A938 70648424 */  addiu      $a0, $a0, %lo(D_00856470)
+    /* 55AAB8 0065A938 70648424 */  addiu      $a0, $a0, %lo(aBirds__6CBirds)
     /* 55AABC 0065A93C 60B0A524 */  addiu      $a1, $a1, %lo(func_004BB060)
     /* 55AAC0 0065A940 2D300000 */  daddu      $a2, $zero, $zero
     /* 55AAC4 0065A944 44000724 */  addiu      $a3, $zero, 0x44
-    /* 55AAC8 0065A948 18591508 */  j          func_00556460
+    /* 55AAC8 0065A948 18591508 */  j          __construct_array
     /* 55AACC 0065A94C 06000824 */   addiu     $t0, $zero, 0x6
 endlabel func_0065A930

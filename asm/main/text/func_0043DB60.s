@@ -466,7 +466,7 @@ glabel func_0043DB60
     /* 33E35C 0043E1DC FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 33E360 0043E1E0 2D300000 */  daddu      $a2, $zero, $zero
     /* 33E364 0043E1E4 2D40E000 */  daddu      $t0, $a3, $zero
-    /* 33E368 0043E1E8 6CCA0A0C */  jal        func_002B29B0
+    /* 33E368 0043E1E8 6CCA0A0C */  jal        IsPositionClearForPed__13CPedPlacementFRC7CVectorfiPP7CEntityUcUcUc
     /* 33E36C 0043E1EC 2D48E000 */   daddu     $t1, $a3, $zero
     /* 33E370 0043E1F0 03004014 */  bnez       $v0, .L0043E200
     /* 33E374 0043E1F4 00000000 */   nop

@@ -12,7 +12,7 @@ nonmatching func_00145590, 0x28
 glabel func_00145590
     /* 45710 00145590 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 45714 00145594 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 45718 00145598 8889050C */  jal        func_00162620
+    /* 45718 00145598 8889050C */  jal        GetDoorStatus__14CDamageManagerCF6eDoors
     /* 4571C 0014559C E0058424 */   addiu     $a0, $a0, 0x5E0
     /* 45720 001455A0 0000BFDF */  ld         $ra, 0x0($sp)
     /* 45724 001455A4 FF004230 */  andi       $v0, $v0, 0xFF

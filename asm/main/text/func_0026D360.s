@@ -83,7 +83,7 @@ glabel func_0026D360
     /* 16D5E0 0026D460 2D402002 */  daddu      $t0, $s1, $zero
     /* 16D5E4 0026D464 6C00A427 */  addiu      $a0, $sp, 0x6C
     /* 16D5E8 0026D468 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 16D5EC 0026D46C 2C950A0C */  jal        func_002A54B0
+    /* 16D5EC 0026D46C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 16D5F0 0026D470 2D38A000 */   daddu     $a3, $a1, $zero
     /* 16D5F4 0026D474 0041033C */  lui        $v1, (0x41000000 >> 16)
     /* 16D5F8 0026D478 2D100002 */  daddu      $v0, $s0, $zero

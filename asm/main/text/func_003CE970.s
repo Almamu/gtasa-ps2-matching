@@ -19,7 +19,7 @@ glabel func_003CE970
     /* 2CEB08 003CE988 3F140200 */  dsra32     $v0, $v0, 16
     /* 2CEB0C 003CE98C 04004018 */  blez       $v0, .L003CE9A0
     /* 2CEB10 003CE990 00000000 */   nop
-    /* 2CEB14 003CE994 3806040C */  jal        func_001018E0
+    /* 2CEB14 003CE994 3806040C */  jal        __dl__FPv
     /* 2CEB18 003CE998 00000000 */   nop
     /* 2CEB1C 003CE99C 00000000 */  nop
   .L003CE9A0:

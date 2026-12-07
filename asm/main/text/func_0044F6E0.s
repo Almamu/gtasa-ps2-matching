@@ -29,15 +29,15 @@ glabel func_0044F6E0
     /* 34F8A0 0044F720 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 34F8A4 0044F724 A2006014 */  bnez       $v1, .L0044F9B0
     /* 34F8A8 0044F728 00000000 */   nop
-    /* 34F8AC 0044F72C 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 34F8AC 0044F72C 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 34F8B0 0044F730 2D282002 */  daddu      $a1, $s1, $zero
     /* 34F8B4 0044F734 E0EB130C */  jal        func_004FAF80
-    /* 34F8B8 0044F738 203B8424 */   addiu     $a0, $a0, %lo(D_00863B20)
+    /* 34F8B8 0044F738 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 34F8BC 0044F73C 9C004014 */  bnez       $v0, .L0044F9B0
     /* 34F8C0 0044F740 00000000 */   nop
     /* 34F8C4 0044F744 B404228E */  lw         $v0, 0x4B4($s1)
     /* 34F8C8 0044F748 05000524 */  addiu      $a1, $zero, 0x5
-    /* 34F8CC 0044F74C C07F110C */  jal        func_0045FF00
+    /* 34F8CC 0044F74C C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 34F8D0 0044F750 04004424 */   addiu     $a0, $v0, 0x4
     /* 34F8D4 0044F754 04004010 */  beqz       $v0, .L0044F768
     /* 34F8D8 0044F758 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -141,7 +141,7 @@ glabel func_0044F6E0
     /* 34FA48 0044F8C8 04002226 */  addiu      $v0, $s1, 0x4
   .L0044F8CC:
     /* 34FA4C 0044F8CC 080042C4 */  lwc1       $f2, 0x8($v0)
-    /* 34FA50 0044F8D0 8600043C */  lui        $a0, %hi(D_00863B20)
+    /* 34FA50 0044F8D0 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 34FA54 0044F8D4 6200053C */  lui        $a1, %hi(D_006255D8)
     /* 34FA58 0044F8D8 8000AD27 */  addiu      $t5, $sp, 0x80
     /* 34FA5C 0044F8DC 9800A0C7 */  lwc1       $f0, 0x98($sp)
@@ -153,7 +153,7 @@ glabel func_0044F6E0
     /* 34FA74 0044F8F4 8400A4C7 */  lwc1       $f4, 0x84($sp)
     /* 34FA78 0044F8F8 2D302002 */  daddu      $a2, $s1, $zero
     /* 34FA7C 0044F8FC 0040023C */  lui        $v0, (0x40000000 >> 16)
-    /* 34FA80 0044F900 203B8424 */  addiu      $a0, $a0, %lo(D_00863B20)
+    /* 34FA80 0044F900 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
     /* 34FA84 0044F904 00288244 */  mtc1       $v0, $f5
     /* 34FA88 0044F908 D855A524 */  addiu      $a1, $a1, %lo(D_006255D8)
     /* 34FA8C 0044F90C 8800A2E7 */  swc1       $f2, 0x88($sp)

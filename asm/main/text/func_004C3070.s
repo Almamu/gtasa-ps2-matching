@@ -22,10 +22,10 @@ glabel func_004C3070
     /* 3C3214 004C3094 000022AE */  sw         $v0, 0x0($s1)
     /* 3C3218 004C3098 1400248E */  lw         $a0, 0x14($s1)
     /* 3C321C 004C309C 04008010 */  beqz       $a0, .L004C30B0
-    /* 3C3220 004C30A0 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 3C3220 004C30A0 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3C3224 004C30A4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3C3228 004C30A8 D02A040C */  jal        func_0010AB40
-    /* 3C322C 004C30AC D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 3C3228 004C30A8 D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 3C322C 004C30AC D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L004C30B0:
     /* 3C3230 004C30B0 2D202002 */  daddu      $a0, $s1, $zero
     /* 3C3234 004C30B4 B8F20F0C */  jal        func_003FCAE0

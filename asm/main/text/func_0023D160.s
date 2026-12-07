@@ -210,7 +210,7 @@ glabel func_0023D160
     /* 13D5C0 0023D440 00000000 */   nop
     /* 13D5C4 0023D444 0100023C */  lui        $v0, (0x14000 >> 16)
     /* 13D5C8 0023D448 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13D5CC 0023D44C 7801040C */  jal        func_001005E0
+    /* 13D5CC 0023D44C 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* 13D5D0 0023D450 00404434 */   ori       $a0, $v0, (0x14000 & 0xFFFF)
     /* 13D5D4 0023D454 441D0B0C */  jal        func_002C7510
     /* 13D5D8 0023D458 000002AE */   sw        $v0, 0x0($s0)

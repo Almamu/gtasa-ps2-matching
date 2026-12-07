@@ -16,7 +16,7 @@ glabel func_0019A2D0
     /* 9A45C 0019A2DC B804828C */  lw         $v0, 0x4B8($a0)
     /* 9A460 0019A2E0 0A004010 */  beqz       $v0, .L0019A30C
     /* 9A464 0019A2E4 00000000 */   nop
-    /* 9A468 0019A2E8 9C4A0B0C */  jal        func_002D2A70
+    /* 9A468 0019A2E8 9C4A0B0C */  jal        GetStatValue__6CStatsFUs
     /* 9A46C 0019A2EC E5000424 */   addiu     $a0, $zero, 0xE5
     /* 9A470 0019A2F0 7A44033C */  lui        $v1, (0x447A0000 >> 16)
     /* 9A474 0019A2F4 803F023C */  lui        $v0, (0x3F800000 >> 16)

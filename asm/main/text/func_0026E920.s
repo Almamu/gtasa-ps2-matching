@@ -115,7 +115,7 @@ glabel func_0026E920
     /* 16EC28 0026EAA8 0C000692 */  lbu        $a2, 0xC($s0)
     /* 16EC2C 0026EAAC 0D000792 */  lbu        $a3, 0xD($s0)
     /* 16EC30 0026EAB0 0E000892 */  lbu        $t0, 0xE($s0)
-    /* 16EC34 0026EAB4 2C950A0C */  jal        func_002A54B0
+    /* 16EC34 0026EAB4 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 16EC38 0026EAB8 6C00A427 */   addiu     $a0, $sp, 0x6C
     /* 16EC3C 0026EABC 7000043C */  lui        $a0, %hi(D_00703C70)
     /* 16EC40 0026EAC0 6C00A527 */  addiu      $a1, $sp, 0x6C
@@ -146,7 +146,7 @@ glabel func_0026E920
     /* 16EC9C 0026EB1C 40080146 */  add.s      $f1, $f1, $f1
   .L0026EB20:
     /* 16ECA0 0026EB20 448B80C7 */  lwc1       $f0, %gp_rel(D_00663D34)($gp)
-    /* 16ECA4 0026EB24 9AEC140C */  jal        func_0053B268
+    /* 16ECA4 0026EB24 9AEC140C */  jal        sinf
     /* 16ECA8 0026EB28 02030146 */   mul.s     $f12, $f0, $f1
     /* 16ECAC 0026EB2C 0E000292 */  lbu        $v0, 0xE($s0)
     /* 16ECB0 0026EB30 05004004 */  bltz       $v0, .L0026EB48
@@ -207,7 +207,7 @@ glabel func_0026E920
     /* 16ED74 0026EBF4 40080146 */  add.s      $f1, $f1, $f1
   .L0026EBF8:
     /* 16ED78 0026EBF8 448B80C7 */  lwc1       $f0, %gp_rel(D_00663D34)($gp)
-    /* 16ED7C 0026EBFC 9AEC140C */  jal        func_0053B268
+    /* 16ED7C 0026EBFC 9AEC140C */  jal        sinf
     /* 16ED80 0026EC00 02030146 */   mul.s     $f12, $f0, $f1
     /* 16ED84 0026EC04 0E000292 */  lbu        $v0, 0xE($s0)
     /* 16ED88 0026EC08 05004004 */  bltz       $v0, .L0026EC20
@@ -252,7 +252,7 @@ glabel func_0026E920
   .L0026EC94:
     /* 16EE14 0026EC94 0C000692 */  lbu        $a2, 0xC($s0)
     /* 16EE18 0026EC98 0D000792 */  lbu        $a3, 0xD($s0)
-    /* 16EE1C 0026EC9C 2C950A0C */  jal        func_002A54B0
+    /* 16EE1C 0026EC9C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 16EE20 0026ECA0 6800A427 */   addiu     $a0, $sp, 0x68
     /* 16EE24 0026ECA4 7000043C */  lui        $a0, %hi(D_00703C70)
     /* 16EE28 0026ECA8 6800A527 */  addiu      $a1, $sp, 0x68

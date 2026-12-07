@@ -21,20 +21,20 @@ glabel func_004C5310
     /* 3C54B0 004C5330 0800238E */  lw         $v1, 0x8($s1)
     /* 3C54B4 004C5334 11006010 */  beqz       $v1, .L004C537C
     /* 3C54B8 004C5338 7AC4023C */   lui       $v0, (0xC47A0000 >> 16)
-    /* 3C54BC 004C533C 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 3C54BC 004C533C 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3C54C0 004C5340 180062AC */  sw         $v0, 0x18($v1)
-    /* 3C54C4 004C5344 D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
+    /* 3C54C4 004C5344 D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 3C54C8 004C5348 0800238E */  lw         $v1, 0x8($s1)
     /* 3C54CC 004C534C 2A006294 */  lhu        $v0, 0x2A($v1)
     /* 3C54D0 004C5350 04004234 */  ori        $v0, $v0, 0x4
     /* 3C54D4 004C5354 2A0062A4 */  sh         $v0, 0x2A($v1)
     /* 3C54D8 004C5358 0800248E */  lw         $a0, 0x8($s1)
-    /* 3C54DC 004C535C D02A040C */  jal        func_0010AB40
+    /* 3C54DC 004C535C D02A040C */  jal        SetFinishCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3C54E0 004C5360 2D300000 */   daddu     $a2, $zero, $zero
     /* 3C54E4 004C5364 0800248E */  lw         $a0, 0x8($s1)
-    /* 3C54E8 004C5368 1000053C */  lui        $a1, %hi(func_001027D0)
-    /* 3C54EC 004C536C D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
-    /* 3C54F0 004C5370 C82A040C */  jal        func_0010AB20
+    /* 3C54E8 004C5368 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
+    /* 3C54EC 004C536C D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
+    /* 3C54F0 004C5370 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 3C54F4 004C5374 2D300000 */   daddu     $a2, $zero, $zero
     /* 3C54F8 004C5378 080020AE */  sw         $zero, 0x8($s1)
   .L004C537C:

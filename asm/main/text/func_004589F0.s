@@ -24,7 +24,7 @@ glabel func_004589F0
     /* 358B9C 00458A1C 2D80A000 */  daddu      $s0, $a1, $zero
     /* 358BA0 00458A20 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* 358BA4 00458A24 BA00A590 */  lbu        $a1, 0xBA($a1)
-    /* 358BA8 00458A28 8CD9090C */  jal        func_00276630
+    /* 358BA8 00458A28 8CD9090C */  jal        IsPavement__14SurfaceInfos_cFUi
     /* 358BAC 00458A2C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 358BB0 00458A30 03004014 */  bnez       $v0, .L00458A40
     /* 358BB4 00458A34 00000000 */   nop
@@ -95,17 +95,17 @@ glabel func_004589F0
     /* 358C9C 00458B1C 01007326 */   addiu     $s3, $s3, 0x1
     /* 358CA0 00458B20 BA004592 */  lbu        $a1, 0xBA($s2)
     /* 358CA4 00458B24 7000043C */  lui        $a0, %hi(D_00705FC0)
-    /* 358CA8 00458B28 8CD9090C */  jal        func_00276630
+    /* 358CA8 00458B28 8CD9090C */  jal        IsPavement__14SurfaceInfos_cFUi
     /* 358CAC 00458B2C C05F8424 */   addiu     $a0, $a0, %lo(D_00705FC0)
     /* 358CB0 00458B30 9A004010 */  beqz       $v0, .L00458D9C
     /* 358CB4 00458B34 00000000 */   nop
     /* 358CB8 00458B38 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 358CBC 00458B3C E07E110C */  jal        func_0045FB80
+    /* 358CBC 00458B3C E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 358CC0 00458B40 04004424 */   addiu     $a0, $v0, 0x4
     /* 358CC4 00458B44 95004010 */  beqz       $v0, .L00458D9C
     /* 358CC8 00458B48 00000000 */   nop
     /* 358CCC 00458B4C B404428E */  lw         $v0, 0x4B4($s2)
-    /* 358CD0 00458B50 E07E110C */  jal        func_0045FB80
+    /* 358CD0 00458B50 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 358CD4 00458B54 04004424 */   addiu     $a0, $v0, 0x4
     /* 358CD8 00458B58 0000598C */  lw         $t9, 0x0($v0)
     /* 358CDC 00458B5C 1800398F */  lw         $t9, 0x18($t9)

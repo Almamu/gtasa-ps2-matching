@@ -302,7 +302,7 @@ glabel func_00184550
     /* 84B04 00184984 2538E300 */  or         $a3, $a3, $v1
     /* 84B08 00184988 2D404000 */  daddu      $t0, $v0, $zero
   .L0018498C:
-    /* 84B0C 0018498C 2C950A0C */  jal        func_002A54B0
+    /* 84B0C 0018498C 2C950A0C */  jal        __ct__5CRGBAFUcUcUcUc
     /* 84B10 00184990 9C00A427 */   addiu     $a0, $sp, 0x9C
     /* 84B14 00184994 9000A427 */  addiu      $a0, $sp, 0x90
     /* 84B18 00184998 8800A527 */  addiu      $a1, $sp, 0x88

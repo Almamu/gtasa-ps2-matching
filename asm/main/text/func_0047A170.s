@@ -158,7 +158,7 @@ glabel func_0047A170
     /* 37A510 0047A390 6080090C */  jal        func_00260180
     /* 37A514 0047A394 00000000 */   nop
     /* 37A518 0047A398 1400458E */  lw         $a1, 0x14($s2)
-    /* 37A51C 0047A39C EC7E090C */  jal        func_0025FBB0
+    /* 37A51C 0047A39C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 37A520 0047A3A0 04004426 */   addiu     $a0, $s2, 0x4
     /* 37A524 0047A3A4 00000000 */  nop
   .L0047A3A8:

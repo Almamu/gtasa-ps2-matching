@@ -123,7 +123,7 @@ glabel func_004A6860
     /* 3A6B78 004A69F8 00708044 */  mtc1       $zero, $f14
     /* 3A6B7C 004A69FC 1003A427 */  addiu      $a0, $sp, 0x310
     /* 3A6B80 004A6A00 06AB0046 */  mov.s      $f12, $f21
-    /* 3A6B84 004A6A04 F03B040C */  jal        func_0010EFC0
+    /* 3A6B84 004A6A04 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 3A6B88 004A6A08 46A30046 */   mov.s     $f13, $f20
     /* 3A6B8C 004A6A0C B43B040C */  jal        func_0010EED0
     /* 3A6B90 004A6A10 D002A427 */   addiu     $a0, $sp, 0x2D0
@@ -163,7 +163,7 @@ glabel func_004A6860
     /* 3A6C18 004A6A98 9002A427 */  addiu      $a0, $sp, 0x290
     /* 3A6C1C 004A6A9C 07AB0046 */  neg.s      $f12, $f21
     /* 3A6C20 004A6AA0 47A30046 */  neg.s      $f13, $f20
-    /* 3A6C24 004A6AA4 F03B040C */  jal        func_0010EFC0
+    /* 3A6C24 004A6AA4 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 3A6C28 004A6AA8 87030046 */   neg.s     $f14, $f0
     /* 3A6C2C 004A6AAC 9001A427 */  addiu      $a0, $sp, 0x190
     /* 3A6C30 004A6AB0 9002A527 */  addiu      $a1, $sp, 0x290
@@ -356,7 +356,7 @@ glabel func_004A6860
     /* 3A6EFC 004A6D7C E83A040C */  jal        func_0010EBA0
     /* 3A6F00 004A6D80 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3A6F04 004A6D84 8500043C */  lui        $a0, %hi(D_0085412C)
-    /* 3A6F08 004A6D88 00500F0C */  jal        func_003D4000
+    /* 3A6F08 004A6D88 00500F0C */  jal        RemoveHead__6List_cFv
     /* 3A6F0C 004A6D8C 2C418424 */   addiu     $a0, $a0, %lo(D_0085412C)
     /* 3A6F10 004A6D90 2D984000 */  daddu      $s3, $v0, $zero
     /* 3A6F14 004A6D94 54006012 */  beqz       $s3, .L004A6EE8
@@ -400,7 +400,7 @@ glabel func_004A6860
     /* 3A6FA8 004A6E28 0C0070A6 */  sh         $s0, 0xC($s3)
     /* 3A6FAC 004A6E2C 64004426 */  addiu      $a0, $s2, 0x64
     /* 3A6FB0 004A6E30 2D286002 */  daddu      $a1, $s3, $zero
-    /* 3A6FB4 004A6E34 DC4F0F0C */  jal        func_003D3F70
+    /* 3A6FB4 004A6E34 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 3A6FB8 004A6E38 0E0076A6 */   sh        $s6, 0xE($s3)
     /* 3A6FBC 004A6E3C 01000A24 */  addiu      $t2, $zero, 0x1
     /* 3A6FC0 004A6E40 1500EA16 */  bne        $s7, $t2, .L004A6E98

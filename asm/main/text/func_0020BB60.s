@@ -149,7 +149,7 @@ glabel func_0020BB60
     /* 10BEE0 0020BD60 7FFF0324 */  addiu      $v1, $zero, -0x81
     /* 10BEE4 0020BD64 94E720C4 */  lwc1       $f0, %lo(D_006FE794)($at)
     /* 10BEE8 0020BD68 80000464 */  daddiu     $a0, $zero, 0x80
-    /* 10BEEC 0020BD6C 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 10BEEC 0020BD6C 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 10BEF0 0020BD70 7000013C */  lui        $at, %hi(D_006FE794)
     /* 10BEF4 0020BD74 01000146 */  sub.s      $f0, $f0, $f1
     /* 10BEF8 0020BD78 94E720E4 */  swc1       $f0, %lo(D_006FE794)($at)
@@ -181,7 +181,7 @@ glabel func_0020BB60
     /* 10BF54 0020BDD4 6080090C */  jal        func_00260180
     /* 10BF58 0020BDD8 2D200002 */   daddu     $a0, $s0, $zero
     /* 10BF5C 0020BDDC 1400058E */  lw         $a1, 0x14($s0)
-    /* 10BF60 0020BDE0 EC7E090C */  jal        func_0025FBB0
+    /* 10BF60 0020BDE0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 10BF64 0020BDE4 04000426 */   addiu     $a0, $s0, 0x4
   .L0020BDE8:
     /* 10BF68 0020BDE8 1C02248E */  lw         $a0, 0x21C($s1)
@@ -285,7 +285,7 @@ glabel func_0020BB60
     /* 10C0D8 0020BF58 AC77060C */  jal        func_0019DEB0
     /* 10C0DC 0020BF5C 01000724 */   addiu     $a3, $zero, 0x1
     /* 10C0E0 0020BF60 1C02228E */  lw         $v0, 0x21C($s1)
-    /* 10C0E4 0020BF64 400987C7 */  lwc1       $f7, %gp_rel(D_0066BB30)($gp)
+    /* 10C0E4 0020BF64 400987C7 */  lwc1       $f7, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 10C0E8 0020BF68 C800A2C7 */  lwc1       $f2, 0xC8($sp)
     /* 10C0EC 0020BF6C B000A427 */  addiu      $a0, $sp, 0xB0
     /* 10C0F0 0020BF70 C400A4C7 */  lwc1       $f4, 0xC4($sp)
@@ -460,7 +460,7 @@ glabel func_0020BB60
     /* 10C378 0020C1F8 01000524 */  addiu      $a1, $zero, 0x1
     /* 10C37C 0020C1FC A0012DC6 */  lwc1       $f13, 0x1A0($s1)
     /* 10C380 0020C200 A4012EC6 */  lwc1       $f14, 0x1A4($s1)
-    /* 10C384 0020C204 6003060C */  jal        func_00180D80
+    /* 10C384 0020C204 6003060C */  jal        GetWaterLevel__11CWaterLevelFfffPfbP7CVector
     /* 10C388 0020C208 2D300000 */   daddu     $a2, $zero, $zero
     /* 10C38C 0020C20C 34004010 */  beqz       $v0, .L0020C2E0
     /* 10C390 0020C210 00000000 */   nop

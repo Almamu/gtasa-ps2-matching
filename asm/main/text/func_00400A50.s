@@ -81,7 +81,7 @@ glabel func_00400A50
     /* 300CC4 00400B44 80100200 */  sll        $v0, $v0, 2
     /* 300CC8 00400B48 21104202 */  addu       $v0, $s2, $v0
     /* 300CCC 00400B4C E005448C */  lw         $a0, 0x5E0($v0)
-    /* 300CD0 00400B50 2C04050C */  jal        func_001410B0
+    /* 300CD0 00400B50 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 300CD4 00400B54 01000524 */   addiu     $a1, $zero, 0x1
     /* 300CD8 00400B58 6E005180 */  lb         $s1, 0x6E($v0)
     /* 300CDC 00400B5C 0C000224 */  addiu      $v0, $zero, 0xC

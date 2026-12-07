@@ -53,11 +53,11 @@ glabel func_00221A10
     /* 121C30 00221AB0 1C000046 */  madd.s     $f0, $f0, $f0
     /* 121C34 00221AB4 04050046 */  c1         0x504
     /* 121C38 00221AB8 3400ADC7 */  lwc1       $f13, 0x34($sp)
-    /* 121C3C 00221ABC 8014090C */  jal        func_00245200
+    /* 121C3C 00221ABC 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* 121C40 00221AC0 3000ACC7 */   lwc1      $f12, 0x30($sp)
     /* 121C44 00221AC4 040100E6 */  swc1       $f0, 0x104($s0)
     /* 121C48 00221AC8 3800ADC7 */  lwc1       $f13, 0x38($sp)
-    /* 121C4C 00221ACC 8014090C */  jal        func_00245200
+    /* 121C4C 00221ACC 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* 121C50 00221AD0 06A30046 */   mov.s     $f12, $f20
     /* 121C54 00221AD4 000100E6 */  swc1       $f0, 0x100($s0)
     /* 121C58 00221AD8 2000BFDF */  ld         $ra, 0x20($sp)

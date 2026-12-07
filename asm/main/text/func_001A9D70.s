@@ -40,7 +40,7 @@ glabel func_001A9D70
     /* A9F5C 001A9DDC 0000428C */  lw         $v0, 0x0($v0)
     /* A9F60 001A9DE0 1400428C */  lw         $v0, 0x14($v0)
     /* A9F64 001A9DE4 24004CC4 */  lwc1       $f12, 0x24($v0)
-    /* A9F68 001A9DE8 A4140A0C */  jal        func_00285290
+    /* A9F68 001A9DE8 A4140A0C */  jal        FindObjectsKindaColliding__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* A9F6C 001A9DEC 2D584001 */   daddu     $t3, $t2, $zero
     /* A9F70 001A9DF0 4E00A287 */  lh         $v0, 0x4E($sp)
     /* A9F74 001A9DF4 2000BFDF */  ld         $ra, 0x20($sp)

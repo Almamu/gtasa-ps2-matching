@@ -43,10 +43,10 @@ glabel func_0029F7D0
     /* 19F9C8 0029F848 00002292 */  lbu        $v0, 0x0($s1)
     /* 19F9CC 0029F84C 4E004014 */  bnez       $v0, .L0029F988
     /* 19F9D0 0029F850 2D900000 */   daddu     $s2, $zero, $zero
-    /* 19F9D4 0029F854 7C00033C */  lui        $v1, %hi(D_007C0AB0)
+    /* 19F9D4 0029F854 7C00033C */  lui        $v1, %hi(gFireManager)
     /* 19F9D8 0029F858 2D280000 */  daddu      $a1, $zero, $zero
     /* 19F9DC 0029F85C 2D200000 */  daddu      $a0, $zero, $zero
-    /* 19F9E0 0029F860 B00A6324 */  addiu      $v1, $v1, %lo(D_007C0AB0)
+    /* 19F9E0 0029F860 B00A6324 */  addiu      $v1, $v1, %lo(gFireManager)
     /* 19F9E4 0029F864 00000000 */  nop
   .L0029F868:
     /* 19F9E8 0029F868 00006290 */  lbu        $v0, 0x0($v1)
@@ -90,13 +90,13 @@ glabel func_0029F7D0
     /* 19FA78 0029F8F8 23004010 */  beqz       $v0, .L0029F988
     /* 19FA7C 0029F8FC 00000000 */   nop
     /* 19FA80 0029F900 06000224 */  addiu      $v0, $zero, 0x6
-    /* 19FA84 0029F904 7C00043C */  lui        $a0, %hi(D_007C0AB0)
+    /* 19FA84 0029F904 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 19FA88 0029F908 000022A2 */  sb         $v0, 0x0($s1)
     /* 19FA8C 0029F90C 2D488002 */  daddu      $t1, $s4, $zero
     /* 19FA90 0029F910 7800A0C7 */  lwc1       $f0, 0x78($sp)
     /* 19FA94 0029F914 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 19FA98 0029F918 CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 19FA9C 0029F91C B00A8424 */  addiu      $a0, $a0, %lo(D_007C0AB0)
+    /* 19FA9C 0029F91C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 19FAA0 0029F920 00608244 */  mtc1       $v0, $f12
     /* 19FAA4 0029F924 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 19FAA8 0029F928 01000624 */  addiu      $a2, $zero, 0x1
@@ -104,7 +104,7 @@ glabel func_0029F7D0
     /* 19FAB0 0029F930 2B101300 */  sltu       $v0, $zero, $s3
     /* 19FAB4 0029F934 204E0824 */  addiu      $t0, $zero, 0x4E20
     /* 19FAB8 0029F938 01004A38 */  xori       $t2, $v0, 0x1
-    /* 19FABC 0029F93C 50740A0C */  jal        func_0029D140
+    /* 19FABC 0029F93C 50740A0C */  jal        StartFire__12CFireManagerF7CVectorfUcP7CEntityUiScUc
     /* 19FAC0 0029F940 000000E6 */   swc1      $f0, 0x0($s0)
     /* 19FAC4 0029F944 10004010 */  beqz       $v0, .L0029F988
     /* 19FAC8 0029F948 00000000 */   nop

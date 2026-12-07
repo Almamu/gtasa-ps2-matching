@@ -763,7 +763,7 @@ glabel func_0025BFA0
     /* 15CC04 0025CA84 00188244 */  mtc1       $v0, $f3
     /* 15CC08 0025CA88 B407A1C7 */  lwc1       $f1, 0x7B4($sp)
     /* 15CC0C 0025CA8C B807A2C7 */  lwc1       $f2, 0x7B8($sp)
-    /* 15CC10 0025CA90 400984C7 */  lwc1       $f4, %gp_rel(D_0066BB30)($gp)
+    /* 15CC10 0025CA90 400984C7 */  lwc1       $f4, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 15CC14 0025CA94 02180046 */  mul.s      $f0, $f3, $f0
     /* 15CC18 0025CA98 42180146 */  mul.s      $f1, $f3, $f1
     /* 15CC1C 0025CA9C 1007A0E7 */  swc1       $f0, 0x710($sp)

@@ -31,7 +31,7 @@ glabel func_003DB050
     /* 2DB218 003DB098 57006010 */  beqz       $v1, .L003DB1F8
     /* 2DB21C 003DB09C 00000000 */   nop
     /* 2DB220 003DB0A0 1800648C */  lw         $a0, 0x18($v1)
-    /* 2DB224 003DB0A4 3409040C */  jal        func_001024D0
+    /* 2DB224 003DB0A4 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 2DB228 003DB0A8 D0000524 */   addiu     $a1, $zero, 0xD0
     /* 2DB22C 003DB0AC 2D804000 */  daddu      $s0, $v0, $zero
     /* 2DB230 003DB0B0 21000012 */  beqz       $s0, .L003DB138
@@ -62,7 +62,7 @@ glabel func_003DB050
     /* 2DB290 003DB110 43080346 */  div.s      $f1, $f1, $f3
     /* 2DB294 003DB114 00000000 */  nop
     /* 2DB298 003DB118 00000000 */  nop
-    /* 2DB29C 003DB11C 9AEC140C */  jal        func_0053B268
+    /* 2DB29C 003DB11C 9AEC140C */  jal        sinf
     /* 2DB2A0 003DB120 00030146 */   add.s     $f12, $f0, $f1
     /* 2DB2A4 003DB124 140001C6 */  lwc1       $f1, 0x14($s0)
     /* 2DB2A8 003DB128 42A00146 */  mul.s      $f1, $f20, $f1
@@ -79,7 +79,7 @@ glabel func_003DB050
   .L003DB150:
     /* 2DB2D0 003DB150 6804228E */  lw         $v0, 0x468($s1)
     /* 2DB2D4 003DB154 1800448C */  lw         $a0, 0x18($v0)
-    /* 2DB2D8 003DB158 3409040C */  jal        func_001024D0
+    /* 2DB2D8 003DB158 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi
     /* 2DB2DC 003DB15C CF000524 */   addiu     $a1, $zero, 0xCF
     /* 2DB2E0 003DB160 2D804000 */  daddu      $s0, $v0, $zero
     /* 2DB2E4 003DB164 1C000012 */  beqz       $s0, .L003DB1D8
@@ -103,7 +103,7 @@ glabel func_003DB050
     /* 2DB32C 003DB1AC 43080346 */  div.s      $f1, $f1, $f3
     /* 2DB330 003DB1B0 00000000 */  nop
     /* 2DB334 003DB1B4 00000000 */  nop
-    /* 2DB338 003DB1B8 9AEC140C */  jal        func_0053B268
+    /* 2DB338 003DB1B8 9AEC140C */  jal        sinf
     /* 2DB33C 003DB1BC 00030146 */   add.s     $f12, $f0, $f1
     /* 2DB340 003DB1C0 140002C6 */  lwc1       $f2, 0x14($s0)
     /* 2DB344 003DB1C4 840621C6 */  lwc1       $f1, 0x684($s1)

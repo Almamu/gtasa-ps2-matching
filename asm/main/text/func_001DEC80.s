@@ -50,7 +50,7 @@ glabel func_001DEC80
     /* DEE80 001DED00 040040C4 */  lwc1       $f0, 0x4($v0)
     /* DEE84 001DED04 F80301C6 */  lwc1       $f1, 0x3F8($s0)
     /* DEE88 001DED08 011B0246 */  sub.s      $f12, $f3, $f2
-    /* DEE8C 001DED0C 8014090C */  jal        func_00245200
+    /* DEE8C 001DED0C 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DEE90 001DED10 410B0046 */   sub.s     $f13, $f1, $f0
     /* DEE94 001DED14 1400028E */  lw         $v0, 0x14($s0)
     /* DEE98 001DED18 03004010 */  beqz       $v0, .L001DED28

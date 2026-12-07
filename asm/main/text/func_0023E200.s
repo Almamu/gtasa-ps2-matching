@@ -144,7 +144,7 @@ glabel func_0023E200
     /* 13E568 0023E3E8 05000010 */  b          .L0023E400
     /* 13E56C 0023E3EC 7000BFDF */   ld        $ra, 0x70($sp)
   .L0023E3F0:
-    /* 13E570 0023E3F0 800F0B0C */  jal        func_002C3E00
+    /* 13E570 0023E3F0 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 13E574 0023E3F4 00000000 */   nop
     /* 13E578 0023E3F8 670080A2 */  sb         $zero, 0x67($s4)
   .L0023E3FC:

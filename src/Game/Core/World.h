@@ -52,7 +52,12 @@
 
 class CBox;
 class CColLine;
+#ifdef GTA_PS2
+// Metrowerks, unlike MSVC, needs the complete type for m_aTempColPts
+#include "../Collision/ColPoint.h"
+#else
 class CColPoint;
+#endif
 class CEntity;
 class CMatrix;
 class CPed;

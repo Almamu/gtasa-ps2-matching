@@ -18,7 +18,7 @@ glabel func_001A9370
     /* A9504 001A9384 2000B27F */  sq         $s2, 0x20($sp)
     /* A9508 001A9388 1000B17F */  sq         $s1, 0x10($sp)
     /* A950C 001A938C 0000B07F */  sq         $s0, 0x0($sp)
-    /* A9510 001A9390 4809828F */  lw         $v0, %gp_rel(D_0066BB38)($gp)
+    /* A9510 001A9390 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* A9514 001A9394 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
     /* A9518 001A9398 2808948F */  lw         $s4, %gp_rel(D_0066BA18)($gp)
     /* A951C 001A939C 3808938F */  lw         $s3, %gp_rel(D_0066BA28)($gp)
@@ -110,7 +110,7 @@ glabel func_001A9370
     /* A9650 001A94D0 47008010 */  beqz       $a0, .L001A95F0
     /* A9654 001A94D4 00000000 */   nop
     /* A9658 001A94D8 2F008590 */  lbu        $a1, 0x2F($a0)
-    /* A965C 001A94DC 7807838F */  lw         $v1, %gp_rel(D_0066B968)($gp)
+    /* A965C 001A94DC 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* A9660 001A94E0 0500A310 */  beq        $a1, $v1, .L001A94F8
     /* A9664 001A94E4 00000000 */   nop
     /* A9668 001A94E8 0D000324 */  addiu      $v1, $zero, 0xD

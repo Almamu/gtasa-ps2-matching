@@ -30,7 +30,7 @@ glabel func_00109F40
     /* A100 00109F80 0000838C */  lw         $v1, 0x0($a0)
     /* A104 00109F84 04007214 */  bne        $v1, $s2, .L00109F98
     /* A108 00109F88 00000000 */   nop
-    /* A10C 00109F8C B82D040C */  jal        func_0010B6E0
+    /* A10C 00109F8C B82D040C */  jal        DestroyAssociations__20CAnimBlendAssocGroupFv
     /* A110 00109F90 00000000 */   nop
     /* A114 00109F94 00000000 */  nop
   .L00109F98:
@@ -53,7 +53,7 @@ glabel func_00109F40
     /* A150 00109FD0 40180400 */  sll        $v1, $a0, 1
     /* A154 00109FD4 21186400 */  addu       $v1, $v1, $a0
     /* A158 00109FD8 C0180300 */  sll        $v1, $v1, 3
-    /* A15C 00109FDC FC30040C */  jal        func_0010C3F0
+    /* A15C 00109FDC FC30040C */  jal        Shutdown__19CAnimBlendHierarchyFv
     /* A160 00109FE0 21204300 */   addu      $a0, $v0, $v1
     /* A164 00109FE4 1800438E */  lw         $v1, 0x18($s2)
     /* A168 00109FE8 01001026 */  addiu      $s0, $s0, 0x1

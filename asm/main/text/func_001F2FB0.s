@@ -196,8 +196,8 @@ glabel func_001F2FB0
     /* F33E0 001F3260 06004224 */  addiu      $v0, $v0, 0x6
     /* F33E4 001F3264 00191100 */  sll        $v1, $s1, 4
     /* F33E8 001F3268 D000A2AF */  sw         $v0, 0xD0($sp)
-    /* F33EC 001F326C 8200023C */  lui        $v0, %hi(D_0081B380)
-    /* F33F0 001F3270 80B34224 */  addiu      $v0, $v0, %lo(D_0081B380)
+    /* F33EC 001F326C 8200023C */  lui        $v0, %hi(Gang__6CGangs)
+    /* F33F0 001F3270 80B34224 */  addiu      $v0, $v0, %lo(Gang__6CGangs)
     /* F33F4 001F3274 21184300 */  addu       $v1, $v0, $v1
     /* F33F8 001F3278 9CFF6224 */  addiu      $v0, $v1, -0x64
     /* F33FC 001F327C 94FF7724 */  addiu      $s7, $v1, -0x6C
@@ -448,7 +448,7 @@ glabel func_001F2FB0
     /* F378C 001F360C 2D288002 */  daddu      $a1, $s4, $zero
     /* F3790 001F3610 03000624 */  addiu      $a2, $zero, 0x3
     /* F3794 001F3614 2D380000 */  daddu      $a3, $zero, $zero
-    /* F3798 001F3618 9C7E110C */  jal        func_0045FA70
+    /* F3798 001F3618 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* F379C 001F361C 04004424 */   addiu     $a0, $v0, 0x4
   .L001F3620:
     /* F37A0 001F3620 A4F20F0C */  jal        func_003FCA90
@@ -466,7 +466,7 @@ glabel func_001F2FB0
     /* F37CC 001F364C B404028E */  lw         $v0, 0x4B4($s0)
     /* F37D0 001F3650 04000624 */  addiu      $a2, $zero, 0x4
     /* F37D4 001F3654 2D380000 */  daddu      $a3, $zero, $zero
-    /* F37D8 001F3658 9C7E110C */  jal        func_0045FA70
+    /* F37D8 001F3658 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* F37DC 001F365C 04004424 */   addiu     $a0, $v0, 0x4
     /* F37E0 001F3660 A6040692 */  lbu        $a2, 0x4A6($s0)
     /* F37E4 001F3664 DFFF0324 */  addiu      $v1, $zero, -0x21
@@ -579,7 +579,7 @@ glabel func_001F2FB0
     /* F396C 001F37EC B863060C */  jal        func_00198EE0
     /* F3970 001F37F0 A9610624 */   addiu     $a2, $zero, 0x61A9
     /* F3974 001F37F4 2D208002 */  daddu      $a0, $s4, $zero
-    /* F3978 001F37F8 2C04050C */  jal        func_001410B0
+    /* F3978 001F37F8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* F397C 001F37FC 01000524 */   addiu     $a1, $zero, 0x1
     /* F3980 001F3800 1400458C */  lw         $a1, 0x14($v0)
     /* F3984 001F3804 B864060C */  jal        func_001992E0

@@ -23,7 +23,7 @@ glabel func_00480F70
     /* 381118 00480F98 0000B07F */  sq         $s0, 0x0($sp)
     /* 38111C 00480F9C 0000828C */  lw         $v0, 0x0($a0)
     /* 381120 00480FA0 2D808000 */  daddu      $s0, $a0, $zero
-    /* 381124 00480FA4 6080060C */  jal        func_001A0180
+    /* 381124 00480FA4 6080060C */  jal        GetAcquaintances__13CAcquaintanceCFi
     /* 381128 00480FA8 18054424 */   addiu     $a0, $v0, 0x518
     /* 38112C 00480FAC 2DA84000 */  daddu      $s5, $v0, $zero
     /* 381130 00480FB0 2DA00000 */  daddu      $s4, $zero, $zero
@@ -36,7 +36,7 @@ glabel func_00480F70
     /* 381148 00480FC8 0000518C */  lw         $s1, 0x0($v0)
     /* 38114C 00480FCC 32002012 */  beqz       $s1, .L00481098
     /* 381150 00480FD0 01009426 */   addiu     $s4, $s4, 0x1
-    /* 381154 00480FD4 3080060C */  jal        func_001A00C0
+    /* 381154 00480FD4 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 381158 00480FD8 D805248E */   lw        $a0, 0x5D8($s1)
     /* 38115C 00480FDC 2410A202 */  and        $v0, $s5, $v0
     /* 381160 00480FE0 2D004010 */  beqz       $v0, .L00481098

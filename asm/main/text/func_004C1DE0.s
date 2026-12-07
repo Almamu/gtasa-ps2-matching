@@ -31,7 +31,7 @@ glabel func_004C1DE0
     /* 3C1FA4 004C1E24 03000424 */  addiu      $a0, $zero, 0x3
     /* 3C1FA8 004C1E28 DA6B0D0C */  jal        func_0035AF68
     /* 3C1FAC 004C1E2C 4C00A527 */   addiu     $a1, $sp, 0x4C
-    /* 3C1FB0 004C1E30 14430A0C */  jal        func_00290C50
+    /* 3C1FB0 004C1E30 14430A0C */  jal        TestLineBox_DW__10CCollisionFRC8CColLineRC4CBox
     /* 3C1FB4 004C1E34 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C1FB8 004C1E38 FF004430 */  andi       $a0, $v0, 0xFF
     /* 3C1FBC 004C1E3C 7043023C */  lui        $v0, (0x43700000 >> 16)

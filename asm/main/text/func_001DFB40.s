@@ -39,7 +39,7 @@ glabel func_001DFB40
     /* DFD18 001DFB98 040040C4 */  lwc1       $f0, 0x4($v0)
     /* DFD1C 001DFB9C F80301C6 */  lwc1       $f1, 0x3F8($s0)
     /* DFD20 001DFBA0 011B0246 */  sub.s      $f12, $f3, $f2
-    /* DFD24 001DFBA4 8014090C */  jal        func_00245200
+    /* DFD24 001DFBA4 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* DFD28 001DFBA8 410B0046 */   sub.s     $f13, $f1, $f0
     /* DFD2C 001DFBAC 1400028E */  lw         $v0, 0x14($s0)
     /* DFD30 001DFBB0 03004010 */  beqz       $v0, .L001DFBC0

@@ -17,7 +17,7 @@ glabel func_006599F0
     /* 559B80 00659A00 D007A524 */  addiu      $a1, $a1, %lo(func_002B07D0)
     /* 559B84 00659A04 E007C624 */  addiu      $a2, $a2, %lo(func_002B07E0)
     /* 559B88 00659A08 04000724 */  addiu      $a3, $zero, 0x4
-    /* 559B8C 00659A0C 18591508 */  j          func_00556460
+    /* 559B8C 00659A0C 18591508 */  j          __construct_array
     /* 559B90 00659A10 07000824 */   addiu     $t0, $zero, 0x7
 endlabel func_006599F0
     /* 559B94 00659A14 00000000 */  nop

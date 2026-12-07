@@ -48,7 +48,7 @@ glabel func_0048E110
     /* 38E310 0048E190 00000000 */   nop
     /* 38E314 0048E194 04008010 */  beqz       $a0, .L0048E1A8
     /* 38E318 0048E198 0C000526 */   addiu     $a1, $s0, 0xC
-    /* 38E31C 0048E19C 10AF0B0C */  jal        func_002EBC40
+    /* 38E31C 0048E19C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 38E320 0048E1A0 00000000 */   nop
     /* 38E324 0048E1A4 00000000 */  nop
   .L0048E1A8:
@@ -73,7 +73,7 @@ glabel func_0048E110
     /* 38E36C 0048E1EC 0C00048E */  lw         $a0, 0xC($s0)
     /* 38E370 0048E1F0 03008010 */  beqz       $a0, .L0048E200
     /* 38E374 0048E1F4 0C000526 */   addiu     $a1, $s0, 0xC
-    /* 38E378 0048E1F8 10AF0B0C */  jal        func_002EBC40
+    /* 38E378 0048E1F8 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 38E37C 0048E1FC 00000000 */   nop
   .L0048E200:
     /* 38E380 0048E200 0C0000AE */  sw         $zero, 0xC($s0)
@@ -100,7 +100,7 @@ glabel func_0048E110
     /* 38E3D0 0048E250 0C00048E */  lw         $a0, 0xC($s0)
     /* 38E3D4 0048E254 04008010 */  beqz       $a0, .L0048E268
     /* 38E3D8 0048E258 0C000526 */   addiu     $a1, $s0, 0xC
-    /* 38E3DC 0048E25C 10AF0B0C */  jal        func_002EBC40
+    /* 38E3DC 0048E25C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 38E3E0 0048E260 00000000 */   nop
     /* 38E3E4 0048E264 00000000 */  nop
   .L0048E268:
@@ -131,7 +131,7 @@ glabel func_0048E110
     /* 38E440 0048E2C0 0C00048E */  lw         $a0, 0xC($s0)
     /* 38E444 0048E2C4 04008010 */  beqz       $a0, .L0048E2D8
     /* 38E448 0048E2C8 0C000526 */   addiu     $a1, $s0, 0xC
-    /* 38E44C 0048E2CC 10AF0B0C */  jal        func_002EBC40
+    /* 38E44C 0048E2CC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 38E450 0048E2D0 00000000 */   nop
     /* 38E454 0048E2D4 00000000 */  nop
   .L0048E2D8:
@@ -145,7 +145,7 @@ glabel func_0048E110
     /* 38E474 0048E2F4 000003AE */   sw        $v1, 0x0($s0)
   .L0048E2F8:
     /* 38E478 0048E2F8 B404928C */  lw         $s2, 0x4B4($a0)
-    /* 38E47C 0048E2FC E07E110C */  jal        func_0045FB80
+    /* 38E47C 0048E2FC E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 38E480 0048E300 04004426 */   addiu     $a0, $s2, 0x4
     /* 38E484 0048E304 0800058E */  lw         $a1, 0x8($s0)
     /* 38E488 0048E308 03004514 */  bne        $v0, $a1, .L0048E318
@@ -177,7 +177,7 @@ glabel func_0048E110
     /* 38E4E0 0048E360 100003AE */   sw        $v1, 0x10($s0)
     /* 38E4E4 0048E364 00000000 */  nop
   .L0048E368:
-    /* 38E4E8 0048E368 C47F110C */  jal        func_0045FF10
+    /* 38E4E8 0048E368 C47F110C */  jal        HasTaskSecondary__12CTaskManagerCFPC5CTask
     /* 38E4EC 0048E36C 04004426 */   addiu     $a0, $s2, 0x4
     /* 38E4F0 0048E370 03004010 */  beqz       $v0, .L0048E380
     /* 38E4F4 0048E374 06000324 */   addiu     $v1, $zero, 0x6
@@ -187,7 +187,7 @@ glabel func_0048E110
     /* 38E500 0048E380 0C00048E */  lw         $a0, 0xC($s0)
     /* 38E504 0048E384 04008010 */  beqz       $a0, .L0048E398
     /* 38E508 0048E388 0C000526 */   addiu     $a1, $s0, 0xC
-    /* 38E50C 0048E38C 10AF0B0C */  jal        func_002EBC40
+    /* 38E50C 0048E38C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 38E510 0048E390 00000000 */   nop
     /* 38E514 0048E394 00000000 */  nop
   .L0048E398:

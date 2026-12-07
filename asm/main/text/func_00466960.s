@@ -105,18 +105,18 @@ glabel func_00466960
     /* 366C44 00466AC4 9800A0C7 */  lwc1       $f0, 0x98($sp)
     /* 366C48 00466AC8 9C00AFC7 */  lwc1       $f15, 0x9C($sp)
     /* 366C4C 00466ACC 46630046 */  mov.s      $f13, $f12
-    /* 366C50 00466AD0 D013090C */  jal        func_00244F40
+    /* 366C50 00466AD0 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 366C54 00466AD4 87030046 */   neg.s     $f14, $f0
     /* 366C58 00466AD8 7000013C */  lui        $at, %hi(D_006FE780)
     /* 366C5C 00466ADC 80E721C4 */  lwc1       $f1, %lo(D_006FE780)($at)
     /* 366C60 00466AE0 81050146 */  sub.s      $f22, $f0, $f1
-    /* 366C64 00466AE4 4C14090C */  jal        func_00245130
+    /* 366C64 00466AE4 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 366C68 00466AE8 06B30046 */   mov.s     $f12, $f22
     /* 366C6C 00466AEC 86050046 */  mov.s      $f22, $f0
-    /* 366C70 00466AF0 CEEB140C */  jal        func_0053AF38
+    /* 366C70 00466AF0 CEEB140C */  jal        cosf
     /* 366C74 00466AF4 06B30046 */   mov.s     $f12, $f22
     /* 366C78 00466AF8 46050046 */  mov.s      $f21, $f0
-    /* 366C7C 00466AFC 9AEC140C */  jal        func_0053B268
+    /* 366C7C 00466AFC 9AEC140C */  jal        sinf
     /* 366C80 00466B00 06B30046 */   mov.s     $f12, $f22
     /* 366C84 00466B04 07000046 */  neg.s      $f0, $f0
     /* 366C88 00466B08 9000A0AF */  sw         $zero, 0x90($sp)
@@ -159,10 +159,10 @@ glabel func_00466960
     /* 366D18 00466B98 9C00A0E7 */   swc1      $f0, 0x9C($sp)
   .L00466B9C:
     /* 366D1C 00466B9C 06B30046 */  mov.s      $f12, $f22
-    /* 366D20 00466BA0 CEEB140C */  jal        func_0053AF38
+    /* 366D20 00466BA0 CEEB140C */  jal        cosf
     /* 366D24 00466BA4 9C0556E6 */   swc1      $f22, 0x59C($s2)
     /* 366D28 00466BA8 06B30046 */  mov.s      $f12, $f22
-    /* 366D2C 00466BAC 9AEC140C */  jal        func_0053B268
+    /* 366D2C 00466BAC 9AEC140C */  jal        sinf
     /* 366D30 00466BB0 46050046 */   mov.s     $f21, $f0
     /* 366D34 00466BB4 07000046 */  neg.s      $f0, $f0
     /* 366D38 00466BB8 5800A527 */  addiu      $a1, $sp, 0x58

@@ -34,7 +34,7 @@ glabel func_004E4BB0
     /* 3E4D80 004E4C00 00000000 */   nop
     /* 3E4D84 004E4C04 03008010 */  beqz       $a0, .L004E4C14
     /* 3E4D88 004E4C08 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 3E4D8C 004E4C0C 10AF0B0C */  jal        func_002EBC40
+    /* 3E4D8C 004E4C0C 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 3E4D90 004E4C10 00000000 */   nop
   .L004E4C14:
     /* 3E4D94 004E4C14 2D202002 */  daddu      $a0, $s1, $zero

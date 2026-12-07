@@ -361,7 +361,7 @@ glabel func_0021E510
     /* 11EBDC 0021EA5C 5800A2E7 */  swc1       $f2, 0x58($sp)
     /* 11EBE0 0021EA60 7000013C */  lui        $at, %hi(D_006FF568)
     /* 11EBE4 0021EA64 5800A0C7 */  lwc1       $f0, 0x58($sp)
-    /* 11EBE8 0021EA68 74D50C0C */  jal        func_003355D0
+    /* 11EBE8 0021EA68 74D50C0C */  jal        RwMatrixUpdate
     /* 11EBEC 0021EA6C 68F520E4 */   swc1      $f0, %lo(D_006FF568)($at)
     /* 11EBF0 0021EA70 5CFE0C0C */  jal        func_0033F970
     /* 11EBF4 0021EA74 2D202002 */   daddu     $a0, $s1, $zero

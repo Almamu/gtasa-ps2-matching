@@ -239,13 +239,13 @@ glabel func_0032DCA0
     /* 22E148 0032DFC8 03031646 */  div.s      $f12, $f0, $f22
     /* 22E14C 0032DFCC 00000000 */  nop
     /* 22E150 0032DFD0 00000000 */  nop
-    /* 22E154 0032DFD4 E4EA140C */  jal        func_0053AB90
+    /* 22E154 0032DFD4 E4EA140C */  jal        atanf
     /* 22E158 0032DFD8 00000000 */   nop
     /* 22E15C 0032DFDC C6060046 */  mov.s      $f27, $f0
-    /* 22E160 0032DFE0 CEEB140C */  jal        func_0053AF38
+    /* 22E160 0032DFE0 CEEB140C */  jal        cosf
     /* 22E164 0032DFE4 06DB0046 */   mov.s     $f12, $f27
     /* 22E168 0032DFE8 06DB0046 */  mov.s      $f12, $f27
-    /* 22E16C 0032DFEC 9AEC140C */  jal        func_0053B268
+    /* 22E16C 0032DFEC 9AEC140C */  jal        sinf
     /* 22E170 0032DFF0 C6060046 */   mov.s     $f27, $f0
     /* 22E174 0032DFF4 41B81946 */  sub.s      $f1, $f23, $f25
     /* 22E178 0032DFF8 1400428E */  lw         $v0, 0x14($s2)

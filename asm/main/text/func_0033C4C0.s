@@ -13,7 +13,7 @@ glabel func_0033C4C0
     /* 23C640 0033C4C0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 23C644 0033C4C4 1000B07F */  sq         $s0, 0x10($sp)
     /* 23C648 0033C4C8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 23C64C 0033C4CC 64190D0C */  jal        func_00346590
+    /* 23C64C 0033C4CC 64190D0C */  jal        RwTextureDestroy
     /* 23C650 0033C4D0 2D808000 */   daddu     $s0, $a0, $zero
     /* 23C654 0033C4D4 2D100002 */  daddu      $v0, $s0, $zero
     /* 23C658 0033C4D8 0000BFDF */  ld         $ra, 0x0($sp)

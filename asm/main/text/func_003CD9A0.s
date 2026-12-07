@@ -111,7 +111,7 @@ glabel func_003CD9A0
     /* 2CDC8C 003CDB0C 62000145 */  bc1t       .L003CDC98
     /* 2CDC90 003CDB10 00000000 */   nop
     /* 2CDC94 003CDB14 0800228E */  lw         $v0, 0x8($s1)
-    /* 2CDC98 003CDB18 74D50C0C */  jal        func_003355D0
+    /* 2CDC98 003CDB18 74D50C0C */  jal        RwMatrixUpdate
     /* 2CDC9C 003CDB1C 10004424 */   addiu     $a0, $v0, 0x10
     /* 2CDCA0 003CDB20 0800278E */  lw         $a3, 0x8($s1)
     /* 2CDCA4 003CDB24 0C00E68C */  lw         $a2, 0xC($a3)
@@ -157,7 +157,7 @@ glabel func_003CD9A0
     /* 2CDD44 003CDBC4 00000000 */  nop
   .L003CDBC8:
     /* 2CDD48 003CDBC8 1000E524 */  addiu      $a1, $a3, 0x10
-    /* 2CDD4C 003CDBCC 96D40C0C */  jal        func_00335258
+    /* 2CDD4C 003CDBCC 96D40C0C */  jal        RwMatrixMultiply
     /* 2CDD50 003CDBD0 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 2CDD54 003CDBD4 00000000 */  nop
   .L003CDBD8:
@@ -166,7 +166,7 @@ glabel func_003CD9A0
     /* 2CDD60 003CDBE0 6000A527 */   addiu     $a1, $sp, 0x60
     /* 2CDD64 003CDBE4 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 2CDD68 003CDBE8 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 2CDD6C 003CDBEC 96D40C0C */  jal        func_00335258
+    /* 2CDD6C 003CDBEC 96D40C0C */  jal        RwMatrixMultiply
     /* 2CDD70 003CDBF0 A000A627 */   addiu     $a2, $sp, 0xA0
     /* 2CDD74 003CDBF4 100020C6 */  lwc1       $f0, 0x10($s1)
     /* 2CDD78 003CDBF8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
@@ -176,7 +176,7 @@ glabel func_003CD9A0
     /* 2CDD88 003CDC08 1D002010 */  beqz       $at, .L003CDC80
     /* 2CDD8C 003CDC0C 2D800000 */   daddu     $s0, $zero, $zero
   .L003CDC10:
-    /* 2CDD90 003CDC10 4C5B0F0C */  jal        func_003D6D30
+    /* 2CDD90 003CDC10 4C5B0F0C */  jal        __ct__11FxPrtMult_cFv
     /* 2CDD94 003CDC14 4000A427 */   addiu     $a0, $sp, 0x40
     /* 2CDD98 003CDC18 00089044 */  mtc1       $s0, $f1
     /* 2CDD9C 003CDC1C 0800228E */  lw         $v0, 0x8($s1)

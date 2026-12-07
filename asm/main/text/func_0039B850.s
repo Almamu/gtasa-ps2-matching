@@ -12,7 +12,7 @@ nonmatching func_0039B850, 0x20
 glabel func_0039B850
     /* 29B9D0 0039B850 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 29B9D4 0039B854 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 29B9D8 0039B858 64190D0C */  jal        func_00346590
+    /* 29B9D8 0039B858 64190D0C */  jal        RwTextureDestroy
     /* 29B9DC 0039B85C 00000000 */   nop
     /* 29B9E0 0039B860 0000BFDF */  ld         $ra, 0x0($sp)
     /* 29B9E4 0039B864 2D100000 */  daddu      $v0, $zero, $zero

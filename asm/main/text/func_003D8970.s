@@ -18,7 +18,7 @@ glabel func_003D8970
     /* 2D8B04 003D8984 2D80A000 */  daddu      $s0, $a1, $zero
     /* 2D8B08 003D8988 5C54050C */  jal        func_00155170
     /* 2D8B0C 003D898C 0000B4E7 */   swc1      $f20, 0x0($sp)
-    /* 2D8B10 003D8990 400994C7 */  lwc1       $f20, %gp_rel(D_0066BB30)($gp)
+    /* 2D8B10 003D8990 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2D8B14 003D8994 FF001032 */  andi       $s0, $s0, 0xFF
     /* 2D8B18 003D8998 D823090C */  jal        func_00248F60
     /* 2D8B1C 003D899C 2D200002 */   daddu     $a0, $s0, $zero

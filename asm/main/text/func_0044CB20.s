@@ -36,7 +36,7 @@ glabel func_0044CB20
     /* 34CCF8 0044CB78 00000000 */   nop
     /* 34CCFC 0044CB7C 04008010 */  beqz       $a0, .L0044CB90
     /* 34CD00 0044CB80 0C002526 */   addiu     $a1, $s1, 0xC
-    /* 34CD04 0044CB84 10AF0B0C */  jal        func_002EBC40
+    /* 34CD04 0044CB84 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 34CD08 0044CB88 00000000 */   nop
     /* 34CD0C 0044CB8C 00000000 */  nop
   .L0044CB90:
@@ -45,7 +45,7 @@ glabel func_0044CB20
     /* 34CD18 0044CB98 00000000 */   nop
     /* 34CD1C 0044CB9C 04008010 */  beqz       $a0, .L0044CBB0
     /* 34CD20 0044CBA0 10002526 */   addiu     $a1, $s1, 0x10
-    /* 34CD24 0044CBA4 10AF0B0C */  jal        func_002EBC40
+    /* 34CD24 0044CBA4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 34CD28 0044CBA8 00000000 */   nop
     /* 34CD2C 0044CBAC 00000000 */  nop
   .L0044CBB0:

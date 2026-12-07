@@ -35,7 +35,7 @@ glabel func_00147BA0
     /* 47D78 00147BF8 2D808000 */   daddu     $s0, $a0, $zero
     /* 47D7C 00147BFC 1400028E */  lw         $v0, 0x14($s0)
     /* 47D80 00147C00 14004DC4 */  lwc1       $f13, 0x14($v0)
-    /* 47D84 00147C04 8014090C */  jal        func_00245200
+    /* 47D84 00147C04 8014090C */  jal        GetATanOfXY__8CGeneralFff
     /* 47D88 00147C08 10004CC4 */   lwc1      $f12, 0x10($v0)
     /* 47D8C 00147C0C 4940043C */  lui        $a0, (0x40490FDB >> 16)
     /* 47D90 00147C10 C940033C */  lui        $v1, (0x40C90FDB >> 16)

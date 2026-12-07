@@ -25,7 +25,7 @@ glabel func_001A70A0
     /* A7250 001A70D0 00000000 */   nop
     /* A7254 001A70D4 04008010 */  beqz       $a0, .L001A70E8
     /* A7258 001A70D8 0C002526 */   addiu     $a1, $s1, 0xC
-    /* A725C 001A70DC 10AF0B0C */  jal        func_002EBC40
+    /* A725C 001A70DC 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* A7260 001A70E0 00000000 */   nop
     /* A7264 001A70E4 00000000 */  nop
   .L001A70E8:

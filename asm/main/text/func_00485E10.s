@@ -66,7 +66,7 @@ glabel func_00485E10
     /* 38605C 00485EDC CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     /* 386060 00485EE0 00908244 */  mtc1       $v0, $f18
     /* 386064 00485EE4 46630046 */  mov.s      $f13, $f12
-    /* 386068 00485EE8 585B0F0C */  jal        func_003D6D60
+    /* 386068 00485EE8 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 38606C 00485EEC 86630046 */   mov.s     $f14, $f12
     /* 386070 00485EF0 17000010 */  b          .L00485F50
     /* 386074 00485EF4 2D800000 */   daddu     $s0, $zero, $zero

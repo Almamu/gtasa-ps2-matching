@@ -12,7 +12,7 @@ nonmatching func_002E09C0, 0x54
 glabel func_002E09C0
     /* 1E0B40 002E09C0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1E0B44 002E09C4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1E0B48 002E09C8 2C04050C */  jal        func_001410B0
+    /* 1E0B48 002E09C8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1E0B4C 002E09CC 01000524 */   addiu     $a1, $zero, 0x1
     /* 1E0B50 002E09D0 1800428C */  lw         $v0, 0x18($v0)
     /* 1E0B54 002E09D4 02004230 */  andi       $v0, $v0, 0x2

@@ -59,7 +59,7 @@ glabel func_00139E50
     /* 3A088 00139F08 2D100000 */   daddu     $v0, $zero, $zero
   .L00139F0C:
     /* 3A08C 00139F0C 0000448E */  lw         $a0, 0x0($s2)
-    /* 3A090 00139F10 2C04050C */  jal        func_001410B0
+    /* 3A090 00139F10 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 3A094 00139F14 01000524 */   addiu     $a1, $zero, 0x1
     /* 3A098 00139F18 7000013C */  lui        $at, %hi(D_006FE689)
     /* 3A09C 00139F1C 4040033C */  lui        $v1, (0x40400000 >> 16)
@@ -390,7 +390,7 @@ glabel func_00139E50
   .L0013A3EC:
     /* 3A56C 0013A3EC FF007030 */  andi       $s0, $v1, 0xFF
     /* 3A570 0013A3F0 00008244 */  mtc1       $v0, $f0
-    /* 3A574 0013A3F4 400981C7 */  lwc1       $f1, %gp_rel(D_0066BB30)($gp)
+    /* 3A574 0013A3F4 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3A578 0013A3F8 20008046 */  cvt.s.w    $f0, $f0
     /* 3A57C 0013A3FC 04000006 */  bltz       $s0, .L0013A410
     /* 3A580 0013A400 42000146 */   mul.s     $f1, $f0, $f1

@@ -340,7 +340,7 @@ glabel func_001E2CA0
     /* E32DC 001E315C 02000346 */  mul.s      $f0, $f0, $f3
     /* E32E0 001E3160 6801A2E7 */  swc1       $f2, 0x168($sp)
     /* E32E4 001E3164 5801A1E7 */  swc1       $f1, 0x158($sp)
-    /* E32E8 001E3168 4080040C */  jal        func_00120100
+    /* E32E8 001E3168 4080040C */  jal        DistToLine__10CCollisionFPC7CVectorPC7CVectorPC7CVector
     /* E32EC 001E316C 4801A0E7 */   swc1      $f0, 0x148($sp)
     /* E32F0 001E3170 0A002386 */  lh         $v1, 0xA($s1)
     /* E32F4 001E3174 06050046 */  mov.s      $f20, $f0

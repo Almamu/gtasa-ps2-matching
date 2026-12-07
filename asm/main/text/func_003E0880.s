@@ -176,7 +176,7 @@ glabel func_003E0880
     /* 2E0C50 003E0AD0 00000000 */   nop
   .L003E0AD4:
     /* 2E0C54 003E0AD4 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 2E0C58 003E0AD8 E07E110C */  jal        func_0045FB80
+    /* 2E0C58 003E0AD8 E07E110C */  jal        GetActiveTask__12CTaskManagerCFv
     /* 2E0C5C 003E0ADC 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E0C60 003E0AE0 2D804000 */  daddu      $s0, $v0, $zero
     /* 2E0C64 003E0AE4 1F000012 */  beqz       $s0, .L003E0B64

@@ -91,7 +91,7 @@ glabel func_0044AF90
     /* 34B230 0044B0B0 13000010 */  b          .L0044B100
     /* 34B234 0044B0B4 00000000 */   nop
   .L0044B0B8:
-    /* 34B238 0044B0B8 4C14090C */  jal        func_00245130
+    /* 34B238 0044B0B8 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 34B23C 0044B0BC 98052CC6 */   lwc1      $f12, 0x598($s1)
     /* 34B240 0044B0C0 C93F023C */  lui        $v0, (0x3FC90FDB >> 16)
     /* 34B244 0044B0C4 10000424 */  addiu      $a0, $zero, 0x10

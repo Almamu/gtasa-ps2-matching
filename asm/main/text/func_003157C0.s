@@ -204,7 +204,7 @@ glabel func_003157C0
     /* 215BE4 00315A64 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 215BE8 00315A68 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 215BEC 00315A6C 14000824 */  addiu      $t0, $zero, 0x14
-    /* 215BF0 00315A70 1859150C */  jal        func_00556460
+    /* 215BF0 00315A70 1859150C */  jal        __construct_array
     /* 215BF4 00315A74 000000AE */   sw        $zero, 0x0($s0)
     /* 215BF8 00315A78 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 215BFC 00315A7C 21900102 */  addu       $s2, $s0, $at
@@ -374,7 +374,7 @@ glabel func_003157C0
     /* 215E58 00315CD8 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 215E5C 00315CDC 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 215E60 00315CE0 14000824 */  addiu      $t0, $zero, 0x14
-    /* 215E64 00315CE4 1859150C */  jal        func_00556460
+    /* 215E64 00315CE4 1859150C */  jal        __construct_array
     /* 215E68 00315CE8 000000AE */   sw        $zero, 0x0($s0)
     /* 215E6C 00315CEC B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 215E70 00315CF0 21980102 */  addu       $s3, $s0, $at
@@ -541,7 +541,7 @@ glabel func_003157C0
     /* 2160BC 00315F3C A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 2160C0 00315F40 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 2160C4 00315F44 14000824 */  addiu      $t0, $zero, 0x14
-    /* 2160C8 00315F48 1859150C */  jal        func_00556460
+    /* 2160C8 00315F48 1859150C */  jal        __construct_array
     /* 2160CC 00315F4C 000000AE */   sw        $zero, 0x0($s0)
     /* 2160D0 00315F50 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 2160D4 00315F54 21980102 */  addu       $s3, $s0, $at
@@ -705,7 +705,7 @@ glabel func_003157C0
     /* 216314 00316194 A098C624 */  addiu      $a2, $a2, %lo(func_001F98A0)
     /* 216318 00316198 9C090724 */  addiu      $a3, $zero, 0x99C
     /* 21631C 0031619C 14000824 */  addiu      $t0, $zero, 0x14
-    /* 216320 003161A0 1859150C */  jal        func_00556460
+    /* 216320 003161A0 1859150C */  jal        __construct_array
     /* 216324 003161A4 000000AE */   sw        $zero, 0x0($s0)
     /* 216328 003161A8 B4C10134 */  ori        $at, $zero, 0xC1B4
     /* 21632C 003161AC 21980102 */  addu       $s3, $s0, $at

@@ -226,7 +226,7 @@ glabel func_002A26A0
     /* 1A2B5C 002A29DC 1400448C */  lw         $a0, 0x14($v0)
     /* 1A2B60 002A29E0 05008010 */  beqz       $a0, .L002A29F8
     /* 1A2B64 002A29E4 06AB0046 */   mov.s     $f12, $f21
-    /* 1A2B68 002A29E8 043C040C */  jal        func_0010F010
+    /* 1A2B68 002A29E8 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 1A2B6C 002A29EC 00000000 */   nop
     /* 1A2B70 002A29F0 03000010 */  b          .L002A2A00
     /* 1A2B74 002A29F4 00000000 */   nop

@@ -36,7 +36,7 @@ glabel func_0010A850
     /* AA2C 0010A8AC 00000000 */  nop
   .L0010A8B0:
     /* AA30 0010A8B0 0C00228E */  lw         $v0, 0xC($s1)
-    /* AA34 0010A8B4 E016040C */  jal        func_00105B80
+    /* AA34 0010A8B4 E016040C */  jal        Init__14CAnimBlendNodeFv
     /* AA38 0010A8B8 21205200 */   addu      $a0, $v0, $s2
     /* AA3C 0010A8BC 01007326 */  addiu      $s3, $s3, 0x1
     /* AA40 0010A8C0 2A187002 */  slt        $v1, $s3, $s0

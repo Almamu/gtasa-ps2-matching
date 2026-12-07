@@ -26,7 +26,7 @@ glabel func_0030BBF0
     /* 20BDA0 0030BC20 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 20BDA4 0030BC24 180022AE */  sw         $v0, 0x18($s1)
     /* 20BDA8 0030BC28 2D200002 */  daddu      $a0, $s0, $zero
-    /* 20BDAC 0030BC2C F42D0A0C */  jal        func_0028B7D0
+    /* 20BDAC 0030BC2C F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 20BDB0 0030BC30 18002526 */   addiu     $a1, $s1, 0x18
     /* 20BDB4 0030BC34 2C048397 */  lhu        $v1, %gp_rel(D_0066B61C)($gp)
     /* 20BDB8 0030BC38 01004426 */  addiu      $a0, $s2, 0x1

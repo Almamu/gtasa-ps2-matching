@@ -264,7 +264,7 @@ glabel func_002818E0
     /* 181E0C 00281C8C 6080090C */  jal        func_00260180
     /* 181E10 00281C90 2D204002 */   daddu     $a0, $s2, $zero
     /* 181E14 00281C94 1400458E */  lw         $a1, 0x14($s2)
-    /* 181E18 00281C98 EC7E090C */  jal        func_0025FBB0
+    /* 181E18 00281C98 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 181E1C 00281C9C 04004426 */   addiu     $a0, $s2, 0x4
   .L00281CA0:
     /* 181E20 00281CA0 1400458E */  lw         $a1, 0x14($s2)
@@ -345,7 +345,7 @@ glabel func_002818E0
     /* 181F3C 00281DBC 6080090C */  jal        func_00260180
     /* 181F40 00281DC0 2D204002 */   daddu     $a0, $s2, $zero
     /* 181F44 00281DC4 1400458E */  lw         $a1, 0x14($s2)
-    /* 181F48 00281DC8 EC7E090C */  jal        func_0025FBB0
+    /* 181F48 00281DC8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 181F4C 00281DCC 04004426 */   addiu     $a0, $s2, 0x4
   .L00281DD0:
     /* 181F50 00281DD0 1400458E */  lw         $a1, 0x14($s2)
@@ -379,7 +379,7 @@ glabel func_002818E0
     /* 181FBC 00281E3C 6080090C */  jal        func_00260180
     /* 181FC0 00281E40 2D204002 */   daddu     $a0, $s2, $zero
     /* 181FC4 00281E44 1400458E */  lw         $a1, 0x14($s2)
-    /* 181FC8 00281E48 EC7E090C */  jal        func_0025FBB0
+    /* 181FC8 00281E48 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 181FCC 00281E4C 04004426 */   addiu     $a0, $s2, 0x4
   .L00281E50:
     /* 181FD0 00281E50 1400428E */  lw         $v0, 0x14($s2)
@@ -410,7 +410,7 @@ glabel func_002818E0
     /* 182034 00281EB4 6080090C */  jal        func_00260180
     /* 182038 00281EB8 2D204002 */   daddu     $a0, $s2, $zero
     /* 18203C 00281EBC 1400458E */  lw         $a1, 0x14($s2)
-    /* 182040 00281EC0 EC7E090C */  jal        func_0025FBB0
+    /* 182040 00281EC0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 182044 00281EC4 04004426 */   addiu     $a0, $s2, 0x4
   .L00281EC8:
     /* 182048 00281EC8 1400428E */  lw         $v0, 0x14($s2)

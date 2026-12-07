@@ -22,7 +22,7 @@ glabel func_00523580
     /* 423724 005235A4 000002AE */   sw        $v0, 0x0($s0)
   .L005235A8:
     /* 423728 005235A8 2D20E000 */  daddu      $a0, $a3, $zero
-    /* 42372C 005235AC F42D0A0C */  jal        func_0028B7D0
+    /* 42372C 005235AC F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* 423730 005235B0 2D28C000 */   daddu     $a1, $a2, $zero
     /* 423734 005235B4 000002AE */  sw         $v0, 0x0($s0)
   .L005235B8:

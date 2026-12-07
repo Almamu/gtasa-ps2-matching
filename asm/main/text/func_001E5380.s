@@ -55,7 +55,7 @@ glabel func_001E5380
     /* E55A8 001E5428 04087124 */  addiu      $s1, $v1, 0x804
     /* E55AC 001E542C 23104400 */  subu       $v0, $v0, $a0
     /* E55B0 001E5430 2D280000 */  daddu      $a1, $zero, $zero
-    /* E55B4 001E5434 7801040C */  jal        func_001005E0
+    /* E55B4 001E5434 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* E55B8 001E5438 80200200 */   sll       $a0, $v0, 2
     /* E55BC 001E543C 000022AE */  sw         $v0, 0x0($s1)
     /* E55C0 001E5440 2D208002 */  daddu      $a0, $s4, $zero
@@ -70,7 +70,7 @@ glabel func_001E5380
     /* E55E4 001E5464 00000000 */   nop
   .L001E5468:
     /* E55E8 001E5468 1C000424 */  addiu      $a0, $zero, 0x1C
-    /* E55EC 001E546C 7801040C */  jal        func_001005E0
+    /* E55EC 001E546C 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* E55F0 001E5470 2D280000 */   daddu     $a1, $zero, $zero
     /* E55F4 001E5474 2D182002 */  daddu      $v1, $s1, $zero
     /* E55F8 001E5478 040862AC */  sw         $v0, 0x804($v1)
@@ -84,7 +84,7 @@ glabel func_001E5380
     /* E5614 001E5494 24097124 */  addiu      $s1, $v1, 0x924
     /* E5618 001E5498 23104400 */  subu       $v0, $v0, $a0
     /* E561C 001E549C 2D280000 */  daddu      $a1, $zero, $zero
-    /* E5620 001E54A0 7801040C */  jal        func_001005E0
+    /* E5620 001E54A0 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* E5624 001E54A4 40200200 */   sll       $a0, $v0, 1
     /* E5628 001E54A8 000022AE */  sw         $v0, 0x0($s1)
     /* E562C 001E54AC 2D208002 */  daddu      $a0, $s4, $zero
@@ -110,28 +110,28 @@ glabel func_001E5380
     /* E5674 001E54F4 24147224 */  addiu      $s2, $v1, 0x1424
     /* E5678 001E54F8 440A7124 */  addiu      $s1, $v1, 0xA44
     /* E567C 001E54FC 80200200 */  sll        $a0, $v0, 2
-    /* E5680 001E5500 7801040C */  jal        func_001005E0
+    /* E5680 001E5500 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* E5684 001E5504 2D280000 */   daddu     $a1, $zero, $zero
     /* E5688 001E5508 000022AE */  sw         $v0, 0x0($s1)
     /* E568C 001E550C 2D280000 */  daddu      $a1, $zero, $zero
     /* E5690 001E5510 21101502 */  addu       $v0, $s0, $s5
     /* E5694 001E5514 A40D5624 */  addiu      $s6, $v0, 0xDA4
     /* E5698 001E5518 0000428E */  lw         $v0, 0x0($s2)
-    /* E569C 001E551C 7801040C */  jal        func_001005E0
+    /* E569C 001E551C 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* E56A0 001E5520 40200200 */   sll       $a0, $v0, 1
     /* E56A4 001E5524 0000C2AE */  sw         $v0, 0x0($s6)
     /* E56A8 001E5528 2D280000 */  daddu      $a1, $zero, $zero
     /* E56AC 001E552C 21101502 */  addu       $v0, $s0, $s5
     /* E56B0 001E5530 640B5724 */  addiu      $s7, $v0, 0xB64
     /* E56B4 001E5534 0000428E */  lw         $v0, 0x0($s2)
-    /* E56B8 001E5538 7801040C */  jal        func_001005E0
+    /* E56B8 001E5538 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* E56BC 001E553C C0004424 */   addiu     $a0, $v0, 0xC0
     /* E56C0 001E5540 0000E2AE */  sw         $v0, 0x0($s7)
     /* E56C4 001E5544 2D280000 */  daddu      $a1, $zero, $zero
     /* E56C8 001E5548 21101502 */  addu       $v0, $s0, $s5
     /* E56CC 001E554C 840C5E24 */  addiu      $fp, $v0, 0xC84
     /* E56D0 001E5550 0000428E */  lw         $v0, 0x0($s2)
-    /* E56D4 001E5554 7801040C */  jal        func_001005E0
+    /* E56D4 001E5554 7801040C */  jal        Malloc__10CMemoryMgrFUiUi
     /* E56D8 001E5558 C0004424 */   addiu     $a0, $v0, 0xC0
     /* E56DC 001E555C 0000C2AF */  sw         $v0, 0x0($fp)
     /* E56E0 001E5560 2D208002 */  daddu      $a0, $s4, $zero

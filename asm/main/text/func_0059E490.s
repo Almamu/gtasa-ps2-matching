@@ -43,11 +43,11 @@ glabel func_0059E490
     /* 49E684 0059E504 2D202002 */   daddu     $a0, $s1, $zero
     /* 49E688 0059E508 18004014 */  bnez       $v0, .L0059E56C
     /* 49E68C 0059E50C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 49E690 0059E510 3080060C */  jal        func_001A00C0
+    /* 49E690 0059E510 3080060C */  jal        GetPedFlag__8CPedTypeFi
     /* 49E694 0059E514 00000000 */   nop
     /* 49E698 0059E518 2D304000 */  daddu      $a2, $v0, $zero
     /* 49E69C 0059E51C 18052426 */  addiu      $a0, $s1, 0x518
-    /* 49E6A0 0059E520 6480060C */  jal        func_001A0190
+    /* 49E6A0 0059E520 6480060C */  jal        SetAsAcquaintance__13CAcquaintanceFiUi
     /* 49E6A4 0059E524 04000524 */   addiu     $a1, $zero, 0x4
     /* 49E6A8 0059E528 4C90090C */  jal        func_00264130
     /* 49E6AC 0059E52C FFFF0424 */   addiu     $a0, $zero, -0x1

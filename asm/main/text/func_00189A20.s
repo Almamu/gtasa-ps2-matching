@@ -328,7 +328,7 @@ glabel func_00189A20
     /* 8A060 00189EE0 00008244 */  mtc1       $v0, $f0
     /* 8A064 00189EE4 00000000 */  nop
     /* 8A068 00189EE8 02000146 */  mul.s      $f0, $f0, $f1
-    /* 8A06C 00189EEC 9AEC140C */  jal        func_0053B268
+    /* 8A06C 00189EEC 9AEC140C */  jal        sinf
     /* 8A070 00189EF0 00A30046 */   add.s     $f12, $f20, $f0
     /* 8A074 00189EF4 CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 8A078 00189EF8 4C3E033C */  lui        $v1, (0x3E4CCCCD >> 16)
@@ -376,7 +376,7 @@ glabel func_00189A20
     /* 8A120 00189FA0 00008244 */  mtc1       $v0, $f0
     /* 8A124 00189FA4 00000000 */  nop
     /* 8A128 00189FA8 02000146 */  mul.s      $f0, $f0, $f1
-    /* 8A12C 00189FAC 9AEC140C */  jal        func_0053B268
+    /* 8A12C 00189FAC 9AEC140C */  jal        sinf
     /* 8A130 00189FB0 00A30046 */   add.s     $f12, $f20, $f0
     /* 8A134 00189FB4 CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 8A138 00189FB8 4C3E033C */  lui        $v1, (0x3E4CCCCD >> 16)
@@ -424,7 +424,7 @@ glabel func_00189A20
     /* 8A1E0 0018A060 00008244 */  mtc1       $v0, $f0
     /* 8A1E4 0018A064 00000000 */  nop
     /* 8A1E8 0018A068 02000146 */  mul.s      $f0, $f0, $f1
-    /* 8A1EC 0018A06C 9AEC140C */  jal        func_0053B268
+    /* 8A1EC 0018A06C 9AEC140C */  jal        sinf
     /* 8A1F0 0018A070 00A30046 */   add.s     $f12, $f20, $f0
     /* 8A1F4 0018A074 CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 8A1F8 0018A078 4C3E033C */  lui        $v1, (0x3E4CCCCD >> 16)
@@ -472,7 +472,7 @@ glabel func_00189A20
     /* 8A2A0 0018A120 00008244 */  mtc1       $v0, $f0
     /* 8A2A4 0018A124 00000000 */  nop
     /* 8A2A8 0018A128 02000146 */  mul.s      $f0, $f0, $f1
-    /* 8A2AC 0018A12C 9AEC140C */  jal        func_0053B268
+    /* 8A2AC 0018A12C 9AEC140C */  jal        sinf
     /* 8A2B0 0018A130 00A30046 */   add.s     $f12, $f20, $f0
     /* 8A2B4 0018A134 780C81C7 */  lwc1       $f1, %gp_rel(D_0066BE68)($gp)
     /* 8A2B8 0018A138 CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)

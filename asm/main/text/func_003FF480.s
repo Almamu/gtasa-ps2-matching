@@ -23,22 +23,22 @@ glabel func_003FF480
     /* 2FF628 003FF4A8 1800248E */  lw         $a0, 0x18($s1)
     /* 2FF62C 003FF4AC 03008010 */  beqz       $a0, .L003FF4BC
     /* 2FF630 003FF4B0 18002526 */   addiu     $a1, $s1, 0x18
-    /* 2FF634 003FF4B4 10AF0B0C */  jal        func_002EBC40
+    /* 2FF634 003FF4B4 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 2FF638 003FF4B8 00000000 */   nop
   .L003FF4BC:
     /* 2FF63C 003FF4BC 1C00248E */  lw         $a0, 0x1C($s1)
     /* 2FF640 003FF4C0 04008010 */  beqz       $a0, .L003FF4D4
-    /* 2FF644 003FF4C4 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 2FF644 003FF4C4 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 2FF648 003FF4C8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2FF64C 003FF4CC C82A040C */  jal        func_0010AB20
-    /* 2FF650 003FF4D0 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 2FF64C 003FF4CC C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 2FF650 003FF4D0 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L003FF4D4:
     /* 2FF654 003FF4D4 2000248E */  lw         $a0, 0x20($s1)
     /* 2FF658 003FF4D8 04008010 */  beqz       $a0, .L003FF4EC
-    /* 2FF65C 003FF4DC 1000053C */   lui       $a1, %hi(func_001027D0)
+    /* 2FF65C 003FF4DC 1000053C */   lui       $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 2FF660 003FF4E0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2FF664 003FF4E4 C82A040C */  jal        func_0010AB20
-    /* 2FF668 003FF4E8 D027A524 */   addiu     $a1, $a1, %lo(func_001027D0)
+    /* 2FF664 003FF4E4 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
+    /* 2FF668 003FF4E8 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L003FF4EC:
     /* 2FF66C 003FF4EC 0A002292 */  lbu        $v0, 0xA($s1)
     /* 2FF670 003FF4F0 16004010 */  beqz       $v0, .L003FF54C

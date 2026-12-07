@@ -17,13 +17,13 @@ glabel func_004ABE60
     /* 3ABFF0 004ABE70 2D888000 */  daddu      $s1, $a0, $zero
     /* 3ABFF4 004ABE74 0A002012 */  beqz       $s1, .L004ABEA0
     /* 3ABFF8 004ABE78 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3ABFFC 004ABE7C AC4F0F0C */  jal        func_003D3EB0
+    /* 3ABFFC 004ABE7C AC4F0F0C */  jal        __dt__10ListItem_cFv
     /* 3AC000 004ABE80 2D280000 */   daddu     $a1, $zero, $zero
     /* 3AC004 004ABE84 3C141000 */  dsll32     $v0, $s0, 16
     /* 3AC008 004ABE88 3F140200 */  dsra32     $v0, $v0, 16
     /* 3AC00C 004ABE8C 04004018 */  blez       $v0, .L004ABEA0
     /* 3AC010 004ABE90 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3AC014 004ABE94 3806040C */  jal        func_001018E0
+    /* 3AC014 004ABE94 3806040C */  jal        __dl__FPv
     /* 3AC018 004ABE98 00000000 */   nop
     /* 3AC01C 004ABE9C 00000000 */  nop
   .L004ABEA0:

@@ -52,11 +52,11 @@ glabel func_003EEA10
     /* 2EEC20 003EEAA0 2800228E */  lw         $v0, 0x28($s1)
     /* 2EEC24 003EEAA4 12004010 */  beqz       $v0, .L003EEAF0
     /* 2EEC28 003EEAA8 04004426 */   addiu     $a0, $s2, 0x4
-    /* 2EEC2C 003EEAAC C07F110C */  jal        func_0045FF00
+    /* 2EEC2C 003EEAAC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 2EEC30 003EEAB0 2D280000 */   daddu     $a1, $zero, $zero
     /* 2EEC34 003EEAB4 0A004010 */  beqz       $v0, .L003EEAE0
     /* 2EEC38 003EEAB8 04004426 */   addiu     $a0, $s2, 0x4
-    /* 2EEC3C 003EEABC C07F110C */  jal        func_0045FF00
+    /* 2EEC3C 003EEABC C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 2EEC40 003EEAC0 2D280000 */   daddu     $a1, $zero, $zero
     /* 2EEC44 003EEAC4 0000598C */  lw         $t9, 0x0($v0)
     /* 2EEC48 003EEAC8 2D204000 */  daddu      $a0, $v0, $zero
@@ -94,7 +94,7 @@ glabel func_003EEA10
     /* 2EECB8 003EEB38 0000228E */  lw         $v0, 0x0($s1)
     /* 2EECBC 003EEB3C 03000524 */  addiu      $a1, $zero, 0x3
     /* 2EECC0 003EEB40 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2EECC4 003EEB44 C07F110C */  jal        func_0045FF00
+    /* 2EECC4 003EEB44 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 2EECC8 003EEB48 04004424 */   addiu     $a0, $v0, 0x4
     /* 2EECCC 003EEB4C 10004010 */  beqz       $v0, .L003EEB90
     /* 2EECD0 003EEB50 00000000 */   nop
@@ -105,13 +105,13 @@ glabel func_003EEA10
     /* 2EECE4 003EEB64 0000228E */  lw         $v0, 0x0($s1)
     /* 2EECE8 003EEB68 03000524 */  addiu      $a1, $zero, 0x3
     /* 2EECEC 003EEB6C B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2EECF0 003EEB70 C07F110C */  jal        func_0045FF00
+    /* 2EECF0 003EEB70 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 2EECF4 003EEB74 04004424 */   addiu     $a0, $v0, 0x4
     /* 2EECF8 003EEB78 2D280002 */  daddu      $a1, $s0, $zero
     /* 2EECFC 003EEB7C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2EED00 003EEB80 10270624 */  addiu      $a2, $zero, 0x2710
     /* 2EED04 003EEB84 FFFF0724 */  addiu      $a3, $zero, -0x1
-    /* 2EED08 003EEB88 4CC9110C */  jal        func_00472530
+    /* 2EED08 003EEB88 4CC9110C */  jal        SetRequest__18CTaskComplexFacialFiiii
     /* 2EED0C 003EEB8C 2D400000 */   daddu     $t0, $zero, $zero
   .L003EEB90:
     /* 2EED10 003EEB90 3000BFDF */  ld         $ra, 0x30($sp)

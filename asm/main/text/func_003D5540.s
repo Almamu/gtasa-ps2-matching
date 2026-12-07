@@ -46,13 +46,13 @@ glabel func_003D5540
     /* 2D573C 003D55BC 7C0002AE */   sw        $v0, 0x7C($s0)
   .L003D55C0:
     /* 2D5740 003D55C0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2D5744 003D55C4 AC4F0F0C */  jal        func_003D3EB0
+    /* 2D5744 003D55C4 AC4F0F0C */  jal        __dt__10ListItem_cFv
     /* 2D5748 003D55C8 2D280000 */   daddu     $a1, $zero, $zero
     /* 2D574C 003D55CC 3C141100 */  dsll32     $v0, $s1, 16
     /* 2D5750 003D55D0 3F140200 */  dsra32     $v0, $v0, 16
     /* 2D5754 003D55D4 04004018 */  blez       $v0, .L003D55E8
     /* 2D5758 003D55D8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2D575C 003D55DC 3806040C */  jal        func_001018E0
+    /* 2D575C 003D55DC 3806040C */  jal        __dl__FPv
     /* 2D5760 003D55E0 00000000 */   nop
     /* 2D5764 003D55E4 00000000 */  nop
   .L003D55E8:

@@ -46,7 +46,7 @@ glabel func_0059D340
     /* 49D540 0059D3C0 8900013C */  lui        $at, %hi(D_0088D860)
     /* 49D544 0059D3C4 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 49D548 0059D3C8 60D820A0 */  sb         $zero, %lo(D_0088D860)($at)
-    /* 49D54C 0059D3CC 380983AF */  sw         $v1, %gp_rel(D_0066BB28)($gp)
+    /* 49D54C 0059D3CC 380983AF */  sw         $v1, %gp_rel(ms_fTimeScale__6CTimer)($gp)
     /* 49D550 0059D3D0 181A80A3 */  sb         $zero, %gp_rel(D_0066CC08)($gp)
     /* 49D554 0059D3D4 0000BFDF */  ld         $ra, 0x0($sp)
     /* 49D558 0059D3D8 0800E003 */  jr         $ra

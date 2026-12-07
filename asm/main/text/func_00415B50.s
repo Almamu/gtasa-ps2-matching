@@ -22,11 +22,11 @@ glabel func_00415B50
     /* 315CF4 00415B74 0A006010 */  beqz       $v1, .L00415BA0
     /* 315CF8 00415B78 01000224 */   addiu     $v0, $zero, 0x1
     /* 315CFC 00415B7C 7AC4023C */  lui        $v0, (0xC47A0000 >> 16)
-    /* 315D00 00415B80 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 315D00 00415B80 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 315D04 00415B84 180062AC */  sw         $v0, 0x18($v1)
-    /* 315D08 00415B88 D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
+    /* 315D08 00415B88 D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 315D0C 00415B8C 1800248E */  lw         $a0, 0x18($s1)
-    /* 315D10 00415B90 C82A040C */  jal        func_0010AB20
+    /* 315D10 00415B90 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 315D14 00415B94 2D300000 */   daddu     $a2, $zero, $zero
     /* 315D18 00415B98 180020AE */  sw         $zero, 0x18($s1)
     /* 315D1C 00415B9C 01000224 */  addiu      $v0, $zero, 0x1
@@ -60,11 +60,11 @@ glabel func_00415B50
     /* 315D84 00415C04 0C00228E */  lw         $v0, 0xC($s1)
     /* 315D88 00415C08 0A006214 */  bne        $v1, $v0, .L00415C34
     /* 315D8C 00415C0C 01000224 */   addiu     $v0, $zero, 0x1
-    /* 315D90 00415C10 1000053C */  lui        $a1, %hi(func_001027D0)
+    /* 315D90 00415C10 1000053C */  lui        $a1, %hi(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 315D94 00415C14 140022A2 */  sb         $v0, 0x14($s1)
-    /* 315D98 00415C18 D027A524 */  addiu      $a1, $a1, %lo(func_001027D0)
+    /* 315D98 00415C18 D027A524 */  addiu      $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
     /* 315D9C 00415C1C 1800248E */  lw         $a0, 0x18($s1)
-    /* 315DA0 00415C20 C82A040C */  jal        func_0010AB20
+    /* 315DA0 00415C20 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 315DA4 00415C24 2D300000 */   daddu     $a2, $zero, $zero
     /* 315DA8 00415C28 180020AE */  sw         $zero, 0x18($s1)
     /* 315DAC 00415C2C 02000010 */  b          .L00415C38

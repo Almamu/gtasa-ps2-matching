@@ -143,7 +143,7 @@ glabel func_00412590
     /* 3128F8 00412778 6080090C */  jal        func_00260180
     /* 3128FC 0041277C 2D204002 */   daddu     $a0, $s2, $zero
     /* 312900 00412780 1400458E */  lw         $a1, 0x14($s2)
-    /* 312904 00412784 EC7E090C */  jal        func_0025FBB0
+    /* 312904 00412784 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 312908 00412788 04004426 */   addiu     $a0, $s2, 0x4
   .L0041278C:
     /* 31290C 0041278C 1400458E */  lw         $a1, 0x14($s2)
@@ -239,7 +239,7 @@ glabel func_00412590
     /* 312A44 004128C4 B400ADC7 */  lwc1       $f13, 0xB4($sp)
     /* 312A48 004128C8 9000AEC7 */  lwc1       $f14, 0x90($sp)
     /* 312A4C 004128CC 9400A0E7 */  swc1       $f0, 0x94($sp)
-    /* 312A50 004128D0 D013090C */  jal        func_00244F40
+    /* 312A50 004128D0 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 312A54 004128D4 C6030046 */   mov.s     $f15, $f0
     /* 312A58 004128D8 CC05028E */  lw         $v0, 0x5CC($s0)
     /* 312A5C 004128DC 00A08044 */  mtc1       $zero, $f20
@@ -261,7 +261,7 @@ glabel func_00412590
     /* 312A9C 0041291C 02000046 */  mul.s      $f0, $f0, $f0
     /* 312AA0 00412920 00080046 */  add.s      $f0, $f1, $f0
     /* 312AA4 00412924 44030046 */  c1         0x344
-    /* 312AA8 00412928 D013090C */  jal        func_00244F40
+    /* 312AA8 00412928 D013090C */  jal        GetRadianAngleBetweenPoints__8CGeneralFffff
     /* 312AAC 0041292C B800ACC7 */   lwc1      $f12, 0xB8($sp)
     /* 312AB0 00412930 CC05038E */  lw         $v1, 0x5CC($s0)
     /* 312AB4 00412934 1400628C */  lw         $v0, 0x14($v1)
@@ -277,7 +277,7 @@ glabel func_00412590
     /* 312AD8 00412958 100060C4 */  lwc1       $f0, 0x10($v1)
     /* 312ADC 0041295C 81AD0046 */  sub.s      $f22, $f21, $f0
   .L00412960:
-    /* 312AE0 00412960 9AEC140C */  jal        func_0053B268
+    /* 312AE0 00412960 9AEC140C */  jal        sinf
     /* 312AE4 00412964 06B30046 */   mov.s     $f12, $f22
     /* 312AE8 00412968 CC05038E */  lw         $v1, 0x5CC($s0)
     /* 312AEC 0041296C 86050046 */  mov.s      $f22, $f0
@@ -296,7 +296,7 @@ glabel func_00412590
     /* 312B1C 0041299C 100060C4 */  lwc1       $f0, 0x10($v1)
     /* 312B20 004129A0 81AD0046 */  sub.s      $f22, $f21, $f0
   .L004129A4:
-    /* 312B24 004129A4 CEEB140C */  jal        func_0053AF38
+    /* 312B24 004129A4 CEEB140C */  jal        cosf
     /* 312B28 004129A8 06B30046 */   mov.s     $f12, $f22
     /* 312B2C 004129AC CC05038E */  lw         $v1, 0x5CC($s0)
     /* 312B30 004129B0 80BF023C */  lui        $v0, (0xBF800000 >> 16)

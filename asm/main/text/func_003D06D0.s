@@ -30,7 +30,7 @@ glabel func_003D06D0
     /* 2D0894 003D0714 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
     /* 2D0898 003D0718 0E000282 */  lb         $v0, 0xE($s0)
     /* 2D089C 003D071C 04000624 */  addiu      $a2, $zero, 0x4
-    /* 2D08A0 003D0720 74ED130C */  jal        func_004FB5D0
+    /* 2D08A0 003D0720 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* 2D08A4 003D0724 80280200 */   sll       $a1, $v0, 2
     /* 2D08A8 003D0728 140002AE */  sw         $v0, 0x14($s0)
     /* 2D08AC 003D072C 2D100002 */  daddu      $v0, $s0, $zero
