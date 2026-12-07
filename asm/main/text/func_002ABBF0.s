@@ -630,7 +630,7 @@ glabel func_002ABBF0
     /* 1AC6F0 002AC570 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 1AC6F4 002AC574 E4A20A0C */  jal        func_002A8B90
     /* 1AC6F8 002AC578 6000A427 */   addiu     $a0, $sp, 0x60
-    /* 1AC6FC 002AC57C C8068693 */  lbu        $a2, %gp_rel(D_0066B8B8)($gp)
+    /* 1AC6FC 002AC57C C8068693 */  lbu        $a2, %gp_rel(CurrentDay__6CClock)($gp)
     /* 1AC700 002AC580 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1AC704 002AC584 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
     /* 1AC708 002AC588 0444150C */  jal        func_00551010

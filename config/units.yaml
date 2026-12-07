@@ -2,7 +2,12 @@
 #
 #   src:       the source file
 #   text:      [first, end) vram of its functions: the asm objects in that range are replaced by its object
-#   matching:  true once its object is byte-identical: the matching build then links it instead of the asm.
+#   sbss, sdata, bss, data, rodata:
+#              [first, end) vram of the variables it defines in that section, replaced the same way. The
+#              unit's variables must be in the same order (Metrowerks emits them in definition order) and
+#              its data sections get at least 4 byte alignment, as Metrowerks' linker gives them
+#   matching:  true once its object is byte-identical: `tools/build.py --split` then rewrites its ranges in
+#              config/<target>.yaml to link it from source (no asm is written for them any more).
 #              false: the matching build keeps the asm; it's only used by `tools/build.py --nonmatching`
 #   flags:     Metrowerks flags (default -O4,p)
 #
@@ -11,4 +16,5 @@
 main:
   - src: src/Game/Core/Clock.cpp
     text: [0x0022CD30, 0x0022CE10]
+    sbss: [0x0066B89C, 0x0066B8D4]
     matching: true

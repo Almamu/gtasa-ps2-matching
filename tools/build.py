@@ -163,37 +163,121 @@ def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
         env={**os.environ, "MWCIncludes": "."})
 
 
-ASM_OBJECT = re.compile(r"^\s*build/(asm/\S+\.s)\.o\(\.text\);\n", re.M)
+UNIT_SECTIONS = ("text", "data", "rodata", "sdata", "sbss", "bss")
+ASM_OBJECT = re.compile(r"^\s*build/(asm/\S+\.s)\.o\((\.\w+)\);\n", re.M)
+SHT_PROGBITS, SHT_NOBITS, SHF_WRITE, SHF_ALLOC, SHF_EXECINSTR = 1, 8, 0x1, 0x2, 0x4
+
+
+def align_unit_data(obj: Path) -> None:
+    """Metrowerks puts each variable in a section of its own, aligned to its size; its linker lays them out at
+    least 4 bytes apart (the game's .sbss: 1-byte variables 4 bytes apart). GNU ld would pack them, so raise
+    the alignment of the object's data sections to 4."""
+    data = bytearray(obj.read_bytes())
+    shoff, shentsize, shnum = (int.from_bytes(data[o:o + n], "little") for o, n in ((0x20, 4), (0x2E, 2), (0x30, 2)))
+    for i in range(shnum):
+        sh = shoff + i * shentsize
+        sh_type, sh_flags = (int.from_bytes(data[sh + o:sh + o + 4], "little") for o in (4, 8))
+        if sh_type in (SHT_PROGBITS, SHT_NOBITS) and sh_flags & SHF_ALLOC and not sh_flags & SHF_EXECINSTR:
+            align = int.from_bytes(data[sh + 0x20:sh + 0x24], "little")
+            data[sh + 0x20:sh + 0x24] = max(align, 4).to_bytes(4, "little")
+    obj.write_bytes(data)
 
 
 def link_units(script: str, unit_objs: list[tuple[dict, Path]]) -> str:
-    """replace each unit's range of asm objects in the linker script with the unit's own object"""
+    """replace each unit's ranges of asm objects (functions, variables) in the linker script with the unit's own
+    sections"""
     if not unit_objs:
         return script
-    addr_cache: dict[str, int | None] = {}
+    info: dict[str, tuple[int | None, str | None]] = {}
 
-    def addr(asm: str) -> int | None:
-        if asm not in addr_cache:
-            m = FIRST_ADDR.search((ROOT / asm).read_text())
-            addr_cache[asm] = int(m.group(1), 16) if m else None
-        return addr_cache[asm]
+    def asm_info(asm: str) -> tuple[int | None, str | None]:
+        """an asm file's first address and the section it defines"""
+        if asm not in info:
+            text = (ROOT / asm).read_text()
+            m, sec = FIRST_ADDR.search(text), SECTION.search(text)
+            info[asm] = (int(m.group(1), 16) if m else None, sec.group(1) if sec else None)
+        return info[asm]
 
     for unit, obj in unit_objs:
-        first, end = unit["text"]
-        hits = [m for m in ASM_OBJECT.finditer(script) if (a := addr(m.group(1))) is not None and first <= a < end]
-        if not hits:
-            raise SystemExit(f"{unit['src']}: no asm objects in 0x{first:08X}..0x{end:08X}")
-        # the range must be consecutive objects, so the unit lands where they were
-        between = script[hits[0].start():hits[-1].end()]
-        if len(ASM_OBJECT.findall(between)) != len(hits):
-            raise SystemExit(f"{unit['src']}: 0x{first:08X}..0x{end:08X} isn't one contiguous run of objects")
-        indent = re.match(r"\s*", hits[0].group(0)).group(0)
-        script = script[:hits[0].start()] + f"{indent}{obj.relative_to(ROOT)}(.text);\n" + script[hits[-1].end():]
+        if f"{obj.relative_to(ROOT)}(" in script:
+            continue  # linked from the per-symbol config already (matching unit, see apply_units)
+        replaced = []
+        for key in UNIT_SECTIONS:
+            if key not in unit:
+                continue
+            first, end = unit[key]
+            # an asm object's own line: the section it defines (rodata-typed .data regions included)
+            hits = [m for m in ASM_OBJECT.finditer(script)
+                    if (i := asm_info(m.group(1)))[0] is not None and first <= i[0] < end and m.group(2) == i[1]]
+            if not hits:
+                raise SystemExit(f"{unit['src']}: no asm objects in {key} 0x{first:08X}..0x{end:08X}")
+            # the range must be consecutive objects, so the unit lands where they were
+            between = script[hits[0].start():hits[-1].end()]
+            if len(ASM_OBJECT.findall(between)) != len(hits):
+                raise SystemExit(f"{unit['src']}: {key} 0x{first:08X}..0x{end:08X} isn't one run of objects")
+            indent = re.match(r"\s*", hits[0].group(0)).group(0)
+            script = script[:hits[0].start()] + f"{indent}{obj.relative_to(ROOT)}(.{key});\n" + script[hits[-1].end():]
+            replaced += [m.group(1) for m in hits]
         # and drop the replaced objects from every other section too: ld would still load them for those (empty)
-        # sections, and with them the functions the unit now defines
-        for m in hits:
-            script = re.sub(rf"^\s*build/{re.escape(m.group(1))}\.o\(\.\w+\);\n", "", script, flags=re.M)
+        # sections, and with them the symbols the unit now defines
+        for asm in replaced:
+            script = re.sub(rf"^\s*build/{re.escape(asm)}\.o\(\.\w+\);\n", "", script, flags=re.M)
     return script
+
+
+LIST_SUB = re.compile(r"^( {6})- \[(0x[0-9A-Fa-f]+), (\w+), (\S+)\]")
+BSS_SUB = re.compile(r"^( {6})- \{ start: (0x[0-9A-Fa-f]+), type: (\.?s?bss), vram: (0x[0-9A-Fa-f]+), name: (\S+) \}")
+SEG_KEY = re.compile(r"^    (start|vram): (0x[0-9A-Fa-f]+)")
+
+
+def apply_units(yaml_path: Path, target: str) -> None:
+    """Make the per-symbol config link every matching unit from its source: its functions become one c/cpp
+    subsegment and its variables `.<section>` ones, which splat doesn't disassemble and links from the unit's
+    object. Idempotent; run before splat so matched code has no asm."""
+    lines = yaml_path.read_text().splitlines()
+    for unit in units(target, nonmatching=False):
+        src = Path(unit["src"])
+        name = str(src.relative_to("src").with_suffix(""))
+        kind = src.suffix[1:]  # c or cpp
+        for key in UNIT_SECTIONS:
+            if key not in unit:
+                continue
+            first, end = unit[key]
+            seg_start = seg_vram = None
+            hits = []
+            for i, line in enumerate(lines):
+                if m := SEG_KEY.match(line):
+                    if m.group(1) == "start":
+                        seg_start = int(m.group(2), 16)
+                    else:
+                        seg_vram = int(m.group(2), 16)
+                    continue
+                if m := LIST_SUB.match(line):
+                    if m.group(4) == name:
+                        continue  # already applied
+                    vram = seg_vram + int(m.group(2), 16) - seg_start
+                elif m := BSS_SUB.match(line):
+                    if m.group(5) == name:
+                        continue
+                    vram = int(m.group(4), 16)
+                else:
+                    continue
+                if first <= vram < end:
+                    hits.append(i)
+            if not hits:
+                continue  # applied before
+            if hits != list(range(hits[0], hits[-1] + 1)):
+                raise SystemExit(f"{src}: {key} 0x{first:08X}..0x{end:08X} isn't one run of subsegments")
+            m = LIST_SUB.match(lines[hits[0]]) or BSS_SUB.match(lines[hits[0]])
+            indent = m.group(1)
+            if key == "text":
+                new = f"{indent}- [{m.group(2)}, {kind}, {name}]"
+            elif key in ("sbss", "bss"):
+                new = f"{indent}- {{ start: {m.group(2)}, type: .{key}, vram: 0x{first:08X}, name: {name} }}"
+            else:
+                new = f"{indent}- [{m.group(2)}, .{key}, {name}]"
+            lines[hits[0]:hits[-1] + 1] = [new]
+    yaml_path.write_text("\n".join(lines) + "\n")
 
 
 def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = False) -> bool:
@@ -202,6 +286,7 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
         run(["splat", "split", str(t["analysis"])])
         run([sys.executable, str(ROOT / "tools/gen-split.py"), str(t["analysis"]), str(t["yaml"])])
     if split or analyze:
+        apply_units(t["yaml"], name)
         print(f"[{name}] splat")
         run(["splat", "split", str(t["yaml"])])
 
@@ -220,6 +305,7 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     for unit in units(name, nonmatching):
         obj = (ROOT / "build" / ("nonmatching" if nonmatching else "") / (unit["src"] + ".o")).resolve()
         compile_unit(unit, obj, nonmatching)
+        align_unit_data(obj)
         unit_objs.append((unit, obj))
     if unit_objs:
         print(f"[{name}] compiled {len(unit_objs)} unit(s)")
@@ -232,6 +318,13 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
         fixed, expr = t["vram"]
         script, n = re.subn(rf"^(\s*\.\w+) 0x{fixed:X} :", rf"\1 {expr} :", script, flags=re.M)
         assert n == 1, f"{ld}: no section at 0x{fixed:X}"
+    for unit, obj in unit_objs:
+        # splat names a `.sbss`/`.data`/... subsegment's object <name>.c.o unless a c/cpp sibling in the same
+        # top-level segment says otherwise, which a unit's variables (in another segment than its code) don't have
+        # and the non-matching build's objects are elsewhere (build/nonmatching/)
+        stem = f"build/{Path(unit['src']).with_suffix('')}"
+        for linked in {f"{stem}.c.o(", f"build/{unit['src']}.o("}:
+            script = script.replace(linked, f"{obj.relative_to(ROOT)}(")
     script = link_units(script, unit_objs)
     patched = out_dir / (t["ld"] + ".patched")
     patched.write_text(script)

@@ -15,9 +15,9 @@ glabel func_0022CD00
     /* 12CE88 0022CD08 BC0684A3 */  sb         $a0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 12CE8C 0022CD0C C00685A3 */  sb         $a1, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 12CE90 0022CD10 05004018 */  blez       $v0, .L0022CD28
-    /* 12CE94 0022CD14 B00683AF */   sw        $v1, %gp_rel(D_0066B8A0)($gp)
+    /* 12CE94 0022CD14 B00683AF */   sw        $v1, %gp_rel(ms_nLastClockTick__6CClock)($gp)
     /* 12CE98 0022CD18 B8068293 */  lbu        $v0, %gp_rel(ms_nGameClockDays__6CClock)($gp)
-    /* 12CE9C 0022CD1C C80686A3 */  sb         $a2, %gp_rel(D_0066B8B8)($gp)
+    /* 12CE9C 0022CD1C C80686A3 */  sb         $a2, %gp_rel(CurrentDay__6CClock)($gp)
     /* 12CEA0 0022CD20 01004224 */  addiu      $v0, $v0, 0x1
     /* 12CEA4 0022CD24 B80682A3 */  sb         $v0, %gp_rel(ms_nGameClockDays__6CClock)($gp)
   .L0022CD28:

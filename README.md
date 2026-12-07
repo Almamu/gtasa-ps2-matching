@@ -68,21 +68,26 @@ Game code is compiled with Metrowerks CodeWarrior for PS2 3.0 build 52 (docs/com
    its last build (`build/main/main_symbols.txt`), so split every target, main first, after renaming in main.
 2. Write the source under `src/`, following the PC version's layout (`src/Game/Core/Clock.cpp`). Shared types
    are in `include/types.h`.
-3. Add it to `config/units.yaml` with the range of functions it replaces (`text: [first, end)`) and,
-   when the file needs them, its flags (default `-O4,p`).
+3. Add it to `config/units.yaml` with the range of functions it replaces (`text: [first, end)`), the range of
+   variables it defines in each data section (`sbss:`, `sdata:`, `bss:`, `data:`, `rodata:`) and, when the
+   file needs them, its flags (default `-O4,p`). Define variables in their original order: Metrowerks emits
+   them in definition order, and the build gives each at least 4 byte alignment, as Metrowerks' linker did.
 4. `python tools/try-compilers.py src/... name=0xADDR --compilers mwcps2-3.0b52-030722 --diff` compares a
    function with the original while working on it.
-5. Once the unit is byte-identical, set `matching: true`: the build then links its object instead of the asm
-   of that range, and the whole executable must still match.
+5. Once the unit is byte-identical, set `matching: true` and run `tools/build.py --split`. Its ranges in
+   `config/<target>.yaml` become a single `cpp` line (functions) and `.sbss`-style lines (variables), so splat
+   stops writing asm for them and links the unit's object instead; delete the asm files it no longer writes
+   (`git rm`). The whole executable must still match.
 
 Units that don't match yet stay `matching: false`. The matching build keeps the original asm for them, and
 `python tools/build.py --nonmatching` compiles **every** unit with `-DNONMATCHING` and links them all into
 `build/<target>/nonmatching/` (not compared), for testing code that doesn't match yet. Use
 `#ifdef NONMATCHING` for code that only works, or only exists, in that build.
 
-The per-symbol config (`config/<target>.yaml`) isn't edited for this: `tools/build.py` swaps the objects in
-the linker script. `tools/build.py --analyze` regenerates that config from scratch, so use `--split` once
-work has started.
+Non-matching units leave the per-symbol config alone: `--nonmatching` swaps their objects into the linker
+script instead. To take a matched unit back to asm, restore its lines in `config/<target>.yaml` (from git) and
+rerun `--split`. `tools/build.py --analyze` regenerates that config from scratch (matched units are then applied
+again on the next `--split`).
 
 ### Symbol files (`config/`)
 
@@ -108,7 +113,8 @@ work has started.
 - IOP modules (`CDSTREAM.IRX`, `IOPAUDIO.IRX`) aren't set up.
 - The ELF header and overlay headers are copied as binary; for non-matching builds they'd need generating
   (sizes, entry point).
-- Units only replace code (`.text`): a unit's variables stay in the asm and are declared `extern` (or as class
-  statics) in the source.
+- A variable can only move into a unit if the asm has it in a file of its own. Variables that start
+  unaligned in initialised data share a file with the one before them (`tools/gen-split.py`), like
+  `CClock::daysInMonth` at `0x5F9C27`, and stay in the asm, declared `extern`.
 - Data boundaries come from spimdisasm's heuristics. Some "variables" are fragments of one, and false
   references inside data may remain.

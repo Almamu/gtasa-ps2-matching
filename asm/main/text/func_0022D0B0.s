@@ -33,15 +33,15 @@ glabel func_0022D0B0
     /* 12D280 0022D100 B40684A3 */  sb         $a0, %gp_rel(ms_nGameClockMonths__6CClock)($gp)
     /* 12D284 0022D104 00000000 */  nop
   .L0022D108:
-    /* 12D288 0022D108 C8068393 */  lbu        $v1, %gp_rel(D_0066B8B8)($gp)
+    /* 12D288 0022D108 C8068393 */  lbu        $v1, %gp_rel(CurrentDay__6CClock)($gp)
     /* 12D28C 0022D10C 01006324 */  addiu      $v1, $v1, 0x1
-    /* 12D290 0022D110 C80683A3 */  sb         $v1, %gp_rel(D_0066B8B8)($gp)
-    /* 12D294 0022D114 C8068393 */  lbu        $v1, %gp_rel(D_0066B8B8)($gp)
+    /* 12D290 0022D110 C80683A3 */  sb         $v1, %gp_rel(CurrentDay__6CClock)($gp)
+    /* 12D294 0022D114 C8068393 */  lbu        $v1, %gp_rel(CurrentDay__6CClock)($gp)
     /* 12D298 0022D118 08006128 */  slti       $at, $v1, 0x8
     /* 12D29C 0022D11C 20002014 */  bnez       $at, .L0022D1A0
     /* 12D2A0 0022D120 01000324 */   addiu     $v1, $zero, 0x1
     /* 12D2A4 0022D124 1E000010 */  b          .L0022D1A0
-    /* 12D2A8 0022D128 C80683A3 */   sb        $v1, %gp_rel(D_0066B8B8)($gp)
+    /* 12D2A8 0022D128 C80683A3 */   sb        $v1, %gp_rel(CurrentDay__6CClock)($gp)
     /* 12D2AC 0022D12C 00000000 */  nop
   .L0022D130:
     /* 12D2B0 0022D130 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
@@ -66,13 +66,13 @@ glabel func_0022D0B0
     /* 12D2F8 0022D178 00006390 */  lbu        $v1, 0x0($v1)
     /* 12D2FC 0022D17C B80683A3 */  sb         $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
   .L0022D180:
-    /* 12D300 0022D180 C8068393 */  lbu        $v1, %gp_rel(D_0066B8B8)($gp)
+    /* 12D300 0022D180 C8068393 */  lbu        $v1, %gp_rel(CurrentDay__6CClock)($gp)
     /* 12D304 0022D184 FFFF6324 */  addiu      $v1, $v1, -0x1
-    /* 12D308 0022D188 C80683A3 */  sb         $v1, %gp_rel(D_0066B8B8)($gp)
-    /* 12D30C 0022D18C C8068393 */  lbu        $v1, %gp_rel(D_0066B8B8)($gp)
+    /* 12D308 0022D188 C80683A3 */  sb         $v1, %gp_rel(CurrentDay__6CClock)($gp)
+    /* 12D30C 0022D18C C8068393 */  lbu        $v1, %gp_rel(CurrentDay__6CClock)($gp)
     /* 12D310 0022D190 03006014 */  bnez       $v1, .L0022D1A0
     /* 12D314 0022D194 07000324 */   addiu     $v1, $zero, 0x7
-    /* 12D318 0022D198 C80683A3 */  sb         $v1, %gp_rel(D_0066B8B8)($gp)
+    /* 12D318 0022D198 C80683A3 */  sb         $v1, %gp_rel(CurrentDay__6CClock)($gp)
     /* 12D31C 0022D19C 00000000 */  nop
   .L0022D1A0:
     /* 12D320 0022D1A0 0800E003 */  jr         $ra

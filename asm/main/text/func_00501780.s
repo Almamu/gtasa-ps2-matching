@@ -39,7 +39,7 @@ glabel func_00501780
     /* 401968 005017E8 00000000 */   nop
     /* 40196C 005017EC 00000000 */  nop
   jlabel .L005017F0
-    /* 401970 005017F0 C8068293 */  lbu        $v0, %gp_rel(D_0066B8B8)($gp)
+    /* 401970 005017F0 C8068293 */  lbu        $v0, %gp_rel(CurrentDay__6CClock)($gp)
     /* 401974 005017F4 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 401978 005017F8 01000524 */  addiu      $a1, $zero, 0x1
     /* 40197C 005017FC 48DF070C */  jal        func_001F7D20

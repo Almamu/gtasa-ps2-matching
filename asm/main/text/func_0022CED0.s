@@ -13,8 +13,8 @@ glabel func_0022CED0
     /* 12D050 0022CED0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 12D054 0022CED4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 12D058 0022CED8 2409878F */  lw         $a3, %gp_rel(D_0066BB14)($gp)
-    /* 12D05C 0022CEDC B006838F */  lw         $v1, %gp_rel(D_0066B8A0)($gp)
-    /* 12D060 0022CEE0 AC06868F */  lw         $a2, %gp_rel(D_0066B89C)($gp)
+    /* 12D05C 0022CEDC B006838F */  lw         $v1, %gp_rel(ms_nLastClockTick__6CClock)($gp)
+    /* 12D060 0022CEE0 AC06868F */  lw         $a2, %gp_rel(ms_nMillisecondsPerGameMinute__6CClock)($gp)
     /* 12D064 0022CEE4 2318E300 */  subu       $v1, $a3, $v1
     /* 12D068 0022CEE8 2A08C300 */  slt        $at, $a2, $v1
     /* 12D06C 0022CEEC 04002014 */  bnez       $at, .L0022CF00
@@ -32,14 +32,14 @@ glabel func_0022CED0
     /* 12D098 0022CF18 00000000 */   nop
     /* 12D09C 0022CF1C C0068593 */  lbu        $a1, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 12D0A0 0022CF20 8900013C */  lui        $at, %hi(D_0088D80B)
-    /* 12D0A4 0022CF24 B006848F */  lw         $a0, %gp_rel(D_0066B8A0)($gp)
+    /* 12D0A4 0022CF24 B006848F */  lw         $a0, %gp_rel(ms_nLastClockTick__6CClock)($gp)
     /* 12D0A8 0022CF28 0BD82390 */  lbu        $v1, %lo(D_0088D80B)($at)
     /* 12D0AC 0022CF2C 0100A524 */  addiu      $a1, $a1, 0x1
     /* 12D0B0 0022CF30 21208600 */  addu       $a0, $a0, $a2
     /* 12D0B4 0022CF34 C00685A3 */  sb         $a1, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 12D0B8 0022CF38 03006010 */  beqz       $v1, .L0022CF48
-    /* 12D0BC 0022CF3C B00684AF */   sw        $a0, %gp_rel(D_0066B8A0)($gp)
-    /* 12D0C0 0022CF40 B00687AF */  sw         $a3, %gp_rel(D_0066B8A0)($gp)
+    /* 12D0BC 0022CF3C B00684AF */   sw        $a0, %gp_rel(ms_nLastClockTick__6CClock)($gp)
+    /* 12D0C0 0022CF40 B00687AF */  sw         $a3, %gp_rel(ms_nLastClockTick__6CClock)($gp)
     /* 12D0C4 0022CF44 00000000 */  nop
   .L0022CF48:
     /* 12D0C8 0022CF48 C0068393 */  lbu        $v1, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
@@ -55,18 +55,18 @@ glabel func_0022CED0
     /* 12D0F0 0022CF70 C00680A3 */   sb        $zero, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 12D0F4 0022CF74 B8068493 */  lbu        $a0, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 12D0F8 0022CF78 07000224 */  addiu      $v0, $zero, 0x7
-    /* 12D0FC 0022CF7C C8068393 */  lbu        $v1, %gp_rel(D_0066B8B8)($gp)
+    /* 12D0FC 0022CF7C C8068393 */  lbu        $v1, %gp_rel(CurrentDay__6CClock)($gp)
     /* 12D100 0022CF80 BC0680A3 */  sb         $zero, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 12D104 0022CF84 01008424 */  addiu      $a0, $a0, 0x1
     /* 12D108 0022CF88 05006214 */  bne        $v1, $v0, .L0022CFA0
     /* 12D10C 0022CF8C B80684A3 */   sb        $a0, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 12D110 0022CF90 01000224 */  addiu      $v0, $zero, 0x1
     /* 12D114 0022CF94 04000010 */  b          .L0022CFA8
-    /* 12D118 0022CF98 C80682A3 */   sb        $v0, %gp_rel(D_0066B8B8)($gp)
+    /* 12D118 0022CF98 C80682A3 */   sb        $v0, %gp_rel(CurrentDay__6CClock)($gp)
     /* 12D11C 0022CF9C 00000000 */  nop
   .L0022CFA0:
     /* 12D120 0022CFA0 01006224 */  addiu      $v0, $v1, 0x1
-    /* 12D124 0022CFA4 C80682A3 */  sb         $v0, %gp_rel(D_0066B8B8)($gp)
+    /* 12D124 0022CFA4 C80682A3 */  sb         $v0, %gp_rel(CurrentDay__6CClock)($gp)
   .L0022CFA8:
     /* 12D128 0022CFA8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 12D12C 0022CFAC 00608244 */  mtc1       $v0, $f12
@@ -90,8 +90,8 @@ glabel func_0022CED0
     /* 12D174 0022CFF4 B40684A3 */  sb         $a0, %gp_rel(ms_nGameClockMonths__6CClock)($gp)
   .L0022CFF8:
     /* 12D178 0022CFF8 2409858F */  lw         $a1, %gp_rel(D_0066BB14)($gp)
-    /* 12D17C 0022CFFC B006848F */  lw         $a0, %gp_rel(D_0066B8A0)($gp)
-    /* 12D180 0022D000 AC06838F */  lw         $v1, %gp_rel(D_0066B89C)($gp)
+    /* 12D17C 0022CFFC B006848F */  lw         $a0, %gp_rel(ms_nLastClockTick__6CClock)($gp)
+    /* 12D180 0022D000 AC06838F */  lw         $v1, %gp_rel(ms_nMillisecondsPerGameMinute__6CClock)($gp)
     /* 12D184 0022D004 2328A400 */  subu       $a1, $a1, $a0
     /* 12D188 0022D008 00210500 */  sll        $a0, $a1, 4
     /* 12D18C 0022D00C 23208500 */  subu       $a0, $a0, $a1

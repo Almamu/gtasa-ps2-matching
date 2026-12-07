@@ -21,8 +21,17 @@ func_00245F70 = 0x00245F70; // type:func
 
 // CClock (src/Game/Core/Clock.cpp)
 NormaliseGameClock__6CClockFv = 0x0022CD30; // type:func
+ms_nMillisecondsPerGameMinute__6CClock = 0x0066B89C; // size:0x4
+ms_nLastClockTick__6CClock = 0x0066B8A0; // size:0x4
 ms_nGameClockMonths__6CClock = 0x0066B8A4; // size:0x1
 ms_nGameClockDays__6CClock = 0x0066B8A8; // size:0x1
 ms_nGameClockHours__6CClock = 0x0066B8AC; // size:0x1
 ms_nGameClockMinutes__6CClock = 0x0066B8B0; // size:0x1
 ms_nGameClockSeconds__6CClock = 0x0066B8B4; // size:0x2
+CurrentDay__6CClock = 0x0066B8B8; // size:0x1
+ms_Stored_nGameClockMonths__6CClock = 0x0066B8BC; // size:0x1
+ms_Stored_nGameClockDays__6CClock = 0x0066B8C0; // size:0x1
+ms_Stored_nGameClockHours__6CClock = 0x0066B8C4; // size:0x1
+ms_Stored_nGameClockMinutes__6CClock = 0x0066B8C8; // size:0x1
+ms_Stored_nGameClockSeconds__6CClock = 0x0066B8CC; // size:0x2
+bClockHasBeenStored__6CClock = 0x0066B8D0; // size:0x1

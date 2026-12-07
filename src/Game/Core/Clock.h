@@ -12,11 +12,21 @@
 class CClock
 {
 public:
+    static uint8 daysInMonth[CLOCK_MONTHS_PER_YEAR];
+    static uint32 ms_nMillisecondsPerGameMinute;
+    static uint32 ms_nLastClockTick;
     static uint8 ms_nGameClockMonths;
     static uint8 ms_nGameClockDays;
     static uint8 ms_nGameClockHours;
     static uint8 ms_nGameClockMinutes;
     static uint16 ms_nGameClockSeconds;
+    static uint8 CurrentDay;
+    static uint8 ms_Stored_nGameClockMonths;
+    static uint8 ms_Stored_nGameClockDays;
+    static uint8 ms_Stored_nGameClockHours;
+    static uint8 ms_Stored_nGameClockMinutes;
+    static uint16 ms_Stored_nGameClockSeconds;
+    static bool bClockHasBeenStored;
 
     static void NormaliseGameClock();
 };

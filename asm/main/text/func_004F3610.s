@@ -12,7 +12,7 @@ nonmatching func_004F3610, 0x134
 glabel func_004F3610
     /* 3F3790 004F3610 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3F3794 004F3614 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3F3798 004F3618 C8068293 */  lbu        $v0, %gp_rel(D_0066B8B8)($gp)
+    /* 3F3798 004F3618 C8068293 */  lbu        $v0, %gp_rel(CurrentDay__6CClock)($gp)
     /* 3F379C 004F361C 0800412C */  sltiu      $at, $v0, 0x8
     /* 3F37A0 004F3620 1D002010 */  beqz       $at, .L004F3698
     /* 3F37A4 004F3624 6500033C */   lui       $v1, %hi(jtbl_00651F00)

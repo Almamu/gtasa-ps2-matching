@@ -1,5 +1,21 @@
 #include "Game/Core/Clock.h"
 
+// .sbss 0x66B89C-0x66B8D4, in declaration order, 4 bytes each
+uint32 CClock::ms_nMillisecondsPerGameMinute;
+uint32 CClock::ms_nLastClockTick;
+uint8 CClock::ms_nGameClockMonths;
+uint8 CClock::ms_nGameClockDays;
+uint8 CClock::ms_nGameClockHours;
+uint8 CClock::ms_nGameClockMinutes;
+uint16 CClock::ms_nGameClockSeconds;
+uint8 CClock::CurrentDay;
+uint8 CClock::ms_Stored_nGameClockMonths;
+uint8 CClock::ms_Stored_nGameClockDays;
+uint8 CClock::ms_Stored_nGameClockHours;
+uint8 CClock::ms_Stored_nGameClockMinutes;
+uint16 CClock::ms_Stored_nGameClockSeconds;
+bool CClock::bClockHasBeenStored;
+
 // 0x22CD30; the PC version's source, unchanged
 void CClock::NormaliseGameClock()
 {
