@@ -34,7 +34,9 @@ Put the disc image at `SLES-52541.iso` and extract it into `iso/` (neither is ev
     python tools/build.py main mc     # only some targets
 
 Each target ends `OK ... matches (<sha1>)` or `MISMATCH` with the first differing offset. Outputs are in
-`build/<target>/` (`.elf`, raw output, `.map`). `asm/` and `build/` are generated, never committed.
+`build/<target>/` (`.elf`, raw output, `.map`). `asm/` (and the header bytes in `assets/`) is committed, since it is the
+shared state of the work: rerunning splat rewrites it, so check `git diff asm/` afterwards. `build/` is never
+committed, and a fresh clone needs `--split` once to get the linker scripts.
 
 ## How it's put together
 
