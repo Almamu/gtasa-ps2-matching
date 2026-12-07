@@ -10,9 +10,9 @@
 nonmatching func_0029A000, 0x130
 
 glabel func_0029A000
-    /* 19A180 0029A000 BC068593 */  lbu        $a1, %gp_rel(D_0066B8AC)($gp)
-    /* 19A184 0029A004 C0068393 */  lbu        $v1, %gp_rel(D_0066B8B0)($gp)
-    /* 19A188 0029A008 C4068297 */  lhu        $v0, %gp_rel(D_0066B8B4)($gp)
+    /* 19A180 0029A000 BC068593 */  lbu        $a1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
+    /* 19A184 0029A004 C0068393 */  lbu        $v1, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
+    /* 19A188 0029A008 C4068297 */  lhu        $v0, %gp_rel(ms_nGameClockSeconds__6CClock)($gp)
     /* 19A18C 0029A00C 00210500 */  sll        $a0, $a1, 4
     /* 19A190 0029A010 23208500 */  subu       $a0, $a0, $a1
     /* 19A194 0029A014 80200400 */  sll        $a0, $a0, 2

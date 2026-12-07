@@ -1043,7 +1043,7 @@ glabel func_001AA4A0
     /* AB50C 001AB38C 6402A48F */   lw        $a0, 0x264($sp)
     /* AB510 001AB390 09004010 */  beqz       $v0, .L001AB3B8
     /* AB514 001AB394 00000000 */   nop
-    /* AB518 001AB398 BC068393 */  lbu        $v1, %gp_rel(D_0066B8AC)($gp)
+    /* AB518 001AB398 BC068393 */  lbu        $v1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* AB51C 001AB39C 08006228 */  slti       $v0, $v1, 0x8
     /* AB520 001AB3A0 03004014 */  bnez       $v0, .L001AB3B0
     /* AB524 001AB3A4 14006128 */   slti      $at, $v1, 0x14

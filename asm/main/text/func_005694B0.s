@@ -154,7 +154,7 @@ glabel func_005694B0
     /* 469834 005696B4 7807828F */  lw         $v0, %gp_rel(D_0066B968)($gp)
     /* 469838 005696B8 93004014 */  bnez       $v0, .L00569908
     /* 46983C 005696BC 00000000 */   nop
-    /* 469840 005696C0 BC069093 */  lbu        $s0, %gp_rel(D_0066B8AC)($gp)
+    /* 469840 005696C0 BC069093 */  lbu        $s0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 469844 005696C4 10000424 */  addiu      $a0, $zero, 0x10
     /* 469848 005696C8 ACFD0A0C */  jal        func_002BF6B0
     /* 46984C 005696CC 03000524 */   addiu     $a1, $zero, 0x3

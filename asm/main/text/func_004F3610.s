@@ -28,7 +28,7 @@ glabel func_004F3610
     /* 3F37C8 004F3648 E41482AF */   sw        $v0, %gp_rel(D_0066C6D4)($gp)
     /* 3F37CC 004F364C 00000000 */  nop
   jlabel .L004F3650
-    /* 3F37D0 004F3650 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 3F37D0 004F3650 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 3F37D4 004F3654 14004128 */  slti       $at, $v0, 0x14
     /* 3F37D8 004F3658 03002010 */  beqz       $at, .L004F3668
     /* 3F37DC 004F365C 01000224 */   addiu     $v0, $zero, 0x1
@@ -41,7 +41,7 @@ glabel func_004F3610
     /* 3F37F0 004F3670 09000010 */  b          .L004F3698
     /* 3F37F4 004F3674 E41480AF */   sw        $zero, %gp_rel(D_0066C6D4)($gp)
   jlabel .L004F3678
-    /* 3F37F8 004F3678 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 3F37F8 004F3678 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 3F37FC 004F367C 14004128 */  slti       $at, $v0, 0x14
     /* 3F3800 004F3680 03002010 */  beqz       $at, .L004F3690
     /* 3F3804 004F3684 00000000 */   nop
@@ -51,7 +51,7 @@ glabel func_004F3610
     /* 3F3810 004F3690 01000224 */  addiu      $v0, $zero, 0x1
     /* 3F3814 004F3694 E41482AF */  sw         $v0, %gp_rel(D_0066C6D4)($gp)
   .L004F3698:
-    /* 3F3818 004F3698 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 3F3818 004F3698 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 3F381C 004F369C 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
     /* 3F3820 004F36A0 42100200 */  srl        $v0, $v0, 1
     /* 3F3824 004F36A4 6C90090C */  jal        func_002641B0

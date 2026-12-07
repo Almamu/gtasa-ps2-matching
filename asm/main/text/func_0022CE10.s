@@ -11,8 +11,8 @@ nonmatching func_0022CE10, 0x48
 
 glabel func_0022CE10
     /* 12CF90 0022CE10 FF008330 */  andi       $v1, $a0, 0xFF
-    /* 12CF94 0022CE14 C0068693 */  lbu        $a2, %gp_rel(D_0066B8B0)($gp)
-    /* 12CF98 0022CE18 BC068493 */  lbu        $a0, %gp_rel(D_0066B8AC)($gp)
+    /* 12CF94 0022CE14 C0068693 */  lbu        $a2, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
+    /* 12CF98 0022CE18 BC068493 */  lbu        $a0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 12CF9C 0022CE1C 00110300 */  sll        $v0, $v1, 4
     /* 12CFA0 0022CE20 23104300 */  subu       $v0, $v0, $v1
     /* 12CFA4 0022CE24 FF00A530 */  andi       $a1, $a1, 0xFF

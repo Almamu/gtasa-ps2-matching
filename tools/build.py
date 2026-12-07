@@ -5,6 +5,7 @@
     python tools/build.py main mc    # only some targets
     python tools/build.py --split    # run splat first
     python tools/build.py --analyze  # rerun the analysis split and regenerate the per-symbol config first
+    python tools/build.py --nonmatching  # link every decompiled unit (config/units.yaml), matching or not
 
 The linker script places every segment at its file offset (AT(...)), so `objcopy -O binary` of the linked ELF
 reproduces the original file byte for byte when the disassembly is complete and correct.
@@ -23,6 +24,11 @@ PREFIX = "mips64el-unknown-linux-gnuabi64-"
 # spimdisasm prints o32 register names ($t4-$t7 = r12-r15), which gas only accepts for o32/o64; the encoding
 # is the same as the EABI the game was built with
 AS_FLAGS = ["-EL", "-march=r5900", "-mabi=o64", "-G", "0", "-no-pad-sections", "-I", str(ROOT / "include")]
+# the game's compiler (docs/compiler.md), from tools/fetch-compilers.py
+MWCC = "tools/compilers/mwcps2-3.0b52-030722/mwccps2.exe"
+MWCC_FLAGS = ["-nostdinc", "-Iinclude", "-Isrc"]
+DEFAULT_CFLAGS = "-O4,p"
+UNITS = ROOT / "config/units.yaml"
 
 TARGETS = {
     "main": {
@@ -96,6 +102,19 @@ def assemble(src: Path, obj: Path) -> None:
         section, align = found
         flags = [f for s in SECTIONS for f in ("--set-section-alignment", f"{s}={align if s == section else 1}")]
         run([PREFIX + "objcopy", *flags, str(obj)])
+    mark_eabi64(obj)
+
+
+EF_MIPS_ABI, E_MIPS_ABI_EABI64 = 0x0000F000, 0x00004000
+
+
+def mark_eabi64(obj: Path) -> None:
+    """gas only takes spimdisasm's register names with -mabi=o64, but the game (and Metrowerks' objects) are
+    EABI64, and ld refuses to mix the two. The encoding is the same: relabel the object's ABI."""
+    data = bytearray(obj.read_bytes())
+    flags = int.from_bytes(data[0x24:0x28], "little")  # e_flags, ELF32
+    data[0x24:0x28] = ((flags & ~EF_MIPS_ABI) | E_MIPS_ABI_EABI64).to_bytes(4, "little")
+    obj.write_bytes(data)
 
 
 OVERLAY_SLOT = (0x0088D980, 0x008A5200)
@@ -127,7 +146,57 @@ def export_symbols(elf: Path, out: Path) -> None:
     out.write_text("\n".join(lines) + "\n")
 
 
-def build(name: str, t: dict, split: bool, analyze: bool) -> bool:
+def units(target: str, nonmatching: bool) -> list[dict]:
+    """the decompiled units of a target that this build links: the matching ones, or all of them"""
+    import yaml
+    listed = (yaml.safe_load(UNITS.read_text()) or {}).get(target) or []
+    return [u for u in listed if nonmatching or u.get("matching")]
+
+
+def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    src = unit["src"]
+    flags = (unit.get("flags") or DEFAULT_CFLAGS).split()
+    lang = ["-lang", "c++"] if src.endswith(".cpp") else []
+    defines = ["-DNONMATCHING"] if nonmatching else []
+    run(["wibo", MWCC, "-c", *flags, *lang, *MWCC_FLAGS, *defines, "-o", str(obj.relative_to(ROOT)), src],
+        env={**os.environ, "MWCIncludes": "."})
+
+
+ASM_OBJECT = re.compile(r"^\s*build/(asm/\S+\.s)\.o\(\.text\);\n", re.M)
+
+
+def link_units(script: str, unit_objs: list[tuple[dict, Path]]) -> str:
+    """replace each unit's range of asm objects in the linker script with the unit's own object"""
+    if not unit_objs:
+        return script
+    addr_cache: dict[str, int | None] = {}
+
+    def addr(asm: str) -> int | None:
+        if asm not in addr_cache:
+            m = FIRST_ADDR.search((ROOT / asm).read_text())
+            addr_cache[asm] = int(m.group(1), 16) if m else None
+        return addr_cache[asm]
+
+    for unit, obj in unit_objs:
+        first, end = unit["text"]
+        hits = [m for m in ASM_OBJECT.finditer(script) if (a := addr(m.group(1))) is not None and first <= a < end]
+        if not hits:
+            raise SystemExit(f"{unit['src']}: no asm objects in 0x{first:08X}..0x{end:08X}")
+        # the range must be consecutive objects, so the unit lands where they were
+        between = script[hits[0].start():hits[-1].end()]
+        if len(ASM_OBJECT.findall(between)) != len(hits):
+            raise SystemExit(f"{unit['src']}: 0x{first:08X}..0x{end:08X} isn't one contiguous run of objects")
+        indent = re.match(r"\s*", hits[0].group(0)).group(0)
+        script = script[:hits[0].start()] + f"{indent}{obj.relative_to(ROOT)}(.text);\n" + script[hits[-1].end():]
+        # and drop the replaced objects from every other section too: ld would still load them for those (empty)
+        # sections, and with them the functions the unit now defines
+        for m in hits:
+            script = re.sub(rf"^\s*build/{re.escape(m.group(1))}\.o\(\.\w+\);\n", "", script, flags=re.M)
+    return script
+
+
+def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = False) -> bool:
     if analyze:
         print(f"[{name}] splat (analysis)")
         run(["splat", "split", str(t["analysis"])])
@@ -144,6 +213,17 @@ def build(name: str, t: dict, split: bool, analyze: bool) -> bool:
         for j in jobs:
             j.result()
 
+    # decompiled units replace the asm of their functions
+    out_dir = t["build"] / "nonmatching" if nonmatching else t["build"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    unit_objs = []
+    for unit in units(name, nonmatching):
+        obj = (ROOT / "build" / ("nonmatching" if nonmatching else "") / (unit["src"] + ".o")).resolve()
+        compile_unit(unit, obj, nonmatching)
+        unit_objs.append((unit, obj))
+    if unit_objs:
+        print(f"[{name}] compiled {len(unit_objs)} unit(s)")
+
     ld = t["build"] / t["ld"]
     script = ld.read_text()
     # overlays take _gp from the main executable
@@ -152,17 +232,27 @@ def build(name: str, t: dict, split: bool, analyze: bool) -> bool:
         fixed, expr = t["vram"]
         script, n = re.subn(rf"^(\s*\.\w+) 0x{fixed:X} :", rf"\1 {expr} :", script, flags=re.M)
         assert n == 1, f"{ld}: no section at 0x{fixed:X}"
-    patched = t["build"] / (t["ld"] + ".patched")
+    script = link_units(script, unit_objs)
+    patched = out_dir / (t["ld"] + ".patched")
     patched.write_text(script)
 
-    elf = t["build"] / (t["out"] + ".elf")
-    out = t["build"] / t["out"]
+    elf = out_dir / (t["out"] + ".elf")
+    out = out_dir / t["out"]
     print(f"[{name}] linking")
     auto = t["build"] / "auto_symbols.ld"
     auto_symbols(t["build"], auto)
-    run([PREFIX + "ld", "-EL", "-m", "elf32ltsmip", "-T", str(patched), *t["ld_extra"], "-T", str(auto),
-         "-Map", str(t["build"] / (t["out"] + ".map")), "--no-check-sections", "-o", str(elf)])
+    ld_extra = t["ld_extra"]
+    if nonmatching:
+        # overlays link against the non-matching main executable
+        ld_extra = [str(ROOT / "build/main/nonmatching/SLES_525.41.elf") if x.endswith("SLES_525.41.elf") else x
+                    for x in ld_extra]
+    run([PREFIX + "ld", "-EL", "-m", "elf32ltsmip", "-T", str(patched), *ld_extra, "-T", str(auto),
+         "-Map", str(out_dir / (t["out"] + ".map")), "--no-check-sections", "-o", str(elf)])
     run([PREFIX + "objcopy", "-O", "binary", str(elf), str(out)])
+
+    if nonmatching:
+        print(f"[{name}] built {out.relative_to(ROOT)} (non-matching build: not compared)")
+        return True
 
     if name == "main":
         export_symbols(elf, t["build"] / "main_symbols.txt")
@@ -182,9 +272,11 @@ def main() -> None:
     ap.add_argument("--split", action="store_true", help="run splat before building")
     ap.add_argument("--analyze", action="store_true",
                     help="rerun the analysis split and regenerate the per-symbol config (overwrites its edits)")
+    ap.add_argument("--nonmatching", action="store_true",
+                    help="compile every unit with -DNONMATCHING and link it, matching or not (build/<target>/nonmatching)")
     ap.add_argument("targets", nargs="*", default=list(TARGETS))
     args = ap.parse_args()
-    ok = all([build(n, TARGETS[n], args.split, args.analyze) for n in args.targets])
+    ok = all([build(n, TARGETS[n], args.split, args.analyze, args.nonmatching) for n in args.targets])
     sys.exit(0 if ok else 1)
 
 

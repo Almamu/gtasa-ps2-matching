@@ -55,7 +55,7 @@ glabel func_002DC870
     /* 1DCA94 002DC914 24108200 */  and        $v0, $a0, $v0
     /* 1DCA98 002DC918 25104300 */  or         $v0, $v0, $v1
     /* 1DCA9C 002DC91C 3F0142A2 */  sb         $v0, 0x13F($s2)
-    /* 1DCAA0 002DC920 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 1DCAA0 002DC920 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 1DCAA4 002DC924 05004228 */  slti       $v0, $v0, 0x5
     /* 1DCAA8 002DC928 05004014 */  bnez       $v0, .L002DC940
     /* 1DCAAC 002DC92C 00000000 */   nop

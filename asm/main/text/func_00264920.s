@@ -21,7 +21,7 @@ glabel func_00264920
     /* 164AC0 00264940 14088283 */  lb         $v0, %gp_rel(D_0066BA04)($gp)
     /* 164AC4 00264944 06004014 */  bnez       $v0, .L00264960
     /* 164AC8 00264948 00000000 */   nop
-    /* 164ACC 0026494C BC068393 */  lbu        $v1, %gp_rel(D_0066B8AC)($gp)
+    /* 164ACC 0026494C BC068393 */  lbu        $v1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 164AD0 00264950 01000224 */  addiu      $v0, $zero, 0x1
     /* 164AD4 00264954 140882A3 */  sb         $v0, %gp_rel(D_0066BA04)($gp)
     /* 164AD8 00264958 100883A3 */  sb         $v1, %gp_rel(D_0066BA00)($gp)
@@ -54,7 +54,7 @@ glabel func_00264920
     /* 164B40 002649C0 FC00638C */  lw         $v1, 0xFC($v1)
     /* 164B44 002649C4 74006014 */  bnez       $v1, .L00264B98
     /* 164B48 002649C8 00000000 */   nop
-    /* 164B4C 002649CC BC068593 */  lbu        $a1, %gp_rel(D_0066B8AC)($gp)
+    /* 164B4C 002649CC BC068593 */  lbu        $a1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 164B50 002649D0 10088493 */  lbu        $a0, %gp_rel(D_0066BA00)($gp)
     /* 164B54 002649D4 0A008510 */  beq        $a0, $a1, .L00264A00
     /* 164B58 002649D8 00000000 */   nop
@@ -172,7 +172,7 @@ glabel func_00264920
     /* 164CF8 00264B78 0C0880A3 */  sb         $zero, %gp_rel(D_0066B9FC)($gp)
     /* 164CFC 00264B7C 00000000 */  nop
   .L00264B80:
-    /* 164D00 00264B80 BC068493 */  lbu        $a0, %gp_rel(D_0066B8AC)($gp)
+    /* 164D00 00264B80 BC068493 */  lbu        $a0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 164D04 00264B84 10088393 */  lbu        $v1, %gp_rel(D_0066BA00)($gp)
     /* 164D08 00264B88 03006410 */  beq        $v1, $a0, .L00264B98
     /* 164D0C 00264B8C 00000000 */   nop

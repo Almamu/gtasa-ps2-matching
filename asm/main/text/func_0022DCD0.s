@@ -287,8 +287,8 @@ glabel func_0022DCD0
     /* 12E270 0022E0F0 28008292 */  lbu        $v0, 0x28($s4)
     /* 12E274 0022E0F4 2A086200 */  slt        $at, $v1, $v0
     /* 12E278 0022E0F8 07002010 */  beqz       $at, .L0022E118
-    /* 12E27C 0022E0FC B8068493 */   lbu       $a0, %gp_rel(D_0066B8A8)($gp)
-    /* 12E280 0022E100 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 12E27C 0022E0FC B8068493 */   lbu       $a0, %gp_rel(ms_nGameClockDays__6CClock)($gp)
+    /* 12E280 0022E100 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 12E284 0022E104 2A084300 */  slt        $at, $v0, $v1
     /* 12E288 0022E108 03002010 */  beqz       $at, .L0022E118
     /* 12E28C 0022E10C 00000000 */   nop

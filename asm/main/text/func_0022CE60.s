@@ -15,7 +15,7 @@ glabel func_0022CE60
     /* 12CFE8 0022CE68 2A08A400 */  slt        $at, $a1, $a0
     /* 12CFEC 0022CE6C 0A002014 */  bnez       $at, .L0022CE98
     /* 12CFF0 0022CE70 00000000 */   nop
-    /* 12CFF4 0022CE74 BC068393 */  lbu        $v1, %gp_rel(D_0066B8AC)($gp)
+    /* 12CFF4 0022CE74 BC068393 */  lbu        $v1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 12CFF8 0022CE78 2A106400 */  slt        $v0, $v1, $a0
     /* 12CFFC 0022CE7C 0E004014 */  bnez       $v0, .L0022CEB8
     /* 12D000 0022CE80 2A086500 */   slt       $at, $v1, $a1
@@ -25,7 +25,7 @@ glabel func_0022CE60
     /* 12D010 0022CE90 00000000 */   nop
     /* 12D014 0022CE94 00000000 */  nop
   .L0022CE98:
-    /* 12D018 0022CE98 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 12D018 0022CE98 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 12D01C 0022CE9C 2A084400 */  slt        $at, $v0, $a0
     /* 12D020 0022CEA0 03002010 */  beqz       $at, .L0022CEB0
     /* 12D024 0022CEA4 2A084500 */   slt       $at, $v0, $a1

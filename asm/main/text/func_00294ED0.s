@@ -19,7 +19,7 @@ glabel func_00294ED0
     /* 195068 00294EE8 3000B17F */  sq         $s1, 0x30($sp)
     /* 19506C 00294EEC 2000B07F */  sq         $s0, 0x20($sp)
     /* 195070 00294EF0 1000B4E7 */  swc1       $f20, 0x10($sp)
-    /* 195074 00294EF4 BC068393 */  lbu        $v1, %gp_rel(D_0066B8AC)($gp)
+    /* 195074 00294EF4 BC068393 */  lbu        $v1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 195078 00294EF8 16006128 */  slti       $at, $v1, 0x16
     /* 19507C 00294EFC 04002010 */  beqz       $at, .L00294F10
     /* 195080 00294F00 2D888000 */   daddu     $s1, $a0, $zero

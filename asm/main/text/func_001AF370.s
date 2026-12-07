@@ -97,7 +97,7 @@ glabel func_001AF370
     /* AF630 001AF4B0 00000000 */   nop
     /* AF634 001AF4B4 00000000 */  nop
   .L001AF4B8:
-    /* AF638 001AF4B8 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* AF638 001AF4B8 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* AF63C 001AF4BC 09004128 */  slti       $at, $v0, 0x9
     /* AF640 001AF4C0 05002014 */  bnez       $at, .L001AF4D8
     /* AF644 001AF4C4 2D180000 */   daddu     $v1, $zero, $zero

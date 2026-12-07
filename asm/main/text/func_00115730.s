@@ -385,11 +385,11 @@ glabel func_00115730
     /* 15DF8 00115C78 2C49220C */  jal        func_8924B0
     /* 15DFC 00115C7C BC00A527 */   addiu     $a1, $sp, 0xBC
     /* 15E00 00115C80 B400A1C7 */  lwc1       $f1, 0xB4($sp)
-    /* 15E04 00115C84 BC068593 */  lbu        $a1, %gp_rel(D_0066B8AC)($gp)
+    /* 15E04 00115C84 BC068593 */  lbu        $a1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 15E08 00115C88 6C00A0C7 */  lwc1       $f0, 0x6C($sp)
-    /* 15E0C 00115C8C C0068393 */  lbu        $v1, %gp_rel(D_0066B8B0)($gp)
+    /* 15E0C 00115C8C C0068393 */  lbu        $v1, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 15E10 00115C90 B000A3C7 */  lwc1       $f3, 0xB0($sp)
-    /* 15E14 00115C94 C4068297 */  lhu        $v0, %gp_rel(D_0066B8B4)($gp)
+    /* 15E14 00115C94 C4068297 */  lhu        $v0, %gp_rel(ms_nGameClockSeconds__6CClock)($gp)
     /* 15E18 00115C98 6800A2C7 */  lwc1       $f2, 0x68($sp)
     /* 15E1C 00115C9C 00210500 */  sll        $a0, $a1, 4
     /* 15E20 00115CA0 01080046 */  sub.s      $f0, $f1, $f0

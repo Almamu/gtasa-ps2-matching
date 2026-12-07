@@ -59,13 +59,30 @@ placed at `_overlay_load + 0x40`.
 
 ### Decompiling a function
 
-Change its line in `config/<target>.yaml` from `asm` to `c` (or `cpp`) and write `src/<name>.c`; consecutive
-symbols that make a translation unit can be merged into one line. **Compiling C isn't wired up yet**. The compiler is
-Metrowerks CodeWarrior for PS2 3.0 build 52, at `-O4,p` or `-O4` depending on the file (see docs/compiler.md,
-`tools/fetch-compilers.py`).
+Game code is compiled with Metrowerks CodeWarrior for PS2 3.0 build 52 (docs/compiler.md), fetched with
+`python tools/fetch-compilers.py mwcps2-3.0b52-030722` and run under `wibo`.
 
-`tools/build.py --analyze` regenerates `config/<target>.yaml` from scratch and would undo those edits. Use
-`--split` once work starts on a target.
+1. Name the function and the variables it uses in `config/symbol_addrs.txt` with their Metrowerks-mangled
+   names (`NormaliseGameClock__6CClockFv`, `ms_nGameClockSeconds__6CClock`) and rerun splat
+   (`tools/build.py --split`), so the asm refers to them by name. Overlays take the main executable's names from
+   its last build (`build/main/main_symbols.txt`), so split every target, main first, after renaming in main.
+2. Write the source under `src/`, following the PC version's layout (`src/Game/Core/Clock.cpp`). Shared types
+   are in `include/types.h`.
+3. Add it to `config/units.yaml` with the range of functions it replaces (`text: [first, end)`) and,
+   when the file needs them, its flags (default `-O4,p`).
+4. `python tools/try-compilers.py src/... name=0xADDR --compilers mwcps2-3.0b52-030722 --diff` compares a
+   function with the original while working on it.
+5. Once the unit is byte-identical, set `matching: true`: the build then links its object instead of the asm
+   of that range, and the whole executable must still match.
+
+Units that don't match yet stay `matching: false`. The matching build keeps the original asm for them, and
+`python tools/build.py --nonmatching` compiles **every** unit with `-DNONMATCHING` and links them all into
+`build/<target>/nonmatching/` (not compared), for testing code that doesn't match yet. Use
+`#ifdef NONMATCHING` for code that only works, or only exists, in that build.
+
+The per-symbol config (`config/<target>.yaml`) isn't edited for this: `tools/build.py` swaps the objects in
+the linker script. `tools/build.py --analyze` regenerates that config from scratch, so use `--split` once
+work has started.
 
 ### Symbol files (`config/`)
 
@@ -91,7 +108,7 @@ Metrowerks CodeWarrior for PS2 3.0 build 52, at `-O4,p` or `-O4` depending on th
 - IOP modules (`CDSTREAM.IRX`, `IOPAUDIO.IRX`) aren't set up.
 - The ELF header and overlay headers are copied as binary; for non-matching builds they'd need generating
   (sizes, entry point).
-- Compiling C/C++ in the build: the compiler is identified (Metrowerks 3.0 build 52, see docs/compiler.md) but
-  `tools/build.py` doesn't run it yet.
+- Units only replace code (`.text`): a unit's variables stay in the asm and are declared `extern` (or as class
+  statics) in the source.
 - Data boundaries come from spimdisasm's heuristics. Some "variables" are fragments of one, and false
   references inside data may remain.

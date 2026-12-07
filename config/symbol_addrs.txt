@@ -18,3 +18,11 @@ two_over_pi = 0x00653620; // size:0x108 can_reference:False
 // endless loop of nops whose address is put in a thread creation struct: the idle thread. spimdisasm merges it
 // into the function before, as nothing calls it
 func_00245F70 = 0x00245F70; // type:func
+
+// CClock (src/Game/Core/Clock.cpp)
+NormaliseGameClock__6CClockFv = 0x0022CD30; // type:func
+ms_nGameClockMonths__6CClock = 0x0066B8A4; // size:0x1
+ms_nGameClockDays__6CClock = 0x0066B8A8; // size:0x1
+ms_nGameClockHours__6CClock = 0x0066B8AC; // size:0x1
+ms_nGameClockMinutes__6CClock = 0x0066B8B0; // size:0x1
+ms_nGameClockSeconds__6CClock = 0x0066B8B4; // size:0x2

@@ -16,8 +16,8 @@ glabel func_002A2300
     /* 1A248C 002A230C 2000B27F */  sq         $s2, 0x20($sp)
     /* 1A2490 002A2310 1000B17F */  sq         $s1, 0x10($sp)
     /* 1A2494 002A2314 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1A2498 002A2318 C0068293 */  lbu        $v0, %gp_rel(D_0066B8B0)($gp)
-    /* 1A249C 002A231C BC069093 */  lbu        $s0, %gp_rel(D_0066B8AC)($gp)
+    /* 1A2498 002A2318 C0068293 */  lbu        $v0, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
+    /* 1A249C 002A231C BC069093 */  lbu        $s0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 1A24A0 002A2320 C8069293 */  lbu        $s2, %gp_rel(D_0066B8B8)($gp)
     /* 1A24A4 002A2324 21984400 */  addu       $s3, $v0, $a0
     /* 1A24A8 002A2328 3C00622A */  slti       $v0, $s3, 0x3C

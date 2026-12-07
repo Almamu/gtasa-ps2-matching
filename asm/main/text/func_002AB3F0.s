@@ -55,9 +55,9 @@ glabel func_002AB3F0
     /* 1AB618 002AB498 FF000824 */   addiu     $t0, $zero, 0xFF
     /* 1AB61C 002AB49C E4A20A0C */  jal        func_002A8B90
     /* 1AB620 002AB4A0 0C02A427 */   addiu     $a0, $sp, 0x20C
-    /* 1AB624 002AB4A4 BC068693 */  lbu        $a2, %gp_rel(D_0066B8AC)($gp)
+    /* 1AB624 002AB4A4 BC068693 */  lbu        $a2, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 1AB628 002AB4A8 6000053C */  lui        $a1, %hi(D_005FEA60)
-    /* 1AB62C 002AB4AC C0068793 */  lbu        $a3, %gp_rel(D_0066B8B0)($gp)
+    /* 1AB62C 002AB4AC C0068793 */  lbu        $a3, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 1AB630 002AB4B0 3001A427 */  addiu      $a0, $sp, 0x130
     /* 1AB634 002AB4B4 0444150C */  jal        func_00551010
     /* 1AB638 002AB4B8 60EAA524 */   addiu     $a1, $a1, %lo(D_005FEA60)

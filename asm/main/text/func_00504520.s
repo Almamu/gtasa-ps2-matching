@@ -56,9 +56,9 @@ glabel func_00504520
     /* 404748 005045C8 A5070010 */  b          .L00506460
     /* 40474C 005045CC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L005045D0
-    /* 404750 005045D0 B8068393 */  lbu        $v1, %gp_rel(D_0066B8A8)($gp)
+    /* 404750 005045D0 B8068393 */  lbu        $v1, %gp_rel(ms_nGameClockDays__6CClock)($gp)
     /* 404754 005045D4 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 404758 005045D8 B4068293 */  lbu        $v0, %gp_rel(D_0066B8A4)($gp)
+    /* 404758 005045D8 B4068293 */  lbu        $v0, %gp_rel(ms_nGameClockMonths__6CClock)($gp)
     /* 40475C 005045DC 02000524 */  addiu      $a1, $zero, 0x2
     /* 404760 005045E0 B0E023AC */  sw         $v1, %lo(D_006FE0B0)($at)
     /* 404764 005045E4 7000013C */  lui        $at, %hi(D_006FE0B4)

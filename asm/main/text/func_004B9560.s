@@ -42,7 +42,7 @@ glabel func_004B9560
     /* 3B974C 004B95CC 0600A128 */  slti       $at, $a1, 0x6
     /* 3B9750 004B95D0 05012010 */  beqz       $at, .L004B99E8
     /* 3B9754 004B95D4 00000000 */   nop
-    /* 3B9758 004B95D8 BC068393 */  lbu        $v1, %gp_rel(D_0066B8AC)($gp)
+    /* 3B9758 004B95D8 BC068393 */  lbu        $v1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 3B975C 004B95DC 16006128 */  slti       $at, $v1, 0x16
     /* 3B9760 004B95E0 01012010 */  beqz       $at, .L004B99E8
     /* 3B9764 004B95E4 06006128 */   slti      $at, $v1, 0x6

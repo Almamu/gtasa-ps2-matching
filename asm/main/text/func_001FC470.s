@@ -1999,9 +1999,9 @@ glabel func_001FC470
     /* FE268 001FE0E8 FB000010 */  b          .L001FE4D8
     /* FE26C 001FE0EC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L001FE0F0
-    /* FE270 001FE0F0 BC068393 */  lbu        $v1, %gp_rel(D_0066B8AC)($gp)
+    /* FE270 001FE0F0 BC068393 */  lbu        $v1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* FE274 001FE0F4 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* FE278 001FE0F8 C0068293 */  lbu        $v0, %gp_rel(D_0066B8B0)($gp)
+    /* FE278 001FE0F8 C0068293 */  lbu        $v0, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* FE27C 001FE0FC 02000524 */  addiu      $a1, $zero, 0x2
     /* FE280 001FE100 B0E023AC */  sw         $v1, %lo(D_006FE0B0)($at)
     /* FE284 001FE104 7000013C */  lui        $at, %hi(D_006FE0B4)

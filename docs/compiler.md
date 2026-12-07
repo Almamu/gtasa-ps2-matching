@@ -31,7 +31,7 @@ From `asm/main/text` (all functions, so the libraries are mixed in):
 
 decomp.me's archives ([decompme/compilers](https://github.com/decompme/compilers)) have 23 PS2 Metrowerks builds.
 The ones released before 2004-10-06 that fit the fingerprint are fetched by `tools/fetch-compilers.py` into
-`tools/mwcc/` (never committed):
+`tools/compilers/` (never committed):
 
 - 3.0 line: `3.0-011126`, `3.0.3-020716`, `3.0b22-020926`, `3.0b38-030307`, `3.0b50-030527`, `3.0b52-030722`
 - 3.0.1 line: `3.0.1-020123`, `b44-030325`, `b51-030512`, `b74-030811`, `b75-030916`, `b87-031208`,
@@ -67,9 +67,42 @@ Monster Hunter's choice).
 Flags differ per file: some functions only match `-O4,p` (optimise for speed: branch targets padded to 8 bytes),
 others only `-O4`. Expect a per-translation-unit flag, as in other Metrowerks PS2 games.
 
+## RenderWare 3.6: ee-gcc 2.95.3, build 136 (`ee-gcc2.95.3-136`)
+
+RenderWare's code is mostly in `0x330000-0x3A0000` (plus plugins around `0x3C0000` and `0x4F8000`): the
+functions there reference RW's source paths, and half of them start 8-aligned, where Metrowerks aligns to 16.
+It isn't Metrowerks: it uses branch-likely instructions (1,926 in that range; the game's Metrowerks code never
+does).
+
+| | RW `0x330000-0x3A0000` | Sony/libc `0x530000-0x558000` | game `0x200000-0x300000` |
+|---|---|---|---|
+| functions | 1,425 | 801 | 1,919 |
+| 16-aligned | 50% | 63% | 100% |
+| `$ra` saved with | `sd` (915), never `sq` | `sd` | `sd` |
+| `$s` registers saved with | `sq` (2,831) | `sd` (1,179) | `sq` |
+| branch-likely | 1,926 | 525 | 0 |
+
+RW's plugin registry functions (`tools/probes/rw_probe.c`: `_rwPluginRegistryGetPluginOffset` at `0x338D10`,
+`_rwPluginRegistryAddPluginStream` at `0x338458`, `_rwPluginRegistryAddPlgnStrmlwysCB` at `0x338498`) match
+byte for byte with every ee-gcc 2.95.2 and 2.95.3 build, at `-O1` to `-O3`. Among those, only **2.95.3-136**
+saves `$ra` with `sd` at the bottom of the frame and the `$s` registers with `sq` above it, `$s0` highest;
+the earlier builds save `$ra` with `sq` too. That is RW's frame layout exactly (and RW has no `sq $ra` at all).
+
+The native Linux builds (2.9-990721, 2.9-991111 variants, 2.96, 3.2-030926, 3.2-040921) don't reproduce them:
+the 2.9s only the trivial `0x338D10`, 2.96 and 3.2 none. 3.2-030210 can't run (it needs Cygwin internals `wibo`
+doesn't provide).
+
+## Sony's libraries (SDK 3.0)
+
+Built by Sony with its own ee-gcc: they save `$s` registers with `sd`, ascending from `0($sp)`, and `$ra` above
+them, which is what ee-gcc 2.96 (SDK 3.0's compiler) and 3.2 do. But the SDK ships them as prebuilt objects
+(`lib*.a`), so they're best matched against those objects directly rather than recompiled.
+
+The Windows ee-gcc builds run under upstream `wibo` (1.2.0, pinned in `devenv.nix`; nixpkgs' 0.6.14 aborts on
+these Cygwin builds); the native ones are 32-bit and get pointed at nixpkgs' 32-bit glibc by
+`tools/fetch-compilers.py`.
+
 ## Not checked yet
 
-- RenderWare 3.6 (Criterion's prebuilt libraries): the compiler they used.
-- Sony's SDK 3.0 libraries: built by Sony with its ee-gcc; decomp.me's archives have ee-gcc builds of that era,
-  or the code stays as asm.
+- Sony's SDK 3.0 libraries: compare the game against the SDK's own objects.
 - C++ specifics (name mangling, vtable layout, exception tables) on real game classes.

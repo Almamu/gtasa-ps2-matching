@@ -20,9 +20,9 @@ glabel func_0059F6D0
     /* 49F86C 0059F6EC 38D82390 */  lbu        $v1, %lo(D_0088D838)($at)
     /* 49F870 0059F6F0 04006010 */  beqz       $v1, .L0059F704
     /* 49F874 0059F6F4 15000324 */   addiu     $v1, $zero, 0x15
-    /* 49F878 0059F6F8 C00680A3 */  sb         $zero, %gp_rel(D_0066B8B0)($gp)
-    /* 49F87C 0059F6FC BC0683A3 */  sb         $v1, %gp_rel(D_0066B8AC)($gp)
-    /* 49F880 0059F700 C40680A7 */  sh         $zero, %gp_rel(D_0066B8B4)($gp)
+    /* 49F878 0059F6F8 C00680A3 */  sb         $zero, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
+    /* 49F87C 0059F6FC BC0683A3 */  sb         $v1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
+    /* 49F880 0059F700 C40680A7 */  sh         $zero, %gp_rel(ms_nGameClockSeconds__6CClock)($gp)
   .L0059F704:
     /* 49F884 0059F704 0800E003 */  jr         $ra
     /* 49F888 0059F708 00000000 */   nop

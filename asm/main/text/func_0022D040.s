@@ -11,12 +11,12 @@ nonmatching func_0022D040, 0x34
 
 glabel func_0022D040
     /* 12D1C0 0022D040 01000324 */  addiu      $v1, $zero, 0x1
-    /* 12D1C4 0022D044 B4068793 */  lbu        $a3, %gp_rel(D_0066B8A4)($gp)
+    /* 12D1C4 0022D044 B4068793 */  lbu        $a3, %gp_rel(ms_nGameClockMonths__6CClock)($gp)
     /* 12D1C8 0022D048 E00683A3 */  sb         $v1, %gp_rel(D_0066B8D0)($gp)
-    /* 12D1CC 0022D04C B8068693 */  lbu        $a2, %gp_rel(D_0066B8A8)($gp)
-    /* 12D1D0 0022D050 BC068593 */  lbu        $a1, %gp_rel(D_0066B8AC)($gp)
-    /* 12D1D4 0022D054 C0068493 */  lbu        $a0, %gp_rel(D_0066B8B0)($gp)
-    /* 12D1D8 0022D058 C4068397 */  lhu        $v1, %gp_rel(D_0066B8B4)($gp)
+    /* 12D1CC 0022D04C B8068693 */  lbu        $a2, %gp_rel(ms_nGameClockDays__6CClock)($gp)
+    /* 12D1D0 0022D050 BC068593 */  lbu        $a1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
+    /* 12D1D4 0022D054 C0068493 */  lbu        $a0, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
+    /* 12D1D8 0022D058 C4068397 */  lhu        $v1, %gp_rel(ms_nGameClockSeconds__6CClock)($gp)
     /* 12D1DC 0022D05C CC0687A3 */  sb         $a3, %gp_rel(D_0066B8BC)($gp)
     /* 12D1E0 0022D060 D00686A3 */  sb         $a2, %gp_rel(D_0066B8C0)($gp)
     /* 12D1E4 0022D064 D40685A3 */  sb         $a1, %gp_rel(D_0066B8C4)($gp)

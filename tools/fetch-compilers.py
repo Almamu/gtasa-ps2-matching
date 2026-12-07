@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""Downloads Metrowerks PS2 compilers from decomp.me's public compiler archives into tools/mwcc/<name>/.
+"""Downloads PS2 compilers from decomp.me's public compiler archives into tools/compilers/<name>/.
 
-The game's .comment ("MW MIPS C Compiler (2.4.1.01)") is written by the linker and doesn't identify the compiler
-(see docs/compiler.md). These are the builds released before the game was linked (2004-10-06).
+Metrowerks builds (mwcps2-*, the game's code; docs/compiler.md) released before the game was linked
+(2004-10-06), and every EE gcc build (ee-gcc*, candidates for RenderWare and Sony's libraries).
 
-    python tools/fetch-compilers.py            # every candidate
+    python tools/fetch-compilers.py                 # every candidate
     python tools/fetch-compilers.py mwcps2-3.0b52-030722
 """
 import io
+import os
+import re
+import subprocess
 import sys
 import tarfile
 import urllib.request
 from pathlib import Path
 
-URL = "https://github.com/decompme/compilers/releases/download/compilers/{}"
-# shipped inside decomp.me's combined archive instead of one of their own
-BUNDLE, IN_BUNDLE = "ps2_compilers.tar.xz", {"mwcps2-3.0b22-020926"}
-DEST = Path(__file__).resolve().parent / "mwcc"
-CANDIDATES = [
+# decomp.me's build recipe for each compiler: where its archive is, and which folder of it to keep
+DOCKERFILE = "https://raw.githubusercontent.com/decompme/compilers/main/platforms/ps2/{}/Dockerfile"
+DEST = Path(__file__).resolve().parent / "compilers"
+METROWERKS = [
     "mwcps2-3.0-011126",
     "mwcps2-3.0.1-020123",
     "mwcps2-3.0.3-020716",
@@ -34,22 +36,63 @@ CANDIDATES = [
     "mwcps2-3.0.1b103-040528",
     "mwcps2-3.0.1b119-040914",
 ]
+EE_GCC = [
+    "ee-gcc2.9-990721",
+    "ee-gcc2.9-991111",
+    "ee-gcc2.9-991111-01",
+    "ee-gcc2.9-991111-01-dtls13010",
+    "ee-gcc2.9-991111a",
+    "ee-gcc2.95.2-273a",
+    "ee-gcc2.95.2-274",
+    "ee-gcc2.95.3-107",
+    "ee-gcc2.95.3-114",
+    "ee-gcc2.95.3-136",
+    "ee-gcc2.96",
+    "ee-gcc3.2-030210-beta2",
+    "ee-gcc3.2-030926",
+    "ee-gcc3.2-040921",
+]
 
-for name in sys.argv[1:] or CANDIDATES:
-    out = DEST / name
-    if out.exists():
-        continue
-    print(f"{name}...", flush=True)
-    if name in IN_BUNDLE:
-        data = urllib.request.urlopen(URL.format(BUNDLE)).read()
-        with tarfile.open(fileobj=io.BytesIO(data)) as tar:
-            members = [m for m in tar.getmembers() if m.name.startswith(name + "/") and m.isfile()]
-            out.mkdir(parents=True)
-            for m in members:
-                m.name = m.name[len(name) + 1:]
-                tar.extract(m, out, filter="data")
-        continue
-    data = urllib.request.urlopen(URL.format(name + ".tar.gz")).read()
+
+def fetch(name: str, out: Path) -> None:
+    recipe = urllib.request.urlopen(DOCKERFILE.format(name)).read().decode()
+    url = re.search(r'wget -O \S+ "([^"]+)"', recipe).group(1)
+    # bundles: `cp -r <folder>/* /compilers/...` keeps one folder of the archive
+    sub = re.search(r"cp -r (\S+)/\* /compilers/", recipe)
+    data = urllib.request.urlopen(url).read()
     out.mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
-        tar.extractall(out, filter="data")
+        if sub is None:
+            tar.extractall(out, filter="data")
+            return
+        prefix = sub.group(1) + "/"
+        for m in tar.getmembers():
+            if m.name.startswith(prefix) and m.isfile():
+                m.name = m.name[len(prefix):]
+                tar.extract(m, out, filter="data")
+
+
+def patch_native(out: Path) -> None:
+    """The native Linux builds are 32-bit and look for /lib/ld-linux.so.2, which NixOS doesn't have: point
+    their executables at the 32-bit glibc the devenv provides ($EE_GCC_GLIBC)."""
+    glibc = os.environ.get("EE_GCC_GLIBC")
+    for f in out.rglob("*"):
+        if not f.is_file() or f.is_symlink():
+            continue
+        head = f.read_bytes()[:20]
+        # ELF, 32-bit, executable
+        if head[:5] != b"\x7fELF\x01" or int.from_bytes(head[16:18], "little") != 2:
+            continue
+        if glibc is None:
+            raise SystemExit("EE_GCC_GLIBC isn't set: run this from the devenv shell")
+        subprocess.run(["patchelf", "--set-interpreter", f"{glibc}/ld-linux.so.2", "--set-rpath", glibc, str(f)],
+                       check=True)
+
+
+for name in sys.argv[1:] or METROWERKS + EE_GCC:
+    out = DEST / name
+    if not out.exists():
+        print(f"{name}...", flush=True)
+        fetch(name, out)
+    if name.startswith("ee-gcc"):
+        patch_native(out)

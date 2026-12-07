@@ -10,7 +10,7 @@
 nonmatching func_0041DEB0, 0xB0
 
 glabel func_0041DEB0
-    /* 31E030 0041DEB0 BC068493 */  lbu        $a0, %gp_rel(D_0066B8AC)($gp)
+    /* 31E030 0041DEB0 BC068493 */  lbu        $a0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 31E034 0041DEB4 2D100000 */  daddu      $v0, $zero, $zero
     /* 31E038 0041DEB8 0A008328 */  slti       $v1, $a0, 0xA
     /* 31E03C 0041DEBC 05006014 */  bnez       $v1, .L0041DED4

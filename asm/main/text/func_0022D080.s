@@ -15,11 +15,11 @@ glabel func_0022D080
     /* 12D208 0022D088 D4068593 */  lbu        $a1, %gp_rel(D_0066B8C4)($gp)
     /* 12D20C 0022D08C D8068493 */  lbu        $a0, %gp_rel(D_0066B8C8)($gp)
     /* 12D210 0022D090 DC068397 */  lhu        $v1, %gp_rel(D_0066B8CC)($gp)
-    /* 12D214 0022D094 B40687A3 */  sb         $a3, %gp_rel(D_0066B8A4)($gp)
-    /* 12D218 0022D098 B80686A3 */  sb         $a2, %gp_rel(D_0066B8A8)($gp)
-    /* 12D21C 0022D09C BC0685A3 */  sb         $a1, %gp_rel(D_0066B8AC)($gp)
-    /* 12D220 0022D0A0 C00684A3 */  sb         $a0, %gp_rel(D_0066B8B0)($gp)
+    /* 12D214 0022D094 B40687A3 */  sb         $a3, %gp_rel(ms_nGameClockMonths__6CClock)($gp)
+    /* 12D218 0022D098 B80686A3 */  sb         $a2, %gp_rel(ms_nGameClockDays__6CClock)($gp)
+    /* 12D21C 0022D09C BC0685A3 */  sb         $a1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
+    /* 12D220 0022D0A0 C00684A3 */  sb         $a0, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 12D224 0022D0A4 0800E003 */  jr         $ra
-    /* 12D228 0022D0A8 C40683A7 */   sh        $v1, %gp_rel(D_0066B8B4)($gp)
+    /* 12D228 0022D0A8 C40683A7 */   sh        $v1, %gp_rel(ms_nGameClockSeconds__6CClock)($gp)
 endlabel func_0022D080
     /* 12D22C 0022D0AC 00000000 */  nop

@@ -13,5 +13,5 @@ devenv.local.nix
 
 __pycache__/
 
-# Metrowerks compilers, downloaded by tools/fetch-compilers.py (proprietary, never commit)
-/tools/mwcc/
+# compilers downloaded by tools/fetch-compilers.py (proprietary, never commit)
+/tools/compilers/

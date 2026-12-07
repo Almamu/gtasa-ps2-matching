@@ -892,7 +892,7 @@ glabel func_004D7DC0
     /* 3D8C34 004D8AB4 34080046 */  c.lt.s     $f1, $f0
     /* 3D8C38 004D8AB8 17000045 */  bc1f       .L004D8B18
     /* 3D8C3C 004D8ABC 00000000 */   nop
-    /* 3D8C40 004D8AC0 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 3D8C40 004D8AC0 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 3D8C44 004D8AC4 14004128 */  slti       $at, $v0, 0x14
     /* 3D8C48 004D8AC8 4B002010 */  beqz       $at, .L004D8BF8
     /* 3D8C4C 004D8ACC 07004128 */   slti      $at, $v0, 0x7

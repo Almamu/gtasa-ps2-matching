@@ -25,9 +25,9 @@ glabel func_002BC5E0
     /* 1BC790 002BC610 00000000 */   nop
     /* 1BC794 002BC614 00000000 */  nop
   .L002BC618:
-    /* 1BC798 002BC618 C0068293 */  lbu        $v0, %gp_rel(D_0066B8B0)($gp)
+    /* 1BC798 002BC618 C0068293 */  lbu        $v0, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 1BC79C 002BC61C 04004004 */  bltz       $v0, .L002BC630
-    /* 1BC7A0 002BC620 C4068493 */   lbu       $a0, %gp_rel(D_0066B8B4)($gp)
+    /* 1BC7A0 002BC620 C4068493 */   lbu       $a0, %gp_rel(ms_nGameClockSeconds__6CClock)($gp)
     /* 1BC7A4 002BC624 00008244 */  mtc1       $v0, $f0
     /* 1BC7A8 002BC628 08000010 */  b          .L002BC64C
     /* 1BC7AC 002BC62C E0008046 */   cvt.s.w   $f3, $f0
@@ -675,7 +675,7 @@ glabel func_002BC5E0
     /* 1BD0B8 002BCF38 34100046 */  c.lt.s     $f2, $f0
     /* 1BD0BC 002BCF3C 1A000045 */  bc1f       .L002BCFA8
     /* 1BD0C0 002BCF40 00000000 */   nop
-    /* 1BD0C4 002BCF44 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 1BD0C4 002BCF44 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 1BD0C8 002BCF48 07004128 */  slti       $at, $v0, 0x7
     /* 1BD0CC 002BCF4C 16002014 */  bnez       $at, .L002BCFA8
     /* 1BD0D0 002BCF50 15004128 */   slti      $at, $v0, 0x15
@@ -916,11 +916,11 @@ glabel func_002BC5E0
     /* 1BD41C 002BD29C 36080046 */  c.le.s     $f1, $f0
     /* 1BD420 002BD2A0 55000145 */  bc1t       .L002BD3F8
     /* 1BD424 002BD2A4 00000000 */   nop
-    /* 1BD428 002BD2A8 C0069393 */  lbu        $s3, %gp_rel(D_0066B8B0)($gp)
+    /* 1BD428 002BD2A8 C0069393 */  lbu        $s3, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 1BD42C 002BD2AC 10BD828F */  lw         $v0, %gp_rel(D_00666F00)($gp)
     /* 1BD430 002BD2B0 18D4858F */  lw         $a1, %gp_rel(D_00668608)($gp)
     /* 1BD434 002BD2B4 1CD4848F */  lw         $a0, %gp_rel(D_0066860C)($gp)
-    /* 1BD438 002BD2B8 BC068393 */  lbu        $v1, %gp_rel(D_0066B8AC)($gp)
+    /* 1BD438 002BD2B8 BC068393 */  lbu        $v1, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 1BD43C 002BD2BC 02006212 */  beq        $s3, $v0, .L002BD2C8
     /* 1BD440 002BD2C0 2D900000 */   daddu     $s2, $zero, $zero
     /* 1BD444 002BD2C4 01001264 */  daddiu     $s2, $zero, 0x1
@@ -1404,7 +1404,7 @@ glabel func_002BC5E0
     /* 1BDB38 002BD9B8 86000046 */  mov.s      $f2, $f0
     /* 1BDB3C 002BD9BC 00000000 */  nop
   .L002BD9C0:
-    /* 1BDB40 002BD9C0 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 1BDB40 002BD9C0 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 1BDB44 002BD9C4 15004128 */  slti       $at, $v0, 0x15
     /* 1BDB48 002BD9C8 05002014 */  bnez       $at, .L002BD9E0
     /* 1BDB4C 002BD9CC 6C0C82E7 */   swc1      $f2, %gp_rel(D_0066BE5C)($gp)
@@ -1416,7 +1416,7 @@ glabel func_002BC5E0
     /* 1BDB60 002BD9E0 14004128 */  slti       $at, $v0, 0x14
     /* 1BDB64 002BD9E4 16002014 */  bnez       $at, .L002BDA40
     /* 1BDB68 002BD9E8 00000000 */   nop
-    /* 1BDB6C 002BD9EC C0068293 */  lbu        $v0, %gp_rel(D_0066B8B0)($gp)
+    /* 1BDB6C 002BD9EC C0068293 */  lbu        $v0, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 1BDB70 002BD9F0 04004004 */  bltz       $v0, .L002BDA04
     /* 1BDB74 002BD9F4 42180200 */   srl       $v1, $v0, 1
     /* 1BDB78 002BD9F8 00008244 */  mtc1       $v0, $f0
@@ -1450,7 +1450,7 @@ glabel func_002BC5E0
     /* 1BDBD8 002BDA58 06004128 */  slti       $at, $v0, 0x6
     /* 1BDBDC 002BDA5C 18002014 */  bnez       $at, .L002BDAC0
     /* 1BDBE0 002BDA60 00000000 */   nop
-    /* 1BDBE4 002BDA64 C0068293 */  lbu        $v0, %gp_rel(D_0066B8B0)($gp)
+    /* 1BDBE4 002BDA64 C0068293 */  lbu        $v0, %gp_rel(ms_nGameClockMinutes__6CClock)($gp)
     /* 1BDBE8 002BDA68 04004004 */  bltz       $v0, .L002BDA7C
     /* 1BDBEC 002BDA6C 42180200 */   srl       $v1, $v0, 1
     /* 1BDBF0 002BDA70 00008244 */  mtc1       $v0, $f0
@@ -1637,7 +1637,7 @@ glabel func_002BC5E0
     /* 1BDE70 002BDCF0 00000000 */   nop
     /* 1BDE74 002BDCF4 00000000 */  nop
   .L002BDCF8:
-    /* 1BDE78 002BDCF8 BC068293 */  lbu        $v0, %gp_rel(D_0066B8AC)($gp)
+    /* 1BDE78 002BDCF8 BC068293 */  lbu        $v0, %gp_rel(ms_nGameClockHours__6CClock)($gp)
     /* 1BDE7C 002BDCFC 07004128 */  slti       $at, $v0, 0x7
     /* 1BDE80 002BDD00 05002014 */  bnez       $at, .L002BDD18
     /* 1BDE84 002BDD04 12004128 */   slti      $at, $v0, 0x12

@@ -1,0 +1,14 @@
+# Decompiled source files ("units") and the range of functions each one replaces, per target.
+#
+#   src:       the source file
+#   text:      [first, end) vram of its functions: the asm objects in that range are replaced by its object
+#   matching:  true once its object is byte-identical: the matching build then links it instead of the asm.
+#              false: the matching build keeps the asm; it's only used by `tools/build.py --nonmatching`
+#   flags:     Metrowerks flags (default -O4,p)
+#
+# `tools/build.py --nonmatching` compiles every unit with -DNONMATCHING and links them all, matching or not.
+
+main:
+  - src: src/Game/Core/Clock.cpp
+    text: [0x0022CD30, 0x0022CE10]
+    matching: true
