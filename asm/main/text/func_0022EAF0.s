@@ -78,7 +78,7 @@ glabel func_0022EAF0
     /* 12ED68 0022EBE8 00000000 */   nop
     /* 12ED6C 0022EBEC 00000000 */  nop
   .L0022EBF0:
-    /* 12ED70 0022EBF0 E49D090C */  jal        func_00267790
+    /* 12ED70 0022EBF0 E49D090C */  jal        __nw__18CPtrNodeDoubleLinkFUi
     /* 12ED74 0022EBF4 0C000424 */   addiu     $a0, $zero, 0xC
     /* 12ED78 0022EBF8 03004010 */  beqz       $v0, .L0022EC08
     /* 12ED7C 0022EBFC 00000000 */   nop

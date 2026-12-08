@@ -140,7 +140,7 @@ glabel func_0041AC60
     /* 31AFB4 0041AE34 2D284002 */  daddu      $a1, $s2, $zero
     /* 31AFB8 0041AE38 BC170200 */  dsll32     $v0, $v0, 30
     /* 31AFBC 0041AE3C FE170200 */  dsrl32     $v0, $v0, 31
-    /* 31AFC0 0041AE40 74940F0C */  jal        func_003E51D0
+    /* 31AFC0 0041AE40 74940F0C */  jal        __ct__13CEventDeadPedFP4CPedbi
     /* 31AFC4 0041AE44 2B300200 */   sltu      $a2, $zero, $v0
     /* 31AFC8 0041AE48 6CB80F0C */  jal        func_003EE1B0
     /* 31AFCC 0041AE4C 00000000 */   nop
@@ -547,7 +547,7 @@ glabel func_0041AC60
     /* 31B578 0041B3F8 C8000924 */  addiu      $t1, $zero, 0xC8
     /* 31B57C 0041B3FC 0000A0FF */  sd         $zero, 0x0($sp)
     /* 31B580 0041B400 C2030146 */  mul.s      $f15, $f0, $f1
-    /* 31B584 0041B404 3001868F */  lw         $a2, %gp_rel(D_0066B320)($gp)
+    /* 31B584 0041B404 3001868F */  lw         $a2, %gp_rel(gpBloodPoolTex)($gp)
     /* 31B588 0041B408 2042023C */  lui        $v0, (0x42200000 >> 16)
     /* 31B58C 0041B40C 2D500000 */  daddu      $t2, $zero, $zero
     /* 31B590 0041B410 2D580000 */  daddu      $t3, $zero, $zero
@@ -557,7 +557,7 @@ glabel func_0041AC60
     /* 31B5A0 0041B420 18000010 */  b          .L0041B484
     /* 31B5A4 0041B424 0C006292 */   lbu       $v0, 0xC($s3)
   .L0041B428:
-    /* 31B5A8 0041B428 3001858F */  lw         $a1, %gp_rel(D_0066B320)($gp)
+    /* 31B5A8 0041B428 3001858F */  lw         $a1, %gp_rel(gpBloodPoolTex)($gp)
     /* 31B5AC 0041B42C 00808244 */  mtc1       $v0, $f16
     /* 31B5B0 0041B430 01000424 */  addiu      $a0, $zero, 0x1
     /* 31B5B4 0041B434 7C868CC7 */  lwc1       $f12, %gp_rel(D_0066386C)($gp)

@@ -16,15 +16,15 @@ glabel func_003C7680
     /* 2C780C 003C768C 1000B17F */  sq         $s1, 0x10($sp)
     /* 2C7810 003C7690 2D908000 */  daddu      $s2, $a0, $zero
     /* 2C7814 003C7694 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 2C7818 003C7698 24E60D0C */  jal        func_00379890
+    /* 2C7818 003C7698 24E60D0C */  jal        RpAtomicClone
     /* 2C781C 003C769C 0000B07F */   sq        $s0, 0x0($sp)
     /* 2C7820 003C76A0 2D804000 */  daddu      $s0, $v0, $zero
     /* 2C7824 003C76A4 0400428E */  lw         $v0, 0x4($s2)
     /* 2C7828 003C76A8 A000458C */  lw         $a1, 0xA0($v0)
-    /* 2C782C 003C76AC D0E40D0C */  jal        func_00379340
+    /* 2C782C 003C76AC D0E40D0C */  jal        RpAtomicSetFrame
     /* 2C7830 003C76B0 2D200002 */   daddu     $a0, $s0, $zero
     /* 2C7834 003C76B4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2C7838 003C76B8 4AE50D0C */  jal        func_00379528
+    /* 2C7838 003C76B8 4AE50D0C */  jal        RpClumpAddAtomic
     /* 2C783C 003C76BC 2D280002 */   daddu     $a1, $s0, $zero
     /* 2C7840 003C76C0 2D104002 */  daddu      $v0, $s2, $zero
     /* 2C7844 003C76C4 3000BFDF */  ld         $ra, 0x30($sp)

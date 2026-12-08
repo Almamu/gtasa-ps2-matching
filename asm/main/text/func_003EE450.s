@@ -49,7 +49,7 @@ glabel func_003EE450
     /* 2EE658 003EE4D8 36000146 */  c.le.s     $f0, $f1
     /* 2EE65C 003EE4DC 04000145 */  bc1t       .L003EE4F0
     /* 2EE660 003EE4E0 06A30046 */   mov.s     $f12, $f20
-    /* 2EE664 003EE4E4 50790F0C */  jal        func_003DE540
+    /* 2EE664 003EE4E4 50790F0C */  jal        CalcSoundLevelIncrement__6CEventFff
     /* 2EE668 003EE4E8 46030046 */   mov.s     $f13, $f0
     /* 2EE66C 003EE4EC 00A50046 */  add.s      $f20, $f20, $f0
   .L003EE4F0:

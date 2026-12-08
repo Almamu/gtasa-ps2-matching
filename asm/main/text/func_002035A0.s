@@ -202,7 +202,7 @@ glabel func_002035A0
     /* 1039E0 00203860 900180E6 */  swc1       $f0, 0x190($s4)
     /* 1039E4 00203864 01290446 */  sub.s      $f4, $f5, $f4
     /* 1039E8 00203868 940182E6 */  swc1       $f2, 0x194($s4)
-    /* 1039EC 0020386C B00C080C */  jal        func_002032C0
+    /* 1039EC 0020386C B00C080C */  jal        GetVectorsReadyForRW__4CCamFv
     /* 1039F0 00203870 980184E6 */   swc1      $f4, 0x198($s4)
     /* 1039F4 00203874 1C02858E */  lw         $a1, 0x21C($s4)
     /* 1039F8 00203878 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -217,7 +217,7 @@ glabel func_002035A0
     /* 103A18 00203898 01000224 */   addiu     $v0, $zero, 0x1
     /* 103A1C 0020389C 070082A2 */  sb         $v0, 0x7($s4)
     /* 103A20 002038A0 608A8CC7 */  lwc1       $f12, %gp_rel(D_00663C50)($gp)
-    /* 103A24 002038A4 0AF70C0C */  jal        func_0033DC28
+    /* 103A24 002038A4 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 103A28 002038A8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 103A2C 002038AC 1C02908E */  lw         $s0, 0x21C($s4)
     /* 103A30 002038B0 1400028E */  lw         $v0, 0x14($s0)
@@ -596,7 +596,7 @@ glabel func_002035A0
     /* 103FC4 00203E44 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 103FC8 00203E48 1C02858E */  lw         $a1, 0x21C($s4)
     /* 103FCC 00203E4C 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 103FD0 00203E50 2C99080C */  jal        func_002264B0
+    /* 103FD0 00203E50 2C99080C */  jal        CameraPedModeSpecialCases__7CCameraFP4CPed
     /* 103FD4 00203E54 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 103FD8 00203E58 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 103FDC 00203E5C 9C018526 */  addiu      $a1, $s4, 0x19C
@@ -615,7 +615,7 @@ glabel func_002035A0
     /* 104010 00203E90 900180E6 */  swc1       $f0, 0x190($s4)
     /* 104014 00203E94 01290446 */  sub.s      $f4, $f5, $f4
     /* 104018 00203E98 940182E6 */  swc1       $f2, 0x194($s4)
-    /* 10401C 00203E9C B00C080C */  jal        func_002032C0
+    /* 10401C 00203E9C B00C080C */  jal        GetVectorsReadyForRW__4CCamFv
     /* 104020 00203EA0 980184E6 */   swc1      $f4, 0x198($s4)
     /* 104024 00203EA4 1C02868E */  lw         $a2, 0x21C($s4)
     /* 104028 00203EA8 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -634,7 +634,7 @@ glabel func_002035A0
     /* 10405C 00203EDC 36000C46 */  c.le.s     $f0, $f12
     /* 104060 00203EE0 03000145 */  bc1t       .L00203EF0
     /* 104064 00203EE4 00000000 */   nop
-    /* 104068 00203EE8 0AF70C0C */  jal        func_0033DC28
+    /* 104068 00203EE8 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 10406C 00203EEC 00000000 */   nop
   .L00203EF0:
     /* 104070 00203EF0 01000224 */  addiu      $v0, $zero, 0x1

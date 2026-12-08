@@ -21,7 +21,7 @@ glabel func_0028D260
     /* 18D400 0028D280 2D804000 */  daddu      $s0, $v0, $zero
     /* 18D404 0028D284 18000016 */  bnez       $s0, .L0028D2E8
     /* 18D408 0028D288 00000000 */   nop
-    /* 18D40C 0028D28C 021A0D0C */  jal        func_00346808
+    /* 18D40C 0028D28C 021A0D0C */  jal        RwTexDictionaryGetCurrent
     /* 18D410 0028D290 00000000 */   nop
     /* 18D414 0028D294 2D204000 */  daddu      $a0, $v0, $zero
     /* 18D418 0028D298 C6190D0C */  jal        func_00346718
@@ -37,7 +37,7 @@ glabel func_0028D260
     /* 18D440 0028D2C0 E845150C */  jal        strcpy
     /* 18D444 0028D2C4 3000A427 */   addiu     $a0, $sp, 0x30
     /* 18D448 0028D2C8 23000224 */  addiu      $v0, $zero, 0x23
-    /* 18D44C 0028D2CC 021A0D0C */  jal        func_00346808
+    /* 18D44C 0028D2CC 021A0D0C */  jal        RwTexDictionaryGetCurrent
     /* 18D450 0028D2D0 3000A2A3 */   sb        $v0, 0x30($sp)
     /* 18D454 0028D2D4 2D204000 */  daddu      $a0, $v0, $zero
     /* 18D458 0028D2D8 C6190D0C */  jal        func_00346718

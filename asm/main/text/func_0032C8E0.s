@@ -30,7 +30,7 @@ glabel func_0032C8E0
     /* 22CAA4 0032C924 80180300 */  sll        $v1, $v1, 2
     /* 22CAA8 0032C928 21104300 */  addu       $v0, $v0, $v1
     /* 22CAAC 0032C92C 0000548C */  lw         $s4, 0x0($v0)
-    /* 22CAB0 0032C930 D4CA080C */  jal        func_00232B50
+    /* 22CAB0 0032C930 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22CAB4 0032C934 2D808000 */   daddu     $s0, $a0, $zero
     /* 22CAB8 0032C938 180042C4 */  lwc1       $f2, 0x18($v0)
     /* 22CABC 0032C93C A000A327 */  addiu      $v1, $sp, 0xA0

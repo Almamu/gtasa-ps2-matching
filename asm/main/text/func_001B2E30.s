@@ -251,7 +251,7 @@ glabel func_001B2E30
     /* B330C 001B318C 14006128 */  slti       $at, $v1, 0x14
     /* B3310 001B3190 81002010 */  beqz       $at, .L001B3398
     /* B3314 001B3194 2D20A002 */   daddu     $a0, $s5, $zero
-    /* B3318 001B3198 D4CA080C */  jal        func_00232B50
+    /* B3318 001B3198 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B331C 001B319C 00000000 */   nop
     /* B3320 001B31A0 0C0040C4 */  lwc1       $f0, 0xC($v0)
     /* B3324 001B31A4 803F033C */  lui        $v1, (0x3F800000 >> 16)

@@ -19,7 +19,7 @@ glabel func_002F74A0
     /* 1F7638 002F74B8 0000B07F */   sq        $s0, 0x0($sp)
     /* 1F763C 002F74BC 4C00A48F */  lw         $a0, 0x4C($sp)
     /* 1F7640 002F74C0 2D804000 */  daddu      $s0, $v0, $zero
-    /* 1F7644 002F74C4 44050B0C */  jal        func_002C1510
+    /* 1F7644 002F74C4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1F7648 002F74C8 08000524 */   addiu     $a1, $zero, 0x8
     /* 1F764C 002F74CC 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 1F7650 002F74D0 2D200000 */   daddu     $a0, $zero, $zero
@@ -37,7 +37,7 @@ glabel func_002F74A0
     /* 1F7680 002F7500 00FD0C0C */  jal        func_0033F400
     /* 1F7684 002F7504 2D200002 */   daddu     $a0, $s0, $zero
     /* 1F7688 002F7508 2D284002 */  daddu      $a1, $s2, $zero
-    /* 1F768C 002F750C 4AE50D0C */  jal        func_00379528
+    /* 1F768C 002F750C 4AE50D0C */  jal        RpClumpAddAtomic
     /* 1F7690 002F7510 2D202002 */   daddu     $a0, $s1, $zero
     /* 1F7694 002F7514 040030AE */  sw         $s0, 0x4($s1)
     /* 1F7698 002F7518 2D102002 */  daddu      $v0, $s1, $zero

@@ -75,7 +75,7 @@ glabel func_004FC480
   .L004FC574:
     /* 3FC6F4 004FC574 5000053C */  lui        $a1, %hi(func_004FB860)
     /* 3FC6F8 004FC578 FF006630 */  andi       $a2, $v1, 0xFF
-    /* 3FC6FC 004FC57C FEF10D0C */  jal        func_0037C7F8
+    /* 3FC6FC 004FC57C FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 3FC700 004FC580 60B8A524 */   addiu     $a1, $a1, %lo(func_004FB860)
     /* 3FC704 004FC584 4800028E */  lw         $v0, 0x48($s0)
     /* 3FC708 004FC588 09F84000 */  jalr       $v0
@@ -86,7 +86,7 @@ glabel func_004FC480
     /* 3FC718 004FC598 1800048E */  lw         $a0, 0x18($s0)
     /* 3FC71C 004FC59C 5000053C */  lui        $a1, %hi(func_004FB860)
     /* 3FC720 004FC5A0 FF000624 */  addiu      $a2, $zero, 0xFF
-    /* 3FC724 004FC5A4 FEF10D0C */  jal        func_0037C7F8
+    /* 3FC724 004FC5A4 FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 3FC728 004FC5A8 60B8A524 */   addiu     $a1, $a1, %lo(func_004FB860)
     /* 3FC72C 004FC5AC 4800028E */  lw         $v0, 0x48($s0)
     /* 3FC730 004FC5B0 09F84000 */  jalr       $v0

@@ -51,7 +51,7 @@ glabel func_0042AFE0
     /* 32B1F4 0042B074 1000228E */  lw         $v0, 0x10($s1)
     /* 32B1F8 0042B078 1E004014 */  bnez       $v0, .L0042B0F4
     /* 32B1FC 0042B07C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 32B200 0042B080 D057120C */  jal        func_00495F40
+    /* 32B200 0042B080 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 32B204 0042B084 00000000 */   nop
     /* 32B208 0042B088 1A004010 */  beqz       $v0, .L0042B0F4
     /* 32B20C 0042B08C 08004424 */   addiu     $a0, $v0, 0x8

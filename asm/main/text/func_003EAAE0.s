@@ -19,7 +19,7 @@ glabel func_003EAAE0
     /* 2EAC78 003EAAF8 2D88C000 */  daddu      $s1, $a2, $zero
     /* 2EAC7C 003EAAFC 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 2EAC80 003EAB00 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2EAC84 003EAB04 987B0F0C */  jal        func_003DEE60
+    /* 2EAC84 003EAB04 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 2EAC88 003EAB08 06650046 */   mov.s     $f20, $f12
     /* 2EAC8C 003EAB0C 6600033C */  lui        $v1, %hi(D_0065DAA0)
     /* 2EAC90 003EAB10 803F023C */  lui        $v0, (0x3F800000 >> 16)

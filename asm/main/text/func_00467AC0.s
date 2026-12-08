@@ -315,7 +315,7 @@ glabel func_00467AC0
     /* 368094 00467F14 2D480000 */  daddu      $t1, $zero, $zero
     /* 368098 00467F18 2D500000 */  daddu      $t2, $zero, $zero
     /* 36809C 00467F1C 01004230 */  andi       $v0, $v0, 0x1
-    /* 3680A0 00467F20 64890F0C */  jal        func_003E2590
+    /* 3680A0 00467F20 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 3680A4 00467F24 2B580200 */   sltu      $t3, $zero, $v0
     /* 3680A8 00467F28 5000A427 */  addiu      $a0, $sp, 0x50
     /* 3680AC 00467F2C 588B0F0C */  jal        func_003E2D60

@@ -17,10 +17,10 @@ glabel func_004D9B80
     /* 3D9D10 004D9B90 2D908000 */  daddu      $s2, $a0, $zero
     /* 3D9D14 004D9B94 0000B07F */  sq         $s0, 0x0($sp)
     /* 3D9D18 004D9B98 7801828C */  lw         $v0, 0x178($a0)
-    /* 3D9D1C 004D9B9C 2043040C */  jal        func_00110C80
+    /* 3D9D1C 004D9B9C 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3D9D20 004D9BA0 1800448C */   lw        $a0, 0x18($v0)
     /* 3D9D24 004D9BA4 7801448E */  lw         $a0, 0x178($s2)
-    /* 3D9D28 004D9BA8 28BD080C */  jal        func_0022F4A0
+    /* 3D9D28 004D9BA8 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 3D9D2C 004D9BAC 2D884000 */   daddu     $s1, $v0, $zero
     /* 3D9D30 004D9BB0 7801468E */  lw         $a2, 0x178($s2)
     /* 3D9D34 004D9BB4 7FFF0224 */  addiu      $v0, $zero, -0x81
@@ -125,9 +125,9 @@ glabel func_004D9B80
     /* 3D9EA0 004D9D20 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 3D9EA4 004D9D24 04004426 */   addiu     $a0, $s2, 0x4
   .L004D9D28:
-    /* 3D9EA8 004D9D28 1CBD080C */  jal        func_0022F470
+    /* 3D9EA8 004D9D28 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 3D9EAC 004D9D2C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3D9EB0 004D9D30 28BD080C */  jal        func_0022F4A0
+    /* 3D9EB0 004D9D30 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 3D9EB4 004D9D34 2D204002 */   daddu     $a0, $s2, $zero
     /* 3D9EB8 004D9D38 3000BFDF */  ld         $ra, 0x30($sp)
     /* 3D9EBC 004D9D3C 2000B27B */  lq         $s2, 0x20($sp)

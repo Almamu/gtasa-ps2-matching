@@ -149,9 +149,9 @@ glabel func_004F8350
     /* 3F86DC 004F855C 04007326 */   addiu     $s3, $s3, 0x4
     /* 3F86E0 004F8560 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3F86E4 004F8564 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3F86E8 004F8568 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 3F86E8 004F8568 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 3F86EC 004F856C 18000524 */  addiu      $a1, $zero, 0x18
-    /* 3F86F0 004F8570 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 3F86F0 004F8570 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 3F86F4 004F8574 4410120C */  jal        func_00484110
     /* 3F86F8 004F8578 2D304000 */   daddu     $a2, $v0, $zero
     /* 3F86FC 004F857C 92000010 */  b          .L004F87C8
@@ -302,9 +302,9 @@ glabel func_004F8350
     /* 3F8924 004F87A4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3F8928 004F87A8 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3F892C 004F87AC 00000000 */   nop
-    /* 3F8930 004F87B0 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 3F8930 004F87B0 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 3F8934 004F87B4 17000524 */  addiu      $a1, $zero, 0x17
-    /* 3F8938 004F87B8 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 3F8938 004F87B8 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 3F893C 004F87BC 4410120C */  jal        func_00484110
     /* 3F8940 004F87C0 2D304000 */   daddu     $a2, $v0, $zero
     /* 3F8944 004F87C4 00000000 */  nop

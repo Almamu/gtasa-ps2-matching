@@ -15,7 +15,7 @@ glabel func_0088FFD0
     /* 2658 0088FFD8 041B8293 */  lbu        $v0, 0x1B04($gp) /* Failed to symbolize address 0x0066CCF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 265C 0088FFDC 18004010 */  beqz       $v0, .L00890040
     /* 2660 0088FFE0 7000043C */   lui       $a0, %hi(D_006FE630)
-    /* 2664 0088FFE4 A06B080C */  jal        func_0021AE80
+    /* 2664 0088FFE4 A06B080C */  jal        GetCutSceneFinishTime__7CCameraFv
     /* 2668 0088FFE8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 266C 0088FFEC 04004004 */  bltz       $v0, .L00890000
     /* 2670 0088FFF0 42180200 */   srl       $v1, $v0, 1
@@ -37,7 +37,7 @@ glabel func_0088FFD0
     /* 26A8 00890028 03080046 */  div.s      $f0, $f1, $f0
     /* 26AC 0089002C 00000000 */  nop
     /* 26B0 00890030 00000000 */  nop
-    /* 26B4 00890034 886A080C */  jal        func_0021AA20
+    /* 26B4 00890034 886A080C */  jal        FinishCutscene__7CCameraFv
     /* 26B8 00890038 CC1A80E7 */   swc1      $f0, 0x1ACC($gp) /* Failed to symbolize address 0x0066CCBC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 26BC 0089003C 00000000 */  nop
   .L00890040:

@@ -68,7 +68,7 @@ glabel func_00194B00
     /* 94D50 00194BD0 1800038E */  lw         $v1, 0x18($s0)
     /* 94D54 00194BD4 20006014 */  bnez       $v1, .L00194C58
     /* 94D58 00194BD8 00000000 */   nop
-    /* 94D5C 00194BDC 2043040C */  jal        func_00110C80
+    /* 94D5C 00194BDC 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 94D60 00194BE0 1800248E */   lw        $a0, 0x18($s1)
     /* 94D64 00194BE4 2D904000 */  daddu      $s2, $v0, $zero
     /* 94D68 00194BE8 18000524 */  addiu      $a1, $zero, 0x18
@@ -585,7 +585,7 @@ glabel func_00194B00
     /* 954EC 0019536C 4C0020E6 */   swc1      $f0, 0x4C($s1)
   .L00195370:
     /* 954F0 00195370 3C838CC7 */  lwc1       $f12, %gp_rel(D_0066352C)($gp)
-    /* 954F4 00195374 16ED140C */  jal        func_0053B458
+    /* 954F4 00195374 16ED140C */  jal        powf
     /* 954F8 00195378 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 954FC 0019537C 4C0023C6 */  lwc1       $f3, 0x4C($s1)
     /* 95500 00195380 480022C6 */  lwc1       $f2, 0x48($s1)
@@ -833,7 +833,7 @@ glabel func_00194B00
     /* 95898 00195718 00000146 */  add.s      $f0, $f0, $f1
     /* 9589C 0019571C D240150C */  jal        rand
     /* 958A0 00195720 8800A0E7 */   swc1      $f0, 0x88($sp)
-    /* 958A4 00195724 3001858F */  lw         $a1, %gp_rel(D_0066B320)($gp)
+    /* 958A4 00195724 3001858F */  lw         $a1, %gp_rel(gpBloodPoolTex)($gp)
     /* 958A8 00195728 FF0F4230 */  andi       $v0, $v0, 0xFFF
     /* 958AC 0019572C D0074B24 */  addiu      $t3, $v0, 0x7D0
     /* 958B0 00195730 8040033C */  lui        $v1, (0x40800000 >> 16)

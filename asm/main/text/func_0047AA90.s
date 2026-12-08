@@ -269,7 +269,7 @@ glabel func_0047AA90
     /* 37AFE0 0047AE60 2D282002 */  daddu      $a1, $s1, $zero
     /* 37AFE4 0047AE64 2D308002 */  daddu      $a2, $s4, $zero
     /* 37AFE8 0047AE68 2D384000 */  daddu      $a3, $v0, $zero
-    /* 37AFEC 0047AE6C AC970F0C */  jal        func_003E5EB0
+    /* 37AFEC 0047AE6C AC970F0C */  jal        __ct__26CEventPotentialWalkIntoPedFP4CPedRC7CVectori
     /* 37AFF0 0047AE70 9000A427 */   addiu     $a0, $sp, 0x90
     /* 37AFF4 0047AE74 B404A28E */  lw         $v0, 0x4B4($s5)
     /* 37AFF8 0047AE78 9000A527 */  addiu      $a1, $sp, 0x90
@@ -277,7 +277,7 @@ glabel func_0047AA90
     /* 37B000 0047AE80 2CB60F0C */  jal        func_003ED8B0
     /* 37B004 0047AE84 68004424 */   addiu     $a0, $v0, 0x68
     /* 37B008 0047AE88 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 37B00C 0047AE8C D0970F0C */  jal        func_003E5F40
+    /* 37B00C 0047AE8C D0970F0C */  jal        __dt__26CEventPotentialWalkIntoPedFv
     /* 37B010 0047AE90 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 37B014 0047AE94 00000000 */  nop
   .L0047AE98:

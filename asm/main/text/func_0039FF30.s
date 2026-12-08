@@ -117,7 +117,7 @@ glabel func_0039FF30
   .L003A00A8:
     /* 2A0228 003A00A8 03006010 */  beqz       $v1, .L003A00B8
     /* 2A022C 003A00AC 02494426 */   addiu     $a0, $s2, 0x4902
-    /* 2A0230 003A00B0 44050B0C */  jal        func_002C1510
+    /* 2A0230 003A00B0 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2A0234 003A00B4 60000524 */   addiu     $a1, $zero, 0x60
   .L003A00B8:
     /* 2A0238 003A00B8 290020A2 */  sb         $zero, 0x29($s1)

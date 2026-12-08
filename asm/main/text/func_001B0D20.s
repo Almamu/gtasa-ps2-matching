@@ -85,7 +85,7 @@ glabel func_001B0D20
     /* B0FB4 001B0E34 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* B0FB8 001B0E38 03008210 */  beq        $a0, $v0, .L001B0E48
     /* B0FBC 001B0E3C 00000000 */   nop
-    /* B0FC0 001B0E40 8C050C0C */  jal        func_00301630
+    /* B0FC0 001B0E40 8C050C0C */  jal        RemoveRef__9CTxdStoreFi
     /* B0FC4 001B0E44 00000000 */   nop
   .L001B0E48:
     /* B0FC8 001B0E48 38012392 */  lbu        $v1, 0x138($s1)

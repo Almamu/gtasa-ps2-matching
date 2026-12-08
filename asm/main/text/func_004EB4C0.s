@@ -38,9 +38,9 @@ glabel func_004EB4C0
     /* 3EB6A0 004EB520 2D480000 */   daddu     $t1, $zero, $zero
     /* 3EB6A4 004EB524 00000000 */  nop
   .L004EB528:
-    /* 3EB6A8 004EB528 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 3EB6A8 004EB528 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 3EB6AC 004EB52C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3EB6B0 004EB530 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 3EB6B0 004EB530 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 3EB6B4 004EB534 4410120C */  jal        func_00484110
     /* 3EB6B8 004EB538 01000524 */   addiu     $a1, $zero, 0x1
     /* 3EB6BC 004EB53C 18002386 */  lh         $v1, 0x18($s1)

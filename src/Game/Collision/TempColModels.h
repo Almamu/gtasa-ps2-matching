@@ -1,11 +1,7 @@
 #pragma once
 
-#ifdef GTA_PS2
-// Metrowerks, unlike MSVC, needs the complete type for its models
+// Metrowerks needs the complete type for its models
 #include "ColModel.h"
-#else
-class CColModel;
-#endif
 
 #define NUM_CUTOBJ_COLMODELS 20  // name ours, not the original's (unconfirmed)
 

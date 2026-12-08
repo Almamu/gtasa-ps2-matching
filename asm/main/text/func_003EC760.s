@@ -26,7 +26,7 @@ glabel func_003EC760
     /* 2EC914 003EC794 3F140200 */  dsra32     $v0, $v0, 16
     /* 2EC918 003EC798 03004018 */  blez       $v0, .L003EC7A8
     /* 2EC91C 003EC79C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2EC920 003EC7A0 B4780F0C */  jal        func_003DE2D0
+    /* 2EC920 003EC7A0 B4780F0C */  jal        __dl__6CEventFPv
     /* 2EC924 003EC7A4 00000000 */   nop
   .L003EC7A8:
     /* 2EC928 003EC7A8 2D102002 */  daddu      $v0, $s1, $zero

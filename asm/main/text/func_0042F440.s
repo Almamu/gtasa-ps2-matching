@@ -73,7 +73,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F6A4 0042F524 E1020010 */  b          .L004300AC
     /* 32F6A8 0042F528 01000224 */   addiu     $v0, $zero, 0x1
   .L0042F52C:
-    /* 32F6AC 0042F52C D057120C */  jal        func_00495F40
+    /* 32F6AC 0042F52C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 32F6B0 0042F530 00000000 */   nop
     /* 32F6B4 0042F534 0800258E */  lw         $a1, 0x8($s1)
     /* 32F6B8 0042F538 6F00043C */  lui        $a0, %hi(D_006F4E20)
@@ -169,7 +169,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F804 0042F684 00000000 */   nop
     /* 32F808 0042F688 2D004010 */  beqz       $v0, .L0042F740
     /* 32F80C 0042F68C 00000000 */   nop
-    /* 32F810 0042F690 80B1050C */  jal        func_0016C600
+    /* 32F810 0042F690 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 32F814 0042F694 0800248E */   lw        $a0, 0x8($s1)
     /* 32F818 0042F698 29004010 */  beqz       $v0, .L0042F740
     /* 32F81C 0042F69C 00000000 */   nop
@@ -206,7 +206,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F888 0042F708 540023AE */  sw         $v1, 0x54($s1)
     /* 32F88C 0042F70C 580022A2 */  sb         $v0, 0x58($s1)
     /* 32F890 0042F710 0800268E */  lw         $a2, 0x8($s1)
-    /* 32F894 0042F714 F4A80F0C */  jal        func_003EA3D0
+    /* 32F894 0042F714 F4A80F0C */  jal        __ct__23CEventCopCarBeingStolenFP4CPedP8CVehicle
     /* 32F898 0042F718 2D280002 */   daddu     $a1, $s0, $zero
     /* 32F89C 0042F71C 6CB80F0C */  jal        func_003EE1B0
     /* 32F8A0 0042F720 00000000 */   nop
@@ -347,7 +347,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FAA4 0042F924 80180300 */  sll        $v1, $v1, 2
     /* 32FAA8 0042F928 21186400 */  addu       $v1, $v1, $a0
     /* 32FAAC 0042F92C 80180300 */  sll        $v1, $v1, 2
-    /* 32FAB0 0042F930 4C8C140C */  jal        func_00523130
+    /* 32FAB0 0042F930 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 32FAB4 0042F934 21204300 */   addu      $a0, $v0, $v1
     /* 32FAB8 0042F938 CC05048E */  lw         $a0, 0x5CC($s0)
     /* 32FABC 0042F93C 2D384000 */  daddu      $a3, $v0, $zero
@@ -451,7 +451,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FC38 0042FAB8 80180300 */  sll        $v1, $v1, 2
     /* 32FC3C 0042FABC 21186400 */  addu       $v1, $v1, $a0
     /* 32FC40 0042FAC0 80180300 */  sll        $v1, $v1, 2
-    /* 32FC44 0042FAC4 4C8C140C */  jal        func_00523130
+    /* 32FC44 0042FAC4 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 32FC48 0042FAC8 21204300 */   addu      $a0, $v0, $v1
     /* 32FC4C 0042FACC CC05048E */  lw         $a0, 0x5CC($s0)
     /* 32FC50 0042FAD0 1C004CC6 */  lwc1       $f12, 0x1C($s2)
@@ -692,7 +692,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FFB8 0042FE38 01000224 */  addiu      $v0, $zero, 0x1
     /* 32FFBC 0042FE3C 58006214 */  bne        $v1, $v0, .L0042FFA0
     /* 32FFC0 0042FE40 2D200002 */   daddu     $a0, $s0, $zero
-    /* 32FFC4 0042FE44 D057120C */  jal        func_00495F40
+    /* 32FFC4 0042FE44 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 32FFC8 0042FE48 00000000 */   nop
     /* 32FFCC 0042FE4C 54004014 */  bnez       $v0, .L0042FFA0
     /* 32FFD0 0042FE50 00000000 */   nop

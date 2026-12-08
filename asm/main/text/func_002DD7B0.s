@@ -163,7 +163,7 @@ glabel func_002DD7B0
   .L002DD9DC:
     /* 1DDB5C 002DD9DC 0000A0FF */  sd         $zero, 0x0($sp)
     /* 1DDB60 002DD9E0 00608244 */  mtc1       $v0, $f12
-    /* 1DDB64 002DD9E4 2401868F */  lw         $a2, %gp_rel(D_0066B314)($gp)
+    /* 1DDB64 002DD9E4 2401868F */  lw         $a2, %gp_rel(gpShadowExplosionTex)($gp)
     /* 1DDB68 002DD9E8 00688044 */  mtc1       $zero, $f13
     /* 1DDB6C 002DD9EC 2D200002 */  daddu      $a0, $s0, $zero
     /* 1DDB70 002DD9F0 00C0023C */  lui        $v0, (0xC0000000 >> 16)

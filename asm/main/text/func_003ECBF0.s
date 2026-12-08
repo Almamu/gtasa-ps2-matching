@@ -14,14 +14,14 @@ glabel func_003ECBF0
     /* 2ECD74 003ECBF4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2ECD78 003ECBF8 0000B07F */  sq         $s0, 0x0($sp)
     /* 2ECD7C 003ECBFC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2ECD80 003ECC00 B0780F0C */  jal        func_003DE2C0
+    /* 2ECD80 003ECC00 B0780F0C */  jal        __nw__6CEventFUi
     /* 2ECD84 003ECC04 20000424 */   addiu     $a0, $zero, 0x20
     /* 2ECD88 003ECC08 07004010 */  beqz       $v0, .L003ECC28
     /* 2ECD8C 003ECC0C 00000000 */   nop
     /* 2ECD90 003ECC10 1400058E */  lw         $a1, 0x14($s0)
     /* 2ECD94 003ECC14 1800068E */  lw         $a2, 0x18($s0)
     /* 2ECD98 003ECC18 1C00078E */  lw         $a3, 0x1C($s0)
-    /* 2ECD9C 003ECC1C C4980F0C */  jal        func_003E6310
+    /* 2ECD9C 003ECC1C C4980F0C */  jal        __ct__25CEventPedEnteredMyVehicleFPC4CPedPC8CVehiclei
     /* 2ECDA0 003ECC20 2D204000 */   daddu     $a0, $v0, $zero
     /* 2ECDA4 003ECC24 00000000 */  nop
   .L003ECC28:

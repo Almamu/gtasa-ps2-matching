@@ -10,7 +10,7 @@
 nonmatching func_00481280, 0x8
 
 glabel func_00481280
-    /* 381400 00481280 4CB90F08 */  j          func_003EE530
+    /* 381400 00481280 4CB90F08 */  j          IsRespondingToEvent__20CEventHandlerHistoryCFi
     /* 381404 00481284 38008424 */   addiu     $a0, $a0, 0x38
 endlabel func_00481280
     /* 381408 00481288 00000000 */  nop

@@ -26,7 +26,7 @@ glabel func_00190A40
     /* 90BF4 00190A74 3F140200 */  dsra32     $v0, $v0, 16
     /* 90BF8 00190A78 03004018 */  blez       $v0, .L00190A88
     /* 90BFC 00190A7C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 90C00 00190A80 B4780F0C */  jal        func_003DE2D0
+    /* 90C00 00190A80 B4780F0C */  jal        __dl__6CEventFPv
     /* 90C04 00190A84 00000000 */   nop
   .L00190A88:
     /* 90C08 00190A88 2D102002 */  daddu      $v0, $s1, $zero

@@ -74,7 +74,7 @@ glabel func_004DB820
   .L004DB908:
     /* 3DBA88 004DB908 1800C28E */  lw         $v0, 0x18($s6)
     /* 3DBA8C 004DB90C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3DBA90 004DB910 8C210F0C */  jal        func_003C8630
+    /* 3DBA90 004DB910 8C210F0C */  jal        LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 3DBA94 004DB914 21205500 */   addu      $a0, $v0, $s5
     /* 3DBA98 004DB918 2E0054A0 */  sb         $s4, 0x2E($v0)
     /* 3DBA9C 004DB91C 2D904000 */  daddu      $s2, $v0, $zero
@@ -215,7 +215,7 @@ glabel func_004DB820
     /* 3DBC90 004DBB10 00000000 */   nop
     /* 3DBC94 004DBB14 00000000 */  nop
   .L004DBB18:
-    /* 3DBC98 004DBB18 44210F0C */  jal        func_003C8510
+    /* 3DBC98 004DBB18 44210F0C */  jal        LoadObjectInstance__11CFileLoaderFPCc
     /* 3DBC9C 004DBB1C 00000000 */   nop
     /* 3DBCA0 004DBB20 2E0054A0 */  sb         $s4, 0x2E($v0)
     /* 3DBCA4 004DBB24 2D804000 */  daddu      $s0, $v0, $zero

@@ -12,7 +12,7 @@ nonmatching func_0059D080, 0x2B4
 glabel func_0059D080
     /* 49D200 0059D080 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 49D204 0059D084 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 49D208 0059D088 D823090C */  jal        func_00248F60
+    /* 49D208 0059D088 D823090C */  jal        GetPad__4CPadFi
     /* 49D20C 0059D08C 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D210 0059D090 1E004384 */  lh         $v1, 0x1E($v0)
     /* 49D214 0059D094 2B180300 */  sltu       $v1, $zero, $v1
@@ -28,7 +28,7 @@ glabel func_0059D080
     /* 49D238 0059D0B8 00000000 */   nop
     /* 49D23C 0059D0BC 00000000 */  nop
   .L0059D0C0:
-    /* 49D240 0059D0C0 D823090C */  jal        func_00248F60
+    /* 49D240 0059D0C0 D823090C */  jal        GetPad__4CPadFi
     /* 49D244 0059D0C4 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D248 0059D0C8 22004384 */  lh         $v1, 0x22($v0)
     /* 49D24C 0059D0CC 2B180300 */  sltu       $v1, $zero, $v1
@@ -44,7 +44,7 @@ glabel func_0059D080
     /* 49D270 0059D0F0 00000000 */   nop
     /* 49D274 0059D0F4 00000000 */  nop
   .L0059D0F8:
-    /* 49D278 0059D0F8 D823090C */  jal        func_00248F60
+    /* 49D278 0059D0F8 D823090C */  jal        GetPad__4CPadFi
     /* 49D27C 0059D0FC 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D280 0059D100 20004384 */  lh         $v1, 0x20($v0)
     /* 49D284 0059D104 2B180300 */  sltu       $v1, $zero, $v1
@@ -60,7 +60,7 @@ glabel func_0059D080
     /* 49D2A8 0059D128 00000000 */   nop
     /* 49D2AC 0059D12C 00000000 */  nop
   .L0059D130:
-    /* 49D2B0 0059D130 D823090C */  jal        func_00248F60
+    /* 49D2B0 0059D130 D823090C */  jal        GetPad__4CPadFi
     /* 49D2B4 0059D134 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D2B8 0059D138 1C004384 */  lh         $v1, 0x1C($v0)
     /* 49D2BC 0059D13C 2B180300 */  sltu       $v1, $zero, $v1
@@ -76,7 +76,7 @@ glabel func_0059D080
     /* 49D2E0 0059D160 00000000 */   nop
     /* 49D2E4 0059D164 00000000 */  nop
   .L0059D168:
-    /* 49D2E8 0059D168 D823090C */  jal        func_00248F60
+    /* 49D2E8 0059D168 D823090C */  jal        GetPad__4CPadFi
     /* 49D2EC 0059D16C 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D2F0 0059D170 10004384 */  lh         $v1, 0x10($v0)
     /* 49D2F4 0059D174 2B180300 */  sltu       $v1, $zero, $v1
@@ -92,7 +92,7 @@ glabel func_0059D080
     /* 49D318 0059D198 00000000 */   nop
     /* 49D31C 0059D19C 00000000 */  nop
   .L0059D1A0:
-    /* 49D320 0059D1A0 D823090C */  jal        func_00248F60
+    /* 49D320 0059D1A0 D823090C */  jal        GetPad__4CPadFi
     /* 49D324 0059D1A4 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D328 0059D1A8 12004384 */  lh         $v1, 0x12($v0)
     /* 49D32C 0059D1AC 2B180300 */  sltu       $v1, $zero, $v1
@@ -108,7 +108,7 @@ glabel func_0059D080
     /* 49D350 0059D1D0 00000000 */   nop
     /* 49D354 0059D1D4 00000000 */  nop
   .L0059D1D8:
-    /* 49D358 0059D1D8 D823090C */  jal        func_00248F60
+    /* 49D358 0059D1D8 D823090C */  jal        GetPad__4CPadFi
     /* 49D35C 0059D1DC 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D360 0059D1E0 14004384 */  lh         $v1, 0x14($v0)
     /* 49D364 0059D1E4 2B180300 */  sltu       $v1, $zero, $v1
@@ -124,7 +124,7 @@ glabel func_0059D080
     /* 49D388 0059D208 00000000 */   nop
     /* 49D38C 0059D20C 00000000 */  nop
   .L0059D210:
-    /* 49D390 0059D210 D823090C */  jal        func_00248F60
+    /* 49D390 0059D210 D823090C */  jal        GetPad__4CPadFi
     /* 49D394 0059D214 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D398 0059D218 16004384 */  lh         $v1, 0x16($v0)
     /* 49D39C 0059D21C 2B180300 */  sltu       $v1, $zero, $v1
@@ -140,7 +140,7 @@ glabel func_0059D080
     /* 49D3C0 0059D240 00000000 */   nop
     /* 49D3C4 0059D244 00000000 */  nop
   .L0059D248:
-    /* 49D3C8 0059D248 D823090C */  jal        func_00248F60
+    /* 49D3C8 0059D248 D823090C */  jal        GetPad__4CPadFi
     /* 49D3CC 0059D24C 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D3D0 0059D250 08004384 */  lh         $v1, 0x8($v0)
     /* 49D3D4 0059D254 2B180300 */  sltu       $v1, $zero, $v1
@@ -156,7 +156,7 @@ glabel func_0059D080
     /* 49D3F8 0059D278 00000000 */   nop
     /* 49D3FC 0059D27C 00000000 */  nop
   .L0059D280:
-    /* 49D400 0059D280 D823090C */  jal        func_00248F60
+    /* 49D400 0059D280 D823090C */  jal        GetPad__4CPadFi
     /* 49D404 0059D284 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D408 0059D288 0A004384 */  lh         $v1, 0xA($v0)
     /* 49D40C 0059D28C 2B180300 */  sltu       $v1, $zero, $v1
@@ -172,7 +172,7 @@ glabel func_0059D080
     /* 49D430 0059D2B0 00000000 */   nop
     /* 49D434 0059D2B4 00000000 */  nop
   .L0059D2B8:
-    /* 49D438 0059D2B8 D823090C */  jal        func_00248F60
+    /* 49D438 0059D2B8 D823090C */  jal        GetPad__4CPadFi
     /* 49D43C 0059D2BC 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D440 0059D2C0 0C004384 */  lh         $v1, 0xC($v0)
     /* 49D444 0059D2C4 2B180300 */  sltu       $v1, $zero, $v1
@@ -188,7 +188,7 @@ glabel func_0059D080
     /* 49D468 0059D2E8 00000000 */   nop
     /* 49D46C 0059D2EC 00000000 */  nop
   .L0059D2F0:
-    /* 49D470 0059D2F0 D823090C */  jal        func_00248F60
+    /* 49D470 0059D2F0 D823090C */  jal        GetPad__4CPadFi
     /* 49D474 0059D2F4 2D200000 */   daddu     $a0, $zero, $zero
     /* 49D478 0059D2F8 0E004384 */  lh         $v1, 0xE($v0)
     /* 49D47C 0059D2FC 2B180300 */  sltu       $v1, $zero, $v1

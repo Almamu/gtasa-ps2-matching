@@ -33,7 +33,7 @@ glabel func_004F78F0
     /* 3F7AC0 004F7940 0400A48E */  lw         $a0, 0x4($s5)
     /* 3F7AC4 004F7944 0C018010 */  beqz       $a0, .L004F7D78
     /* 3F7AC8 004F7948 08001626 */   addiu     $s6, $s0, 0x8
-    /* 3F7ACC 004F794C D057120C */  jal        func_00495F40
+    /* 3F7ACC 004F794C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 3F7AD0 004F7950 00000000 */   nop
     /* 3F7AD4 004F7954 76004010 */  beqz       $v0, .L004F7B30
     /* 3F7AD8 004F7958 2D204000 */   daddu     $a0, $v0, $zero
@@ -150,9 +150,9 @@ glabel func_004F78F0
     /* 3F7C84 004F7B04 04001026 */   addiu     $s0, $s0, 0x4
     /* 3F7C88 004F7B08 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3F7C8C 004F7B0C 2D20C002 */   daddu     $a0, $s6, $zero
-    /* 3F7C90 004F7B10 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 3F7C90 004F7B10 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 3F7C94 004F7B14 18000524 */  addiu      $a1, $zero, 0x18
-    /* 3F7C98 004F7B18 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 3F7C98 004F7B18 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 3F7C9C 004F7B1C 4410120C */  jal        func_00484110
     /* 3F7CA0 004F7B20 2D304000 */   daddu     $a2, $v0, $zero
     /* 3F7CA4 004F7B24 94000010 */  b          .L004F7D78
@@ -304,9 +304,9 @@ glabel func_004F78F0
     /* 3F7ED4 004F7D54 2D20C002 */   daddu     $a0, $s6, $zero
     /* 3F7ED8 004F7D58 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 3F7EDC 004F7D5C 00000000 */   nop
-    /* 3F7EE0 004F7D60 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 3F7EE0 004F7D60 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 3F7EE4 004F7D64 17000524 */  addiu      $a1, $zero, 0x17
-    /* 3F7EE8 004F7D68 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 3F7EE8 004F7D68 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 3F7EEC 004F7D6C 4410120C */  jal        func_00484110
     /* 3F7EF0 004F7D70 2D304000 */   daddu     $a2, $v0, $zero
     /* 3F7EF4 004F7D74 00000000 */  nop

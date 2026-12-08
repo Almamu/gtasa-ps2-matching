@@ -67,12 +67,8 @@
 class CPed;
 class CPlayerPed;
 class CVehicle;
-#ifdef GTA_PS2
-// Metrowerks, unlike MSVC, needs the complete type for SavedWeaponSlots
+// Metrowerks needs the complete type for SavedWeaponSlots
 #include "../Weapons/Weapon.h"
-#else
-class CWeapon;
-#endif
 
 class CGameLogic
 {

@@ -35,7 +35,7 @@ glabel func_001CB760
     /* CB938 001CB7B8 8400A2AF */   sw        $v0, 0x84($sp)
     /* CB93C 001CB7BC 00000000 */  nop
   .L001CB7C0:
-    /* CB940 001CB7C0 A0C38397 */  lhu        $v1, %gp_rel(D_00667590)($gp)
+    /* CB940 001CB7C0 A0C38397 */  lhu        $v1, %gp_rel(miLamppost1)($gp)
     /* CB944 001CB7C4 06006414 */  bne        $v1, $a0, .L001CB7E0
     /* CB948 001CB7C8 00000000 */   nop
     /* CB94C 001CB7CC 3E3F023C */  lui        $v0, (0x3F3E76C9 >> 16)
@@ -44,7 +44,7 @@ glabel func_001CB760
     /* CB958 001CB7D8 33000010 */  b          .L001CB8A8
     /* CB95C 001CB7DC 8000A2AF */   sw        $v0, 0x80($sp)
   .L001CB7E0:
-    /* CB960 001CB7E0 A4C38397 */  lhu        $v1, %gp_rel(D_00667594)($gp)
+    /* CB960 001CB7E0 A4C38397 */  lhu        $v1, %gp_rel(miLamppost2)($gp)
     /* CB964 001CB7E4 06006414 */  bne        $v1, $a0, .L001CB800
     /* CB968 001CB7E8 00000000 */   nop
     /* CB96C 001CB7EC 303D023C */  lui        $v0, (0x3D3020C5 >> 16)
@@ -53,7 +53,7 @@ glabel func_001CB760
     /* CB978 001CB7F8 2B000010 */  b          .L001CB8A8
     /* CB97C 001CB7FC 8000A2AF */   sw        $v0, 0x80($sp)
   .L001CB800:
-    /* CB980 001CB800 A8C38397 */  lhu        $v1, %gp_rel(D_00667598)($gp)
+    /* CB980 001CB800 A8C38397 */  lhu        $v1, %gp_rel(miLamppost3)($gp)
     /* CB984 001CB804 08006414 */  bne        $v1, $a0, .L001CB828
     /* CB988 001CB808 00000000 */   nop
     /* CB98C 001CB80C 923F033C */  lui        $v1, (0x3F924DD3 >> 16)

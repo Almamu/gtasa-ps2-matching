@@ -17,7 +17,7 @@ glabel func_0015AA00
     /* 5AB90 0015AA10 2D888000 */  daddu      $s1, $a0, $zero
     /* 5AB94 0015AA14 1800B6E7 */  swc1       $f22, 0x18($sp)
     /* 5AB98 0015AA18 1400B5E7 */  swc1       $f21, 0x14($sp)
-    /* 5AB9C 0015AA1C D4CA080C */  jal        func_00232B50
+    /* 5AB9C 0015AA1C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 5ABA0 0015AA20 1000B4E7 */   swc1      $f20, 0x10($sp)
     /* 5ABA4 0015AA24 2C00428C */  lw         $v0, 0x2C($v0)
     /* 5ABA8 0015AA28 1400238E */  lw         $v1, 0x14($s1)

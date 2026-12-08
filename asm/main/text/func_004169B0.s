@@ -21,7 +21,7 @@ glabel func_004169B0
     /* 316B50 004169D0 1000B07F */  sq         $s0, 0x10($sp)
     /* 316B54 004169D4 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 316B58 004169D8 F88194C7 */  lwc1       $f20, %gp_rel(D_006633E8)($gp)
-    /* 316B5C 004169DC D057120C */  jal        func_00495F40
+    /* 316B5C 004169DC D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 316B60 004169E0 2D980000 */   daddu     $s3, $zero, $zero
     /* 316B64 004169E4 2D904000 */  daddu      $s2, $v0, $zero
     /* 316B68 004169E8 3B004012 */  beqz       $s2, .L00416AD8

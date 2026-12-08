@@ -30,7 +30,7 @@ glabel func_00110E20
     /* 10FE4 00110E64 72E40D0C */  jal        RpClumpForAllAtomics
     /* 10FE8 00110E68 1C02A0AF */   sw        $zero, 0x21C($sp)
     /* 10FEC 00110E6C 1C02A28F */  lw         $v0, 0x21C($sp)
-    /* 10FF0 00110E70 10D20D0C */  jal        func_00374840
+    /* 10FF0 00110E70 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 10FF4 00110E74 1800448C */   lw        $a0, 0x18($v0)
     /* 10FF8 00110E78 1100053C */  lui        $a1, %hi(func_00110C50)
     /* 10FFC 00110E7C C000A2AF */  sw         $v0, 0xC0($sp)

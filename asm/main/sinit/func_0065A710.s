@@ -11,30 +11,30 @@ nonmatching func_0065A710, 0x7C
 
 glabel func_0065A710
     /* 55A890 0065A710 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 55A894 0065A714 8500043C */  lui        $a0, %hi(D_0084D620)
-    /* 55A898 0065A718 4A00053C */  lui        $a1, %hi(func_004A3E70)
+    /* 55A894 0065A714 8500043C */  lui        $a0, %hi(ms_userLists__18CScripted2dEffects)
+    /* 55A898 0065A718 4A00053C */  lui        $a1, %hi(__ct__15CEffectUserListFv)
     /* 55A89C 0065A71C 4A00063C */  lui        $a2, %hi(func_004A3E20)
     /* 55A8A0 0065A720 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 55A8A4 0065A724 20D68424 */  addiu      $a0, $a0, %lo(D_0084D620)
-    /* 55A8A8 0065A728 703EA524 */  addiu      $a1, $a1, %lo(func_004A3E70)
+    /* 55A8A4 0065A724 20D68424 */  addiu      $a0, $a0, %lo(ms_userLists__18CScripted2dEffects)
+    /* 55A8A8 0065A728 703EA524 */  addiu      $a1, $a1, %lo(__ct__15CEffectUserListFv)
     /* 55A8AC 0065A72C 203EC624 */  addiu      $a2, $a2, %lo(func_004A3E20)
     /* 55A8B0 0065A730 24000724 */  addiu      $a3, $zero, 0x24
     /* 55A8B4 0065A734 1859150C */  jal        __construct_array
     /* 55A8B8 0065A738 40000824 */   addiu     $t0, $zero, 0x40
-    /* 55A8BC 0065A73C 8500043C */  lui        $a0, %hi(D_0084DF20)
+    /* 55A8BC 0065A73C 8500043C */  lui        $a0, %hi(ms_effects__18CScripted2dEffects)
     /* 55A8C0 0065A740 4A00053C */  lui        $a1, %hi(func_004A3E10)
     /* 55A8C4 0065A744 40000724 */  addiu      $a3, $zero, 0x40
-    /* 55A8C8 0065A748 20DF8424 */  addiu      $a0, $a0, %lo(D_0084DF20)
+    /* 55A8C8 0065A748 20DF8424 */  addiu      $a0, $a0, %lo(ms_effects__18CScripted2dEffects)
     /* 55A8CC 0065A74C 103EA524 */  addiu      $a1, $a1, %lo(func_004A3E10)
     /* 55A8D0 0065A750 2D300000 */  daddu      $a2, $zero, $zero
     /* 55A8D4 0065A754 1859150C */  jal        __construct_array
     /* 55A8D8 0065A758 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 55A8DC 0065A75C 8500043C */  lui        $a0, %hi(D_0084EF20)
-    /* 55A8E0 0065A760 4A00053C */  lui        $a1, %hi(func_004A3030)
-    /* 55A8E4 0065A764 4A00063C */  lui        $a2, %hi(func_004A3080)
-    /* 55A8E8 0065A768 20EF8424 */  addiu      $a0, $a0, %lo(D_0084EF20)
-    /* 55A8EC 0065A76C 3030A524 */  addiu      $a1, $a1, %lo(func_004A3030)
-    /* 55A8F0 0065A770 8030C624 */  addiu      $a2, $a2, %lo(func_004A3080)
+    /* 55A8DC 0065A75C 8500043C */  lui        $a0, %hi(ms_effectPairs__18CScripted2dEffects)
+    /* 55A8E0 0065A760 4A00053C */  lui        $a1, %hi(__ct__20CScriptedEffectPairsFv)
+    /* 55A8E4 0065A764 4A00063C */  lui        $a2, %hi(__dt__20CScriptedEffectPairsFv)
+    /* 55A8E8 0065A768 20EF8424 */  addiu      $a0, $a0, %lo(ms_effectPairs__18CScripted2dEffects)
+    /* 55A8EC 0065A76C 3030A524 */  addiu      $a1, $a1, %lo(__ct__20CScriptedEffectPairsFv)
+    /* 55A8F0 0065A770 8030C624 */  addiu      $a2, $a2, %lo(__dt__20CScriptedEffectPairsFv)
     /* 55A8F4 0065A774 94000724 */  addiu      $a3, $zero, 0x94
     /* 55A8F8 0065A778 1859150C */  jal        __construct_array
     /* 55A8FC 0065A77C 40000824 */   addiu     $t0, $zero, 0x40

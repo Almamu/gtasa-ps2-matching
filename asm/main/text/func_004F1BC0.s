@@ -261,7 +261,7 @@ glabel func_004F1BC0
     /* 3F20D8 004F1F58 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3F20DC 004F1F5C 05004310 */  beq        $v0, $v1, .L004F1F74
     /* 3F20E0 004F1F60 414B4424 */   addiu     $a0, $v0, 0x4B41
-    /* 3F20E4 004F1F64 44050B0C */  jal        func_002C1510
+    /* 3F20E4 004F1F64 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3F20E8 004F1F68 68000524 */   addiu     $a1, $zero, 0x68
     /* 3F20EC 004F1F6C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3F20F0 004F1F70 01000424 */   addiu     $a0, $zero, 0x1

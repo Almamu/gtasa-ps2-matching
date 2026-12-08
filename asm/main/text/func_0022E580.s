@@ -81,10 +81,10 @@ glabel func_0022E580
     /* 12E804 0022E684 C4FE0C0C */  jal        RwFrameDestroy
     /* 12E808 0022E688 00000000 */   nop
     /* 12E80C 0022E68C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 12E810 0022E690 D0E40D0C */  jal        func_00379340
+    /* 12E810 0022E690 D0E40D0C */  jal        RpAtomicSetFrame
     /* 12E814 0022E694 2D280000 */   daddu     $a1, $zero, $zero
   .L0022E698:
-    /* 12E818 0022E698 F8E50D0C */  jal        func_003797E0
+    /* 12E818 0022E698 F8E50D0C */  jal        RpAtomicDestroy
     /* 12E81C 0022E69C 2D200002 */   daddu     $a0, $s0, $zero
   .L0022E6A0:
     /* 12E820 0022E6A0 41000010 */  b          .L0022E7A8

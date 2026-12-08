@@ -231,7 +231,7 @@ glabel func_002C09A0
     /* 1C0E34 002C0CB4 00000000 */  nop
   .L002C0CB8:
     /* 1C0E38 002C0CB8 22000486 */  lh         $a0, 0x22($s0)
-    /* 1C0E3C 002C0CBC 44050B0C */  jal        func_002C1510
+    /* 1C0E3C 002C0CBC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C0E40 002C0CC0 2D286002 */   daddu     $a1, $s3, $zero
     /* 1C0E44 002C0CC4 00000000 */  nop
   .L002C0CC8:

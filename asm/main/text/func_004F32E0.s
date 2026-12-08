@@ -40,7 +40,7 @@ glabel func_004F32E0
     /* 3F34C4 004F3344 00008484 */  lh         $a0, 0x0($a0)
     /* 3F34C8 004F3348 03008210 */  beq        $a0, $v0, .L004F3358
     /* 3F34CC 004F334C 28000524 */   addiu     $a1, $zero, 0x28
-    /* 3F34D0 004F3350 80070B0C */  jal        func_002C1E00
+    /* 3F34D0 004F3350 80070B0C */  jal        RequestVehicleUpgrade__10CStreamingFii
     /* 3F34D4 004F3354 00000000 */   nop
   .L004F3358:
     /* 3F34D8 004F3358 01005226 */  addiu      $s2, $s2, 0x1

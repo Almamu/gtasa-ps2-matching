@@ -87,7 +87,7 @@ glabel func_0017B010
     /* 7B298 0017B118 2D38C000 */  daddu      $a3, $a2, $zero
     /* 7B29C 0017B11C 2D48C000 */  daddu      $t1, $a2, $zero
     /* 7B2A0 0017B120 2D500000 */  daddu      $t2, $zero, $zero
-    /* 7B2A4 0017B124 34F8090C */  jal        func_0027E0D0
+    /* 7B2A4 0017B124 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 7B2A8 0017B128 2D58C000 */   daddu     $t3, $a2, $zero
     /* 7B2AC 0017B12C 1C004392 */  lbu        $v1, 0x1C($s2)
     /* 7B2B0 0017B130 FEFF0524 */  addiu      $a1, $zero, -0x2

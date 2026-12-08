@@ -102,8 +102,28 @@ code still in asm refers to. Inline copies and template instances (Metrowerks' b
 them) are matched too, by the first file found with them: the game has one copy of each, and the build makes that
 unit's the global definition over the others' weak ones. Template instances' names have their arguments in them
 (`vector<P4CPed,...>`), which neither splat nor a linker script takes: the build and auto-match rename them in each
-object (`mwobj.linker_name`: `vector_LT_P4CPed_CM_..._GT_`). Not matched yet: functions that call static functions,
-and functions under 4 instructions.
+object (`mwobj.linker_name`: `vector_LT_P4CPed_CM_..._GT_`).
+
+More of what a match needs is placed by address the same way: static functions (once their own code is the
+original's at the `jal`'s target), jump tables (compared with their entries relocated: the function's address plus
+each case's offset) and the literal pool's floats (`R_MIPS_LITERAL`, `$gp`-relative like small data). A file's
+constants are its own symbols, so an address the Metrowerks linker shares between files (merged literals) is
+placed by the first. Every `%hi`/`%lo` has to agree with the address it names (a member at another offset in the
+PS2's class shows there), and a match has to fill its asm file. Functions under 4 instructions are only matched
+where their name is known already (code calls them): short code is in too many places to find.
+
+The Metrowerks linker folds identical functions into one copy (every `CPool<...>::Flush` is at 0x301870): the
+other names are aliases, in `config/symbol_aliases.auto.txt`, which the linker script assigns (splat takes one
+name an address).
+
+`python tools/auto-match.py -v` says why each function found isn't matched, and `python tools/near-misses.py`
+lists the functions whose address is known but whose code doesn't match yet, closest first: one or two
+instructions off is usually a PS2 difference in the source (a field's signedness, a member's offset, an array's
+size). One to know: Metrowerks puts a class's vtable pointer where its first virtual function is declared, after
+the data members declared before it (MSVC always puts it first), so the game's offset for it says where the
+members were (`CEvent`'s came after its functions). Source changes for the PS2 go straight into `src/`.
+After changing a header, run `tools/auto-match.py` again before building: Metrowerks numbers a file's anonymous
+constants through everything it includes.
 
 The headers the PC sources need that the PS2 SDK doesn't provide, or provides only for gcc, are in `include/`:
 RenderWare 3.6's public API (`rwcore.h`, `rwplcore.h`, `rpworld.h`, the animation and skin plugins, written from

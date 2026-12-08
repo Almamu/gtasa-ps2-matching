@@ -146,7 +146,7 @@ glabel func_004DB3F0
   .L004DB5E0:
     /* 3DB760 004DB5E0 1800828E */  lw         $v0, 0x18($s4)
     /* 3DB764 004DB5E4 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3DB768 004DB5E8 8C210F0C */  jal        func_003C8630
+    /* 3DB768 004DB5E8 8C210F0C */  jal        LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 3DB76C 004DB5EC 21205600 */   addu      $a0, $v0, $s6
     /* 3DB770 004DB5F0 2E0051A0 */  sb         $s1, 0x2E($v0)
     /* 3DB774 004DB5F4 2DA84000 */  daddu      $s5, $v0, $zero
@@ -194,7 +194,7 @@ glabel func_004DB3F0
   .L004DB690:
     /* 3DB810 004DB690 3800828E */  lw         $v0, 0x38($s4)
     /* 3DB814 004DB694 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3DB818 004DB698 60210F0C */  jal        func_003C8580
+    /* 3DB818 004DB698 60210F0C */  jal        LoadCarGenerator__11CFileLoaderFP17CFileCarGeneratori
     /* 3DB81C 004DB69C 21205000 */   addu      $a0, $v0, $s0
     /* 3DB820 004DB6A0 10008286 */  lh         $v0, 0x10($s4)
     /* 3DB824 004DB6A4 01007326 */  addiu      $s3, $s3, 0x1
@@ -252,7 +252,7 @@ glabel func_004DB3F0
     /* 3DB8E8 004DB768 00000000 */   nop
     /* 3DB8EC 004DB76C 00000000 */  nop
   .L004DB770:
-    /* 3DB8F0 004DB770 44210F0C */  jal        func_003C8510
+    /* 3DB8F0 004DB770 44210F0C */  jal        LoadObjectInstance__11CFileLoaderFPCc
     /* 3DB8F4 004DB774 00000000 */   nop
     /* 3DB8F8 004DB778 2E0051A0 */  sb         $s1, 0x2E($v0)
     /* 3DB8FC 004DB77C 2D984000 */  daddu      $s3, $v0, $zero

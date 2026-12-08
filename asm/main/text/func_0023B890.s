@@ -12,13 +12,13 @@ nonmatching func_0023B890, 0x5C
 glabel func_0023B890
     /* 13BA10 0023B890 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 13BA14 0023B894 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 13BA18 0023B898 D823090C */  jal        func_00248F60
+    /* 13BA18 0023B898 D823090C */  jal        GetPad__4CPadFi
     /* 13BA1C 0023B89C 2D200000 */   daddu     $a0, $zero, $zero
     /* 13BA20 0023B8A0 D42A090C */  jal        func_0024AB50
     /* 13BA24 0023B8A4 2D204000 */   daddu     $a0, $v0, $zero
     /* 13BA28 0023B8A8 0C004014 */  bnez       $v0, .L0023B8DC
     /* 13BA2C 0023B8AC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 13BA30 0023B8B0 D823090C */  jal        func_00248F60
+    /* 13BA30 0023B8B0 D823090C */  jal        GetPad__4CPadFi
     /* 13BA34 0023B8B4 00000000 */   nop
     /* 13BA38 0023B8B8 14004384 */  lh         $v1, 0x14($v0)
     /* 13BA3C 0023B8BC 2B180300 */  sltu       $v1, $zero, $v1

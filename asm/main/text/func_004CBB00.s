@@ -177,7 +177,7 @@ glabel func_004CBB00
     /* 3CBEF4 004CBD74 9C0520E6 */  swc1       $f0, 0x59C($s1)
   .L004CBD78:
     /* 3CBEF8 004CBD78 50D08CC7 */  lwc1       $f12, %gp_rel(D_00668240)($gp)
-    /* 3CBEFC 004CBD7C 16ED140C */  jal        func_0053B458
+    /* 3CBEFC 004CBD7C 16ED140C */  jal        powf
     /* 3CBF00 004CBD80 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CBF04 004CBD84 140044C6 */  lwc1       $f4, 0x14($s2)
     /* 3CBF08 004CBD88 803F023C */  lui        $v0, (0x3F800000 >> 16)

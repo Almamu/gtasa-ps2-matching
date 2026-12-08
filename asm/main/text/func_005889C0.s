@@ -66,7 +66,7 @@ glabel func_005889C0
     /* 488C08 00588A88 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 488C0C 00588A8C 000082FC */  sd         $v0, 0x0($a0)
     /* 488C10 00588A90 080080E4 */  swc1       $f0, 0x8($a0)
-    /* 488C14 00588A94 34F8090C */  jal        func_0027E0D0
+    /* 488C14 00588A94 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 488C18 00588A98 0000A0FF */   sd        $zero, 0x0($sp)
     /* 488C1C 00588A9C 03004014 */  bnez       $v0, .L00588AAC
     /* 488C20 00588AA0 00000000 */   nop

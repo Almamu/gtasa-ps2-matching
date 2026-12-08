@@ -12,11 +12,11 @@ nonmatching func_002F3040, 0x34
 glabel func_002F3040
     /* 1F31C0 002F3040 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1F31C4 002F3044 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1F31C8 002F3048 F8D20B0C */  jal        func_002F4BE0
+    /* 1F31C8 002F3048 F8D20B0C */  jal        Update__18CMotionBlurStreaksFv
     /* 1F31CC 002F304C 00000000 */   nop
-    /* 1F31D0 002F3050 C8D20B0C */  jal        func_002F4B20
+    /* 1F31D0 002F3050 C8D20B0C */  jal        Update__13CBulletTracesFv
     /* 1F31D4 002F3054 00000000 */   nop
-    /* 1F31D8 002F3058 08E50B0C */  jal        func_002F9420
+    /* 1F31D8 002F3058 08E50B0C */  jal        Update__12CCheckpointsFv
     /* 1F31DC 002F305C 00000000 */   nop
     /* 1F31E0 002F3060 04DD0B0C */  jal        func_002F7410
     /* 1F31E4 002F3064 00000000 */   nop

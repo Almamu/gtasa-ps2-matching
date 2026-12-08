@@ -83,7 +83,7 @@ glabel func_002E9EC0
     /* 1EA148 002E9FC8 01001364 */   daddiu    $s3, $zero, 0x1
     /* 1EA14C 002E9FCC 00000000 */  nop
   .L002E9FD0:
-    /* 1EA150 002E9FD0 D4CA080C */  jal        func_00232B50
+    /* 1EA150 002E9FD0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1EA154 002E9FD4 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1EA158 002E9FD8 2C00528C */  lw         $s2, 0x2C($v0)
     /* 1EA15C 002E9FDC 00004386 */  lh         $v1, 0x0($s2)

@@ -15,7 +15,7 @@ glabel func_001111A0
     /* 11328 001111A8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 1132C 001111AC 1100053C */  lui        $a1, %hi(func_00111170)
     /* 11330 001111B0 1800848C */  lw         $a0, 0x18($a0)
-    /* 11334 001111B4 FEF10D0C */  jal        func_0037C7F8
+    /* 11334 001111B4 FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 11338 001111B8 7011A524 */   addiu     $a1, $a1, %lo(func_00111170)
     /* 1133C 001111BC 0000BFDF */  ld         $ra, 0x0($sp)
     /* 11340 001111C0 01000224 */  addiu      $v0, $zero, 0x1

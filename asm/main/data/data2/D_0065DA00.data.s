@@ -13,7 +13,7 @@ dlabel D_0065DA00
     /* 55DB8C 0065DA0C 20C03E00 */ .word func_003EC020
     /* 55DB90 0065DA10 30C03E00 */ .word func_003EC030
     /* 55DB94 0065DA14 40C03E00 */ .word func_003EC040
-    /* 55DB98 0065DA18 40F31300 */ .word func_0013F340
+    /* 55DB98 0065DA18 40F31300 */ .word Clone__22CEventEditableResponseCFv
     /* 55DB9C 0065DA1C C0AE3E00 */ .word func_003EAEC0
     /* 55DBA0 0065DA20 A0F31300 */ .word func_0013F3A0
     /* 55DBA4 0065DA24 A0063E00 */ .word IsCriminalEvent__13CEventGunShotCFv
@@ -23,7 +23,7 @@ dlabel D_0065DA00
     /* 55DBB4 0065DA34 00023E00 */ .word func_003E0200
     /* 55DBB8 0065DA38 C0C03E00 */ .word GetLocalSoundLevel__13CEventGunShotCFv
     /* 55DBBC 0065DA3C 20F41300 */ .word func_0013F420
-    /* 55DBC0 0065DA40 E0E23D00 */ .word func_003DE2E0
+    /* 55DBC0 0065DA40 E0E23D00 */ .word IsValid__6CEventCFP4CPed
     /* 55DBC4 0065DA44 A0C03E00 */ .word func_003EC0A0
     /* 55DBC8 0065DA48 50C03E00 */ .word func_003EC050
     /* 55DBCC 0065DA4C 00000000 */ .word 0x00000000

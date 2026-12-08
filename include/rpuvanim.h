@@ -4,4 +4,11 @@
 
 #include "rpworld.h"
 
+extern RwBool RpUVAnimPluginAttach(void);
+extern RwBool RpMaterialUVAnimExists(const RpMaterial *material);
+extern RpMaterial *RpMaterialUVAnimAddAnimTime(RpMaterial *material, RwReal deltaTime);
+extern RpMaterial *RpMaterialUVAnimApplyUpdate(RpMaterial *material);
+#include "rtdict.h"
+extern RtDictSchema _rpUVAnimDictSchema;
+
 #endif

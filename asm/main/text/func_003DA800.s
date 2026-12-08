@@ -48,7 +48,7 @@ glabel func_003DA800
     /* 2DAA08 003DA888 25104300 */  or         $v0, $v0, $v1
     /* 2DAA0C 003DA88C 3304A2A2 */  sb         $v0, 0x433($s5)
   .L003DA890:
-    /* 2DAA10 003DA890 D4CA080C */  jal        func_00232B50
+    /* 2DAA10 003DA890 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2DAA14 003DA894 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2DAA18 003DA898 2C00508C */  lw         $s0, 0x2C($v0)
     /* 2DAA1C 003DA89C 2DB84000 */  daddu      $s7, $v0, $zero
@@ -107,11 +107,11 @@ glabel func_003DA800
   .L003DA960:
     /* 2DAAE0 003DA960 04001286 */  lh         $s2, 0x4($s0)
     /* 2DAAE4 003DA964 2D208002 */  daddu      $a0, $s4, $zero
-    /* 2DAAE8 003DA968 D4CA080C */  jal        func_00232B50
+    /* 2DAAE8 003DA968 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2DAAEC 003DA96C 040000A6 */   sh        $zero, 0x4($s0)
     /* 2DAAF0 003DA970 2C00428C */  lw         $v0, 0x2C($v0)
     /* 2DAAF4 003DA974 04005184 */  lh         $s1, 0x4($v0)
-    /* 2DAAF8 003DA978 D4CA080C */  jal        func_00232B50
+    /* 2DAAF8 003DA978 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2DAAFC 003DA97C 2D208002 */   daddu     $a0, $s4, $zero
     /* 2DAB00 003DA980 2C00428C */  lw         $v0, 0x2C($v0)
     /* 2DAB04 003DA984 040040A4 */  sh         $zero, 0x4($v0)
@@ -127,7 +127,7 @@ glabel func_003DA800
   .L003DA9A8:
     /* 2DAB28 003DA9A8 1400828E */  lw         $v0, 0x14($s4)
     /* 2DAB2C 003DA9AC 2D208002 */  daddu      $a0, $s4, $zero
-    /* 2DAB30 003DA9B0 D4CA080C */  jal        func_00232B50
+    /* 2DAB30 003DA9B0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2DAB34 003DA9B4 B000A2AF */   sw        $v0, 0xB0($sp)
     /* 2DAB38 003DA9B8 B000A68F */  lw         $a2, 0xB0($sp)
     /* 2DAB3C 003DA9BC 2D20C003 */  daddu      $a0, $fp, $zero
@@ -144,7 +144,7 @@ glabel func_003DA800
   .L003DA9E8:
     /* 2DAB68 003DA9E8 05002006 */  bltz       $s1, .L003DAA00
     /* 2DAB6C 003DA9EC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2DAB70 003DA9F0 D4CA080C */  jal        func_00232B50
+    /* 2DAB70 003DA9F0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2DAB74 003DA9F4 00000000 */   nop
     /* 2DAB78 003DA9F8 2C00428C */  lw         $v0, 0x2C($v0)
     /* 2DAB7C 003DA9FC 040051A4 */  sh         $s1, 0x4($v0)

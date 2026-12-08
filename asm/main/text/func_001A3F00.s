@@ -28,7 +28,7 @@ glabel func_001A3F00
   .L001A3F38:
     /* A40B8 001A3F38 7000043C */  lui        $a0, %hi(D_006FE630)
     /* A40BC 001A3F3C 5C0700AE */  sw         $zero, 0x75C($s0)
-    /* A40C0 001A3F40 D069080C */  jal        func_0021A740
+    /* A40C0 001A3F40 D069080C */  jal        ClearPlayerWeaponMode__7CCameraFv
     /* A40C4 001A3F44 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* A40C8 001A3F48 BCFD040C */  jal        ClearCrossHair__14CWeaponEffectsFi
     /* A40CC 001A3F4C D805048E */   lw        $a0, 0x5D8($s0)

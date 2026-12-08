@@ -54,7 +54,7 @@ glabel func_0042DAA0
     /* 32DCB8 0042DB38 6804428C */  lw         $v0, 0x468($v0)
     /* 32DCBC 0042DB3C 2C005014 */  bne        $v0, $s0, .L0042DBF0
     /* 32DCC0 0042DB40 2D200002 */   daddu     $a0, $s0, $zero
-    /* 32DCC4 0042DB44 D057120C */  jal        func_00495F40
+    /* 32DCC4 0042DB44 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 32DCC8 0042DB48 00000000 */   nop
     /* 32DCCC 0042DB4C 2D984000 */  daddu      $s3, $v0, $zero
     /* 32DCD0 0042DB50 1A006012 */  beqz       $s3, .L0042DBBC
@@ -64,11 +64,11 @@ glabel func_0042DAA0
     /* 32DCE0 0042DB60 2D280002 */   daddu     $a1, $s0, $zero
     /* 32DCE4 0042DB64 14004010 */  beqz       $v0, .L0042DBB8
     /* 32DCE8 0042DB68 14000424 */   addiu     $a0, $zero, 0x14
-    /* 32DCEC 0042DB6C B0780F0C */  jal        func_003DE2C0
+    /* 32DCEC 0042DB6C B0780F0C */  jal        __nw__6CEventFUi
     /* 32DCF0 0042DB70 00000000 */   nop
     /* 32DCF4 0042DB74 06004010 */  beqz       $v0, .L0042DB90
     /* 32DCF8 0042DB78 2D904000 */   daddu     $s2, $v0, $zero
-    /* 32DCFC 0042DB7C 987B0F0C */  jal        func_003DEE60
+    /* 32DCFC 0042DB7C 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 32DD00 0042DB80 2D204002 */   daddu     $a0, $s2, $zero
     /* 32DD04 0042DB84 6600023C */  lui        $v0, %hi(D_0065E7E0)
     /* 32DD08 0042DB88 E0E74224 */  addiu      $v0, $v0, %lo(D_0065E7E0)

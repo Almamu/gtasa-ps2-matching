@@ -586,7 +586,7 @@ glabel func_00318A00
     /* 2193D0 00319250 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 2193D4 00319254 2D884000 */  daddu      $s1, $v0, $zero
     /* 2193D8 00319258 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2193DC 0031925C 14FE070C */  jal        func_001FF850
+    /* 2193DC 0031925C 14FE070C */  jal        GetCorrectPedModelIndexForEmergencyServiceType__14CRunningScriptFiPi
     /* 2193E0 00319260 B8E0C624 */   addiu     $a2, $a2, %lo(D_006FE0B8)
     /* 2193E4 00319264 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2193E8 00319268 06000224 */  addiu      $v0, $zero, 0x6

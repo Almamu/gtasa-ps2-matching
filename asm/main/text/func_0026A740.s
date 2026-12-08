@@ -119,7 +119,7 @@ glabel func_0026A740
     /* 16AA50 0026A8D0 DF008314 */  bne        $a0, $v1, .L0026AC50
     /* 16AA54 0026A8D4 00000000 */   nop
   .L0026A8D8:
-    /* 16AA58 0026A8D8 D4CA080C */  jal        func_00232B50
+    /* 16AA58 0026A8D8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 16AA5C 0026A8DC 2D206002 */   daddu     $a0, $s3, $zero
     /* 16AA60 0026A8E0 140043C4 */  lwc1       $f3, 0x14($v0)
     /* 16AA64 0026A8E4 1400628E */  lw         $v0, 0x14($s3)

@@ -88,7 +88,7 @@ glabel func_002A26A0
     /* 1A293C 002A27BC 00000000 */   nop
     /* 1A2940 002A27C0 45014010 */  beqz       $v0, .L002A2CD8
     /* 1A2944 002A27C4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1A2948 002A27C8 D823090C */  jal        func_00248F60
+    /* 1A2948 002A27C8 D823090C */  jal        GetPad__4CPadFi
     /* 1A294C 002A27CC 00000000 */   nop
     /* 1A2950 002A27D0 16004384 */  lh         $v1, 0x16($v0)
     /* 1A2954 002A27D4 08006010 */  beqz       $v1, .L002A27F8
@@ -113,7 +113,7 @@ glabel func_002A26A0
     /* 1A299C 002A281C 00000000 */   nop
     /* 1A29A0 002A2820 02000224 */  addiu      $v0, $zero, 0x2
     /* 1A29A4 002A2824 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1A29A8 002A2828 D823090C */  jal        func_00248F60
+    /* 1A29A8 002A2828 D823090C */  jal        GetPad__4CPadFi
     /* 1A29AC 002A282C C40A82AF */   sw        $v0, %gp_rel(D_0066BCB4)($gp)
     /* 1A29B0 002A2830 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 1A29B4 002A2834 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -122,7 +122,7 @@ glabel func_002A26A0
     /* 1A29C0 002A2840 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A29C4 002A2844 2D380000 */  daddu      $a3, $zero, $zero
     /* 1A29C8 002A2848 00016334 */  ori        $v1, $v1, 0x100
-    /* 1A29CC 002A284C 8C81080C */  jal        func_00220630
+    /* 1A29CC 002A284C 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A29D0 002A2850 6E0043A4 */   sh        $v1, 0x6E($v0)
     /* 1A29D4 002A2854 2040023C */  lui        $v0, (0x40200000 >> 16)
     /* 1A29D8 002A2858 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -156,7 +156,7 @@ glabel func_002A26A0
     /* 1A2A44 002A28C4 20EE090C */  jal        func_0027B880
     /* 1A2A48 002A28C8 8C00A0E7 */   swc1      $f0, 0x8C($sp)
     /* 1A2A4C 002A28CC 7C00043C */  lui        $a0, %hi(D_007C1888)
-    /* 1A2A50 002A28D0 74110B0C */  jal        func_002C45D0
+    /* 1A2A50 002A28D0 74110B0C */  jal        LoadSceneCollision__10CStreamingFRC7CVector
     /* 1A2A54 002A28D4 88188424 */   addiu     $a0, $a0, %lo(D_007C1888)
     /* 1A2A58 002A28D8 7C00043C */  lui        $a0, %hi(D_007C1888)
     /* 1A2A5C 002A28DC A4100B0C */  jal        func_002C4290
@@ -394,7 +394,7 @@ glabel func_002A26A0
     /* 1A2DCC 002A2C4C 08004010 */  beqz       $v0, .L002A2C70
     /* 1A2DD0 002A2C50 05000224 */   addiu     $v0, $zero, 0x5
     /* 1A2DD4 002A2C54 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1A2DD8 002A2C58 D823090C */  jal        func_00248F60
+    /* 1A2DD8 002A2C58 D823090C */  jal        GetPad__4CPadFi
     /* 1A2DDC 002A2C5C C40A82AF */   sw        $v0, %gp_rel(D_0066BCB4)($gp)
     /* 1A2DE0 002A2C60 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 1A2DE4 002A2C64 FFFE6330 */  andi       $v1, $v1, 0xFEFF
@@ -405,7 +405,7 @@ glabel func_002A26A0
     /* 1A2DF4 002A2C74 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1A2DF8 002A2C78 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A2DFC 002A2C7C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A2E00 002A2C80 8C81080C */  jal        func_00220630
+    /* 1A2E00 002A2C80 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A2E04 002A2C84 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A2E08 002A2C88 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
     /* 1A2E0C 002A2C8C 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -423,7 +423,7 @@ glabel func_002A26A0
     /* 1A2E38 002A2CB8 2B086400 */  sltu       $at, $v1, $a0
     /* 1A2E3C 002A2CBC 06002010 */  beqz       $at, .L002A2CD8
     /* 1A2E40 002A2CC0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1A2E44 002A2CC4 D823090C */  jal        func_00248F60
+    /* 1A2E44 002A2CC4 D823090C */  jal        GetPad__4CPadFi
     /* 1A2E48 002A2CC8 C40A80AF */   sw        $zero, %gp_rel(D_0066BCB4)($gp)
     /* 1A2E4C 002A2CCC 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 1A2E50 002A2CD0 FFFE6330 */  andi       $v1, $v1, 0xFEFF

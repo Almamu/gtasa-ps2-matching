@@ -60,7 +60,7 @@ glabel func_00246140
     /* 14636C 002461EC 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 146370 002461F0 2D280000 */  daddu      $a1, $zero, $zero
     /* 146374 002461F4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 146378 002461F8 8C81080C */  jal        func_00220630
+    /* 146378 002461F8 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 14637C 002461FC 2D380000 */   daddu     $a3, $zero, $zero
     /* 146380 00246200 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 146384 00246204 2D280000 */  daddu      $a1, $zero, $zero
@@ -101,10 +101,10 @@ glabel func_00246140
     /* 146408 00246288 2C00A0A3 */   sb        $zero, 0x2C($sp)
     /* 14640C 0024628C 00000000 */  nop
   .L00246290:
-    /* 146410 00246290 00018493 */  lbu        $a0, %gp_rel(D_0066B2F0)($gp)
-    /* 146414 00246294 04018393 */  lbu        $v1, %gp_rel(D_0066B2F4)($gp)
+    /* 146410 00246290 00018493 */  lbu        $a0, %gp_rel(FadeRed__5CDraw)($gp)
+    /* 146414 00246294 04018393 */  lbu        $v1, %gp_rel(FadeGreen__5CDraw)($gp)
     /* 146418 00246298 2A080001 */  slt        $at, $t0, $zero
-    /* 14641C 0024629C 08018293 */  lbu        $v0, %gp_rel(D_0066B2F8)($gp)
+    /* 14641C 0024629C 08018293 */  lbu        $v0, %gp_rel(FadeBlue__5CDraw)($gp)
     /* 146420 002462A0 18208800 */  mult       $a0, $a0, $t0
     /* 146424 002462A4 18186870 */  mult1      $v1, $v1, $t0
     /* 146428 002462A8 18104870 */  mult1      $v0, $v0, $t0

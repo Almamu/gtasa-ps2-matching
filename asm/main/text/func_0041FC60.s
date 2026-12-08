@@ -23,7 +23,7 @@ glabel func_0041FC60
     /* 31FE08 0041FC88 0000B07F */  sq         $s0, 0x0($sp)
     /* 31FE0C 0041FC8C 0C00828C */  lw         $v0, 0xC($a0)
     /* 31FE10 0041FC90 0400448C */  lw         $a0, 0x4($v0)
-    /* 31FE14 0041FC94 9C8C120C */  jal        func_004A3270
+    /* 31FE14 0041FC94 9C8C120C */  jal        GetEffectPairs__18CScripted2dEffectsFPC9C2dEffect
     /* 31FE18 0041FC98 2DA8A000 */   daddu     $s5, $a1, $zero
     /* 31FE1C 0041FC9C 0000438C */  lw         $v1, 0x0($v0)
     /* 31FE20 0041FCA0 3D006018 */  blez       $v1, .L0041FD98
@@ -54,12 +54,12 @@ glabel func_0041FC60
     /* 31FE78 0041FCF8 00000000 */   nop
     /* 31FE7C 0041FCFC C0870E0C */  jal        func_003A1F00
     /* 31FE80 0041FD00 00000000 */   nop
-    /* 31FE84 0041FD04 8500033C */  lui        $v1, %hi(D_0084DF20)
+    /* 31FE84 0041FD04 8500033C */  lui        $v1, %hi(ms_effects__18CScripted2dEffects)
     /* 31FE88 0041FD08 80211000 */  sll        $a0, $s0, 6
-    /* 31FE8C 0041FD0C 20DF6324 */  addiu      $v1, $v1, %lo(D_0084DF20)
+    /* 31FE8C 0041FD0C 20DF6324 */  addiu      $v1, $v1, %lo(ms_effects__18CScripted2dEffects)
     /* 31FE90 0041FD10 2D300000 */  daddu      $a2, $zero, $zero
     /* 31FE94 0041FD14 21286400 */  addu       $a1, $v1, $a0
-    /* 31FE98 0041FD18 208F0E0C */  jal        func_003A3C80
+    /* 31FE98 0041FD18 208F0E0C */  jal        GetPedUsingEffect__20CPedAttractorManagerFPC9C2dEffectPC7CEntity
     /* 31FE9C 0041FD1C 2D204000 */   daddu     $a0, $v0, $zero
     /* 31FEA0 0041FD20 2D884000 */  daddu      $s1, $v0, $zero
     /* 31FEA4 0041FD24 18002012 */  beqz       $s1, .L0041FD88

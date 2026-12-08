@@ -39,7 +39,7 @@ glabel func_00136640
     /* 36828 001366A8 2D384002 */  daddu      $a3, $s2, $zero
     /* 3682C 001366AC 2D500000 */  daddu      $t2, $zero, $zero
     /* 36830 001366B0 01004230 */  andi       $v0, $v0, 0x1
-    /* 36834 001366B4 64890F0C */  jal        func_003E2590
+    /* 36834 001366B4 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 36838 001366B8 2B580200 */   sltu      $t3, $zero, $v0
     /* 3683C 001366BC 800581C6 */  lwc1       $f1, 0x580($s4)
     /* 36840 001366C0 00008044 */  mtc1       $zero, $f0

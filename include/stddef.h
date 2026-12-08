@@ -5,6 +5,12 @@
 
 typedef unsigned int size_t;
 typedef int ptrdiff_t;
+/* MSVC's <stddef.h> has these too, which the PC sources rely on */
+#ifndef _UINTPTR_T_DEFINED
+#define _UINTPTR_T_DEFINED
+typedef signed int intptr_t;
+typedef unsigned int uintptr_t;
+#endif
 #ifndef __cplusplus
 typedef unsigned short wchar_t;
 #endif

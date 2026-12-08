@@ -155,25 +155,25 @@ glabel func_00213B30
   .L00213D48:
     /* 113EC8 00213D48 2D200000 */  daddu      $a0, $zero, $zero
   .L00213D4C:
-    /* 113ECC 00213D4C D823090C */  jal        func_00248F60
+    /* 113ECC 00213D4C D823090C */  jal        GetPad__4CPadFi
     /* 113ED0 00213D50 00000000 */   nop
     /* 113ED4 00213D54 5825090C */  jal        func_00249560
     /* 113ED8 00213D58 2D204000 */   daddu     $a0, $v0, $zero
     /* 113EDC 00213D5C 19004014 */  bnez       $v0, .L00213DC4
     /* 113EE0 00213D60 2D200000 */   daddu     $a0, $zero, $zero
-    /* 113EE4 00213D64 D823090C */  jal        func_00248F60
+    /* 113EE4 00213D64 D823090C */  jal        GetPad__4CPadFi
     /* 113EE8 00213D68 00000000 */   nop
     /* 113EEC 00213D6C 7C25090C */  jal        func_002495F0
     /* 113EF0 00213D70 2D204000 */   daddu     $a0, $v0, $zero
     /* 113EF4 00213D74 13004014 */  bnez       $v0, .L00213DC4
     /* 113EF8 00213D78 2D200000 */   daddu     $a0, $zero, $zero
-    /* 113EFC 00213D7C D823090C */  jal        func_00248F60
+    /* 113EFC 00213D7C D823090C */  jal        GetPad__4CPadFi
     /* 113F00 00213D80 00000000 */   nop
     /* 113F04 00213D84 0825090C */  jal        func_00249420
     /* 113F08 00213D88 2D204000 */   daddu     $a0, $v0, $zero
     /* 113F0C 00213D8C 0D004014 */  bnez       $v0, .L00213DC4
     /* 113F10 00213D90 2D200000 */   daddu     $a0, $zero, $zero
-    /* 113F14 00213D94 D823090C */  jal        func_00248F60
+    /* 113F14 00213D94 D823090C */  jal        GetPad__4CPadFi
     /* 113F18 00213D98 00000000 */   nop
     /* 113F1C 00213D9C 3025090C */  jal        func_002494C0
     /* 113F20 00213DA0 2D204000 */   daddu     $a0, $v0, $zero

@@ -218,7 +218,7 @@ glabel func_001CBEE0
     /* CC370 001CC1F0 3D010010 */  b          .L001CC6E8
     /* CC374 001CC1F4 00000000 */   nop
   .L001CC1F8:
-    /* CC378 001CC1F8 80B1050C */  jal        func_0016C600
+    /* CC378 001CC1F8 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* CC37C 001CC1FC 2D202002 */   daddu     $a0, $s1, $zero
     /* CC380 001CC200 03004010 */  beqz       $v0, .L001CC210
     /* CC384 001CC204 00000000 */   nop
@@ -371,7 +371,7 @@ glabel func_001CBEE0
     /* CC5A8 001CC428 00000000 */   nop
     /* CC5AC 001CC42C 00000000 */  nop
   .L001CC430:
-    /* CC5B0 001CC430 80B1050C */  jal        func_0016C600
+    /* CC5B0 001CC430 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* CC5B4 001CC434 2D202002 */   daddu     $a0, $s1, $zero
     /* CC5B8 001CC438 03004010 */  beqz       $v0, .L001CC448
     /* CC5BC 001CC43C 00000000 */   nop

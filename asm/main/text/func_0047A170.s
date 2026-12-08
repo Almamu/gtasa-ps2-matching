@@ -124,11 +124,11 @@ glabel func_0047A170
     /* 37A490 0047A310 07000324 */  addiu      $v1, $zero, 0x7
     /* 37A494 0047A314 08008314 */  bne        $a0, $v1, .L0047A338
     /* 37A498 0047A318 2D206002 */   daddu     $a0, $s3, $zero
-    /* 37A49C 0047A31C AC8C120C */  jal        func_004A32B0
+    /* 37A49C 0047A31C AC8C120C */  jal        GetIndex__18CScripted2dEffectsFPC9C2dEffect
     /* 37A4A0 0047A320 00000000 */   nop
-    /* 37A4A4 0047A324 8500033C */  lui        $v1, %hi(D_00851460)
+    /* 37A4A4 0047A324 8500033C */  lui        $v1, %hi(ms_radii__18CScripted2dEffects)
     /* 37A4A8 0047A328 80200200 */  sll        $a0, $v0, 2
-    /* 37A4AC 0047A32C 60146324 */  addiu      $v1, $v1, %lo(D_00851460)
+    /* 37A4AC 0047A32C 60146324 */  addiu      $v1, $v1, %lo(ms_radii__18CScripted2dEffects)
     /* 37A4B0 0047A330 21186400 */  addu       $v1, $v1, $a0
     /* 37A4B4 0047A334 000061C4 */  lwc1       $f1, 0x0($v1)
   .L0047A338:

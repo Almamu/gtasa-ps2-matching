@@ -67,7 +67,7 @@ glabel func_0030D3E0
     /* 20D638 0030D4B8 8F020010 */  b          .L0030DEF8
     /* 20D63C 0030D4BC 00000000 */   nop
   .L0030D4C0:
-    /* 20D640 0030D4C0 D823090C */  jal        func_00248F60
+    /* 20D640 0030D4C0 D823090C */  jal        GetPad__4CPadFi
     /* 20D644 0030D4C4 2D200000 */   daddu     $a0, $zero, $zero
     /* 20D648 0030D4C8 6A004294 */  lhu        $v0, 0x6A($v0)
     /* 20D64C 0030D4CC 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -160,7 +160,7 @@ glabel func_0030D3E0
     /* 20D788 0030D608 9000A527 */  addiu      $a1, $sp, 0x90
     /* 20D78C 0030D60C 80DC070C */  jal        func_001F7200
     /* 20D790 0030D610 08000624 */   addiu     $a2, $zero, 0x8
-    /* 20D794 0030D614 608F0B0C */  jal        func_002E3D80
+    /* 20D794 0030D614 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 20D798 0030D618 9000A427 */   addiu     $a0, $sp, 0x90
     /* 20D79C 0030D61C 3C140200 */  dsll32     $v0, $v0, 16
     /* 20D7A0 0030D620 3F140200 */  dsra32     $v0, $v0, 16
@@ -299,7 +299,7 @@ glabel func_0030D3E0
     /* 20D980 0030D800 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 20D984 0030D804 04002426 */   addiu     $a0, $s1, 0x4
   .L0030D808:
-    /* 20D988 0030D808 1CBD080C */  jal        func_0022F470
+    /* 20D988 0030D808 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 20D98C 0030D80C 2D202002 */   daddu     $a0, $s1, $zero
     /* 20D990 0030D810 0000198E */  lw         $t9, 0x0($s0)
     /* 20D994 0030D814 1400398F */  lw         $t9, 0x14($t9)
@@ -364,7 +364,7 @@ glabel func_0030D3E0
     /* 20DA6C 0030D8EC B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
     /* 20DA70 0030D8F0 05004010 */  beqz       $v0, .L0030D908
     /* 20DA74 0030D8F4 7000043C */   lui       $a0, %hi(D_006FE630)
-    /* 20DA78 0030D8F8 3C82080C */  jal        func_002208F0
+    /* 20DA78 0030D8F8 3C82080C */  jal        SetWideScreenOn__7CCameraFv
     /* 20DA7C 0030D8FC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 20DA80 0030D900 05000010 */  b          .L0030D918
     /* 20DA84 0030D904 00000000 */   nop
@@ -774,7 +774,7 @@ glabel func_0030D3E0
     /* 20E040 0030DEC0 9000A527 */  addiu      $a1, $sp, 0x90
     /* 20E044 0030DEC4 80DC070C */  jal        func_001F7200
     /* 20E048 0030DEC8 08000624 */   addiu     $a2, $zero, 0x8
-    /* 20E04C 0030DECC 608F0B0C */  jal        func_002E3D80
+    /* 20E04C 0030DECC 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 20E050 0030DED0 9000A427 */   addiu     $a0, $sp, 0x90
     /* 20E054 0030DED4 3C140200 */  dsll32     $v0, $v0, 16
     /* 20E058 0030DED8 3F140200 */  dsra32     $v0, $v0, 16

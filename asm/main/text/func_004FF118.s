@@ -18,7 +18,7 @@ glabel func_004FF118
     /* 3FF2AC 004FF12C 2D88A000 */  daddu      $s1, $a1, $zero
     /* 3FF2B0 004FF130 0000BFFF */  sd         $ra, 0x0($sp)
     /* 3FF2B4 004FF134 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3FF2B8 004FF138 36DF0C0C */  jal        func_00337CD8
+    /* 3FF2B8 004FF138 36DF0C0C */  jal        RwStreamWrite
     /* 3FF2BC 004FF13C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3FF2C0 004FF140 07004010 */  beqz       $v0, .L004FF160
     /* 3FF2C4 004FF144 20000526 */   addiu     $a1, $s0, 0x20

@@ -15,7 +15,7 @@ glabel func_0045DE40
     /* 35DFC8 0045DE48 1000B17F */  sq         $s1, 0x10($sp)
     /* 35DFCC 0045DE4C 2D888000 */  daddu      $s1, $a0, $zero
     /* 35DFD0 0045DE50 0000B07F */  sq         $s0, 0x0($sp)
-    /* 35DFD4 0045DE54 B0780F0C */  jal        func_003DE2C0
+    /* 35DFD4 0045DE54 B0780F0C */  jal        __nw__6CEventFUi
     /* 35DFD8 0045DE58 18000424 */   addiu     $a0, $zero, 0x18
     /* 35DFDC 0045DE5C 08004010 */  beqz       $v0, .L0045DE80
     /* 35DFE0 0045DE60 2D804000 */   daddu     $s0, $v0, $zero

@@ -159,7 +159,7 @@ glabel func_0088DA90
     /* 334 0088DCB4 000060AC */  sw         $zero, 0x0($v1)
     /* 338 0088DCB8 CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     /* 33C 0088DCBC 00608244 */  mtc1       $v0, $f12
-    /* 340 0088DCC0 A881080C */  jal        func_002206A0
+    /* 340 0088DCC0 A881080C */  jal        SetNearClipScript__7CCameraFf
     /* 344 0088DCC4 040060AC */   sw        $zero, 0x4($v1)
     /* 348 0088DCC8 10AE0B0C */  jal        func_002EB840
     /* 34C 0088DCCC 2D200000 */   daddu     $a0, $zero, $zero
@@ -193,7 +193,7 @@ glabel func_0088DA90
     /* 3B4 0088DD34 25104300 */  or         $v0, $v0, $v1
     /* 3B8 0088DD38 609E060C */  jal        func_001A7980
     /* 3BC 0088DD3C 1C0022A2 */   sb        $v0, 0x1C($s1)
-    /* 3C0 0088DD40 D823090C */  jal        func_00248F60
+    /* 3C0 0088DD40 D823090C */  jal        GetPad__4CPadFi
     /* 3C4 0088DD44 2D200000 */   daddu     $a0, $zero, $zero
     /* 3C8 0088DD48 6E004694 */  lhu        $a2, 0x6E($v0)
     /* 3CC 0088DD4C 1C46033C */  lui        $v1, (0x461C4000 >> 16)
@@ -228,7 +228,7 @@ glabel func_0088DA90
     /* 43C 0088DDBC DC05A2AF */  sw         $v0, 0x5DC($sp)
     /* 440 0088DDC0 C01A0300 */  sll        $v1, $v1, 11
     /* 444 0088DDC4 DC05A48F */  lw         $a0, 0x5DC($sp)
-    /* 448 0088DDC8 8006040C */  jal        func_00101A00
+    /* 448 0088DDC8 8006040C */  jal        __nwa__FUi
     /* 44C 0088DDCC D805A3AF */   sw        $v1, 0x5D8($sp)
     /* 450 0088DDD0 8900063C */  lui        $a2, %hi(D_00893AC0)
     /* 454 0088DDD4 2DB84000 */  daddu      $s7, $v0, $zero
@@ -849,7 +849,7 @@ glabel func_0088DA90
     /* D68 0088E6E8 A005A28F */  lw         $v0, 0x5A0($sp)
     /* D6C 0088E6EC 000022AE */  sw         $v0, 0x0($s1)
     /* D70 0088E6F0 0000248E */  lw         $a0, 0x0($s1)
-    /* D74 0088E6F4 44050B0C */  jal        func_002C1510
+    /* D74 0088E6F4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* D78 0088E6F8 70000524 */   addiu     $a1, $zero, 0x70
     /* D7C 0088E6FC 24000010 */  b          .L0088E790
     /* D80 0088E700 00000000 */   nop

@@ -27,7 +27,7 @@ glabel func_00332E50
     /* 233008 00332E88 1000BFFF */  sd         $ra, 0x10($sp)
     /* 23300C 00332E8C 2D28A003 */  daddu      $a1, $sp, $zero
     /* 233010 00332E90 0800A2AF */  sw         $v0, 0x8($sp)
-    /* 233014 00332E94 36DF0C0C */  jal        func_00337CD8
+    /* 233014 00332E94 36DF0C0C */  jal        RwStreamWrite
     /* 233018 00332E98 0C000624 */   addiu     $a2, $zero, 0xC
     /* 23301C 00332E9C 1000BFDF */  ld         $ra, 0x10($sp)
     /* 233020 00332EA0 0800E003 */  jr         $ra

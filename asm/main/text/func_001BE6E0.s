@@ -28,7 +28,7 @@ glabel func_001BE6E0
     /* BE89C 001BE71C 880380AF */   sw        $zero, %gp_rel(D_0066B578)($gp)
     /* BE8A0 001BE720 00008244 */  mtc1       $v0, $f0
     /* BE8A4 001BE724 1644033C */  lui        $v1, (0x44160000 >> 16)
-    /* BE8A8 001BE728 6A00103C */  lui        $s0, %hi(D_006A27E0)
+    /* BE8A8 001BE728 6A00103C */  lui        $s0, %hi(m_LoadedGangCars__11CPopulation)
     /* BE8AC 001BE72C 004F043C */  lui        $a0, (0x4F000000 >> 16)
     /* BE8B0 001BE730 A0008046 */  cvt.s.w    $f2, $f0
     /* BE8B4 001BE734 01000224 */  addiu      $v0, $zero, 0x1
@@ -37,7 +37,7 @@ glabel func_001BE6E0
     /* BE8C0 001BE740 02000224 */  addiu      $v0, $zero, 0x2
     /* BE8C4 001BE744 980380A3 */  sb         $zero, %gp_rel(D_0066B588)($gp)
     /* BE8C8 001BE748 A00380AF */  sw         $zero, %gp_rel(D_0066B590)($gp)
-    /* BE8CC 001BE74C E0271026 */  addiu      $s0, $s0, %lo(D_006A27E0)
+    /* BE8CC 001BE74C E0271026 */  addiu      $s0, $s0, %lo(m_LoadedGangCars__11CPopulation)
     /* BE8D0 001BE750 A40380AF */  sw         $zero, %gp_rel(D_0066B594)($gp)
     /* BE8D4 001BE754 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
     /* BE8D8 001BE758 00008444 */  mtc1       $a0, $f0
@@ -49,22 +49,22 @@ glabel func_001BE6E0
     /* BE8F0 001BE770 900380E7 */  swc1       $f0, %gp_rel(D_0066B580)($gp)
     /* BE8F4 001BE774 00000000 */  nop
   .L001BE778:
-    /* BE8F8 001BE778 14C0060C */  jal        func_001B0050
+    /* BE8F8 001BE778 14C0060C */  jal        Clear__15CLoadedCarGroupFv
     /* BE8FC 001BE77C 2D200002 */   daddu     $a0, $s0, $zero
     /* BE900 001BE780 01003126 */  addiu      $s1, $s1, 0x1
     /* BE904 001BE784 2E001026 */  addiu      $s0, $s0, 0x2E
     /* BE908 001BE788 0B00222A */  slti       $v0, $s1, 0xB
     /* BE90C 001BE78C FAFF4014 */  bnez       $v0, .L001BE778
     /* BE910 001BE790 00000000 */   nop
-    /* BE914 001BE794 6A00043C */  lui        $a0, %hi(D_006A29E0)
-    /* BE918 001BE798 14C0060C */  jal        func_001B0050
-    /* BE91C 001BE79C E0298424 */   addiu     $a0, $a0, %lo(D_006A29E0)
-    /* BE920 001BE7A0 6A00043C */  lui        $a0, %hi(D_006A2A10)
-    /* BE924 001BE7A4 14C0060C */  jal        func_001B0050
-    /* BE928 001BE7A8 102A8424 */   addiu     $a0, $a0, %lo(D_006A2A10)
-    /* BE92C 001BE7AC 6A00043C */  lui        $a0, %hi(D_006A2A40)
-    /* BE930 001BE7B0 14C0060C */  jal        func_001B0050
-    /* BE934 001BE7B4 402A8424 */   addiu     $a0, $a0, %lo(D_006A2A40)
+    /* BE914 001BE794 6A00043C */  lui        $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
+    /* BE918 001BE798 14C0060C */  jal        Clear__15CLoadedCarGroupFv
+    /* BE91C 001BE79C E0298424 */   addiu     $a0, $a0, %lo(m_AppropriateLoadedCars__11CPopulation)
+    /* BE920 001BE7A0 6A00043C */  lui        $a0, %hi(m_InAppropriateLoadedCars__11CPopulation)
+    /* BE924 001BE7A4 14C0060C */  jal        Clear__15CLoadedCarGroupFv
+    /* BE928 001BE7A8 102A8424 */   addiu     $a0, $a0, %lo(m_InAppropriateLoadedCars__11CPopulation)
+    /* BE92C 001BE7AC 6A00043C */  lui        $a0, %hi(m_LoadedBoats__11CPopulation)
+    /* BE930 001BE7B0 14C0060C */  jal        Clear__15CLoadedCarGroupFv
+    /* BE934 001BE7B4 402A8424 */   addiu     $a0, $a0, %lo(m_LoadedBoats__11CPopulation)
     /* BE938 001BE7B8 2000BFDF */  ld         $ra, 0x20($sp)
     /* BE93C 001BE7BC 1000B17B */  lq         $s1, 0x10($sp)
     /* BE940 001BE7C0 0000B07B */  lq         $s0, 0x0($sp)

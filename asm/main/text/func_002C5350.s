@@ -86,7 +86,7 @@ glabel func_002C5350
     /* 1C55D8 002C5458 0249012A */   slti      $at, $s0, 0x4902
     /* 1C55DC 002C545C 0E002010 */  beqz       $at, .L002C5498
     /* 1C55E0 002C5460 18C50426 */   addiu     $a0, $s0, -0x3AE8
-    /* 1C55E4 002C5464 BC050C0C */  jal        func_003016F0
+    /* 1C55E4 002C5464 BC050C0C */  jal        GetNumRefs__9CTxdStoreFi
     /* 1C55E8 002C5468 00000000 */   nop
     /* 1C55EC 002C546C 2A004014 */  bnez       $v0, .L002C5518
     /* 1C55F0 002C5470 18C50426 */   addiu     $a0, $s0, -0x3AE8
@@ -165,7 +165,7 @@ glabel func_002C5350
   .L002C5574:
     /* 1C56F4 002C5574 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 1C56F8 002C5578 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1C56FC 002C557C 2C71080C */  jal        func_0021C4B0
+    /* 1C56FC 002C557C 2C71080C */  jal        CalculateGroundHeight__7CCameraFUi
     /* 1C5700 002C5580 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 1C5704 002C5584 080002C6 */  lwc1       $f2, 0x8($s0)
     /* 1C5708 002C5588 4842023C */  lui        $v0, (0x42480000 >> 16)
@@ -187,9 +187,9 @@ glabel func_002C5350
     /* 1C5748 002C55C8 01000224 */   addiu     $v0, $zero, 0x1
     /* 1C574C 002C55CC 00000000 */  nop
   .L002C55D0:
-    /* 1C5750 002C55D0 8000043C */  lui        $a0, %hi(D_007FE780)
-    /* 1C5754 002C55D4 60C0060C */  jal        func_001B0180
-    /* 1C5758 002C55D8 80E78424 */   addiu     $a0, $a0, %lo(D_007FE780)
+    /* 1C5750 002C55D0 8000043C */  lui        $a0, %hi(ms_vehiclesLoaded__10CStreaming)
+    /* 1C5754 002C55D4 60C0060C */  jal        CountMembers__15CLoadedCarGroupFv
+    /* 1C5758 002C55D8 80E78424 */   addiu     $a0, $a0, %lo(ms_vehiclesLoaded__10CStreaming)
     /* 1C575C 002C55DC 05004128 */  slti       $at, $v0, 0x5
     /* 1C5760 002C55E0 07002014 */  bnez       $at, .L002C5600
     /* 1C5764 002C55E4 00000000 */   nop
@@ -222,17 +222,17 @@ glabel func_002C5350
     /* 1C57C8 002C5648 3D000010 */  b          .L002C5740
     /* 1C57CC 002C564C 01000224 */   addiu     $v0, $zero, 0x1
   .L002C5650:
-    /* 1C57D0 002C5650 8000043C */  lui        $a0, %hi(D_007FE780)
-    /* 1C57D4 002C5654 60C0060C */  jal        func_001B0180
-    /* 1C57D8 002C5658 80E78424 */   addiu     $a0, $a0, %lo(D_007FE780)
+    /* 1C57D0 002C5650 8000043C */  lui        $a0, %hi(ms_vehiclesLoaded__10CStreaming)
+    /* 1C57D4 002C5654 60C0060C */  jal        CountMembers__15CLoadedCarGroupFv
+    /* 1C57D8 002C5658 80E78424 */   addiu     $a0, $a0, %lo(ms_vehiclesLoaded__10CStreaming)
     /* 1C57DC 002C565C 08004128 */  slti       $at, $v0, 0x8
     /* 1C57E0 002C5660 09002010 */  beqz       $at, .L002C5688
     /* 1C57E4 002C5664 00000000 */   nop
     /* 1C57E8 002C5668 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 1C57EC 002C566C 0C004010 */  beqz       $v0, .L002C56A0
-    /* 1C57F0 002C5670 8000043C */   lui       $a0, %hi(D_007FE780)
-    /* 1C57F4 002C5674 60C0060C */  jal        func_001B0180
-    /* 1C57F8 002C5678 80E78424 */   addiu     $a0, $a0, %lo(D_007FE780)
+    /* 1C57F0 002C5670 8000043C */   lui       $a0, %hi(ms_vehiclesLoaded__10CStreaming)
+    /* 1C57F4 002C5674 60C0060C */  jal        CountMembers__15CLoadedCarGroupFv
+    /* 1C57F8 002C5678 80E78424 */   addiu     $a0, $a0, %lo(ms_vehiclesLoaded__10CStreaming)
     /* 1C57FC 002C567C 05004128 */  slti       $at, $v0, 0x5
     /* 1C5800 002C5680 07002014 */  bnez       $at, .L002C56A0
     /* 1C5804 002C5684 00000000 */   nop
@@ -253,17 +253,17 @@ glabel func_002C5350
     /* 1C5838 002C56B8 01000224 */   addiu     $v0, $zero, 0x1
     /* 1C583C 002C56BC 00000000 */  nop
   .L002C56C0:
-    /* 1C5840 002C56C0 8000043C */  lui        $a0, %hi(D_007FE780)
-    /* 1C5844 002C56C4 60C0060C */  jal        func_001B0180
-    /* 1C5848 002C56C8 80E78424 */   addiu     $a0, $a0, %lo(D_007FE780)
+    /* 1C5840 002C56C0 8000043C */  lui        $a0, %hi(ms_vehiclesLoaded__10CStreaming)
+    /* 1C5844 002C56C4 60C0060C */  jal        CountMembers__15CLoadedCarGroupFv
+    /* 1C5848 002C56C8 80E78424 */   addiu     $a0, $a0, %lo(ms_vehiclesLoaded__10CStreaming)
     /* 1C584C 002C56CC 08004128 */  slti       $at, $v0, 0x8
     /* 1C5850 002C56D0 09002010 */  beqz       $at, .L002C56F8
     /* 1C5854 002C56D4 00000000 */   nop
     /* 1C5858 002C56D8 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 1C585C 002C56DC 0C004010 */  beqz       $v0, .L002C5710
-    /* 1C5860 002C56E0 8000043C */   lui       $a0, %hi(D_007FE780)
-    /* 1C5864 002C56E4 60C0060C */  jal        func_001B0180
-    /* 1C5868 002C56E8 80E78424 */   addiu     $a0, $a0, %lo(D_007FE780)
+    /* 1C5860 002C56E0 8000043C */   lui       $a0, %hi(ms_vehiclesLoaded__10CStreaming)
+    /* 1C5864 002C56E4 60C0060C */  jal        CountMembers__15CLoadedCarGroupFv
+    /* 1C5868 002C56E8 80E78424 */   addiu     $a0, $a0, %lo(ms_vehiclesLoaded__10CStreaming)
     /* 1C586C 002C56EC 05004128 */  slti       $at, $v0, 0x5
     /* 1C5870 002C56F0 07002014 */  bnez       $at, .L002C5710
     /* 1C5874 002C56F4 00000000 */   nop

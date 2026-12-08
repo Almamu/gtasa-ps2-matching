@@ -373,7 +373,7 @@ glabel func_002E1F30
   .L002E2480:
     /* 1E2600 002E2480 80101100 */  sll        $v0, $s1, 2
     /* 1E2604 002E2484 21105200 */  addu       $v0, $v0, $s2
-    /* 1E2608 002E2488 1CBD080C */  jal        func_0022F470
+    /* 1E2608 002E2488 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 1E260C 002E248C A000448C */   lw        $a0, 0xA0($v0)
     /* 1E2610 002E2490 80101100 */  sll        $v0, $s1, 2
     /* 1E2614 002E2494 21105200 */  addu       $v0, $v0, $s2
@@ -531,7 +531,7 @@ glabel func_002E1F30
   .L002E26E0:
     /* 1E2860 002E26E0 80101000 */  sll        $v0, $s0, 2
     /* 1E2864 002E26E4 21105200 */  addu       $v0, $v0, $s2
-    /* 1E2868 002E26E8 1CBD080C */  jal        func_0022F470
+    /* 1E2868 002E26E8 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 1E286C 002E26EC A000448C */   lw        $a0, 0xA0($v0)
     /* 1E2870 002E26F0 80101000 */  sll        $v0, $s0, 2
     /* 1E2874 002E26F4 21105200 */  addu       $v0, $v0, $s2
@@ -691,7 +691,7 @@ glabel func_002E1F30
   .L002E2948:
     /* 1E2AC8 002E2948 80101000 */  sll        $v0, $s0, 2
     /* 1E2ACC 002E294C 21105200 */  addu       $v0, $v0, $s2
-    /* 1E2AD0 002E2950 1CBD080C */  jal        func_0022F470
+    /* 1E2AD0 002E2950 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 1E2AD4 002E2954 A000448C */   lw        $a0, 0xA0($v0)
     /* 1E2AD8 002E2958 80101000 */  sll        $v0, $s0, 2
     /* 1E2ADC 002E295C 21105200 */  addu       $v0, $v0, $s2

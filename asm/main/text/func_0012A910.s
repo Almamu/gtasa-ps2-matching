@@ -144,7 +144,7 @@ glabel SphereCastVsCaches__10CCollisionFP10CColSphereP7CVectoriP14CColCacheEntry
   .L0012AB18:
     /* 2AC98 0012AB18 1400A28E */  lw         $v0, 0x14($s5)
     /* 2AC9C 0012AB1C 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2ACA0 0012AB20 D4CA080C */  jal        func_00232B50
+    /* 2ACA0 0012AB20 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2ACA4 0012AB24 A000A2AF */   sw        $v0, 0xA0($sp)
     /* 2ACA8 0012AB28 2C00518C */  lw         $s1, 0x2C($v0)
     /* 2ACAC 0012AB2C A6012012 */  beqz       $s1, .L0012B1C8

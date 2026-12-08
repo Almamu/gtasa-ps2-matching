@@ -30,7 +30,7 @@ glabel func_004EA0F0
     /* 3EA2B4 004EA134 01000324 */  addiu      $v1, $zero, 0x1
     /* 3EA2B8 004EA138 05008310 */  beq        $a0, $v1, .L004EA150
     /* 3EA2BC 004EA13C 414B4424 */   addiu     $a0, $v0, 0x4B41
-    /* 3EA2C0 004EA140 44050B0C */  jal        func_002C1510
+    /* 3EA2C0 004EA140 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3EA2C4 004EA144 20000524 */   addiu     $a1, $zero, 0x20
     /* 3EA2C8 004EA148 11000010 */  b          .L004EA190
     /* 3EA2CC 004EA14C 00000000 */   nop

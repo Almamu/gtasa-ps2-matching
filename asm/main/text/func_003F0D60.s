@@ -221,7 +221,7 @@ glabel func_003F0D60
     /* 2F11E8 003F1068 30003382 */  lb         $s3, 0x30($s1)
     /* 2F11EC 003F106C BC006312 */  beq        $s3, $v1, .L003F1360
     /* 2F11F0 003F1070 00000000 */   nop
-    /* 2F11F4 003F1074 D057120C */  jal        func_00495F40
+    /* 2F11F4 003F1074 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 2F11F8 003F1078 00000000 */   nop
     /* 2F11FC 003F107C 02004010 */  beqz       $v0, .L003F1088
     /* 2F1200 003F1080 00000000 */   nop

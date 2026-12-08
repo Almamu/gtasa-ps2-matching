@@ -71,7 +71,7 @@ glabel func_0013E2B0
     /* 3E518 0013E398 6801BE27 */  addiu      $fp, $sp, 0x168
     /* 3E51C 0013E39C 0000C0AF */  sw         $zero, 0x0($fp)
     /* 3E520 0013E3A0 6804228E */  lw         $v0, 0x468($s1)
-    /* 3E524 0013E3A4 2043040C */  jal        func_00110C80
+    /* 3E524 0013E3A4 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3E528 0013E3A8 1800448C */   lw        $a0, 0x18($v0)
     /* 3E52C 0013E3AC 2D804000 */  daddu      $s0, $v0, $zero
     /* 3E530 0013E3B0 6804228E */  lw         $v0, 0x468($s1)
@@ -135,7 +135,7 @@ glabel func_0013E2B0
     /* 3E60C 0013E48C 5801A227 */  addiu      $v0, $sp, 0x158
     /* 3E610 0013E490 000040AC */  sw         $zero, 0x0($v0)
     /* 3E614 0013E494 0000E28E */  lw         $v0, 0x0($s7)
-    /* 3E618 0013E498 2043040C */  jal        func_00110C80
+    /* 3E618 0013E498 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3E61C 0013E49C 1800448C */   lw        $a0, 0x18($v0)
     /* 3E620 0013E4A0 2DF04000 */  daddu      $fp, $v0, $zero
     /* 3E624 0013E4A4 0000E28E */  lw         $v0, 0x0($s7)
@@ -226,7 +226,7 @@ glabel func_0013E2B0
     /* 3E770 0013E5F0 21006010 */  beqz       $v1, .L0013E678
     /* 3E774 0013E5F4 00000000 */   nop
   .L0013E5F8:
-    /* 3E778 0013E5F8 D4CA080C */  jal        func_00232B50
+    /* 3E778 0013E5F8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3E77C 0013E5FC 00000000 */   nop
     /* 3E780 0013E600 2C00438C */  lw         $v1, 0x2C($v0)
     /* 3E784 0013E604 04006384 */  lh         $v1, 0x4($v1)

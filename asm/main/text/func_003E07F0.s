@@ -17,8 +17,8 @@ glabel func_003E07F0
     /* 2E0980 003E0800 2D888000 */  daddu      $s1, $a0, $zero
     /* 2E0984 003E0804 12002012 */  beqz       $s1, .L003E0850
     /* 2E0988 003E0808 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2E098C 003E080C 6600023C */  lui        $v0, %hi(D_0065E680)
-    /* 2E0990 003E0810 80E64224 */  addiu      $v0, $v0, %lo(D_0065E680)
+    /* 2E098C 003E080C 6600023C */  lui        $v0, %hi(__vt__22CEventVehicleCollision)
+    /* 2E0990 003E0810 80E64224 */  addiu      $v0, $v0, %lo(__vt__22CEventVehicleCollision)
     /* 2E0994 003E0814 000022AE */  sw         $v0, 0x0($s1)
     /* 2E0998 003E0818 1400248E */  lw         $a0, 0x14($s1)
     /* 2E099C 003E081C 03008010 */  beqz       $a0, .L003E082C
@@ -27,13 +27,13 @@ glabel func_003E07F0
     /* 2E09A8 003E0828 00000000 */   nop
   .L003E082C:
     /* 2E09AC 003E082C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2E09B0 003E0830 9C780F0C */  jal        func_003DE270
+    /* 2E09B0 003E0830 9C780F0C */  jal        __dt__6CEventFv
     /* 2E09B4 003E0834 2D280000 */   daddu     $a1, $zero, $zero
     /* 2E09B8 003E0838 3C141000 */  dsll32     $v0, $s0, 16
     /* 2E09BC 003E083C 3F140200 */  dsra32     $v0, $v0, 16
     /* 2E09C0 003E0840 04004018 */  blez       $v0, .L003E0854
     /* 2E09C4 003E0844 2D102002 */   daddu     $v0, $s1, $zero
-    /* 2E09C8 003E0848 B4780F0C */  jal        func_003DE2D0
+    /* 2E09C8 003E0848 B4780F0C */  jal        __dl__6CEventFPv
     /* 2E09CC 003E084C 2D202002 */   daddu     $a0, $s1, $zero
   .L003E0850:
     /* 2E09D0 003E0850 2D102002 */  daddu      $v0, $s1, $zero

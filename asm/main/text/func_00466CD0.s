@@ -119,7 +119,7 @@ glabel func_00466CD0
     /* 366FF0 00466E70 2C05120C */  jal        func_004814B0
     /* 366FF4 00466E74 B404448E */   lw        $a0, 0x4B4($s2)
     /* 366FF8 00466E78 2D204000 */  daddu      $a0, $v0, $zero
-    /* 366FFC 00466E7C 8016100C */  jal        func_00405A00
+    /* 366FFC 00466E7C 8016100C */  jal        ControlGunMove__17CTaskSimpleUseGunFP9CVector2D
     /* 367000 00466E80 9000A527 */   addiu     $a1, $sp, 0x90
     /* 367004 00466E84 C9000010 */  b          .L004671AC
     /* 367008 00466E88 4000BFDF */   ld        $ra, 0x40($sp)

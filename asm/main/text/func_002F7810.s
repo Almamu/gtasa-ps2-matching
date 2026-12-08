@@ -62,7 +62,7 @@ glabel func_002F7810
     /* 1F7A4C 002F78CC 05000524 */  addiu      $a1, $zero, 0x5
     /* 1F7A50 002F78D0 C6730046 */  mov.s      $f15, $f14
     /* 1F7A54 002F78D4 0800A0FF */  sd         $zero, 0x8($sp)
-    /* 1F7A58 002F78D8 48DE0B0C */  jal        func_002F7920
+    /* 1F7A58 002F78D8 48DE0B0C */  jal        PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F7A5C 002F78DC 06740046 */   mov.s     $f16, $f14
     /* 1F7A60 002F78E0 0B000010 */  b          .L002F7910
     /* 1F7A64 002F78E4 00000000 */   nop
@@ -75,7 +75,7 @@ glabel func_002F7810
     /* 1F7A7C 002F78FC 06000524 */  addiu      $a1, $zero, 0x6
     /* 1F7A80 002F7900 0800A0FF */  sd         $zero, 0x8($sp)
     /* 1F7A84 002F7904 C6730046 */  mov.s      $f15, $f14
-    /* 1F7A88 002F7908 48DE0B0C */  jal        func_002F7920
+    /* 1F7A88 002F7908 48DE0B0C */  jal        PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F7A8C 002F790C 06740046 */   mov.s     $f16, $f14
   .L002F7910:
     /* 1F7A90 002F7910 1000BFDF */  ld         $ra, 0x10($sp)

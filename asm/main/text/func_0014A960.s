@@ -35,7 +35,7 @@ glabel func_0014A960
     /* 4AB38 0014A9B8 01004234 */  ori        $v0, $v0, 0x1
     /* 4AB3C 0014A9BC DC02A2AF */  sw         $v0, 0x2DC($sp)
   .L0014A9C0:
-    /* 4AB40 0014A9C0 D4CA080C */  jal        func_00232B50
+    /* 4AB40 0014A9C0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 4AB44 0014A9C4 2D208002 */   daddu     $a0, $s4, $zero
     /* 4AB48 0014A9C8 2C00528C */  lw         $s2, 0x2C($v0)
     /* 4AB4C 0014A9CC DFFF0724 */  addiu      $a3, $zero, -0x21
@@ -868,7 +868,7 @@ glabel func_0014A960
     /* 4B738 0014B5B8 2D280000 */   daddu     $a1, $zero, $zero
     /* 4B73C 0014B5BC 28005414 */  bne        $v0, $s4, .L0014B660
     /* 4B740 0014B5C0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 4B744 0014B5C4 D823090C */  jal        func_00248F60
+    /* 4B744 0014B5C4 D823090C */  jal        GetPad__4CPadFi
     /* 4B748 0014B5C8 00000000 */   nop
     /* 4B74C 0014B5CC 2826090C */  jal        func_002498A0
     /* 4B750 0014B5D0 2D204000 */   daddu     $a0, $v0, $zero
@@ -2050,7 +2050,7 @@ glabel func_0014A960
     /* 4C860 0014C6E0 07006330 */  andi       $v1, $v1, 0x7
     /* 4C864 0014C6E4 10006214 */  bne        $v1, $v0, .L0014C728
     /* 4C868 0014C6E8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4C86C 0014C6EC E8AE050C */  jal        func_0016BBA0
+    /* 4C86C 0014C6EC E8AE050C */  jal        UsesSiren__8CVehicleCFv
     /* 4C870 0014C6F0 00000000 */   nop
     /* 4C874 0014C6F4 0C004010 */  beqz       $v0, .L0014C728
     /* 4C878 0014C6F8 00000000 */   nop
@@ -2250,14 +2250,14 @@ glabel func_0014A960
     /* 4CB48 0014C9C8 07000045 */  bc1f       .L0014C9E8
     /* 4CB4C 0014C9CC 00000000 */   nop
     /* 4CB50 0014C9D0 F89C8CC7 */  lwc1       $f12, %gp_rel(D_00664EE8)($gp)
-    /* 4CB54 0014C9D4 16ED140C */  jal        func_0053B458
+    /* 4CB54 0014C9D4 16ED140C */  jal        powf
     /* 4CB58 0014C9D8 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 4CB5C 0014C9DC 06000010 */  b          .L0014C9F8
     /* 4CB60 0014C9E0 00000000 */   nop
     /* 4CB64 0014C9E4 00000000 */  nop
   .L0014C9E8:
     /* 4CB68 0014C9E8 F49C8CC7 */  lwc1       $f12, %gp_rel(D_00664EE4)($gp)
-    /* 4CB6C 0014C9EC 16ED140C */  jal        func_0053B458
+    /* 4CB6C 0014C9EC 16ED140C */  jal        powf
     /* 4CB70 0014C9F0 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 4CB74 0014C9F4 00000000 */  nop
   .L0014C9F8:
@@ -2405,7 +2405,7 @@ glabel func_0014A960
     /* 4CD84 0014CC04 25186200 */  or         $v1, $v1, $v0
     /* 4CD88 0014CC08 FFFF7230 */  andi       $s2, $v1, 0xFFFF
   .L0014CC0C:
-    /* 4CD8C 0014CC0C D823090C */  jal        func_00248F60
+    /* 4CD8C 0014CC0C D823090C */  jal        GetPad__4CPadFi
     /* 4CD90 0014CC10 2D200000 */   daddu     $a0, $zero, $zero
     /* 4CD94 0014CC14 3C2C1200 */  dsll32     $a1, $s2, 16
     /* 4CD98 0014CC18 2D300002 */  daddu      $a2, $s0, $zero
@@ -2500,7 +2500,7 @@ glabel func_0014A960
     /* 4CEDC 0014CD5C 25186200 */  or         $v1, $v1, $v0
     /* 4CEE0 0014CD60 FFFF7230 */  andi       $s2, $v1, 0xFFFF
   .L0014CD64:
-    /* 4CEE4 0014CD64 D823090C */  jal        func_00248F60
+    /* 4CEE4 0014CD64 D823090C */  jal        GetPad__4CPadFi
     /* 4CEE8 0014CD68 2D200000 */   daddu     $a0, $zero, $zero
     /* 4CEEC 0014CD6C 3C2C1200 */  dsll32     $a1, $s2, 16
     /* 4CEF0 0014CD70 2D300002 */  daddu      $a2, $s0, $zero
@@ -2642,7 +2642,7 @@ glabel func_0014A960
     /* 4D0F8 0014CF78 51000012 */  beqz       $s0, .L0014D0C0
     /* 4D0FC 0014CF7C 00000000 */   nop
     /* 4D100 0014CF80 349C8CC7 */  lwc1       $f12, %gp_rel(D_00664E24)($gp)
-    /* 4D104 0014CF84 16ED140C */  jal        func_0053B458
+    /* 4D104 0014CF84 16ED140C */  jal        powf
     /* 4D108 0014CF88 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 4D10C 0014CF8C 1400838E */  lw         $v1, 0x14($s4)
     /* 4D110 0014CF90 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -2665,7 +2665,7 @@ glabel func_0014A960
     /* 4D154 0014CFD4 03030146 */  div.s      $f12, $f0, $f1
     /* 4D158 0014CFD8 00000000 */  nop
     /* 4D15C 0014CFDC 00000000 */  nop
-    /* 4D160 0014CFE0 16ED140C */  jal        func_0053B458
+    /* 4D160 0014CFE0 16ED140C */  jal        powf
     /* 4D164 0014CFE4 00000000 */   nop
     /* 4D168 0014CFE8 06030046 */  mov.s      $f12, $f0
     /* 4D16C 0014CFEC 1400838E */  lw         $v1, 0x14($s4)

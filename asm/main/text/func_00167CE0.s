@@ -21,7 +21,7 @@ glabel func_00167CE0
     /* 67E80 00167D00 1F006710 */  beq        $v1, $a3, .L00167D80
     /* 67E84 00167D04 00000000 */   nop
     /* 67E88 00167D08 D80500AE */  sw         $zero, 0x5D8($s0)
-    /* 67E8C 00167D0C 8C050C0C */  jal        func_00301630
+    /* 67E8C 00167D0C 8C050C0C */  jal        RemoveRef__9CTxdStoreFi
     /* 67E90 00167D10 D4050486 */   lh        $a0, 0x5D4($s0)
     /* 67E94 00167D14 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 67E98 00167D18 D40503A6 */  sh         $v1, 0x5D4($s0)
@@ -46,7 +46,7 @@ glabel func_00167CE0
     /* 67EE0 00167D60 06002716 */  bne        $s1, $a3, .L00167D7C
     /* 67EE4 00167D64 00000000 */   nop
     /* 67EE8 00167D68 D80500AE */  sw         $zero, 0x5D8($s0)
-    /* 67EEC 00167D6C 8C050C0C */  jal        func_00301630
+    /* 67EEC 00167D6C 8C050C0C */  jal        RemoveRef__9CTxdStoreFi
     /* 67EF0 00167D70 D4050486 */   lh        $a0, 0x5D4($s0)
     /* 67EF4 00167D74 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 67EF8 00167D78 D40503A6 */  sh         $v1, 0x5D4($s0)

@@ -236,7 +236,7 @@ glabel func_003E0340
     /* 2E07DC 003E065C 2D40C000 */  daddu      $t0, $a2, $zero
     /* 2E07E0 003E0660 2D48C000 */  daddu      $t1, $a2, $zero
     /* 2E07E4 003E0664 2D50C000 */  daddu      $t2, $a2, $zero
-    /* 2E07E8 003E0668 34F8090C */  jal        func_0027E0D0
+    /* 2E07E8 003E0668 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 2E07EC 003E066C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 2E07F0 003E0670 03004014 */  bnez       $v0, .L003E0680
     /* 2E07F4 003E0674 00000000 */   nop

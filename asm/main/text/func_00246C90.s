@@ -42,7 +42,7 @@ glabel func_00246C90
     /* 146E80 00246D00 0C000424 */  addiu      $a0, $zero, 0xC
     /* 146E84 00246D04 09F84000 */  jalr       $v0
     /* 146E88 00246D08 2D280000 */   daddu     $a1, $zero, $zero
-    /* 146E8C 00246D0C 3C0F828F */  lw         $v0, %gp_rel(D_0066C12C)($gp)
+    /* 146E8C 00246D0C 3C0F828F */  lw         $v0, %gp_rel(TypeOfMirror__8CMirrors)($gp)
     /* 146E90 00246D10 05004014 */  bnez       $v0, .L00246D28
     /* 146E94 00246D14 00000000 */   nop
     /* 146E98 00246D18 9C830B0C */  jal        func_002E0E70
@@ -132,7 +132,7 @@ glabel func_00246C90
     /* 146FD8 00246E58 5CF60C0C */  jal        func_0033D970
     /* 146FDC 00246E5C 021D0046 */   mul.s     $f20, $f3, $f0
     /* 146FE0 00246E60 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 146FE4 00246E64 0AF70C0C */  jal        func_0033DC28
+    /* 146FE4 00246E64 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 146FE8 00246E68 00AB1446 */   add.s     $f12, $f21, $f20
     /* 146FEC 00246E6C 54F60C0C */  jal        func_0033D950
     /* 146FF0 00246E70 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
@@ -145,7 +145,7 @@ glabel func_00246C90
     /* 14700C 00246E8C 5CF60C0C */  jal        func_0033D970
     /* 147010 00246E90 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 147014 00246E94 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 147018 00246E98 0AF70C0C */  jal        func_0033DC28
+    /* 147018 00246E98 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 14701C 00246E9C 06AB0046 */   mov.s     $f12, $f21
     /* 147020 00246EA0 54F60C0C */  jal        func_0033D950
     /* 147024 00246EA4 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
@@ -160,7 +160,7 @@ glabel func_00246C90
     /* 147044 00246EC4 14000424 */  addiu      $a0, $zero, 0x14
     /* 147048 00246EC8 09F84000 */  jalr       $v0
     /* 14704C 00246ECC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 147050 00246ED0 3C0F828F */  lw         $v0, %gp_rel(D_0066C12C)($gp)
+    /* 147050 00246ED0 3C0F828F */  lw         $v0, %gp_rel(TypeOfMirror__8CMirrors)($gp)
     /* 147054 00246ED4 08004014 */  bnez       $v0, .L00246EF8
     /* 147058 00246ED8 00000000 */   nop
     /* 14705C 00246EDC 50BC0B0C */  jal        func_002EF140

@@ -65,7 +65,7 @@ glabel func_004E2AE0
     /* 3E2D28 004E2BA8 07008310 */  beq        $a0, $v1, .L004E2BC8
     /* 3E2D2C 004E2BAC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E2D30 004E2BB0 414B4424 */  addiu      $a0, $v0, 0x4B41
-    /* 3E2D34 004E2BB4 44050B0C */  jal        func_002C1510
+    /* 3E2D34 004E2BB4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3E2D38 004E2BB8 20000524 */   addiu     $a1, $zero, 0x20
     /* 3E2D3C 004E2BBC 11000010 */  b          .L004E2C04
     /* 3E2D40 004E2BC0 40002292 */   lbu       $v0, 0x40($s1)
@@ -912,7 +912,7 @@ glabel func_004E2AE0
     /* 3E398C 004E380C D500A3A3 */  sb         $v1, 0xD5($sp)
     /* 3E3990 004E3810 D700A2A3 */  sb         $v0, 0xD7($sp)
     /* 3E3994 004E3814 1000248E */  lw         $a0, 0x10($s1)
-    /* 3E3998 004E3818 D4CA080C */  jal        func_00232B50
+    /* 3E3998 004E3818 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3E399C 004E381C 1400928C */   lw        $s2, 0x14($a0)
     /* 3E39A0 004E3820 8400053C */  lui        $a1, %hi(m_sStrikeColModel__16CTaskSimpleFight)
     /* 3E39A4 004E3824 7200083C */  lui        $t0, %hi(D_00727680)

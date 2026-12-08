@@ -156,7 +156,7 @@ glabel func_004B9D30
     /* 3BA0CC 004B9F4C 2D480000 */  daddu      $t1, $zero, $zero
     /* 3BA0D0 004B9F50 2D500000 */  daddu      $t2, $zero, $zero
     /* 3BA0D4 004B9F54 2D580000 */  daddu      $t3, $zero, $zero
-    /* 3BA0D8 004B9F58 34F8090C */  jal        func_0027E0D0
+    /* 3BA0D8 004B9F58 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 3BA0DC 004B9F5C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 3BA0E0 004B9F60 07014010 */  beqz       $v0, .L004BA380
     /* 3BA0E4 004B9F64 00000000 */   nop

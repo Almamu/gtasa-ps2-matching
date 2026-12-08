@@ -14,11 +14,11 @@ glabel func_003EC120
     /* 2EC2A4 003EC124 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2EC2A8 003EC128 0000B07F */  sq         $s0, 0x0($sp)
     /* 2EC2AC 003EC12C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2EC2B0 003EC130 B0780F0C */  jal        func_003DE2C0
+    /* 2EC2B0 003EC130 B0780F0C */  jal        __nw__6CEventFUi
     /* 2EC2B4 003EC134 20000424 */   addiu     $a0, $zero, 0x20
     /* 2EC2B8 003EC138 03004010 */  beqz       $v0, .L003EC148
     /* 2EC2BC 003EC13C 14000526 */   addiu     $a1, $s0, 0x14
-    /* 2EC2C0 003EC140 40AB0F0C */  jal        func_003EAD00
+    /* 2EC2C0 003EC140 40AB0F0C */  jal        __ct__16CEventFireNearbyFRC7CVector
     /* 2EC2C4 003EC144 2D204000 */   daddu     $a0, $v0, $zero
   .L003EC148:
     /* 2EC2C8 003EC148 1000BFDF */  ld         $ra, 0x10($sp)

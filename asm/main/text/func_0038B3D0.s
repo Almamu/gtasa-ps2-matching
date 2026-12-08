@@ -19,7 +19,7 @@ glabel func_0038B3D0
     /* 28B568 0038B3E8 0400A38C */  lw         $v1, 0x4($a1)
     /* 28B56C 0038B3EC 03006010 */  beqz       $v1, .L0038B3FC
     /* 28B570 0038B3F0 2188A200 */   addu      $s1, $a1, $v0
-    /* 28B574 0038B3F4 5CFE0C0C */  jal        func_0033F970
+    /* 28B574 0038B3F4 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 28B578 0038B3F8 2D206000 */   daddu     $a0, $v1, $zero
   .L0038B3FC:
     /* 28B57C 0038B3FC 000030AE */  sw         $s0, 0x0($s1)

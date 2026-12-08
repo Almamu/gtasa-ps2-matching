@@ -32,7 +32,7 @@ glabel func_00374C20
   .L00374C6C:
     /* 274DEC 00374C6C 1A008010 */  beqz       $a0, .L00374CD8
     /* 274DF0 00374C70 3000B07B */   lq        $s0, 0x30($sp)
-    /* 274DF4 00374C74 10D20D0C */  jal        func_00374840
+    /* 274DF4 00374C74 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 274DF8 00374C78 00000000 */   nop
     /* 274DFC 00374C7C 15004010 */  beqz       $v0, .L00374CD4
     /* 274E00 00374C80 20010424 */   addiu     $a0, $zero, 0x120

@@ -38,7 +38,7 @@ glabel func_0025D620
     /* 15D804 0025D684 04004426 */   addiu     $a0, $s2, 0x4
   .L0025D688:
     /* 15D808 0025D688 1400558E */  lw         $s5, 0x14($s2)
-    /* 15D80C 0025D68C D4CA080C */  jal        func_00232B50
+    /* 15D80C 0025D68C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 15D810 0025D690 2D204002 */   daddu     $a0, $s2, $zero
     /* 15D814 0025D694 2D200002 */  daddu      $a0, $s0, $zero
     /* 15D818 0025D698 2D288002 */  daddu      $a1, $s4, $zero

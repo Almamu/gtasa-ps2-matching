@@ -44,7 +44,7 @@ glabel func_003FE9D0
     /* 2FEBCC 003FEA4C 00000000 */  nop
   .L003FEA50:
     /* 2FEBD0 003FEA50 8C010424 */  addiu      $a0, $zero, 0x18C
-    /* 2FEBD4 003FEA54 44050B0C */  jal        func_002C1510
+    /* 2FEBD4 003FEA54 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2FEBD8 003FEA58 20000524 */   addiu     $a1, $zero, 0x20
     /* 2FEBDC 003FEA5C 00000000 */  nop
   .L003FEA60:
@@ -70,7 +70,7 @@ glabel func_003FE9D0
     /* 2FEC2C 003FEAAC 140002A2 */   sb        $v0, 0x14($s0)
   .L003FEAB0:
     /* 2FEC30 003FEAB0 8D010424 */  addiu      $a0, $zero, 0x18D
-    /* 2FEC34 003FEAB4 44050B0C */  jal        func_002C1510
+    /* 2FEC34 003FEAB4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2FEC38 003FEAB8 20000524 */   addiu     $a1, $zero, 0x20
     /* 2FEC3C 003FEABC 30000010 */  b          .L003FEB80
     /* 2FEC40 003FEAC0 00000000 */   nop
@@ -96,7 +96,7 @@ glabel func_003FE9D0
     /* 2FEC8C 003FEB0C 140002A2 */   sb        $v0, 0x14($s0)
   .L003FEB10:
     /* 2FEC90 003FEB10 8A010424 */  addiu      $a0, $zero, 0x18A
-    /* 2FEC94 003FEB14 44050B0C */  jal        func_002C1510
+    /* 2FEC94 003FEB14 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2FEC98 003FEB18 20000524 */   addiu     $a1, $zero, 0x20
     /* 2FEC9C 003FEB1C 00000000 */  nop
   .L003FEB20:
@@ -122,7 +122,7 @@ glabel func_003FE9D0
     /* 2FECEC 003FEB6C 140002A2 */   sb        $v0, 0x14($s0)
   .L003FEB70:
     /* 2FECF0 003FEB70 8B010424 */  addiu      $a0, $zero, 0x18B
-    /* 2FECF4 003FEB74 44050B0C */  jal        func_002C1510
+    /* 2FECF4 003FEB74 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2FECF8 003FEB78 20000524 */   addiu     $a1, $zero, 0x20
     /* 2FECFC 003FEB7C 00000000 */  nop
   .L003FEB80:
@@ -173,7 +173,7 @@ glabel func_003FE9D0
     /* 2FEDAC 003FEC2C 00000000 */  nop
   .L003FEC30:
     /* 2FEDB0 003FEC30 2D20C000 */  daddu      $a0, $a2, $zero
-    /* 2FEDB4 003FEC34 44050B0C */  jal        func_002C1510
+    /* 2FEDB4 003FEC34 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2FEDB8 003FEC38 20000524 */   addiu     $a1, $zero, 0x20
     /* 2FEDBC 003FEC3C 00000000 */  nop
   .L003FEC40:

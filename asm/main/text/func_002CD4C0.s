@@ -74,14 +74,14 @@ glabel func_002CD4C0
   .L002CD5A0:
     /* 1CD720 002CD5A0 640D8393 */  lbu        $v1, %gp_rel(D_0066BF54)($gp)
     /* 1CD724 002CD5A4 16006010 */  beqz       $v1, .L002CD600
-    /* 1CD728 002CD5A8 6A00043C */   lui       $a0, %hi(D_006A2A40)
-    /* 1CD72C 002CD5AC 60C0060C */  jal        func_001B0180
-    /* 1CD730 002CD5B0 402A8424 */   addiu     $a0, $a0, %lo(D_006A2A40)
+    /* 1CD728 002CD5A8 6A00043C */   lui       $a0, %hi(m_LoadedBoats__11CPopulation)
+    /* 1CD72C 002CD5AC 60C0060C */  jal        CountMembers__15CLoadedCarGroupFv
+    /* 1CD730 002CD5B0 402A8424 */   addiu     $a0, $a0, %lo(m_LoadedBoats__11CPopulation)
     /* 1CD734 002CD5B4 02004228 */  slti       $v0, $v0, 0x2
     /* 1CD738 002CD5B8 0D004014 */  bnez       $v0, .L002CD5F0
-    /* 1CD73C 002CD5BC 6A00043C */   lui       $a0, %hi(D_006A2A40)
-    /* 1CD740 002CD5C0 60C0060C */  jal        func_001B0180
-    /* 1CD744 002CD5C4 402A8424 */   addiu     $a0, $a0, %lo(D_006A2A40)
+    /* 1CD73C 002CD5BC 6A00043C */   lui       $a0, %hi(m_LoadedBoats__11CPopulation)
+    /* 1CD740 002CD5C0 60C0060C */  jal        CountMembers__15CLoadedCarGroupFv
+    /* 1CD744 002CD5C4 402A8424 */   addiu     $a0, $a0, %lo(m_LoadedBoats__11CPopulation)
     /* 1CD748 002CD5C8 03004128 */  slti       $at, $v0, 0x3
     /* 1CD74C 002CD5CC 0C002010 */  beqz       $at, .L002CD600
     /* 1CD750 002CD5D0 00000000 */   nop
@@ -114,28 +114,28 @@ glabel func_002CD4C0
     /* 1CD7B4 002CD634 A4010424 */  addiu      $a0, $zero, 0x1A4
     /* 1CD7B8 002CD638 0D004414 */  bne        $v0, $a0, .L002CD670
     /* 1CD7BC 002CD63C 00000000 */   nop
-    /* 1CD7C0 002CD640 B42F0B0C */  jal        func_002CBED0
+    /* 1CD7C0 002CD640 B42F0B0C */  jal        IsCarModelNeededInCurrentZone__10CStreamingFi
     /* 1CD7C4 002CD644 B6010424 */   addiu     $a0, $zero, 0x1B6
     /* 1CD7C8 002CD648 03004010 */  beqz       $v0, .L002CD658
     /* 1CD7CC 002CD64C 00000000 */   nop
     /* 1CD7D0 002CD650 13000010 */  b          .L002CD6A0
     /* 1CD7D4 002CD654 B6011024 */   addiu     $s0, $zero, 0x1B6
   .L002CD658:
-    /* 1CD7D8 002CD658 B42F0B0C */  jal        func_002CBED0
+    /* 1CD7D8 002CD658 B42F0B0C */  jal        IsCarModelNeededInCurrentZone__10CStreamingFi
     /* 1CD7DC 002CD65C A4010424 */   addiu     $a0, $zero, 0x1A4
     /* 1CD7E0 002CD660 0F004010 */  beqz       $v0, .L002CD6A0
     /* 1CD7E4 002CD664 00000000 */   nop
     /* 1CD7E8 002CD668 0D000010 */  b          .L002CD6A0
     /* 1CD7EC 002CD66C A4011024 */   addiu     $s0, $zero, 0x1A4
   .L002CD670:
-    /* 1CD7F0 002CD670 B42F0B0C */  jal        func_002CBED0
+    /* 1CD7F0 002CD670 B42F0B0C */  jal        IsCarModelNeededInCurrentZone__10CStreamingFi
     /* 1CD7F4 002CD674 00000000 */   nop
     /* 1CD7F8 002CD678 03004010 */  beqz       $v0, .L002CD688
     /* 1CD7FC 002CD67C 00000000 */   nop
     /* 1CD800 002CD680 07000010 */  b          .L002CD6A0
     /* 1CD804 002CD684 A4011024 */   addiu     $s0, $zero, 0x1A4
   .L002CD688:
-    /* 1CD808 002CD688 B42F0B0C */  jal        func_002CBED0
+    /* 1CD808 002CD688 B42F0B0C */  jal        IsCarModelNeededInCurrentZone__10CStreamingFi
     /* 1CD80C 002CD68C B6010424 */   addiu     $a0, $zero, 0x1B6
     /* 1CD810 002CD690 03004010 */  beqz       $v0, .L002CD6A0
     /* 1CD814 002CD694 00000000 */   nop
@@ -158,7 +158,7 @@ glabel func_002CD4C0
   .L002CD6D0:
     /* 1CD850 002CD6D0 05002006 */  bltz       $s1, .L002CD6E8
     /* 1CD854 002CD6D4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1CD858 002CD6D8 44050B0C */  jal        func_002C1510
+    /* 1CD858 002CD6D8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1CD85C 002CD6DC 20000524 */   addiu     $a1, $zero, 0x20
     /* 1CD860 002CD6E0 3CBB060C */  jal        func_001AECF0
     /* 1CD864 002CD6E4 2D202002 */   daddu     $a0, $s1, $zero

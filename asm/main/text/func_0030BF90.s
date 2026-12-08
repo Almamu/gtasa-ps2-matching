@@ -626,7 +626,7 @@ glabel func_0030BF90
     /* 20CA08 0030C888 F800A527 */  addiu      $a1, $sp, 0xF8
     /* 20CA0C 0030C88C 80DC070C */  jal        func_001F7200
     /* 20CA10 0030C890 08000624 */   addiu     $a2, $zero, 0x8
-    /* 20CA14 0030C894 608F0B0C */  jal        func_002E3D80
+    /* 20CA14 0030C894 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 20CA18 0030C898 F800A427 */   addiu     $a0, $sp, 0xF8
     /* 20CA1C 0030C89C 3C840200 */  dsll32     $s0, $v0, 16
     /* 20CA20 0030C8A0 2D204002 */  daddu      $a0, $s2, $zero
@@ -666,14 +666,14 @@ glabel func_0030BF90
     /* 20CA98 0030C918 07004010 */  beqz       $v0, .L0030C938
     /* 20CA9C 0030C91C 7000013C */   lui       $at, %hi(D_006FE0B0)
     /* 20CAA0 0030C920 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 20CAA4 0030C924 D823090C */  jal        func_00248F60
+    /* 20CAA4 0030C924 D823090C */  jal        GetPad__4CPadFi
     /* 20CAA8 0030C928 01001024 */   addiu     $s0, $zero, 0x1
     /* 20CAAC 0030C92C 06000010 */  b          .L0030C948
     /* 20CAB0 0030C930 780050A0 */   sb        $s0, 0x78($v0)
     /* 20CAB4 0030C934 00000000 */  nop
   .L0030C938:
     /* 20CAB8 0030C938 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 20CABC 0030C93C D823090C */  jal        func_00248F60
+    /* 20CABC 0030C93C D823090C */  jal        GetPad__4CPadFi
     /* 20CAC0 0030C940 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 20CAC4 0030C944 780040A0 */  sb         $zero, 0x78($v0)
   .L0030C948:
@@ -1172,7 +1172,7 @@ glabel func_0030BF90
     /* 20D1CC 0030D04C 00000000 */  nop
   .L0030D050:
     /* 20D1D0 0030D050 2D200002 */  daddu      $a0, $s0, $zero
-    /* 20D1D4 0030D054 44050B0C */  jal        func_002C1510
+    /* 20D1D4 0030D054 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 20D1D8 0030D058 30000524 */   addiu     $a1, $zero, 0x30
     /* 20D1DC 0030D05C 6F00043C */  lui        $a0, %hi(D_006F5610)
     /* 20D1E0 0030D060 2D280002 */  daddu      $a1, $s0, $zero

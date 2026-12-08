@@ -63,7 +63,7 @@ glabel func_00296AA0
     /* 196CD4 00296B54 2D400000 */  daddu      $t0, $zero, $zero
     /* 196CD8 00296B58 2D480000 */  daddu      $t1, $zero, $zero
     /* 196CDC 00296B5C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 196CE0 00296B60 34F8090C */  jal        func_0027E0D0
+    /* 196CE0 00296B60 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 196CE4 00296B64 2D580000 */   daddu     $t3, $zero, $zero
     /* 196CE8 00296B68 2B004014 */  bnez       $v0, .L00296C18
     /* 196CEC 00296B6C 00000000 */   nop

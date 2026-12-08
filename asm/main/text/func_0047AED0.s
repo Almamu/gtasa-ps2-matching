@@ -112,7 +112,7 @@ glabel func_0047AED0
     /* 37B1B4 0047B034 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 37B1B8 0047B038 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 37B1BC 0047B03C 01080046 */  sub.s      $f0, $f1, $f0
-    /* 37B1C0 0047B040 D4CA080C */  jal        func_00232B50
+    /* 37B1C0 0047B040 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 37B1C4 0047B044 C800A0E7 */   swc1      $f0, 0xC8($sp)
     /* 37B1C8 0047B048 1400138E */  lw         $s3, 0x14($s0)
     /* 37B1CC 0047B04C 2DA04000 */  daddu      $s4, $v0, $zero

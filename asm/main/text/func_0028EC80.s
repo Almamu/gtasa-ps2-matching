@@ -15,7 +15,7 @@ glabel func_0028EC80
     /* 18EE08 0028EC88 0000B07F */  sq         $s0, 0x0($sp)
     /* 18EE0C 0028EC8C 1C00848C */  lw         $a0, 0x1C($a0)
     /* 18EE10 0028EC90 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 18EE14 0028EC94 F02C0A0C */  jal        func_0028B3C0
+    /* 18EE14 0028EC94 F02C0A0C */  jal        GetFrameFromId__15CClumpModelInfoFP7RpClumpi
     /* 18EE18 0028EC98 2D28C000 */   daddu     $a1, $a2, $zero
     /* 18EE1C 0028EC9C 0A004010 */  beqz       $v0, .L0028ECC8
     /* 18EE20 0028ECA0 00000000 */   nop

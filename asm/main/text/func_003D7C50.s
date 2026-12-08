@@ -188,11 +188,11 @@ glabel func_003D7C50
     /* 2D806C 003D7EEC D000ACC7 */  lwc1       $f12, 0xD0($sp)
     /* 2D8070 003D7EF0 00000000 */  nop
     /* 2D8074 003D7EF4 02000146 */  mul.s      $f0, $f0, $f1
-    /* 2D8078 003D7EF8 16ED140C */  jal        func_0053B458
+    /* 2D8078 003D7EF8 16ED140C */  jal        powf
     /* 2D807C 003D7EFC D400A0E7 */   swc1      $f0, 0xD4($sp)
     /* 2D8080 003D7F00 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2D8084 003D7F04 D400ACC7 */  lwc1       $f12, 0xD4($sp)
-    /* 2D8088 003D7F08 16ED140C */  jal        func_0053B458
+    /* 2D8088 003D7F08 16ED140C */  jal        powf
     /* 2D808C 003D7F0C D000A0E7 */   swc1      $f0, 0xD0($sp)
     /* 2D8090 003D7F10 D400A0E7 */  swc1       $f0, 0xD4($sp)
     /* 2D8094 003D7F14 80BF023C */  lui        $v0, (0xBF800000 >> 16)

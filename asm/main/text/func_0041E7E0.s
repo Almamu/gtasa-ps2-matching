@@ -17,8 +17,8 @@ glabel func_0041E7E0
     /* 31E970 0041E7F0 1000B17F */  sq         $s1, 0x10($sp)
     /* 31E974 0041E7F4 2D908000 */  daddu      $s2, $a0, $zero
     /* 31E978 0041E7F8 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 31E97C 0041E7FC 8400043C */  lui        $a0, %hi(D_00840600)
-    /* 31E980 0041E800 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 31E97C 0041E7FC 8400043C */  lui        $a0, %hi(g_InterestingEvents)
+    /* 31E980 0041E800 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 31E984 0041E804 03000524 */  addiu      $a1, $zero, 0x3
     /* 31E988 0041E808 2D302002 */  daddu      $a2, $s1, $zero
     /* 31E98C 0041E80C 4410120C */  jal        func_00484110

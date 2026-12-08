@@ -145,7 +145,7 @@ glabel func_0050DD40
     /* 40E0B8 0050DF38 6400A0AF */  sw         $zero, 0x64($sp)
     /* 40E0BC 0050DF3C 6800A0AF */  sw         $zero, 0x68($sp)
     /* 40E0C0 0050DF40 380980E7 */  swc1       $f0, %gp_rel(ms_fTimeScale__6CTimer)($gp)
-    /* 40E0C4 0050DF44 7C81080C */  jal        func_002205F0
+    /* 40E0C4 0050DF44 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 40E0C8 0050DF48 30004524 */   addiu     $a1, $v0, 0x30
     /* 40E0CC 0050DF4C 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 40E0D0 0050DF50 2D284002 */  daddu      $a1, $s2, $zero

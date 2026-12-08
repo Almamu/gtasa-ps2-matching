@@ -14,11 +14,11 @@ glabel func_00102260
     /* 23E4 00102264 2000BFFF */  sd         $ra, 0x20($sp)
     /* 23E8 00102268 1000B17F */  sq         $s1, 0x10($sp)
     /* 23EC 0010226C 2D888000 */  daddu      $s1, $a0, $zero
-    /* 23F0 00102270 B041040C */  jal        func_001106C0
+    /* 23F0 00102270 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 23F4 00102274 0000B07F */   sq        $s0, 0x0($sp)
     /* 23F8 00102278 05004010 */  beqz       $v0, .L00102290
     /* 23FC 0010227C 00000000 */   nop
-    /* 2400 00102280 10D20D0C */  jal        func_00374840
+    /* 2400 00102280 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 2404 00102284 1800448C */   lw        $a0, 0x18($v0)
     /* 2408 00102288 03000010 */  b          .L00102298
     /* 240C 0010228C 2B100200 */   sltu      $v0, $zero, $v0
@@ -58,7 +58,7 @@ glabel func_00102260
     /* 2488 00102308 1000053C */  lui        $a1, %hi(func_001021E0)
     /* 248C 0010230C 2D202002 */  daddu      $a0, $s1, $zero
     /* 2490 00102310 E021A524 */  addiu      $a1, $a1, %lo(func_001021E0)
-    /* 2494 00102314 042C040C */  jal        func_0010B010
+    /* 2494 00102314 042C040C */  jal        ForAllFrames__19CAnimBlendClumpDataFPFP18AnimBlendFrameDataPv_vPv
     /* 2498 00102318 2D300000 */   daddu     $a2, $zero, $zero
     /* 249C 0010231C 1000248E */  lw         $a0, 0x10($s1)
     /* 24A0 00102320 00008380 */  lb         $v1, 0x0($a0)

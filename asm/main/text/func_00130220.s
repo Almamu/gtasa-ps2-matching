@@ -797,7 +797,7 @@ glabel func_00130220
     /* 30F18 00130D98 20714224 */  addiu      $v0, $v0, %lo(ms_apProjectile__15CProjectileInfo)
     /* 30F1C 00130D9C 21104300 */  addu       $v0, $v0, $v1
     /* 30F20 00130DA0 0000448C */  lw         $a0, 0x0($v0)
-    /* 30F24 00130DA4 2C7F090C */  jal        func_0025FCB0
+    /* 30F24 00130DA4 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 30F28 00130DA8 C000A527 */   addiu     $a1, $sp, 0xC0
     /* 30F2C 00130DAC 0100E232 */  andi       $v0, $s7, 0x1
     /* 30F30 00130DB0 80201100 */  sll        $a0, $s1, 2

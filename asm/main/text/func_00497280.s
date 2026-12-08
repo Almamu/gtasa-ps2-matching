@@ -605,7 +605,7 @@ glabel PlaceChatGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 397C84 00497B04 2D480000 */  daddu      $t1, $zero, $zero
     /* 397C88 00497B08 2D500000 */  daddu      $t2, $zero, $zero
     /* 397C8C 00497B0C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 397C90 00497B10 34F8090C */  jal        func_0027E0D0
+    /* 397C90 00497B10 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 397C94 00497B14 0000A0FF */   sd        $zero, 0x0($sp)
     /* 397C98 00497B18 FF004330 */  andi       $v1, $v0, 0xFF
     /* 397C9C 00497B1C 00000000 */  nop

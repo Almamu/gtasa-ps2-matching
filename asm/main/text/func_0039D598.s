@@ -227,7 +227,7 @@ glabel func_0039D598
     /* 29DA50 0039D8D0 B008A37B */  lq         $v1, 0x8B0($sp)
     /* 29DA54 0039D8D4 05008016 */  bnez       $s4, .L0039D8EC
     /* 29DA58 0039D8D8 4000037E */   sq        $v1, 0x40($s0)
-    /* 29DA5C 0039D8DC 5CFE0C0C */  jal        func_0033F970
+    /* 29DA5C 0039D8DC 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 29DA60 0039D8E0 2D200002 */   daddu     $a0, $s0, $zero
   .L0039D8E4:
     /* 29DA64 0039D8E4 0E008052 */  beql       $s4, $zero, .L0039D920

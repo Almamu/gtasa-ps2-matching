@@ -156,7 +156,7 @@ glabel func_0037B598
     /* 27B930 0037B7B0 0000A3AF */  sw         $v1, 0x0($sp)
     /* 27B934 0037B7B4 0400A8AF */  sw         $t0, 0x4($sp)
     /* 27B938 0037B7B8 0800A9AF */  sw         $t1, 0x8($sp)
-    /* 27B93C 0037B7BC 36DF0C0C */  jal        func_00337CD8
+    /* 27B93C 0037B7BC 36DF0C0C */  jal        RwStreamWrite
     /* 27B940 0037B7C0 0C00A7AF */   sw        $a3, 0xC($sp)
     /* 27B944 0037B7C4 8A004010 */  beqz       $v0, .L0037B9F0
     /* 27B948 0037B7C8 0001023C */   lui       $v0, (0x1000000 >> 16)
@@ -170,7 +170,7 @@ glabel func_0037B598
     /* 27B968 0037B7E8 06004010 */  beqz       $v0, .L0037B804
     /* 27B96C 0037B7EC 80300600 */   sll       $a2, $a2, 2
     /* 27B970 0037B7F0 3000258E */  lw         $a1, 0x30($s1)
-    /* 27B974 0037B7F4 36DF0C0C */  jal        func_00337CD8
+    /* 27B974 0037B7F4 36DF0C0C */  jal        RwStreamWrite
     /* 27B978 0037B7F8 2D206002 */   daddu     $a0, $s3, $zero
     /* 27B97C 0037B7FC 7D004010 */  beqz       $v0, .L0037B9F4
     /* 27B980 0037B800 2D100000 */   daddu     $v0, $zero, $zero
@@ -217,7 +217,7 @@ glabel func_0037B598
     /* 27BA10 0037B890 25104700 */  or         $v0, $v0, $a3
     /* 27BA14 0037B894 1000A3AF */  sw         $v1, 0x10($sp)
     /* 27BA18 0037B898 1400A2AF */  sw         $v0, 0x14($sp)
-    /* 27BA1C 0037B89C 36DF0C0C */  jal        func_00337CD8
+    /* 27BA1C 0037B89C 36DF0C0C */  jal        RwStreamWrite
     /* 27BA20 0037B8A0 08000624 */   addiu     $a2, $zero, 0x8
     /* 27BA24 0037B8A4 52004010 */  beqz       $v0, .L0037B9F0
     /* 27BA28 0037B8A8 2D104002 */   daddu     $v0, $s2, $zero
@@ -261,7 +261,7 @@ glabel func_0037B598
   .L0037B930:
     /* 27BAB0 0037B930 2D206002 */  daddu      $a0, $s3, $zero
     /* 27BAB4 0037B934 2000A527 */  addiu      $a1, $sp, 0x20
-    /* 27BAB8 0037B938 36DF0C0C */  jal        func_00337CD8
+    /* 27BAB8 0037B938 36DF0C0C */  jal        RwStreamWrite
     /* 27BABC 0037B93C 18000624 */   addiu     $a2, $zero, 0x18
     /* 27BAC0 0037B940 2B004010 */  beqz       $v0, .L0037B9F0
     /* 27BAC4 0037B944 3000A28F */   lw        $v0, 0x30($sp)

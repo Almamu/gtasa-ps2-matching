@@ -24,7 +24,7 @@ glabel func_0028DD60
     /* 18DF0C 0028DD8C 1800448E */  lw         $a0, 0x18($s2)
     /* 18DF10 0028DD90 2D884000 */  daddu      $s1, $v0, $zero
     /* 18DF14 0028DD94 20D9A524 */  addiu      $a1, $a1, %lo(func_0028D920)
-    /* 18DF18 0028DD98 FEF10D0C */  jal        func_0037C7F8
+    /* 18DF18 0028DD98 FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 18DF1C 0028DD9C 4F00A627 */   addiu     $a2, $sp, 0x4F
     /* 18DF20 0028DDA0 2D202002 */  daddu      $a0, $s1, $zero
     /* 18DF24 0028DDA4 9645150C */  jal        strcmp

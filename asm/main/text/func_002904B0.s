@@ -10,7 +10,7 @@
 nonmatching func_002904B0, 0x8
 
 glabel func_002904B0
-    /* 190630 002904B0 78050C08 */  j          func_003015E0
+    /* 190630 002904B0 78050C08 */  j          AddRef__9CTxdStoreFi
     /* 190634 002904B4 0A008484 */   lh        $a0, 0xA($a0)
 endlabel func_002904B0
     /* 190638 002904B8 00000000 */  nop

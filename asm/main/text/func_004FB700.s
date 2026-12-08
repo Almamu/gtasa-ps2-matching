@@ -27,7 +27,7 @@ glabel func_004FB700
     /* 3FB8B8 004FB738 00000000 */   nop
     /* 3FB8BC 004FB73C 04004012 */  beqz       $s2, .L004FB750
     /* 3FB8C0 004FB740 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3FB8C4 004FB744 E40B0D0C */  jal        func_00342F90
+    /* 3FB8C4 004FB744 E40B0D0C */  jal        RwRasterDestroy
     /* 3FB8C8 004FB748 00000000 */   nop
     /* 3FB8CC 004FB74C 00000000 */  nop
   .L004FB750:
@@ -40,7 +40,7 @@ glabel func_004FB700
     /* 3FB8E4 004FB764 00000000 */   nop
     /* 3FB8E8 004FB768 03004012 */  beqz       $s2, .L004FB778
     /* 3FB8EC 004FB76C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3FB8F0 004FB770 E40B0D0C */  jal        func_00342F90
+    /* 3FB8F0 004FB770 E40B0D0C */  jal        RwRasterDestroy
     /* 3FB8F4 004FB774 00000000 */   nop
   .L004FB778:
     /* 3FB8F8 004FB778 31000010 */  b          .L004FB840
@@ -54,7 +54,7 @@ glabel func_004FB700
     /* 3FB914 004FB794 00000000 */   nop
     /* 3FB918 004FB798 03004012 */  beqz       $s2, .L004FB7A8
     /* 3FB91C 004FB79C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3FB920 004FB7A0 E40B0D0C */  jal        func_00342F90
+    /* 3FB920 004FB7A0 E40B0D0C */  jal        RwRasterDestroy
     /* 3FB924 004FB7A4 00000000 */   nop
   .L004FB7A8:
     /* 3FB928 004FB7A8 25000010 */  b          .L004FB840
@@ -67,7 +67,7 @@ glabel func_004FB700
     /* 3FB940 004FB7C0 00000000 */   nop
     /* 3FB944 004FB7C4 04004012 */  beqz       $s2, .L004FB7D8
     /* 3FB948 004FB7C8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3FB94C 004FB7CC E40B0D0C */  jal        func_00342F90
+    /* 3FB94C 004FB7CC E40B0D0C */  jal        RwRasterDestroy
     /* 3FB950 004FB7D0 00000000 */   nop
     /* 3FB954 004FB7D4 00000000 */  nop
   .L004FB7D8:

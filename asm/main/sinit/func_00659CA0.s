@@ -11,18 +11,18 @@ nonmatching func_00659CA0, 0x138
 
 glabel func_00659CA0
     /* 559E20 00659CA0 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 559E24 00659CA4 8100043C */  lui        $a0, %hi(D_008172F0)
+    /* 559E24 00659CA4 8100043C */  lui        $a0, %hi(aTraces__13CBulletTraces)
     /* 559E28 00659CA8 3000053C */  lui        $a1, %hi(func_002FB1C0)
     /* 559E2C 00659CAC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 559E30 00659CB0 F0728424 */  addiu      $a0, $a0, %lo(D_008172F0)
+    /* 559E30 00659CB0 F0728424 */  addiu      $a0, $a0, %lo(aTraces__13CBulletTraces)
     /* 559E34 00659CB4 C0B1A524 */  addiu      $a1, $a1, %lo(func_002FB1C0)
     /* 559E38 00659CB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 559E3C 00659CBC 2C000724 */  addiu      $a3, $zero, 0x2C
     /* 559E40 00659CC0 1859150C */  jal        __construct_array
     /* 559E44 00659CC4 10000824 */   addiu     $t0, $zero, 0x10
-    /* 559E48 00659CC8 8100043C */  lui        $a0, %hi(D_008175B0)
+    /* 559E48 00659CC8 8100043C */  lui        $a0, %hi(aStreaks__18CMotionBlurStreaks)
     /* 559E4C 00659CCC 3000053C */  lui        $a1, %hi(func_002FB1B0)
-    /* 559E50 00659CD0 B0758424 */  addiu      $a0, $a0, %lo(D_008175B0)
+    /* 559E50 00659CD0 B0758424 */  addiu      $a0, $a0, %lo(aStreaks__18CMotionBlurStreaks)
     /* 559E54 00659CD4 B0B1A524 */  addiu      $a1, $a1, %lo(func_002FB1B0)
     /* 559E58 00659CD8 2D300000 */  daddu      $a2, $zero, $zero
     /* 559E5C 00659CDC 54000724 */  addiu      $a3, $zero, 0x54
@@ -53,9 +53,9 @@ glabel func_00659CA0
     /* 559EC0 00659D40 A0000724 */  addiu      $a3, $zero, 0xA0
     /* 559EC4 00659D44 1859150C */  jal        __construct_array
     /* 559EC8 00659D48 20000824 */   addiu     $t0, $zero, 0x20
-    /* 559ECC 00659D4C 8200043C */  lui        $a0, %hi(D_00819D20)
+    /* 559ECC 00659D4C 8200043C */  lui        $a0, %hi(m_aCheckPtArray__12CCheckpoints)
     /* 559ED0 00659D50 3000053C */  lui        $a1, %hi(func_002FB110)
-    /* 559ED4 00659D54 209D8424 */  addiu      $a0, $a0, %lo(D_00819D20)
+    /* 559ED4 00659D54 209D8424 */  addiu      $a0, $a0, %lo(m_aCheckPtArray__12CCheckpoints)
     /* 559ED8 00659D58 10B1A524 */  addiu      $a1, $a1, %lo(func_002FB110)
     /* 559EDC 00659D5C 2D300000 */  daddu      $a2, $zero, $zero
     /* 559EE0 00659D60 38000724 */  addiu      $a3, $zero, 0x38
@@ -69,9 +69,9 @@ glabel func_00659CA0
     /* 559F00 00659D80 50000724 */  addiu      $a3, $zero, 0x50
     /* 559F04 00659D84 1859150C */  jal        __construct_array
     /* 559F08 00659D88 20000824 */   addiu     $t0, $zero, 0x20
-    /* 559F0C 00659D8C 8200043C */  lui        $a0, %hi(D_0081AED0)
+    /* 559F0C 00659D8C 8200043C */  lui        $a0, %hi(ms_user3dMarkers__10C3dMarkers)
     /* 559F10 00659D90 3000053C */  lui        $a1, %hi(func_002FB0F0)
-    /* 559F14 00659D94 D0AE8424 */  addiu      $a0, $a0, %lo(D_0081AED0)
+    /* 559F14 00659D94 D0AE8424 */  addiu      $a0, $a0, %lo(ms_user3dMarkers__10C3dMarkers)
     /* 559F18 00659D98 F0B0A524 */  addiu      $a1, $a1, %lo(func_002FB0F0)
     /* 559F1C 00659D9C 2D300000 */  daddu      $a2, $zero, $zero
     /* 559F20 00659DA0 1C000724 */  addiu      $a3, $zero, 0x1C

@@ -29,10 +29,10 @@ glabel func_00177080
     /* 77240 001770C0 83320200 */   sra       $a2, $v0, 10
     /* 77244 001770C4 42004014 */  bnez       $v0, .L001771D0
     /* 77248 001770C8 3C2C1100 */   dsll32    $a1, $s1, 16
-    /* 7724C 001770CC 7B00043C */  lui        $a0, %hi(D_007B76A0)
+    /* 7724C 001770CC 7B00043C */  lui        $a0, %hi(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 77250 001770D0 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 77254 001770D4 7C340A0C */  jal        func_0028D1F0
-    /* 77258 001770D8 A0768424 */   addiu     $a0, $a0, %lo(D_007B76A0)
+    /* 77254 001770D4 7C340A0C */  jal        FindOtherUpgrade__Q217CVehicleModelInfo18CLinkedUpgradeListCFs
+    /* 77258 001770D8 A0768424 */   addiu     $a0, $a0, %lo(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 7725C 001770DC 3C840200 */  dsll32     $s0, $v0, 16
     /* 77260 001770E0 12006296 */  lhu        $v0, 0x12($s3)
     /* 77264 001770E4 3F841000 */  dsra32     $s0, $s0, 16

@@ -255,7 +255,7 @@ glabel func_0025E430
     /* 15E95C 0025E7DC 00000000 */  nop
   .L0025E7E0:
     /* 15E960 0025E7E0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 15E964 0025E7E4 2C7F090C */  jal        func_0025FCB0
+    /* 15E964 0025E7E4 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 15E968 0025E7E8 4001A527 */   addiu     $a1, $sp, 0x140
     /* 15E96C 0025E7EC 36002392 */  lbu        $v1, 0x36($s1)
     /* 15E970 0025E7F0 04000224 */  addiu      $v0, $zero, 0x4

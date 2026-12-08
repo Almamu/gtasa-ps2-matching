@@ -285,7 +285,7 @@ glabel func_0020F150
     /* 10F6E8 0020F568 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10F6EC 0020F56C 00080644 */  mfc1       $a2, $f1
     /* 10F6F0 0020F570 00000744 */  mfc1       $a3, $f0
-    /* 10F6F4 0020F574 9C81080C */  jal        func_00220670
+    /* 10F6F4 0020F574 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 10F6F8 0020F578 02000924 */   addiu     $t1, $zero, 0x2
     /* 10F6FC 0020F57C 0C000010 */  b          .L0020F5B0
     /* 10F700 0020F580 00000000 */   nop
@@ -299,7 +299,7 @@ glabel func_0020F150
     /* 10F71C 0020F59C 00000644 */  mfc1       $a2, $f0
     /* 10F720 0020F5A0 24200046 */  .word      0x46002024                    # cvt.w.s    $f0, $f4 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10F724 0020F5A4 00000744 */  mfc1       $a3, $f0
-    /* 10F728 0020F5A8 9C81080C */  jal        func_00220670
+    /* 10F728 0020F5A8 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 10F72C 0020F5AC 02000924 */   addiu     $t1, $zero, 0x2
   .L0020F5B0:
     /* 10F730 0020F5B0 06A30046 */  mov.s      $f12, $f20

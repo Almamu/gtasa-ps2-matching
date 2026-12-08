@@ -471,11 +471,11 @@ glabel func_001FE500
     /* FED14 001FEB94 B0E02594 */  lhu        $a1, %lo(D_006FE0B0)($at)
     /* FED18 001FEB98 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FED1C 001FEB9C B4E02694 */  lhu        $a2, %lo(D_006FE0B4)($at)
-    /* FED20 001FEBA0 802A0C0C */  jal        func_0030AA00
+    /* FED20 001FEBA0 802A0C0C */  jal        GetPadState__14CRunningScriptFUsUs
     /* FED24 001FEBA4 2D200002 */   daddu     $a0, $s0, $zero
     /* FED28 001FEBA8 09004010 */  beqz       $v0, .L001FEBD0
     /* FED2C 001FEBAC 2D200000 */   daddu     $a0, $zero, $zero
-    /* FED30 001FEBB0 D823090C */  jal        func_00248F60
+    /* FED30 001FEBB0 D823090C */  jal        GetPad__4CPadFi
     /* FED34 001FEBB4 00000000 */   nop
     /* FED38 001FEBB8 77004290 */  lbu        $v0, 0x77($v0)
     /* FED3C 001FEBBC 04004014 */  bnez       $v0, .L001FEBD0
@@ -498,7 +498,7 @@ glabel func_001FE500
     /* FED74 001FEBF4 B0E02594 */  lhu        $a1, %lo(D_006FE0B0)($at)
     /* FED78 001FEBF8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FED7C 001FEBFC B4E02694 */  lhu        $a2, %lo(D_006FE0B4)($at)
-    /* FED80 001FEC00 802A0C0C */  jal        func_0030AA00
+    /* FED80 001FEC00 802A0C0C */  jal        GetPadState__14CRunningScriptFUsUs
     /* FED84 001FEC04 2D200002 */   daddu     $a0, $s0, $zero
     /* FED88 001FEC08 3C140200 */  dsll32     $v0, $v0, 16
     /* FED8C 001FEC0C 7000013C */  lui        $at, %hi(D_006FE0B0)
@@ -588,7 +588,7 @@ glabel func_001FE500
     /* FEEB8 001FED38 46AB0046 */   mov.s     $f13, $f21
     /* FEEBC 001FED3C 06050046 */  mov.s      $f20, $f0
   .L001FED40:
-    /* FEEC0 001FED40 70C9080C */  jal        func_002325C0
+    /* FEEC0 001FED40 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* FEEC4 001FED44 2D204002 */   daddu     $a0, $s2, $zero
     /* FEEC8 001FED48 1400428E */  lw         $v0, 0x14($s2)
     /* FEECC 001FED4C 08004010 */  beqz       $v0, .L001FED70
@@ -659,7 +659,7 @@ glabel func_001FE500
     /* FEFB8 001FEE38 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* FEFBC 001FEE3C 04004426 */   addiu     $a0, $s2, 0x4
   .L001FEE40:
-    /* FEFC0 001FEE40 1CBD080C */  jal        func_0022F470
+    /* FEFC0 001FEE40 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* FEFC4 001FEE44 2D204002 */   daddu     $a0, $s2, $zero
     /* FEFC8 001FEE48 0000398E */  lw         $t9, 0x0($s1)
     /* FEFCC 001FEE4C 1400398F */  lw         $t9, 0x14($t9)
@@ -1047,7 +1047,7 @@ glabel func_001FE500
     /* FF538 001FF3B8 6805638C */  lw         $v1, 0x568($v1)
     /* FF53C 001FF3BC 0C006214 */  bne        $v1, $v0, .L001FF3F0
     /* FF540 001FF3C0 00000000 */   nop
-    /* FF544 001FF3C4 D823090C */  jal        func_00248F60
+    /* FF544 001FF3C4 D823090C */  jal        GetPad__4CPadFi
     /* FF548 001FF3C8 00000000 */   nop
     /* FF54C 001FF3CC 8825090C */  jal        func_00249620
     /* FF550 001FF3D0 2D204000 */   daddu     $a0, $v0, $zero
@@ -1079,7 +1079,7 @@ glabel func_001FE500
     /* FF5A8 001FF428 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* FF5AC 001FF42C 2D884000 */  daddu      $s1, $v0, $zero
     /* FF5B0 001FF430 2D200002 */  daddu      $a0, $s0, $zero
-    /* FF5B4 001FF434 14FE070C */  jal        func_001FF850
+    /* FF5B4 001FF434 14FE070C */  jal        GetCorrectPedModelIndexForEmergencyServiceType__14CRunningScriptFiPi
     /* FF5B8 001FF438 B8E0C624 */   addiu     $a2, $a2, %lo(D_006FE0B8)
     /* FF5BC 001FF43C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FF5C0 001FF440 06000224 */  addiu      $v0, $zero, 0x6

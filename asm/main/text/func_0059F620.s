@@ -24,7 +24,7 @@ glabel func_0059F620
     /* 49F7CC 0059F64C 2F000424 */   addiu     $a0, $zero, 0x2F
     /* 49F7D0 0059F650 B47C160C */  jal        func_0059F2D0
     /* 49F7D4 0059F654 00000000 */   nop
-    /* 49F7D8 0059F658 502F0B0C */  jal        func_002CBD40
+    /* 49F7D8 0059F658 502F0B0C */  jal        ReclassifyLoadedCars__10CStreamingFv
     /* 49F7DC 0059F65C 00000000 */   nop
   .L0059F660:
     /* 49F7E0 0059F660 0000BFDF */  ld         $ra, 0x0($sp)

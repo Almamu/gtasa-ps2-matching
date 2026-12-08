@@ -47,7 +47,7 @@ glabel func_002A1E30
     /* 1A2034 002A1EB4 00000000 */   nop
     /* 1A2038 002A1EB8 0411090C */  jal        func_00244410
     /* 1A203C 002A1EBC 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1A2040 002A1EC0 74110B0C */  jal        func_002C45D0
+    /* 1A2040 002A1EC0 74110B0C */  jal        LoadSceneCollision__10CStreamingFRC7CVector
     /* 1A2044 002A1EC4 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A2048 002A1EC8 06A30046 */  mov.s      $f12, $f20
     /* 1A204C 002A1ECC 2D202002 */  daddu      $a0, $s1, $zero

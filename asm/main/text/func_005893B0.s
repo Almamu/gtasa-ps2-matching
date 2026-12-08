@@ -47,7 +47,7 @@ glabel func_005893B0
     /* 4895AC 0058942C 080081C4 */  lwc1       $f1, 0x8($a0)
     /* 4895B0 00589430 00080046 */  add.s      $f0, $f1, $f0
     /* 4895B4 00589434 2800A0E7 */  swc1       $f0, 0x28($sp)
-    /* 4895B8 00589438 34F8090C */  jal        func_0027E0D0
+    /* 4895B8 00589438 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 4895BC 0058943C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 4895C0 00589440 1000BFDF */  ld         $ra, 0x10($sp)
   .L00589444:

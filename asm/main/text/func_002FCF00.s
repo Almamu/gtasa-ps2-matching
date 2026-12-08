@@ -67,7 +67,7 @@ glabel func_002FCF00
     /* 1FD158 002FCFD8 18F70B0C */  jal        AddHeliSearchLight__5CHeliFRC7CVectorRC7CVectorffUiUcUc
     /* 1FD15C 002FCFDC 2D40E000 */   daddu     $t0, $a3, $zero
   .L002FCFE0:
-    /* 1FD160 002FCFE0 D4CA080C */  jal        func_00232B50
+    /* 1FD160 002FCFE0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1FD164 002FCFE4 2D208002 */   daddu     $a0, $s4, $zero
     /* 1FD168 002FCFE8 33048292 */  lbu        $v0, 0x433($s4)
     /* 1FD16C 002FCFEC 01004230 */  andi       $v0, $v0, 0x1

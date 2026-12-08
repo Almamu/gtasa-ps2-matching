@@ -212,7 +212,7 @@ glabel func_002F6D40
     /* 1F71C0 002F7040 543B040C */  jal        func_0010ED50
     /* 1F71C4 002F7044 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 1F71C8 002F7048 4000228E */  lw         $v0, 0x40($s1)
-    /* 1F71CC 002F704C 5CFE0C0C */  jal        func_0033F970
+    /* 1F71CC 002F704C 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 1F71D0 002F7050 0400448C */   lw        $a0, 0x4($v0)
     /* 1F71D4 002F7054 48002396 */  lhu        $v1, 0x48($s1)
     /* 1F71D8 002F7058 07006010 */  beqz       $v1, .L002F7078

@@ -63,12 +63,12 @@ glabel func_00206B80
     /* 106DC0 00206C40 B81A080C */  jal        func_00206AE0
     /* 106DC4 00206C44 2C0722A0 */   sb        $v0, %lo(D_0084072C)($at)
     /* 106DC8 00206C48 2D200002 */  daddu      $a0, $s0, $zero
-    /* 106DCC 00206C4C 3C1F080C */  jal        func_00207CF0
+    /* 106DCC 00206C4C 3C1F080C */  jal        SetTargetPlayer__8CIdleCamFv
     /* 106DD0 00206C50 2C0014E6 */   swc1      $f20, 0x2C($s0)
   .L00206C54:
     /* 106DD4 00206C54 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 106DD8 00206C58 2D200002 */  daddu      $a0, $s0, $zero
-    /* 106DDC 00206C5C 101C080C */  jal        func_00207040
+    /* 106DDC 00206C5C 101C080C */  jal        Run__8CIdleCamFv
     /* 106DE0 00206C60 300002AE */   sw        $v0, 0x30($s0)
     /* 106DE4 00206C64 3000038E */  lw         $v1, 0x30($s0)
     /* 106DE8 00206C68 01000224 */  addiu      $v0, $zero, 0x1

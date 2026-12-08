@@ -122,7 +122,7 @@ glabel func_0023B3A0
     /* 13B6B0 0023B530 24000392 */  lbu        $v1, 0x24($s0)
     /* 13B6B4 0023B534 1D006010 */  beqz       $v1, .L0023B5AC
     /* 13B6B8 0023B538 2D200000 */   daddu     $a0, $zero, $zero
-    /* 13B6BC 0023B53C D823090C */  jal        func_00248F60
+    /* 13B6BC 0023B53C D823090C */  jal        GetPad__4CPadFi
     /* 13B6C0 0023B540 00000000 */   nop
     /* 13B6C4 0023B544 2D204000 */  daddu      $a0, $v0, $zero
     /* 13B6C8 0023B548 2C010524 */  addiu      $a1, $zero, 0x12C

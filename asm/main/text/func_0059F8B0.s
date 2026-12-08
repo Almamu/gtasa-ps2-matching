@@ -93,7 +93,7 @@ glabel func_0059F8B0
   .L0059F9F0:
     /* 49FB70 0059F9F0 B47C160C */  jal        func_0059F2D0
     /* 49FB74 0059F9F4 00000000 */   nop
-    /* 49FB78 0059F9F8 502F0B0C */  jal        func_002CBD40
+    /* 49FB78 0059F9F8 502F0B0C */  jal        ReclassifyLoadedCars__10CStreamingFv
     /* 49FB7C 0059F9FC 00000000 */   nop
     /* 49FB80 0059FA00 5878160C */  jal        func_0059E160
     /* 49FB84 0059FA04 00000000 */   nop

@@ -50,7 +50,7 @@ glabel ComputeAnimID__21CTaskSimpleCarJumpOutFRiRi
     /* 339F7C 00439DFC 80180300 */  sll        $v1, $v1, 2
     /* 339F80 00439E00 21186400 */  addu       $v1, $v1, $a0
     /* 339F84 00439E04 80180300 */  sll        $v1, $v1, 2
-    /* 339F88 00439E08 4C8C140C */  jal        func_00523130
+    /* 339F88 00439E08 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 339F8C 00439E0C 21204300 */   addu      $a0, $v0, $v1
     /* 339F90 00439E10 000002AE */  sw         $v0, 0x0($s0)
     /* 339F94 00439E14 1000BFDF */  ld         $ra, 0x10($sp)

@@ -38,7 +38,7 @@ glabel func_0043D060
     /* 33D238 0043D0B8 80180300 */  sll        $v1, $v1, 2
     /* 33D23C 0043D0BC 21186400 */  addu       $v1, $v1, $a0
     /* 33D240 0043D0C0 80180300 */  sll        $v1, $v1, 2
-    /* 33D244 0043D0C4 4C8C140C */  jal        func_00523130
+    /* 33D244 0043D0C4 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 33D248 0043D0C8 21204300 */   addu      $a0, $v0, $v1
     /* 33D24C 0043D0CC 000002AE */  sw         $v0, 0x0($s0)
     /* 33D250 0043D0D0 1000BFDF */  ld         $ra, 0x10($sp)

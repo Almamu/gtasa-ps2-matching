@@ -25,7 +25,7 @@ glabel func_00232A20
     /* 132BD0 00232A50 0100632C */  sltiu      $v1, $v1, 0x1
     /* 132BD4 00232A54 0A006014 */  bnez       $v1, .L00232A80
     /* 132BD8 00232A58 2D808000 */   daddu     $s0, $a0, $zero
-    /* 132BDC 00232A5C 4C830C0C */  jal        func_00320D30
+    /* 132BDC 00232A5C 4C830C0C */  jal        AskForObjectToBeRenderedInGlass__6CGlassFP7CEntity
     /* 132BE0 00232A60 00000000 */   nop
     /* 132BE4 00232A64 1C000592 */  lbu        $a1, 0x1C($s0)
     /* 132BE8 00232A68 01000330 */  andi       $v1, $zero, 0x1

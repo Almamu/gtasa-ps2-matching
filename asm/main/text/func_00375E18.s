@@ -61,7 +61,7 @@ glabel func_00375E18
     /* 276050 00375ED0 0400A0E7 */  swc1       $f0, 0x4($sp)
     /* 276054 00375ED4 1000A1E7 */  swc1       $f1, 0x10($sp)
     /* 276058 00375ED8 0C00A2AF */  sw         $v0, 0xC($sp)
-    /* 27605C 00375EDC 36DF0C0C */  jal        func_00337CD8
+    /* 27605C 00375EDC 36DF0C0C */  jal        RwStreamWrite
     /* 276060 00375EE0 1400A2E7 */   swc1      $f2, 0x14($sp)
     /* 276064 00375EE4 21004010 */  beqz       $v0, .L00375F6C
     /* 276068 00375EE8 2D100000 */   daddu     $v0, $zero, $zero

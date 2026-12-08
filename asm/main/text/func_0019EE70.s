@@ -123,14 +123,14 @@ glabel func_0019EE70
     /* 9F198 0019F018 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 9F19C 0019F01C 03004212 */  beq        $s2, $v0, .L0019F02C
     /* 9F1A0 0019F020 2D204002 */   daddu     $a0, $s2, $zero
-    /* 9F1A4 0019F024 44050B0C */  jal        func_002C1510
+    /* 9F1A4 0019F024 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 9F1A8 0019F028 20000524 */   addiu     $a1, $zero, 0x20
   .L0019F02C:
     /* 9F1AC 0019F02C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 9F1B0 0019F030 05002212 */  beq        $s1, $v0, .L0019F048
     /* 9F1B4 0019F034 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 9F1B8 0019F038 2D202002 */  daddu      $a0, $s1, $zero
-    /* 9F1BC 0019F03C 44050B0C */  jal        func_002C1510
+    /* 9F1BC 0019F03C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 9F1C0 0019F040 20000524 */   addiu     $a1, $zero, 0x20
     /* 9F1C4 0019F044 FFFF0224 */  addiu      $v0, $zero, -0x1
   .L0019F048:
@@ -317,14 +317,14 @@ glabel func_0019EE70
     /* 9F46C 0019F2EC FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 9F470 0019F2F0 03004212 */  beq        $s2, $v0, .L0019F300
     /* 9F474 0019F2F4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 9F478 0019F2F8 44050B0C */  jal        func_002C1510
+    /* 9F478 0019F2F8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 9F47C 0019F2FC 20000524 */   addiu     $a1, $zero, 0x20
   .L0019F300:
     /* 9F480 0019F300 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 9F484 0019F304 05002212 */  beq        $s1, $v0, .L0019F31C
     /* 9F488 0019F308 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 9F48C 0019F30C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 9F490 0019F310 44050B0C */  jal        func_002C1510
+    /* 9F490 0019F310 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 9F494 0019F314 20000524 */   addiu     $a1, $zero, 0x20
     /* 9F498 0019F318 FFFF0224 */  addiu      $v0, $zero, -0x1
   .L0019F31C:
@@ -507,14 +507,14 @@ glabel func_0019EE70
     /* 9F730 0019F5B0 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 9F734 0019F5B4 03004212 */  beq        $s2, $v0, .L0019F5C4
     /* 9F738 0019F5B8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 9F73C 0019F5BC 44050B0C */  jal        func_002C1510
+    /* 9F73C 0019F5BC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 9F740 0019F5C0 20000524 */   addiu     $a1, $zero, 0x20
   .L0019F5C4:
     /* 9F744 0019F5C4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 9F748 0019F5C8 05002212 */  beq        $s1, $v0, .L0019F5E0
     /* 9F74C 0019F5CC FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 9F750 0019F5D0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 9F754 0019F5D4 44050B0C */  jal        func_002C1510
+    /* 9F754 0019F5D4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 9F758 0019F5D8 20000524 */   addiu     $a1, $zero, 0x20
     /* 9F75C 0019F5DC FFFF0224 */  addiu      $v0, $zero, -0x1
   .L0019F5E0:

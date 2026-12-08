@@ -17,8 +17,8 @@ glabel func_003E5250
     /* 2E53E0 003E5260 2D888000 */  daddu      $s1, $a0, $zero
     /* 2E53E4 003E5264 12002012 */  beqz       $s1, .L003E52B0
     /* 2E53E8 003E5268 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2E53EC 003E526C 6600023C */  lui        $v0, %hi(D_0065E450)
-    /* 2E53F0 003E5270 50E44224 */  addiu      $v0, $v0, %lo(D_0065E450)
+    /* 2E53EC 003E526C 6600023C */  lui        $v0, %hi(__vt__13CEventDeadPed)
+    /* 2E53F0 003E5270 50E44224 */  addiu      $v0, $v0, %lo(__vt__13CEventDeadPed)
     /* 2E53F4 003E5274 000022AE */  sw         $v0, 0x0($s1)
     /* 2E53F8 003E5278 1400248E */  lw         $a0, 0x14($s1)
     /* 2E53FC 003E527C 03008010 */  beqz       $a0, .L003E528C
@@ -27,13 +27,13 @@ glabel func_003E5250
     /* 2E5408 003E5288 00000000 */   nop
   .L003E528C:
     /* 2E540C 003E528C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2E5410 003E5290 AC7B0F0C */  jal        func_003DEEB0
+    /* 2E5410 003E5290 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 2E5414 003E5294 2D280000 */   daddu     $a1, $zero, $zero
     /* 2E5418 003E5298 3C141000 */  dsll32     $v0, $s0, 16
     /* 2E541C 003E529C 3F140200 */  dsra32     $v0, $v0, 16
     /* 2E5420 003E52A0 04004018 */  blez       $v0, .L003E52B4
     /* 2E5424 003E52A4 2D102002 */   daddu     $v0, $s1, $zero
-    /* 2E5428 003E52A8 B4780F0C */  jal        func_003DE2D0
+    /* 2E5428 003E52A8 B4780F0C */  jal        __dl__6CEventFPv
     /* 2E542C 003E52AC 2D202002 */   daddu     $a0, $s1, $zero
   .L003E52B0:
     /* 2E5430 003E52B0 2D102002 */  daddu      $v0, $s1, $zero

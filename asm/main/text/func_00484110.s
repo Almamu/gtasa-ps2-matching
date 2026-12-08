@@ -184,7 +184,7 @@ glabel func_00484110
     /* 384500 00484380 2D400000 */  daddu      $t0, $zero, $zero
     /* 384504 00484384 2D480000 */  daddu      $t1, $zero, $zero
     /* 384508 00484388 2D500000 */  daddu      $t2, $zero, $zero
-    /* 38450C 0048438C 34F8090C */  jal        func_0027E0D0
+    /* 38450C 0048438C 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 384510 00484390 2D58C000 */   daddu     $t3, $a2, $zero
     /* 384514 00484394 FF004330 */  andi       $v1, $v0, 0xFF
     /* 384518 00484398 49006010 */  beqz       $v1, .L004844C0

@@ -218,11 +218,11 @@ glabel func_0040B0F0
     /* 30B568 0040B3E8 00000000 */   nop
     /* 30B56C 0040B3EC 2D200002 */  daddu      $a0, $s0, $zero
   .L0040B3F0:
-    /* 30B570 0040B3F0 D057120C */  jal        func_00495F40
+    /* 30B570 0040B3F0 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 30B574 0040B3F4 00000000 */   nop
     /* 30B578 0040B3F8 0A004010 */  beqz       $v0, .L0040B424
     /* 30B57C 0040B3FC 00000000 */   nop
-    /* 30B580 0040B400 D057120C */  jal        func_00495F40
+    /* 30B580 0040B400 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 30B584 0040B404 1000448E */   lw        $a0, 0x10($s2)
     /* 30B588 0040B408 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 30B58C 0040B40C 08004424 */   addiu     $a0, $v0, 0x8

@@ -19,7 +19,7 @@ glabel func_0012B260
     /* 2B3F8 0012B278 0000B07F */  sq         $s0, 0x0($sp)
     /* 2B3FC 0012B27C 2D888000 */  daddu      $s1, $a0, $zero
     /* 2B400 0012B280 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2B404 0012B284 8006040C */  jal        func_00101A00
+    /* 2B404 0012B284 8006040C */  jal        __nwa__FUi
     /* 2B408 0012B288 10004424 */   addiu     $a0, $v0, 0x10
     /* 2B40C 0012B28C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2B410 0012B290 2D280000 */  daddu      $a1, $zero, $zero

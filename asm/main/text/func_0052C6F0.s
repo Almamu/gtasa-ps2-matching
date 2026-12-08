@@ -60,7 +60,7 @@ glabel InputStandardMenu__11CMenuSystemFUc
     /* 42C914 0052C794 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
     /* 42C918 0052C798 13004014 */  bnez       $v0, .L0052C7E8
     /* 42C91C 0052C79C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 42C920 0052C7A0 D823090C */  jal        func_00248F60
+    /* 42C920 0052C7A0 D823090C */  jal        GetPad__4CPadFi
     /* 42C924 0052C7A4 00000000 */   nop
     /* 42C928 0052C7A8 1E004384 */  lh         $v1, 0x1E($v0)
     /* 42C92C 0052C7AC 2B180300 */  sltu       $v1, $zero, $v1
@@ -80,7 +80,7 @@ glabel InputStandardMenu__11CMenuSystemFUc
     /* 42C960 0052C7E0 02000524 */   addiu     $a1, $zero, 0x2
     /* 42C964 0052C7E4 00000000 */  nop
   .L0052C7E8:
-    /* 42C968 0052C7E8 D823090C */  jal        func_00248F60
+    /* 42C968 0052C7E8 D823090C */  jal        GetPad__4CPadFi
     /* 42C96C 0052C7EC 2D200000 */   daddu     $a0, $zero, $zero
     /* 42C970 0052C7F0 20004384 */  lh         $v1, 0x20($v0)
     /* 42C974 0052C7F4 2B180300 */  sltu       $v1, $zero, $v1
@@ -137,7 +137,7 @@ glabel InputStandardMenu__11CMenuSystemFUc
     /* 42CA30 0052C8B0 02006128 */  slti       $at, $v1, 0x2
     /* 42CA34 0052C8B4 B6002014 */  bnez       $at, .L0052CB90
     /* 42CA38 0052C8B8 2D200000 */   daddu     $a0, $zero, $zero
-    /* 42CA3C 0052C8BC D823090C */  jal        func_00248F60
+    /* 42CA3C 0052C8BC D823090C */  jal        GetPad__4CPadFi
     /* 42CA40 0052C8C0 00000000 */   nop
     /* 42CA44 0052C8C4 B42A090C */  jal        func_0024AAD0
     /* 42CA48 0052C8C8 2D204000 */   daddu     $a0, $v0, $zero
@@ -147,7 +147,7 @@ glabel InputStandardMenu__11CMenuSystemFUc
     /* 42CA58 0052C8D8 F9034290 */  lbu        $v0, 0x3F9($v0)
     /* 42CA5C 0052C8DC 2E004010 */  beqz       $v0, .L0052C998
     /* 42CA60 0052C8E0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 42CA64 0052C8E4 D823090C */  jal        func_00248F60
+    /* 42CA64 0052C8E4 D823090C */  jal        GetPad__4CPadFi
     /* 42CA68 0052C8E8 00000000 */   nop
     /* 42CA6C 0052C8EC 10004384 */  lh         $v1, 0x10($v0)
     /* 42CA70 0052C8F0 2B180300 */  sltu       $v1, $zero, $v1
@@ -198,7 +198,7 @@ glabel InputStandardMenu__11CMenuSystemFUc
     /* 42CB10 0052C990 EBFF8104 */  bgez       $a0, .L0052C940
     /* 42CB14 0052C994 00000000 */   nop
   .L0052C998:
-    /* 42CB18 0052C998 D823090C */  jal        func_00248F60
+    /* 42CB18 0052C998 D823090C */  jal        GetPad__4CPadFi
     /* 42CB1C 0052C99C 2D200000 */   daddu     $a0, $zero, $zero
     /* 42CB20 0052C9A0 C42A090C */  jal        func_0024AB10
     /* 42CB24 0052C9A4 2D204000 */   daddu     $a0, $v0, $zero
@@ -208,7 +208,7 @@ glabel InputStandardMenu__11CMenuSystemFUc
     /* 42CB34 0052C9B4 F9036390 */  lbu        $v1, 0x3F9($v1)
     /* 42CB38 0052C9B8 31006010 */  beqz       $v1, .L0052CA80
     /* 42CB3C 0052C9BC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 42CB40 0052C9C0 D823090C */  jal        func_00248F60
+    /* 42CB40 0052C9C0 D823090C */  jal        GetPad__4CPadFi
     /* 42CB44 0052C9C4 00000000 */   nop
     /* 42CB48 0052C9C8 12004384 */  lh         $v1, 0x12($v0)
     /* 42CB4C 0052C9CC 2B180300 */  sltu       $v1, $zero, $v1

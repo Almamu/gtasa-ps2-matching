@@ -185,7 +185,7 @@ glabel func_001707C0
     /* 70BD0 00170A50 04000010 */  b          .L00170A64
     /* 70BD4 00170A54 2D804000 */   daddu     $s0, $v0, $zero
   .L00170A58:
-    /* 70BD8 00170A58 D4CA080C */  jal        func_00232B50
+    /* 70BD8 00170A58 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 70BDC 00170A5C 00000000 */   nop
     /* 70BE0 00170A60 2D804000 */  daddu      $s0, $v0, $zero
   .L00170A64:
@@ -323,7 +323,7 @@ glabel func_001707C0
     /* 70DCC 00170C4C 32000724 */  addiu      $a3, $zero, 0x32
     /* 70DD0 00170C50 03000824 */  addiu      $t0, $zero, 0x3
     /* 70DD4 00170C54 2D500000 */  daddu      $t2, $zero, $zero
-    /* 70DD8 00170C58 64890F0C */  jal        func_003E2590
+    /* 70DD8 00170C58 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 70DDC 00170C5C 2D580000 */   daddu     $t3, $zero, $zero
     /* 70DE0 00170C60 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 70DE4 00170C64 588B0F0C */  jal        func_003E2D60

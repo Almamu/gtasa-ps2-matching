@@ -74,7 +74,7 @@ glabel func_00198780
     /* 989E8 00198868 1800038E */  lw         $v1, 0x18($s0)
     /* 989EC 0019886C 20006014 */  bnez       $v1, .L001988F0
     /* 989F0 00198870 00000000 */   nop
-    /* 989F4 00198874 2043040C */  jal        func_00110C80
+    /* 989F4 00198874 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 989F8 00198878 1800448E */   lw        $a0, 0x18($s2)
     /* 989FC 0019887C 2D884000 */  daddu      $s1, $v0, $zero
     /* 98A00 00198880 18000524 */  addiu      $a1, $zero, 0x18

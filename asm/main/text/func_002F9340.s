@@ -11,11 +11,11 @@ nonmatching func_002F9340, 0xDC
 
 glabel func_002F9340
     /* 1F94C0 002F9340 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 1F94C4 002F9344 8200053C */  lui        $a1, %hi(D_00819D20)
+    /* 1F94C4 002F9344 8200053C */  lui        $a1, %hi(m_aCheckPtArray__12CCheckpoints)
     /* 1F94C8 002F9348 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1F94CC 002F934C 2D300000 */  daddu      $a2, $zero, $zero
     /* 1F94D0 002F9350 1000B07F */  sq         $s0, 0x10($sp)
-    /* 1F94D4 002F9354 209DA524 */  addiu      $a1, $a1, %lo(D_00819D20)
+    /* 1F94D4 002F9354 209DA524 */  addiu      $a1, $a1, %lo(m_aCheckPtArray__12CCheckpoints)
     /* 1F94D8 002F9358 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 1F94DC 002F935C 00000000 */  nop
   .L002F9360:
@@ -23,9 +23,9 @@ glabel func_002F9340
     /* 1F94E4 002F9364 24008314 */  bne        $a0, $v1, .L002F93F8
     /* 1F94E8 002F9368 00000000 */   nop
     /* 1F94EC 002F936C C0100600 */  sll        $v0, $a2, 3
-    /* 1F94F0 002F9370 8200053C */  lui        $a1, %hi(D_00819D20)
+    /* 1F94F0 002F9370 8200053C */  lui        $a1, %hi(m_aCheckPtArray__12CCheckpoints)
     /* 1F94F4 002F9374 23184600 */  subu       $v1, $v0, $a2
-    /* 1F94F8 002F9378 209DA524 */  addiu      $a1, $a1, %lo(D_00819D20)
+    /* 1F94F8 002F9378 209DA524 */  addiu      $a1, $a1, %lo(m_aCheckPtArray__12CCheckpoints)
     /* 1F94FC 002F937C C0300300 */  sll        $a2, $v1, 3
     /* 1F9500 002F9380 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 1F9504 002F9384 DB0F4334 */  ori        $v1, $v0, (0x40490FDB & 0xFFFF)

@@ -28,7 +28,7 @@ glabel func_003909C0
     /* 290B7C 003909FC 2D20A002 */  daddu      $a0, $s5, $zero
     /* 290B80 00390A00 01000524 */  addiu      $a1, $zero, 0x1
     /* 290B84 00390A04 2D300000 */  daddu      $a2, $zero, $zero
-    /* 290B88 00390A08 B2CA0C0C */  jal        func_00332AC8
+    /* 290B88 00390A08 B2CA0C0C */  jal        RwStreamFindChunk
     /* 290B8C 00390A0C 1000A727 */   addiu     $a3, $sp, 0x10
     /* 290B90 00390A10 0F004010 */  beqz       $v0, .L00390A50
     /* 290B94 00390A14 1000A38F */   lw        $v1, 0x10($sp)

@@ -174,10 +174,10 @@ glabel func_00494030
     /* 3943F4 00494274 B8F20F0C */  jal        func_003FCAE0
     /* 3943F8 00494278 3801A2AF */   sw        $v0, 0x138($sp)
     /* 3943FC 0049427C A000B127 */  addiu      $s1, $sp, 0xA0
-    /* 394400 00494280 94780F0C */  jal        func_003DE250
+    /* 394400 00494280 94780F0C */  jal        __ct__6CEventFv
     /* 394404 00494284 2D202002 */   daddu     $a0, $s1, $zero
-    /* 394408 00494288 6600023C */  lui        $v0, %hi(D_00661E50)
-    /* 39440C 0049428C 501E4224 */  addiu      $v0, $v0, %lo(D_00661E50)
+    /* 394408 00494288 6600023C */  lui        $v0, %hi(__vt__23CEventCreatePartnerTask)
+    /* 39440C 0049428C 501E4224 */  addiu      $v0, $v0, %lo(__vt__23CEventCreatePartnerTask)
     /* 394410 00494290 000022AE */  sw         $v0, 0x0($s1)
     /* 394414 00494294 0C0020AE */  sw         $zero, 0xC($s1)
     /* 394418 00494298 100030AE */  sw         $s0, 0x10($s1)
@@ -246,9 +246,9 @@ glabel func_00494030
     /* 394504 00494384 D4FF4014 */  bnez       $v0, .L004942D8
     /* 394508 00494388 00000000 */   nop
     /* 39450C 0049438C 0000B4AE */  sw         $s4, 0x0($s5)
-    /* 394510 00494390 6600023C */  lui        $v0, %hi(D_00661E50)
+    /* 394510 00494390 6600023C */  lui        $v0, %hi(__vt__23CEventCreatePartnerTask)
     /* 394514 00494394 B000A48F */  lw         $a0, 0xB0($sp)
-    /* 394518 00494398 501E4224 */  addiu      $v0, $v0, %lo(D_00661E50)
+    /* 394518 00494398 501E4224 */  addiu      $v0, $v0, %lo(__vt__23CEventCreatePartnerTask)
     /* 39451C 0049439C 2D800000 */  daddu      $s0, $zero, $zero
     /* 394520 004943A0 05008010 */  beqz       $a0, .L004943B8
     /* 394524 004943A4 A000A2AF */   sw        $v0, 0xA0($sp)
@@ -258,7 +258,7 @@ glabel func_00494030
     /* 394534 004943B4 00000000 */   nop
   .L004943B8:
     /* 394538 004943B8 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 39453C 004943BC 9C780F0C */  jal        func_003DE270
+    /* 39453C 004943BC 9C780F0C */  jal        __dt__6CEventFv
     /* 394540 004943C0 2D280000 */   daddu     $a1, $zero, $zero
     /* 394544 004943C4 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 394548 004943C8 E0A7130C */  jal        func_004E9F80

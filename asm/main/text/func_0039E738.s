@@ -37,7 +37,7 @@ glabel func_0039E738
     /* 29E910 0039E790 F5FF4014 */  bnez       $v0, .L0039E768
     /* 29E914 0039E794 10007326 */   addiu     $s3, $s3, 0x10
   .L0039E798:
-    /* 29E918 0039E798 5CFE0C0C */  jal        func_0033F970
+    /* 29E918 0039E798 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 29E91C 0039E79C 2D200002 */   daddu     $a0, $s0, $zero
     /* 29E920 0039E7A0 3A00053C */  lui        $a1, %hi(func_0039E738)
     /* 29E924 0039E7A4 2D304002 */  daddu      $a2, $s2, $zero

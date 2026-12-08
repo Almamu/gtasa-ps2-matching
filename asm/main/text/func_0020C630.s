@@ -91,7 +91,7 @@ glabel func_0020C630
     /* 10C8D8 0020C758 67006214 */  bne        $v1, $v0, .L0020C8F8
     /* 10C8DC 0020C75C 8C42023C */   lui       $v0, (0x428C0000 >> 16)
   .L0020C760:
-    /* 10C8E0 0020C760 D823090C */  jal        func_00248F60
+    /* 10C8E0 0020C760 D823090C */  jal        GetPad__4CPadFi
     /* 10C8E4 0020C764 2D880000 */   daddu     $s1, $zero, $zero
     /* 10C8E8 0020C768 942B090C */  jal        func_0024AE50
     /* 10C8EC 0020C76C 2D204000 */   daddu     $a0, $v0, $zero
@@ -115,7 +115,7 @@ glabel func_0020C630
     /* 10C934 0020C7B4 2B000010 */  b          .L0020C864
     /* 10C938 0020C7B8 A80580E7 */   swc1      $f0, %gp_rel(D_0066B798)($gp)
   .L0020C7BC:
-    /* 10C93C 0020C7BC D823090C */  jal        func_00248F60
+    /* 10C93C 0020C7BC D823090C */  jal        GetPad__4CPadFi
     /* 10C940 0020C7C0 00000000 */   nop
     /* 10C944 0020C7C4 702B090C */  jal        func_0024ADC0
     /* 10C948 0020C7C8 2D204000 */   daddu     $a0, $v0, $zero
@@ -197,7 +197,7 @@ glabel func_0020C630
     /* 10CA5C 0020C8DC FF000624 */  addiu      $a2, $zero, 0xFF
     /* 10CA60 0020C8E0 2D38A000 */  daddu      $a3, $a1, $zero
     /* 10CA64 0020C8E4 78000824 */  addiu      $t0, $zero, 0x78
-    /* 10CA68 0020C8E8 9C81080C */  jal        func_00220670
+    /* 10CA68 0020C8E8 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 10CA6C 0020C8EC 01000924 */   addiu     $t1, $zero, 0x1
     /* 10CA70 0020C8F0 02000010 */  b          .L0020C8FC
     /* 10CA74 0020C8F4 00000000 */   nop
@@ -249,7 +249,7 @@ glabel func_0020C630
   .L0020C994:
     /* 10CB14 0020C994 2D200000 */  daddu      $a0, $zero, $zero
   .L0020C998:
-    /* 10CB18 0020C998 D823090C */  jal        func_00248F60
+    /* 10CB18 0020C998 D823090C */  jal        GetPad__4CPadFi
     /* 10CB1C 0020C99C 2D880000 */   daddu     $s1, $zero, $zero
     /* 10CB20 0020C9A0 1C02458E */  lw         $a1, 0x21C($s2)
     /* 10CB24 0020C9A4 B82B090C */  jal        func_0024AEE0
@@ -259,7 +259,7 @@ glabel func_0020C630
     /* 10CB34 0020C9B4 3F140200 */  dsra32     $v0, $v0, 16
     /* 10CB38 0020C9B8 23100200 */  negu       $v0, $v0
     /* 10CB3C 0020C9BC 00008244 */  mtc1       $v0, $f0
-    /* 10CB40 0020C9C0 D823090C */  jal        func_00248F60
+    /* 10CB40 0020C9C0 D823090C */  jal        GetPad__4CPadFi
     /* 10CB44 0020C9C4 A0068046 */   cvt.s.w   $f26, $f0
     /* 10CB48 0020C9C8 1C02458E */  lw         $a1, 0x21C($s2)
     /* 10CB4C 0020C9CC EC2B090C */  jal        func_0024AFB0
@@ -370,7 +370,7 @@ glabel func_0020C630
     /* 10CCDC 0020CB5C 00000000 */   nop
     /* 10CCE0 0020CB60 2CA28CC7 */  lwc1       $f12, %gp_rel(D_0066541C)($gp)
   .L0020CB64:
-    /* 10CCE4 0020CB64 16ED140C */  jal        func_0053B458
+    /* 10CCE4 0020CB64 16ED140C */  jal        powf
     /* 10CCE8 0020CB68 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 10CCEC 0020CB6C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 10CCF0 0020CB70 00088244 */  mtc1       $v0, $f1
@@ -452,13 +452,13 @@ glabel func_0020C630
     /* 10CE0C 0020CC8C 00080046 */  add.s      $f0, $f1, $f0
     /* 10CE10 0020CC90 AC0040E6 */  swc1       $f0, 0xAC($s2)
     /* 10CE14 0020CC94 F0A08CC7 */  lwc1       $f12, %gp_rel(D_006652E0)($gp)
-    /* 10CE18 0020CC98 16ED140C */  jal        func_0053B458
+    /* 10CE18 0020CC98 16ED140C */  jal        powf
     /* 10CE1C 0020CC9C 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 10CE20 0020CCA0 180141C6 */  lwc1       $f1, 0x118($s2)
     /* 10CE24 0020CCA4 02080046 */  mul.s      $f0, $f1, $f0
     /* 10CE28 0020CCA8 180140E6 */  swc1       $f0, 0x118($s2)
     /* 10CE2C 0020CCAC F0A08CC7 */  lwc1       $f12, %gp_rel(D_006652E0)($gp)
-    /* 10CE30 0020CCB0 16ED140C */  jal        func_0053B458
+    /* 10CE30 0020CCB0 16ED140C */  jal        powf
     /* 10CE34 0020CCB4 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 10CE38 0020CCB8 1C0141C6 */  lwc1       $f1, 0x11C($s2)
     /* 10CE3C 0020CCBC 02080046 */  mul.s      $f0, $f1, $f0
@@ -901,9 +901,9 @@ glabel func_0020C630
   .L0020D2B8:
     /* 10D438 0020D2B8 2D200002 */  daddu      $a0, $s0, $zero
   .L0020D2BC:
-    /* 10D43C 0020D2BC 1CBD080C */  jal        func_0022F470
+    /* 10D43C 0020D2BC 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 10D440 0020D2C0 00000000 */   nop
-    /* 10D444 0020D2C4 28BD080C */  jal        func_0022F4A0
+    /* 10D444 0020D2C4 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 10D448 0020D2C8 2D200002 */   daddu     $a0, $s0, $zero
     /* 10D44C 0020D2CC 6001A0AF */  sw         $zero, 0x160($sp)
     /* 10D450 0020D2D0 00008044 */  mtc1       $zero, $f0
@@ -1219,9 +1219,9 @@ glabel func_0020C630
   .L0020D754:
     /* 10D8D4 0020D754 1C02448E */  lw         $a0, 0x21C($s2)
   .L0020D758:
-    /* 10D8D8 0020D758 1CBD080C */  jal        func_0022F470
+    /* 10D8D8 0020D758 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 10D8DC 0020D75C 00000000 */   nop
-    /* 10D8E0 0020D760 28BD080C */  jal        func_0022F4A0
+    /* 10D8E0 0020D760 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 10D8E4 0020D764 1C02448E */   lw        $a0, 0x21C($s2)
     /* 10D8E8 0020D768 5001A0AF */  sw         $zero, 0x150($sp)
     /* 10D8EC 0020D76C 5001A527 */  addiu      $a1, $sp, 0x150
@@ -1448,12 +1448,12 @@ glabel func_0020C630
     /* 10DC38 0020DAB8 2D400000 */  daddu      $t0, $zero, $zero
     /* 10DC3C 0020DABC 2D48C000 */  daddu      $t1, $a2, $zero
     /* 10DC40 0020DAC0 2D500000 */  daddu      $t2, $zero, $zero
-    /* 10DC44 0020DAC4 34F8090C */  jal        func_0027E0D0
+    /* 10DC44 0020DAC4 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 10DC48 0020DAC8 2D58C000 */   daddu     $t3, $a2, $zero
     /* 10DC4C 0020DACC 07004014 */  bnez       $v0, .L0020DAEC
     /* 10DC50 0020DAD0 00000000 */   nop
     /* 10DC54 0020DAD4 58868CC7 */  lwc1       $f12, %gp_rel(D_00663848)($gp)
-    /* 10DC58 0020DAD8 0AF70C0C */  jal        func_0033DC28
+    /* 10DC58 0020DAD8 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 10DC5C 0020DADC 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 10DC60 0020DAE0 01000224 */  addiu      $v0, $zero, 0x1
     /* 10DC64 0020DAE4 98000010 */  b          .L0020DD48
@@ -1524,12 +1524,12 @@ glabel func_0020C630
     /* 10DD64 0020DBE4 D000A2E7 */  swc1       $f2, 0xD0($sp)
     /* 10DD68 0020DBE8 4401A1E7 */  swc1       $f1, 0x144($sp)
     /* 10DD6C 0020DBEC 4001A0E7 */  swc1       $f0, 0x140($sp)
-    /* 10DD70 0020DBF0 34F8090C */  jal        func_0027E0D0
+    /* 10DD70 0020DBF0 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 10DD74 0020DBF4 0000A6FF */   sd        $a2, 0x0($sp)
     /* 10DD78 0020DBF8 07004014 */  bnez       $v0, .L0020DC18
     /* 10DD7C 0020DBFC 00000000 */   nop
     /* 10DD80 0020DC00 58868CC7 */  lwc1       $f12, %gp_rel(D_00663848)($gp)
-    /* 10DD84 0020DC04 0AF70C0C */  jal        func_0033DC28
+    /* 10DD84 0020DC04 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 10DD88 0020DC08 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 10DD8C 0020DC0C 01000224 */  addiu      $v0, $zero, 0x1
     /* 10DD90 0020DC10 4D000010 */  b          .L0020DD48
@@ -1600,12 +1600,12 @@ glabel func_0020C630
     /* 10DE90 0020DD10 A000A2E7 */  swc1       $f2, 0xA0($sp)
     /* 10DE94 0020DD14 4401A1E7 */  swc1       $f1, 0x144($sp)
     /* 10DE98 0020DD18 4001A0E7 */  swc1       $f0, 0x140($sp)
-    /* 10DE9C 0020DD1C 34F8090C */  jal        func_0027E0D0
+    /* 10DE9C 0020DD1C 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 10DEA0 0020DD20 0000A6FF */   sd        $a2, 0x0($sp)
     /* 10DEA4 0020DD24 07004014 */  bnez       $v0, .L0020DD44
     /* 10DEA8 0020DD28 00000000 */   nop
     /* 10DEAC 0020DD2C 58868CC7 */  lwc1       $f12, %gp_rel(D_00663848)($gp)
-    /* 10DEB0 0020DD30 0AF70C0C */  jal        func_0033DC28
+    /* 10DEB0 0020DD30 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 10DEB4 0020DD34 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 10DEB8 0020DD38 01000224 */  addiu      $v0, $zero, 0x1
     /* 10DEBC 0020DD3C 02000010 */  b          .L0020DD48
@@ -1642,7 +1642,7 @@ glabel func_0020C630
     /* 10DF28 0020DDA8 82100346 */  mul.s      $f2, $f2, $f3
     /* 10DF2C 0020DDAC 588680C7 */  lwc1       $f0, %gp_rel(D_00663848)($gp)
     /* 10DF30 0020DDB0 40080246 */  add.s      $f1, $f1, $f2
-    /* 10DF34 0020DDB4 0AF70C0C */  jal        func_0033DC28
+    /* 10DF34 0020DDB4 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 10DF38 0020DDB8 02030146 */   mul.s     $f12, $f0, $f1
   .L0020DDBC:
     /* 10DF3C 0020DDBC 808883C7 */  lwc1       $f3, %gp_rel(D_00663A70)($gp)
@@ -1667,7 +1667,7 @@ glabel func_0020C630
     /* 10DF88 0020DE08 A40141C6 */  lwc1       $f1, 0x1A4($s2)
     /* 10DF8C 0020DE0C 7800A0C7 */  lwc1       $f0, 0x78($sp)
     /* 10DF90 0020DE10 01080046 */  sub.s      $f0, $f1, $f0
-    /* 10DF94 0020DE14 B00C080C */  jal        func_002032C0
+    /* 10DF94 0020DE14 B00C080C */  jal        GetVectorsReadyForRW__4CCamFv
     /* 10DF98 0020DE18 A40140E6 */   swc1      $f0, 0x1A4($s2)
     /* 10DF9C 0020DE1C 900140C6 */  lwc1       $f0, 0x190($s2)
     /* 10DFA0 0020DE20 94014DC6 */  lwc1       $f13, 0x194($s2)

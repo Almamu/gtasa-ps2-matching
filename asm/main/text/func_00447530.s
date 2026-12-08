@@ -38,7 +38,7 @@ glabel func_00447530
     /* 347714 00447594 03000824 */  addiu      $t0, $zero, 0x3
     /* 347718 00447598 2D500000 */  daddu      $t2, $zero, $zero
     /* 34771C 0044759C 01004230 */  andi       $v0, $v0, 0x1
-    /* 347720 004475A0 64890F0C */  jal        func_003E2590
+    /* 347720 004475A0 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 347724 004475A4 2B580200 */   sltu      $t3, $zero, $v0
     /* 347728 004475A8 4000A427 */  addiu      $a0, $sp, 0x40
     /* 34772C 004475AC 588B0F0C */  jal        func_003E2D60

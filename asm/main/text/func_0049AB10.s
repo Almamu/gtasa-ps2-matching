@@ -51,12 +51,12 @@ glabel func_0049AB10
     /* 39AD24 0049ABA4 00000000 */   nop
     /* 39AD28 0049ABA8 C0870E0C */  jal        func_003A1F00
     /* 39AD2C 0049ABAC 00000000 */   nop
-    /* 39AD30 0049ABB0 8500033C */  lui        $v1, %hi(D_0084DF20)
+    /* 39AD30 0049ABB0 8500033C */  lui        $v1, %hi(ms_effects__18CScripted2dEffects)
     /* 39AD34 0049ABB4 80211200 */  sll        $a0, $s2, 6
-    /* 39AD38 0049ABB8 20DF6324 */  addiu      $v1, $v1, %lo(D_0084DF20)
+    /* 39AD38 0049ABB8 20DF6324 */  addiu      $v1, $v1, %lo(ms_effects__18CScripted2dEffects)
     /* 39AD3C 0049ABBC 2D300000 */  daddu      $a2, $zero, $zero
     /* 39AD40 0049ABC0 21286400 */  addu       $a1, $v1, $a0
-    /* 39AD44 0049ABC4 208F0E0C */  jal        func_003A3C80
+    /* 39AD44 0049ABC4 208F0E0C */  jal        GetPedUsingEffect__20CPedAttractorManagerFPC9C2dEffectPC7CEntity
     /* 39AD48 0049ABC8 2D204000 */   daddu     $a0, $v0, $zero
     /* 39AD4C 0049ABCC 2D904000 */  daddu      $s2, $v0, $zero
     /* 39AD50 0049ABD0 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -657,7 +657,7 @@ glabel func_0049AB10
     /* 39B5B8 0049B438 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39B5BC 0049B43C 2D904000 */  daddu      $s2, $v0, $zero
     /* 39B5C0 0049B440 B4E0308C */  lw         $s0, %lo(D_006FE0B4)($at)
-    /* 39B5C4 0049B444 AC8B050C */  jal        func_00162EB0
+    /* 39B5C4 0049B444 AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* 39B5C8 0049B448 2D200002 */   daddu     $a0, $s0, $zero
     /* 39B5CC 0049B44C 0000598E */  lw         $t9, 0x0($s2)
     /* 39B5D0 0049B450 2D884000 */  daddu      $s1, $v0, $zero
@@ -2205,8 +2205,8 @@ glabel func_0049AB10
     /* 39CC28 0049CAA8 2D380000 */  daddu      $a3, $zero, $zero
     /* 39CC2C 0049CAAC 000043A0 */  sb         $v1, 0x0($v0)
     /* 39CC30 0049CAB0 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 39CC34 0049CAB4 8500023C */  lui        $v0, %hi(D_0084D620)
-    /* 39CC38 0049CAB8 20D64224 */  addiu      $v0, $v0, %lo(D_0084D620)
+    /* 39CC34 0049CAB4 8500023C */  lui        $v0, %hi(ms_userLists__18CScripted2dEffects)
+    /* 39CC38 0049CAB8 20D64224 */  addiu      $v0, $v0, %lo(ms_userLists__18CScripted2dEffects)
     /* 39CC3C 0049CABC FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 39CC40 0049CAC0 21304400 */  addu       $a2, $v0, $a0
     /* 39CC44 0049CAC4 0A000010 */  b          .L0049CAF0
@@ -2640,7 +2640,7 @@ glabel func_0049AB10
     /* 39D294 0049D114 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 39D298 0049D118 2D204002 */  daddu      $a0, $s2, $zero
     /* 39D29C 0049D11C B8E0228C */  lw         $v0, %lo(D_006FE0B8)($at)
-    /* 39D2A0 0049D120 AC8B050C */  jal        func_00162EB0
+    /* 39D2A0 0049D120 AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* 39D2A4 0049D124 2B880200 */   sltu      $s1, $zero, $v0
     /* 39D2A8 0049D128 2D200002 */  daddu      $a0, $s0, $zero
     /* 39D2AC 0049D12C 2D284000 */  daddu      $a1, $v0, $zero
@@ -2660,7 +2660,7 @@ glabel func_0049AB10
     /* 39D2E0 0049D160 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39D2E4 0049D164 2D804000 */  daddu      $s0, $v0, $zero
     /* 39D2E8 0049D168 B4E0318C */  lw         $s1, %lo(D_006FE0B4)($at)
-    /* 39D2EC 0049D16C AC8B050C */  jal        func_00162EB0
+    /* 39D2EC 0049D16C AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* 39D2F0 0049D170 2D202002 */   daddu     $a0, $s1, $zero
     /* 39D2F4 0049D174 2D200002 */  daddu      $a0, $s0, $zero
     /* 39D2F8 0049D178 2D284000 */  daddu      $a1, $v0, $zero

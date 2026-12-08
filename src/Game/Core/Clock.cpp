@@ -1,17 +1,7 @@
-#ifndef GTA_PS2
-// FAKEMATCH (#4979): TaskCarAccessories.h is read here only for its IL: with Timer.h after tag.h in the one
-// precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
-#include "../Task/TaskCarAccessories.h"
-#endif
 #include "Clock.h"
 #include "Stats.h"
 #include "Timer.h"
 #include "../Control/cheat.h"
-#ifndef GTA_PS2
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84d7a0-84d840, #383)
-#include "Camera.h"
-#include "../Vehicles/handlingMgr.h"
-#endif
 
 // The numbers left bare in this file (#4452): daysInMonth's days (February's 29, as Android has them all)
 

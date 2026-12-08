@@ -185,7 +185,7 @@ glabel func_0047EFC0
     /* 37F3CC 0047F24C 00000000 */  nop
   .L0047F250:
     /* 37F3D0 0047F250 2D200002 */  daddu      $a0, $s0, $zero
-    /* 37F3D4 0047F254 D4CA080C */  jal        func_00232B50
+    /* 37F3D4 0047F254 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 37F3D8 0047F258 06050046 */   mov.s     $f20, $f0
     /* 37F3DC 0047F25C 000042C4 */  lwc1       $f2, 0x0($v0)
     /* 37F3E0 0047F260 B004A327 */  addiu      $v1, $sp, 0x4B0
@@ -194,7 +194,7 @@ glabel func_0047EFC0
     /* 37F3EC 0047F26C 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 37F3F0 0047F270 000062E4 */  swc1       $f2, 0x0($v1)
     /* 37F3F4 0047F274 040061E4 */  swc1       $f1, 0x4($v1)
-    /* 37F3F8 0047F278 D4CA080C */  jal        func_00232B50
+    /* 37F3F8 0047F278 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 37F3FC 0047F27C 080060E4 */   swc1      $f0, 0x8($v1)
     /* 37F400 0047F280 0C0043C4 */  lwc1       $f3, 0xC($v0)
     /* 37F404 0047F284 003F033C */  lui        $v1, (0x3F000000 >> 16)
@@ -503,7 +503,7 @@ glabel func_0047EFC0
     /* 37F88C 0047F70C 03000824 */  addiu      $t0, $zero, 0x3
     /* 37F890 0047F710 2D500000 */  daddu      $t2, $zero, $zero
     /* 37F894 0047F714 01004230 */  andi       $v0, $v0, 0x1
-    /* 37F898 0047F718 64890F0C */  jal        func_003E2590
+    /* 37F898 0047F718 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 37F89C 0047F71C 2B580200 */   sltu      $t3, $zero, $v0
     /* 37F8A0 0047F720 9003A427 */  addiu      $a0, $sp, 0x390
     /* 37F8A4 0047F724 588B0F0C */  jal        func_003E2D60
@@ -547,7 +547,7 @@ glabel func_0047EFC0
     /* 37F930 0047F7B0 5003A427 */  addiu      $a0, $sp, 0x350
     /* 37F934 0047F7B4 E0008726 */  addiu      $a3, $s4, 0xE0
     /* 37F938 0047F7B8 EC008826 */  addiu      $t0, $s4, 0xEC
-    /* 37F93C 0047F7BC C0810F0C */  jal        func_003E0700
+    /* 37F93C 0047F7BC C0810F0C */  jal        __ct__22CEventVehicleCollisionFUsfPC8CVehicleRC7CVectorRC7CVectoriUs
     /* 37F940 0047F7C0 2D500000 */   daddu     $t2, $zero, $zero
     /* 37F944 0047F7C4 2D206002 */  daddu      $a0, $s3, $zero
     /* 37F948 0047F7C8 5003A527 */  addiu      $a1, $sp, 0x350
@@ -579,7 +579,7 @@ glabel func_0047EFC0
     /* 37F9AC 0047F82C 03000824 */  addiu      $t0, $zero, 0x3
     /* 37F9B0 0047F830 2D500000 */  daddu      $t2, $zero, $zero
     /* 37F9B4 0047F834 01004230 */  andi       $v0, $v0, 0x1
-    /* 37F9B8 0047F838 64890F0C */  jal        func_003E2590
+    /* 37F9B8 0047F838 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 37F9BC 0047F83C 2B580200 */   sltu      $t3, $zero, $v0
     /* 37F9C0 0047F840 E002A427 */  addiu      $a0, $sp, 0x2E0
     /* 37F9C4 0047F844 588B0F0C */  jal        func_003E2D60
@@ -617,7 +617,7 @@ glabel func_0047EFC0
     /* 37FA3C 0047F8BC E0008726 */  addiu      $a3, $s4, 0xE0
     /* 37FA40 0047F8C0 EC008826 */  addiu      $t0, $s4, 0xEC
     /* 37FA44 0047F8C4 2D484002 */  daddu      $t1, $s2, $zero
-    /* 37FA48 0047F8C8 F0820F0C */  jal        func_003E0BC0
+    /* 37FA48 0047F8C8 F0820F0C */  jal        __ct__25CEventPedCollisionWithPedFUsfPC4CPedRC7CVectorRC7CVectorii
     /* 37FA4C 0047F8CC 2D500002 */   daddu     $t2, $s0, $zero
     /* 37FA50 0047F8D0 6600023C */  lui        $v0, %hi(D_00661BB0)
     /* 37FA54 0047F8D4 2D206002 */  daddu      $a0, $s3, $zero
@@ -656,7 +656,7 @@ glabel func_0047EFC0
     /* 37FAD4 0047F954 E0008726 */  addiu      $a3, $s4, 0xE0
     /* 37FAD8 0047F958 EC008826 */  addiu      $t0, $s4, 0xEC
     /* 37FADC 0047F95C 2D484002 */  daddu      $t1, $s2, $zero
-    /* 37FAE0 0047F960 F0820F0C */  jal        func_003E0BC0
+    /* 37FAE0 0047F960 F0820F0C */  jal        __ct__25CEventPedCollisionWithPedFUsfPC4CPedRC7CVectorRC7CVectorii
     /* 37FAE4 0047F964 2D500002 */   daddu     $t2, $s0, $zero
     /* 37FAE8 0047F968 6600023C */  lui        $v0, %hi(D_00661B60)
     /* 37FAEC 0047F96C 2D206002 */  daddu      $a0, $s3, $zero
@@ -755,7 +755,7 @@ glabel func_0047EFC0
     /* 37FC48 0047FAC8 E0008726 */  addiu      $a3, $s4, 0xE0
     /* 37FC4C 0047FACC EC008826 */  addiu      $t0, $s4, 0xEC
     /* 37FC50 0047FAD0 2D484002 */  daddu      $t1, $s2, $zero
-    /* 37FC54 0047FAD4 F0820F0C */  jal        func_003E0BC0
+    /* 37FC54 0047FAD4 F0820F0C */  jal        __ct__25CEventPedCollisionWithPedFUsfPC4CPedRC7CVectorRC7CVectorii
     /* 37FC58 0047FAD8 2D500002 */   daddu     $t2, $s0, $zero
     /* 37FC5C 0047FADC 2D206002 */  daddu      $a0, $s3, $zero
     /* 37FC60 0047FAE0 0002A527 */  addiu      $a1, $sp, 0x200
@@ -799,7 +799,7 @@ glabel func_0047EFC0
     /* 37FCF4 0047FB74 2D308002 */  daddu      $a2, $s4, $zero
     /* 37FCF8 0047FB78 2D200002 */  daddu      $a0, $s0, $zero
     /* 37FCFC 0047FB7C 7004A727 */  addiu      $a3, $sp, 0x470
-    /* 37FD00 0047FB80 F0820F0C */  jal        func_003E0BC0
+    /* 37FD00 0047FB80 F0820F0C */  jal        __ct__25CEventPedCollisionWithPedFUsfPC4CPedRC7CVectorRC7CVectorii
     /* 37FD04 0047FB84 EC008826 */   addiu     $t0, $s4, 0xEC
     /* 37FD08 0047FB88 6600023C */  lui        $v0, %hi(D_00661BB0)
     /* 37FD0C 0047FB8C 2D280002 */  daddu      $a1, $s0, $zero
@@ -830,7 +830,7 @@ glabel func_0047EFC0
     /* 37FD6C 0047FBEC 2D308002 */  daddu      $a2, $s4, $zero
     /* 37FD70 0047FBF0 2D200002 */  daddu      $a0, $s0, $zero
     /* 37FD74 0047FBF4 7004A727 */  addiu      $a3, $sp, 0x470
-    /* 37FD78 0047FBF8 F0820F0C */  jal        func_003E0BC0
+    /* 37FD78 0047FBF8 F0820F0C */  jal        __ct__25CEventPedCollisionWithPedFUsfPC4CPedRC7CVectorRC7CVectorii
     /* 37FD7C 0047FBFC EC008826 */   addiu     $t0, $s4, 0xEC
     /* 37FD80 0047FC00 6600023C */  lui        $v0, %hi(D_00661B60)
     /* 37FD84 0047FC04 2D280002 */  daddu      $a1, $s0, $zero
@@ -921,7 +921,7 @@ glabel func_0047EFC0
     /* 37FEC0 0047FD40 2001A427 */  addiu      $a0, $sp, 0x120
     /* 37FEC4 0047FD44 2D308002 */  daddu      $a2, $s4, $zero
     /* 37FEC8 0047FD48 7004A727 */  addiu      $a3, $sp, 0x470
-    /* 37FECC 0047FD4C F0820F0C */  jal        func_003E0BC0
+    /* 37FECC 0047FD4C F0820F0C */  jal        __ct__25CEventPedCollisionWithPedFUsfPC4CPedRC7CVectorRC7CVectorii
     /* 37FED0 0047FD50 EC008826 */   addiu     $t0, $s4, 0xEC
     /* 37FED4 0047FD54 B404228E */  lw         $v0, 0x4B4($s1)
     /* 37FED8 0047FD58 2001A527 */  addiu      $a1, $sp, 0x120
@@ -1167,7 +1167,7 @@ glabel func_0047EFC0
     /* 38025C 004800DC 0004A0E7 */  swc1       $f0, 0x400($sp)
     /* 380260 004800E0 2D200002 */  daddu      $a0, $s0, $zero
     /* 380264 004800E4 0404A0E7 */  swc1       $f0, 0x404($sp)
-    /* 380268 004800E8 987B0F0C */  jal        func_003DEE60
+    /* 380268 004800E8 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 38026C 004800EC 0804A0E7 */   swc1      $f0, 0x408($sp)
     /* 380270 004800F0 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 380274 004800F4 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -1231,7 +1231,7 @@ glabel func_0047EFC0
     /* 38034C 004801CC 00000000 */  nop
   .L004801D0:
     /* 380350 004801D0 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 380354 004801D4 AC7B0F0C */  jal        func_003DEEB0
+    /* 380354 004801D4 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 380358 004801D8 2D280000 */   daddu     $a1, $zero, $zero
     /* 38035C 004801DC 00000000 */  nop
   .L004801E0:

@@ -28,7 +28,7 @@ glabel func_0033DAB0
     /* 23DC6C 0033DAEC 700001E6 */  swc1       $f1, 0x70($s0)
     /* 23DC70 0033DAF0 03008010 */  beqz       $a0, .L0033DB00
     /* 23DC74 0033DAF4 740000E6 */   swc1      $f0, 0x74($s0)
-    /* 23DC78 0033DAF8 5CFE0C0C */  jal        func_0033F970
+    /* 23DC78 0033DAF8 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 23DC7C 0033DAFC 00000000 */   nop
   .L0033DB00:
     /* 23DC80 0033DB00 2D100002 */  daddu      $v0, $s0, $zero

@@ -25,7 +25,7 @@ glabel func_00378718
     /* 2788C8 00378748 3001B67F */  sq         $s6, 0x130($sp)
     /* 2788CC 0037874C 2001B77F */  sq         $s7, 0x120($sp)
     /* 2788D0 00378750 0001BFFF */  sd         $ra, 0x100($sp)
-    /* 2788D4 00378754 B2CA0C0C */  jal        func_00332AC8
+    /* 2788D4 00378754 B2CA0C0C */  jal        RwStreamFindChunk
     /* 2788D8 00378758 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 2788DC 0037875C 0A004014 */  bnez       $v0, .L00378788
     /* 2788E0 00378760 E400A38F */   lw        $v1, 0xE4($sp)
@@ -105,7 +105,7 @@ glabel func_00378718
     /* 2789F8 00378878 2D204002 */  daddu      $a0, $s2, $zero
     /* 2789FC 0037887C 0E000524 */  addiu      $a1, $zero, 0xE
     /* 278A00 00378880 2D300000 */  daddu      $a2, $zero, $zero
-    /* 278A04 00378884 B2CA0C0C */  jal        func_00332AC8
+    /* 278A04 00378884 B2CA0C0C */  jal        RwStreamFindChunk
     /* 278A08 00378888 2D380002 */   daddu     $a3, $s0, $zero
     /* 278A0C 0037888C 0C004014 */  bnez       $v0, .L003788C0
     /* 278A10 00378890 2000A527 */   addiu     $a1, $sp, 0x20
@@ -143,7 +143,7 @@ glabel func_00378718
     /* 278A88 00378908 1A000524 */  addiu      $a1, $zero, 0x1A
     /* 278A8C 0037890C 0000628C */  lw         $v0, 0x0($v1)
     /* 278A90 00378910 2D300000 */  daddu      $a2, $zero, $zero
-    /* 278A94 00378914 B2CA0C0C */  jal        func_00332AC8
+    /* 278A94 00378914 B2CA0C0C */  jal        RwStreamFindChunk
     /* 278A98 00378918 040062AE */   sw        $v0, 0x4($s3)
     /* 278A9C 0037891C 0E004014 */  bnez       $v0, .L00378958
     /* 278AA0 00378920 3000A527 */   addiu     $a1, $sp, 0x30
@@ -190,7 +190,7 @@ glabel func_00378718
     /* 278B38 003789B8 2D204002 */  daddu      $a0, $s2, $zero
     /* 278B3C 003789BC 14000524 */  addiu      $a1, $zero, 0x14
     /* 278B40 003789C0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 278B44 003789C4 B2CA0C0C */  jal        func_00332AC8
+    /* 278B44 003789C4 B2CA0C0C */  jal        RwStreamFindChunk
     /* 278B48 003789C8 2D38C003 */   daddu     $a3, $fp, $zero
     /* 278B4C 003789CC 07004010 */  beqz       $v0, .L003789EC
     /* 278B50 003789D0 2D204002 */   daddu     $a0, $s2, $zero
@@ -266,7 +266,7 @@ glabel func_00378718
     /* 278C4C 00378ACC 2D204002 */  daddu      $a0, $s2, $zero
     /* 278C50 00378AD0 01000524 */  addiu      $a1, $zero, 0x1
     /* 278C54 00378AD4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 278C58 00378AD8 B2CA0C0C */  jal        func_00332AC8
+    /* 278C58 00378AD8 B2CA0C0C */  jal        RwStreamFindChunk
     /* 278C5C 00378ADC 2D380000 */   daddu     $a3, $zero, $zero
     /* 278C60 00378AE0 05004010 */  beqz       $v0, .L00378AF8
     /* 278C64 00378AE4 2D204002 */   daddu     $a0, $s2, $zero
@@ -279,7 +279,7 @@ glabel func_00378718
     /* 278C7C 00378AFC 2D204002 */   daddu     $a0, $s2, $zero
     /* 278C80 00378B00 12000524 */  addiu      $a1, $zero, 0x12
     /* 278C84 00378B04 2D300000 */  daddu      $a2, $zero, $zero
-    /* 278C88 00378B08 B2CA0C0C */  jal        func_00332AC8
+    /* 278C88 00378B08 B2CA0C0C */  jal        RwStreamFindChunk
     /* 278C8C 00378B0C 2D380000 */   daddu     $a3, $zero, $zero
     /* 278C90 00378B10 07004010 */  beqz       $v0, .L00378B30
     /* 278C94 00378B14 3400A28F */   lw        $v0, 0x34($sp)
@@ -363,7 +363,7 @@ glabel func_00378718
     /* 278DAC 00378C2C 2D204002 */  daddu      $a0, $s2, $zero
     /* 278DB0 00378C30 01000524 */  addiu      $a1, $zero, 0x1
     /* 278DB4 00378C34 2D300000 */  daddu      $a2, $zero, $zero
-    /* 278DB8 00378C38 B2CA0C0C */  jal        func_00332AC8
+    /* 278DB8 00378C38 B2CA0C0C */  jal        RwStreamFindChunk
     /* 278DBC 00378C3C 2D380000 */   daddu     $a3, $zero, $zero
     /* 278DC0 00378C40 05004010 */  beqz       $v0, .L00378C58
     /* 278DC4 00378C44 2D204002 */   daddu     $a0, $s2, $zero
@@ -376,7 +376,7 @@ glabel func_00378718
     /* 278DDC 00378C5C 2D204002 */   daddu     $a0, $s2, $zero
     /* 278DE0 00378C60 05000524 */  addiu      $a1, $zero, 0x5
     /* 278DE4 00378C64 2D300000 */  daddu      $a2, $zero, $zero
-    /* 278DE8 00378C68 B2CA0C0C */  jal        func_00332AC8
+    /* 278DE8 00378C68 B2CA0C0C */  jal        RwStreamFindChunk
     /* 278DEC 00378C6C 2D380000 */   daddu     $a3, $zero, $zero
     /* 278DF0 00378C70 07004010 */  beqz       $v0, .L00378C90
     /* 278DF4 00378C74 3400A28F */   lw        $v0, 0x34($sp)

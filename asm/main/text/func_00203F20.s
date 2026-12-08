@@ -168,7 +168,7 @@ glabel func_00203F20
     /* 1042D8 00204158 02A80046 */  mul.s      $f0, $f21, $f0
     /* 1042DC 0020415C 00080046 */  add.s      $f0, $f1, $f0
     /* 1042E0 00204160 A00140E6 */  swc1       $f0, 0x1A0($s2)
-    /* 1042E4 00204164 D4CA080C */  jal        func_00232B50
+    /* 1042E4 00204164 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1042E8 00204168 1C02448E */   lw        $a0, 0x21C($s2)
     /* 1042EC 0020416C D000A427 */  addiu      $a0, $sp, 0xD0
     /* 1042F0 00204170 2D804000 */  daddu      $s0, $v0, $zero
@@ -360,7 +360,7 @@ glabel func_00203F20
     /* 10459C 0020441C 00080046 */  add.s      $f0, $f1, $f0
     /* 1045A0 00204420 980140E6 */  swc1       $f0, 0x198($s2)
   .L00204424:
-    /* 1045A4 00204424 B00C080C */  jal        func_002032C0
+    /* 1045A4 00204424 B00C080C */  jal        GetVectorsReadyForRW__4CCamFv
     /* 1045A8 00204428 00000000 */   nop
     /* 1045AC 0020442C 02010010 */  b          .L00204838
     /* 1045B0 00204430 01000224 */   addiu     $v0, $zero, 0x1
@@ -376,7 +376,7 @@ glabel func_00203F20
     /* 1045D0 00204450 090042A2 */  sb         $v0, 0x9($s2)
   .L00204454:
     /* 1045D4 00204454 10A18CC7 */  lwc1       $f12, %gp_rel(D_00665300)($gp)
-    /* 1045D8 00204458 0AF70C0C */  jal        func_0033DC28
+    /* 1045D8 00204458 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 1045DC 0020445C 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 1045E0 00204460 1C02448E */  lw         $a0, 0x21C($s2)
     /* 1045E4 00204464 05000224 */  addiu      $v0, $zero, 0x5
@@ -412,9 +412,9 @@ glabel func_00203F20
   .L002044D8:
     /* 104658 002044D8 2D208002 */  daddu      $a0, $s4, $zero
   .L002044DC:
-    /* 10465C 002044DC 1CBD080C */  jal        func_0022F470
+    /* 10465C 002044DC 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 104660 002044E0 00000000 */   nop
-    /* 104664 002044E4 28BD080C */  jal        func_0022F4A0
+    /* 104664 002044E4 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 104668 002044E8 2D208002 */   daddu     $a0, $s4, $zero
     /* 10466C 002044EC 2D208002 */  daddu      $a0, $s4, $zero
     /* 104670 002044F0 9000A527 */  addiu      $a1, $sp, 0x90

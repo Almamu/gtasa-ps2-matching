@@ -96,7 +96,7 @@ glabel func_00273E00
     /* 1740B0 00273F30 000000AE */  sw         $zero, 0x0($s0)
     /* 1740B4 00273F34 3500C0A0 */  sb         $zero, 0x35($a2)
     /* 1740B8 00273F38 2200C484 */  lh         $a0, 0x22($a2)
-    /* 1740BC 00273F3C 44050B0C */  jal        func_002C1510
+    /* 1740BC 00273F3C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1740C0 00273F40 2D280000 */   daddu     $a1, $zero, $zero
     /* 1740C4 00273F44 00000000 */  nop
   .L00273F48:

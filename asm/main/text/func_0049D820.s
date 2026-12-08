@@ -1000,7 +1000,7 @@ glabel func_0049D820
     /* 39E7FC 0049E67C 7000013C */  lui        $at, %hi(D_006FE0D8)
     /* 39E800 0049E680 2B480300 */  sltu       $t1, $zero, $v1
     /* 39E804 0049E684 D8E0228C */  lw         $v0, %lo(D_006FE0D8)($at)
-    /* 39E808 0049E688 34F8090C */  jal        func_0027E0D0
+    /* 39E808 0049E688 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 39E80C 0049E68C 2B500200 */   sltu      $t2, $zero, $v0
     /* 39E810 0049E690 FF005330 */  andi       $s3, $v0, 0xFF
     /* 39E814 0049E694 2D204002 */  daddu      $a0, $s2, $zero
@@ -1380,7 +1380,7 @@ glabel func_0049D820
     /* 39ED80 0049EC00 ECFE070C */  jal        func_001FFBB0
     /* 39ED84 0049EC04 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* 39ED88 0049EC08 2D884000 */  daddu      $s1, $v0, $zero
-    /* 39ED8C 0049EC0C D057120C */  jal        func_00495F40
+    /* 39ED8C 0049EC0C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 39ED90 0049EC10 2D202002 */   daddu     $a0, $s1, $zero
     /* 39ED94 0049EC14 2D804000 */  daddu      $s0, $v0, $zero
     /* 39ED98 0049EC18 0B000012 */  beqz       $s0, .L0049EC48
@@ -1724,7 +1724,7 @@ glabel func_0049D820
     /* 39F270 0049F0F0 F4DD070C */  jal        func_001F77D0
     /* 39F274 0049F0F4 01000524 */   addiu     $a1, $zero, 0x1
     /* 39F278 0049F0F8 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 39F27C 0049F0FC 7C86080C */  jal        func_002219F0
+    /* 39F27C 0049F0FC 7C86080C */  jal        StartCooperativeCamMode__7CCameraFv
     /* 39F280 0049F100 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 39F284 0049F104 6E040010 */  b          .L004A02C0
     /* 39F288 0049F108 2D100000 */   daddu     $v0, $zero, $zero
@@ -2144,7 +2144,7 @@ glabel func_0049D820
     /* 39F864 0049F6E4 0000518C */  lw         $s1, 0x0($v0)
   .L0049F6E8:
     /* 39F868 0049F6E8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 39F86C 0049F6EC 80070B0C */  jal        func_002C1E00
+    /* 39F86C 0049F6EC 80070B0C */  jal        RequestVehicleUpgrade__10CStreamingFii
     /* 39F870 0049F6F0 30000524 */   addiu     $a1, $zero, 0x30
     /* 39F874 0049F6F4 F2020010 */  b          .L004A02C0
     /* 39F878 0049F6F8 2D100000 */   daddu     $v0, $zero, $zero
@@ -2197,10 +2197,10 @@ glabel func_0049D820
     /* 39F920 0049F7A0 EC1D0B0C */  jal        func_002C77B0
     /* 39F924 0049F7A4 2D202002 */   daddu     $a0, $s1, $zero
     /* 39F928 0049F7A8 3C2C1100 */  dsll32     $a1, $s1, 16
-    /* 39F92C 0049F7AC 7B00043C */  lui        $a0, %hi(D_007B76A0)
+    /* 39F92C 0049F7AC 7B00043C */  lui        $a0, %hi(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 39F930 0049F7B0 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 39F934 0049F7B4 7C340A0C */  jal        func_0028D1F0
-    /* 39F938 0049F7B8 A0768424 */   addiu     $a0, $a0, %lo(D_007B76A0)
+    /* 39F934 0049F7B4 7C340A0C */  jal        FindOtherUpgrade__Q217CVehicleModelInfo18CLinkedUpgradeListCFs
+    /* 39F938 0049F7B8 A0768424 */   addiu     $a0, $a0, %lo(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 39F93C 0049F7BC 3C240200 */  dsll32     $a0, $v0, 16
     /* 39F940 0049F7C0 3F240400 */  dsra32     $a0, $a0, 16
     /* 39F944 0049F7C4 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -2845,7 +2845,7 @@ glabel func_0049D820
     /* 3A0268 004A00E8 46AB0046 */   mov.s     $f13, $f21
     /* 3A026C 004A00EC 06050046 */  mov.s      $f20, $f0
   .L004A00F0:
-    /* 3A0270 004A00F0 70C9080C */  jal        func_002325C0
+    /* 3A0270 004A00F0 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* 3A0274 004A00F4 2D200002 */   daddu     $a0, $s0, $zero
     /* 3A0278 004A00F8 00A50046 */  add.s      $f20, $f20, $f0
     /* 3A027C 004A00FC 3802A527 */  addiu      $a1, $sp, 0x238

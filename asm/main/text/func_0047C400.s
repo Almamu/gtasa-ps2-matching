@@ -26,7 +26,7 @@ glabel func_0047C400
     /* 37C5B4 0047C434 3F140200 */  dsra32     $v0, $v0, 16
     /* 37C5B8 0047C438 03004018 */  blez       $v0, .L0047C448
     /* 37C5BC 0047C43C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 37C5C0 0047C440 B4780F0C */  jal        func_003DE2D0
+    /* 37C5C0 0047C440 B4780F0C */  jal        __dl__6CEventFPv
     /* 37C5C4 0047C444 00000000 */   nop
   .L0047C448:
     /* 37C5C8 0047C448 2D102002 */  daddu      $v0, $s1, $zero

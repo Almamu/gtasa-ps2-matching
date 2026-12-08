@@ -92,11 +92,11 @@ glabel func_00213900
     /* 113BA4 00213A24 00008244 */  mtc1       $v0, $f0
     /* 113BA8 00213A28 00000000 */  nop
     /* 113BAC 00213A2C 42100146 */  mul.s      $f1, $f2, $f1
-    /* 113BB0 00213A30 D4EC140C */  jal        func_0053B350
+    /* 113BB0 00213A30 D4EC140C */  jal        tanf
     /* 113BB4 00213A34 02030146 */   mul.s     $f12, $f0, $f1
     /* 113BB8 00213A38 0C0147C6 */  lwc1       $f7, 0x10C($s2)
     /* 113BBC 00213A3C 003F023C */  lui        $v0, (0x3F000000 >> 16)
-    /* 113BC0 00213A40 FC0086C7 */  lwc1       $f6, %gp_rel(D_0066B2EC)($gp)
+    /* 113BC0 00213A40 FC0086C7 */  lwc1       $f6, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 113BC4 00213A44 3C8282C7 */  lwc1       $f2, %gp_rel(D_0066342C)($gp)
     /* 113BC8 00213A48 BC0145C6 */  lwc1       $f5, 0x1BC($s2)
     /* 113BCC 00213A4C B80144C6 */  lwc1       $f4, 0x1B8($s2)
@@ -109,7 +109,7 @@ glabel func_00213900
     /* 113BE8 00213A68 02100046 */  mul.s      $f0, $f2, $f0
     /* 113BEC 00213A6C 020B0046 */  mul.s      $f12, $f1, $f0
     /* 113BF0 00213A70 82350446 */  mul.s      $f22, $f6, $f4
-    /* 113BF4 00213A74 D4EC140C */  jal        func_0053B350
+    /* 113BF4 00213A74 D4EC140C */  jal        tanf
     /* 113BF8 00213A78 C2350346 */   mul.s     $f23, $f6, $f3
     /* 113BFC 00213A7C 06050046 */  mov.s      $f20, $f0
     /* 113C00 00213A80 6000A427 */  addiu      $a0, $sp, 0x60

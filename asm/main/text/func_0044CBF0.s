@@ -41,8 +41,8 @@ glabel func_0044CBF0
     /* 34CDE0 0044CC60 00000000 */   nop
     /* 34CDE4 0044CC64 00000000 */  nop
   .L0044CC68:
-    /* 34CDE8 0044CC68 8400043C */  lui        $a0, %hi(D_00840600)
-    /* 34CDEC 0044CC6C 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 34CDE8 0044CC68 8400043C */  lui        $a0, %hi(g_InterestingEvents)
+    /* 34CDEC 0044CC6C 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 34CDF0 0044CC70 0C000524 */  addiu      $a1, $zero, 0xC
     /* 34CDF4 0044CC74 4410120C */  jal        func_00484110
     /* 34CDF8 0044CC78 2D302002 */   daddu     $a2, $s1, $zero

@@ -44,7 +44,7 @@ glabel func_0089A190
   .L0089A208:
     /* C888 0089A208 1500A012 */  beqz       $s5, .L0089A260
     /* C88C 0089A20C 2D200000 */   daddu     $a0, $zero, $zero
-    /* C890 0089A210 D823090C */  jal        func_00248F60
+    /* C890 0089A210 D823090C */  jal        GetPad__4CPadFi
     /* C894 0089A214 00000000 */   nop
     /* C898 0089A218 20004384 */  lh         $v1, 0x20($v0)
     /* C89C 0089A21C 2B180300 */  sltu       $v1, $zero, $v1

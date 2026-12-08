@@ -25,7 +25,7 @@ glabel func_0037E950
     /* 27EB00 0037E980 6000B77F */  sq         $s7, 0x60($sp)
     /* 27EB04 0037E984 5000BE7F */  sq         $fp, 0x50($sp)
     /* 27EB08 0037E988 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 27EB0C 0037E98C B2CA0C0C */  jal        func_00332AC8
+    /* 27EB0C 0037E98C B2CA0C0C */  jal        RwStreamFindChunk
     /* 27EB10 0037E990 3000A627 */   addiu     $a2, $sp, 0x30
     /* 27EB14 0037E994 8A014010 */  beqz       $v0, .L0037EFC0
     /* 27EB18 0037E998 3400A38F */   lw        $v1, 0x34($sp)
@@ -222,7 +222,7 @@ glabel func_0037E950
     /* 27EDD8 0037EC58 2D20C002 */  daddu      $a0, $s6, $zero
     /* 27EDDC 0037EC5C 07000524 */  addiu      $a1, $zero, 0x7
     /* 27EDE0 0037EC60 2D300000 */  daddu      $a2, $zero, $zero
-    /* 27EDE4 0037EC64 B2CA0C0C */  jal        func_00332AC8
+    /* 27EDE4 0037EC64 B2CA0C0C */  jal        RwStreamFindChunk
     /* 27EDE8 0037EC68 3400A727 */   addiu     $a3, $sp, 0x34
     /* 27EDEC 0037EC6C 35004014 */  bnez       $v0, .L0037ED44
     /* 27EDF0 0037EC70 3400A28F */   lw        $v0, 0x34($sp)

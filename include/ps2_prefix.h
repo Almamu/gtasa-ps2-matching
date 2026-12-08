@@ -19,17 +19,19 @@
 #define NULL 0
 #endif
 
-/* MSVC's case-insensitive compares, which the PC version calls by these names */
+/* MSVC's case-insensitive compares, which the PC version calls by these names: the PS2 calls newlib's */
 #ifdef __cplusplus
 extern "C" {
 #endif
-int stricmp(const char *, const char *);
-int strnicmp(const char *, const char *, unsigned int);
+int strcasecmp(const char *, const char *);
+int strncasecmp(const char *, const char *, unsigned int);
 #ifdef __cplusplus
 }
 #endif
-#define _stricmp stricmp
-#define _strnicmp strnicmp
+#define stricmp strcasecmp
+#define strnicmp strncasecmp
+#define _stricmp strcasecmp
+#define _strnicmp strncasecmp
 
 /* gcc keywords in the SDK's newlib headers */
 #define __extension__

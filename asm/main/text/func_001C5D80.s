@@ -127,7 +127,7 @@ glabel func_001C5D80
     /* C60AC 001C5F2C 24006014 */  bnez       $v1, .L001C5FC0
     /* C60B0 001C5F30 00000000 */   nop
     /* C60B4 001C5F34 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* C60B8 001C5F38 F46B080C */  jal        func_0021AFD0
+    /* C60B8 001C5F38 F46B080C */  jal        GetLookDirection__7CCameraFv
     /* C60BC 001C5F3C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* C60C0 001C5F40 1F004010 */  beqz       $v0, .L001C5FC0
     /* C60C4 001C5F44 00000000 */   nop

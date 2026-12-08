@@ -14,7 +14,7 @@ glabel func_004D9D50
     /* 3D9ED4 004D9D54 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3D9ED8 004D9D58 0000B07F */  sq         $s0, 0x0($sp)
     /* 3D9EDC 004D9D5C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3D9EE0 004D9D60 B041040C */  jal        func_001106C0
+    /* 3D9EE0 004D9D60 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 3D9EE4 004D9D64 1800848C */   lw        $a0, 0x18($a0)
     /* 3D9EE8 004D9D68 1800428C */  lw         $v0, 0x18($v0)
     /* 3D9EEC 004D9D6C 2000428C */  lw         $v0, 0x20($v0)

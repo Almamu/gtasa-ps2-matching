@@ -14,7 +14,7 @@ glabel func_003ED4A0
     /* 2ED624 003ED4A4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2ED628 003ED4A8 0000B07F */  sq         $s0, 0x0($sp)
     /* 2ED62C 003ED4AC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2ED630 003ED4B0 B0780F0C */  jal        func_003DE2C0
+    /* 2ED630 003ED4B0 B0780F0C */  jal        __nw__6CEventFUi
     /* 2ED634 003ED4B4 34000424 */   addiu     $a0, $zero, 0x34
     /* 2ED638 003ED4B8 0B004010 */  beqz       $v0, .L003ED4E8
     /* 2ED63C 003ED4BC 00000000 */   nop
@@ -25,7 +25,7 @@ glabel func_003ED4A0
     /* 2ED650 003ED4D0 1400068E */  lw         $a2, 0x14($s0)
     /* 2ED654 003ED4D4 18000726 */  addiu      $a3, $s0, 0x18
     /* 2ED658 003ED4D8 24000826 */  addiu      $t0, $s0, 0x24
-    /* 2ED65C 003ED4DC C0810F0C */  jal        func_003E0700
+    /* 2ED65C 003ED4DC C0810F0C */  jal        __ct__22CEventVehicleCollisionFUsfPC8CVehicleRC7CVectorRC7CVectoriUs
     /* 2ED660 003ED4E0 2D500000 */   daddu     $t2, $zero, $zero
     /* 2ED664 003ED4E4 00000000 */  nop
   .L003ED4E8:

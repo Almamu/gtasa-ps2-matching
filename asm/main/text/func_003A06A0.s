@@ -20,10 +20,10 @@ glabel func_003A06A0
     /* 2A083C 003A06BC 2D888000 */  daddu      $s1, $a0, $zero
     /* 2A0840 003A06C0 21104500 */  addu       $v0, $v0, $a1
     /* 2A0844 003A06C4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2A0848 003A06C8 8006040C */  jal        func_00101A00
+    /* 2A0848 003A06C8 8006040C */  jal        __nwa__FUi
     /* 2A084C 003A06CC 80200200 */   sll       $a0, $v0, 2
     /* 2A0850 003A06D0 000022AE */  sw         $v0, 0x0($s1)
-    /* 2A0854 003A06D4 8006040C */  jal        func_00101A00
+    /* 2A0854 003A06D4 8006040C */  jal        __nwa__FUi
     /* 2A0858 003A06D8 2D200002 */   daddu     $a0, $s0, $zero
     /* 2A085C 003A06DC 040022AE */  sw         $v0, 0x4($s1)
     /* 2A0860 003A06E0 2A081000 */  slt        $at, $zero, $s0

@@ -32,7 +32,7 @@ glabel func_00332EA8
     /* 233070 00332EF0 2D300002 */   daddu     $a2, $s0, $zero
     /* 233074 00332EF4 2D206002 */  daddu      $a0, $s3, $zero
     /* 233078 00332EF8 2D28A003 */  daddu      $a1, $sp, $zero
-    /* 23307C 00332EFC 36DF0C0C */  jal        func_00337CD8
+    /* 23307C 00332EFC 36DF0C0C */  jal        RwStreamWrite
     /* 233080 00332F00 2D300002 */   daddu     $a2, $s0, $zero
     /* 233084 00332F04 03004014 */  bnez       $v0, .L00332F14
     /* 233088 00332F08 23883002 */   subu      $s1, $s1, $s0

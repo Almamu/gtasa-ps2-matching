@@ -383,7 +383,7 @@ glabel func_001F0BF0
     /* F12C0 001F1140 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* F12C4 001F1144 04006424 */   addiu     $a0, $v1, 0x4
   .L001F1148:
-    /* F12C8 001F1148 1CBD080C */  jal        func_0022F470
+    /* F12C8 001F1148 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* F12CC 001F114C 0000A48E */   lw        $a0, 0x0($s5)
   .L001F1150:
     /* F12D0 001F1150 E000A38F */  lw         $v1, 0xE0($sp)

@@ -42,7 +42,7 @@ glabel func_00379378
     /* 27956C 003793EC 2D884000 */  daddu      $s1, $v0, $zero
     /* 279570 003793F0 12002012 */  beqz       $s1, .L0037943C
     /* 279574 003793F4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 279578 003793F8 D0E40D0C */  jal        func_00379340
+    /* 279578 003793F8 D0E40D0C */  jal        RpAtomicSetFrame
     /* 27957C 003793FC 2D284002 */   daddu     $a1, $s2, $zero
     /* 279580 00379400 2D300000 */  daddu      $a2, $zero, $zero
     /* 279584 00379404 2D286002 */  daddu      $a1, $s3, $zero
@@ -54,13 +54,13 @@ glabel func_00379378
     /* 27959C 0037941C 7CF20D0C */  jal        func_0037C9F0
     /* 2795A0 00379420 020003A2 */   sb        $v1, 0x2($s0)
     /* 2795A4 00379424 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2795A8 00379428 4AE50D0C */  jal        func_00379528
+    /* 2795A8 00379428 4AE50D0C */  jal        RpClumpAddAtomic
     /* 2795AC 0037942C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2795B0 00379430 040032AE */  sw         $s2, 0x4($s1)
     /* 2795B4 00379434 08000010 */  b          .L00379458
     /* 2795B8 00379438 2D102002 */   daddu     $v0, $s1, $zero
   .L0037943C:
-    /* 2795BC 0037943C F8E50D0C */  jal        func_003797E0
+    /* 2795BC 0037943C F8E50D0C */  jal        RpAtomicDestroy
     /* 2795C0 00379440 2D200002 */   daddu     $a0, $s0, $zero
   .L00379444:
     /* 2795C4 00379444 C4FE0C0C */  jal        RwFrameDestroy

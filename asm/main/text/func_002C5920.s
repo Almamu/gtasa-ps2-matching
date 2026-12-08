@@ -21,9 +21,9 @@ glabel func_002C5920
     /* 1C5AC0 002C5940 940D82AF */  sw         $v0, %gp_rel(D_0066BF84)($gp)
     /* 1C5AC4 002C5944 00000000 */  nop
   .L002C5948:
-    /* 1C5AC8 002C5948 8000043C */  lui        $a0, %hi(D_007FEA70)
+    /* 1C5AC8 002C5948 8000043C */  lui        $a0, %hi(ms_rwObjectInstances__10CStreaming)
     /* 1C5ACC 002C594C BC3F0B0C */  jal        func_002CFEF0
-    /* 1C5AD0 002C5950 70EA8424 */   addiu     $a0, $a0, %lo(D_007FEA70)
+    /* 1C5AD0 002C5950 70EA8424 */   addiu     $a0, $a0, %lo(ms_rwObjectInstances__10CStreaming)
     /* 1C5AD4 002C5954 00000000 */  nop
   .L002C5958:
     /* 1C5AD8 002C5958 0000BFDF */  ld         $ra, 0x0($sp)

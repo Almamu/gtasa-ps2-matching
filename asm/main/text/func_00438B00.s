@@ -116,7 +116,7 @@ glabel func_00438B00
   .L00438C88:
     /* 338E08 00438C88 2D202002 */  daddu      $a0, $s1, $zero
   .L00438C8C:
-    /* 338E0C 00438C8C D057120C */  jal        func_00495F40
+    /* 338E0C 00438C8C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 338E10 00438C90 00000000 */   nop
     /* 338E14 00438C94 2D804000 */  daddu      $s0, $v0, $zero
     /* 338E18 00438C98 22000012 */  beqz       $s0, .L00438D24
@@ -128,15 +128,15 @@ glabel func_00438B00
     /* 338E30 00438CB0 3400028E */  lw         $v0, 0x34($s0)
     /* 338E34 00438CB4 1B004014 */  bnez       $v0, .L00438D24
     /* 338E38 00438CB8 18000424 */   addiu     $a0, $zero, 0x18
-    /* 338E3C 00438CBC B0780F0C */  jal        func_003DE2C0
+    /* 338E3C 00438CBC B0780F0C */  jal        __nw__6CEventFUi
     /* 338E40 00438CC0 00000000 */   nop
     /* 338E44 00438CC4 0D004010 */  beqz       $v0, .L00438CFC
     /* 338E48 00438CC8 2DA04000 */   daddu     $s4, $v0, $zero
     /* 338E4C 00438CCC 1000538E */  lw         $s3, 0x10($s2)
-    /* 338E50 00438CD0 987B0F0C */  jal        func_003DEE60
+    /* 338E50 00438CD0 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 338E54 00438CD4 2D208002 */   daddu     $a0, $s4, $zero
-    /* 338E58 00438CD8 6600023C */  lui        $v0, %hi(D_0065CBD0)
-    /* 338E5C 00438CDC D0CB4224 */  addiu      $v0, $v0, %lo(D_0065CBD0)
+    /* 338E58 00438CD8 6600023C */  lui        $v0, %hi(__vt__30CEventLeaderEnteredCarAsDriver)
+    /* 338E5C 00438CDC D0CB4224 */  addiu      $v0, $v0, %lo(__vt__30CEventLeaderEnteredCarAsDriver)
     /* 338E60 00438CE0 000082AE */  sw         $v0, 0x0($s4)
     /* 338E64 00438CE4 140093AE */  sw         $s3, 0x14($s4)
     /* 338E68 00438CE8 1400848E */  lw         $a0, 0x14($s4)
@@ -388,13 +388,13 @@ glabel func_00438B00
     /* 3391F0 00439070 1000448E */  lw         $a0, 0x10($s2)
     /* 3391F4 00439074 12008010 */  beqz       $a0, .L004390C0
     /* 3391F8 00439078 00000000 */   nop
-    /* 3391FC 0043907C 80B1050C */  jal        func_0016C600
+    /* 3391FC 0043907C 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 339200 00439080 00000000 */   nop
     /* 339204 00439084 0E004010 */  beqz       $v0, .L004390C0
     /* 339208 00439088 00000000 */   nop
     /* 33920C 0043908C 1000468E */  lw         $a2, 0x10($s2)
     /* 339210 00439090 2D282002 */  daddu      $a1, $s1, $zero
-    /* 339214 00439094 F4A80F0C */  jal        func_003EA3D0
+    /* 339214 00439094 F4A80F0C */  jal        __ct__23CEventCopCarBeingStolenFP4CPedP8CVehicle
     /* 339218 00439098 6000A427 */   addiu     $a0, $sp, 0x60
     /* 33921C 0043909C 6CB80F0C */  jal        func_003EE1B0
     /* 339220 004390A0 00000000 */   nop

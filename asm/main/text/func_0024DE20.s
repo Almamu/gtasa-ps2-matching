@@ -26,7 +26,7 @@ glabel func_0024DE20
     /* 14DFD4 0024DE54 07006330 */  andi       $v1, $v1, 0x7
     /* 14DFD8 0024DE58 17006210 */  beq        $v1, $v0, .L0024DEB8
     /* 14DFDC 0024DE5C 00000000 */   nop
-    /* 14DFE0 0024DE60 16ED140C */  jal        func_0053B458
+    /* 14DFE0 0024DE60 16ED140C */  jal        powf
     /* 14DFE4 0024DE64 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14DFE8 0024DE68 440001C6 */  lwc1       $f1, 0x44($s0)
     /* 14DFEC 0024DE6C 42080046 */  mul.s      $f1, $f1, $f0
@@ -81,7 +81,7 @@ glabel func_0024DE20
     /* 14E0A4 0024DF24 00008244 */  mtc1       $v0, $f0
     /* 14E0A8 0024DF28 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14E0AC 0024DF2C 01051446 */  sub.s      $f20, $f0, $f20
-    /* 14E0B0 0024DF30 16ED140C */  jal        func_0053B458
+    /* 14E0B0 0024DF30 16ED140C */  jal        powf
     /* 14E0B4 0024DF34 06A30046 */   mov.s     $f12, $f20
     /* 14E0B8 0024DF38 440002C6 */  lwc1       $f2, 0x44($s0)
     /* 14E0BC 0024DF3C 7D3F033C */  lui        $v1, (0x3F7D70A4 >> 16)

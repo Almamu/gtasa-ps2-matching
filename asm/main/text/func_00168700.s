@@ -172,7 +172,7 @@ glabel func_00168700
   .L00168950:
     /* 68AD0 00168950 2D206002 */  daddu      $a0, $s3, $zero
   .L00168954:
-    /* 68AD4 00168954 D4CA080C */  jal        func_00232B50
+    /* 68AD4 00168954 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 68AD8 00168958 00000000 */   nop
     /* 68ADC 0016895C 0C004324 */  addiu      $v1, $v0, 0xC
     /* 68AE0 00168960 1400648E */  lw         $a0, 0x14($s3)

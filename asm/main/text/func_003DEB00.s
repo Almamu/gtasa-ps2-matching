@@ -28,7 +28,7 @@ glabel func_003DEB00
     /* 2DECB8 003DEB38 2B08A300 */  sltu       $at, $a1, $v1
     /* 2DECBC 003DEB3C 20002010 */  beqz       $at, .L003DEBC0
     /* 2DECC0 003DEB40 00000000 */   nop
-    /* 2DECC4 003DEB44 D057120C */  jal        func_00495F40
+    /* 2DECC4 003DEB44 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 2DECC8 003DEB48 00000000 */   nop
     /* 2DECCC 003DEB4C 2D884000 */  daddu      $s1, $v0, $zero
     /* 2DECD0 003DEB50 19002012 */  beqz       $s1, .L003DEBB8

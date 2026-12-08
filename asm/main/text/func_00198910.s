@@ -51,11 +51,11 @@ glabel func_00198910
     /* 98B20 001989A0 2C05248E */   lw        $a0, 0x52C($s1)
     /* 98B24 001989A4 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 98B28 001989A8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 98B2C 001989AC B041040C */  jal        func_001106C0
+    /* 98B2C 001989AC B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 98B30 001989B0 2C05248E */   lw        $a0, 0x52C($s1)
     /* 98B34 001989B4 05004010 */  beqz       $v0, .L001989CC
     /* 98B38 001989B8 00000000 */   nop
-    /* 98B3C 001989BC 10D20D0C */  jal        func_00374840
+    /* 98B3C 001989BC 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 98B40 001989C0 1800448C */   lw        $a0, 0x18($v0)
     /* 98B44 001989C4 02000010 */  b          .L001989D0
     /* 98B48 001989C8 2B100200 */   sltu      $v0, $zero, $v0

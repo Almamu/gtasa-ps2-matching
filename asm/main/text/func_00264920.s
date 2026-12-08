@@ -27,7 +27,7 @@ glabel func_00264920
     /* 164AD8 00264958 100883A3 */  sb         $v1, %gp_rel(D_0066BA00)($gp)
     /* 164ADC 0026495C 00000000 */  nop
   .L00264960:
-    /* 164AE0 00264960 D823090C */  jal        func_00248F60
+    /* 164AE0 00264960 D823090C */  jal        GetPad__4CPadFi
     /* 164AE4 00264964 2D200000 */   daddu     $a0, $zero, $zero
     /* 164AE8 00264968 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 164AEC 0026496C 8A006014 */  bnez       $v1, .L00264B98
@@ -86,7 +86,7 @@ glabel func_00264920
     /* 164BB8 00264A38 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 164BBC 00264A3C 2D480000 */   daddu     $t1, $zero, $zero
   .L00264A40:
-    /* 164BC0 00264A40 D823090C */  jal        func_00248F60
+    /* 164BC0 00264A40 D823090C */  jal        GetPad__4CPadFi
     /* 164BC4 00264A44 2D200000 */   daddu     $a0, $zero, $zero
     /* 164BC8 00264A48 2D204000 */  daddu      $a0, $v0, $zero
     /* 164BCC 00264A4C 90010524 */  addiu      $a1, $zero, 0x190

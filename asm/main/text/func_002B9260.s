@@ -693,7 +693,7 @@ glabel func_002B9260
     /* 1B9DE8 002B9C68 0700A530 */  andi       $a1, $a1, 0x7
     /* 1B9DEC 002B9C6C 0400A310 */  beq        $a1, $v1, .L002B9C80
     /* 1B9DF0 002B9C70 20000524 */   addiu     $a1, $zero, 0x20
-    /* 1B9DF4 002B9C74 44050B0C */  jal        func_002C1510
+    /* 1B9DF4 002B9C74 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1B9DF8 002B9C78 00000000 */   nop
     /* 1B9DFC 002B9C7C 2D380000 */  daddu      $a3, $zero, $zero
   .L002B9C80:

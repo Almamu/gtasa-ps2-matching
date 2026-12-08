@@ -54,9 +54,9 @@ glabel func_0088E530
     /* C50 0088E5D0 90030C0C */  jal        func_00300E40
     /* C54 0088E5D4 58EF8427 */   addiu     $a0, $gp, %gp_rel(D_0066A148)
     /* C58 0088E5D8 7C0782AF */  sw         $v0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* C5C 0088E5DC 00050C0C */  jal        func_00301400
+    /* C5C 0088E5DC 00050C0C */  jal        Create__9CTxdStoreFi
     /* C60 0088E5E0 7C07848F */   lw        $a0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* C64 0088E5E4 78050C0C */  jal        func_003015E0
+    /* C64 0088E5E4 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* C68 0088E5E8 7C07848F */   lw        $a0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C6C 0088E5EC 8A00043C */  lui        $a0, %hi(D_008A1C30)
     /* C70 0088E5F0 8A00053C */  lui        $a1, %hi(D_008A1C50)
@@ -72,7 +72,7 @@ glabel func_0088E530
     /* C98 0088E618 801CA524 */  addiu      $a1, $a1, %lo(D_008A1C80)
     /* C9C 0088E61C 20040C0C */  jal        func_00301080
     /* CA0 0088E620 2D200002 */   daddu     $a0, $s0, $zero
-    /* CA4 0088E624 78050C0C */  jal        func_003015E0
+    /* CA4 0088E624 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* CA8 0088E628 2D200002 */   daddu     $a0, $s0, $zero
     /* CAC 0088E62C 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* CB0 0088E630 7C07848F */   lw        $a0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

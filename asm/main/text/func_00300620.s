@@ -75,7 +75,7 @@ glabel func_00300620
     /* 200880 00300700 281B0A0C */  jal        FindGroundZFor3DCoord__6CWorldFfffPbPP7CEntity
     /* 200884 00300704 46B30046 */   mov.s     $f13, $f22
     /* 200888 00300708 46050046 */  mov.s      $f21, $f0
-    /* 20088C 0030070C 70C9080C */  jal        func_002325C0
+    /* 20088C 0030070C 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* 200890 00300710 2D200002 */   daddu     $a0, $s0, $zero
     /* 200894 00300714 1400048E */  lw         $a0, 0x14($s0)
     /* 200898 00300718 40AD0046 */  add.s      $f21, $f21, $f0

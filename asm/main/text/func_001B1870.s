@@ -468,7 +468,7 @@ glabel func_001B1870
     /* B20C4 001B1F44 783F023C */  lui        $v0, (0x3F7851EC >> 16)
     /* B20C8 001B1F48 EC514234 */  ori        $v0, $v0, (0x3F7851EC & 0xFFFF)
     /* B20CC 001B1F4C 00608244 */  mtc1       $v0, $f12
-    /* B20D0 001B1F50 16ED140C */  jal        func_0053B458
+    /* B20D0 001B1F50 16ED140C */  jal        powf
     /* B20D4 001B1F54 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* B20D8 001B1F58 440041C6 */  lwc1       $f1, 0x44($s2)
     /* B20DC 001B1F5C 42080046 */  mul.s      $f1, $f1, $f0
@@ -604,7 +604,7 @@ glabel func_001B1870
     /* B22D8 001B2158 00008244 */  mtc1       $v0, $f0
     /* B22DC 001B215C 00000000 */  nop
     /* B22E0 001B2160 42080246 */  mul.s      $f1, $f1, $f2
-    /* B22E4 001B2164 16ED140C */  jal        func_0053B458
+    /* B22E4 001B2164 16ED140C */  jal        powf
     /* B22E8 001B2168 01030146 */   sub.s     $f12, $f0, $f1
     /* B22EC 001B216C 440041C6 */  lwc1       $f1, 0x44($s2)
     /* B22F0 001B2170 42080046 */  mul.s      $f1, $f1, $f0

@@ -148,7 +148,7 @@ glabel func_00155AA0
     /* 55E30 00155CB0 1400053C */  lui        $a1, %hi(func_001413D0)
     /* 55E34 00155CB4 9C06448E */  lw         $a0, 0x69C($s2)
     /* 55E38 00155CB8 D013A524 */  addiu      $a1, $a1, %lo(func_001413D0)
-    /* 55E3C 00155CBC 42FC0C0C */  jal        func_0033F108
+    /* 55E3C 00155CBC 42FC0C0C */  jal        RwFrameForAllObjects
     /* 55E40 00155CC0 9C00A627 */   addiu     $a2, $sp, 0x9C
     /* 55E44 00155CC4 9C00A28F */  lw         $v0, 0x9C($sp)
     /* 55E48 00155CC8 03004010 */  beqz       $v0, .L00155CD8
@@ -289,7 +289,7 @@ glabel func_00155AA0
     /* 56044 00155EC4 00A08244 */  mtc1       $v0, $f20
   .L00155EC8:
     /* 56048 00155EC8 1400538E */  lw         $s3, 0x14($s2)
-    /* 5604C 00155ECC D4CA080C */  jal        func_00232B50
+    /* 5604C 00155ECC D4CA080C */  jal        GetColModel__7CEntityFv
     /* 56050 00155ED0 2D204002 */   daddu     $a0, $s2, $zero
     /* 56054 00155ED4 D240150C */  jal        rand
     /* 56058 00155ED8 2DA04000 */   daddu     $s4, $v0, $zero
@@ -323,7 +323,7 @@ glabel func_00155AA0
     /* 560C8 00155F48 00000346 */  add.s      $f0, $f0, $f3
     /* 560CC 00155F4C 000060E6 */  swc1       $f0, 0x0($s3)
     /* 560D0 00155F50 1400428E */  lw         $v0, 0x14($s2)
-    /* 560D4 00155F54 D4CA080C */  jal        func_00232B50
+    /* 560D4 00155F54 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 560D8 00155F58 10005424 */   addiu     $s4, $v0, 0x10
     /* 560DC 00155F5C D240150C */  jal        rand
     /* 560E0 00155F60 2DA84000 */   daddu     $s5, $v0, $zero
@@ -351,7 +351,7 @@ glabel func_00155AA0
     /* 56138 00155FB8 0000C0E6 */  swc1       $f0, 0x0($s6)
     /* 5613C 00155FBC 000060C6 */  lwc1       $f0, 0x0($s3)
     /* 56140 00155FC0 00000346 */  add.s      $f0, $f0, $f3
-    /* 56144 00155FC4 D4CA080C */  jal        func_00232B50
+    /* 56144 00155FC4 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 56148 00155FC8 000060E6 */   swc1      $f0, 0x0($s3)
     /* 5614C 00155FCC D240150C */  jal        rand
     /* 56150 00155FD0 2DA04000 */   daddu     $s4, $v0, $zero

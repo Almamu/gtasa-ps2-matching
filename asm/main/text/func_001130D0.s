@@ -13,24 +13,24 @@ glabel func_001130D0
     /* 13250 001130D0 7000013C */  lui        $at, %hi(D_006FFA8F)
     /* 13254 001130D4 8FFA2290 */  lbu        $v0, %lo(D_006FFA8F)($at)
     /* 13258 001130D8 05004010 */  beqz       $v0, .L001130F0
-    /* 1325C 001130DC FC0080AF */   sw        $zero, %gp_rel(D_0066B2EC)($gp)
+    /* 1325C 001130DC FC0080AF */   sw        $zero, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 13260 001130E0 E33F023C */  lui        $v0, (0x3FE38E39 >> 16)
     /* 13264 001130E4 398E4234 */  ori        $v0, $v0, (0x3FE38E39 & 0xFFFF)
     /* 13268 001130E8 0B000010 */  b          .L00113118
-    /* 1326C 001130EC FC0082AF */   sw        $v0, %gp_rel(D_0066B2EC)($gp)
+    /* 1326C 001130EC FC0082AF */   sw        $v0, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
   .L001130F0:
     /* 13270 001130F0 7000013C */  lui        $at, %hi(D_006FE66D)
     /* 13274 001130F4 6DE62290 */  lbu        $v0, %lo(D_006FE66D)($at)
     /* 13278 001130F8 03004010 */  beqz       $v0, .L00113108
     /* 1327C 001130FC A03F023C */   lui       $v0, (0x3FA00000 >> 16)
     /* 13280 00113100 05000010 */  b          .L00113118
-    /* 13284 00113104 FC0082AF */   sw        $v0, %gp_rel(D_0066B2EC)($gp)
+    /* 13284 00113104 FC0082AF */   sw        $v0, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
   .L00113108:
     /* 13288 00113108 AA3F023C */  lui        $v0, (0x3FAAAAAB >> 16)
     /* 1328C 0011310C ABAA4234 */  ori        $v0, $v0, (0x3FAAAAAB & 0xFFFF)
-    /* 13290 00113110 FC0082AF */  sw         $v0, %gp_rel(D_0066B2EC)($gp)
+    /* 13290 00113110 FC0082AF */  sw         $v0, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 13294 00113114 00000000 */  nop
   .L00113118:
     /* 13298 00113118 0800E003 */  jr         $ra
-    /* 1329C 0011311C FC0080C7 */   lwc1      $f0, %gp_rel(D_0066B2EC)($gp)
+    /* 1329C 0011311C FC0080C7 */   lwc1      $f0, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
 endlabel func_001130D0

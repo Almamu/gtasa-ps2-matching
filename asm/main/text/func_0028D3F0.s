@@ -27,7 +27,7 @@ glabel func_0028D3F0
   .L0028D428:
     /* 18D5A8 0028D428 2E46150C */  jal        strlen
     /* 18D5AC 0028D42C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 18D5B0 0028D430 8006040C */  jal        func_00101A00
+    /* 18D5B0 0028D430 8006040C */  jal        __nwa__FUi
     /* 18D5B4 0028D434 01004424 */   addiu     $a0, $v0, 0x1
     /* 18D5B8 0028D438 B40022AE */  sw         $v0, 0xB4($s1)
     /* 18D5BC 0028D43C B400248E */  lw         $a0, 0xB4($s1)

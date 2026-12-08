@@ -15,8 +15,8 @@ glabel func_00898AC0
     /* B148 00898AC8 1000B17F */  sq         $s1, 0x10($sp)
     /* B14C 00898ACC 0000B07F */  sq         $s0, 0x0($sp)
     /* B150 00898AD0 2D880000 */  daddu      $s1, $zero, $zero
-    /* B154 00898AD4 8200103C */  lui        $s0, %hi(D_0081AED0)
-    /* B158 00898AD8 D0AE1026 */  addiu      $s0, $s0, %lo(D_0081AED0)
+    /* B154 00898AD4 8200103C */  lui        $s0, %hi(ms_user3dMarkers__10C3dMarkers)
+    /* B158 00898AD8 D0AE1026 */  addiu      $s0, $s0, %lo(ms_user3dMarkers__10C3dMarkers)
     /* B15C 00898ADC 00000000 */  nop
   .L00898AE0:
     /* B160 00898AE0 2D200002 */  daddu      $a0, $s0, $zero

@@ -56,7 +56,7 @@ glabel func_0024B320
     /* 14B534 0024B3B4 00000000 */  nop
   .L0024B3B8:
     /* 14B538 0024B3B8 7000043C */  lui        $a0, %hi(D_006FE7A4)
-    /* 14B53C 0024B3BC 2450080C */  jal        func_00214090
+    /* 14B53C 0024B3BC 2450080C */  jal        Using3rdPersonMouseCam__4CCamFv
     /* 14B540 0024B3C0 A4E78424 */   addiu     $a0, $a0, %lo(D_006FE7A4)
     /* 14B544 0024B3C4 20004010 */  beqz       $v0, .L0024B448
     /* 14B548 0024B3C8 00000000 */   nop

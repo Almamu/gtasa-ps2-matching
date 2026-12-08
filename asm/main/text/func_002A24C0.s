@@ -26,7 +26,7 @@ glabel func_002A24C0
     /* 1A2670 002A24F0 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A2674 002A24F4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1A2678 002A24F8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A267C 002A24FC 8C81080C */  jal        func_00220630
+    /* 1A267C 002A24FC 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A2680 002A2500 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A2684 002A2504 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 1A2688 002A2508 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -37,7 +37,7 @@ glabel func_002A24C0
     /* 1A269C 002A251C 00000000 */  nop
   .L002A2520:
     /* 1A26A0 002A2520 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1A26A4 002A2524 D823090C */  jal        func_00248F60
+    /* 1A26A4 002A2524 D823090C */  jal        GetPad__4CPadFi
     /* 1A26A8 002A2528 C40A80AF */   sw        $zero, %gp_rel(D_0066BCB4)($gp)
     /* 1A26AC 002A252C 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 1A26B0 002A2530 FFFE6330 */  andi       $v1, $v1, 0xFEFF

@@ -46,7 +46,7 @@ glabel func_004DDB70
     /* 3DDD74 004DDBF4 07008310 */  beq        $a0, $v1, .L004DDC14
     /* 3DDD78 004DDBF8 2D204000 */   daddu     $a0, $v0, $zero
     /* 3DDD7C 004DDBFC 414B4424 */  addiu      $a0, $v0, 0x4B41
-    /* 3DDD80 004DDC00 44050B0C */  jal        func_002C1510
+    /* 3DDD80 004DDC00 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3DDD84 004DDC04 20000524 */   addiu     $a1, $zero, 0x20
     /* 3DDD88 004DDC08 11000010 */  b          .L004DDC50
     /* 3DDD8C 004DDC0C 0800848E */   lw        $a0, 0x8($s4)
@@ -473,7 +473,7 @@ glabel func_004DDB70
   .L004DE23C:
     /* 3DE3BC 004DE23C B000B227 */  addiu      $s2, $sp, 0xB0
   .L004DE240:
-    /* 3DE3C0 004DE240 94780F0C */  jal        func_003DE250
+    /* 3DE3C0 004DE240 94780F0C */  jal        __ct__6CEventFv
     /* 3DE3C4 004DE244 2D204002 */   daddu     $a0, $s2, $zero
     /* 3DE3C8 004DE248 6600023C */  lui        $v0, %hi(D_00662A20)
     /* 3DE3CC 004DE24C BC00B027 */  addiu      $s0, $sp, 0xBC
@@ -515,7 +515,7 @@ glabel func_004DDB70
     /* 3DE454 004DE2D4 2D280002 */   daddu     $a1, $s0, $zero
   .L004DE2D8:
     /* 3DE458 004DE2D8 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 3DE45C 004DE2DC 9C780F0C */  jal        func_003DE270
+    /* 3DE45C 004DE2DC 9C780F0C */  jal        __dt__6CEventFv
     /* 3DE460 004DE2E0 2D280000 */   daddu     $a1, $zero, $zero
     /* 3DE464 004DE2E4 6E000010 */  b          .L004DE4A0
     /* 3DE468 004DE2E8 2D102002 */   daddu     $v0, $s1, $zero

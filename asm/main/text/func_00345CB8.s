@@ -60,7 +60,7 @@ glabel func_00345CB8
   .L00345D6C:
     /* 245EEC 00345D6C 2D300000 */  daddu      $a2, $zero, $zero
     /* 245EF0 00345D70 9065A524 */  addiu      $a1, $a1, %lo(RwTextureDestroy)
-    /* 245EF4 00345D74 101A0D0C */  jal        func_00346840
+    /* 245EF4 00345D74 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 245EF8 00345D78 2D200002 */   daddu     $a0, $s0, $zero
     /* 245EFC 00345D7C 18044426 */  addiu      $a0, $s2, %lo(D_00600418)
     /* 245F00 00345D80 76E30C0C */  jal        func_00338DD8

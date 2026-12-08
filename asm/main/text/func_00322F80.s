@@ -26,7 +26,7 @@ glabel func_00322F80
     /* 223134 00322FB4 A0C84224 */  addiu      $v0, $v0, %lo(D_0065C8A0)
     /* 223138 00322FB8 000062AE */  sw         $v0, 0x0($s3)
     /* 22313C 00322FBC 1C0660AE */  sw         $zero, 0x61C($s3)
-    /* 223140 00322FC0 AC9B050C */  jal        func_00166EB0
+    /* 223140 00322FC0 AC9B050C */  jal        __ct__13CRideAnimDataFv
     /* 223144 00322FC4 2C0660AE */   sw        $zero, 0x62C($s3)
     /* 223148 00322FC8 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 22314C 00322FCC 80181200 */  sll        $v1, $s2, 2
@@ -159,7 +159,7 @@ glabel func_00322F80
     /* 223340 003231C0 030B0046 */  div.s      $f12, $f1, $f0
     /* 223344 003231C4 00000000 */  nop
     /* 223348 003231C8 00000000 */  nop
-    /* 22334C 003231CC D4EC140C */  jal        func_0053B350
+    /* 22334C 003231CC D4EC140C */  jal        tanf
     /* 223350 003231D0 00000000 */   nop
     /* 223354 003231D4 F40760E6 */  swc1       $f0, 0x7F4($s3)
     /* 223358 003231D8 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)

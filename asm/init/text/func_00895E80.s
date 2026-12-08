@@ -34,10 +34,10 @@ glabel func_00895E80
     /* 8554 00895ED4 C4CC080C */  jal        func_00233310
     /* 8558 00895ED8 00040624 */   addiu     $a2, $zero, 0x400
     /* 855C 00895EDC 68004010 */  beqz       $v0, .L00896080
-    /* 8560 00895EE0 6A00133C */   lui       $s3, %hi(D_006A20F0)
-    /* 8564 00895EE4 6A00163C */  lui        $s6, %hi(D_006A2790)
-    /* 8568 00895EE8 F0207326 */  addiu      $s3, $s3, %lo(D_006A20F0)
-    /* 856C 00895EEC 9027D626 */  addiu      $s6, $s6, %lo(D_006A2790)
+    /* 8560 00895EE0 6A00133C */   lui       $s3, %hi(m_CarGroups__11CPopulation)
+    /* 8564 00895EE4 6A00163C */  lui        $s6, %hi(m_nNumCarsInGroup__11CPopulation)
+    /* 8568 00895EE8 F0207326 */  addiu      $s3, $s3, %lo(m_CarGroups__11CPopulation)
+    /* 856C 00895EEC 9027D626 */  addiu      $s6, $s6, %lo(m_nNumCarsInGroup__11CPopulation)
   .L00895EF0:
     /* 8570 00895EF0 9001A293 */  lbu        $v0, 0x190($sp)
     /* 8574 00895EF4 0A000624 */  addiu      $a2, $zero, 0xA

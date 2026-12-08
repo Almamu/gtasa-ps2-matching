@@ -976,7 +976,7 @@ glabel func_003B6F40
     /* 2B7EC0 003B7D40 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 2B7EC4 003B7D44 04006424 */   addiu     $a0, $v1, 0x4
   .L003B7D48:
-    /* 2B7EC8 003B7D48 1CBD080C */  jal        func_0022F470
+    /* 2B7EC8 003B7D48 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 2B7ECC 003B7D4C 0800248E */   lw        $a0, 0x8($s1)
     /* 2B7ED0 003B7D50 14F8090C */  jal        func_0027E050
     /* 2B7ED4 003B7D54 0800248E */   lw        $a0, 0x8($s1)

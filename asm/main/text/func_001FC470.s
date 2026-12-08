@@ -793,7 +793,7 @@ glabel func_001FC470
     /* FD134 001FCFB4 7000063C */  lui        $a2, %hi(D_006FE0B4)
     /* FD138 001FCFB8 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* FD13C 001FCFBC 2D200002 */  daddu      $a0, $s0, $zero
-    /* FD140 001FCFC0 14FE070C */  jal        func_001FF850
+    /* FD140 001FCFC0 14FE070C */  jal        GetCorrectPedModelIndexForEmergencyServiceType__14CRunningScriptFiPi
     /* FD144 001FCFC4 B4E0C624 */   addiu     $a2, $a2, %lo(D_006FE0B4)
     /* FD148 001FCFC8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* FD14C 001FCFCC 06000224 */  addiu      $v0, $zero, 0x6
@@ -1406,7 +1406,7 @@ glabel func_001FC470
     /* FD9F0 001FD870 06050046 */  mov.s      $f20, $f0
     /* FD9F4 001FD874 00000000 */  nop
   .L001FD878:
-    /* FD9F8 001FD878 70C9080C */  jal        func_002325C0
+    /* FD9F8 001FD878 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* FD9FC 001FD87C 2D202002 */   daddu     $a0, $s1, $zero
     /* FDA00 001FD880 00A50046 */  add.s      $f20, $f20, $f0
     /* FDA04 001FD884 9000A527 */  addiu      $a1, $sp, 0x90

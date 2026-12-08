@@ -187,7 +187,7 @@ glabel func_00139320
     /* 39738 001395B8 04005524 */   addiu     $s5, $v0, 0x4
     /* 3973C 001395BC 30007524 */  addiu      $s5, $v1, 0x30
   .L001395C0:
-    /* 39740 001395C0 D823090C */  jal        func_00248F60
+    /* 39740 001395C0 D823090C */  jal        GetPad__4CPadFi
     /* 39744 001395C4 2D200002 */   daddu     $a0, $s0, $zero
     /* 39748 001395C8 00004CC6 */  lwc1       $f12, 0x0($s2)
     /* 3974C 001395CC 2D204000 */  daddu      $a0, $v0, $zero
@@ -198,7 +198,7 @@ glabel func_00139320
     /* 39760 001395E0 80000624 */   addiu     $a2, $zero, 0x80
     /* 39764 001395E4 94808CC7 */  lwc1       $f12, %gp_rel(D_00663284)($gp)
     /* 39768 001395E8 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 3976C 001395EC 3869080C */  jal        func_0021A4E0
+    /* 3976C 001395EC 3869080C */  jal        CamShakeNoPos__FP7CCameraf
     /* 39770 001395F0 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
   .L001395F4:
     /* 39774 001395F4 36006392 */  lbu        $v1, 0x36($s3)
@@ -255,7 +255,7 @@ glabel func_00139320
     /* 39830 001396B0 000000C6 */  lwc1       $f0, 0x0($s0)
     /* 39834 001396B4 42200146 */  mul.s      $f1, $f4, $f1
     /* 39838 001396B8 00000146 */  add.s      $f0, $f0, $f1
-    /* 3983C 001396BC 28800F0C */  jal        func_003E00A0
+    /* 3983C 001396BC 28800F0C */  jal        __ct__13CEventGunShotFP7CEntity7CVector7CVectorb
     /* 39840 001396C0 0801A0E7 */   swc1      $f0, 0x108($sp)
     /* 39844 001396C4 6CB80F0C */  jal        func_003EE1B0
     /* 39848 001396C8 00000000 */   nop
@@ -302,9 +302,9 @@ glabel func_00139320
     /* 398E8 00139768 7000A527 */  addiu      $a1, $sp, 0x70
     /* 398EC 0013976C 2CB60F0C */  jal        func_003ED8B0
     /* 398F0 00139770 2D300000 */   daddu     $a2, $zero, $zero
-    /* 398F4 00139774 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 398F4 00139774 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 398F8 00139778 2D306002 */  daddu      $a2, $s3, $zero
-    /* 398FC 0013977C 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 398FC 0013977C 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 39900 00139780 4410120C */  jal        func_00484110
     /* 39904 00139784 16000524 */   addiu     $a1, $zero, 0x16
     /* 39908 00139788 7000A427 */  addiu      $a0, $sp, 0x70

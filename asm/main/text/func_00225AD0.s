@@ -39,9 +39,9 @@ glabel func_00225AD0
     /* 125CB8 00225B38 1A100246 */  mula.s     $f2, $f2
     /* 125CBC 00225B3C 1E180346 */  madda.s    $f3, $f3
     /* 125CC0 00225B40 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 125CC4 00225B44 70A38293 */  lbu        $v0, %gp_rel(D_00665560)($gp)
+    /* 125CC4 00225B44 70A38293 */  lbu        $v0, %gp_rel(gCurCamColVars)($gp)
     /* 125CC8 00225B48 84000046 */  c1         0x84
-    /* 125CCC 00225B4C 3406838F */  lw         $v1, %gp_rel(D_0066B824)($gp)
+    /* 125CCC 00225B4C 3406838F */  lw         $v1, %gp_rel(gpCamColVars)($gp)
     /* 125CD0 00225B50 FF004230 */  andi       $v0, $v0, 0xFF
     /* 125CD4 00225B54 0A004228 */  slti       $v0, $v0, 0xA
     /* 125CD8 00225B58 7CA381C7 */  lwc1       $f1, %gp_rel(D_0066556C)($gp)
@@ -64,7 +64,7 @@ glabel func_00225AD0
     /* 125D1C 00225B9C 3C06828F */  lw         $v0, %gp_rel(D_0066B82C)($gp)
     /* 125D20 00225BA0 1D004310 */  beq        $v0, $v1, .L00225C18
     /* 125D24 00225BA4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 125D28 00225BA8 D4CA080C */  jal        func_00232B50
+    /* 125D28 00225BA8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 125D2C 00225BAC 00000000 */   nop
     /* 125D30 00225BB0 2C00458C */  lw         $a1, 0x2C($v0)
     /* 125D34 00225BB4 C842023C */  lui        $v0, (0x42C80000 >> 16)
@@ -141,7 +141,7 @@ glabel func_00225AD0
     /* 125E30 00225CB0 40080346 */  add.s      $f1, $f1, $f3
     /* 125E34 00225CB4 01080046 */  sub.s      $f0, $f1, $f0
     /* 125E38 00225CB8 68380046 */  max.s      $f1, $f7, $f0
-    /* 125E3C 00225CBC 3406828F */  lw         $v0, %gp_rel(D_0066B824)($gp)
+    /* 125E3C 00225CBC 3406828F */  lw         $v0, %gp_rel(gpCamColVars)($gp)
     /* 125E40 00225CC0 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 125E44 00225CC4 34000146 */  c.lt.s     $f0, $f1
     /* 125E48 00225CC8 07000045 */  bc1f       .L00225CE8
@@ -164,7 +164,7 @@ glabel func_00225AD0
     /* 125E80 00225D00 060D0046 */  mov.s      $f20, $f1
   .L00225D04:
     /* 125E84 00225D04 48000010 */  b          .L00225E28
-    /* 125E88 00225D08 3406828F */   lw        $v0, %gp_rel(D_0066B824)($gp)
+    /* 125E88 00225D08 3406828F */   lw        $v0, %gp_rel(gpCamColVars)($gp)
   .L00225D0C:
     /* 125E8C 00225D0C 45000012 */  beqz       $s0, .L00225E24
     /* 125E90 00225D10 00000000 */   nop
@@ -213,7 +213,7 @@ glabel func_00225AD0
     /* 125F38 00225DB8 46000046 */  mov.s      $f1, $f0
   .L00225DBC:
     /* 125F3C 00225DBC 08000010 */  b          .L00225DE0
-    /* 125F40 00225DC0 3406828F */   lw        $v0, %gp_rel(D_0066B824)($gp)
+    /* 125F40 00225DC0 3406828F */   lw        $v0, %gp_rel(gpCamColVars)($gp)
   .L00225DC4:
     /* 125F44 00225DC4 B800A1C7 */  lwc1       $f1, 0xB8($sp)
     /* 125F48 00225DC8 34000146 */  c.lt.s     $f0, $f1
@@ -222,7 +222,7 @@ glabel func_00225AD0
     /* 125F54 00225DD4 01000010 */  b          .L00225DDC
     /* 125F58 00225DD8 46000046 */   mov.s     $f1, $f0
   .L00225DDC:
-    /* 125F5C 00225DDC 3406828F */  lw         $v0, %gp_rel(D_0066B824)($gp)
+    /* 125F5C 00225DDC 3406828F */  lw         $v0, %gp_rel(gpCamColVars)($gp)
   .L00225DE0:
     /* 125F60 00225DE0 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 125F64 00225DE4 34000146 */  c.lt.s     $f0, $f1
@@ -245,7 +245,7 @@ glabel func_00225AD0
     /* 125F9C 00225E1C 46A00046 */  mov.s      $f1, $f20
     /* 125FA0 00225E20 060D0046 */  mov.s      $f20, $f1
   .L00225E24:
-    /* 125FA4 00225E24 3406828F */  lw         $v0, %gp_rel(D_0066B824)($gp)
+    /* 125FA4 00225E24 3406828F */  lw         $v0, %gp_rel(gpCamColVars)($gp)
   .L00225E28:
     /* 125FA8 00225E28 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 125FAC 00225E2C 36A00046 */  c.le.s     $f20, $f0
@@ -259,8 +259,8 @@ glabel func_00225AD0
     /* 125FC8 00225E48 00000000 */   nop
     /* 125FCC 00225E4C 06050046 */  mov.s      $f20, $f0
   .L00225E50:
-    /* 125FD0 00225E50 3406838F */  lw         $v1, %gp_rel(D_0066B824)($gp)
-    /* 125FD4 00225E54 70A38293 */  lbu        $v0, %gp_rel(D_00665560)($gp)
+    /* 125FD0 00225E50 3406838F */  lw         $v1, %gp_rel(gpCamColVars)($gp)
+    /* 125FD4 00225E54 70A38293 */  lbu        $v0, %gp_rel(gCurCamColVars)($gp)
     /* 125FD8 00225E58 1D004004 */  bltz       $v0, .L00225ED0
     /* 125FDC 00225E5C 08006DC4 */   lwc1      $f13, 0x8($v1)
     /* 125FE0 00225E60 0A004128 */  slti       $at, $v0, 0xA
@@ -293,7 +293,7 @@ glabel func_00225AD0
     /* 126048 00225EC8 04000046 */  c1         0x4
     /* 12604C 00225ECC 43330046 */  div.s      $f13, $f6, $f0
   .L00225ED0:
-    /* 126050 00225ED0 70A38293 */  lbu        $v0, %gp_rel(D_00665560)($gp)
+    /* 126050 00225ED0 70A38293 */  lbu        $v0, %gp_rel(gCurCamColVars)($gp)
     /* 126054 00225ED4 0A004228 */  slti       $v0, $v0, 0xA
     /* 126058 00225ED8 0F004014 */  bnez       $v0, .L00225F18
     /* 12605C 00225EDC 2D800000 */   daddu     $s0, $zero, $zero
@@ -323,23 +323,23 @@ glabel func_00225AD0
     /* 1260B8 00225F38 380694E7 */   swc1      $f20, %gp_rel(gLastRadiusUsedInCollisionPreventionOfCamera)($gp)
     /* 1260BC 00225F3C 0A004010 */  beqz       $v0, .L00225F68
     /* 1260C0 00225F40 00000000 */   nop
-    /* 1260C4 00225F44 3406828F */  lw         $v0, %gp_rel(D_0066B824)($gp)
+    /* 1260C4 00225F44 3406828F */  lw         $v0, %gp_rel(gpCamColVars)($gp)
     /* 1260C8 00225F48 DC00A0C7 */  lwc1       $f0, 0xDC($sp)
     /* 1260CC 00225F4C 0C0041C4 */  lwc1       $f1, 0xC($v0)
     /* 1260D0 00225F50 36000146 */  c.le.s     $f0, $f1
     /* 1260D4 00225F54 04000045 */  bc1f       .L00225F68
     /* 1260D8 00225F58 01001164 */   daddiu    $s1, $zero, 0x1
     /* 1260DC 00225F5C 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 1260E0 00225F60 0AF70C0C */  jal        func_0033DC28
+    /* 1260E0 00225F60 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 1260E4 00225F64 10004CC4 */   lwc1      $f12, 0x10($v0)
   .L00225F68:
     /* 1260E8 00225F68 DC00A1C7 */  lwc1       $f1, 0xDC($sp)
-    /* 1260EC 00225F6C 74A380C7 */  lwc1       $f0, %gp_rel(D_00665564)($gp)
+    /* 1260EC 00225F6C 74A380C7 */  lwc1       $f0, %gp_rel(gCurDistForCam)($gp)
     /* 1260F0 00225F70 34080046 */  c.lt.s     $f1, $f0
     /* 1260F4 00225F74 03000045 */  bc1f       .L00225F84
     /* 1260F8 00225F78 00000000 */   nop
     /* 1260FC 00225F7C 41000010 */  b          .L00226084
-    /* 126100 00225F80 74A381E7 */   swc1      $f1, %gp_rel(D_00665564)($gp)
+    /* 126100 00225F80 74A381E7 */   swc1      $f1, %gp_rel(gCurDistForCam)($gp)
   .L00225F84:
     /* 126104 00225F84 44068283 */  lb         $v0, %gp_rel(D_0066B834)($gp)
     /* 126108 00225F88 09004014 */  bnez       $v0, .L00225FB0
@@ -381,9 +381,9 @@ glabel func_00225AD0
     /* 126194 00226014 36100046 */  c.le.s     $f2, $f0
     /* 126198 00226018 11000145 */  bc1t       .L00226060
     /* 12619C 0022601C 00000000 */   nop
-    /* 1261A0 00226020 3406828F */  lw         $v0, %gp_rel(D_0066B824)($gp)
+    /* 1261A0 00226020 3406828F */  lw         $v0, %gp_rel(gpCamColVars)($gp)
     /* 1261A4 00226024 DC00A2C7 */  lwc1       $f2, 0xDC($sp)
-    /* 1261A8 00226028 74A381C7 */  lwc1       $f1, %gp_rel(D_00665564)($gp)
+    /* 1261A8 00226028 74A381C7 */  lwc1       $f1, %gp_rel(gCurDistForCam)($gp)
     /* 1261AC 0022602C 400984C7 */  lwc1       $f4, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1261B0 00226030 94A380C7 */  lwc1       $f0, %gp_rel(D_00665584)($gp)
     /* 1261B4 00226034 140043C4 */  lwc1       $f3, 0x14($v0)
@@ -395,9 +395,9 @@ glabel func_00225AD0
     /* 1261CC 0022604C 00000000 */   nop
     /* 1261D0 00226050 46000046 */  mov.s      $f1, $f0
   .L00226054:
-    /* 1261D4 00226054 74A380C7 */  lwc1       $f0, %gp_rel(D_00665564)($gp)
+    /* 1261D4 00226054 74A380C7 */  lwc1       $f0, %gp_rel(gCurDistForCam)($gp)
     /* 1261D8 00226058 00000146 */  add.s      $f0, $f0, $f1
-    /* 1261DC 0022605C 74A380E7 */  swc1       $f0, %gp_rel(D_00665564)($gp)
+    /* 1261DC 0022605C 74A380E7 */  swc1       $f0, %gp_rel(gCurDistForCam)($gp)
   .L00226060:
     /* 1261E0 00226060 000060C6 */  lwc1       $f0, 0x0($s3)
     /* 1261E4 00226064 7000013C */  lui        $at, %hi(D_006FF5B0)
@@ -409,16 +409,16 @@ glabel func_00225AD0
     /* 1261FC 0022607C 7000013C */  lui        $at, %hi(D_006FF5B8)
     /* 126200 00226080 B8F520E4 */  swc1       $f0, %lo(D_006FF5B8)($at)
   .L00226084:
-    /* 126204 00226084 74A381C7 */  lwc1       $f1, %gp_rel(D_00665564)($gp)
+    /* 126204 00226084 74A381C7 */  lwc1       $f1, %gp_rel(gCurDistForCam)($gp)
     /* 126208 00226088 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 12620C 0022608C 00008244 */  mtc1       $v0, $f0
     /* 126210 00226090 00000000 */  nop
     /* 126214 00226094 36080046 */  c.le.s     $f1, $f0
     /* 126218 00226098 02000145 */  bc1t       .L002260A4
     /* 12621C 0022609C 00000000 */   nop
-    /* 126220 002260A0 74A380E7 */  swc1       $f0, %gp_rel(D_00665564)($gp)
+    /* 126220 002260A0 74A380E7 */  swc1       $f0, %gp_rel(gCurDistForCam)($gp)
   .L002260A4:
-    /* 126224 002260A4 74A383C7 */  lwc1       $f3, %gp_rel(D_00665564)($gp)
+    /* 126224 002260A4 74A383C7 */  lwc1       $f3, %gp_rel(gCurDistForCam)($gp)
     /* 126228 002260A8 C800A2C7 */  lwc1       $f2, 0xC8($sp)
     /* 12622C 002260AC C400A1C7 */  lwc1       $f1, 0xC4($sp)
     /* 126230 002260B0 C000A0C7 */  lwc1       $f0, 0xC0($sp)
@@ -447,13 +447,13 @@ glabel func_00225AD0
     /* 12628C 0022610C 7800A0C7 */  lwc1       $f0, 0x78($sp)
     /* 126290 00226110 09000012 */  beqz       $s0, .L00226138
     /* 126294 00226114 080060E6 */   swc1      $f0, 0x8($s3)
-    /* 126298 00226118 74A381C7 */  lwc1       $f1, %gp_rel(D_00665564)($gp)
+    /* 126298 00226118 74A381C7 */  lwc1       $f1, %gp_rel(gCurDistForCam)($gp)
     /* 12629C 0022611C 98A380C7 */  lwc1       $f0, %gp_rel(D_00665588)($gp)
     /* 1262A0 00226120 34080046 */  c.lt.s     $f1, $f0
     /* 1262A4 00226124 05000045 */  bc1f       .L0022613C
     /* 1262A8 00226128 2D102002 */   daddu     $v0, $s1, $zero
     /* 1262AC 0022612C 9CA38CC7 */  lwc1       $f12, %gp_rel(D_0066558C)($gp)
-    /* 1262B0 00226130 0AF70C0C */  jal        func_0033DC28
+    /* 1262B0 00226130 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 1262B4 00226134 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
   .L00226138:
     /* 1262B8 00226138 2D102002 */  daddu      $v0, $s1, $zero

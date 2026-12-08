@@ -34,7 +34,7 @@ glabel func_002A1920
     /* 1A1AF0 002A1970 D5000010 */  b          .L002A1CC8
     /* 1A1AF4 002A1974 01000224 */   addiu     $v0, $zero, 0x1
   .L002A1978:
-    /* 1A1AF8 002A1978 B8BB848F */  lw         $a0, %gp_rel(D_00666DA8)($gp)
+    /* 1A1AF8 002A1978 B8BB848F */  lw         $a0, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
     /* 1A1AFC 002A197C 0200812C */  sltiu      $at, $a0, 0x2
     /* 1A1B00 002A1980 2F002010 */  beqz       $at, .L002A1A40
     /* 1A1B04 002A1984 00000000 */   nop
@@ -78,7 +78,7 @@ glabel func_002A1920
     /* 1A1B98 002A1A18 2D480000 */  daddu      $t1, $zero, $zero
     /* 1A1B9C 002A1A1C 2D500000 */  daddu      $t2, $zero, $zero
     /* 1A1BA0 002A1A20 2D58C000 */  daddu      $t3, $a2, $zero
-    /* 1A1BA4 002A1A24 34F8090C */  jal        func_0027E0D0
+    /* 1A1BA4 002A1A24 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 1A1BA8 002A1A28 0000A0FF */   sd        $zero, 0x0($sp)
     /* 1A1BAC 002A1A2C 04004014 */  bnez       $v0, .L002A1A40
     /* 1A1BB0 002A1A30 00000000 */   nop

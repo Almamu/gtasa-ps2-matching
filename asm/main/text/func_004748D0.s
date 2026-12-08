@@ -86,7 +86,7 @@ glabel func_004748D0
     /* 374B5C 004749DC 51000224 */  addiu      $v0, $zero, 0x51
     /* 374B60 004749E0 28006214 */  bne        $v1, $v0, .L00474A84
     /* 374B64 004749E4 708194C7 */   lwc1      $f20, %gp_rel(D_00663360)($gp)
-    /* 374B68 004749E8 D4CA080C */  jal        func_00232B50
+    /* 374B68 004749E8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 374B6C 004749EC 0C00448E */   lw        $a0, 0xC($s2)
     /* 374B70 004749F0 0C00448E */  lw         $a0, 0xC($s2)
     /* 374B74 004749F4 1400838C */  lw         $v1, 0x14($a0)

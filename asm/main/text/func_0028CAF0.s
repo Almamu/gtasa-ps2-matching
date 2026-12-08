@@ -32,7 +32,7 @@ glabel func_0028CAF0
     /* 18CCBC 0028CB3C 00000000 */  nop
   .L0028CB40:
     /* 18CCC0 0028CB40 2C00578C */  lw         $s7, 0x2C($v0)
-    /* 18CCC4 0028CB44 2043040C */  jal        func_00110C80
+    /* 18CCC4 0028CB44 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 18CCC8 0028CB48 2D200002 */   daddu     $a0, $s0, $zero
     /* 18CCCC 0028CB4C 72D40C0C */  jal        RwMatrixCreate
     /* 18CCD0 0028CB50 2DB04000 */   daddu     $s6, $v0, $zero

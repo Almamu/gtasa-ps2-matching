@@ -121,7 +121,7 @@ glabel func_002DDF70
   .L002DE104:
     /* 1DE284 002DE104 0000A0FF */  sd         $zero, 0x0($sp)
     /* 1DE288 002DE108 00608244 */  mtc1       $v0, $f12
-    /* 1DE28C 002DE10C 2401868F */  lw         $a2, %gp_rel(D_0066B314)($gp)
+    /* 1DE28C 002DE10C 2401868F */  lw         $a2, %gp_rel(gpShadowExplosionTex)($gp)
     /* 1DE290 002DE110 00688044 */  mtc1       $zero, $f13
     /* 1DE294 002DE114 2D200002 */  daddu      $a0, $s0, $zero
     /* 1DE298 002DE118 00C0023C */  lui        $v0, (0xC0000000 >> 16)

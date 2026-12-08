@@ -49,7 +49,7 @@ glabel func_00441920
     /* 341B24 004419A4 00000000 */   nop
     /* 341B28 004419A8 3A004010 */  beqz       $v0, .L00441A94
     /* 341B2C 004419AC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 341B30 004419B0 80B1050C */  jal        func_0016C600
+    /* 341B30 004419B0 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 341B34 004419B4 00000000 */   nop
     /* 341B38 004419B8 36004014 */  bnez       $v0, .L00441A94
     /* 341B3C 004419BC 00000000 */   nop
@@ -75,7 +75,7 @@ glabel func_00441920
     /* 341B8C 00441A0C 21004014 */  bnez       $v0, .L00441A94
     /* 341B90 00441A10 00000000 */   nop
   .L00441A14:
-    /* 341B94 00441A14 D057120C */  jal        func_00495F40
+    /* 341B94 00441A14 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 341B98 00441A18 2D200002 */   daddu     $a0, $s0, $zero
     /* 341B9C 00441A1C 05004010 */  beqz       $v0, .L00441A34
     /* 341BA0 00441A20 2D204000 */   daddu     $a0, $v0, $zero

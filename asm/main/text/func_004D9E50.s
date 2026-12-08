@@ -16,7 +16,7 @@ glabel func_004D9E50
     /* 3D9FDC 004D9E5C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3D9FE0 004D9E60 2D888000 */  daddu      $s1, $a0, $zero
     /* 3D9FE4 004D9E64 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 3D9FE8 004D9E68 DC9D090C */  jal        func_00267770
+    /* 3D9FE8 004D9E68 DC9D090C */  jal        __nw__18CPtrNodeSingleLinkFUi
     /* 3D9FEC 004D9E6C 08000424 */   addiu     $a0, $zero, 0x8
     /* 3D9FF0 004D9E70 03004010 */  beqz       $v0, .L004D9E80
     /* 3D9FF4 004D9E74 00000000 */   nop

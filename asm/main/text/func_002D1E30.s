@@ -97,7 +97,7 @@ glabel func_002D1E30
     /* 1D20E8 002D1F68 00000000 */   nop
     /* 1D20EC 002D1F6C 00000000 */  nop
   .L002D1F70:
-    /* 1D20F0 002D1F70 80B1050C */  jal        func_0016C600
+    /* 1D20F0 002D1F70 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 1D20F4 002D1F74 2D200002 */   daddu     $a0, $s0, $zero
     /* 1D20F8 002D1F78 07004010 */  beqz       $v0, .L002D1F98
     /* 1D20FC 002D1F7C 00000000 */   nop

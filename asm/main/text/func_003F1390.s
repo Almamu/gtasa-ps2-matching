@@ -105,7 +105,7 @@ glabel func_003F1390
     /* 2F1660 003F14E0 2BB00200 */  sltu       $s6, $zero, $v0
     /* 2F1664 003F14E4 0000848E */  lw         $a0, 0x0($s4)
     /* 2F1668 003F14E8 32003186 */  lh         $s1, 0x32($s1)
-    /* 2F166C 003F14EC D057120C */  jal        func_00495F40
+    /* 2F166C 003F14EC D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 2F1670 003F14F0 2D800000 */   daddu     $s0, $zero, $zero
     /* 2F1674 003F14F4 2DF04000 */  daddu      $fp, $v0, $zero
     /* 2F1678 003F14F8 4C01C013 */  beqz       $fp, .L003F1A2C
@@ -113,7 +113,7 @@ glabel func_003F1390
     /* 2F1680 003F1500 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 2F1684 003F1504 0800C427 */   addiu     $a0, $fp, 0x8
     /* 2F1688 003F1508 2DB84000 */  daddu      $s7, $v0, $zero
-    /* 2F168C 003F150C D057120C */  jal        func_00495F40
+    /* 2F168C 003F150C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 2F1690 003F1510 2D206002 */   daddu     $a0, $s3, $zero
     /* 2F1694 003F1514 2DB04000 */  daddu      $s6, $v0, $zero
     /* 2F1698 003F1518 0500C012 */  beqz       $s6, .L003F1530

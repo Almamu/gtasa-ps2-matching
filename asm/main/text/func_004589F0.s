@@ -217,12 +217,12 @@ glabel LookForChatPartners__26CTaskComplexWanderStandardFP4CPed
     /* 358E80 00458D00 2D48C000 */  daddu      $t1, $a2, $zero
     /* 358E84 00458D04 2D500000 */  daddu      $t2, $zero, $zero
     /* 358E88 00458D08 2D580000 */  daddu      $t3, $zero, $zero
-    /* 358E8C 00458D0C 34F8090C */  jal        func_0027E0D0
+    /* 358E8C 00458D0C 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 358E90 00458D10 0000A0FF */   sd        $zero, 0x0($sp)
     /* 358E94 00458D14 21004010 */  beqz       $v0, .L00458D9C
     /* 358E98 00458D18 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 358E9C 00458D1C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 358EA0 00458D20 64990F0C */  jal        func_003E6590
+    /* 358EA0 00458D20 64990F0C */  jal        __ct__17CEventChatPartnerFbP4CPed
     /* 358EA4 00458D24 2D304002 */   daddu     $a2, $s2, $zero
     /* 358EA8 00458D28 B404028E */  lw         $v0, 0x4B4($s0)
     /* 358EAC 00458D2C C000A527 */  addiu      $a1, $sp, 0xC0
@@ -231,7 +231,7 @@ glabel LookForChatPartners__26CTaskComplexWanderStandardFP4CPed
     /* 358EB8 00458D38 68004424 */   addiu     $a0, $v0, 0x68
     /* 358EBC 00458D3C A000A427 */  addiu      $a0, $sp, 0xA0
     /* 358EC0 00458D40 2D280000 */  daddu      $a1, $zero, $zero
-    /* 358EC4 00458D44 64990F0C */  jal        func_003E6590
+    /* 358EC4 00458D44 64990F0C */  jal        __ct__17CEventChatPartnerFbP4CPed
     /* 358EC8 00458D48 2D300002 */   daddu     $a2, $s0, $zero
     /* 358ECC 00458D4C B404428E */  lw         $v0, 0x4B4($s2)
     /* 358ED0 00458D50 A000A527 */  addiu      $a1, $sp, 0xA0

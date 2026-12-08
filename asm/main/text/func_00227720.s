@@ -49,14 +49,14 @@ glabel func_00227720
     /* 127930 002277B0 0B000145 */  bc1t       .L002277E0
     /* 127934 002277B4 00000000 */   nop
     /* 127938 002277B8 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 12793C 002277BC 74A381C7 */  lwc1       $f1, %gp_rel(D_00665564)($gp)
+    /* 12793C 002277BC 74A381C7 */  lwc1       $f1, %gp_rel(gCurDistForCam)($gp)
     /* 127940 002277C0 B0A380C7 */  lwc1       $f0, %gp_rel(D_006655A0)($gp)
     /* 127944 002277C4 800082C4 */  lwc1       $f2, 0x80($a0)
     /* 127948 002277C8 020B0046 */  mul.s      $f12, $f1, $f0
     /* 12794C 002277CC 36600246 */  c.le.s     $f12, $f2
     /* 127950 002277D0 03000145 */  bc1t       .L002277E0
     /* 127954 002277D4 00000000 */   nop
-    /* 127958 002277D8 0AF70C0C */  jal        func_0033DC28
+    /* 127958 002277D8 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 12795C 002277DC 00000000 */   nop
   .L002277E0:
     /* 127960 002277E0 3E008012 */  beqz       $s4, .L002278DC
@@ -68,12 +68,12 @@ glabel func_00227720
     /* 127978 002277F8 18016214 */  bne        $v1, $v0, .L00227C5C
     /* 12797C 002277FC 00000000 */   nop
   .L00227800:
-    /* 127980 00227800 74A381C7 */  lwc1       $f1, %gp_rel(D_00665564)($gp)
+    /* 127980 00227800 74A381C7 */  lwc1       $f1, %gp_rel(gCurDistForCam)($gp)
     /* 127984 00227804 C4A380C7 */  lwc1       $f0, %gp_rel(D_006655B4)($gp)
     /* 127988 00227808 36080046 */  c.le.s     $f1, $f0
     /* 12798C 0022780C 2A000145 */  bc1t       .L002278B8
     /* 127990 00227810 2D200002 */   daddu     $a0, $s0, $zero
-    /* 127994 00227814 689D080C */  jal        func_002275A0
+    /* 127994 00227814 689D080C */  jal        GetRoughDistanceToGround__7CCameraFv
     /* 127998 00227818 00000000 */   nop
     /* 12799C 0022781C C8A381C7 */  lwc1       $f1, %gp_rel(D_006655B8)($gp)
     /* 1279A0 00227820 36000146 */  c.le.s     $f0, $f1
@@ -103,14 +103,14 @@ glabel func_00227720
     /* 127A00 00227880 C4000046 */  c1         0xC4
     /* 127A04 00227884 BCA380C7 */  lwc1       $f0, %gp_rel(D_006655AC)($gp)
     /* 127A08 00227888 B4A382C7 */  lwc1       $f2, %gp_rel(D_006655A4)($gp)
-    /* 127A0C 0022788C 74A381C7 */  lwc1       $f1, %gp_rel(D_00665564)($gp)
+    /* 127A0C 0022788C 74A381C7 */  lwc1       $f1, %gp_rel(gCurDistForCam)($gp)
     /* 127A10 00227890 02180046 */  mul.s      $f0, $f3, $f0
     /* 127A14 00227894 02130146 */  mul.s      $f12, $f2, $f1
     /* 127A18 00227898 29030C46 */  min.s      $f12, $f0, $f12
     /* 127A1C 0022789C 36600646 */  c.le.s     $f12, $f6
     /* 127A20 002278A0 EE000145 */  bc1t       .L00227C5C
     /* 127A24 002278A4 00000000 */   nop
-    /* 127A28 002278A8 0AF70C0C */  jal        func_0033DC28
+    /* 127A28 002278A8 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 127A2C 002278AC 00000000 */   nop
     /* 127A30 002278B0 EA000010 */  b          .L00227C5C
     /* 127A34 002278B4 00000000 */   nop
@@ -120,7 +120,7 @@ glabel func_00227720
     /* 127A40 002278C0 E6006214 */  bne        $v1, $v0, .L00227C5C
     /* 127A44 002278C4 00000000 */   nop
     /* 127A48 002278C8 CCA38CC7 */  lwc1       $f12, %gp_rel(D_006655BC)($gp)
-    /* 127A4C 002278CC 0AF70C0C */  jal        func_0033DC28
+    /* 127A4C 002278CC 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 127A50 002278D0 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 127A54 002278D4 E1000010 */  b          .L00227C5C
     /* 127A58 002278D8 00000000 */   nop
@@ -165,7 +165,7 @@ glabel func_00227720
     /* 127AEC 0022796C 06004010 */  beqz       $v0, .L00227988
     /* 127AF0 00227970 00000000 */   nop
     /* 127AF4 00227974 D4A38CC7 */  lwc1       $f12, %gp_rel(D_006655C4)($gp)
-    /* 127AF8 00227978 0AF70C0C */  jal        func_0033DC28
+    /* 127AF8 00227978 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 127AFC 0022797C 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 127B00 00227980 B6000010 */  b          .L00227C5C
     /* 127B04 00227984 00000000 */   nop
@@ -177,7 +177,7 @@ glabel func_00227720
     /* 127B18 00227998 B0006214 */  bne        $v1, $v0, .L00227C5C
     /* 127B1C 0022799C 00000000 */   nop
     /* 127B20 002279A0 D8A38CC7 */  lwc1       $f12, %gp_rel(D_006655C8)($gp)
-    /* 127B24 002279A4 0AF70C0C */  jal        func_0033DC28
+    /* 127B24 002279A4 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 127B28 002279A8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 127B2C 002279AC AB000010 */  b          .L00227C5C
     /* 127B30 002279B0 00000000 */   nop
@@ -190,7 +190,7 @@ glabel func_00227720
     /* 127B48 002279C8 00000000 */   nop
     /* 127B4C 002279CC 2D200002 */  daddu      $a0, $s0, $zero
   .L002279D0:
-    /* 127B50 002279D0 689D080C */  jal        func_002275A0
+    /* 127B50 002279D0 689D080C */  jal        GetRoughDistanceToGround__7CCameraFv
     /* 127B54 002279D4 00000000 */   nop
     /* 127B58 002279D8 C8A381C7 */  lwc1       $f1, %gp_rel(D_006655B8)($gp)
     /* 127B5C 002279DC 36000146 */  c.le.s     $f0, $f1
@@ -220,14 +220,14 @@ glabel func_00227720
     /* 127BBC 00227A3C C4000046 */  c1         0xC4
     /* 127BC0 00227A40 C0A380C7 */  lwc1       $f0, %gp_rel(D_006655B0)($gp)
     /* 127BC4 00227A44 B8A382C7 */  lwc1       $f2, %gp_rel(D_006655A8)($gp)
-    /* 127BC8 00227A48 74A381C7 */  lwc1       $f1, %gp_rel(D_00665564)($gp)
+    /* 127BC8 00227A48 74A381C7 */  lwc1       $f1, %gp_rel(gCurDistForCam)($gp)
     /* 127BCC 00227A4C 02180046 */  mul.s      $f0, $f3, $f0
     /* 127BD0 00227A50 02130146 */  mul.s      $f12, $f2, $f1
     /* 127BD4 00227A54 29030C46 */  min.s      $f12, $f0, $f12
     /* 127BD8 00227A58 36600646 */  c.le.s     $f12, $f6
     /* 127BDC 00227A5C 7F000145 */  bc1t       .L00227C5C
     /* 127BE0 00227A60 00000000 */   nop
-    /* 127BE4 00227A64 0AF70C0C */  jal        func_0033DC28
+    /* 127BE4 00227A64 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 127BE8 00227A68 00000000 */   nop
     /* 127BEC 00227A6C 7B000010 */  b          .L00227C5C
     /* 127BF0 00227A70 00000000 */   nop
@@ -359,7 +359,7 @@ glabel func_00227720
     /* 127DC8 00227C48 03050146 */  div.s      $f20, $f0, $f1
     /* 127DCC 00227C4C 00000000 */  nop
     /* 127DD0 00227C50 00000000 */  nop
-    /* 127DD4 00227C54 0AF70C0C */  jal        func_0033DC28
+    /* 127DD4 00227C54 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 127DD8 00227C58 06A30046 */   mov.s     $f12, $f20
   .L00227C5C:
     /* 127DDC 00227C5C 0F00023C */  lui        $v0, (0xF423F >> 16)

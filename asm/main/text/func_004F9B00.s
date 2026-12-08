@@ -62,7 +62,7 @@ glabel Init__9IKChain_cFPciP4CPedi5RwV3diP7CEntityi5RwV3dfi
     /* 3F9D40 004F9BC0 41000010 */  b          .L004F9CC8
     /* 3F9D44 004F9BC4 2D100000 */   daddu     $v0, $zero, $zero
   .L004F9BC8:
-    /* 3F9D48 004F9BC8 2043040C */  jal        func_00110C80
+    /* 3F9D48 004F9BC8 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3F9D4C 004F9BCC 00000000 */   nop
     /* 3F9D50 004F9BD0 2D204000 */  daddu      $a0, $v0, $zero
     /* 3F9D54 004F9BD4 86790E0C */  jal        func_0039E618

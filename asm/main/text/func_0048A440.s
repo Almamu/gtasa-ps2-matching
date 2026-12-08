@@ -25,7 +25,7 @@ glabel _ProcessEntryCollisionDataSections__9CPlantMgrFP17CPlantColEntEntryRC7CVe
     /* 38A5F0 0048A470 1000B17F */  sq         $s1, 0x10($sp)
     /* 38A5F4 0048A474 0000B07F */  sq         $s0, 0x0($sp)
     /* 38A5F8 0048A478 0000938C */  lw         $s3, 0x0($a0)
-    /* 38A5FC 0048A47C D4CA080C */  jal        func_00232B50
+    /* 38A5FC 0048A47C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 38A600 0048A480 2D206002 */   daddu     $a0, $s3, $zero
     /* 38A604 0048A484 2C005E8C */  lw         $fp, 0x2C($v0)
     /* 38A608 0048A488 0300C017 */  bnez       $fp, .L0048A498

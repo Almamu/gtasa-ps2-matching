@@ -105,7 +105,7 @@ glabel LookForSexyCars__26CTaskComplexWanderStandardFP4CPed
     /* 359510 00459390 2D48C000 */  daddu      $t1, $a2, $zero
     /* 359514 00459394 2D500000 */  daddu      $t2, $zero, $zero
     /* 359518 00459398 2D580000 */  daddu      $t3, $zero, $zero
-    /* 35951C 0045939C 34F8090C */  jal        func_0027E0D0
+    /* 35951C 0045939C 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 359520 004593A0 0000A0FF */   sd        $zero, 0x0($sp)
     /* 359524 004593A4 11004010 */  beqz       $v0, .L004593EC
     /* 359528 004593A8 2D280002 */   daddu     $a1, $s0, $zero

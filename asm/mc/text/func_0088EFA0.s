@@ -85,7 +85,7 @@ glabel func_0088EFA0
     /* 1734 0088F0B4 C812828F */  lw         $v0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1738 0088F0B8 05004014 */  bnez       $v0, .L0088F0D0
     /* 173C 0088F0BC D41280AF */   sw        $zero, 0x12D4($gp) /* Failed to symbolize address 0x0066C4C4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1740 0088F0C0 8006040C */  jal        func_00101A00
+    /* 1740 0088F0C0 8006040C */  jal        __nwa__FUi
     /* 1744 0088F0C4 01C80434 */   ori       $a0, $zero, 0xC801
     /* 1748 0088F0C8 C81282AF */  sw         $v0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 174C 0088F0CC 00000000 */  nop

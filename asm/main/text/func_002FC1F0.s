@@ -16,7 +16,7 @@ glabel func_002FC1F0
     /* 1FC37C 002FC1FC 1000B17F */  sq         $s1, 0x10($sp)
     /* 1FC380 002FC200 2D888000 */  daddu      $s1, $a0, $zero
     /* 1FC384 002FC204 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1FC388 002FC208 D823090C */  jal        func_00248F60
+    /* 1FC388 002FC208 D823090C */  jal        GetPad__4CPadFi
     /* 1FC38C 002FC20C FF00A430 */   andi      $a0, $a1, 0xFF
     /* 1FC390 002FC210 2D804000 */  daddu      $s0, $v0, $zero
     /* 1FC394 002FC214 3828090C */  jal        func_0024A0E0

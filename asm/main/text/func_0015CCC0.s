@@ -981,7 +981,7 @@ glabel func_0015CCC0
     /* 5DCAC 0015DB2C 7E3F023C */  lui        $v0, (0x3F7EB852 >> 16)
     /* 5DCB0 0015DB30 52B84234 */  ori        $v0, $v0, (0x3F7EB852 & 0xFFFF)
     /* 5DCB4 0015DB34 00608244 */  mtc1       $v0, $f12
-    /* 5DCB8 0015DB38 16ED140C */  jal        func_0053B458
+    /* 5DCB8 0015DB38 16ED140C */  jal        powf
     /* 5DCBC 0015DB3C 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5DCC0 0015DB40 000981C6 */  lwc1       $f1, 0x900($s4)
     /* 5DCC4 0015DB44 803F033C */  lui        $v1, (0x3F800000 >> 16)

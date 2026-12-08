@@ -506,7 +506,7 @@ glabel func_00313480
     /* 213D70 00313BF0 2D202002 */  daddu      $a0, $s1, $zero
     /* 213D74 00313BF4 20040C0C */  jal        func_00301080
     /* 213D78 00313BF8 B000A527 */   addiu     $a1, $sp, 0xB0
-    /* 213D7C 00313BFC 78050C0C */  jal        func_003015E0
+    /* 213D7C 00313BFC 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 213D80 00313C00 2D202002 */   daddu     $a0, $s1, $zero
     /* 213D84 00313C04 C6000292 */  lbu        $v0, 0xC6($s0)
     /* 213D88 00313C08 05004010 */  beqz       $v0, .L00313C20
@@ -1103,7 +1103,7 @@ glabel func_00313480
     /* 2145D8 00314458 5002A527 */  addiu      $a1, $sp, 0x250
     /* 2145DC 0031445C 80DC070C */  jal        func_001F7200
     /* 2145E0 00314460 08000624 */   addiu     $a2, $zero, 0x8
-    /* 2145E4 00314464 608F0B0C */  jal        func_002E3D80
+    /* 2145E4 00314464 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 2145E8 00314468 5002A427 */   addiu     $a0, $sp, 0x250
     /* 2145EC 0031446C 3C240200 */  dsll32     $a0, $v0, 16
     /* 2145F0 00314470 3F240400 */  dsra32     $a0, $a0, 16
@@ -1125,7 +1125,7 @@ glabel func_00313480
     /* 214628 003144A8 5002A527 */  addiu      $a1, $sp, 0x250
     /* 21462C 003144AC 80DC070C */  jal        func_001F7200
     /* 214630 003144B0 08000624 */   addiu     $a2, $zero, 0x8
-    /* 214634 003144B4 608F0B0C */  jal        func_002E3D80
+    /* 214634 003144B4 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 214638 003144B8 5002A427 */   addiu     $a0, $sp, 0x250
     /* 21463C 003144BC 3C240200 */  dsll32     $a0, $v0, 16
     /* 214640 003144C0 3F240400 */  dsra32     $a0, $a0, 16
@@ -1551,9 +1551,9 @@ glabel func_00313480
     /* 214C40 00314AC0 6803828F */  lw         $v0, %gp_rel(D_0066B558)($gp)
     /* 214C44 00314AC4 1E004128 */  slti       $at, $v0, 0x1E
     /* 214C48 00314AC8 EF002010 */  beqz       $at, .L00314E88
-    /* 214C4C 00314ACC 6A00043C */   lui       $a0, %hi(D_006A29E0)
+    /* 214C4C 00314ACC 6A00043C */   lui       $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
     /* 214C50 00314AD0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 214C54 00314AD4 E0298424 */  addiu      $a0, $a0, %lo(D_006A29E0)
+    /* 214C54 00314AD4 E0298424 */  addiu      $a0, $a0, %lo(m_AppropriateLoadedCars__11CPopulation)
     /* 214C58 00314AD8 74C0060C */  jal        func_001B01D0
     /* 214C5C 00314ADC 01000624 */   addiu     $a2, $zero, 0x1
     /* 214C60 00314AE0 2D804000 */  daddu      $s0, $v0, $zero

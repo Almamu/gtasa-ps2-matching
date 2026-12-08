@@ -47,7 +47,7 @@ glabel func_0041A400
     /* 31A604 0041A484 3600A2A0 */  sb         $v0, 0x36($a1)
     /* 31A608 0041A488 2000A427 */  addiu      $a0, $sp, 0x20
   .L0041A48C:
-    /* 31A60C 0041A48C 2C940F0C */  jal        func_003E50B0
+    /* 31A60C 0041A48C 2C940F0C */  jal        __ct__11CEventDeathFb
     /* 31A610 0041A490 01000524 */   addiu     $a1, $zero, 0x1
     /* 31A614 0041A494 B404028E */  lw         $v0, 0x4B4($s0)
     /* 31A618 0041A498 2000A527 */  addiu      $a1, $sp, 0x20

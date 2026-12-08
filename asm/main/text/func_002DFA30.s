@@ -184,7 +184,7 @@ glabel func_002DFA30
     /* 1DFE30 002DFCB0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 1DFE34 002DFCB4 04006424 */   addiu     $a0, $v1, 0x4
   .L002DFCB8:
-    /* 1DFE38 002DFCB8 1CBD080C */  jal        func_0022F470
+    /* 1DFE38 002DFCB8 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 1DFE3C 002DFCBC 0000248E */   lw        $a0, 0x0($s1)
     /* 1DFE40 002DFCC0 00002D8E */  lw         $t5, 0x0($s1)
     /* 1DFE44 002DFCC4 01000C30 */  andi       $t4, $zero, 0x1

@@ -202,18 +202,10 @@ enum
 };
 
 class CEntryExit;
-#ifdef GTA_PS2
-// Metrowerks, unlike MSVC, needs the complete type for ArrowBlipColour
+// Metrowerks needs the complete type for ArrowBlipColour
 #include "../Renderer/color.h"
-#else
-class CRGBA;
-#endif
-#ifdef GTA_PS2
-// Metrowerks, unlike MSVC, needs the complete type for its sprites
+// Metrowerks needs the complete type for its sprites
 #include "../Renderer/sprite2d.h"
-#else
-class CSprite2d;
-#endif
 
 // ShowRadarTraceWithHeight's blip shapes, where the blip is against the player (the DWARF's anonymous enum,
 // Radar.h:117)

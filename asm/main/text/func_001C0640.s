@@ -529,7 +529,7 @@ glabel func_001C0640
     /* C0F6C 001C0DEC 18004410 */  beq        $v0, $a0, .L001C0E50
     /* C0F70 001C0DF0 00000000 */   nop
     /* C0F74 001C0DF4 2D208002 */  daddu      $a0, $s4, $zero
-    /* C0F78 001C0DF8 44050B0C */  jal        func_002C1510
+    /* C0F78 001C0DF8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* C0F7C 001C0DFC 20000524 */   addiu     $a1, $zero, 0x20
     /* C0F80 001C0E00 CB0E0010 */  b          .L001C4930
     /* C0F84 001C0E04 00000000 */   nop

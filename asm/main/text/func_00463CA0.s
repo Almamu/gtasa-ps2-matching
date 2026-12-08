@@ -46,7 +46,7 @@ glabel func_00463CA0
     /* 363EA4 00463D24 5C07828E */  lw         $v0, 0x75C($s4)
     /* 363EA8 00463D28 05004014 */  bnez       $v0, .L00463D40
     /* 363EAC 00463D2C 7000043C */   lui       $a0, %hi(D_006FE630)
-    /* 363EB0 00463D30 D069080C */  jal        func_0021A740
+    /* 363EB0 00463D30 D069080C */  jal        ClearPlayerWeaponMode__7CCameraFv
     /* 363EB4 00463D34 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 363EB8 00463D38 BCFD040C */  jal        ClearCrossHair__14CWeaponEffectsFi
     /* 363EBC 00463D3C D805848E */   lw        $a0, 0x5D8($s4)
@@ -110,7 +110,7 @@ glabel func_00463CA0
     /* 363F90 00463E10 08000524 */  addiu      $a1, $zero, 0x8
     /* 363F94 00463E14 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 363F98 00463E18 2D300000 */  daddu      $a2, $zero, $zero
-    /* 363F9C 00463E1C AC81080C */  jal        func_002206B0
+    /* 363F9C 00463E1C AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 363FA0 00463E20 2D380000 */   daddu     $a3, $zero, $zero
     /* 363FA4 00463E24 28000010 */  b          .L00463EC8
     /* 363FA8 00463E28 B804838E */   lw        $v1, 0x4B8($s4)
@@ -125,7 +125,7 @@ glabel func_00463CA0
     /* 363FC8 00463E48 2D300000 */  daddu      $a2, $zero, $zero
     /* 363FCC 00463E4C 2D380000 */  daddu      $a3, $zero, $zero
     /* 363FD0 00463E50 900062AC */  sw         $v0, 0x90($v1)
-    /* 363FD4 00463E54 AC81080C */  jal        func_002206B0
+    /* 363FD4 00463E54 AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 363FD8 00463E58 940060AC */   sw        $zero, 0x94($v1)
     /* 363FDC 00463E5C 19000010 */  b          .L00463EC4
     /* 363FE0 00463E60 00000000 */   nop
@@ -136,7 +136,7 @@ glabel func_00463CA0
     /* 363FF0 00463E70 07000524 */  addiu      $a1, $zero, 0x7
     /* 363FF4 00463E74 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 363FF8 00463E78 2D300000 */  daddu      $a2, $zero, $zero
-    /* 363FFC 00463E7C AC81080C */  jal        func_002206B0
+    /* 363FFC 00463E7C AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 364000 00463E80 2D380000 */   daddu     $a3, $zero, $zero
     /* 364004 00463E84 0F000010 */  b          .L00463EC4
     /* 364008 00463E88 00000000 */   nop
@@ -147,14 +147,14 @@ glabel func_00463CA0
     /* 364018 00463E98 2E000524 */  addiu      $a1, $zero, 0x2E
     /* 36401C 00463E9C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 364020 00463EA0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 364024 00463EA4 AC81080C */  jal        func_002206B0
+    /* 364024 00463EA4 AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 364028 00463EA8 2D380000 */   daddu     $a3, $zero, $zero
     /* 36402C 00463EAC 05000010 */  b          .L00463EC4
     /* 364030 00463EB0 00000000 */   nop
   .L00463EB4:
     /* 364034 00463EB4 2D300000 */  daddu      $a2, $zero, $zero
     /* 364038 00463EB8 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
-    /* 36403C 00463EBC AC81080C */  jal        func_002206B0
+    /* 36403C 00463EBC AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 364040 00463EC0 2D380000 */   daddu     $a3, $zero, $zero
   .L00463EC4:
     /* 364044 00463EC4 B804838E */  lw         $v1, 0x4B8($s4)
@@ -172,7 +172,7 @@ glabel func_00463CA0
     /* 364070 00463EF0 BB070010 */  b          .L00465DE0
     /* 364074 00463EF4 A000BFDF */   ld        $ra, 0xA0($sp)
   .L00463EF8:
-    /* 364078 00463EF8 B481080C */  jal        func_002206D0
+    /* 364078 00463EF8 B481080C */  jal        Using1stPersonWeaponMode__7CCameraFv
     /* 36407C 00463EFC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 364080 00463F00 32004014 */  bnez       $v0, .L00463FCC
     /* 364084 00463F04 00000000 */   nop
@@ -550,7 +550,7 @@ glabel func_00463CA0
     /* 3645E8 00464468 80180300 */  sll        $v1, $v1, 2
     /* 3645EC 0046446C 21188302 */  addu       $v1, $s4, $v1
     /* 3645F0 00464470 E005678C */  lw         $a3, 0x5E0($v1)
-    /* 3645F4 00464474 64890F0C */  jal        func_003E2590
+    /* 3645F4 00464474 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 3645F8 00464478 2B580200 */   sltu      $t3, $zero, $v0
     /* 3645FC 0046447C F000A427 */  addiu      $a0, $sp, 0xF0
     /* 364600 00464480 588B0F0C */  jal        func_003E2D60
@@ -1337,7 +1337,7 @@ glabel func_00463CA0
     /* 365154 00464FD4 00024014 */  bnez       $v0, .L004657D8
     /* 365158 00464FD8 00000000 */   nop
   .L00464FDC:
-    /* 36515C 00464FDC B481080C */  jal        func_002206D0
+    /* 36515C 00464FDC B481080C */  jal        Using1stPersonWeaponMode__7CCameraFv
     /* 365160 00464FE0 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 365164 00464FE4 FC014014 */  bnez       $v0, .L004657D8
     /* 365168 00464FE8 00000000 */   nop
@@ -1354,7 +1354,7 @@ glabel func_00463CA0
     /* 365194 00465014 5C07828E */  lw         $v0, 0x75C($s4)
     /* 365198 00465018 1B004014 */  bnez       $v0, .L00465088
     /* 36519C 0046501C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3651A0 00465020 18058293 */  lbu        $v0, %gp_rel(D_0066B708)($gp)
+    /* 3651A0 00465020 18058293 */  lbu        $v0, %gp_rel(m_bUseMouse3rdPerson__7CCamera)($gp)
     /* 3651A4 00465024 14004014 */  bnez       $v0, .L00465078
     /* 3651A8 00465028 2D208002 */   daddu     $a0, $s4, $zero
     /* 3651AC 0046502C 8C29090C */  jal        func_0024A630
@@ -1427,7 +1427,7 @@ glabel func_00463CA0
     /* 3652A0 00465120 5C07848E */  lw         $a0, 0x75C($s4)
     /* 3652A4 00465124 05008010 */  beqz       $a0, .L0046513C
     /* 3652A8 00465128 00000000 */   nop
-    /* 3652AC 0046512C 18058393 */  lbu        $v1, %gp_rel(D_0066B708)($gp)
+    /* 3652AC 0046512C 18058393 */  lbu        $v1, %gp_rel(m_bUseMouse3rdPerson__7CCamera)($gp)
     /* 3652B0 00465130 01000224 */  addiu      $v0, $zero, 0x1
     /* 3652B4 00465134 0B006214 */  bne        $v1, $v0, .L00465164
     /* 3652B8 00465138 00000000 */   nop
@@ -1616,7 +1616,7 @@ glabel func_00463CA0
     /* 36555C 004653DC 2D480000 */   daddu     $t1, $zero, $zero
     /* 365560 004653E0 2D200002 */  daddu      $a0, $s0, $zero
   .L004653E4:
-    /* 365564 004653E4 D057120C */  jal        func_00495F40
+    /* 365564 004653E4 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 365568 004653E8 00000000 */   nop
     /* 36556C 004653EC 2D884000 */  daddu      $s1, $v0, $zero
     /* 365570 004653F0 19002012 */  beqz       $s1, .L00465458
@@ -1626,7 +1626,7 @@ glabel func_00463CA0
     /* 365580 00465400 2D288002 */   daddu     $a1, $s4, $zero
     /* 365584 00465404 1E004014 */  bnez       $v0, .L00465480
     /* 365588 00465408 18000424 */   addiu     $a0, $zero, 0x18
-    /* 36558C 0046540C B0780F0C */  jal        func_003DE2C0
+    /* 36558C 0046540C B0780F0C */  jal        __nw__6CEventFUi
     /* 365590 00465410 00000000 */   nop
     /* 365594 00465414 05004010 */  beqz       $v0, .L0046542C
     /* 365598 00465418 2D280002 */   daddu     $a1, $s0, $zero
@@ -1779,7 +1779,7 @@ glabel func_00463CA0
     /* 3657AC 0046562C 35000524 */  addiu      $a1, $zero, 0x35
     /* 3657B0 00465630 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 3657B4 00465634 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3657B8 00465638 AC81080C */  jal        func_002206B0
+    /* 3657B8 00465638 AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 3657BC 0046563C 2D380000 */   daddu     $a3, $zero, $zero
     /* 3657C0 00465640 5C07838E */  lw         $v1, 0x75C($s4)
     /* 3657C4 00465644 0A006010 */  beqz       $v1, .L00465670
@@ -1790,7 +1790,7 @@ glabel func_00463CA0
     /* 3657D8 00465658 30004524 */  addiu      $a1, $v0, 0x30
   .L0046565C:
     /* 3657DC 0046565C 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 3657E0 00465660 7C94080C */  jal        func_002251F0
+    /* 3657E0 00465660 7C94080C */  jal        UpdateAimingCoors__7CCameraFRC7CVector
     /* 3657E4 00465664 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 3657E8 00465668 31000010 */  b          .L00465730
     /* 3657EC 0046566C B404828E */   lw        $v0, 0x4B4($s4)
@@ -1842,7 +1842,7 @@ glabel func_00463CA0
     /* 365898 00465718 E401A1E7 */  swc1       $f1, 0x1E4($sp)
     /* 36589C 0046571C 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 3658A0 00465720 00000146 */  add.s      $f0, $f0, $f1
-    /* 3658A4 00465724 7C94080C */  jal        func_002251F0
+    /* 3658A4 00465724 7C94080C */  jal        UpdateAimingCoors__7CCameraFRC7CVector
     /* 3658A8 00465728 E801A0E7 */   swc1      $f0, 0x1E8($sp)
     /* 3658AC 0046572C B404828E */  lw         $v0, 0x4B4($s4)
   .L00465730:
@@ -1910,7 +1910,7 @@ glabel func_00463CA0
     /* 365990 00465810 07000224 */  addiu      $v0, $zero, 0x7
     /* 365994 00465814 30006210 */  beq        $v1, $v0, .L004658D8
     /* 365998 00465818 7000043C */   lui       $a0, %hi(D_006FE630)
-    /* 36599C 0046581C B481080C */  jal        func_002206D0
+    /* 36599C 0046581C B481080C */  jal        Using1stPersonWeaponMode__7CCameraFv
     /* 3659A0 00465820 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 3659A4 00465824 2C004010 */  beqz       $v0, .L004658D8
     /* 3659A8 00465828 00000000 */   nop

@@ -16,15 +16,15 @@ glabel func_0088DA00
     /* 8C 0088DA0C 2000B27F */  sq         $s2, 0x20($sp)
     /* 90 0088DA10 1000B17F */  sq         $s1, 0x10($sp)
     /* 94 0088DA14 2D908000 */  daddu      $s2, $a0, $zero
-    /* 98 0088DA18 021A0D0C */  jal        func_00346808
+    /* 98 0088DA18 021A0D0C */  jal        RwTexDictionaryGetCurrent
     /* 9C 0088DA1C 0000B07F */   sq        $s0, 0x0($sp)
     /* A0 0088DA20 2D884000 */  daddu      $s1, $v0, $zero
     /* A4 0088DA24 06002016 */  bnez       $s1, .L0088DA40
     /* A8 0088DA28 2D800000 */   daddu     $s0, $zero, $zero
-    /* AC 0088DA2C E8180D0C */  jal        func_003463A0
+    /* AC 0088DA2C E8180D0C */  jal        RwTexDictionaryCreate
     /* B0 0088DA30 00000000 */   nop
     /* B4 0088DA34 2D884000 */  daddu      $s1, $v0, $zero
-    /* B8 0088DA38 081A0D0C */  jal        func_00346820
+    /* B8 0088DA38 081A0D0C */  jal        RwTexDictionarySetCurrent
     /* BC 0088DA3C 2D202002 */   daddu     $a0, $s1, $zero
   .L0088DA40:
     /* C0 0088DA40 2D204002 */  daddu      $a0, $s2, $zero
@@ -80,7 +80,7 @@ glabel func_0088DA00
     /* 180 0088DB00 2D202002 */  daddu      $a0, $s1, $zero
     /* 184 0088DB04 4438220C */  jal        func_0088E110
     /* 188 0088DB08 2D284002 */   daddu     $a1, $s2, $zero
-    /* 18C 0088DB0C 16190D0C */  jal        func_00346458
+    /* 18C 0088DB0C 16190D0C */  jal        RwTexDictionaryDestroy
     /* 190 0088DB10 2D204002 */   daddu     $a0, $s2, $zero
     /* 194 0088DB14 B005040C */  jal        func_001016C0
     /* 198 0088DB18 00000000 */   nop
@@ -413,7 +413,7 @@ glabel func_0088DA00
   .L0088DFE0:
     /* 660 0088DFE0 DCCC080C */  jal        func_00233370
     /* 664 0088DFE4 2D206002 */   daddu     $a0, $s3, $zero
-    /* 668 0088DFE8 081A0D0C */  jal        func_00346820
+    /* 668 0088DFE8 081A0D0C */  jal        RwTexDictionarySetCurrent
     /* 66C 0088DFEC 2D202002 */   daddu     $a0, $s1, $zero
     /* 670 0088DFF0 09000012 */  beqz       $s0, .L0088E018
     /* 674 0088DFF4 00000000 */   nop

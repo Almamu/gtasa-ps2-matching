@@ -75,9 +75,9 @@ glabel func_00294ED0
     /* 195134 00294FB4 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 195138 00294FB8 68510A0C */  jal        func_002945A0
     /* 19513C 00294FBC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 195140 00294FC0 6A00043C */  lui        $a0, %hi(D_006A29E0)
+    /* 195140 00294FC0 6A00043C */  lui        $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
     /* 195144 00294FC4 01000524 */  addiu      $a1, $zero, 0x1
-    /* 195148 00294FC8 E0298424 */  addiu      $a0, $a0, %lo(D_006A29E0)
+    /* 195148 00294FC8 E0298424 */  addiu      $a0, $a0, %lo(m_AppropriateLoadedCars__11CPopulation)
     /* 19514C 00294FCC 74C0060C */  jal        func_001B01D0
     /* 195150 00294FD0 2D30A000 */   daddu     $a2, $a1, $zero
     /* 195154 00294FD4 2D984000 */  daddu      $s3, $v0, $zero
@@ -132,13 +132,13 @@ glabel func_00294ED0
     /* 19520C 0029508C 140023AE */   sw        $v1, 0x14($s1)
   .L00295090:
     /* 195210 00295090 00002486 */  lh         $a0, 0x0($s1)
-    /* 195214 00295094 44050B0C */  jal        func_002C1510
+    /* 195214 00295094 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 195218 00295098 20000524 */   addiu     $a1, $zero, 0x20
     /* 19521C 0029509C 00003386 */  lh         $s3, 0x0($s1)
     /* 195220 002950A0 4C020324 */  addiu      $v1, $zero, 0x24C
     /* 195224 002950A4 04006316 */  bne        $s3, $v1, .L002950B8
     /* 195228 002950A8 A8000424 */   addiu     $a0, $zero, 0xA8
-    /* 19522C 002950AC 44050B0C */  jal        func_002C1510
+    /* 19522C 002950AC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 195230 002950B0 20000524 */   addiu     $a1, $zero, 0x20
     /* 195234 002950B4 00000000 */  nop
   .L002950B8:
@@ -315,9 +315,9 @@ glabel func_00294ED0
     /* 1954AC 0029532C FF004330 */  andi       $v1, $v0, 0xFF
     /* 1954B0 00295330 B9006010 */  beqz       $v1, .L00295618
     /* 1954B4 00295334 00000000 */   nop
-    /* 1954B8 00295338 7C00023C */  lui        $v0, %hi(D_007BC870)
+    /* 1954B8 00295338 7C00023C */  lui        $v0, %hi(CarGeneratorArray__17CTheCarGenerators)
     /* 1954BC 0029533C 7C00013C */  lui        $at, %hi(D_007BFB60)
-    /* 1954C0 00295340 70C84224 */  addiu      $v0, $v0, %lo(D_007BC870)
+    /* 1954C0 00295340 70C84224 */  addiu      $v0, $v0, %lo(CarGeneratorArray__17CTheCarGenerators)
     /* 1954C4 00295344 23102202 */  subu       $v0, $s1, $v0
     /* 1954C8 00295348 42290200 */  srl        $a1, $v0, 5
     /* 1954CC 0029534C 60FB228C */  lw         $v0, %lo(D_007BFB60)($at)
@@ -500,7 +500,7 @@ glabel func_00294ED0
     /* 195738 002955B8 2D804000 */  daddu      $s0, $v0, $zero
     /* 19573C 002955BC 00000000 */  nop
   .L002955C0:
-    /* 195740 002955C0 70C9080C */  jal        func_002325C0
+    /* 195740 002955C0 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* 195744 002955C4 2D200002 */   daddu     $a0, $s0, $zero
     /* 195748 002955C8 B0040792 */  lbu        $a3, 0x4B0($s0)
     /* 19574C 002955CC 03000230 */  andi       $v0, $zero, 0x3
@@ -538,7 +538,7 @@ glabel func_00294ED0
     /* 1957C4 00295644 EFFF0224 */  addiu      $v0, $zero, -0x11
     /* 1957C8 00295648 2410A200 */  and        $v0, $a1, $v0
     /* 1957CC 0029564C 25104300 */  or         $v0, $v0, $v1
-    /* 1957D0 00295650 70C9080C */  jal        func_002325C0
+    /* 1957D0 00295650 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* 1957D4 00295654 300402A2 */   sb        $v0, 0x430($s0)
     /* 1957D8 00295658 06002386 */  lh         $v1, 0x6($s1)
     /* 1957DC 0029565C 0041023C */  lui        $v0, (0x41000000 >> 16)

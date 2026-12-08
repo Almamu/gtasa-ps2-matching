@@ -63,7 +63,7 @@ glabel func_00299D20
     /* 199F60 00299DE0 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 199F64 00299DE4 0000C0C4 */  lwc1       $f0, 0x0($a2)
     /* 199F68 00299DE8 00000146 */  add.s      $f0, $f0, $f1
-    /* 199F6C 00299DEC B413090C */  jal        func_00244ED0
+    /* 199F6C 00299DEC B413090C */  jal        CanSeeOutSideFromCurrArea__5CGameFv
     /* 199F70 00299DF0 0000C0E4 */   swc1      $f0, 0x0($a2)
     /* 199F74 00299DF4 7E004010 */  beqz       $v0, .L00299FF0
     /* 199F78 00299DF8 00000000 */   nop

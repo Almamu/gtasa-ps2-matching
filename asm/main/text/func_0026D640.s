@@ -49,7 +49,7 @@ glabel func_0026D640
     /* 16D840 0026D6C0 04008310 */  beq        $a0, $v1, .L0026D6D4
     /* 16D844 0026D6C4 00000000 */   nop
     /* 16D848 0026D6C8 E83A8424 */  addiu      $a0, $a0, 0x3AE8
-    /* 16D84C 0026D6CC 44050B0C */  jal        func_002C1510
+    /* 16D84C 0026D6CC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 16D850 0026D6D0 28000524 */   addiu     $a1, $zero, 0x28
   .L0026D6D4:
     /* 16D854 0026D6D4 0000BFDF */  ld         $ra, 0x0($sp)

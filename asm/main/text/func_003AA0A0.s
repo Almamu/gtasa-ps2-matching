@@ -22,7 +22,7 @@ glabel func_003AA0A0
     /* 2AA244 003AA0C4 2D888000 */  daddu      $s1, $a0, $zero
     /* 2AA248 003AA0C8 0800908C */  lw         $s0, 0x8($a0)
     /* 2AA24C 003AA0CC 1800128E */  lw         $s2, 0x18($s0)
-    /* 2AA250 003AA0D0 10D20D0C */  jal        func_00374840
+    /* 2AA250 003AA0D0 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 2AA254 003AA0D4 2D204002 */   daddu     $a0, $s2, $zero
     /* 2AA258 003AA0D8 2DA04000 */  daddu      $s4, $v0, $zero
     /* 2AA25C 003AA0DC 3CD20D0C */  jal        func_003748F0

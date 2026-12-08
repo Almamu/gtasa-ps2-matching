@@ -59,11 +59,11 @@ glabel func_00890680
     /* 2DB0 00890730 00000392 */  lbu        $v1, 0x0($s0)
     /* 2DB4 00890734 1E006214 */  bne        $v1, $v0, .L008907B0
     /* 2DB8 00890738 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2DBC 0089073C B041040C */  jal        func_001106C0
+    /* 2DBC 0089073C B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 2DC0 00890740 00000000 */   nop
     /* 2DC4 00890744 06004010 */  beqz       $v0, .L00890760
     /* 2DC8 00890748 00000000 */   nop
-    /* 2DCC 0089074C 10D20D0C */  jal        func_00374840
+    /* 2DCC 0089074C 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 2DD0 00890750 1800448C */   lw        $a0, 0x18($v0)
     /* 2DD4 00890754 04000010 */  b          .L00890768
     /* 2DD8 00890758 2B100200 */   sltu      $v0, $zero, $v0
@@ -74,7 +74,7 @@ glabel func_00890680
   .L00890768:
     /* 2DE8 00890768 11004010 */  beqz       $v0, .L008907B0
     /* 2DEC 0089076C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2DF0 00890770 B041040C */  jal        func_001106C0
+    /* 2DF0 00890770 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 2DF4 00890774 00000000 */   nop
     /* 2DF8 00890778 C800838F */  lw         $v1, 0xC8($gp) /* Failed to symbolize address 0x0066B2B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2DFC 0089077C 1800428C */  lw         $v0, 0x18($v0)
@@ -96,7 +96,7 @@ glabel func_00890680
     /* 2E38 008907B8 00006390 */  lbu        $v1, 0x0($v1)
     /* 2E3C 008907BC 04006214 */  bne        $v1, $v0, .L008907D0
     /* 2E40 008907C0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2E44 008907C4 28BD080C */  jal        func_0022F4A0
+    /* 2E44 008907C4 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 2E48 008907C8 00000000 */   nop
     /* 2E4C 008907CC 00000000 */  nop
   .L008907D0:

@@ -125,7 +125,7 @@ glabel func_0047CAB0
     /* 37CDD0 0047CC50 34080046 */  c.lt.s     $f1, $f0
     /* 37CDD4 0047CC54 0C000045 */  bc1f       .L0047CC88
     /* 37CDD8 0047CC58 9000A427 */   addiu     $a0, $sp, 0x90
-    /* 37CDDC 0047CC5C 40AB0F0C */  jal        func_003EAD00
+    /* 37CDDC 0047CC5C 40AB0F0C */  jal        __ct__16CEventFireNearbyFRC7CVector
     /* 37CDE0 0047CC60 04000526 */   addiu     $a1, $s0, 0x4
     /* 37CDE4 0047CC64 B404628E */  lw         $v0, 0x4B4($s3)
     /* 37CDE8 0047CC68 9000A527 */  addiu      $a1, $sp, 0x90

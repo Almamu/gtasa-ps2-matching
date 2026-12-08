@@ -154,7 +154,7 @@ glabel func_0047BFA0
     /* 37C33C 0047C1BC 6600023C */  lui        $v0, %hi(D_0065BD10)
     /* 37C340 0047C1C0 2D204002 */  daddu      $a0, $s2, $zero
     /* 37C344 0047C1C4 10BD4224 */  addiu      $v0, $v0, %lo(D_0065BD10)
-    /* 37C348 0047C1C8 D057120C */  jal        func_00495F40
+    /* 37C348 0047C1C8 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 37C34C 0047C1CC 9000A2AF */   sw        $v0, 0x90($sp)
     /* 37C350 0047C1D0 07004010 */  beqz       $v0, .L0047C1F0
     /* 37C354 0047C1D4 DE050324 */   addiu     $v1, $zero, 0x5DE

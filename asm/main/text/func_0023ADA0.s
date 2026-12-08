@@ -29,7 +29,7 @@ glabel func_0023ADA0
     /* 13AF5C 0023ADDC 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 13AF60 0023ADE0 EB004014 */  bnez       $v0, .L0023B190
     /* 13AF64 0023ADE4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 13AF68 0023ADE8 D823090C */  jal        func_00248F60
+    /* 13AF68 0023ADE8 D823090C */  jal        GetPad__4CPadFi
     /* 13AF6C 0023ADEC 00000000 */   nop
     /* 13AF70 0023ADF0 18004384 */  lh         $v1, 0x18($v0)
     /* 13AF74 0023ADF4 2B180300 */  sltu       $v1, $zero, $v1
@@ -209,13 +209,13 @@ glabel func_0023ADA0
     /* 13B1EC 0023B06C 50ED090C */  jal        func_0027B540
     /* 13B1F0 0023B070 00000000 */   nop
     /* 13B1F4 0023B074 2D200000 */  daddu      $a0, $zero, $zero
-    /* 13B1F8 0023B078 D823090C */  jal        func_00248F60
+    /* 13B1F8 0023B078 D823090C */  jal        GetPad__4CPadFi
     /* 13B1FC 0023B07C 19001124 */   addiu     $s1, $zero, 0x19
     /* 13B200 0023B080 770051A0 */  sb         $s1, 0x77($v0)
-    /* 13B204 0023B084 D823090C */  jal        func_00248F60
+    /* 13B204 0023B084 D823090C */  jal        GetPad__4CPadFi
     /* 13B208 0023B088 2D200000 */   daddu     $a0, $zero, $zero
     /* 13B20C 0023B08C 800040AC */  sw         $zero, 0x80($v0)
-    /* 13B210 0023B090 D823090C */  jal        func_00248F60
+    /* 13B210 0023B090 D823090C */  jal        GetPad__4CPadFi
     /* 13B214 0023B094 01000424 */   addiu     $a0, $zero, 0x1
     /* 13B218 0023B098 800040AC */  sw         $zero, 0x80($v0)
     /* 13B21C 0023B09C 10010292 */  lbu        $v0, 0x110($s0)
@@ -224,7 +224,7 @@ glabel func_0023ADA0
     /* 13B228 0023B0A8 2D280000 */  daddu      $a1, $zero, $zero
     /* 13B22C 0023B0AC 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 13B230 0023B0B0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 13B234 0023B0B4 8C81080C */  jal        func_00220630
+    /* 13B234 0023B0B4 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 13B238 0023B0B8 2D380000 */   daddu     $a3, $zero, $zero
     /* 13B23C 0023B0BC 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 13B240 0023B0C0 2D280000 */  daddu      $a1, $zero, $zero

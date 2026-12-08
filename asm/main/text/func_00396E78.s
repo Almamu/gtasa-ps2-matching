@@ -23,7 +23,7 @@ glabel func_00396E78
     /* 297020 00396EA0 2D300002 */  daddu      $a2, $s0, $zero
     /* 297024 00396EA4 2D382002 */  daddu      $a3, $s1, $zero
     /* 297028 00396EA8 04000424 */  addiu      $a0, $zero, 0x4
-    /* 29702C 00396EAC B2F20D0C */  jal        func_0037CAC8
+    /* 29702C 00396EAC B2F20D0C */  jal        RpGeometryRegisterPlugin
     /* 297030 00396EB0 0F050524 */   addiu     $a1, $zero, 0x50F
     /* 297034 00396EB4 3900083C */  lui        $t0, %hi(func_00397258)
     /* 297038 00396EB8 2D300002 */  daddu      $a2, $s0, $zero

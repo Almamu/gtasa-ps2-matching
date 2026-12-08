@@ -359,7 +359,7 @@ glabel func_001E1D60
     /* E2410 001E2290 77000010 */  b          .L001E2470
     /* E2414 001E2294 2D100000 */   daddu     $v0, $zero, $zero
   .L001E2298:
-    /* E2418 001E2298 70C9080C */  jal        func_002325C0
+    /* E2418 001E2298 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* E241C 001E229C 2D202002 */   daddu     $a0, $s1, $zero
     /* E2420 001E22A0 00A00046 */  add.s      $f0, $f20, $f0
     /* E2424 001E22A4 0801A0E7 */  swc1       $f0, 0x108($sp)

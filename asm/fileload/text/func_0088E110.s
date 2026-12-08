@@ -13,7 +13,7 @@ glabel func_0088E110
     /* 790 0088E110 2D308000 */  daddu      $a2, $a0, $zero
     /* 794 0088E114 2D20A000 */  daddu      $a0, $a1, $zero
     /* 798 0088E118 8900053C */  lui        $a1, %hi(func_0088E0E0)
-    /* 79C 0088E11C 101A0D08 */  j          func_00346840
+    /* 79C 0088E11C 101A0D08 */  j          RwTexDictionaryForAllTextures
     /* 7A0 0088E120 E0E0A524 */   addiu     $a1, $a1, %lo(func_0088E0E0)
 endlabel func_0088E110
     /* 7A4 0088E124 00000000 */  nop

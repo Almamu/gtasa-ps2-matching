@@ -45,7 +45,7 @@ glabel ScanPtrList_RequestModels__9CRendererFR8CPtrList
     /* 17311C 00272F9C 04004010 */  beqz       $v0, .L00272FB0
     /* 173120 00272FA0 00000000 */   nop
     /* 173124 00272FA4 D808858F */  lw         $a1, %gp_rel(D_0066BAC8)($gp)
-    /* 173128 00272FA8 44050B0C */  jal        func_002C1510
+    /* 173128 00272FA8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 17312C 00272FAC 22004486 */   lh        $a0, 0x22($s2)
   .L00272FB0:
     /* 173130 00272FB0 E7FF6016 */  bnez       $s3, .L00272F50

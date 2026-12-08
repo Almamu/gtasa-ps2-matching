@@ -39,7 +39,7 @@ glabel func_002B3360
     /* 1B3548 002B33C8 1C0062AE */  sw         $v0, 0x1C($s3)
     /* 1B354C 002B33CC 0000628E */  lw         $v0, 0x0($s3)
     /* 1B3550 002B33D0 1800448C */  lw         $a0, 0x18($v0)
-    /* 1B3554 002B33D4 2043040C */  jal        func_00110C80
+    /* 1B3554 002B33D4 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 1B3558 002B33D8 86050046 */   mov.s     $f22, $f0
     /* 1B355C 002B33DC 2D804000 */  daddu      $s0, $v0, $zero
     /* 1B3560 002B33E0 0000628E */  lw         $v0, 0x0($s3)
@@ -131,7 +131,7 @@ glabel func_002B3360
     /* 1B36AC 002B352C 1C0062AE */  sw         $v0, 0x1C($s3)
   .L002B3530:
     /* 1B36B0 002B3530 0000628E */  lw         $v0, 0x0($s3)
-    /* 1B36B4 002B3534 2043040C */  jal        func_00110C80
+    /* 1B36B4 002B3534 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 1B36B8 002B3538 1800448C */   lw        $a0, 0x18($v0)
     /* 1B36BC 002B353C 84790E0C */  jal        func_0039E610
     /* 1B36C0 002B3540 2D204000 */   daddu     $a0, $v0, $zero

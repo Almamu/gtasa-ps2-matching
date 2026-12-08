@@ -111,6 +111,37 @@ def data_symbols(path: Path) -> dict[str, tuple[int, str, bytes, int]]:
     return out
 
 
+SHT_REL = 9
+R_MIPS_32 = 2
+
+
+def data_relocations(path: Path) -> dict[str, list[tuple[int, int, str]]]:
+    """the relocations inside each variable or constant (jump tables' entries, pointers):
+    name -> [(offset in it, type, symbol)]"""
+    obj = Object(path)
+    names: dict[int, str] = {}
+    by_section: dict[int, list[tuple[int, int, str]]] = {}  # section -> [(value, size, name)]
+    symtab = None
+    for i, sh in enumerate(obj.sections):
+        if sh[1] == SHT_SYMTAB:
+            symtab = sh
+    for n, name, info, shndx, off in obj.symbols():
+        names[n] = name
+        if info & 0xF == STT_OBJECT and 0 < shndx < obj.shnum:
+            value, size = struct.unpack_from("<II", obj.data, off + 4)
+            by_section.setdefault(shndx, []).append((value, size, name))
+    out: dict[str, list[tuple[int, int, str]]] = {}
+    for sh in obj.sections:
+        if sh[1] != SHT_REL or sh[7] not in by_section:
+            continue
+        for k in range(sh[5] // 8):
+            r_off, r_info = struct.unpack_from("<II", obj.data, sh[4] + 8 * k)
+            for value, size, owner in by_section[sh[7]]:
+                if value <= r_off < value + size:
+                    out.setdefault(owner, []).append((r_off - value, r_info & 0xFF, names.get(r_info >> 8, "")))
+    return out
+
+
 def split_sections(path: Path) -> dict[str, str]:
     """Rename every function's and variable's section after it; returns symbol -> section name. Idempotent."""
     obj = Object(path)

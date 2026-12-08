@@ -74,7 +74,7 @@ glabel func_008910D0
     /* 3840 008911C0 1800428C */  lw         $v0, 0x18($v0)
     /* 3844 008911C4 000082AE */  sw         $v0, 0x0($s4)
     /* 3848 008911C8 0000848E */  lw         $a0, 0x0($s4)
-    /* 384C 008911CC 10D20D0C */  jal        func_00374840
+    /* 384C 008911CC 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 3850 008911D0 5C009E8C */   lw        $fp, 0x5C($a0)
     /* 3854 008911D4 2DB84000 */  daddu      $s7, $v0, $zero
     /* 3858 008911D8 1400C28F */  lw         $v0, 0x14($fp)

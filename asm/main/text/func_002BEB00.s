@@ -107,16 +107,16 @@ glabel func_002BEB00
     /* 1BEDDC 002BEC5C 540180AF */  sw         $zero, %gp_rel(D_0066B344)($gp)
     /* 1BEDE0 002BEC60 37006014 */  bnez       $v1, .L002BED40
     /* 1BEDE4 002BEC64 580180AF */   sw        $zero, %gp_rel(D_0066B348)($gp)
-    /* 1BEDE8 002BEC68 8006040C */  jal        func_00101A00
+    /* 1BEDE8 002BEC68 8006040C */  jal        __nwa__FUi
     /* 1BEDEC 002BEC6C 80000424 */   addiu     $a0, $zero, 0x80
     /* 1BEDF0 002BEC70 D80C82AF */  sw         $v0, %gp_rel(D_0066BEC8)($gp)
-    /* 1BEDF4 002BEC74 8006040C */  jal        func_00101A00
+    /* 1BEDF4 002BEC74 8006040C */  jal        __nwa__FUi
     /* 1BEDF8 002BEC78 80000424 */   addiu     $a0, $zero, 0x80
     /* 1BEDFC 002BEC7C DC0C82AF */  sw         $v0, %gp_rel(D_0066BECC)($gp)
-    /* 1BEE00 002BEC80 8006040C */  jal        func_00101A00
+    /* 1BEE00 002BEC80 8006040C */  jal        __nwa__FUi
     /* 1BEE04 002BEC84 80000424 */   addiu     $a0, $zero, 0x80
     /* 1BEE08 002BEC88 E00C82AF */  sw         $v0, %gp_rel(D_0066BED0)($gp)
-    /* 1BEE0C 002BEC8C 8006040C */  jal        func_00101A00
+    /* 1BEE0C 002BEC8C 8006040C */  jal        __nwa__FUi
     /* 1BEE10 002BEC90 20000424 */   addiu     $a0, $zero, 0x20
     /* 1BEE14 002BEC94 193F043C */  lui        $a0, (0x3F19999A >> 16)
     /* 1BEE18 002BEC98 004F033C */  lui        $v1, (0x4F000000 >> 16)

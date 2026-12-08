@@ -18,12 +18,8 @@ class CObject;
 class CPed;
 class CPedGenerator;
 class CRunningScript;
-#ifdef GTA_PS2
-// Metrowerks, unlike MSVC, needs the complete type for ScriptSprites
+// Metrowerks needs the complete type for ScriptSprites
 #include "../Renderer/sprite2d.h"
-#else
-class CSprite2d;
-#endif
 class CTask;
 class CVehicle;
 class FxSystem_c;

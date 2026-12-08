@@ -12,11 +12,11 @@ nonmatching func_002F2E60, 0x194
 glabel func_002F2E60
     /* 1F2FE0 002F2E60 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1F2FE4 002F2E64 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1F2FE8 002F2E68 10CE0B0C */  jal        func_002F3840
+    /* 1F2FE8 002F2E68 10CE0B0C */  jal        Init__13CBulletTracesFv
     /* 1F2FEC 002F2E6C 00000000 */   nop
-    /* 1F2FF0 002F2E70 8200013C */  lui        $at, %hi(D_0081AED0)
+    /* 1F2FF0 002F2E70 8200013C */  lui        $at, %hi(ms_user3dMarkers__10C3dMarkers)
     /* 1F2FF4 002F2E74 01000524 */  addiu      $a1, $zero, 0x1
-    /* 1F2FF8 002F2E78 D0AE20A0 */  sb         $zero, %lo(D_0081AED0)($at)
+    /* 1F2FF8 002F2E78 D0AE20A0 */  sb         $zero, %lo(ms_user3dMarkers__10C3dMarkers)($at)
     /* 1F2FFC 002F2E7C 02000424 */  addiu      $a0, $zero, 0x2
     /* 1F3000 002F2E80 8200013C */  lui        $at, %hi(D_0081AEEC)
     /* 1F3004 002F2E84 03000324 */  addiu      $v1, $zero, 0x3
@@ -77,7 +77,7 @@ glabel func_002F2E60
     /* 1F30E0 002F2F60 8200013C */  lui        $at, %hi(D_0081AEA8)
     /* 1F30E4 002F2F64 A8AE20AC */  sw         $zero, %lo(D_0081AEA8)($at)
     /* 1F30E8 002F2F68 8200013C */  lui        $at, %hi(D_0081AECC)
-    /* 1F30EC 002F2F6C ECD20B0C */  jal        func_002F4BB0
+    /* 1F30EC 002F2F6C ECD20B0C */  jal        Init__18CMotionBlurStreaksFv
     /* 1F30F0 002F2F70 CCAE20AC */   sw        $zero, %lo(D_0081AECC)($at)
     /* 1F30F4 002F2F74 C0D40B0C */  jal        func_002F5300
     /* 1F30F8 002F2F78 00000000 */   nop
@@ -85,7 +85,7 @@ glabel func_002F2E60
     /* 1F3100 002F2F80 00000000 */   nop
     /* 1F3104 002F2F84 54DC0B0C */  jal        func_002F7150
     /* 1F3108 002F2F88 00000000 */   nop
-    /* 1F310C 002F2F8C 74E40B0C */  jal        func_002F91D0
+    /* 1F310C 002F2F8C 74E40B0C */  jal        Init__12CCheckpointsFv
     /* 1F3110 002F2F90 00000000 */   nop
     /* 1F3114 002F2F94 180F80A3 */  sb         $zero, %gp_rel(D_0066C108)($gp)
     /* 1F3118 002F2F98 1C0F80A3 */  sb         $zero, %gp_rel(D_0066C10C)($gp)
@@ -97,13 +97,13 @@ glabel func_002F2E60
     /* 1F3130 002F2FB0 48FF8424 */   addiu     $a0, $a0, %lo(D_005FFF48)
     /* 1F3134 002F2FB4 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1F3138 002F2FB8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 1F313C 002F2FBC 280F828F */  lw         $v0, %gp_rel(D_0066C118)($gp)
+    /* 1F313C 002F2FBC 280F828F */  lw         $v0, %gp_rel(gpFinishFlagTex)($gp)
     /* 1F3140 002F2FC0 05004014 */  bnez       $v0, .L002F2FD8
     /* 1F3144 002F2FC4 6000043C */   lui       $a0, %hi(D_005FFF58)
     /* 1F3148 002F2FC8 2D280000 */  daddu      $a1, $zero, $zero
     /* 1F314C 002F2FCC DC160D0C */  jal        RwTextureRead
     /* 1F3150 002F2FD0 58FF8424 */   addiu     $a0, $a0, %lo(D_005FFF58)
-    /* 1F3154 002F2FD4 280F82AF */  sw         $v0, %gp_rel(D_0066C118)($gp)
+    /* 1F3154 002F2FD4 280F82AF */  sw         $v0, %gp_rel(gpFinishFlagTex)($gp)
   .L002F2FD8:
     /* 1F3158 002F2FD8 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 1F315C 002F2FDC 00000000 */   nop

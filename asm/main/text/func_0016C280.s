@@ -44,7 +44,7 @@ glabel func_0016C280
   .L0016C2E8:
     /* 6C468 0016C2E8 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 6C46C 0016C2EC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 6C470 0016C2F0 D4CA080C */  jal        func_00232B50
+    /* 6C470 0016C2F0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 6C474 0016C2F4 01750046 */   sub.s     $f20, $f14, $f0
     /* 6C478 0016C2F8 1400038E */  lw         $v1, 0x14($s0)
     /* 6C47C 0016C2FC 000040C4 */  lwc1       $f0, 0x0($v0)

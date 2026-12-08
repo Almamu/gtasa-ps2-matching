@@ -355,8 +355,8 @@ glabel func_00115200
     /* 15860 001156E0 0000A0FF */  sd         $zero, 0x0($sp)
     /* 15864 001156E4 86B30046 */  mov.s      $f14, $f22
     /* 15868 001156E8 0800A3FF */  sd         $v1, 0x8($sp)
-    /* 1586C 001156EC 1401858F */  lw         $a1, %gp_rel(D_0066B304)($gp)
-    /* 15870 001156F0 7450040C */  jal        func_001141D0
+    /* 1586C 001156EC 1401858F */  lw         $a1, %gp_rel(gpShadowPedTex)($gp)
+    /* 15870 001156F0 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
     /* 15874 001156F4 C6AB0046 */   mov.s     $f15, $f21
   .L001156F8:
     /* 15878 001156F8 4000BFDF */  ld         $ra, 0x40($sp)

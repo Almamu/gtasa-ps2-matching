@@ -590,7 +590,7 @@ glabel func_003DB210
     /* 2DBC2C 003DBAAC 44006726 */  addiu      $a3, $s3, 0x44
     /* 2DBC30 003DBAB0 1400628E */  lw         $v0, 0x14($s3)
     /* 2DBC34 003DBAB4 02030146 */  mul.s      $f12, $f0, $f1
-    /* 2DBC38 003DBAB8 E8A3050C */  jal        func_00168FA0
+    /* 2DBC38 003DBAB8 E8A3050C */  jal        ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
     /* 2DBC3C 003DBABC 10004624 */   addiu     $a2, $v0, 0x10
     /* 2DBC40 003DBAC0 A00762C6 */  lwc1       $f2, 0x7A0($s3)
     /* 2DBC44 003DBAC4 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -603,7 +603,7 @@ glabel func_003DB210
     /* 2DBC60 003DBAE0 440000C6 */  lwc1       $f0, 0x44($s0)
     /* 2DBC64 003DBAE4 1400628E */  lw         $v0, 0x14($s3)
     /* 2DBC68 003DBAE8 020B0046 */  mul.s      $f12, $f1, $f0
-    /* 2DBC6C 003DBAEC E8A3050C */  jal        func_00168FA0
+    /* 2DBC6C 003DBAEC E8A3050C */  jal        ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
     /* 2DBC70 003DBAF0 10004624 */   addiu     $a2, $v0, 0x10
     /* 2DBC74 003DBAF4 A40761C6 */  lwc1       $f1, 0x7A4($s3)
     /* 2DBC78 003DBAF8 2D206002 */  daddu      $a0, $s3, $zero

@@ -274,7 +274,7 @@ glabel func_001497B0
     /* 49D08 00149B88 00000000 */  nop
     /* 49D0C 00149B8C 02001546 */  mul.s      $f0, $f0, $f21
     /* 49D10 00149B90 01080046 */  sub.s      $f0, $f1, $f0
-    /* 49D14 00149B94 16ED140C */  jal        func_0053B458
+    /* 49D14 00149B94 16ED140C */  jal        powf
     /* 49D18 00149B98 28130046 */   max.s     $f12, $f2, $f0
     /* 49D1C 00149B9C 22000386 */  lh         $v1, 0x22($s0)
     /* 49D20 00149BA0 1B020224 */  addiu      $v0, $zero, 0x21B
@@ -682,7 +682,7 @@ glabel func_001497B0
     /* 4A324 0014A1A4 2D580000 */  daddu      $t3, $zero, $zero
     /* 4A328 0014A1A8 8C0000C6 */  lwc1       $f0, 0x8C($s0)
     /* 4A32C 0014A1AC 00688044 */  mtc1       $zero, $f13
-    /* 4A330 0014A1B0 409E0F0C */  jal        func_003E7900
+    /* 4A330 0014A1B0 409E0F0C */  jal        __ct__18CEventKnockOffBikeFP8CVehicleRC7CVectorRC7CVectorff11eWeaponTypeSciP4CPedbb
     /* 4A334 0014A1B4 02030146 */   mul.s     $f12, $f0, $f1
     /* 4A338 0014A1B8 6804028E */  lw         $v0, 0x468($s0)
     /* 4A33C 0014A1BC A001A527 */  addiu      $a1, $sp, 0x1A0
@@ -741,7 +741,7 @@ glabel func_001497B0
     /* 4A404 0014A284 03000824 */  addiu      $t0, $zero, 0x3
     /* 4A408 0014A288 2D480000 */  daddu      $t1, $zero, $zero
     /* 4A40C 0014A28C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 4A410 0014A290 64890F0C */  jal        func_003E2590
+    /* 4A410 0014A290 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 4A414 0014A294 01000B24 */   addiu     $t3, $zero, 0x1
     /* 4A418 0014A298 6804058E */  lw         $a1, 0x468($s0)
     /* 4A41C 0014A29C 588B0F0C */  jal        func_003E2D60
@@ -852,7 +852,7 @@ glabel func_001497B0
     /* 4A5AC 0014A42C 2D580000 */  daddu      $t3, $zero, $zero
     /* 4A5B0 0014A430 8C0000C6 */  lwc1       $f0, 0x8C($s0)
     /* 4A5B4 0014A434 00688044 */  mtc1       $zero, $f13
-    /* 4A5B8 0014A438 409E0F0C */  jal        func_003E7900
+    /* 4A5B8 0014A438 409E0F0C */  jal        __ct__18CEventKnockOffBikeFP8CVehicleRC7CVectorRC7CVectorff11eWeaponTypeSciP4CPedbb
     /* 4A5BC 0014A43C 02030146 */   mul.s     $f12, $f0, $f1
     /* 4A5C0 0014A440 80101100 */  sll        $v0, $s1, 2
     /* 4A5C4 0014A444 F000A527 */  addiu      $a1, $sp, 0xF0
@@ -911,7 +911,7 @@ glabel func_001497B0
     /* 4A68C 0014A50C 03000824 */  addiu      $t0, $zero, 0x3
     /* 4A690 0014A510 2D480000 */  daddu      $t1, $zero, $zero
     /* 4A694 0014A514 2D500000 */  daddu      $t2, $zero, $zero
-    /* 4A698 0014A518 64890F0C */  jal        func_003E2590
+    /* 4A698 0014A518 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 4A69C 0014A51C 01000B24 */   addiu     $t3, $zero, 0x1
     /* 4A6A0 0014A520 80101100 */  sll        $v0, $s1, 2
     /* 4A6A4 0014A524 21105000 */  addu       $v0, $v0, $s0

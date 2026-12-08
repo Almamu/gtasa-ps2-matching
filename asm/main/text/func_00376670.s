@@ -24,7 +24,7 @@ glabel func_00376670
     /* 27681C 0037669C 1001B77F */  sq         $s7, 0x110($sp)
     /* 276820 003766A0 0001BE7F */  sq         $fp, 0x100($sp)
     /* 276824 003766A4 F000BFFF */  sd         $ra, 0xF0($sp)
-    /* 276828 003766A8 B2CA0C0C */  jal        func_00332AC8
+    /* 276828 003766A8 B2CA0C0C */  jal        RwStreamFindChunk
     /* 27682C 003766AC E400A727 */   addiu     $a3, $sp, 0xE4
     /* 276830 003766B0 5B014010 */  beqz       $v0, .L00376C20
     /* 276834 003766B4 E400A38F */   lw        $v1, 0xE4($sp)
@@ -228,7 +228,7 @@ glabel func_00376670
     /* 276B20 003769A0 380008AE */  sw         $t0, 0x38($s0)
     /* 276B24 003769A4 400003AE */  sw         $v1, 0x40($s0)
     /* 276B28 003769A8 340008AE */  sw         $t0, 0x34($s0)
-    /* 276B2C 003769AC B2CA0C0C */  jal        func_00332AC8
+    /* 276B2C 003769AC B2CA0C0C */  jal        RwStreamFindChunk
     /* 276B30 003769B0 3C0003AE */   sw        $v1, 0x3C($s0)
     /* 276B34 003769B4 98004010 */  beqz       $v0, .L00376C18
     /* 276B38 003769B8 E800A28F */   lw        $v0, 0xE8($sp)
@@ -256,7 +256,7 @@ glabel func_00376670
     /* 276B8C 00376A0C 2D384002 */   daddu     $a3, $s2, $zero
     /* 276B90 00376A10 2D20A002 */  daddu      $a0, $s5, $zero
     /* 276B94 00376A14 09000524 */  addiu      $a1, $zero, 0x9
-    /* 276B98 00376A18 B2CA0C0C */  jal        func_00332AC8
+    /* 276B98 00376A18 B2CA0C0C */  jal        RwStreamFindChunk
     /* 276B9C 00376A1C 2D300000 */   daddu     $a2, $zero, $zero
     /* 276BA0 00376A20 7D004010 */  beqz       $v0, .L00376C18
     /* 276BA4 00376A24 E800A28F */   lw        $v0, 0xE8($sp)
@@ -287,7 +287,7 @@ glabel func_00376670
   .L00376A80:
     /* 276C00 00376A80 2D20A002 */  daddu      $a0, $s5, $zero
     /* 276C04 00376A84 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 276C08 00376A88 B2CA0C0C */  jal        func_00332AC8
+    /* 276C08 00376A88 B2CA0C0C */  jal        RwStreamFindChunk
     /* 276C0C 00376A8C 2D300000 */   daddu     $a2, $zero, $zero
     /* 276C10 00376A90 61004010 */  beqz       $v0, .L00376C18
     /* 276C14 00376A94 E800A28F */   lw        $v0, 0xE8($sp)

@@ -379,7 +379,7 @@ glabel func_002F9DB0
     /* 1FA484 002FA304 70B020E4 */  swc1       $f0, %lo(D_0081B070)($at)
     /* 1FA488 002FA308 17000282 */  lb         $v0, 0x17($s0)
     /* 1FA48C 002FA30C 04000045 */  bc1f       .L002FA320
-    /* 1FA490 002FA310 400F82AF */   sw        $v0, %gp_rel(D_0066C130)($gp)
+    /* 1FA490 002FA310 400F82AF */   sw        $v0, %gp_rel(MirrorFlags__8CMirrors)($gp)
     /* 1FA494 002FA314 02000010 */  b          .L002FA320
     /* 1FA498 002FA318 87100046 */   neg.s     $f2, $f2
     /* 1FA49C 002FA31C 00000000 */  nop
@@ -392,35 +392,35 @@ glabel func_002F9DB0
     /* 1FA4B4 002FA334 04000145 */  bc1t       .L002FA348
     /* 1FA4B8 002FA338 02000224 */   addiu     $v0, $zero, 0x2
     /* 1FA4BC 002FA33C 04000010 */  b          .L002FA350
-    /* 1FA4C0 002FA340 3C0F82AF */   sw        $v0, %gp_rel(D_0066C12C)($gp)
+    /* 1FA4C0 002FA340 3C0F82AF */   sw        $v0, %gp_rel(TypeOfMirror__8CMirrors)($gp)
     /* 1FA4C4 002FA344 00000000 */  nop
   .L002FA348:
     /* 1FA4C8 002FA348 01000224 */  addiu      $v0, $zero, 0x1
-    /* 1FA4CC 002FA34C 3C0F82AF */  sw         $v0, %gp_rel(D_0066C12C)($gp)
+    /* 1FA4CC 002FA34C 3C0F82AF */  sw         $v0, %gp_rel(TypeOfMirror__8CMirrors)($gp)
   .L002FA350:
     /* 1FA4D0 002FA350 48E90B0C */  jal        func_002FA520
     /* 1FA4D4 002FA354 00000000 */   nop
     /* 1FA4D8 002FA358 0F000010 */  b          .L002FA398
     /* 1FA4DC 002FA35C 00000000 */   nop
   .L002FA360:
-    /* 1FA4E0 002FA360 300F848F */  lw         $a0, %gp_rel(D_0066C120)($gp)
+    /* 1FA4E0 002FA360 300F848F */  lw         $a0, %gp_rel(pBuffer__8CMirrors)($gp)
     /* 1FA4E4 002FA364 04008010 */  beqz       $a0, .L002FA378
-    /* 1FA4E8 002FA368 3C0F80AF */   sw        $zero, %gp_rel(D_0066C12C)($gp)
-    /* 1FA4EC 002FA36C E40B0D0C */  jal        func_00342F90
+    /* 1FA4E8 002FA368 3C0F80AF */   sw        $zero, %gp_rel(TypeOfMirror__8CMirrors)($gp)
+    /* 1FA4EC 002FA36C E40B0D0C */  jal        RwRasterDestroy
     /* 1FA4F0 002FA370 00000000 */   nop
-    /* 1FA4F4 002FA374 300F80AF */  sw         $zero, %gp_rel(D_0066C120)($gp)
+    /* 1FA4F4 002FA374 300F80AF */  sw         $zero, %gp_rel(pBuffer__8CMirrors)($gp)
   .L002FA378:
-    /* 1FA4F8 002FA378 340F848F */  lw         $a0, %gp_rel(D_0066C124)($gp)
+    /* 1FA4F8 002FA378 340F848F */  lw         $a0, %gp_rel(pZBuffer__8CMirrors)($gp)
     /* 1FA4FC 002FA37C 04008010 */  beqz       $a0, .L002FA390
     /* 1FA500 002FA380 00000000 */   nop
-    /* 1FA504 002FA384 E40B0D0C */  jal        func_00342F90
+    /* 1FA504 002FA384 E40B0D0C */  jal        RwRasterDestroy
     /* 1FA508 002FA388 00000000 */   nop
-    /* 1FA50C 002FA38C 340F80AF */  sw         $zero, %gp_rel(D_0066C124)($gp)
+    /* 1FA50C 002FA38C 340F80AF */  sw         $zero, %gp_rel(pZBuffer__8CMirrors)($gp)
   .L002FA390:
-    /* 1FA510 002FA390 3C0F80AF */  sw         $zero, %gp_rel(D_0066C12C)($gp)
-    /* 1FA514 002FA394 400F80AF */  sw         $zero, %gp_rel(D_0066C130)($gp)
+    /* 1FA510 002FA390 3C0F80AF */  sw         $zero, %gp_rel(TypeOfMirror__8CMirrors)($gp)
+    /* 1FA514 002FA394 400F80AF */  sw         $zero, %gp_rel(MirrorFlags__8CMirrors)($gp)
   .L002FA398:
-    /* 1FA518 002FA398 400F828F */  lw         $v0, %gp_rel(D_0066C130)($gp)
+    /* 1FA518 002FA398 400F828F */  lw         $v0, %gp_rel(MirrorFlags__8CMirrors)($gp)
     /* 1FA51C 002FA39C 02004230 */  andi       $v0, $v0, 0x2
     /* 1FA520 002FA3A0 05004014 */  bnez       $v0, .L002FA3B8
     /* 1FA524 002FA3A4 00000000 */   nop
@@ -431,7 +431,7 @@ glabel func_002F9DB0
   .L002FA3B8:
     /* 1FA538 002FA3B8 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 1FA53C 002FA3BC BC00A0AF */  sw         $zero, 0xBC($sp)
-    /* 1FA540 002FA3C0 3CEB0B0C */  jal        func_002FACF0
+    /* 1FA540 002FA3C0 3CEB0B0C */  jal        BuildCameraMatrixForScreens__8CMirrorsFP7CMatrix
     /* 1FA544 002FA3C4 CC00A0AF */   sw        $zero, 0xCC($sp)
     /* 1FA548 002FA3C8 380F8CC7 */  lwc1       $f12, %gp_rel(D_0066C128)($gp)
     /* 1FA54C 002FA3CC 7000043C */  lui        $a0, %hi(D_006FE630)

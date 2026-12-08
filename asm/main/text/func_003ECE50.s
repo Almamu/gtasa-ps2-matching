@@ -14,14 +14,14 @@ glabel func_003ECE50
     /* 2ECFD4 003ECE54 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2ECFD8 003ECE58 0000B07F */  sq         $s0, 0x0($sp)
     /* 2ECFDC 003ECE5C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2ECFE0 003ECE60 B0780F0C */  jal        func_003DE2C0
+    /* 2ECFE0 003ECE60 B0780F0C */  jal        __nw__6CEventFUi
     /* 2ECFE4 003ECE64 28000424 */   addiu     $a0, $zero, 0x28
     /* 2ECFE8 003ECE68 07004010 */  beqz       $v0, .L003ECE88
     /* 2ECFEC 003ECE6C 00000000 */   nop
     /* 2ECFF0 003ECE70 2000058E */  lw         $a1, 0x20($s0)
     /* 2ECFF4 003ECE74 2D204000 */  daddu      $a0, $v0, $zero
     /* 2ECFF8 003ECE78 2400078E */  lw         $a3, 0x24($s0)
-    /* 2ECFFC 003ECE7C AC970F0C */  jal        func_003E5EB0
+    /* 2ECFFC 003ECE7C AC970F0C */  jal        __ct__26CEventPotentialWalkIntoPedFP4CPedRC7CVectori
     /* 2ED000 003ECE80 14000626 */   addiu     $a2, $s0, 0x14
     /* 2ED004 003ECE84 00000000 */  nop
   .L003ECE88:

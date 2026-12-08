@@ -32,7 +32,7 @@ glabel func_004DD260
     /* 3DD428 004DD2A8 21804300 */  addu       $s0, $v0, $v1
   .L004DD2AC:
     /* 3DD42C 004DD2AC 014A8424 */  addiu      $a0, $a0, 0x4A01
-    /* 3DD430 004DD2B0 44050B0C */  jal        func_002C1510
+    /* 3DD430 004DD2B0 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3DD434 004DD2B4 20000524 */   addiu     $a1, $zero, 0x20
     /* 3DD438 004DD2B8 01000324 */  addiu      $v1, $zero, 0x1
     /* 3DD43C 004DD2BC 2F0003A2 */  sb         $v1, 0x2F($s0)

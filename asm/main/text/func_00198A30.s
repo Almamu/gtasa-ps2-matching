@@ -58,11 +58,11 @@ glabel func_00198A30
     /* 98C60 00198AE0 00000000 */   nop
     /* 98C64 00198AE4 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 98C68 00198AE8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 98C6C 00198AEC B041040C */  jal        func_001106C0
+    /* 98C6C 00198AEC B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 98C70 00198AF0 3405448E */   lw        $a0, 0x534($s2)
     /* 98C74 00198AF4 05004010 */  beqz       $v0, .L00198B0C
     /* 98C78 00198AF8 00000000 */   nop
-    /* 98C7C 00198AFC 10D20D0C */  jal        func_00374840
+    /* 98C7C 00198AFC 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 98C80 00198B00 1800448C */   lw        $a0, 0x18($v0)
     /* 98C84 00198B04 02000010 */  b          .L00198B10
     /* 98C88 00198B08 2B100200 */   sltu      $v0, $zero, $v0
@@ -115,11 +115,11 @@ glabel func_00198A30
     /* 98D30 00198BB0 00000000 */   nop
     /* 98D34 00198BB4 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 98D38 00198BB8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 98D3C 00198BBC B041040C */  jal        func_001106C0
+    /* 98D3C 00198BBC B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 98D40 00198BC0 3405448E */   lw        $a0, 0x534($s2)
     /* 98D44 00198BC4 05004010 */  beqz       $v0, .L00198BDC
     /* 98D48 00198BC8 00000000 */   nop
-    /* 98D4C 00198BCC 10D20D0C */  jal        func_00374840
+    /* 98D4C 00198BCC 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 98D50 00198BD0 1800448C */   lw        $a0, 0x18($v0)
     /* 98D54 00198BD4 02000010 */  b          .L00198BE0
     /* 98D58 00198BD8 2B100200 */   sltu      $v0, $zero, $v0

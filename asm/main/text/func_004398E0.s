@@ -51,7 +51,7 @@ glabel func_004398E0
     /* 339AEC 0043996C 00000000 */   nop
   .L00439970:
     /* 339AF0 00439970 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 339AF4 00439974 16ED140C */  jal        func_0053B458
+    /* 339AF4 00439974 16ED140C */  jal        powf
     /* 339AF8 00439978 14858CC7 */   lwc1      $f12, %gp_rel(D_00663704)($gp)
     /* 339AFC 0043997C 140021C6 */  lwc1       $f1, 0x14($s1)
     /* 339B00 00439980 82080046 */  mul.s      $f2, $f1, $f0

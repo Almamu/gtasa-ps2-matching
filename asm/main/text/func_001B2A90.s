@@ -160,7 +160,7 @@ glabel func_001B2A90
     /* B2E2C 001B2CAC 8000A527 */  addiu      $a1, $sp, 0x80
     /* B2E30 001B2CB0 48D30C0C */  jal        func_00334D20
     /* B2E34 001B2CB4 01000624 */   addiu     $a2, $zero, 0x1
-    /* B2E38 001B2CB8 5CFE0C0C */  jal        func_0033F970
+    /* B2E38 001B2CB8 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* B2E3C 001B2CBC 2D204002 */   daddu     $a0, $s2, $zero
     /* B2E40 001B2CC0 3E010592 */  lbu        $a1, 0x13E($s0)
     /* B2E44 001B2CC4 FDFF0324 */  addiu      $v1, $zero, -0x3
@@ -206,7 +206,7 @@ glabel func_001B2A90
     /* B2ED8 001B2D58 02000324 */  addiu      $v1, $zero, 0x2
     /* B2EDC 001B2D5C 04008314 */  bne        $a0, $v1, .L001B2D70
     /* B2EE0 001B2D60 2D200002 */   daddu     $a0, $s0, $zero
-    /* B2EE4 001B2D64 28BD080C */  jal        func_0022F4A0
+    /* B2EE4 001B2D64 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* B2EE8 001B2D68 00000000 */   nop
     /* B2EEC 001B2D6C 00000000 */  nop
   .L001B2D70:

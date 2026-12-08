@@ -83,7 +83,7 @@ glabel func_00228D40
     /* 128FD0 00228E50 07006214 */  bne        $v1, $v0, .L00228E70
     /* 128FD4 00228E54 2409948F */   lw        $s4, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 128FD8 00228E58 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
-    /* 128FDC 00228E5C E8A3838F */  lw         $v1, %gp_rel(D_006655D8)($gp)
+    /* 128FDC 00228E5C E8A3838F */  lw         $v1, %gp_rel(gLastFrameProcessedDWCineyCam)($gp)
     /* 128FE0 00228E60 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 128FE4 00228E64 2B086200 */  sltu       $at, $v1, $v0
     /* 128FE8 00228E68 07012010 */  beqz       $at, .L00229288
@@ -110,9 +110,9 @@ glabel func_00228D40
     /* 129038 00228EB8 2D200002 */   daddu     $a0, $s0, $zero
     /* 12903C 00228EBC C4A2080C */  jal        func_00228B10
     /* 129040 00228EC0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 129044 00228EC4 7000043C */  lui        $a0, %hi(D_006FE2C0)
+    /* 129044 00228EC4 7000043C */  lui        $a0, %hi(gHandShaker)
     /* 129048 00228EC8 3CA0080C */  jal        func_002280F0
-    /* 12904C 00228ECC C0E28424 */   addiu     $a0, $a0, %lo(D_006FE2C0)
+    /* 12904C 00228ECC C0E28424 */   addiu     $a0, $a0, %lo(gHandShaker)
     /* 129050 00228ED0 C9000010 */  b          .L002291F8
     /* 129054 00228ED4 2D900000 */   daddu     $s2, $zero, $zero
   .L00228ED8:
@@ -643,9 +643,9 @@ glabel func_00228D40
     /* 129820 002296A0 FFFF6224 */  addiu      $v0, $v1, -0x1
     /* 129824 002296A4 11006104 */  bgez       $v1, .L002296EC
     /* 129828 002296A8 FCA382AF */   sw        $v0, %gp_rel(D_006655EC)($gp)
-    /* 12982C 002296AC 7000013C */  lui        $at, %hi(D_006FF5C0)
+    /* 12982C 002296AC 7000013C */  lui        $at, %hi(DWCineyCamLastPos)
     /* 129830 002296B0 7000023C */  lui        $v0, %hi(D_006FF600)
-    /* 129834 002296B4 C0F522C4 */  lwc1       $f2, %lo(D_006FF5C0)($at)
+    /* 129834 002296B4 C0F522C4 */  lwc1       $f2, %lo(DWCineyCamLastPos)($at)
     /* 129838 002296B8 00F64224 */  addiu      $v0, $v0, %lo(D_006FF600)
     /* 12983C 002296BC 21185500 */  addu       $v1, $v0, $s5
     /* 129840 002296C0 01000424 */  addiu      $a0, $zero, 0x1
@@ -889,7 +889,7 @@ glabel func_00228D40
     /* 129BC0 00229A40 06A30046 */  mov.s      $f12, $f20
     /* 129BC4 00229A44 B802A527 */  addiu      $a1, $sp, 0x2B8
     /* 129BC8 00229A48 46AB0046 */  mov.s      $f13, $f21
-    /* 129BCC 00229A4C F4A1080C */  jal        func_002287D0
+    /* 129BCC 00229A4C F4A1080C */  jal        Finalise_DW_CineyCams__4CCamFP7CVectorP7CVectorffff
     /* 129BD0 00229A50 C802A627 */   addiu     $a2, $sp, 0x2C8
     /* 129BD4 00229A54 01000224 */  addiu      $v0, $zero, 0x1
   .L00229A58:

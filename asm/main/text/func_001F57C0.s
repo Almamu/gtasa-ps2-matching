@@ -102,7 +102,7 @@ glabel func_001F57C0
     /* F5AA0 001F5920 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* F5AA4 001F5924 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* F5AA8 001F5928 100580A3 */  sb         $zero, %gp_rel(D_0066B700)($gp)
-    /* F5AAC 001F592C 74A382AF */  sw         $v0, %gp_rel(D_00665564)($gp)
+    /* F5AAC 001F592C 74A382AF */  sw         $v0, %gp_rel(gCurDistForCam)($gp)
     /* F5AB0 001F5930 BC0A80A3 */  sb         $zero, %gp_rel(D_0066BCAC)($gp)
     /* F5AB4 001F5934 B40480AF */  sw         $zero, %gp_rel(D_0066B6A4)($gp)
     /* F5AB8 001F5938 180F80A3 */  sb         $zero, %gp_rel(D_0066C108)($gp)
@@ -232,33 +232,33 @@ glabel func_001F57C0
     /* F5C9C 001F5B1C 7100013C */  lui        $at, %hi(D_007096D0)
     /* F5CA0 001F5B20 34B00B0C */  jal        func_002EC0D0
     /* F5CA4 001F5B24 D096248C */   lw        $a0, %lo(D_007096D0)($at)
-    /* F5CA8 001F5B28 D823090C */  jal        func_00248F60
+    /* F5CA8 001F5B28 D823090C */  jal        GetPad__4CPadFi
     /* F5CAC 001F5B2C 2D200000 */   daddu     $a0, $zero, $zero
     /* F5CB0 001F5B30 2D204000 */  daddu      $a0, $v0, $zero
     /* F5CB4 001F5B34 081E090C */  jal        func_00247820
     /* F5CB8 001F5B38 2D280000 */   daddu     $a1, $zero, $zero
-    /* F5CBC 001F5B3C D823090C */  jal        func_00248F60
+    /* F5CBC 001F5B3C D823090C */  jal        GetPad__4CPadFi
     /* F5CC0 001F5B40 2D200000 */   daddu     $a0, $zero, $zero
     /* F5CC4 001F5B44 780040A0 */  sb         $zero, 0x78($v0)
-    /* F5CC8 001F5B48 D823090C */  jal        func_00248F60
+    /* F5CC8 001F5B48 D823090C */  jal        GetPad__4CPadFi
     /* F5CCC 001F5B4C 2D200000 */   daddu     $a0, $zero, $zero
     /* F5CD0 001F5B50 790040A0 */  sb         $zero, 0x79($v0)
-    /* F5CD4 001F5B54 D823090C */  jal        func_00248F60
+    /* F5CD4 001F5B54 D823090C */  jal        GetPad__4CPadFi
     /* F5CD8 001F5B58 2D200000 */   daddu     $a0, $zero, $zero
     /* F5CDC 001F5B5C 7A0040A0 */  sb         $zero, 0x7A($v0)
-    /* F5CE0 001F5B60 D823090C */  jal        func_00248F60
+    /* F5CE0 001F5B60 D823090C */  jal        GetPad__4CPadFi
     /* F5CE4 001F5B64 2D200000 */   daddu     $a0, $zero, $zero
     /* F5CE8 001F5B68 7B0040A0 */  sb         $zero, 0x7B($v0)
-    /* F5CEC 001F5B6C D823090C */  jal        func_00248F60
+    /* F5CEC 001F5B6C D823090C */  jal        GetPad__4CPadFi
     /* F5CF0 001F5B70 2D200000 */   daddu     $a0, $zero, $zero
     /* F5CF4 001F5B74 7C0040A0 */  sb         $zero, 0x7C($v0)
-    /* F5CF8 001F5B78 D823090C */  jal        func_00248F60
+    /* F5CF8 001F5B78 D823090C */  jal        GetPad__4CPadFi
     /* F5CFC 001F5B7C 2D200000 */   daddu     $a0, $zero, $zero
     /* F5D00 001F5B80 7D0040A0 */  sb         $zero, 0x7D($v0)
-    /* F5D04 001F5B84 D823090C */  jal        func_00248F60
+    /* F5D04 001F5B84 D823090C */  jal        GetPad__4CPadFi
     /* F5D08 001F5B88 2D200000 */   daddu     $a0, $zero, $zero
     /* F5D0C 001F5B8C 7E0040A0 */  sb         $zero, 0x7E($v0)
-    /* F5D10 001F5B90 D823090C */  jal        func_00248F60
+    /* F5D10 001F5B90 D823090C */  jal        GetPad__4CPadFi
     /* F5D14 001F5B94 2D200000 */   daddu     $a0, $zero, $zero
     /* F5D18 001F5B98 7F0040A0 */  sb         $zero, 0x7F($v0)
     /* F5D1C 001F5B9C 7100013C */  lui        $at, %hi(D_0070984F)
@@ -513,8 +513,8 @@ glabel func_001F57C0
     /* F60BC 001F5F3C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* F60C0 001F5F40 06000524 */   addiu     $a1, $zero, 0x6
     /* F60C4 001F5F44 1C004004 */  bltz       $v0, .L001F5FB8
-    /* F60C8 001F5F48 8500033C */   lui       $v1, %hi(D_0084D460)
-    /* F60CC 001F5F4C 60D46324 */  addiu      $v1, $v1, %lo(D_0084D460)
+    /* F60C8 001F5F48 8500033C */   lui       $v1, %hi(ms_activated__18CScripted2dEffects)
+    /* F60CC 001F5F4C 60D46324 */  addiu      $v1, $v1, %lo(ms_activated__18CScripted2dEffects)
     /* F60D0 001F5F50 21106200 */  addu       $v0, $v1, $v0
     /* F60D4 001F5F54 18000010 */  b          .L001F5FB8
     /* F60D8 001F5F58 000040A0 */   sb        $zero, 0x0($v0)

@@ -478,7 +478,7 @@ glabel func_004E72F0
     /* 3E7B50 004E79D0 2D48C000 */  daddu      $t1, $a2, $zero
     /* 3E7B54 004E79D4 2D500000 */  daddu      $t2, $zero, $zero
     /* 3E7B58 004E79D8 2D58C000 */  daddu      $t3, $a2, $zero
-    /* 3E7B5C 004E79DC 34F8090C */  jal        func_0027E0D0
+    /* 3E7B5C 004E79DC 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 3E7B60 004E79E0 0000A0FF */   sd        $zero, 0x0($sp)
     /* 3E7B64 004E79E4 0C00848E */  lw         $a0, 0xC($s4)
     /* 3E7B68 004E79E8 FF004630 */  andi       $a2, $v0, 0xFF
@@ -753,7 +753,7 @@ glabel func_004E72F0
     /* 3E7F54 004E7DD4 00008244 */  mtc1       $v0, $f0
     /* 3E7F58 004E7DD8 280083A6 */  sh         $v1, 0x28($s4)
     /* 3E7F5C 004E7DDC 2D200000 */  daddu      $a0, $zero, $zero
-    /* 3E7F60 004E7DE0 D823090C */  jal        func_00248F60
+    /* 3E7F60 004E7DE0 D823090C */  jal        GetPad__4CPadFi
     /* 3E7F64 004E7DE4 02A50046 */   mul.s     $f20, $f20, $f0
     /* 3E7F68 004E7DE8 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E7F6C 004E7DEC E8030524 */  addiu      $a1, $zero, 0x3E8

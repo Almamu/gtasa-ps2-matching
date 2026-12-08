@@ -237,7 +237,7 @@ glabel func_001B10F0
     /* B15E0 001B1460 FE170200 */  dsrl32     $v0, $v0, 31
     /* B15E4 001B1464 08004010 */  beqz       $v0, .L001B1488
     /* B15E8 001B1468 2D200002 */   daddu     $a0, $s0, $zero
-    /* B15EC 001B146C D4CA080C */  jal        func_00232B50
+    /* B15EC 001B146C D4CA080C */  jal        GetColModel__7CEntityFv
     /* B15F0 001B1470 00000000 */   nop
     /* B15F4 001B1474 2C00428C */  lw         $v0, 0x2C($v0)
     /* B15F8 001B1478 03004010 */  beqz       $v0, .L001B1488
@@ -299,16 +299,16 @@ glabel func_001B10F0
     /* B16CC 001B154C 84C38297 */  lhu        $v0, %gp_rel(MI_TRAFFICLIGHTS_MIAMI)($gp)
     /* B16D0 001B1550 1D006210 */  beq        $v1, $v0, .L001B15C8
     /* B16D4 001B1554 00000000 */   nop
-    /* B16D8 001B1558 9CC48297 */  lhu        $v0, %gp_rel(D_0066768C)($gp)
+    /* B16D8 001B1558 9CC48297 */  lhu        $v0, %gp_rel(miMlamppost)($gp)
     /* B16DC 001B155C 1A006210 */  beq        $v1, $v0, .L001B15C8
     /* B16E0 001B1560 00000000 */   nop
-    /* B16E4 001B1564 A0C38297 */  lhu        $v0, %gp_rel(D_00667590)($gp)
+    /* B16E4 001B1564 A0C38297 */  lhu        $v0, %gp_rel(miLamppost1)($gp)
     /* B16E8 001B1568 17006210 */  beq        $v1, $v0, .L001B15C8
     /* B16EC 001B156C 00000000 */   nop
-    /* B16F0 001B1570 A4C38297 */  lhu        $v0, %gp_rel(D_00667594)($gp)
+    /* B16F0 001B1570 A4C38297 */  lhu        $v0, %gp_rel(miLamppost2)($gp)
     /* B16F4 001B1574 14006210 */  beq        $v1, $v0, .L001B15C8
     /* B16F8 001B1578 00000000 */   nop
-    /* B16FC 001B157C A8C38297 */  lhu        $v0, %gp_rel(D_00667598)($gp)
+    /* B16FC 001B157C A8C38297 */  lhu        $v0, %gp_rel(miLamppost3)($gp)
     /* B1700 001B1580 11006210 */  beq        $v1, $v0, .L001B15C8
     /* B1704 001B1584 00000000 */   nop
     /* B1708 001B1588 ACC38297 */  lhu        $v0, %gp_rel(D_0066759C)($gp)

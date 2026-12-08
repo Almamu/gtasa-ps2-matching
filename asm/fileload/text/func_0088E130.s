@@ -57,12 +57,12 @@ glabel func_0088E130
     /* 85C 0088E1DC 00000000 */  nop
   .L0088E1E0:
     /* 860 0088E1E0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 864 0088E1E4 40E50D0C */  jal        func_00379500
+    /* 864 0088E1E4 40E50D0C */  jal        RpClumpRemoveAtomic
     /* 868 0088E1E8 2D284002 */   daddu     $a1, $s2, $zero
     /* 86C 0088E1EC 78FE0C0C */  jal        func_0033F9E0
     /* 870 0088E1F0 00000000 */   nop
     /* 874 0088E1F4 2D284000 */  daddu      $a1, $v0, $zero
-    /* 878 0088E1F8 D0E40D0C */  jal        func_00379340
+    /* 878 0088E1F8 D0E40D0C */  jal        RpAtomicSetFrame
     /* 87C 0088E1FC 2D204002 */   daddu     $a0, $s2, $zero
     /* 880 0088E200 5800A58F */  lw         $a1, 0x58($sp)
     /* 884 0088E204 C0420A0C */  jal        SetModelInfoIndex__18CVisibilityPluginsFP8RpAtomici

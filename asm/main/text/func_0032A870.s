@@ -24,7 +24,7 @@ glabel func_0032A870
     /* 22AA1C 0032A89C 4400B5E7 */  swc1       $f21, 0x44($sp)
     /* 22AA20 0032A8A0 809F050C */  jal        func_00167E00
     /* 22AA24 0032A8A4 4000B4E7 */   swc1      $f20, 0x40($sp)
-    /* 22AA28 0032A8A8 D4CA080C */  jal        func_00232B50
+    /* 22AA28 0032A8A8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22AA2C 0032A8AC 2D208002 */   daddu     $a0, $s4, $zero
     /* 22AA30 0032A8B0 2C00538C */  lw         $s3, 0x2C($v0)
     /* 22AA34 0032A8B4 2DB84000 */  daddu      $s7, $v0, $zero
@@ -222,7 +222,7 @@ glabel func_0032A870
     /* 22ACF8 0032AB78 9AEC140C */  jal        sinf
     /* 22ACFC 0032AB7C 84068CC6 */   lwc1      $f12, 0x684($s4)
     /* 22AD00 0032AB80 46050046 */  mov.s      $f21, $f0
-    /* 22AD04 0032AB84 D4CA080C */  jal        func_00232B50
+    /* 22AD04 0032AB84 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22AD08 0032AB88 2D208002 */   daddu     $a0, $s4, $zero
     /* 22AD0C 0032AB8C 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 22AD10 0032AB90 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
@@ -747,7 +747,7 @@ glabel func_0032A870
     /* 22B4CC 0032B34C 9402A2E7 */  swc1       $f2, 0x294($sp)
     /* 22B4D0 0032B350 9802A1E7 */  swc1       $f1, 0x298($sp)
     /* 22B4D4 0032B354 400001C6 */  lwc1       $f1, 0x40($s0)
-    /* 22B4D8 0032B358 E8A3050C */  jal        func_00168FA0
+    /* 22B4D8 0032B358 E8A3050C */  jal        ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
     /* 22B4DC 0032B35C 02030146 */   mul.s     $f12, $f0, $f1
     /* 22B4E0 0032B360 A80780E6 */  swc1       $f0, 0x7A8($s4)
     /* 22B4E4 0032B364 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
@@ -815,7 +815,7 @@ glabel func_0032A870
     /* 22B5CC 0032B44C 9802A1E7 */  swc1       $f1, 0x298($sp)
     /* 22B5D0 0032B450 440001C6 */  lwc1       $f1, 0x44($s0)
     /* 22B5D4 0032B454 6008858E */  lw         $a1, 0x860($s4)
-    /* 22B5D8 0032B458 E8A3050C */  jal        func_00168FA0
+    /* 22B5D8 0032B458 E8A3050C */  jal        ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
     /* 22B5DC 0032B45C 02030146 */   mul.s     $f12, $f0, $f1
     /* 22B5E0 0032B460 AC0780E6 */  swc1       $f0, 0x7AC($s4)
     /* 22B5E4 0032B464 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)

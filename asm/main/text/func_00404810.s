@@ -160,7 +160,7 @@ glabel func_00404810
     /* 304BAC 00404A2C 08000145 */  bc1t       .L00404A50
     /* 304BB0 00404A30 00000000 */   nop
     /* 304BB4 00404A34 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 304BB8 00404A38 16ED140C */  jal        func_0053B458
+    /* 304BB8 00404A38 16ED140C */  jal        powf
     /* 304BBC 00404A3C 60CD8CC7 */   lwc1      $f12, %gp_rel(D_00667F50)($gp)
     /* 304BC0 00404A40 B804028E */  lw         $v0, 0x4B8($s0)
     /* 304BC4 00404A44 2C0041C4 */  lwc1       $f1, 0x2C($v0)

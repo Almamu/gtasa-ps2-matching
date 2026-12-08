@@ -243,9 +243,9 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 284B0 00128330 2DB80000 */  daddu      $s7, $zero, $zero
     /* 284B4 00128334 7C0180AF */  sw         $zero, %gp_rel(gNumColCacheEntries)($gp)
     /* 284B8 00128338 D000A2A3 */  sb         $v0, 0xD0($sp)
-    /* 284BC 0012833C A49A8293 */  lbu        $v0, %gp_rel(D_00664C94)($gp)
+    /* 284BC 0012833C A49A8293 */  lbu        $v0, %gp_rel(bCamCollideWithVehicles__10CCollision)($gp)
     /* 284C0 00128340 C000A2A3 */  sb         $v0, 0xC0($sp)
-    /* 284C4 00128344 A89A8293 */  lbu        $v0, %gp_rel(D_00664C98)($gp)
+    /* 284C4 00128344 A89A8293 */  lbu        $v0, %gp_rel(bCamCollideWithObjects__10CCollision)($gp)
     /* 284C8 00128348 1500C017 */  bnez       $fp, .L001283A0
     /* 284CC 0012834C B000A2A3 */   sb        $v0, 0xB0($sp)
     /* 284D0 00128350 4C90090C */  jal        FindPlayerPed__Fi
@@ -302,7 +302,7 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 28588 00128408 0001A627 */  addiu      $a2, $sp, 0x100
     /* 2858C 0012840C E000A727 */  addiu      $a3, $sp, 0xE0
     /* 28590 00128410 2D408002 */  daddu      $t0, $s4, $zero
-    /* 28594 00128414 809D040C */  jal        func_00127600
+    /* 28594 00128414 809D040C */  jal        CheckCameraCollisionBuildings__10CCollisionFiiP7CColBoxP10CColSphereP10CColSphereP10CColSphere
     /* 28598 00128418 2D486002 */   daddu     $t1, $s3, $zero
     /* 2859C 0012841C 02004010 */  beqz       $v0, .L00128428
     /* 285A0 00128420 00000000 */   nop

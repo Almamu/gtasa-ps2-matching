@@ -86,7 +86,7 @@ glabel func_004FD128
     /* 3FD3C0 004FD240 2000A3AF */  sw         $v1, 0x20($sp)
   .L004FD244:
     /* 3FD3C4 004FD244 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3FD3C8 004FD248 36DF0C0C */  jal        func_00337CD8
+    /* 3FD3C8 004FD248 36DF0C0C */  jal        RwStreamWrite
     /* 3FD3CC 004FD24C 04000624 */   addiu     $a2, $zero, 0x4
     /* 3FD3D0 004FD250 03004014 */  bnez       $v0, .L004FD260
     /* 3FD3D4 004FD254 00000000 */   nop

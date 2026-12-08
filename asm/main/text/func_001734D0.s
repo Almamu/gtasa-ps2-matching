@@ -37,7 +37,7 @@ glabel func_001734D0
     /* 736B0 00173530 36080046 */  c.le.s     $f1, $f0
     /* 736B4 00173534 4B020145 */  bc1t       .L00173E64
     /* 736B8 00173538 7000043C */   lui       $a0, %hi(D_006FE630)
-    /* 736BC 0017353C 146C080C */  jal        func_0021B050
+    /* 736BC 0017353C 146C080C */  jal        GetLookingForwardFirstPerson__7CCameraFv
     /* 736C0 00173540 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 736C4 00173544 47024014 */  bnez       $v0, .L00173E64
     /* 736C8 00173548 2D202002 */   daddu     $a0, $s1, $zero
@@ -335,7 +335,7 @@ glabel func_001734D0
     /* 73AF8 00173978 46000046 */  mov.s      $f1, $f0
     /* 73AFC 0017397C 5800A1E7 */  swc1       $f1, 0x58($sp)
   .L00173980:
-    /* 73B00 00173980 D4CA080C */  jal        func_00232B50
+    /* 73B00 00173980 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 73B04 00173984 2D202002 */   daddu     $a0, $s1, $zero
     /* 73B08 00173988 000042C4 */  lwc1       $f2, 0x0($v0)
     /* 73B0C 0017398C 5001A327 */  addiu      $v1, $sp, 0x150
@@ -344,7 +344,7 @@ glabel func_001734D0
     /* 73B18 00173998 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 73B1C 0017399C 000062E4 */  swc1       $f2, 0x0($v1)
     /* 73B20 001739A0 040061E4 */  swc1       $f1, 0x4($v1)
-    /* 73B24 001739A4 D4CA080C */  jal        func_00232B50
+    /* 73B24 001739A4 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 73B28 001739A8 080060E4 */   swc1      $f0, 0x8($v1)
     /* 73B2C 001739AC 0C0042C4 */  lwc1       $f2, 0xC($v0)
     /* 73B30 001739B0 4001A327 */  addiu      $v1, $sp, 0x140

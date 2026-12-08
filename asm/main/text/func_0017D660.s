@@ -686,7 +686,7 @@ glabel func_0017D660
     /* 7E11C 0017DF9C 2D206002 */  daddu      $a0, $s3, $zero
     /* 7E120 0017DFA0 2D284002 */  daddu      $a1, $s2, $zero
     /* 7E124 0017DFA4 2D38C003 */  daddu      $a3, $fp, $zero
-    /* 7E128 0017DFA8 5CF4050C */  jal        func_0017D170
+    /* 7E128 0017DFA8 5CF4050C */  jal        DoHeadLightReflection__8CVehicleFR7CMatrixUiUcUc
     /* 7E12C 0017DFAC 2D40E002 */   daddu     $t0, $s7, $zero
   .L0017DFB0:
     /* 7E130 0017DFB0 CA000016 */  bnez       $s0, .L0017E2DC

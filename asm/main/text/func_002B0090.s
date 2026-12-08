@@ -99,7 +99,7 @@ glabel func_002B0090
     /* 1B035C 002B01DC 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
     /* 1B0360 002B01E0 27006014 */  bnez       $v1, .L002B0280
     /* 1B0364 002B01E4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1B0368 002B01E8 D823090C */  jal        func_00248F60
+    /* 1B0368 002B01E8 D823090C */  jal        GetPad__4CPadFi
     /* 1B036C 002B01EC 00000000 */   nop
     /* 1B0370 002B01F0 2D804000 */  daddu      $s0, $v0, $zero
     /* 1B0374 002B01F4 4C90090C */  jal        FindPlayerPed__Fi

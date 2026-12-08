@@ -13,7 +13,7 @@ glabel func_003EA340
     /* 2EA4C0 003EA340 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 2EA4C4 003EA344 0500A014 */  bnez       $a1, .L003EA35C
     /* 2EA4C8 003EA348 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 2EA4CC 003EA34C B8780F0C */  jal        func_003DE2E0
+    /* 2EA4CC 003EA34C B8780F0C */  jal        IsValid__6CEventCFP4CPed
     /* 2EA4D0 003EA350 00000000 */   nop
     /* 2EA4D4 003EA354 04000010 */  b          .L003EA368
     /* 2EA4D8 003EA358 0000BFDF */   ld        $ra, 0x0($sp)

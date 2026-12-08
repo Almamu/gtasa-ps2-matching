@@ -53,7 +53,7 @@ glabel func_0023B290
     /* 13B4A4 0023B324 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 13B4A8 0023B328 2D300000 */  daddu      $a2, $zero, $zero
     /* 13B4AC 0023B32C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 13B4B0 0023B330 8C81080C */  jal        func_00220630
+    /* 13B4B0 0023B330 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 13B4B4 0023B334 181A80A3 */   sb        $zero, %gp_rel(D_0066CC08)($gp)
     /* 13B4B8 0023B338 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 13B4BC 0023B33C 2D280000 */  daddu      $a1, $zero, $zero

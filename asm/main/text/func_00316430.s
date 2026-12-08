@@ -154,15 +154,15 @@ glabel GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 2167B0 00316630 5F010010 */  b          .L00316BB0
     /* 2167B4 00316634 00000000 */   nop
   jlabel .L00316638
-    /* 2167B8 00316638 8500033C */  lui        $v1, %hi(D_0084D4A0)
+    /* 2167B8 00316638 8500033C */  lui        $v1, %hi(ScriptReferenceIndex__18CScripted2dEffects)
     /* 2167BC 0031663C 40201100 */  sll        $a0, $s1, 1
-    /* 2167C0 00316640 A0D46324 */  addiu      $v1, $v1, %lo(D_0084D4A0)
+    /* 2167C0 00316640 A0D46324 */  addiu      $v1, $v1, %lo(ScriptReferenceIndex__18CScripted2dEffects)
     /* 2167C4 00316644 21186400 */  addu       $v1, $v1, $a0
     /* 2167C8 00316648 00006394 */  lhu        $v1, 0x0($v1)
     /* 2167CC 0031664C 08004316 */  bne        $s2, $v1, .L00316670
     /* 2167D0 00316650 00000000 */   nop
-    /* 2167D4 00316654 8500033C */  lui        $v1, %hi(D_0084D460)
-    /* 2167D8 00316658 60D46324 */  addiu      $v1, $v1, %lo(D_0084D460)
+    /* 2167D4 00316654 8500033C */  lui        $v1, %hi(ms_activated__18CScripted2dEffects)
+    /* 2167D8 00316658 60D46324 */  addiu      $v1, $v1, %lo(ms_activated__18CScripted2dEffects)
     /* 2167DC 0031665C 21187100 */  addu       $v1, $v1, $s1
     /* 2167E0 00316660 00006390 */  lbu        $v1, 0x0($v1)
     /* 2167E4 00316664 0A884300 */  movz       $s1, $v0, $v1

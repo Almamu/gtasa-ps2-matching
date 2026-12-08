@@ -117,7 +117,7 @@ glabel IsEntityTouching3D__7CGarageFP7CEntity
     /* 1E79C0 002E7840 2D100000 */   daddu     $v0, $zero, $zero
     /* 1E79C4 002E7844 00000000 */  nop
   .L002E7848:
-    /* 1E79C8 002E7848 D4CA080C */  jal        func_00232B50
+    /* 1E79C8 002E7848 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1E79CC 002E784C 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E79D0 002E7850 2C00528C */  lw         $s2, 0x2C($v0)
     /* 1E79D4 002E7854 A000A0AF */  sw         $zero, 0xA0($sp)

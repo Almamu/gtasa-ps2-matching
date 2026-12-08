@@ -16,7 +16,7 @@ glabel func_001B5630
     /* B57BC 001B563C 680185AC */  sw         $a1, 0x168($a0)
     /* B57C0 001B5640 0300C310 */  beq        $a2, $v1, .L001B5650
     /* B57C4 001B5644 660186A4 */   sh        $a2, 0x166($a0)
-    /* B57C8 001B5648 78050C0C */  jal        func_003015E0
+    /* B57C8 001B5648 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* B57CC 001B564C 2D20C000 */   daddu     $a0, $a2, $zero
   .L001B5650:
     /* B57D0 001B5650 0000BFDF */  ld         $ra, 0x0($sp)

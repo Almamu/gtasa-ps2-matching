@@ -195,7 +195,7 @@ glabel func_00400A50
     /* 300E64 00400CE4 0A0063A2 */   sb        $v1, 0xA($s3)
   .L00400CE8:
     /* 300E68 00400CE8 414B8424 */  addiu      $a0, $a0, 0x4B41
-    /* 300E6C 00400CEC 44050B0C */  jal        func_002C1510
+    /* 300E6C 00400CEC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 300E70 00400CF0 20000524 */   addiu     $a1, $zero, 0x20
     /* 300E74 00400CF4 26006382 */  lb         $v1, 0x26($s3)
     /* 300E78 00400CF8 0B006228 */  slti       $v0, $v1, 0xB

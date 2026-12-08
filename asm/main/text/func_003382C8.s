@@ -22,7 +22,7 @@ glabel func_003382C8
     /* 23846C 003382EC 2000BFFF */  sd         $ra, 0x20($sp)
     /* 238470 003382F0 2D202002 */  daddu      $a0, $s1, $zero
     /* 238474 003382F4 03000524 */  addiu      $a1, $zero, 0x3
-    /* 238478 003382F8 B2CA0C0C */  jal        func_00332AC8
+    /* 238478 003382F8 B2CA0C0C */  jal        RwStreamFindChunk
     /* 23847C 003382FC 1000A627 */   addiu     $a2, $sp, 0x10
     /* 238480 00338300 4D004010 */  beqz       $v0, .L00338438
     /* 238484 00338304 1400A38F */   lw        $v1, 0x14($sp)

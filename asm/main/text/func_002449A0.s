@@ -350,7 +350,7 @@ glabel func_002449A0
     /* 144FBC 00244E3C 2400053C */   lui       $a1, %hi(func_00244130)
     /* 144FC0 00244E40 2D200002 */  daddu      $a0, $s0, $zero
     /* 144FC4 00244E44 3041A524 */  addiu      $a1, $a1, %lo(func_00244130)
-    /* 144FC8 00244E48 101A0D0C */  jal        func_00346840
+    /* 144FC8 00244E48 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 144FCC 00244E4C 2D300000 */   daddu     $a2, $zero, $zero
     /* 144FD0 00244E50 01003126 */  addiu      $s1, $s1, 0x1
     /* 144FD4 00244E54 0300222A */  slti       $v0, $s1, 0x3

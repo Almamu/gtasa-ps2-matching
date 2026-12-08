@@ -114,7 +114,7 @@ glabel func_001C5990
     /* C5C78 001C5AF8 34080046 */  c.lt.s     $f1, $f0
     /* C5C7C 001C5AFC 18000045 */  bc1f       .L001C5B60
     /* C5C80 001C5B00 2D202002 */   daddu     $a0, $s1, $zero
-    /* C5C84 001C5B04 80B1050C */  jal        func_0016C600
+    /* C5C84 001C5B04 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* C5C88 001C5B08 00000000 */   nop
     /* C5C8C 001C5B0C 08004010 */  beqz       $v0, .L001C5B30
     /* C5C90 001C5B10 00000000 */   nop

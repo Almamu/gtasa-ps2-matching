@@ -25,7 +25,7 @@ glabel func_0033BDE8
     /* 23BF98 0033BE18 8000B67F */  sq         $s6, 0x80($sp)
     /* 23BF9C 0033BE1C 7000B77F */  sq         $s7, 0x70($sp)
     /* 23BFA0 0033BE20 5000BFFF */  sd         $ra, 0x50($sp)
-    /* 23BFA4 0033BE24 B2CA0C0C */  jal        func_00332AC8
+    /* 23BFA4 0033BE24 B2CA0C0C */  jal        RwStreamFindChunk
     /* 23BFA8 0033BE28 2DF0E000 */   daddu     $fp, $a3, $zero
     /* 23BFAC 0033BE2C 9A004010 */  beqz       $v0, .L0033C098
     /* 23BFB0 0033BE30 4400A38F */   lw        $v1, 0x44($sp)
@@ -60,7 +60,7 @@ glabel func_0033BDE8
     /* 23C024 0033BEA4 7D008214 */  bne        $a0, $v0, .L0033C09C
     /* 23C028 0033BEA8 2D100000 */   daddu     $v0, $zero, $zero
   .L0033BEAC:
-    /* 23C02C 0033BEAC E8180D0C */  jal        func_003463A0
+    /* 23C02C 0033BEAC E8180D0C */  jal        RwTexDictionaryCreate
     /* 23C030 0033BEB0 00000000 */   nop
     /* 23C034 0033BEB4 2D804000 */  daddu      $s0, $v0, $zero
     /* 23C038 0033BEB8 77000012 */  beqz       $s0, .L0033C098
@@ -83,7 +83,7 @@ glabel func_0033BDE8
     /* 23C078 0033BEF8 2D202002 */  daddu      $a0, $s1, $zero
     /* 23C07C 0033BEFC 15000524 */  addiu      $a1, $zero, 0x15
     /* 23C080 0033BF00 4000A627 */  addiu      $a2, $sp, 0x40
-    /* 23C084 0033BF04 B2CA0C0C */  jal        func_00332AC8
+    /* 23C084 0033BF04 B2CA0C0C */  jal        RwStreamFindChunk
     /* 23C088 0033BF08 2D38C003 */   daddu     $a3, $fp, $zero
     /* 23C08C 0033BF0C 35004010 */  beqz       $v0, .L0033BFE4
     /* 23C090 0033BF10 4400A28F */   lw        $v0, 0x44($sp)
@@ -93,9 +93,9 @@ glabel func_0033BDE8
     /* 23C0A0 0033BF20 B000E28E */   lw        $v0, 0xB0($s7)
     /* 23C0A4 0033BF24 C0C4C526 */  addiu      $a1, $s6, %lo(func_0033C4C0)
     /* 23C0A8 0033BF28 2D200002 */  daddu      $a0, $s0, $zero
-    /* 23C0AC 0033BF2C 101A0D0C */  jal        func_00346840
+    /* 23C0AC 0033BF2C 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C0B0 0033BF30 2D300000 */   daddu     $a2, $zero, $zero
-    /* 23C0B4 0033BF34 16190D0C */  jal        func_00346458
+    /* 23C0B4 0033BF34 16190D0C */  jal        RwTexDictionaryDestroy
     /* 23C0B8 0033BF38 2D200002 */   daddu     $a0, $s0, $zero
     /* 23C0BC 0033BF3C 2000B3AF */  sw         $s3, 0x20($sp)
     /* 23C0C0 0033BF40 0080043C */  lui        $a0, (0x80000004 >> 16)
@@ -135,9 +135,9 @@ glabel func_0033BDE8
     /* 23C140 0033BFC0 3400053C */  lui        $a1, %hi(func_0033C4C0)
     /* 23C144 0033BFC4 2D200002 */  daddu      $a0, $s0, $zero
     /* 23C148 0033BFC8 C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
-    /* 23C14C 0033BFCC 101A0D0C */  jal        func_00346840
+    /* 23C14C 0033BFCC 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C150 0033BFD0 2D300000 */   daddu     $a2, $zero, $zero
-    /* 23C154 0033BFD4 16190D0C */  jal        func_00346458
+    /* 23C154 0033BFD4 16190D0C */  jal        RwTexDictionaryDestroy
     /* 23C158 0033BFD8 2D200002 */   daddu     $a0, $s0, $zero
     /* 23C15C 0033BFDC 2F000010 */  b          .L0033C09C
     /* 23C160 0033BFE0 2D100000 */   daddu     $v0, $zero, $zero
@@ -145,9 +145,9 @@ glabel func_0033BDE8
     /* 23C164 0033BFE4 3400053C */  lui        $a1, %hi(func_0033C4C0)
     /* 23C168 0033BFE8 2D200002 */  daddu      $a0, $s0, $zero
     /* 23C16C 0033BFEC C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
-    /* 23C170 0033BFF0 101A0D0C */  jal        func_00346840
+    /* 23C170 0033BFF0 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C174 0033BFF4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 23C178 0033BFF8 16190D0C */  jal        func_00346458
+    /* 23C178 0033BFF8 16190D0C */  jal        RwTexDictionaryDestroy
     /* 23C17C 0033BFFC 2D200002 */   daddu     $a0, $s0, $zero
     /* 23C180 0033C000 26000010 */  b          .L0033C09C
     /* 23C184 0033C004 2D100000 */   daddu     $v0, $zero, $zero
@@ -155,9 +155,9 @@ glabel func_0033BDE8
     /* 23C188 0033C008 3400053C */  lui        $a1, %hi(func_0033C4C0)
     /* 23C18C 0033C00C 2D200002 */  daddu      $a0, $s0, $zero
     /* 23C190 0033C010 C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
-    /* 23C194 0033C014 101A0D0C */  jal        func_00346840
+    /* 23C194 0033C014 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C198 0033C018 2D300000 */   daddu     $a2, $zero, $zero
-    /* 23C19C 0033C01C 16190D0C */  jal        func_00346458
+    /* 23C19C 0033C01C 16190D0C */  jal        RwTexDictionaryDestroy
     /* 23C1A0 0033C020 2D200002 */   daddu     $a0, $s0, $zero
     /* 23C1A4 0033C024 1D000010 */  b          .L0033C09C
     /* 23C1A8 0033C028 2D100000 */   daddu     $v0, $zero, $zero
@@ -165,9 +165,9 @@ glabel func_0033BDE8
     /* 23C1AC 0033C02C 3400053C */  lui        $a1, %hi(func_0033C4C0)
     /* 23C1B0 0033C030 2D200002 */  daddu      $a0, $s0, $zero
     /* 23C1B4 0033C034 C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
-    /* 23C1B8 0033C038 101A0D0C */  jal        func_00346840
+    /* 23C1B8 0033C038 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C1BC 0033C03C 2D300000 */   daddu     $a2, $zero, $zero
-    /* 23C1C0 0033C040 16190D0C */  jal        func_00346458
+    /* 23C1C0 0033C040 16190D0C */  jal        RwTexDictionaryDestroy
     /* 23C1C4 0033C044 2D200002 */   daddu     $a0, $s0, $zero
     /* 23C1C8 0033C048 14000010 */  b          .L0033C09C
     /* 23C1CC 0033C04C 2D100000 */   daddu     $v0, $zero, $zero
@@ -175,9 +175,9 @@ glabel func_0033BDE8
     /* 23C1D0 0033C050 3400053C */  lui        $a1, %hi(func_0033C4C0)
     /* 23C1D4 0033C054 2D200002 */  daddu      $a0, $s0, $zero
     /* 23C1D8 0033C058 C0C4A524 */  addiu      $a1, $a1, %lo(func_0033C4C0)
-    /* 23C1DC 0033C05C 101A0D0C */  jal        func_00346840
+    /* 23C1DC 0033C05C 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C1E0 0033C060 2D300000 */   daddu     $a2, $zero, $zero
-    /* 23C1E4 0033C064 16190D0C */  jal        func_00346458
+    /* 23C1E4 0033C064 16190D0C */  jal        RwTexDictionaryDestroy
     /* 23C1E8 0033C068 2D200002 */   daddu     $a0, $s0, $zero
     /* 23C1EC 0033C06C 0B000010 */  b          .L0033C09C
     /* 23C1F0 0033C070 2D100000 */   daddu     $v0, $zero, $zero

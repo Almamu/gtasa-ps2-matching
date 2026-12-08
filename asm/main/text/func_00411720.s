@@ -179,7 +179,7 @@ glabel func_00411720
     /* 311AF4 00411974 37000524 */  addiu      $a1, $zero, 0x37
     /* 311AF8 00411978 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 311AFC 0041197C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 311B00 00411980 AC81080C */  jal        func_002206B0
+    /* 311B00 00411980 AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 311B04 00411984 2D380000 */   daddu     $a3, $zero, $zero
   .L00411988:
     /* 311B08 00411988 B804058E */  lw         $a1, 0x4B8($s0)

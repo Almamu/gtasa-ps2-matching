@@ -43,10 +43,10 @@ glabel func_00245FF0
     /* 1461E8 00246068 020B0046 */  mul.s      $f12, $f1, $f0
     /* 1461EC 0024606C 9A00B6A3 */  sb         $s6, 0x9A($sp)
     /* 1461F0 00246070 9F00B0A3 */  sb         $s0, 0x9F($sp)
-    /* 1461F4 00246074 D4EC140C */  jal        func_0053B350
+    /* 1461F4 00246074 D4EC140C */  jal        tanf
     /* 1461F8 00246078 9B00B0A3 */   sb        $s0, 0x9B($sp)
     /* 1461FC 0024607C 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 146200 00246080 FC008DC7 */  lwc1       $f13, %gp_rel(D_0066B2EC)($gp)
+    /* 146200 00246080 FC008DC7 */  lwc1       $f13, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 146204 00246084 06030046 */  mov.s      $f12, $f0
     /* 146208 00246088 D447040C */  jal        func_00111F50
     /* 14620C 0024608C 2D280000 */   daddu     $a1, $zero, $zero

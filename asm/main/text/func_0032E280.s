@@ -60,7 +60,7 @@ glabel func_0032E280
     /* 22E4BC 0032E33C 02290446 */  mul.s      $f4, $f5, $f4
     /* 22E4C0 0032E340 82180246 */  mul.s      $f2, $f3, $f2
     /* 22E4C4 0032E344 18100446 */  adda.s     $f2, $f4
-    /* 22E4C8 0032E348 D4CA080C */  jal        func_00232B50
+    /* 22E4C8 0032E348 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22E4CC 0032E34C 1C0D0046 */   madd.s    $f20, $f1, $f0
     /* 22E4D0 0032E350 0C0041C4 */  lwc1       $f1, 0xC($v0)
     /* 22E4D4 0032E354 140040C4 */  lwc1       $f0, 0x14($v0)

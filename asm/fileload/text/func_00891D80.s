@@ -38,7 +38,7 @@ glabel func_00891D80
     /* 4464 00891DE4 0C000324 */  addiu      $v1, $zero, 0xC
     /* 4468 00891DE8 03004314 */  bne        $v0, $v1, .L00891DF8
     /* 446C 00891DEC 2D280002 */   daddu     $a1, $s0, $zero
-    /* 4470 00891DF0 60210F0C */  jal        func_003C8580
+    /* 4470 00891DF0 60210F0C */  jal        LoadCarGenerator__11CFileLoaderFP17CFileCarGeneratori
     /* 4474 00891DF4 5000A427 */   addiu     $a0, $sp, 0x50
   .L00891DF8:
     /* 4478 00891DF8 4000BFDF */  ld         $ra, 0x40($sp)

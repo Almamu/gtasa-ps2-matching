@@ -33,7 +33,7 @@ glabel func_001A3790
     /* A395C 001A37DC C44B060C */  jal        func_00192F10
     /* A3960 001A37E0 2D202002 */   daddu     $a0, $s1, $zero
     /* A3964 001A37E4 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* A3968 001A37E8 D069080C */  jal        func_0021A740
+    /* A3968 001A37E8 D069080C */  jal        ClearPlayerWeaponMode__7CCameraFv
     /* A396C 001A37EC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* A3970 001A37F0 2D280002 */  daddu      $a1, $s0, $zero
   .L001A37F4:
@@ -99,7 +99,7 @@ glabel func_001A3790
     /* A3A58 001A38D8 2A0043A4 */  sh         $v1, 0x2A($v0)
   .L001A38DC:
     /* A3A5C 001A38DC 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* A3A60 001A38E0 D069080C */  jal        func_0021A740
+    /* A3A60 001A38E0 D069080C */  jal        ClearPlayerWeaponMode__7CCameraFv
     /* A3A64 001A38E4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* A3A68 001A38E8 2000BFDF */  ld         $ra, 0x20($sp)
     /* A3A6C 001A38EC 1000B17B */  lq         $s1, 0x10($sp)

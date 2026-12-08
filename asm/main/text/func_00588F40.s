@@ -255,7 +255,7 @@ glabel func_00588F40
     /* 489450 005892D0 5800A4E7 */  swc1       $f4, 0x58($sp)
     /* 489454 005892D4 5400A2E7 */  swc1       $f2, 0x54($sp)
     /* 489458 005892D8 5000A0E7 */  swc1       $f0, 0x50($sp)
-    /* 48945C 005892DC 34F8090C */  jal        func_0027E0D0
+    /* 48945C 005892DC 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 489460 005892E0 0000A0FF */   sd        $zero, 0x0($sp)
     /* 489464 005892E4 2B004010 */  beqz       $v0, .L00589394
     /* 489468 005892E8 00000000 */   nop

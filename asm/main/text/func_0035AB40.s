@@ -18,14 +18,14 @@ glabel func_0035AB40
     /* 25ACD4 0035AB54 74C8848F */  lw         $a0, %gp_rel(D_00667A64)($gp)
     /* 25ACD8 0035AB58 05008050 */  beql       $a0, $zero, .L0035AB70
     /* 25ACDC 0035AB5C 70C8848F */   lw        $a0, %gp_rel(D_00667A60)($gp)
-    /* 25ACE0 0035AB60 E40B0D0C */  jal        func_00342F90
+    /* 25ACE0 0035AB60 E40B0D0C */  jal        RwRasterDestroy
     /* 25ACE4 0035AB64 00000000 */   nop
     /* 25ACE8 0035AB68 74C880AF */  sw         $zero, %gp_rel(D_00667A64)($gp)
     /* 25ACEC 0035AB6C 70C8848F */  lw         $a0, %gp_rel(D_00667A60)($gp)
   .L0035AB70:
     /* 25ACF0 0035AB70 05008010 */  beqz       $a0, .L0035AB88
     /* 25ACF4 0035AB74 2D100002 */   daddu     $v0, $s0, $zero
-    /* 25ACF8 0035AB78 E40B0D0C */  jal        func_00342F90
+    /* 25ACF8 0035AB78 E40B0D0C */  jal        RwRasterDestroy
     /* 25ACFC 0035AB7C 00000000 */   nop
     /* 25AD00 0035AB80 70C880AF */  sw         $zero, %gp_rel(D_00667A60)($gp)
   .L0035AB84:

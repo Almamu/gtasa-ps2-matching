@@ -19,7 +19,7 @@ glabel func_004812C0
     /* 381458 004812D8 2D90A000 */  daddu      $s2, $a1, $zero
     /* 38145C 004812DC 0000B07F */  sq         $s0, 0x0($sp)
     /* 381460 004812E0 0000848C */  lw         $a0, 0x0($a0)
-    /* 381464 004812E4 D057120C */  jal        func_00495F40
+    /* 381464 004812E4 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 381468 004812E8 2D88C000 */   daddu     $s1, $a2, $zero
     /* 38146C 004812EC 0000648E */  lw         $a0, 0x0($s3)
     /* 381470 004812F0 1073060C */  jal        IsPlayer__4CPedCFv

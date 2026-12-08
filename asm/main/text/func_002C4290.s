@@ -101,7 +101,7 @@ glabel func_002C4290
     /* 1C4550 002C43D0 48130B0C */  jal        func_002C4D20
     /* 1C4554 002C43D4 2D206002 */   daddu     $a0, $s3, $zero
     /* 1C4558 002C43D8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1C455C 002C43DC 5072130C */  jal        func_004DC940
+    /* 1C455C 002C43DC 5072130C */  jal        LoadIpls__9CIplStoreF7CVectorb
     /* 1C4560 002C43E0 01000524 */   addiu     $a1, $zero, 0x1
     /* 1C4564 002C43E4 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 1C4568 002C43E8 2D200000 */   daddu     $a0, $zero, $zero

@@ -294,7 +294,7 @@ glabel func_00469AC0
     /* 36A080 00469F00 2801A0E7 */  swc1       $f0, 0x128($sp)
   .L00469F04:
     /* 36A084 00469F04 EC868CC7 */  lwc1       $f12, %gp_rel(D_006638DC)($gp)
-    /* 36A088 00469F08 16ED140C */  jal        func_0053B458
+    /* 36A088 00469F08 16ED140C */  jal        powf
     /* 36A08C 00469F0C 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 36A090 00469F10 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 36A094 00469F14 00208244 */  mtc1       $v0, $f4

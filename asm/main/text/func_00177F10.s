@@ -20,14 +20,14 @@ glabel func_00177F10
     /* 780AC 00177F2C 0000B07F */  sq         $s0, 0x0($sp)
     /* 780B0 00177F30 1800848C */  lw         $a0, 0x18($a0)
     /* 780B4 00177F34 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 780B8 00177F38 F02C0A0C */  jal        func_0028B3C0
+    /* 780B8 00177F38 F02C0A0C */  jal        GetFrameFromId__15CClumpModelInfoFP7RpClumpi
     /* 780BC 00177F3C 2D284002 */   daddu     $a1, $s2, $zero
     /* 780C0 00177F40 2D884000 */  daddu      $s1, $v0, $zero
-    /* 780C4 00177F44 1700053C */  lui        $a1, %hi(func_00177660)
+    /* 780C4 00177F44 1700053C */  lui        $a1, %hi(RemoveObjectsCB__FP8RwObjectPv)
     /* 780C8 00177F48 2D202002 */  daddu      $a0, $s1, $zero
-    /* 780CC 00177F4C 6076A524 */  addiu      $a1, $a1, %lo(func_00177660)
+    /* 780CC 00177F4C 6076A524 */  addiu      $a1, $a1, %lo(RemoveObjectsCB__FP8RwObjectPv)
     /* 780D0 00177F50 5C00A627 */  addiu      $a2, $sp, 0x5C
-    /* 780D4 00177F54 42FC0C0C */  jal        func_0033F108
+    /* 780D4 00177F54 42FC0C0C */  jal        RwFrameForAllObjects
     /* 780D8 00177F58 5C00A0AF */   sw        $zero, 0x5C($sp)
     /* 780DC 00177F5C 1700053C */  lui        $a1, %hi(func_00177710)
     /* 780E0 00177F60 2D202002 */  daddu      $a0, $s1, $zero
@@ -106,7 +106,7 @@ glabel func_00177F10
     /* 781F4 00178074 1700053C */   lui       $a1, %hi(func_00171410)
     /* 781F8 00178078 2D202002 */  daddu      $a0, $s1, $zero
     /* 781FC 0017807C 1014A524 */  addiu      $a1, $a1, %lo(func_00171410)
-    /* 78200 00178080 42FC0C0C */  jal        func_0033F108
+    /* 78200 00178080 42FC0C0C */  jal        RwFrameForAllObjects
     /* 78204 00178084 01000624 */   addiu     $a2, $zero, 0x1
     /* 78208 00178088 1700053C */  lui        $a1, %hi(func_00171480)
     /* 7820C 0017808C 2D202002 */  daddu      $a0, $s1, $zero

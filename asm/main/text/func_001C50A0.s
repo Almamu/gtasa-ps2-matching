@@ -41,7 +41,7 @@ glabel func_001C50A0
   .L001C5110:
     /* C5290 001C5110 05006012 */  beqz       $s3, .L001C5128
     /* C5294 001C5114 2D202002 */   daddu     $a0, $s1, $zero
-    /* C5298 001C5118 70C9080C */  jal        func_002325C0
+    /* C5298 001C5118 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* C529C 001C511C 00000000 */   nop
     /* C52A0 001C5120 00A50046 */  add.s      $f20, $f20, $f0
     /* C52A4 001C5124 00000000 */  nop

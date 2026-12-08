@@ -88,7 +88,7 @@ glabel func_001117A0
     /* 11A34 001118B4 340041E6 */  swc1       $f1, 0x34($s2)
     /* 11A38 001118B8 74D50C0C */  jal        RwMatrixUpdate
     /* 11A3C 001118BC 380040E6 */   swc1      $f0, 0x38($s2)
-    /* 11A40 001118C0 5CFE0C0C */  jal        func_0033F970
+    /* 11A40 001118C0 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 11A44 001118C4 2D204002 */   daddu     $a0, $s2, $zero
     /* 11A48 001118C8 6800043C */  lui        $a0, %hi(pExtraDirectionals)
     /* 11A4C 001118CC 6800033C */  lui        $v1, %hi(D_006795E0)

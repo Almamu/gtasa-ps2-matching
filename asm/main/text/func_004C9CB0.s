@@ -214,11 +214,11 @@ glabel func_004C9CB0
     /* 3CA128 004C9FA8 05000224 */  addiu      $v0, $zero, 0x5
     /* 3CA12C 004C9FAC 09006214 */  bne        $v1, $v0, .L004C9FD4
     /* 3CA130 004C9FB0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3CA134 004C9FB4 D4CA080C */  jal        func_00232B50
+    /* 3CA134 004C9FB4 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3CA138 004C9FB8 00000000 */   nop
     /* 3CA13C 004C9FBC 2C00428C */  lw         $v0, 0x2C($v0)
     /* 3CA140 004C9FC0 00005084 */  lh         $s0, 0x0($v0)
-    /* 3CA144 004C9FC4 D4CA080C */  jal        func_00232B50
+    /* 3CA144 004C9FC4 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3CA148 004C9FC8 2D202002 */   daddu     $a0, $s1, $zero
     /* 3CA14C 004C9FCC 2C00428C */  lw         $v0, 0x2C($v0)
     /* 3CA150 004C9FD0 000040A4 */  sh         $zero, 0x0($v0)
@@ -236,7 +236,7 @@ glabel func_004C9CB0
   .L004C9FFC:
     /* 3CA17C 004C9FFC 1400228E */  lw         $v0, 0x14($s1)
     /* 3CA180 004CA000 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3CA184 004CA004 D4CA080C */  jal        func_00232B50
+    /* 3CA184 004CA004 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3CA188 004CA008 C000A2AF */   sw        $v0, 0xC0($sp)
     /* 3CA18C 004CA00C D000A48F */  lw         $a0, 0xD0($sp)
     /* 3CA190 004CA010 7200083C */  lui        $t0, %hi(D_00727680)
@@ -267,7 +267,7 @@ glabel func_004C9CB0
     /* 3CA1F0 004CA070 00004128 */  slti       $at, $v0, 0x0
     /* 3CA1F4 004CA074 05002014 */  bnez       $at, .L004CA08C
     /* 3CA1F8 004CA078 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3CA1FC 004CA07C D4CA080C */  jal        func_00232B50
+    /* 3CA1FC 004CA07C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3CA200 004CA080 00000000 */   nop
     /* 3CA204 004CA084 2C00428C */  lw         $v0, 0x2C($v0)
     /* 3CA208 004CA088 000050A4 */  sh         $s0, 0x0($v0)
@@ -527,7 +527,7 @@ glabel func_004C9CB0
   .L004CA448:
     /* 3CA5C8 004CA448 1400228E */  lw         $v0, 0x14($s1)
     /* 3CA5CC 004CA44C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3CA5D0 004CA450 D4CA080C */  jal        func_00232B50
+    /* 3CA5D0 004CA450 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3CA5D4 004CA454 B000A2AF */   sw        $v0, 0xB0($sp)
     /* 3CA5D8 004CA458 B000A68F */  lw         $a2, 0xB0($sp)
     /* 3CA5DC 004CA45C 8500043C */  lui        $a0, %hi(D_00857C30)
@@ -693,7 +693,7 @@ glabel func_004C9CB0
     /* 3CA840 004CA6C0 00004128 */  slti       $at, $v0, 0x0
     /* 3CA844 004CA6C4 05002014 */  bnez       $at, .L004CA6DC
     /* 3CA848 004CA6C8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3CA84C 004CA6CC D4CA080C */  jal        func_00232B50
+    /* 3CA84C 004CA6CC D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3CA850 004CA6D0 00000000 */   nop
     /* 3CA854 004CA6D4 2C00428C */  lw         $v0, 0x2C($v0)
     /* 3CA858 004CA6D8 000050A4 */  sh         $s0, 0x0($v0)
@@ -712,7 +712,7 @@ glabel func_004C9CB0
     /* 3CA880 004CA700 00004128 */  slti       $at, $v0, 0x0
     /* 3CA884 004CA704 05002014 */  bnez       $at, .L004CA71C
     /* 3CA888 004CA708 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3CA88C 004CA70C D4CA080C */  jal        func_00232B50
+    /* 3CA88C 004CA70C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3CA890 004CA710 00000000 */   nop
     /* 3CA894 004CA714 2C00428C */  lw         $v0, 0x2C($v0)
     /* 3CA898 004CA718 000050A4 */  sh         $s0, 0x0($v0)

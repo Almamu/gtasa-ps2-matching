@@ -18,13 +18,13 @@ glabel func_0088EC20
     /* 12B4 0088EC34 F81EA524 */  addiu      $a1, $a1, %lo(D_008A1EF8)
     /* 12B8 0088EC38 B419090C */  jal        func_002466D0
     /* 12BC 0088EC3C 2D300000 */   daddu     $a2, $zero, $zero
-    /* 12C0 0088EC40 D823090C */  jal        func_00248F60
+    /* 12C0 0088EC40 D823090C */  jal        GetPad__4CPadFi
     /* 12C4 0088EC44 2D200000 */   daddu     $a0, $zero, $zero
     /* 12C8 0088EC48 01000524 */  addiu      $a1, $zero, 0x1
     /* 12CC 0088EC4C 2D204000 */  daddu      $a0, $v0, $zero
     /* 12D0 0088EC50 A81D090C */  jal        func_002476A0
     /* 12D4 0088EC54 2D30A000 */   daddu     $a2, $a1, $zero
-    /* 12D8 0088EC58 D823090C */  jal        func_00248F60
+    /* 12D8 0088EC58 D823090C */  jal        GetPad__4CPadFi
     /* 12DC 0088EC5C 01000424 */   addiu     $a0, $zero, 0x1
     /* 12E0 0088EC60 01000524 */  addiu      $a1, $zero, 0x1
     /* 12E4 0088EC64 2D204000 */  daddu      $a0, $v0, $zero

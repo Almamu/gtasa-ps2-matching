@@ -256,15 +256,15 @@ glabel func_002F28C0
     /* 1F2DFC 002F2C7C 02000146 */  mul.s      $f0, $f0, $f1
     /* 1F2E00 002F2C80 543B040C */  jal        func_0010ED50
     /* 1F2E04 002F2C84 2000A0E6 */   swc1      $f0, 0x20($s5)
-    /* 1F2E08 002F2C88 5CFE0C0C */  jal        func_0033F970
+    /* 1F2E08 002F2C88 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 1F2E0C 002F2C8C 2D206002 */   daddu     $a0, $s3, $zero
     /* 1F2E10 002F2C90 FF000224 */  addiu      $v0, $zero, 0xFF
-    /* 1F2E14 002F2C94 2F00053C */  lui        $a1, %hi(func_002F2710)
+    /* 1F2E14 002F2C94 2F00053C */  lui        $a1, %hi(User3dMarkerAtomicCB__10C3dMarkersFP8RpAtomicPv)
     /* 1F2E18 002F2C98 2F0F82A3 */  sb         $v0, %gp_rel(D_0066C11F)($gp)
     /* 1F2E1C 002F2C9C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1F2E20 002F2CA0 1027A524 */  addiu      $a1, $a1, %lo(func_002F2710)
+    /* 1F2E20 002F2CA0 1027A524 */  addiu      $a1, $a1, %lo(User3dMarkerAtomicCB__10C3dMarkersFP8RpAtomicPv)
     /* 1F2E24 002F2CA4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1F2E28 002F2CA8 2C0F80A3 */  sb         $zero, %gp_rel(D_0066C11C)($gp)
+    /* 1F2E28 002F2CA8 2C0F80A3 */  sb         $zero, %gp_rel(m_user3dMarkerColor__10C3dMarkers)($gp)
     /* 1F2E2C 002F2CAC 2D0F80A3 */  sb         $zero, %gp_rel(D_0066C11D)($gp)
     /* 1F2E30 002F2CB0 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F2E34 002F2CB4 2E0F80A3 */   sb        $zero, %gp_rel(D_0066C11E)($gp)
@@ -307,14 +307,14 @@ glabel func_002F28C0
     /* 1F2EC8 002F2D48 02000146 */  mul.s      $f0, $f0, $f1
     /* 1F2ECC 002F2D4C 543B040C */  jal        func_0010ED50
     /* 1F2ED0 002F2D50 000040E4 */   swc1      $f0, 0x0($v0)
-    /* 1F2ED4 002F2D54 5CFE0C0C */  jal        func_0033F970
+    /* 1F2ED4 002F2D54 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 1F2ED8 002F2D58 2D206002 */   daddu     $a0, $s3, $zero
     /* 1F2EDC 002F2D5C 2000428E */  lw         $v0, 0x20($s2)
-    /* 1F2EE0 002F2D60 2F00053C */  lui        $a1, %hi(func_002F2710)
+    /* 1F2EE0 002F2D60 2F00053C */  lui        $a1, %hi(User3dMarkerAtomicCB__10C3dMarkersFP8RpAtomicPv)
     /* 1F2EE4 002F2D64 2D208002 */  daddu      $a0, $s4, $zero
-    /* 1F2EE8 002F2D68 1027A524 */  addiu      $a1, $a1, %lo(func_002F2710)
+    /* 1F2EE8 002F2D68 1027A524 */  addiu      $a1, $a1, %lo(User3dMarkerAtomicCB__10C3dMarkersFP8RpAtomicPv)
     /* 1F2EEC 002F2D6C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1F2EF0 002F2D70 2C0F82A3 */  sb         $v0, %gp_rel(D_0066C11C)($gp)
+    /* 1F2EF0 002F2D70 2C0F82A3 */  sb         $v0, %gp_rel(m_user3dMarkerColor__10C3dMarkers)($gp)
     /* 1F2EF4 002F2D74 2400428E */  lw         $v0, 0x24($s2)
     /* 1F2EF8 002F2D78 2D0F82A3 */  sb         $v0, %gp_rel(D_0066C11D)($gp)
     /* 1F2EFC 002F2D7C 2800428E */  lw         $v0, 0x28($s2)

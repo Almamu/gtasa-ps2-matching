@@ -40,7 +40,7 @@ glabel func_00890F10
     /* 35F8 00890F78 C812828F */  lw         $v0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 35FC 00890F7C 06004014 */  bnez       $v0, .L00890F98
     /* 3600 00890F80 00040424 */   addiu     $a0, $zero, 0x400
-    /* 3604 00890F84 8006040C */  jal        func_00101A00
+    /* 3604 00890F84 8006040C */  jal        __nwa__FUi
     /* 3608 00890F88 00000000 */   nop
     /* 360C 00890F8C C81282AF */  sw         $v0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3610 00890F90 01001064 */  daddiu     $s0, $zero, 0x1

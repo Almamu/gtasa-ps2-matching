@@ -25,7 +25,7 @@ glabel func_003E12C0
     /* 2E1470 003E12F0 2D880001 */  daddu      $s1, $t0, $zero
     /* 2E1474 003E12F4 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 2E1478 003E12F8 2D802001 */  daddu      $s0, $t1, $zero
-    /* 2E147C 003E12FC 94780F0C */  jal        func_003DE250
+    /* 2E147C 003E12FC 94780F0C */  jal        __ct__6CEventFv
     /* 2E1480 003E1300 06650046 */   mov.s     $f20, $f12
     /* 2E1484 003E1304 6600023C */  lui        $v0, %hi(D_0065E590)
     /* 2E1488 003E1308 90E54224 */  addiu      $v0, $v0, %lo(D_0065E590)

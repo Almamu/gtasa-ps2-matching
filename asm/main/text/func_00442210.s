@@ -25,7 +25,7 @@ glabel func_00442210
     /* 3423C0 00442240 4E000010 */  b          .L0044237C
     /* 3423C4 00442244 2D100000 */   daddu     $v0, $zero, $zero
   .L00442248:
-    /* 3423C8 00442248 D4CA080C */  jal        func_00232B50
+    /* 3423C8 00442248 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3423CC 0044224C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3423D0 00442250 2C00518C */  lw         $s1, 0x2C($v0)
     /* 3423D4 00442254 9000A527 */  addiu      $a1, $sp, 0x90

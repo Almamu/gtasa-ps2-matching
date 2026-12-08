@@ -44,7 +44,7 @@ glabel func_00401800
     /* 3019FC 0040187C 0001A0AF */  sw         $zero, 0x100($sp)
     /* 301A00 00401880 0401A0AF */  sw         $zero, 0x104($sp)
     /* 301A04 00401884 0801A0AF */  sw         $zero, 0x108($sp)
-    /* 301A08 00401888 2043040C */  jal        func_00110C80
+    /* 301A08 00401888 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 301A0C 0040188C 1800848E */   lw        $a0, 0x18($s4)
     /* 301A10 00401890 2DB04000 */  daddu      $s6, $v0, $zero
     /* 301A14 00401894 18000524 */  addiu      $a1, $zero, 0x18
@@ -115,7 +115,7 @@ glabel func_00401800
     /* 301B10 00401990 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 301B14 00401994 2D286002 */  daddu      $a1, $s3, $zero
     /* 301B18 00401998 2D308002 */  daddu      $a2, $s4, $zero
-    /* 301B1C 0040199C 68A90F0C */  jal        func_003EA5A0
+    /* 301B1C 0040199C 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 301B20 004019A0 05000724 */   addiu     $a3, $zero, 0x5
     /* 301B24 004019A4 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 301B28 004019A8 D000A527 */  addiu      $a1, $sp, 0xD0
@@ -143,7 +143,7 @@ glabel func_00401800
     /* 301B78 004019F8 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 301B7C 004019FC 2D286002 */  daddu      $a1, $s3, $zero
     /* 301B80 00401A00 2D308002 */  daddu      $a2, $s4, $zero
-    /* 301B84 00401A04 68A90F0C */  jal        func_003EA5A0
+    /* 301B84 00401A04 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 301B88 00401A08 05000724 */   addiu     $a3, $zero, 0x5
     /* 301B8C 00401A0C 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 301B90 00401A10 B000A527 */  addiu      $a1, $sp, 0xB0

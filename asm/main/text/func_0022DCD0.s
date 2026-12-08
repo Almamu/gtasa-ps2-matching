@@ -104,13 +104,13 @@ glabel func_0022DCD0
     /* 12DFA8 0022DE28 25104300 */  or         $v0, $v0, $v1
     /* 12DFAC 0022DE2C 1F0042A2 */  sb         $v0, 0x1F($s2)
     /* 12DFB0 0022DE30 2800148E */  lw         $s4, 0x28($s0)
-    /* 12DFB4 0022DE34 308F120C */  jal        func_004A3CC0
+    /* 12DFB4 0022DE34 308F120C */  jal        Roadsign_GetNumLinesFromFlags__9C2dEffectF18CRoadsignAttrFlags
     /* 12DFB8 0022DE38 24000486 */   lh        $a0, 0x24($s0)
     /* 12DFBC 0022DE3C 24000486 */  lh         $a0, 0x24($s0)
-    /* 12DFC0 0022DE40 4C8F120C */  jal        func_004A3D30
+    /* 12DFC0 0022DE40 4C8F120C */  jal        Roadsign_GetNumLettersFromFlags__9C2dEffectF18CRoadsignAttrFlags
     /* 12DFC4 0022DE44 FFFF5630 */   andi      $s6, $v0, 0xFFFF
     /* 12DFC8 0022DE48 24000486 */  lh         $a0, 0x24($s0)
-    /* 12DFCC 0022DE4C 688F120C */  jal        func_004A3DA0
+    /* 12DFCC 0022DE4C 688F120C */  jal        Roadsign_GetPaletteIDFromFlags__9C2dEffectF18CRoadsignAttrFlags
     /* 12DFD0 0022DE50 FFFF5730 */   andi      $s7, $v0, 0xFFFF
     /* 12DFD4 0022DE54 10000CC6 */  lwc1       $f12, 0x10($s0)
     /* 12DFD8 0022DE58 2D20C002 */  daddu      $a0, $s6, $zero
@@ -173,7 +173,7 @@ glabel func_0022DCD0
     /* 12E0BC 0022DF3C 6802A227 */  addiu      $v0, $sp, 0x268
     /* 12E0C0 0022DF40 60FC0C0C */  jal        func_0033F180
     /* 12E0C4 0022DF44 000040E4 */   swc1      $f0, 0x0($v0)
-    /* 12E0C8 0022DF48 5CFE0C0C */  jal        func_0033F970
+    /* 12E0C8 0022DF48 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 12E0CC 0022DF4C 2D208002 */   daddu     $a0, $s4, $zero
     /* 12E0D0 0022DF50 75010010 */  b          .L0022E528
     /* 12E0D4 0022DF54 2C0016AE */   sw        $s6, 0x2C($s0)

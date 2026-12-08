@@ -12,7 +12,7 @@ nonmatching func_00891B80, 0x100
 glabel func_00891B80
     /* 4200 00891B80 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 4204 00891B84 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 4208 00891B88 8006040C */  jal        func_00101A00
+    /* 4208 00891B88 8006040C */  jal        __nwa__FUi
     /* 420C 00891B8C BC080424 */   addiu     $a0, $zero, 0x8BC
     /* 4210 00891B90 FC0282AF */  sw         $v0, 0x2FC($gp) /* Failed to symbolize address 0x0066B4EC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 4214 00891B94 2D380000 */  daddu      $a3, $zero, $zero

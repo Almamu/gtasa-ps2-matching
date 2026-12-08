@@ -37,7 +37,7 @@ glabel func_003F6CF0
     /* 2F6ED0 003F6D50 01000324 */  addiu      $v1, $zero, 0x1
     /* 2F6ED4 003F6D54 16008312 */  beq        $s4, $v1, .L003F6DB0
     /* 2F6ED8 003F6D58 0C005226 */   addiu     $s2, $s2, 0xC
-    /* 2F6EDC 003F6D5C D057120C */  jal        func_00495F40
+    /* 2F6EDC 003F6D5C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 2F6EE0 003F6D60 0000248E */   lw        $a0, 0x0($s1)
     /* 2F6EE4 003F6D64 02004010 */  beqz       $v0, .L003F6D70
     /* 2F6EE8 003F6D68 00000000 */   nop

@@ -109,7 +109,7 @@ glabel func_003D5C40
     /* 2D5F3C 003D5DBC 00000000 */  nop
   .L003D5DC0:
     /* 2D5F40 003D5DC0 1B004282 */  lb         $v0, 0x1B($s2)
-    /* 2D5F44 003D5DC4 8006040C */  jal        func_00101A00
+    /* 2D5F44 003D5DC4 8006040C */  jal        __nwa__FUi
     /* 2D5F48 003D5DC8 80200200 */   sll       $a0, $v0, 2
     /* 2D5F4C 003D5DCC 780062AE */  sw         $v0, 0x78($s3)
     /* 2D5F50 003D5DD0 1B004282 */  lb         $v0, 0x1B($s2)

@@ -72,7 +72,7 @@ glabel func_001FAF00
     /* FB154 001FAFD4 00088244 */  mtc1       $v0, $f1
     /* FB158 001FAFD8 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* FB15C 001FAFDC 20008046 */  cvt.s.w    $f0, $f0
-    /* FB160 001FAFE0 3869080C */  jal        func_0021A4E0
+    /* FB160 001FAFE0 3869080C */  jal        CamShakeNoPos__FP7CCameraf
     /* FB164 001FAFE4 020B0046 */   mul.s     $f12, $f1, $f0
     /* FB168 001FAFE8 17050010 */  b          .L001FC448
     /* FB16C 001FAFEC 2D100000 */   daddu     $v0, $zero, $zero
@@ -1292,7 +1292,7 @@ glabel func_001FAF00
     /* FC2C0 001FC140 06050046 */  mov.s      $f20, $f0
     /* FC2C4 001FC144 00000000 */  nop
   .L001FC148:
-    /* FC2C8 001FC148 70C9080C */  jal        func_002325C0
+    /* FC2C8 001FC148 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* FC2CC 001FC14C 0000248E */   lw        $a0, 0x0($s1)
     /* FC2D0 001FC150 0000238E */  lw         $v1, 0x0($s1)
     /* FC2D4 001FC154 1400628C */  lw         $v0, 0x14($v1)

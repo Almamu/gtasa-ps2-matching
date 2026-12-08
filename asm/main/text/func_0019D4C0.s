@@ -124,7 +124,7 @@ glabel func_0019D4C0
     /* 9D7DC 0019D65C 2E000524 */  addiu      $a1, $zero, 0x2E
     /* 9D7E0 0019D660 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 9D7E4 0019D664 2D300000 */  daddu      $a2, $zero, $zero
-    /* 9D7E8 0019D668 AC81080C */  jal        func_002206B0
+    /* 9D7E8 0019D668 AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 9D7EC 0019D66C 2D380000 */   daddu     $a3, $zero, $zero
     /* 9D7F0 0019D670 21000010 */  b          .L0019D6F8
     /* 9D7F4 0019D674 2D206002 */   daddu     $a0, $s3, $zero
@@ -144,7 +144,7 @@ glabel func_0019D4C0
     /* 9D828 0019D6A8 41000524 */  addiu      $a1, $zero, 0x41
     /* 9D82C 0019D6AC 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 9D830 0019D6B0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 9D834 0019D6B4 AC81080C */  jal        func_002206B0
+    /* 9D834 0019D6B4 AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 9D838 0019D6B8 2D380000 */   daddu     $a3, $zero, $zero
     /* 9D83C 0019D6BC B804658E */  lw         $a1, 0x4B8($s3)
     /* 9D840 0019D6C0 F7FF0224 */  addiu      $v0, $zero, -0x9
@@ -159,7 +159,7 @@ glabel func_0019D4C0
     /* 9D860 0019D6E0 2D000524 */  addiu      $a1, $zero, 0x2D
     /* 9D864 0019D6E4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 9D868 0019D6E8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 9D86C 0019D6EC AC81080C */  jal        func_002206B0
+    /* 9D86C 0019D6EC AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 9D870 0019D6F0 2D380000 */   daddu     $a3, $zero, $zero
   .L0019D6F4:
     /* 9D874 0019D6F4 2D206002 */  daddu      $a0, $s3, $zero

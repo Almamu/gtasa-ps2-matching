@@ -17,7 +17,7 @@ glabel func_00484C20
     /* 384DB0 00484C30 2D988000 */  daddu      $s3, $a0, $zero
     /* 384DB4 00484C34 1000B17F */  sq         $s1, 0x10($sp)
     /* 384DB8 00484C38 28000424 */  addiu      $a0, $zero, 0x28
-    /* 384DBC 00484C3C B0780F0C */  jal        func_003DE2C0
+    /* 384DBC 00484C3C B0780F0C */  jal        __nw__6CEventFUi
     /* 384DC0 00484C40 0000B07F */   sq        $s0, 0x0($sp)
     /* 384DC4 00484C44 22004010 */  beqz       $v0, .L00484CD0
     /* 384DC8 00484C48 2D884000 */   daddu     $s1, $v0, $zero

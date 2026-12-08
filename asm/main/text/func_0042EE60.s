@@ -81,7 +81,7 @@ glabel func_0042EE60
     /* 32F0EC 0042EF6C 2D300000 */  daddu      $a2, $zero, $zero
     /* 32F0F0 0042EF70 5000A0AF */  sw         $zero, 0x50($sp)
     /* 32F0F4 0042EF74 5400A0AF */  sw         $zero, 0x54($sp)
-    /* 32F0F8 0042EF78 D80A110C */  jal        func_00442B60
+    /* 32F0F8 0042EF78 D80A110C */  jal        __ct__28CTaskUtilityLineUpPedWithCarFRC7CVectoriii
     /* 32F0FC 0042EF7C 5800A0AF */   sw        $zero, 0x58($sp)
   .L0042EF80:
     /* 32F100 0042EF80 100042AE */  sw         $v0, 0x10($s2)

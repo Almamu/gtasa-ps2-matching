@@ -35,7 +35,7 @@ glabel func_00319DC0
     /* 219F94 00319E14 00000000 */   nop
     /* 219F98 00319E18 2D204000 */  daddu      $a0, $v0, $zero
   .L00319E1C:
-    /* 219F9C 00319E1C D823090C */  jal        func_00248F60
+    /* 219F9C 00319E1C D823090C */  jal        GetPad__4CPadFi
     /* 219FA0 00319E20 00000000 */   nop
     /* 219FA4 00319E24 26004384 */  lh         $v1, 0x26($v0)
     /* 219FA8 00319E28 2B180300 */  sltu       $v1, $zero, $v1

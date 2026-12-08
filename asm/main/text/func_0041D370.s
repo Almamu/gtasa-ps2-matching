@@ -25,9 +25,9 @@ glabel func_0041D370
     /* 31D520 0041D3A0 0100422C */  sltiu      $v0, $v0, 0x1
   .L0041D3A4:
     /* 31D524 0041D3A4 05004010 */  beqz       $v0, .L0041D3BC
-    /* 31D528 0041D3A8 8400043C */   lui       $a0, %hi(D_00840600)
+    /* 31D528 0041D3A8 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 31D52C 0041D3AC 02000524 */  addiu      $a1, $zero, 0x2
-    /* 31D530 0041D3B0 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 31D530 0041D3B0 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 31D534 0041D3B4 4410120C */  jal        func_00484110
     /* 31D538 0041D3B8 2D302002 */   daddu     $a2, $s1, $zero
   .L0041D3BC:

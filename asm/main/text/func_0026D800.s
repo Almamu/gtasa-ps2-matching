@@ -99,7 +99,7 @@ glabel StreamRadarSections__6CRadarFii
     /* 16DAB8 0026D938 04008310 */  beq        $a0, $v1, .L0026D94C
     /* 16DABC 0026D93C 00000000 */   nop
     /* 16DAC0 0026D940 E83A8424 */  addiu      $a0, $a0, 0x3AE8
-    /* 16DAC4 0026D944 44050B0C */  jal        func_002C1510
+    /* 16DAC4 0026D944 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 16DAC8 0026D948 28000524 */   addiu     $a1, $zero, 0x28
   .L0026D94C:
     /* 16DACC 0026D94C 01001026 */  addiu      $s0, $s0, 0x1

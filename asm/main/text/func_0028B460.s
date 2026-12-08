@@ -26,9 +26,9 @@ glabel func_0028B460
     /* 18B610 0028B490 0F006014 */  bnez       $v1, .L0028B4D0
     /* 18B614 0028B494 00000000 */   nop
     /* 18B618 0028B498 000000AE */  sw         $zero, 0x0($s0)
-    /* 18B61C 0028B49C 2900053C */  lui        $a1, %hi(func_0028B240)
+    /* 18B61C 0028B49C 2900053C */  lui        $a1, %hi(FindFrameFromNameWithoutIdCB__15CClumpModelInfoFP7RwFramePv)
     /* 18B620 0028B4A0 0000228E */  lw         $v0, 0x0($s1)
-    /* 18B624 0028B4A4 40B2A524 */  addiu      $a1, $a1, %lo(func_0028B240)
+    /* 18B624 0028B4A4 40B2A524 */  addiu      $a1, $a1, %lo(FindFrameFromNameWithoutIdCB__15CClumpModelInfoFP7RwFramePv)
     /* 18B628 0028B4A8 4800A2AF */  sw         $v0, 0x48($sp)
     /* 18B62C 0028B4AC 1C00428E */  lw         $v0, 0x1C($s2)
     /* 18B630 0028B4B0 0400448C */  lw         $a0, 0x4($v0)

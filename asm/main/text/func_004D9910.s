@@ -25,11 +25,11 @@ glabel func_004D9910
     /* 3D9AC0 004D9940 6600023C */  lui        $v0, %hi(D_00662650)
     /* 3D9AC4 004D9944 50264224 */  addiu      $v0, $v0, %lo(D_00662650)
     /* 3D9AC8 004D9948 000022AE */  sw         $v0, 0x0($s1)
-    /* 3D9ACC 004D994C 2043040C */  jal        func_00110C80
+    /* 3D9ACC 004D994C 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3D9AD0 004D9950 1800848E */   lw        $a0, 0x18($s4)
     /* 3D9AD4 004D9954 2D904000 */  daddu      $s2, $v0, $zero
     /* 3D9AD8 004D9958 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3D9ADC 004D995C 28BD080C */  jal        func_0022F4A0
+    /* 3D9ADC 004D995C 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 3D9AE0 004D9960 780134AE */   sw        $s4, 0x178($s1)
     /* 3D9AE4 004D9964 06006012 */  beqz       $s3, .L004D9980
     /* 3D9AE8 004D9968 2D204002 */   daddu     $a0, $s2, $zero

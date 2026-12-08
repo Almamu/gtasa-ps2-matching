@@ -15,7 +15,7 @@ glabel GetFirstObject__FP7RwFrame
     /* 10908 00110788 0000BFFF */  sd         $ra, 0x0($sp)
     /* 1090C 0011078C 7007A524 */  addiu      $a1, $a1, %lo(func_00110770)
     /* 10910 00110790 1C00A627 */  addiu      $a2, $sp, 0x1C
-    /* 10914 00110794 42FC0C0C */  jal        func_0033F108
+    /* 10914 00110794 42FC0C0C */  jal        RwFrameForAllObjects
     /* 10918 00110798 1C00A0AF */   sw        $zero, 0x1C($sp)
     /* 1091C 0011079C 1C00A28F */  lw         $v0, 0x1C($sp)
     /* 10920 001107A0 0000BFDF */  ld         $ra, 0x0($sp)

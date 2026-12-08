@@ -19,16 +19,16 @@ glabel func_00495090
     /* 395228 004950A8 2D90C000 */  daddu      $s2, $a2, $zero
     /* 39522C 004950AC 0000B07F */  sq         $s0, 0x0($sp)
     /* 395230 004950B0 1C000424 */  addiu      $a0, $zero, 0x1C
-    /* 395234 004950B4 B0780F0C */  jal        func_003DE2C0
+    /* 395234 004950B4 B0780F0C */  jal        __nw__6CEventFUi
     /* 395238 004950B8 2D80A000 */   daddu     $s0, $a1, $zero
     /* 39523C 004950BC 08004010 */  beqz       $v0, .L004950E0
     /* 395240 004950C0 2D884000 */   daddu     $s1, $v0, $zero
     /* 395244 004950C4 2D202002 */  daddu      $a0, $s1, $zero
     /* 395248 004950C8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 39524C 004950CC F4AD0F0C */  jal        func_003EB7D0
+    /* 39524C 004950CC F4AD0F0C */  jal        __ct__26CEventPlayerCommandToGroupFiP4CPed
     /* 395250 004950D0 2D304002 */   daddu     $a2, $s2, $zero
-    /* 395254 004950D4 6600023C */  lui        $v0, %hi(D_0065BDC0)
-    /* 395258 004950D8 C0BD4224 */  addiu      $v0, $v0, %lo(D_0065BDC0)
+    /* 395254 004950D4 6600023C */  lui        $v0, %hi(__vt__32CEventPlayerCommandToGroupAttack)
+    /* 395258 004950D8 C0BD4224 */  addiu      $v0, $v0, %lo(__vt__32CEventPlayerCommandToGroupAttack)
     /* 39525C 004950DC 000022AE */  sw         $v0, 0x0($s1)
   .L004950E0:
     /* 395260 004950E0 2D302002 */  daddu      $a2, $s1, $zero

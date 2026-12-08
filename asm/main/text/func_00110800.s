@@ -15,7 +15,7 @@ glabel func_00110800
     /* 10988 00110808 0000BFFF */  sd         $ra, 0x0($sp)
     /* 1098C 0011080C F007A524 */  addiu      $a1, $a1, %lo(func_001107F0)
     /* 10990 00110810 1C00A627 */  addiu      $a2, $sp, 0x1C
-    /* 10994 00110814 101A0D0C */  jal        func_00346840
+    /* 10994 00110814 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 10998 00110818 1C00A0AF */   sw        $zero, 0x1C($sp)
     /* 1099C 0011081C 1C00A28F */  lw         $v0, 0x1C($sp)
     /* 109A0 00110820 0000BFDF */  ld         $ra, 0x0($sp)

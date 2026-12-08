@@ -1009,7 +1009,7 @@ glabel SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVecto
     /* 1FEE88 002FED08 7041023C */  lui        $v0, (0x41700000 >> 16)
     /* 1FEE8C 002FED0C 0800A0FF */  sd         $zero, 0x8($sp)
     /* 1FEE90 002FED10 00808244 */  mtc1       $v0, $f16
-    /* 1FEE94 002FED14 2401858F */  lw         $a1, %gp_rel(D_0066B314)($gp)
+    /* 1FEE94 002FED14 2401858F */  lw         $a1, %gp_rel(gpShadowExplosionTex)($gp)
     /* 1FEE98 002FED18 F004ACC7 */  lwc1       $f12, 0x4F0($sp)
     /* 1FEE9C 002FED1C F404ADC7 */  lwc1       $f13, 0x4F4($sp)
     /* 1FEEA0 002FED20 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -1018,7 +1018,7 @@ glabel SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVecto
     /* 1FEEAC 002FED2C E404AFC7 */  lwc1       $f15, 0x4E4($sp)
     /* 1FEEB0 002FED30 0005A627 */  addiu      $a2, $sp, 0x500
     /* 1FEEB4 002FED34 00888244 */  mtc1       $v0, $f17
-    /* 1FEEB8 002FED38 7450040C */  jal        func_001141D0
+    /* 1FEEB8 002FED38 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
     /* 1FEEBC 002FED3C 01000B24 */   addiu     $t3, $zero, 0x1
   .L002FED40:
     /* 1FEEC0 002FED40 C000BFDF */  ld         $ra, 0xC0($sp)

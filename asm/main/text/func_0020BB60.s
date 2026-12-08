@@ -118,12 +118,12 @@ glabel func_0020BB60
     /* 10BE6C 0020BCEC 2D200000 */   daddu     $a0, $zero, $zero
     /* 10BE70 0020BCF0 0CA283E7 */  swc1       $f3, %gp_rel(D_006653FC)($gp)
   .L0020BCF4:
-    /* 10BE74 0020BCF4 D823090C */  jal        func_00248F60
+    /* 10BE74 0020BCF4 D823090C */  jal        GetPad__4CPadFi
     /* 10BE78 0020BCF8 00000000 */   nop
     /* 10BE7C 0020BCFC 0A004284 */  lh         $v0, 0xA($v0)
     /* 10BE80 0020BD00 2F004014 */  bnez       $v0, .L0020BDC0
     /* 10BE84 0020BD04 2D200000 */   daddu     $a0, $zero, $zero
-    /* 10BE88 0020BD08 D823090C */  jal        func_00248F60
+    /* 10BE88 0020BD08 D823090C */  jal        GetPad__4CPadFi
     /* 10BE8C 0020BD0C 00000000 */   nop
     /* 10BE90 0020BD10 0E004284 */  lh         $v0, 0xE($v0)
     /* 10BE94 0020BD14 2A004014 */  bnez       $v0, .L0020BDC0
@@ -353,7 +353,7 @@ glabel func_0020BB60
     /* 10C1E8 0020C068 9800A2E7 */  swc1       $f2, 0x98($sp)
     /* 10C1EC 0020C06C 9400A1E7 */  swc1       $f1, 0x94($sp)
     /* 10C1F0 0020C070 9000A0E7 */  swc1       $f0, 0x90($sp)
-    /* 10C1F4 0020C074 34F8090C */  jal        func_0027E0D0
+    /* 10C1F4 0020C074 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 10C1F8 0020C078 0000A0FF */   sd        $zero, 0x0($sp)
     /* 10C1FC 0020C07C 13004014 */  bnez       $v0, .L0020C0CC
     /* 10C200 0020C080 00000000 */   nop
@@ -500,7 +500,7 @@ glabel func_0020BB60
     /* 10C418 0020C298 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10C41C 0020C29C 00080644 */  mfc1       $a2, $f1
     /* 10C420 0020C2A0 00000744 */  mfc1       $a3, $f0
-    /* 10C424 0020C2A4 9C81080C */  jal        func_00220670
+    /* 10C424 0020C2A4 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 10C428 0020C2A8 02000924 */   addiu     $t1, $zero, 0x2
     /* 10C42C 0020C2AC 0D000010 */  b          .L0020C2E4
     /* 10C430 0020C2B0 0A0020A2 */   sb        $zero, 0xA($s1)
@@ -514,7 +514,7 @@ glabel func_0020BB60
     /* 10C44C 0020C2CC 00000644 */  mfc1       $a2, $f0
     /* 10C450 0020C2D0 24200046 */  .word      0x46002024                    # cvt.w.s    $f0, $f4 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10C454 0020C2D4 00000744 */  mfc1       $a3, $f0
-    /* 10C458 0020C2D8 9C81080C */  jal        func_00220670
+    /* 10C458 0020C2D8 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 10C45C 0020C2DC 02000924 */   addiu     $t1, $zero, 0x2
   .L0020C2E0:
     /* 10C460 0020C2E0 0A0020A2 */  sb         $zero, 0xA($s1)

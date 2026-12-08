@@ -152,7 +152,7 @@ glabel func_004C3F00
     /* 3C4280 004C4100 D000A0AF */  sw         $zero, 0xD0($sp)
     /* 3C4284 004C4104 2D206002 */  daddu      $a0, $s3, $zero
     /* 3C4288 004C4108 D400A0AF */  sw         $zero, 0xD4($sp)
-    /* 3C428C 004C410C 987B0F0C */  jal        func_003DEE60
+    /* 3C428C 004C410C 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 3C4290 004C4110 D800A0AF */   sw        $zero, 0xD8($sp)
     /* 3C4294 004C4114 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 3C4298 004C4118 A400B227 */  addiu      $s2, $sp, 0xA4
@@ -217,7 +217,7 @@ glabel func_004C3F00
     /* 3C4374 004C41F4 00000000 */   nop
   .L004C41F8:
     /* 3C4378 004C41F8 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 3C437C 004C41FC AC7B0F0C */  jal        func_003DEEB0
+    /* 3C437C 004C41FC AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 3C4380 004C4200 2D280000 */   daddu     $a1, $zero, $zero
     /* 3C4384 004C4204 B8000010 */  b          .L004C44E8
     /* 3C4388 004C4208 00000000 */   nop
@@ -342,7 +342,7 @@ glabel func_004C3F00
     /* 3C4534 004C43B4 C000A0AF */  sw         $zero, 0xC0($sp)
     /* 3C4538 004C43B8 2D206002 */  daddu      $a0, $s3, $zero
     /* 3C453C 004C43BC C400A0AF */  sw         $zero, 0xC4($sp)
-    /* 3C4540 004C43C0 987B0F0C */  jal        func_003DEE60
+    /* 3C4540 004C43C0 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 3C4544 004C43C4 C800A0AF */   sw        $zero, 0xC8($sp)
     /* 3C4548 004C43C8 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 3C454C 004C43CC 7400B227 */  addiu      $s2, $sp, 0x74
@@ -407,7 +407,7 @@ glabel func_004C3F00
     /* 3C4628 004C44A8 00000000 */   nop
   .L004C44AC:
     /* 3C462C 004C44AC 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 3C4630 004C44B0 AC7B0F0C */  jal        func_003DEEB0
+    /* 3C4630 004C44B0 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 3C4634 004C44B4 2D280000 */   daddu     $a1, $zero, $zero
     /* 3C4638 004C44B8 0B000010 */  b          .L004C44E8
     /* 3C463C 004C44BC 00000000 */   nop

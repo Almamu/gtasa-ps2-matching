@@ -11,9 +11,9 @@ nonmatching func_002F2350, 0x158
 
 glabel func_002F2350
     /* 1F24D0 002F2350 B0FFBD27 */  addiu      $sp, $sp, -0x50
-    /* 1F24D4 002F2354 8200033C */  lui        $v1, %hi(D_0081AED0)
+    /* 1F24D4 002F2354 8200033C */  lui        $v1, %hi(ms_user3dMarkers__10C3dMarkers)
     /* 1F24D8 002F2358 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 1F24DC 002F235C D0AE6324 */  addiu      $v1, $v1, %lo(D_0081AED0)
+    /* 1F24DC 002F235C D0AE6324 */  addiu      $v1, $v1, %lo(ms_user3dMarkers__10C3dMarkers)
     /* 1F24E0 002F2360 2000B27F */  sq         $s2, 0x20($sp)
     /* 1F24E4 002F2364 1000B17F */  sq         $s1, 0x10($sp)
     /* 1F24E8 002F2368 2D908000 */  daddu      $s2, $a0, $zero
@@ -88,8 +88,8 @@ glabel func_002F2350
     /* 1F25EC 002F246C 01000424 */  addiu      $a0, $zero, 0x1
     /* 1F25F0 002F2470 21287000 */  addu       $a1, $v1, $s0
     /* 1F25F4 002F2474 2D102002 */  daddu      $v0, $s1, $zero
-    /* 1F25F8 002F2478 8200033C */  lui        $v1, %hi(D_0081AED0)
-    /* 1F25FC 002F247C D0AE6324 */  addiu      $v1, $v1, %lo(D_0081AED0)
+    /* 1F25F8 002F2478 8200033C */  lui        $v1, %hi(ms_user3dMarkers__10C3dMarkers)
+    /* 1F25FC 002F247C D0AE6324 */  addiu      $v1, $v1, %lo(ms_user3dMarkers__10C3dMarkers)
     /* 1F2600 002F2480 21187000 */  addu       $v1, $v1, $s0
     /* 1F2604 002F2484 0000A6AC */  sw         $a2, 0x0($a1)
     /* 1F2608 002F2488 000064A0 */  sb         $a0, 0x0($v1)

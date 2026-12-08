@@ -122,7 +122,7 @@ glabel func_001B5290
     /* B55AC 001B542C 0400C1E4 */  swc1       $f1, 0x4($a2)
     /* B55B0 001B5430 0800C0E4 */  swc1       $f0, 0x8($a2)
     /* B55B4 001B5434 00808244 */  mtc1       $v0, $f16
-    /* B55B8 001B5438 1801858F */  lw         $a1, %gp_rel(D_0066B308)($gp)
+    /* B55B8 001B5438 1801858F */  lw         $a1, %gp_rel(gpShadowHeliTex)($gp)
     /* B55BC 001B543C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* B55C0 001B5440 00888244 */  mtc1       $v0, $f17
     /* B55C4 001B5444 584D040C */  jal        func_00113560
@@ -167,7 +167,7 @@ glabel func_001B5290
     /* B5650 001B54D0 3800A0E7 */  swc1       $f0, 0x38($sp)
     /* B5654 001B54D4 5C01228E */  lw         $v0, 0x15C($s1)
     /* B5658 001B54D8 44004CC4 */  lwc1       $f12, 0x44($v0)
-    /* B565C 001B54DC 308B120C */  jal        func_004A2CC0
+    /* B565C 001B54DC 308B120C */  jal        Add__14BreakManager_cFP7CObjectP5RwV3dfi
     /* B5660 001B54E0 01000724 */   addiu     $a3, $zero, 0x1
     /* B5664 001B54E4 1C002692 */  lbu        $a2, 0x1C($s1)
     /* B5668 001B54E8 01000530 */  andi       $a1, $zero, 0x1

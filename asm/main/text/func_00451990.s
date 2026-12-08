@@ -276,7 +276,7 @@ glabel func_00451990
     /* 351EF0 00451D70 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 351EF4 00451D74 04004424 */   addiu     $a0, $v0, 0x4
     /* 351EF8 00451D78 2D204000 */  daddu      $a0, $v0, $zero
-    /* 351EFC 00451D7C 8016100C */  jal        func_00405A00
+    /* 351EFC 00451D7C 8016100C */  jal        ControlGunMove__17CTaskSimpleUseGunFP9CVector2D
     /* 351F00 00451D80 5800A527 */   addiu     $a1, $sp, 0x58
   .L00451D84:
     /* 351F04 00451D84 2D102002 */  daddu      $v0, $s1, $zero

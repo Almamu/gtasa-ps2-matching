@@ -77,7 +77,7 @@ glabel func_00892220
     /* 4994 00892314 00000146 */  add.s      $f0, $f0, $f1
     /* 4998 00892318 74D50C0C */  jal        RwMatrixUpdate
     /* 499C 0089231C 480020E6 */   swc1      $f0, 0x48($s1)
-    /* 49A0 00892320 5CFE0C0C */  jal        func_0033F970
+    /* 49A0 00892320 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 49A4 00892324 2D202002 */   daddu     $a0, $s1, $zero
     /* 49A8 00892328 E0FC0C0C */  jal        func_0033F380
     /* 49AC 0089232C 2D202002 */   daddu     $a0, $s1, $zero
@@ -111,7 +111,7 @@ glabel func_00892220
     /* 4A10 00892390 0000048E */   lw        $a0, 0x0($s0)
     /* 4A14 00892394 16004010 */  beqz       $v0, .L008923F0
     /* 4A18 00892398 2D202002 */   daddu     $a0, $s1, $zero
-    /* 4A1C 0089239C B041040C */  jal        func_001106C0
+    /* 4A1C 0089239C B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 4A20 008923A0 00000000 */   nop
     /* 4A24 008923A4 1800528C */  lw         $s2, 0x18($v0)
     /* 4A28 008923A8 2D202002 */  daddu      $a0, $s1, $zero

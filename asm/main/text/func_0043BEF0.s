@@ -25,7 +25,7 @@ glabel func_0043BEF0
     /* 33C0A0 0043BF20 1000088E */  lw         $t0, 0x10($s0)
     /* 33C0A4 0043BF24 2000A527 */  addiu      $a1, $sp, 0x20
     /* 33C0A8 0043BF28 2D300000 */  daddu      $a2, $zero, $zero
-    /* 33C0AC 0043BF2C D80A110C */  jal        func_00442B60
+    /* 33C0AC 0043BF2C D80A110C */  jal        __ct__28CTaskUtilityLineUpPedWithCarFRC7CVectoriii
     /* 33C0B0 0043BF30 2D380000 */   daddu     $a3, $zero, $zero
     /* 33C0B4 0043BF34 2D204000 */  daddu      $a0, $v0, $zero
   .L0043BF38:

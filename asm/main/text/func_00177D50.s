@@ -38,7 +38,7 @@ glabel func_00177D50
     /* 77F30 00177DB0 2D206002 */   daddu     $a0, $s3, $zero
     /* 77F34 00177DB4 1800848E */  lw         $a0, 0x18($s4)
     /* 77F38 00177DB8 0400138E */  lw         $s3, 0x4($s0)
-    /* 77F3C 00177DBC 4AE50D0C */  jal        func_00379528
+    /* 77F3C 00177DBC 4AE50D0C */  jal        RpClumpAddAtomic
     /* 77F40 00177DC0 2D280002 */   daddu     $a1, $s0, $zero
     /* 77F44 00177DC4 1D00C012 */  beqz       $s6, .L00177E3C
     /* 77F48 00177DC8 2D284002 */   daddu     $a1, $s2, $zero
@@ -71,7 +71,7 @@ glabel func_00177D50
     /* 77FB4 00177E34 06000010 */  b          .L00177E50
     /* 77FB8 00177E38 FCFF0224 */   addiu     $v0, $zero, -0x4
   .L00177E3C:
-    /* 77FBC 00177E3C D0E40D0C */  jal        func_00379340
+    /* 77FBC 00177E3C D0E40D0C */  jal        RpAtomicSetFrame
     /* 77FC0 00177E40 2D200002 */   daddu     $a0, $s0, $zero
     /* 77FC4 00177E44 C4FE0C0C */  jal        RwFrameDestroy
     /* 77FC8 00177E48 2D206002 */   daddu     $a0, $s3, $zero
@@ -95,7 +95,7 @@ glabel func_00177D50
     /* 78004 00177E84 2900053C */  lui        $a1, %hi(func_0028D920)
     /* 78008 00177E88 1800048E */  lw         $a0, 0x18($s0)
     /* 7800C 00177E8C 20D9A524 */  addiu      $a1, $a1, %lo(func_0028D920)
-    /* 78010 00177E90 FEF10D0C */  jal        func_0037C7F8
+    /* 78010 00177E90 FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 78014 00177E94 8F00A627 */   addiu     $a2, $sp, 0x8F
     /* 78018 00177E98 8F00A293 */  lbu        $v0, 0x8F($sp)
     /* 7801C 00177E9C 07004010 */  beqz       $v0, .L00177EBC

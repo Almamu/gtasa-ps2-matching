@@ -195,7 +195,7 @@ glabel func_0088EEF0
     /* 1810 0088F190 1C0043A0 */  sb         $v1, 0x1C($v0)
     /* 1814 0088F194 2328A900 */  subu       $a1, $a1, $t1
     /* 1818 0088F198 80100500 */  sll        $v0, $a1, 2
-    /* 181C 0088F19C D823090C */  jal        func_00248F60
+    /* 181C 0088F19C D823090C */  jal        GetPad__4CPadFi
     /* 1820 0088F1A0 2180E200 */   addu      $s0, $a3, $v0
     /* 1824 0088F1A4 6E004694 */  lhu        $a2, 0x6E($v0)
     /* 1828 0088F1A8 1C46033C */  lui        $v1, (0x461C4000 >> 16)
@@ -239,7 +239,7 @@ glabel func_0088EEF0
     /* 18B8 0088F238 0411090C */  jal        func_00244410
     /* 18BC 0088F23C 2D200000 */   daddu     $a0, $zero, $zero
   .L0088F240:
-    /* 18C0 0088F240 D823090C */  jal        func_00248F60
+    /* 18C0 0088F240 D823090C */  jal        GetPad__4CPadFi
     /* 18C4 0088F244 2D200000 */   daddu     $a0, $zero, $zero
     /* 18C8 0088F248 2D204000 */  daddu      $a0, $v0, $zero
     /* 18CC 0088F24C 2D280000 */  daddu      $a1, $zero, $zero
@@ -283,7 +283,7 @@ glabel func_0088EEF0
     /* 1960 0088F2E0 21186600 */  addu       $v1, $v1, $a2
     /* 1964 0088F2E4 06006390 */  lbu        $v1, 0x6($v1)
     /* 1968 0088F2E8 24106200 */  and        $v0, $v1, $v0
-    /* 196C 0088F2EC 44050B0C */  jal        func_002C1510
+    /* 196C 0088F2EC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1970 0088F2F0 FF005330 */   andi      $s3, $v0, 0xFF
     /* 1974 0088F2F4 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 1978 0088F2F8 2D200000 */   daddu     $a0, $zero, $zero
@@ -298,7 +298,7 @@ glabel func_0088EEF0
     /* 199C 0088F31C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 19A0 0088F320 01000524 */   addiu     $a1, $zero, 0x1
     /* 19A4 0088F324 1000448C */  lw         $a0, 0x10($v0)
-    /* 19A8 0088F328 44050B0C */  jal        func_002C1510
+    /* 19A8 0088F328 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 19AC 0088F32C 2D280000 */   daddu     $a1, $zero, $zero
     /* 19B0 0088F330 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 19B4 0088F334 2D200000 */   daddu     $a0, $zero, $zero
@@ -360,7 +360,7 @@ glabel func_0088EEF0
     /* 1A78 0088F3F8 7000A427 */   addiu     $a0, $sp, 0x70
     /* 1A7C 0088F3FC 34EE090C */  jal        func_0027B8D0
     /* 1A80 0088F400 00000000 */   nop
-    /* 1A84 0088F404 500D0B0C */  jal        func_002C3540
+    /* 1A84 0088F404 500D0B0C */  jal        ForceLayerToRead__10CStreamingFi
     /* 1A88 0088F408 01000424 */   addiu     $a0, $zero, 0x1
     /* 1A8C 0088F40C 00000000 */  nop
   .L0088F410:

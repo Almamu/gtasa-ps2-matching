@@ -72,7 +72,7 @@ glabel IsEntityEntirelyOutside__7CGarageFP7CEntityf
     /* 1E75B8 002E7438 2D100000 */   daddu     $v0, $zero, $zero
     /* 1E75BC 002E743C 00000000 */  nop
   .L002E7440:
-    /* 1E75C0 002E7440 D4CA080C */  jal        func_00232B50
+    /* 1E75C0 002E7440 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1E75C4 002E7444 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E75C8 002E7448 2C00528C */  lw         $s2, 0x2C($v0)
     /* 1E75CC 002E744C 32004012 */  beqz       $s2, .L002E7518

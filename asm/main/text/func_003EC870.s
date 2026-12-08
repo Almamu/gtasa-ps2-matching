@@ -14,7 +14,7 @@ glabel func_003EC870
     /* 2EC9F4 003EC874 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2EC9F8 003EC878 0000B07F */  sq         $s0, 0x0($sp)
     /* 2EC9FC 003EC87C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2ECA00 003EC880 B0780F0C */  jal        func_003DE2C0
+    /* 2ECA00 003EC880 B0780F0C */  jal        __nw__6CEventFUi
     /* 2ECA04 003EC884 10000424 */   addiu     $a0, $zero, 0x10
     /* 2ECA08 003EC888 05004010 */  beqz       $v0, .L003EC8A0
     /* 2ECA0C 003EC88C 00000000 */   nop

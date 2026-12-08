@@ -47,7 +47,7 @@ SYMBOL = re.compile(r"^[0-9a-f]+ <(\S+)>:$")
 INSN = re.compile(r"^\s*([0-9a-f]+):\s+([0-9a-f]{8})\s")
 RELOC = re.compile(r"^\s*([0-9a-f]+): (R_MIPS_\w+)\s+(\S+)")
 RELOC_MASK = {"R_MIPS_26": 0xFC000000, "R_MIPS_HI16": 0xFFFF0000, "R_MIPS_LO16": 0xFFFF0000,
-              "R_MIPS_GPREL16": 0xFFFF0000}
+              "R_MIPS_GPREL16": 0xFFFF0000, "R_MIPS_LITERAL": 0xFFFF0000}
 AUTO_NAME = re.compile(r"(func|D|jtbl|vu)_[0-9A-F]+$")
 # what splat accepts as a symbol's name: Metrowerks mangles template arguments literally (CLinkList<...>)
 VALID_NAME = re.compile(r"[A-Za-z_$.][A-Za-z0-9_$.]*$")
@@ -107,11 +107,12 @@ class Game:
         starts = sorted(objects)
         self.next_start = {a: b for a, b in zip(starts, starts[1:])}
 
-    def constant_fits(self, addr: int, section: str, body: bytes, size: int) -> bool:
+    def constant_fits(self, addr: int, section: str, body: bytes, size: int, relocs=(), resolve=None) -> bool:
         """a unit's constant or static variable can take the place of the asm file at addr: it starts one, has
         the original's bytes, and ends where it does (up to the next file's alignment, zeros in between)"""
         own = self.data_objects.get(addr)
-        kind = {"data": "rodata"}  # the game's 0x5A2280 region is .data typed rodata (tools/gen-split.py)
+        # the game's 0x5A2280 region is .data typed rodata (tools/gen-split.py); the literal pools are small data
+        kind = {"data": "rodata", "lit4": "sdata", "lit8": "sdata"}
         if own is None or kind.get(own.lstrip("."), own.lstrip(".")) != \
                 kind.get(section.lstrip(".").split(".")[0], section.lstrip(".").split(".")[0]):
             return False
@@ -125,7 +126,18 @@ class Game:
         if own in (".sbss", ".bss"):
             return True  # no bytes to compare
         off = addr - self.image.vram
-        if self.image.data[off:off + size] != body:
+        orig = self.image.data[off:off + size]
+        if relocs:
+            # a jump table's entries (or a pointer): the address of what each relocation names, plus its addend
+            body = bytearray(body)
+            for r_off, r_type, sym in relocs:
+                target = resolve(sym) if resolve else None
+                if r_type != 2 or target is None or r_off + 4 > size:  # R_MIPS_32
+                    return False
+                addend, = struct.unpack_from("<I", body, r_off)
+                struct.pack_into("<I", body, r_off, (target + addend) & 0xFFFFFFFF)
+            body = bytes(body)
+        if orig != body:
             return False
         return not any(self.image.data[end - self.image.vram:nxt - self.image.vram])
 
@@ -133,16 +145,17 @@ class Game:
         return self.words[(addr - TEXT[0]) // 4]
 
     def find(self, name: str, words) -> list[int]:
+        # the whole function: its code, and nothing after it up to the next asm file (not a longer one's start)
         if name in self.known:
             addr = self.known[name]
-            return [addr] if self.matches(addr, words) else []
+            return [addr] if self.matches(addr, words) and self.fits(addr, words) else []
         anchor = next((i for i, (w, m) in enumerate(words) if m == 0xFFFFFFFF and w), None)
         if anchor is None:
             return []
         hits = []
         for pos in self.index.get(words[anchor][0], []):
             addr = TEXT[0] + (pos - anchor) * 4
-            if addr in self.starts and self.matches(addr, words):
+            if addr in self.starts and self.matches(addr, words) and self.fits(addr, words):
                 hits.append(addr)
         return hits
 
@@ -152,14 +165,20 @@ class Game:
             return False
         return all((self.words[start + i] ^ w) & m == 0 for i, (w, m) in enumerate(words))
 
-    def references(self, addr: int, words, relocs, binding, data_syms):
+    def references(self, addr: int, words, relocs, binding, data_syms, funcs=None, seen=None, data_relocs=None,
+                   name=None):
         """(symbol -> address, constant -> address) from the original's relocated fields, or None if something
-        can't be placed: the file's anonymous constants and static variables are placed by address like the
-        rest; sections and static functions aren't"""
+        can't be placed: the file's anonymous constants, static variables and static functions are placed by
+        address like the rest (a static function once its own code is the original's there, and what it
+        references can be placed too); sections aren't"""
+        funcs = funcs or {}
+        self.why = ''
+        seen = set() if seen is None else seen
         out, consts = {}, {}
         for n, (i, kind, sym) in enumerate(relocs):
             local = sym.startswith("@") or binding.get(sym) == "l"
-            if sym.startswith(".") or (local and sym not in data_syms):
+            if sym.startswith(".") or (local and sym not in data_syms and sym not in funcs):
+                self.why = f'{sym}: a section or a local that is neither a constant nor a function'
                 return None
             orig, comp = self.word(addr + 4 * i), words[i][0]
             if kind == "R_MIPS_26":
@@ -169,25 +188,80 @@ class Game:
             elif kind == "R_MIPS_HI16":
                 lo = next((j for j, k, s in relocs[n + 1:] if k == "R_MIPS_LO16" and s == sym), None)
                 if lo is None:
+                    self.why = f'{sym}: %hi without its %lo'
                     return None
                 value = ((orig & 0xFFFF) << 16) + sext16(self.word(addr + 4 * lo) & 0xFFFF)
                 value -= ((comp & 0xFFFF) << 16) + sext16(words[lo][0] & 0xFFFF)
             elif kind == "R_MIPS_LO16":
                 continue  # with its HI16
-            elif kind == "R_MIPS_GPREL16":
+            elif kind in ("R_MIPS_GPREL16", "R_MIPS_LITERAL"):  # LITERAL: a $gp load from the literal pool
                 value = GP + sext16(orig & 0xFFFF) - sext16(comp & 0xFFFF)
             else:
+                self.why = f'{sym}: relocation {kind}'
                 return None
             value &= 0xFFFFFFFF
             target = consts if local else out
             if target.get(sym, value) != value:
+                self.why = f'{sym}: used at two addresses'
                 return None
             target[sym] = value
-        for sym, value in consts.items():
-            _, section, body, size = data_syms[sym]
-            if not self.constant_fits(value, section, body, size):
+        # every %lo and %hi has to agree with the address: a %lo's low half is the address's plus our addend's, and a
+        # %hi's is the high half of that with the %lo using its register (a member at another offset shows here)
+        values = {**out, **consts}
+        for n, (i, kind, sym) in enumerate(relocs):
+            if kind != "R_MIPS_LO16" or sym not in values:
+                continue
+            if (values[sym] + sext16(words[i][0] & 0xFFFF)) & 0xFFFF != self.word(addr + 4 * i) & 0xFFFF:
+                self.why = f'{sym}: a %lo at +0x{4 * i:x} for another address'
                 return None
+        for n, (i, kind, sym) in enumerate(relocs):
+            if kind != "R_MIPS_HI16" or sym not in values:
+                continue
+            rt = (words[i][0] >> 16) & 31
+            lo = next((j for j, k, s2 in relocs[n + 1:] if k == "R_MIPS_LO16" and s2 == sym and
+                       (words[j][0] >> 21) & 31 == rt), None)
+            if lo is None:
+                continue
+            full = values[sym] + ((words[i][0] & 0xFFFF) << 16) + sext16(words[lo][0] & 0xFFFF)
+            if ((full + 0x8000) >> 16) & 0xFFFF != self.word(addr + 4 * i) & 0xFFFF:
+                self.why = f'{sym}: a %hi at +0x{4 * i:x} for another address'
+                return None
+        for sym, value in list(consts.items()):
+            if sym in data_syms:
+                _, section, body, size = data_syms[sym]
+                known = {name: addr, **out, **consts}
+                resolve = lambda s: known.get(s, self.known.get(s))
+                if not self.constant_fits(value, section, body, size, (data_relocs or {}).get(sym, ()), resolve):
+                    self.why = f'{sym}: constant does not fit 0x{value:08X}'
+                    return None
+                continue
+            # a static function: its code at that address, and what it references in turn
+            if sym in seen:
+                continue
+            seen.add(sym)
+            body, body_relocs = funcs[sym]
+            body = trim(body)
+            if value not in self.starts or not self.matches(value, body) or not self.fits(value, body):
+                self.why = f'{sym}: static function is not the code at 0x{value:08X}'
+                return None
+            inner = self.references(value, body, body_relocs, binding, data_syms, funcs, seen, data_relocs, sym)
+            if inner is None:
+                self.why = f'{sym}: ' + self.why
+                return None
+            for table, extra in ((out, inner[0]), (consts, inner[1])):
+                if any(table.get(k, v) != v for k, v in extra.items()):
+                    self.why = f'{sym}: what it references clashes'
+                    return None
+                table.update(extra)
         return out, consts
+
+    def fits(self, addr: int, words) -> bool:
+        """code ends where the asm file at addr does (up to the next one's alignment, nops in between)"""
+        nxt = self.next_start.get(addr)
+        end = addr + 4 * len(words)
+        if nxt is None or end > nxt:
+            return False
+        return all(self.word(a) == 0 for a in range(end, nxt, 4) if TEXT[0] <= a < TEXT[1])
 
 
 def trim(words):
@@ -200,6 +274,7 @@ def trim(words):
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("sources", nargs="*")
+    ap.add_argument("-v", "--verbose", action="store_true", help="say why each function found isn't matched")
     args = ap.parse_args()
     sources = args.sources or sorted(str(p) for p in (ROOT / "src/Game").rglob("*.cpp"))
     sources = [str(Path(s).resolve().relative_to(ROOT)) for s in sources]
@@ -209,11 +284,21 @@ def main() -> None:
     by_addr: dict[int, str] = {a: n for n, a in game.known.items()}
     unit_matches: dict[str, tuple[str, list[str]]] = {}
     skipped = collections.Counter()
+    aliases: dict[str, int] = read_aliases()
+
+    def skip(reason: str, src: str, name: str = "", detail: str = "") -> None:
+        skipped[reason] += 1
+        if args.verbose and name:
+            print(f"  {src}: {name}: {reason}{': ' + detail if detail else ''}")
     # inline copies and template instances other units already place (when only some files are processed)
     claimed: dict[str, str] = {}
+    # constants' addresses: the Metrowerks linker merges files' literal pools (one 1.0f for all), but a file's
+    # constants are its own symbols, so an address is placed by one file
+    const_owner: dict[int, str] = {}
     for unit in build.units("main"):
         if unit["src"] not in sources:
             claimed.update({sym: unit["src"] for sym in unit.get("matched") or []})
+            const_owner.update({a: unit["src"] for a in (unit.get("constants") or {}).values()})
     for src in sources:
         best = None
         flag_sets = list(FLAG_SETS)
@@ -227,6 +312,7 @@ def main() -> None:
                 break
             funcs, binding = functions(obj)
             data_syms = mwobj.data_symbols(obj)
+            data_relocs = mwobj.data_relocations(obj)
             found = []
             for name, (words, relocs) in funcs.items():
                 # global functions, and inline copies and template instances (Metrowerks' binding 13, which
@@ -234,14 +320,16 @@ def main() -> None:
                 if binding.get(name, "g") != "g":
                     continue  # static functions
                 words = trim(words)
-                if len(words) < MIN_WORDS:
+                # a short function's code is in too many places to find, but one whose name is known already (code
+                # calls it) only has to be at its address
+                if not words or (len(words) < MIN_WORDS and name not in game.known):
                     continue
                 hits = game.find(name, words)
                 if len(hits) != 1:
                     continue
-                result = game.references(hits[0], words, relocs, binding, data_syms)
+                result = game.references(hits[0], words, relocs, binding, data_syms, funcs, None, data_relocs, name)
                 if result is None:
-                    skipped["uses a static function, or a constant that doesn't fit"] += 1
+                    skip("uses a constant or static function that doesn't fit", src, name, game.why)
                     continue
                 refs, consts = result
                 found.append((name, hits[0], refs, consts))
@@ -257,33 +345,77 @@ def main() -> None:
             # two copies of a string the compiler pools into one, say) or another constant at the same address
             const_addrs = {a: c for c, a in constants.items()}
             if any(constants.get(c, a) != a or const_addrs.get(a, c) != c for c, a in consts.items()):
-                skipped["a constant another function of the file has elsewhere"] += 1
+                skip("a constant another function of the file has elsewhere", src, name)
+                continue
+            if any(const_owner.get(a, src) != src for a in consts.values()):
+                skip("a constant another file places (a merged literal)", src, name)
                 continue
             if claimed.get(name, src) != src:
-                skipped["an inline copy another file places"] += 1
+                skip("an inline copy another file places", src, name)
                 continue
             proposed = {name: addr, **refs}
             if not all(VALID_NAME.match(n) for n in proposed):
-                skipped["a name splat can't take (template arguments)"] += 1
+                skip("a name splat can't take (template arguments)", src, name)
                 continue
-            if any(names.get(n, a) != a or game.known.get(n, a) != a for n, a in proposed.items()) or \
-                    any(by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a]) for n, a in proposed.items()):
-                skipped["name or address taken differently"] += 1
+            # the Metrowerks linker folds identical functions into one copy (every CPool<...>::Flush is
+            # 0x301870): a function whose address another name already has is an alias of it, which
+            # config/symbol_aliases.auto.txt gives the linker (splat takes one name an address)
+            def folded(n: str, a: int) -> bool:
+                return TEXT[0] <= a < TEXT[1] and names.get(n, game.known.get(n, aliases.get(n, a))) == a and \
+                    by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a])
+            if folded(name, addr):
+                aliases[name] = addr
+                skip("identical code another function places (an alias of it)", src, name, by_addr[addr])
+                continue
+            clash = [f"{n}=0x{a:08X} vs " + (f"0x{names.get(n, game.known.get(n)):08X}"
+                                              if names.get(n, game.known.get(n, a)) != a else f"{by_addr[a]}")
+                     for n, a in proposed.items()
+                     if not folded(n, a) and (names.get(n, a) != a or game.known.get(n, a) != a or
+                                              aliases.get(n, a) != a or
+                                              (by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a])))]
+            if clash:
+                skip("name or address taken differently", src, name, "; ".join(clash[:3]))
                 continue
             for n, a in proposed.items():
+                if folded(n, a):
+                    aliases[n] = a
+                    continue
                 names[n] = a
                 by_addr[a] = n
             accepted.append(name)
             claimed[name] = src
+            const_owner.update({a: src for a in consts.values()})
             constants.update(consts)
         unit_matches[src] = (flags, accepted, defined, constants)
         if accepted:
             print(f"{src} ({flags}): {len(accepted)} of {len(found)} found functions")
 
     write_names(names, game)
+    write_aliases(aliases, names, game)
     write_units(unit_matches)
     total = sum(len(v[1]) for v in unit_matches.values())
     print(f"{total} functions matched in {sum(1 for v in unit_matches.values() if v[1])} files; {len(names)} names; skipped: {dict(skipped)}")
+
+
+ALIASES = ROOT / "config/symbol_aliases.auto.txt"
+
+
+def read_aliases() -> dict[str, int]:
+    out = {}
+    if ALIASES.exists():
+        for l in ALIASES.read_text().splitlines():
+            if m := re.match(r"(\S+) = (0x[0-9A-Fa-f]+);", l):
+                out[m.group(1)] = int(m.group(2), 16)
+    return out
+
+
+def write_aliases(aliases: dict[str, int], names: dict[str, int], game: Game) -> None:
+    """second names of folded functions, for tools/build.py's linker script: not splat's (one name an address)"""
+    keep = {n: a for n, a in aliases.items() if n not in names and n not in game.known}
+    lines = ["// Generated by tools/auto-match.py: the names of functions the Metrowerks linker folded into an identical",
+             "// one, at its address (the linker script assigns them; splat takes one name an address)"]
+    lines += [f"{n} = 0x{a:08X};" for n, a in sorted(keep.items(), key=lambda kv: (kv[1], kv[0]))]
+    ALIASES.write_text("\n".join(lines) + "\n")
 
 
 def write_names(names: dict[str, int], game: Game) -> None:

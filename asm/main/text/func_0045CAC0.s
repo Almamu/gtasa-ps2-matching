@@ -34,7 +34,7 @@ glabel func_0045CAC0
     /* 35CC94 0045CB14 00000000 */   nop
     /* 35CC98 0045CB18 06004010 */  beqz       $v0, .L0045CB34
     /* 35CC9C 0045CB1C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 35CCA0 0045CB20 D823090C */  jal        func_00248F60
+    /* 35CCA0 0045CB20 D823090C */  jal        GetPad__4CPadFi
     /* 35CCA4 0045CB24 00000000 */   nop
     /* 35CCA8 0045CB28 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 35CCAC 0045CB2C 08006334 */  ori        $v1, $v1, 0x8

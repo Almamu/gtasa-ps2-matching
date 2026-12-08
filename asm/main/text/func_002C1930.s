@@ -73,7 +73,7 @@ glabel func_002C1930
     /* 1C1B94 002C1A14 06000224 */  addiu      $v0, $zero, 0x6
     /* 1C1B98 002C1A18 43006214 */  bne        $v1, $v0, .L002C1B28
     /* 1C1B9C 002C1A1C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1C1BA0 002C1A20 683F0B0C */  jal        func_002CFDA0
+    /* 1C1BA0 002C1A20 683F0B0C */  jal        RemoveCarModel__10CStreamingFi
     /* 1C1BA4 002C1A24 00000000 */   nop
     /* 1C1BA8 002C1A28 3F000010 */  b          .L002C1B28
     /* 1C1BAC 002C1A2C 00000000 */   nop
@@ -220,9 +220,9 @@ glabel func_002C1930
     /* 1C1DB4 002C1C34 03000324 */  addiu      $v1, $zero, 0x3
     /* 1C1DB8 002C1C38 07008430 */  andi       $a0, $a0, 0x7
     /* 1C1DBC 002C1C3C 10008314 */  bne        $a0, $v1, .L002C1C80
-    /* 1C1DC0 002C1C40 8000043C */   lui       $a0, %hi(D_007FE820)
+    /* 1C1DC0 002C1C40 8000043C */   lui       $a0, %hi(ms_channel__10CStreaming)
     /* 1C1DC4 002C1C44 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1C1DC8 002C1C48 20E88424 */  addiu      $a0, $a0, %lo(D_007FE820)
+    /* 1C1DC8 002C1C48 20E88424 */  addiu      $a0, $a0, %lo(ms_channel__10CStreaming)
     /* 1C1DCC 002C1C4C 00000000 */  nop
   .L002C1C50:
     /* 1C1DD0 002C1C50 0000838C */  lw         $v1, 0x0($a0)

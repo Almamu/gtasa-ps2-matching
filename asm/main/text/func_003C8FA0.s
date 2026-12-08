@@ -21,7 +21,7 @@ glabel func_003C8FA0
     /* 2C9140 003C8FC0 1800048E */  lw         $a0, 0x18($s0)
     /* 2C9144 003C8FC4 3D00053C */  lui        $a1, %hi(func_003C8DE0)
     /* 2C9148 003C8FC8 E08DA524 */  addiu      $a1, $a1, %lo(func_003C8DE0)
-    /* 2C914C 003C8FCC FEF10D0C */  jal        func_0037C7F8
+    /* 2C914C 003C8FCC FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 2C9150 003C8FD0 2D300000 */   daddu     $a2, $zero, $zero
     /* 2C9154 003C8FD4 2D100002 */  daddu      $v0, $s0, $zero
     /* 2C9158 003C8FD8 1000BFDF */  ld         $ra, 0x10($sp)

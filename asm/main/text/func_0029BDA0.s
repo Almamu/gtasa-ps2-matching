@@ -601,7 +601,7 @@ glabel func_0029BDA0
   .L0029C63C:
     /* 19C7BC 0029C63C 0000A0FF */  sd         $zero, 0x0($sp)
     /* 19C7C0 0029C640 21185200 */  addu       $v1, $v0, $s2
-    /* 19C7C4 0029C644 2401868F */  lw         $a2, %gp_rel(D_0066B314)($gp)
+    /* 19C7C4 0029C644 2401868F */  lw         $a2, %gp_rel(gpShadowExplosionTex)($gp)
     /* 19C7C8 0029C648 C0200300 */  sll        $a0, $v1, 3
     /* 19C7CC 0029C64C 993F023C */  lui        $v0, (0x3F99999A >> 16)
     /* 19C7D0 0029C650 9A994334 */  ori        $v1, $v0, (0x3F99999A & 0xFFFF)

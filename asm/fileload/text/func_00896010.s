@@ -20,7 +20,7 @@ glabel func_00896010
     /* 86AC 0089602C 0000B07F */  sq         $s0, 0x0($sp)
     /* 86B0 00896030 2D888000 */  daddu      $s1, $a0, $zero
     /* 86B4 00896034 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 86B8 00896038 8006040C */  jal        func_00101A00
+    /* 86B8 00896038 8006040C */  jal        __nwa__FUi
     /* 86BC 0089603C 10004424 */   addiu     $a0, $v0, 0x10
     /* 86C0 00896040 2D204000 */  daddu      $a0, $v0, $zero
     /* 86C4 00896044 2D280000 */  daddu      $a1, $zero, $zero

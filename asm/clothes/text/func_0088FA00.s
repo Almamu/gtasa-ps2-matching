@@ -15,7 +15,7 @@ glabel func_0088FA00
     /* 2088 0088FA08 1000B17F */  sq         $s1, 0x10($sp)
     /* 208C 0088FA0C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2090 0088FA10 0400918C */  lw         $s1, 0x4($a0)
-    /* 2094 0088FA14 08100B0C */  jal        func_002C4020
+    /* 2094 0088FA14 08100B0C */  jal        FlushChannels__10CStreamingFv
     /* 2098 0088FA18 2D808000 */   daddu     $s0, $a0, $zero
     /* 209C 0088FA1C 4000A327 */  addiu      $v1, $sp, 0x40
     /* 20A0 0088FA20 08006010 */  beqz       $v1, .L0088FA44
@@ -73,7 +73,7 @@ glabel func_0088FA00
     /* 2164 0088FAE4 2D202002 */   daddu     $a0, $s1, $zero
     /* 2168 0088FAE8 10000524 */  addiu      $a1, $zero, 0x10
     /* 216C 0088FAEC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 2170 0088FAF0 B2CA0C0C */  jal        func_00332AC8
+    /* 2170 0088FAF0 B2CA0C0C */  jal        RwStreamFindChunk
     /* 2174 0088FAF4 2D380000 */   daddu     $a3, $zero, $zero
     /* 2178 0088FAF8 05004010 */  beqz       $v0, .L0088FB10
     /* 217C 0088FAFC 2D202002 */   daddu     $a0, $s1, $zero

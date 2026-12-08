@@ -18,7 +18,7 @@ glabel func_0039B870
     /* 29BA04 0039B884 5800A727 */  addiu      $a3, $sp, 0x58
     /* 29BA08 0039B888 1000B17F */  sq         $s1, 0x10($sp)
     /* 29BA0C 0039B88C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 29BA10 0039B890 B2CA0C0C */  jal        func_00332AC8
+    /* 29BA10 0039B890 B2CA0C0C */  jal        RwStreamFindChunk
     /* 29BA14 0039B894 2D808000 */   daddu     $s0, $a0, $zero
     /* 29BA18 0039B898 03004014 */  bnez       $v0, .L0039B8A8
     /* 29BA1C 0039B89C 00000000 */   nop
@@ -36,7 +36,7 @@ glabel func_0039B870
     /* 29BA48 0039B8C8 2D100000 */   daddu     $v0, $zero, $zero
     /* 29BA4C 0039B8CC 00000000 */  nop
   .L0039B8D0:
-    /* 29BA50 0039B8D0 E8180D0C */  jal        func_003463A0
+    /* 29BA50 0039B8D0 E8180D0C */  jal        RwTexDictionaryCreate
     /* 29BA54 0039B8D4 00000000 */   nop
     /* 29BA58 0039B8D8 2D904000 */  daddu      $s2, $v0, $zero
     /* 29BA5C 0039B8DC 36004016 */  bnez       $s2, .L0039B9B8
@@ -48,7 +48,7 @@ glabel func_0039B870
     /* 29BA70 0039B8F0 2D200002 */  daddu      $a0, $s0, $zero
     /* 29BA74 0039B8F4 15000524 */  addiu      $a1, $zero, 0x15
     /* 29BA78 0039B8F8 5000A627 */  addiu      $a2, $sp, 0x50
-    /* 29BA7C 0039B8FC B2CA0C0C */  jal        func_00332AC8
+    /* 29BA7C 0039B8FC B2CA0C0C */  jal        RwStreamFindChunk
     /* 29BA80 0039B900 4C00A727 */   addiu     $a3, $sp, 0x4C
     /* 29BA84 0039B904 04004014 */  bnez       $v0, .L0039B918
     /* 29BA88 0039B908 2D280000 */   daddu     $a1, $zero, $zero
@@ -80,12 +80,12 @@ glabel func_0039B870
   .L0039B968:
     /* 29BAE8 0039B968 0B00A014 */  bnez       $a1, .L0039B998
     /* 29BAEC 0039B96C 00000000 */   nop
-    /* 29BAF0 0039B970 3A00053C */  lui        $a1, %hi(func_0039B850)
+    /* 29BAF0 0039B970 3A00053C */  lui        $a1, %hi(CreateNextSubTask__23CTaskComplexAvoidEntityFP4CPed)
     /* 29BAF4 0039B974 2D204002 */  daddu      $a0, $s2, $zero
-    /* 29BAF8 0039B978 50B8A524 */  addiu      $a1, $a1, %lo(func_0039B850)
-    /* 29BAFC 0039B97C 101A0D0C */  jal        func_00346840
+    /* 29BAF8 0039B978 50B8A524 */  addiu      $a1, $a1, %lo(CreateNextSubTask__23CTaskComplexAvoidEntityFP4CPed)
+    /* 29BAFC 0039B97C 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 29BB00 0039B980 2D300000 */   daddu     $a2, $zero, $zero
-    /* 29BB04 0039B984 16190D0C */  jal        func_00346458
+    /* 29BB04 0039B984 16190D0C */  jal        RwTexDictionaryDestroy
     /* 29BB08 0039B988 2D204002 */   daddu     $a0, $s2, $zero
     /* 29BB0C 0039B98C 0E000010 */  b          .L0039B9C8
     /* 29BB10 0039B990 2D100000 */   daddu     $v0, $zero, $zero

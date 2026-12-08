@@ -243,8 +243,8 @@ glabel func_002C5970
     /* 1C5E40 002C5CC0 07000010 */  b          .L002C5CE0
     /* 1C5E44 002C5CC4 01000224 */   addiu     $v0, $zero, 0x1
   .L002C5CC8:
-    /* 1C5E48 002C5CC8 8000023C */  lui        $v0, %hi(D_007FEA70)
-    /* 1C5E4C 002C5CCC 70EA4224 */  addiu      $v0, $v0, %lo(D_007FEA70)
+    /* 1C5E48 002C5CC8 8000023C */  lui        $v0, %hi(ms_rwObjectInstances__10CStreaming)
+    /* 1C5E4C 002C5CCC 70EA4224 */  addiu      $v0, $v0, %lo(ms_rwObjectInstances__10CStreaming)
     /* 1C5E50 002C5CD0 3DFF6216 */  bne        $s3, $v0, .L002C59C8
     /* 1C5E54 002C5CD4 00000000 */   nop
     /* 1C5E58 002C5CD8 2D100000 */  daddu      $v0, $zero, $zero

@@ -27,7 +27,7 @@ glabel SetCurrentTxd__9CTxdStoreFi
     /* 201704 00301584 21104300 */  addu       $v0, $v0, $v1
     /* 201708 00301588 0000448C */  lw         $a0, 0x0($v0)
   .L0030158C:
-    /* 20170C 0030158C 081A0D08 */  j          func_00346820
+    /* 20170C 0030158C 081A0D08 */  j          RwTexDictionarySetCurrent
     /* 201710 00301590 00000000 */   nop
 endlabel SetCurrentTxd__9CTxdStoreFi
     /* 201714 00301594 00000000 */  nop

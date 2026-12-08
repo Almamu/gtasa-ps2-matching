@@ -13,11 +13,11 @@ glabel func_00484BB0
     /* 384D30 00484BB0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 384D34 00484BB4 14000424 */  addiu      $a0, $zero, 0x14
     /* 384D38 00484BB8 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 384D3C 00484BBC B0780F0C */  jal        func_003DE2C0
+    /* 384D3C 00484BBC B0780F0C */  jal        __nw__6CEventFUi
     /* 384D40 00484BC0 0000B07F */   sq        $s0, 0x0($sp)
     /* 384D44 00484BC4 06004010 */  beqz       $v0, .L00484BE0
     /* 384D48 00484BC8 2D804000 */   daddu     $s0, $v0, $zero
-    /* 384D4C 00484BCC 987B0F0C */  jal        func_003DEE60
+    /* 384D4C 00484BCC 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 384D50 00484BD0 2D200002 */   daddu     $a0, $s0, $zero
     /* 384D54 00484BD4 6600023C */  lui        $v0, %hi(D_00661CF0)
     /* 384D58 00484BD8 F01C4224 */  addiu      $v0, $v0, %lo(D_00661CF0)

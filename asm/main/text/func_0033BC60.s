@@ -22,7 +22,7 @@ glabel func_0033BC60
     /* 23BE04 0033BC84 01000224 */  addiu      $v0, $zero, 0x1
     /* 23BE08 0033BC88 3400053C */  lui        $a1, %hi(func_0033C340)
     /* 23BE0C 0033BC8C 0400C2AC */  sw         $v0, 0x4($a2)
-    /* 23BE10 0033BC90 101A0D0C */  jal        func_00346840
+    /* 23BE10 0033BC90 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23BE14 0033BC94 40C3A524 */   addiu     $a1, $a1, %lo(func_0033C340)
     /* 23BE18 0033BC98 2400A38F */  lw         $v1, 0x24($sp)
     /* 23BE1C 0033BC9C 03006014 */  bnez       $v1, .L0033BCAC
@@ -60,7 +60,7 @@ glabel func_0033BC60
     /* 23BE94 0033BD14 D0C3A524 */  addiu      $a1, $a1, %lo(func_0033C3D0)
     /* 23BE98 0033BD18 0000A0A7 */  sh         $zero, 0x0($sp)
     /* 23BE9C 0033BD1C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 23BEA0 0033BD20 101A0D0C */  jal        func_00346840
+    /* 23BEA0 0033BD20 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23BEA4 0033BD24 3000A627 */   addiu     $a2, $sp, 0x30
     /* 23BEA8 0033BD28 3000A38F */  lw         $v1, 0x30($sp)
     /* 23BEAC 0033BD2C FFFF0234 */  ori        $v0, $zero, 0xFFFF
@@ -82,7 +82,7 @@ glabel func_0033BC60
     /* 23BEEC 0033BD6C 2D28A003 */  daddu      $a1, $sp, $zero
     /* 23BEF0 0033BD70 04000624 */  addiu      $a2, $zero, 0x4
     /* 23BEF4 0033BD74 FF006330 */  andi       $v1, $v1, 0xFF
-    /* 23BEF8 0033BD78 36DF0C0C */  jal        func_00337CD8
+    /* 23BEF8 0033BD78 36DF0C0C */  jal        RwStreamWrite
     /* 23BEFC 0033BD7C 0200A3A7 */   sh        $v1, 0x2($sp)
     /* 23BF00 0033BD80 03004014 */  bnez       $v0, .L0033BD90
     /* 23BF04 0033BD84 01000224 */   addiu     $v0, $zero, 0x1
@@ -95,7 +95,7 @@ glabel func_0033BC60
     /* 23BF18 0033BD98 E8C3A524 */  addiu      $a1, $a1, %lo(func_0033C3E8)
     /* 23BF1C 0033BD9C 1000A627 */  addiu      $a2, $sp, 0x10
     /* 23BF20 0033BDA0 1400A2AF */  sw         $v0, 0x14($sp)
-    /* 23BF24 0033BDA4 101A0D0C */  jal        func_00346840
+    /* 23BF24 0033BDA4 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23BF28 0033BDA8 1000B1AF */   sw        $s1, 0x10($sp)
     /* 23BF2C 0033BDAC 6000043C */  lui        $a0, %hi(D_00600418)
     /* 23BF30 0033BDB0 2D282002 */  daddu      $a1, $s1, $zero

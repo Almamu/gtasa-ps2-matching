@@ -35,9 +35,9 @@ glabel func_002969F0
     /* 196BC4 00296A44 4400A0A0 */  sb         $zero, 0x44($a1)
     /* 196BC8 00296A48 F3FF6014 */  bnez       $v1, .L00296A18
     /* 196BCC 00296A4C 5000A524 */   addiu     $a1, $a1, 0x50
-    /* 196BD0 00296A50 7C00043C */  lui        $a0, %hi(D_007BC870)
+    /* 196BD0 00296A50 7C00043C */  lui        $a0, %hi(CarGeneratorArray__17CTheCarGenerators)
     /* 196BD4 00296A54 2D280000 */  daddu      $a1, $zero, $zero
-    /* 196BD8 00296A58 70C88424 */  addiu      $a0, $a0, %lo(D_007BC870)
+    /* 196BD8 00296A58 70C88424 */  addiu      $a0, $a0, %lo(CarGeneratorArray__17CTheCarGenerators)
     /* 196BDC 00296A5C 00000000 */  nop
   .L00296A60:
     /* 196BE0 00296A60 1D0080A0 */  sb         $zero, 0x1D($a0)

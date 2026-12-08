@@ -74,9 +74,9 @@ glabel func_002F98D0
     /* 1F9B40 002F99C0 0000638C */  lw         $v1, 0x0($v1)
     /* 1F9B44 002F99C4 3800A316 */  bne        $s5, $v1, .L002F9AA8
     /* 1F9B48 002F99C8 00000000 */   nop
-    /* 1F9B4C 002F99CC 8200023C */  lui        $v0, %hi(D_00819D20)
+    /* 1F9B4C 002F99CC 8200023C */  lui        $v0, %hi(m_aCheckPtArray__12CCheckpoints)
     /* 1F9B50 002F99D0 FFFF8332 */  andi       $v1, $s4, 0xFFFF
-    /* 1F9B54 002F99D4 209D4224 */  addiu      $v0, $v0, %lo(D_00819D20)
+    /* 1F9B54 002F99D4 209D4224 */  addiu      $v0, $v0, %lo(m_aCheckPtArray__12CCheckpoints)
     /* 1F9B58 002F99D8 21804600 */  addu       $s0, $v0, $a2
     /* 1F9B5C 002F99DC 03000224 */  addiu      $v0, $zero, 0x3
     /* 1F9B60 002F99E0 07006210 */  beq        $v1, $v0, .L002F9A00
@@ -142,9 +142,9 @@ glabel func_002F98D0
   .L002F9AC0:
     /* 1F9C40 002F9AC0 17000016 */  bnez       $s0, .L002F9B20
     /* 1F9C44 002F9AC4 00000000 */   nop
-    /* 1F9C48 002F9AC8 8200063C */  lui        $a2, %hi(D_00819D20)
+    /* 1F9C48 002F9AC8 8200063C */  lui        $a2, %hi(m_aCheckPtArray__12CCheckpoints)
     /* 1F9C4C 002F9ACC 2D100000 */  daddu      $v0, $zero, $zero
-    /* 1F9C50 002F9AD0 209DC624 */  addiu      $a2, $a2, %lo(D_00819D20)
+    /* 1F9C50 002F9AD0 209DC624 */  addiu      $a2, $a2, %lo(m_aCheckPtArray__12CCheckpoints)
     /* 1F9C54 002F9AD4 0E000010 */  b          .L002F9B10
     /* 1F9C58 002F9AD8 01010424 */   addiu     $a0, $zero, 0x101
     /* 1F9C5C 002F9ADC 00000000 */  nop
@@ -170,10 +170,10 @@ glabel func_002F98D0
   .L002F9B20:
     /* 1F9CA0 002F9B20 23000016 */  bnez       $s0, .L002F9BB0
     /* 1F9CA4 002F9B24 00000000 */   nop
-    /* 1F9CA8 002F9B28 8200043C */  lui        $a0, %hi(D_00819D20)
+    /* 1F9CA8 002F9B28 8200043C */  lui        $a0, %hi(m_aCheckPtArray__12CCheckpoints)
     /* 1F9CAC 002F9B2C 8200053C */  lui        $a1, %hi(D_00819D50)
     /* 1F9CB0 002F9B30 2D100000 */  daddu      $v0, $zero, $zero
-    /* 1F9CB4 002F9B34 209D8424 */  addiu      $a0, $a0, %lo(D_00819D20)
+    /* 1F9CB4 002F9B34 209D8424 */  addiu      $a0, $a0, %lo(m_aCheckPtArray__12CCheckpoints)
     /* 1F9CB8 002F9B38 15000010 */  b          .L002F9B90
     /* 1F9CBC 002F9B3C 509DA524 */   addiu     $a1, $a1, %lo(D_00819D50)
   .L002F9B40:

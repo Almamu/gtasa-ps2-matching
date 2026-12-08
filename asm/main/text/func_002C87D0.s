@@ -368,10 +368,10 @@ glabel func_002C87D0
     /* 1C8EAC 002C8D2C 00000000 */  nop
   .L002C8D30:
     /* 1C8EB0 002C8D30 0000248E */  lw         $a0, 0x0($s1)
-    /* 1C8EB4 002C8D34 44050B0C */  jal        func_002C1510
+    /* 1C8EB4 002C8D34 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C8EB8 002C8D38 08000524 */   addiu     $a1, $zero, 0x8
     /* 1C8EBC 002C8D3C 0000048E */  lw         $a0, 0x0($s0)
-    /* 1C8EC0 002C8D40 44050B0C */  jal        func_002C1510
+    /* 1C8EC0 002C8D40 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C8EC4 002C8D44 08000524 */   addiu     $a1, $zero, 0x8
   .L002C8D48:
     /* 1C8EC8 002C8D48 6000BFDF */  ld         $ra, 0x60($sp)

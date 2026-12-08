@@ -536,7 +536,7 @@ glabel func_0059BF00
     /* 49C80C 0059C68C 01004230 */  andi       $v0, $v0, 0x1
     /* 49C810 0059C690 27004014 */  bnez       $v0, .L0059C730
     /* 49C814 0059C694 2D202002 */   daddu     $a0, $s1, $zero
-    /* 49C818 0059C698 D057120C */  jal        func_00495F40
+    /* 49C818 0059C698 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 49C81C 0059C69C 00000000 */   nop
     /* 49C820 0059C6A0 23004014 */  bnez       $v0, .L0059C730
     /* 49C824 0059C6A4 00000000 */   nop
@@ -643,7 +643,7 @@ glabel func_0059BF00
     /* 49C990 0059C810 F4DD070C */  jal        func_001F77D0
     /* 49C994 0059C814 01000524 */   addiu     $a1, $zero, 0x1
     /* 49C998 0059C818 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 49C99C 0059C81C 2CC90B0C */  jal        func_002F24B0
+    /* 49C99C 0059C81C 2CC90B0C */  jal        User3dMarkerDelete__10C3dMarkersFi
     /* 49C9A0 0059C820 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 49C9A4 0059C824 56000010 */  b          .L0059C980
     /* 49C9A8 0059C828 2D100000 */   daddu     $v0, $zero, $zero

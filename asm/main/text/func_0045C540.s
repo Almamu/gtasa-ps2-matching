@@ -33,7 +33,7 @@ glabel func_0045C540
     /* 35C70C 0045C58C FE170200 */  dsrl32     $v0, $v0, 31
     /* 35C710 0045C590 07004010 */  beqz       $v0, .L0045C5B0
     /* 35C714 0045C594 2D202002 */   daddu     $a0, $s1, $zero
-    /* 35C718 0045C598 D823090C */  jal        func_00248F60
+    /* 35C718 0045C598 D823090C */  jal        GetPad__4CPadFi
     /* 35C71C 0045C59C 2D200000 */   daddu     $a0, $zero, $zero
     /* 35C720 0045C5A0 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 35C724 0045C5A4 F7FF6330 */  andi       $v1, $v1, 0xFFF7

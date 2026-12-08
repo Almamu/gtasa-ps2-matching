@@ -111,7 +111,7 @@ glabel func_00283850
     /* 183B38 002839B8 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 183B3C 002839BC 04002426 */   addiu     $a0, $s1, 0x4
   .L002839C0:
-    /* 183B40 002839C0 1CBD080C */  jal        func_0022F470
+    /* 183B40 002839C0 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 183B44 002839C4 2D202002 */   daddu     $a0, $s1, $zero
   .L002839C8:
     /* 183B48 002839C8 01005226 */  addiu      $s2, $s2, 0x1
@@ -273,7 +273,7 @@ glabel func_00283850
     /* 183D70 00283BF0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 183D74 00283BF4 04000426 */   addiu     $a0, $s0, 0x4
   .L00283BF8:
-    /* 183D78 00283BF8 1CBD080C */  jal        func_0022F470
+    /* 183D78 00283BF8 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 183D7C 00283BFC 2D200002 */   daddu     $a0, $s0, $zero
   .L00283C00:
     /* 183D80 00283C00 E5FF2016 */  bnez       $s1, .L00283B98
@@ -315,7 +315,7 @@ glabel func_00283850
     /* 183E00 00283C80 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 183E04 00283C84 04000426 */   addiu     $a0, $s0, 0x4
   .L00283C88:
-    /* 183E08 00283C88 1CBD080C */  jal        func_0022F470
+    /* 183E08 00283C88 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 183E0C 00283C8C 2D200002 */   daddu     $a0, $s0, $zero
   .L00283C90:
     /* 183E10 00283C90 E5FF2016 */  bnez       $s1, .L00283C28
@@ -362,7 +362,7 @@ glabel func_00283850
     /* 183EA8 00283D28 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 183EAC 00283D2C 04000426 */   addiu     $a0, $s0, 0x4
   .L00283D30:
-    /* 183EB0 00283D30 1CBD080C */  jal        func_0022F470
+    /* 183EB0 00283D30 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 183EB4 00283D34 2D200002 */   daddu     $a0, $s0, $zero
     /* 183EB8 00283D38 1C000292 */  lbu        $v0, 0x1C($s0)
     /* 183EBC 00283D3C BC160200 */  dsll32     $v0, $v0, 26
@@ -411,7 +411,7 @@ glabel func_00283850
     /* 183F58 00283DD8 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 183F5C 00283DDC 04000426 */   addiu     $a0, $s0, 0x4
   .L00283DE0:
-    /* 183F60 00283DE0 1CBD080C */  jal        func_0022F470
+    /* 183F60 00283DE0 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 183F64 00283DE4 2D200002 */   daddu     $a0, $s0, $zero
     /* 183F68 00283DE8 1C000292 */  lbu        $v0, 0x1C($s0)
     /* 183F6C 00283DEC BC160200 */  dsll32     $v0, $v0, 26
@@ -460,7 +460,7 @@ glabel func_00283850
     /* 184008 00283E88 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 18400C 00283E8C 04002426 */   addiu     $a0, $s1, 0x4
   .L00283E90:
-    /* 184010 00283E90 1CBD080C */  jal        func_0022F470
+    /* 184010 00283E90 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 184014 00283E94 2D202002 */   daddu     $a0, $s1, $zero
     /* 184018 00283E98 1C002292 */  lbu        $v0, 0x1C($s1)
     /* 18401C 00283E9C BC160200 */  dsll32     $v0, $v0, 26
@@ -479,7 +479,7 @@ glabel func_00283850
     /* 184050 00283ED0 11004014 */  bnez       $v0, .L00283F18
     /* 184054 00283ED4 00000000 */   nop
     /* 184058 00283ED8 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 18405C 00283EDC 16ED140C */  jal        func_0053B458
+    /* 18405C 00283EDC 16ED140C */  jal        powf
     /* 184060 00283EE0 38B68CC7 */   lwc1      $f12, %gp_rel(D_00666828)($gp)
     /* 184064 00283EE4 440021C6 */  lwc1       $f1, 0x44($s1)
     /* 184068 00283EE8 2D202002 */  daddu      $a0, $s1, $zero
@@ -551,7 +551,7 @@ glabel func_00283850
     /* 184160 00283FE0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 184164 00283FE4 04000426 */   addiu     $a0, $s0, 0x4
   .L00283FE8:
-    /* 184168 00283FE8 1CBD080C */  jal        func_0022F470
+    /* 184168 00283FE8 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 18416C 00283FEC 2D200002 */   daddu     $a0, $s0, $zero
   .L00283FF0:
     /* 184170 00283FF0 E1FF2016 */  bnez       $s1, .L00283F78

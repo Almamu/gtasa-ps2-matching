@@ -21,7 +21,7 @@ glabel func_003742A0
     /* 274440 003742C0 1000BFFF */  sd         $ra, 0x10($sp)
     /* 274444 003742C4 2000B57F */  sq         $s5, 0x20($sp)
     /* 274448 003742C8 1800D58C */  lw         $s5, 0x18($a2)
-    /* 27444C 003742CC 10D20D0C */  jal        func_00374840
+    /* 27444C 003742CC 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 274450 003742D0 2D20A002 */   daddu     $a0, $s5, $zero
     /* 274454 003742D4 D9004014 */  bnez       $v0, .L0037463C
     /* 274458 003742D8 2D280002 */   daddu     $a1, $s0, $zero

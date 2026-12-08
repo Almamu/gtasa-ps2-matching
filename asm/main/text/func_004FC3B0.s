@@ -49,11 +49,11 @@ glabel func_004FC3B0
     /* 3FC5B0 004FC430 C4FE0C0C */  jal        RwFrameDestroy
     /* 3FC5B4 004FC434 00000000 */   nop
     /* 3FC5B8 004FC438 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3FC5BC 004FC43C D0E40D0C */  jal        func_00379340
+    /* 3FC5BC 004FC43C D0E40D0C */  jal        RpAtomicSetFrame
     /* 3FC5C0 004FC440 2D280000 */   daddu     $a1, $zero, $zero
     /* 3FC5C4 004FC444 00000000 */  nop
   .L004FC448:
-    /* 3FC5C8 004FC448 F8E50D0C */  jal        func_003797E0
+    /* 3FC5C8 004FC448 F8E50D0C */  jal        RpAtomicDestroy
     /* 3FC5CC 004FC44C 2D200002 */   daddu     $a0, $s0, $zero
   .L004FC450:
     /* 3FC5D0 004FC450 05000010 */  b          .L004FC468

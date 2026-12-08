@@ -125,7 +125,7 @@ glabel func_0027BB60
     /* 17BE78 0027BCF8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 17BE7C 0027BCFC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 17BE80 0027BD00 2D280000 */   daddu     $a1, $zero, $zero
-    /* 17BE84 0027BD04 80B1050C */  jal        func_0016C600
+    /* 17BE84 0027BD04 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 17BE88 0027BD08 2D204000 */   daddu     $a0, $v0, $zero
     /* 17BE8C 0027BD0C 2E004014 */  bnez       $v0, .L0027BDC8
     /* 17BE90 0027BD10 FFFF0424 */   addiu     $a0, $zero, -0x1

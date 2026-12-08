@@ -20,7 +20,7 @@ glabel func_0088F0A0
     /* 173C 0088F0BC 2020A524 */  addiu      $a1, $a1, %lo(D_008A2020)
     /* 1740 0088F0C0 20040C0C */  jal        func_00301080
     /* 1744 0088F0C4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1748 0088F0C8 78050C0C */  jal        func_003015E0
+    /* 1748 0088F0C8 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 174C 0088F0CC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1750 0088F0D0 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1754 0088F0D4 00000000 */   nop
@@ -101,7 +101,7 @@ glabel func_0088F0A0
     /* 1880 0088F200 4020A524 */  addiu      $a1, $a1, %lo(D_008A2040)
     /* 1884 0088F204 20040C0C */  jal        func_00301080
     /* 1888 0088F208 2D200002 */   daddu     $a0, $s0, $zero
-    /* 188C 0088F20C 78050C0C */  jal        func_003015E0
+    /* 188C 0088F20C 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 1890 0088F210 2D200002 */   daddu     $a0, $s0, $zero
     /* 1894 0088F214 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1898 0088F218 00000000 */   nop

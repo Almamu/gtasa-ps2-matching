@@ -214,7 +214,7 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373DD4 00473C54 A000A0AF */  sw         $zero, 0xA0($sp)
     /* 373DD8 00473C58 2D202002 */  daddu      $a0, $s1, $zero
     /* 373DDC 00473C5C A400A0AF */  sw         $zero, 0xA4($sp)
-    /* 373DE0 00473C60 987B0F0C */  jal        func_003DEE60
+    /* 373DE0 00473C60 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 373DE4 00473C64 A800A0AF */   sw        $zero, 0xA8($sp)
     /* 373DE8 00473C68 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 373DEC 00473C6C 8400B427 */  addiu      $s4, $sp, 0x84
@@ -280,7 +280,7 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373ECC 00473D4C 00000000 */   nop
   .L00473D50:
     /* 373ED0 00473D50 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 373ED4 00473D54 AC7B0F0C */  jal        func_003DEEB0
+    /* 373ED4 00473D54 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 373ED8 00473D58 2D280000 */   daddu     $a1, $zero, $zero
   .L00473D5C:
     /* 373EDC 00473D5C 4300A012 */  beqz       $s5, .L00473E6C
@@ -317,7 +317,7 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
     /* 373F50 00473DD0 00008244 */  mtc1       $v0, $f0
     /* 373F54 00473DD4 00000000 */  nop
     /* 373F58 00473DD8 01080046 */  sub.s      $f0, $f1, $f0
-    /* 373F5C 00473DDC D4CA080C */  jal        func_00232B50
+    /* 373F5C 00473DDC D4CA080C */  jal        GetColModel__7CEntityFv
     /* 373F60 00473DE0 000020E6 */   swc1      $f0, 0x0($s1)
     /* 373F64 00473DE4 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 373F68 00473DE8 000020C6 */  lwc1       $f0, 0x0($s1)
@@ -356,7 +356,7 @@ glabel DropEntity__21CTaskSimpleHoldEntityFP4CPedb
   .L00473E60:
     /* 373FE0 00473E60 2D200002 */  daddu      $a0, $s0, $zero
   .L00473E64:
-    /* 373FE4 00473E64 1CBD080C */  jal        func_0022F470
+    /* 373FE4 00473E64 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 373FE8 00473E68 00000000 */   nop
   .L00473E6C:
     /* 373FEC 00473E6C 0800648E */  lw         $a0, 0x8($s3)

@@ -69,11 +69,11 @@ glabel func_001A7370
     /* A75C4 001A7444 38002012 */  beqz       $s1, .L001A7528
     /* A75C8 001A7448 7000A427 */   addiu     $a0, $sp, 0x70
     /* A75CC 001A744C 2D280000 */  daddu      $a1, $zero, $zero
-    /* A75D0 001A7450 F4AD0F0C */  jal        func_003EB7D0
+    /* A75D0 001A7450 F4AD0F0C */  jal        __ct__26CEventPlayerCommandToGroupFiP4CPed
     /* A75D4 001A7454 2D300000 */   daddu     $a2, $zero, $zero
-    /* A75D8 001A7458 6600023C */  lui        $v0, %hi(D_0065BDC0)
+    /* A75D8 001A7458 6600023C */  lui        $v0, %hi(__vt__32CEventPlayerCommandToGroupAttack)
     /* A75DC 001A745C D4020324 */  addiu      $v1, $zero, 0x2D4
-    /* A75E0 001A7460 C0BD4224 */  addiu      $v0, $v0, %lo(D_0065BDC0)
+    /* A75E0 001A7460 C0BD4224 */  addiu      $v0, $v0, %lo(__vt__32CEventPlayerCommandToGroupAttack)
     /* A75E4 001A7464 7000A427 */  addiu      $a0, $sp, 0x70
     /* A75E8 001A7468 7000A2AF */  sw         $v0, 0x70($sp)
     /* A75EC 001A746C B804458E */  lw         $a1, 0x4B8($s2)
@@ -87,16 +87,16 @@ glabel func_001A7370
     /* A760C 001A748C 7000A427 */   addiu     $a0, $sp, 0x70
     /* A7610 001A7490 1F004010 */  beqz       $v0, .L001A7510
     /* A7614 001A7494 1C000424 */   addiu     $a0, $zero, 0x1C
-    /* A7618 001A7498 B0780F0C */  jal        func_003DE2C0
+    /* A7618 001A7498 B0780F0C */  jal        __nw__6CEventFUi
     /* A761C 001A749C 00000000 */   nop
     /* A7620 001A74A0 08004010 */  beqz       $v0, .L001A74C4
     /* A7624 001A74A4 2D984000 */   daddu     $s3, $v0, $zero
     /* A7628 001A74A8 2D206002 */  daddu      $a0, $s3, $zero
     /* A762C 001A74AC 02000524 */  addiu      $a1, $zero, 0x2
-    /* A7630 001A74B0 F4AD0F0C */  jal        func_003EB7D0
+    /* A7630 001A74B0 F4AD0F0C */  jal        __ct__26CEventPlayerCommandToGroupFiP4CPed
     /* A7634 001A74B4 2D300000 */   daddu     $a2, $zero, $zero
-    /* A7638 001A74B8 6600023C */  lui        $v0, %hi(D_0065BD70)
-    /* A763C 001A74BC 70BD4224 */  addiu      $v0, $v0, %lo(D_0065BD70)
+    /* A7638 001A74B8 6600023C */  lui        $v0, %hi(__vt__32CEventPlayerCommandToGroupGather)
+    /* A763C 001A74BC 70BD4224 */  addiu      $v0, $v0, %lo(__vt__32CEventPlayerCommandToGroupGather)
     /* A7640 001A74C0 000062AE */  sw         $v0, 0x0($s3)
   .L001A74C4:
     /* A7644 001A74C4 7E00A287 */  lh         $v0, 0x7E($sp)
@@ -119,9 +119,9 @@ glabel func_001A7370
     /* A7688 001A7508 40950F0C */  jal        func_003E5500
     /* A768C 001A750C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001A7510:
-    /* A7690 001A7510 6600023C */  lui        $v0, %hi(D_0065BDC0)
+    /* A7690 001A7510 6600023C */  lui        $v0, %hi(__vt__32CEventPlayerCommandToGroupAttack)
     /* A7694 001A7514 7000A427 */  addiu      $a0, $sp, 0x70
-    /* A7698 001A7518 C0BD4224 */  addiu      $v0, $v0, %lo(D_0065BDC0)
+    /* A7698 001A7518 C0BD4224 */  addiu      $v0, $v0, %lo(__vt__32CEventPlayerCommandToGroupAttack)
     /* A769C 001A751C 2D280000 */  daddu      $a1, $zero, $zero
     /* A76A0 001A7520 10AE0F0C */  jal        func_003EB840
     /* A76A4 001A7524 7000A2AF */   sw        $v0, 0x70($sp)

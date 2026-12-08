@@ -39,7 +39,7 @@ glabel func_00377B78
     /* 277D5C 00377BDC 2D280000 */  daddu      $a1, $zero, $zero
     /* 277D60 00377BE0 020002A2 */  sb         $v0, 0x2($s0)
     /* 277D64 00377BE4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 277D68 00377BE8 D0E40D0C */  jal        func_00379340
+    /* 277D68 00377BE8 D0E40D0C */  jal        RpAtomicSetFrame
     /* 277D6C 00377BEC 030003A2 */   sb        $v1, 0x3($s0)
     /* 277D70 00377BF0 180000AE */  sw         $zero, 0x18($s0)
     /* 277D74 00377BF4 280000AE */  sw         $zero, 0x28($s0)

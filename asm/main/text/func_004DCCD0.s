@@ -102,7 +102,7 @@ glabel func_004DCCD0
     /* 3DCF94 004DCE14 07008430 */  andi       $a0, $a0, 0x7
     /* 3DCF98 004DCE18 13008310 */  beq        $a0, $v1, .L004DCE68
     /* 3DCF9C 004DCE1C 014A6426 */   addiu     $a0, $s3, 0x4A01
-    /* 3DCFA0 004DCE20 44050B0C */  jal        func_002C1510
+    /* 3DCFA0 004DCE20 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3DCFA4 004DCE24 60000524 */   addiu     $a1, $zero, 0x60
     /* 3DCFA8 004DCE28 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 3DCFAC 004DCE2C C86B080C */  jal        func_0021AF20

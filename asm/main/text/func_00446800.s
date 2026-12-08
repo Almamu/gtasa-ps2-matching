@@ -447,7 +447,7 @@ glabel func_00446800
   .L00446E68:
     /* 346FE8 00446E68 0800868E */  lw         $a2, 0x8($s4)
     /* 346FEC 00446E6C 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 346FF0 00446E70 84980F0C */  jal        func_003E6210
+    /* 346FF0 00446E70 84980F0C */  jal        __ct__22CEventVehicleHitAndRunFP4CPedP8CVehicle
     /* 346FF4 00446E74 2D286002 */   daddu     $a1, $s3, $zero
     /* 346FF8 00446E78 6CB80F0C */  jal        func_003EE1B0
     /* 346FFC 00446E7C 00000000 */   nop
@@ -472,7 +472,7 @@ glabel func_00446800
     /* 347048 00446EC8 09000824 */  addiu      $t0, $zero, 0x9
     /* 34704C 00446ECC 2D500000 */  daddu      $t2, $zero, $zero
     /* 347050 00446ED0 01004230 */  andi       $v0, $v0, 0x1
-    /* 347054 00446ED4 64890F0C */  jal        func_003E2590
+    /* 347054 00446ED4 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 347058 00446ED8 2B580200 */   sltu      $t3, $zero, $v0
     /* 34705C 00446EDC 03000224 */  addiu      $v0, $zero, 0x3
     /* 347060 00446EE0 15000212 */  beq        $s0, $v0, .L00446F38
@@ -614,7 +614,7 @@ glabel func_00446800
     /* 347254 004470D4 2D200000 */  daddu      $a0, $zero, $zero
     /* 347258 004470D8 00000000 */  nop
     /* 34725C 004470DC 12100000 */  mflo       $v0
-    /* 347260 004470E0 D823090C */  jal        func_00248F60
+    /* 347260 004470E0 D823090C */  jal        GetPad__4CPadFi
     /* 347264 004470E4 FFFF5230 */   andi      $s2, $v0, 0xFFFF
     /* 347268 004470E8 3C2C1200 */  dsll32     $a1, $s2, 16
     /* 34726C 004470EC 2D204000 */  daddu      $a0, $v0, $zero
@@ -696,7 +696,7 @@ glabel func_00446800
     /* 347388 00447208 8C860F0C */  jal        func_003E1A30
     /* 34738C 0044720C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 347390 00447210 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 347394 00447214 A0980F0C */  jal        func_003E6280
+    /* 347394 00447214 A0980F0C */  jal        __dt__22CEventVehicleHitAndRunFv
     /* 347398 00447218 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 34739C 0044721C 2D100002 */  daddu      $v0, $s0, $zero
     /* 3473A0 00447220 8000BFDF */  ld         $ra, 0x80($sp)

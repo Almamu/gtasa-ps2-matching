@@ -61,7 +61,7 @@ glabel func_00423590
     /* 3237C8 00423648 00000000 */   nop
     /* 3237CC 0042364C 2D200002 */  daddu      $a0, $s0, $zero
   .L00423650:
-    /* 3237D0 00423650 D057120C */  jal        func_00495F40
+    /* 3237D0 00423650 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 3237D4 00423654 00000000 */   nop
     /* 3237D8 00423658 2D884000 */  daddu      $s1, $v0, $zero
     /* 3237DC 0042365C 18002012 */  beqz       $s1, .L004236C0

@@ -169,7 +169,7 @@ glabel func_0044FC20
     /* 34FFF0 0044FE70 2D206002 */   daddu     $a0, $s3, $zero
     /* 34FFF4 0044FE74 61004010 */  beqz       $v0, .L0044FFFC
     /* 34FFF8 0044FE78 2D200000 */   daddu     $a0, $zero, $zero
-    /* 34FFFC 0044FE7C D823090C */  jal        func_00248F60
+    /* 34FFFC 0044FE7C D823090C */  jal        GetPad__4CPadFi
     /* 350000 0044FE80 00000000 */   nop
     /* 350004 0044FE84 6E004294 */  lhu        $v0, 0x6E($v0)
     /* 350008 0044FE88 07004010 */  beqz       $v0, .L0044FEA8

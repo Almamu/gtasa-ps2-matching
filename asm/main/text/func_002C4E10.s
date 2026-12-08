@@ -64,7 +64,7 @@ glabel func_002C4E10
     /* 1C5044 002C4EC4 00000000 */   nop
     /* 1C5048 002C4EC8 03006010 */  beqz       $v1, .L002C4ED8
     /* 1C504C 002C4ECC 22004486 */   lh        $a0, 0x22($s2)
-    /* 1C5050 002C4ED0 44050B0C */  jal        func_002C1510
+    /* 1C5050 002C4ED0 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C5054 002C4ED4 2D280000 */   daddu     $a1, $zero, $zero
   .L002C4ED8:
     /* 1C5058 002C4ED8 1D004392 */  lbu        $v1, 0x1D($s2)

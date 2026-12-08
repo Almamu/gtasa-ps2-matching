@@ -33,7 +33,7 @@ glabel func_00346B88
     /* 246D54 00346BD4 2D20A000 */  daddu      $a0, $a1, $zero
     /* 246D58 00346BD8 9000A28C */  lw         $v0, 0x90($a1)
     /* 246D5C 00346BDC 040043AC */  sw         $v1, 0x4($v0)
-    /* 246D60 00346BE0 5CFE0C0C */  jal        func_0033F970
+    /* 246D60 00346BE0 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 246D64 00346BE4 9000A3AC */   sw        $v1, 0x90($a1)
   .L00346BE8:
     /* 246D68 00346BE8 0000BFDF */  ld         $ra, 0x0($sp)

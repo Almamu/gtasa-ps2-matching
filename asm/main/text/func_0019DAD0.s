@@ -181,7 +181,7 @@ glabel func_0019DAD0
     /* 9DEB8 0019DD38 1C3F040C */  jal        func_0010FC70
     /* 9DEBC 0019DD3C 4000A527 */   addiu     $a1, $sp, 0x40
     /* 9DEC0 0019DD40 2D202002 */  daddu      $a0, $s1, $zero
-    /* 9DEC4 0019DD44 2C7F090C */  jal        func_0025FCB0
+    /* 9DEC4 0019DD44 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 9DEC8 0019DD48 8000A527 */   addiu     $a1, $sp, 0x80
     /* 9DECC 0019DD4C FC00248E */  lw         $a0, 0xFC($s1)
     /* 9DED0 0019DD50 02000224 */  addiu      $v0, $zero, 0x2

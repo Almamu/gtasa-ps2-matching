@@ -47,7 +47,7 @@ glabel func_0047C5C0
     /* 37C7C8 0047C648 01004238 */   xori      $v0, $v0, 0x1
     /* 37C7CC 0047C64C 00000000 */  nop
   .L0047C650:
-    /* 37C7D0 0047C650 D057120C */  jal        func_00495F40
+    /* 37C7D0 0047C650 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 37C7D4 0047C654 2D202002 */   daddu     $a0, $s1, $zero
     /* 37C7D8 0047C658 2D984000 */  daddu      $s3, $v0, $zero
     /* 37C7DC 0047C65C 14006012 */  beqz       $s3, .L0047C6B0

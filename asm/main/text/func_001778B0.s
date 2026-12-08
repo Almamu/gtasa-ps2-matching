@@ -48,7 +48,7 @@ glabel func_001778B0
     /* 77AB8 00177938 74D50C0C */  jal        RwMatrixUpdate
     /* 77ABC 0017793C 380000E6 */   swc1      $f0, 0x38($s0)
     /* 77AC0 00177940 1800C48E */  lw         $a0, 0x18($s6)
-    /* 77AC4 00177944 4AE50D0C */  jal        func_00379528
+    /* 77AC4 00177944 4AE50D0C */  jal        RpClumpAddAtomic
     /* 77AC8 00177948 2D282002 */   daddu     $a1, $s1, $zero
     /* 77ACC 0017794C 2D20E002 */  daddu      $a0, $s7, $zero
     /* 77AD0 00177950 E4FD0C0C */  jal        func_0033F790
@@ -76,7 +76,7 @@ glabel func_001778B0
     /* 77B20 001779A0 2900053C */  lui        $a1, %hi(func_0028D920)
     /* 77B24 001779A4 1800248E */  lw         $a0, 0x18($s1)
     /* 77B28 001779A8 20D9A524 */  addiu      $a1, $a1, %lo(func_0028D920)
-    /* 77B2C 001779AC FEF10D0C */  jal        func_0037C7F8
+    /* 77B2C 001779AC FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 77B30 001779B0 9F00A627 */   addiu     $a2, $sp, 0x9F
     /* 77B34 001779B4 9F00A293 */  lbu        $v0, 0x9F($sp)
     /* 77B38 001779B8 0A004010 */  beqz       $v0, .L001779E4

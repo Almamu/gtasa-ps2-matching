@@ -96,7 +96,7 @@ glabel func_003ED8B0
     /* 2EDB70 003ED9F0 05004012 */  beqz       $s2, .L003EDA08
     /* 2EDB74 003ED9F4 00000000 */   nop
     /* 2EDB78 003ED9F8 0400C58E */  lw         $a1, 0x4($s6)
-    /* 2EDB7C 003ED9FC D47E0F0C */  jal        func_003DFB50
+    /* 2EDB7C 003ED9FC D47E0F0C */  jal        InformGroup__22CEventEditableResponseCFP4CPed
     /* 2EDB80 003EDA00 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2EDB84 003EDA04 00000000 */  nop
   .L003EDA08:

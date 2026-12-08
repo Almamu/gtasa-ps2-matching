@@ -149,7 +149,7 @@ OVERLAY_SLOT = (0x0088D980, 0x008A5200)
 AUTO = re.compile(r"^(\S+) = (0x[0-9A-Fa-f]+);", re.M)
 
 
-def auto_symbols(build: Path, out: Path) -> None:
+def auto_symbols(build: Path, out: Path, main: bool) -> None:
     """splat's undefined_*_auto.txt as PROVIDEs: some of their symbols are defined by objects too (a plain
     assignment would silently override those and pin them to their original address). Addresses in the
     overlay slot are written relative to it, so they follow it."""
@@ -160,6 +160,10 @@ def auto_symbols(build: Path, out: Path) -> None:
             if OVERLAY_SLOT[0] <= addr < OVERLAY_SLOT[1]:
                 val = f"_overlay_load + 0x{addr - OVERLAY_SLOT[0]:X}"
             lines.append(f"PROVIDE({sym} = {val});")
+    # folded functions' other names (tools/auto-match.py): a plain assignment, over the weak copies units have
+    aliases = ROOT / "config/symbol_aliases.auto.txt"
+    if main and aliases.exists():
+        lines += [l for l in aliases.read_text().splitlines() if l and not l.startswith("//")]
     out.write_text("\n".join(lines) + "\n")
 
 
@@ -308,7 +312,12 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
         rel = obj.relative_to(ROOT)
         placed = sections if nonmatching else {s: sections[s] for s in unit.get("matched") or []}
         constants = unit.get("constants") or {}
-        placed = {**placed, **{s: sections[s] for s in constants if s in sections}}
+        if missing := [s for s in constants if s not in sections]:
+            # Metrowerks numbers a file's anonymous constants (@NNNN) through everything it includes: a header that
+            # changed renumbers them
+            raise SystemExit(f"{unit['src']}: doesn't define {', '.join(missing[:3])}: the headers changed since "
+                             f"tools/auto-match.py matched it; run it again")
+        placed = {**placed, **{s: sections[s] for s in constants}}
         kinds = set()
         for sym, section in placed.items():
             if sym not in sections:
@@ -355,8 +364,11 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     # the asm file a constant replaces named it D_XXXXXXXX (or as config/symbol_addrs*.txt says), which code still
     # in asm refers to: the unit's object gets that name for it too
     by_addr = {a: n for n, a in addrs.items()}
-    aliases = [f"{by_addr.get(a, f'D_{a:08X}')}={sections[s]}:0,global,object" for s, a in constants.items()
-               if s in sections]
+    def asm_name(s: str, a: int) -> str:
+        is_code = sections[s].startswith(".text")
+        return f"{by_addr.get(a, f'func_{a:08X}' if is_code else f'D_{a:08X}')}={sections[s]}:0,global," + \
+            ("function" if is_code else "object")
+    aliases = [asm_name(s, a) for s, a in constants.items() if s in sections]
     if aliases:
         run([PREFIX + "objcopy", *[f for a in aliases for f in ("--add-symbol", a)], str(obj)])
     if nonmatching:
@@ -429,7 +441,7 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     out = out_dir / t["out"]
     print(f"[{name}] linking")
     auto = t["build"] / "auto_symbols.ld"
-    auto_symbols(t["linker"], auto)
+    auto_symbols(t["linker"], auto, name == "main")
     ld_extra = t["ld_extra"]
     if nonmatching:
         # overlays link against the non-matching main executable

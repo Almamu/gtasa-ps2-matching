@@ -64,7 +64,7 @@ glabel func_002C7FA0
   .L002C8068:
     /* 1C81E8 002C8068 0500E010 */  beqz       $a3, .L002C8080
     /* 1C81EC 002C806C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1C81F0 002C8070 44050B0C */  jal        func_002C1510
+    /* 1C81F0 002C8070 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C81F4 002C8074 2D28C002 */   daddu     $a1, $s6, $zero
     /* 1C81F8 002C8078 C5000010 */  b          .L002C8390
     /* 1C81FC 002C807C 00000000 */   nop
@@ -218,11 +218,11 @@ glabel func_002C7FA0
   .L002C8294:
     /* 1C8414 002C8294 0A004010 */  beqz       $v0, .L002C82C0
     /* 1C8418 002C8298 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1C841C 002C829C 78050C0C */  jal        func_003015E0
+    /* 1C841C 002C829C 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 1C8420 002C82A0 00000000 */   nop
     /* 1C8424 002C82A4 4C060B0C */  jal        func_002C1930
     /* 1C8428 002C82A8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1C842C 002C82AC A8050C0C */  jal        func_003016A0
+    /* 1C842C 002C82AC A8050C0C */  jal        RemoveRefWithoutDelete__9CTxdStoreFi
     /* 1C8430 002C82B0 2D204002 */   daddu     $a0, $s2, $zero
     /* 1C8434 002C82B4 08000010 */  b          .L002C82D8
     /* 1C8438 002C82B8 00000000 */   nop
@@ -282,7 +282,7 @@ glabel func_002C7FA0
     /* 1C84FC 002C837C 25484901 */  or         $t1, $t2, $t1
     /* 1C8500 002C8380 000009AD */  sw         $t1, 0x0($t0)
     /* 1C8504 002C8384 0000C7A0 */  sb         $a3, 0x0($a2)
-    /* 1C8508 002C8388 44050B0C */  jal        func_002C1510
+    /* 1C8508 002C8388 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C850C 002C838C 000043A4 */   sh        $v1, 0x0($v0)
   .L002C8390:
     /* 1C8510 002C8390 7000BFDF */  ld         $ra, 0x70($sp)

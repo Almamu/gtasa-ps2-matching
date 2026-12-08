@@ -17,7 +17,7 @@ glabel func_001A61A0
     /* A6330 001A61B0 04008314 */  bne        $a0, $v1, .L001A61C4
     /* A6334 001A61B4 00000000 */   nop
     /* A6338 001A61B8 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* A633C 001A61BC D069080C */  jal        func_0021A740
+    /* A633C 001A61BC D069080C */  jal        ClearPlayerWeaponMode__7CCameraFv
     /* A6340 001A61C0 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
   .L001A61C4:
     /* A6344 001A61C4 0000BFDF */  ld         $ra, 0x0($sp)

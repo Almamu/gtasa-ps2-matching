@@ -37,13 +37,13 @@ glabel func_00227CD0
     /* 127EAC 00227D2C 04006224 */  addiu      $v0, $v1, 0x4
   .L00227D30:
     /* 127EB0 00227D30 000040C4 */  lwc1       $f0, 0x0($v0)
-    /* 127EB4 00227D34 7000013C */  lui        $at, %hi(D_006FF5C0)
+    /* 127EB4 00227D34 7000013C */  lui        $at, %hi(DWCineyCamLastPos)
     /* 127EB8 00227D38 0000E0E4 */  swc1       $f0, 0x0($a3)
     /* 127EBC 00227D3C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 127EC0 00227D40 0400E0E4 */  swc1       $f0, 0x4($a3)
     /* 127EC4 00227D44 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 127EC8 00227D48 0800E0E4 */  swc1       $f0, 0x8($a3)
-    /* 127ECC 00227D4C C0F520C4 */  lwc1       $f0, %lo(D_006FF5C0)($at)
+    /* 127ECC 00227D4C C0F520C4 */  lwc1       $f0, %lo(DWCineyCamLastPos)($at)
     /* 127ED0 00227D50 000000E5 */  swc1       $f0, 0x0($t0)
     /* 127ED4 00227D54 7000013C */  lui        $at, %hi(D_006FF5C4)
     /* 127ED8 00227D58 C4F520C4 */  lwc1       $f0, %lo(D_006FF5C4)($at)

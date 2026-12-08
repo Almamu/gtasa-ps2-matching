@@ -412,13 +412,13 @@ glabel func_00479780
     /* 379E98 00479D18 CDFF2010 */  beqz       $at, .L00479C50
     /* 379E9C 00479D1C 00000000 */   nop
   .L00479D20:
-    /* 379EA0 00479D20 8500143C */  lui        $s4, %hi(D_0084D460)
-    /* 379EA4 00479D24 8500133C */  lui        $s3, %hi(D_0084D620)
-    /* 379EA8 00479D28 8500123C */  lui        $s2, %hi(D_0084DF20)
+    /* 379EA0 00479D20 8500143C */  lui        $s4, %hi(ms_activated__18CScripted2dEffects)
+    /* 379EA4 00479D24 8500133C */  lui        $s3, %hi(ms_userLists__18CScripted2dEffects)
+    /* 379EA8 00479D28 8500123C */  lui        $s2, %hi(ms_effects__18CScripted2dEffects)
     /* 379EAC 00479D2C 2DA80000 */  daddu      $s5, $zero, $zero
-    /* 379EB0 00479D30 60D49426 */  addiu      $s4, $s4, %lo(D_0084D460)
-    /* 379EB4 00479D34 20D67326 */  addiu      $s3, $s3, %lo(D_0084D620)
-    /* 379EB8 00479D38 20DF5226 */  addiu      $s2, $s2, %lo(D_0084DF20)
+    /* 379EB0 00479D30 60D49426 */  addiu      $s4, $s4, %lo(ms_activated__18CScripted2dEffects)
+    /* 379EB4 00479D34 20D67326 */  addiu      $s3, $s3, %lo(ms_userLists__18CScripted2dEffects)
+    /* 379EB8 00479D38 20DF5226 */  addiu      $s2, $s2, %lo(ms_effects__18CScripted2dEffects)
     /* 379EBC 00479D3C 00000000 */  nop
   .L00479D40:
     /* 379EC0 00479D40 00008292 */  lbu        $v0, 0x0($s4)
@@ -523,11 +523,11 @@ glabel func_00479780
     /* 37A018 00479E98 DC00A58F */  lw         $a1, 0xDC($sp)
     /* 37A01C 00479E9C B000A427 */  addiu      $a0, $sp, 0xB0
     /* 37A020 00479EA0 D800A68F */  lw         $a2, 0xD8($sp)
-    /* 37A024 00479EA4 089B0F0C */  jal        func_003E6C20
+    /* 37A024 00479EA4 089B0F0C */  jal        __ct__15CEventAttractorFP9C2dEffectP7CEntityUc
     /* 37A028 00479EA8 2D380000 */   daddu     $a3, $zero, $zero
-    /* 37A02C 00479EAC 6600023C */  lui        $v0, %hi(D_00661DF0)
+    /* 37A02C 00479EAC 6600023C */  lui        $v0, %hi(__vt__23CEventScriptedAttractor)
     /* 37A030 00479EB0 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 37A034 00479EB4 F01D4224 */  addiu      $v0, $v0, %lo(D_00661DF0)
+    /* 37A034 00479EB4 F01D4224 */  addiu      $v0, $v0, %lo(__vt__23CEventScriptedAttractor)
     /* 37A038 00479EB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 37A03C 00479EBC B000A2AF */  sw         $v0, 0xB0($sp)
     /* 37A040 00479EC0 B404028E */  lw         $v0, 0x4B4($s0)
@@ -541,8 +541,8 @@ glabel func_00479780
     /* 37A060 00479EE0 100022AE */  sw         $v0, 0x10($s1)
     /* 37A064 00479EE4 00000000 */  nop
   .L00479EE8:
-    /* 37A068 00479EE8 6600023C */  lui        $v0, %hi(D_00661DF0)
-    /* 37A06C 00479EEC F01D4224 */  addiu      $v0, $v0, %lo(D_00661DF0)
+    /* 37A068 00479EE8 6600023C */  lui        $v0, %hi(__vt__23CEventScriptedAttractor)
+    /* 37A06C 00479EEC F01D4224 */  addiu      $v0, $v0, %lo(__vt__23CEventScriptedAttractor)
     /* 37A070 00479EF0 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 37A074 00479EF4 B000A2AF */  sw         $v0, 0xB0($sp)
     /* 37A078 00479EF8 289B0F0C */  jal        func_003E6CA0
@@ -552,7 +552,7 @@ glabel func_00479780
   .L00479F08:
     /* 37A088 00479F08 D800A68F */  lw         $a2, 0xD8($sp)
     /* 37A08C 00479F0C 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 37A090 00479F10 089B0F0C */  jal        func_003E6C20
+    /* 37A090 00479F10 089B0F0C */  jal        __ct__15CEventAttractorFP9C2dEffectP7CEntityUc
     /* 37A094 00479F14 2D380000 */   daddu     $a3, $zero, $zero
     /* 37A098 00479F18 B404028E */  lw         $v0, 0x4B4($s0)
     /* 37A09C 00479F1C 9000A527 */  addiu      $a1, $sp, 0x90

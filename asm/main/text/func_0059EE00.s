@@ -30,7 +30,7 @@ glabel func_0059EE00
     /* 49EFC4 0059EE44 03000824 */  addiu      $t0, $zero, 0x3
     /* 49EFC8 0059EE48 2D480000 */  daddu      $t1, $zero, $zero
     /* 49EFCC 0059EE4C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 49EFD0 0059EE50 64890F0C */  jal        func_003E2590
+    /* 49EFD0 0059EE50 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 49EFD4 0059EE54 2D580000 */   daddu     $t3, $zero, $zero
     /* 49EFD8 0059EE58 4C90090C */  jal        FindPlayerPed__Fi
     /* 49EFDC 0059EE5C FFFF0424 */   addiu     $a0, $zero, -0x1

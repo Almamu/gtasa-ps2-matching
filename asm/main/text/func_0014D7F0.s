@@ -20,7 +20,7 @@ glabel func_0014D7F0
     /* 4D98C 0014D80C 2D888000 */  daddu      $s1, $a0, $zero
     /* 4D990 0014D810 2400B5E7 */  swc1       $f21, 0x24($sp)
     /* 4D994 0014D814 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 4D998 0014D818 D4CA080C */  jal        func_00232B50
+    /* 4D998 0014D818 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 4D99C 0014D81C 2000B4E7 */   swc1      $f20, 0x20($sp)
     /* 4D9A0 0014D820 E3032692 */  lbu        $a2, 0x3E3($s1)
     /* 4D9A4 0014D824 FEFF0424 */  addiu      $a0, $zero, -0x2
@@ -438,7 +438,7 @@ glabel func_0014D7F0
     /* 4DFC0 0014DE40 00000000 */   nop
     /* 4DFC4 0014DE44 00000000 */  nop
   jlabel .L0014DE48
-    /* 4DFC8 0014DE48 D823090C */  jal        func_00248F60
+    /* 4DFC8 0014DE48 D823090C */  jal        GetPad__4CPadFi
     /* 4DFCC 0014DE4C 2D200000 */   daddu     $a0, $zero, $zero
     /* 4DFD0 0014DE50 2826090C */  jal        func_002498A0
     /* 4DFD4 0014DE54 2D204000 */   daddu     $a0, $v0, $zero
@@ -1046,7 +1046,7 @@ glabel func_0014D7F0
     /* 4E8B8 0014E738 00608244 */  mtc1       $v0, $f12
     /* 4E8BC 0014E73C 2D280000 */  daddu      $a1, $zero, $zero
     /* 4E8C0 0014E740 44002726 */  addiu      $a3, $s1, 0x44
-    /* 4E8C4 0014E744 E8A3050C */  jal        func_00168FA0
+    /* 4E8C4 0014E744 E8A3050C */  jal        ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
     /* 4E8C8 0014E748 10006624 */   addiu     $a2, $v1, 0x10
     /* 4E8CC 0014E74C 840821C6 */  lwc1       $f1, 0x884($s1)
     /* 4E8D0 0014E750 2D202002 */  daddu      $a0, $s1, $zero

@@ -114,7 +114,7 @@ glabel CallOffChaseForAreaSectorListVehicles__6CWorldFR8CPtrListffffffff
     /* 189EFC 00289D7C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 189F00 00289D80 2D980000 */  daddu      $s3, $zero, $zero
     /* 189F04 00289D84 D0074224 */  addiu      $v0, $v0, 0x7D0
-    /* 189F08 00289D88 D4CA080C */  jal        func_00232B50
+    /* 189F08 00289D88 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 189F0C 00289D8C C40382AE */   sw        $v0, 0x3C4($s4)
     /* 189F10 00289D90 2C00518C */  lw         $s1, 0x2C($v0)
     /* 189F14 00289D94 00002386 */  lh         $v1, 0x0($s1)

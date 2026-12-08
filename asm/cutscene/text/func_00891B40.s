@@ -216,7 +216,7 @@ glabel func_00891B40
     /* 44B4 00891E34 380040C4 */  lwc1       $f0, 0x38($v0)
     /* 44B8 00891E38 74D50C0C */  jal        RwMatrixUpdate
     /* 44BC 00891E3C 380020E6 */   swc1      $f0, 0x38($s1)
-    /* 44C0 00891E40 5CFE0C0C */  jal        func_0033F970
+    /* 44C0 00891E40 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 44C4 00891E44 2D202002 */   daddu     $a0, $s1, $zero
     /* 44C8 00891E48 3000038E */  lw         $v1, 0x30($s0)
     /* 44CC 00891E4C 02000224 */  addiu      $v0, $zero, 0x2
@@ -244,7 +244,7 @@ glabel func_00891B40
     /* 4520 00891EA0 0000048E */  lw         $a0, 0x0($s0)
     /* 4524 00891EA4 6F124234 */  ori        $v0, $v0, (0x3A83126F & 0xFFFF)
     /* 4528 00891EA8 00008244 */  mtc1       $v0, $f0
-    /* 452C 00891EAC 0AF70C0C */  jal        func_0033DC28
+    /* 452C 00891EAC 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 4530 00891EB0 02031446 */   mul.s     $f12, $f0, $f20
     /* 4534 00891EB4 9800B4E7 */  swc1       $f20, 0x98($sp)
     /* 4538 00891EB8 9C00B4E7 */  swc1       $f20, 0x9C($sp)
@@ -269,7 +269,7 @@ glabel func_00891B40
     /* 4580 00891F00 0000048E */  lw         $a0, 0x0($s0)
     /* 4584 00891F04 6F124234 */  ori        $v0, $v0, (0x3A83126F & 0xFFFF)
     /* 4588 00891F08 00008244 */  mtc1       $v0, $f0
-    /* 458C 00891F0C 0AF70C0C */  jal        func_0033DC28
+    /* 458C 00891F0C 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 4590 00891F10 02031446 */   mul.s     $f12, $f0, $f20
     /* 4594 00891F14 9000B4E7 */  swc1       $f20, 0x90($sp)
     /* 4598 00891F18 9400B4E7 */  swc1       $f20, 0x94($sp)
@@ -313,7 +313,7 @@ glabel func_00891B40
     /* 462C 00891FAC 00000146 */  add.s      $f0, $f0, $f1
     /* 4630 00891FB0 74D50C0C */  jal        RwMatrixUpdate
     /* 4634 00891FB4 480020E6 */   swc1      $f0, 0x48($s1)
-    /* 4638 00891FB8 5CFE0C0C */  jal        func_0033F970
+    /* 4638 00891FB8 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 463C 00891FBC 2D202002 */   daddu     $a0, $s1, $zero
     /* 4640 00891FC0 E0FC0C0C */  jal        func_0033F380
     /* 4644 00891FC4 2D202002 */   daddu     $a0, $s1, $zero

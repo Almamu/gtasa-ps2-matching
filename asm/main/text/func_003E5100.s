@@ -17,11 +17,11 @@ glabel func_003E5100
     /* 2E5290 003E5110 2D908000 */  daddu      $s2, $a0, $zero
     /* 2E5294 003E5114 0000B07F */  sq         $s0, 0x0($sp)
     /* 2E5298 003E5118 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 2E529C 003E511C 94780F0C */  jal        func_003DE250
+    /* 2E529C 003E511C 94780F0C */  jal        __ct__6CEventFv
     /* 2E52A0 003E5120 2D80C000 */   daddu     $s0, $a2, $zero
-    /* 2E52A4 003E5124 6600033C */  lui        $v1, %hi(D_0065E4A0)
+    /* 2E52A4 003E5124 6600033C */  lui        $v1, %hi(__vt__11CEventDeath)
     /* 2E52A8 003E5128 2D104002 */  daddu      $v0, $s2, $zero
-    /* 2E52AC 003E512C A0E46324 */  addiu      $v1, $v1, %lo(D_0065E4A0)
+    /* 2E52AC 003E512C A0E46324 */  addiu      $v1, $v1, %lo(__vt__11CEventDeath)
     /* 2E52B0 003E5130 000043AE */  sw         $v1, 0x0($s2)
     /* 2E52B4 003E5134 0C0051A2 */  sb         $s1, 0xC($s2)
     /* 2E52B8 003E5138 100050AE */  sw         $s0, 0x10($s2)

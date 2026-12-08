@@ -17,7 +17,7 @@ glabel func_004FFD30
     /* 3FFEBC 004FFD3C 1000B17F */  sq         $s1, 0x10($sp)
     /* 3FFEC0 004FFD40 0000B07F */  sq         $s0, 0x0($sp)
     /* 3FFEC4 004FFD44 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3FFEC8 004FFD48 0C430A0C */  jal        func_00290C30
+    /* 3FFEC8 004FFD48 0C430A0C */  jal        GetAtomicId__18CVisibilityPluginsFP8RpAtomic
     /* 3FFECC 004FFD4C 0800848C */   lw        $a0, 0x8($a0)
     /* 3FFED0 004FFD50 00104230 */  andi       $v0, $v0, 0x1000
     /* 3FFED4 004FFD54 08004010 */  beqz       $v0, .L004FFD78

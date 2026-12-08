@@ -37,7 +37,7 @@ glabel func_003F6DE0
     /* 2F6FC0 003F6E40 DE006390 */  lbu        $v1, 0xDE($v1)
     /* 2F6FC4 003F6E44 58006324 */  addiu      $v1, $v1, 0x58
     /* 2F6FC8 003F6E48 13006214 */  bne        $v1, $v0, .L003F6E98
-    /* 2F6FCC 003F6E4C 8400043C */   lui       $a0, %hi(D_00840600)
+    /* 2F6FCC 003F6E4C 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 2F6FD0 003F6E50 A4F20F0C */  jal        func_003FCA90
     /* 2F6FD4 003F6E54 40000424 */   addiu     $a0, $zero, 0x40
     /* 2F6FD8 003F6E58 2D204000 */  daddu      $a0, $v0, $zero
@@ -59,7 +59,7 @@ glabel func_003F6DE0
     /* 2F7014 003F6E94 2400A4AE */   sw        $a0, 0x24($s5)
   .L003F6E98:
     /* 2F7018 003F6E98 14000524 */  addiu      $a1, $zero, 0x14
-    /* 2F701C 003F6E9C 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 2F701C 003F6E9C 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 2F7020 003F6EA0 4410120C */  jal        func_00484110
     /* 2F7024 003F6EA4 2D306002 */   daddu     $a2, $s3, $zero
     /* 2F7028 003F6EA8 D240150C */  jal        rand

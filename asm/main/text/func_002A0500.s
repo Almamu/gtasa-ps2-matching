@@ -165,7 +165,7 @@ glabel func_002A0500
     /* 1A08C0 002A0740 E40A84AF */  sw         $a0, %gp_rel(D_0066BCD4)($gp)
     /* 1A08C4 002A0744 E80A83AF */  sw         $v1, %gp_rel(D_0066BCD8)($gp)
   .L002A0748:
-    /* 1A08C8 002A0748 B8BB848F */  lw         $a0, %gp_rel(D_00666DA8)($gp)
+    /* 1A08C8 002A0748 B8BB848F */  lw         $a0, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
     /* 1A08CC 002A074C 02000324 */  addiu      $v1, $zero, 0x2
     /* 1A08D0 002A0750 07008310 */  beq        $a0, $v1, .L002A0770
     /* 1A08D4 002A0754 00000000 */   nop
@@ -298,7 +298,7 @@ glabel func_002A0500
     /* 1A0AB0 002A0930 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A0AB4 002A0934 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1A0AB8 002A0938 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A0ABC 002A093C 8C81080C */  jal        func_00220630
+    /* 1A0ABC 002A093C 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A0AC0 002A0940 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A0AC4 002A0944 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 1A0AC8 002A0948 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -516,9 +516,9 @@ glabel func_002A0500
     /* 1A0DD8 002A0C58 2D380000 */  daddu      $a3, $zero, $zero
     /* 1A0DDC 002A0C5C 2D400000 */  daddu      $t0, $zero, $zero
     /* 1A0DE0 002A0C60 2D480000 */  daddu      $t1, $zero, $zero
-    /* 1A0DE4 002A0C64 9C81080C */  jal        func_00220670
+    /* 1A0DE4 002A0C64 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 1A0DE8 002A0C68 5CE720AC */   sw        $zero, %lo(D_006FE75C)($at)
-    /* 1A0DEC 002A0C6C D823090C */  jal        func_00248F60
+    /* 1A0DEC 002A0C6C D823090C */  jal        GetPad__4CPadFi
     /* 1A0DF0 002A0C70 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A0DF4 002A0C74 2D204000 */  daddu      $a0, $v0, $zero
     /* 1A0DF8 002A0C78 C423090C */  jal        func_00248F10
@@ -528,7 +528,7 @@ glabel func_002A0500
     /* 1A0E08 002A0C88 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
     /* 1A0E0C 002A0C8C 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A0E10 002A0C90 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
-    /* 1A0E14 002A0C94 D823090C */  jal        func_00248F60
+    /* 1A0E14 002A0C94 D823090C */  jal        GetPad__4CPadFi
     /* 1A0E18 002A0C98 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A0E1C 002A0C9C 6E0040A4 */  sh         $zero, 0x6E($v0)
     /* 1A0E20 002A0CA0 940A8393 */  lbu        $v1, %gp_rel(bFadeInAfterNextDeath__8CRestart)($gp)
@@ -537,7 +537,7 @@ glabel func_002A0500
     /* 1A0E2C 002A0CAC 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A0E30 002A0CB0 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1A0E34 002A0CB4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A0E38 002A0CB8 8C81080C */  jal        func_00220630
+    /* 1A0E38 002A0CB8 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A0E3C 002A0CBC 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A0E40 002A0CC0 4040023C */  lui        $v0, (0x40400000 >> 16)
     /* 1A0E44 002A0CC4 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -568,7 +568,7 @@ glabel func_002A0500
     /* 1A0EA0 002A0D20 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A0EA4 002A0D24 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1A0EA8 002A0D28 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A0EAC 002A0D2C 8C81080C */  jal        func_00220630
+    /* 1A0EAC 002A0D2C 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A0EB0 002A0D30 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A0EB4 002A0D34 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 1A0EB8 002A0D38 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -845,9 +845,9 @@ glabel func_002A0500
     /* 1A1290 002A1110 2D380000 */  daddu      $a3, $zero, $zero
     /* 1A1294 002A1114 2D400000 */  daddu      $t0, $zero, $zero
     /* 1A1298 002A1118 2D480000 */  daddu      $t1, $zero, $zero
-    /* 1A129C 002A111C 9C81080C */  jal        func_00220670
+    /* 1A129C 002A111C 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 1A12A0 002A1120 5CE720AC */   sw        $zero, %lo(D_006FE75C)($at)
-    /* 1A12A4 002A1124 D823090C */  jal        func_00248F60
+    /* 1A12A4 002A1124 D823090C */  jal        GetPad__4CPadFi
     /* 1A12A8 002A1128 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A12AC 002A112C 2D204000 */  daddu      $a0, $v0, $zero
     /* 1A12B0 002A1130 C423090C */  jal        func_00248F10
@@ -857,7 +857,7 @@ glabel func_002A0500
     /* 1A12C0 002A1140 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
     /* 1A12C4 002A1144 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A12C8 002A1148 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
-    /* 1A12CC 002A114C D823090C */  jal        func_00248F60
+    /* 1A12CC 002A114C D823090C */  jal        GetPad__4CPadFi
     /* 1A12D0 002A1150 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A12D4 002A1154 6E0040A4 */  sh         $zero, 0x6E($v0)
     /* 1A12D8 002A1158 980A8393 */  lbu        $v1, %gp_rel(bFadeInAfterNextArrest__8CRestart)($gp)
@@ -866,7 +866,7 @@ glabel func_002A0500
     /* 1A12E4 002A1164 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A12E8 002A1168 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1A12EC 002A116C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A12F0 002A1170 8C81080C */  jal        func_00220630
+    /* 1A12F0 002A1170 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A12F4 002A1174 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A12F8 002A1178 4040023C */  lui        $v0, (0x40400000 >> 16)
     /* 1A12FC 002A117C 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -895,7 +895,7 @@ glabel func_002A0500
     /* 1A1350 002A11D0 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A1354 002A11D4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1A1358 002A11D8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A135C 002A11DC 8C81080C */  jal        func_00220630
+    /* 1A135C 002A11DC 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A1360 002A11E0 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A1364 002A11E4 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 1A1368 002A11E8 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -1065,9 +1065,9 @@ glabel func_002A0500
     /* 1A15C8 002A1448 2D380000 */  daddu      $a3, $zero, $zero
     /* 1A15CC 002A144C 2D400000 */  daddu      $t0, $zero, $zero
     /* 1A15D0 002A1450 2D480000 */  daddu      $t1, $zero, $zero
-    /* 1A15D4 002A1454 9C81080C */  jal        func_00220670
+    /* 1A15D4 002A1454 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 1A15D8 002A1458 5CE720AC */   sw        $zero, %lo(D_006FE75C)($at)
-    /* 1A15DC 002A145C D823090C */  jal        func_00248F60
+    /* 1A15DC 002A145C D823090C */  jal        GetPad__4CPadFi
     /* 1A15E0 002A1460 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A15E4 002A1464 2D204000 */  daddu      $a0, $v0, $zero
     /* 1A15E8 002A1468 C423090C */  jal        func_00248F10
@@ -1077,14 +1077,14 @@ glabel func_002A0500
     /* 1A15F8 002A1478 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
     /* 1A15FC 002A147C 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A1600 002A1480 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
-    /* 1A1604 002A1484 D823090C */  jal        func_00248F60
+    /* 1A1604 002A1484 D823090C */  jal        GetPad__4CPadFi
     /* 1A1608 002A1488 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A160C 002A148C 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 1A1610 002A1490 6E0040A4 */  sh         $zero, 0x6E($v0)
     /* 1A1614 002A1494 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1A1618 002A1498 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A161C 002A149C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1A1620 002A14A0 8C81080C */  jal        func_00220630
+    /* 1A1620 002A14A0 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A1624 002A14A4 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A1628 002A14A8 4040023C */  lui        $v0, (0x40400000 >> 16)
     /* 1A162C 002A14AC 7000043C */  lui        $a0, %hi(D_006FE630)

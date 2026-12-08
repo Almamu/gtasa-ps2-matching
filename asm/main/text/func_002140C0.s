@@ -35,13 +35,13 @@ glabel func_002140C0
     /* 114298 00214118 1859150C */  jal        __construct_array
     /* 11429C 0021411C 2D40E000 */   daddu     $t0, $a3, $zero
     /* 1142A0 00214120 8C0900AE */  sw         $zero, 0x98C($s0)
-    /* 1142A4 00214124 2100053C */  lui        $a1, %hi(func_00214200)
+    /* 1142A4 00214124 2100053C */  lui        $a1, %hi(__ct__Q27CCamera16CVehicleCamTweakFv)
     /* 1142A8 00214128 9C0900AE */  sw         $zero, 0x99C($s0)
     /* 1142AC 0021412C 2100063C */  lui        $a2, %hi(func_002141B0)
     /* 1142B0 00214130 CC0900AE */  sw         $zero, 0x9CC($s0)
     /* 1142B4 00214134 000D0426 */  addiu      $a0, $s0, 0xD00
     /* 1142B8 00214138 DC0900AE */  sw         $zero, 0x9DC($s0)
-    /* 1142BC 0021413C 0042A524 */  addiu      $a1, $a1, %lo(func_00214200)
+    /* 1142BC 0021413C 0042A524 */  addiu      $a1, $a1, %lo(__ct__Q27CCamera16CVehicleCamTweakFv)
     /* 1142C0 00214140 0C0A00AE */  sw         $zero, 0xA0C($s0)
     /* 1142C4 00214144 B041C624 */  addiu      $a2, $a2, %lo(func_002141B0)
     /* 1142C8 00214148 1C0A00AE */  sw         $zero, 0xA1C($s0)

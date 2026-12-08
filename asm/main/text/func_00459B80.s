@@ -128,7 +128,7 @@ glabel func_00459B80
     /* 359EB4 00459D34 2D48C000 */  daddu      $t1, $a2, $zero
     /* 359EB8 00459D38 2D500000 */  daddu      $t2, $zero, $zero
     /* 359EBC 00459D3C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 359EC0 00459D40 34F8090C */  jal        func_0027E0D0
+    /* 359EC0 00459D40 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 359EC4 00459D44 0000A0FF */   sd        $zero, 0x0($sp)
     /* 359EC8 00459D48 1D004010 */  beqz       $v0, .L00459DC0
     /* 359ECC 00459D4C B000A427 */   addiu     $a0, $sp, 0xB0

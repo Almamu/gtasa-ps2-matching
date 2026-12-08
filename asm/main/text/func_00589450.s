@@ -99,7 +99,7 @@ glabel func_00589450
     /* 48970C 0058958C 3800A4E7 */  swc1       $f4, 0x38($sp)
     /* 489710 00589590 3400A2E7 */  swc1       $f2, 0x34($sp)
     /* 489714 00589594 3000A0E7 */  swc1       $f0, 0x30($sp)
-    /* 489718 00589598 34F8090C */  jal        func_0027E0D0
+    /* 489718 00589598 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 48971C 0058959C 0000A0FF */   sd        $zero, 0x0($sp)
   .L005895A0:
     /* 489720 005895A0 1000BFDF */  ld         $ra, 0x10($sp)

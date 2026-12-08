@@ -139,7 +139,7 @@ glabel func_0023E200
     /* 13E554 0023E3D4 00000000 */   nop
     /* 13E558 0023E3D8 05006016 */  bnez       $s3, .L0023E3F0
     /* 13E55C 0023E3DC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 13E560 0023E3E0 300F0B0C */  jal        func_002C3CC0
+    /* 13E560 0023E3E0 300F0B0C */  jal        LoadRequestedModels__10CStreamingFv
     /* 13E564 0023E3E4 00000000 */   nop
     /* 13E568 0023E3E8 05000010 */  b          .L0023E400
     /* 13E56C 0023E3EC 7000BFDF */   ld        $ra, 0x70($sp)

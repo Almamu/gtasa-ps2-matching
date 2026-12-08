@@ -171,7 +171,7 @@ glabel func_003102A0
     /* 210694 00310514 2D480000 */  daddu      $t1, $zero, $zero
     /* 210698 00310518 2D500000 */  daddu      $t2, $zero, $zero
     /* 21069C 0031051C 01004230 */  andi       $v0, $v0, 0x1
-    /* 2106A0 00310520 64890F0C */  jal        func_003E2590
+    /* 2106A0 00310520 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 2106A4 00310524 2B580200 */   sltu      $t3, $zero, $v0
     /* 2106A8 00310528 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 2106AC 0031052C 588B0F0C */  jal        func_003E2D60
@@ -1750,7 +1750,7 @@ glabel func_003102A0
     /* 211D30 00311BB0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 211D34 00311BB4 04004426 */   addiu     $a0, $s2, 0x4
   .L00311BB8:
-    /* 211D38 00311BB8 1CBD080C */  jal        func_0022F470
+    /* 211D38 00311BB8 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 211D3C 00311BBC 2D204002 */   daddu     $a0, $s2, $zero
     /* 211D40 00311BC0 32A81446 */  c.eq.s     $f21, $f20
     /* 211D44 00311BC4 02000045 */  bc1f       .L00311BD0
@@ -2388,7 +2388,7 @@ glabel func_003102A0
     /* 212618 00312498 2D204002 */  daddu      $a0, $s2, $zero
     /* 21261C 0031249C 6843060C */  jal        func_00190DA0
     /* 212620 003124A0 01000524 */   addiu     $a1, $zero, 0x1
-    /* 212624 003124A4 D057120C */  jal        func_00495F40
+    /* 212624 003124A4 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 212628 003124A8 2D204002 */   daddu     $a0, $s2, $zero
     /* 21262C 003124AC 2D804000 */  daddu      $s0, $v0, $zero
     /* 212630 003124B0 07000012 */  beqz       $s0, .L003124D0
@@ -2723,7 +2723,7 @@ glabel func_003102A0
     /* 212AE0 00312960 1804A527 */  addiu      $a1, $sp, 0x418
     /* 212AE4 00312964 80DC070C */  jal        func_001F7200
     /* 212AE8 00312968 08000624 */   addiu     $a2, $zero, 0x8
-    /* 212AEC 0031296C 608F0B0C */  jal        func_002E3D80
+    /* 212AEC 0031296C 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 212AF0 00312970 1804A427 */   addiu     $a0, $sp, 0x418
     /* 212AF4 00312974 3C240200 */  dsll32     $a0, $v0, 16
     /* 212AF8 00312978 3F240400 */  dsra32     $a0, $a0, 16
@@ -2749,7 +2749,7 @@ glabel func_003102A0
     /* 212B40 003129C0 1804A527 */  addiu      $a1, $sp, 0x418
     /* 212B44 003129C4 80DC070C */  jal        func_001F7200
     /* 212B48 003129C8 08000624 */   addiu     $a2, $zero, 0x8
-    /* 212B4C 003129CC 608F0B0C */  jal        func_002E3D80
+    /* 212B4C 003129CC 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 212B50 003129D0 1804A427 */   addiu     $a0, $sp, 0x418
     /* 212B54 003129D4 3C240200 */  dsll32     $a0, $v0, 16
     /* 212B58 003129D8 3F240400 */  dsra32     $a0, $a0, 16
@@ -2798,7 +2798,7 @@ glabel func_003102A0
     /* 212BF8 00312A78 B404448E */  lw         $a0, 0x4B4($s2)
     /* 212BFC 00312A7C D407120C */  jal        func_00481F50
     /* 212C00 00312A80 01000524 */   addiu     $a1, $zero, 0x1
-    /* 212C04 00312A84 70C9080C */  jal        func_002325C0
+    /* 212C04 00312A84 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* 212C08 00312A88 2D204002 */   daddu     $a0, $s2, $zero
     /* 212C0C 00312A8C 40AD0046 */  add.s      $f21, $f21, $f0
     /* 212C10 00312A90 2802A527 */  addiu      $a1, $sp, 0x228

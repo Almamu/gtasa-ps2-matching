@@ -573,7 +573,7 @@ glabel func_00478220
     /* 378B98 00478A18 2D48C000 */  daddu      $t1, $a2, $zero
     /* 378B9C 00478A1C 2D500000 */  daddu      $t2, $zero, $zero
     /* 378BA0 00478A20 2D580000 */  daddu      $t3, $zero, $zero
-    /* 378BA4 00478A24 34F8090C */  jal        func_0027E0D0
+    /* 378BA4 00478A24 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 378BA8 00478A28 0000A0FF */   sd        $zero, 0x0($sp)
     /* 378BAC 00478A2C 04004010 */  beqz       $v0, .L00478A40
     /* 378BB0 00478A30 00000000 */   nop
@@ -661,7 +661,7 @@ glabel func_00478220
     /* 378CD8 00478B58 2D48C000 */  daddu      $t1, $a2, $zero
     /* 378CDC 00478B5C 2D500000 */  daddu      $t2, $zero, $zero
     /* 378CE0 00478B60 2D580000 */  daddu      $t3, $zero, $zero
-    /* 378CE4 00478B64 34F8090C */  jal        func_0027E0D0
+    /* 378CE4 00478B64 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 378CE8 00478B68 0000A0FF */   sd        $zero, 0x0($sp)
     /* 378CEC 00478B6C 04004010 */  beqz       $v0, .L00478B80
     /* 378CF0 00478B70 00000000 */   nop

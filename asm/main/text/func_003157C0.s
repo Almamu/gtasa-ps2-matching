@@ -169,9 +169,9 @@ glabel GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 215B68 003159E8 89020010 */  b          .L00316410
     /* 215B6C 003159EC 25102202 */   or        $v0, $s1, $v0
   jlabel .L003159F0
-    /* 215B70 003159F0 8500023C */  lui        $v0, %hi(D_0084D4A0)
+    /* 215B70 003159F0 8500023C */  lui        $v0, %hi(ScriptReferenceIndex__18CScripted2dEffects)
     /* 215B74 003159F4 40181100 */  sll        $v1, $s1, 1
-    /* 215B78 003159F8 A0D44224 */  addiu      $v0, $v0, %lo(D_0084D4A0)
+    /* 215B78 003159F8 A0D44224 */  addiu      $v0, $v0, %lo(ScriptReferenceIndex__18CScripted2dEffects)
     /* 215B7C 003159FC 21184300 */  addu       $v1, $v0, $v1
     /* 215B80 00315A00 FEFF0134 */  ori        $at, $zero, 0xFFFE
     /* 215B84 00315A04 00006294 */  lhu        $v0, 0x0($v1)

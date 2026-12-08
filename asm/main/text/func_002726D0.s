@@ -243,7 +243,7 @@ glabel func_002726D0
     /* 172BA4 00272A24 00000000 */   nop
   .L00272A28:
     /* 172BA8 00272A28 22002486 */  lh         $a0, 0x22($s1)
-    /* 172BAC 00272A2C 44050B0C */  jal        func_002C1510
+    /* 172BAC 00272A2C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 172BB0 00272A30 2D280000 */   daddu     $a1, $zero, $zero
     /* 172BB4 00272A34 76000010 */  b          .L00272C10
     /* 172BB8 00272A38 00000000 */   nop

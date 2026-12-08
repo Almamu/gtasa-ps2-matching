@@ -94,7 +94,7 @@ glabel func_004E3EC0
     /* 3E4170 004E3FF0 07008310 */  beq        $a0, $v1, .L004E4010
     /* 3E4174 004E3FF4 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E4178 004E3FF8 414B4424 */  addiu      $a0, $v0, 0x4B41
-    /* 3E417C 004E3FFC 44050B0C */  jal        func_002C1510
+    /* 3E417C 004E3FFC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3E4180 004E4000 20000524 */   addiu     $a1, $zero, 0x20
     /* 3E4184 004E4004 11000010 */  b          .L004E404C
     /* 3E4188 004E4008 1C002292 */   lbu       $v0, 0x1C($s1)

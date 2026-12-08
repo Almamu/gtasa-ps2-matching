@@ -39,7 +39,7 @@ glabel func_001A3900
     /* A3AE4 001A3964 23186400 */  subu       $v1, $v1, $a0
     /* A3AE8 001A3968 C0180300 */  sll        $v1, $v1, 3
     /* A3AEC 001A396C 21104300 */  addu       $v0, $v0, $v1
-    /* A3AF0 001A3970 2450080C */  jal        func_00214090
+    /* A3AF0 001A3970 2450080C */  jal        Using3rdPersonMouseCam__4CCamFv
     /* A3AF4 001A3974 74014424 */   addiu     $a0, $v0, 0x174
     /* A3AF8 001A3978 FF004230 */  andi       $v0, $v0, 0xFF
     /* A3AFC 001A397C 05004010 */  beqz       $v0, .L001A3994
@@ -277,7 +277,7 @@ glabel func_001A3900
     /* A3E40 001A3CC0 0600A310 */  beq        $a1, $v1, .L001A3CDC
     /* A3E44 001A3CC4 00000000 */   nop
     /* A3E48 001A3CC8 414B8424 */  addiu      $a0, $a0, 0x4B41
-    /* A3E4C 001A3CCC 44050B0C */  jal        func_002C1510
+    /* A3E4C 001A3CCC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* A3E50 001A3CD0 20000524 */   addiu     $a1, $zero, 0x20
     /* A3E54 001A3CD4 10000010 */  b          .L001A3D18
     /* A3E58 001A3CD8 6D070592 */   lbu       $a1, 0x76D($s0)
@@ -344,7 +344,7 @@ glabel func_001A3900
     /* A3F30 001A3DB0 0600A310 */  beq        $a1, $v1, .L001A3DCC
     /* A3F34 001A3DB4 00000000 */   nop
     /* A3F38 001A3DB8 414B8424 */  addiu      $a0, $a0, 0x4B41
-    /* A3F3C 001A3DBC 44050B0C */  jal        func_002C1510
+    /* A3F3C 001A3DBC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* A3F40 001A3DC0 20000524 */   addiu     $a1, $zero, 0x20
     /* A3F44 001A3DC4 12000010 */  b          .L001A3E10
     /* A3F48 001A3DC8 00000000 */   nop

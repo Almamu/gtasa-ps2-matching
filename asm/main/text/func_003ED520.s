@@ -14,7 +14,7 @@ glabel func_003ED520
     /* 2ED6A4 003ED524 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2ED6A8 003ED528 0000B07F */  sq         $s0, 0x0($sp)
     /* 2ED6AC 003ED52C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2ED6B0 003ED530 B0780F0C */  jal        func_003DE2C0
+    /* 2ED6B0 003ED530 B0780F0C */  jal        __nw__6CEventFUi
     /* 2ED6B4 003ED534 34000424 */   addiu     $a0, $zero, 0x34
     /* 2ED6B8 003ED538 07004010 */  beqz       $v0, .L003ED558
     /* 2ED6BC 003ED53C 00000000 */   nop
@@ -22,7 +22,7 @@ glabel func_003ED520
     /* 2ED6C4 003ED544 2D204000 */  daddu      $a0, $v0, $zero
     /* 2ED6C8 003ED548 30000892 */  lbu        $t0, 0x30($s0)
     /* 2ED6CC 003ED54C 18000626 */  addiu      $a2, $s0, 0x18
-    /* 2ED6D0 003ED550 28800F0C */  jal        func_003E00A0
+    /* 2ED6D0 003ED550 28800F0C */  jal        __ct__13CEventGunShotFP7CEntity7CVector7CVectorb
     /* 2ED6D4 003ED554 24000726 */   addiu     $a3, $s0, 0x24
   .L003ED558:
     /* 2ED6D8 003ED558 1000BFDF */  ld         $ra, 0x10($sp)

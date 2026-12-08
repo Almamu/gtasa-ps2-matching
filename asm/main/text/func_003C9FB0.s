@@ -37,7 +37,7 @@ glabel func_003C9FB0
     /* 2CA190 003CA010 3304A2A2 */  sb         $v0, 0x433($s5)
     /* 2CA194 003CA014 00000000 */  nop
   .L003CA018:
-    /* 2CA198 003CA018 D4CA080C */  jal        func_00232B50
+    /* 2CA198 003CA018 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2CA19C 003CA01C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2CA1A0 003CA020 2C00508C */  lw         $s0, 0x2C($v0)
     /* 2CA1A4 003CA024 2D884000 */  daddu      $s1, $v0, $zero
@@ -79,7 +79,7 @@ glabel func_003C9FB0
     /* 2CA22C 003CA0AC 04008426 */   addiu     $a0, $s4, 0x4
   .L003CA0B0:
     /* 2CA230 003CA0B0 1400978E */  lw         $s7, 0x14($s4)
-    /* 2CA234 003CA0B4 D4CA080C */  jal        func_00232B50
+    /* 2CA234 003CA0B4 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2CA238 003CA0B8 2D208002 */   daddu     $a0, $s4, $zero
     /* 2CA23C 003CA0BC 2D206002 */  daddu      $a0, $s3, $zero
     /* 2CA240 003CA0C0 2D282002 */  daddu      $a1, $s1, $zero

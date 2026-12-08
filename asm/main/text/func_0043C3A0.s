@@ -48,7 +48,7 @@ glabel func_0043C3A0
     /* 33C5A8 0043C428 12000045 */  bc1f       .L0043C474
     /* 33C5AC 0043C42C 00000000 */   nop
   .L0043C430:
-    /* 33C5B0 0043C430 2C940F0C */  jal        func_003E50B0
+    /* 33C5B0 0043C430 2C940F0C */  jal        __ct__11CEventDeathFb
     /* 33C5B4 0043C434 2D280000 */   daddu     $a1, $zero, $zero
     /* 33C5B8 0043C438 B404228E */  lw         $v0, 0x4B4($s1)
     /* 33C5BC 0043C43C 4000A527 */  addiu      $a1, $sp, 0x40

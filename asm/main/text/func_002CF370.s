@@ -157,7 +157,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF71C 002CF59C 00000000 */  nop
   .L002CF5A0:
     /* 1CF720 002CF5A0 0000248E */  lw         $a0, 0x0($s1)
-    /* 1CF724 002CF5A4 44050B0C */  jal        func_002C1510
+    /* 1CF724 002CF5A4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1CF728 002CF5A8 20000524 */   addiu     $a1, $zero, 0x20
     /* 1CF72C 002CF5AC 0000238E */  lw         $v1, 0x0($s1)
     /* 1CF730 002CF5B0 000003AE */  sw         $v1, 0x0($s0)

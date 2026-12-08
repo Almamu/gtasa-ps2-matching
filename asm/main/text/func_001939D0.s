@@ -29,13 +29,13 @@ glabel func_001939D0
     /* 93B8C 00193A0C 29000010 */  b          .L00193AB4
     /* 93B90 00193A10 3000BFDF */   ld        $ra, 0x30($sp)
   .L00193A14:
-    /* 93B94 00193A14 D823090C */  jal        func_00248F60
+    /* 93B94 00193A14 D823090C */  jal        GetPad__4CPadFi
     /* 93B98 00193A18 00000000 */   nop
     /* 93B9C 00193A1C 7024090C */  jal        func_002491C0
     /* 93BA0 00193A20 2D204000 */   daddu     $a0, $v0, $zero
     /* 93BA4 00193A24 00008244 */  mtc1       $v0, $f0
     /* 93BA8 00193A28 2D200000 */  daddu      $a0, $zero, $zero
-    /* 93BAC 00193A2C D823090C */  jal        func_00248F60
+    /* 93BAC 00193A2C D823090C */  jal        GetPad__4CPadFi
     /* 93BB0 00193A30 20058046 */   cvt.s.w   $f20, $f0
     /* 93BB4 00193A34 BC24090C */  jal        func_002492F0
     /* 93BB8 00193A38 2D204000 */   daddu     $a0, $v0, $zero

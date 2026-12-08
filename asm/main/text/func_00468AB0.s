@@ -205,11 +205,11 @@ glabel func_00468AB0
     /* 368EF8 00468D78 2000438E */  lw         $v1, 0x20($s2)
     /* 368EFC 00468D7C 38006010 */  beqz       $v1, .L00468E60
     /* 368F00 00468D80 2D202002 */   daddu     $a0, $s1, $zero
-    /* 368F04 00468D84 D057120C */  jal        func_00495F40
+    /* 368F04 00468D84 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 368F08 00468D88 00000000 */   nop
     /* 368F0C 00468D8C 34004010 */  beqz       $v0, .L00468E60
     /* 368F10 00468D90 2D202002 */   daddu     $a0, $s1, $zero
-    /* 368F14 00468D94 D057120C */  jal        func_00495F40
+    /* 368F14 00468D94 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 368F18 00468D98 00000000 */   nop
     /* 368F1C 00468D9C 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 368F20 00468DA0 08004424 */   addiu     $a0, $v0, 0x8

@@ -186,7 +186,7 @@ glabel func_00895D10
     /* 8618 00895F98 E812848F */  lw         $a0, 0x12E8($gp) /* Failed to symbolize address 0x0066C4D8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 861C 00895F9C 90190D0C */  jal        func_00346640
     /* 8620 00895FA0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 8624 00895FA4 E40B0D0C */  jal        func_00342F90
+    /* 8624 00895FA4 E40B0D0C */  jal        RwRasterDestroy
     /* 8628 00895FA8 2D208002 */   daddu     $a0, $s4, $zero
     /* 862C 00895FAC E812848F */  lw         $a0, 0x12E8($gp) /* Failed to symbolize address 0x0066C4D8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8630 00895FB0 90190D0C */  jal        func_00346640

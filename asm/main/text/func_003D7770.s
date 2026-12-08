@@ -18,7 +18,7 @@ glabel func_003D7770
     /* 2D7904 003D7784 2000848C */  lw         $a0, 0x20($a0)
     /* 2D7908 003D7788 07008010 */  beqz       $a0, .L003D77A8
     /* 2D790C 003D778C 00000000 */   nop
-    /* 2D7910 003D7790 F8E50D0C */  jal        func_003797E0
+    /* 2D7910 003D7790 F8E50D0C */  jal        RpAtomicDestroy
     /* 2D7914 003D7794 0400918C */   lw        $s1, 0x4($a0)
     /* 2D7918 003D7798 C4FE0C0C */  jal        RwFrameDestroy
     /* 2D791C 003D779C 2D202002 */   daddu     $a0, $s1, $zero
@@ -44,7 +44,7 @@ glabel func_003D7770
     /* 2D7960 003D77E0 23104300 */  subu       $v0, $v0, $v1
     /* 2D7964 003D77E4 0D0002A2 */  sb         $v0, 0xD($s0)
     /* 2D7968 003D77E8 1C00048E */  lw         $a0, 0x1C($s0)
-    /* 2D796C 003D77EC F8E50D0C */  jal        func_003797E0
+    /* 2D796C 003D77EC F8E50D0C */  jal        RpAtomicDestroy
     /* 2D7970 003D77F0 0400918C */   lw        $s1, 0x4($a0)
     /* 2D7974 003D77F4 C4FE0C0C */  jal        RwFrameDestroy
     /* 2D7978 003D77F8 2D202002 */   daddu     $a0, $s1, $zero

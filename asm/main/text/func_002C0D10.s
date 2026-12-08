@@ -99,7 +99,7 @@ glabel func_002C0D10
     /* 1C0FD4 002C0E54 2D202002 */   daddu     $a0, $s1, $zero
   .L002C0E58:
     /* 1C0FD8 002C0E58 22002486 */  lh         $a0, 0x22($s1)
-    /* 1C0FDC 002C0E5C 44050B0C */  jal        func_002C1510
+    /* 1C0FDC 002C0E5C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C0FE0 002C0E60 2D280002 */   daddu     $a1, $s0, $zero
     /* 1C0FE4 002C0E64 00000000 */  nop
   .L002C0E68:

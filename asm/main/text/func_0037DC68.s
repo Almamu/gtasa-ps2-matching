@@ -72,7 +72,7 @@ glabel func_0037DC68
     /* 27DEC0 0037DD40 0400079A */  lwr        $a3, 0x4($s0)
     /* 27DEC4 0037DD44 0700A7AB */  swl        $a3, 0x7($sp)
     /* 27DEC8 0037DD48 0400A7BB */  swr        $a3, 0x4($sp)
-    /* 27DECC 0037DD4C 36DF0C0C */  jal        func_00337CD8
+    /* 27DECC 0037DD4C 36DF0C0C */  jal        RwStreamWrite
     /* 27DED0 0037DD50 2D28A003 */   daddu     $a1, $sp, $zero
     /* 27DED4 0037DD54 0D004010 */  beqz       $v0, .L0037DD8C
     /* 27DED8 0037DD58 2D100000 */   daddu     $v0, $zero, $zero

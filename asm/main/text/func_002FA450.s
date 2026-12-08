@@ -14,17 +14,17 @@ glabel func_002FA450
     /* 1FA5D4 002FA454 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1FA5D8 002FA458 1000B17F */  sq         $s1, 0x10($sp)
     /* 1FA5DC 002FA45C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1FA5E0 002FA460 3C0F838F */  lw         $v1, %gp_rel(D_0066C12C)($gp)
+    /* 1FA5E0 002FA460 3C0F838F */  lw         $v1, %gp_rel(TypeOfMirror__8CMirrors)($gp)
     /* 1FA5E4 002FA464 26006010 */  beqz       $v1, .L002FA500
     /* 1FA5E8 002FA468 00000000 */   nop
     /* 1FA5EC 002FA46C 0C12838F */  lw         $v1, %gp_rel(D_0066C3FC)($gp)
     /* 1FA5F0 002FA470 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 1FA5F4 002FA474 300F828F */  lw         $v0, %gp_rel(D_0066C120)($gp)
+    /* 1FA5F4 002FA474 300F828F */  lw         $v0, %gp_rel(pBuffer__8CMirrors)($gp)
     /* 1FA5F8 002FA478 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1FA5FC 002FA47C 6000718C */  lw         $s1, 0x60($v1)
     /* 1FA600 002FA480 6400708C */  lw         $s0, 0x64($v1)
     /* 1FA604 002FA484 600062AC */  sw         $v0, 0x60($v1)
-    /* 1FA608 002FA488 340F838F */  lw         $v1, %gp_rel(D_0066C124)($gp)
+    /* 1FA608 002FA488 340F838F */  lw         $v1, %gp_rel(pZBuffer__8CMirrors)($gp)
     /* 1FA60C 002FA48C 0C12828F */  lw         $v0, %gp_rel(D_0066C3FC)($gp)
     /* 1FA610 002FA490 147B080C */  jal        func_0021EC50
     /* 1FA614 002FA494 640043AC */   sw        $v1, 0x64($v0)
@@ -51,7 +51,7 @@ glabel func_002FA450
     /* 1FA668 002FA4E8 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1FA66C 002FA4EC 600051AC */  sw         $s1, 0x60($v0)
     /* 1FA670 002FA4F0 0C12828F */  lw         $v0, %gp_rel(D_0066C3FC)($gp)
-    /* 1FA674 002FA4F4 307B080C */  jal        func_0021ECC0
+    /* 1FA674 002FA4F4 307B080C */  jal        RestoreCameraAfterMirror__7CCameraFv
     /* 1FA678 002FA4F8 640050AC */   sw        $s0, 0x64($v0)
     /* 1FA67C 002FA4FC 00000000 */  nop
   .L002FA500:

@@ -10,10 +10,10 @@
 nonmatching func_002969A0, 0x48
 
 glabel func_002969A0
-    /* 196B20 002969A0 7C00053C */  lui        $a1, %hi(D_007BC870)
+    /* 196B20 002969A0 7C00053C */  lui        $a1, %hi(CarGeneratorArray__17CTheCarGenerators)
     /* 196B24 002969A4 FF008430 */  andi       $a0, $a0, 0xFF
     /* 196B28 002969A8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 196B2C 002969AC 70C8A524 */  addiu      $a1, $a1, %lo(D_007BC870)
+    /* 196B2C 002969AC 70C8A524 */  addiu      $a1, $a1, %lo(CarGeneratorArray__17CTheCarGenerators)
   .L002969B0:
     /* 196B30 002969B0 1C00A390 */  lbu        $v1, 0x1C($a1)
     /* 196B34 002969B4 06008314 */  bne        $a0, $v1, .L002969D0

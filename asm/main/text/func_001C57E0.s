@@ -10,8 +10,8 @@
 nonmatching func_001C57E0, 0x10
 
 glabel func_001C57E0
-    /* C5960 001C57E0 6A00043C */  lui        $a0, %hi(D_006A2A40)
+    /* C5960 001C57E0 6A00043C */  lui        $a0, %hi(m_LoadedBoats__11CPopulation)
     /* C5964 001C57E4 01000524 */  addiu      $a1, $zero, 0x1
     /* C5968 001C57E8 B4C10608 */  j          func_001B06D0
-    /* C596C 001C57EC 402A8424 */   addiu     $a0, $a0, %lo(D_006A2A40)
+    /* C596C 001C57EC 402A8424 */   addiu     $a0, $a0, %lo(m_LoadedBoats__11CPopulation)
 endlabel func_001C57E0

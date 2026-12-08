@@ -749,7 +749,7 @@ glabel func_001F8AD0
     /* F9764 001F95E4 1E00A3A4 */  sh         $v1, 0x1E($a1)
     /* F9768 001F95E8 EDFF4014 */  bnez       $v0, .L001F95A0
     /* F976C 001F95EC 2000A524 */   addiu     $a1, $a1, 0x20
-    /* F9770 001F95F0 9C8B120C */  jal        func_004A2E70
+    /* F9770 001F95F0 9C8B120C */  jal        Init__18CScripted2dEffectsFv
     /* F9774 001F95F4 00000000 */   nop
     /* F9778 001F95F8 2C7D100C */  jal        Init__14CTaskSequencesFv
     /* F977C 001F95FC 00000000 */   nop

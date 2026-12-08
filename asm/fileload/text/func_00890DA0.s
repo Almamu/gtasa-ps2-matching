@@ -296,7 +296,7 @@ glabel func_00890DA0
     /* 3850 008911D0 00000000 */   nop
     /* 3854 008911D4 00000000 */  nop
   jlabel .L008911D8
-    /* 3858 008911D8 44210F0C */  jal        func_003C8510
+    /* 3858 008911D8 44210F0C */  jal        LoadObjectInstance__11CFileLoaderFPCc
     /* 385C 008911DC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3860 008911E0 BC1A848F */  lw         $a0, 0x1ABC($gp) /* Failed to symbolize address 0x0066CCAC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3864 008911E4 8900033C */  lui        $v1, %hi(D_00897C80)

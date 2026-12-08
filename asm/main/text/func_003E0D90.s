@@ -71,7 +71,7 @@ glabel func_003E0D90
     /* 2E0FDC 003E0E5C 04004128 */  slti       $at, $v0, 0x4
     /* 2E0FE0 003E0E60 0C002010 */  beqz       $at, .L003E0E94
     /* 2E0FE4 003E0E64 00000000 */   nop
-    /* 2E0FE8 003E0E68 D057120C */  jal        func_00495F40
+    /* 2E0FE8 003E0E68 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 2E0FEC 003E0E6C 1400448E */   lw        $a0, 0x14($s2)
     /* 2E0FF0 003E0E70 06004010 */  beqz       $v0, .L003E0E8C
     /* 2E0FF4 003E0E74 00000000 */   nop

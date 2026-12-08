@@ -33,10 +33,10 @@ glabel func_00176E40
     /* 77010 00176E90 60004014 */  bnez       $v0, .L00177014
     /* 77014 00176E94 2D300000 */   daddu     $a2, $zero, $zero
     /* 77018 00176E98 3C2C1200 */  dsll32     $a1, $s2, 16
-    /* 7701C 00176E9C 7B00043C */  lui        $a0, %hi(D_007B76A0)
+    /* 7701C 00176E9C 7B00043C */  lui        $a0, %hi(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 77020 00176EA0 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 77024 00176EA4 7C340A0C */  jal        func_0028D1F0
-    /* 77028 00176EA8 A0768424 */   addiu     $a0, $a0, %lo(D_007B76A0)
+    /* 77024 00176EA4 7C340A0C */  jal        FindOtherUpgrade__Q217CVehicleModelInfo18CLinkedUpgradeListCFs
+    /* 77028 00176EA8 A0768424 */   addiu     $a0, $a0, %lo(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 7702C 00176EAC 3C8C0200 */  dsll32     $s1, $v0, 16
     /* 77030 00176EB0 12000296 */  lhu        $v0, 0x12($s0)
     /* 77034 00176EB4 3F8C1100 */  dsra32     $s1, $s1, 16
@@ -45,7 +45,7 @@ glabel func_00176E40
     /* 77040 00176EC0 37004010 */  beqz       $v0, .L00176FA0
     /* 77044 00176EC4 83820300 */   sra       $s0, $v1, 10
     /* 77048 00176EC8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 7704C 00176ECC 60E0050C */  jal        func_00178180
+    /* 7704C 00176ECC 60E0050C */  jal        GetReplacementUpgrade__8CVehicleFi
     /* 77050 00176ED0 2D280002 */   daddu     $a1, $s0, $zero
     /* 77054 00176ED4 5C00A2AF */  sw         $v0, 0x5C($sp)
     /* 77058 00176ED8 2D206002 */  daddu      $a0, $s3, $zero

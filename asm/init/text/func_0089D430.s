@@ -99,7 +99,7 @@ glabel func_0089D430
     /* FBF4 0089D574 4000A527 */  addiu      $a1, $sp, 0x40
     /* FBF8 0089D578 2ED50C0C */  jal        RwMatrixRotate
     /* FBFC 0089D57C 02000624 */   addiu     $a2, $zero, 0x2
-    /* FC00 0089D580 5CFE0C0C */  jal        func_0033F970
+    /* FC00 0089D580 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* FC04 0089D584 7015848F */   lw        $a0, 0x1570($gp) /* Failed to symbolize address 0x0066C760 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* FC08 0089D588 4CFE0C0C */  jal        RwFrameGetLTM
     /* FC0C 0089D58C 7015848F */   lw        $a0, 0x1570($gp) /* Failed to symbolize address 0x0066C760 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -112,7 +112,7 @@ glabel func_0089D430
     /* FC24 0089D5A4 801582AF */  sw         $v0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* FC28 0089D5A8 00FD0C0C */  jal        func_0033F400
     /* FC2C 0089D5AC 8015848F */   lw        $a0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* FC30 0089D5B0 5CFE0C0C */  jal        func_0033F970
+    /* FC30 0089D5B0 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* FC34 0089D5B4 8015848F */   lw        $a0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
   .L0089D5B8:
     /* FC38 0089D5B8 C005040C */  jal        __nw__FUi

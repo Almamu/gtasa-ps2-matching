@@ -69,7 +69,7 @@ glabel func_0038ADD8
     /* 28B038 0038AEB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 28B03C 0038AEBC 2D380000 */  daddu      $a3, $zero, $zero
     /* 28B040 0038AEC0 2D400000 */  daddu      $t0, $zero, $zero
-    /* 28B044 0038AEC4 B2F20D0C */  jal        func_0037CAC8
+    /* 28B044 0038AEC4 B2F20D0C */  jal        RpGeometryRegisterPlugin
     /* 28B048 0038AEC8 BCC982AF */   sw        $v0, %gp_rel(D_00667BAC)($gp)
     /* 28B04C 0038AECC 2D400000 */  daddu      $t0, $zero, $zero
     /* 28B050 0038AED0 0E050524 */  addiu      $a1, $zero, 0x50E
@@ -85,7 +85,7 @@ glabel func_0038ADD8
     /* 28B078 0038AEF8 E0C6C624 */  addiu      $a2, $a2, %lo(func_0038C6E0)
     /* 28B07C 0038AEFC 58C7E724 */  addiu      $a3, $a3, %lo(func_0038C758)
     /* 28B080 0038AF00 25800202 */  or         $s0, $s0, $v0
-    /* 28B084 0038AF04 C4F20D0C */  jal        func_0037CB10
+    /* 28B084 0038AF04 C4F20D0C */  jal        RpGeometryRegisterPluginStream
     /* 28B088 0038AF08 0E050424 */   addiu     $a0, $zero, 0x50E
     /* 28B08C 0038AF0C 3900053C */  lui        $a1, %hi(func_0038C8A0)
     /* 28B090 0038AF10 3900063C */  lui        $a2, %hi(func_0038C858)
@@ -101,7 +101,7 @@ glabel func_0038ADD8
     /* 28B0B8 0038AF38 10050524 */  addiu      $a1, $zero, 0x510
     /* 28B0BC 0038AF3C 2D300000 */  daddu      $a2, $zero, $zero
     /* 28B0C0 0038AF40 2D380000 */  daddu      $a3, $zero, $zero
-    /* 28B0C4 0038AF44 B2F20D0C */  jal        func_0037CAC8
+    /* 28B0C4 0038AF44 B2F20D0C */  jal        RpGeometryRegisterPlugin
     /* 28B0C8 0038AF48 2D400000 */   daddu     $t0, $zero, $zero
     /* 28B0CC 0038AF4C 2D400000 */  daddu      $t0, $zero, $zero
     /* 28B0D0 0038AF50 10050524 */  addiu      $a1, $zero, 0x510
@@ -117,7 +117,7 @@ glabel func_0038ADD8
     /* 28B0F8 0038AF78 78C7C624 */  addiu      $a2, $a2, %lo(func_0038C778)
     /* 28B0FC 0038AF7C C8C7E724 */  addiu      $a3, $a3, %lo(func_0038C7C8)
     /* 28B100 0038AF80 25800202 */  or         $s0, $s0, $v0
-    /* 28B104 0038AF84 C4F20D0C */  jal        func_0037CB10
+    /* 28B104 0038AF84 C4F20D0C */  jal        RpGeometryRegisterPluginStream
     /* 28B108 0038AF88 10050424 */   addiu     $a0, $zero, 0x510
     /* 28B10C 0038AF8C 3900053C */  lui        $a1, %hi(func_0038C808)
     /* 28B110 0038AF90 3900063C */  lui        $a2, %hi(func_0038C7E8)

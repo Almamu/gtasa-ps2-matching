@@ -466,7 +466,7 @@ glabel func_00146610
     /* 46E4C 00146CCC 2D200000 */  daddu      $a0, $zero, $zero
     /* 46E50 00146CD0 00000000 */  nop
     /* 46E54 00146CD4 12100000 */  mflo       $v0
-    /* 46E58 00146CD8 D823090C */  jal        func_00248F60
+    /* 46E58 00146CD8 D823090C */  jal        GetPad__4CPadFi
     /* 46E5C 00146CDC FFFF5730 */   andi      $s7, $v0, 0xFFFF
     /* 46E60 00146CE0 3C2C1700 */  dsll32     $a1, $s7, 16
     /* 46E64 00146CE4 2D30A002 */  daddu      $a2, $s5, $zero
@@ -638,7 +638,7 @@ glabel func_00146610
     /* 470D4 00146F54 02290446 */  mul.s      $f4, $f5, $f4
     /* 470D8 00146F58 82180246 */  mul.s      $f2, $f3, $f2
     /* 470DC 00146F5C 18200246 */  adda.s     $f4, $f2
-    /* 470E0 00146F60 D4CA080C */  jal        func_00232B50
+    /* 470E0 00146F60 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 470E4 00146F64 1C0D0046 */   madd.s    $f20, $f1, $f0
     /* 470E8 00146F68 0C0041C4 */  lwc1       $f1, 0xC($v0)
     /* 470EC 00146F6C 03A50146 */  div.s      $f20, $f20, $f1
@@ -849,7 +849,7 @@ glabel func_00146610
     /* 473CC 0014724C 02290446 */  mul.s      $f4, $f5, $f4
     /* 473D0 00147250 82180246 */  mul.s      $f2, $f3, $f2
     /* 473D4 00147254 18200246 */  adda.s     $f4, $f2
-    /* 473D8 00147258 D4CA080C */  jal        func_00232B50
+    /* 473D8 00147258 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 473DC 0014725C 1C0D0046 */   madd.s    $f20, $f1, $f0
     /* 473E0 00147260 0C0040C4 */  lwc1       $f0, 0xC($v0)
     /* 473E4 00147264 03A50046 */  div.s      $f20, $f20, $f0
@@ -1083,7 +1083,7 @@ glabel func_00146610
     /* 4772C 001475AC B000B027 */   addiu     $s0, $sp, 0xB0
     /* 47730 001475B0 2D288002 */  daddu      $a1, $s4, $zero
     /* 47734 001475B4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 47738 001475B8 68A90F0C */  jal        func_003EA5A0
+    /* 47738 001475B8 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 4773C 001475BC 31000724 */   addiu     $a3, $zero, 0x31
     /* 47740 001475C0 6600023C */  lui        $v0, %hi(D_0065B890)
     /* 47744 001475C4 2D280002 */  daddu      $a1, $s0, $zero
@@ -1221,8 +1221,8 @@ glabel func_00146610
     /* 47938 001477B8 2D480000 */   daddu     $t1, $zero, $zero
     /* 4793C 001477BC 00000000 */  nop
   .L001477C0:
-    /* 47940 001477C0 8400043C */  lui        $a0, %hi(D_00840600)
-    /* 47944 001477C4 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 47940 001477C0 8400043C */  lui        $a0, %hi(g_InterestingEvents)
+    /* 47944 001477C4 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 47948 001477C8 11000524 */  addiu      $a1, $zero, 0x11
     /* 4794C 001477CC 4410120C */  jal        func_00484110
     /* 47950 001477D0 2D308002 */   daddu     $a2, $s4, $zero

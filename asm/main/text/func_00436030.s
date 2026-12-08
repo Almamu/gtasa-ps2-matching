@@ -53,7 +53,7 @@ glabel ComputeAnimID__33CTaskSimpleCarOpenDoorFromOutsideCFRiRi
     /* 336238 004360B8 80180300 */  sll        $v1, $v1, 2
     /* 33623C 004360BC 21186400 */  addu       $v1, $v1, $a0
     /* 336240 004360C0 80180300 */  sll        $v1, $v1, 2
-    /* 336244 004360C4 4C8C140C */  jal        func_00523130
+    /* 336244 004360C4 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 336248 004360C8 21204300 */   addu      $a0, $v0, $v1
     /* 33624C 004360CC 000002AE */  sw         $v0, 0x0($s0)
     /* 336250 004360D0 1000BFDF */  ld         $ra, 0x10($sp)

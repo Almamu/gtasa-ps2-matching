@@ -53,7 +53,7 @@ glabel func_00379A00
     /* 279C14 00379A94 2D200002 */   daddu     $a0, $s0, $zero
     /* 279C18 00379A98 04004010 */  beqz       $v0, .L00379AAC
     /* 279C1C 00379A9C 2D100002 */   daddu     $v0, $s0, $zero
-    /* 279C20 00379AA0 5CFE0C0C */  jal        func_0033F970
+    /* 279C20 00379AA0 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 279C24 00379AA4 2D202002 */   daddu     $a0, $s1, $zero
   .L00379AA8:
     /* 279C28 00379AA8 2D100002 */  daddu      $v0, $s0, $zero

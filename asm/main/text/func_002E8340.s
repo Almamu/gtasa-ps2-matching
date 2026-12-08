@@ -13,7 +13,7 @@ glabel func_002E8340
     /* 1E84C0 002E8340 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1E84C4 002E8344 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1E84C8 002E8348 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1E84CC 002E834C 80B1050C */  jal        func_0016C600
+    /* 1E84CC 002E834C 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 1E84D0 002E8350 2D808000 */   daddu     $s0, $a0, $zero
     /* 1E84D4 002E8354 04004010 */  beqz       $v0, .L002E8368
     /* 1E84D8 002E8358 00000000 */   nop

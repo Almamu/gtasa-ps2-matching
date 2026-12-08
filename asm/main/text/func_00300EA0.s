@@ -32,7 +32,7 @@ glabel func_00300EA0
     /* 201064 00300EE4 0000448C */  lw         $a0, 0x0($v0)
     /* 201068 00300EE8 03008010 */  beqz       $a0, .L00300EF8
     /* 20106C 00300EEC 00000000 */   nop
-    /* 201070 00300EF0 16190D0C */  jal        func_00346458
+    /* 201070 00300EF0 16190D0C */  jal        RwTexDictionaryDestroy
     /* 201074 00300EF4 00000000 */   nop
   .L00300EF8:
     /* 201078 00300EF8 640F848F */  lw         $a0, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)

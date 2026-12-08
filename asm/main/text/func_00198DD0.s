@@ -30,14 +30,14 @@ glabel func_00198DD0
     /* 98F94 00198E14 04002312 */  beq        $s1, $v1, .L00198E28
     /* 98F98 00198E18 1000508C */   lw        $s0, 0x10($v0)
     /* 98F9C 00198E1C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 98FA0 00198E20 44050B0C */  jal        func_002C1510
+    /* 98FA0 00198E20 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 98FA4 00198E24 20000524 */   addiu     $a1, $zero, 0x20
   .L00198E28:
     /* 98FA8 00198E28 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 98FAC 00198E2C 05000312 */  beq        $s0, $v1, .L00198E44
     /* 98FB0 00198E30 FFFF0324 */   addiu     $v1, $zero, -0x1
     /* 98FB4 00198E34 2D200002 */  daddu      $a0, $s0, $zero
-    /* 98FB8 00198E38 44050B0C */  jal        func_002C1510
+    /* 98FB8 00198E38 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 98FBC 00198E3C 20000524 */   addiu     $a1, $zero, 0x20
     /* 98FC0 00198E40 FFFF0324 */  addiu      $v1, $zero, -0x1
   .L00198E44:

@@ -37,15 +37,15 @@ glabel func_00242AB0
     /* 142C8C 00242B0C 2441040C */  jal        func_00110490
     /* 142C90 00242B10 00000000 */   nop
     /* 142C94 00242B14 9C45040C */  jal        LightsDestroy__FP7RpWorld
-    /* 142C98 00242B18 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
+    /* 142C98 00242B18 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
     /* 142C9C 00242B1C 0C12858F */  lw         $a1, %gp_rel(D_0066C3FC)($gp)
     /* 142CA0 00242B20 9A2C0E0C */  jal        func_0038B268
-    /* 142CA4 00242B24 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
+    /* 142CA4 00242B24 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
     /* 142CA8 00242B28 A0230E0C */  jal        func_00388E80
-    /* 142CAC 00242B2C 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
+    /* 142CAC 00242B2C 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
     /* 142CB0 00242B30 5448040C */  jal        func_00112150
     /* 142CB4 00242B34 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 142CB8 00242B38 081280AF */  sw         $zero, %gp_rel(D_0066C3F8)($gp)
+    /* 142CB8 00242B38 081280AF */  sw         $zero, %gp_rel(Scene)($gp)
     /* 142CBC 00242B3C AC420A0C */  jal        func_00290AB0
     /* 142CC0 00242B40 0C1280AF */   sw        $zero, %gp_rel(D_0066C3FC)($gp)
     /* 142CC4 00242B44 2000BFDF */  ld         $ra, 0x20($sp)

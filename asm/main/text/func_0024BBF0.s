@@ -131,7 +131,7 @@ glabel func_0024BBF0
     /* 14BF2C 0024BDAC 14000424 */   addiu     $a0, $zero, 0x14
     /* 14BF30 0024BDB0 13004010 */  beqz       $v0, .L0024BE00
     /* 14BF34 0024BDB4 2D884000 */   daddu     $s1, $v0, $zero
-    /* 14BF38 0024BDB8 E49D090C */  jal        func_00267790
+    /* 14BF38 0024BDB8 E49D090C */  jal        __nw__18CPtrNodeDoubleLinkFUi
     /* 14BF3C 0024BDBC 0C000424 */   addiu     $a0, $zero, 0xC
     /* 14BF40 0024BDC0 03004010 */  beqz       $v0, .L0024BDD0
     /* 14BF44 0024BDC4 00000000 */   nop

@@ -70,7 +70,7 @@ glabel func_00419890
     /* 319AEC 0041996C 0C00228E */  lw         $v0, 0xC($s1)
     /* 319AF0 00419970 3000A427 */  addiu      $a0, $sp, 0x30
     /* 319AF4 00419974 8C004238 */  xori       $v0, $v0, 0x8C
-    /* 319AF8 00419978 2C940F0C */  jal        func_003E50B0
+    /* 319AF8 00419978 2C940F0C */  jal        __ct__11CEventDeathFb
     /* 319AFC 0041997C 0100452C */   sltiu     $a1, $v0, 0x1
     /* 319B00 00419980 B404028E */  lw         $v0, 0x4B4($s0)
     /* 319B04 00419984 3000A527 */  addiu      $a1, $sp, 0x30

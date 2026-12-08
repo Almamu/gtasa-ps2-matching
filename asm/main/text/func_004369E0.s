@@ -84,7 +84,7 @@ glabel func_004369E0
     /* 336C68 00436AE8 80100200 */  sll        $v0, $v0, 2
     /* 336C6C 00436AEC 21104400 */  addu       $v0, $v0, $a0
     /* 336C70 00436AF0 80100200 */  sll        $v0, $v0, 2
-    /* 336C74 00436AF4 4C8C140C */  jal        func_00523130
+    /* 336C74 00436AF4 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 336C78 00436AF8 21206200 */   addu      $a0, $v1, $v0
     /* 336C7C 00436AFC 1000248E */  lw         $a0, 0x10($s1)
     /* 336C80 00436B00 2D384000 */  daddu      $a3, $v0, $zero

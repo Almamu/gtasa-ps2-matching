@@ -36,7 +36,7 @@ glabel RwTextureDestroy
   .L003465EC:
     /* 24676C 003465EC 05008050 */  beql       $a0, $zero, .L00346604
     /* 246770 003465F0 5400068E */   lw        $a2, 0x54($s0)
-    /* 246774 003465F4 E40B0D0C */  jal        func_00342F90
+    /* 246774 003465F4 E40B0D0C */  jal        RwRasterDestroy
     /* 246778 003465F8 00000000 */   nop
     /* 24677C 003465FC 000000AE */  sw         $zero, 0x0($s0)
     /* 246780 00346600 5400068E */  lw         $a2, 0x54($s0)

@@ -32,7 +32,7 @@ glabel func_0059F430
     /* 49F5FC 0059F47C 1000827C */   sq        $v0, 0x10($a0)
     /* 49F600 0059F480 B47C160C */  jal        func_0059F2D0
     /* 49F604 0059F484 2C000424 */   addiu     $a0, $zero, 0x2C
-    /* 49F608 0059F488 502F0B0C */  jal        func_002CBD40
+    /* 49F608 0059F488 502F0B0C */  jal        ReclassifyLoadedCars__10CStreamingFv
     /* 49F60C 0059F48C 00000000 */   nop
     /* 49F610 0059F490 8900013C */  lui        $at, %hi(D_0088D821)
     /* 49F614 0059F494 21D82290 */  lbu        $v0, %lo(D_0088D821)($at)
@@ -42,7 +42,7 @@ glabel func_0059F430
     /* 49F624 0059F4A4 00000000 */   nop
     /* 49F628 0059F4A8 53010424 */  addiu      $a0, $zero, 0x153
   .L0059F4AC:
-    /* 49F62C 0059F4AC 44050B0C */  jal        func_002C1510
+    /* 49F62C 0059F4AC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49F630 0059F4B0 08000524 */   addiu     $a1, $zero, 0x8
     /* 49F634 0059F4B4 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 49F638 0059F4B8 2D200000 */   daddu     $a0, $zero, $zero

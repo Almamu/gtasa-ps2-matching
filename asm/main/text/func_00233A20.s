@@ -61,7 +61,7 @@ glabel func_00233A20
     /* 133C58 00233AD8 2D200002 */  daddu      $a0, $s0, $zero
     /* 133C5C 00233ADC 20040C0C */  jal        func_00301080
     /* 133C60 00233AE0 C09FA524 */   addiu     $a1, $a1, %lo(D_005F9FC0)
-    /* 133C64 00233AE4 78050C0C */  jal        func_003015E0
+    /* 133C64 00233AE4 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 133C68 00233AE8 2D200002 */   daddu     $a0, $s0, $zero
     /* 133C6C 00233AEC 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 133C70 00233AF0 2D200002 */   daddu     $a0, $s0, $zero
@@ -130,7 +130,7 @@ glabel func_00233A20
     /* 133D5C 00233BDC 2D200002 */  daddu      $a0, $s0, $zero
     /* 133D60 00233BE0 20040C0C */  jal        func_00301080
     /* 133D64 00233BE4 10A0A524 */   addiu     $a1, $a1, %lo(D_005FA010)
-    /* 133D68 00233BE8 78050C0C */  jal        func_003015E0
+    /* 133D68 00233BE8 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 133D6C 00233BEC 2D200002 */   daddu     $a0, $s0, $zero
     /* 133D70 00233BF0 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 133D74 00233BF4 2D200002 */   daddu     $a0, $s0, $zero

@@ -18,7 +18,7 @@ glabel func_004B5010
     /* 3B51A4 004B5024 2D988000 */  daddu      $s3, $a0, $zero
     /* 3B51A8 004B5028 1000B17F */  sq         $s1, 0x10($sp)
     /* 3B51AC 004B502C 1C000424 */  addiu      $a0, $zero, 0x1C
-    /* 3B51B0 004B5030 B0780F0C */  jal        func_003DE2C0
+    /* 3B51B0 004B5030 B0780F0C */  jal        __nw__6CEventFUi
     /* 3B51B4 004B5034 0000B07F */   sq        $s0, 0x0($sp)
     /* 3B51B8 004B5038 0F004010 */  beqz       $v0, .L004B5078
     /* 3B51BC 004B503C 2DA04000 */   daddu     $s4, $v0, $zero
@@ -26,7 +26,7 @@ glabel func_004B5010
     /* 3B51C4 004B5044 1400718E */  lw         $s1, 0x14($s3)
     /* 3B51C8 004B5048 1000728E */  lw         $s2, 0x10($s3)
     /* 3B51CC 004B504C 0C00738E */  lw         $s3, 0xC($s3)
-    /* 3B51D0 004B5050 94780F0C */  jal        func_003DE250
+    /* 3B51D0 004B5050 94780F0C */  jal        __ct__6CEventFv
     /* 3B51D4 004B5054 2D208002 */   daddu     $a0, $s4, $zero
     /* 3B51D8 004B5058 6600023C */  lui        $v0, %hi(D_006621F0)
     /* 3B51DC 004B505C F0214224 */  addiu      $v0, $v0, %lo(D_006621F0)

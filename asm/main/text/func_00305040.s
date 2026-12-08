@@ -271,7 +271,7 @@ glabel func_00305040
     /* 205584 00305404 2D200000 */  daddu      $a0, $zero, $zero
     /* 205588 00305408 00000000 */  nop
     /* 20558C 0030540C 12100000 */  mflo       $v0
-    /* 205590 00305410 D823090C */  jal        func_00248F60
+    /* 205590 00305410 D823090C */  jal        GetPad__4CPadFi
     /* 205594 00305414 FFFF5130 */   andi      $s1, $v0, 0xFFFF
     /* 205598 00305418 3C2C1100 */  dsll32     $a1, $s1, 16
     /* 20559C 0030541C 2D204000 */  daddu      $a0, $v0, $zero
@@ -296,7 +296,7 @@ glabel func_00305040
     /* 2055E4 00305464 1861060C */  jal        func_00198460
     /* 2055E8 00305468 A803A0E7 */   swc1      $f0, 0x3A8($sp)
     /* 2055EC 0030546C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 2055F0 00305470 D4CA080C */  jal        func_00232B50
+    /* 2055F0 00305470 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2055F4 00305474 2D206002 */   daddu     $a0, $s3, $zero
     /* 2055F8 00305478 1400648E */  lw         $a0, 0x14($s3)
     /* 2055FC 0030547C 0C0049C4 */  lwc1       $f9, 0xC($v0)
@@ -431,7 +431,7 @@ glabel func_00305040
     /* 2057E0 00305660 02290446 */  mul.s      $f4, $f5, $f4
     /* 2057E4 00305664 82180246 */  mul.s      $f2, $f3, $f2
     /* 2057E8 00305668 18200246 */  adda.s     $f4, $f2
-    /* 2057EC 0030566C D4CA080C */  jal        func_00232B50
+    /* 2057EC 0030566C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2057F0 00305670 1C0D0046 */   madd.s    $f20, $f1, $f0
     /* 2057F4 00305674 0C004324 */  addiu      $v1, $v0, 0xC
     /* 2057F8 00305678 040060C4 */  lwc1       $f0, 0x4($v1)
@@ -503,13 +503,13 @@ glabel func_00305040
     /* 2058F0 00305770 08004230 */  andi       $v0, $v0, 0x8
     /* 2058F4 00305774 D2014014 */  bnez       $v0, .L00305EC0
     /* 2058F8 00305778 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2058FC 0030577C D4CA080C */  jal        func_00232B50
+    /* 2058FC 0030577C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 205900 00305780 01001564 */   daddiu    $s5, $zero, 0x1
     /* 205904 00305784 100056C4 */  lwc1       $f22, 0x10($v0)
-    /* 205908 00305788 D4CA080C */  jal        func_00232B50
+    /* 205908 00305788 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 20590C 0030578C 2D206002 */   daddu     $a0, $s3, $zero
     /* 205910 00305790 040055C4 */  lwc1       $f21, 0x4($v0)
-    /* 205914 00305794 D4CA080C */  jal        func_00232B50
+    /* 205914 00305794 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 205918 00305798 2D206002 */   daddu     $a0, $s3, $zero
     /* 20591C 0030579C 1400648E */  lw         $a0, 0x14($s3)
     /* 205920 003057A0 140054C4 */  lwc1       $f20, 0x14($v0)
@@ -718,7 +718,7 @@ glabel func_00305040
     /* 205C14 00305A94 002D0446 */  add.s      $f20, $f5, $f4
     /* 205C18 00305A98 D402A2E7 */  swc1       $f2, 0x2D4($sp)
     /* 205C1C 00305A9C D002A0E7 */  swc1       $f0, 0x2D0($sp)
-    /* 205C20 00305AA0 D4CA080C */  jal        func_00232B50
+    /* 205C20 00305AA0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 205C24 00305AA4 D802B4E7 */   swc1      $f20, 0x2D8($sp)
     /* 205C28 00305AA8 100055C4 */  lwc1       $f21, 0x10($v0)
     /* 205C2C 00305AAC 00000000 */  nop
@@ -1070,7 +1070,7 @@ glabel func_00305040
     /* 206150 00305FD0 03000824 */  addiu      $t0, $zero, 0x3
     /* 206154 00305FD4 2D500000 */  daddu      $t2, $zero, $zero
     /* 206158 00305FD8 01004230 */  andi       $v0, $v0, 0x1
-    /* 20615C 00305FDC 64890F0C */  jal        func_003E2590
+    /* 20615C 00305FDC 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 206160 00305FE0 2B580200 */   sltu      $t3, $zero, $v0
     /* 206164 00305FE4 D240150C */  jal        rand
     /* 206168 00305FE8 00000000 */   nop
@@ -1362,7 +1362,7 @@ glabel func_00305040
     /* 20658C 0030640C 03000824 */  addiu      $t0, $zero, 0x3
     /* 206590 00306410 2D500000 */  daddu      $t2, $zero, $zero
     /* 206594 00306414 01004230 */  andi       $v0, $v0, 0x1
-    /* 206598 00306418 64890F0C */  jal        func_003E2590
+    /* 206598 00306418 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 20659C 0030641C 2B580200 */   sltu      $t3, $zero, $v0
     /* 2065A0 00306420 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 2065A4 00306424 2D288002 */  daddu      $a1, $s4, $zero

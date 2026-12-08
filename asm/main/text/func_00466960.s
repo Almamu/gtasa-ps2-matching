@@ -41,7 +41,7 @@ glabel func_00466960
     /* 366B50 004669D0 2D204002 */   daddu     $a0, $s2, $zero
     /* 366B54 004669D4 15004014 */  bnez       $v0, .L00466A2C
     /* 366B58 004669D8 7000043C */   lui       $a0, %hi(D_006FE630)
-    /* 366B5C 004669DC B481080C */  jal        func_002206D0
+    /* 366B5C 004669DC B481080C */  jal        Using1stPersonWeaponMode__7CCameraFv
     /* 366B60 004669E0 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 366B64 004669E4 20004010 */  beqz       $v0, .L00466A68
     /* 366B68 004669E8 2D200002 */   daddu     $a0, $s0, $zero
@@ -217,7 +217,7 @@ glabel func_00466960
   .L00466C68:
     /* 366DE8 00466C68 2D202002 */  daddu      $a0, $s1, $zero
   .L00466C6C:
-    /* 366DEC 00466C6C 8016100C */  jal        func_00405A00
+    /* 366DEC 00466C6C 8016100C */  jal        ControlGunMove__17CTaskSimpleUseGunFP9CVector2D
     /* 366DF0 00466C70 9800A527 */   addiu     $a1, $sp, 0x98
     /* 366DF4 00466C74 C829090C */  jal        func_0024A720
     /* 366DF8 00466C78 2D200002 */   daddu     $a0, $s0, $zero

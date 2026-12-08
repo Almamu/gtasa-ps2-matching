@@ -50,7 +50,7 @@ glabel func_003047C0
     /* 2049D0 00304850 21186600 */  addu       $v1, $v1, $a2
     /* 2049D4 00304854 06006390 */  lbu        $v1, 0x6($v1)
     /* 2049D8 00304858 24106200 */  and        $v0, $v1, $v0
-    /* 2049DC 0030485C 44050B0C */  jal        func_002C1510
+    /* 2049DC 0030485C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2049E0 00304860 FF005330 */   andi      $s3, $v0, 0xFF
     /* 2049E4 00304864 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 2049E8 00304868 2D200000 */   daddu     $a0, $zero, $zero
@@ -65,7 +65,7 @@ glabel func_003047C0
     /* 204A0C 0030488C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 204A10 00304890 01000524 */   addiu     $a1, $zero, 0x1
     /* 204A14 00304894 1000448C */  lw         $a0, 0x10($v0)
-    /* 204A18 00304898 44050B0C */  jal        func_002C1510
+    /* 204A18 00304898 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 204A1C 0030489C 2D280000 */   daddu     $a1, $zero, $zero
     /* 204A20 003048A0 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 204A24 003048A4 2D200000 */   daddu     $a0, $zero, $zero

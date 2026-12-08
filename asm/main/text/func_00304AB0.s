@@ -16,7 +16,7 @@ glabel func_00304AB0
     /* 204C3C 00304ABC 080080AC */  sw         $zero, 0x8($a0)
     /* 204C40 00304AC0 2D808000 */  daddu      $s0, $a0, $zero
     /* 204C44 00304AC4 040085AC */  sw         $a1, 0x4($a0)
-    /* 204C48 00304AC8 8006040C */  jal        func_00101A00
+    /* 204C48 00304AC8 8006040C */  jal        __nwa__FUi
     /* 204C4C 00304ACC 40210500 */   sll       $a0, $a1, 5
     /* 204C50 00304AD0 000002AE */  sw         $v0, 0x0($s0)
     /* 204C54 00304AD4 01000224 */  addiu      $v0, $zero, 0x1

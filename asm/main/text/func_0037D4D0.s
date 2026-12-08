@@ -21,7 +21,7 @@ glabel func_0037D4D0
     /* 27D670 0037D4F0 5000B07F */  sq         $s0, 0x50($sp)
     /* 27D674 0037D4F4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 27D678 0037D4F8 01000524 */  addiu      $a1, $zero, 0x1
-    /* 27D67C 0037D4FC B2CA0C0C */  jal        func_00332AC8
+    /* 27D67C 0037D4FC B2CA0C0C */  jal        RwStreamFindChunk
     /* 27D680 0037D500 2D30A003 */   daddu     $a2, $sp, $zero
     /* 27D684 0037D504 13004010 */  beqz       $v0, .L0037D554
     /* 27D688 0037D508 2D204002 */   daddu     $a0, $s2, $zero

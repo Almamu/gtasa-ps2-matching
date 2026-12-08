@@ -19,7 +19,7 @@ glabel func_00374CF0
     /* 274E88 00374D08 1800448E */  lw         $a0, 0x18($s2)
     /* 274E8C 00374D0C 19008010 */  beqz       $a0, .L00374D74
     /* 274E90 00374D10 2D88E000 */   daddu     $s1, $a3, $zero
-    /* 274E94 00374D14 10D20D0C */  jal        func_00374840
+    /* 274E94 00374D14 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 274E98 00374D18 00000000 */   nop
     /* 274E9C 00374D1C 15004010 */  beqz       $v0, .L00374D74
     /* 274EA0 00374D20 20010424 */   addiu     $a0, $zero, 0x120

@@ -23,10 +23,10 @@ glabel func_0032DCA0
     /* 22DE48 0032DCC8 1C00B7E7 */  swc1       $f23, 0x1C($sp)
     /* 22DE4C 0032DCCC 1800B6E7 */  swc1       $f22, 0x18($sp)
     /* 22DE50 0032DCD0 1400B5E7 */  swc1       $f21, 0x14($sp)
-    /* 22DE54 0032DCD4 D4CA080C */  jal        func_00232B50
+    /* 22DE54 0032DCD4 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22DE58 0032DCD8 1000B4E7 */   swc1      $f20, 0x10($sp)
     /* 22DE5C 0032DCDC 10005BC4 */  lwc1       $f27, 0x10($v0)
-    /* 22DE60 0032DCE0 D4CA080C */  jal        func_00232B50
+    /* 22DE60 0032DCE0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22DE64 0032DCE4 2D204002 */   daddu     $a0, $s2, $zero
     /* 22DE68 0032DCE8 1400438E */  lw         $v1, 0x14($s2)
     /* 22DE6C 0032DCEC 040040C4 */  lwc1       $f0, 0x4($v0)

@@ -37,7 +37,7 @@ glabel func_0032BAD0
     /* 22BCB0 0032BB30 330442A2 */  sb         $v0, 0x433($s2)
     /* 22BCB4 0032BB34 00000000 */  nop
   .L0032BB38:
-    /* 22BCB8 0032BB38 D4CA080C */  jal        func_00232B50
+    /* 22BCB8 0032BB38 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22BCBC 0032BB3C 2D204002 */   daddu     $a0, $s2, $zero
     /* 22BCC0 0032BB40 2C00578C */  lw         $s7, 0x2C($v0)
     /* 22BCC4 0032BB44 2D804000 */  daddu      $s0, $v0, $zero
@@ -89,7 +89,7 @@ glabel func_0032BAD0
     /* 22BD6C 0032BBEC 04002426 */   addiu     $a0, $s1, 0x4
   .L0032BBF0:
     /* 22BD70 0032BBF0 1400358E */  lw         $s5, 0x14($s1)
-    /* 22BD74 0032BBF4 D4CA080C */  jal        func_00232B50
+    /* 22BD74 0032BBF4 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22BD78 0032BBF8 2D202002 */   daddu     $a0, $s1, $zero
     /* 22BD7C 0032BBFC 2D208002 */  daddu      $a0, $s4, $zero
     /* 22BD80 0032BC00 2D280002 */  daddu      $a1, $s0, $zero
@@ -106,7 +106,7 @@ glabel func_0032BAD0
     /* 22BDAC 0032BC2C 06084292 */  lbu        $v0, 0x806($s2)
     /* 22BDB0 0032BC30 77004010 */  beqz       $v0, .L0032BE10
     /* 22BDB4 0032BC34 00000000 */   nop
-    /* 22BDB8 0032BC38 D4CA080C */  jal        func_00232B50
+    /* 22BDB8 0032BC38 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22BDBC 0032BC3C 00000000 */   nop
     /* 22BDC0 0032BC40 04108383 */  lb         $v1, %gp_rel(D_0066C1F4)($gp)
     /* 22BDC4 0032BC44 02006014 */  bnez       $v1, .L0032BC50
@@ -175,10 +175,10 @@ glabel func_0032BAD0
     /* 22BEB4 0032BD34 04002426 */   addiu     $a0, $s1, 0x4
   .L0032BD38:
     /* 22BEB8 0032BD38 1400348E */  lw         $s4, 0x14($s1)
-    /* 22BEBC 0032BD3C D4CA080C */  jal        func_00232B50
+    /* 22BEBC 0032BD3C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22BEC0 0032BD40 6804448E */   lw        $a0, 0x468($s2)
     /* 22BEC4 0032BD44 2DA84000 */  daddu      $s5, $v0, $zero
-    /* 22BEC8 0032BD48 D4CA080C */  jal        func_00232B50
+    /* 22BEC8 0032BD48 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 22BECC 0032BD4C 2D202002 */   daddu     $a0, $s1, $zero
     /* 22BED0 0032BD50 8200083C */  lui        $t0, %hi(D_00824970)
     /* 22BED4 0032BD54 2D28A002 */  daddu      $a1, $s5, $zero

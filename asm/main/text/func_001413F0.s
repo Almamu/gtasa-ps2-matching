@@ -695,7 +695,7 @@ glabel func_001413F0
     /* 41F98 00141E18 0005438E */  lw         $v1, 0x500($s2)
     /* 41F9C 00141E1C 08006214 */  bne        $v1, $v0, .L00141E40
     /* 41FA0 00141E20 2D204002 */   daddu     $a0, $s2, $zero
-    /* 41FA4 00141E24 80B1050C */  jal        func_0016C600
+    /* 41FA4 00141E24 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 41FA8 00141E28 00000000 */   nop
     /* 41FAC 00141E2C 04004010 */  beqz       $v0, .L00141E40
     /* 41FB0 00141E30 00000000 */   nop

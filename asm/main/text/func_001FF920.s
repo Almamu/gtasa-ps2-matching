@@ -28,7 +28,7 @@ glabel func_001FF920
     /* FFADC 001FF95C 00608244 */  mtc1       $v0, $f12
     /* FFAE0 001FF960 486A080C */  jal        func_0021A920
     /* FFAE4 001FF964 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* FFAE8 001FF968 D823090C */  jal        func_00248F60
+    /* FFAE8 001FF968 D823090C */  jal        GetPad__4CPadFi
     /* FFAEC 001FF96C 2D200000 */   daddu     $a0, $zero, $zero
     /* FFAF0 001FF970 6E004394 */  lhu        $v1, 0x6E($v0)
     /* FFAF4 001FF974 DFFF6330 */  andi       $v1, $v1, 0xFFDF

@@ -28,7 +28,7 @@ glabel func_0027DF90
     /* 17E148 0027DFC8 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 17E14C 0027DFCC 04000426 */   addiu     $a0, $s0, 0x4
   .L0027DFD0:
-    /* 17E150 0027DFD0 1CBD080C */  jal        func_0022F470
+    /* 17E150 0027DFD0 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 17E154 0027DFD4 2D200002 */   daddu     $a0, $s0, $zero
     /* 17E158 0027DFD8 0000198E */  lw         $t9, 0x0($s0)
     /* 17E15C 0027DFDC 0C00398F */  lw         $t9, 0xC($t9)

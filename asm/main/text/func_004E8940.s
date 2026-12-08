@@ -16,13 +16,13 @@ glabel func_004E8940
     /* 3E8ACC 004E894C 1000B17F */  sq         $s1, 0x10($sp)
     /* 3E8AD0 004E8950 2D888000 */  daddu      $s1, $a0, $zero
     /* 3E8AD4 004E8954 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3E8AD8 004E8958 B0780F0C */  jal        func_003DE2C0
+    /* 3E8AD8 004E8958 B0780F0C */  jal        __nw__6CEventFUi
     /* 3E8ADC 004E895C 14000424 */   addiu     $a0, $zero, 0x14
     /* 3E8AE0 004E8960 0F004010 */  beqz       $v0, .L004E89A0
     /* 3E8AE4 004E8964 2D904000 */   daddu     $s2, $v0, $zero
     /* 3E8AE8 004E8968 1000308E */  lw         $s0, 0x10($s1)
     /* 3E8AEC 004E896C 0C00318E */  lw         $s1, 0xC($s1)
-    /* 3E8AF0 004E8970 94780F0C */  jal        func_003DE250
+    /* 3E8AF0 004E8970 94780F0C */  jal        __ct__6CEventFv
     /* 3E8AF4 004E8974 2D204002 */   daddu     $a0, $s2, $zero
     /* 3E8AF8 004E8978 6600023C */  lui        $v0, %hi(D_006629D0)
     /* 3E8AFC 004E897C D0294224 */  addiu      $v0, $v0, %lo(D_006629D0)

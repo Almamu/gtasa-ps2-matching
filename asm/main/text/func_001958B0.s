@@ -320,7 +320,7 @@ glabel func_001958B0
   .L00195D40:
     /* 95EC0 00195D40 1400628E */  lw         $v0, 0x14($s3)
     /* 95EC4 00195D44 2D206002 */  daddu      $a0, $s3, $zero
-    /* 95EC8 00195D48 D4CA080C */  jal        func_00232B50
+    /* 95EC8 00195D48 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 95ECC 00195D4C C000A2AF */   sw        $v0, 0xC0($sp)
     /* 95ED0 00195D50 C000A68F */  lw         $a2, 0xC0($sp)
     /* 95ED4 00195D54 2D20C003 */  daddu      $a0, $fp, $zero
@@ -930,7 +930,7 @@ glabel func_001958B0
     /* 967C4 00196644 36000724 */  addiu      $a3, $zero, 0x36
     /* 967C8 00196648 03000824 */  addiu      $t0, $zero, 0x3
     /* 967CC 0019664C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 967D0 00196650 64890F0C */  jal        func_003E2590
+    /* 967D0 00196650 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 967D4 00196654 2D580000 */   daddu     $t3, $zero, $zero
     /* 967D8 00196658 6001A427 */  addiu      $a0, $sp, 0x160
     /* 967DC 0019665C 588B0F0C */  jal        func_003E2D60
@@ -994,7 +994,7 @@ glabel func_001958B0
     /* 968BC 0019673C 03000824 */  addiu      $t0, $zero, 0x3
     /* 968C0 00196740 02000924 */  addiu      $t1, $zero, 0x2
     /* 968C4 00196744 2D500000 */  daddu      $t2, $zero, $zero
-    /* 968C8 00196748 64890F0C */  jal        func_003E2590
+    /* 968C8 00196748 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 968CC 0019674C 2D580000 */   daddu     $t3, $zero, $zero
     /* 968D0 00196750 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 968D4 00196754 588B0F0C */  jal        func_003E2D60
@@ -1062,7 +1062,7 @@ glabel func_001958B0
     /* 969C4 00196844 00000000 */  nop
   .L00196848:
     /* 969C8 00196848 1400718E */  lw         $s1, 0x14($s3)
-    /* 969CC 0019684C D4CA080C */  jal        func_00232B50
+    /* 969CC 0019684C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 969D0 00196850 2D206002 */   daddu     $a0, $s3, $zero
     /* 969D4 00196854 2D200002 */  daddu      $a0, $s0, $zero
     /* 969D8 00196858 2D284002 */  daddu      $a1, $s2, $zero

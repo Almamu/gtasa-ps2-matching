@@ -163,12 +163,12 @@ glabel func_004DE560
     /* 3DE914 004DE794 02080046 */  mul.s      $f0, $f1, $f0
     /* 3DE918 004DE798 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3DE91C 004DE79C 00000244 */  mfc1       $v0, $f0
-    /* 3DE920 004DE7A0 B0780F0C */  jal        func_003DE2C0
+    /* 3DE920 004DE7A0 B0780F0C */  jal        __nw__6CEventFUi
     /* 3DE924 004DE7A4 10275624 */   addiu     $s6, $v0, 0x2710
     /* 3DE928 004DE7A8 10004010 */  beqz       $v0, .L004DE7EC
     /* 3DE92C 004DE7AC 2D304000 */   daddu     $a2, $v0, $zero
     /* 3DE930 004DE7B0 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3DE934 004DE7B4 94780F0C */  jal        func_003DE250
+    /* 3DE934 004DE7B4 94780F0C */  jal        __ct__6CEventFv
     /* 3DE938 004DE7B8 2D200002 */   daddu     $a0, $s0, $zero
     /* 3DE93C 004DE7BC 6600023C */  lui        $v0, %hi(D_006629D0)
     /* 3DE940 004DE7C0 D0294224 */  addiu      $v0, $v0, %lo(D_006629D0)
@@ -229,7 +229,7 @@ glabel func_004DE560
     /* 3DEA04 004DE884 D805638E */  lw         $v1, 0x5D8($s3)
     /* 3DEA08 004DE888 E9006414 */  bne        $v1, $a0, .L004DEC30
     /* 3DEA0C 004DE88C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3DEA10 004DE890 D057120C */  jal        func_00495F40
+    /* 3DEA10 004DE890 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 3DEA14 004DE894 00000000 */   nop
     /* 3DEA18 004DE898 0C00838E */  lw         $v1, 0xC($s4)
     /* 3DEA1C 004DE89C 2DA84000 */  daddu      $s5, $v0, $zero
@@ -397,11 +397,11 @@ glabel func_004DE560
     /* 3DEC80 004DEB00 02080046 */  mul.s      $f0, $f1, $f0
     /* 3DEC84 004DEB04 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3DEC88 004DEB08 00001044 */  mfc1       $s0, $f0
-    /* 3DEC8C 004DEB0C 94780F0C */  jal        func_003DE250
+    /* 3DEC8C 004DEB0C 94780F0C */  jal        __ct__6CEventFv
     /* 3DEC90 004DEB10 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3DEC94 004DEB14 6600023C */  lui        $v0, %hi(D_00661E50)
+    /* 3DEC94 004DEB14 6600023C */  lui        $v0, %hi(__vt__23CEventCreatePartnerTask)
     /* 3DEC98 004DEB18 01000324 */  addiu      $v1, $zero, 0x1
-    /* 3DEC9C 004DEB1C 501E4224 */  addiu      $v0, $v0, %lo(D_00661E50)
+    /* 3DEC9C 004DEB1C 501E4224 */  addiu      $v0, $v0, %lo(__vt__23CEventCreatePartnerTask)
     /* 3DECA0 004DEB20 000062AE */  sw         $v0, 0x0($s3)
     /* 3DECA4 004DEB24 0C0070AE */  sw         $s0, 0xC($s3)
     /* 3DECA8 004DEB28 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -420,11 +420,11 @@ glabel func_004DE560
     /* 3DECD8 004DEB58 2CB60F0C */  jal        func_003ED8B0
     /* 3DECDC 004DEB5C 68004424 */   addiu     $a0, $v0, 0x68
     /* 3DECE0 004DEB60 9000B327 */  addiu      $s3, $sp, 0x90
-    /* 3DECE4 004DEB64 94780F0C */  jal        func_003DE250
+    /* 3DECE4 004DEB64 94780F0C */  jal        __ct__6CEventFv
     /* 3DECE8 004DEB68 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3DECEC 004DEB6C 6600033C */  lui        $v1, %hi(D_00661E50)
+    /* 3DECEC 004DEB6C 6600033C */  lui        $v1, %hi(__vt__23CEventCreatePartnerTask)
     /* 3DECF0 004DEB70 003F023C */  lui        $v0, (0x3F000000 >> 16)
-    /* 3DECF4 004DEB74 501E6324 */  addiu      $v1, $v1, %lo(D_00661E50)
+    /* 3DECF4 004DEB74 501E6324 */  addiu      $v1, $v1, %lo(__vt__23CEventCreatePartnerTask)
     /* 3DECF8 004DEB78 000063AE */  sw         $v1, 0x0($s3)
     /* 3DECFC 004DEB7C 0C0070AE */  sw         $s0, 0xC($s3)
     /* 3DED00 004DEB80 100071AE */  sw         $s1, 0x10($s3)
@@ -442,8 +442,8 @@ glabel func_004DE560
     /* 3DED2C 004DEBAC 2CB60F0C */  jal        func_003ED8B0
     /* 3DED30 004DEBB0 68004424 */   addiu     $a0, $v0, 0x68
     /* 3DED34 004DEBB4 A000A48F */  lw         $a0, 0xA0($sp)
-    /* 3DED38 004DEBB8 6600023C */  lui        $v0, %hi(D_00661E50)
-    /* 3DED3C 004DEBBC 501E4224 */  addiu      $v0, $v0, %lo(D_00661E50)
+    /* 3DED38 004DEBB8 6600023C */  lui        $v0, %hi(__vt__23CEventCreatePartnerTask)
+    /* 3DED3C 004DEBBC 501E4224 */  addiu      $v0, $v0, %lo(__vt__23CEventCreatePartnerTask)
     /* 3DED40 004DEBC0 05008010 */  beqz       $a0, .L004DEBD8
     /* 3DED44 004DEBC4 9000A2AF */   sw        $v0, 0x90($sp)
     /* 3DED48 004DEBC8 03008010 */  beqz       $a0, .L004DEBD8
@@ -452,11 +452,11 @@ glabel func_004DE560
     /* 3DED54 004DEBD4 00000000 */   nop
   .L004DEBD8:
     /* 3DED58 004DEBD8 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 3DED5C 004DEBDC 9C780F0C */  jal        func_003DE270
+    /* 3DED5C 004DEBDC 9C780F0C */  jal        __dt__6CEventFv
     /* 3DED60 004DEBE0 2D280000 */   daddu     $a1, $zero, $zero
     /* 3DED64 004DEBE4 C000A48F */  lw         $a0, 0xC0($sp)
-    /* 3DED68 004DEBE8 6600023C */  lui        $v0, %hi(D_00661E50)
-    /* 3DED6C 004DEBEC 501E4224 */  addiu      $v0, $v0, %lo(D_00661E50)
+    /* 3DED68 004DEBE8 6600023C */  lui        $v0, %hi(__vt__23CEventCreatePartnerTask)
+    /* 3DED6C 004DEBEC 501E4224 */  addiu      $v0, $v0, %lo(__vt__23CEventCreatePartnerTask)
     /* 3DED70 004DEBF0 05008010 */  beqz       $a0, .L004DEC08
     /* 3DED74 004DEBF4 B000A2AF */   sw        $v0, 0xB0($sp)
     /* 3DED78 004DEBF8 03008010 */  beqz       $a0, .L004DEC08
@@ -465,7 +465,7 @@ glabel func_004DE560
     /* 3DED84 004DEC04 00000000 */   nop
   .L004DEC08:
     /* 3DED88 004DEC08 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 3DED8C 004DEC0C 9C780F0C */  jal        func_003DE270
+    /* 3DED8C 004DEC0C 9C780F0C */  jal        __dt__6CEventFv
     /* 3DED90 004DEC10 2D280000 */   daddu     $a1, $zero, $zero
   .L004DEC14:
     /* 3DED94 004DEC14 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

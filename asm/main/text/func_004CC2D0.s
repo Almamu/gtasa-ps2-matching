@@ -264,7 +264,7 @@ glabel func_004CC2D0
   .L004CC6A8:
     /* 3CC828 004CC6A8 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 3CC82C 004CC6AC 02000524 */  addiu      $a1, $zero, 0x2
-    /* 3CC830 004CC6B0 2C71080C */  jal        func_0021C4B0
+    /* 3CC830 004CC6B0 2C71080C */  jal        CalculateGroundHeight__7CCameraFUi
     /* 3CC834 004CC6B4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 3CC838 004CC6B8 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 3CC83C 004CC6BC 00108244 */  mtc1       $v0, $f2
@@ -280,7 +280,7 @@ glabel func_004CC2D0
   .L004CC6E4:
     /* 3CC864 004CC6E4 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 3CC868 004CC6E8 02000524 */  addiu      $a1, $zero, 0x2
-    /* 3CC86C 004CC6EC 2C71080C */  jal        func_0021C4B0
+    /* 3CC86C 004CC6EC 2C71080C */  jal        CalculateGroundHeight__7CCameraFUi
     /* 3CC870 004CC6F0 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 3CC874 004CC6F4 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 3CC878 004CC6F8 00188244 */  mtc1       $v0, $f3
@@ -448,7 +448,7 @@ glabel func_004CC2D0
     /* 3CCAF0 004CC970 8000A4E7 */  swc1       $f4, 0x80($sp)
     /* 3CCAF4 004CC974 F801A5E7 */  swc1       $f5, 0x1F8($sp)
     /* 3CCAF8 004CC978 F401A2E7 */  swc1       $f2, 0x1F4($sp)
-    /* 3CCAFC 004CC97C 16ED140C */  jal        func_0053B458
+    /* 3CCAFC 004CC97C 16ED140C */  jal        powf
     /* 3CCB00 004CC980 F001A0E7 */   swc1      $f0, 0x1F0($sp)
     /* 3CCB04 004CC984 1400028E */  lw         $v0, 0x14($s0)
     /* 3CCB08 004CC988 06050046 */  mov.s      $f20, $f0
@@ -579,7 +579,7 @@ glabel func_004CC2D0
     /* 3CCCDC 004CCB5C 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 3CCCE0 004CCB60 42000146 */  mul.s      $f1, $f0, $f1
     /* 3CCCE4 004CCB64 00008244 */  mtc1       $v0, $f0
-    /* 3CCCE8 004CCB68 16ED140C */  jal        func_0053B458
+    /* 3CCCE8 004CCB68 16ED140C */  jal        powf
     /* 3CCCEC 004CCB6C 01030146 */   sub.s     $f12, $f0, $f1
     /* 3CCCF0 004CCB70 4C0003C6 */  lwc1       $f3, 0x4C($s0)
     /* 3CCCF4 004CCB74 34010426 */  addiu      $a0, $s0, 0x134

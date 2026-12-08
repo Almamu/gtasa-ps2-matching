@@ -57,7 +57,7 @@ glabel CreatePlateTexture__18CCustomCarPlateMgrFPcUc
     /* 3A4A4C 004A48CC 00000000 */   nop
     /* 3A4A50 004A48D0 03000012 */  beqz       $s0, .L004A48E0
     /* 3A4A54 004A48D4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3A4A58 004A48D8 E40B0D0C */  jal        func_00342F90
+    /* 3A4A58 004A48D8 E40B0D0C */  jal        RwRasterDestroy
     /* 3A4A5C 004A48DC 00000000 */   nop
   .L004A48E0:
     /* 3A4A60 004A48E0 2F000010 */  b          .L004A49A0
@@ -69,7 +69,7 @@ glabel CreatePlateTexture__18CCustomCarPlateMgrFPcUc
     /* 3A4A74 004A48F4 00000000 */   nop
     /* 3A4A78 004A48F8 03000012 */  beqz       $s0, .L004A4908
     /* 3A4A7C 004A48FC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3A4A80 004A4900 E40B0D0C */  jal        func_00342F90
+    /* 3A4A80 004A4900 E40B0D0C */  jal        RwRasterDestroy
     /* 3A4A84 004A4904 00000000 */   nop
   .L004A4908:
     /* 3A4A88 004A4908 25000010 */  b          .L004A49A0
@@ -88,7 +88,7 @@ glabel CreatePlateTexture__18CCustomCarPlateMgrFPcUc
     /* 3A4AB8 004A4938 00000000 */   nop
     /* 3A4ABC 004A493C 04000012 */  beqz       $s0, .L004A4950
     /* 3A4AC0 004A4940 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3A4AC4 004A4944 E40B0D0C */  jal        func_00342F90
+    /* 3A4AC4 004A4944 E40B0D0C */  jal        RwRasterDestroy
     /* 3A4AC8 004A4948 00000000 */   nop
     /* 3A4ACC 004A494C 00000000 */  nop
   .L004A4950:

@@ -47,7 +47,7 @@ glabel func_003E9C30
     /* 2E9E2C 003E9CAC 3A000010 */  b          .L003E9D98
     /* 2E9E30 003E9CB0 2D100000 */   daddu     $v0, $zero, $zero
   .L003E9CB4:
-    /* 2E9E34 003E9CB4 D057120C */  jal        func_00495F40
+    /* 2E9E34 003E9CB4 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 2E9E38 003E9CB8 00000000 */   nop
     /* 2E9E3C 003E9CBC 0B004010 */  beqz       $v0, .L003E9CEC
     /* 2E9E40 003E9CC0 08004424 */   addiu     $a0, $v0, 0x8

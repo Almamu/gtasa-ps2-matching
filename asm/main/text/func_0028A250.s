@@ -22,7 +22,7 @@ glabel func_0028A250
     /* 18A3F4 0028A274 2D100000 */   daddu     $v0, $zero, $zero
   .L0028A278:
     /* 18A3F8 0028A278 5C01028E */  lw         $v0, 0x15C($s0)
-    /* 18A3FC 0028A27C 70A38593 */  lbu        $a1, %gp_rel(D_00665560)($gp)
+    /* 18A3FC 0028A27C 70A38593 */  lbu        $a1, %gp_rel(gCurCamColVars)($gp)
     /* 18A400 0028A280 03000324 */  addiu      $v1, $zero, 0x3
     /* 18A404 0028A284 1E004490 */  lbu        $a0, 0x1E($v0)
     /* 18A408 0028A288 13008310 */  beq        $a0, $v1, .L0028A2D8

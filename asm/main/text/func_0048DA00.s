@@ -49,7 +49,7 @@ glabel func_0048DA00
     /* 38DC10 0048DA90 04000624 */   addiu     $a2, $zero, 0x4
     /* 38DC14 0048DA94 2D204000 */  daddu      $a0, $v0, $zero
     /* 38DC18 0048DA98 2D282002 */  daddu      $a1, $s1, $zero
-    /* 38DC1C 0048DA9C 36DF0C0C */  jal        func_00337CD8
+    /* 38DC1C 0048DA9C 36DF0C0C */  jal        RwStreamWrite
     /* 38DC20 0048DAA0 2D300002 */   daddu     $a2, $s0, $zero
     /* 38DC24 0048DAA4 06000010 */  b          .L0048DAC0
     /* 38DC28 0048DAA8 2D904000 */   daddu     $s2, $v0, $zero

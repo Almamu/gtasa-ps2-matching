@@ -101,7 +101,7 @@ glabel func_00272C50
     /* 172F24 00272DA4 14002012 */  beqz       $s1, .L00272DF8
     /* 172F28 00272DA8 00000000 */   nop
     /* 172F2C 00272DAC 22000486 */  lh         $a0, 0x22($s0)
-    /* 172F30 00272DB0 44050B0C */  jal        func_002C1510
+    /* 172F30 00272DB0 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 172F34 00272DB4 2D280000 */   daddu     $a1, $zero, $zero
     /* 172F38 00272DB8 0F000010 */  b          .L00272DF8
     /* 172F3C 00272DBC 00000000 */   nop

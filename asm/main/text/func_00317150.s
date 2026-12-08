@@ -233,7 +233,7 @@ glabel func_00317150
     /* 217630 003174B0 BCE02FC4 */  lwc1       $f15, %lo(D_006FE0BC)($at)
     /* 217634 003174B4 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 217638 003174B8 C0E0248C */  lw         $a0, %lo(D_006FE0C0)($at)
-    /* 21763C 003174BC 2C5A0A0C */  jal        func_002968B0
+    /* 21763C 003174BC 2C5A0A0C */  jal        CreateCarGenerator__17CTheCarGeneratorsFffffissUcUcUcUsUsUcUc
     /* 217640 003174C0 86AB0046 */   mov.s     $f14, $f21
     /* 217644 003174C4 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 217648 003174C8 2D206002 */  daddu      $a0, $s3, $zero
@@ -246,9 +246,9 @@ glabel func_00317150
     /* 217660 003174E0 F4DD070C */  jal        func_001F77D0
     /* 217664 003174E4 02000524 */   addiu     $a1, $zero, 0x2
     /* 217668 003174E8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 21766C 003174EC 7C00033C */  lui        $v1, %hi(D_007BC870)
+    /* 21766C 003174EC 7C00033C */  lui        $v1, %hi(CarGeneratorArray__17CTheCarGenerators)
     /* 217670 003174F0 B0E02494 */  lhu        $a0, %lo(D_006FE0B0)($at)
-    /* 217674 003174F4 70C86324 */  addiu      $v1, $v1, %lo(D_007BC870)
+    /* 217674 003174F4 70C86324 */  addiu      $v1, $v1, %lo(CarGeneratorArray__17CTheCarGenerators)
     /* 217678 003174F8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 21767C 003174FC 40210400 */  sll        $a0, $a0, 5
     /* 217680 00317500 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
@@ -474,7 +474,7 @@ glabel func_00317150
     /* 217990 00317810 F4DD070C */  jal        func_001F77D0
     /* 217994 00317814 03000524 */   addiu     $a1, $zero, 0x3
     /* 217998 00317818 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 21799C 0031781C D823090C */  jal        func_00248F60
+    /* 21799C 0031781C D823090C */  jal        GetPad__4CPadFi
     /* 2179A0 00317820 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 2179A4 00317824 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2179A8 00317828 2D204000 */  daddu      $a0, $v0, $zero
@@ -518,7 +518,7 @@ glabel func_00317150
     /* 217A38 003178B8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 217A3C 003178BC B0E025C4 */  lwc1       $f5, %lo(D_006FE0B0)($at)
     /* 217A40 003178C0 F400A4E7 */  swc1       $f4, 0xF4($sp)
-    /* 217A44 003178C4 7C81080C */  jal        func_002205F0
+    /* 217A44 003178C4 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 217A48 003178C8 F000A5E7 */   swc1      $f5, 0xF0($sp)
     /* 217A4C 003178CC 40040010 */  b          .L003189D0
     /* 217A50 003178D0 2D100000 */   daddu     $v0, $zero, $zero
@@ -675,7 +675,7 @@ glabel func_00317150
     /* 217C80 00317B00 B4E02690 */  lbu        $a2, %lo(D_006FE0B4)($at)
     /* 217C84 00317B04 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 217C88 00317B08 B8E02790 */  lbu        $a3, %lo(D_006FE0B8)($at)
-    /* 217C8C 00317B0C 8C81080C */  jal        func_00220630
+    /* 217C8C 00317B0C 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 217C90 00317B10 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 217C94 00317B14 AE030010 */  b          .L003189D0
     /* 217C98 00317B18 2D100000 */   daddu     $v0, $zero, $zero
@@ -873,7 +873,7 @@ glabel func_00317150
     /* 217F5C 00317DDC D0E02890 */  lbu        $t0, %lo(D_006FE0D0)($at)
     /* 217F60 00317DE0 7000013C */  lui        $at, %hi(D_006FE0D4)
     /* 217F64 00317DE4 D4E02990 */  lbu        $t1, %lo(D_006FE0D4)($at)
-    /* 217F68 00317DE8 FC4F040C */  jal        func_00113FF0
+    /* 217F68 00317DE8 FC4F040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP7CVectorffffsUcUcUc
     /* 217F6C 00317DEC 86A30046 */   mov.s     $f14, $f20
     /* 217F70 00317DF0 F7020010 */  b          .L003189D0
     /* 217F74 00317DF4 2D100000 */   daddu     $v0, $zero, $zero
@@ -1343,7 +1343,7 @@ glabel func_00317150
     /* 218608 00318488 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 21860C 0031848C 04000426 */   addiu     $a0, $s0, 0x4
   .L00318490:
-    /* 218610 00318490 1CBD080C */  jal        func_0022F470
+    /* 218610 00318490 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 218614 00318494 2D200002 */   daddu     $a0, $s0, $zero
     /* 218618 00318498 E4F7090C */  jal        func_0027DF90
     /* 21861C 0031849C 2D200002 */   daddu     $a0, $s0, $zero

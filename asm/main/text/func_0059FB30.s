@@ -83,7 +83,7 @@ glabel func_0059FB30
   .L0059FC44:
     /* 49FDC4 0059FC44 B47C160C */  jal        func_0059F2D0
     /* 49FDC8 0059FC48 00000000 */   nop
-    /* 49FDCC 0059FC4C 502F0B0C */  jal        func_002CBD40
+    /* 49FDCC 0059FC4C 502F0B0C */  jal        ReclassifyLoadedCars__10CStreamingFv
     /* 49FDD0 0059FC50 00000000 */   nop
   .L0059FC54:
     /* 49FDD4 0059FC54 0000BFDF */  ld         $ra, 0x0($sp)

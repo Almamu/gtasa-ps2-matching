@@ -84,7 +84,7 @@ glabel func_004825D0
     /* 382860 004826E0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 382864 004826E4 04006424 */   addiu     $a0, $v1, 0x4
   .L004826E8:
-    /* 382868 004826E8 1CBD080C */  jal        func_0022F470
+    /* 382868 004826E8 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 38286C 004826EC 0000048E */   lw        $a0, 0x0($s0)
   .L004826F0:
     /* 382870 004826F0 0000078E */  lw         $a3, 0x0($s0)

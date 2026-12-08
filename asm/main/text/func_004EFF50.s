@@ -31,8 +31,8 @@ glabel func_004EFF50
     /* 3F0118 004EFF98 2D980000 */   daddu     $s3, $zero, $zero
     /* 3F011C 004EFF9C 00000000 */  nop
   .L004EFFA0:
-    /* 3F0120 004EFFA0 8400043C */  lui        $a0, %hi(D_00840600)
-    /* 3F0124 004EFFA4 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 3F0120 004EFFA0 8400043C */  lui        $a0, %hi(g_InterestingEvents)
+    /* 3F0124 004EFFA4 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 3F0128 004EFFA8 0D000524 */  addiu      $a1, $zero, 0xD
     /* 3F012C 004EFFAC 4410120C */  jal        func_00484110
     /* 3F0130 004EFFB0 2D302002 */   daddu     $a2, $s1, $zero

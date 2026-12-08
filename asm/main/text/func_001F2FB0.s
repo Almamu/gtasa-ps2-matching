@@ -174,7 +174,7 @@ glabel func_001F2FB0
     /* F3388 001F3208 0000428C */  lw         $v0, 0x0($v0)
     /* F338C 001F320C 1400428C */  lw         $v0, 0x14($v0)
     /* F3390 001F3210 240054C4 */  lwc1       $f20, 0x24($v0)
-    /* F3394 001F3214 D4CA080C */  jal        func_00232B50
+    /* F3394 001F3214 D4CA080C */  jal        GetColModel__7CEntityFv
     /* F3398 001F3218 2D204002 */   daddu     $a0, $s2, $zero
     /* F339C 001F321C 240040C4 */  lwc1       $f0, 0x24($v0)
     /* F33A0 001F3220 2DF00000 */  daddu      $fp, $zero, $zero

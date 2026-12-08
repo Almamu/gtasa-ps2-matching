@@ -126,7 +126,7 @@ glabel func_004C2A90
     /* 3C2DC4 004C2C44 08000010 */  b          .L004C2C68
     /* 3C2DC8 004C2C48 400994C7 */   lwc1      $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
   .L004C2C4C:
-    /* 3C2DCC 004C2C4C D823090C */  jal        func_00248F60
+    /* 3C2DCC 004C2C4C D823090C */  jal        GetPad__4CPadFi
     /* 3C2DD0 004C2C50 00000000 */   nop
     /* 3C2DD4 004C2C54 6E004294 */  lhu        $v0, 0x6E($v0)
     /* 3C2DD8 004C2C58 03004010 */  beqz       $v0, .L004C2C68
@@ -155,7 +155,7 @@ glabel func_004C2A90
     /* 3C2E30 004C2CB0 2D480000 */  daddu      $t1, $zero, $zero
     /* 3C2E34 004C2CB4 2D500000 */  daddu      $t2, $zero, $zero
     /* 3C2E38 004C2CB8 01004230 */  andi       $v0, $v0, 0x1
-    /* 3C2E3C 004C2CBC 64890F0C */  jal        func_003E2590
+    /* 3C2E3C 004C2CBC 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 3C2E40 004C2CC0 2B580200 */   sltu      $t3, $zero, $v0
     /* 3C2E44 004C2CC4 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 3C2E48 004C2CC8 588B0F0C */  jal        func_003E2D60

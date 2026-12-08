@@ -11,11 +11,11 @@ nonmatching func_008976C0, 0x150
 
 glabel func_008976C0
     /* 9D40 008976C0 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 9D44 008976C4 7C00033C */  lui        $v1, %hi(D_007BC870)
+    /* 9D44 008976C4 7C00033C */  lui        $v1, %hi(CarGeneratorArray__17CTheCarGenerators)
     /* 9D48 008976C8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 9D4C 008976CC 2D200000 */  daddu      $a0, $zero, $zero
     /* 9D50 008976D0 1800A0AF */  sw         $zero, 0x18($sp)
-    /* 9D54 008976D4 70C86324 */  addiu      $v1, $v1, %lo(D_007BC870)
+    /* 9D54 008976D4 70C86324 */  addiu      $v1, $v1, %lo(CarGeneratorArray__17CTheCarGenerators)
     /* 9D58 008976D8 1E00A0A7 */  sh         $zero, 0x1E($sp)
     /* 9D5C 008976DC 00000000 */  nop
   .L008976E0:
@@ -48,8 +48,8 @@ glabel func_008976C0
     /* 9DC4 00897744 1E00A0A7 */  sh         $zero, 0x1E($sp)
   .L00897748:
     /* 9DC8 00897748 1E00A397 */  lhu        $v1, 0x1E($sp)
-    /* 9DCC 0089774C 7C00023C */  lui        $v0, %hi(D_007BC870)
-    /* 9DD0 00897750 70C84224 */  addiu      $v0, $v0, %lo(D_007BC870)
+    /* 9DCC 0089774C 7C00023C */  lui        $v0, %hi(CarGeneratorArray__17CTheCarGenerators)
+    /* 9DD0 00897750 70C84224 */  addiu      $v0, $v0, %lo(CarGeneratorArray__17CTheCarGenerators)
     /* 9DD4 00897754 40190300 */  sll        $v1, $v1, 5
     /* 9DD8 00897758 21184300 */  addu       $v1, $v0, $v1
     /* 9DDC 0089775C 1C006290 */  lbu        $v0, 0x1C($v1)
@@ -61,8 +61,8 @@ glabel func_008976C0
     /* 9DF4 00897774 2039220C */  jal        func_0088E480
     /* 9DF8 00897778 02000524 */   addiu     $a1, $zero, 0x2
     /* 9DFC 0089777C 1E00A397 */  lhu        $v1, 0x1E($sp)
-    /* 9E00 00897780 7C00023C */  lui        $v0, %hi(D_007BC870)
-    /* 9E04 00897784 70C84224 */  addiu      $v0, $v0, %lo(D_007BC870)
+    /* 9E00 00897780 7C00023C */  lui        $v0, %hi(CarGeneratorArray__17CTheCarGenerators)
+    /* 9E04 00897784 70C84224 */  addiu      $v0, $v0, %lo(CarGeneratorArray__17CTheCarGenerators)
     /* 9E08 00897788 20000524 */  addiu      $a1, $zero, 0x20
     /* 9E0C 0089778C 40190300 */  sll        $v1, $v1, 5
     /* 9E10 00897790 2039220C */  jal        func_0088E480

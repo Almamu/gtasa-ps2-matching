@@ -16,7 +16,7 @@ glabel func_0037A018
     /* 27A1A4 0037A024 2D888000 */  daddu      $s1, $a0, $zero
     /* 27A1A8 0037A028 4000B07F */  sq         $s0, 0x40($sp)
     /* 27A1AC 0037A02C 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 27A1B0 0037A030 24E60D0C */  jal        func_00379890
+    /* 27A1B0 0037A030 24E60D0C */  jal        RpAtomicClone
     /* 27A1B4 0037A034 2D90A000 */   daddu     $s2, $a1, $zero
     /* 27A1B8 0037A038 2D804000 */  daddu      $s0, $v0, $zero
     /* 27A1BC 0037A03C 04000056 */  bnel       $s0, $zero, .L0037A050
@@ -27,7 +27,7 @@ glabel func_0037A018
   .L0037A050:
     /* 27A1D0 0037A050 0C004054 */  bnel       $v0, $zero, .L0037A084
     /* 27A1D4 0037A054 A000458C */   lw        $a1, 0xA0($v0)
-    /* 27A1D8 0037A058 F8E50D0C */  jal        func_003797E0
+    /* 27A1D8 0037A058 F8E50D0C */  jal        RpAtomicDestroy
     /* 27A1DC 0037A05C 2D200002 */   daddu     $a0, $s0, $zero
     /* 27A1E0 0037A060 02000324 */  addiu      $v1, $zero, 0x2
     /* 27A1E4 0037A064 05000424 */  addiu      $a0, $zero, 0x5
@@ -39,10 +39,10 @@ glabel func_0037A018
     /* 27A1FC 0037A07C 08000010 */  b          .L0037A0A0
     /* 27A200 0037A080 2D100000 */   daddu     $v0, $zero, $zero
   .L0037A084:
-    /* 27A204 0037A084 D0E40D0C */  jal        func_00379340
+    /* 27A204 0037A084 D0E40D0C */  jal        RpAtomicSetFrame
     /* 27A208 0037A088 2D200002 */   daddu     $a0, $s0, $zero
     /* 27A20C 0037A08C 0400448E */  lw         $a0, 0x4($s2)
-    /* 27A210 0037A090 4AE50D0C */  jal        func_00379528
+    /* 27A210 0037A090 4AE50D0C */  jal        RpClumpAddAtomic
     /* 27A214 0037A094 2D280002 */   daddu     $a1, $s0, $zero
     /* 27A218 0037A098 2D102002 */  daddu      $v0, $s1, $zero
     /* 27A21C 0037A09C 00000000 */  nop

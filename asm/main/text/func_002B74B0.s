@@ -77,7 +77,7 @@ glabel func_002B74B0
     /* 1B7720 002B75A0 0000C48E */  lw         $a0, 0x0($s6)
     /* 1B7724 002B75A4 2900053C */  lui        $a1, %hi(func_0028E0D0)
     /* 1B7728 002B75A8 D0E0A524 */  addiu      $a1, $a1, %lo(func_0028E0D0)
-    /* 1B772C 002B75AC 42FC0C0C */  jal        func_0033F108
+    /* 1B772C 002B75AC 42FC0C0C */  jal        RwFrameForAllObjects
     /* 1B7730 002B75B0 00040624 */   addiu     $a2, $zero, 0x400
     /* 1B7734 002B75B4 01001264 */  daddiu     $s2, $zero, 0x1
     /* 1B7738 002B75B8 2D202002 */  daddu      $a0, $s1, $zero
@@ -94,14 +94,14 @@ glabel func_002B74B0
     /* 1B7760 002B75E0 0000C48E */  lw         $a0, 0x0($s6)
     /* 1B7764 002B75E4 2900053C */  lui        $a1, %hi(func_0028E0A0)
     /* 1B7768 002B75E8 A0E0A524 */  addiu      $a1, $a1, %lo(func_0028E0A0)
-    /* 1B776C 002B75EC 42FC0C0C */  jal        func_0033F108
+    /* 1B776C 002B75EC 42FC0C0C */  jal        RwFrameForAllObjects
     /* 1B7770 002B75F0 00040624 */   addiu     $a2, $zero, 0x400
     /* 1B7774 002B75F4 43006012 */  beqz       $s3, .L002B7704
     /* 1B7778 002B75F8 C000B127 */   addiu     $s1, $sp, 0xC0
     /* 1B777C 002B75FC 4001A0AF */  sw         $zero, 0x140($sp)
     /* 1B7780 002B7600 2D202002 */  daddu      $a0, $s1, $zero
     /* 1B7784 002B7604 4401A0AF */  sw         $zero, 0x144($sp)
-    /* 1B7788 002B7608 987B0F0C */  jal        func_003DEE60
+    /* 1B7788 002B7608 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 1B778C 002B760C 4801A0AF */   sw        $zero, 0x148($sp)
     /* 1B7790 002B7610 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 1B7794 002B7614 D400B627 */  addiu      $s6, $sp, 0xD4
@@ -167,7 +167,7 @@ glabel func_002B74B0
     /* 1B7874 002B76F4 00000000 */   nop
   .L002B76F8:
     /* 1B7878 002B76F8 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 1B787C 002B76FC AC7B0F0C */  jal        func_003DEEB0
+    /* 1B787C 002B76FC AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 1B7880 002B7700 2D280000 */   daddu     $a1, $zero, $zero
   .L002B7704:
     /* 1B7884 002B7704 4A004016 */  bnez       $s2, .L002B7830
@@ -182,7 +182,7 @@ glabel func_002B74B0
     /* 1B78A8 002B7728 3001A0E7 */  swc1       $f0, 0x130($sp)
     /* 1B78AC 002B772C 2D202002 */  daddu      $a0, $s1, $zero
     /* 1B78B0 002B7730 3401A0E7 */  swc1       $f0, 0x134($sp)
-    /* 1B78B4 002B7734 987B0F0C */  jal        func_003DEE60
+    /* 1B78B4 002B7734 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 1B78B8 002B7738 3801A0E7 */   swc1      $f0, 0x138($sp)
     /* 1B78BC 002B773C 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 1B78C0 002B7740 A400B227 */  addiu      $s2, $sp, 0xA4
@@ -248,7 +248,7 @@ glabel func_002B74B0
     /* 1B79A0 002B7820 00000000 */   nop
   .L002B7824:
     /* 1B79A4 002B7824 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 1B79A8 002B7828 AC7B0F0C */  jal        func_003DEEB0
+    /* 1B79A8 002B7828 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 1B79AC 002B782C 2D280000 */   daddu     $a1, $zero, $zero
   .L002B7830:
     /* 1B79B0 002B7830 22008386 */  lh         $v1, 0x22($s4)

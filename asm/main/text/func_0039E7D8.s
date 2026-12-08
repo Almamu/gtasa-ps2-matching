@@ -84,7 +84,7 @@ glabel func_0039E7D8
     /* 29EA48 0039E8C8 F1FFA014 */  bnez       $a1, .L0039E890
     /* 29EA4C 0039E8CC 40008424 */   addiu     $a0, $a0, 0x40
   .L0039E8D0:
-    /* 29EA50 0039E8D0 5CFE0C0C */  jal        func_0033F970
+    /* 29EA50 0039E8D0 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 29EA54 0039E8D4 2D200002 */   daddu     $a0, $s0, $zero
     /* 29EA58 0039E8D8 D8E76526 */  addiu      $a1, $s3, %lo(func_0039E7D8)
     /* 29EA5C 0039E8DC 2D304002 */  daddu      $a2, $s2, $zero

@@ -15,7 +15,7 @@ glabel func_003E7360
     /* 2E74E8 003E7368 1000B17F */  sq         $s1, 0x10($sp)
     /* 2E74EC 003E736C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2E74F0 003E7370 2D888000 */  daddu      $s1, $a0, $zero
-    /* 2E74F4 003E7374 987B0F0C */  jal        func_003DEE60
+    /* 2E74F4 003E7374 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 2E74F8 003E7378 2D80A000 */   daddu     $s0, $a1, $zero
     /* 2E74FC 003E737C 6600023C */  lui        $v0, %hi(D_0065DF50)
     /* 2E7500 003E7380 50DF4224 */  addiu      $v0, $v0, %lo(D_0065DF50)

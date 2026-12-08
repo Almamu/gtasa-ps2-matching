@@ -94,7 +94,7 @@ glabel func_002E91D0
   .L002E9300:
     /* 1E9480 002E9300 43002010 */  beqz       $at, .L002E9410
     /* 1E9484 002E9304 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1E9488 002E9308 D4CA080C */  jal        func_00232B50
+    /* 1E9488 002E9308 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1E948C 002E930C 00000000 */   nop
     /* 1E9490 002E9310 2C00528C */  lw         $s2, 0x2C($v0)
     /* 1E9494 002E9314 C000A0AF */  sw         $zero, 0xC0($sp)

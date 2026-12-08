@@ -15,7 +15,7 @@ glabel func_00171410
     /* 71598 00171418 1000B17F */  sq         $s1, 0x10($sp)
     /* 7159C 0017141C 0000B07F */  sq         $s0, 0x0($sp)
     /* 715A0 00171420 2D888000 */  daddu      $s1, $a0, $zero
-    /* 715A4 00171424 0C430A0C */  jal        func_00290C30
+    /* 715A4 00171424 0C430A0C */  jal        GetAtomicId__18CVisibilityPluginsFP8RpAtomic
     /* 715A8 00171428 2D80A000 */   daddu     $s0, $a1, $zero
     /* 715AC 0017142C 03004230 */  andi       $v0, $v0, 0x3
     /* 715B0 00171430 03004014 */  bnez       $v0, .L00171440
@@ -23,7 +23,7 @@ glabel func_00171410
     /* 715B8 00171438 0B000010 */  b          .L00171468
     /* 715BC 0017143C 2D102002 */   daddu     $v0, $s1, $zero
   .L00171440:
-    /* 715C0 00171440 0C430A0C */  jal        func_00290C30
+    /* 715C0 00171440 0C430A0C */  jal        GetAtomicId__18CVisibilityPluginsFP8RpAtomic
     /* 715C4 00171444 00000000 */   nop
     /* 715C8 00171448 03004230 */  andi       $v0, $v0, 0x3
     /* 715CC 0017144C 04000216 */  bne        $s0, $v0, .L00171460

@@ -38,9 +38,9 @@ glabel func_002967E0
     /* 1969B8 00296838 600A9193 */  lbu        $s1, %gp_rel(D_0066BC50)($gp)
     /* 1969BC 0029683C 9001212A */  slti       $at, $s1, 0x190
     /* 1969C0 00296840 0F002010 */  beqz       $at, .L00296880
-    /* 1969C4 00296844 7C00033C */   lui       $v1, %hi(D_007BC870)
+    /* 1969C4 00296844 7C00033C */   lui       $v1, %hi(CarGeneratorArray__17CTheCarGenerators)
     /* 1969C8 00296848 40211100 */  sll        $a0, $s1, 5
-    /* 1969CC 0029684C 70C86324 */  addiu      $v1, $v1, %lo(D_007BC870)
+    /* 1969CC 0029684C 70C86324 */  addiu      $v1, $v1, %lo(CarGeneratorArray__17CTheCarGenerators)
     /* 1969D0 00296850 21806400 */  addu       $s0, $v1, $a0
     /* 1969D4 00296854 00000000 */  nop
   .L00296858:

@@ -61,7 +61,7 @@ glabel func_0028DAA0
     /* 18DCD4 0028DB54 1800448E */  lw         $a0, 0x18($s2)
     /* 18DCD8 0028DB58 2900053C */  lui        $a1, %hi(func_0028D920)
     /* 18DCDC 0028DB5C 20D9A524 */  addiu      $a1, $a1, %lo(func_0028D920)
-    /* 18DCE0 0028DB60 FEF10D0C */  jal        func_0037C7F8
+    /* 18DCE0 0028DB60 FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 18DCE4 0028DB64 4F00A627 */   addiu     $a2, $sp, 0x4F
     /* 18DCE8 0028DB68 4F00A293 */  lbu        $v0, 0x4F($sp)
     /* 18DCEC 0028DB6C 06004010 */  beqz       $v0, .L0028DB88

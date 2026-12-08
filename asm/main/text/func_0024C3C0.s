@@ -21,7 +21,7 @@ glabel func_0024C3C0
     /* 14C560 0024C3E0 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 14C564 0024C3E4 12006014 */  bnez       $v1, .L0024C430
     /* 14C568 0024C3E8 0C000424 */   addiu     $a0, $zero, 0xC
-    /* 14C56C 0024C3EC E49D090C */  jal        func_00267790
+    /* 14C56C 0024C3EC E49D090C */  jal        __nw__18CPtrNodeDoubleLinkFUi
     /* 14C570 0024C3F0 00000000 */   nop
     /* 14C574 0024C3F4 02004010 */  beqz       $v0, .L0024C400
     /* 14C578 0024C3F8 00000000 */   nop

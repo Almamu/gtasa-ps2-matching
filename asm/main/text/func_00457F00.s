@@ -17,7 +17,7 @@ glabel func_00457F00
     /* 358090 00457F10 2000B07F */  sq         $s0, 0x20($sp)
     /* 358094 00457F14 2D888000 */  daddu      $s1, $a0, $zero
     /* 358098 00457F18 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 35809C 00457F1C D823090C */  jal        func_00248F60
+    /* 35809C 00457F1C D823090C */  jal        GetPad__4CPadFi
     /* 3580A0 00457F20 2D200000 */   daddu     $a0, $zero, $zero
     /* 3580A4 00457F24 2D904000 */  daddu      $s2, $v0, $zero
     /* 3580A8 00457F28 4C90090C */  jal        FindPlayerPed__Fi

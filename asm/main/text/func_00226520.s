@@ -10,7 +10,7 @@
 nonmatching func_00226520, 0x98
 
 glabel func_00226520
-    /* 1266A0 00226520 A89A80A3 */  sb         $zero, %gp_rel(D_00664C98)($gp)
+    /* 1266A0 00226520 A89A80A3 */  sb         $zero, %gp_rel(bCamCollideWithObjects__10CCollision)($gp)
     /* 1266A4 00226524 4400A324 */  addiu      $v1, $a1, 0x44
     /* 1266A8 00226528 000062C4 */  lwc1       $f2, 0x0($v1)
     /* 1266AC 0022652C 040063C4 */  lwc1       $f3, 0x4($v1)
@@ -28,15 +28,15 @@ glabel func_00226520
     /* 1266DC 0022655C B09A80A3 */  sb         $zero, %gp_rel(bCamCollideWithPeds__10CCollision)($gp)
     /* 1266E0 00226560 B49A83AF */  sw         $v1, %gp_rel(D_00664CA4)($gp)
     /* 1266E4 00226564 01000324 */  addiu      $v1, $zero, 0x1
-    /* 1266E8 00226568 A89A80A3 */  sb         $zero, %gp_rel(D_00664C98)($gp)
+    /* 1266E8 00226568 A89A80A3 */  sb         $zero, %gp_rel(bCamCollideWithObjects__10CCollision)($gp)
     /* 1266EC 0022656C 07000010 */  b          .L0022658C
-    /* 1266F0 00226570 A49A83A3 */   sb        $v1, %gp_rel(D_00664C94)($gp)
+    /* 1266F0 00226570 A49A83A3 */   sb        $v1, %gp_rel(bCamCollideWithVehicles__10CCollision)($gp)
   .L00226574:
     /* 1266F4 00226574 248880C7 */  lwc1       $f0, %gp_rel(D_00663A14)($gp)
     /* 1266F8 00226578 01000324 */  addiu      $v1, $zero, 0x1
-    /* 1266FC 0022657C A49A83A3 */  sb         $v1, %gp_rel(D_00664C94)($gp)
+    /* 1266FC 0022657C A49A83A3 */  sb         $v1, %gp_rel(bCamCollideWithVehicles__10CCollision)($gp)
     /* 126700 00226580 B09A83A3 */  sb         $v1, %gp_rel(bCamCollideWithPeds__10CCollision)($gp)
-    /* 126704 00226584 A89A83A3 */  sb         $v1, %gp_rel(D_00664C98)($gp)
+    /* 126704 00226584 A89A83A3 */  sb         $v1, %gp_rel(bCamCollideWithObjects__10CCollision)($gp)
     /* 126708 00226588 B49A80E7 */  swc1       $f0, %gp_rel(D_00664CA4)($gp)
   .L0022658C:
     /* 12670C 0022658C D004A68C */  lw         $a2, 0x4D0($a1)

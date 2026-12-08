@@ -80,7 +80,7 @@ glabel func_008947A0
     /* 6F28 008948A8 680203AE */  sw         $v1, 0x268($s0)
     /* 6F2C 008948AC 2D200002 */  daddu      $a0, $s0, $zero
     /* 6F30 008948B0 6C0202AE */  sw         $v0, 0x26C($s0)
-    /* 6F34 008948B4 D069080C */  jal        func_0021A740
+    /* 6F34 008948B4 D069080C */  jal        ClearPlayerWeaponMode__7CCameraFv
     /* 6F38 008948B8 2D0000A2 */   sb        $zero, 0x2D($s0)
     /* 6F3C 008948BC 220000A2 */  sb         $zero, 0x22($s0)
     /* 6F40 008948C0 1E000D24 */  addiu      $t5, $zero, 0x1E
@@ -248,7 +248,7 @@ glabel func_008947A0
     /* 71B0 00894B30 1A0000A2 */  sb         $zero, 0x1A($s0)
     /* 71B4 00894B34 1B0000A2 */  sb         $zero, 0x1B($s0)
     /* 71B8 00894B38 A00000AE */  sw         $zero, 0xA0($s0)
-    /* 71BC 00894B3C 9C81080C */  jal        func_00220670
+    /* 71BC 00894B3C 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 71C0 00894B40 4E0000A2 */   sb        $zero, 0x4E($s0)
     /* 71C4 00894B44 1E0000A2 */  sb         $zero, 0x1E($s0)
     /* 71C8 00894B48 06000324 */  addiu      $v1, $zero, 0x6

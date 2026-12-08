@@ -306,7 +306,7 @@ glabel func_001B4300
     /* B48C8 001B4748 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* B48CC 001B474C 04000426 */   addiu     $a0, $s0, 0x4
   .L001B4750:
-    /* B48D0 001B4750 1CBD080C */  jal        func_0022F470
+    /* B48D0 001B4750 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* B48D4 001B4754 2D200002 */   daddu     $a0, $s0, $zero
   .L001B4758:
     /* B48D8 001B4758 3000BFDF */  ld         $ra, 0x30($sp)

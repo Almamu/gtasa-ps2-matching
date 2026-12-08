@@ -173,7 +173,7 @@ glabel func_00267D00
     /* 1680CC 00267F4C 43000010 */  b          .L0026805C
     /* 1680D0 00267F50 640880E7 */   swc1      $f0, %gp_rel(D_0066BA54)($gp)
   .L00267F54:
-    /* 1680D4 00267F54 B8BB828F */  lw         $v0, %gp_rel(D_00666DA8)($gp)
+    /* 1680D4 00267F54 B8BB828F */  lw         $v0, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
     /* 1680D8 00267F58 01000524 */  addiu      $a1, $zero, 0x1
     /* 1680DC 00267F5C 10004510 */  beq        $v0, $a1, .L00267FA0
     /* 1680E0 00267F60 5800A427 */   addiu     $a0, $sp, 0x58

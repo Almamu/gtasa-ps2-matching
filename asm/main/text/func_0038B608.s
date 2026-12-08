@@ -34,7 +34,7 @@ glabel func_0038B608
     /* 28B7D8 0038B658 0400048E */  lw         $a0, 0x4($s0)
     /* 28B7DC 0038B65C 04008050 */  beql       $a0, $zero, .L0038B670
     /* 28B7E0 0038B660 3400248E */   lw        $a0, 0x34($s1)
-    /* 28B7E4 0038B664 5CFE0C0C */  jal        func_0033F970
+    /* 28B7E4 0038B664 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 28B7E8 0038B668 00000000 */   nop
     /* 28B7EC 0038B66C 3400248E */  lw         $a0, 0x34($s1)
   .L0038B670:

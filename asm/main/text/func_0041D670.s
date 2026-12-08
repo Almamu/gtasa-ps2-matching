@@ -62,7 +62,7 @@ glabel func_0041D670
     /* 31D8A8 0041D728 00000000 */   nop
     /* 31D8AC 0041D72C 2C00228E */  lw         $v0, 0x2C($s1)
     /* 31D8B0 0041D730 20000524 */  addiu      $a1, $zero, 0x20
-    /* 31D8B4 0041D734 44050B0C */  jal        func_002C1510
+    /* 31D8B4 0041D734 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 31D8B8 0041D738 414B4424 */   addiu     $a0, $v0, 0x4B41
   .L0041D73C:
     /* 31D8BC 0041D73C 2800228E */  lw         $v0, 0x28($s1)
@@ -71,7 +71,7 @@ glabel func_0041D670
     /* 31D8C8 0041D748 2D202002 */   daddu     $a0, $s1, $zero
     /* 31D8CC 0041D74C 3000228E */  lw         $v0, 0x30($s1)
     /* 31D8D0 0041D750 20000524 */  addiu      $a1, $zero, 0x20
-    /* 31D8D4 0041D754 44050B0C */  jal        func_002C1510
+    /* 31D8D4 0041D754 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 31D8D8 0041D758 414B4424 */   addiu     $a0, $v0, 0x4B41
     /* 31D8DC 0041D75C 2D202002 */  daddu      $a0, $s1, $zero
   .L0041D760:

@@ -46,7 +46,7 @@ glabel func_0041E310
     /* 31E508 0041E388 2D380002 */  daddu      $a3, $s0, $zero
     /* 31E50C 0041E38C 1C00488E */  lw         $t0, 0x1C($s2)
     /* 31E510 0041E390 2D204000 */  daddu      $a0, $v0, $zero
-    /* 31E514 0041E394 18880E0C */  jal        func_003A2060
+    /* 31E514 0041E394 18880E0C */  jal        RegisterPedWithAttractor__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityi
     /* 31E518 0041E398 2D282002 */   daddu     $a1, $s1, $zero
     /* 31E51C 0041E39C 0A000010 */  b          .L0041E3C8
     /* 31E520 0041E3A0 140042AE */   sw        $v0, 0x14($s2)
@@ -57,7 +57,7 @@ glabel func_0041E310
     /* 31E530 0041E3B0 2D204000 */  daddu      $a0, $v0, $zero
     /* 31E534 0041E3B4 1C00488E */  lw         $t0, 0x1C($s2)
     /* 31E538 0041E3B8 2D282002 */  daddu      $a1, $s1, $zero
-    /* 31E53C 0041E3BC 18880E0C */  jal        func_003A2060
+    /* 31E53C 0041E3BC 18880E0C */  jal        RegisterPedWithAttractor__20CPedAttractorManagerFP4CPedP9C2dEffectP7CEntityi
     /* 31E540 0041E3C0 2D380000 */   daddu     $a3, $zero, $zero
     /* 31E544 0041E3C4 140042AE */  sw         $v0, 0x14($s2)
   .L0041E3C8:

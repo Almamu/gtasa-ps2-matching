@@ -263,7 +263,7 @@ glabel func_0088FB80
     /* 25AC 0088FF2C 02000324 */  addiu      $v1, $zero, 0x2
     /* 25B0 0088FF30 1B008314 */  bne        $a0, $v1, .L0088FFA0
     /* 25B4 0088FF34 7000043C */   lui       $a0, %hi(D_006FE630)
-    /* 25B8 0088FF38 A06B080C */  jal        func_0021AE80
+    /* 25B8 0088FF38 A06B080C */  jal        GetCutSceneFinishTime__7CCameraFv
     /* 25BC 0088FF3C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 25C0 0088FF40 E8030326 */  addiu      $v1, $s0, 0x3E8
     /* 25C4 0088FF44 2B084300 */  sltu       $at, $v0, $v1

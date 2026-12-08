@@ -30,13 +30,13 @@ glabel func_004E8880
     /* 3E8A44 004E88C4 00000000 */  nop
   .L004E88C8:
     /* 3E8A48 004E88C8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3E8A4C 004E88CC 9C780F0C */  jal        func_003DE270
+    /* 3E8A4C 004E88CC 9C780F0C */  jal        __dt__6CEventFv
     /* 3E8A50 004E88D0 2D280000 */   daddu     $a1, $zero, $zero
     /* 3E8A54 004E88D4 3C141000 */  dsll32     $v0, $s0, 16
     /* 3E8A58 004E88D8 3F140200 */  dsra32     $v0, $v0, 16
     /* 3E8A5C 004E88DC 04004018 */  blez       $v0, .L004E88F0
     /* 3E8A60 004E88E0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3E8A64 004E88E4 B4780F0C */  jal        func_003DE2D0
+    /* 3E8A64 004E88E4 B4780F0C */  jal        __dl__6CEventFPv
     /* 3E8A68 004E88E8 00000000 */   nop
     /* 3E8A6C 004E88EC 00000000 */  nop
   .L004E88F0:

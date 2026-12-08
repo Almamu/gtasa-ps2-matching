@@ -12,7 +12,7 @@ nonmatching func_00304950, 0x3C
 glabel func_00304950
     /* 204AD0 00304950 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 204AD4 00304954 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 204AD8 00304958 D823090C */  jal        func_00248F60
+    /* 204AD8 00304958 D823090C */  jal        GetPad__4CPadFi
     /* 204ADC 0030495C 2D200000 */   daddu     $a0, $zero, $zero
     /* 204AE0 00304960 20004384 */  lh         $v1, 0x20($v0)
     /* 204AE4 00304964 2B180300 */  sltu       $v1, $zero, $v1

@@ -28,7 +28,7 @@ glabel func_00592C20
     /* 492DDC 00592C5C 70A5A524 */  addiu      $a1, $a1, %lo(D_0064A570)
     /* 492DE0 00592C60 20040C0C */  jal        func_00301080
     /* 492DE4 00592C64 2D202002 */   daddu     $a0, $s1, $zero
-    /* 492DE8 00592C68 78050C0C */  jal        func_003015E0
+    /* 492DE8 00592C68 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 492DEC 00592C6C 2D202002 */   daddu     $a0, $s1, $zero
     /* 492DF0 00592C70 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 492DF4 00592C74 00000000 */   nop

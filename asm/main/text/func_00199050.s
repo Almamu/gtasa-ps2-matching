@@ -99,11 +99,11 @@ glabel func_00199050
     /* 99314 00199194 00000000 */   nop
     /* 99318 00199198 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 9931C 0019919C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 99320 001991A0 B041040C */  jal        func_001106C0
+    /* 99320 001991A0 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 99324 001991A4 3405848E */   lw        $a0, 0x534($s4)
     /* 99328 001991A8 05004010 */  beqz       $v0, .L001991C0
     /* 9932C 001991AC 00000000 */   nop
-    /* 99330 001991B0 10D20D0C */  jal        func_00374840
+    /* 99330 001991B0 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 99334 001991B4 1800448C */   lw        $a0, 0x18($v0)
     /* 99338 001991B8 02000010 */  b          .L001991C4
     /* 9933C 001991BC 2B100200 */   sltu      $v0, $zero, $v0

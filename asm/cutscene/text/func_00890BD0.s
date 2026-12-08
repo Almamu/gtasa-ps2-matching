@@ -31,7 +31,7 @@ glabel func_00890BD0
     /* 3294 00890C14 6400448C */  lw         $a0, 0x64($v0)
     /* 3298 00890C18 03008010 */  beqz       $a0, .L00890C28
     /* 329C 00890C1C 64004324 */   addiu     $v1, $v0, 0x64
-    /* 32A0 00890C20 E40B0D0C */  jal        func_00342F90
+    /* 32A0 00890C20 E40B0D0C */  jal        RwRasterDestroy
     /* 32A4 00890C24 000060AC */   sw        $zero, 0x0($v1)
   .L00890C28:
     /* 32A8 00890C28 0000228E */  lw         $v0, 0x0($s1)
@@ -42,7 +42,7 @@ glabel func_00890BD0
     /* 32BC 00890C3C 2D200002 */  daddu      $a0, $s0, $zero
     /* 32C0 00890C40 F6A30D0C */  jal        func_00368FD8
     /* 32C4 00890C44 2D280000 */   daddu     $a1, $zero, $zero
-    /* 32C8 00890C48 E40B0D0C */  jal        func_00342F90
+    /* 32C8 00890C48 E40B0D0C */  jal        RwRasterDestroy
     /* 32CC 00890C4C 2D200002 */   daddu     $a0, $s0, $zero
   .L00890C50:
     /* 32D0 00890C50 0400248E */  lw         $a0, 0x4($s1)

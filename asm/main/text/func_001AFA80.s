@@ -150,7 +150,7 @@ glabel func_001AFA80
     /* AFE08 001AFC88 5000A427 */  addiu      $a0, $sp, 0x50
     /* AFE0C 001AFC8C 24100201 */  and        $v0, $t0, $v0
     /* AFE10 001AFC90 25104300 */  or         $v0, $v0, $v1
-    /* AFE14 001AFC94 089B0F0C */  jal        func_003E6C20
+    /* AFE14 001AFC94 089B0F0C */  jal        __ct__15CEventAttractorFP9C2dEffectP7CEntityUc
     /* AFE18 001AFC98 AE0402A2 */   sb        $v0, 0x4AE($s0)
     /* AFE1C 001AFC9C E9000224 */  addiu      $v0, $zero, 0xE9
     /* AFE20 001AFCA0 5000A527 */  addiu      $a1, $sp, 0x50

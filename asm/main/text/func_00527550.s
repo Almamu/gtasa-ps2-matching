@@ -41,14 +41,14 @@ glabel func_00527550
     /* 42773C 005275BC B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 427740 005275C0 05004010 */  beqz       $v0, .L005275D8
     /* 427744 005275C4 7000013C */   lui       $at, %hi(D_006FE0B0)
-    /* 427748 005275C8 D823090C */  jal        func_00248F60
+    /* 427748 005275C8 D823090C */  jal        GetPad__4CPadFi
     /* 42774C 005275CC B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 427750 005275D0 07000010 */  b          .L005275F0
     /* 427754 005275D4 7F0040A0 */   sb        $zero, 0x7F($v0)
   .L005275D8:
     /* 427758 005275D8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 42775C 005275DC B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 427760 005275E0 D823090C */  jal        func_00248F60
+    /* 427760 005275E0 D823090C */  jal        GetPad__4CPadFi
     /* 427764 005275E4 01001024 */   addiu     $s0, $zero, 0x1
     /* 427768 005275E8 7F0050A0 */  sb         $s0, 0x7F($v0)
     /* 42776C 005275EC 00000000 */  nop
@@ -342,35 +342,35 @@ glabel func_00527550
     /* 427B7C 005279FC 00000000 */  nop
   jlabel .L00527A00
     /* 427B80 00527A00 2D200002 */  daddu      $a0, $s0, $zero
-    /* 427B84 00527A04 60E0050C */  jal        func_00178180
+    /* 427B84 00527A04 60E0050C */  jal        GetReplacementUpgrade__8CVehicleFi
     /* 427B88 00527A08 02000524 */   addiu     $a1, $zero, 0x2
     /* 427B8C 00527A0C 18000010 */  b          .L00527A70
     /* 427B90 00527A10 00000000 */   nop
     /* 427B94 00527A14 00000000 */  nop
   jlabel .L00527A18
     /* 427B98 00527A18 2D200002 */  daddu      $a0, $s0, $zero
-    /* 427B9C 00527A1C 60E0050C */  jal        func_00178180
+    /* 427B9C 00527A1C 60E0050C */  jal        GetReplacementUpgrade__8CVehicleFi
     /* 427BA0 00527A20 13000524 */   addiu     $a1, $zero, 0x13
     /* 427BA4 00527A24 12000010 */  b          .L00527A70
     /* 427BA8 00527A28 00000000 */   nop
     /* 427BAC 00527A2C 00000000 */  nop
   jlabel .L00527A30
     /* 427BB0 00527A30 2D200002 */  daddu      $a0, $s0, $zero
-    /* 427BB4 00527A34 60E0050C */  jal        func_00178180
+    /* 427BB4 00527A34 60E0050C */  jal        GetReplacementUpgrade__8CVehicleFi
     /* 427BB8 00527A38 0C000524 */   addiu     $a1, $zero, 0xC
     /* 427BBC 00527A3C 0C000010 */  b          .L00527A70
     /* 427BC0 00527A40 00000000 */   nop
     /* 427BC4 00527A44 00000000 */  nop
   jlabel .L00527A48
     /* 427BC8 00527A48 2D200002 */  daddu      $a0, $s0, $zero
-    /* 427BCC 00527A4C 60E0050C */  jal        func_00178180
+    /* 427BCC 00527A4C 60E0050C */  jal        GetReplacementUpgrade__8CVehicleFi
     /* 427BD0 00527A50 0D000524 */   addiu     $a1, $zero, 0xD
     /* 427BD4 00527A54 06000010 */  b          .L00527A70
     /* 427BD8 00527A58 00000000 */   nop
     /* 427BDC 00527A5C 00000000 */  nop
   jlabel .L00527A60
     /* 427BE0 00527A60 2D200002 */  daddu      $a0, $s0, $zero
-    /* 427BE4 00527A64 60E0050C */  jal        func_00178180
+    /* 427BE4 00527A64 60E0050C */  jal        GetReplacementUpgrade__8CVehicleFi
     /* 427BE8 00527A68 14000524 */   addiu     $a1, $zero, 0x14
     /* 427BEC 00527A6C 00000000 */  nop
   jlabel .L00527A70
@@ -509,7 +509,7 @@ glabel func_00527550
     /* 427DDC 00527C5C 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
     /* 427DE0 00527C60 2D804000 */  daddu      $s0, $v0, $zero
     /* 427DE4 00527C64 2D880000 */  daddu      $s1, $zero, $zero
-    /* 427DE8 00527C68 80B1050C */  jal        func_0016C600
+    /* 427DE8 00527C68 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 427DEC 00527C6C 2D200002 */   daddu     $a0, $s0, $zero
     /* 427DF0 00527C70 03004010 */  beqz       $v0, .L00527C80
     /* 427DF4 00527C74 00000000 */   nop
@@ -1318,14 +1318,14 @@ glabel func_00527550
     /* 42896C 005287EC B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 428970 005287F0 05004010 */  beqz       $v0, .L00528808
     /* 428974 005287F4 7000013C */   lui       $at, %hi(D_006FE0B0)
-    /* 428978 005287F8 D823090C */  jal        func_00248F60
+    /* 428978 005287F8 D823090C */  jal        GetPad__4CPadFi
     /* 42897C 005287FC B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 428980 00528800 07000010 */  b          .L00528820
     /* 428984 00528804 7D0040A0 */   sb        $zero, 0x7D($v0)
   .L00528808:
     /* 428988 00528808 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 42898C 0052880C B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 428990 00528810 D823090C */  jal        func_00248F60
+    /* 428990 00528810 D823090C */  jal        GetPad__4CPadFi
     /* 428994 00528814 01001024 */   addiu     $s0, $zero, 0x1
     /* 428998 00528818 7D0050A0 */  sb         $s0, 0x7D($v0)
     /* 42899C 0052881C 00000000 */  nop
@@ -1892,9 +1892,9 @@ glabel func_00527550
     /* 429190 00529010 F4DD070C */  jal        func_001F77D0
     /* 429194 00529014 01000524 */   addiu     $a1, $zero, 0x1
     /* 429198 00529018 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 42919C 0052901C 6A00043C */  lui        $a0, %hi(D_006A29E0)
+    /* 42919C 0052901C 6A00043C */  lui        $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
     /* 4291A0 00529020 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
-    /* 4291A4 00529024 E0298424 */  addiu      $a0, $a0, %lo(D_006A29E0)
+    /* 4291A4 00529024 E0298424 */  addiu      $a0, $a0, %lo(m_AppropriateLoadedCars__11CPopulation)
     /* 4291A8 00529028 2D280000 */  daddu      $a1, $zero, $zero
     /* 4291AC 0052902C 74C0060C */  jal        func_001B01D0
     /* 4291B0 00529030 2B300200 */   sltu      $a2, $zero, $v0
@@ -2374,7 +2374,7 @@ glabel func_00527550
   .L005296F8:
     /* 429878 005296F8 33000012 */  beqz       $s0, .L005297C8
     /* 42987C 005296FC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 429880 00529700 80B1050C */  jal        func_0016C600
+    /* 429880 00529700 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 429884 00529704 00000000 */   nop
     /* 429888 00529708 2F004010 */  beqz       $v0, .L005297C8
     /* 42988C 0052970C 00000000 */   nop

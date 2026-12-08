@@ -158,7 +158,7 @@ glabel func_001560C0
     /* 56468 001562E8 6C00A627 */   addiu     $a2, $sp, 0x6C
     /* 5646C 001562EC 9C06048E */  lw         $a0, 0x69C($s0)
     /* 56470 001562F0 1400053C */  lui        $a1, %hi(func_001413D0)
-    /* 56474 001562F4 42FC0C0C */  jal        func_0033F108
+    /* 56474 001562F4 42FC0C0C */  jal        RwFrameForAllObjects
     /* 56478 001562F8 D013A524 */   addiu     $a1, $a1, %lo(func_001413D0)
     /* 5647C 001562FC 6C00A28F */  lw         $v0, 0x6C($sp)
     /* 56480 00156300 03004010 */  beqz       $v0, .L00156310

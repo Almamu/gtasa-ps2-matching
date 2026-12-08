@@ -67,7 +67,7 @@ glabel func_005232E0
     /* 42351C 0052339C 00000000 */  nop
   .L005233A0:
     /* 423520 005233A0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 423524 005233A4 4C8C140C */  jal        func_00523130
+    /* 423524 005233A4 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 423528 005233A8 2D280002 */   daddu     $a1, $s0, $zero
     /* 42352C 005233AC 2D280002 */  daddu      $a1, $s0, $zero
     /* 423530 005233B0 DC1E040C */  jal        func_00107B70

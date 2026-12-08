@@ -213,7 +213,7 @@ glabel func_0046A510
     /* 36A97C 0046A7FC 02000324 */  addiu      $v1, $zero, 0x2
     /* 36A980 0046A800 15018314 */  bne        $a0, $v1, .L0046AC58
     /* 36A984 0046A804 00000000 */   nop
-    /* 36A988 0046A808 2043040C */  jal        func_00110C80
+    /* 36A988 0046A808 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 36A98C 0046A80C 1800048E */   lw        $a0, 0x18($s0)
     /* 36A990 0046A810 2D884000 */  daddu      $s1, $v0, $zero
     /* 36A994 0046A814 18000524 */  addiu      $a1, $zero, 0x18
@@ -453,7 +453,7 @@ glabel func_0046A510
     /* 36AD1C 0046AB9C 2A087100 */  slt        $at, $v1, $s1
     /* 36AD20 0046ABA0 2D002010 */  beqz       $at, .L0046AC58
     /* 36AD24 0046ABA4 00000000 */   nop
-    /* 36AD28 0046ABA8 2043040C */  jal        func_00110C80
+    /* 36AD28 0046ABA8 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 36AD2C 0046ABAC 1800048E */   lw        $a0, 0x18($s0)
     /* 36AD30 0046ABB0 84790E0C */  jal        func_0039E610
     /* 36AD34 0046ABB4 2D204000 */   daddu     $a0, $v0, $zero

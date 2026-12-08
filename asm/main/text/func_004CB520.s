@@ -27,11 +27,11 @@ glabel func_004CB520
     /* 3CB6D8 004CB558 00000000 */   nop
     /* 3CB6DC 004CB55C 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 3CB6E0 004CB560 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3CB6E4 004CB564 B041040C */  jal        func_001106C0
+    /* 3CB6E4 004CB564 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 3CB6E8 004CB568 4000248E */   lw        $a0, 0x40($s1)
     /* 3CB6EC 004CB56C 05004010 */  beqz       $v0, .L004CB584
     /* 3CB6F0 004CB570 00000000 */   nop
-    /* 3CB6F4 004CB574 10D20D0C */  jal        func_00374840
+    /* 3CB6F4 004CB574 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 3CB6F8 004CB578 1800448C */   lw        $a0, 0x18($v0)
     /* 3CB6FC 004CB57C 02000010 */  b          .L004CB588
     /* 3CB700 004CB580 2B100200 */   sltu      $v0, $zero, $v0

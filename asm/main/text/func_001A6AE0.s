@@ -178,7 +178,7 @@ glabel func_001A6AE0
     /* A6EC8 001A6D48 00000000 */   nop
     /* A6ECC 001A6D4C 2D202002 */  daddu      $a0, $s1, $zero
   .L001A6D50:
-    /* A6ED0 001A6D50 D057120C */  jal        func_00495F40
+    /* A6ED0 001A6D50 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* A6ED4 001A6D54 00000000 */   nop
     /* A6ED8 001A6D58 05004010 */  beqz       $v0, .L001A6D70
     /* A6EDC 001A6D5C 28000424 */   addiu     $a0, $zero, 0x28
@@ -231,11 +231,11 @@ glabel func_001A6AE0
     /* A6F90 001A6E10 21204300 */   addu      $a0, $v0, $v1
     /* A6F94 001A6E14 9C7B060C */  jal        func_0019EE70
     /* A6F98 001A6E18 2D202002 */   daddu     $a0, $s1, $zero
-    /* A6F9C 001A6E1C B0780F0C */  jal        func_003DE2C0
+    /* A6F9C 001A6E1C B0780F0C */  jal        __nw__6CEventFUi
     /* A6FA0 001A6E20 10000424 */   addiu     $a0, $zero, 0x10
     /* A6FA4 001A6E24 0C004010 */  beqz       $v0, .L001A6E58
     /* A6FA8 001A6E28 2D804000 */   daddu     $s0, $v0, $zero
-    /* A6FAC 001A6E2C 94780F0C */  jal        func_003DE250
+    /* A6FAC 001A6E2C 94780F0C */  jal        __ct__6CEventFv
     /* A6FB0 001A6E30 2D200002 */   daddu     $a0, $s0, $zero
     /* A6FB4 001A6E34 6600023C */  lui        $v0, %hi(D_0065BE60)
     /* A6FB8 001A6E38 60BE4224 */  addiu      $v0, $v0, %lo(D_0065BE60)
@@ -353,7 +353,7 @@ glabel func_001A6AE0
     /* A7170 001A6FF0 2D480000 */   daddu     $t1, $zero, $zero
     /* A7174 001A6FF4 5C07528E */  lw         $s2, 0x75C($s2)
     /* A7178 001A6FF8 5000B127 */  addiu      $s1, $sp, 0x50
-    /* A717C 001A6FFC 94780F0C */  jal        func_003DE250
+    /* A717C 001A6FFC 94780F0C */  jal        __ct__6CEventFv
     /* A7180 001A7000 2D202002 */   daddu     $a0, $s1, $zero
     /* A7184 001A7004 6600023C */  lui        $v0, %hi(D_0065BE10)
     /* A7188 001A7008 5C00B027 */  addiu      $s0, $sp, 0x5C
@@ -384,7 +384,7 @@ glabel func_001A6AE0
     /* A71E8 001A7068 2D280002 */   daddu     $a1, $s0, $zero
   .L001A706C:
     /* A71EC 001A706C 5000A427 */  addiu      $a0, $sp, 0x50
-    /* A71F0 001A7070 9C780F0C */  jal        func_003DE270
+    /* A71F0 001A7070 9C780F0C */  jal        __dt__6CEventFv
     /* A71F4 001A7074 2D280000 */   daddu     $a1, $zero, $zero
   .L001A7078:
     /* A71F8 001A7078 4000BFDF */  ld         $ra, 0x40($sp)

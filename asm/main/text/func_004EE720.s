@@ -18,8 +18,8 @@ glabel func_004EE720
     /* 3EE8B4 004EE734 3000B07F */  sq         $s0, 0x30($sp)
     /* 3EE8B8 004EE738 2D888000 */  daddu      $s1, $a0, $zero
     /* 3EE8BC 004EE73C 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 3EE8C0 004EE740 8400043C */  lui        $a0, %hi(D_00840600)
-    /* 3EE8C4 004EE744 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 3EE8C0 004EE740 8400043C */  lui        $a0, %hi(g_InterestingEvents)
+    /* 3EE8C4 004EE744 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 3EE8C8 004EE748 0D000524 */  addiu      $a1, $zero, 0xD
     /* 3EE8CC 004EE74C 2D300002 */  daddu      $a2, $s0, $zero
     /* 3EE8D0 004EE750 4410120C */  jal        func_00484110

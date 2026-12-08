@@ -132,11 +132,11 @@ glabel func_0088EB60
     /* 139C 0088ED1C 21104300 */  addu       $v0, $v0, $v1
     /* 13A0 0088ED20 FCFF428C */  lw         $v0, -0x4($v0)
     /* 13A4 0088ED24 1800538C */  lw         $s3, 0x18($v0)
-    /* 13A8 0088ED28 B041040C */  jal        func_001106C0
+    /* 13A8 0088ED28 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 13AC 0088ED2C 2D206002 */   daddu     $a0, $s3, $zero
     /* 13B0 0088ED30 05004010 */  beqz       $v0, .L0088ED48
     /* 13B4 0088ED34 00000000 */   nop
-    /* 13B8 0088ED38 10D20D0C */  jal        func_00374840
+    /* 13B8 0088ED38 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 13BC 0088ED3C 1800448C */   lw        $a0, 0x18($v0)
     /* 13C0 0088ED40 03000010 */  b          .L0088ED50
     /* 13C4 0088ED44 2B100200 */   sltu      $v0, $zero, $v0
@@ -149,7 +149,7 @@ glabel func_0088EB60
     /* 13D8 0088ED58 1629150C */  jal        func_0054A458
     /* 13DC 0088ED5C 00000000 */   nop
     /* 13E0 0088ED60 2D206002 */  daddu      $a0, $s3, $zero
-    /* 13E4 0088ED64 2043040C */  jal        func_00110C80
+    /* 13E4 0088ED64 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 13E8 0088ED68 2D984000 */   daddu     $s3, $v0, $zero
     /* 13EC 0088ED6C 2D286002 */  daddu      $a1, $s3, $zero
     /* 13F0 0088ED70 2D984000 */  daddu      $s3, $v0, $zero

@@ -29,7 +29,7 @@ glabel func_002EC330
     /* 1EC4F0 002EC370 83100346 */  div.s      $f2, $f2, $f3
     /* 1EC4F4 002EC374 00000000 */  nop
     /* 1EC4F8 002EC378 820D0246 */  mul.s      $f22, $f1, $f2
-    /* 1EC4FC 002EC37C B413090C */  jal        func_00244ED0
+    /* 1EC4FC 002EC37C B413090C */  jal        CanSeeOutSideFromCurrArea__5CGameFv
     /* 1EC500 002EC380 42050246 */   mul.s     $f21, $f0, $f2
     /* 1EC504 002EC384 74054010 */  beqz       $v0, .L002ED958
     /* 1EC508 002EC388 00000000 */   nop

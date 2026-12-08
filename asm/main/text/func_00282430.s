@@ -57,7 +57,7 @@ glabel ProcessVerticalLineSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRf
     /* 18265C 002824DC 00000000 */  nop
   .L002824E0:
     /* 182660 002824E0 1400308E */  lw         $s0, 0x14($s1)
-    /* 182664 002824E4 D4CA080C */  jal        func_00232B50
+    /* 182664 002824E4 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 182668 002824E8 2D202002 */   daddu     $a0, $s1, $zero
     /* 18266C 002824EC 2D280002 */  daddu      $a1, $s0, $zero
     /* 182670 002824F0 2D208002 */  daddu      $a0, $s4, $zero

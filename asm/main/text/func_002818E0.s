@@ -167,7 +167,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181CA4 00281B24 01004230 */  andi       $v0, $v0, 0x1
     /* 181CA8 00281B28 05004010 */  beqz       $v0, .L00281B40
     /* 181CAC 00281B2C 00000000 */   nop
-    /* 181CB0 00281B30 D4CA080C */  jal        func_00232B50
+    /* 181CB0 00281B30 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 181CB4 00281B34 2D204002 */   daddu     $a0, $s2, $zero
     /* 181CB8 00281B38 2D884000 */  daddu      $s1, $v0, $zero
     /* 181CBC 00281B3C 00000000 */  nop

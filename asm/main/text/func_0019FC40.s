@@ -12,7 +12,7 @@ nonmatching func_0019FC40, 0x80
 glabel func_0019FC40
     /* 9FDC0 0019FC40 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 9FDC4 0019FC44 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 9FDC8 0019FC48 8006040C */  jal        func_00101A00
+    /* 9FDC8 0019FC48 8006040C */  jal        __nwa__FUi
     /* 9FDCC 0019FC4C 90020424 */   addiu     $a0, $zero, 0x290
     /* 9FDD0 0019FC50 1A00053C */  lui        $a1, %hi(__ct__8CPedTypeFv)
     /* 9FDD4 0019FC54 1A00063C */  lui        $a2, %hi(func_0019FCC0)

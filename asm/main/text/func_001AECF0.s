@@ -36,14 +36,14 @@ glabel func_001AECF0
     /* AEECC 001AED4C 00000000 */   nop
   .L001AED50:
     /* AEED0 001AED50 17000424 */  addiu      $a0, $zero, 0x17
-    /* AEED4 001AED54 44050B0C */  jal        func_002C1510
+    /* AEED4 001AED54 44050B0C */  jal        RequestModel__10CStreamingFii
     /* AEED8 001AED58 28000524 */   addiu     $a1, $zero, 0x28
     /* AEEDC 001AED5C 28000010 */  b          .L001AEE00
     /* AEEE0 001AED60 00000000 */   nop
     /* AEEE4 001AED64 00000000 */  nop
   .L001AED68:
     /* AEEE8 001AED68 9B000424 */  addiu      $a0, $zero, 0x9B
-    /* AEEEC 001AED6C 44050B0C */  jal        func_002C1510
+    /* AEEEC 001AED6C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* AEEF0 001AED70 28000524 */   addiu     $a1, $zero, 0x28
     /* AEEF4 001AED74 22000010 */  b          .L001AEE00
     /* AEEF8 001AED78 00000000 */   nop
@@ -52,37 +52,37 @@ glabel func_001AECF0
     /* AEF00 001AED80 78230B0C */  jal        GetDefaultCabDriverModel__10CStreamingFv
     /* AEF04 001AED84 00000000 */   nop
     /* AEF08 001AED88 2D204000 */  daddu      $a0, $v0, $zero
-    /* AEF0C 001AED8C 44050B0C */  jal        func_002C1510
+    /* AEF0C 001AED8C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* AEF10 001AED90 28000524 */   addiu     $a1, $zero, 0x28
     /* AEF14 001AED94 1A000010 */  b          .L001AEE00
     /* AEF18 001AED98 00000000 */   nop
     /* AEF1C 001AED9C 00000000 */  nop
   .L001AEDA0:
     /* AEF20 001AEDA0 F7000424 */  addiu      $a0, $zero, 0xF7
-    /* AEF24 001AEDA4 44050B0C */  jal        func_002C1510
+    /* AEF24 001AEDA4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* AEF28 001AEDA8 28000524 */   addiu     $a1, $zero, 0x28
     /* AEF2C 001AEDAC F8000424 */  addiu      $a0, $zero, 0xF8
-    /* AEF30 001AEDB0 44050B0C */  jal        func_002C1510
+    /* AEF30 001AEDB0 44050B0C */  jal        RequestModel__10CStreamingFii
     /* AEF34 001AEDB4 28000524 */   addiu     $a1, $zero, 0x28
     /* AEF38 001AEDB8 11000010 */  b          .L001AEE00
     /* AEF3C 001AEDBC 00000000 */   nop
   .L001AEDC0:
     /* AEF40 001AEDC0 FF000424 */  addiu      $a0, $zero, 0xFF
-    /* AEF44 001AEDC4 44050B0C */  jal        func_002C1510
+    /* AEF44 001AEDC4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* AEF48 001AEDC8 28000524 */   addiu     $a1, $zero, 0x28
     /* AEF4C 001AEDCC 0C000010 */  b          .L001AEE00
     /* AEF50 001AEDD0 00000000 */   nop
     /* AEF54 001AEDD4 00000000 */  nop
   .L001AEDD8:
     /* AEF58 001AEDD8 08010424 */  addiu      $a0, $zero, 0x108
-    /* AEF5C 001AEDDC 44050B0C */  jal        func_002C1510
+    /* AEF5C 001AEDDC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* AEF60 001AEDE0 28000524 */   addiu     $a1, $zero, 0x28
     /* AEF64 001AEDE4 06000010 */  b          .L001AEE00
     /* AEF68 001AEDE8 00000000 */   nop
     /* AEF6C 001AEDEC 00000000 */  nop
   .L001AEDF0:
     /* AEF70 001AEDF0 47000424 */  addiu      $a0, $zero, 0x47
-    /* AEF74 001AEDF4 44050B0C */  jal        func_002C1510
+    /* AEF74 001AEDF4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* AEF78 001AEDF8 28000524 */   addiu     $a1, $zero, 0x28
     /* AEF7C 001AEDFC 00000000 */  nop
   .L001AEE00:

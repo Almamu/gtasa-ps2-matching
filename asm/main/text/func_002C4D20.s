@@ -55,7 +55,7 @@ glabel func_002C4D20
     /* 1C4F3C 002C4DBC 04004010 */  beqz       $v0, .L002C4DD0
     /* 1C4F40 002C4DC0 00000000 */   nop
     /* 1C4F44 002C4DC4 22008486 */  lh         $a0, 0x22($s4)
-    /* 1C4F48 002C4DC8 44050B0C */  jal        func_002C1510
+    /* 1C4F48 002C4DC8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C4F4C 002C4DCC 2D280000 */   daddu     $a1, $zero, $zero
   .L002C4DD0:
     /* 1C4F50 002C4DD0 2D184002 */  daddu      $v1, $s2, $zero

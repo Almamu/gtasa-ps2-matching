@@ -69,7 +69,7 @@ glabel func_002C6F50
     /* 1C719C 002C701C FF004230 */  andi       $v0, $v0, 0xFF
     /* 1C71A0 002C7020 0D004014 */  bnez       $v0, .L002C7058
     /* 1C71A4 002C7024 18C52426 */   addiu     $a0, $s1, -0x3AE8
-    /* 1C71A8 002C7028 BC050C0C */  jal        func_003016F0
+    /* 1C71A8 002C7028 BC050C0C */  jal        GetNumRefs__9CTxdStoreFi
     /* 1C71AC 002C702C 00000000 */   nop
     /* 1C71B0 002C7030 09004014 */  bnez       $v0, .L002C7058
     /* 1C71B4 002C7034 2D202002 */   daddu     $a0, $s1, $zero

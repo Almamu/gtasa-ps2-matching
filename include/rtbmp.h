@@ -4,4 +4,7 @@
 
 #include "rpworld.h"
 
+extern RwImage *RtBMPImageWrite(RwImage *image, const RwChar *imageName);
+extern RwImage *RtBMPImageRead(const RwChar *imageName);
+
 #endif

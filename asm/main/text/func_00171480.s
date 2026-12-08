@@ -18,7 +18,7 @@ glabel func_00171480
     /* 71614 00171494 2D80A000 */  daddu      $s0, $a1, $zero
     /* 71618 00171498 1700053C */  lui        $a1, %hi(func_00171410)
     /* 7161C 0017149C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 71620 001714A0 42FC0C0C */  jal        func_0033F108
+    /* 71620 001714A0 42FC0C0C */  jal        RwFrameForAllObjects
     /* 71624 001714A4 1014A524 */   addiu     $a1, $a1, %lo(func_00171410)
     /* 71628 001714A8 1700053C */  lui        $a1, %hi(func_00171480)
     /* 7162C 001714AC 2D300002 */  daddu      $a2, $s0, $zero

@@ -27,7 +27,7 @@ glabel func_003C6E10
   .L003C6E48:
     /* 2C6FC8 003C6E48 34E68424 */  addiu      $a0, $a0, %lo(D_006FE634)
   .L003C6E4C:
-    /* 2C6FCC 003C6E4C 74110B0C */  jal        func_002C45D0
+    /* 2C6FCC 003C6E4C 74110B0C */  jal        LoadSceneCollision__10CStreamingFRC7CVector
     /* 2C6FD0 003C6E50 00000000 */   nop
     /* 2C6FD4 003C6E54 7000013C */  lui        $at, %hi(D_006FE644)
     /* 2C6FD8 003C6E58 44E6228C */  lw         $v0, %lo(D_006FE644)($at)

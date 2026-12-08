@@ -116,7 +116,7 @@ glabel func_0040F510
     /* 30F818 0040F698 00000000 */  nop
     /* 30F81C 0040F69C A00F6324 */  addiu      $v1, $v1, 0xFA0
     /* 30F820 0040F6A0 21104300 */  addu       $v0, $v0, $v1
-    /* 30F824 0040F6A4 D057120C */  jal        func_00495F40
+    /* 30F824 0040F6A4 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 30F828 0040F6A8 100042AE */   sw        $v0, 0x10($s2)
     /* 30F82C 0040F6AC 0A004010 */  beqz       $v0, .L0040F6D8
     /* 30F830 0040F6B0 00000000 */   nop
@@ -350,7 +350,7 @@ glabel func_0040F510
     /* 30FB64 0040F9E4 2D400000 */  daddu      $t0, $zero, $zero
     /* 30FB68 0040F9E8 2D480000 */  daddu      $t1, $zero, $zero
     /* 30FB6C 0040F9EC 2D50C000 */  daddu      $t2, $a2, $zero
-    /* 30FB70 0040F9F0 34F8090C */  jal        func_0027E0D0
+    /* 30FB70 0040F9F0 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 30FB74 0040F9F4 2D580000 */   daddu     $t3, $zero, $zero
     /* 30FB78 0040F9F8 12004010 */  beqz       $v0, .L0040FA44
     /* 30FB7C 0040F9FC 00000000 */   nop
@@ -388,7 +388,7 @@ glabel func_0040F510
     /* 30FBEC 0040FA6C 2D400000 */  daddu      $t0, $zero, $zero
     /* 30FBF0 0040FA70 2D480000 */  daddu      $t1, $zero, $zero
     /* 30FBF4 0040FA74 2D50C000 */  daddu      $t2, $a2, $zero
-    /* 30FBF8 0040FA78 34F8090C */  jal        func_0027E0D0
+    /* 30FBF8 0040FA78 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 30FBFC 0040FA7C 2D580000 */   daddu     $t3, $zero, $zero
     /* 30FC00 0040FA80 13004010 */  beqz       $v0, .L0040FAD0
     /* 30FC04 0040FA84 4C000424 */   addiu     $a0, $zero, 0x4C
@@ -534,7 +534,7 @@ glabel func_0040F510
     /* 30FE18 0040FC98 00000000 */   nop
     /* 30FE1C 0040FC9C 2D202002 */  daddu      $a0, $s1, $zero
   .L0040FCA0:
-    /* 30FE20 0040FCA0 D057120C */  jal        func_00495F40
+    /* 30FE20 0040FCA0 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 30FE24 0040FCA4 00000000 */   nop
     /* 30FE28 0040FCA8 0F004010 */  beqz       $v0, .L0040FCE8
     /* 30FE2C 0040FCAC 00000000 */   nop

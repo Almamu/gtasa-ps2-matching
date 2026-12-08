@@ -40,10 +40,10 @@ glabel func_0041FE70
     /* 320058 0041FED8 15004014 */  bnez       $v0, .L0041FF30
     /* 32005C 0041FEDC 2D204002 */   daddu     $a0, $s2, $zero
     /* 320060 0041FEE0 0C00428E */  lw         $v0, 0xC($s2)
-    /* 320064 0041FEE4 AC8C120C */  jal        func_004A32B0
+    /* 320064 0041FEE4 AC8C120C */  jal        GetIndex__18CScripted2dEffectsFPC9C2dEffect
     /* 320068 0041FEE8 0400448C */   lw        $a0, 0x4($v0)
-    /* 32006C 0041FEEC 8500033C */  lui        $v1, %hi(D_00851420)
-    /* 320070 0041FEF0 20146324 */  addiu      $v1, $v1, %lo(D_00851420)
+    /* 32006C 0041FEEC 8500033C */  lui        $v1, %hi(ms_useAgainFlags__18CScripted2dEffects)
+    /* 320070 0041FEF0 20146324 */  addiu      $v1, $v1, %lo(ms_useAgainFlags__18CScripted2dEffects)
     /* 320074 0041FEF4 21106200 */  addu       $v0, $v1, $v0
     /* 320078 0041FEF8 00004290 */  lbu        $v0, 0x0($v0)
     /* 32007C 0041FEFC 07004010 */  beqz       $v0, .L0041FF1C

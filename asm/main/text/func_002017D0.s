@@ -18,9 +18,9 @@ glabel func_002017D0
     /* 101964 002017E4 2D808000 */   daddu     $s0, $a0, $zero
     /* 101968 002017E8 80BE080C */  jal        func_0022FA00
     /* 10196C 002017EC 00000000 */   nop
-    /* 101970 002017F0 1CBD080C */  jal        func_0022F470
+    /* 101970 002017F0 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 101974 002017F4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 101978 002017F8 28BD080C */  jal        func_0022F4A0
+    /* 101978 002017F8 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 10197C 002017FC 2D200002 */   daddu     $a0, $s0, $zero
   .L00201800:
     /* 101980 00201800 1000BFDF */  ld         $ra, 0x10($sp)

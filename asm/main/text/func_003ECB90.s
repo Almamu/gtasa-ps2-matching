@@ -12,7 +12,7 @@ nonmatching func_003ECB90, 0x2C
 glabel func_003ECB90
     /* 2ECD10 003ECB90 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 2ECD14 003ECB94 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 2ECD18 003ECB98 B0780F0C */  jal        func_003DE2C0
+    /* 2ECD18 003ECB98 B0780F0C */  jal        __nw__6CEventFUi
     /* 2ECD1C 003ECB9C 0C000424 */   addiu     $a0, $zero, 0xC
     /* 2ECD20 003ECBA0 03004010 */  beqz       $v0, .L003ECBB0
     /* 2ECD24 003ECBA4 2D204000 */   daddu     $a0, $v0, $zero

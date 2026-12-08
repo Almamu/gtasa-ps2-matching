@@ -35,7 +35,7 @@ glabel func_0010B580
     /* B754 0010B5D4 80101200 */  sll        $v0, $s2, 2
     /* B758 0010B5D8 21105200 */  addu       $v0, $v0, $s2
     /* B75C 0010B5DC 80100200 */  sll        $v0, $v0, 2
-    /* B760 0010B5E0 8006040C */  jal        func_00101A00
+    /* B760 0010B5E0 8006040C */  jal        __nwa__FUi
     /* B764 0010B5E4 10004424 */   addiu     $a0, $v0, 0x10
     /* B768 0010B5E8 1100053C */  lui        $a1, %hi(__ct__27CAnimBlendStaticAssociationFv)
     /* B76C 0010B5EC 1100063C */  lui        $a2, %hi(__dt__27CAnimBlendStaticAssociationFv)

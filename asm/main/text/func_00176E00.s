@@ -13,13 +13,13 @@ glabel func_00176E00
     /* 76F80 00176E00 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 76F84 00176E04 0000BFFF */  sd         $ra, 0x0($sp)
     /* 76F88 00176E08 1800848C */  lw         $a0, 0x18($a0)
-    /* 76F8C 00176E0C F02C0A0C */  jal        func_0028B3C0
+    /* 76F8C 00176E0C F02C0A0C */  jal        GetFrameFromId__15CClumpModelInfoFP7RpClumpi
     /* 76F90 00176E10 FF00A530 */   andi      $a1, $a1, 0xFF
     /* 76F94 00176E14 2D204000 */  daddu      $a0, $v0, $zero
     /* 76F98 00176E18 04008010 */  beqz       $a0, .L00176E2C
     /* 76F9C 00176E1C 2900053C */   lui       $a1, %hi(func_0028E0D0)
     /* 76FA0 00176E20 00100624 */  addiu      $a2, $zero, 0x1000
-    /* 76FA4 00176E24 42FC0C0C */  jal        func_0033F108
+    /* 76FA4 00176E24 42FC0C0C */  jal        RwFrameForAllObjects
     /* 76FA8 00176E28 D0E0A524 */   addiu     $a1, $a1, %lo(func_0028E0D0)
   .L00176E2C:
     /* 76FAC 00176E2C 0000BFDF */  ld         $ra, 0x0($sp)

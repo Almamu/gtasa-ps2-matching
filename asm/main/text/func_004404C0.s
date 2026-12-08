@@ -354,7 +354,7 @@ glabel func_004404C0
     /* 340B24 004409A4 2D48C000 */  daddu      $t1, $a2, $zero
     /* 340B28 004409A8 2D500000 */  daddu      $t2, $zero, $zero
     /* 340B2C 004409AC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 340B30 004409B0 34F8090C */  jal        func_0027E0D0
+    /* 340B30 004409B0 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 340B34 004409B4 0000A0FF */   sd        $zero, 0x0($sp)
     /* 340B38 004409B8 03004014 */  bnez       $v0, .L004409C8
     /* 340B3C 004409BC 00000000 */   nop

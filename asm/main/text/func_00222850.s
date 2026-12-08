@@ -121,7 +121,7 @@ glabel func_00222850
     /* 122B68 002229E8 2D480000 */  daddu      $t1, $zero, $zero
     /* 122B6C 002229EC 2D500000 */  daddu      $t2, $zero, $zero
     /* 122B70 002229F0 2D580000 */  daddu      $t3, $zero, $zero
-    /* 122B74 002229F4 34F8090C */  jal        func_0027E0D0
+    /* 122B74 002229F4 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 122B78 002229F8 0000A0FF */   sd        $zero, 0x0($sp)
     /* 122B7C 002229FC 03004014 */  bnez       $v0, .L00222A0C
     /* 122B80 00222A00 02000724 */   addiu     $a3, $zero, 0x2
@@ -268,7 +268,7 @@ glabel func_00222850
     /* 122D98 00222C18 2D480000 */  daddu      $t1, $zero, $zero
     /* 122D9C 00222C1C 2D500000 */  daddu      $t2, $zero, $zero
     /* 122DA0 00222C20 2D580000 */  daddu      $t3, $zero, $zero
-    /* 122DA4 00222C24 34F8090C */  jal        func_0027E0D0
+    /* 122DA4 00222C24 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 122DA8 00222C28 0000A0FF */   sd        $zero, 0x0($sp)
     /* 122DAC 00222C2C 03004014 */  bnez       $v0, .L00222C3C
     /* 122DB0 00222C30 B004A427 */   addiu     $a0, $sp, 0x4B0
@@ -348,7 +348,7 @@ glabel func_00222850
     /* 122ECC 00222D4C D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 122ED0 00222D50 A004A0AF */  sw         $zero, 0x4A0($sp)
     /* 122ED4 00222D54 A404A0AF */  sw         $zero, 0x4A4($sp)
-    /* 122ED8 00222D58 7C81080C */  jal        func_002205F0
+    /* 122ED8 00222D58 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 122EDC 00222D5C A804A0AF */   sw        $zero, 0x4A8($sp)
     /* 122EE0 00222D60 D88F090C */  jal        func_00263F60
     /* 122EE4 00222D64 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -499,7 +499,7 @@ glabel func_00222850
     /* 12310C 00222F8C 2D480000 */  daddu      $t1, $zero, $zero
     /* 123110 00222F90 2D500000 */  daddu      $t2, $zero, $zero
     /* 123114 00222F94 2D580000 */  daddu      $t3, $zero, $zero
-    /* 123118 00222F98 34F8090C */  jal        func_0027E0D0
+    /* 123118 00222F98 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 12311C 00222F9C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 123120 00222FA0 03004014 */  bnez       $v0, .L00222FB0
     /* 123124 00222FA4 4004A427 */   addiu     $a0, $sp, 0x440
@@ -583,7 +583,7 @@ glabel func_00222850
     /* 12324C 002230CC D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 123250 002230D0 3004A0AF */  sw         $zero, 0x430($sp)
     /* 123254 002230D4 3404A0AF */  sw         $zero, 0x434($sp)
-    /* 123258 002230D8 7C81080C */  jal        func_002205F0
+    /* 123258 002230D8 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 12325C 002230DC 3804A0AF */   sw        $zero, 0x438($sp)
     /* 123260 002230E0 D88F090C */  jal        func_00263F60
     /* 123264 002230E4 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -594,7 +594,7 @@ glabel func_00222850
     /* 123278 002230F8 F488080C */  jal        func_002223D0
     /* 12327C 002230FC 2D40E000 */   daddu     $t0, $a3, $zero
     /* 123280 00223100 28898CC7 */  lwc1       $f12, %gp_rel(D_00663B18)($gp)
-    /* 123284 00223104 0AF70C0C */  jal        func_0033DC28
+    /* 123284 00223104 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 123288 00223108 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 12328C 0022310C FC7D080C */  jal        func_0021F7F0
     /* 123290 00223110 00000000 */   nop
@@ -685,7 +685,7 @@ glabel func_00222850
     /* 1233DC 0022325C 2D480000 */  daddu      $t1, $zero, $zero
     /* 1233E0 00223260 2D500000 */  daddu      $t2, $zero, $zero
     /* 1233E4 00223264 2D580000 */  daddu      $t3, $zero, $zero
-    /* 1233E8 00223268 34F8090C */  jal        func_0027E0D0
+    /* 1233E8 00223268 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 1233EC 0022326C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 1233F0 00223270 03004014 */  bnez       $v0, .L00223280
     /* 1233F4 00223274 E003A627 */   addiu     $a2, $sp, 0x3E0
@@ -696,7 +696,7 @@ glabel func_00222850
     /* 123404 00223284 D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 123408 00223288 E003A0AF */  sw         $zero, 0x3E0($sp)
     /* 12340C 0022328C E403A0AF */  sw         $zero, 0x3E4($sp)
-    /* 123410 00223290 7C81080C */  jal        func_002205F0
+    /* 123410 00223290 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 123414 00223294 E803A0AF */   sw        $zero, 0x3E8($sp)
     /* 123418 00223298 D88F090C */  jal        func_00263F60
     /* 12341C 0022329C FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -714,7 +714,7 @@ glabel func_00222850
     /* 12344C 002232CC 2D100000 */   daddu     $v0, $zero, $zero
   .L002232D0:
     /* 123450 002232D0 28898CC7 */  lwc1       $f12, %gp_rel(D_00663B18)($gp)
-    /* 123454 002232D4 0AF70C0C */  jal        func_0033DC28
+    /* 123454 002232D4 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 123458 002232D8 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
     /* 12345C 002232DC B8070010 */  b          .L002251C0
     /* 123460 002232E0 01000224 */   addiu     $v0, $zero, 0x1
@@ -831,7 +831,7 @@ glabel func_00222850
     /* 12360C 0022348C 2D480000 */  daddu      $t1, $zero, $zero
     /* 123610 00223490 2D500000 */  daddu      $t2, $zero, $zero
     /* 123614 00223494 2D580000 */  daddu      $t3, $zero, $zero
-    /* 123618 00223498 34F8090C */  jal        func_0027E0D0
+    /* 123618 00223498 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 12361C 0022349C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 123620 002234A0 03004014 */  bnez       $v0, .L002234B0
     /* 123624 002234A4 9003A627 */   addiu     $a2, $sp, 0x390
@@ -842,7 +842,7 @@ glabel func_00222850
     /* 123634 002234B4 D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 123638 002234B8 9003A0AF */  sw         $zero, 0x390($sp)
     /* 12363C 002234BC 9403A0AF */  sw         $zero, 0x394($sp)
-    /* 123640 002234C0 7C81080C */  jal        func_002205F0
+    /* 123640 002234C0 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 123644 002234C4 9803A0AF */   sw        $zero, 0x398($sp)
     /* 123648 002234C8 D88F090C */  jal        func_00263F60
     /* 12364C 002234CC FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -1296,7 +1296,7 @@ glabel func_00222850
     /* 123CC4 00223B44 2D480000 */  daddu      $t1, $zero, $zero
     /* 123CC8 00223B48 2D500000 */  daddu      $t2, $zero, $zero
     /* 123CCC 00223B4C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 123CD0 00223B50 34F8090C */  jal        func_0027E0D0
+    /* 123CD0 00223B50 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 123CD4 00223B54 0000A0FF */   sd        $zero, 0x0($sp)
     /* 123CD8 00223B58 03004014 */  bnez       $v0, .L00223B68
     /* 123CDC 00223B5C 02000724 */   addiu     $a3, $zero, 0x2
@@ -1403,7 +1403,7 @@ glabel func_00222850
     /* 123E58 00223CD8 2D480000 */  daddu      $t1, $zero, $zero
     /* 123E5C 00223CDC 2D500000 */  daddu      $t2, $zero, $zero
     /* 123E60 00223CE0 2D580000 */  daddu      $t3, $zero, $zero
-    /* 123E64 00223CE4 34F8090C */  jal        func_0027E0D0
+    /* 123E64 00223CE4 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 123E68 00223CE8 0000A0FF */   sd        $zero, 0x0($sp)
     /* 123E6C 00223CEC 03004014 */  bnez       $v0, .L00223CFC
     /* 123E70 00223CF0 A002A427 */   addiu     $a0, $sp, 0x2A0
@@ -1506,7 +1506,7 @@ glabel func_00222850
     /* 123FE4 00223E64 D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 123FE8 00223E68 7002A0AF */  sw         $zero, 0x270($sp)
     /* 123FEC 00223E6C 7402A0AF */  sw         $zero, 0x274($sp)
-    /* 123FF0 00223E70 7C81080C */  jal        func_002205F0
+    /* 123FF0 00223E70 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 123FF4 00223E74 7802A0AF */   sw        $zero, 0x278($sp)
     /* 123FF8 00223E78 D88F090C */  jal        func_00263F60
     /* 123FFC 00223E7C FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -1668,7 +1668,7 @@ glabel func_00222850
     /* 124254 002240D4 2D480000 */  daddu      $t1, $zero, $zero
     /* 124258 002240D8 2D500000 */  daddu      $t2, $zero, $zero
     /* 12425C 002240DC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 124260 002240E0 34F8090C */  jal        func_0027E0D0
+    /* 124260 002240E0 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 124264 002240E4 0000A0FF */   sd        $zero, 0x0($sp)
     /* 124268 002240E8 03004014 */  bnez       $v0, .L002240F8
     /* 12426C 002240EC 1002A427 */   addiu     $a0, $sp, 0x210
@@ -1730,7 +1730,7 @@ glabel func_00222850
     /* 124340 002241C0 D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 124344 002241C4 0002A0AF */  sw         $zero, 0x200($sp)
     /* 124348 002241C8 0402A0AF */  sw         $zero, 0x204($sp)
-    /* 12434C 002241CC 7C81080C */  jal        func_002205F0
+    /* 12434C 002241CC 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 124350 002241D0 0802A0AF */   sw        $zero, 0x208($sp)
     /* 124354 002241D4 D88F090C */  jal        func_00263F60
     /* 124358 002241D8 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -1892,7 +1892,7 @@ glabel func_00222850
     /* 1245B0 00224430 2D480000 */  daddu      $t1, $zero, $zero
     /* 1245B4 00224434 2D500000 */  daddu      $t2, $zero, $zero
     /* 1245B8 00224438 2D580000 */  daddu      $t3, $zero, $zero
-    /* 1245BC 0022443C 34F8090C */  jal        func_0027E0D0
+    /* 1245BC 0022443C 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 1245C0 00224440 0000A0FF */   sd        $zero, 0x0($sp)
     /* 1245C4 00224444 03004014 */  bnez       $v0, .L00224454
     /* 1245C8 00224448 9001A427 */   addiu     $a0, $sp, 0x190
@@ -2001,7 +2001,7 @@ glabel func_00222850
     /* 124754 002245D4 D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 124758 002245D8 6001A0AF */  sw         $zero, 0x160($sp)
     /* 12475C 002245DC 6401A0AF */  sw         $zero, 0x164($sp)
-    /* 124760 002245E0 7C81080C */  jal        func_002205F0
+    /* 124760 002245E0 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 124764 002245E4 6801A0AF */   sw        $zero, 0x168($sp)
     /* 124768 002245E8 D88F090C */  jal        func_00263F60
     /* 12476C 002245EC FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -2181,7 +2181,7 @@ glabel func_00222850
     /* 124A04 00224884 2D480000 */  daddu      $t1, $zero, $zero
     /* 124A08 00224888 2D500000 */  daddu      $t2, $zero, $zero
     /* 124A0C 0022488C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 124A10 00224890 34F8090C */  jal        func_0027E0D0
+    /* 124A10 00224890 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 124A14 00224894 0000A0FF */   sd        $zero, 0x0($sp)
     /* 124A18 00224898 03004014 */  bnez       $v0, .L002248A8
     /* 124A1C 0022489C 1001A427 */   addiu     $a0, $sp, 0x110
@@ -2243,7 +2243,7 @@ glabel func_00222850
     /* 124AF0 00224970 D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 124AF4 00224974 0001A0AF */  sw         $zero, 0x100($sp)
     /* 124AF8 00224978 0401A0AF */  sw         $zero, 0x104($sp)
-    /* 124AFC 0022497C 7C81080C */  jal        func_002205F0
+    /* 124AFC 0022497C 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 124B00 00224980 0801A0AF */   sw        $zero, 0x108($sp)
     /* 124B04 00224984 D88F090C */  jal        func_00263F60
     /* 124B08 00224988 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -2422,7 +2422,7 @@ glabel func_00222850
     /* 124D9C 00224C1C 2D480000 */  daddu      $t1, $zero, $zero
     /* 124DA0 00224C20 2D500000 */  daddu      $t2, $zero, $zero
     /* 124DA4 00224C24 2D580000 */  daddu      $t3, $zero, $zero
-    /* 124DA8 00224C28 34F8090C */  jal        func_0027E0D0
+    /* 124DA8 00224C28 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 124DAC 00224C2C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 124DB0 00224C30 03004014 */  bnez       $v0, .L00224C40
     /* 124DB4 00224C34 A000A427 */   addiu     $a0, $sp, 0xA0
@@ -2490,7 +2490,7 @@ glabel func_00222850
     /* 124EA0 00224D20 D005A527 */  addiu      $a1, $sp, 0x5D0
     /* 124EA4 00224D24 9000A0AF */  sw         $zero, 0x90($sp)
     /* 124EA8 00224D28 9400A0AF */  sw         $zero, 0x94($sp)
-    /* 124EAC 00224D2C 7C81080C */  jal        func_002205F0
+    /* 124EAC 00224D2C 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 124EB0 00224D30 9800A0AF */   sw        $zero, 0x98($sp)
     /* 124EB4 00224D34 D88F090C */  jal        func_00263F60
     /* 124EB8 00224D38 FFFF0424 */   addiu     $a0, $zero, -0x1

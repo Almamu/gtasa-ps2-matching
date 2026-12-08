@@ -15,7 +15,7 @@ glabel func_001775F0
     /* 77778 001775F8 1000B17F */  sq         $s1, 0x10($sp)
     /* 7777C 001775FC 0000B07F */  sq         $s0, 0x0($sp)
     /* 77780 00177600 2D888000 */  daddu      $s1, $a0, $zero
-    /* 77784 00177604 0C430A0C */  jal        func_00290C30
+    /* 77784 00177604 0C430A0C */  jal        GetAtomicId__18CVisibilityPluginsFP8RpAtomic
     /* 77788 00177608 2D80A000 */   daddu     $s0, $a1, $zero
     /* 7778C 0017760C 00084230 */  andi       $v0, $v0, 0x800
     /* 77790 00177610 0C004010 */  beqz       $v0, .L00177644

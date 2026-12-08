@@ -31,7 +31,7 @@ glabel func_003C6A80
     /* 2C6C44 003C6AC4 00000000 */   nop
     /* 2C6C48 003C6AC8 03004010 */  beqz       $v0, .L003C6AD8
     /* 2C6C4C 003C6ACC 00000000 */   nop
-    /* 2C6C50 003C6AD0 08100B0C */  jal        func_002C4020
+    /* 2C6C50 003C6AD0 08100B0C */  jal        FlushChannels__10CStreamingFv
     /* 2C6C54 003C6AD4 00000000 */   nop
   .L003C6AD8:
     /* 2C6C58 003C6AD8 6200043C */  lui        $a0, %hi(D_00624B00)

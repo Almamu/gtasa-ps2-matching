@@ -600,7 +600,7 @@ glabel func_004D4470
     /* 3D4E5C 004D4CDC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 3D4E60 004D4CE0 DCFE070C */  jal        func_001FFB70
     /* 3D4E64 004D4CE4 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
-    /* 3D4E68 004D4CE8 34E1050C */  jal        func_001784D0
+    /* 3D4E68 004D4CE8 34E1050C */  jal        ReleasePickedUpEntityWithWinch__8CVehicleFv
     /* 3D4E6C 004D4CEC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D4E70 004D4CF0 1B050010 */  b          .L004D6160
     /* 3D4E74 004D4CF4 2D100000 */   daddu     $v0, $zero, $zero
@@ -649,7 +649,7 @@ glabel func_004D4470
     /* 3D4F10 004D4D90 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3D4F14 004D4D94 B4E023AC */  sw         $v1, %lo(D_006FE0B4)($at)
     /* 3D4F18 004D4D98 7000013C */  lui        $at, %hi(D_006FE0B8)
-    /* 3D4F1C 004D4D9C 44E1050C */  jal        func_00178510
+    /* 3D4F1C 004D4D9C 44E1050C */  jal        QueryPickedUpEntityWithWinch__8CVehicleFv
     /* 3D4F20 004D4DA0 B8E023AC */   sw        $v1, %lo(D_006FE0B8)($at)
     /* 3D4F24 004D4DA4 20004010 */  beqz       $v0, .L004D4E28
     /* 3D4F28 004D4DA8 00000000 */   nop
@@ -1738,7 +1738,7 @@ glabel func_004D4470
     /* 3D5E58 004D5CD8 DC3A040C */  jal        func_0010EB70
     /* 3D5E5C 004D5CDC 9801A0E7 */   swc1      $f0, 0x198($sp)
     /* 3D5E60 004D5CE0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3D5E64 004D5CE4 2C7F090C */  jal        func_0025FCB0
+    /* 3D5E64 004D5CE4 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 3D5E68 004D5CE8 C000A527 */   addiu     $a1, $sp, 0xC0
     /* 3D5E6C 004D5CEC C000A427 */  addiu      $a0, $sp, 0xC0
     /* 3D5E70 004D5CF0 E83A040C */  jal        __dt__7CMatrixFv
@@ -1837,7 +1837,7 @@ glabel func_004D4470
     /* 3D5FC8 004D5E48 DC3A040C */  jal        func_0010EB70
     /* 3D5FCC 004D5E4C 9801A0E7 */   swc1      $f0, 0x198($sp)
     /* 3D5FD0 004D5E50 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3D5FD4 004D5E54 2C7F090C */  jal        func_0025FCB0
+    /* 3D5FD4 004D5E54 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 3D5FD8 004D5E58 8000A527 */   addiu     $a1, $sp, 0x80
     /* 3D5FDC 004D5E5C 8000A427 */  addiu      $a0, $sp, 0x80
     /* 3D5FE0 004D5E60 E83A040C */  jal        __dt__7CMatrixFv
@@ -1949,14 +1949,14 @@ glabel func_004D4470
     /* 3D615C 004D5FDC B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 3D6160 004D5FE0 05004010 */  beqz       $v0, .L004D5FF8
     /* 3D6164 004D5FE4 7000013C */   lui       $at, %hi(D_006FE0B0)
-    /* 3D6168 004D5FE8 D823090C */  jal        func_00248F60
+    /* 3D6168 004D5FE8 D823090C */  jal        GetPad__4CPadFi
     /* 3D616C 004D5FEC B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 3D6170 004D5FF0 07000010 */  b          .L004D6010
     /* 3D6174 004D5FF4 790040A0 */   sb        $zero, 0x79($v0)
   .L004D5FF8:
     /* 3D6178 004D5FF8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 3D617C 004D5FFC B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 3D6180 004D6000 D823090C */  jal        func_00248F60
+    /* 3D6180 004D6000 D823090C */  jal        GetPad__4CPadFi
     /* 3D6184 004D6004 01001024 */   addiu     $s0, $zero, 0x1
     /* 3D6188 004D6008 790050A0 */  sb         $s0, 0x79($v0)
     /* 3D618C 004D600C 00000000 */  nop

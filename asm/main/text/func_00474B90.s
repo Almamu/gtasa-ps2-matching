@@ -57,7 +57,7 @@ glabel func_00474B90
     /* 374DB8 00474C38 300062A2 */   sb        $v0, 0x30($s3)
   .L00474C3C:
     /* 374DBC 00474C3C 414B8424 */  addiu      $a0, $a0, 0x4B41
-    /* 374DC0 00474C40 44050B0C */  jal        func_002C1510
+    /* 374DC0 00474C40 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 374DC4 00474C44 20000524 */   addiu     $a1, $zero, 0x20
   .L00474C48:
     /* 374DC8 00474C48 0800648E */  lw         $a0, 0x8($s3)

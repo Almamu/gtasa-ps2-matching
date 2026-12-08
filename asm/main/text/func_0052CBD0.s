@@ -14,7 +14,7 @@ glabel InputGridMenu__11CMenuSystemFUc
     /* 42CD54 0052CBD4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 42CD58 0052CBD8 0000B07F */  sq         $s0, 0x0($sp)
     /* 42CD5C 0052CBDC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 42CD60 0052CBE0 D823090C */  jal        func_00248F60
+    /* 42CD60 0052CBE0 D823090C */  jal        GetPad__4CPadFi
     /* 42CD64 0052CBE4 2D200000 */   daddu     $a0, $zero, $zero
     /* 42CD68 0052CBE8 20004384 */  lh         $v1, 0x20($v0)
     /* 42CD6C 0052CBEC 2B180300 */  sltu       $v1, $zero, $v1
@@ -51,7 +51,7 @@ glabel InputGridMenu__11CMenuSystemFUc
     /* 42CDE0 0052CC60 000082A0 */  sb         $v0, 0x0($a0)
     /* 42CDE4 0052CC64 00000000 */  nop
   .L0052CC68:
-    /* 42CDE8 0052CC68 D823090C */  jal        func_00248F60
+    /* 42CDE8 0052CC68 D823090C */  jal        GetPad__4CPadFi
     /* 42CDEC 0052CC6C 2D200000 */   daddu     $a0, $zero, $zero
     /* 42CDF0 0052CC70 B42A090C */  jal        func_0024AAD0
     /* 42CDF4 0052CC74 2D204000 */   daddu     $a0, $v0, $zero
@@ -61,7 +61,7 @@ glabel InputGridMenu__11CMenuSystemFUc
     /* 42CE04 0052CC84 F9034290 */  lbu        $v0, 0x3F9($v0)
     /* 42CE08 0052CC88 17004010 */  beqz       $v0, .L0052CCE8
     /* 42CE0C 0052CC8C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 42CE10 0052CC90 D823090C */  jal        func_00248F60
+    /* 42CE10 0052CC90 D823090C */  jal        GetPad__4CPadFi
     /* 42CE14 0052CC94 00000000 */   nop
     /* 42CE18 0052CC98 10004384 */  lh         $v1, 0x10($v0)
     /* 42CE1C 0052CC9C 2B180300 */  sltu       $v1, $zero, $v1
@@ -86,7 +86,7 @@ glabel InputGridMenu__11CMenuSystemFUc
     /* 42CE60 0052CCE0 23106200 */  subu       $v0, $v1, $v0
     /* 42CE64 0052CCE4 0000A2A0 */  sb         $v0, 0x0($a1)
   .L0052CCE8:
-    /* 42CE68 0052CCE8 D823090C */  jal        func_00248F60
+    /* 42CE68 0052CCE8 D823090C */  jal        GetPad__4CPadFi
     /* 42CE6C 0052CCEC 2D200000 */   daddu     $a0, $zero, $zero
     /* 42CE70 0052CCF0 C42A090C */  jal        func_0024AB10
     /* 42CE74 0052CCF4 2D204000 */   daddu     $a0, $v0, $zero
@@ -96,7 +96,7 @@ glabel InputGridMenu__11CMenuSystemFUc
     /* 42CE84 0052CD04 F9034290 */  lbu        $v0, 0x3F9($v0)
     /* 42CE88 0052CD08 19004010 */  beqz       $v0, .L0052CD70
     /* 42CE8C 0052CD0C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 42CE90 0052CD10 D823090C */  jal        func_00248F60
+    /* 42CE90 0052CD10 D823090C */  jal        GetPad__4CPadFi
     /* 42CE94 0052CD14 00000000 */   nop
     /* 42CE98 0052CD18 12004384 */  lh         $v1, 0x12($v0)
     /* 42CE9C 0052CD1C 2B180300 */  sltu       $v1, $zero, $v1
@@ -123,7 +123,7 @@ glabel InputGridMenu__11CMenuSystemFUc
     /* 42CEE8 0052CD68 21106200 */  addu       $v0, $v1, $v0
     /* 42CEEC 0052CD6C 0000A2A0 */  sb         $v0, 0x0($a1)
   .L0052CD70:
-    /* 42CEF0 0052CD70 D823090C */  jal        func_00248F60
+    /* 42CEF0 0052CD70 D823090C */  jal        GetPad__4CPadFi
     /* 42CEF4 0052CD74 2D200000 */   daddu     $a0, $zero, $zero
     /* 42CEF8 0052CD78 D42A090C */  jal        func_0024AB50
     /* 42CEFC 0052CD7C 2D204000 */   daddu     $a0, $v0, $zero
@@ -133,7 +133,7 @@ glabel InputGridMenu__11CMenuSystemFUc
     /* 42CF0C 0052CD8C F9034290 */  lbu        $v0, 0x3F9($v0)
     /* 42CF10 0052CD90 15004010 */  beqz       $v0, .L0052CDE8
     /* 42CF14 0052CD94 2D200000 */   daddu     $a0, $zero, $zero
-    /* 42CF18 0052CD98 D823090C */  jal        func_00248F60
+    /* 42CF18 0052CD98 D823090C */  jal        GetPad__4CPadFi
     /* 42CF1C 0052CD9C 00000000 */   nop
     /* 42CF20 0052CDA0 14004384 */  lh         $v1, 0x14($v0)
     /* 42CF24 0052CDA4 2B180300 */  sltu       $v1, $zero, $v1
@@ -156,7 +156,7 @@ glabel InputGridMenu__11CMenuSystemFUc
     /* 42CF60 0052CDE0 000062A0 */  sb         $v0, 0x0($v1)
     /* 42CF64 0052CDE4 00000000 */  nop
   .L0052CDE8:
-    /* 42CF68 0052CDE8 D823090C */  jal        func_00248F60
+    /* 42CF68 0052CDE8 D823090C */  jal        GetPad__4CPadFi
     /* 42CF6C 0052CDEC 2D200000 */   daddu     $a0, $zero, $zero
     /* 42CF70 0052CDF0 E42A090C */  jal        func_0024AB90
     /* 42CF74 0052CDF4 2D204000 */   daddu     $a0, $v0, $zero
@@ -166,7 +166,7 @@ glabel InputGridMenu__11CMenuSystemFUc
     /* 42CF84 0052CE04 F9036390 */  lbu        $v1, 0x3F9($v1)
     /* 42CF88 0052CE08 17006010 */  beqz       $v1, .L0052CE68
     /* 42CF8C 0052CE0C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 42CF90 0052CE10 D823090C */  jal        func_00248F60
+    /* 42CF90 0052CE10 D823090C */  jal        GetPad__4CPadFi
     /* 42CF94 0052CE14 00000000 */   nop
     /* 42CF98 0052CE18 16004384 */  lh         $v1, 0x16($v0)
     /* 42CF9C 0052CE1C 2B180300 */  sltu       $v1, $zero, $v1

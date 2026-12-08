@@ -60,7 +60,7 @@ glabel func_0022C980
     /* 12CBBC 0022CA3C 2D200002 */  daddu      $a0, $s0, $zero
     /* 12CBC0 0022CA40 980100C6 */  lwc1       $f0, 0x198($s0)
     /* 12CBC4 0022CA44 00000146 */  add.s      $f0, $f0, $f1
-    /* 12CBC8 0022CA48 B00C080C */  jal        func_002032C0
+    /* 12CBC8 0022CA48 B00C080C */  jal        GetVectorsReadyForRW__4CCamFv
     /* 12CBCC 0022CA4C 980100E6 */   swc1      $f0, 0x198($s0)
     /* 12CBD0 0022CA50 6C0101C6 */  lwc1       $f1, 0x16C($s0)
     /* 12CBD4 0022CA54 B4010426 */  addiu      $a0, $s0, 0x1B4

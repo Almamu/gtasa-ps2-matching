@@ -195,7 +195,7 @@ glabel func_005238D0
     /* 423CE0 00523B60 01004230 */  andi       $v0, $v0, 0x1
     /* 423CE4 00523B64 3A004010 */  beqz       $v0, .L00523C50
     /* 423CE8 00523B68 2D200002 */   daddu     $a0, $s0, $zero
-    /* 423CEC 00523B6C D057120C */  jal        func_00495F40
+    /* 423CEC 00523B6C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 423CF0 00523B70 00000000 */   nop
     /* 423CF4 00523B74 36004014 */  bnez       $v0, .L00523C50
     /* 423CF8 00523B78 00000000 */   nop
@@ -406,7 +406,7 @@ glabel func_005238D0
     /* 423FF8 00523E78 EC02A58F */  lw         $a1, 0x2EC($sp)
     /* 423FFC 00523E7C 2001A427 */  addiu      $a0, $sp, 0x120
     /* 424000 00523E80 E802A68F */  lw         $a2, 0x2E8($sp)
-    /* 424004 00523E84 089B0F0C */  jal        func_003E6C20
+    /* 424004 00523E84 089B0F0C */  jal        __ct__15CEventAttractorFP9C2dEffectP7CEntityUc
     /* 424008 00523E88 01000724 */   addiu     $a3, $zero, 0x1
     /* 42400C 00523E8C E9000224 */  addiu      $v0, $zero, 0xE9
     /* 424010 00523E90 2001A527 */  addiu      $a1, $sp, 0x120
@@ -549,7 +549,7 @@ glabel func_005238D0
     /* 4241F8 00524078 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 4241FC 0052407C 2D804000 */  daddu      $s0, $v0, $zero
     /* 424200 00524080 B4E0328C */  lw         $s2, %lo(D_006FE0B4)($at)
-    /* 424204 00524084 AC8B050C */  jal        func_00162EB0
+    /* 424204 00524084 AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* 424208 00524088 2D204002 */   daddu     $a0, $s2, $zero
     /* 42420C 0052408C 0000198E */  lw         $t9, 0x0($s0)
     /* 424210 00524090 2D884000 */  daddu      $s1, $v0, $zero
@@ -586,7 +586,7 @@ glabel func_005238D0
     /* 424284 00524104 2C08848F */   lw        $a0, %gp_rel(D_0066BA1C)($gp)
     /* 424288 00524108 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 42428C 0052410C B4E0248C */  lw         $a0, %lo(D_006FE0B4)($at)
-    /* 424290 00524110 AC8B050C */  jal        func_00162EB0
+    /* 424290 00524110 AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* 424294 00524114 2D804000 */   daddu     $s0, $v0, $zero
     /* 424298 00524118 0000198E */  lw         $t9, 0x0($s0)
     /* 42429C 0052411C 2D200002 */  daddu      $a0, $s0, $zero
@@ -632,7 +632,7 @@ glabel func_005238D0
     /* 42432C 005241AC B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
     /* 424330 005241B0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 424334 005241B4 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
-    /* 424338 005241B8 44050B0C */  jal        func_002C1510
+    /* 424338 005241B8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 42433C 005241BC D04D4424 */   addiu     $a0, $v0, 0x4DD0
     /* 424340 005241C0 83050010 */  b          .L005257D0
     /* 424344 005241C4 2D100000 */   daddu     $v0, $zero, $zero
@@ -1547,7 +1547,7 @@ glabel func_005238D0
     /* 425030 00524EB0 FF004230 */  andi       $v0, $v0, 0xFF
     /* 425034 00524EB4 42004014 */  bnez       $v0, .L00524FC0
     /* 425038 00524EB8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 42503C 00524EBC D057120C */  jal        func_00495F40
+    /* 42503C 00524EBC D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 425040 00524EC0 00000000 */   nop
     /* 425044 00524EC4 3E004014 */  bnez       $v0, .L00524FC0
     /* 425048 00524EC8 00000000 */   nop

@@ -53,7 +53,7 @@ glabel func_008941D0
     /* 68F0 00894270 2B100200 */  sltu       $v0, $zero, $v0
     /* 68F4 00894274 E00682A3 */  sb         $v0, 0x6E0($gp) /* Failed to symbolize address 0x0066B8D0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 68F8 00894278 8E001196 */  lhu        $s1, 0x8E($s0)
-    /* 68FC 0089427C D823090C */  jal        func_00248F60
+    /* 68FC 0089427C D823090C */  jal        GetPad__4CPadFi
     /* 6900 00894280 2D200000 */   daddu     $a0, $zero, $zero
     /* 6904 00894284 6A0051A4 */  sh         $s1, 0x6A($v0)
     /* 6908 00894288 C3F6013C */  lui        $at, (0xF6C36301 >> 16)

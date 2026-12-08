@@ -56,7 +56,7 @@ glabel func_0033AE68
     /* 23B094 0033AF14 1000A2E7 */  swc1       $f2, 0x10($sp)
     /* 23B098 0033AF18 1400A1E7 */  swc1       $f1, 0x14($sp)
     /* 23B09C 0033AF1C 1800A0E7 */  swc1       $f0, 0x18($sp)
-    /* 23B0A0 0033AF20 36DF0C0C */  jal        func_00337CD8
+    /* 23B0A0 0033AF20 36DF0C0C */  jal        RwStreamWrite
     /* 23B0A4 0033AF24 1C00A2AF */   sw        $v0, 0x1C($sp)
     /* 23B0A8 0033AF28 07004010 */  beqz       $v0, .L0033AF48
     /* 23B0AC 0033AF2C 2D300002 */   daddu     $a2, $s0, $zero

@@ -89,7 +89,7 @@ glabel func_00154210
     /* 544B4 00154334 B0010324 */  addiu      $v1, $zero, 0x1B0
     /* 544B8 00154338 C3008314 */  bne        $a0, $v1, .L00154648
     /* 544BC 0015433C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 544C0 00154340 D4CA080C */  jal        func_00232B50
+    /* 544C0 00154340 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 544C4 00154344 00000000 */   nop
     /* 544C8 00154348 2C00518C */  lw         $s1, 0x2C($v0)
     /* 544CC 0015434C 580640C6 */  lwc1       $f0, 0x658($s2)
@@ -196,7 +196,7 @@ glabel func_00154210
     /* 5465C 001544DC A406428E */  lw         $v0, 0x6A4($s2)
     /* 54660 001544E0 D8D30C0C */  jal        RwMatrixTranslate
     /* 54664 001544E4 10004424 */   addiu     $a0, $v0, 0x10
-    /* 54668 001544E8 5CFE0C0C */  jal        func_0033F970
+    /* 54668 001544E8 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 5466C 001544EC A406448E */   lw        $a0, 0x6A4($s2)
     /* 54670 001544F0 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54674 001544F4 A406448E */   lw        $a0, 0x6A4($s2)
@@ -251,7 +251,7 @@ glabel func_00154210
     /* 54734 001545B4 9806428E */  lw         $v0, 0x698($s2)
     /* 54738 001545B8 D8D30C0C */  jal        RwMatrixTranslate
     /* 5473C 001545BC 10004424 */   addiu     $a0, $v0, 0x10
-    /* 54740 001545C0 5CFE0C0C */  jal        func_0033F970
+    /* 54740 001545C0 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 54744 001545C4 9806448E */   lw        $a0, 0x698($s2)
     /* 54748 001545C8 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 5474C 001545CC 9806448E */   lw        $a0, 0x698($s2)

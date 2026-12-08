@@ -33,7 +33,7 @@ glabel func_0021ED10
     /* 11EEE0 0021ED60 2000A427 */   addiu     $a0, $sp, 0x20
   .L0021ED64:
     /* 11EEE4 0021ED64 80090626 */  addiu      $a2, $s0, 0x980
-    /* 11EEE8 0021ED68 B07A080C */  jal        func_0021EAC0
+    /* 11EEE8 0021ED68 B07A080C */  jal        CalculateMirroredMatrix__7CCameraF7CVectorfP7CMatrixP7CMatrix
     /* 11EEEC 0021ED6C C00A0726 */   addiu     $a3, $s0, 0xAC0
     /* 11EEF0 0021ED70 2000A427 */  addiu      $a0, $sp, 0x20
   .L0021ED74:

@@ -353,7 +353,7 @@ glabel SetPedPositionInCar__4CPedFv
   .L0019D25C:
     /* 9D3DC 0019D25C 2D202002 */  daddu      $a0, $s1, $zero
     /* 9D3E0 0019D260 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 9D3E4 0019D264 2C7F090C */  jal        func_0025FCB0
+    /* 9D3E4 0019D264 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 9D3E8 0019D268 9C0520E6 */   swc1      $f0, 0x59C($s1)
     /* 9D3EC 0019D26C 4000A427 */  addiu      $a0, $sp, 0x40
     /* 9D3F0 0019D270 E83A040C */  jal        __dt__7CMatrixFv

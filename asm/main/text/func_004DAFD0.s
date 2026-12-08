@@ -18,10 +18,10 @@ glabel func_004DAFD0
     /* 3DB164 004DAFE4 0000B07F */  sq         $s0, 0x0($sp)
     /* 3DB168 004DAFE8 2D888000 */  daddu      $s1, $a0, $zero
     /* 3DB16C 004DAFEC 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 3DB170 004DAFF0 8006040C */  jal        func_00101A00
+    /* 3DB170 004DAFF0 8006040C */  jal        __nwa__FUi
     /* 3DB174 004DAFF4 C0200200 */   sll       $a0, $v0, 3
     /* 3DB178 004DAFF8 000022AE */  sw         $v0, 0x0($s1)
-    /* 3DB17C 004DAFFC 8006040C */  jal        func_00101A00
+    /* 3DB17C 004DAFFC 8006040C */  jal        __nwa__FUi
     /* 3DB180 004DB000 2D200002 */   daddu     $a0, $s0, $zero
     /* 3DB184 004DB004 040022AE */  sw         $v0, 0x4($s1)
     /* 3DB188 004DB008 2A081000 */  slt        $at, $zero, $s0

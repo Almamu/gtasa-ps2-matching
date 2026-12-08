@@ -22,7 +22,7 @@ glabel func_00211920
     /* 111AC4 00211944 000082E4 */  swc1       $f2, 0x0($a0)
     /* 111AC8 00211948 040081E4 */  swc1       $f1, 0x4($a0)
     /* 111ACC 0021194C 080080E4 */  swc1       $f0, 0x8($a0)
-    /* 111AD0 00211950 70A383A3 */  sb         $v1, %gp_rel(D_00665560)($gp)
+    /* 111AD0 00211950 70A383A3 */  sb         $v1, %gp_rel(gCurCamColVars)($gp)
     /* 111AD4 00211954 D096238C */  lw         $v1, %lo(D_007096D0)($at)
     /* 111AD8 00211958 6C00A0AF */  sw         $zero, 0x6C($sp)
     /* 111ADC 0021195C 0000A0FF */  sd         $zero, 0x0($sp)

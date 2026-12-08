@@ -137,7 +137,7 @@ glabel func_0022E7F0
     /* 12EB40 0022E9C0 00000000 */   nop
     /* 12EB44 0022E9C4 00000000 */  nop
   .L0022E9C8:
-    /* 12EB48 0022E9C8 E49D090C */  jal        func_00267790
+    /* 12EB48 0022E9C8 E49D090C */  jal        __nw__18CPtrNodeDoubleLinkFUi
     /* 12EB4C 0022E9CC 0C000424 */   addiu     $a0, $zero, 0xC
     /* 12EB50 0022E9D0 03004010 */  beqz       $v0, .L0022E9E0
     /* 12EB54 0022E9D4 00000000 */   nop
@@ -194,7 +194,7 @@ glabel func_0022E7F0
     /* 12EC10 0022EA90 04000010 */  b          .L0022EAA4
     /* 12EC14 0022EA94 00000000 */   nop
   .L0022EA98:
-    /* 12EC18 0022EA98 B041040C */  jal        func_001106C0
+    /* 12EC18 0022EA98 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 12EC1C 0022EA9C 00000000 */   nop
     /* 12EC20 0022EAA0 2D204000 */  daddu      $a0, $v0, $zero
   .L0022EAA4:

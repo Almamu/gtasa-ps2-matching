@@ -56,7 +56,7 @@ glabel func_003E7220
     /* 2E743C 003E72BC 00000000 */   nop
     /* 2E7440 003E72C0 07004014 */  bnez       $v0, .L003E72E0
     /* 2E7444 003E72C4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 2E7448 003E72C8 D823090C */  jal        func_00248F60
+    /* 2E7448 003E72C8 D823090C */  jal        GetPad__4CPadFi
     /* 2E744C 003E72CC 00000000 */   nop
     /* 2E7450 003E72D0 6E004294 */  lhu        $v0, 0x6E($v0)
     /* 2E7454 003E72D4 20004230 */  andi       $v0, $v0, 0x20

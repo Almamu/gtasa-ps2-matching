@@ -605,7 +605,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 398C24 00498AA4 2D480000 */  daddu      $t1, $zero, $zero
     /* 398C28 00498AA8 2D500000 */  daddu      $t2, $zero, $zero
     /* 398C2C 00498AAC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 398C30 00498AB0 34F8090C */  jal        func_0027E0D0
+    /* 398C30 00498AB0 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 398C34 00498AB4 0000A0FF */   sd        $zero, 0x0($sp)
     /* 398C38 00498AB8 FF004330 */  andi       $v1, $v0, 0xFF
     /* 398C3C 00498ABC 00000000 */  nop

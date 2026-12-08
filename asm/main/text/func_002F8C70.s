@@ -74,7 +74,7 @@ glabel func_002F8C70
     /* 1F8EDC 002F8D5C 00008296 */  lhu        $v0, 0x0($s4)
     /* 1F8EE0 002F8D60 59004414 */  bne        $v0, $a0, .L002F8EC8
     /* 1F8EE4 002F8D64 2D800000 */   daddu     $s0, $zero, $zero
-    /* 1F8EE8 002F8D68 280F838F */  lw         $v1, %gp_rel(D_0066C118)($gp)
+    /* 1F8EE8 002F8D68 280F838F */  lw         $v1, %gp_rel(gpFinishFlagTex)($gp)
     /* 1F8EEC 002F8D6C 8200013C */  lui        $at, %hi(D_008250D0)
     /* 1F8EF0 002F8D70 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 1F8EF4 002F8D74 09F84000 */  jalr       $v0
@@ -186,7 +186,7 @@ glabel func_002F8C70
     /* 1F908C 002F8F0C C6730046 */  mov.s      $f15, $f14
     /* 1F9090 002F8F10 10008626 */  addiu      $a2, $s4, 0x10
     /* 1F9094 002F8F14 020B0046 */  mul.s      $f12, $f1, $f0
-    /* 1F9098 002F8F18 48DE0B0C */  jal        func_002F7920
+    /* 1F9098 002F8F18 48DE0B0C */  jal        PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F909C 002F8F1C 06740046 */   mov.s     $f16, $f14
     /* 1F90A0 002F8F20 FF000432 */  andi       $a0, $s0, 0xFF
     /* 1F90A4 002F8F24 01000324 */  addiu      $v1, $zero, 0x1
@@ -261,7 +261,7 @@ glabel func_002F8C70
     /* 1F91B4 002F9034 0B008A92 */  lbu        $t2, 0xB($s4)
     /* 1F91B8 002F9038 240090C6 */  lwc1       $f16, 0x24($s4)
     /* 1F91BC 002F903C 0C008B96 */  lhu        $t3, 0xC($s4)
-    /* 1F91C0 002F9040 48DE0B0C */  jal        func_002F7920
+    /* 1F91C0 002F9040 48DE0B0C */  jal        PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F91C4 002F9044 10008626 */   addiu     $a2, $s4, 0x10
     /* 1F91C8 002F9048 55000010 */  b          .L002F91A0
     /* 1F91CC 002F904C 00000000 */   nop
@@ -325,7 +325,7 @@ glabel func_002F8C70
     /* 1F92AC 002F912C 240090C6 */  lwc1       $f16, 0x24($s4)
     /* 1F92B0 002F9130 0C008B96 */  lhu        $t3, 0xC($s4)
     /* 1F92B4 002F9134 23106200 */  subu       $v0, $v1, $v0
-    /* 1F92B8 002F9138 48DE0B0C */  jal        func_002F7920
+    /* 1F92B8 002F9138 48DE0B0C */  jal        PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F92BC 002F913C FF004A30 */   andi      $t2, $v0, 0xFF
     /* 1F92C0 002F9140 01001026 */  addiu      $s0, $s0, 0x1
     /* 1F92C4 002F9144 00000000 */  nop
@@ -350,7 +350,7 @@ glabel func_002F8C70
     /* 1F9308 002F9188 0B008A92 */  lbu        $t2, 0xB($s4)
     /* 1F930C 002F918C 240090C6 */  lwc1       $f16, 0x24($s4)
     /* 1F9310 002F9190 0C008B96 */  lhu        $t3, 0xC($s4)
-    /* 1F9314 002F9194 48DE0B0C */  jal        func_002F7920
+    /* 1F9314 002F9194 48DE0B0C */  jal        PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F9318 002F9198 10008626 */   addiu     $a2, $s4, 0x10
     /* 1F931C 002F919C 00000000 */  nop
   .L002F91A0:

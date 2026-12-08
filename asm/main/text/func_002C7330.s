@@ -81,9 +81,9 @@ glabel func_002C7330
     /* 1C75A8 002C7428 D7FF0216 */  bne        $s0, $v0, .L002C7388
     /* 1C75AC 002C742C 00000000 */   nop
   .L002C7430:
-    /* 1C75B0 002C7430 8000113C */  lui        $s1, %hi(D_007FE820)
+    /* 1C75B0 002C7430 8000113C */  lui        $s1, %hi(ms_channel__10CStreaming)
     /* 1C75B4 002C7434 2D800000 */  daddu      $s0, $zero, $zero
-    /* 1C75B8 002C7438 20E83126 */  addiu      $s1, $s1, %lo(D_007FE820)
+    /* 1C75B8 002C7438 20E83126 */  addiu      $s1, $s1, %lo(ms_channel__10CStreaming)
     /* 1C75BC 002C743C 00000000 */  nop
   .L002C7440:
     /* 1C75C0 002C7440 0000238E */  lw         $v1, 0x0($s1)

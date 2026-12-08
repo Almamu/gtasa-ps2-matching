@@ -22,7 +22,7 @@ glabel func_004BB1F0
     /* 3BB394 004BB214 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* 3BB398 004BB218 09004014 */  bnez       $v0, .L004BB240
     /* 3BB39C 004BB21C 2D804002 */   daddu     $s0, $s2, $zero
-    /* 3BB3A0 004BB220 D823090C */  jal        func_00248F60
+    /* 3BB3A0 004BB220 D823090C */  jal        GetPad__4CPadFi
     /* 3BB3A4 004BB224 2D200000 */   daddu     $a0, $zero, $zero
     /* 3BB3A8 004BB228 6E004294 */  lhu        $v0, 0x6E($v0)
     /* 3BB3AC 004BB22C 2B100200 */  sltu       $v0, $zero, $v0

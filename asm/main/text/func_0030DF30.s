@@ -411,7 +411,7 @@ glabel func_0030DF30
     /* 20E6B8 0030E538 06050046 */  mov.s      $f20, $f0
     /* 20E6BC 0030E53C 00000000 */  nop
   .L0030E540:
-    /* 20E6C0 0030E540 70C9080C */  jal        func_002325C0
+    /* 20E6C0 0030E540 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* 20E6C4 0030E544 2D202002 */   daddu     $a0, $s1, $zero
     /* 20E6C8 0030E548 00A50046 */  add.s      $f20, $f20, $f0
     /* 20E6CC 0030E54C 5001A527 */  addiu      $a1, $sp, 0x150
@@ -1603,11 +1603,11 @@ glabel func_0030DF30
     /* 20F7E4 0030F664 B4E0278C */  lw         $a3, %lo(D_006FE0B4)($at)
     /* 20F7E8 0030F668 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 20F7EC 0030F66C B8E0288C */  lw         $t0, %lo(D_006FE0B8)($at)
-    /* 20F7F0 0030F670 A8BF0C0C */  jal        func_0032FEA0
+    /* 20F7F0 0030F670 A8BF0C0C */  jal        ThisIsAValidRandomPed__14CRunningScriptFUiiii
     /* 20F7F4 0030F674 2D200002 */   daddu     $a0, $s0, $zero
     /* 20F7F8 0030F678 3F004010 */  beqz       $v0, .L0030F778
     /* 20F7FC 0030F67C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 20F800 0030F680 D057120C */  jal        func_00495F40
+    /* 20F800 0030F680 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 20F804 0030F684 00000000 */   nop
     /* 20F808 0030F688 3B004014 */  bnez       $v0, .L0030F778
     /* 20F80C 0030F68C 00000000 */   nop
@@ -2087,7 +2087,7 @@ glabel func_0030DF30
     /* 20FEE0 0030FD60 F801A527 */  addiu      $a1, $sp, 0x1F8
     /* 20FEE4 0030FD64 80DC070C */  jal        func_001F7200
     /* 20FEE8 0030FD68 08000624 */   addiu     $a2, $zero, 0x8
-    /* 20FEEC 0030FD6C 608F0B0C */  jal        func_002E3D80
+    /* 20FEEC 0030FD6C 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 20FEF0 0030FD70 F801A427 */   addiu     $a0, $sp, 0x1F8
     /* 20FEF4 0030FD74 3C8C0200 */  dsll32     $s1, $v0, 16
     /* 20FEF8 0030FD78 2D200002 */  daddu      $a0, $s0, $zero
@@ -2370,7 +2370,7 @@ glabel func_0030DF30
   .L00310198:
     /* 210318 00310198 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 21031C 0031019C B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 210320 003101A0 204A0B0C */  jal        func_002D2880
+    /* 210320 003101A0 204A0B0C */  jal        CheckDamagedWeaponType__7CDarkelFii
     /* 210324 003101A4 A0076482 */   lb        $a0, 0x7A0($s3)
     /* 210328 003101A8 07004010 */  beqz       $v0, .L003101C8
     /* 21032C 003101AC 00000000 */   nop
@@ -2408,7 +2408,7 @@ glabel func_0030DF30
   .L00310220:
     /* 2103A0 00310220 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 2103A4 00310224 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 2103A8 00310228 204A0B0C */  jal        func_002D2880
+    /* 2103A8 00310228 204A0B0C */  jal        CheckDamagedWeaponType__7CDarkelFii
     /* 2103AC 0031022C 10052482 */   lb        $a0, 0x510($s1)
     /* 2103B0 00310230 07004010 */  beqz       $v0, .L00310250
     /* 2103B4 00310234 00000000 */   nop

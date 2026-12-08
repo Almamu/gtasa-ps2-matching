@@ -222,7 +222,7 @@ glabel func_0015E070
     /* 5E4D8 0015E358 34000C46 */  c.lt.s     $f0, $f12
     /* 5E4DC 0015E35C 0C000045 */  bc1f       .L0015E390
     /* 5E4E0 0015E360 6000A427 */   addiu     $a0, $sp, 0x60
-    /* 5E4E4 0015E364 A8AE0F0C */  jal        func_003EBAA0
+    /* 5E4E4 0015E364 A8AE0F0C */  jal        __ct__12CEventDangerFP7CEntityf
     /* 5E4E8 0015E368 2D284002 */   daddu     $a1, $s2, $zero
     /* 5E4EC 0015E36C 6CB80F0C */  jal        func_003EE1B0
     /* 5E4F0 0015E370 00000000 */   nop

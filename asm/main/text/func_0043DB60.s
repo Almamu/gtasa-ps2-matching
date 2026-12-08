@@ -496,7 +496,7 @@ glabel func_0043DB60
     /* 33E3CC 0043E24C 07004230 */  andi       $v0, $v0, 0x7
     /* 33E3D0 0043E250 09004610 */  beq        $v0, $a2, .L0043E278
     /* 33E3D4 0043E254 30000524 */   addiu     $a1, $zero, 0x30
-    /* 33E3D8 0043E258 44050B0C */  jal        func_002C1510
+    /* 33E3D8 0043E258 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 33E3DC 0043E25C 00000000 */   nop
     /* 33E3E0 0043E260 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 33E3E4 0043E264 FFFF0524 */  addiu      $a1, $zero, -0x1

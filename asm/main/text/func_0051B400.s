@@ -639,10 +639,10 @@ glabel func_0051B400
     /* 41BF20 0051BDA0 A416838F */  lw         $v1, %gp_rel(D_0066C894)($gp)
     /* 41BF24 0051BDA4 50006014 */  bnez       $v1, .L0051BEE8
     /* 41BF28 0051BDA8 80801500 */   sll       $s0, $s5, 2
-    /* 41BF2C 0051BDAC 8006040C */  jal        func_00101A00
+    /* 41BF2C 0051BDAC 8006040C */  jal        __nwa__FUi
     /* 41BF30 0051BDB0 2D200002 */   daddu     $a0, $s0, $zero
     /* 41BF34 0051BDB4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 41BF38 0051BDB8 8006040C */  jal        func_00101A00
+    /* 41BF38 0051BDB8 8006040C */  jal        __nwa__FUi
     /* 41BF3C 0051BDBC A41682AF */   sw        $v0, %gp_rel(D_0066C894)($gp)
     /* 41BF40 0051BDC0 2A081500 */  slt        $at, $zero, $s5
     /* 41BF44 0051BDC4 A81682AF */  sw         $v0, %gp_rel(D_0066C898)($gp)

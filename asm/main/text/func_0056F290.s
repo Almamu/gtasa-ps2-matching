@@ -133,7 +133,7 @@ glabel func_0056F290
     /* 46F5EC 0056F46C 4800A283 */  lb         $v0, 0x48($sp)
     /* 46F5F0 0056F470 980022A2 */  sb         $v0, 0x98($s1)
     /* 46F5F4 0056F474 4C00A0C7 */  lwc1       $f0, 0x4C($sp)
-    /* 46F5F8 0056F478 E8AE050C */  jal        func_0016BBA0
+    /* 46F5F8 0056F478 E8AE050C */  jal        UsesSiren__8CVehicleCFv
     /* 46F5FC 0056F47C 9C0020E6 */   swc1      $f0, 0x9C($s1)
     /* 46F600 0056F480 C40022A2 */  sb         $v0, 0xC4($s1)
     /* 46F604 0056F484 97002382 */  lb         $v1, 0x97($s1)

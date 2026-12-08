@@ -81,7 +81,7 @@ glabel func_00288E90
     /* 18910C 00288F8C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 189110 00288F90 4C90090C */  jal        FindPlayerPed__Fi
     /* 189114 00288F94 00000000 */   nop
-    /* 189118 00288F98 D057120C */  jal        func_00495F40
+    /* 189118 00288F98 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 18911C 00288F9C 2D204000 */   daddu     $a0, $v0, $zero
     /* 189120 00288FA0 05004010 */  beqz       $v0, .L00288FB8
     /* 189124 00288FA4 08004424 */   addiu     $a0, $v0, 0x8
@@ -125,7 +125,7 @@ glabel func_00288E90
     /* 1891A4 00289024 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1891A8 00289028 4C90090C */  jal        FindPlayerPed__Fi
     /* 1891AC 0028902C 2DA00000 */   daddu     $s4, $zero, $zero
-    /* 1891B0 00289030 D057120C */  jal        func_00495F40
+    /* 1891B0 00289030 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 1891B4 00289034 2D204000 */   daddu     $a0, $v0, $zero
     /* 1891B8 00289038 2D984000 */  daddu      $s3, $v0, $zero
     /* 1891BC 0028903C 9004A292 */  lbu        $v0, 0x490($s5)

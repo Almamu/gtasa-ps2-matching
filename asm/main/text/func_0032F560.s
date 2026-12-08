@@ -57,7 +57,7 @@ glabel func_0032F560
     /* 22F788 0032F608 E5010010 */  b          .L0032FDA0
     /* 22F78C 0032F60C 00000000 */   nop
   .L0032F610:
-    /* 22F790 0032F610 2043040C */  jal        func_00110C80
+    /* 22F790 0032F610 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 22F794 0032F614 1800248E */   lw        $a0, 0x18($s1)
     /* 22F798 0032F618 22004486 */  lh         $a0, 0x22($s2)
     /* 22F79C 0032F61C 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)

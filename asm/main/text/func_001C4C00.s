@@ -50,7 +50,7 @@ glabel func_001C4C00
     /* C4E10 001C4C90 4000ACC7 */   lwc1      $f12, 0x40($sp)
     /* C4E14 001C4C94 000040E6 */  swc1       $f0, 0x0($s2)
   .L001C4C98:
-    /* C4E18 001C4C98 70C9080C */  jal        func_002325C0
+    /* C4E18 001C4C98 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* C4E1C 001C4C9C 2D200002 */   daddu     $a0, $s0, $zero
     /* C4E20 001C4CA0 000041C6 */  lwc1       $f1, 0x0($s2)
     /* C4E24 001C4CA4 00080046 */  add.s      $f0, $f1, $f0
@@ -168,7 +168,7 @@ glabel func_001C4C00
     /* C4FC8 001C4E48 4000ACC7 */   lwc1      $f12, 0x40($sp)
     /* C4FCC 001C4E4C 000040E6 */  swc1       $f0, 0x0($s2)
   .L001C4E50:
-    /* C4FD0 001C4E50 70C9080C */  jal        func_002325C0
+    /* C4FD0 001C4E50 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* C4FD4 001C4E54 2D200002 */   daddu     $a0, $s0, $zero
     /* C4FD8 001C4E58 000041C6 */  lwc1       $f1, 0x0($s2)
     /* C4FDC 001C4E5C 00080046 */  add.s      $f0, $f1, $f0

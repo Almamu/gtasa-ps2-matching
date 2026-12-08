@@ -276,7 +276,7 @@ glabel func_00331190
     /* 231708 00331588 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 23170C 0033158C 04000426 */   addiu     $a0, $s0, 0x4
   .L00331590:
-    /* 231710 00331590 1CBD080C */  jal        func_0022F470
+    /* 231710 00331590 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 231714 00331594 2D200002 */   daddu     $a0, $s0, $zero
     /* 231718 00331598 E4F7090C */  jal        func_0027DF90
     /* 23171C 0033159C 2D200002 */   daddu     $a0, $s0, $zero
@@ -791,7 +791,7 @@ glabel func_00331190
     /* 231E8C 00331D0C 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* 231E90 00331D10 2D804000 */  daddu      $s0, $v0, $zero
     /* 231E94 00331D14 2D980000 */  daddu      $s3, $zero, $zero
-    /* 231E98 00331D18 D057120C */  jal        func_00495F40
+    /* 231E98 00331D18 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 231E9C 00331D1C 2D200002 */   daddu     $a0, $s0, $zero
     /* 231EA0 00331D20 2D884000 */  daddu      $s1, $v0, $zero
     /* 231EA4 00331D24 08002012 */  beqz       $s1, .L00331D48
@@ -1273,7 +1273,7 @@ glabel func_00331190
     /* 232568 003323E8 F4DD070C */  jal        func_001F77D0
     /* 23256C 003323EC 01000524 */   addiu     $a1, $zero, 0x1
     /* 232570 003323F0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 232574 003323F4 D823090C */  jal        func_00248F60
+    /* 232574 003323F4 D823090C */  jal        GetPad__4CPadFi
     /* 232578 003323F8 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 23257C 003323FC 00004384 */  lh         $v1, 0x0($v0)
     /* 232580 00332400 7000013C */  lui        $at, %hi(D_006FE0B0)

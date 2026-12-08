@@ -1345,7 +1345,7 @@ glabel func_003A7F90
     /* 2A9454 003A92D4 CC05448E */  lw         $a0, 0x5CC($s2)
     /* 2A9458 003A92D8 0B008010 */  beqz       $a0, .L003A9308
     /* 2A945C 003A92DC 00000000 */   nop
-    /* 2A9460 003A92E0 80B1050C */  jal        func_0016C600
+    /* 2A9460 003A92E0 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 2A9464 003A92E4 00000000 */   nop
     /* 2A9468 003A92E8 07004010 */  beqz       $v0, .L003A9308
     /* 2A946C 003A92EC 00000000 */   nop

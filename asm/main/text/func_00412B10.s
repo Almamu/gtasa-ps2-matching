@@ -49,7 +49,7 @@ glabel func_00412B10
     /* 312D1C 00412B9C 3000A0E7 */  swc1       $f0, 0x30($sp)
     /* 312D20 00412BA0 3400028E */  lw         $v0, 0x34($s0)
     /* 312D24 00412BA4 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
-    /* 312D28 00412BA8 34F8090C */  jal        func_0027E0D0
+    /* 312D28 00412BA8 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 312D2C 00412BAC 0000A0FF */   sd        $zero, 0x0($sp)
     /* 312D30 00412BB0 03004014 */  bnez       $v0, .L00412BC0
     /* 312D34 00412BB4 00000000 */   nop

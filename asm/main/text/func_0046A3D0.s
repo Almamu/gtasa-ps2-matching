@@ -64,7 +64,7 @@ glabel func_0046A3D0
     /* 36A610 0046A490 3000A527 */   addiu     $a1, $sp, 0x30
     /* 36A614 0046A494 543B040C */  jal        func_0010ED50
     /* 36A618 0046A498 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 36A61C 0046A49C 1CBD080C */  jal        func_0022F470
+    /* 36A61C 0046A49C 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 36A620 0046A4A0 2D200002 */   daddu     $a0, $s0, $zero
     /* 36A624 0046A4A4 3000A427 */  addiu      $a0, $sp, 0x30
     /* 36A628 0046A4A8 E83A040C */  jal        __dt__7CMatrixFv

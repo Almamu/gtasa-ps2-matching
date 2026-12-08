@@ -66,7 +66,7 @@ glabel func_0022B960
     /* 12BBA8 0022BA28 07006214 */  bne        $v1, $v0, .L0022BA48
     /* 12BBAC 0022BA2C 00000000 */   nop
     /* 12BBB0 0022BA30 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
-    /* 12BBB4 0022BA34 E8A3838F */  lw         $v1, %gp_rel(D_006655D8)($gp)
+    /* 12BBB4 0022BA34 E8A3838F */  lw         $v1, %gp_rel(gLastFrameProcessedDWCineyCam)($gp)
     /* 12BBB8 0022BA38 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 12BBBC 0022BA3C 2B086200 */  sltu       $at, $v1, $v0
     /* 12BBC0 0022BA40 39002010 */  beqz       $at, .L0022BB28
@@ -131,7 +131,7 @@ glabel func_0022B960
     /* 12BCA0 0022BB20 0B000010 */  b          .L0022BB50
     /* 12BCA4 0022BB24 6CA482AF */   sw        $v0, %gp_rel(D_0066565C)($gp)
   .L0022BB28:
-    /* 12BCA8 0022BB28 689D080C */  jal        func_002275A0
+    /* 12BCA8 0022BB28 689D080C */  jal        GetRoughDistanceToGround__7CCameraFv
     /* 12BCAC 0022BB2C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 12BCB0 0022BB30 74A481C7 */  lwc1       $f1, %gp_rel(D_00665664)($gp)
     /* 12BCB4 0022BB34 34000146 */  c.lt.s     $f0, $f1
@@ -352,7 +352,7 @@ glabel func_0022B960
     /* 12BFFC 0022BE7C 00708244 */  mtc1       $v0, $f14
     /* 12C000 0022BE80 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 12C004 0022BE84 00788244 */  mtc1       $v0, $f15
-    /* 12C008 0022BE88 F4A1080C */  jal        func_002287D0
+    /* 12C008 0022BE88 F4A1080C */  jal        Finalise_DW_CineyCams__4CCamFP7CVectorP7CVectorffff
     /* 12C00C 0022BE8C 9801A627 */   addiu     $a2, $sp, 0x198
     /* 12C010 0022BE90 01000224 */  addiu      $v0, $zero, 0x1
   .L0022BE94:

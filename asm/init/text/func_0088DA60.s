@@ -77,7 +77,7 @@ glabel func_0088DA60
     /* 1D8 0088DB58 2D804000 */  daddu      $s0, $v0, $zero
     /* 1DC 0088DB5C 00000000 */  nop
   .L0088DB60:
-    /* 1E0 0088DB60 98000C0C */  jal        func_00300260
+    /* 1E0 0088DB60 98000C0C */  jal        CdStreamSync__Fi
     /* 1E4 0088DB64 04000424 */   addiu     $a0, $zero, 0x4
     /* 1E8 0088DB68 F3FF4014 */  bnez       $v0, .L0088DB38
     /* 1EC 0088DB6C 00000000 */   nop

@@ -456,7 +456,7 @@ glabel func_0015C1B0
     /* 5C9A8 0015C828 FFFF3126 */   addiu     $s1, $s1, -0x1
     /* 5C9AC 0015C82C 7000201A */  blez       $s1, .L0015C9F0
     /* 5C9B0 0015C830 2D204002 */   daddu     $a0, $s2, $zero
-    /* 5C9B4 0015C834 D4CA080C */  jal        func_00232B50
+    /* 5C9B4 0015C834 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 5C9B8 0015C838 00000000 */   nop
     /* 5C9BC 0015C83C 5F00033C */  lui        $v1, %hi(D_005F7CF0)
     /* 5C9C0 0015C840 2C00548C */  lw         $s4, 0x2C($v0)

@@ -19,14 +19,14 @@ glabel func_0088F870
     /* 1F08 0088F888 7000043C */   lui       $a0, %hi(D_006FE630)
     /* 1F0C 0088F88C 8900053C */  lui        $a1, %hi(D_00893C98)
     /* 1F10 0088F890 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
-    /* 1F14 0088F894 0881080C */  jal        func_00220420
+    /* 1F14 0088F894 0881080C */  jal        SetCamCutSceneOffSet__7CCameraFRC7CVector
     /* 1F18 0088F898 983CA524 */   addiu     $a1, $a1, %lo(D_00893C98)
     /* 1F1C 0088F89C 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 1F20 0088F8A0 02000524 */  addiu      $a1, $zero, 0x2
     /* 1F24 0088F8A4 088A080C */  jal        func_00222820
     /* 1F28 0088F8A8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 1F2C 0088F8AC 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 1F30 0088F8B0 3C82080C */  jal        func_002208F0
+    /* 1F30 0088F8B0 3C82080C */  jal        SetWideScreenOn__7CCameraFv
     /* 1F34 0088F8B4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 1F38 0088F8B8 2D200000 */  daddu      $a0, $zero, $zero
     /* 1F3C 0088F8BC 01000524 */  addiu      $a1, $zero, 0x1

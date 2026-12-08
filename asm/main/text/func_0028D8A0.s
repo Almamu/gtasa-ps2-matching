@@ -13,7 +13,7 @@ glabel func_0028D8A0
     /* 18DA20 0028D8A0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 18DA24 0028D8A4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 18DA28 0028D8A8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 18DA2C 0028D8AC D0E40D0C */  jal        func_00379340
+    /* 18DA2C 0028D8AC D0E40D0C */  jal        RpAtomicSetFrame
     /* 18DA30 0028D8B0 2D808000 */   daddu     $s0, $a0, $zero
     /* 18DA34 0028D8B4 2D100002 */  daddu      $v0, $s0, $zero
     /* 18DA38 0028D8B8 1000BFDF */  ld         $ra, 0x10($sp)

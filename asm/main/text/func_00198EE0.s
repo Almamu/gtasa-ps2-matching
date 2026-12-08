@@ -55,14 +55,14 @@ glabel func_00198EE0
     /* 99104 00198F84 04002312 */  beq        $s1, $v1, .L00198F98
     /* 99108 00198F88 1000508C */   lw        $s0, 0x10($v0)
     /* 9910C 00198F8C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 99110 00198F90 44050B0C */  jal        func_002C1510
+    /* 99110 00198F90 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 99114 00198F94 20000524 */   addiu     $a1, $zero, 0x20
   .L00198F98:
     /* 99118 00198F98 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 9911C 00198F9C 05000312 */  beq        $s0, $v1, .L00198FB4
     /* 99120 00198FA0 FFFF0324 */   addiu     $v1, $zero, -0x1
     /* 99124 00198FA4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 99128 00198FA8 44050B0C */  jal        func_002C1510
+    /* 99128 00198FA8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 9912C 00198FAC 20000524 */   addiu     $a1, $zero, 0x20
     /* 99130 00198FB0 FFFF0324 */  addiu      $v1, $zero, -0x1
   .L00198FB4:

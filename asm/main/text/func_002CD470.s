@@ -24,7 +24,7 @@ glabel func_002CD470
     /* 1CD61C 002CD49C 2D204000 */  daddu      $a0, $v0, $zero
     /* 1CD620 002CD4A0 03008004 */  bltz       $a0, .L002CD4B0
     /* 1CD624 002CD4A4 20000524 */   addiu     $a1, $zero, 0x20
-    /* 1CD628 002CD4A8 44050B0C */  jal        func_002C1510
+    /* 1CD628 002CD4A8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1CD62C 002CD4AC 00000000 */   nop
   .L002CD4B0:
     /* 1CD630 002CD4B0 0000BFDF */  ld         $ra, 0x0($sp)

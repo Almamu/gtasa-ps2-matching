@@ -215,9 +215,9 @@ glabel func_001C5270
   .L001C5568:
     /* C56E8 001C5568 40181000 */  sll        $v1, $s0, 1
     /* C56EC 001C556C 21187000 */  addu       $v1, $v1, $s0
-    /* C56F0 001C5570 6A00023C */  lui        $v0, %hi(D_006A20F0)
+    /* C56F0 001C5570 6A00023C */  lui        $v0, %hi(m_CarGroups__11CPopulation)
     /* C56F4 001C5574 C0180300 */  sll        $v1, $v1, 3
-    /* C56F8 001C5578 F0204224 */  addiu      $v0, $v0, %lo(D_006A20F0)
+    /* C56F8 001C5578 F0204224 */  addiu      $v0, $v0, %lo(m_CarGroups__11CPopulation)
     /* C56FC 001C557C 23187000 */  subu       $v1, $v1, $s0
     /* C5700 001C5580 2D880000 */  daddu      $s1, $zero, $zero
     /* C5704 001C5584 40180300 */  sll        $v1, $v1, 1
@@ -291,12 +291,12 @@ glabel func_001C5270
     /* C5804 001C5684 B804828F */  lw         $v0, %gp_rel(D_0066B6A8)($gp)
     /* C5808 001C5688 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* C580C 001C568C 03004310 */  beq        $v0, $v1, .L001C569C
-    /* C5810 001C5690 6A00043C */   lui       $a0, %hi(D_006A29E0)
+    /* C5810 001C5690 6A00043C */   lui       $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
     /* C5814 001C5694 05000010 */  b          .L001C56AC
     /* C5818 001C5698 00000000 */   nop
   .L001C569C:
     /* C581C 001C569C 01000524 */  addiu      $a1, $zero, 0x1
-    /* C5820 001C56A0 E0298424 */  addiu      $a0, $a0, %lo(D_006A29E0)
+    /* C5820 001C56A0 E0298424 */  addiu      $a0, $a0, %lo(m_AppropriateLoadedCars__11CPopulation)
     /* C5824 001C56A4 74C0060C */  jal        func_001B01D0
     /* C5828 001C56A8 2D300000 */   daddu     $a2, $zero, $zero
   .L001C56AC:

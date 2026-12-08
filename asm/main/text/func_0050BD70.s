@@ -622,7 +622,7 @@ glabel func_0050BD70
     /* 40C7AC 0050C62C 2D200002 */   daddu     $a0, $s0, $zero
     /* 40C7B0 0050C630 1433140C */  jal        func_0050CC50
     /* 40C7B4 0050C634 00000000 */   nop
-    /* 40C7B8 0050C638 E49D090C */  jal        func_00267790
+    /* 40C7B8 0050C638 E49D090C */  jal        __nw__18CPtrNodeDoubleLinkFUi
     /* 40C7BC 0050C63C 0C000424 */   addiu     $a0, $zero, 0xC
     /* 40C7C0 0050C640 03004010 */  beqz       $v0, .L0050C650
     /* 40C7C4 0050C644 00000000 */   nop

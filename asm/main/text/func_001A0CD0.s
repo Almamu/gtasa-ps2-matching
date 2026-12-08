@@ -107,14 +107,14 @@ glabel func_001A0CD0
     /* A0FA8 001A0E28 D805228E */  lw         $v0, 0x5D8($s1)
     /* A0FAC 001A0E2C 05004014 */  bnez       $v0, .L001A0E44
     /* A0FB0 001A0E30 00000000 */   nop
-    /* A0FB4 001A0E34 D823090C */  jal        func_00248F60
+    /* A0FB4 001A0E34 D823090C */  jal        GetPad__4CPadFi
     /* A0FB8 001A0E38 2D200000 */   daddu     $a0, $zero, $zero
     /* A0FBC 001A0E3C 09000010 */  b          .L001A0E64
     /* A0FC0 001A0E40 2D804000 */   daddu     $s0, $v0, $zero
   .L001A0E44:
     /* A0FC4 001A0E44 05004414 */  bne        $v0, $a0, .L001A0E5C
     /* A0FC8 001A0E48 00000000 */   nop
-    /* A0FCC 001A0E4C D823090C */  jal        func_00248F60
+    /* A0FCC 001A0E4C D823090C */  jal        GetPad__4CPadFi
     /* A0FD0 001A0E50 00000000 */   nop
     /* A0FD4 001A0E54 02000010 */  b          .L001A0E60
     /* A0FD8 001A0E58 00000000 */   nop
@@ -741,7 +741,7 @@ glabel func_001A0CD0
     /* A18E0 001A1760 80100200 */  sll        $v0, $v0, 2
     /* A18E4 001A1764 21102202 */  addu       $v0, $s1, $v0
     /* A18E8 001A1768 E005528C */  lw         $s2, 0x5E0($v0)
-    /* A18EC 001A176C B481080C */  jal        func_002206D0
+    /* A18EC 001A176C B481080C */  jal        Using1stPersonWeaponMode__7CCameraFv
     /* A18F0 001A1770 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* A18F4 001A1774 0A004010 */  beqz       $v0, .L001A17A0
     /* A18F8 001A1778 00000000 */   nop
@@ -1074,7 +1074,7 @@ glabel func_001A0CD0
     /* A1DAC 001A1C2C 00000000 */   nop
     /* A1DB0 001A1C30 09004010 */  beqz       $v0, .L001A1C58
     /* A1DB4 001A1C34 2D200000 */   daddu     $a0, $zero, $zero
-    /* A1DB8 001A1C38 D823090C */  jal        func_00248F60
+    /* A1DB8 001A1C38 D823090C */  jal        GetPad__4CPadFi
     /* A1DBC 001A1C3C 00000000 */   nop
     /* A1DC0 001A1C40 6C29090C */  jal        func_0024A5B0
     /* A1DC4 001A1C44 2D204000 */   daddu     $a0, $v0, $zero
@@ -1116,14 +1116,14 @@ glabel func_001A0CD0
     /* A1E44 001A1CC4 FE170200 */  dsrl32     $v0, $v0, 31
     /* A1E48 001A1CC8 03004014 */  bnez       $v0, .L001A1CD8
     /* A1E4C 001A1CCC 2D202002 */   daddu     $a0, $s1, $zero
-    /* A1E50 001A1CD0 28BD080C */  jal        func_0022F4A0
+    /* A1E50 001A1CD0 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* A1E54 001A1CD4 00000000 */   nop
   .L001A1CD8:
     /* A1E58 001A1CD8 A5042292 */  lbu        $v0, 0x4A5($s1)
     /* A1E5C 001A1CDC 01004230 */  andi       $v0, $v0, 0x1
     /* A1E60 001A1CE0 21004010 */  beqz       $v0, .L001A1D68
     /* A1E64 001A1CE4 2D200000 */   daddu     $a0, $zero, $zero
-    /* A1E68 001A1CE8 D823090C */  jal        func_00248F60
+    /* A1E68 001A1CE8 D823090C */  jal        GetPad__4CPadFi
     /* A1E6C 001A1CEC 00000000 */   nop
     /* A1E70 001A1CF0 12004384 */  lh         $v1, 0x12($v0)
     /* A1E74 001A1CF4 07006010 */  beqz       $v1, .L001A1D14
@@ -1141,7 +1141,7 @@ glabel func_001A0CD0
     /* A1EA0 001A1D20 11000010 */  b          .L001A1D68
     /* A1EA4 001A1D24 8A0040A0 */   sb        $zero, 0x8A($v0)
   .L001A1D28:
-    /* A1EA8 001A1D28 D823090C */  jal        func_00248F60
+    /* A1EA8 001A1D28 D823090C */  jal        GetPad__4CPadFi
     /* A1EAC 001A1D2C 2D200000 */   daddu     $a0, $zero, $zero
     /* A1EB0 001A1D30 10004384 */  lh         $v1, 0x10($v0)
     /* A1EB4 001A1D34 07006010 */  beqz       $v1, .L001A1D54
@@ -1188,12 +1188,12 @@ glabel func_001A0CD0
     /* A1F4C 001A1DCC 8C004424 */   addiu     $a0, $v0, 0x8C
     /* A1F50 001A1DD0 30004010 */  beqz       $v0, .L001A1E94
     /* A1F54 001A1DD4 2D202002 */   daddu     $a0, $s1, $zero
-    /* A1F58 001A1DD8 D4CA080C */  jal        func_00232B50
+    /* A1F58 001A1DD8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* A1F5C 001A1DDC 00000000 */   nop
     /* A1F60 001A1DE0 080041C4 */  lwc1       $f1, 0x8($v0)
     /* A1F64 001A1DE4 2D202002 */  daddu      $a0, $s1, $zero
     /* A1F68 001A1DE8 1001A0C7 */  lwc1       $f0, 0x110($sp)
-    /* A1F6C 001A1DEC D4CA080C */  jal        func_00232B50
+    /* A1F6C 001A1DEC D4CA080C */  jal        GetColModel__7CEntityFv
     /* A1F70 001A1DF0 00050146 */   add.s     $f20, $f0, $f1
     /* A1F74 001A1DF4 140041C4 */  lwc1       $f1, 0x14($v0)
     /* A1F78 001A1DF8 B804248E */  lw         $a0, 0x4B8($s1)

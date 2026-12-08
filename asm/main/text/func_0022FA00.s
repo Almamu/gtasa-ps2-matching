@@ -50,10 +50,10 @@ glabel func_0022FA00
     /* 12FC10 0022FA90 00000000 */   nop
     /* 12FC14 0022FA94 1800648E */  lw         $a0, 0x18($s3)
     /* 12FC18 0022FA98 05008010 */  beqz       $a0, .L0022FAB0
-    /* 12FC1C 0022FA9C 2300053C */   lui       $a1, %hi(func_0022F9A0)
+    /* 12FC1C 0022FA9C 2300053C */   lui       $a1, %hi(MaterialUpdateUVAnimCB__FP10RpMaterialPv)
     /* 12FC20 0022FAA0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 12FC24 0022FAA4 FEF10D0C */  jal        func_0037C7F8
-    /* 12FC28 0022FAA8 A0F9A524 */   addiu     $a1, $a1, %lo(func_0022F9A0)
+    /* 12FC24 0022FAA4 FEF10D0C */  jal        RpGeometryForAllMaterials
+    /* 12FC28 0022FAA8 A0F9A524 */   addiu     $a1, $a1, %lo(MaterialUpdateUVAnimCB__FP10RpMaterialPv)
     /* 12FC2C 0022FAAC 00000000 */  nop
   .L0022FAB0:
     /* 12FC30 0022FAB0 0C002392 */  lbu        $v1, 0xC($s1)
@@ -261,7 +261,7 @@ glabel func_0022FA00
     /* 12FEF0 0022FD70 1800438E */  lw         $v1, 0x18($s2)
     /* 12FEF4 0022FD74 EA036010 */  beqz       $v1, .L00230D20
     /* 12FEF8 0022FD78 00000000 */   nop
-    /* 12FEFC 0022FD7C 5CFE0C0C */  jal        func_0033F970
+    /* 12FEFC 0022FD7C 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 12FF00 0022FD80 0400648C */   lw        $a0, 0x4($v1)
     /* 12FF04 0022FD84 E6030010 */  b          .L00230D20
     /* 12FF08 0022FD88 00000000 */   nop
@@ -290,7 +290,7 @@ glabel func_0022FA00
     /* 12FF58 0022FDD8 1800438E */  lw         $v1, 0x18($s2)
     /* 12FF5C 0022FDDC D0036010 */  beqz       $v1, .L00230D20
     /* 12FF60 0022FDE0 00000000 */   nop
-    /* 12FF64 0022FDE4 5CFE0C0C */  jal        func_0033F970
+    /* 12FF64 0022FDE4 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 12FF68 0022FDE8 0400648C */   lw        $a0, 0x4($v1)
     /* 12FF6C 0022FDEC CC030010 */  b          .L00230D20
     /* 12FF70 0022FDF0 00000000 */   nop
@@ -332,7 +332,7 @@ glabel func_0022FA00
     /* 12FFF0 0022FE70 1800438E */  lw         $v1, 0x18($s2)
     /* 12FFF4 0022FE74 AA036010 */  beqz       $v1, .L00230D20
     /* 12FFF8 0022FE78 00000000 */   nop
-    /* 12FFFC 0022FE7C 5CFE0C0C */  jal        func_0033F970
+    /* 12FFFC 0022FE7C 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 130000 0022FE80 0400648C */   lw        $a0, 0x4($v1)
     /* 130004 0022FE84 A6030010 */  b          .L00230D20
     /* 130008 0022FE88 00000000 */   nop
@@ -433,7 +433,7 @@ glabel func_0022FA00
     /* 130160 0022FFE0 00608244 */  mtc1       $v0, $f12
     /* 130164 0022FFE4 0800A0FF */  sd         $zero, 0x8($sp)
     /* 130168 0022FFE8 00688044 */  mtc1       $zero, $f13
-    /* 13016C 0022FFEC 2401858F */  lw         $a1, %gp_rel(D_0066B314)($gp)
+    /* 13016C 0022FFEC 2401858F */  lw         $a1, %gp_rel(gpShadowExplosionTex)($gp)
     /* 130170 0022FFF0 00C1023C */  lui        $v0, (0xC1000000 >> 16)
     /* 130174 0022FFF4 02000424 */  addiu      $a0, $zero, 0x2
     /* 130178 0022FFF8 00788244 */  mtc1       $v0, $f15
@@ -444,7 +444,7 @@ glabel func_0022FA00
     /* 13018C 0023000C 00808244 */  mtc1       $v0, $f16
     /* 130190 00230010 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 130194 00230014 00888244 */  mtc1       $v0, $f17
-    /* 130198 00230018 7450040C */  jal        func_001141D0
+    /* 130198 00230018 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
     /* 13019C 0023001C 2D580000 */   daddu     $t3, $zero, $zero
     /* 1301A0 00230020 0041023C */  lui        $v0, (0x41000000 >> 16)
     /* 1301A4 00230024 4C3F033C */  lui        $v1, (0x3F4CCCCD >> 16)
@@ -659,7 +659,7 @@ glabel func_0022FA00
     /* 1304AC 0023032C 00608244 */  mtc1       $v0, $f12
     /* 1304B0 00230330 0800A0FF */  sd         $zero, 0x8($sp)
     /* 1304B4 00230334 00688044 */  mtc1       $zero, $f13
-    /* 1304B8 00230338 2401858F */  lw         $a1, %gp_rel(D_0066B314)($gp)
+    /* 1304B8 00230338 2401858F */  lw         $a1, %gp_rel(gpShadowExplosionTex)($gp)
     /* 1304BC 0023033C 00C1023C */  lui        $v0, (0xC1000000 >> 16)
     /* 1304C0 00230340 02000424 */  addiu      $a0, $zero, 0x2
     /* 1304C4 00230344 00788244 */  mtc1       $v0, $f15
@@ -670,7 +670,7 @@ glabel func_0022FA00
     /* 1304D8 00230358 00808244 */  mtc1       $v0, $f16
     /* 1304DC 0023035C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1304E0 00230360 00888244 */  mtc1       $v0, $f17
-    /* 1304E4 00230364 7450040C */  jal        func_001141D0
+    /* 1304E4 00230364 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
     /* 1304E8 00230368 2D580000 */   daddu     $t3, $zero, $zero
     /* 1304EC 0023036C 0042023C */  lui        $v0, (0x42000000 >> 16)
     /* 1304F0 00230370 4001A627 */  addiu      $a2, $sp, 0x140
@@ -852,7 +852,7 @@ glabel func_0022FA00
     /* 130778 002305F8 1800438E */  lw         $v1, 0x18($s2)
     /* 13077C 002305FC C8016010 */  beqz       $v1, .L00230D20
     /* 130780 00230600 00000000 */   nop
-    /* 130784 00230604 5CFE0C0C */  jal        func_0033F970
+    /* 130784 00230604 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 130788 00230608 0400648C */   lw        $a0, 0x4($v1)
     /* 13078C 0023060C C4010010 */  b          .L00230D20
     /* 130790 00230610 00000000 */   nop
@@ -966,7 +966,7 @@ glabel func_0022FA00
     /* 13092C 002307AC 2D38A000 */  daddu      $a3, $a1, $zero
     /* 130930 002307B0 FF000824 */  addiu      $t0, $zero, 0xFF
     /* 130934 002307B4 B001A927 */  addiu      $t1, $sp, 0x1B0
-    /* 130938 002307B8 64D30B0C */  jal        func_002F4D90
+    /* 130938 002307B8 64D30B0C */  jal        RegisterStreak__18CMotionBlurStreaksFUiUcUcUcUc7CVector7CVector
     /* 13093C 002307BC A001AA27 */   addiu     $t2, $sp, 0x1A0
     /* 130940 002307C0 57010010 */  b          .L00230D20
     /* 130944 002307C4 00000000 */   nop
@@ -1135,7 +1135,7 @@ glabel func_0022FA00
     /* 130B98 00230A18 64000724 */  addiu      $a3, $zero, 0x64
     /* 130B9C 00230A1C 2D40A000 */  daddu      $t0, $a1, $zero
     /* 130BA0 00230A20 9001A927 */  addiu      $t1, $sp, 0x190
-    /* 130BA4 00230A24 64D30B0C */  jal        func_002F4D90
+    /* 130BA4 00230A24 64D30B0C */  jal        RegisterStreak__18CMotionBlurStreaksFUiUcUcUcUc7CVector7CVector
     /* 130BA8 00230A28 8001AA27 */   addiu     $t2, $sp, 0x180
     /* 130BAC 00230A2C BC000010 */  b          .L00230D20
     /* 130BB0 00230A30 00000000 */   nop
@@ -1226,8 +1226,8 @@ glabel func_0022FA00
     /* 130CE8 00230B68 FF00E830 */  andi       $t0, $a3, 0xFF
     /* 130CEC 00230B6C 0800A0FF */  sd         $zero, 0x8($sp)
     /* 130CF0 00230B70 2D480001 */  daddu      $t1, $t0, $zero
-    /* 130CF4 00230B74 1401858F */  lw         $a1, %gp_rel(D_0066B304)($gp)
-    /* 130CF8 00230B78 7450040C */  jal        func_001141D0
+    /* 130CF4 00230B74 1401858F */  lw         $a1, %gp_rel(gpShadowPedTex)($gp)
+    /* 130CF8 00230B78 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
     /* 130CFC 00230B7C 2D500001 */   daddu     $t2, $t0, $zero
     /* 130D00 00230B80 67000010 */  b          .L00230D20
     /* 130D04 00230B84 00000000 */   nop
@@ -1329,8 +1329,8 @@ glabel func_0022FA00
     /* 130E64 00230CE4 00788344 */  mtc1       $v1, $f15
     /* 130E68 00230CE8 0800A0FF */  sd         $zero, 0x8($sp)
     /* 130E6C 00230CEC 00888244 */  mtc1       $v0, $f17
-    /* 130E70 00230CF0 1401858F */  lw         $a1, %gp_rel(D_0066B304)($gp)
-    /* 130E74 00230CF4 7450040C */  jal        func_001141D0
+    /* 130E70 00230CF0 1401858F */  lw         $a1, %gp_rel(gpShadowPedTex)($gp)
+    /* 130E74 00230CF4 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
     /* 130E78 00230CF8 866B0046 */   mov.s     $f14, $f13
     /* 130E7C 00230CFC 08000010 */  b          .L00230D20
     /* 130E80 00230D00 00000000 */   nop
@@ -1449,7 +1449,7 @@ glabel func_0022FA00
     /* 131020 00230EA0 00000000 */   nop
     /* 131024 00230EA4 00000000 */  nop
   .L00230EA8:
-    /* 131028 00230EA8 A0C38397 */  lhu        $v1, %gp_rel(D_00667590)($gp)
+    /* 131028 00230EA8 A0C38397 */  lhu        $v1, %gp_rel(miLamppost1)($gp)
     /* 13102C 00230EAC 10008314 */  bne        $a0, $v1, .L00230EF0
     /* 131030 00230EB0 00000000 */   nop
     /* 131034 00230EB4 3E3F023C */  lui        $v0, (0x3F3E76C9 >> 16)
@@ -1468,7 +1468,7 @@ glabel func_0022FA00
     /* 131068 00230EE8 4D000010 */  b          .L00231020
     /* 13106C 00230EEC 00000000 */   nop
   .L00230EF0:
-    /* 131070 00230EF0 A4C38397 */  lhu        $v1, %gp_rel(D_00667594)($gp)
+    /* 131070 00230EF0 A4C38397 */  lhu        $v1, %gp_rel(miLamppost2)($gp)
     /* 131074 00230EF4 10008314 */  bne        $a0, $v1, .L00230F38
     /* 131078 00230EF8 00000000 */   nop
     /* 13107C 00230EFC 303D023C */  lui        $v0, (0x3D3020C5 >> 16)
@@ -1487,7 +1487,7 @@ glabel func_0022FA00
     /* 1310B0 00230F30 3B000010 */  b          .L00231020
     /* 1310B4 00230F34 00000000 */   nop
   .L00230F38:
-    /* 1310B8 00230F38 A8C38397 */  lhu        $v1, %gp_rel(D_00667598)($gp)
+    /* 1310B8 00230F38 A8C38397 */  lhu        $v1, %gp_rel(miLamppost3)($gp)
     /* 1310BC 00230F3C 12008314 */  bne        $a0, $v1, .L00230F88
     /* 1310C0 00230F40 00000000 */   nop
     /* 1310C4 00230F44 923F023C */  lui        $v0, (0x3F924DD3 >> 16)

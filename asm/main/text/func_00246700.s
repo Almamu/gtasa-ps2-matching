@@ -93,7 +93,7 @@ glabel func_00246700
     /* 1469AC 0024682C EC002016 */  bnez       $s1, .L00246BE0
     /* 1469B0 00246830 00000000 */   nop
     /* 1469B4 00246834 CC44040C */  jal        func_00111330
-    /* 1469B8 00246838 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
+    /* 1469B8 00246838 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
     /* 1469BC 0024683C 9C05040C */  jal        func_00101670
     /* 1469C0 00246840 15000424 */   addiu     $a0, $zero, 0x15
     /* 1469C4 00246844 60BD090C */  jal        func_0026F580
@@ -177,12 +177,12 @@ glabel func_00246700
     /* 146AEC 0024696C E06823A4 */  sh         $v1, %lo(D_007068E0)($at)
     /* 146AF0 00246970 020B0046 */  mul.s      $f12, $f1, $f0
     /* 146AF4 00246974 7000013C */  lui        $at, %hi(D_007068E2)
-    /* 146AF8 00246978 D4EC140C */  jal        func_0053B350
+    /* 146AF8 00246978 D4EC140C */  jal        tanf
     /* 146AFC 0024697C E26823A4 */   sh        $v1, %lo(D_007068E2)($at)
     /* 146B00 00246980 344C040C */  jal        func_001130D0
     /* 146B04 00246984 06050046 */   mov.s     $f20, $f0
     /* 146B08 00246988 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 146B0C 0024698C FC008DC7 */  lwc1       $f13, %gp_rel(D_0066B2EC)($gp)
+    /* 146B0C 0024698C FC008DC7 */  lwc1       $f13, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 146B10 00246990 06A30046 */  mov.s      $f12, $f20
     /* 146B14 00246994 D447040C */  jal        func_00111F50
     /* 146B18 00246998 2D280000 */   daddu     $a1, $zero, $zero
@@ -210,12 +210,12 @@ glabel func_00246700
     /* 146B6C 002469EC 909A80C7 */  lwc1       $f0, %gp_rel(D_00664C80)($gp)
     /* 146B70 002469F0 35FA4234 */  ori        $v0, $v0, (0x3C0EFA35 & 0xFFFF)
     /* 146B74 002469F4 00088244 */  mtc1       $v0, $f1
-    /* 146B78 002469F8 D4EC140C */  jal        func_0053B350
+    /* 146B78 002469F8 D4EC140C */  jal        tanf
     /* 146B7C 002469FC 020B0046 */   mul.s     $f12, $f1, $f0
     /* 146B80 00246A00 344C040C */  jal        func_001130D0
     /* 146B84 00246A04 06050046 */   mov.s     $f20, $f0
     /* 146B88 00246A08 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 146B8C 00246A0C FC008DC7 */  lwc1       $f13, %gp_rel(D_0066B2EC)($gp)
+    /* 146B8C 00246A0C FC008DC7 */  lwc1       $f13, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 146B90 00246A10 06A30046 */  mov.s      $f12, $f20
     /* 146B94 00246A14 D447040C */  jal        func_00111F50
     /* 146B98 00246A18 2D280000 */   daddu     $a1, $zero, $zero
@@ -266,7 +266,7 @@ glabel func_00246700
     /* 146C44 00246AC4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
   .L00246AC8:
     /* 146C48 00246AC8 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 146C4C 00246ACC BC7F080C */  jal        func_0021FEF0
+    /* 146C4C 00246ACC BC7F080C */  jal        RenderMotionBlur__7CCameraFv
     /* 146C50 00246AD0 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 146C54 00246AD4 141C090C */  jal        func_00247050
     /* 146C58 00246AD8 00000000 */   nop
@@ -280,10 +280,10 @@ glabel func_00246700
     /* 146C74 00246AF4 0E3C023C */  lui        $v0, (0x3C0EFA35 >> 16)
     /* 146C78 00246AF8 35FA4234 */  ori        $v0, $v0, (0x3C0EFA35 & 0xFFFF)
     /* 146C7C 00246AFC 00088244 */  mtc1       $v0, $f1
-    /* 146C80 00246B00 D4EC140C */  jal        func_0053B350
+    /* 146C80 00246B00 D4EC140C */  jal        tanf
     /* 146C84 00246B04 020B0046 */   mul.s     $f12, $f1, $f0
     /* 146C88 00246B08 0C12848F */  lw         $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 146C8C 00246B0C FC008DC7 */  lwc1       $f13, %gp_rel(D_0066B2EC)($gp)
+    /* 146C8C 00246B0C FC008DC7 */  lwc1       $f13, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 146C90 00246B10 06030046 */  mov.s      $f12, $f0
     /* 146C94 00246B14 D447040C */  jal        func_00111F50
     /* 146C98 00246B18 2D280000 */   daddu     $a1, $zero, $zero

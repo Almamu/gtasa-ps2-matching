@@ -287,7 +287,7 @@ glabel func_004DC070
     /* 3DC5F8 004DC478 2F0040A0 */  sb         $zero, 0x2F($v0)
   .L004DC47C:
     /* 3DC5FC 004DC47C 014A2426 */  addiu      $a0, $s1, 0x4A01
-    /* 3DC600 004DC480 44050B0C */  jal        func_002C1510
+    /* 3DC600 004DC480 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3DC604 004DC484 20000524 */   addiu     $a1, $zero, 0x20
   .L004DC488:
     /* 3DC608 004DC488 B014828F */  lw         $v0, %gp_rel(D_0066C6A0)($gp)

@@ -28,7 +28,7 @@ glabel func_004EC7D0
     /* 3EC988 004EC808 0C00258E */  lw         $a1, 0xC($s1)
     /* 3EC98C 004EC80C 3000A427 */  addiu      $a0, $sp, 0x30
     /* 3EC990 004EC810 2409878F */  lw         $a3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 3EC994 004EC814 74940F0C */  jal        func_003E51D0
+    /* 3EC994 004EC814 74940F0C */  jal        __ct__13CEventDeadPedFP4CPedbi
     /* 3EC998 004EC818 2D300000 */   daddu     $a2, $zero, $zero
     /* 3EC99C 004EC81C 58020224 */  addiu      $v0, $zero, 0x258
     /* 3EC9A0 004EC820 3000A527 */  addiu      $a1, $sp, 0x30

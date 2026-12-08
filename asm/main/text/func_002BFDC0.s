@@ -44,7 +44,7 @@ glabel func_002BFDC0
   .L002BFE38:
     /* 1BFFB8 002BFE38 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 1BFFBC 002BFE3C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
-    /* 1BFFC0 002BFE40 2C71080C */  jal        func_0021C4B0
+    /* 1BFFC0 002BFE40 2C71080C */  jal        CalculateGroundHeight__7CCameraFUi
     /* 1BFFC4 002BFE44 2D280000 */   daddu     $a1, $zero, $zero
     /* 1BFFC8 002BFE48 7000013C */  lui        $at, %hi(D_006FE644)
     /* 1BFFCC 002BFE4C 44E6238C */  lw         $v1, %lo(D_006FE644)($at)
@@ -168,7 +168,7 @@ glabel func_002BFDC0
     /* 1C0170 002BFFF0 3000A427 */   addiu     $a0, $sp, 0x30
     /* 1C0174 002BFFF4 00000000 */  nop
   .L002BFFF8:
-    /* 1C0178 002BFFF8 300F0B0C */  jal        func_002C3CC0
+    /* 1C0178 002BFFF8 300F0B0C */  jal        LoadRequestedModels__10CStreamingFv
     /* 1C017C 002BFFFC 00000000 */   nop
     /* 1C0180 002C0000 5000A427 */  addiu      $a0, $sp, 0x50
     /* 1C0184 002C0004 608F090C */  jal        FindPlayerCoors__Fi
@@ -206,7 +206,7 @@ glabel func_002BFDC0
     /* 1C01FC 002C007C 04006424 */   addiu     $a0, $v1, 0x4
     /* 1C0200 002C0080 30004424 */  addiu      $a0, $v0, 0x30
   .L002C0084:
-    /* 1C0204 002C0084 5072130C */  jal        func_004DC940
+    /* 1C0204 002C0084 5072130C */  jal        LoadIpls__9CIplStoreF7CVectorb
     /* 1C0208 002C0088 2D280000 */   daddu     $a1, $zero, $zero
     /* 1C020C 002C008C 7100013C */  lui        $at, %hi(D_0070977C)
     /* 1C0210 002C0090 7C97238C */  lw         $v1, %lo(D_0070977C)($at)
@@ -227,7 +227,7 @@ glabel func_002BFDC0
     /* 1C0244 002C00C4 387F0E0C */  jal        func_0039FCE0
     /* 1C0248 002C00C8 5000A427 */   addiu     $a0, $sp, 0x50
     /* 1C024C 002C00CC 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 1C0250 002C00D0 5072130C */  jal        func_004DC940
+    /* 1C0250 002C00D0 5072130C */  jal        LoadIpls__9CIplStoreF7CVectorb
     /* 1C0254 002C00D4 2D280000 */   daddu     $a1, $zero, $zero
     /* 1C0258 002C00D8 3473130C */  jal        func_004DCCD0
     /* 1C025C 002C00DC 5000A427 */   addiu     $a0, $sp, 0x50

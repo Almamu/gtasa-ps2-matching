@@ -15,14 +15,14 @@ glabel func_0015EB00
     /* 5EC88 0015EB08 1000B17F */  sq         $s1, 0x10($sp)
     /* 5EC8C 0015EB0C 2D888000 */  daddu      $s1, $a0, $zero
     /* 5EC90 0015EB10 0000B07F */  sq         $s0, 0x0($sp)
-    /* 5EC94 0015EB14 B0780F0C */  jal        func_003DE2C0
+    /* 5EC94 0015EB14 B0780F0C */  jal        __nw__6CEventFUi
     /* 5EC98 0015EB18 20000424 */   addiu     $a0, $zero, 0x20
     /* 5EC9C 0015EB1C 0A004010 */  beqz       $v0, .L0015EB48
     /* 5ECA0 0015EB20 2D804000 */   daddu     $s0, $v0, $zero
     /* 5ECA4 0015EB24 1400258E */  lw         $a1, 0x14($s1)
     /* 5ECA8 0015EB28 1800268E */  lw         $a2, 0x18($s1)
     /* 5ECAC 0015EB2C 1C00278E */  lw         $a3, 0x1C($s1)
-    /* 5ECB0 0015EB30 68A90F0C */  jal        func_003EA5A0
+    /* 5ECB0 0015EB30 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 5ECB4 0015EB34 2D200002 */   daddu     $a0, $s0, $zero
     /* 5ECB8 0015EB38 6600023C */  lui        $v0, %hi(D_0065B890)
     /* 5ECBC 0015EB3C 90B84224 */  addiu      $v0, $v0, %lo(D_0065B890)

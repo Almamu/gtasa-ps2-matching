@@ -73,7 +73,7 @@ glabel func_008A02C0
     /* 12A20 008A03A0 57000010 */  b          .L008A0500
     /* 12A24 008A03A4 2D100000 */   daddu     $v0, $zero, $zero
   .L008A03A8:
-    /* 12A28 008A03A8 8006040C */  jal        func_00101A00
+    /* 12A28 008A03A8 8006040C */  jal        __nwa__FUi
     /* 12A2C 008A03AC 5AB10434 */   ori       $a0, $zero, 0xB15A
     /* 12A30 008A03B0 8A00043C */  lui        $a0, %hi(D_008A4640)
     /* 12A34 008A03B4 8C1A82AF */  sw         $v0, 0x1A8C($gp) /* Failed to symbolize address 0x0066CC7C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

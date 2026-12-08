@@ -49,7 +49,7 @@ glabel ReferenceAnims__15InteriorGroup_cFv
     /* 40BCB4 0050BB34 10008490 */  lbu        $a0, 0x10($a0)
     /* 40BCB8 0050BB38 05008310 */  beq        $a0, $v1, .L0050BB50
     /* 40BCBC 0050BB3C 414B4424 */   addiu     $a0, $v0, 0x4B41
-    /* 40BCC0 0050BB40 44050B0C */  jal        func_002C1510
+    /* 40BCC0 0050BB40 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 40BCC4 0050BB44 20000524 */   addiu     $a1, $zero, 0x20
     /* 40BCC8 0050BB48 05000010 */  b          .L0050BB60
     /* 40BCCC 0050BB4C 00000000 */   nop

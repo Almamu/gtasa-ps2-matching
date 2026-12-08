@@ -67,7 +67,7 @@ glabel func_002C4100
     /* 1C4340 002C41C0 02000324 */  addiu      $v1, $zero, 0x2
     /* 1C4344 002C41C4 04008314 */  bne        $a0, $v1, .L002C41D8
     /* 1C4348 002C41C8 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1C434C 002C41CC E80A0B0C */  jal        func_002C2BA0
+    /* 1C434C 002C41CC E80A0B0C */  jal        ProcessLoadingChannel__10CStreamingFi
     /* 1C4350 002C41D0 00000000 */   nop
     /* 1C4354 002C41D4 00000000 */  nop
   .L002C41D8:
@@ -76,12 +76,12 @@ glabel func_002C4100
     /* 1C4360 002C41E0 01000324 */  addiu      $v1, $zero, 0x1
     /* 1C4364 002C41E4 08008314 */  bne        $a0, $v1, .L002C4208
     /* 1C4368 002C41E8 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1C436C 002C41EC 98000C0C */  jal        func_00300260
+    /* 1C436C 002C41EC 98000C0C */  jal        CdStreamSync__Fi
     /* 1C4370 002C41F0 00000000 */   nop
     /* 1C4374 002C41F4 64000224 */  addiu      $v0, $zero, 0x64
     /* 1C4378 002C41F8 8000013C */  lui        $at, %hi(D_007FE8A4)
     /* 1C437C 002C41FC 2D200000 */  daddu      $a0, $zero, $zero
-    /* 1C4380 002C4200 E80A0B0C */  jal        func_002C2BA0
+    /* 1C4380 002C4200 E80A0B0C */  jal        ProcessLoadingChannel__10CStreamingFi
     /* 1C4384 002C4204 A4E822AC */   sw        $v0, %lo(D_007FE8A4)($at)
   .L002C4208:
     /* 1C4388 002C4208 8000013C */  lui        $at, %hi(D_007FE8A0)
@@ -89,7 +89,7 @@ glabel func_002C4100
     /* 1C4390 002C4210 02000324 */  addiu      $v1, $zero, 0x2
     /* 1C4394 002C4214 04008314 */  bne        $a0, $v1, .L002C4228
     /* 1C4398 002C4218 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1C439C 002C421C E80A0B0C */  jal        func_002C2BA0
+    /* 1C439C 002C421C E80A0B0C */  jal        ProcessLoadingChannel__10CStreamingFi
     /* 1C43A0 002C4220 00000000 */   nop
     /* 1C43A4 002C4224 00000000 */  nop
   .L002C4228:
@@ -98,12 +98,12 @@ glabel func_002C4100
     /* 1C43B0 002C4230 01000424 */  addiu      $a0, $zero, 0x1
     /* 1C43B4 002C4234 08006414 */  bne        $v1, $a0, .L002C4258
     /* 1C43B8 002C4238 00000000 */   nop
-    /* 1C43BC 002C423C 98000C0C */  jal        func_00300260
+    /* 1C43BC 002C423C 98000C0C */  jal        CdStreamSync__Fi
     /* 1C43C0 002C4240 00000000 */   nop
     /* 1C43C4 002C4244 64000224 */  addiu      $v0, $zero, 0x64
     /* 1C43C8 002C4248 8000013C */  lui        $at, %hi(D_007FE93C)
     /* 1C43CC 002C424C 01000424 */  addiu      $a0, $zero, 0x1
-    /* 1C43D0 002C4250 E80A0B0C */  jal        func_002C2BA0
+    /* 1C43D0 002C4250 E80A0B0C */  jal        ProcessLoadingChannel__10CStreamingFi
     /* 1C43D4 002C4254 3CE922AC */   sw        $v0, %lo(D_007FE93C)($at)
   .L002C4258:
     /* 1C43D8 002C4258 8000013C */  lui        $at, %hi(D_007FE938)
@@ -111,7 +111,7 @@ glabel func_002C4100
     /* 1C43E0 002C4260 02000324 */  addiu      $v1, $zero, 0x2
     /* 1C43E4 002C4264 04008314 */  bne        $a0, $v1, .L002C4278
     /* 1C43E8 002C4268 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1C43EC 002C426C E80A0B0C */  jal        func_002C2BA0
+    /* 1C43EC 002C426C E80A0B0C */  jal        ProcessLoadingChannel__10CStreamingFi
     /* 1C43F0 002C4270 00000000 */   nop
     /* 1C43F4 002C4274 00000000 */  nop
   .L002C4278:

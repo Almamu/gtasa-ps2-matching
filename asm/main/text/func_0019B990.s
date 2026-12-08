@@ -30,7 +30,7 @@ glabel func_0019B990
     /* 9BB54 0019B9D4 440F8393 */  lbu        $v1, %gp_rel(D_0066C134)($gp)
     /* 9BB58 0019B9D8 05006010 */  beqz       $v1, .L0019B9F0
     /* 9BB5C 0019B9DC 00000000 */   nop
-    /* 9BB60 0019B9E0 3C0F848F */  lw         $a0, %gp_rel(D_0066C12C)($gp)
+    /* 9BB60 0019B9E0 3C0F848F */  lw         $a0, %gp_rel(TypeOfMirror__8CMirrors)($gp)
     /* 9BB64 0019B9E4 02000324 */  addiu      $v1, $zero, 0x2
     /* 9BB68 0019B9E8 03008314 */  bne        $a0, $v1, .L0019B9F8
     /* 9BB6C 0019B9EC 00000000 */   nop
@@ -202,7 +202,7 @@ glabel func_0019B990
     /* 9BDD0 0019BC50 2D280000 */   daddu     $a1, $zero, $zero
     /* 9BDD4 0019BC54 C2004014 */  bnez       $v0, .L0019BF60
     /* 9BDD8 0019BC58 00000000 */   nop
-    /* 9BDDC 0019BC5C 2043040C */  jal        func_00110C80
+    /* 9BDDC 0019BC5C 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 9BDE0 0019BC60 1800048E */   lw        $a0, 0x18($s0)
     /* 9BDE4 0019BC64 58070482 */  lb         $a0, 0x758($s0)
     /* 9BDE8 0019BC68 2DA04000 */  daddu      $s4, $v0, $zero
@@ -299,7 +299,7 @@ glabel func_0019B990
     /* 9BF40 0019BDC0 2D200002 */  daddu      $a0, $s0, $zero
     /* 9BF44 0019BDC4 1C68060C */  jal        func_0019A070
     /* 9BF48 0019BDC8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 9BF4C 0019BDCC 5CFE0C0C */  jal        func_0033F970
+    /* 9BF4C 0019BDCC 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 9BF50 0019BDD0 2D204002 */   daddu     $a0, $s2, $zero
     /* 9BF54 0019BDD4 1EE50D0C */  jal        func_00379478
     /* 9BF58 0019BDD8 2C05048E */   lw        $a0, 0x52C($s0)
@@ -378,7 +378,7 @@ glabel func_0019B990
     /* 9C07C 0019BEFC 2D200002 */  daddu      $a0, $s0, $zero
     /* 9C080 0019BF00 1C68060C */  jal        func_0019A070
     /* 9C084 0019BF04 01000524 */   addiu     $a1, $zero, 0x1
-    /* 9C088 0019BF08 5CFE0C0C */  jal        func_0033F970
+    /* 9C088 0019BF08 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 9C08C 0019BF0C 2D204002 */   daddu     $a0, $s2, $zero
     /* 9C090 0019BF10 1EE50D0C */  jal        func_00379478
     /* 9C094 0019BF14 2C05048E */   lw        $a0, 0x52C($s0)
@@ -406,7 +406,7 @@ glabel func_0019B990
     /* 9C0E0 0019BF60 3405028E */  lw         $v0, 0x534($s0)
     /* 9C0E4 0019BF64 42004010 */  beqz       $v0, .L0019C070
     /* 9C0E8 0019BF68 00000000 */   nop
-    /* 9C0EC 0019BF6C 2043040C */  jal        func_00110C80
+    /* 9C0EC 0019BF6C 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 9C0F0 0019BF70 1800048E */   lw        $a0, 0x18($s0)
     /* 9C0F4 0019BF74 2D884000 */  daddu      $s1, $v0, $zero
     /* 9C0F8 0019BF78 05000524 */  addiu      $a1, $zero, 0x5
@@ -466,7 +466,7 @@ glabel func_0019B990
     /* 9C1D0 0019C050 7400A0C7 */  lwc1       $f0, 0x74($sp)
     /* 9C1D4 0019C054 340020E6 */  swc1       $f0, 0x34($s1)
     /* 9C1D8 0019C058 7800A0C7 */  lwc1       $f0, 0x78($sp)
-    /* 9C1DC 0019C05C 5CFE0C0C */  jal        func_0033F970
+    /* 9C1DC 0019C05C 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 9C1E0 0019C060 380020E6 */   swc1      $f0, 0x38($s1)
     /* 9C1E4 0019C064 1EE50D0C */  jal        func_00379478
     /* 9C1E8 0019C068 3405048E */   lw        $a0, 0x534($s0)

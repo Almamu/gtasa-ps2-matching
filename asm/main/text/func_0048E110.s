@@ -116,7 +116,7 @@ glabel func_0048E110
     /* 38E408 0048E288 04000224 */  addiu      $v0, $zero, 0x4
     /* 38E40C 0048E28C 1A006214 */  bne        $v1, $v0, .L0048E2F8
     /* 38E410 0048E290 00000000 */   nop
-    /* 38E414 0048E294 D057120C */  jal        func_00495F40
+    /* 38E414 0048E294 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 38E418 0048E298 00000000 */   nop
     /* 38E41C 0048E29C 08004010 */  beqz       $v0, .L0048E2C0
     /* 38E420 0048E2A0 00000000 */   nop

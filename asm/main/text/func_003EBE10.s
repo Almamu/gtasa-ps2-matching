@@ -14,13 +14,13 @@ glabel func_003EBE10
     /* 2EBF94 003EBE14 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2EBF98 003EBE18 0000B07F */  sq         $s0, 0x0($sp)
     /* 2EBF9C 003EBE1C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2EBFA0 003EBE20 B0780F0C */  jal        func_003DE2C0
+    /* 2EBFA0 003EBE20 B0780F0C */  jal        __nw__6CEventFUi
     /* 2EBFA4 003EBE24 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 2EBFA8 003EBE28 05004010 */  beqz       $v0, .L003EBE40
     /* 2EBFAC 003EBE2C 00000000 */   nop
     /* 2EBFB0 003EBE30 1400058E */  lw         $a1, 0x14($s0)
     /* 2EBFB4 003EBE34 18000CC6 */  lwc1       $f12, 0x18($s0)
-    /* 2EBFB8 003EBE38 A8AE0F0C */  jal        func_003EBAA0
+    /* 2EBFB8 003EBE38 A8AE0F0C */  jal        __ct__12CEventDangerFP7CEntityf
     /* 2EBFBC 003EBE3C 2D204000 */   daddu     $a0, $v0, $zero
   .L003EBE40:
     /* 2EBFC0 003EBE40 1000BFDF */  ld         $ra, 0x10($sp)

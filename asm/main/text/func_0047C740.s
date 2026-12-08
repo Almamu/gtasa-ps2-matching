@@ -167,9 +167,9 @@ glabel func_0047C740
     /* 37CB00 0047C980 00000000 */   nop
     /* 37CB04 0047C984 B804638E */  lw         $v1, 0x4B8($s3)
     /* 37CB08 0047C988 05006010 */  beqz       $v1, .L0047C9A0
-    /* 37CB0C 0047C98C 8400043C */   lui       $a0, %hi(D_00840600)
+    /* 37CB0C 0047C98C 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 37CB10 0047C990 09000524 */  addiu      $a1, $zero, 0x9
-    /* 37CB14 0047C994 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 37CB14 0047C994 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 37CB18 0047C998 4410120C */  jal        func_00484110
     /* 37CB1C 0047C99C 2D300002 */   daddu     $a2, $s0, $zero
   .L0047C9A0:
@@ -198,7 +198,7 @@ glabel func_0047C740
     /* 37CB78 0047C9F8 2D48C000 */  daddu      $t1, $a2, $zero
     /* 37CB7C 0047C9FC 2D500000 */  daddu      $t2, $zero, $zero
     /* 37CB80 0047CA00 2D580000 */  daddu      $t3, $zero, $zero
-    /* 37CB84 0047CA04 34F8090C */  jal        func_0027E0D0
+    /* 37CB84 0047CA04 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 37CB88 0047CA08 0000A0FF */   sd        $zero, 0x0($sp)
     /* 37CB8C 0047CA0C 04004010 */  beqz       $v0, .L0047CA20
     /* 37CB90 0047CA10 00000000 */   nop

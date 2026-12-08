@@ -468,7 +468,7 @@ glabel func_0016A490
     /* 6ACA8 0016AB28 2D284002 */  daddu      $a1, $s2, $zero
     /* 6ACAC 0016AB2C 2D206002 */  daddu      $a0, $s3, $zero
     /* 6ACB0 0016AB30 2D302002 */  daddu      $a2, $s1, $zero
-    /* 6ACB4 0016AB34 68A90F0C */  jal        func_003EA5A0
+    /* 6ACB4 0016AB34 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 6ACB8 0016AB38 2D380002 */   daddu     $a3, $s0, $zero
     /* 6ACBC 0016AB3C 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 6ACC0 0016AB40 2D286002 */  daddu      $a1, $s3, $zero
@@ -497,7 +497,7 @@ glabel func_0016A490
     /* 6AD14 0016AB94 2D284002 */  daddu      $a1, $s2, $zero
     /* 6AD18 0016AB98 2D206002 */  daddu      $a0, $s3, $zero
     /* 6AD1C 0016AB9C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 6AD20 0016ABA0 68A90F0C */  jal        func_003EA5A0
+    /* 6AD20 0016ABA0 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 6AD24 0016ABA4 2D380002 */   daddu     $a3, $s0, $zero
     /* 6AD28 0016ABA8 6600033C */  lui        $v1, %hi(D_0065B710)
     /* 6AD2C 0016ABAC 80101400 */  sll        $v0, $s4, 2

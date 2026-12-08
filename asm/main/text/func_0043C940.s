@@ -56,7 +56,7 @@ glabel func_0043C940
     /* 33CB64 0043C9E4 0800A2FF */  sd         $v0, 0x8($sp)
     /* 33CB68 0043C9E8 1C002A8E */  lw         $t2, 0x1C($s1)
     /* 33CB6C 0043C9EC 20002B8E */  lw         $t3, 0x20($s1)
-    /* 33CB70 0043C9F0 409E0F0C */  jal        func_003E7900
+    /* 33CB70 0043C9F0 409E0F0C */  jal        __ct__18CEventKnockOffBikeFP8CVehicleRC7CVectorRC7CVectorff11eWeaponTypeSciP4CPedbb
     /* 33CB74 0043C9F4 E000A724 */   addiu     $a3, $a1, 0xE0
     /* 33CB78 0043C9F8 7500A483 */  lb         $a0, 0x75($sp)
     /* 33CB7C 0043C9FC FDFF0224 */  addiu      $v0, $zero, -0x3
@@ -217,7 +217,7 @@ glabel func_0043C940
     /* 33CDB8 0043CC38 8800A0AF */  sw         $zero, 0x88($sp)
     /* 33CDBC 0043CC3C 2D300000 */  daddu      $a2, $zero, $zero
     /* 33CDC0 0043CC40 1800288E */  lw         $t0, 0x18($s1)
-    /* 33CDC4 0043CC44 D80A110C */  jal        func_00442B60
+    /* 33CDC4 0043CC44 D80A110C */  jal        __ct__28CTaskUtilityLineUpPedWithCarFRC7CVectoriii
     /* 33CDC8 0043CC48 2D380000 */   daddu     $a3, $zero, $zero
   .L0043CC4C:
     /* 33CDCC 0043CC4C 280022AE */  sw         $v0, 0x28($s1)

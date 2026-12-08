@@ -27,13 +27,13 @@ glabel func_003E58C0
     /* 2E5A78 003E58F8 00000000 */   nop
   .L003E58FC:
     /* 2E5A7C 003E58FC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2E5A80 003E5900 AC7B0F0C */  jal        func_003DEEB0
+    /* 2E5A80 003E5900 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 2E5A84 003E5904 2D280000 */   daddu     $a1, $zero, $zero
     /* 2E5A88 003E5908 3C141000 */  dsll32     $v0, $s0, 16
     /* 2E5A8C 003E590C 3F140200 */  dsra32     $v0, $v0, 16
     /* 2E5A90 003E5910 04004018 */  blez       $v0, .L003E5924
     /* 2E5A94 003E5914 2D102002 */   daddu     $v0, $s1, $zero
-    /* 2E5A98 003E5918 B4780F0C */  jal        func_003DE2D0
+    /* 2E5A98 003E5918 B4780F0C */  jal        __dl__6CEventFPv
     /* 2E5A9C 003E591C 2D202002 */   daddu     $a0, $s1, $zero
   .L003E5920:
     /* 2E5AA0 003E5920 2D102002 */  daddu      $v0, $s1, $zero

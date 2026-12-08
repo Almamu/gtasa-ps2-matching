@@ -13,7 +13,7 @@ glabel func_003EAE20
     /* 2EAFA0 003EAE20 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2EAFA4 003EAE24 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2EAFA8 003EAE28 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2EAFAC 003EAE2C 28800F0C */  jal        func_003E00A0
+    /* 2EAFAC 003EAE2C 28800F0C */  jal        __ct__13CEventGunShotFP7CEntity7CVector7CVectorb
     /* 2EAFB0 003EAE30 2D808000 */   daddu     $s0, $a0, $zero
     /* 2EAFB4 003EAE34 6600033C */  lui        $v1, %hi(D_0065DA00)
     /* 2EAFB8 003EAE38 2D100002 */  daddu      $v0, $s0, $zero

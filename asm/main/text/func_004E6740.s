@@ -78,7 +78,7 @@ glabel func_004E6740
     /* 3E69B4 004E6834 06008310 */  beq        $a0, $v1, .L004E6850
     /* 3E69B8 004E6838 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E69BC 004E683C 414B4424 */  addiu      $a0, $v0, 0x4B41
-    /* 3E69C0 004E6840 44050B0C */  jal        func_002C1510
+    /* 3E69C0 004E6840 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3E69C4 004E6844 20000524 */   addiu     $a1, $zero, 0x20
     /* 3E69C8 004E6848 10000010 */  b          .L004E688C
     /* 3E69CC 004E684C 0800428E */   lw        $v0, 0x8($s2)

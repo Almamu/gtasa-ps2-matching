@@ -31,7 +31,7 @@ glabel func_0028CE20
   .L0028CE68:
     /* 18CFE8 0028CE68 3400C28E */  lw         $v0, 0x34($s6)
     /* 18CFEC 0028CE6C 2C00558C */  lw         $s5, 0x2C($v0)
-    /* 18CFF0 0028CE70 2043040C */  jal        func_00110C80
+    /* 18CFF0 0028CE70 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 18CFF4 0028CE74 2D200002 */   daddu     $a0, $s0, $zero
     /* 18CFF8 0028CE78 6000123C */  lui        $s2, %hi(D_005FBBA0)
     /* 18CFFC 0028CE7C 2DA04000 */  daddu      $s4, $v0, $zero

@@ -30,7 +30,7 @@ glabel func_00506DE0
     /* 406FA0 00506E20 0800768C */  lw         $s6, 0x8($v1)
     /* 406FA4 00506E24 2110C202 */  addu       $v0, $s6, $v0
     /* 406FA8 00506E28 0000538C */  lw         $s3, 0x0($v0)
-    /* 406FAC 00506E2C 0C430A0C */  jal        func_00290C30
+    /* 406FAC 00506E2C 0C430A0C */  jal        GetAtomicId__18CVisibilityPluginsFP8RpAtomic
     /* 406FB0 00506E30 2D20E002 */   daddu     $a0, $s7, $zero
     /* 406FB4 00506E34 00104230 */  andi       $v0, $v0, 0x1000
     /* 406FB8 00506E38 07004010 */  beqz       $v0, .L00506E58
@@ -155,7 +155,7 @@ glabel func_00506DE0
     /* 407164 00506FE4 C81583FF */  sd         $v1, %gp_rel(D_0066C7B8)($gp)
     /* 407168 00506FE8 D01582FF */  sd         $v0, %gp_rel(D_0066C7C0)($gp)
     /* 40716C 00506FEC 1000C28E */  lw         $v0, 0x10($s6)
-    /* 407170 00506FF0 0C430A0C */  jal        func_00290C30
+    /* 407170 00506FF0 0C430A0C */  jal        GetAtomicId__18CVisibilityPluginsFP8RpAtomic
     /* 407174 00506FF4 07005230 */   andi      $s2, $v0, 0x7
     /* 407178 00506FF8 00604230 */  andi       $v0, $v0, 0x6000
     /* 40717C 00506FFC C801A0FF */  sd         $zero, 0x1C8($sp)

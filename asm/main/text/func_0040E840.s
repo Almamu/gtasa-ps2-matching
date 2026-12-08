@@ -16,7 +16,7 @@ glabel func_0040E840
     /* 30E9CC 0040E84C 2D90A000 */  daddu      $s2, $a1, $zero
     /* 30E9D0 0040E850 1000B17F */  sq         $s1, 0x10($sp)
     /* 30E9D4 0040E854 2D204002 */  daddu      $a0, $s2, $zero
-    /* 30E9D8 0040E858 D057120C */  jal        func_00495F40
+    /* 30E9D8 0040E858 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 30E9DC 0040E85C 0000B07F */   sq        $s0, 0x0($sp)
     /* 30E9E0 0040E860 03004014 */  bnez       $v0, .L0040E870
     /* 30E9E4 0040E864 08004424 */   addiu     $a0, $v0, 0x8

@@ -21,7 +21,7 @@ glabel func_003D7AF0
     /* 2D7C90 003D7B10 6600023C */  lui        $v0, %hi(D_0065D4F0)
     /* 2D7C94 003D7B14 F4090426 */  addiu      $a0, $s0, 0x9F4
     /* 2D7C98 003D7B18 F0D44224 */  addiu      $v0, $v0, %lo(D_0065D4F0)
-    /* 2D7C9C 003D7B1C AC9B050C */  jal        func_00166EB0
+    /* 2D7C9C 003D7B1C AC9B050C */  jal        __ct__13CRideAnimDataFv
     /* 2D7CA0 003D7B20 000002AE */   sw        $v0, 0x0($s0)
     /* 2D7CA4 003D7B24 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2D7CA8 003D7B28 80181100 */  sll        $v1, $s1, 2

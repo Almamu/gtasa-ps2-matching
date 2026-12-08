@@ -21,7 +21,7 @@ dlabel D_0065C9C0
     /* 55CB6C 0065C9EC 70B52800 */ .word func_0028B570
     /* 55CB70 0065C9F0 80AF2800 */ .word func_0028AF80
     /* 55CB74 0065C9F4 B0AE2800 */ .word func_0028AEB0
-    /* 55CB78 0065C9F8 C0B02800 */ .word func_0028B0C0
+    /* 55CB78 0065C9F8 C0B02800 */ .word SetAnimFile__15CClumpModelInfoFPCc
     /* 55CB7C 0065C9FC 30B12800 */ .word ConvertAnimFileIndex__15CClumpModelInfoFv
     /* 55CB80 0065CA00 E0AB2800 */ .word func_0028ABE0
     /* 55CB84 0065CA04 60B52800 */ .word func_0028B560

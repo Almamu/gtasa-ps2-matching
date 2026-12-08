@@ -12,7 +12,7 @@ nonmatching func_004DD3A0, 0x48
 glabel func_004DD3A0
     /* 3DD520 004DD3A0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 3DD524 004DD3A4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3DD528 004DD3A8 8006040C */  jal        func_00101A00
+    /* 3DD528 004DD3A8 8006040C */  jal        __nwa__FUi
     /* 3DD52C 004DD3AC 80200400 */   sll       $a0, $a0, 2
     /* 3DD530 004DD3B0 BC14848F */  lw         $a0, %gp_rel(D_0066C6AC)($gp)
     /* 3DD534 004DD3B4 8600033C */  lui        $v1, %hi(D_00858510)

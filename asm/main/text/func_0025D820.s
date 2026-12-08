@@ -90,7 +90,7 @@ glabel func_0025D820
     /* 15DAC8 0025D948 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 15DACC 0025D94C 04000426 */   addiu     $a0, $s0, 0x4
   .L0025D950:
-    /* 15DAD0 0025D950 1CBD080C */  jal        func_0022F470
+    /* 15DAD0 0025D950 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 15DAD4 0025D954 2D200002 */   daddu     $a0, $s0, $zero
     /* 15DAD8 0025D958 E4F7090C */  jal        func_0027DF90
     /* 15DADC 0025D95C 2D200002 */   daddu     $a0, $s0, $zero

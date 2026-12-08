@@ -476,7 +476,7 @@ glabel func_002C77B0
     /* 1C803C 002C7EBC 01000324 */  addiu      $v1, $zero, 0x1
     /* 1C8040 002C7EC0 0B004314 */  bne        $v0, $v1, .L002C7EF0
     /* 1C8044 002C7EC4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1C8048 002C7EC8 B0FE0A0C */  jal        func_002BFAC0
+    /* 1C8048 002C7EC8 B0FE0A0C */  jal        InList__14CStreamingInfoFv
     /* 1C804C 002C7ECC 00000000 */   nop
     /* 1C8050 002C7ED0 0F004014 */  bnez       $v0, .L002C7F10
     /* 1C8054 002C7ED4 00000000 */   nop

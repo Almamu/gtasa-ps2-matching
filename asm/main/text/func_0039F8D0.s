@@ -263,7 +263,7 @@ glabel LoadCollision__9CColStoreF7CVectorb
     /* 29FDE0 0039FC60 28004392 */  lbu        $v1, 0x28($s2)
     /* 29FDE4 0039FC64 04006014 */  bnez       $v1, .L0039FC78
     /* 29FDE8 0039FC68 02496426 */   addiu     $a0, $s3, 0x4902
-    /* 29FDEC 0039FC6C 44050B0C */  jal        func_002C1510
+    /* 29FDEC 0039FC6C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 29FDF0 0039FC70 60000524 */   addiu     $a1, $zero, 0x60
     /* 29FDF4 0039FC74 00000000 */  nop
   .L0039FC78:

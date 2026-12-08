@@ -38,8 +38,8 @@ glabel func_00897810
     /* 9EF0 00897870 07002010 */  beqz       $at, .L00897890
     /* 9EF4 00897874 40190200 */   sll       $v1, $v0, 5
     /* 9EF8 00897878 20000524 */  addiu      $a1, $zero, 0x20
-    /* 9EFC 0089787C 7C00023C */  lui        $v0, %hi(D_007BC870)
-    /* 9F00 00897880 70C84224 */  addiu      $v0, $v0, %lo(D_007BC870)
+    /* 9EFC 0089787C 7C00023C */  lui        $v0, %hi(CarGeneratorArray__17CTheCarGenerators)
+    /* 9F00 00897880 70C84224 */  addiu      $v0, $v0, %lo(CarGeneratorArray__17CTheCarGenerators)
     /* 9F04 00897884 AC3A220C */  jal        func_0088EAB0
     /* 9F08 00897888 21204300 */   addu      $a0, $v0, $v1
     /* 9F0C 0089788C 00000000 */  nop

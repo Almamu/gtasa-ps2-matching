@@ -52,19 +52,19 @@ glabel func_0021AA90
     /* 11ACAC 0021AB2C 83050246 */  div.s      $f22, $f0, $f2
     /* 11ACB0 0021AB30 00000000 */  nop
     /* 11ACB4 0021AB34 00000000 */  nop
-    /* 11ACB8 0021AB38 D4EC140C */  jal        func_0053B350
+    /* 11ACB8 0021AB38 D4EC140C */  jal        tanf
     /* 11ACBC 0021AB3C 06B30046 */   mov.s     $f12, $f22
     /* 11ACC0 0021AB40 02A50046 */  mul.s      $f20, $f20, $f0
     /* 11ACC4 0021AB44 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 11ACC8 0021AB48 0040033C */  lui        $v1, (0x40000000 >> 16)
-    /* 11ACCC 0021AB4C 300580C7 */  lwc1       $f0, %gp_rel(D_0066B720)($gp)
+    /* 11ACCC 0021AB4C 300580C7 */  lwc1       $f0, %gp_rel(m_f3rdPersonCHairMultY__7CCamera)($gp)
     /* 11ACD0 0021AB50 00088244 */  mtc1       $v0, $f1
     /* 11ACD4 0021AB54 00108344 */  mtc1       $v1, $f2
     /* 11ACD8 0021AB58 06B30046 */  mov.s      $f12, $f22
     /* 11ACDC 0021AB5C 01080046 */  sub.s      $f0, $f1, $f0
-    /* 11ACE0 0021AB60 D4EC140C */  jal        func_0053B350
+    /* 11ACE0 0021AB60 D4EC140C */  jal        tanf
     /* 11ACE4 0021AB64 82150046 */   mul.s     $f22, $f2, $f0
-    /* 11ACE8 0021AB68 FC0081C7 */  lwc1       $f1, %gp_rel(D_0066B2EC)($gp)
+    /* 11ACE8 0021AB68 FC0081C7 */  lwc1       $f1, %gp_rel(ms_fAspectRatio__5CDraw)($gp)
     /* 11ACEC 0021AB6C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 11ACF0 0021AB70 00108244 */  mtc1       $v0, $f2
     /* 11ACF4 0021AB74 59004492 */  lbu        $a0, 0x59($s2)

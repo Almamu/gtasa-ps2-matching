@@ -49,7 +49,7 @@ glabel func_001893C0
     /* 895CC 0018944C 7400A1E7 */  swc1       $f1, 0x74($sp)
     /* 895D0 00189450 B000A0E7 */  swc1       $f0, 0xB0($sp)
     /* 895D4 00189454 7400A0C7 */  lwc1       $f0, 0x74($sp)
-    /* 895D8 00189458 D4CA080C */  jal        func_00232B50
+    /* 895D8 00189458 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 895DC 0018945C B400A0E7 */   swc1      $f0, 0xB4($sp)
     /* 895E0 00189460 0C0040C4 */  lwc1       $f0, 0xC($v0)
     /* 895E4 00189464 22004386 */  lh         $v1, 0x22($s2)

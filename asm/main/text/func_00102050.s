@@ -21,9 +21,9 @@ glabel func_00102050
     /* 21F0 00102070 C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 21F4 00102074 21106202 */  addu       $v0, $s3, $v0
     /* 21F8 00102078 0000528C */  lw         $s2, 0x0($v0)
-    /* 21FC 0010207C B041040C */  jal        func_001106C0
+    /* 21FC 0010207C B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 2200 00102080 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2204 00102084 10D20D0C */  jal        func_00374840
+    /* 2204 00102084 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 2208 00102088 1800448C */   lw        $a0, 0x18($v0)
     /* 220C 0010208C 3CD20D0C */  jal        func_003748F0
     /* 2210 00102090 2D204000 */   daddu     $a0, $v0, $zero
@@ -31,7 +31,7 @@ glabel func_00102050
     /* 2218 00102098 2D204002 */  daddu      $a0, $s2, $zero
     /* 221C 0010209C E82B040C */  jal        func_0010AFA0
     /* 2220 001020A0 2D282002 */   daddu     $a1, $s1, $zero
-    /* 2224 001020A4 2043040C */  jal        func_00110C80
+    /* 2224 001020A4 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 2228 001020A8 2D206002 */   daddu     $a0, $s3, $zero
     /* 222C 001020AC 2D804000 */  daddu      $s0, $v0, $zero
     /* 2230 001020B0 5000A327 */  addiu      $v1, $sp, 0x50
@@ -83,7 +83,7 @@ glabel func_00102050
     /* 22D8 00102158 1000053C */  lui        $a1, %hi(func_00102040)
     /* 22DC 0010215C 2D204002 */  daddu      $a0, $s2, $zero
     /* 22E0 00102160 4020A524 */  addiu      $a1, $a1, %lo(func_00102040)
-    /* 22E4 00102164 042C040C */  jal        func_0010B010
+    /* 22E4 00102164 042C040C */  jal        ForAllFrames__19CAnimBlendClumpDataFPFP18AnimBlendFrameDataPv_vPv
     /* 22E8 00102168 2D300000 */   daddu     $a2, $zero, $zero
     /* 22EC 0010216C 1000448E */  lw         $a0, 0x10($s2)
     /* 22F0 00102170 00008380 */  lb         $v1, 0x0($a0)

@@ -25,7 +25,7 @@ glabel func_001FA460
     /* FA610 001FA490 ECFE070C */  jal        func_001FFBB0
     /* FA614 001FA494 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
     /* FA618 001FA498 2D884000 */  daddu      $s1, $v0, $zero
-    /* FA61C 001FA49C D057120C */  jal        func_00495F40
+    /* FA61C 001FA49C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* FA620 001FA4A0 2D202002 */   daddu     $a0, $s1, $zero
     /* FA624 001FA4A4 C9008482 */  lb         $a0, 0xC9($s4)
     /* FA628 001FA4A8 05000324 */  addiu      $v1, $zero, 0x5

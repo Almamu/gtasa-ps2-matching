@@ -19,7 +19,7 @@ glabel func_003E91D0
     /* 2E9368 003E91E8 09F82003 */  jalr       $t9
     /* 2E936C 003E91EC 2D888000 */   daddu     $s1, $a0, $zero
     /* 2E9370 003E91F0 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2E9374 003E91F4 B0780F0C */  jal        func_003DE2C0
+    /* 2E9374 003E91F4 B0780F0C */  jal        __nw__6CEventFUi
     /* 2E9378 003E91F8 18000424 */   addiu     $a0, $zero, 0x18
     /* 2E937C 003E91FC 06004010 */  beqz       $v0, .L003E9218
     /* 2E9380 003E9200 00000000 */   nop

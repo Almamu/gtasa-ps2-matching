@@ -46,7 +46,7 @@ glabel func_003E6DC0
     /* 2E6FBC 003E6E3C 08004314 */  bne        $v0, $v1, .L003E6E60
     /* 2E6FC0 003E6E40 00000000 */   nop
     /* 2E6FC4 003E6E44 1400458E */  lw         $a1, 0x14($s2)
-    /* 2E6FC8 003E6E48 489B0F0C */  jal        func_003E6D20
+    /* 2E6FC8 003E6E48 489B0F0C */  jal        IsEffectActive__15CEventAttractorFPC7CEntityPC9C2dEffect
     /* 2E6FCC 003E6E4C 1800448E */   lw        $a0, 0x18($s2)
     /* 2E6FD0 003E6E50 03004014 */  bnez       $v0, .L003E6E60
     /* 2E6FD4 003E6E54 00000000 */   nop

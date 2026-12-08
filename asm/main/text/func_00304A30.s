@@ -19,7 +19,7 @@ glabel func_00304A30
     /* 204BC8 00304A48 5404130C */  jal        func_004C1150
     /* 204BCC 00304A4C 2D200002 */   daddu     $a0, $s0, $zero
     /* 204BD0 00304A50 01000424 */  addiu      $a0, $zero, 0x1
-    /* 204BD4 00304A54 44050B0C */  jal        func_002C1510
+    /* 204BD4 00304A54 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 204BD8 00304A58 70000524 */   addiu     $a1, $zero, 0x70
     /* 204BDC 00304A5C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 204BE0 00304A60 01000424 */   addiu     $a0, $zero, 0x1

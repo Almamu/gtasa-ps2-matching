@@ -21,7 +21,7 @@ glabel func_003229B0
     /* 222B50 003229D0 2D88C000 */  daddu      $s1, $a2, $zero
     /* 222B54 003229D4 01000524 */  addiu      $a1, $zero, 0x1
     /* 222B58 003229D8 6C00A627 */  addiu      $a2, $sp, 0x6C
-    /* 222B5C 003229DC B2CA0C0C */  jal        func_00332AC8
+    /* 222B5C 003229DC B2CA0C0C */  jal        RwStreamFindChunk
     /* 222B60 003229E0 0000B07F */   sq        $s0, 0x0($sp)
     /* 222B64 003229E4 04004014 */  bnez       $v0, .L003229F8
     /* 222B68 003229E8 00000000 */   nop
@@ -61,7 +61,7 @@ glabel func_003229B0
     /* 222BE4 00322A64 80180300 */  sll        $v1, $v1, 2
     /* 222BE8 00322A68 21104300 */  addu       $v0, $v0, $v1
     /* 222BEC 00322A6C 0000458C */  lw         $a1, 0x0($v0)
-    /* 222BF0 00322A70 D0E40D0C */  jal        func_00379340
+    /* 222BF0 00322A70 D0E40D0C */  jal        RpAtomicSetFrame
     /* 222BF4 00322A74 2D200002 */   daddu     $a0, $s0, $zero
   .L00322A78:
     /* 222BF8 00322A78 0400228E */  lw         $v0, 0x4($s1)
@@ -82,11 +82,11 @@ glabel func_003229B0
     /* 222C30 00322AB0 2D206002 */  daddu      $a0, $s3, $zero
     /* 222C34 00322AB4 0F000524 */  addiu      $a1, $zero, 0xF
     /* 222C38 00322AB8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 222C3C 00322ABC B2CA0C0C */  jal        func_00332AC8
+    /* 222C3C 00322ABC B2CA0C0C */  jal        RwStreamFindChunk
     /* 222C40 00322AC0 6800A727 */   addiu     $a3, $sp, 0x68
     /* 222C44 00322AC4 06004014 */  bnez       $v0, .L00322AE0
     /* 222C48 00322AC8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 222C4C 00322ACC F8E50D0C */  jal        func_003797E0
+    /* 222C4C 00322ACC F8E50D0C */  jal        RpAtomicDestroy
     /* 222C50 00322AD0 00000000 */   nop
     /* 222C54 00322AD4 14000010 */  b          .L00322B28
     /* 222C58 00322AD8 2D100000 */   daddu     $v0, $zero, $zero
@@ -98,7 +98,7 @@ glabel func_003229B0
     /* 222C6C 00322AEC 2B101100 */  sltu       $v0, $zero, $s1
     /* 222C70 00322AF0 05004014 */  bnez       $v0, .L00322B08
     /* 222C74 00322AF4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 222C78 00322AF8 F8E50D0C */  jal        func_003797E0
+    /* 222C78 00322AF8 F8E50D0C */  jal        RpAtomicDestroy
     /* 222C7C 00322AFC 00000000 */   nop
     /* 222C80 00322B00 09000010 */  b          .L00322B28
     /* 222C84 00322B04 2D100000 */   daddu     $v0, $zero, $zero

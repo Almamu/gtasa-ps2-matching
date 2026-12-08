@@ -232,7 +232,7 @@ glabel func_002BC5E0
     /* 1BCA84 002BC904 8D000524 */  addiu      $a1, $zero, 0x8D
     /* 1BCA88 002BC908 F464160C */  jal        func_005993D0
     /* 1BCA8C 002BC90C 903C8424 */   addiu     $a0, $a0, %lo(D_007C3C90)
-    /* 1BCA90 002BC910 D823090C */  jal        func_00248F60
+    /* 1BCA90 002BC910 D823090C */  jal        GetPad__4CPadFi
     /* 1BCA94 002BC914 2D200000 */   daddu     $a0, $zero, $zero
     /* 1BCA98 002BC918 A40C858F */  lw         $a1, %gp_rel(D_0066BE94)($gp)
     /* 1BCA9C 002BC91C 2D204000 */  daddu      $a0, $v0, $zero

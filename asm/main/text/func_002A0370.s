@@ -87,9 +87,9 @@ glabel func_002A0370
     /* 1A0608 002A0488 2D380000 */  daddu      $a3, $zero, $zero
     /* 1A060C 002A048C 2D400000 */  daddu      $t0, $zero, $zero
     /* 1A0610 002A0490 2D480000 */  daddu      $t1, $zero, $zero
-    /* 1A0614 002A0494 9C81080C */  jal        func_00220670
+    /* 1A0614 002A0494 9C81080C */  jal        SetMotionBlur__7CCameraFiiiii
     /* 1A0618 002A0498 5CE720AC */   sw        $zero, %lo(D_006FE75C)($at)
-    /* 1A061C 002A049C D823090C */  jal        func_00248F60
+    /* 1A061C 002A049C D823090C */  jal        GetPad__4CPadFi
     /* 1A0620 002A04A0 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A0624 002A04A4 2D204000 */  daddu      $a0, $v0, $zero
     /* 1A0628 002A04A8 C423090C */  jal        func_00248F10
@@ -99,7 +99,7 @@ glabel func_002A0370
     /* 1A0638 002A04B8 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
     /* 1A063C 002A04BC 0A000224 */  addiu      $v0, $zero, 0xA
     /* 1A0640 002A04C0 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
-    /* 1A0644 002A04C4 D823090C */  jal        func_00248F60
+    /* 1A0644 002A04C4 D823090C */  jal        GetPad__4CPadFi
     /* 1A0648 002A04C8 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A064C 002A04CC 6E0040A4 */  sh         $zero, 0x6E($v0)
     /* 1A0650 002A04D0 FC65060C */  jal        func_001997F0

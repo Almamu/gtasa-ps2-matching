@@ -16,7 +16,7 @@ glabel func_00177540
     /* 776CC 0017754C 1000B17F */  sq         $s1, 0x10($sp)
     /* 776D0 00177550 0000B07F */  sq         $s0, 0x0($sp)
     /* 776D4 00177554 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 776D8 00177558 0C430A0C */  jal        func_00290C30
+    /* 776D8 00177558 0C430A0C */  jal        GetAtomicId__18CVisibilityPluginsFP8RpAtomic
     /* 776DC 0017755C 2D808000 */   daddu     $s0, $a0, $zero
     /* 776E0 00177560 00084230 */  andi       $v0, $v0, 0x800
     /* 776E4 00177564 1A004010 */  beqz       $v0, .L001775D0
@@ -36,9 +36,9 @@ glabel func_00177540
     /* 7771C 0017759C 3C00048E */  lw         $a0, 0x3C($s0)
     /* 77720 001775A0 2D904000 */  daddu      $s2, $v0, $zero
     /* 77724 001775A4 0400118E */  lw         $s1, 0x4($s0)
-    /* 77728 001775A8 40E50D0C */  jal        func_00379500
+    /* 77728 001775A8 40E50D0C */  jal        RpClumpRemoveAtomic
     /* 7772C 001775AC 2D280002 */   daddu     $a1, $s0, $zero
-    /* 77730 001775B0 F8E50D0C */  jal        func_003797E0
+    /* 77730 001775B0 F8E50D0C */  jal        RpAtomicDestroy
     /* 77734 001775B4 2D200002 */   daddu     $a0, $s0, $zero
     /* 77738 001775B8 C4FE0C0C */  jal        RwFrameDestroy
     /* 7773C 001775BC 2D202002 */   daddu     $a0, $s1, $zero

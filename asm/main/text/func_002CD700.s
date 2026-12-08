@@ -54,9 +54,9 @@ glabel func_002CD700
     /* 1CD918 002CD798 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1CD91C 002CD79C 3F004230 */  andi       $v0, $v0, 0x3F
     /* 1CD920 002CD7A0 09004014 */  bnez       $v0, .L002CD7C8
-    /* 1CD924 002CD7A4 6A00043C */   lui       $a0, %hi(D_006A29E0)
-    /* 1CD928 002CD7A8 60C0060C */  jal        func_001B0180
-    /* 1CD92C 002CD7AC E0298424 */   addiu     $a0, $a0, %lo(D_006A29E0)
+    /* 1CD924 002CD7A4 6A00043C */   lui       $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
+    /* 1CD928 002CD7A8 60C0060C */  jal        CountMembers__15CLoadedCarGroupFv
+    /* 1CD92C 002CD7AC E0298424 */   addiu     $a0, $a0, %lo(m_AppropriateLoadedCars__11CPopulation)
     /* 1CD930 002CD7B0 03004128 */  slti       $at, $v0, 0x3
     /* 1CD934 002CD7B4 04002010 */  beqz       $at, .L002CD7C8
     /* 1CD938 002CD7B8 00000000 */   nop
@@ -74,7 +74,7 @@ glabel func_002CD700
     /* 1CD964 002CD7E4 1F008430 */  andi       $a0, $a0, 0x1F
     /* 1CD968 002CD7E8 07008310 */  beq        $a0, $v1, .L002CD808
     /* 1CD96C 002CD7EC 00000000 */   nop
-    /* 1CD970 002CD7F0 502F0B0C */  jal        func_002CBD40
+    /* 1CD970 002CD7F0 502F0B0C */  jal        ReclassifyLoadedCars__10CStreamingFv
     /* 1CD974 002CD7F4 00000000 */   nop
     /* 1CD978 002CD7F8 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 1CD97C 002CD7FC 0F006390 */  lbu        $v1, 0xF($v1)

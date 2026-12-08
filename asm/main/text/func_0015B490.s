@@ -46,7 +46,7 @@ glabel func_0015B490
     /* 5B690 0015B510 61000010 */  b          .L0015B698
     /* 5B694 0015B514 00000000 */   nop
   .L0015B518:
-    /* 5B698 0015B518 D4CA080C */  jal        func_00232B50
+    /* 5B698 0015B518 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 5B69C 0015B51C 00000000 */   nop
     /* 5B6A0 0015B520 2C00548C */  lw         $s4, 0x2C($v0)
     /* 5B6A4 0015B524 2D980000 */  daddu      $s3, $zero, $zero

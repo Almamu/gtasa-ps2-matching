@@ -557,7 +557,7 @@ glabel func_00136AF0
     /* 37470 001372F0 4001B727 */  addiu      $s7, $sp, 0x140
     /* 37474 001372F4 2D20E002 */  daddu      $a0, $s7, $zero
     /* 37478 001372F8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3747C 001372FC 68A90F0C */  jal        func_003EA5A0
+    /* 3747C 001372FC 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 37480 00137300 2D306002 */   daddu     $a2, $s3, $zero
     /* 37484 00137304 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 37488 00137308 2D28E002 */  daddu      $a1, $s7, $zero
@@ -587,7 +587,7 @@ glabel func_00136AF0
     /* 374E0 00137360 2001BE27 */  addiu      $fp, $sp, 0x120
     /* 374E4 00137364 2D20C003 */  daddu      $a0, $fp, $zero
     /* 374E8 00137368 2D284002 */  daddu      $a1, $s2, $zero
-    /* 374EC 0013736C 68A90F0C */  jal        func_003EA5A0
+    /* 374EC 0013736C 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 374F0 00137370 2D306002 */   daddu     $a2, $s3, $zero
     /* 374F4 00137374 6600033C */  lui        $v1, %hi(D_0065B710)
     /* 374F8 00137378 80101700 */  sll        $v0, $s7, 2
@@ -1670,7 +1670,7 @@ glabel func_00136AF0
     /* 38490 00138310 04005024 */   addiu     $s0, $v0, 0x4
     /* 38494 00138314 30007024 */  addiu      $s0, $v1, 0x30
   .L00138318:
-    /* 38498 00138318 D823090C */  jal        func_00248F60
+    /* 38498 00138318 D823090C */  jal        GetPad__4CPadFi
     /* 3849C 0013831C 2D206002 */   daddu     $a0, $s3, $zero
     /* 384A0 00138320 00004CC6 */  lwc1       $f12, 0x0($s2)
     /* 384A4 00138324 2D204000 */  daddu      $a0, $v0, $zero

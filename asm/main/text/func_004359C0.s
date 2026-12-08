@@ -74,7 +74,7 @@ glabel StartAnim__19CTaskSimpleCarAlignFPC4CPed
     /* 335C14 00435A94 80180300 */  sll        $v1, $v1, 2
     /* 335C18 00435A98 21186400 */  addu       $v1, $v1, $a0
     /* 335C1C 00435A9C 80180300 */  sll        $v1, $v1, 2
-    /* 335C20 00435AA0 4C8C140C */  jal        func_00523130
+    /* 335C20 00435AA0 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 335C24 00435AA4 21204300 */   addu      $a0, $v0, $v1
     /* 335C28 00435AA8 1800248E */  lw         $a0, 0x18($s1)
     /* 335C2C 00435AAC 8040033C */  lui        $v1, (0x40800000 >> 16)

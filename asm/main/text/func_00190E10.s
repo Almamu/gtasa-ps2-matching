@@ -122,7 +122,7 @@ glabel func_00190E10
     /* 91130 00190FB0 2D200002 */   daddu     $a0, $s0, $zero
     /* 91134 00190FB4 2D202002 */  daddu      $a0, $s1, $zero
   .L00190FB8:
-    /* 91138 00190FB8 28BD080C */  jal        func_0022F4A0
+    /* 91138 00190FB8 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 9113C 00190FBC 00000000 */   nop
     /* 91140 00190FC0 2000BFDF */  ld         $ra, 0x20($sp)
     /* 91144 00190FC4 1000B17B */  lq         $s1, 0x10($sp)

@@ -24,7 +24,7 @@ glabel func_0019DEB0
     /* 9E05C 0019DEDC FE170200 */  dsrl32     $v0, $v0, 31
     /* 9E060 0019DEE0 20004014 */  bnez       $v0, .L0019DF64
     /* 9E064 0019DEE4 00000000 */   nop
-    /* 9E068 0019DEE8 28BD080C */  jal        func_0022F4A0
+    /* 9E068 0019DEE8 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 9E06C 0019DEEC 00000000 */   nop
     /* 9E070 0019DEF0 AD044492 */  lbu        $a0, 0x4AD($s2)
     /* 9E074 0019DEF4 FBFF0224 */  addiu      $v0, $zero, -0x5
@@ -57,7 +57,7 @@ glabel func_0019DEB0
     /* 9E0DC 0019DF5C 12000010 */  b          .L0019DFA8
     /* 9E0E0 0019DF60 080020E6 */   swc1      $f0, 0x8($s1)
   .L0019DF64:
-    /* 9E0E4 0019DF64 2043040C */  jal        func_00110C80
+    /* 9E0E4 0019DF64 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 9E0E8 0019DF68 1800448E */   lw        $a0, 0x18($s2)
     /* 9E0EC 0019DF6C 2D280002 */  daddu      $a1, $s0, $zero
     /* 9E0F0 0019DF70 2D804000 */  daddu      $s0, $v0, $zero

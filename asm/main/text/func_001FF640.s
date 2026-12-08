@@ -45,7 +45,7 @@ glabel func_001FF640
   .L001FF6B8:
     /* FF838 001FF6B8 33000012 */  beqz       $s0, .L001FF788
     /* FF83C 001FF6BC 2D200002 */   daddu     $a0, $s0, $zero
-    /* FF840 001FF6C0 70C9080C */  jal        func_002325C0
+    /* FF840 001FF6C0 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* FF844 001FF6C4 00000000 */   nop
     /* FF848 001FF6C8 CC05038E */  lw         $v1, 0x5CC($s0)
     /* FF84C 001FF6CC 05000224 */  addiu      $v0, $zero, 0x5
@@ -101,7 +101,7 @@ glabel func_001FF640
   .L001FF788:
     /* FF908 001FF788 05002012 */  beqz       $s1, .L001FF7A0
     /* FF90C 001FF78C 2D206002 */   daddu     $a0, $s3, $zero
-    /* FF910 001FF790 70C9080C */  jal        func_002325C0
+    /* FF910 001FF790 70C9080C */  jal        GetDistanceFromCentreOfMassToBaseOfModel__7CEntityFv
     /* FF914 001FF794 00000000 */   nop
     /* FF918 001FF798 00A50046 */  add.s      $f20, $f20, $f0
     /* FF91C 001FF79C 00000000 */  nop
@@ -112,7 +112,7 @@ glabel func_001FF640
     /* FF92C 001FF7AC 8400B5E7 */  swc1       $f21, 0x84($sp)
     /* FF930 001FF7B0 C02A0C0C */  jal        func_0030AB00
     /* FF934 001FF7B4 8800B4E7 */   swc1      $f20, 0x88($sp)
-    /* FF938 001FF7B8 D057120C */  jal        func_00495F40
+    /* FF938 001FF7B8 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* FF93C 001FF7BC 2D206002 */   daddu     $a0, $s3, $zero
     /* FF940 001FF7C0 2D804000 */  daddu      $s0, $v0, $zero
     /* FF944 001FF7C4 0E000012 */  beqz       $s0, .L001FF800

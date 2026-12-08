@@ -23,7 +23,7 @@ glabel func_0028C860
     /* 18CA08 0028C888 0000B07F */  sq         $s0, 0x0($sp)
     /* 18CA0C 0028C88C 2D80A000 */  daddu      $s0, $a1, $zero
     /* 18CA10 0028C890 AC00A4AF */  sw         $a0, 0xAC($sp)
-    /* 18CA14 0028C894 2043040C */  jal        func_00110C80
+    /* 18CA14 0028C894 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 18CA18 0028C898 2D200002 */   daddu     $a0, $s0, $zero
     /* 18CA1C 0028C89C 2DB04000 */  daddu      $s6, $v0, $zero
     /* 18CA20 0028C8A0 D4AF040C */  jal        func_0012BF50

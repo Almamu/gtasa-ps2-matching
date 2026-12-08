@@ -130,7 +130,7 @@ glabel func_00482740
     /* 382A7C 004828FC 1800028E */  lw         $v0, 0x18($s0)
     /* 382A80 00482900 2F004010 */  beqz       $v0, .L004829C0
     /* 382A84 00482904 00000000 */   nop
-    /* 382A88 00482908 2043040C */  jal        func_00110C80
+    /* 382A88 00482908 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 382A8C 0048290C 1800A48C */   lw        $a0, 0x18($a1)
     /* 382A90 00482910 2D884000 */  daddu      $s1, $v0, $zero
     /* 382A94 00482914 18000524 */  addiu      $a1, $zero, 0x18

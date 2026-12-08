@@ -25,7 +25,7 @@ glabel func_00390330
     /* 2904E0 00390360 4000B77F */  sq         $s7, 0x40($sp)
     /* 2904E4 00390364 3000BE7F */  sq         $fp, 0x30($sp)
     /* 2904E8 00390368 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 2904EC 0039036C B2CA0C0C */  jal        func_00332AC8
+    /* 2904EC 0039036C B2CA0C0C */  jal        RwStreamFindChunk
     /* 2904F0 00390370 01000524 */   addiu     $a1, $zero, 0x1
     /* 2904F4 00390374 10004010 */  beqz       $v0, .L003903B8
     /* 2904F8 00390378 1000A38F */   lw        $v1, 0x10($sp)

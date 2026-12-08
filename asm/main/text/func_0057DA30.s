@@ -23,7 +23,7 @@ glabel func_0057DA30
     /* 47DBD8 0057DA58 0C00B7E7 */  swc1       $f23, 0xC($sp)
     /* 47DBDC 0057DA5C 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 47DBE0 0057DA60 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 47DBE4 0057DA64 D823090C */  jal        func_00248F60
+    /* 47DBE4 0057DA64 D823090C */  jal        GetPad__4CPadFi
     /* 47DBE8 0057DA68 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 47DBEC 0057DA6C DC004686 */  lh         $a2, 0xDC($s2)
     /* 47DBF0 0057DA70 2D804000 */  daddu      $s0, $v0, $zero

@@ -73,7 +73,7 @@ glabel func_00892000
     /* 476C 008920EC 380040C4 */  lwc1       $f0, 0x38($v0)
     /* 4770 008920F0 74D50C0C */  jal        RwMatrixUpdate
     /* 4774 008920F4 380020E6 */   swc1      $f0, 0x38($s1)
-    /* 4778 008920F8 5CFE0C0C */  jal        func_0033F970
+    /* 4778 008920F8 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 477C 008920FC 2D202002 */   daddu     $a0, $s1, $zero
   .L00892100:
     /* 4780 00892100 2D100002 */  daddu      $v0, $s0, $zero

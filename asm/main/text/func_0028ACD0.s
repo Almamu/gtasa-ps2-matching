@@ -88,11 +88,11 @@ glabel SetClump__15CClumpModelInfoFP7RpClump
     /* 18AF60 0028ADE0 40ACA524 */  addiu      $a1, $a1, %lo(func_0028AC40)
     /* 18AF64 0028ADE4 72E40D0C */  jal        RpClumpForAllAtomics
     /* 18AF68 0028ADE8 2D302002 */   daddu     $a2, $s1, $zero
-    /* 18AF6C 0028ADEC B041040C */  jal        func_001106C0
+    /* 18AF6C 0028ADEC B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 18AF70 0028ADF0 2D200002 */   daddu     $a0, $s0, $zero
     /* 18AF74 0028ADF4 06004010 */  beqz       $v0, .L0028AE10
     /* 18AF78 0028ADF8 00000000 */   nop
-    /* 18AF7C 0028ADFC 10D20D0C */  jal        func_00374840
+    /* 18AF7C 0028ADFC 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 18AF80 0028AE00 1800448C */   lw        $a0, 0x18($v0)
     /* 18AF84 0028AE04 04000010 */  b          .L0028AE18
     /* 18AF88 0028AE08 2B180200 */   sltu      $v1, $zero, $v0
@@ -114,7 +114,7 @@ glabel SetClump__15CClumpModelInfoFP7RpClump
     /* 18AFC0 0028AE40 15000010 */  b          .L0028AE98
     /* 18AFC4 0028AE44 00000000 */   nop
   .L0028AE48:
-    /* 18AFC8 0028AE48 B041040C */  jal        func_001106C0
+    /* 18AFC8 0028AE48 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 18AFCC 0028AE4C 2D200002 */   daddu     $a0, $s0, $zero
     /* 18AFD0 0028AE50 1800438C */  lw         $v1, 0x18($v0)
     /* 18AFD4 0028AE54 2D200002 */  daddu      $a0, $s0, $zero

@@ -102,7 +102,7 @@ glabel func_002C5180
     /* 1C5440 002C52C0 0249012A */   slti      $at, $s0, 0x4902
     /* 1C5444 002C52C4 18002010 */  beqz       $at, .L002C5328
     /* 1C5448 002C52C8 18C50426 */   addiu     $a0, $s0, -0x3AE8
-    /* 1C544C 002C52CC BC050C0C */  jal        func_003016F0
+    /* 1C544C 002C52CC BC050C0C */  jal        GetNumRefs__9CTxdStoreFi
     /* 1C5450 002C52D0 00000000 */   nop
     /* 1C5454 002C52D4 14004014 */  bnez       $v0, .L002C5328
     /* 1C5458 002C52D8 18C50426 */   addiu     $a0, $s0, -0x3AE8

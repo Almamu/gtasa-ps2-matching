@@ -2443,7 +2443,7 @@ glabel func_00513C00
     /* 415F8C 00515E0C A8018293 */  lbu        $v0, %gp_rel(ms_bTakePhoto__7CWeapon)($gp)
     /* 415F90 00515E10 0F004010 */  beqz       $v0, .L00515E50
     /* 415F94 00515E14 2D200000 */   daddu     $a0, $zero, $zero
-    /* 415F98 00515E18 D823090C */  jal        func_00248F60
+    /* 415F98 00515E18 D823090C */  jal        GetPad__4CPadFi
     /* 415F9C 00515E1C 00000000 */   nop
     /* 415FA0 00515E20 08004284 */  lh         $v0, 0x8($v0)
     /* 415FA4 00515E24 04004014 */  bnez       $v0, .L00515E38

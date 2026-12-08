@@ -225,7 +225,7 @@ glabel func_00562150
     /* 4625E4 00562464 00006384 */  lh         $v1, 0x0($v1)
     /* 4625E8 00562468 0F006214 */  bne        $v1, $v0, .L005624A8
     /* 4625EC 0056246C 2D284002 */   daddu     $a1, $s2, $zero
-    /* 4625F0 00562470 548B150C */  jal        func_00562D50
+    /* 4625F0 00562470 548B150C */  jal        GetNextMoodToUse__23CAEPedSpeechAudioEntityFs
     /* 4625F4 00562474 2D200002 */   daddu     $a0, $s0, $zero
     /* 4625F8 00562478 3C940200 */  dsll32     $s2, $v0, 16
     /* 4625FC 0056247C 2D200002 */  daddu      $a0, $s0, $zero

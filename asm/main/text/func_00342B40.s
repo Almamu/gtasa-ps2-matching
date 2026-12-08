@@ -63,12 +63,12 @@ glabel func_00342B40
   .L00342C08:
     /* 242D88 00342C08 4C070D0C */  jal        func_00341D30
     /* 242D8C 00342C0C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 242D90 00342C10 E40B0D0C */  jal        func_00342F90
+    /* 242D90 00342C10 E40B0D0C */  jal        RwRasterDestroy
     /* 242D94 00342C14 2D202002 */   daddu     $a0, $s1, $zero
     /* 242D98 00342C18 04000010 */  b          .L00342C2C
     /* 242D9C 00342C1C 2D108002 */   daddu     $v0, $s4, $zero
   .L00342C20:
-    /* 242DA0 00342C20 E40B0D0C */  jal        func_00342F90
+    /* 242DA0 00342C20 E40B0D0C */  jal        RwRasterDestroy
     /* 242DA4 00342C24 2D202002 */   daddu     $a0, $s1, $zero
   .L00342C28:
     /* 242DA8 00342C28 2D100000 */  daddu      $v0, $zero, $zero

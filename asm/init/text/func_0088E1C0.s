@@ -53,7 +53,7 @@ glabel func_0088E1C0
     /* 8DC 0088E25C 663F023C */  lui        $v0, (0x3F666666 >> 16)
     /* 8E0 0088E260 66664234 */  ori        $v0, $v0, (0x3F666666 & 0xFFFF)
     /* 8E4 0088E264 00608244 */  mtc1       $v0, $f12
-    /* 8E8 0088E268 0AF70C0C */  jal        func_0033DC28
+    /* 8E8 0088E268 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 8EC 0088E26C 0C12848F */   lw        $a0, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8F0 0088E270 0C12848F */  lw         $a0, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8F4 0088E274 333F033C */  lui        $v1, (0x3F333333 >> 16)

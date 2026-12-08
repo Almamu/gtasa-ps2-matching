@@ -59,7 +59,7 @@ glabel func_004C6440
     /* 3C6668 004C64E8 7000A0AF */  sw         $zero, 0x70($sp)
     /* 3C666C 004C64EC 2D202002 */  daddu      $a0, $s1, $zero
     /* 3C6670 004C64F0 7400A0AF */  sw         $zero, 0x74($sp)
-    /* 3C6674 004C64F4 987B0F0C */  jal        func_003DEE60
+    /* 3C6674 004C64F4 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 3C6678 004C64F8 7800A0AF */   sw        $zero, 0x78($sp)
     /* 3C667C 004C64FC 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 3C6680 004C6500 5400B027 */  addiu      $s0, $sp, 0x54
@@ -125,7 +125,7 @@ glabel func_004C6440
     /* 3C6760 004C65E0 00000000 */   nop
   .L004C65E4:
     /* 3C6764 004C65E4 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 3C6768 004C65E8 AC7B0F0C */  jal        func_003DEEB0
+    /* 3C6768 004C65E8 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 3C676C 004C65EC 2D280000 */   daddu     $a1, $zero, $zero
   .L004C65F0:
     /* 3C6770 004C65F0 01000224 */  addiu      $v0, $zero, 0x1

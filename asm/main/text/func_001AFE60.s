@@ -33,9 +33,9 @@ glabel func_001AFE60
   .L001AFEB0:
     /* B0030 001AFEB0 21203002 */  addu       $a0, $s1, $s0
     /* B0034 001AFEB4 0A000324 */  addiu      $v1, $zero, 0xA
-    /* B0038 001AFEB8 6A00023C */  lui        $v0, %hi(D_006A27E0)
+    /* B0038 001AFEB8 6A00023C */  lui        $v0, %hi(m_LoadedGangCars__11CPopulation)
     /* B003C 001AFEBC 1A008300 */  div        $zero, $a0, $v1
-    /* B0040 001AFEC0 E0274224 */  addiu      $v0, $v0, %lo(D_006A27E0)
+    /* B0040 001AFEC0 E0274224 */  addiu      $v0, $v0, %lo(m_LoadedGangCars__11CPopulation)
     /* B0044 001AFEC4 2D280000 */  daddu      $a1, $zero, $zero
     /* B0048 001AFEC8 2D300000 */  daddu      $a2, $zero, $zero
     /* B004C 001AFECC 10200000 */  mfhi       $a0
@@ -59,8 +59,8 @@ glabel func_001AFE60
     /* B0090 001AFF10 2D800000 */  daddu      $s0, $zero, $zero
     /* B0094 001AFF14 00000000 */  nop
   .L001AFF18:
-    /* B0098 001AFF18 6A00043C */  lui        $a0, %hi(D_006A29E0)
-    /* B009C 001AFF1C E0298424 */  addiu      $a0, $a0, %lo(D_006A29E0)
+    /* B0098 001AFF18 6A00043C */  lui        $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
+    /* B009C 001AFF1C E0298424 */  addiu      $a0, $a0, %lo(m_AppropriateLoadedCars__11CPopulation)
     /* B00A0 001AFF20 5CC0060C */  jal        GetMember__15CLoadedCarGroupFi
     /* B00A4 001AFF24 2D280002 */   daddu     $a1, $s0, $zero
     /* B00A8 001AFF28 11000006 */  bltz       $s0, .L001AFF70
@@ -89,8 +89,8 @@ glabel func_001AFE60
     /* B0100 001AFF80 2D800000 */  daddu      $s0, $zero, $zero
     /* B0104 001AFF84 00000000 */  nop
   .L001AFF88:
-    /* B0108 001AFF88 6A00043C */  lui        $a0, %hi(D_006A2A10)
-    /* B010C 001AFF8C 102A8424 */  addiu      $a0, $a0, %lo(D_006A2A10)
+    /* B0108 001AFF88 6A00043C */  lui        $a0, %hi(m_InAppropriateLoadedCars__11CPopulation)
+    /* B010C 001AFF8C 102A8424 */  addiu      $a0, $a0, %lo(m_InAppropriateLoadedCars__11CPopulation)
     /* B0110 001AFF90 5CC0060C */  jal        GetMember__15CLoadedCarGroupFi
     /* B0114 001AFF94 2D280002 */   daddu     $a1, $s0, $zero
     /* B0118 001AFF98 11000006 */  bltz       $s0, .L001AFFE0

@@ -50,7 +50,7 @@ glabel func_004FA6F0
     /* 3FA8F4 004FA774 BC098297 */  lhu        $v0, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 3FA8F8 004FA778 07006210 */  beq        $v1, $v0, .L004FA798
     /* 3FA8FC 004FA77C 00000000 */   nop
-    /* 3FA900 004FA780 28BD080C */  jal        func_0022F4A0
+    /* 3FA900 004FA780 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 3FA904 004FA784 00000000 */   nop
     /* 3FA908 004FA788 BC098397 */  lhu        $v1, %gp_rel(ms_nCurrentScanCode__6CWorld)($gp)
     /* 3FA90C 004FA78C 0800428E */  lw         $v0, 0x8($s2)
@@ -58,7 +58,7 @@ glabel func_004FA6F0
     /* 3FA914 004FA794 00000000 */  nop
   .L004FA798:
     /* 3FA918 004FA798 0800428E */  lw         $v0, 0x8($s2)
-    /* 3FA91C 004FA79C 2043040C */  jal        func_00110C80
+    /* 3FA91C 004FA79C 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3FA920 004FA7A0 1800448C */   lw        $a0, 0x18($v0)
     /* 3FA924 004FA7A4 2C004586 */  lh         $a1, 0x2C($s2)
     /* 3FA928 004FA7A8 2D804000 */  daddu      $s0, $v0, $zero

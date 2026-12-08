@@ -164,7 +164,7 @@ glabel Process__21CPedGroupIntelligenceFv
     /* 390F0C 00490D8C 00000000 */   nop
   .L00490D90:
     /* 390F10 00490D90 0400258E */  lw         $a1, 0x4($s1)
-    /* 390F14 00490D94 70950F0C */  jal        func_003E55C0
+    /* 390F14 00490D94 70950F0C */  jal        BaseEventTakesPriorityOverBaseEvent__16CEventGroupEventCFRC16CEventGroupEvent
     /* 390F18 00490D98 0800248E */   lw        $a0, 0x8($s1)
     /* 390F1C 00490D9C 1E004010 */  beqz       $v0, .L00490E18
     /* 390F20 00490DA0 00000000 */   nop

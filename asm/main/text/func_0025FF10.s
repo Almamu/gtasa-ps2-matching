@@ -15,7 +15,7 @@ glabel func_0025FF10
     /* 160098 0025FF18 1000BFFF */  sd         $ra, 0x10($sp)
     /* 16009C 0025FF1C 50194434 */  ori        $a0, $v0, (0x11950 & 0xFFFF)
     /* 1600A0 0025FF20 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1600A4 0025FF24 8006040C */  jal        func_00101A00
+    /* 1600A4 0025FF24 8006040C */  jal        __nwa__FUi
     /* 1600A8 0025FF28 84031024 */   addiu     $s0, $zero, 0x384
     /* 1600AC 0025FF2C 2600053C */  lui        $a1, %hi(func_0025FA60)
     /* 1600B0 0025FF30 2600063C */  lui        $a2, %hi(func_0025FA00)

@@ -40,7 +40,7 @@ glabel func_0088DDD0
     /* 4B8 0088DE38 2D804000 */  daddu      $s0, $v0, $zero
     /* 4BC 0088DE3C 00000000 */  nop
   .L0088DE40:
-    /* 4C0 0088DE40 98000C0C */  jal        func_00300260
+    /* 4C0 0088DE40 98000C0C */  jal        CdStreamSync__Fi
     /* 4C4 0088DE44 04000424 */   addiu     $a0, $zero, 0x4
     /* 4C8 0088DE48 F3FF4014 */  bnez       $v0, .L0088DE18
     /* 4CC 0088DE4C 00000000 */   nop
@@ -113,7 +113,7 @@ glabel func_0088DDD0
     /* 5D0 0088DF50 2D804000 */  daddu      $s0, $v0, $zero
     /* 5D4 0088DF54 00000000 */  nop
   .L0088DF58:
-    /* 5D8 0088DF58 98000C0C */  jal        func_00300260
+    /* 5D8 0088DF58 98000C0C */  jal        CdStreamSync__Fi
     /* 5DC 0088DF5C 04000424 */   addiu     $a0, $zero, 0x4
     /* 5E0 0088DF60 F3FF4014 */  bnez       $v0, .L0088DF30
     /* 5E4 0088DF64 00000000 */   nop

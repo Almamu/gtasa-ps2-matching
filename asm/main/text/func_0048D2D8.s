@@ -26,7 +26,7 @@ glabel func_0048D2D8
     /* 38D48C 0048D30C 28D7E724 */  addiu      $a3, $a3, %lo(func_0048D728)
     /* 38D490 0048D310 90D70825 */  addiu      $t0, $t0, %lo(func_0048D790)
     /* 38D494 0048D314 0C000424 */  addiu      $a0, $zero, 0xC
-    /* 38D498 0048D318 B2F20D0C */  jal        func_0037CAC8
+    /* 38D498 0048D318 B2F20D0C */  jal        RpGeometryRegisterPlugin
     /* 38D49C 0048D31C 34010524 */   addiu     $a1, $zero, 0x134
     /* 38D4A0 0048D320 4900063C */  lui        $a2, %hi(func_0048D798)
     /* 38D4A4 0048D324 4900073C */  lui        $a3, %hi(func_0048D7B8)
@@ -45,7 +45,7 @@ glabel func_0048D2D8
     /* 38D4D8 0048D358 18D8C624 */  addiu      $a2, $a2, %lo(func_0048D818)
     /* 38D4DC 0048D35C B8D9E724 */  addiu      $a3, $a3, %lo(func_0048D9B8)
     /* 38D4E0 0048D360 34010424 */  addiu      $a0, $zero, 0x134
-    /* 38D4E4 0048D364 C4F20D0C */  jal        func_0037CB10
+    /* 38D4E4 0048D364 C4F20D0C */  jal        RpGeometryRegisterPluginStream
     /* 38D4E8 0048D368 74CE82AF */   sw        $v0, %gp_rel(D_00668064)($gp)
     /* 38D4EC 0048D36C 4900053C */  lui        $a1, %hi(func_0048DAE0)
     /* 38D4F0 0048D370 4900063C */  lui        $a2, %hi(func_0048DA00)

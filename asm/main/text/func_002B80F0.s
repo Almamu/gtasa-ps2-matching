@@ -164,7 +164,7 @@ glabel func_002B80F0
     /* 1B8498 002B8318 01000324 */  addiu      $v1, $zero, 0x1
     /* 1B849C 002B831C 73008314 */  bne        $a0, $v1, .L002B84EC
     /* 1B84A0 002B8320 00000000 */   nop
-    /* 1B84A4 002B8324 D057120C */  jal        func_00495F40
+    /* 1B84A4 002B8324 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 1B84A8 002B8328 2D206002 */   daddu     $a0, $s3, $zero
     /* 1B84AC 002B832C 6F004014 */  bnez       $v0, .L002B84EC
     /* 1B84B0 002B8330 00000000 */   nop

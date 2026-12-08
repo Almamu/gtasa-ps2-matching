@@ -14,7 +14,7 @@ glabel func_001B5C90
     /* B5E14 001B5C94 1000BFFF */  sd         $ra, 0x10($sp)
     /* B5E18 001B5C98 0000B07F */  sq         $s0, 0x0($sp)
     /* B5E1C 001B5C9C 2D808000 */  daddu      $s0, $a0, $zero
-    /* B5E20 001B5CA0 E49D090C */  jal        func_00267790
+    /* B5E20 001B5CA0 E49D090C */  jal        __nw__18CPtrNodeDoubleLinkFUi
     /* B5E24 001B5CA4 0C000424 */   addiu     $a0, $zero, 0xC
     /* B5E28 001B5CA8 03004010 */  beqz       $v0, .L001B5CB8
     /* B5E2C 001B5CAC 00000000 */   nop

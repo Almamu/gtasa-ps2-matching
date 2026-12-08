@@ -25,10 +25,10 @@ glabel func_002C1E70
     /* 1C2020 002C1EA0 0100502C */  sltiu      $s0, $v0, 0x1
     /* 1C2024 002C1EA4 14000012 */  beqz       $s0, .L002C1EF8
     /* 1C2028 002C1EA8 3C2C0400 */   dsll32    $a1, $a0, 16
-    /* 1C202C 002C1EAC 7B00043C */  lui        $a0, %hi(D_007B76A0)
+    /* 1C202C 002C1EAC 7B00043C */  lui        $a0, %hi(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 1C2030 002C1EB0 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 1C2034 002C1EB4 7C340A0C */  jal        func_0028D1F0
-    /* 1C2038 002C1EB8 A0768424 */   addiu     $a0, $a0, %lo(D_007B76A0)
+    /* 1C2034 002C1EB4 7C340A0C */  jal        FindOtherUpgrade__Q217CVehicleModelInfo18CLinkedUpgradeListCFs
+    /* 1C2038 002C1EB8 A0768424 */   addiu     $a0, $a0, %lo(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 1C203C 002C1EBC 3C240200 */  dsll32     $a0, $v0, 16
     /* 1C2040 002C1EC0 3F240400 */  dsra32     $a0, $a0, 16
     /* 1C2044 002C1EC4 FFFF0224 */  addiu      $v0, $zero, -0x1

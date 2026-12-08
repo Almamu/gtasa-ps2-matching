@@ -17,7 +17,7 @@ glabel func_002E8B80
     /* 1E8D10 002E8B90 0000B07F */  sq         $s0, 0x0($sp)
     /* 1E8D14 002E8B94 2D888000 */  daddu      $s1, $a0, $zero
     /* 1E8D18 002E8B98 12008494 */  lhu        $a0, 0x12($a0)
-    /* 1E8D1C 002E8B9C 44050B0C */  jal        func_002C1510
+    /* 1E8D1C 002E8B9C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1E8D20 002E8BA0 20000524 */   addiu     $a1, $zero, 0x20
     /* 1E8D24 002E8BA4 2D900000 */  daddu      $s2, $zero, $zero
     /* 1E8D28 002E8BA8 2D802002 */  daddu      $s0, $s1, $zero
@@ -27,7 +27,7 @@ glabel func_002E8B80
     /* 1E8D34 002E8BB4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1E8D38 002E8BB8 03008210 */  beq        $a0, $v0, .L002E8BC8
     /* 1E8D3C 002E8BBC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1E8D40 002E8BC0 80070B0C */  jal        func_002C1E00
+    /* 1E8D40 002E8BC0 80070B0C */  jal        RequestVehicleUpgrade__10CStreamingFii
     /* 1E8D44 002E8BC4 00000000 */   nop
   .L002E8BC8:
     /* 1E8D48 002E8BC8 01005226 */  addiu      $s2, $s2, 0x1

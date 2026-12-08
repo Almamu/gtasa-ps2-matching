@@ -293,7 +293,7 @@ glabel func_001EDE60
     /* EE394 001EE214 00006390 */  lbu        $v1, 0x0($v1)
     /* EE398 001EE218 03006010 */  beqz       $v1, .L001EE228
     /* EE39C 001EE21C 014B2426 */   addiu     $a0, $s1, 0x4B01
-    /* EE3A0 001EE220 44050B0C */  jal        func_002C1510
+    /* EE3A0 001EE220 44050B0C */  jal        RequestModel__10CStreamingFii
     /* EE3A4 001EE224 2D280000 */   daddu     $a1, $zero, $zero
   .L001EE228:
     /* EE3A8 001EE228 01007326 */  addiu      $s3, $s3, 0x1

@@ -30,7 +30,7 @@ glabel func_00270640
     /* 170800 00270680 EC514234 */  ori        $v0, $v0, (0x3E3851EC & 0xFFFF)
     /* 170804 00270684 00608244 */  mtc1       $v0, $f12
     /* 170808 00270688 D845040C */  jal        WorldReplaceNormalLightsWithScorched__FP7RpWorldf
-    /* 17080C 0027068C 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
+    /* 17080C 0027068C 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
     /* 170810 00270690 31000010 */  b          .L00270758
     /* 170814 00270694 00000000 */   nop
   .L00270698:

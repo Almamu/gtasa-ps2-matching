@@ -345,7 +345,7 @@ glabel func_0031E3A0
     /* 21E9E0 0031E860 07004230 */  andi       $v0, $v0, 0x7
     /* 21E9E4 0031E864 05004510 */  beq        $v0, $a1, .L0031E87C
     /* 21E9E8 0031E868 F1010224 */   addiu     $v0, $zero, 0x1F1
-    /* 21E9EC 0031E86C 44050B0C */  jal        func_002C1510
+    /* 21E9EC 0031E86C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 21E9F0 0031E870 20000524 */   addiu     $a1, $zero, 0x20
     /* 21E9F4 0031E874 93010010 */  b          .L0031EEC4
     /* 21E9F8 0031E878 00000000 */   nop
@@ -356,7 +356,7 @@ glabel func_0031E3A0
     /* 21EA08 0031E888 D000A527 */  addiu      $a1, $sp, 0xD0
     /* 21EA0C 0031E88C FC00A627 */  addiu      $a2, $sp, 0xFC
     /* 21EA10 0031E890 F800A727 */  addiu      $a3, $sp, 0xF8
-    /* 21EA14 0031E894 1C770C0C */  jal        func_0031DC70
+    /* 21EA14 0031E894 1C770C0C */  jal        FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb
     /* 21EA18 0031E898 2D400000 */   daddu     $t0, $zero, $zero
     /* 21EA1C 0031E89C E09E050C */  jal        func_00167B80
     /* 21EA20 0031E8A0 800A0424 */   addiu     $a0, $zero, 0xA80
@@ -562,7 +562,7 @@ glabel func_0031E3A0
     /* 21ED14 0031EB94 E3030592 */  lbu        $a1, 0x3E3($s0)
     /* 21ED18 0031EB98 2410A200 */  and        $v0, $a1, $v0
     /* 21ED1C 0031EB9C 25104300 */  or         $v0, $v0, $v1
-    /* 21ED20 0031EBA0 D057120C */  jal        func_00495F40
+    /* 21ED20 0031EBA0 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 21ED24 0031EBA4 E30302A2 */   sb        $v0, 0x3E3($s0)
     /* 21ED28 0031EBA8 2D884000 */  daddu      $s1, $v0, $zero
     /* 21ED2C 0031EBAC 13002012 */  beqz       $s1, .L0031EBFC
@@ -573,7 +573,7 @@ glabel func_0031E3A0
     /* 21ED40 0031EBC0 4843023C */   lui       $v0, (0x43480000 >> 16)
     /* 21ED44 0031EBC4 2D280002 */  daddu      $a1, $s0, $zero
     /* 21ED48 0031EBC8 00608244 */  mtc1       $v0, $f12
-    /* 21ED4C 0031EBCC A8AE0F0C */  jal        func_003EBAA0
+    /* 21ED4C 0031EBCC A8AE0F0C */  jal        __ct__12CEventDangerFP7CEntityf
     /* 21ED50 0031EBD0 7000A427 */   addiu     $a0, $sp, 0x70
     /* 21ED54 0031EBD4 E1050224 */  addiu      $v0, $zero, 0x5E1
     /* 21ED58 0031EBD8 30002426 */  addiu      $a0, $s1, 0x30
@@ -601,7 +601,7 @@ glabel func_0031E3A0
     /* 21EDAC 0031EC2C 4843023C */  lui        $v0, (0x43480000 >> 16)
     /* 21EDB0 0031EC30 2D280002 */  daddu      $a1, $s0, $zero
     /* 21EDB4 0031EC34 00608244 */  mtc1       $v0, $f12
-    /* 21EDB8 0031EC38 A8AE0F0C */  jal        func_003EBAA0
+    /* 21EDB8 0031EC38 A8AE0F0C */  jal        __ct__12CEventDangerFP7CEntityf
     /* 21EDBC 0031EC3C 5000A427 */   addiu     $a0, $sp, 0x50
     /* 21EDC0 0031EC40 8F030224 */  addiu      $v0, $zero, 0x38F
     /* 21EDC4 0031EC44 5000A527 */  addiu      $a1, $sp, 0x50
@@ -628,7 +628,7 @@ glabel func_0031E3A0
     /* 21EE10 0031EC90 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 21EE14 0031EC94 F400A627 */  addiu      $a2, $sp, 0xF4
     /* 21EE18 0031EC98 F000A727 */  addiu      $a3, $sp, 0xF0
-    /* 21EE1C 0031EC9C 1C770C0C */  jal        func_0031DC70
+    /* 21EE1C 0031EC9C 1C770C0C */  jal        FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb
     /* 21EE20 0031ECA0 2D402002 */   daddu     $t0, $s1, $zero
     /* 21EE24 0031ECA4 E09E050C */  jal        func_00167B80
     /* 21EE28 0031ECA8 700A0424 */   addiu     $a0, $zero, 0xA70

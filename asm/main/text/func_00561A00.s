@@ -10,7 +10,7 @@
 nonmatching func_00561A00, 0x8
 
 glabel func_00561A00
-    /* 461B80 00561A00 88861508 */  j          func_00561A20
+    /* 461B80 00561A00 88861508 */  j          CanPedSayGlobalContext__23CAEPedSpeechAudioEntityFs
     /* 461B84 00561A04 A8000524 */   addiu     $a1, $zero, 0xA8
 endlabel func_00561A00
     /* 461B88 00561A08 00000000 */  nop

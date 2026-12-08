@@ -66,7 +66,7 @@ glabel func_004B1FC0
     /* 3B2210 004B2090 00000000 */   nop
     /* 3B2214 004B2094 B800B28F */  lw         $s2, 0xB8($sp)
     /* 3B2218 004B2098 BC00B38F */  lw         $s3, 0xBC($sp)
-    /* 3B221C 004B209C 94780F0C */  jal        func_003DE250
+    /* 3B221C 004B209C 94780F0C */  jal        __ct__6CEventFv
     /* 3B2220 004B20A0 9000A427 */   addiu     $a0, $sp, 0x90
     /* 3B2224 004B20A4 6600023C */  lui        $v0, %hi(D_006621F0)
     /* 3B2228 004B20A8 9C00B3AF */  sw         $s3, 0x9C($sp)
@@ -84,7 +84,7 @@ glabel func_004B1FC0
     /* 3B2258 004B20D8 9000A427 */  addiu      $a0, $sp, 0x90
     /* 3B225C 004B20DC F0214224 */  addiu      $v0, $v0, %lo(D_006621F0)
     /* 3B2260 004B20E0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3B2264 004B20E4 9C780F0C */  jal        func_003DE270
+    /* 3B2264 004B20E4 9C780F0C */  jal        __dt__6CEventFv
     /* 3B2268 004B20E8 9000A2AF */   sw        $v0, 0x90($sp)
     /* 3B226C 004B20EC 43000010 */  b          .L004B21FC
     /* 3B2270 004B20F0 BC00A38F */   lw        $v1, 0xBC($sp)
@@ -135,7 +135,7 @@ glabel func_004B1FC0
     /* 3B231C 004B219C 300020A2 */  sb         $zero, 0x30($s1)
     /* 3B2320 004B21A0 B800B28F */  lw         $s2, 0xB8($sp)
     /* 3B2324 004B21A4 BC00B38F */  lw         $s3, 0xBC($sp)
-    /* 3B2328 004B21A8 94780F0C */  jal        func_003DE250
+    /* 3B2328 004B21A8 94780F0C */  jal        __ct__6CEventFv
     /* 3B232C 004B21AC 7000A427 */   addiu     $a0, $sp, 0x70
     /* 3B2330 004B21B0 6600023C */  lui        $v0, %hi(D_006621F0)
     /* 3B2334 004B21B4 7C00B3AF */  sw         $s3, 0x7C($sp)
@@ -153,7 +153,7 @@ glabel func_004B1FC0
     /* 3B2364 004B21E4 7000A427 */  addiu      $a0, $sp, 0x70
     /* 3B2368 004B21E8 F0214224 */  addiu      $v0, $v0, %lo(D_006621F0)
     /* 3B236C 004B21EC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3B2370 004B21F0 9C780F0C */  jal        func_003DE270
+    /* 3B2370 004B21F0 9C780F0C */  jal        __dt__6CEventFv
     /* 3B2374 004B21F4 7000A2AF */   sw        $v0, 0x70($sp)
   .L004B21F8:
     /* 3B2378 004B21F8 BC00A38F */  lw         $v1, 0xBC($sp)

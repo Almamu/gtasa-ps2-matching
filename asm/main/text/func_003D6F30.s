@@ -33,7 +33,7 @@ glabel func_003D6F30
     /* 2D70F8 003D6F78 23104300 */  subu       $v0, $v0, $v1
     /* 2D70FC 003D6F7C 0D0002A2 */  sb         $v0, 0xD($s0)
     /* 2D7100 003D6F80 1C00048E */  lw         $a0, 0x1C($s0)
-    /* 2D7104 003D6F84 F8E50D0C */  jal        func_003797E0
+    /* 2D7104 003D6F84 F8E50D0C */  jal        RpAtomicDestroy
     /* 2D7108 003D6F88 0400918C */   lw        $s1, 0x4($a0)
     /* 2D710C 003D6F8C C4FE0C0C */  jal        RwFrameDestroy
     /* 2D7110 003D6F90 2D202002 */   daddu     $a0, $s1, $zero

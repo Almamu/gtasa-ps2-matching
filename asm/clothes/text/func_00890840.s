@@ -61,7 +61,7 @@ glabel func_00890840
     /* 2F78 008908F8 48000824 */   addiu     $t0, $zero, 0x48
     /* 2F7C 008908FC 00000000 */  nop
   .L00890900:
-    /* 2F80 00890900 300F0B0C */  jal        func_002C3CC0
+    /* 2F80 00890900 300F0B0C */  jal        LoadRequestedModels__10CStreamingFv
     /* 2F84 00890904 B800B1AF */   sw        $s1, 0xB8($sp)
     /* 2F88 00890908 04001124 */  addiu      $s1, $zero, 0x4
     /* 2F8C 0089090C 10007026 */  addiu      $s0, $s3, 0x10
@@ -138,7 +138,7 @@ glabel func_00890840
     /* 3090 00890A10 48000824 */   addiu     $t0, $zero, 0x48
     /* 3094 00890A14 00000000 */  nop
   .L00890A18:
-    /* 3098 00890A18 300F0B0C */  jal        func_002C3CC0
+    /* 3098 00890A18 300F0B0C */  jal        LoadRequestedModels__10CStreamingFv
     /* 309C 00890A1C B800B1AF */   sw        $s1, 0xB8($sp)
     /* 30A0 00890A20 640F838F */  lw         $v1, 0xF64($gp) /* Failed to symbolize address 0x0066C154 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 30A4 00890A24 BC00A48F */  lw         $a0, 0xBC($sp)
@@ -251,7 +251,7 @@ glabel func_00890840
     /* 3238 00890BB8 48000824 */   addiu     $t0, $zero, 0x48
     /* 323C 00890BBC 00000000 */  nop
   .L00890BC0:
-    /* 3240 00890BC0 300F0B0C */  jal        func_002C3CC0
+    /* 3240 00890BC0 300F0B0C */  jal        LoadRequestedModels__10CStreamingFv
     /* 3244 00890BC4 B800B1AF */   sw        $s1, 0xB8($sp)
     /* 3248 00890BC8 640F838F */  lw         $v1, 0xF64($gp) /* Failed to symbolize address 0x0066C154 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 324C 00890BCC B000A48F */  lw         $a0, 0xB0($sp)
@@ -402,7 +402,7 @@ glabel func_00890840
     /* 3468 00890DE8 48000824 */   addiu     $t0, $zero, 0x48
     /* 346C 00890DEC 00000000 */  nop
   .L00890DF0:
-    /* 3470 00890DF0 300F0B0C */  jal        func_002C3CC0
+    /* 3470 00890DF0 300F0B0C */  jal        LoadRequestedModels__10CStreamingFv
     /* 3474 00890DF4 00000000 */   nop
     /* 3478 00890DF8 640F838F */  lw         $v1, 0xF64($gp) /* Failed to symbolize address 0x0066C154 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 347C 00890DFC AC00A48F */  lw         $a0, 0xAC($sp)

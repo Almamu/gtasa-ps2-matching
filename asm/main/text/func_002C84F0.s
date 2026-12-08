@@ -13,7 +13,7 @@ glabel func_002C84F0
     /* 1C8670 002C84F0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1C8674 002C84F4 07000424 */  addiu      $a0, $zero, 0x7
     /* 1C8678 002C84F8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1C867C 002C84FC 44050B0C */  jal        func_002C1510
+    /* 1C867C 002C84FC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C8680 002C8500 08000524 */   addiu     $a1, $zero, 0x8
     /* 1C8684 002C8504 F4210B0C */  jal        func_002C87D0
     /* 1C8688 002C8508 01000424 */   addiu     $a0, $zero, 0x1

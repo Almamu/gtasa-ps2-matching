@@ -1328,9 +1328,9 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F604 0012F484 2D200002 */   daddu     $a0, $s0, $zero
   .L0012F488:
     /* 2F608 0012F488 05008012 */  beqz       $s4, .L0012F4A0
-    /* 2F60C 0012F48C 8400043C */   lui       $a0, %hi(D_00840600)
+    /* 2F60C 0012F48C 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 2F610 0012F490 1B000524 */  addiu      $a1, $zero, 0x1B
-    /* 2F614 0012F494 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 2F614 0012F494 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 2F618 0012F498 4410120C */  jal        func_00484110
     /* 2F61C 0012F49C 2D308002 */   daddu     $a2, $s4, $zero
   .L0012F4A0:
@@ -1532,7 +1532,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F8FC 0012F77C 0800C1E4 */  swc1       $f1, 0x8($a2)
     /* 2F900 0012F780 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2F904 0012F784 B800A1C7 */  lwc1       $f1, 0xB8($sp)
-    /* 2F908 0012F788 1801858F */  lw         $a1, %gp_rel(D_0066B308)($gp)
+    /* 2F908 0012F788 1801858F */  lw         $a1, %gp_rel(gpShadowHeliTex)($gp)
     /* 2F90C 0012F78C 00608344 */  mtc1       $v1, $f12
     /* 2F910 0012F790 30750B24 */  addiu      $t3, $zero, 0x7530
     /* 2F914 0012F794 00888244 */  mtc1       $v0, $f17
@@ -1610,7 +1610,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2FA20 0012F8A0 8801AFC7 */  lwc1       $f15, 0x188($sp)
     /* 2FA24 0012F8A4 6469080C */  jal        func_0021A590
     /* 2FA28 0012F8A8 06A30046 */   mov.s     $f12, $f20
-    /* 2FA2C 0012F8AC D823090C */  jal        func_00248F60
+    /* 2FA2C 0012F8AC D823090C */  jal        GetPad__4CPadFi
     /* 2FA30 0012F8B0 2D200000 */   daddu     $a0, $zero, $zero
     /* 2FA34 0012F8B4 8001ACC7 */  lwc1       $f12, 0x180($sp)
     /* 2FA38 0012F8B8 2D204000 */  daddu      $a0, $v0, $zero
@@ -1623,7 +1623,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2FA54 0012F8D4 00000000 */   nop
     /* 2FA58 0012F8D8 0B004010 */  beqz       $v0, .L0012F908
     /* 2FA5C 0012F8DC 01000424 */   addiu     $a0, $zero, 0x1
-    /* 2FA60 0012F8E0 D823090C */  jal        func_00248F60
+    /* 2FA60 0012F8E0 D823090C */  jal        GetPad__4CPadFi
     /* 2FA64 0012F8E4 00000000 */   nop
     /* 2FA68 0012F8E8 8001ACC7 */  lwc1       $f12, 0x180($sp)
     /* 2FA6C 0012F8EC 2D204000 */  daddu      $a0, $v0, $zero

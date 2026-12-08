@@ -11,7 +11,7 @@ nonmatching func_00581590, 0xC
 
 glabel func_00581590
     /* 481710 00581590 8800043C */  lui        $a0, %hi(D_00880360)
-    /* 481714 00581594 D0661508 */  j          func_00559B40
+    /* 481714 00581594 D0661508 */  j          GetAmbienceTrackStatus__23CAEAmbienceTrackManagerFv
     /* 481718 00581598 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
 endlabel func_00581590
     /* 48171C 0058159C 00000000 */  nop

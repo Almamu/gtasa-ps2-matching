@@ -393,7 +393,7 @@ glabel func_00401EA0
     /* 3025BC 0040243C 04002426 */   addiu     $a0, $s1, 0x4
   .L00402440:
     /* 3025C0 00402440 1400308E */  lw         $s0, 0x14($s1)
-    /* 3025C4 00402444 D4CA080C */  jal        func_00232B50
+    /* 3025C4 00402444 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 3025C8 00402448 2D202002 */   daddu     $a0, $s1, $zero
     /* 3025CC 0040244C 8400053C */  lui        $a1, %hi(m_sStrikeColModel__16CTaskSimpleFight)
     /* 3025D0 00402450 7200083C */  lui        $t0, %hi(D_00727680)
@@ -455,7 +455,7 @@ glabel func_00401EA0
     /* 3026A4 00402524 0002A0AF */  sw         $zero, 0x200($sp)
     /* 3026A8 00402528 2D200002 */  daddu      $a0, $s0, $zero
     /* 3026AC 0040252C 0402A0AF */  sw         $zero, 0x204($sp)
-    /* 3026B0 00402530 987B0F0C */  jal        func_003DEE60
+    /* 3026B0 00402530 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 3026B4 00402534 0802A0AF */   sw        $zero, 0x208($sp)
     /* 3026B8 00402538 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 3026BC 0040253C 2042043C */  lui        $a0, (0x42200000 >> 16)
@@ -517,7 +517,7 @@ glabel func_00401EA0
     /* 30278C 0040260C 00000000 */   nop
   .L00402610:
     /* 302790 00402610 1001A427 */  addiu      $a0, $sp, 0x110
-    /* 302794 00402614 AC7B0F0C */  jal        func_003DEEB0
+    /* 302794 00402614 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 302798 00402618 2D280000 */   daddu     $a1, $zero, $zero
   .L0040261C:
     /* 30279C 0040261C 24008382 */  lb         $v1, 0x24($s4)

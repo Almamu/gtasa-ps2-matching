@@ -23,7 +23,7 @@ glabel func_00320E50
     /* 220FF8 00320E78 0B000424 */  addiu      $a0, $zero, 0xB
     /* 220FFC 00320E7C 09F84000 */  jalr       $v0
     /* 221000 00320E80 02000524 */   addiu     $a1, $zero, 0x2
-    /* 221004 00320E84 2401838F */  lw         $v1, %gp_rel(D_0066B314)($gp)
+    /* 221004 00320E84 2401838F */  lw         $v1, %gp_rel(gpShadowExplosionTex)($gp)
     /* 221008 00320E88 0000028E */  lw         $v0, 0x0($s0)
     /* 22100C 00320E8C 0000658C */  lw         $a1, 0x0($v1)
     /* 221010 00320E90 09F84000 */  jalr       $v0

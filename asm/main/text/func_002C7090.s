@@ -101,9 +101,9 @@ glabel func_002C7090
     /* 1C734C 002C71CC 00000000 */  nop
   .L002C71D0:
     /* 1C7350 002C71D0 640F878F */  lw         $a3, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
-    /* 1C7354 002C71D4 8000083C */  lui        $t0, %hi(D_007FE820)
+    /* 1C7354 002C71D4 8000083C */  lui        $t0, %hi(ms_channel__10CStreaming)
     /* 1C7358 002C71D8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1C735C 002C71DC 20E80825 */  addiu      $t0, $t0, %lo(D_007FE820)
+    /* 1C735C 002C71DC 20E80825 */  addiu      $t0, $t0, %lo(ms_channel__10CStreaming)
     /* 1C7360 002C71E0 0400E624 */  addiu      $a2, $a3, 0x4
     /* 1C7364 002C71E4 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 1C7368 002C71E8 FFFF0324 */  addiu      $v1, $zero, -0x1

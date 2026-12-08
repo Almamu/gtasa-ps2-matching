@@ -126,7 +126,7 @@ glabel func_00408DB0
     /* 3090C8 00408F48 000042E4 */  swc1       $f2, 0x0($v0)
     /* 3090CC 00408F4C 040041E4 */  swc1       $f1, 0x4($v0)
     /* 3090D0 00408F50 080040E4 */  swc1       $f0, 0x8($v0)
-    /* 3090D4 00408F54 2043040C */  jal        func_00110C80
+    /* 3090D4 00408F54 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3090D8 00408F58 1800248E */   lw        $a0, 0x18($s1)
     /* 3090DC 00408F5C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3090E0 00408F60 D804228E */  lw         $v0, 0x4D8($s1)

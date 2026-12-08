@@ -28,7 +28,7 @@ glabel func_004D9EF0
     /* 3DA0AC 004D9F2C 2DA0C000 */   daddu     $s4, $a2, $zero
   .L004D9F30:
     /* 3DA0B0 004D9F30 0000308E */  lw         $s0, 0x0($s1)
-    /* 3DA0B4 004D9F34 DC9D090C */  jal        func_00267770
+    /* 3DA0B4 004D9F34 DC9D090C */  jal        __nw__18CPtrNodeSingleLinkFUi
     /* 3DA0B8 004D9F38 08000424 */   addiu     $a0, $zero, 0x8
     /* 3DA0BC 004D9F3C 02004010 */  beqz       $v0, .L004D9F48
     /* 3DA0C0 004D9F40 00000000 */   nop
@@ -66,7 +66,7 @@ glabel func_004D9EF0
     /* 3DA134 004D9FB4 00000000 */  nop
   .L004D9FB8:
     /* 3DA138 004D9FB8 0000308E */  lw         $s0, 0x0($s1)
-    /* 3DA13C 004D9FBC DC9D090C */  jal        func_00267770
+    /* 3DA13C 004D9FBC DC9D090C */  jal        __nw__18CPtrNodeSingleLinkFUi
     /* 3DA140 004D9FC0 08000424 */   addiu     $a0, $zero, 0x8
     /* 3DA144 004D9FC4 02004010 */  beqz       $v0, .L004D9FD0
     /* 3DA148 004D9FC8 00000000 */   nop
@@ -104,7 +104,7 @@ glabel func_004D9EF0
     /* 3DA1BC 004DA03C 00000000 */  nop
   .L004DA040:
     /* 3DA1C0 004DA040 0000308E */  lw         $s0, 0x0($s1)
-    /* 3DA1C4 004DA044 DC9D090C */  jal        func_00267770
+    /* 3DA1C4 004DA044 DC9D090C */  jal        __nw__18CPtrNodeSingleLinkFUi
     /* 3DA1C8 004DA048 08000424 */   addiu     $a0, $zero, 0x8
     /* 3DA1CC 004DA04C 02004010 */  beqz       $v0, .L004DA058
     /* 3DA1D0 004DA050 00000000 */   nop
@@ -142,7 +142,7 @@ glabel func_004D9EF0
     /* 3DA244 004DA0C4 00000000 */  nop
   .L004DA0C8:
     /* 3DA248 004DA0C8 0000308E */  lw         $s0, 0x0($s1)
-    /* 3DA24C 004DA0CC DC9D090C */  jal        func_00267770
+    /* 3DA24C 004DA0CC DC9D090C */  jal        __nw__18CPtrNodeSingleLinkFUi
     /* 3DA250 004DA0D0 08000424 */   addiu     $a0, $zero, 0x8
     /* 3DA254 004DA0D4 02004010 */  beqz       $v0, .L004DA0E0
     /* 3DA258 004DA0D8 00000000 */   nop
@@ -180,7 +180,7 @@ glabel func_004D9EF0
     /* 3DA2CC 004DA14C 00000000 */  nop
   .L004DA150:
     /* 3DA2D0 004DA150 0000128E */  lw         $s2, 0x0($s0)
-    /* 3DA2D4 004DA154 DC9D090C */  jal        func_00267770
+    /* 3DA2D4 004DA154 DC9D090C */  jal        __nw__18CPtrNodeSingleLinkFUi
     /* 3DA2D8 004DA158 08000424 */   addiu     $a0, $zero, 0x8
     /* 3DA2DC 004DA15C 2D884000 */  daddu      $s1, $v0, $zero
     /* 3DA2E0 004DA160 03002012 */  beqz       $s1, .L004DA170
@@ -218,7 +218,7 @@ glabel func_004D9EF0
     /* 3DA350 004DA1D0 B467130C */  jal        func_004D9ED0
     /* 3DA354 004DA1D4 2D200002 */   daddu     $a0, $s0, $zero
     /* 3DA358 004DA1D8 2D884000 */  daddu      $s1, $v0, $zero
-    /* 3DA35C 004DA1DC DC9D090C */  jal        func_00267770
+    /* 3DA35C 004DA1DC DC9D090C */  jal        __nw__18CPtrNodeSingleLinkFUi
     /* 3DA360 004DA1E0 08000424 */   addiu     $a0, $zero, 0x8
     /* 3DA364 004DA1E4 04004010 */  beqz       $v0, .L004DA1F8
     /* 3DA368 004DA1E8 2D282002 */   daddu     $a1, $s1, $zero

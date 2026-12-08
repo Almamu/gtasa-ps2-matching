@@ -92,7 +92,7 @@ glabel func_0039E470
     /* 29E700 0039E580 F1FFA014 */  bnez       $a1, .L0039E548
     /* 29E704 0039E584 40008424 */   addiu     $a0, $a0, 0x40
   .L0039E588:
-    /* 29E708 0039E588 5CFE0C0C */  jal        func_0033F970
+    /* 29E708 0039E588 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 29E70C 0039E58C 2D200002 */   daddu     $a0, $s0, $zero
     /* 29E710 0039E590 2D200002 */  daddu      $a0, $s0, $zero
     /* 29E714 0039E594 D8E74526 */  addiu      $a1, $s2, %lo(func_0039E7D8)

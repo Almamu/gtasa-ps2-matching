@@ -436,7 +436,7 @@ glabel func_00499F50
     /* 39A728 0049A5A8 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 39A72C 0049A5AC 04006424 */   addiu     $a0, $v1, 0x4
   .L0049A5B0:
-    /* 39A730 0049A5B0 1CBD080C */  jal        func_0022F470
+    /* 39A730 0049A5B0 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 39A734 0049A5B4 5400048E */   lw        $a0, 0x54($s0)
     /* 39A738 0049A5B8 5000028E */  lw         $v0, 0x50($s0)
     /* 39A73C 0049A5BC 1400448C */  lw         $a0, 0x14($v0)
@@ -476,7 +476,7 @@ glabel func_00499F50
     /* 39A7C0 0049A640 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 39A7C4 0049A644 04006424 */   addiu     $a0, $v1, 0x4
   .L0049A648:
-    /* 39A7C8 0049A648 1CBD080C */  jal        func_0022F470
+    /* 39A7C8 0049A648 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 39A7CC 0049A64C 5000048E */   lw        $a0, 0x50($s0)
   .L0049A650:
     /* 39A7D0 0049A650 01002326 */  addiu      $v1, $s1, 0x1

@@ -109,7 +109,7 @@ glabel ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 33A90C 0043A78C 06000224 */  addiu      $v0, $zero, 0x6
     /* 33A910 0043A790 0C006214 */  bne        $v1, $v0, .L0043A7C4
     /* 33A914 0043A794 00000000 */   nop
-    /* 33A918 0043A798 80B1050C */  jal        func_0016C600
+    /* 33A918 0043A798 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 33A91C 0043A79C CC05048E */   lw        $a0, 0x5CC($s0)
     /* 33A920 0043A7A0 08004010 */  beqz       $v0, .L0043A7C4
     /* 33A924 0043A7A4 00000000 */   nop

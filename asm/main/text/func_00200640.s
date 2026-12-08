@@ -577,7 +577,7 @@ glabel func_00200640
   .L00200E68:
     /* 100FE8 00200E68 0000A0FF */  sd         $zero, 0x0($sp)
     /* 100FEC 00200E6C 00608244 */  mtc1       $v0, $f12
-    /* 100FF0 00200E70 2401868F */  lw         $a2, %gp_rel(D_0066B314)($gp)
+    /* 100FF0 00200E70 2401868F */  lw         $a2, %gp_rel(gpShadowExplosionTex)($gp)
     /* 100FF4 00200E74 00688044 */  mtc1       $zero, $f13
     /* 100FF8 00200E78 2D208002 */  daddu      $a0, $s4, $zero
     /* 100FFC 00200E7C 00C1023C */  lui        $v0, (0xC1000000 >> 16)

@@ -143,6 +143,22 @@ typedef RwTexture *(*RwTextureCallBackRead)(const RwChar *name, const RwChar *ma
 typedef RwTexture *(*RwTextureCallBackFind)(const RwChar *name);
 RwBool RwTextureSetFindCallBack(RwTextureCallBackFind fpCallBack);
 RwTextureCallBackFind RwTextureGetFindCallBack(void);
+RwBool RwTextureSetReadCallBack(RwTextureCallBackRead fpCallBack);
+RwTextureCallBackRead RwTextureGetReadCallBack(void);
+extern const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict, RwStream *stream);
+extern RwUInt32 RwRGBAToPixel(RwRGBA *rgbIn, RwInt32 rasterFormat);
+extern RwRGBA *RwRGBASetFromPixel(RwRGBA *rgbOut, RwUInt32 pixelValue, RwInt32 rasterFormat);
+extern RwUInt8 *RwRasterLockPalette(RwRaster *raster, RwInt32 lockMode);
+extern RwRaster *RwRasterUnlockPalette(RwRaster *raster);
+extern RwImage *RwImageMakeMask(RwImage *image);
+extern RwImage *RwImageSetPixels(RwImage *image, RwUInt8 *pixels);
+extern RwImage *RwImageFindRasterFormat(RwImage *ipImage, RwInt32 nRasterType, RwInt32 *npWidth, RwInt32 *npHeight,
+                                        RwInt32 *npDepth, RwInt32 *npFormat);
+extern RwImage *RwImageApplyMask(RwImage *image, const RwImage *mask);
+extern RwStream *_rwStreamInitialize(RwStream *stream, RwBool rwOwned, RwStreamType type,
+                                     RwStreamAccessType accessType, const void *pData);
+/* UNVERIFIED for the PS2 driver: RenderWare's generic packing, alpha in the top byte */
+#define RWRGBALONG(r, g, b, a) ((RwUInt32)(((a) << 24) | ((r) << 16) | ((g) << 8) | (b)))
 
 #define rwTEXTUREFILTERMODEMASK 0x000000FF
 #define rwTEXTUREADDRESSINGUMASK 0x00000F00
@@ -522,6 +538,8 @@ extern RwInt32 RwFrameCount(RwFrame *frame);
 extern RwBool RwFrameDirty(const RwFrame *frame);
 extern RwInt32 RwFrameRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                      RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwFrame *_rwFrameCloneAndLinkClones(RwFrame *root);
+extern RwFrame *_rwFramePurgeClone(RwFrame *root);
 extern RwInt32 RwFrameRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
                                            RwPluginDataChunkWriteCallBack writeCB,
                                            RwPluginDataChunkGetSizeCallBack getSizeCB);

@@ -42,7 +42,7 @@ glabel func_0089A0E0
     /* C7D4 0089A154 21304100 */   addu      $a2, $v0, $at
     /* C7D8 0089A158 046A220C */  jal        func_0089A810
     /* C7DC 0089A15C 00000000 */   nop
-    /* C7E0 0089A160 D823090C */  jal        func_00248F60
+    /* C7E0 0089A160 D823090C */  jal        GetPad__4CPadFi
     /* C7E4 0089A164 2D200000 */   daddu     $a0, $zero, $zero
     /* C7E8 0089A168 2D204000 */  daddu      $a0, $v0, $zero
     /* C7EC 0089A16C 2D280000 */  daddu      $a1, $zero, $zero

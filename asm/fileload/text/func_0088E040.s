@@ -24,7 +24,7 @@ glabel func_0088E040
     /* 6EC 0088E06C 2D200002 */   daddu     $a0, $s0, $zero
     /* 6F0 0088E070 16000524 */  addiu      $a1, $zero, 0x16
     /* 6F4 0088E074 2D300000 */  daddu      $a2, $zero, $zero
-    /* 6F8 0088E078 B2CA0C0C */  jal        func_00332AC8
+    /* 6F8 0088E078 B2CA0C0C */  jal        RwStreamFindChunk
     /* 6FC 0088E07C 2D380000 */   daddu     $a3, $zero, $zero
     /* 700 0088E080 05004010 */  beqz       $v0, .L0088E098
     /* 704 0088E084 2D200002 */   daddu     $a0, $s0, $zero
@@ -40,7 +40,7 @@ glabel func_0088E040
   .L0088E0A8:
     /* 728 0088E0A8 05002016 */  bnez       $s1, .L0088E0C0
     /* 72C 0088E0AC 00000000 */   nop
-    /* 730 0088E0B0 E8180D0C */  jal        func_003463A0
+    /* 730 0088E0B0 E8180D0C */  jal        RwTexDictionaryCreate
     /* 734 0088E0B4 00000000 */   nop
     /* 738 0088E0B8 2D884000 */  daddu      $s1, $v0, $zero
     /* 73C 0088E0BC 00000000 */  nop

@@ -156,7 +156,7 @@ glabel func_002CC2B0
     /* 1CC654 002CC4D4 04001026 */   addiu     $s0, $s0, 0x4
     /* 1CC658 002CC4D8 07000424 */  addiu      $a0, $zero, 0x7
     /* 1CC65C 002CC4DC 08000524 */  addiu      $a1, $zero, 0x8
-    /* 1CC660 002CC4E0 44050B0C */  jal        func_002C1510
+    /* 1CC660 002CC4E0 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1CC664 002CC4E4 280D80AF */   sw        $zero, %gp_rel(D_0066BF18)($gp)
     /* 1CC668 002CC4E8 6000123C */  lui        $s2, %hi(m_TranslationArray__11CPopulation)
     /* 1CC66C 002CC4EC 2D800000 */  daddu      $s0, $zero, $zero

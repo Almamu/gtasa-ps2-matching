@@ -100,7 +100,7 @@ glabel func_002D1990
     /* 1D1C58 002D1AD8 00000000 */   nop
     /* 1D1C5C 002D1ADC 00000000 */  nop
   .L002D1AE0:
-    /* 1D1C60 002D1AE0 204A0B0C */  jal        func_002D2880
+    /* 1D1C60 002D1AE0 204A0B0C */  jal        CheckDamagedWeaponType__7CDarkelFii
     /* 1D1C64 002D1AE4 2D206002 */   daddu     $a0, $s3, $zero
     /* 1D1C68 002D1AE8 03004010 */  beqz       $v0, .L002D1AF8
     /* 1D1C6C 002D1AEC 00000000 */   nop

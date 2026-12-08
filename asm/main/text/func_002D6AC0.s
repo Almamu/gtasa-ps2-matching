@@ -13,7 +13,7 @@ glabel CheckForStatsMessage__6CStatsFv
     /* 1D6C40 002D6AC0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1D6C44 002D6AC4 2D200000 */  daddu      $a0, $zero, $zero
     /* 1D6C48 002D6AC8 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 1D6C4C 002D6ACC D823090C */  jal        func_00248F60
+    /* 1D6C4C 002D6ACC D823090C */  jal        GetPad__4CPadFi
     /* 1D6C50 002D6AD0 0000B07F */   sq        $s0, 0x0($sp)
     /* 1D6C54 002D6AD4 77004390 */  lbu        $v1, 0x77($v0)
     /* 1D6C58 002D6AD8 6C006014 */  bnez       $v1, .L002D6C8C

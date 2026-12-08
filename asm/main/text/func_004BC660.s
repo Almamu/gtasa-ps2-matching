@@ -352,7 +352,7 @@ glabel func_004BC660
     /* 3BCCDC 004BCB5C C400A3E7 */  swc1       $f3, 0xC4($sp)
     /* 3BCCE0 004BCB60 C000A2E7 */  swc1       $f2, 0xC0($sp)
     /* 3BCCE4 004BCB64 2401A1E7 */  swc1       $f1, 0x124($sp)
-    /* 3BCCE8 004BCB68 7C81080C */  jal        func_002205F0
+    /* 3BCCE8 004BCB68 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 3BCCEC 004BCB6C 2001A0E7 */   swc1      $f0, 0x120($sp)
     /* 3BCCF0 004BCB70 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 3BCCF4 004BCB74 2001A527 */  addiu      $a1, $sp, 0x120
@@ -380,7 +380,7 @@ glabel func_004BC660
     /* 3BCD48 004BCBC8 101482A3 */  sb         $v0, %gp_rel(D_0066C600)($gp)
     /* 3BCD4C 004BCBCC 00000000 */  nop
   .L004BCBD0:
-    /* 3BCD50 004BCBD0 D823090C */  jal        func_00248F60
+    /* 3BCD50 004BCBD0 D823090C */  jal        GetPad__4CPadFi
     /* 3BCD54 004BCBD4 2D200000 */   daddu     $a0, $zero, $zero
     /* 3BCD58 004BCBD8 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 3BCD5C 004BCBDC 08006334 */  ori        $v1, $v1, 0x8

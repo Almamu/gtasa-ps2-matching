@@ -16,6 +16,6 @@ glabel SetComponentAtomicAlpha__8CVehicleFP8RpAtomici
     /* 7402C 00173EAC 903EA524 */  addiu      $a1, $a1, %lo(func_00173E90)
     /* 74030 00173EB0 0800828C */  lw         $v0, 0x8($a0)
     /* 74034 00173EB4 40004234 */  ori        $v0, $v0, 0x40
-    /* 74038 00173EB8 FEF10D08 */  j          func_0037C7F8
+    /* 74038 00173EB8 FEF10D08 */  j          RpGeometryForAllMaterials
     /* 7403C 00173EBC 080082AC */   sw        $v0, 0x8($a0)
 endlabel SetComponentAtomicAlpha__8CVehicleFP8RpAtomici

@@ -33,7 +33,7 @@ glabel func_001F1B60
     /* F1D24 001F1BA4 00000000 */  nop
   .L001F1BA8:
     /* F1D28 001F1BA8 F54BC424 */  addiu      $a0, $a2, 0x4BF5
-    /* F1D2C 001F1BAC 44050B08 */  j          func_002C1510
+    /* F1D2C 001F1BAC 44050B08 */  j          RequestModel__10CStreamingFii
     /* F1D30 001F1BB0 30000524 */   addiu     $a1, $zero, 0x30
 endlabel func_001F1B60
     /* F1D34 001F1BB4 00000000 */  nop

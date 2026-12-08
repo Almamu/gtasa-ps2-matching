@@ -12,22 +12,22 @@ nonmatching func_002F9D10, 0x4C
 glabel func_002F9D10
     /* 1F9E90 002F9D10 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1F9E94 002F9D14 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1F9E98 002F9D18 300F848F */  lw         $a0, %gp_rel(D_0066C120)($gp)
+    /* 1F9E98 002F9D18 300F848F */  lw         $a0, %gp_rel(pBuffer__8CMirrors)($gp)
     /* 1F9E9C 002F9D1C 04008010 */  beqz       $a0, .L002F9D30
     /* 1F9EA0 002F9D20 00000000 */   nop
-    /* 1F9EA4 002F9D24 E40B0D0C */  jal        func_00342F90
+    /* 1F9EA4 002F9D24 E40B0D0C */  jal        RwRasterDestroy
     /* 1F9EA8 002F9D28 00000000 */   nop
-    /* 1F9EAC 002F9D2C 300F80AF */  sw         $zero, %gp_rel(D_0066C120)($gp)
+    /* 1F9EAC 002F9D2C 300F80AF */  sw         $zero, %gp_rel(pBuffer__8CMirrors)($gp)
   .L002F9D30:
-    /* 1F9EB0 002F9D30 340F848F */  lw         $a0, %gp_rel(D_0066C124)($gp)
+    /* 1F9EB0 002F9D30 340F848F */  lw         $a0, %gp_rel(pZBuffer__8CMirrors)($gp)
     /* 1F9EB4 002F9D34 04008010 */  beqz       $a0, .L002F9D48
     /* 1F9EB8 002F9D38 00000000 */   nop
-    /* 1F9EBC 002F9D3C E40B0D0C */  jal        func_00342F90
+    /* 1F9EBC 002F9D3C E40B0D0C */  jal        RwRasterDestroy
     /* 1F9EC0 002F9D40 00000000 */   nop
-    /* 1F9EC4 002F9D44 340F80AF */  sw         $zero, %gp_rel(D_0066C124)($gp)
+    /* 1F9EC4 002F9D44 340F80AF */  sw         $zero, %gp_rel(pZBuffer__8CMirrors)($gp)
   .L002F9D48:
-    /* 1F9EC8 002F9D48 3C0F80AF */  sw         $zero, %gp_rel(D_0066C12C)($gp)
-    /* 1F9ECC 002F9D4C 400F80AF */  sw         $zero, %gp_rel(D_0066C130)($gp)
+    /* 1F9EC8 002F9D48 3C0F80AF */  sw         $zero, %gp_rel(TypeOfMirror__8CMirrors)($gp)
+    /* 1F9ECC 002F9D4C 400F80AF */  sw         $zero, %gp_rel(MirrorFlags__8CMirrors)($gp)
     /* 1F9ED0 002F9D50 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1F9ED4 002F9D54 0800E003 */  jr         $ra
     /* 1F9ED8 002F9D58 1000BD27 */   addiu     $sp, $sp, 0x10

@@ -39,14 +39,14 @@ glabel func_00167F50
     /* 68138 00167FB8 04004010 */  beqz       $v0, .L00167FCC
     /* 6813C 00167FBC 00000000 */   nop
     /* 68140 00167FC0 D80520AE */  sw         $zero, 0x5D8($s1)
-    /* 68144 00167FC4 8C050C0C */  jal        func_00301630
+    /* 68144 00167FC4 8C050C0C */  jal        RemoveRef__9CTxdStoreFi
     /* 68148 00167FC8 D4052486 */   lh        $a0, 0x5D4($s1)
   .L00167FCC:
     /* 6814C 00167FCC D6052386 */  lh         $v1, 0x5D6($s1)
     /* 68150 00167FD0 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 68154 00167FD4 D40523A6 */  sh         $v1, 0x5D4($s1)
     /* 68158 00167FD8 D60522A6 */  sh         $v0, 0x5D6($s1)
-    /* 6815C 00167FDC 78050C0C */  jal        func_003015E0
+    /* 6815C 00167FDC 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 68160 00167FE0 D4052486 */   lh        $a0, 0x5D4($s1)
     /* 68164 00167FE4 640F838F */  lw         $v1, %gp_rel(ms_pTxdPool__9CTxdStore)($gp)
     /* 68168 00167FE8 D4052486 */  lh         $a0, 0x5D4($s1)
@@ -78,7 +78,7 @@ glabel func_00167F50
     /* 681C8 00168048 0C000010 */  b          .L0016807C
     /* 681CC 0016804C 3C0422A2 */   sb        $v0, 0x43C($s1)
   .L00168050:
-    /* 681D0 00168050 44050B0C */  jal        func_002C1510
+    /* 681D0 00168050 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 681D4 00168054 00000000 */   nop
     /* 681D8 00168058 09000010 */  b          .L00168080
     /* 681DC 0016805C 3C042592 */   lbu       $a1, 0x43C($s1)

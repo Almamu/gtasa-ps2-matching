@@ -18,14 +18,14 @@ glabel func_0015EB90
     /* 5ED24 0015EBA4 2000B17F */  sq         $s1, 0x20($sp)
     /* 5ED28 0015EBA8 2C000424 */  addiu      $a0, $zero, 0x2C
     /* 5ED2C 0015EBAC 1000B07F */  sq         $s0, 0x10($sp)
-    /* 5ED30 0015EBB0 B0780F0C */  jal        func_003DE2C0
+    /* 5ED30 0015EBB0 B0780F0C */  jal        __nw__6CEventFUi
     /* 5ED34 0015EBB4 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 5ED38 0015EBB8 2B004010 */  beqz       $v0, .L0015EC68
     /* 5ED3C 0015EBBC 2D804000 */   daddu     $s0, $v0, $zero
     /* 5ED40 0015EBC0 1C00718E */  lw         $s1, 0x1C($s3)
     /* 5ED44 0015EBC4 180074C6 */  lwc1       $f20, 0x18($s3)
     /* 5ED48 0015EBC8 1400728E */  lw         $s2, 0x14($s3)
-    /* 5ED4C 0015EBCC 987B0F0C */  jal        func_003DEE60
+    /* 5ED4C 0015EBCC 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 5ED50 0015EBD0 2D200002 */   daddu     $a0, $s0, $zero
     /* 5ED54 0015EBD4 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 5ED58 0015EBD8 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)

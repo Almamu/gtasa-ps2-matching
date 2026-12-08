@@ -17,7 +17,7 @@ glabel func_00111DE0
     /* 11F70 00111DF0 D800828F */  lw         $v0, %gp_rel(D_0066B2C8)($gp)
     /* 11F74 00111DF4 2D808000 */  daddu      $s0, $a0, $zero
     /* 11F78 00111DF8 2128C200 */  addu       $a1, $a2, $v0
-    /* 11F7C 00111DFC 36DF0C0C */  jal        func_00337CD8
+    /* 11F7C 00111DFC 36DF0C0C */  jal        RwStreamWrite
     /* 11F80 00111E00 2D306000 */   daddu     $a2, $v1, $zero
     /* 11F84 00111E04 2D100002 */  daddu      $v0, $s0, $zero
     /* 11F88 00111E08 1000BFDF */  ld         $ra, 0x10($sp)

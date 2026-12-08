@@ -22,7 +22,7 @@ glabel func_0088F360
     /* 1A04 0088F384 6821A524 */  addiu      $a1, $a1, %lo(D_008A2168)
     /* 1A08 0088F388 20040C0C */  jal        func_00301080
     /* 1A0C 0088F38C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1A10 0088F390 78050C0C */  jal        func_003015E0
+    /* 1A10 0088F390 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 1A14 0088F394 2D200002 */   daddu     $a0, $s0, $zero
     /* 1A18 0088F398 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1A1C 0088F39C 00000000 */   nop

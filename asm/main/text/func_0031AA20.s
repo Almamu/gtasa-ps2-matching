@@ -886,7 +886,7 @@ glabel func_0031AA20
   .L0031B6F8:
     /* 21B878 0031B6F8 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 21B87C 0031B6FC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 21B880 0031B700 44B2050C */  jal        func_0016C910
+    /* 21B880 0031B700 44B2050C */  jal        HeightAboveCeiling__8CVehicleFf12eFlightModel
     /* 21B884 0031B704 2D282002 */   daddu     $a1, $s1, $zero
     /* 21B888 0031B708 00088044 */  mtc1       $zero, $f1
     /* 21B88C 0031B70C 00000000 */  nop
@@ -903,7 +903,7 @@ glabel func_0031AA20
   .L0031B734:
     /* 21B8B4 0031B734 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 21B8B8 0031B738 2D200002 */  daddu      $a0, $s0, $zero
-    /* 21B8BC 0031B73C 44B2050C */  jal        func_0016C910
+    /* 21B8BC 0031B73C 44B2050C */  jal        HeightAboveCeiling__8CVehicleFf12eFlightModel
     /* 21B8C0 0031B740 2D282002 */   daddu     $a1, $s1, $zero
     /* 21B8C4 0031B744 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 21B8C8 0031B748 00088244 */  mtc1       $v0, $f1
@@ -920,7 +920,7 @@ glabel func_0031AA20
   .L0031B770:
     /* 21B8F0 0031B770 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 21B8F4 0031B774 2D282002 */  daddu      $a1, $s1, $zero
-    /* 21B8F8 0031B778 44B2050C */  jal        func_0016C910
+    /* 21B8F8 0031B778 44B2050C */  jal        HeightAboveCeiling__8CVehicleFf12eFlightModel
     /* 21B8FC 0031B77C 2D200002 */   daddu     $a0, $s0, $zero
     /* 21B900 0031B780 C841033C */  lui        $v1, (0x41C80000 >> 16)
     /* 21B904 0031B784 00108344 */  mtc1       $v1, $f2

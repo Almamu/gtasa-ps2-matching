@@ -1414,7 +1414,7 @@ glabel func_001AA4A0
     /* ABA88 001AB908 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* ABA8C 001AB90C 04008426 */   addiu     $a0, $s4, 0x4
   .L001AB910:
-    /* ABA90 001AB910 1CBD080C */  jal        func_0022F470
+    /* ABA90 001AB910 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* ABA94 001AB914 2D208002 */   daddu     $a0, $s4, $zero
     /* ABA98 001AB918 D240150C */  jal        rand
     /* ABA9C 001AB91C 00000000 */   nop

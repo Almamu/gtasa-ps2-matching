@@ -44,7 +44,7 @@ glabel func_004119F0
     /* 311BE4 00411A64 06006210 */  beq        $v1, $v0, .L00411A80
     /* 311BE8 00411A68 00000000 */   nop
     /* 311BEC 00411A6C 414B8424 */  addiu      $a0, $a0, 0x4B41
-    /* 311BF0 00411A70 44050B0C */  jal        func_002C1510
+    /* 311BF0 00411A70 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 311BF4 00411A74 20000524 */   addiu     $a1, $zero, 0x20
     /* 311BF8 00411A78 85000010 */  b          .L00411C90
     /* 311BFC 00411A7C 2D100000 */   daddu     $v0, $zero, $zero

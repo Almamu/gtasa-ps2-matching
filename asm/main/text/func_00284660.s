@@ -56,7 +56,7 @@ glabel GetIsLineOfSightSectorListClear__6CWorldFR8CPtrListRC8CColLinebb
     /* 184884 00284704 04000426 */   addiu     $a0, $s0, 0x4
   .L00284708:
     /* 184888 00284708 1400158E */  lw         $s5, 0x14($s0)
-    /* 18488C 0028470C D4CA080C */  jal        func_00232B50
+    /* 18488C 0028470C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 184890 00284710 2D200002 */   daddu     $a0, $s0, $zero
     /* 184894 00284714 2D28A002 */  daddu      $a1, $s5, $zero
     /* 184898 00284718 2D208002 */  daddu      $a0, $s4, $zero

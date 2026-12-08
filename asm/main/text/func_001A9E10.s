@@ -421,7 +421,7 @@ glabel func_001A9E10
   .L001AA3E8:
     /* AA568 001AA3E8 1400028E */  lw         $v0, 0x14($s0)
     /* AA56C 001AA3EC 2D200002 */  daddu      $a0, $s0, $zero
-    /* AA570 001AA3F0 D4CA080C */  jal        func_00232B50
+    /* AA570 001AA3F0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* AA574 001AA3F4 B000A2AF */   sw        $v0, 0xB0($sp)
     /* AA578 001AA3F8 C000A48F */  lw         $a0, 0xC0($sp)
     /* AA57C 001AA3FC 6A00083C */  lui        $t0, %hi(D_006A2A70)

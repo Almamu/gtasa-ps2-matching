@@ -29,7 +29,7 @@ glabel func_0016BA90
     /* 6BC50 0016BAD0 2D380000 */   daddu     $a3, $zero, $zero
     /* 6BC54 0016BAD4 6000A427 */  addiu      $a0, $sp, 0x60
   .L0016BAD8:
-    /* 6BC58 0016BAD8 A4A50F0C */  jal        func_003E9690
+    /* 6BC58 0016BAD8 A4A50F0C */  jal        __ct__17CEventVehicleDiedFP8CVehicle
     /* 6BC5C 0016BADC 2D282002 */   daddu     $a1, $s1, $zero
     /* 6BC60 0016BAE0 6804228E */  lw         $v0, 0x468($s1)
     /* 6BC64 0016BAE4 6000A527 */  addiu      $a1, $sp, 0x60
@@ -60,7 +60,7 @@ glabel func_0016BA90
     /* 6BCC0 0016BB40 2D380000 */   daddu     $a3, $zero, $zero
     /* 6BCC4 0016BB44 4000A427 */  addiu      $a0, $sp, 0x40
   .L0016BB48:
-    /* 6BCC8 0016BB48 A4A50F0C */  jal        func_003E9690
+    /* 6BCC8 0016BB48 A4A50F0C */  jal        __ct__17CEventVehicleDiedFP8CVehicle
     /* 6BCCC 0016BB4C 2D282002 */   daddu     $a1, $s1, $zero
     /* 6BCD0 0016BB50 0000428E */  lw         $v0, 0x0($s2)
     /* 6BCD4 0016BB54 4000A527 */  addiu      $a1, $sp, 0x40

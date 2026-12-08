@@ -134,7 +134,7 @@ glabel func_004C6B70
     /* 3C6EB0 004C6D30 1C000010 */  b          .L004C6DA4
     /* 3C6EB4 004C6D34 480040E6 */   swc1      $f0, 0x48($s2)
   .L004C6D38:
-    /* 3C6EB8 004C6D38 2450080C */  jal        func_00214090
+    /* 3C6EB8 004C6D38 2450080C */  jal        Using3rdPersonMouseCam__4CCamFv
     /* 3C6EBC 004C6D3C A4E78424 */   addiu     $a0, $a0, %lo(D_006FE7A4)
     /* 3C6EC0 004C6D40 0F004010 */  beqz       $v0, .L004C6D80
     /* 3C6EC4 004C6D44 00000000 */   nop
@@ -213,7 +213,7 @@ glabel func_004C6B70
     /* 3C6FD8 004C6E58 000000AE */  sw         $zero, 0x0($s0)
     /* 3C6FDC 004C6E5C A800B127 */  addiu      $s1, $sp, 0xA8
     /* 3C6FE0 004C6E60 000020AE */  sw         $zero, 0x0($s1)
-    /* 3C6FE4 004C6E64 2043040C */  jal        func_00110C80
+    /* 3C6FE4 004C6E64 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3C6FE8 004C6E68 1800448E */   lw        $a0, 0x18($s2)
     /* 3C6FEC 004C6E6C 2D984000 */  daddu      $s3, $v0, $zero
     /* 3C6FF0 004C6E70 E404428E */  lw         $v0, 0x4E4($s2)
@@ -276,7 +276,7 @@ glabel func_004C6B70
     /* 3C70D4 004C6F54 00001646 */  add.s      $f0, $f0, $f22
     /* 3C70D8 004C6F58 000020E6 */  swc1       $f0, 0x0($s1)
     /* 3C70DC 004C6F5C D88381C7 */  lwc1       $f1, %gp_rel(D_006635C8)($gp)
-    /* 3C70E0 004C6F60 3001858F */  lw         $a1, %gp_rel(D_0066B320)($gp)
+    /* 3C70E0 004C6F60 3001858F */  lw         $a1, %gp_rel(gpBloodPoolTex)($gp)
     /* 3C70E4 004C6F64 9000A0C7 */  lwc1       $f0, 0x90($sp)
     /* 3C70E8 004C6F68 DC8384C7 */  lwc1       $f4, %gp_rel(D_006635CC)($gp)
     /* 3C70EC 004C6F6C 8400A3C7 */  lwc1       $f3, 0x84($sp)
@@ -293,7 +293,7 @@ glabel func_004C6B70
     /* 3C7118 004C6F98 A000A0AF */  sw         $zero, 0xA0($sp)
     /* 3C711C 004C6F9C 000000AE */  sw         $zero, 0x0($s0)
     /* 3C7120 004C6FA0 000020AE */  sw         $zero, 0x0($s1)
-    /* 3C7124 004C6FA4 2043040C */  jal        func_00110C80
+    /* 3C7124 004C6FA4 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 3C7128 004C6FA8 1800448E */   lw        $a0, 0x18($s2)
     /* 3C712C 004C6FAC 2D984000 */  daddu      $s3, $v0, $zero
     /* 3C7130 004C6FB0 E804428E */  lw         $v0, 0x4E8($s2)
@@ -336,7 +336,7 @@ glabel func_004C6B70
     /* 3C71C4 004C7044 000020C6 */  lwc1       $f0, 0x0($s1)
     /* 3C71C8 004C7048 00001646 */  add.s      $f0, $f0, $f22
     /* 3C71CC 004C704C 000020E6 */  swc1       $f0, 0x0($s1)
-    /* 3C71D0 004C7050 3001858F */  lw         $a1, %gp_rel(D_0066B320)($gp)
+    /* 3C71D0 004C7050 3001858F */  lw         $a1, %gp_rel(gpBloodPoolTex)($gp)
     /* 3C71D4 004C7054 584D040C */  jal        func_00113560
     /* 3C71D8 004C7058 C6D30046 */   mov.s     $f15, $f26
     /* 3C71DC 004C705C 9007438E */  lw         $v1, 0x790($s2)

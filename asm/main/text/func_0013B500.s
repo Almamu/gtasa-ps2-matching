@@ -61,7 +61,7 @@ glabel func_0013B500
   .L0013B5BC:
     /* 3B73C 0013B5BC 8000A427 */  addiu      $a0, $sp, 0x80
     /* 3B740 0013B5C0 1001A627 */  addiu      $a2, $sp, 0x110
-    /* 3B744 0013B5C4 28800F0C */  jal        func_003E00A0
+    /* 3B744 0013B5C4 28800F0C */  jal        __ct__13CEventGunShotFP7CEntity7CVector7CVectorb
     /* 3B748 0013B5C8 0001A727 */   addiu     $a3, $sp, 0x100
     /* 3B74C 0013B5CC 6CB80F0C */  jal        func_003EE1B0
     /* 3B750 0013B5D0 00000000 */   nop
@@ -69,9 +69,9 @@ glabel func_0013B500
     /* 3B758 0013B5D8 8000A527 */  addiu      $a1, $sp, 0x80
     /* 3B75C 0013B5DC 2CB60F0C */  jal        func_003ED8B0
     /* 3B760 0013B5E0 2D300000 */   daddu     $a2, $zero, $zero
-    /* 3B764 0013B5E4 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 3B764 0013B5E4 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 3B768 0013B5E8 16000524 */  addiu      $a1, $zero, 0x16
-    /* 3B76C 0013B5EC 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 3B76C 0013B5EC 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 3B770 0013B5F0 4410120C */  jal        func_00484110
     /* 3B774 0013B5F4 2D300002 */   daddu     $a2, $s0, $zero
     /* 3B778 0013B5F8 4040023C */  lui        $v0, (0x40400000 >> 16)

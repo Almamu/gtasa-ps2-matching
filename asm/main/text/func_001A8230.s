@@ -15,12 +15,12 @@ glabel func_001A8230
     /* A83B8 001A8238 1000B17F */  sq         $s1, 0x10($sp)
     /* A83BC 001A823C 0000B07F */  sq         $s0, 0x0($sp)
     /* A83C0 001A8240 2D808000 */  daddu      $s0, $a0, $zero
-    /* A83C4 001A8244 B0780F0C */  jal        func_003DE2C0
+    /* A83C4 001A8244 B0780F0C */  jal        __nw__6CEventFUi
     /* A83C8 001A8248 10000424 */   addiu     $a0, $zero, 0x10
     /* A83CC 001A824C 0E004010 */  beqz       $v0, .L001A8288
     /* A83D0 001A8250 2D884000 */   daddu     $s1, $v0, $zero
     /* A83D4 001A8254 0C00108E */  lw         $s0, 0xC($s0)
-    /* A83D8 001A8258 94780F0C */  jal        func_003DE250
+    /* A83D8 001A8258 94780F0C */  jal        __ct__6CEventFv
     /* A83DC 001A825C 2D202002 */   daddu     $a0, $s1, $zero
     /* A83E0 001A8260 6600023C */  lui        $v0, %hi(D_0065BE10)
     /* A83E4 001A8264 10BE4224 */  addiu      $v0, $v0, %lo(D_0065BE10)

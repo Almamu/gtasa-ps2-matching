@@ -27,7 +27,7 @@ glabel func_001A7AD0
     /* A7C84 001A7B04 D805428E */  lw         $v0, 0x5D8($s2)
     /* A7C88 001A7B08 06004014 */  bnez       $v0, .L001A7B24
     /* A7C8C 001A7B0C 01000424 */   addiu     $a0, $zero, 0x1
-    /* A7C90 001A7B10 D823090C */  jal        func_00248F60
+    /* A7C90 001A7B10 D823090C */  jal        GetPad__4CPadFi
     /* A7C94 001A7B14 2D200000 */   daddu     $a0, $zero, $zero
     /* A7C98 001A7B18 0A000010 */  b          .L001A7B44
     /* A7C9C 001A7B1C B804438E */   lw        $v1, 0x4B8($s2)
@@ -35,7 +35,7 @@ glabel func_001A7AD0
   .L001A7B24:
     /* A7CA4 001A7B24 05004414 */  bne        $v0, $a0, .L001A7B3C
     /* A7CA8 001A7B28 00000000 */   nop
-    /* A7CAC 001A7B2C D823090C */  jal        func_00248F60
+    /* A7CAC 001A7B2C D823090C */  jal        GetPad__4CPadFi
     /* A7CB0 001A7B30 00000000 */   nop
     /* A7CB4 001A7B34 02000010 */  b          .L001A7B40
     /* A7CB8 001A7B38 00000000 */   nop

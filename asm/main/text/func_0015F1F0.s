@@ -121,7 +121,7 @@ glabel func_0015F1F0
     /* 5F50C 0015F38C 21105000 */  addu       $v0, $v0, $s0
     /* 5F510 0015F390 F005448C */  lw         $a0, 0x5F0($v0)
     /* 5F514 0015F394 D013A524 */  addiu      $a1, $a1, %lo(func_001413D0)
-    /* 5F518 0015F398 42FC0C0C */  jal        func_0033F108
+    /* 5F518 0015F398 42FC0C0C */  jal        RwFrameForAllObjects
     /* 5F51C 0015F39C 2D308002 */   daddu     $a2, $s4, $zero
     /* 5F520 0015F3A0 5C01A48F */  lw         $a0, 0x15C($sp)
     /* 5F524 0015F3A4 04008010 */  beqz       $a0, .L0015F3B8
@@ -148,7 +148,7 @@ glabel func_0015F1F0
     /* 5F574 0015F3F4 21105000 */  addu       $v0, $v0, $s0
     /* 5F578 0015F3F8 F005448C */  lw         $a0, 0x5F0($v0)
     /* 5F57C 0015F3FC D013A524 */  addiu      $a1, $a1, %lo(func_001413D0)
-    /* 5F580 0015F400 42FC0C0C */  jal        func_0033F108
+    /* 5F580 0015F400 42FC0C0C */  jal        RwFrameForAllObjects
     /* 5F584 0015F404 2D308002 */   daddu     $a2, $s4, $zero
     /* 5F588 0015F408 5C01A28F */  lw         $v0, 0x15C($sp)
     /* 5F58C 0015F40C 0A004010 */  beqz       $v0, .L0015F438

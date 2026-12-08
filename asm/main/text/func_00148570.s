@@ -187,7 +187,7 @@ glabel func_00148570
     /* 48978 001487F8 00000000 */   nop
     /* 4897C 001487FC 00000000 */  nop
   .L00148800:
-    /* 48980 00148800 AC8B050C */  jal        func_00162EB0
+    /* 48980 00148800 AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* 48984 00148804 2D202002 */   daddu     $a0, $s1, $zero
     /* 48988 00148808 2D904000 */  daddu      $s2, $v0, $zero
     /* 4898C 0014880C E005A426 */  addiu      $a0, $s5, 0x5E0

@@ -124,7 +124,7 @@ glabel func_004D0320
     /* 3D0644 004D04C4 00000000 */  nop
   .L004D04C8:
     /* 3D0648 004D04C8 D04DA424 */  addiu      $a0, $a1, 0x4DD0
-    /* 3D064C 004D04CC 44050B0C */  jal        func_002C1510
+    /* 3D064C 004D04CC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3D0650 004D04D0 10000524 */   addiu     $a1, $zero, 0x10
     /* 3D0654 004D04D4 05000324 */  addiu      $v1, $zero, 0x5
     /* 3D0658 004D04D8 1B000312 */  beq        $s0, $v1, .L004D0548

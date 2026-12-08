@@ -36,7 +36,7 @@ glabel func_00177A30
     /* 77C0C 00177A8C 5C00628E */  lw         $v0, 0x5C($s3)
     /* 77C10 00177A90 21104300 */  addu       $v0, $v0, $v1
     /* 77C14 00177A94 E000458C */  lw         $a1, 0xE0($v0)
-    /* 77C18 00177A98 F02C0A0C */  jal        func_0028B3C0
+    /* 77C18 00177A98 F02C0A0C */  jal        GetFrameFromId__15CClumpModelInfoFP7RpClumpi
     /* 77C1C 00177A9C C0005224 */   addiu     $s2, $v0, 0xC0
     /* 77C20 00177AA0 2D884000 */  daddu      $s1, $v0, $zero
     /* 77C24 00177AA4 2D20A002 */  daddu      $a0, $s5, $zero
@@ -125,7 +125,7 @@ glabel func_00177A30
     /* 77D48 00177BC8 1700053C */   lui       $a1, %hi(func_00171410)
     /* 77D4C 00177BCC 2D202002 */  daddu      $a0, $s1, $zero
     /* 77D50 00177BD0 1014A524 */  addiu      $a1, $a1, %lo(func_00171410)
-    /* 77D54 00177BD4 42FC0C0C */  jal        func_0033F108
+    /* 77D54 00177BD4 42FC0C0C */  jal        RwFrameForAllObjects
     /* 77D58 00177BD8 01000624 */   addiu     $a2, $zero, 0x1
     /* 77D5C 00177BDC 1700053C */  lui        $a1, %hi(func_00171480)
     /* 77D60 00177BE0 2D202002 */  daddu      $a0, $s1, $zero

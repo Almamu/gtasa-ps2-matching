@@ -83,7 +83,7 @@ glabel func_00891D00
     /* 4494 00891E14 4814878F */  lw         $a3, 0x1448($gp) /* Failed to symbolize address 0x0066C638 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 4498 00891E18 F0200B0C */  jal        func_002C83C0
     /* 449C 00891E1C 48000824 */   addiu     $t0, $zero, 0x48
-    /* 44A0 00891E20 300F0B0C */  jal        func_002C3CC0
+    /* 44A0 00891E20 300F0B0C */  jal        LoadRequestedModels__10CStreamingFv
     /* 44A4 00891E24 00000000 */   nop
   .L00891E28:
     /* 44A8 00891E28 0006558E */  lw         $s5, 0x600($s2)

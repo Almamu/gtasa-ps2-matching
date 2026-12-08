@@ -4,10 +4,8 @@
 #include <string.h>
 #include "dma.h"
 
-// Android's calls strcasecmp, the POSIX name. Here it's the CRT's old name, which OLDNAMES gives: the original's files
-// before AnimManager.cpp, its first direct reference to _stricmp, call it so (#3752), and the files after it call
-// _stricmp itself
-#define strcasecmp stricmp
+// The PS2 calls newlib's strcasecmp, as Android does: ps2_prefix.h maps the CRT's names the PC code uses (stricmp,
+// _stricmp) onto it
 
 // The numbers left bare in this file (#4452): align4bytes' rounding up to 4, rand()'s 15 bits (0x7fff, RAND_MAX, and
 // GetRandomNumber16's 0xffff) and the random floats' 32767.0f and 1/32768, as Android has them

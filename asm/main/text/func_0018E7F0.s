@@ -214,7 +214,7 @@ glabel func_0018E7F0
     /* 8EC54 0018EAD4 C2101200 */  srl        $v0, $s2, 3
     /* 8EC58 0018EAD8 140082AE */  sw         $v0, 0x14($s4)
     /* 8EC5C 0018EADC 1400828E */  lw         $v0, 0x14($s4)
-    /* 8EC60 0018EAE0 8006040C */  jal        func_00101A00
+    /* 8EC60 0018EAE0 8006040C */  jal        __nwa__FUi
     /* 8EC64 0018EAE4 C0200200 */   sll       $a0, $v0, 3
     /* 8EC68 0018EAE8 2B081200 */  sltu       $at, $zero, $s2
     /* 8EC6C 0018EAEC 100082AE */  sw         $v0, 0x10($s4)
@@ -249,7 +249,7 @@ glabel func_0018E7F0
     /* 8ECD4 0018EB54 00000000 */   nop
     /* 8ECD8 0018EB58 0000328E */  lw         $s2, 0x0($s1)
     /* 8ECDC 0018EB5C 1C0092AE */  sw         $s2, 0x1C($s4)
-    /* 8ECE0 0018EB60 8006040C */  jal        func_00101A00
+    /* 8ECE0 0018EB60 8006040C */  jal        __nwa__FUi
     /* 8ECE4 0018EB64 1C00848E */   lw        $a0, 0x1C($s4)
     /* 8ECE8 0018EB68 2B081200 */  sltu       $at, $zero, $s2
     /* 8ECEC 0018EB6C 180082AE */  sw         $v0, 0x18($s4)

@@ -102,7 +102,7 @@ glabel func_004AF930
     /* 3AFBEC 004AFA6C 2D48C000 */  daddu      $t1, $a2, $zero
     /* 3AFBF0 004AFA70 2D500000 */  daddu      $t2, $zero, $zero
     /* 3AFBF4 004AFA74 2D580000 */  daddu      $t3, $zero, $zero
-    /* 3AFBF8 004AFA78 34F8090C */  jal        func_0027E0D0
+    /* 3AFBF8 004AFA78 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 3AFBFC 004AFA7C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 3AFC00 004AFA80 1E008492 */  lbu        $a0, 0x1E($s4)
     /* 3AFC04 004AFA84 01004330 */  andi       $v1, $v0, 0x1

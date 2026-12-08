@@ -42,7 +42,7 @@ glabel func_002FB4C0
     /* 1FB6B0 002FB530 00000000 */   nop
     /* 1FB6B4 002FB534 2D204000 */  daddu      $a0, $v0, $zero
   .L002FB538:
-    /* 1FB6B8 002FB538 D823090C */  jal        func_00248F60
+    /* 1FB6B8 002FB538 D823090C */  jal        GetPad__4CPadFi
     /* 1FB6BC 002FB53C 00000000 */   nop
     /* 1FB6C0 002FB540 B025090C */  jal        func_002496C0
     /* 1FB6C4 002FB544 2D204000 */   daddu     $a0, $v0, $zero
@@ -605,7 +605,7 @@ glabel func_002FB4C0
     /* 1FBEB0 002FBD30 2D480000 */  daddu      $t1, $zero, $zero
     /* 1FBEB4 002FBD34 2D500000 */  daddu      $t2, $zero, $zero
     /* 1FBEB8 002FBD38 2D580000 */  daddu      $t3, $zero, $zero
-    /* 1FBEBC 002FBD3C 34F8090C */  jal        func_0027E0D0
+    /* 1FBEBC 002FBD3C 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 1FBEC0 002FBD40 0000A0FF */   sd        $zero, 0x0($sp)
     /* 1FBEC4 002FBD44 06004014 */  bnez       $v0, .L002FBD60
     /* 1FBEC8 002FBD48 00000000 */   nop
@@ -780,9 +780,9 @@ glabel func_002FB4C0
     /* 1FC158 002FBFD8 2D202002 */   daddu     $a0, $s1, $zero
     /* 1FC15C 002FBFDC 78FD0B0C */  jal        func_002FF5E0
     /* 1FC160 002FBFE0 00000000 */   nop
-    /* 1FC164 002FBFE4 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 1FC164 002FBFE4 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 1FC168 002FBFE8 1A000524 */  addiu      $a1, $zero, 0x1A
-    /* 1FC16C 002FBFEC 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 1FC16C 002FBFEC 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 1FC170 002FBFF0 4410120C */  jal        func_00484110
     /* 1FC174 002FBFF4 2D302002 */   daddu     $a2, $s1, $zero
   .L002FBFF8:
@@ -892,9 +892,9 @@ glabel func_002FB4C0
     /* 1FC304 002FC184 00080046 */  add.s      $f0, $f1, $f0
     /* 1FC308 002FC188 34001446 */  c.lt.s     $f0, $f20
     /* 1FC30C 002FC18C 06000045 */  bc1f       .L002FC1A8
-    /* 1FC310 002FC190 8400043C */   lui       $a0, %hi(D_00840600)
+    /* 1FC310 002FC190 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 1FC314 002FC194 15000524 */  addiu      $a1, $zero, 0x15
-    /* 1FC318 002FC198 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 1FC318 002FC198 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 1FC31C 002FC19C 4410120C */  jal        func_00484110
     /* 1FC320 002FC1A0 2D302002 */   daddu     $a2, $s1, $zero
     /* 1FC324 002FC1A4 00000000 */  nop

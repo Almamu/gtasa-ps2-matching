@@ -109,9 +109,9 @@ glabel func_00414B00
     /* 314DE4 00414C64 EC64060C */  jal        func_001993B0
     /* 314DE8 00414C68 2D200002 */   daddu     $a0, $s0, $zero
   .L00414C6C:
-    /* 314DEC 00414C6C 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 314DEC 00414C6C 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 314DF0 00414C70 12000524 */  addiu      $a1, $zero, 0x12
-    /* 314DF4 00414C74 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 314DF4 00414C74 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 314DF8 00414C78 4410120C */  jal        func_00484110
     /* 314DFC 00414C7C 2D300002 */   daddu     $a2, $s0, $zero
     /* 314E00 00414C80 0C00228E */  lw         $v0, 0xC($s1)

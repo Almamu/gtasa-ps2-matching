@@ -35,7 +35,7 @@ glabel func_00894BA0
     /* 7274 00894BF4 2D200002 */  daddu      $a0, $s0, $zero
     /* 7278 00894BF8 20040C0C */  jal        func_00301080
     /* 727C 00894BFC 0079A524 */   addiu     $a1, $a1, %lo(D_00897900)
-    /* 7280 00894C00 78050C0C */  jal        func_003015E0
+    /* 7280 00894C00 78050C0C */  jal        AddRef__9CTxdStoreFi
     /* 7284 00894C04 2D200002 */   daddu     $a0, $s0, $zero
     /* 7288 00894C08 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 728C 00894C0C 12000212 */  beq        $s0, $v0, .L00894C58

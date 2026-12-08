@@ -20,7 +20,7 @@ glabel func_003D8970
     /* 2D8B0C 003D898C 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 2D8B10 003D8990 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2D8B14 003D8994 FF001032 */  andi       $s0, $s0, 0xFF
-    /* 2D8B18 003D8998 D823090C */  jal        func_00248F60
+    /* 2D8B18 003D8998 D823090C */  jal        GetPad__4CPadFi
     /* 2D8B1C 003D899C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2D8B20 003D89A0 0C24090C */  jal        func_00249030
     /* 2D8B24 003D89A4 2D204000 */   daddu     $a0, $v0, $zero
@@ -72,7 +72,7 @@ glabel func_003D8970
     /* 2D8BCC 003D8A4C 86000046 */  mov.s      $f2, $f0
     /* 2D8BD0 003D8A50 040A22E6 */  swc1       $f2, 0xA04($s1)
   .L003D8A54:
-    /* 2D8BD4 003D8A54 D823090C */  jal        func_00248F60
+    /* 2D8BD4 003D8A54 D823090C */  jal        GetPad__4CPadFi
     /* 2D8BD8 003D8A58 2D200002 */   daddu     $a0, $s0, $zero
     /* 2D8BDC 003D8A5C 6E004394 */  lhu        $v1, 0x6E($v0)
     /* 2D8BE0 003D8A60 03006010 */  beqz       $v1, .L003D8A70

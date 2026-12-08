@@ -421,7 +421,7 @@ glabel func_00323EF0
     /* 224680 00324500 2D500000 */  daddu      $t2, $zero, $zero
     /* 224684 00324504 2D580000 */  daddu      $t3, $zero, $zero
     /* 224688 00324508 0800A0FF */  sd         $zero, 0x8($sp)
-    /* 22468C 0032450C 409E0F0C */  jal        func_003E7900
+    /* 22468C 0032450C 409E0F0C */  jal        __ct__18CEventKnockOffBikeFP8CVehicleRC7CVectorRC7CVectorff11eWeaponTypeSciP4CPedbb
     /* 224690 00324510 06C30046 */   mov.s     $f12, $f24
     /* 224694 00324514 6804428E */  lw         $v0, 0x468($s2)
     /* 224698 00324518 B000A527 */  addiu      $a1, $sp, 0xB0
@@ -457,7 +457,7 @@ glabel func_00323EF0
     /* 224708 00324588 2D500000 */  daddu      $t2, $zero, $zero
     /* 22470C 0032458C 2D580000 */  daddu      $t3, $zero, $zero
     /* 224710 00324590 0800A0FF */  sd         $zero, 0x8($sp)
-    /* 224714 00324594 409E0F0C */  jal        func_003E7900
+    /* 224714 00324594 409E0F0C */  jal        __ct__18CEventKnockOffBikeFP8CVehicleRC7CVectorRC7CVectorff11eWeaponTypeSciP4CPedbb
     /* 224718 00324598 06C30046 */   mov.s     $f12, $f24
     /* 22471C 0032459C 6C04428E */  lw         $v0, 0x46C($s2)
     /* 224720 003245A0 7000A527 */  addiu      $a1, $sp, 0x70

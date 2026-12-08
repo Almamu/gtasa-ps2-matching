@@ -139,11 +139,11 @@ glabel func_002F3C10
     /* 1F3F48 002F3DC8 10006128 */  slti       $at, $v1, 0x10
     /* 1F3F4C 002F3DCC 3A002010 */  beqz       $at, .L002F3EB8
     /* 1F3F50 002F3DD0 80400300 */   sll       $t0, $v1, 2
-    /* 1F3F54 002F3DD4 81000B3C */  lui        $t3, %hi(D_008172F0)
+    /* 1F3F54 002F3DD4 81000B3C */  lui        $t3, %hi(aTraces__13CBulletTraces)
     /* 1F3F58 002F3DD8 21400301 */  addu       $t0, $t0, $v1
     /* 1F3F5C 002F3DDC 81000A3C */  lui        $t2, %hi(D_008172F4)
     /* 1F3F60 002F3DE0 40400800 */  sll        $t0, $t0, 1
-    /* 1F3F64 002F3DE4 F0726B25 */  addiu      $t3, $t3, %lo(D_008172F0)
+    /* 1F3F64 002F3DE4 F0726B25 */  addiu      $t3, $t3, %lo(aTraces__13CBulletTraces)
     /* 1F3F68 002F3DE8 21180301 */  addu       $v1, $t0, $v1
     /* 1F3F6C 002F3DEC F4724A25 */  addiu      $t2, $t2, %lo(D_008172F4)
     /* 1F3F70 002F3DF0 80480300 */  sll        $t1, $v1, 2

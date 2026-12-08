@@ -23,7 +23,7 @@ glabel func_00895220
     /* 78C8 00895248 AC3A220C */  jal        func_0088EAB0
     /* 78CC 0089524C 60000524 */   addiu     $a1, $zero, 0x60
     /* 78D0 00895250 2D200002 */  daddu      $a0, $s0, $zero
-    /* 78D4 00895254 2C7F090C */  jal        func_0025FCB0
+    /* 78D4 00895254 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 78D8 00895258 2000A527 */   addiu     $a1, $sp, 0x20
     /* 78DC 0089525C 6100A293 */  lbu        $v0, 0x61($sp)
     /* 78E0 00895260 2000A427 */  addiu      $a0, $sp, 0x20

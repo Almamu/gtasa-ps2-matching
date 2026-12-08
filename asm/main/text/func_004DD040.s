@@ -130,7 +130,7 @@ glabel func_004DD040
     /* 3DD37C 004DD1FC 00000000 */  nop
   .L004DD200:
     /* 3DD380 004DD200 014A8426 */  addiu      $a0, $s4, 0x4A01
-    /* 3DD384 004DD204 44050B0C */  jal        func_002C1510
+    /* 3DD384 004DD204 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3DD388 004DD208 60000524 */   addiu     $a1, $zero, 0x60
     /* 3DD38C 004DD20C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3DD390 004DD210 01000424 */   addiu     $a0, $zero, 0x1

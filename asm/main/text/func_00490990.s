@@ -79,7 +79,7 @@ glabel func_00490990
     /* 390C0C 00490A8C 0700A530 */  andi       $a1, $a1, 0x7
     /* 390C10 00490A90 0B00A314 */  bne        $a1, $v1, .L00490AC0
     /* 390C14 00490A94 00000000 */   nop
-    /* 390C18 00490A98 D057120C */  jal        func_00495F40
+    /* 390C18 00490A98 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 390C1C 00490A9C 00000000 */   nop
     /* 390C20 00490AA0 07004010 */  beqz       $v0, .L00490AC0
     /* 390C24 00490AA4 00000000 */   nop

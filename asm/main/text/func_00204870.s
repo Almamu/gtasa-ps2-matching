@@ -175,13 +175,13 @@ glabel func_00204870
     /* 104C5C 00204ADC 000001C6 */  lwc1       $f1, 0x0($s0)
     /* 104C60 00204AE0 4C0580C7 */  lwc1       $f0, %gp_rel(D_0066B73C)($gp)
     /* 104C64 00204AE4 01080046 */  sub.s      $f0, $f1, $f0
-    /* 104C68 00204AE8 780C080C */  jal        func_002031E0
+    /* 104C68 00204AE8 780C080C */  jal        MakeAngleLessThan180__FRf
     /* 104C6C 00204AEC 4400A0E6 */   swc1      $f0, 0x44($s5)
     /* 104C70 00204AF0 000021C6 */  lwc1       $f1, 0x0($s1)
     /* 104C74 00204AF4 4000A426 */  addiu      $a0, $s5, 0x40
     /* 104C78 00204AF8 540580C7 */  lwc1       $f0, %gp_rel(D_0066B744)($gp)
     /* 104C7C 00204AFC 01080046 */  sub.s      $f0, $f1, $f0
-    /* 104C80 00204B00 780C080C */  jal        func_002031E0
+    /* 104C80 00204B00 780C080C */  jal        MakeAngleLessThan180__FRf
     /* 104C84 00204B04 4000A0E6 */   swc1      $f0, 0x40($s5)
     /* 104C88 00204B08 000080C6 */  lwc1       $f0, 0x0($s4)
     /* 104C8C 00204B0C 7000013C */  lui        $at, %hi(D_006FF480)

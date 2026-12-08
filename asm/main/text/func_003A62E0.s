@@ -1176,7 +1176,7 @@ glabel func_003A62E0
     /* 2A7550 003A73D0 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 2A7554 003A73D4 2D884000 */  daddu      $s1, $v0, $zero
     /* 2A7558 003A73D8 10000524 */  addiu      $a1, $zero, 0x10
-    /* 2A755C 003A73DC 44050B0C */  jal        func_002C1510
+    /* 2A755C 003A73DC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2A7560 003A73E0 414B2426 */   addiu     $a0, $s1, 0x4B41
     /* 2A7564 003A73E4 6F00043C */  lui        $a0, %hi(D_006F5610)
     /* 2A7568 003A73E8 2D282002 */  daddu      $a1, $s1, $zero

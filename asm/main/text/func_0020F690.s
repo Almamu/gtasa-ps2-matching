@@ -151,7 +151,7 @@ glabel func_0020F690
     /* 10FA04 0020F884 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 10FA08 0020F888 A40140E6 */  swc1       $f0, 0x1A4($s2)
     /* 10FA0C 0020F88C B40042AE */  sw         $v0, 0xB4($s2)
-    /* 10FA10 0020F890 2043040C */  jal        func_00110C80
+    /* 10FA10 0020F890 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 10FA14 0020F894 1800248E */   lw        $a0, 0x18($s1)
     /* 10FA18 0020F898 2D884000 */  daddu      $s1, $v0, $zero
     /* 10FA1C 0020F89C 05000524 */  addiu      $a1, $zero, 0x5
@@ -238,7 +238,7 @@ glabel func_0020F690
     /* 10FB60 0020F9E0 2D400000 */  daddu      $t0, $zero, $zero
     /* 10FB64 0020F9E4 2D48C000 */  daddu      $t1, $a2, $zero
     /* 10FB68 0020F9E8 2D500000 */  daddu      $t2, $zero, $zero
-    /* 10FB6C 0020F9EC 34F8090C */  jal        func_0027E0D0
+    /* 10FB6C 0020F9EC 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 10FB70 0020F9F0 2D580000 */   daddu     $t3, $zero, $zero
     /* 10FB74 0020F9F4 03004014 */  bnez       $v0, .L0020FA04
     /* 10FB78 0020F9F8 01000624 */   addiu     $a2, $zero, 0x1
@@ -252,7 +252,7 @@ glabel func_0020F690
     /* 10FB94 0020FA14 2D48C000 */  daddu      $t1, $a2, $zero
     /* 10FB98 0020FA18 2D500000 */  daddu      $t2, $zero, $zero
     /* 10FB9C 0020FA1C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 10FBA0 0020FA20 34F8090C */  jal        func_0027E0D0
+    /* 10FBA0 0020FA20 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 10FBA4 0020FA24 0000A0FF */   sd        $zero, 0x0($sp)
     /* 10FBA8 0020FA28 07004014 */  bnez       $v0, .L0020FA48
     /* 10FBAC 0020FA2C 00000000 */   nop

@@ -329,7 +329,7 @@ glabel func_00329BD0
     /* 22A218 0032A098 2D204002 */   daddu     $a0, $s2, $zero
     /* 22A21C 0032A09C 00000000 */  nop
   .L0032A0A0:
-    /* 22A220 0032A0A0 D823090C */  jal        func_00248F60
+    /* 22A220 0032A0A0 D823090C */  jal        GetPad__4CPadFi
     /* 22A224 0032A0A4 2D200000 */   daddu     $a0, $zero, $zero
     /* 22A228 0032A0A8 2826090C */  jal        func_002498A0
     /* 22A22C 0032A0AC 2D204000 */   daddu     $a0, $v0, $zero
@@ -376,7 +376,7 @@ glabel func_00329BD0
     /* 22A2C8 0032A148 1400428E */  lw         $v0, 0x14($s2)
     /* 22A2CC 0032A14C 44004726 */  addiu      $a3, $s2, 0x44
     /* 22A2D0 0032A150 02030146 */  mul.s      $f12, $f0, $f1
-    /* 22A2D4 0032A154 E8A3050C */  jal        func_00168FA0
+    /* 22A2D4 0032A154 E8A3050C */  jal        ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
     /* 22A2D8 0032A158 10004624 */   addiu     $a2, $v0, 0x10
     /* 22A2DC 0032A15C A00741C6 */  lwc1       $f1, 0x7A0($s2)
     /* 22A2E0 0032A160 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -391,7 +391,7 @@ glabel func_00329BD0
     /* 22A304 0032A184 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 22A308 0032A188 1400428E */  lw         $v0, 0x14($s2)
     /* 22A30C 0032A18C 02030146 */  mul.s      $f12, $f0, $f1
-    /* 22A310 0032A190 E8A3050C */  jal        func_00168FA0
+    /* 22A310 0032A190 E8A3050C */  jal        ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
     /* 22A314 0032A194 10004624 */   addiu     $a2, $v0, 0x10
     /* 22A318 0032A198 42A00046 */  mul.s      $f1, $f20, $f0
     /* 22A31C 0032A19C 2D204002 */  daddu      $a0, $s2, $zero

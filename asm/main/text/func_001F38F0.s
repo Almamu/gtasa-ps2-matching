@@ -809,7 +809,7 @@ glabel func_001F38F0
     /* F4638 001F44B8 E00402AE */   sw        $v0, 0x4E0($s0)
     /* F463C 001F44BC 00000000 */  nop
   .L001F44C0:
-    /* F4640 001F44C0 E8AE050C */  jal        func_0016BBA0
+    /* F4640 001F44C0 E8AE050C */  jal        UsesSiren__8CVehicleCFv
     /* F4644 001F44C4 2D200002 */   daddu     $a0, $s0, $zero
     /* F4648 001F44C8 0D004010 */  beqz       $v0, .L001F4500
     /* F464C 001F44CC 00000000 */   nop
@@ -862,7 +862,7 @@ glabel func_001F38F0
     /* F46FC 001F457C 28024290 */  lbu        $v0, 0x228($v0)
     /* F4700 001F4580 2B004010 */  beqz       $v0, .L001F4630
     /* F4704 001F4584 02000424 */   addiu     $a0, $zero, 0x2
-    /* F4708 001F4588 AC8B050C */  jal        func_00162EB0
+    /* F4708 001F4588 AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* F470C 001F458C B50404A2 */   sb        $a0, 0x4B5($s0)
     /* F4710 001F4590 80180200 */  sll        $v1, $v0, 2
     /* F4714 001F4594 21187000 */  addu       $v1, $v1, $s0
@@ -885,7 +885,7 @@ glabel func_001F38F0
     /* F4754 001F45D4 02004128 */  slti       $at, $v0, 0x2
     /* F4758 001F45D8 3F002014 */  bnez       $at, .L001F46D8
     /* F475C 001F45DC 03000424 */   addiu     $a0, $zero, 0x3
-    /* F4760 001F45E0 AC8B050C */  jal        func_00162EB0
+    /* F4760 001F45E0 AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* F4764 001F45E4 00000000 */   nop
     /* F4768 001F45E8 80180200 */  sll        $v1, $v0, 2
     /* F476C 001F45EC 21187000 */  addu       $v1, $v1, $s0

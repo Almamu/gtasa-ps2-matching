@@ -174,10 +174,10 @@ glabel func_00894D10
     /* 75F0 00894F70 585C0F0C */  jal        func_003D7160
     /* 75F4 00894F74 2D280002 */   daddu     $a1, $s0, $zero
     /* 75F8 00894F78 7400A587 */  lh         $a1, 0x74($sp)
-    /* 75FC 00894F7C 7B00043C */  lui        $a0, %hi(D_007B76A0)
+    /* 75FC 00894F7C 7B00043C */  lui        $a0, %hi(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 7600 00894F80 7000A687 */  lh         $a2, 0x70($sp)
     /* 7604 00894F84 70340A0C */  jal        func_0028D1C0
-    /* 7608 00894F88 A0768424 */   addiu     $a0, $a0, %lo(D_007B76A0)
+    /* 7608 00894F88 A0768424 */   addiu     $a0, $a0, %lo(ms_linkedUpgrades__17CVehicleModelInfo)
     /* 760C 00894F8C 1E000010 */  b          .L00895008
     /* 7610 00894F90 00000000 */   nop
     /* 7614 00894F94 00000000 */  nop

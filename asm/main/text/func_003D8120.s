@@ -27,7 +27,7 @@ glabel func_003D8120
     /* 2D82D8 003D8158 00000000 */   nop
     /* 2D82DC 003D815C 00000000 */  nop
   .L003D8160:
-    /* 2D82E0 003D8160 D4CA080C */  jal        func_00232B50
+    /* 2D82E0 003D8160 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 2D82E4 003D8164 00000000 */   nop
     /* 2D82E8 003D8168 E3032692 */  lbu        $a2, 0x3E3($s1)
     /* 2D82EC 003D816C FEFF0424 */  addiu      $a0, $zero, -0x2
@@ -517,7 +517,7 @@ glabel func_003D8120
   .L003D88B0:
     /* 2D8A30 003D88B0 F009228E */  lw         $v0, 0x9F0($s1)
     /* 2D8A34 003D88B4 1C004CC4 */  lwc1       $f12, 0x1C($v0)
-    /* 2D8A38 003D88B8 16ED140C */  jal        func_0053B458
+    /* 2D8A38 003D88B8 16ED140C */  jal        powf
     /* 2D8A3C 003D88BC 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 2D8A40 003D88C0 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 2D8A44 003D88C4 8C03258E */  lw         $a1, 0x38C($s1)

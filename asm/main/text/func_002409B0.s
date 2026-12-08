@@ -264,7 +264,7 @@ glabel func_002409B0
     /* 140EE0 00240D60 00000000 */   nop
     /* 140EE4 00240D64 0CB1140C */  jal        SwitchOffMenu__11CMenuSystemFUc
     /* 140EE8 00240D68 2D200002 */   daddu     $a0, $s0, $zero
-    /* 140EEC 00240D6C D823090C */  jal        func_00248F60
+    /* 140EEC 00240D6C D823090C */  jal        GetPad__4CPadFi
     /* 140EF0 00240D70 2D200000 */   daddu     $a0, $zero, $zero
     /* 140EF4 00240D74 770040A0 */  sb         $zero, 0x77($v0)
     /* 140EF8 00240D78 370080A2 */  sb         $zero, 0x37($s4)

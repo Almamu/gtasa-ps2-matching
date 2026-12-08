@@ -201,13 +201,13 @@ glabel func_001929E0
     /* 92E04 00192C84 2D204002 */   daddu     $a0, $s2, $zero
     /* 92E08 00192C88 17004010 */  beqz       $v0, .L00192CE8
     /* 92E0C 00192C8C 00000000 */   nop
-    /* 92E10 00192C90 D057120C */  jal        func_00495F40
+    /* 92E10 00192C90 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 92E14 00192C94 2D204002 */   daddu     $a0, $s2, $zero
     /* 92E18 00192C98 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 92E1C 00192C9C 08004424 */   addiu     $a0, $v0, 0x8
     /* 92E20 00192CA0 11004010 */  beqz       $v0, .L00192CE8
     /* 92E24 00192CA4 00000000 */   nop
-    /* 92E28 00192CA8 D057120C */  jal        func_00495F40
+    /* 92E28 00192CA8 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 92E2C 00192CAC 2D204002 */   daddu     $a0, $s2, $zero
     /* 92E30 00192CB0 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 92E34 00192CB4 08004424 */   addiu     $a0, $v0, 0x8

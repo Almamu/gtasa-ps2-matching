@@ -25,7 +25,7 @@ glabel CalculateCachedSinCos__6CRadarFv
     /* 16B1C0 0026B040 87000010 */  b          .L0026B260
     /* 16B1C4 0026B044 740883AF */   sw        $v1, %gp_rel(D_0066BA64)($gp)
   .L0026B048:
-    /* 16B1C8 0026B048 F46B080C */  jal        func_0021AFD0
+    /* 16B1C8 0026B048 F46B080C */  jal        GetLookDirection__7CCameraFv
     /* 16B1CC 0026B04C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 16B1D0 0026B050 03000324 */  addiu      $v1, $zero, 0x3
     /* 16B1D4 0026B054 70004310 */  beq        $v0, $v1, .L0026B218
@@ -102,7 +102,7 @@ glabel CalculateCachedSinCos__6CRadarFv
     /* 16B2E0 0026B160 000004E6 */  swc1       $f4, 0x0($s0)
   .L0026B164:
     /* 16B2E4 0026B164 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 16B2E8 0026B168 F46B080C */  jal        func_0021AFD0
+    /* 16B2E8 0026B168 F46B080C */  jal        GetLookDirection__7CCameraFv
     /* 16B2EC 0026B16C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 16B2F0 0026B170 1C004014 */  bnez       $v0, .L0026B1E4
     /* 16B2F4 0026B174 7000013C */   lui       $at, %hi(D_006FE689)

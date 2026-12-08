@@ -335,7 +335,7 @@ glabel func_0013C600
     /* 3CC2C 0013CAAC 2A106200 */  slt        $v0, $v1, $v0
     /* 3CC30 0013CAB0 20FF4014 */  bnez       $v0, .L0013C734
     /* 3CC34 0013CAB4 3C141000 */   dsll32    $v0, $s0, 16
-    /* 3CC38 0013CAB8 04E5050C */  jal        func_00179410
+    /* 3CC38 0013CAB8 04E5050C */  jal        GetPlaneGunsAutoAimAngle__8CVehicleFv
     /* 3CC3C 0013CABC 2D206002 */   daddu     $a0, $s3, $zero
     /* 3CC40 0013CAC0 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 3CC44 0013CAC4 00088344 */  mtc1       $v1, $f1
@@ -351,7 +351,7 @@ glabel func_0013C600
     /* 3CC6C 0013CAEC 03030146 */  div.s      $f12, $f0, $f1
     /* 3CC70 0013CAF0 00000000 */  nop
     /* 3CC74 0013CAF4 00000000 */  nop
-    /* 3CC78 0013CAF8 D4EC140C */  jal        func_0053B350
+    /* 3CC78 0013CAF8 D4EC140C */  jal        tanf
     /* 3CC7C 0013CAFC 00000000 */   nop
     /* 3CC80 0013CB00 02000010 */  b          .L0013CB0C
     /* 3CC84 0013CB04 00000000 */   nop

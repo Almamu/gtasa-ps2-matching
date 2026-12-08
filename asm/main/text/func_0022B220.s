@@ -62,7 +62,7 @@ glabel func_0022B220
     /* 12B458 0022B2D8 07006214 */  bne        $v1, $v0, .L0022B2F8
     /* 12B45C 0022B2DC 00000000 */   nop
     /* 12B460 0022B2E0 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
-    /* 12B464 0022B2E4 E8A3838F */  lw         $v1, %gp_rel(D_006655D8)($gp)
+    /* 12B464 0022B2E4 E8A3838F */  lw         $v1, %gp_rel(gLastFrameProcessedDWCineyCam)($gp)
     /* 12B468 0022B2E8 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 12B46C 0022B2EC 2B086200 */  sltu       $at, $v1, $v0
     /* 12B470 0022B2F0 80002010 */  beqz       $at, .L0022B4F4
@@ -458,7 +458,7 @@ glabel func_0022B220
     /* 12BA28 0022B8A8 00788244 */  mtc1       $v0, $f15
     /* 12BA2C 0022B8AC 80030146 */  add.s      $f14, $f0, $f1
     /* 12BA30 0022B8B0 00608044 */  mtc1       $zero, $f12
-    /* 12BA34 0022B8B4 F4A1080C */  jal        func_002287D0
+    /* 12BA34 0022B8B4 F4A1080C */  jal        Finalise_DW_CineyCams__4CCamFP7CVectorP7CVectorffff
     /* 12BA38 0022B8B8 46A30046 */   mov.s     $f13, $f20
     /* 12BA3C 0022B8BC 01000224 */  addiu      $v0, $zero, 0x1
   .L0022B8C0:

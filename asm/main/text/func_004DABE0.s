@@ -26,7 +26,7 @@ glabel AddItem__13CQuadTreeNodeFPvRC5CRect
     /* 3DAD94 004DAC14 2400828C */  lw         $v0, 0x24($a0)
     /* 3DAD98 004DAC18 0B004014 */  bnez       $v0, .L004DAC48
     /* 3DAD9C 004DAC1C 2D90C000 */   daddu     $s2, $a2, $zero
-    /* 3DADA0 004DAC20 DC9D090C */  jal        func_00267770
+    /* 3DADA0 004DAC20 DC9D090C */  jal        __nw__18CPtrNodeSingleLinkFUi
     /* 3DADA4 004DAC24 08000424 */   addiu     $a0, $zero, 0x8
     /* 3DADA8 004DAC28 03004010 */  beqz       $v0, .L004DAC38
     /* 3DADAC 004DAC2C 00000000 */   nop

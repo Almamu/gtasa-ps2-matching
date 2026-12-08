@@ -173,7 +173,7 @@ glabel func_00435D50
     /* 336120 00435FA0 21186600 */  addu       $v1, $v1, $a2
     /* 336124 00435FA4 40AC4224 */  addiu      $v0, $v0, %lo(D_0086AC40)
     /* 336128 00435FA8 80180300 */  sll        $v1, $v1, 2
-    /* 33612C 00435FAC 4C8C140C */  jal        func_00523130
+    /* 33612C 00435FAC 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 336130 00435FB0 21204300 */   addu      $a0, $v0, $v1
     /* 336134 00435FB4 1000448E */  lw         $a0, 0x10($s2)
     /* 336138 00435FB8 2D384000 */  daddu      $a3, $v0, $zero

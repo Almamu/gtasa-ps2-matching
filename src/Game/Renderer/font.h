@@ -131,12 +131,8 @@ struct CFontRenderState
 };
 
 class CRect;
-#ifdef GTA_PS2
-// Metrowerks, unlike MSVC, needs the complete type for Sprite
+// Metrowerks needs the complete type for Sprite
 #include "sprite2d.h"
-#else
-class CSprite2d;
-#endif
 
 // The DWARF's anonymous enum (font.h:161): the button icons CFont::PS2Symbol selects (the `~u~`, `~x~`... tokens)
 enum

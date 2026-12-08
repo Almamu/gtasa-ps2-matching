@@ -857,13 +857,13 @@ glabel func_002C8EE0
     /* 1C9D28 002C9BA8 10F24224 */  addiu      $v0, $v0, %lo(D_005FF210)
     /* 1C9D2C 002C9BAC 21885000 */  addu       $s1, $v0, $s0
     /* 1C9D30 002C9BB0 0000248E */  lw         $a0, 0x0($s1)
-    /* 1C9D34 002C9BB4 44050B0C */  jal        func_002C1510
+    /* 1C9D34 002C9BB4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C9D38 002C9BB8 20000524 */   addiu     $a1, $zero, 0x20
     /* 1C9D3C 002C9BBC 6000023C */  lui        $v0, %hi(D_005FF200)
     /* 1C9D40 002C9BC0 00F24224 */  addiu      $v0, $v0, %lo(D_005FF200)
     /* 1C9D44 002C9BC4 21805000 */  addu       $s0, $v0, $s0
     /* 1C9D48 002C9BC8 0000048E */  lw         $a0, 0x0($s0)
-    /* 1C9D4C 002C9BCC 44050B0C */  jal        func_002C1510
+    /* 1C9D4C 002C9BCC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C9D50 002C9BD0 20000524 */   addiu     $a1, $zero, 0x20
     /* 1C9D54 002C9BD4 0000248E */  lw         $a0, 0x0($s1)
     /* 1C9D58 002C9BD8 7C00053C */  lui        $a1, %hi(D_007C3D76)

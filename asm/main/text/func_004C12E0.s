@@ -27,7 +27,7 @@ glabel func_004C12E0
     /* 3C1498 004C1318 37000224 */  addiu      $v0, $zero, 0x37
     /* 3C149C 004C131C 08004216 */  bne        $s2, $v0, .L004C1340
     /* 3C14A0 004C1320 414B2426 */   addiu     $a0, $s1, 0x4B41
-    /* 3C14A4 004C1324 44050B0C */  jal        func_002C1510
+    /* 3C14A4 004C1324 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3C14A8 004C1328 48000524 */   addiu     $a1, $zero, 0x48
     /* 3C14AC 004C132C 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 3C14B0 004C1330 414B0426 */   addiu     $a0, $s0, 0x4B41
@@ -38,7 +38,7 @@ glabel func_004C12E0
     /* 3C14C0 004C1340 38000224 */  addiu      $v0, $zero, 0x38
     /* 3C14C4 004C1344 08004216 */  bne        $s2, $v0, .L004C1368
     /* 3C14C8 004C1348 414B0426 */   addiu     $a0, $s0, 0x4B41
-    /* 3C14CC 004C134C 44050B0C */  jal        func_002C1510
+    /* 3C14CC 004C134C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3C14D0 004C1350 48000524 */   addiu     $a1, $zero, 0x48
     /* 3C14D4 004C1354 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 3C14D8 004C1358 414B2426 */   addiu     $a0, $s1, 0x4B41

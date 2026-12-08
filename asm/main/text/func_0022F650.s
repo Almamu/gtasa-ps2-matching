@@ -156,13 +156,13 @@ glabel func_0022F650
     /* 12F9E8 0022F868 0F004014 */  bnez       $v0, .L0022F8A8
     /* 12F9EC 0022F86C 00000000 */   nop
     /* 12F9F0 0022F870 22000386 */  lh         $v1, 0x22($s0)
-    /* 12F9F4 0022F874 A0C38297 */  lhu        $v0, %gp_rel(D_00667590)($gp)
+    /* 12F9F4 0022F874 A0C38297 */  lhu        $v0, %gp_rel(miLamppost1)($gp)
     /* 12F9F8 0022F878 0B006210 */  beq        $v1, $v0, .L0022F8A8
     /* 12F9FC 0022F87C 00000000 */   nop
-    /* 12FA00 0022F880 A4C38297 */  lhu        $v0, %gp_rel(D_00667594)($gp)
+    /* 12FA00 0022F880 A4C38297 */  lhu        $v0, %gp_rel(miLamppost2)($gp)
     /* 12FA04 0022F884 08006210 */  beq        $v1, $v0, .L0022F8A8
     /* 12FA08 0022F888 00000000 */   nop
-    /* 12FA0C 0022F88C A8C38297 */  lhu        $v0, %gp_rel(D_00667598)($gp)
+    /* 12FA0C 0022F88C A8C38297 */  lhu        $v0, %gp_rel(miLamppost3)($gp)
     /* 12FA10 0022F890 05006210 */  beq        $v1, $v0, .L0022F8A8
     /* 12FA14 0022F894 00000000 */   nop
     /* 12FA18 0022F898 ACC38297 */  lhu        $v0, %gp_rel(D_0066759C)($gp)

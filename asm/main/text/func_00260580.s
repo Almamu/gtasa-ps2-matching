@@ -27,7 +27,7 @@ glabel func_00260580
     /* 160738 002605B8 1C00B7E7 */  swc1       $f23, 0x1C($sp)
     /* 16073C 002605BC 1800B6E7 */  swc1       $f22, 0x18($sp)
     /* 160740 002605C0 1400B5E7 */  swc1       $f21, 0x14($sp)
-    /* 160744 002605C4 D823090C */  jal        func_00248F60
+    /* 160744 002605C4 D823090C */  jal        GetPad__4CPadFi
     /* 160748 002605C8 1000B4E7 */   swc1      $f20, 0x10($sp)
     /* 16074C 002605CC 2DA84000 */  daddu      $s5, $v0, $zero
     /* 160750 002605D0 00018292 */  lbu        $v0, 0x100($s4)
@@ -2285,7 +2285,7 @@ glabel func_00260580
     /* 16275C 002625DC 2D280000 */  daddu      $a1, $zero, $zero
     /* 162760 002625E0 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 162764 002625E4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 162768 002625E8 8C81080C */  jal        func_00220630
+    /* 162768 002625E8 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 16276C 002625EC 2D380000 */   daddu     $a3, $zero, $zero
     /* 162770 002625F0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 162774 002625F4 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -2309,7 +2309,7 @@ glabel func_00260580
     /* 1627B8 00262638 2D280000 */  daddu      $a1, $zero, $zero
     /* 1627BC 0026263C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
     /* 1627C0 00262640 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1627C4 00262644 8C81080C */  jal        func_00220630
+    /* 1627C4 00262644 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1627C8 00262648 2D380000 */   daddu     $a3, $zero, $zero
     /* 1627CC 0026264C 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1627D0 00262650 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -2740,13 +2740,13 @@ glabel func_00260580
     /* 162E18 00262C98 B404448C */   lw        $a0, 0x4B4($v0)
     /* 162E1C 00262C9C 16004010 */  beqz       $v0, .L00262CF8
     /* 162E20 00262CA0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 162E24 00262CA4 D823090C */  jal        func_00248F60
+    /* 162E24 00262CA4 D823090C */  jal        GetPad__4CPadFi
     /* 162E28 00262CA8 00000000 */   nop
     /* 162E2C 00262CAC 7024090C */  jal        func_002491C0
     /* 162E30 00262CB0 2D204000 */   daddu     $a0, $v0, $zero
     /* 162E34 00262CB4 08004014 */  bnez       $v0, .L00262CD8
     /* 162E38 00262CB8 2D200000 */   daddu     $a0, $zero, $zero
-    /* 162E3C 00262CBC D823090C */  jal        func_00248F60
+    /* 162E3C 00262CBC D823090C */  jal        GetPad__4CPadFi
     /* 162E40 00262CC0 00000000 */   nop
     /* 162E44 00262CC4 3828090C */  jal        func_0024A0E0
     /* 162E48 00262CC8 2D204000 */   daddu     $a0, $v0, $zero

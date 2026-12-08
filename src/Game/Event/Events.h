@@ -90,8 +90,6 @@ class CVehicle;
 
 class CEvent
 {
-    int m_iAccumulatedTime;
-    bool m_bIsPersistent;
 public:
     CEvent();
     virtual ~CEvent();  // vtable 0
@@ -122,6 +120,11 @@ public:
     void UnTick() { m_iAccumulatedTime--; }
     virtual bool IsValid(CPed *pPed) const;  // vtable 14
     virtual bool CanBeInterruptedBySameEvent() const { return false; }  // vtable 15
+    // after the functions: Metrowerks puts the vtable pointer where the first virtual function is declared, and the
+    // PS2's is at 0 (CEventHandler::IsTemporaryEvent's lw t9, 0(a0))
+private:
+    int m_iAccumulatedTime;
+    bool m_bIsPersistent;
 };
 
 class CInformFriendsEvent

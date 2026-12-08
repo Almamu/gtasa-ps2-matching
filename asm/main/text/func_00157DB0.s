@@ -439,7 +439,7 @@ glabel func_00157DB0
     /* 58524 001583A4 2D280000 */   daddu     $a1, $zero, $zero
     /* 58528 001583A8 09002216 */  bne        $s1, $v0, .L001583D0
     /* 5852C 001583AC 2D200000 */   daddu     $a0, $zero, $zero
-    /* 58530 001583B0 D823090C */  jal        func_00248F60
+    /* 58530 001583B0 D823090C */  jal        GetPad__4CPadFi
     /* 58534 001583B4 00000000 */   nop
     /* 58538 001583B8 2D204000 */  daddu      $a0, $v0, $zero
     /* 5853C 001583BC 2C010524 */  addiu      $a1, $zero, 0x12C
@@ -663,7 +663,7 @@ glabel func_00157DB0
     /* 5884C 001586CC 2D280000 */   daddu     $a1, $zero, $zero
     /* 58850 001586D0 09000216 */  bne        $s0, $v0, .L001586F8
     /* 58854 001586D4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 58858 001586D8 D823090C */  jal        func_00248F60
+    /* 58858 001586D8 D823090C */  jal        GetPad__4CPadFi
     /* 5885C 001586DC 00000000 */   nop
     /* 58860 001586E0 2D204000 */  daddu      $a0, $v0, $zero
     /* 58864 001586E4 2C010524 */  addiu      $a1, $zero, 0x12C

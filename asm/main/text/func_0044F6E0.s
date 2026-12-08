@@ -17,7 +17,7 @@ glabel func_0044F6E0
     /* 34F870 0044F6F0 2D908000 */  daddu      $s2, $a0, $zero
     /* 34F874 0044F6F4 2D88A000 */  daddu      $s1, $a1, $zero
     /* 34F878 0044F6F8 2D200000 */  daddu      $a0, $zero, $zero
-    /* 34F87C 0044F6FC D823090C */  jal        func_00248F60
+    /* 34F87C 0044F6FC D823090C */  jal        GetPad__4CPadFi
     /* 34F880 0044F700 2000B07F */   sq        $s0, 0x20($sp)
     /* 34F884 0044F704 2D804000 */  daddu      $s0, $v0, $zero
     /* 34F888 0044F708 40C5080C */  jal        func_00231500

@@ -20,7 +20,7 @@ glabel func_0045C6A0
     /* 35C83C 0045C6BC 2D200002 */   daddu     $a0, $s0, $zero
     /* 35C840 0045C6C0 0D004010 */  beqz       $v0, .L0045C6F8
     /* 35C844 0045C6C4 3000A427 */   addiu     $a0, $sp, 0x30
-    /* 35C848 0045C6C8 D823090C */  jal        func_00248F60
+    /* 35C848 0045C6C8 D823090C */  jal        GetPad__4CPadFi
     /* 35C84C 0045C6CC 2D200000 */   daddu     $a0, $zero, $zero
     /* 35C850 0045C6D0 6E004594 */  lhu        $a1, 0x6E($v0)
     /* 35C854 0045C6D4 F7FF0324 */  addiu      $v1, $zero, -0x9

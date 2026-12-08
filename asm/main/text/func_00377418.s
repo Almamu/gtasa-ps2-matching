@@ -132,7 +132,7 @@ glabel func_00377418
   .L003775BC:
     /* 27773C 003775BC 0000048E */  lw         $a0, 0x0($s0)
     /* 277740 003775C0 2D28A003 */  daddu      $a1, $sp, $zero
-    /* 277744 003775C4 36DF0C0C */  jal        func_00337CD8
+    /* 277744 003775C4 36DF0C0C */  jal        RwStreamWrite
     /* 277748 003775C8 10000624 */   addiu     $a2, $zero, 0x10
     /* 27774C 003775CC 10004050 */  beql       $v0, $zero, .L00377610
     /* 277750 003775D0 140000AE */   sw        $zero, 0x14($s0)

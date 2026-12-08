@@ -21,7 +21,7 @@ glabel func_001678B0
     /* 67A50 001678D0 6600023C */  lui        $v0, %hi(D_0065BA40)
     /* 67A54 001678D4 40BA4224 */  addiu      $v0, $v0, %lo(D_0065BA40)
     /* 67A58 001678D8 000042AE */  sw         $v0, 0x0($s2)
-    /* 67A5C 001678DC E89E050C */  jal        func_00167BA0
+    /* 67A5C 001678DC E89E050C */  jal        DeleteRwObject__8CVehicleFv
     /* 67A60 001678E0 640440A6 */   sh        $zero, 0x464($s2)
     /* 67A64 001678E4 2C08848F */  lw         $a0, %gp_rel(D_0066BA1C)($gp)
     /* 67A68 001678E8 C8FB050C */  jal        func_0017EF20

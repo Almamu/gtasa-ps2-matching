@@ -45,7 +45,7 @@ glabel func_0020B940
     /* 10BB3C 0020B9BC 3800A1C7 */  lwc1       $f1, 0x38($sp)
     /* 10BB40 0020B9C0 F4A180C7 */  lwc1       $f0, %gp_rel(D_006653E4)($gp)
     /* 10BB44 0020B9C4 00080046 */  add.s      $f0, $f1, $f0
-    /* 10BB48 0020B9C8 D4CA080C */  jal        func_00232B50
+    /* 10BB48 0020B9C8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 10BB4C 0020B9CC 3800A0E7 */   swc1      $f0, 0x38($sp)
     /* 10BB50 0020B9D0 0C004324 */  addiu      $v1, $v0, 0xC
     /* 10BB54 0020B9D4 1400228E */  lw         $v0, 0x14($s1)

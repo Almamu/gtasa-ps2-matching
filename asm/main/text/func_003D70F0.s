@@ -23,12 +23,12 @@ glabel func_003D70F0
   .L003D7118:
     /* 2D7298 003D7118 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 2D729C 003D711C 00000000 */   nop
-    /* 2D72A0 003D7120 24E60D0C */  jal        func_00379890
+    /* 2D72A0 003D7120 24E60D0C */  jal        RpAtomicClone
     /* 2D72A4 003D7124 1C00248E */   lw        $a0, 0x1C($s1)
     /* 2D72A8 003D7128 78FE0C0C */  jal        func_0033F9E0
     /* 2D72AC 003D712C 2D804000 */   daddu     $s0, $v0, $zero
     /* 2D72B0 003D7130 2D284000 */  daddu      $a1, $v0, $zero
-    /* 2D72B4 003D7134 D0E40D0C */  jal        func_00379340
+    /* 2D72B4 003D7134 D0E40D0C */  jal        RpAtomicSetFrame
     /* 2D72B8 003D7138 2D200002 */   daddu     $a0, $s0, $zero
     /* 2D72BC 003D713C 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 2D72C0 003D7140 2D202002 */   daddu     $a0, $s1, $zero

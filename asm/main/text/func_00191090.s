@@ -10,7 +10,7 @@
 nonmatching func_00191090, 0x8
 
 glabel func_00191090
-    /* 91210 00191090 6CBB0808 */  j          func_0022EDB0
+    /* 91210 00191090 6CBB0808 */  j          DeleteRwObject__7CEntityFv
     /* 91214 00191094 00000000 */   nop
 endlabel func_00191090
     /* 91218 00191098 00000000 */  nop

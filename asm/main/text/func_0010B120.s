@@ -33,7 +33,7 @@ glabel func_0010B120
     /* B2EC 0010B16C 80101000 */  sll        $v0, $s0, 2
     /* B2F0 0010B170 21105000 */  addu       $v0, $v0, $s0
     /* B2F4 0010B174 80100200 */  sll        $v0, $v0, 2
-    /* B2F8 0010B178 8006040C */  jal        func_00101A00
+    /* B2F8 0010B178 8006040C */  jal        __nwa__FUi
     /* B2FC 0010B17C 10004424 */   addiu     $a0, $v0, 0x10
     /* B300 0010B180 1100053C */  lui        $a1, %hi(__ct__27CAnimBlendStaticAssociationFv)
     /* B304 0010B184 1100063C */  lui        $a2, %hi(__dt__27CAnimBlendStaticAssociationFv)
@@ -83,11 +83,11 @@ glabel func_0010B120
     /* B3AC 0010B22C 2D288002 */  daddu      $a1, $s4, $zero
     /* B3B0 0010B230 8828040C */  jal        Init__27CAnimBlendStaticAssociationFP7RpClumpP19CAnimBlendHierarchy
     /* B3B4 0010B234 21205000 */   addu      $a0, $v0, $s0
-    /* B3B8 0010B238 B041040C */  jal        func_001106C0
+    /* B3B8 0010B238 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* B3BC 0010B23C 2D208002 */   daddu     $a0, $s4, $zero
     /* B3C0 0010B240 05004010 */  beqz       $v0, .L0010B258
     /* B3C4 0010B244 00000000 */   nop
-    /* B3C8 0010B248 10D20D0C */  jal        func_00374840
+    /* B3C8 0010B248 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* B3CC 0010B24C 1800448C */   lw        $a0, 0x18($v0)
     /* B3D0 0010B250 03000010 */  b          .L0010B260
     /* B3D4 0010B254 2B100200 */   sltu      $v0, $zero, $v0

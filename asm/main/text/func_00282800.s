@@ -418,7 +418,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182F64 00282DE4 2D480000 */  daddu      $t1, $zero, $zero
     /* 182F68 00282DE8 2D500000 */  daddu      $t2, $zero, $zero
     /* 182F6C 00282DEC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 182F70 00282DF0 409E0F0C */  jal        func_003E7900
+    /* 182F70 00282DF0 409E0F0C */  jal        __ct__18CEventKnockOffBikeFP8CVehicleRC7CVectorRC7CVectorff11eWeaponTypeSciP4CPedbb
     /* 182F74 00282DF4 0800A0FF */   sd        $zero, 0x8($sp)
     /* 182F78 00282DF8 6804028E */  lw         $v0, 0x468($s0)
     /* 182F7C 00282DFC 0002A527 */  addiu      $a1, $sp, 0x200
@@ -513,10 +513,10 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 1830D4 00282F54 2D380000 */  daddu      $a3, $zero, $zero
     /* 1830D8 00282F58 38B1040C */  jal        Set__10CColSphereFfRC7CVectorUcUcUc
     /* 1830DC 00282F5C FF000824 */   addiu     $t0, $zero, 0xFF
-    /* 1830E0 00282F60 D4CA080C */  jal        func_00232B50
+    /* 1830E0 00282F60 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1830E4 00282F64 2D200002 */   daddu     $a0, $s0, $zero
     /* 1830E8 00282F68 0C005424 */  addiu      $s4, $v0, 0xC
-    /* 1830EC 00282F6C D4CA080C */  jal        func_00232B50
+    /* 1830EC 00282F6C D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1830F0 00282F70 2D200002 */   daddu     $a0, $s0, $zero
     /* 1830F4 00282F74 2D284000 */  daddu      $a1, $v0, $zero
     /* 1830F8 00282F78 2D308002 */  daddu      $a2, $s4, $zero
@@ -792,7 +792,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183508 00283388 03000824 */  addiu      $t0, $zero, 0x3
     /* 18350C 0028338C 2D500000 */  daddu      $t2, $zero, $zero
     /* 183510 00283390 01004230 */  andi       $v0, $v0, 0x1
-    /* 183514 00283394 64890F0C */  jal        func_003E2590
+    /* 183514 00283394 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 183518 00283398 2B580200 */   sltu      $t3, $zero, $v0
     /* 18351C 0028339C 2001A427 */  addiu      $a0, $sp, 0x120
     /* 183520 002833A0 588B0F0C */  jal        func_003E2D60
@@ -927,7 +927,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183704 00283584 03000824 */  addiu      $t0, $zero, 0x3
     /* 183708 00283588 2D500000 */  daddu      $t2, $zero, $zero
     /* 18370C 0028358C 01004230 */  andi       $v0, $v0, 0x1
-    /* 183710 00283590 64890F0C */  jal        func_003E2590
+    /* 183710 00283590 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 183714 00283594 2B580200 */   sltu      $t3, $zero, $v0
     /* 183718 00283598 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 18371C 0028359C 588B0F0C */  jal        func_003E2D60

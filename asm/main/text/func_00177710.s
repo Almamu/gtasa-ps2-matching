@@ -16,10 +16,10 @@ glabel func_00177710
     /* 7789C 0017771C 0000B07F */  sq         $s0, 0x0($sp)
     /* 778A0 00177720 2D888000 */  daddu      $s1, $a0, $zero
     /* 778A4 00177724 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 778A8 00177728 1700053C */  lui        $a1, %hi(func_00177660)
+    /* 778A8 00177728 1700053C */  lui        $a1, %hi(RemoveObjectsCB__FP8RwObjectPv)
     /* 778AC 0017772C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 778B0 00177730 42FC0C0C */  jal        func_0033F108
-    /* 778B4 00177734 6076A524 */   addiu     $a1, $a1, %lo(func_00177660)
+    /* 778B0 00177730 42FC0C0C */  jal        RwFrameForAllObjects
+    /* 778B4 00177734 6076A524 */   addiu     $a1, $a1, %lo(RemoveObjectsCB__FP8RwObjectPv)
     /* 778B8 00177738 1700053C */  lui        $a1, %hi(func_00177710)
     /* 778BC 0017773C 2D300002 */  daddu      $a2, $s0, $zero
     /* 778C0 00177740 2D202002 */  daddu      $a0, $s1, $zero

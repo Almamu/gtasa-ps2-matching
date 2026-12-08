@@ -41,7 +41,7 @@ glabel func_005089A0
   .L00508A10:
     /* 408B90 00508A10 2D300002 */  daddu      $a2, $s0, $zero
     /* 408B94 00508A14 2D202002 */  daddu      $a0, $s1, $zero
-    /* 408B98 00508A18 36DF0C0C */  jal        func_00337CD8
+    /* 408B98 00508A18 36DF0C0C */  jal        RwStreamWrite
     /* 408B9C 00508A1C 5000A527 */   addiu     $a1, $sp, 0x50
     /* 408BA0 00508A20 2D102002 */  daddu      $v0, $s1, $zero
     /* 408BA4 00508A24 4000BFDF */  ld         $ra, 0x40($sp)

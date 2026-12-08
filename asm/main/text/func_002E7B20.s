@@ -62,7 +62,7 @@ glabel func_002E7B20
     /* 1E7D58 002E7BD8 2D286002 */   daddu     $a1, $s3, $zero
     /* 1E7D5C 002E7BDC 60004010 */  beqz       $v0, .L002E7D60
     /* 1E7D60 002E7BE0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1E7D64 002E7BE4 D4CA080C */  jal        func_00232B50
+    /* 1E7D64 002E7BE4 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1E7D68 002E7BE8 00000000 */   nop
     /* 1E7D6C 002E7BEC 2C00508C */  lw         $s0, 0x2C($v0)
     /* 1E7D70 002E7BF0 00000386 */  lh         $v1, 0x0($s0)

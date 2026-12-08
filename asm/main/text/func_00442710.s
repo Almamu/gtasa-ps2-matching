@@ -26,10 +26,10 @@ glabel func_00442710
     /* 3428C4 00442744 B0558424 */   addiu     $a0, $a0, %lo(D_006255B0)
     /* 3428C8 00442748 2D884000 */  daddu      $s1, $v0, $zero
     /* 3428CC 0044274C 20000524 */  addiu      $a1, $zero, 0x20
-    /* 3428D0 00442750 44050B0C */  jal        func_002C1510
+    /* 3428D0 00442750 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3428D4 00442754 414B2426 */   addiu     $a0, $s1, 0x4B41
     /* 3428D8 00442758 414B4426 */  addiu      $a0, $s2, 0x4B41
-    /* 3428DC 0044275C 44050B0C */  jal        func_002C1510
+    /* 3428DC 0044275C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3428E0 00442760 20000524 */   addiu     $a1, $zero, 0x20
     /* 3428E4 00442764 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3428E8 00442768 2D200000 */   daddu     $a0, $zero, $zero

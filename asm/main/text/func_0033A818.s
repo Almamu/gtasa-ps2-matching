@@ -38,7 +38,7 @@ glabel func_0033A818
     /* 23A9FC 0033A87C 07004010 */  beqz       $v0, .L0033A89C
     /* 23AA00 0033A880 2D280002 */   daddu     $a1, $s0, $zero
     /* 23AA04 0033A884 2D204002 */  daddu      $a0, $s2, $zero
-    /* 23AA08 0033A888 36DF0C0C */  jal        func_00337CD8
+    /* 23AA08 0033A888 36DF0C0C */  jal        RwStreamWrite
     /* 23AA0C 0033A88C 2D302002 */   daddu     $a2, $s1, $zero
     /* 23AA10 0033A890 0A800200 */  movz       $s0, $zero, $v0
     /* 23AA14 0033A894 02000010 */  b          .L0033A8A0

@@ -362,7 +362,7 @@ glabel func_0040EBE0
   .L0040F0F8:
     /* 30F278 0040F0F8 2D206002 */  daddu      $a0, $s3, $zero
   .L0040F0FC:
-    /* 30F27C 0040F0FC D057120C */  jal        func_00495F40
+    /* 30F27C 0040F0FC D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 30F280 0040F100 00000000 */   nop
     /* 30F284 0040F104 F5004010 */  beqz       $v0, .L0040F4DC
     /* 30F288 0040F108 00000000 */   nop
@@ -481,7 +481,7 @@ glabel func_0040EBE0
     /* 30F420 0040F2A0 2D884000 */  daddu      $s1, $v0, $zero
     /* 30F424 0040F2A4 8D002012 */  beqz       $s1, .L0040F4DC
     /* 30F428 0040F2A8 2D206002 */   daddu     $a0, $s3, $zero
-    /* 30F42C 0040F2AC D057120C */  jal        func_00495F40
+    /* 30F42C 0040F2AC D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 30F430 0040F2B0 00000000 */   nop
     /* 30F434 0040F2B4 0A004010 */  beqz       $v0, .L0040F2E0
     /* 30F438 0040F2B8 00000000 */   nop
@@ -639,7 +639,7 @@ glabel func_0040EBE0
     /* 30F64C 0040F4CC 03000010 */  b          .L0040F4DC
     /* 30F650 0040F4D0 00000000 */   nop
   .L0040F4D4:
-    /* 30F654 0040F4D4 8016100C */  jal        func_00405A00
+    /* 30F654 0040F4D4 8016100C */  jal        ControlGunMove__17CTaskSimpleUseGunFP9CVector2D
     /* 30F658 0040F4D8 C800A527 */   addiu     $a1, $sp, 0xC8
   .L0040F4DC:
     /* 30F65C 0040F4DC 2D104002 */  daddu      $v0, $s2, $zero

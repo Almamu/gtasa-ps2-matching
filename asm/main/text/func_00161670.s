@@ -119,7 +119,7 @@ glabel func_00161670
     /* 61988 00161808 F405048E */  lw         $a0, 0x5F4($s0)
     /* 6198C 0016180C 1600053C */  lui        $a1, %hi(func_0015ECD0)
     /* 61990 00161810 D0ECA524 */  addiu      $a1, $a1, %lo(func_0015ECD0)
-    /* 61994 00161814 42FC0C0C */  jal        func_0033F108
+    /* 61994 00161814 42FC0C0C */  jal        RwFrameForAllObjects
     /* 61998 00161818 2D308002 */   daddu     $a2, $s4, $zero
     /* 6199C 0016181C 6C00A38F */  lw         $v1, 0x6C($sp)
     /* 619A0 00161820 D7006010 */  beqz       $v1, .L00161B80
@@ -148,7 +148,7 @@ glabel func_00161670
     /* 619F8 00161878 78FE0C0C */  jal        func_0033F9E0
     /* 619FC 0016187C 2D984000 */   daddu     $s3, $v0, $zero
     /* 61A00 00161880 6C00A48F */  lw         $a0, 0x6C($sp)
-    /* 61A04 00161884 24E60D0C */  jal        func_00379890
+    /* 61A04 00161884 24E60D0C */  jal        RpAtomicClone
     /* 61A08 00161888 2D904000 */   daddu     $s2, $v0, $zero
     /* 61A0C 0016188C 6C00A2AF */  sw         $v0, 0x6C($sp)
     /* 61A10 00161890 000062C6 */  lwc1       $f2, 0x0($s3)
@@ -184,7 +184,7 @@ glabel func_00161670
     /* 61A88 00161908 3C00628E */  lw         $v0, 0x3C($s3)
     /* 61A8C 0016190C 4C0042AE */  sw         $v0, 0x4C($s2)
     /* 61A90 00161910 6C00A48F */  lw         $a0, 0x6C($sp)
-    /* 61A94 00161914 D0E40D0C */  jal        func_00379340
+    /* 61A94 00161914 D0E40D0C */  jal        RpAtomicSetFrame
     /* 61A98 00161918 2D284002 */   daddu     $a1, $s2, $zero
     /* 61A9C 0016191C 6C00A48F */  lw         $a0, 0x6C($sp)
     /* 61AA0 00161920 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
@@ -338,7 +338,7 @@ glabel func_00161670
     /* 61CD8 00161B58 1600053C */  lui        $a1, %hi(func_0015ECD0)
     /* 61CDC 00161B5C F405048E */  lw         $a0, 0x5F4($s0)
     /* 61CE0 00161B60 2D308002 */  daddu      $a2, $s4, $zero
-    /* 61CE4 00161B64 42FC0C0C */  jal        func_0033F108
+    /* 61CE4 00161B64 42FC0C0C */  jal        RwFrameForAllObjects
     /* 61CE8 00161B68 D0ECA524 */   addiu     $a1, $a1, %lo(func_0015ECD0)
     /* 61CEC 00161B6C 6C00A38F */  lw         $v1, 0x6C($sp)
     /* 61CF0 00161B70 03006010 */  beqz       $v1, .L00161B80

@@ -27,7 +27,7 @@ glabel func_00158A10
     /* 58BC8 00158A48 FE260400 */  dsrl32     $a0, $a0, 27
     /* 58BCC 00158A4C 58008314 */  bne        $a0, $v1, .L00158BB0
     /* 58BD0 00158A50 2D200000 */   daddu     $a0, $zero, $zero
-    /* 58BD4 00158A54 D823090C */  jal        func_00248F60
+    /* 58BD4 00158A54 D823090C */  jal        GetPad__4CPadFi
     /* 58BD8 00158A58 00000000 */   nop
     /* 58BDC 00158A5C 2826090C */  jal        func_002498A0
     /* 58BE0 00158A60 2D204000 */   daddu     $a0, $v0, $zero

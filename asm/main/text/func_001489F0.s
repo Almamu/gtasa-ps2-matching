@@ -21,7 +21,7 @@ glabel func_001489F0
     /* 48B90 00148A10 2D888000 */  daddu      $s1, $a0, $zero
     /* 48B94 00148A14 2D80A000 */  daddu      $s0, $a1, $zero
   .L00148A18:
-    /* 48B98 00148A18 AC8B050C */  jal        func_00162EB0
+    /* 48B98 00148A18 AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* 48B9C 00148A1C 2D208002 */   daddu     $a0, $s4, $zero
     /* 48BA0 00148A20 80180200 */  sll        $v1, $v0, 2
     /* 48BA4 00148A24 21182302 */  addu       $v1, $s1, $v1

@@ -6,12 +6,8 @@
 #include "../Maths/Vector.h"
 
 class CVehicle;
-#ifdef GTA_PS2
-// Metrowerks, unlike MSVC, needs the complete type for RoadBlockNodes
+// Metrowerks needs the complete type for RoadBlockNodes
 #include "pathfind.h"
-#else
-class CNodeAddress;
-#endif
 
 // CRoadBlocks's tuning: distances in world units, times in milliseconds. Real names unknown: Android has the literals
 

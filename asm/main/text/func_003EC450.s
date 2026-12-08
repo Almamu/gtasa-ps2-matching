@@ -14,12 +14,12 @@ glabel func_003EC450
     /* 2EC5D4 003EC454 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2EC5D8 003EC458 0000B07F */  sq         $s0, 0x0($sp)
     /* 2EC5DC 003EC45C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2EC5E0 003EC460 B0780F0C */  jal        func_003DE2C0
+    /* 2EC5E0 003EC460 B0780F0C */  jal        __nw__6CEventFUi
     /* 2EC5E4 003EC464 24000424 */   addiu     $a0, $zero, 0x24
     /* 2EC5E8 003EC468 05004010 */  beqz       $v0, .L003EC480
     /* 2EC5EC 003EC46C 2D204000 */   daddu     $a0, $v0, $zero
     /* 2EC5F0 003EC470 0C000526 */  addiu      $a1, $s0, 0xC
-    /* 2EC5F4 003EC474 6CA70F0C */  jal        func_003E9DB0
+    /* 2EC5F4 003EC474 6CA70F0C */  jal        __ct__22CEventHitByWaterCannonFRC7CVectorRC7CVector
     /* 2EC5F8 003EC478 18000626 */   addiu     $a2, $s0, 0x18
     /* 2EC5FC 003EC47C 00000000 */  nop
   .L003EC480:

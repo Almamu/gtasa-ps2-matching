@@ -499,11 +499,11 @@ glabel func_0040DA10
     /* 30E2BC 0040E13C 2D480000 */  daddu      $t1, $zero, $zero
     /* 30E2C0 0040E140 2D500000 */  daddu      $t2, $zero, $zero
     /* 30E2C4 0040E144 2D580000 */  daddu      $t3, $zero, $zero
-    /* 30E2C8 0040E148 34F8090C */  jal        func_0027E0D0
+    /* 30E2C8 0040E148 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 30E2CC 0040E14C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 30E2D0 0040E150 21004010 */  beqz       $v0, .L0040E1D8
     /* 30E2D4 0040E154 2D204002 */   daddu     $a0, $s2, $zero
-    /* 30E2D8 0040E158 D057120C */  jal        func_00495F40
+    /* 30E2D8 0040E158 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 30E2DC 0040E15C 2D204002 */   daddu     $a0, $s2, $zero
     /* 30E2E0 0040E160 0A004010 */  beqz       $v0, .L0040E18C
     /* 30E2E4 0040E164 00000000 */   nop
@@ -681,7 +681,7 @@ glabel func_0040DA10
     /* 30E564 0040E3E4 B000A2E7 */  swc1       $f2, 0xB0($sp)
     /* 30E568 0040E3E8 0401A1E7 */  swc1       $f1, 0x104($sp)
     /* 30E56C 0040E3EC 0001A0E7 */  swc1       $f0, 0x100($sp)
-    /* 30E570 0040E3F0 34F8090C */  jal        func_0027E0D0
+    /* 30E570 0040E3F0 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 30E574 0040E3F4 0000A0FF */   sd        $zero, 0x0($sp)
     /* 30E578 0040E3F8 21004014 */  bnez       $v0, .L0040E480
     /* 30E57C 0040E3FC 00000000 */   nop
@@ -712,7 +712,7 @@ glabel func_0040DA10
     /* 30E5DC 0040E45C A000A2E7 */  swc1       $f2, 0xA0($sp)
     /* 30E5E0 0040E460 0401A1E7 */  swc1       $f1, 0x104($sp)
     /* 30E5E4 0040E464 0001A0E7 */  swc1       $f0, 0x100($sp)
-    /* 30E5E8 0040E468 34F8090C */  jal        func_0027E0D0
+    /* 30E5E8 0040E468 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 30E5EC 0040E46C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 30E5F0 0040E470 03004014 */  bnez       $v0, .L0040E480
     /* 30E5F4 0040E474 00000000 */   nop

@@ -24,17 +24,17 @@ glabel func_00113120
     /* 132CC 0011314C DC160D0C */  jal        RwTextureRead
     /* 132D0 00113150 C8778424 */   addiu     $a0, $a0, %lo(D_005F77C8)
     /* 132D4 00113154 5F00043C */  lui        $a0, %hi(D_005F77D8)
-    /* 132D8 00113158 100182AF */  sw         $v0, %gp_rel(D_0066B300)($gp)
+    /* 132D8 00113158 100182AF */  sw         $v0, %gp_rel(gpShadowCarTex)($gp)
     /* 132DC 0011315C D8778424 */  addiu      $a0, $a0, %lo(D_005F77D8)
     /* 132E0 00113160 DC160D0C */  jal        RwTextureRead
     /* 132E4 00113164 2D280000 */   daddu     $a1, $zero, $zero
     /* 132E8 00113168 5F00043C */  lui        $a0, %hi(D_005F77E8)
-    /* 132EC 0011316C 140182AF */  sw         $v0, %gp_rel(D_0066B304)($gp)
+    /* 132EC 0011316C 140182AF */  sw         $v0, %gp_rel(gpShadowPedTex)($gp)
     /* 132F0 00113170 E8778424 */  addiu      $a0, $a0, %lo(D_005F77E8)
     /* 132F4 00113174 DC160D0C */  jal        RwTextureRead
     /* 132F8 00113178 2D280000 */   daddu     $a1, $zero, $zero
     /* 132FC 0011317C 5F00043C */  lui        $a0, %hi(D_005F77F8)
-    /* 13300 00113180 180182AF */  sw         $v0, %gp_rel(D_0066B308)($gp)
+    /* 13300 00113180 180182AF */  sw         $v0, %gp_rel(gpShadowHeliTex)($gp)
     /* 13304 00113184 F8778424 */  addiu      $a0, $a0, %lo(D_005F77F8)
     /* 13308 00113188 DC160D0C */  jal        RwTextureRead
     /* 1330C 0011318C 2D280000 */   daddu     $a1, $zero, $zero
@@ -49,12 +49,12 @@ glabel func_00113120
     /* 13330 001131B0 DC160D0C */  jal        RwTextureRead
     /* 13334 001131B4 2D280000 */   daddu     $a1, $zero, $zero
     /* 13338 001131B8 5F00043C */  lui        $a0, %hi(D_005F7828)
-    /* 1333C 001131BC 240182AF */  sw         $v0, %gp_rel(D_0066B314)($gp)
+    /* 1333C 001131BC 240182AF */  sw         $v0, %gp_rel(gpShadowExplosionTex)($gp)
     /* 13340 001131C0 28788424 */  addiu      $a0, $a0, %lo(D_005F7828)
     /* 13344 001131C4 DC160D0C */  jal        RwTextureRead
     /* 13348 001131C8 2D280000 */   daddu     $a1, $zero, $zero
     /* 1334C 001131CC 5F00043C */  lui        $a0, %hi(D_005F7838)
-    /* 13350 001131D0 280182AF */  sw         $v0, %gp_rel(D_0066B318)($gp)
+    /* 13350 001131D0 280182AF */  sw         $v0, %gp_rel(gpShadowHeadLightsTex)($gp)
     /* 13354 001131D4 38788424 */  addiu      $a0, $a0, %lo(D_005F7838)
     /* 13358 001131D8 DC160D0C */  jal        RwTextureRead
     /* 1335C 001131DC 2D280000 */   daddu     $a1, $zero, $zero
@@ -63,7 +63,7 @@ glabel func_00113120
     /* 13368 001131E8 48788424 */  addiu      $a0, $a0, %lo(D_005F7848)
     /* 1336C 001131EC DC160D0C */  jal        RwTextureRead
     /* 13370 001131F0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 13374 001131F4 300182AF */  sw         $v0, %gp_rel(D_0066B320)($gp)
+    /* 13374 001131F4 300182AF */  sw         $v0, %gp_rel(gpBloodPoolTex)($gp)
     /* 13378 001131F8 989A8427 */  addiu      $a0, $gp, %gp_rel(D_00664C88)
     /* 1337C 001131FC DC160D0C */  jal        RwTextureRead
     /* 13380 00113200 2D280000 */   daddu     $a1, $zero, $zero

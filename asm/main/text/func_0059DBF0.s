@@ -13,28 +13,28 @@ glabel func_0059DBF0
     /* 49DD70 0059DBF0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 49DD74 0059DBF4 55010424 */  addiu      $a0, $zero, 0x155
     /* 49DD78 0059DBF8 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 49DD7C 0059DBFC 44050B0C */  jal        func_002C1510
+    /* 49DD7C 0059DBFC 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49DD80 0059DC00 08000524 */   addiu     $a1, $zero, 0x8
     /* 49DD84 0059DC04 5B010424 */  addiu      $a0, $zero, 0x15B
-    /* 49DD88 0059DC08 44050B0C */  jal        func_002C1510
+    /* 49DD88 0059DC08 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49DD8C 0059DC0C 08000524 */   addiu     $a1, $zero, 0x8
     /* 49DD90 0059DC10 5F010424 */  addiu      $a0, $zero, 0x15F
-    /* 49DD94 0059DC14 44050B0C */  jal        func_002C1510
+    /* 49DD94 0059DC14 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49DD98 0059DC18 08000524 */   addiu     $a1, $zero, 0x8
     /* 49DD9C 0059DC1C 61010424 */  addiu      $a0, $zero, 0x161
-    /* 49DDA0 0059DC20 44050B0C */  jal        func_002C1510
+    /* 49DDA0 0059DC20 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49DDA4 0059DC24 08000524 */   addiu     $a1, $zero, 0x8
     /* 49DDA8 0059DC28 64010424 */  addiu      $a0, $zero, 0x164
-    /* 49DDAC 0059DC2C 44050B0C */  jal        func_002C1510
+    /* 49DDAC 0059DC2C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49DDB0 0059DC30 08000524 */   addiu     $a1, $zero, 0x8
     /* 49DDB4 0059DC34 68010424 */  addiu      $a0, $zero, 0x168
-    /* 49DDB8 0059DC38 44050B0C */  jal        func_002C1510
+    /* 49DDB8 0059DC38 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49DDBC 0059DC3C 08000524 */   addiu     $a1, $zero, 0x8
     /* 49DDC0 0059DC40 6B010424 */  addiu      $a0, $zero, 0x16B
-    /* 49DDC4 0059DC44 44050B0C */  jal        func_002C1510
+    /* 49DDC4 0059DC44 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49DDC8 0059DC48 08000524 */   addiu     $a1, $zero, 0x8
     /* 49DDCC 0059DC4C 6C010424 */  addiu      $a0, $zero, 0x16C
-    /* 49DDD0 0059DC50 44050B0C */  jal        func_002C1510
+    /* 49DDD0 0059DC50 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49DDD4 0059DC54 08000524 */   addiu     $a1, $zero, 0x8
     /* 49DDD8 0059DC58 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 49DDDC 0059DC5C 2D200000 */   daddu     $a0, $zero, $zero

@@ -69,12 +69,12 @@ glabel func_002F6B60
     /* 1F6DB8 002F6C38 BC00A627 */   addiu     $a2, $sp, 0xBC
     /* 1F6DBC 002F6C3C 00000000 */  nop
   .L002F6C40:
-    /* 1F6DC0 002F6C40 24E60D0C */  jal        func_00379890
+    /* 1F6DC0 002F6C40 24E60D0C */  jal        RpAtomicClone
     /* 1F6DC4 002F6C44 BC00A48F */   lw        $a0, 0xBC($sp)
     /* 1F6DC8 002F6C48 78FE0C0C */  jal        func_0033F9E0
     /* 1F6DCC 002F6C4C 2D884000 */   daddu     $s1, $v0, $zero
     /* 1F6DD0 002F6C50 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1F6DD4 002F6C54 D0E40D0C */  jal        func_00379340
+    /* 1F6DD4 002F6C54 D0E40D0C */  jal        RpAtomicSetFrame
     /* 1F6DD8 002F6C58 2D202002 */   daddu     $a0, $s1, $zero
     /* 1F6DDC 002F6C5C 2D202002 */  daddu      $a0, $s1, $zero
     /* 1F6DE0 002F6C60 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic

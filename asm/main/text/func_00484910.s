@@ -15,7 +15,7 @@ glabel func_00484910
     /* 384A98 00484918 1000B17F */  sq         $s1, 0x10($sp)
     /* 384A9C 0048491C 2D888000 */  daddu      $s1, $a0, $zero
     /* 384AA0 00484920 0000B07F */  sq         $s0, 0x0($sp)
-    /* 384AA4 00484924 B0780F0C */  jal        func_003DE2C0
+    /* 384AA4 00484924 B0780F0C */  jal        __nw__6CEventFUi
     /* 384AA8 00484928 34000424 */   addiu     $a0, $zero, 0x34
     /* 384AAC 0048492C 0E004010 */  beqz       $v0, .L00484968
     /* 384AB0 00484930 2D804000 */   daddu     $s0, $v0, $zero
@@ -26,7 +26,7 @@ glabel func_00484910
     /* 384AC4 00484944 0C002596 */  lhu        $a1, 0xC($s1)
     /* 384AC8 00484948 18002726 */  addiu      $a3, $s1, 0x18
     /* 384ACC 0048494C 1400268E */  lw         $a2, 0x14($s1)
-    /* 384AD0 00484950 F0820F0C */  jal        func_003E0BC0
+    /* 384AD0 00484950 F0820F0C */  jal        __ct__25CEventPedCollisionWithPedFUsfPC4CPedRC7CVectorRC7CVectorii
     /* 384AD4 00484954 24002826 */   addiu     $t0, $s1, 0x24
     /* 384AD8 00484958 6600023C */  lui        $v0, %hi(D_00661B60)
     /* 384ADC 0048495C 601B4224 */  addiu      $v0, $v0, %lo(D_00661B60)

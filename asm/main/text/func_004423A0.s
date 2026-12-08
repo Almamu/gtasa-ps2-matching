@@ -39,7 +39,7 @@ glabel func_004423A0
     /* 342584 00442404 2D384000 */  daddu      $a3, $v0, $zero
     /* 342588 00442408 6000A427 */  addiu      $a0, $sp, 0x60
     /* 34258C 0044240C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 342590 00442410 C4980F0C */  jal        func_003E6310
+    /* 342590 00442410 C4980F0C */  jal        __ct__25CEventPedEnteredMyVehicleFPC4CPedPC8CVehiclei
     /* 342594 00442414 2D308002 */   daddu     $a2, $s4, $zero
     /* 342598 00442418 B404028E */  lw         $v0, 0x4B4($s0)
     /* 34259C 0044241C 6000A527 */  addiu      $a1, $sp, 0x60
@@ -47,7 +47,7 @@ glabel func_004423A0
     /* 3425A4 00442424 2CB60F0C */  jal        func_003ED8B0
     /* 3425A8 00442428 68004424 */   addiu     $a0, $v0, 0x68
     /* 3425AC 0044242C 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 3425B0 00442430 E4980F0C */  jal        func_003E6390
+    /* 3425B0 00442430 E4980F0C */  jal        __dt__25CEventPedEnteredMyVehicleFv
     /* 3425B4 00442434 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00442438:
     /* 3425B8 00442438 01003126 */  addiu      $s1, $s1, 0x1

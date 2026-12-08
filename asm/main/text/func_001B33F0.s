@@ -90,42 +90,42 @@ glabel func_001B33F0
     /* B3694 001B3514 FE170200 */  dsrl32     $v0, $v0, 31
     /* B3698 001B3518 51004010 */  beqz       $v0, .L001B3660
     /* B369C 001B351C 00000000 */   nop
-    /* B36A0 001B3520 D4CA080C */  jal        func_00232B50
+    /* B36A0 001B3520 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B36A4 001B3524 00000000 */   nop
     /* B36A8 001B3528 0C005224 */  addiu      $s2, $v0, 0xC
-    /* B36AC 001B352C D4CA080C */  jal        func_00232B50
+    /* B36AC 001B352C D4CA080C */  jal        GetColModel__7CEntityFv
     /* B36B0 001B3530 2D202002 */   daddu     $a0, $s1, $zero
     /* B36B4 001B3534 0C0041C4 */  lwc1       $f1, 0xC($v0)
     /* B36B8 001B3538 040040C6 */  lwc1       $f0, 0x4($s2)
     /* B36BC 001B353C 36080046 */  c.le.s     $f1, $f0
     /* B36C0 001B3540 05000145 */  bc1t       .L001B3558
     /* B36C4 001B3544 2D202002 */   daddu     $a0, $s1, $zero
-    /* B36C8 001B3548 D4CA080C */  jal        func_00232B50
+    /* B36C8 001B3548 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B36CC 001B354C 00000000 */   nop
     /* B36D0 001B3550 05000010 */  b          .L001B3568
     /* B36D4 001B3554 0C0054C4 */   lwc1      $f20, 0xC($v0)
   .L001B3558:
-    /* B36D8 001B3558 D4CA080C */  jal        func_00232B50
+    /* B36D8 001B3558 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B36DC 001B355C 2D202002 */   daddu     $a0, $s1, $zero
     /* B36E0 001B3560 100054C4 */  lwc1       $f20, 0x10($v0)
     /* B36E4 001B3564 00000000 */  nop
   .L001B3568:
-    /* B36E8 001B3568 D4CA080C */  jal        func_00232B50
+    /* B36E8 001B3568 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B36EC 001B356C 2D202002 */   daddu     $a0, $s1, $zero
     /* B36F0 001B3570 2D904000 */  daddu      $s2, $v0, $zero
-    /* B36F4 001B3574 D4CA080C */  jal        func_00232B50
+    /* B36F4 001B3574 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B36F8 001B3578 2D202002 */   daddu     $a0, $s1, $zero
     /* B36FC 001B357C 000041C4 */  lwc1       $f1, 0x0($v0)
     /* B3700 001B3580 040040C6 */  lwc1       $f0, 0x4($s2)
     /* B3704 001B3584 34080046 */  c.lt.s     $f1, $f0
     /* B3708 001B3588 05000045 */  bc1f       .L001B35A0
     /* B370C 001B358C 2D202002 */   daddu     $a0, $s1, $zero
-    /* B3710 001B3590 D4CA080C */  jal        func_00232B50
+    /* B3710 001B3590 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B3714 001B3594 00000000 */   nop
     /* B3718 001B3598 05000010 */  b          .L001B35B0
     /* B371C 001B359C 000041C4 */   lwc1      $f1, 0x0($v0)
   .L001B35A0:
-    /* B3720 001B35A0 D4CA080C */  jal        func_00232B50
+    /* B3720 001B35A0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B3724 001B35A4 2D202002 */   daddu     $a0, $s1, $zero
     /* B3728 001B35A8 040041C4 */  lwc1       $f1, 0x4($v0)
     /* B372C 001B35AC 00000000 */  nop
@@ -182,7 +182,7 @@ glabel func_001B33F0
     /* B37E4 001B3664 FE170200 */  dsrl32     $v0, $v0, 31
     /* B37E8 001B3668 3D004010 */  beqz       $v0, .L001B3760
     /* B37EC 001B366C 00000000 */   nop
-    /* B37F0 001B3670 D4CA080C */  jal        func_00232B50
+    /* B37F0 001B3670 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B37F4 001B3674 00000000 */   nop
     /* B37F8 001B3678 1400258E */  lw         $a1, 0x14($s1)
     /* B37FC 001B367C 2D304000 */  daddu      $a2, $v0, $zero
@@ -404,7 +404,7 @@ glabel func_001B33F0
     /* B3B38 001B39B8 3D006214 */  bne        $v1, $v0, .L001B3AB0
     /* B3B3C 001B39BC 00000000 */   nop
   .L001B39C0:
-    /* B3B40 001B39C0 D4CA080C */  jal        func_00232B50
+    /* B3B40 001B39C0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* B3B44 001B39C4 2D202002 */   daddu     $a0, $s1, $zero
     /* B3B48 001B39C8 0C0043C4 */  lwc1       $f3, 0xC($v0)
     /* B3B4C 001B39CC 000042C4 */  lwc1       $f2, 0x0($v0)

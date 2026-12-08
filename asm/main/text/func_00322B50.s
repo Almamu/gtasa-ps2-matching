@@ -39,7 +39,7 @@ glabel func_00322B50
     /* 222D30 00322BB0 2D206002 */  daddu      $a0, $s3, $zero
     /* 222D34 00322BB4 0F000524 */  addiu      $a1, $zero, 0xF
     /* 222D38 00322BB8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 222D3C 00322BBC B2CA0C0C */  jal        func_00332AC8
+    /* 222D3C 00322BBC B2CA0C0C */  jal        RwStreamFindChunk
     /* 222D40 00322BC0 5800A727 */   addiu     $a3, $sp, 0x58
     /* 222D44 00322BC4 04004014 */  bnez       $v0, .L00322BD8
     /* 222D48 00322BC8 00000000 */   nop
@@ -117,7 +117,7 @@ glabel func_00322B50
     /* 222E40 00322CC0 2D206002 */  daddu      $a0, $s3, $zero
     /* 222E44 00322CC4 14000524 */  addiu      $a1, $zero, 0x14
     /* 222E48 00322CC8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 222E4C 00322CCC B2CA0C0C */  jal        func_00332AC8
+    /* 222E4C 00322CCC B2CA0C0C */  jal        RwStreamFindChunk
     /* 222E50 00322CD0 5C00A727 */   addiu     $a3, $sp, 0x5C
     /* 222E54 00322CD4 20004014 */  bnez       $v0, .L00322D58
     /* 222E58 00322CD8 00000000 */   nop
@@ -201,7 +201,7 @@ glabel func_00322B50
     /* 222F6C 00322DEC 00000000 */  nop
   .L00322DF0:
     /* 222F70 00322DF0 2D284000 */  daddu      $a1, $v0, $zero
-    /* 222F74 00322DF4 4AE50D0C */  jal        func_00379528
+    /* 222F74 00322DF4 4AE50D0C */  jal        RpClumpAddAtomic
     /* 222F78 00322DF8 2D200002 */   daddu     $a0, $s0, $zero
     /* 222F7C 00322DFC 8200013C */  lui        $at, %hi(D_00824940)
     /* 222F80 00322E00 01003126 */  addiu      $s1, $s1, 0x1

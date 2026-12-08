@@ -101,7 +101,7 @@ glabel func_00893E30
     /* 6600 00893F80 D8068293 */  lbu        $v0, 0x6D8($gp) /* Failed to symbolize address 0x0066B8C8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6604 00893F84 8C0002A2 */  sb         $v0, 0x8C($s0)
     /* 6608 00893F88 E0068293 */  lbu        $v0, 0x6E0($gp) /* Failed to symbolize address 0x0066B8D0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 660C 00893F8C D823090C */  jal        func_00248F60
+    /* 660C 00893F8C D823090C */  jal        GetPad__4CPadFi
     /* 6610 00893F90 8D0002A2 */   sb        $v0, 0x8D($s0)
     /* 6614 00893F94 6A004394 */  lhu        $v1, 0x6A($v0)
     /* 6618 00893F98 7000063C */  lui        $a2, %hi(D_006FFA89)

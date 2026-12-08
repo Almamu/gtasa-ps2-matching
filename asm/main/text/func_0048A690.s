@@ -24,7 +24,7 @@ glabel func_0048A690
     /* 38A83C 0048A6BC 1000B17F */  sq         $s1, 0x10($sp)
     /* 38A840 0048A6C0 0000B07F */  sq         $s0, 0x0($sp)
     /* 38A844 0048A6C4 0000848C */  lw         $a0, 0x0($a0)
-    /* 38A848 0048A6C8 D4CA080C */  jal        func_00232B50
+    /* 38A848 0048A6C8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 38A84C 0048A6CC 2D900001 */   daddu     $s2, $t0, $zero
     /* 38A850 0048A6D0 2A085302 */  slt        $at, $s2, $s3
     /* 38A854 0048A6D4 70002014 */  bnez       $at, .L0048A898

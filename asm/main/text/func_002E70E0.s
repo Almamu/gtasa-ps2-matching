@@ -111,7 +111,7 @@ glabel func_002E70E0
     /* 1E73B8 002E7238 2D100000 */   daddu     $v0, $zero, $zero
     /* 1E73BC 002E723C 00000000 */  nop
   .L002E7240:
-    /* 1E73C0 002E7240 D4CA080C */  jal        func_00232B50
+    /* 1E73C0 002E7240 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 1E73C4 002E7244 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E73C8 002E7248 2C00528C */  lw         $s2, 0x2C($v0)
     /* 1E73CC 002E724C 32004012 */  beqz       $s2, .L002E7318

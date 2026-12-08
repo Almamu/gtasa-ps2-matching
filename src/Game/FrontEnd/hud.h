@@ -4,12 +4,8 @@
 #include "../Core/dma.h"
 
 class CPed;
-#ifdef GTA_PS2
-// Metrowerks, unlike MSVC, needs the complete type for Sprites
+// Metrowerks needs the complete type for Sprites
 #include "../Renderer/sprite2d.h"
-#else
-class CSprite2d;
-#endif
 
 // hud.cpp's: the help message box's width and PRINT_HELP_FOREVER_WITH_NUMBER's help message with a number in it (an
 // invented name)

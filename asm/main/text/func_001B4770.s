@@ -192,7 +192,7 @@ glabel func_001B4770
     /* B4B8C 001B4A0C 60CC8424 */  addiu      $a0, $a0, %lo(D_0084CC60)
     /* B4B90 001B4A10 2D284002 */  daddu      $a1, $s2, $zero
     /* B4B94 001B4A14 2001A627 */  addiu      $a2, $sp, 0x120
-    /* B4B98 001B4A18 308B120C */  jal        func_004A2CC0
+    /* B4B98 001B4A18 308B120C */  jal        Add__14BreakManager_cFP7CObjectP5RwV3dfi
     /* B4B9C 001B4A1C 01000724 */   addiu     $a3, $zero, 0x1
     /* B4BA0 001B4A20 09000010 */  b          .L001B4A48
     /* B4BA4 001B4A24 00000000 */   nop
@@ -202,7 +202,7 @@ glabel func_001B4770
     /* B4BB0 001B4A30 60CC8424 */  addiu      $a0, $a0, %lo(D_0084CC60)
     /* B4BB4 001B4A34 2D284002 */  daddu      $a1, $s2, $zero
     /* B4BB8 001B4A38 2001A627 */  addiu      $a2, $sp, 0x120
-    /* B4BBC 001B4A3C 308B120C */  jal        func_004A2CC0
+    /* B4BBC 001B4A3C 308B120C */  jal        Add__14BreakManager_cFP7CObjectP5RwV3dfi
     /* B4BC0 001B4A40 2D380000 */   daddu     $a3, $zero, $zero
     /* B4BC4 001B4A44 00000000 */  nop
   .L001B4A48:

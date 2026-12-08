@@ -56,7 +56,7 @@ glabel func_001B5660
     /* B5880 001B5700 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* B5884 001B5704 04000426 */   addiu     $a0, $s0, 0x4
   .L001B5708:
-    /* B5888 001B5708 1CBD080C */  jal        func_0022F470
+    /* B5888 001B5708 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* B588C 001B570C 2D200002 */   daddu     $a0, $s0, $zero
     /* B5890 001B5710 E4F7090C */  jal        func_0027DF90
     /* B5894 001B5714 2D200002 */   daddu     $a0, $s0, $zero

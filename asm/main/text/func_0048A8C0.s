@@ -28,7 +28,7 @@ glabel func_0048A8C0
     /* 38AA7C 0048A8FC BC00A6AF */  sw         $a2, 0xBC($sp)
     /* 38AA80 0048A900 B800A8AF */  sw         $t0, 0xB8($sp)
     /* 38AA84 0048A904 0000938C */  lw         $s3, 0x0($a0)
-    /* 38AA88 0048A908 D4CA080C */  jal        func_00232B50
+    /* 38AA88 0048A908 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 38AA8C 0048A90C 2D206002 */   daddu     $a0, $s3, $zero
     /* 38AA90 0048A910 B800A38F */  lw         $v1, 0xB8($sp)
     /* 38AA94 0048A914 2C00558C */  lw         $s5, 0x2C($v0)

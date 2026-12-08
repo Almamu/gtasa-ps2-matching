@@ -206,7 +206,7 @@ glabel func_003E86A0
     /* 2E8AE0 003E8960 2D48C000 */  daddu      $t1, $a2, $zero
     /* 2E8AE4 003E8964 2D500000 */  daddu      $t2, $zero, $zero
     /* 2E8AE8 003E8968 2D580000 */  daddu      $t3, $zero, $zero
-    /* 2E8AEC 003E896C 34F8090C */  jal        func_0027E0D0
+    /* 2E8AEC 003E896C 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 2E8AF0 003E8970 0000A0FF */   sd        $zero, 0x0($sp)
     /* 2E8AF4 003E8974 58004014 */  bnez       $v0, .L003E8AD8
     /* 2E8AF8 003E8978 00000000 */   nop
@@ -240,7 +240,7 @@ glabel func_003E86A0
     /* 2E8B5C 003E89DC 2D48C000 */  daddu      $t1, $a2, $zero
     /* 2E8B60 003E89E0 2D500000 */  daddu      $t2, $zero, $zero
     /* 2E8B64 003E89E4 2D580000 */  daddu      $t3, $zero, $zero
-    /* 2E8B68 003E89E8 34F8090C */  jal        func_0027E0D0
+    /* 2E8B68 003E89E8 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 2E8B6C 003E89EC 0000A0FF */   sd        $zero, 0x0($sp)
     /* 2E8B70 003E89F0 34004014 */  bnez       $v0, .L003E8AC4
     /* 2E8B74 003E89F4 00000000 */   nop
@@ -290,7 +290,7 @@ glabel func_003E86A0
     /* 2E8C10 003E8A90 2D48C000 */  daddu      $t1, $a2, $zero
     /* 2E8C14 003E8A94 2D500000 */  daddu      $t2, $zero, $zero
     /* 2E8C18 003E8A98 2D580000 */  daddu      $t3, $zero, $zero
-    /* 2E8C1C 003E8A9C 34F8090C */  jal        func_0027E0D0
+    /* 2E8C1C 003E8A9C 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 2E8C20 003E8AA0 0000A0FF */   sd        $zero, 0x0($sp)
     /* 2E8C24 003E8AA4 07004014 */  bnez       $v0, .L003E8AC4
     /* 2E8C28 003E8AA8 00000000 */   nop
@@ -342,7 +342,7 @@ glabel func_003E86A0
     /* 2E8CCC 003E8B4C 2D48C000 */  daddu      $t1, $a2, $zero
     /* 2E8CD0 003E8B50 2D500000 */  daddu      $t2, $zero, $zero
     /* 2E8CD4 003E8B54 2D580000 */  daddu      $t3, $zero, $zero
-    /* 2E8CD8 003E8B58 34F8090C */  jal        func_0027E0D0
+    /* 2E8CD8 003E8B58 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 2E8CDC 003E8B5C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 2E8CE0 003E8B60 0F004014 */  bnez       $v0, .L003E8BA0
     /* 2E8CE4 003E8B64 00000000 */   nop

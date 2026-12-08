@@ -20,7 +20,7 @@ glabel func_004CF990
     /* 3CFB2C 004CF9AC 84D0828F */  lw         $v0, %gp_rel(D_00668274)($gp)
     /* 3CFB30 004CF9B0 2180C200 */  addu       $s0, $a2, $v0
     /* 3CFB34 004CF9B4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3CFB38 004CF9B8 36DF0C0C */  jal        func_00337CD8
+    /* 3CFB38 004CF9B8 36DF0C0C */  jal        RwStreamWrite
     /* 3CFB3C 004CF9BC 04000624 */   addiu     $a2, $zero, 0x4
     /* 3CFB40 004CF9C0 0000058E */  lw         $a1, 0x0($s0)
     /* 3CFB44 004CF9C4 0400A014 */  bnez       $a1, .L004CF9D8
@@ -31,7 +31,7 @@ glabel func_004CF990
   .L004CF9D8:
     /* 3CFB58 004CF9D8 1400228E */  lw         $v0, 0x14($s1)
     /* 3CFB5C 004CF9DC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3CFB60 004CF9E0 36DF0C0C */  jal        func_00337CD8
+    /* 3CFB60 004CF9E0 36DF0C0C */  jal        RwStreamWrite
     /* 3CFB64 004CF9E4 80300200 */   sll       $a2, $v0, 2
     /* 3CFB68 004CF9E8 2D104002 */  daddu      $v0, $s2, $zero
     /* 3CFB6C 004CF9EC 00000000 */  nop

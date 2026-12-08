@@ -39,13 +39,13 @@ glabel func_004D6C50
     /* 3D6E38 004D6CB8 2B086500 */  sltu       $at, $v1, $a1
     /* 3D6E3C 004D6CBC 0E002014 */  bnez       $at, .L004D6CF8
     /* 3D6E40 004D6CC0 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3D6E44 004D6CC4 D823090C */  jal        func_00248F60
+    /* 3D6E44 004D6CC4 D823090C */  jal        GetPad__4CPadFi
     /* 3D6E48 004D6CC8 00000000 */   nop
     /* 3D6E4C 004D6CCC 982D090C */  jal        func_0024B660
     /* 3D6E50 004D6CD0 2D204000 */   daddu     $a0, $v0, $zero
     /* 3D6E54 004D6CD4 08004014 */  bnez       $v0, .L004D6CF8
     /* 3D6E58 004D6CD8 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3D6E5C 004D6CDC D823090C */  jal        func_00248F60
+    /* 3D6E5C 004D6CDC D823090C */  jal        GetPad__4CPadFi
     /* 3D6E60 004D6CE0 00000000 */   nop
     /* 3D6E64 004D6CE4 882D090C */  jal        func_0024B620
     /* 3D6E68 004D6CE8 2D204000 */   daddu     $a0, $v0, $zero
@@ -132,7 +132,7 @@ glabel func_004D6C50
     /* 3D6F98 004D6E18 00000000 */   nop
     /* 3D6F9C 004D6E1C 00000000 */  nop
   .L004D6E20:
-    /* 3D6FA0 004D6E20 D823090C */  jal        func_00248F60
+    /* 3D6FA0 004D6E20 D823090C */  jal        GetPad__4CPadFi
     /* 3D6FA4 004D6E24 2D200000 */   daddu     $a0, $zero, $zero
     /* 3D6FA8 004D6E28 982D090C */  jal        func_0024B660
     /* 3D6FAC 004D6E2C 2D204000 */   daddu     $a0, $v0, $zero
@@ -263,7 +263,7 @@ glabel func_004D6C50
     /* 3D7190 004D7010 140003AE */   sw        $v1, 0x14($s0)
     /* 3D7194 004D7014 00000000 */  nop
   .L004D7018:
-    /* 3D7198 004D7018 D823090C */  jal        func_00248F60
+    /* 3D7198 004D7018 D823090C */  jal        GetPad__4CPadFi
     /* 3D719C 004D701C 2D200000 */   daddu     $a0, $zero, $zero
     /* 3D71A0 004D7020 882D090C */  jal        func_0024B620
     /* 3D71A4 004D7024 2D204000 */   daddu     $a0, $v0, $zero

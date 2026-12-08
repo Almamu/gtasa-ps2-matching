@@ -20,7 +20,7 @@ glabel func_0033C1F0
     /* 23C38C 0033C20C 40C3A524 */  addiu      $a1, $a1, %lo(func_0033C340)
     /* 23C390 0033C210 1000BFFF */  sd         $ra, 0x10($sp)
     /* 23C394 0033C214 0000A2AF */  sw         $v0, 0x0($sp)
-    /* 23C398 0033C218 101A0D0C */  jal        func_00346840
+    /* 23C398 0033C218 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 23C39C 0033C21C 2D30A003 */   daddu     $a2, $sp, $zero
     /* 23C3A0 0033C220 0400A38F */  lw         $v1, 0x4($sp)
     /* 23C3A4 0033C224 0A006010 */  beqz       $v1, .L0033C250

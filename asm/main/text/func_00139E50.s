@@ -428,7 +428,7 @@ glabel func_00139E50
     /* 3A5F4 0013A474 25186200 */  or         $v1, $v1, $v0
     /* 3A5F8 0013A478 D805248E */  lw         $a0, 0x5D8($s1)
   .L0013A47C:
-    /* 3A5FC 0013A47C D823090C */  jal        func_00248F60
+    /* 3A5FC 0013A47C D823090C */  jal        GetPad__4CPadFi
     /* 3A600 0013A480 FFFF7230 */   andi      $s2, $v1, 0xFFFF
     /* 3A604 0013A484 3C2C1200 */  dsll32     $a1, $s2, 16
     /* 3A608 0013A488 2D204000 */  daddu      $a0, $v0, $zero

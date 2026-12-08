@@ -16,19 +16,19 @@ glabel func_0021EC50
     /* 11EDDC 0021EC5C 2D888000 */  daddu      $s1, $a0, $zero
     /* 11EDE0 0021EC60 0000B07F */  sq         $s0, 0x0($sp)
     /* 11EDE4 0021EC64 80093026 */  addiu      $s0, $s1, 0x980
-    /* 11EDE8 0021EC68 7000043C */  lui        $a0, %hi(D_006FF570)
-    /* 11EDEC 0021EC6C 70F58424 */  addiu      $a0, $a0, %lo(D_006FF570)
+    /* 11EDE8 0021EC68 7000043C */  lui        $a0, %hi(StoreMatrixForMirror)
+    /* 11EDEC 0021EC6C 70F58424 */  addiu      $a0, $a0, %lo(StoreMatrixForMirror)
     /* 11EDF0 0021EC70 7C3B040C */  jal        func_0010EDF0
     /* 11EDF4 0021EC74 2D280002 */   daddu     $a1, $s0, $zero
     /* 11EDF8 0021EC78 2D200002 */  daddu      $a0, $s0, $zero
     /* 11EDFC 0021EC7C 7C3B040C */  jal        func_0010EDF0
     /* 11EE00 0021EC80 C00A2526 */   addiu     $a1, $s1, 0xAC0
     /* 11EE04 0021EC84 2D202002 */  daddu      $a0, $s1, $zero
-    /* 11EE08 0021EC88 4479080C */  jal        func_0021E510
+    /* 11EE08 0021EC88 4479080C */  jal        CopyCameraMatrixToRWCam__7CCameraFb
     /* 11EE0C 0021EC8C 01000524 */   addiu     $a1, $zero, 0x1
     /* 11EE10 0021EC90 2D202002 */  daddu      $a0, $s1, $zero
     /* 11EE14 0021EC94 01000524 */  addiu      $a1, $zero, 0x1
-    /* 11EE18 0021EC98 187C080C */  jal        func_0021F060
+    /* 11EE18 0021EC98 187C080C */  jal        CalculateDerivedValues__7CCameraFbb
     /* 11EE1C 0021EC9C 2D300000 */   daddu     $a2, $zero, $zero
     /* 11EE20 0021ECA0 2000BFDF */  ld         $ra, 0x20($sp)
     /* 11EE24 0021ECA4 1000B17B */  lq         $s1, 0x10($sp)

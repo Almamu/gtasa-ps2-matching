@@ -96,7 +96,7 @@ glabel func_003990B8
     /* 299370 003991F0 2D202002 */   daddu     $a0, $s1, $zero
     /* 299374 003991F4 06000524 */  addiu      $a1, $zero, 0x6
     /* 299378 003991F8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 29937C 003991FC B2CA0C0C */  jal        func_00332AC8
+    /* 29937C 003991FC B2CA0C0C */  jal        RwStreamFindChunk
     /* 299380 00399200 2D380000 */   daddu     $a3, $zero, $zero
     /* 299384 00399204 16004010 */  beqz       $v0, .L00399260
     /* 299388 00399208 2D100000 */   daddu     $v0, $zero, $zero
@@ -136,7 +136,7 @@ glabel func_003990B8
     /* 299400 00399280 2D202002 */   daddu     $a0, $s1, $zero
     /* 299404 00399284 06000524 */  addiu      $a1, $zero, 0x6
     /* 299408 00399288 2D300000 */  daddu      $a2, $zero, $zero
-    /* 29940C 0039928C B2CA0C0C */  jal        func_00332AC8
+    /* 29940C 0039928C B2CA0C0C */  jal        RwStreamFindChunk
     /* 299410 00399290 2D380000 */   daddu     $a3, $zero, $zero
     /* 299414 00399294 16004010 */  beqz       $v0, .L003992F0
     /* 299418 00399298 2D100000 */   daddu     $v0, $zero, $zero
@@ -228,7 +228,7 @@ glabel func_003990B8
     /* 299544 003993C4 2D202002 */   daddu     $a0, $s1, $zero
     /* 299548 003993C8 06000524 */  addiu      $a1, $zero, 0x6
     /* 29954C 003993CC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 299550 003993D0 B2CA0C0C */  jal        func_00332AC8
+    /* 299550 003993D0 B2CA0C0C */  jal        RwStreamFindChunk
     /* 299554 003993D4 2D380000 */   daddu     $a3, $zero, $zero
     /* 299558 003993D8 15004010 */  beqz       $v0, .L00399430
     /* 29955C 003993DC 2D100000 */   daddu     $v0, $zero, $zero
@@ -289,7 +289,7 @@ glabel func_003990B8
     /* 299624 003994A4 2D202002 */   daddu     $a0, $s1, $zero
     /* 299628 003994A8 06000524 */  addiu      $a1, $zero, 0x6
     /* 29962C 003994AC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 299630 003994B0 B2CA0C0C */  jal        func_00332AC8
+    /* 299630 003994B0 B2CA0C0C */  jal        RwStreamFindChunk
     /* 299634 003994B4 2D380000 */   daddu     $a3, $zero, $zero
     /* 299638 003994B8 15004010 */  beqz       $v0, .L00399510
     /* 29963C 003994BC 2D100000 */   daddu     $v0, $zero, $zero

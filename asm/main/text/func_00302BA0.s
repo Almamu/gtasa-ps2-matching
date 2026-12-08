@@ -248,7 +248,7 @@ glabel func_00302BA0
     /* 203054 00302ED4 00000000 */   nop
     /* 203058 00302ED8 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 20305C 00302EDC 0C002526 */  addiu      $a1, $s1, 0xC
-    /* 203060 00302EE0 6CA70F0C */  jal        func_003E9DB0
+    /* 203060 00302EE0 6CA70F0C */  jal        __ct__22CEventHitByWaterCannonFRC7CVectorRC7CVector
     /* 203064 00302EE4 8C012626 */   addiu     $a2, $s1, 0x18C
     /* 203068 00302EE8 B404628E */  lw         $v0, 0x4B4($s3)
     /* 20306C 00302EEC F000A527 */  addiu      $a1, $sp, 0xF0

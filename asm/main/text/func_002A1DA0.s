@@ -43,7 +43,7 @@ glabel func_002A1DA0
     /* 1A1F94 002A1E14 AF04C3A0 */  sb         $v1, 0x4AF($a2)
   .L002A1E18:
     /* 1A1F98 002A1E18 02000324 */  addiu      $v1, $zero, 0x2
-    /* 1A1F9C 002A1E1C B8BB83AF */  sw         $v1, %gp_rel(D_00666DA8)($gp)
+    /* 1A1F9C 002A1E1C B8BB83AF */  sw         $v1, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
     /* 1A1FA0 002A1E20 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1A1FA4 002A1E24 0800E003 */  jr         $ra
     /* 1A1FA8 002A1E28 1000BD27 */   addiu     $sp, $sp, 0x10

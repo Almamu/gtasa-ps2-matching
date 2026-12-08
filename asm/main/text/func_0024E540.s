@@ -154,7 +154,7 @@ glabel func_0024E540
     /* 14E8D0 0024E750 00000000 */   nop
     /* 14E8D4 0024E754 00000000 */  nop
   .L0024E758:
-    /* 14E8D8 0024E758 D4CA080C */  jal        func_00232B50
+    /* 14E8D8 0024E758 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 14E8DC 0024E75C 2D200002 */   daddu     $a0, $s0, $zero
     /* 14E8E0 0024E760 2C00538C */  lw         $s3, 0x2C($v0)
     /* 14E8E4 0024E764 A4000010 */  b          .L0024E9F8

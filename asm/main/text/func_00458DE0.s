@@ -21,7 +21,7 @@ glabel LookForGangMembers__26CTaskComplexWanderStandardFP4CPed
     /* 358F80 00458E00 2000B27F */  sq         $s2, 0x20($sp)
     /* 358F84 00458E04 2D208002 */  daddu      $a0, $s4, $zero
     /* 358F88 00458E08 1000B17F */  sq         $s1, 0x10($sp)
-    /* 358F8C 00458E0C D057120C */  jal        func_00495F40
+    /* 358F8C 00458E0C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 358F90 00458E10 0000B07F */   sq        $s0, 0x0($sp)
     /* 358F94 00458E14 03004010 */  beqz       $v0, .L00458E24
     /* 358F98 00458E18 2D20A002 */   daddu     $a0, $s5, $zero
@@ -105,7 +105,7 @@ glabel LookForGangMembers__26CTaskComplexWanderStandardFP4CPed
     /* 3590BC 00458F3C 34080046 */  c.lt.s     $f1, $f0
     /* 3590C0 00458F40 22000045 */  bc1f       .L00458FCC
     /* 3590C4 00458F44 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3590C8 00458F48 D057120C */  jal        func_00495F40
+    /* 3590C8 00458F48 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 3590CC 00458F4C 00000000 */   nop
     /* 3590D0 00458F50 1E004010 */  beqz       $v0, .L00458FCC
     /* 3590D4 00458F54 08004424 */   addiu     $a0, $v0, 0x8

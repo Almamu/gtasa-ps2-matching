@@ -362,7 +362,7 @@ glabel func_001A4E30
     /* A5490 001A5310 0000428C */  lw         $v0, 0x0($v0)
     /* A5494 001A5314 28004010 */  beqz       $v0, .L001A53B8
     /* A5498 001A5318 2D200002 */   daddu     $a0, $s0, $zero
-    /* A549C 001A531C D057120C */  jal        func_00495F40
+    /* A549C 001A531C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* A54A0 001A5320 00000000 */   nop
     /* A54A4 001A5324 2D904000 */  daddu      $s2, $v0, $zero
     /* A54A8 001A5328 19004012 */  beqz       $s2, .L001A5390
@@ -372,7 +372,7 @@ glabel func_001A4E30
     /* A54B8 001A5338 2D282002 */   daddu     $a1, $s1, $zero
     /* A54BC 001A533C 1E004014 */  bnez       $v0, .L001A53B8
     /* A54C0 001A5340 18000424 */   addiu     $a0, $zero, 0x18
-    /* A54C4 001A5344 B0780F0C */  jal        func_003DE2C0
+    /* A54C4 001A5344 B0780F0C */  jal        __nw__6CEventFUi
     /* A54C8 001A5348 00000000 */   nop
     /* A54CC 001A534C 05004010 */  beqz       $v0, .L001A5364
     /* A54D0 001A5350 2D280002 */   daddu     $a1, $s0, $zero

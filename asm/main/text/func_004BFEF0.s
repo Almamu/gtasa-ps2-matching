@@ -26,7 +26,7 @@ glabel func_004BFEF0
     /* 3C00A4 004BFF24 50FDA524 */  addiu      $a1, $a1, %lo(func_004BFD50)
     /* 3C00A8 004BFF28 4C00A627 */  addiu      $a2, $sp, 0x4C
     /* 3C00AC 004BFF2C 0800518E */  lw         $s1, 0x8($s2)
-    /* 3C00B0 004BFF30 FEF10D0C */  jal        func_0037C7F8
+    /* 3C00B0 004BFF30 FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 3C00B4 004BFF34 2D204002 */   daddu     $a0, $s2, $zero
     /* 3C00B8 004BFF38 10002232 */  andi       $v0, $s1, 0x10
     /* 3C00BC 004BFF3C 04004010 */  beqz       $v0, .L004BFF50
@@ -38,7 +38,7 @@ glabel func_004BFEF0
     /* 3C00D0 004BFF50 4C00053C */  lui        $a1, %hi(func_004BFDB0)
     /* 3C00D4 004BFF54 2D204002 */  daddu      $a0, $s2, $zero
     /* 3C00D8 004BFF58 B0FDA524 */  addiu      $a1, $a1, %lo(func_004BFDB0)
-    /* 3C00DC 004BFF5C FEF10D0C */  jal        func_0037C7F8
+    /* 3C00DC 004BFF5C FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 3C00E0 004BFF60 01000624 */   addiu     $a2, $zero, 0x1
     /* 3C00E4 004BFF64 E43D130C */  jal        func_004CF790
     /* 3C00E8 004BFF68 2D200002 */   daddu     $a0, $s0, $zero
@@ -52,7 +52,7 @@ glabel func_004BFEF0
     /* 3C0104 004BFF84 50FDA524 */  addiu      $a1, $a1, %lo(func_004BFD50)
     /* 3C0108 004BFF88 4800A627 */  addiu      $a2, $sp, 0x48
     /* 3C010C 004BFF8C 0800518E */  lw         $s1, 0x8($s2)
-    /* 3C0110 004BFF90 FEF10D0C */  jal        func_0037C7F8
+    /* 3C0110 004BFF90 FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 3C0114 004BFF94 2D204002 */   daddu     $a0, $s2, $zero
     /* 3C0118 004BFF98 10002232 */  andi       $v0, $s1, 0x10
     /* 3C011C 004BFF9C 04004010 */  beqz       $v0, .L004BFFB0
@@ -64,7 +64,7 @@ glabel func_004BFEF0
     /* 3C0130 004BFFB0 4C00053C */  lui        $a1, %hi(func_004BFDB0)
     /* 3C0134 004BFFB4 2D204002 */  daddu      $a0, $s2, $zero
     /* 3C0138 004BFFB8 B0FDA524 */  addiu      $a1, $a1, %lo(func_004BFDB0)
-    /* 3C013C 004BFFBC FEF10D0C */  jal        func_0037C7F8
+    /* 3C013C 004BFFBC FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 3C0140 004BFFC0 2D300000 */   daddu     $a2, $zero, $zero
     /* 3C0144 004BFFC4 08FF120C */  jal        func_004BFC20
     /* 3C0148 004BFFC8 2D200002 */   daddu     $a0, $s0, $zero

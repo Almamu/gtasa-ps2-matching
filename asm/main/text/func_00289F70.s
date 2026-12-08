@@ -33,7 +33,7 @@ glabel CallOffChaseForAreaSectorListPeds__6CWorldFR8CPtrListffffffff
     /* 18A13C 00289FBC 70006410 */  beq        $v1, $a0, .L0028A180
     /* 18A140 00289FC0 0400318E */   lw        $s1, 0x4($s1)
     /* 18A144 00289FC4 2C0004A6 */  sh         $a0, 0x2C($s0)
-    /* 18A148 00289FC8 D057120C */  jal        func_00495F40
+    /* 18A148 00289FC8 D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 18A14C 00289FCC 2D200002 */   daddu     $a0, $s0, $zero
     /* 18A150 00289FD0 05004010 */  beqz       $v0, .L00289FE8
     /* 18A154 00289FD4 08004424 */   addiu     $a0, $v0, 0x8

@@ -35,7 +35,7 @@ glabel func_0088F0F0
     /* 17C4 0088F144 D41280AF */  sw         $zero, 0x12D4($gp) /* Failed to symbolize address 0x0066C4C4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 17C8 0088F148 05004014 */  bnez       $v0, .L0088F160
     /* 17CC 0088F14C CC1280AF */   sw        $zero, 0x12CC($gp) /* Failed to symbolize address 0x0066C4BC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 17D0 0088F150 8006040C */  jal        func_00101A00
+    /* 17D0 0088F150 8006040C */  jal        __nwa__FUi
     /* 17D4 0088F154 01C80434 */   ori       $a0, $zero, 0xC801
     /* 17D8 0088F158 C81282AF */  sw         $v0, 0x12C8($gp) /* Failed to symbolize address 0x0066C4B8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 17DC 0088F15C 00000000 */  nop

@@ -75,7 +75,7 @@ glabel func_0016B330
   .L0016B424:
     /* 6B5A4 0016B424 5D010424 */  addiu      $a0, $zero, 0x15D
   .L0016B428:
-    /* 6B5A8 0016B428 44050B0C */  jal        func_002C1510
+    /* 6B5A8 0016B428 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 6B5AC 0016B42C 08000524 */   addiu     $a1, $zero, 0x8
     /* 6B5B0 0016B430 30042492 */  lbu        $a0, 0x430($s1)
     /* 6B5B4 0016B434 7FFF0224 */  addiu      $v0, $zero, -0x81
@@ -151,7 +151,7 @@ glabel func_0016B330
     /* 6B6AC 0016B52C 00000000 */   nop
     /* 6B6B0 0016B530 4D010424 */  addiu      $a0, $zero, 0x14D
   .L0016B534:
-    /* 6B6B4 0016B534 44050B0C */  jal        func_002C1510
+    /* 6B6B4 0016B534 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 6B6B8 0016B538 08000524 */   addiu     $a1, $zero, 0x8
     /* 6B6BC 0016B53C 04000010 */  b          .L0016B550
     /* 6B6C0 0016B540 00000000 */   nop

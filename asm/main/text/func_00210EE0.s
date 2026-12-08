@@ -21,38 +21,38 @@ glabel func_00210EE0
     /* 111080 00210F00 2C00B7E7 */  swc1       $f23, 0x2C($sp)
     /* 111084 00210F04 2800B6E7 */  swc1       $f22, 0x28($sp)
     /* 111088 00210F08 2400B5E7 */  swc1       $f21, 0x24($sp)
-    /* 11108C 00210F0C D823090C */  jal        func_00248F60
+    /* 11108C 00210F0C D823090C */  jal        GetPad__4CPadFi
     /* 111090 00210F10 2000B4E7 */   swc1      $f20, 0x20($sp)
     /* 111094 00210F14 9828090C */  jal        func_0024A260
     /* 111098 00210F18 2D204000 */   daddu     $a0, $v0, $zero
     /* 11109C 00210F1C 08004010 */  beqz       $v0, .L00210F40
     /* 1110A0 00210F20 01000424 */   addiu     $a0, $zero, 0x1
-    /* 1110A4 00210F24 B8BB828F */  lw         $v0, %gp_rel(D_00666DA8)($gp)
+    /* 1110A4 00210F24 B8BB828F */  lw         $v0, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
     /* 1110A8 00210F28 03004014 */  bnez       $v0, .L00210F38
     /* 1110AC 00210F2C 02000224 */   addiu     $v0, $zero, 0x2
     /* 1110B0 00210F30 11000010 */  b          .L00210F78
-    /* 1110B4 00210F34 B8BB82AF */   sw        $v0, %gp_rel(D_00666DA8)($gp)
+    /* 1110B4 00210F34 B8BB82AF */   sw        $v0, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
   .L00210F38:
     /* 1110B8 00210F38 0F000010 */  b          .L00210F78
-    /* 1110BC 00210F3C B8BB80AF */   sw        $zero, %gp_rel(D_00666DA8)($gp)
+    /* 1110BC 00210F3C B8BB80AF */   sw        $zero, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
   .L00210F40:
-    /* 1110C0 00210F40 D823090C */  jal        func_00248F60
+    /* 1110C0 00210F40 D823090C */  jal        GetPad__4CPadFi
     /* 1110C4 00210F44 00000000 */   nop
     /* 1110C8 00210F48 9828090C */  jal        func_0024A260
     /* 1110CC 00210F4C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1110D0 00210F50 09004010 */  beqz       $v0, .L00210F78
     /* 1110D4 00210F54 00000000 */   nop
-    /* 1110D8 00210F58 B8BB838F */  lw         $v1, %gp_rel(D_00666DA8)($gp)
+    /* 1110D8 00210F58 B8BB838F */  lw         $v1, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
     /* 1110DC 00210F5C 01000224 */  addiu      $v0, $zero, 0x1
     /* 1110E0 00210F60 04006214 */  bne        $v1, $v0, .L00210F74
     /* 1110E4 00210F64 00000000 */   nop
     /* 1110E8 00210F68 02000224 */  addiu      $v0, $zero, 0x2
     /* 1110EC 00210F6C 02000010 */  b          .L00210F78
-    /* 1110F0 00210F70 B8BB82AF */   sw        $v0, %gp_rel(D_00666DA8)($gp)
+    /* 1110F0 00210F70 B8BB82AF */   sw        $v0, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
   .L00210F74:
-    /* 1110F4 00210F74 B8BB82AF */  sw         $v0, %gp_rel(D_00666DA8)($gp)
+    /* 1110F4 00210F74 B8BB82AF */  sw         $v0, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
   .L00210F78:
-    /* 1110F8 00210F78 B8BB838F */  lw         $v1, %gp_rel(D_00666DA8)($gp)
+    /* 1110F8 00210F78 B8BB838F */  lw         $v1, %gp_rel(n2PlayerPedInFocus__10CGameLogic)($gp)
     /* 1110FC 00210F7C 02000224 */  addiu      $v0, $zero, 0x2
     /* 111100 00210F80 59006210 */  beq        $v1, $v0, .L002110E8
     /* 111104 00210F84 01000224 */   addiu     $v0, $zero, 0x1
@@ -460,7 +460,7 @@ glabel func_00210EE0
     /* 1116A8 00211528 00004CC4 */  lwc1       $f12, 0x0($v0)
     /* 1116AC 0021152C 00000000 */  nop
     /* 1116B0 00211530 00000000 */  nop
-    /* 1116B4 00211534 16ED140C */  jal        func_0053B458
+    /* 1116B4 00211534 16ED140C */  jal        powf
     /* 1116B8 00211538 00000000 */   nop
     /* 1116BC 0021153C 00111000 */  sll        $v0, $s0, 4
     /* 1116C0 00211540 23185000 */  subu       $v1, $v0, $s0
@@ -477,7 +477,7 @@ glabel func_00210EE0
     /* 1116EC 0021156C 2B106200 */  sltu       $v0, $v1, $v0
     /* 1116F0 00211570 68004014 */  bnez       $v0, .L00211714
     /* 1116F4 00211574 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1116F8 00211578 D823090C */  jal        func_00248F60
+    /* 1116F8 00211578 D823090C */  jal        GetPad__4CPadFi
     /* 1116FC 0021157C 00000000 */   nop
     /* 111700 00211580 7100013C */  lui        $at, %hi(D_007096D0)
     /* 111704 00211584 D096258C */  lw         $a1, %lo(D_007096D0)($at)
@@ -488,7 +488,7 @@ glabel func_00210EE0
     /* 111718 00211598 3F140200 */  dsra32     $v0, $v0, 16
     /* 11171C 0021159C 23100200 */  negu       $v0, $v0
     /* 111720 002115A0 00008244 */  mtc1       $v0, $f0
-    /* 111724 002115A4 D823090C */  jal        func_00248F60
+    /* 111724 002115A4 D823090C */  jal        GetPad__4CPadFi
     /* 111728 002115A8 20058046 */   cvt.s.w   $f20, $f0
     /* 11172C 002115AC 7100013C */  lui        $at, %hi(D_0070988C)
     /* 111730 002115B0 8C98258C */  lw         $a1, %lo(D_0070988C)($at)
@@ -628,7 +628,7 @@ glabel func_00210EE0
     /* 111920 002117A0 31002014 */  bnez       $at, .L00211868
     /* 111924 002117A4 05000224 */   addiu     $v0, $zero, 0x5
     /* 111928 002117A8 0C01A0AF */  sw         $zero, 0x10C($sp)
-    /* 11192C 002117AC 70A382A3 */  sb         $v0, %gp_rel(D_00665560)($gp)
+    /* 11192C 002117AC 70A382A3 */  sb         $v0, %gp_rel(gCurCamColVars)($gp)
     /* 111930 002117B0 01000824 */  addiu      $t0, $zero, 0x1
     /* 111934 002117B4 0000A0FF */  sd         $zero, 0x0($sp)
     /* 111938 002117B8 48014426 */  addiu      $a0, $s2, 0x148

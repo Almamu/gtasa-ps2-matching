@@ -41,7 +41,7 @@ glabel func_003A3EC0
     /* 2A40A8 003A3F28 2D400000 */  daddu      $t0, $zero, $zero
     /* 2A40AC 003A3F2C 2D480000 */  daddu      $t1, $zero, $zero
     /* 2A40B0 003A3F30 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2A40B4 003A3F34 34F8090C */  jal        func_0027E0D0
+    /* 2A40B4 003A3F34 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 2A40B8 003A3F38 2D580000 */   daddu     $t3, $zero, $zero
     /* 2A40BC 003A3F3C 4E000010 */  b          .L003A4078
     /* 2A40C0 003A3F40 00000000 */   nop

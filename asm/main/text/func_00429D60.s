@@ -46,7 +46,7 @@ glabel func_00429D60
     /* 329F5C 00429DDC 1400288E */  lw         $t0, 0x14($s1)
     /* 329F60 00429DE0 4000A527 */  addiu      $a1, $sp, 0x40
     /* 329F64 00429DE4 58020624 */  addiu      $a2, $zero, 0x258
-    /* 329F68 00429DE8 D80A110C */  jal        func_00442B60
+    /* 329F68 00429DE8 D80A110C */  jal        __ct__28CTaskUtilityLineUpPedWithCarFRC7CVectoriii
     /* 329F6C 00429DEC 2D380000 */   daddu     $a3, $zero, $zero
     /* 329F70 00429DF0 2D204000 */  daddu      $a0, $v0, $zero
   .L00429DF4:

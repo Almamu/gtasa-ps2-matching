@@ -19,7 +19,7 @@ glabel func_0059FE30
     /* 49FFC8 0059FE48 2D884000 */  daddu      $s1, $v0, $zero
     /* 49FFCC 0059FE4C 2A002012 */  beqz       $s1, .L0059FEF8
     /* 49FFD0 0059FE50 48020424 */   addiu     $a0, $zero, 0x248
-    /* 49FFD4 0059FE54 44050B0C */  jal        func_002C1510
+    /* 49FFD4 0059FE54 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 49FFD8 0059FE58 2D280000 */   daddu     $a1, $zero, $zero
     /* 49FFDC 0059FE5C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 49FFE0 0059FE60 2D200000 */   daddu     $a0, $zero, $zero

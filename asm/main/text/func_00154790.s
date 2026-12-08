@@ -37,7 +37,7 @@ glabel func_00154790
     /* 54970 001547F0 25104300 */  or         $v0, $v0, $v1
     /* 54974 001547F4 330482A2 */  sb         $v0, 0x433($s4)
   .L001547F8:
-    /* 54978 001547F8 D4CA080C */  jal        func_00232B50
+    /* 54978 001547F8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 5497C 001547FC 2D208002 */   daddu     $a0, $s4, $zero
     /* 54980 00154800 2C00508C */  lw         $s0, 0x2C($v0)
     /* 54984 00154804 2D884000 */  daddu      $s1, $v0, $zero
@@ -131,11 +131,11 @@ glabel func_00154790
   .L00154948:
     /* 54AC8 00154948 04001586 */  lh         $s5, 0x4($s0)
     /* 54ACC 0015494C 2D206002 */  daddu      $a0, $s3, $zero
-    /* 54AD0 00154950 D4CA080C */  jal        func_00232B50
+    /* 54AD0 00154950 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 54AD4 00154954 040000A6 */   sh        $zero, 0x4($s0)
     /* 54AD8 00154958 2C00428C */  lw         $v0, 0x2C($v0)
     /* 54ADC 0015495C 04005784 */  lh         $s7, 0x4($v0)
-    /* 54AE0 00154960 D4CA080C */  jal        func_00232B50
+    /* 54AE0 00154960 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 54AE4 00154964 2D206002 */   daddu     $a0, $s3, $zero
     /* 54AE8 00154968 2C00428C */  lw         $v0, 0x2C($v0)
     /* 54AEC 0015496C 040040A4 */  sh         $zero, 0x4($v0)
@@ -157,7 +157,7 @@ glabel func_00154790
   .L001549A8:
     /* 54B28 001549A8 1400628E */  lw         $v0, 0x14($s3)
     /* 54B2C 001549AC 2D206002 */  daddu      $a0, $s3, $zero
-    /* 54B30 001549B0 D4CA080C */  jal        func_00232B50
+    /* 54B30 001549B0 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 54B34 001549B4 B000A2AF */   sw        $v0, 0xB0($sp)
     /* 54B38 001549B8 B000A68F */  lw         $a2, 0xB0($sp)
     /* 54B3C 001549BC 6900093C */  lui        $t1, %hi(D_0068A8D0)
@@ -177,7 +177,7 @@ glabel func_00154790
   .L001549F0:
     /* 54B70 001549F0 0500E006 */  bltz       $s7, .L00154A08
     /* 54B74 001549F4 2D206002 */   daddu     $a0, $s3, $zero
-    /* 54B78 001549F8 D4CA080C */  jal        func_00232B50
+    /* 54B78 001549F8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 54B7C 001549FC 00000000 */   nop
     /* 54B80 00154A00 2C00428C */  lw         $v0, 0x2C($v0)
     /* 54B84 00154A04 040057A4 */  sh         $s7, 0x4($v0)

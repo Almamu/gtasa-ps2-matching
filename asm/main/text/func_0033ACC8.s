@@ -17,7 +17,7 @@ glabel func_0033ACC8
     /* 23AE58 0033ACD8 2D888000 */  daddu      $s1, $a0, $zero
     /* 23AE5C 0033ACDC 6000B07F */  sq         $s0, 0x60($sp)
     /* 23AE60 0033ACE0 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 23AE64 0033ACE4 B2CA0C0C */  jal        func_00332AC8
+    /* 23AE64 0033ACE4 B2CA0C0C */  jal        RwStreamFindChunk
     /* 23AE68 0033ACE8 3400A727 */   addiu     $a3, $sp, 0x34
     /* 23AE6C 0033ACEC 36004010 */  beqz       $v0, .L0033ADC8
     /* 23AE70 0033ACF0 3400A38F */   lw        $v1, 0x34($sp)
@@ -54,7 +54,7 @@ glabel func_0033ACC8
     /* 23AEEC 0033AD6C 9AF60C0C */  jal        func_0033DA68
     /* 23AEF0 0033AD70 2D200002 */   daddu     $a0, $s0, $zero
     /* 23AEF4 0033AD74 1000ACC7 */  lwc1       $f12, 0x10($sp)
-    /* 23AEF8 0033AD78 0AF70C0C */  jal        func_0033DC28
+    /* 23AEF8 0033AD78 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 23AEFC 0033AD7C 2D200002 */   daddu     $a0, $s0, $zero
     /* 23AF00 0033AD80 1400ACC7 */  lwc1       $f12, 0x14($sp)
     /* 23AF04 0033AD84 3EF70C0C */  jal        func_0033DCF8

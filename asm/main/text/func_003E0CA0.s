@@ -17,8 +17,8 @@ glabel func_003E0CA0
     /* 2E0E30 003E0CB0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2E0E34 003E0CB4 12002012 */  beqz       $s1, .L003E0D00
     /* 2E0E38 003E0CB8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2E0E3C 003E0CBC 6600023C */  lui        $v0, %hi(D_0065E630)
-    /* 2E0E40 003E0CC0 30E64224 */  addiu      $v0, $v0, %lo(D_0065E630)
+    /* 2E0E3C 003E0CBC 6600023C */  lui        $v0, %hi(__vt__25CEventPedCollisionWithPed)
+    /* 2E0E40 003E0CC0 30E64224 */  addiu      $v0, $v0, %lo(__vt__25CEventPedCollisionWithPed)
     /* 2E0E44 003E0CC4 000022AE */  sw         $v0, 0x0($s1)
     /* 2E0E48 003E0CC8 1400248E */  lw         $a0, 0x14($s1)
     /* 2E0E4C 003E0CCC 03008010 */  beqz       $a0, .L003E0CDC
@@ -27,13 +27,13 @@ glabel func_003E0CA0
     /* 2E0E58 003E0CD8 00000000 */   nop
   .L003E0CDC:
     /* 2E0E5C 003E0CDC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2E0E60 003E0CE0 9C780F0C */  jal        func_003DE270
+    /* 2E0E60 003E0CE0 9C780F0C */  jal        __dt__6CEventFv
     /* 2E0E64 003E0CE4 2D280000 */   daddu     $a1, $zero, $zero
     /* 2E0E68 003E0CE8 3C141000 */  dsll32     $v0, $s0, 16
     /* 2E0E6C 003E0CEC 3F140200 */  dsra32     $v0, $v0, 16
     /* 2E0E70 003E0CF0 04004018 */  blez       $v0, .L003E0D04
     /* 2E0E74 003E0CF4 2D102002 */   daddu     $v0, $s1, $zero
-    /* 2E0E78 003E0CF8 B4780F0C */  jal        func_003DE2D0
+    /* 2E0E78 003E0CF8 B4780F0C */  jal        __dl__6CEventFPv
     /* 2E0E7C 003E0CFC 2D202002 */   daddu     $a0, $s1, $zero
   .L003E0D00:
     /* 2E0E80 003E0D00 2D102002 */  daddu      $v0, $s1, $zero

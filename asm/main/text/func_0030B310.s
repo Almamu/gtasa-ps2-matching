@@ -49,7 +49,7 @@ glabel func_0030B310
     /* 20B51C 0030B39C 06000224 */  addiu      $v0, $zero, 0x6
     /* 20B520 0030B3A0 0D006214 */  bne        $v1, $v0, .L0030B3D8
     /* 20B524 0030B3A4 00000000 */   nop
-    /* 20B528 0030B3A8 80B1050C */  jal        func_0016C600
+    /* 20B528 0030B3A8 80B1050C */  jal        IsLawEnforcementVehicle__8CVehicleCFv
     /* 20B52C 0030B3AC CC05248E */   lw        $a0, 0x5CC($s1)
     /* 20B530 0030B3B0 09004010 */  beqz       $v0, .L0030B3D8
     /* 20B534 0030B3B4 00000000 */   nop

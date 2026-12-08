@@ -376,7 +376,7 @@ glabel PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
     /* 3A6F48 004A6DC8 09F82003 */  jalr       $t9
     /* 3A6F4C 004A6DCC 08002596 */   lhu       $a1, 0x8($s1)
     /* 3A6F50 004A6DD0 0800648E */  lw         $a0, 0x8($s3)
-    /* 3A6F54 004A6DD4 2C7F090C */  jal        func_0025FCB0
+    /* 3A6F54 004A6DD4 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 3A6F58 004A6DD8 D001A527 */   addiu     $a1, $sp, 0x1D0
     /* 3A6F5C 004A6DDC 1000478E */  lw         $a3, 0x10($s2)
     /* 3A6F60 004A6DE0 FEFF0424 */  addiu      $a0, $zero, -0x2

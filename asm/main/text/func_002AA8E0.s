@@ -267,7 +267,7 @@ glabel func_002AA8E0
     /* 1AAE14 002AAC94 2C0582C7 */  lwc1       $f2, %gp_rel(D_0066B71C)($gp)
     /* 1AAE18 002AAC98 E043023C */  lui        $v0, (0x43E00000 >> 16)
     /* 1AAE1C 002AAC9C 00088244 */  mtc1       $v0, $f1
-    /* 1AAE20 002AACA0 300580C7 */  lwc1       $f0, %gp_rel(D_0066B720)($gp)
+    /* 1AAE20 002AACA0 300580C7 */  lwc1       $f0, %gp_rel(m_f3rdPersonCHairMultY__7CCamera)($gp)
     /* 1AAE24 002AACA4 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 1AAE28 002AACA8 00A08244 */  mtc1       $v0, $f20
     /* 1AAE2C 002AACAC 821D0246 */  mul.s      $f22, $f3, $f2

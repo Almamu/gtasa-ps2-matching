@@ -40,7 +40,7 @@ glabel func_00148C70
     /* 48E54 00148CD4 8806648C */  lw         $a0, 0x688($v1)
     /* 48E58 00148CD8 1400053C */  lui        $a1, %hi(func_001413D0)
     /* 48E5C 00148CDC 5C01A627 */  addiu      $a2, $sp, 0x15C
-    /* 48E60 00148CE0 42FC0C0C */  jal        func_0033F108
+    /* 48E60 00148CE0 42FC0C0C */  jal        RwFrameForAllObjects
     /* 48E64 00148CE4 D013A524 */   addiu     $a1, $a1, %lo(func_001413D0)
     /* 48E68 00148CE8 5C01A28F */  lw         $v0, 0x15C($sp)
     /* 48E6C 00148CEC 04004014 */  bnez       $v0, .L00148D00
@@ -235,7 +235,7 @@ glabel func_00148C70
     /* 4912C 00148FAC 78FE0C0C */  jal        func_0033F9E0
     /* 49130 00148FB0 00000000 */   nop
     /* 49134 00148FB4 5C01A48F */  lw         $a0, 0x15C($sp)
-    /* 49138 00148FB8 24E60D0C */  jal        func_00379890
+    /* 49138 00148FB8 24E60D0C */  jal        RpAtomicClone
     /* 4913C 00148FBC 2D804000 */   daddu     $s0, $v0, $zero
     /* 49140 00148FC0 5C01A2AF */  sw         $v0, 0x15C($sp)
     /* 49144 00148FC4 000022C6 */  lwc1       $f2, 0x0($s1)
@@ -271,7 +271,7 @@ glabel func_00148C70
     /* 491BC 0014903C 3C00228E */  lw         $v0, 0x3C($s1)
     /* 491C0 00149040 4C0002AE */  sw         $v0, 0x4C($s0)
     /* 491C4 00149044 5C01A48F */  lw         $a0, 0x15C($sp)
-    /* 491C8 00149048 D0E40D0C */  jal        func_00379340
+    /* 491C8 00149048 D0E40D0C */  jal        RpAtomicSetFrame
     /* 491CC 0014904C 2D280002 */   daddu     $a1, $s0, $zero
     /* 491D0 00149050 5C01A48F */  lw         $a0, 0x15C($sp)
     /* 491D4 00149054 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
@@ -733,7 +733,7 @@ glabel func_00148C70
     /* 49878 001496F8 21104300 */  addu       $v0, $v0, $v1
     /* 4987C 001496FC 0000428C */  lw         $v0, 0x0($v0)
     /* 49880 00149700 1400538C */  lw         $s3, 0x14($v0)
-    /* 49884 00149704 D4CA080C */  jal        func_00232B50
+    /* 49884 00149704 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 49888 00149708 2D208002 */   daddu     $a0, $s4, $zero
     /* 4988C 0014970C 7200083C */  lui        $t0, %hi(D_00727680)
     /* 49890 00149710 2D200002 */  daddu      $a0, $s0, $zero

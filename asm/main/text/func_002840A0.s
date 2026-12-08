@@ -65,7 +65,7 @@ glabel func_002840A0
     /* 1842E0 00284160 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 1842E4 00284164 04002426 */   addiu     $a0, $s1, 0x4
   .L00284168:
-    /* 1842E8 00284168 1CBD080C */  jal        func_0022F470
+    /* 1842E8 00284168 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 1842EC 0028416C 2D202002 */   daddu     $a0, $s1, $zero
   .L00284170:
     /* 1842F0 00284170 2D184002 */  daddu      $v1, $s2, $zero
@@ -146,7 +146,7 @@ glabel func_002840A0
     /* 184400 00284280 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 184404 00284284 04006426 */   addiu     $a0, $s3, 0x4
   .L00284288:
-    /* 184408 00284288 1CBD080C */  jal        func_0022F470
+    /* 184408 00284288 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 18440C 0028428C 2D206002 */   daddu     $a0, $s3, $zero
     /* 184410 00284290 1800628E */  lw         $v0, 0x18($s3)
     /* 184414 00284294 0C004010 */  beqz       $v0, .L002842C8
@@ -164,7 +164,7 @@ glabel func_002840A0
     /* 184440 002842C0 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 184444 002842C4 04006426 */   addiu     $a0, $s3, 0x4
   .L002842C8:
-    /* 184448 002842C8 1CBD080C */  jal        func_0022F470
+    /* 184448 002842C8 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 18444C 002842CC 2D206002 */   daddu     $a0, $s3, $zero
     /* 184450 002842D0 0000798E */  lw         $t9, 0x0($s3)
     /* 184454 002842D4 0C00398F */  lw         $t9, 0xC($t9)

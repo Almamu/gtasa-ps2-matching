@@ -23,12 +23,12 @@ glabel func_003D76B0
     /* 2D7858 003D76D8 1F000010 */  b          .L003D7758
     /* 2D785C 003D76DC 00000000 */   nop
   .L003D76E0:
-    /* 2D7860 003D76E0 24E60D0C */  jal        func_00379890
+    /* 2D7860 003D76E0 24E60D0C */  jal        RpAtomicClone
     /* 2D7864 003D76E4 00000000 */   nop
     /* 2D7868 003D76E8 78FE0C0C */  jal        func_0033F9E0
     /* 2D786C 003D76EC 2D804000 */   daddu     $s0, $v0, $zero
     /* 2D7870 003D76F0 2D284000 */  daddu      $a1, $v0, $zero
-    /* 2D7874 003D76F4 D0E40D0C */  jal        func_00379340
+    /* 2D7874 003D76F4 D0E40D0C */  jal        RpAtomicSetFrame
     /* 2D7878 003D76F8 2D200002 */   daddu     $a0, $s0, $zero
     /* 2D787C 003D76FC 16000010 */  b          .L003D7758
     /* 2D7880 003D7700 2D100002 */   daddu     $v0, $s0, $zero
@@ -43,12 +43,12 @@ glabel func_003D76B0
   .L003D7720:
     /* 2D78A0 003D7720 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 2D78A4 003D7724 00000000 */   nop
-    /* 2D78A8 003D7728 24E60D0C */  jal        func_00379890
+    /* 2D78A8 003D7728 24E60D0C */  jal        RpAtomicClone
     /* 2D78AC 003D772C 1C00248E */   lw        $a0, 0x1C($s1)
     /* 2D78B0 003D7730 78FE0C0C */  jal        func_0033F9E0
     /* 2D78B4 003D7734 2D804000 */   daddu     $s0, $v0, $zero
     /* 2D78B8 003D7738 2D284000 */  daddu      $a1, $v0, $zero
-    /* 2D78BC 003D773C D0E40D0C */  jal        func_00379340
+    /* 2D78BC 003D773C D0E40D0C */  jal        RpAtomicSetFrame
     /* 2D78C0 003D7740 2D200002 */   daddu     $a0, $s0, $zero
     /* 2D78C4 003D7744 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 2D78C8 003D7748 2D202002 */   daddu     $a0, $s1, $zero

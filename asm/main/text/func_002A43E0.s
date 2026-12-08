@@ -11,7 +11,7 @@ nonmatching RemoveLightsAffectingObject__12CPointLightsFv, 0x8
 
 glabel RemoveLightsAffectingObject__12CPointLightsFv
     /* 1A4560 002A43E0 50460408 */  j          RemoveExtraDirectionalLights__FP7RpWorld
-    /* 1A4564 002A43E4 0812848F */   lw        $a0, %gp_rel(D_0066C3F8)($gp)
+    /* 1A4564 002A43E4 0812848F */   lw        $a0, %gp_rel(Scene)($gp)
 endlabel RemoveLightsAffectingObject__12CPointLightsFv
     /* 1A4568 002A43E8 00000000 */  nop
     /* 1A456C 002A43EC 00000000 */  nop

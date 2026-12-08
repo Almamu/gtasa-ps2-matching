@@ -15,14 +15,14 @@ glabel func_0013F2B0
     /* 3F438 0013F2B8 1000B17F */  sq         $s1, 0x10($sp)
     /* 3F43C 0013F2BC 2D888000 */  daddu      $s1, $a0, $zero
     /* 3F440 0013F2C0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3F444 0013F2C4 B0780F0C */  jal        func_003DE2C0
+    /* 3F444 0013F2C4 B0780F0C */  jal        __nw__6CEventFUi
     /* 3F448 0013F2C8 20000424 */   addiu     $a0, $zero, 0x20
     /* 3F44C 0013F2CC 0A004010 */  beqz       $v0, .L0013F2F8
     /* 3F450 0013F2D0 2D804000 */   daddu     $s0, $v0, $zero
     /* 3F454 0013F2D4 1400258E */  lw         $a1, 0x14($s1)
     /* 3F458 0013F2D8 1800268E */  lw         $a2, 0x18($s1)
     /* 3F45C 0013F2DC 1C00278E */  lw         $a3, 0x1C($s1)
-    /* 3F460 0013F2E0 68A90F0C */  jal        func_003EA5A0
+    /* 3F460 0013F2E0 68A90F0C */  jal        __ct__19CEventVehicleDamageFP8CVehicleP7CEntity11eWeaponType
     /* 3F464 0013F2E4 2D200002 */   daddu     $a0, $s0, $zero
     /* 3F468 0013F2E8 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 3F46C 0013F2EC 10B74224 */  addiu      $v0, $v0, %lo(D_0065B710)

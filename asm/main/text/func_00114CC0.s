@@ -300,7 +300,7 @@ glabel func_00114CC0
     /* 1525C 001150DC 86AB0046 */  mov.s      $f14, $f21
     /* 15260 001150E0 80000724 */  addiu      $a3, $zero, 0x80
     /* 15264 001150E4 C6A30046 */  mov.s      $f15, $f20
-    /* 15268 001150E8 7450040C */  jal        func_001141D0
+    /* 15268 001150E8 7450040C */  jal        StoreShadowToBeRendered__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfbfP15CRealTimeShadowb
     /* 1526C 001150EC 2D580000 */   daddu     $t3, $zero, $zero
     /* 15270 001150F0 17000010 */  b          .L00115150
     /* 15274 001150F4 00000000 */   nop

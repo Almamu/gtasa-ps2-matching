@@ -60,7 +60,7 @@ glabel func_004D07B0
     /* 3D09E0 004D0860 05006014 */  bnez       $v1, .L004D0878
     /* 3D09E4 004D0864 00000000 */   nop
     /* 3D09E8 004D0868 D04DA424 */  addiu      $a0, $a1, 0x4DD0
-    /* 3D09EC 004D086C 44050B0C */  jal        func_002C1510
+    /* 3D09EC 004D086C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3D09F0 004D0870 40000524 */   addiu     $a1, $zero, 0x40
     /* 3D09F4 004D0874 00000000 */  nop
   .L004D0878:

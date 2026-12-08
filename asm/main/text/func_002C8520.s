@@ -13,13 +13,13 @@ glabel func_002C8520
     /* 1C86A0 002C8520 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1C86A4 002C8524 5A010424 */  addiu      $a0, $zero, 0x15A
     /* 1C86A8 002C8528 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1C86AC 002C852C 44050B0C */  jal        func_002C1510
+    /* 1C86AC 002C852C 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C86B0 002C8530 08000524 */   addiu     $a1, $zero, 0x8
     /* 1C86B4 002C8534 4E010424 */  addiu      $a0, $zero, 0x14E
-    /* 1C86B8 002C8538 44050B0C */  jal        func_002C1510
+    /* 1C86B8 002C8538 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C86BC 002C853C 08000524 */   addiu     $a1, $zero, 0x8
     /* 1C86C0 002C8540 59010424 */  addiu      $a0, $zero, 0x159
-    /* 1C86C4 002C8544 44050B0C */  jal        func_002C1510
+    /* 1C86C4 002C8544 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 1C86C8 002C8548 08000524 */   addiu     $a1, $zero, 0x8
     /* 1C86CC 002C854C 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1C86D0 002C8550 0800E003 */  jr         $ra

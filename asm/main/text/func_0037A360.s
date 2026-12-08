@@ -13,7 +13,7 @@ glabel func_0037A360
     /* 27A4E0 0037A360 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 27A4E4 0037A364 1000B07F */  sq         $s0, 0x10($sp)
     /* 27A4E8 0037A368 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 27A4EC 0037A36C F8E50D0C */  jal        func_003797E0
+    /* 27A4EC 0037A36C F8E50D0C */  jal        RpAtomicDestroy
     /* 27A4F0 0037A370 2D808000 */   daddu     $s0, $a0, $zero
     /* 27A4F4 0037A374 2D100002 */  daddu      $v0, $s0, $zero
     /* 27A4F8 0037A378 0000BFDF */  ld         $ra, 0x0($sp)

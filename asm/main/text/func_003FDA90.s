@@ -16,7 +16,7 @@ glabel func_003FDA90
     /* 2FDC1C 003FDA9C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2FDC20 003FDAA0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2FDC24 003FDAA4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2FDC28 003FDAA8 28BD080C */  jal        func_0022F4A0
+    /* 2FDC28 003FDAA8 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 2FDC2C 003FDAAC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2FDC30 003FDAB0 1E000592 */  lbu        $a1, 0x1E($s0)
     /* 2FDC34 003FDAB4 7FFF0224 */  addiu      $v0, $zero, -0x81

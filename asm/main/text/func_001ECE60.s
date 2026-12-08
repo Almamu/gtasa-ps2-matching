@@ -1010,13 +1010,13 @@ glabel func_001ECE60
     /* EDD14 001EDB94 00004290 */  lbu        $v0, 0x0($v0)
     /* EDD18 001EDB98 05004010 */  beqz       $v0, .L001EDBB0
     /* EDD1C 001EDB9C 014B6426 */   addiu     $a0, $s3, 0x4B01
-    /* EDD20 001EDBA0 44050B0C */  jal        func_002C1510
+    /* EDD20 001EDBA0 44050B0C */  jal        RequestModel__10CStreamingFii
     /* EDD24 001EDBA4 10000524 */   addiu     $a1, $zero, 0x10
     /* EDD28 001EDBA8 0F000010 */  b          .L001EDBE8
     /* EDD2C 001EDBAC 00000000 */   nop
   .L001EDBB0:
     /* EDD30 001EDBB0 014B6426 */  addiu      $a0, $s3, 0x4B01
-    /* EDD34 001EDBB4 44050B0C */  jal        func_002C1510
+    /* EDD34 001EDBB4 44050B0C */  jal        RequestModel__10CStreamingFii
     /* EDD38 001EDBB8 20000524 */   addiu     $a1, $zero, 0x20
     /* EDD3C 001EDBBC 0A000010 */  b          .L001EDBE8
     /* EDD40 001EDBC0 00000000 */   nop

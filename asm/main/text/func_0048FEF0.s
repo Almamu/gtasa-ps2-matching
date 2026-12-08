@@ -133,7 +133,7 @@ glabel func_0048FEF0
     /* 390220 004900A0 17000010 */  b          .L00490100
     /* 390224 004900A4 01000224 */   addiu     $v0, $zero, 0x1
   .L004900A8:
-    /* 390228 004900A8 70950F0C */  jal        func_003E55C0
+    /* 390228 004900A8 70950F0C */  jal        BaseEventTakesPriorityOverBaseEvent__16CEventGroupEventCFRC16CEventGroupEvent
     /* 39022C 004900AC 2D200002 */   daddu     $a0, $s0, $zero
     /* 390230 004900B0 11004010 */  beqz       $v0, .L004900F8
     /* 390234 004900B4 00000000 */   nop

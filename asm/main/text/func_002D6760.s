@@ -19,7 +19,7 @@ glabel DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D68F8 002D6778 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 1D68FC 002D677C 2D80A000 */  daddu      $s0, $a1, $zero
     /* 1D6900 002D6780 06650046 */  mov.s      $f20, $f12
-    /* 1D6904 002D6784 D823090C */  jal        func_00248F60
+    /* 1D6904 002D6784 D823090C */  jal        GetPad__4CPadFi
     /* 1D6908 002D6788 2D200000 */   daddu     $a0, $zero, $zero
     /* 1D690C 002D678C 77004390 */  lbu        $v1, 0x77($v0)
     /* 1D6910 002D6790 11006014 */  bnez       $v1, .L002D67D8

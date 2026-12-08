@@ -274,7 +274,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 343148 00442FC8 80180300 */  sll        $v1, $v1, 2
     /* 34314C 00442FCC 21187000 */  addu       $v1, $v1, $s0
     /* 343150 00442FD0 80180300 */  sll        $v1, $v1, 2
-    /* 343154 00442FD4 4C8C140C */  jal        func_00523130
+    /* 343154 00442FD4 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 343158 00442FD8 21204300 */   addu      $a0, $v0, $v1
     /* 34315C 00442FDC C0101000 */  sll        $v0, $s0, 3
     /* 343160 00442FE0 2D28A002 */  daddu      $a1, $s5, $zero
@@ -398,7 +398,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 34330C 0044318C 80180300 */  sll        $v1, $v1, 2
     /* 343310 00443190 21187000 */  addu       $v1, $v1, $s0
     /* 343314 00443194 80180300 */  sll        $v1, $v1, 2
-    /* 343318 00443198 4C8C140C */  jal        func_00523130
+    /* 343318 00443198 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 34331C 0044319C 21204300 */   addu      $a0, $v0, $v1
     /* 343320 004431A0 C0101000 */  sll        $v0, $s0, 3
     /* 343324 004431A4 2D28A002 */  daddu      $a1, $s5, $zero
@@ -457,7 +457,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 3433E8 00443268 21187000 */  addu       $v1, $v1, $s0
     /* 3433EC 0044326C 80180300 */  sll        $v1, $v1, 2
     /* 3433F0 00443270 21204300 */  addu       $a0, $v0, $v1
-    /* 3433F4 00443274 4C8C140C */  jal        func_00523130
+    /* 3433F4 00443274 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 3433F8 00443278 41050146 */   sub.s     $f21, $f0, $f1
     /* 3433FC 0044327C C0101000 */  sll        $v0, $s0, 3
     /* 343400 00443280 2D28A002 */  daddu      $a1, $s5, $zero
@@ -547,7 +547,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 343534 004433B4 80180300 */  sll        $v1, $v1, 2
     /* 343538 004433B8 21187000 */  addu       $v1, $v1, $s0
     /* 34353C 004433BC 80180300 */  sll        $v1, $v1, 2
-    /* 343540 004433C0 4C8C140C */  jal        func_00523130
+    /* 343540 004433C0 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 343544 004433C4 21204300 */   addu      $a0, $v0, $v1
     /* 343548 004433C8 C0101000 */  sll        $v0, $s0, 3
     /* 34354C 004433CC 2D28A002 */  daddu      $a1, $s5, $zero
@@ -1314,7 +1314,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 344054 00443ED4 5806A0C7 */  lwc1       $f0, 0x658($sp)
     /* 344058 00443ED8 3003A2E7 */  swc1       $f2, 0x330($sp)
     /* 34405C 00443EDC 3403A1E7 */  swc1       $f1, 0x334($sp)
-    /* 344060 00443EE0 2C7F090C */  jal        func_0025FCB0
+    /* 344060 00443EE0 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 344064 00443EE4 3803A0E7 */   swc1      $f0, 0x338($sp)
     /* 344068 00443EE8 0003A427 */  addiu      $a0, $sp, 0x300
     /* 34406C 00443EEC FFFF0524 */  addiu      $a1, $zero, -0x1
@@ -1570,7 +1570,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 34443C 004442BC 5806A0C7 */  lwc1       $f0, 0x658($sp)
     /* 344440 004442C0 5001A2E7 */  swc1       $f2, 0x150($sp)
     /* 344444 004442C4 5401A1E7 */  swc1       $f1, 0x154($sp)
-    /* 344448 004442C8 2C7F090C */  jal        func_0025FCB0
+    /* 344448 004442C8 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 34444C 004442CC 5801A0E7 */   swc1      $f0, 0x158($sp)
     /* 344450 004442D0 2001A427 */  addiu      $a0, $sp, 0x120
     /* 344454 004442D4 FFFF0524 */  addiu      $a1, $zero, -0x1
@@ -1637,7 +1637,7 @@ glabel ProcessPed__28CTaskUtilityLineUpPedWithCarFP4CPedP8CVehicleP21CAnimBlendA
     /* 344544 004443C4 00080046 */  add.s      $f0, $f1, $f0
     /* 344548 004443C8 D000A4E7 */  swc1       $f4, 0xD0($sp)
     /* 34454C 004443CC D400A2E7 */  swc1       $f2, 0xD4($sp)
-    /* 344550 004443D0 2C7F090C */  jal        func_0025FCB0
+    /* 344550 004443D0 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 344554 004443D4 D800A0E7 */   swc1      $f0, 0xD8($sp)
     /* 344558 004443D8 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 34455C 004443DC FFFF0524 */  addiu      $a1, $zero, -0x1

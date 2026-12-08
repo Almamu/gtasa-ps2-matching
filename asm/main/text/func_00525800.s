@@ -71,7 +71,7 @@ glabel func_00525800
     /* 425A58 005258D8 00000000 */   nop
     /* 425A5C 005258DC 00000000 */  nop
   .L005258E0:
-    /* 425A60 005258E0 204A0B0C */  jal        func_002D2880
+    /* 425A60 005258E0 204A0B0C */  jal        CheckDamagedWeaponType__7CDarkelFii
     /* 425A64 005258E4 44014480 */   lb        $a0, 0x144($v0)
     /* 425A68 005258E8 07004010 */  beqz       $v0, .L00525908
     /* 425A6C 005258EC 00000000 */   nop
@@ -110,14 +110,14 @@ glabel func_00525800
     /* 425ADC 0052595C B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 425AE0 00525960 05004010 */  beqz       $v0, .L00525978
     /* 425AE4 00525964 7000013C */   lui       $at, %hi(D_006FE0B0)
-    /* 425AE8 00525968 D823090C */  jal        func_00248F60
+    /* 425AE8 00525968 D823090C */  jal        GetPad__4CPadFi
     /* 425AEC 0052596C B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 425AF0 00525970 07000010 */  b          .L00525990
     /* 425AF4 00525974 7E0040A0 */   sb        $zero, 0x7E($v0)
   .L00525978:
     /* 425AF8 00525978 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 425AFC 0052597C B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
-    /* 425B00 00525980 D823090C */  jal        func_00248F60
+    /* 425B00 00525980 D823090C */  jal        GetPad__4CPadFi
     /* 425B04 00525984 01001024 */   addiu     $s0, $zero, 0x1
     /* 425B08 00525988 7E0050A0 */  sb         $s0, 0x7E($v0)
     /* 425B0C 0052598C 00000000 */  nop
@@ -562,7 +562,7 @@ glabel func_00525800
     /* 426150 00525FD0 00000000 */   nop
     /* 426154 00525FD4 2801A68F */  lw         $a2, 0x128($sp)
     /* 426158 00525FD8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 42615C 00525FDC 208F0E0C */  jal        func_003A3C80
+    /* 42615C 00525FDC 208F0E0C */  jal        GetPedUsingEffect__20CPedAttractorManagerFPC9C2dEffectPC7CEntity
     /* 426160 00525FE0 2D204000 */   daddu     $a0, $v0, $zero
     /* 426164 00525FE4 06004010 */  beqz       $v0, .L00526000
     /* 426168 00525FE8 00000000 */   nop
@@ -1249,7 +1249,7 @@ glabel func_00525800
     /* 426B4C 005269CC 2D204002 */  daddu      $a0, $s2, $zero
     /* 426B50 005269D0 F4DD070C */  jal        func_001F77D0
     /* 426B54 005269D4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 426B58 005269D8 608F0B0C */  jal        func_002E3D80
+    /* 426B58 005269D8 608F0B0C */  jal        FindGarageIndex__8CGaragesFPc
     /* 426B5C 005269DC E000A427 */   addiu     $a0, $sp, 0xE0
     /* 426B60 005269E0 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 426B64 005269E4 3F1C0300 */  dsra32     $v1, $v1, 16

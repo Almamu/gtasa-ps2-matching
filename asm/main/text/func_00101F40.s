@@ -20,11 +20,11 @@ glabel func_00101F40
     /* 20DC 00101F5C C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 20E0 00101F60 21108200 */  addu       $v0, $a0, $v0
     /* 20E4 00101F64 0000528C */  lw         $s2, 0x0($v0)
-    /* 20E8 00101F68 B041040C */  jal        func_001106C0
+    /* 20E8 00101F68 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 20EC 00101F6C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 20F0 00101F70 05004010 */  beqz       $v0, .L00101F88
     /* 20F4 00101F74 00000000 */   nop
-    /* 20F8 00101F78 10D20D0C */  jal        func_00374840
+    /* 20F8 00101F78 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 20FC 00101F7C 1800448C */   lw        $a0, 0x18($v0)
     /* 2100 00101F80 03000010 */  b          .L00101F90
     /* 2104 00101F84 2B100200 */   sltu      $v0, $zero, $v0
@@ -37,13 +37,13 @@ glabel func_00101F40
     /* 2118 00101F98 C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 211C 00101F9C 21102202 */  addu       $v0, $s1, $v0
     /* 2120 00101FA0 0000538C */  lw         $s3, 0x0($v0)
-    /* 2124 00101FA4 2043040C */  jal        func_00110C80
+    /* 2124 00101FA4 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 2128 00101FA8 2D202002 */   daddu     $a0, $s1, $zero
     /* 212C 00101FAC 2D904000 */  daddu      $s2, $v0, $zero
     /* 2130 00101FB0 04001026 */  addiu      $s0, $s0, 0x4
     /* 2134 00101FB4 01001124 */  addiu      $s1, $zero, 0x1
   .L00101FB8:
-    /* 2138 00101FB8 882B040C */  jal        func_0010AE20
+    /* 2138 00101FB8 882B040C */  jal        ConvertPedNode2BoneTag__Fi
     /* 213C 00101FBC 2D202002 */   daddu     $a0, $s1, $zero
     /* 2140 00101FC0 2D204002 */  daddu      $a0, $s2, $zero
     /* 2144 00101FC4 86790E0C */  jal        func_0039E618
@@ -65,7 +65,7 @@ glabel func_00101F40
     /* 2180 00102000 1000053C */  lui        $a1, %hi(func_00101F00)
     /* 2184 00102004 2D204002 */  daddu      $a0, $s2, $zero
     /* 2188 00102008 2D300002 */  daddu      $a2, $s0, $zero
-    /* 218C 0010200C 042C040C */  jal        func_0010B010
+    /* 218C 0010200C 042C040C */  jal        ForAllFrames__19CAnimBlendClumpDataFPFP18AnimBlendFrameDataPv_vPv
     /* 2190 00102010 001FA524 */   addiu     $a1, $a1, %lo(func_00101F00)
     /* 2194 00102014 00000000 */  nop
   .L00102018:

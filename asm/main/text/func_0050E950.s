@@ -17,7 +17,7 @@ glabel func_0050E950
     /* 40EAE0 0050E960 0000B07F */  sq         $s0, 0x0($sp)
     /* 40EAE4 0050E964 2D808000 */  daddu      $s0, $a0, $zero
     /* 40EAE8 0050E968 1800848C */  lw         $a0, 0x18($a0)
-    /* 40EAEC 0050E96C FEF10D0C */  jal        func_0037C7F8
+    /* 40EAEC 0050E96C FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 40EAF0 0050E970 2D300000 */   daddu     $a2, $zero, $zero
     /* 40EAF4 0050E974 2D200002 */  daddu      $a0, $s0, $zero
     /* 40EAF8 0050E978 6844040C */  jal        func_001111A0

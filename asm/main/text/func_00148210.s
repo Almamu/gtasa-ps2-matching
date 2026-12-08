@@ -24,7 +24,7 @@ glabel func_00148210
     /* 483BC 0014823C 8889050C */  jal        GetDoorStatus__14CDamageManagerCF6eDoors
     /* 483C0 00148240 0000B07F */   sq        $s0, 0x0($sp)
     /* 483C4 00148244 FF005230 */  andi       $s2, $v0, 0xFF
-    /* 483C8 00148248 AC8B050C */  jal        func_00162EB0
+    /* 483C8 00148248 AC8B050C */  jal        GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
     /* 483CC 0014824C 2D208002 */   daddu     $a0, $s4, $zero
     /* 483D0 00148250 80180200 */  sll        $v1, $v0, 2
     /* 483D4 00148254 21187500 */  addu       $v1, $v1, $s5
@@ -221,7 +221,7 @@ glabel func_00148210
     /* 486A0 00148520 0000048E */  lw         $a0, 0x0($s0)
     /* 486A4 00148524 2900053C */  lui        $a1, %hi(func_0028E0A0)
     /* 486A8 00148528 00040624 */  addiu      $a2, $zero, 0x400
-    /* 486AC 0014852C 42FC0C0C */  jal        func_0033F108
+    /* 486AC 0014852C 42FC0C0C */  jal        RwFrameForAllObjects
     /* 486B0 00148530 A0E0A524 */   addiu     $a1, $a1, %lo(func_0028E0A0)
     /* 486B4 00148534 04008016 */  bnez       $s4, .L00148548
     /* 486B8 00148538 4C3E033C */   lui       $v1, (0x3E4CCCCD >> 16)

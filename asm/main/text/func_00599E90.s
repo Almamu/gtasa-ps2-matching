@@ -724,7 +724,7 @@ glabel func_00599E90
     /* 49AA7C 0059A8FC 7000013C */  lui        $at, %hi(D_006FE0BC)
     /* 49AA80 0059A900 BCE02FC4 */  lwc1       $f15, %lo(D_006FE0BC)($at)
     /* 49AA84 0059A904 7000013C */  lui        $at, %hi(D_006FE0C0)
-    /* 49AA88 0059A908 2C5A0A0C */  jal        func_002968B0
+    /* 49AA88 0059A908 2C5A0A0C */  jal        CreateCarGenerator__17CTheCarGeneratorsFffffissUcUcUcUsUsUcUc
     /* 49AA8C 0059A90C C0E0248C */   lw        $a0, %lo(D_006FE0C0)($at)
     /* 49AA90 0059A910 2D804000 */  daddu      $s0, $v0, $zero
     /* 49AA94 0059A914 2D206002 */  daddu      $a0, $s3, $zero
@@ -856,7 +856,7 @@ glabel func_00599E90
     /* 49AC60 0059AAE0 F4DD070C */  jal        func_001F77D0
     /* 49AC64 0059AAE4 01000524 */   addiu     $a1, $zero, 0x1
     /* 49AC68 0059AAE8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 49AC6C 0059AAEC D823090C */  jal        func_00248F60
+    /* 49AC6C 0059AAEC D823090C */  jal        GetPad__4CPadFi
     /* 49AC70 0059AAF0 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 49AC74 0059AAF4 6E004294 */  lhu        $v0, 0x6E($v0)
     /* 49AC78 0059AAF8 20004230 */  andi       $v0, $v0, 0x20
@@ -1325,7 +1325,7 @@ glabel func_00599E90
     /* 49B300 0059B180 55030010 */  b          .L0059BED8
     /* 49B304 0059B184 00000000 */   nop
   jlabel .L0059B188
-    /* 49B308 0059B188 D823090C */  jal        func_00248F60
+    /* 49B308 0059B188 D823090C */  jal        GetPad__4CPadFi
     /* 49B30C 0059B18C 2D200000 */   daddu     $a0, $zero, $zero
     /* 49B310 0059B190 77004390 */  lbu        $v1, 0x77($v0)
     /* 49B314 0059B194 19000224 */  addiu      $v0, $zero, 0x19
@@ -1790,9 +1790,9 @@ glabel func_00599E90
     /* 49B9A8 0059B828 F4DD070C */  jal        func_001F77D0
     /* 49B9AC 0059B82C 02000524 */   addiu     $a1, $zero, 0x2
     /* 49B9B0 0059B830 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 49B9B4 0059B834 7C00053C */  lui        $a1, %hi(D_007BC870)
+    /* 49B9B4 0059B834 7C00053C */  lui        $a1, %hi(CarGeneratorArray__17CTheCarGenerators)
     /* 49B9B8 0059B838 B0E02694 */  lhu        $a2, %lo(D_006FE0B0)($at)
-    /* 49B9BC 0059B83C 70C8A524 */  addiu      $a1, $a1, %lo(D_007BC870)
+    /* 49B9BC 0059B83C 70C8A524 */  addiu      $a1, $a1, %lo(CarGeneratorArray__17CTheCarGenerators)
     /* 49B9C0 0059B840 F7FF0324 */  addiu      $v1, $zero, -0x9
     /* 49B9C4 0059B844 2D100000 */  daddu      $v0, $zero, $zero
     /* 49B9C8 0059B848 7000013C */  lui        $at, %hi(D_006FE0B4)

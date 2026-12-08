@@ -127,7 +127,7 @@ glabel func_00399DA0
     /* 29A0C0 00399F40 E3FF6014 */  bnez       $v1, .L00399ED0
     /* 29A0C4 00399F44 2D28E000 */   daddu     $a1, $a3, $zero
   .L00399F48:
-    /* 29A0C8 00399F48 021A0D0C */  jal        func_00346808
+    /* 29A0C8 00399F48 021A0D0C */  jal        RwTexDictionaryGetCurrent
     /* 29A0CC 00399F4C 0000E0A0 */   sb        $zero, 0x0($a3)
     /* 29A0D0 00399F50 2D804000 */  daddu      $s0, $v0, $zero
     /* 29A0D4 00399F54 05000012 */  beqz       $s0, .L00399F6C

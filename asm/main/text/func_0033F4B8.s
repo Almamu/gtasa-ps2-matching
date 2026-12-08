@@ -24,7 +24,7 @@ glabel func_0033F4B8
     /* 23F664 0033F4E4 2D206002 */   daddu     $a0, $s3, $zero
     /* 23F668 0033F4E8 03006292 */  lbu        $v0, 0x3($s3)
     /* 23F66C 0033F4EC FC004230 */  andi       $v0, $v0, 0xFC
-    /* 23F670 0033F4F0 5CFE0C0C */  jal        func_0033F970
+    /* 23F670 0033F4F0 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 23F674 0033F4F4 030062A2 */   sb        $v0, 0x3($s3)
   .L0033F4F8:
     /* 23F678 0033F4F8 0400258E */  lw         $a1, 0x4($s1)

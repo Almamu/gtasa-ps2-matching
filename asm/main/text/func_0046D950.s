@@ -518,9 +518,9 @@ glabel func_0046D950
     /* 36E204 0046E084 25104300 */  or         $v0, $v0, $v1
     /* 36E208 0046E088 3504A2A0 */  sb         $v0, 0x435($a1)
   .L0046E08C:
-    /* 36E20C 0046E08C 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 36E20C 0046E08C 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 36E210 0046E090 2D304002 */  daddu      $a2, $s2, $zero
-    /* 36E214 0046E094 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 36E214 0046E094 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 36E218 0046E098 4410120C */  jal        func_00484110
     /* 36E21C 0046E09C 19000524 */   addiu     $a1, $zero, 0x19
     /* 36E220 0046E0A0 2D102002 */  daddu      $v0, $s1, $zero

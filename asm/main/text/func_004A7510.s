@@ -139,7 +139,7 @@ glabel PlaceObject__10Interior_cFUcP11Furniture_cffff
   .L004A7708:
     /* 3A7888 004A7708 080042AE */  sw         $v0, 0x8($s2)
     /* 3A788C 004A770C 0800448E */  lw         $a0, 0x8($s2)
-    /* 3A7890 004A7710 2C7F090C */  jal        func_0025FCB0
+    /* 3A7890 004A7710 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 3A7894 004A7714 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 3A7898 004A7718 1000078E */  lw         $a3, 0x10($s0)
     /* 3A789C 004A771C FEFF0224 */  addiu      $v0, $zero, -0x2

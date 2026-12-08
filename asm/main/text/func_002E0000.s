@@ -90,7 +90,7 @@ glabel func_002E0000
     /* 1E02A8 002E0128 1C200446 */  madd.s     $f0, $f4, $f4
     /* 1E02AC 002E012C 7000043C */  lui        $a0, %hi(D_006FE630)
     /* 1E02B0 002E0130 04050046 */  c1         0x504
-    /* 1E02B4 002E0134 986A080C */  jal        func_0021AA60
+    /* 1E02B4 002E0134 986A080C */  jal        FindCamFOV__7CCameraFv
     /* 1E02B8 002E0138 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 1E02BC 002E013C B442043C */  lui        $a0, (0x42B40000 >> 16)
     /* 1E02C0 002E0140 A041033C */  lui        $v1, (0x41A00000 >> 16)

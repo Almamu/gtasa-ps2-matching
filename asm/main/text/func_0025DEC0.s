@@ -43,7 +43,7 @@ glabel func_0025DEC0
     /* 15E0B8 0025DF38 07004230 */  andi       $v0, $v0, 0x7
     /* 15E0BC 0025DF3C 2E004314 */  bne        $v0, $v1, .L0025DFF8
     /* 15E0C0 0025DF40 00000000 */   nop
-    /* 15E0C4 0025DF44 D4CA080C */  jal        func_00232B50
+    /* 15E0C4 0025DF44 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 15E0C8 0025DF48 00000000 */   nop
     /* 15E0CC 0025DF4C 2C00508C */  lw         $s0, 0x2C($v0)
     /* 15E0D0 0025DF50 23000012 */  beqz       $s0, .L0025DFE0
@@ -60,7 +60,7 @@ glabel func_0025DEC0
     /* 15E0FC 0025DF7C 04006426 */   addiu     $a0, $s3, 0x4
   .L0025DF80:
     /* 15E100 0025DF80 1400778E */  lw         $s7, 0x14($s3)
-    /* 15E104 0025DF84 D4CA080C */  jal        func_00232B50
+    /* 15E104 0025DF84 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 15E108 0025DF88 2D206002 */   daddu     $a0, $s3, $zero
     /* 15E10C 0025DF8C 7200083C */  lui        $t0, %hi(D_00727680)
     /* 15E110 0025DF90 2D20C002 */  daddu      $a0, $s6, $zero

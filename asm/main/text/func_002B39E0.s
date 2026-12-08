@@ -24,7 +24,7 @@ glabel func_002B39E0
     /* 1B3B8C 002B3A0C C800828F */  lw         $v0, %gp_rel(ClumpOffset)($gp)
     /* 1B3B90 002B3A10 1800648C */  lw         $a0, 0x18($v1)
     /* 1B3B94 002B3A14 21108200 */  addu       $v0, $a0, $v0
-    /* 1B3B98 002B3A18 2043040C */  jal        func_00110C80
+    /* 1B3B98 002B3A18 2043040C */  jal        GetAnimHierarchyFromSkinClump__FP7RpClump
     /* 1B3B9C 002B3A1C 0000518C */   lw        $s1, 0x0($v0)
     /* 1B3BA0 002B3A20 0000468E */  lw         $a2, 0x0($s2)
     /* 1B3BA4 002B3A24 36000424 */  addiu      $a0, $zero, 0x36
@@ -242,7 +242,7 @@ glabel func_002B39E0
     /* 1B3EB8 002B3D38 6401A2E7 */  swc1       $f2, 0x164($sp)
     /* 1B3EBC 002B3D3C 543B040C */  jal        func_0010ED50
     /* 1B3EC0 002B3D40 6801A0E7 */   swc1      $f0, 0x168($sp)
-    /* 1B3EC4 002B3D44 1CBD080C */  jal        func_0022F470
+    /* 1B3EC4 002B3D44 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 1B3EC8 002B3D48 0000448E */   lw        $a0, 0x0($s2)
     /* 1B3ECC 002B3D4C F000A427 */  addiu      $a0, $sp, 0xF0
     /* 1B3ED0 002B3D50 E83A040C */  jal        __dt__7CMatrixFv
@@ -607,7 +607,7 @@ glabel func_002B39E0
     /* 1B4448 002B42C8 E000A1E7 */  swc1       $f1, 0xE0($sp)
     /* 1B444C 002B42CC 543B040C */  jal        func_0010ED50
     /* 1B4450 002B42D0 E400A0E7 */   swc1      $f0, 0xE4($sp)
-    /* 1B4454 002B42D4 1CBD080C */  jal        func_0022F470
+    /* 1B4454 002B42D4 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 1B4458 002B42D8 0000448E */   lw        $a0, 0x0($s2)
     /* 1B445C 002B42DC 7000A427 */  addiu      $a0, $sp, 0x70
     /* 1B4460 002B42E0 E83A040C */  jal        __dt__7CMatrixFv

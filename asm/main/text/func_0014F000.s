@@ -457,7 +457,7 @@ glabel func_0014F000
   .L0014F670:
     /* 4F7F0 0014F670 2D904000 */  daddu      $s2, $v0, $zero
     /* 4F7F4 0014F674 2D280002 */  daddu      $a1, $s0, $zero
-    /* 4F7F8 0014F678 2C7F090C */  jal        func_0025FCB0
+    /* 4F7F8 0014F678 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* 4F7FC 0014F67C 2D204002 */   daddu     $a0, $s2, $zero
     /* 4F800 0014F680 1400428E */  lw         $v0, 0x14($s2)
     /* 4F804 0014F684 C400A1C7 */  lwc1       $f1, 0xC4($sp)
@@ -559,7 +559,7 @@ glabel func_0014F000
     /* 4F978 0014F7F8 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* 4F97C 0014F7FC 04004426 */   addiu     $a0, $s2, 0x4
   .L0014F800:
-    /* 4F980 0014F800 1CBD080C */  jal        func_0022F470
+    /* 4F980 0014F800 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 4F984 0014F804 2D204002 */   daddu     $a0, $s2, $zero
     /* 4F988 0014F808 0000598E */  lw         $t9, 0x0($s2)
     /* 4F98C 0014F80C 2D204002 */  daddu      $a0, $s2, $zero

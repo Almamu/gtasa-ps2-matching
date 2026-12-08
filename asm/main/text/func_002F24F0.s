@@ -22,11 +22,11 @@ glabel func_002F24F0
     /* 1F2694 002F2514 2DA00000 */  daddu      $s4, $zero, $zero
     /* 1F2698 002F2518 2000B27F */  sq         $s2, 0x20($sp)
     /* 1F269C 002F251C 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1F26A0 002F2520 8200123C */  lui        $s2, %hi(D_0081AED0)
+    /* 1F26A0 002F2520 8200123C */  lui        $s2, %hi(ms_user3dMarkers__10C3dMarkers)
     /* 1F26A4 002F2524 0000B07F */  sq         $s0, 0x0($sp)
     /* 1F26A8 002F2528 8200113C */  lui        $s1, %hi(D_008250D4)
     /* 1F26AC 002F252C 8200103C */  lui        $s0, %hi(D_008250D0)
-    /* 1F26B0 002F2530 D0AE5226 */  addiu      $s2, $s2, %lo(D_0081AED0)
+    /* 1F26B0 002F2530 D0AE5226 */  addiu      $s2, $s2, %lo(ms_user3dMarkers__10C3dMarkers)
     /* 1F26B4 002F2534 D4503126 */  addiu      $s1, $s1, %lo(D_008250D4)
     /* 1F26B8 002F2538 D0501026 */  addiu      $s0, $s0, %lo(D_008250D0)
     /* 1F26BC 002F253C 00000000 */  nop
@@ -101,12 +101,12 @@ glabel func_002F24F0
     /* 1F27C8 002F2648 60FC0C0C */  jal        func_0033F180
     /* 1F27CC 002F264C 2D300000 */   daddu     $a2, $zero, $zero
     /* 1F27D0 002F2650 1000438E */  lw         $v1, 0x10($s2)
-    /* 1F27D4 002F2654 2F00053C */  lui        $a1, %hi(func_002F2710)
+    /* 1F27D4 002F2654 2F00053C */  lui        $a1, %hi(User3dMarkerAtomicCB__10C3dMarkersFP8RpAtomicPv)
     /* 1F27D8 002F2658 FF000224 */  addiu      $v0, $zero, 0xFF
     /* 1F27DC 002F265C 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1F27E0 002F2660 1027A524 */  addiu      $a1, $a1, %lo(func_002F2710)
+    /* 1F27E0 002F2660 1027A524 */  addiu      $a1, $a1, %lo(User3dMarkerAtomicCB__10C3dMarkersFP8RpAtomicPv)
     /* 1F27E4 002F2664 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1F27E8 002F2668 2C0F83A3 */  sb         $v1, %gp_rel(D_0066C11C)($gp)
+    /* 1F27E8 002F2668 2C0F83A3 */  sb         $v1, %gp_rel(m_user3dMarkerColor__10C3dMarkers)($gp)
     /* 1F27EC 002F266C 1400438E */  lw         $v1, 0x14($s2)
     /* 1F27F0 002F2670 2D0F83A3 */  sb         $v1, %gp_rel(D_0066C11D)($gp)
     /* 1F27F4 002F2674 1800438E */  lw         $v1, 0x18($s2)

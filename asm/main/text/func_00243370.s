@@ -199,9 +199,9 @@ glabel func_00243370
     /* 1437BC 0024363C 2C072290 */  lbu        $v0, %lo(D_0084072C)($at)
     /* 1437C0 00243640 01004230 */  andi       $v0, $v0, 0x1
     /* 1437C4 00243644 04004010 */  beqz       $v0, .L00243658
-    /* 1437C8 00243648 8400043C */   lui       $a0, %hi(D_00840600)
+    /* 1437C8 00243648 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 1437CC 0024364C B00E120C */  jal        func_00483AC0
-    /* 1437D0 00243650 00068424 */   addiu     $a0, $a0, %lo(D_00840600)
+    /* 1437D0 00243650 00068424 */   addiu     $a0, $a0, %lo(g_InterestingEvents)
     /* 1437D4 00243654 00000000 */  nop
   .L00243658:
     /* 1437D8 00243658 7000043C */  lui        $a0, %hi(D_006FE630)
@@ -275,7 +275,7 @@ glabel func_00243370
     /* 1438DC 0024375C 19000424 */   addiu     $a0, $zero, 0x19
     /* 1438E0 00243760 40098CC7 */  lwc1       $f12, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1438E4 00243764 8500043C */  lui        $a0, %hi(D_0084CC60)
-    /* 1438E8 00243768 EC8A120C */  jal        func_004A2BB0
+    /* 1438E8 00243768 EC8A120C */  jal        Update__14BreakManager_cFf
     /* 1438EC 0024376C 60CC8424 */   addiu     $a0, $a0, %lo(D_0084CC60)
     /* 1438F0 00243770 B005040C */  jal        func_001016C0
     /* 1438F4 00243774 00000000 */   nop

@@ -110,7 +110,7 @@ glabel func_00420D30
     /* 321010 00420E90 2D480000 */  daddu      $t1, $zero, $zero
     /* 321014 00420E94 2D500000 */  daddu      $t2, $zero, $zero
     /* 321018 00420E98 01004230 */  andi       $v0, $v0, 0x1
-    /* 32101C 00420E9C 64890F0C */  jal        func_003E2590
+    /* 32101C 00420E9C 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 321020 00420EA0 2B580200 */   sltu      $t3, $zero, $v0
     /* 321024 00420EA4 9000A0C7 */  lwc1       $f0, 0x90($sp)
     /* 321028 00420EA8 7800A327 */  addiu      $v1, $sp, 0x78

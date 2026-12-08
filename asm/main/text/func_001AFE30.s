@@ -15,9 +15,9 @@ glabel func_001AFE30
     /* AFFB8 001AFE38 21184400 */  addu       $v1, $v0, $a0
     /* AFFBC 001AFE3C 2D300000 */  daddu      $a2, $zero, $zero
     /* AFFC0 001AFE40 C0180300 */  sll        $v1, $v1, 3
-    /* AFFC4 001AFE44 6A00023C */  lui        $v0, %hi(D_006A27E0)
+    /* AFFC4 001AFE44 6A00023C */  lui        $v0, %hi(m_LoadedGangCars__11CPopulation)
     /* AFFC8 001AFE48 23186400 */  subu       $v1, $v1, $a0
-    /* AFFCC 001AFE4C E0274224 */  addiu      $v0, $v0, %lo(D_006A27E0)
+    /* AFFCC 001AFE4C E0274224 */  addiu      $v0, $v0, %lo(m_LoadedGangCars__11CPopulation)
     /* AFFD0 001AFE50 40180300 */  sll        $v1, $v1, 1
     /* AFFD4 001AFE54 74C00608 */  j          func_001B01D0
     /* AFFD8 001AFE58 21204300 */   addu      $a0, $v0, $v1

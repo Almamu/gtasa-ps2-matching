@@ -26,11 +26,11 @@ glabel func_0028AF80
     /* 18B130 0028AFB0 BCE50D0C */  jal        func_003796F0
     /* 18B134 0028AFB4 1C00248E */   lw        $a0, 0x1C($s1)
     /* 18B138 0028AFB8 2D804000 */  daddu      $s0, $v0, $zero
-    /* 18B13C 0028AFBC B041040C */  jal        func_001106C0
+    /* 18B13C 0028AFBC B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 18B140 0028AFC0 2D200002 */   daddu     $a0, $s0, $zero
     /* 18B144 0028AFC4 06004010 */  beqz       $v0, .L0028AFE0
     /* 18B148 0028AFC8 00000000 */   nop
-    /* 18B14C 0028AFCC 10D20D0C */  jal        func_00374840
+    /* 18B14C 0028AFCC 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 18B150 0028AFD0 1800448C */   lw        $a0, 0x18($v0)
     /* 18B154 0028AFD4 04000010 */  b          .L0028AFE8
     /* 18B158 0028AFD8 2B100200 */   sltu      $v0, $zero, $v0

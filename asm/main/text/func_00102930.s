@@ -250,11 +250,11 @@ glabel func_00102930
     /* 2E1C 00102C9C 40004230 */  andi       $v0, $v0, 0x40
     /* 2E20 00102CA0 2D004010 */  beqz       $v0, .L00102D58
     /* 2E24 00102CA4 2B180300 */   sltu      $v1, $zero, $v1
-    /* 2E28 00102CA8 B041040C */  jal        func_001106C0
+    /* 2E28 00102CA8 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 2E2C 00102CAC 2D20E002 */   daddu     $a0, $s7, $zero
     /* 2E30 00102CB0 05004010 */  beqz       $v0, .L00102CC8
     /* 2E34 00102CB4 00000000 */   nop
-    /* 2E38 00102CB8 10D20D0C */  jal        func_00374840
+    /* 2E38 00102CB8 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 2E3C 00102CBC 1800448C */   lw        $a0, 0x18($v0)
     /* 2E40 00102CC0 02000010 */  b          .L00102CCC
     /* 2E44 00102CC4 2B100200 */   sltu      $v0, $zero, $v0
@@ -314,11 +314,11 @@ glabel func_00102930
     /* 2EFC 00102D7C 2D304002 */   daddu     $a2, $s2, $zero
     /* 2F00 00102D80 2D20E002 */  daddu      $a0, $s7, $zero
   .L00102D84:
-    /* 2F04 00102D84 B041040C */  jal        func_001106C0
+    /* 2F04 00102D84 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 2F08 00102D88 00000000 */   nop
     /* 2F0C 00102D8C 05004010 */  beqz       $v0, .L00102DA4
     /* 2F10 00102D90 00000000 */   nop
-    /* 2F14 00102D94 10D20D0C */  jal        func_00374840
+    /* 2F14 00102D94 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 2F18 00102D98 1800448C */   lw        $a0, 0x18($v0)
     /* 2F1C 00102D9C 02000010 */  b          .L00102DA8
     /* 2F20 00102DA0 2B100200 */   sltu      $v0, $zero, $v0
@@ -436,7 +436,7 @@ glabel func_00102930
   .L00102F24:
     /* 30A4 00102F24 EBFF2016 */  bnez       $s1, .L00102ED4
     /* 30A8 00102F28 00000000 */   nop
-    /* 30AC 00102F2C 5CFE0C0C */  jal        func_0033F970
+    /* 30AC 00102F2C 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 30B0 00102F30 0400E48E */   lw        $a0, 0x4($s7)
     /* 30B4 00102F34 5F00013C */  lui        $at, %hi(D_005F77B0)
     /* 30B8 00102F38 B077238C */  lw         $v1, %lo(D_005F77B0)($at)

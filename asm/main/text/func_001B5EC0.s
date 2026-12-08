@@ -94,7 +94,7 @@ glabel func_001B5EC0
     /* B6178 001B5FF8 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* B617C 001B5FFC 04000426 */   addiu     $a0, $s0, 0x4
   .L001B6000:
-    /* B6180 001B6000 1CBD080C */  jal        func_0022F470
+    /* B6180 001B6000 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* B6184 001B6004 2D200002 */   daddu     $a0, $s0, $zero
   .L001B6008:
     /* B6188 001B6008 1000BFDF */  ld         $ra, 0x10($sp)

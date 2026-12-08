@@ -43,7 +43,7 @@ glabel func_001B0BE0
     /* B0DD4 001B0C54 04002426 */   addiu     $a0, $s1, 0x4
   .L001B0C58:
     /* B0DD8 001B0C58 1400258E */  lw         $a1, 0x14($s1)
-    /* B0DDC 001B0C5C 2C7F090C */  jal        func_0025FCB0
+    /* B0DDC 001B0C5C 2C7F090C */  jal        SetMatrix__10CPlaceableFRC7CMatrix
     /* B0DE0 001B0C60 2D200002 */   daddu     $a0, $s0, $zero
     /* B0DE4 001B0C64 00000000 */  nop
   .L001B0C68:
@@ -75,7 +75,7 @@ glabel func_001B0BE0
     /* B0E4C 001B0CCC 04000010 */  b          .L001B0CE0
     /* B0E50 001B0CD0 00000000 */   nop
   .L001B0CD4:
-    /* B0E54 001B0CD4 B041040C */  jal        func_001106C0
+    /* B0E54 001B0CD4 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* B0E58 001B0CD8 00000000 */   nop
     /* B0E5C 001B0CDC 2D204000 */  daddu      $a0, $v0, $zero
   .L001B0CE0:

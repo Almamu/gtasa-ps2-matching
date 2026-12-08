@@ -191,11 +191,11 @@ glabel func_00494490
     /* 394898 00494718 B8F20F0C */  jal        func_003FCAE0
     /* 39489C 0049471C 4801A2AF */   sw        $v0, 0x148($sp)
     /* 3948A0 00494720 B000B227 */  addiu      $s2, $sp, 0xB0
-    /* 3948A4 00494724 94780F0C */  jal        func_003DE250
+    /* 3948A4 00494724 94780F0C */  jal        __ct__6CEventFv
     /* 3948A8 00494728 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3948AC 0049472C 6600033C */  lui        $v1, %hi(D_00661E50)
+    /* 3948AC 0049472C 6600033C */  lui        $v1, %hi(__vt__23CEventCreatePartnerTask)
     /* 3948B0 00494730 01000226 */  addiu      $v0, $s0, 0x1
-    /* 3948B4 00494734 501E6324 */  addiu      $v1, $v1, %lo(D_00661E50)
+    /* 3948B4 00494734 501E6324 */  addiu      $v1, $v1, %lo(__vt__23CEventCreatePartnerTask)
     /* 3948B8 00494738 000043AE */  sw         $v1, 0x0($s2)
     /* 3948BC 0049473C 0C0042AE */  sw         $v0, 0xC($s2)
     /* 3948C0 00494740 100051AE */  sw         $s1, 0x10($s2)
@@ -264,9 +264,9 @@ glabel func_00494490
     /* 3949AC 0049482C D4FF4014 */  bnez       $v0, .L00494780
     /* 3949B0 00494830 00000000 */   nop
     /* 3949B4 00494834 0000B4AE */  sw         $s4, 0x0($s5)
-    /* 3949B8 00494838 6600023C */  lui        $v0, %hi(D_00661E50)
+    /* 3949B8 00494838 6600023C */  lui        $v0, %hi(__vt__23CEventCreatePartnerTask)
     /* 3949BC 0049483C C000A48F */  lw         $a0, 0xC0($sp)
-    /* 3949C0 00494840 501E4224 */  addiu      $v0, $v0, %lo(D_00661E50)
+    /* 3949C0 00494840 501E4224 */  addiu      $v0, $v0, %lo(__vt__23CEventCreatePartnerTask)
     /* 3949C4 00494844 2D800000 */  daddu      $s0, $zero, $zero
     /* 3949C8 00494848 05008010 */  beqz       $a0, .L00494860
     /* 3949CC 0049484C B000A2AF */   sw        $v0, 0xB0($sp)
@@ -276,7 +276,7 @@ glabel func_00494490
     /* 3949DC 0049485C 00000000 */   nop
   .L00494860:
     /* 3949E0 00494860 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 3949E4 00494864 9C780F0C */  jal        func_003DE270
+    /* 3949E4 00494864 9C780F0C */  jal        __dt__6CEventFv
     /* 3949E8 00494868 2D280000 */   daddu     $a1, $zero, $zero
     /* 3949EC 0049486C D000A427 */  addiu      $a0, $sp, 0xD0
     /* 3949F0 00494870 E4A8130C */  jal        func_004EA390

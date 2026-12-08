@@ -161,7 +161,7 @@ glabel func_0088F900
     /* 21A4 0088FB24 00006390 */  lbu        $v1, 0x0($v1)
     /* 21A8 0088FB28 03006214 */  bne        $v1, $v0, .L0088FB38
     /* 21AC 0088FB2C 00000000 */   nop
-    /* 21B0 0088FB30 28BD080C */  jal        func_0022F4A0
+    /* 21B0 0088FB30 28BD080C */  jal        UpdateRpHAnim__7CEntityFv
     /* 21B4 0088FB34 00000000 */   nop
   .L0088FB38:
     /* 21B8 0088FB38 2D102002 */  daddu      $v0, $s1, $zero

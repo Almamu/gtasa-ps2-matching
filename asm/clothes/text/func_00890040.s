@@ -221,7 +221,7 @@ glabel func_00890040
     /* 29B8 00890338 8900053C */   lui       $a1, %hi(func_0088FB40)
     /* 29BC 0089033C 2D20A002 */  daddu      $a0, $s5, $zero
     /* 29C0 00890340 40FBA524 */  addiu      $a1, $a1, %lo(func_0088FB40)
-    /* 29C4 00890344 101A0D0C */  jal        func_00346840
+    /* 29C4 00890344 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 29C8 00890348 2D300000 */   daddu     $a2, $zero, $zero
     /* 29CC 0089034C AC01ACC7 */  lwc1       $f12, 0x1AC($sp)
     /* 29D0 00890350 2D280002 */  daddu      $a1, $s0, $zero
@@ -281,10 +281,10 @@ glabel func_00890040
     /* 2A98 00890418 A401AEC7 */  lwc1       $f14, 0x1A4($sp)
     /* 2A9C 0089041C 4047220C */  jal        func_00891D00
     /* 2AA0 00890420 B000A527 */   addiu     $a1, $sp, 0xB0
-    /* 2AA4 00890424 B041040C */  jal        func_001106C0
+    /* 2AA4 00890424 B041040C */  jal        GetFirstAtomic__FP7RpClump
     /* 2AA8 00890428 AC00A48F */   lw        $a0, 0xAC($sp)
     /* 2AAC 0089042C 1800448C */  lw         $a0, 0x18($v0)
-    /* 2AB0 00890430 10D20D0C */  jal        func_00374840
+    /* 2AB0 00890430 10D20D0C */  jal        RpSkinGeometryGetSkin
     /* 2AB4 00890434 2D804000 */   daddu     $s0, $v0, $zero
     /* 2AB8 00890438 2D200002 */  daddu      $a0, $s0, $zero
     /* 2ABC 0089043C E8D10D0C */  jal        func_003747A0
@@ -339,7 +339,7 @@ glabel func_00890040
     /* 2B80 00890500 E2D10D0C */  jal        func_00374788
     /* 2B84 00890504 2D202002 */   daddu     $a0, $s1, $zero
     /* 2B88 00890508 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2B8C 0089050C D0E40D0C */  jal        func_00379340
+    /* 2B8C 0089050C D0E40D0C */  jal        RpAtomicSetFrame
     /* 2B90 00890510 2D286002 */   daddu     $a1, $s3, $zero
     /* 2B94 00890514 2D202002 */  daddu      $a0, $s1, $zero
     /* 2B98 00890518 48D20D0C */  jal        func_00374920
@@ -355,7 +355,7 @@ glabel func_00890040
     /* 2BC0 00890540 040050AC */  sw         $s0, 0x4($v0)
     /* 2BC4 00890544 2D282002 */  daddu      $a1, $s1, $zero
     /* 2BC8 00890548 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2BCC 0089054C 4AE50D0C */  jal        func_00379528
+    /* 2BCC 0089054C 4AE50D0C */  jal        RpClumpAddAtomic
     /* 2BD0 00890550 2D200002 */   daddu     $a0, $s0, $zero
     /* 2BD4 00890554 7CF20D0C */  jal        func_0037C9F0
     /* 2BD8 00890558 9C01A48F */   lw        $a0, 0x19C($sp)
@@ -365,7 +365,7 @@ glabel func_00890040
     /* 2BE8 00890568 02004234 */  ori        $v0, $v0, 0x2
     /* 2BEC 0089056C 7C3A140C */  jal        func_0050E9F0
     /* 2BF0 00890570 080062AC */   sw        $v0, 0x8($v1)
-    /* 2BF4 00890574 081A0D0C */  jal        func_00346820
+    /* 2BF4 00890574 081A0D0C */  jal        RwTexDictionarySetCurrent
     /* 2BF8 00890578 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2BFC 0089057C 4803040C */  jal        func_00100D20
     /* 2C00 00890580 00000000 */   nop

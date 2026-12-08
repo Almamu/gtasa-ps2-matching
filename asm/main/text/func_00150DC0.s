@@ -35,7 +35,7 @@ glabel func_00150DC0
     /* 50F98 00150E18 09F82003 */  jalr       $t9
     /* 50F9C 00150E1C 2D208002 */   daddu     $a0, $s4, $zero
   .L00150E20:
-    /* 50FA0 00150E20 D4CA080C */  jal        func_00232B50
+    /* 50FA0 00150E20 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 50FA4 00150E24 2D208002 */   daddu     $a0, $s4, $zero
     /* 50FA8 00150E28 2C00428C */  lw         $v0, 0x2C($v0)
     /* 50FAC 00150E2C F000A2AF */  sw         $v0, 0xF0($sp)
@@ -2177,7 +2177,7 @@ glabel func_00150DC0
     /* 52EC8 00152D48 2D280000 */   daddu     $a1, $zero, $zero
     /* 52ECC 00152D4C 06008216 */  bne        $s4, $v0, .L00152D68
     /* 52ED0 00152D50 7000043C */   lui       $a0, %hi(D_006FE630)
-    /* 52ED4 00152D54 146C080C */  jal        func_0021B050
+    /* 52ED4 00152D54 146C080C */  jal        GetLookingForwardFirstPerson__7CCameraFv
     /* 52ED8 00152D58 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
     /* 52EDC 00152D5C 18004014 */  bnez       $v0, .L00152DC0
     /* 52EE0 00152D60 00000000 */   nop
@@ -2423,7 +2423,7 @@ glabel func_00150DC0
     /* 53260 001530E0 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 53264 001530E4 40016724 */  addiu      $a3, $v1, 0x140
     /* 53268 001530E8 00008244 */  mtc1       $v0, $f0
-    /* 5326C 001530EC E8A3050C */  jal        func_00168FA0
+    /* 5326C 001530EC E8A3050C */  jal        ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
     /* 53270 001530F0 02030146 */   mul.s     $f12, $f0, $f1
     /* 53274 001530F4 FFFF2232 */  andi       $v0, $s1, 0xFFFF
     /* 53278 001530F8 80100200 */  sll        $v0, $v0, 2
@@ -2459,7 +2459,7 @@ glabel func_00150DC0
     /* 532E0 00153160 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 532E4 00153164 40016724 */  addiu      $a3, $v1, 0x140
     /* 532E8 00153168 00008244 */  mtc1       $v0, $f0
-    /* 532EC 0015316C E8A3050C */  jal        func_00168FA0
+    /* 532EC 0015316C E8A3050C */  jal        ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
     /* 532F0 00153170 02030146 */   mul.s     $f12, $f0, $f1
     /* 532F4 00153174 FFFF2232 */  andi       $v0, $s1, 0xFFFF
     /* 532F8 00153178 80100200 */  sll        $v0, $v0, 2
@@ -2748,7 +2748,7 @@ glabel func_00150DC0
     /* 5371C 0015359C 2D380000 */  daddu      $a3, $zero, $zero
     /* 53720 001535A0 58C5050C */  jal        func_00171560
     /* 53724 001535A4 02031446 */   mul.s     $f12, $f0, $f20
-    /* 53728 001535A8 D4CA080C */  jal        func_00232B50
+    /* 53728 001535A8 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 5372C 001535AC 2D208002 */   daddu     $a0, $s4, $zero
     /* 53730 001535B0 2F000010 */  b          .L00153670
     /* 53734 001535B4 2D880000 */   daddu     $s1, $zero, $zero
@@ -3155,7 +3155,7 @@ glabel func_00150DC0
     /* 53D18 00153B98 21104300 */  addu       $v0, $v0, $v1
     /* 53D1C 00153B9C 0000428C */  lw         $v0, 0x0($v0)
     /* 53D20 00153BA0 1C00448C */  lw         $a0, 0x1C($v0)
-    /* 53D24 00153BA4 F02C0A0C */  jal        func_0028B3C0
+    /* 53D24 00153BA4 F02C0A0C */  jal        GetFrameFromId__15CClumpModelInfoFP7RpClumpi
     /* 53D28 00153BA8 14000524 */   addiu     $a1, $zero, 0x14
     /* 53D2C 00153BAC 400040C4 */  lwc1       $f0, 0x40($v0)
     /* 53D30 00153BB0 4004A0E7 */  swc1       $f0, 0x440($sp)
@@ -3366,7 +3366,7 @@ glabel func_00150DC0
     /* 5403C 00153EBC 00000000 */  nop
   .L00153EC0:
     /* 54040 00153EC0 649C8CC7 */  lwc1       $f12, %gp_rel(D_00664E54)($gp)
-    /* 54044 00153EC4 16ED140C */  jal        func_0053B458
+    /* 54044 00153EC4 16ED140C */  jal        powf
     /* 54048 00153EC8 40098DC7 */   lwc1      $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 5404C 00153ECC A80982C6 */  lwc1       $f2, 0x9A8($s4)
     /* 54050 00153ED0 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -3391,7 +3391,7 @@ glabel func_00150DC0
     /* 54098 00153F18 00000000 */   nop
     /* 5409C 00153F1C 00000000 */  nop
   .L00153F20:
-    /* 540A0 00153F20 D4CA080C */  jal        func_00232B50
+    /* 540A0 00153F20 D4CA080C */  jal        GetColModel__7CEntityFv
     /* 540A4 00153F24 2D208002 */   daddu     $a0, $s4, $zero
     /* 540A8 00153F28 2D000010 */  b          .L00153FE0
     /* 540AC 00153F2C 2D880000 */   daddu     $s1, $zero, $zero

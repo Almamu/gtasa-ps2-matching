@@ -13,9 +13,9 @@ glabel func_003EE770
     /* 2EE8F0 003EE770 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 2EE8F4 003EE774 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2EE8F8 003EE778 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2EE8FC 003EE77C E8B90F0C */  jal        func_003EE7A0
+    /* 2EE8FC 003EE77C E8B90F0C */  jal        ClearTempEvent__20CEventHandlerHistoryFv
     /* 2EE900 003EE780 2D808000 */   daddu     $s0, $a0, $zero
-    /* 2EE904 003EE784 FCB90F0C */  jal        func_003EE7F0
+    /* 2EE904 003EE784 FCB90F0C */  jal        ClearNonTempEvent__20CEventHandlerHistoryFv
     /* 2EE908 003EE788 2D200002 */   daddu     $a0, $s0, $zero
     /* 2EE90C 003EE78C 1000BFDF */  ld         $ra, 0x10($sp)
     /* 2EE910 003EE790 0000B07B */  lq         $s0, 0x0($sp)

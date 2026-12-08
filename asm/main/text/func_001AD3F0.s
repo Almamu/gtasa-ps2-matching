@@ -248,7 +248,7 @@ glabel func_001AD3F0
   .L001AD760:
     /* AD8E0 001AD760 8082070C */  jal        func_001E0A00
     /* AD8E4 001AD764 2D208002 */   daddu     $a0, $s4, $zero
-    /* AD8E8 001AD768 E8AE050C */  jal        func_0016BBA0
+    /* AD8E8 001AD768 E8AE050C */  jal        UsesSiren__8CVehicleCFv
     /* AD8EC 001AD76C 2D208002 */   daddu     $a0, $s4, $zero
     /* AD8F0 001AD770 0D004010 */  beqz       $v0, .L001AD7A8
     /* AD8F4 001AD774 00000000 */   nop
@@ -347,7 +347,7 @@ glabel func_001AD3F0
     /* ADA58 001AD8D8 2D580000 */  daddu      $t3, $zero, $zero
     /* ADA5C 001AD8DC 00080046 */  add.s      $f0, $f1, $f0
     /* ADA60 001AD8E0 000040E6 */  swc1       $f0, 0x0($s2)
-    /* ADA64 001AD8E4 34F8090C */  jal        func_0027E0D0
+    /* ADA64 001AD8E4 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* ADA68 001AD8E8 0000A0FF */   sd        $zero, 0x0($sp)
     /* ADA6C 001AD8EC 96004010 */  beqz       $v0, .L001ADB48
     /* ADA70 001AD8F0 00000000 */   nop

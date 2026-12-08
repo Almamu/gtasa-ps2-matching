@@ -23,9 +23,9 @@ glabel func_0044C330
     /* 34C4D8 0044C358 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 34C4DC 0044C35C 10006014 */  bnez       $v1, .L0044C3A0
     /* 34C4E0 0044C360 00000000 */   nop
-    /* 34C4E4 0044C364 8400043C */  lui        $a0, %hi(D_00840600)
+    /* 34C4E4 0044C364 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 34C4E8 0044C368 0B000524 */  addiu      $a1, $zero, 0xB
-    /* 34C4EC 0044C36C 00068424 */  addiu      $a0, $a0, %lo(D_00840600)
+    /* 34C4EC 0044C36C 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 34C4F0 0044C370 4410120C */  jal        func_00484110
     /* 34C4F4 0044C374 2D300002 */   daddu     $a2, $s0, $zero
     /* 34C4F8 0044C378 2C990F0C */  jal        func_003E64B0

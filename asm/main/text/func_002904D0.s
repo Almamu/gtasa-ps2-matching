@@ -13,7 +13,7 @@ glabel AddRef__14CBaseModelInfoFv
     /* 190650 002904D0 08008284 */  lh         $v0, 0x8($a0)
     /* 190654 002904D4 01004224 */  addiu      $v0, $v0, 0x1
     /* 190658 002904D8 080082A4 */  sh         $v0, 0x8($a0)
-    /* 19065C 002904DC 78050C08 */  j          func_003015E0
+    /* 19065C 002904DC 78050C08 */  j          AddRef__9CTxdStoreFi
     /* 190660 002904E0 0A008484 */   lh        $a0, 0xA($a0)
 endlabel AddRef__14CBaseModelInfoFv
     /* 190664 002904E4 00000000 */  nop

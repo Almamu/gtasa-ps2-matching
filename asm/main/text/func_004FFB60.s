@@ -13,7 +13,7 @@ glabel func_004FFB60
     /* 3FFCE0 004FFB60 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3FFCE4 004FFB64 1000B07F */  sq         $s0, 0x10($sp)
     /* 3FFCE8 004FFB68 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 3FFCEC 004FFB6C A0FD130C */  jal        func_004FF680
+    /* 3FFCEC 004FFB6C A0FD130C */  jal        RpMaterialUVAnimExists__FPC10RpMaterial
     /* 3FFCF0 004FFB70 2D808000 */   daddu     $s0, $a0, $zero
     /* 3FFCF4 004FFB74 1E004010 */  beqz       $v0, .L004FFBF0
     /* 3FFCF8 004FFB78 4015858F */   lw        $a1, %gp_rel(D_0066C730)($gp)

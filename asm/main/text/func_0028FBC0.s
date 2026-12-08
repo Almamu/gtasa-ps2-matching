@@ -30,7 +30,7 @@ glabel func_0028FBC0
     /* 18FD84 0028FC04 080082A0 */   sb        $v0, 0x8($a0)
     /* 18FD88 0028FC08 1C00048E */  lw         $a0, 0x1C($s0)
     /* 18FD8C 0028FC0C 31000692 */  lbu        $a2, 0x31($s0)
-    /* 18FD90 0028FC10 5891120C */  jal        func_004A4560
+    /* 18FD90 0028FC10 5891120C */  jal        SetupClump__18CCustomCarPlateMgrFP7RpClumpPcUc
     /* 18FD94 0028FC14 2000A527 */   addiu     $a1, $sp, 0x20
     /* 18FD98 0028FC18 03004010 */  beqz       $v0, .L0028FC28
     /* 18FD9C 0028FC1C 00000000 */   nop

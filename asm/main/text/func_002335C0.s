@@ -26,7 +26,7 @@ glabel func_002335C0
     /* 133774 002335F4 4C040224 */  addiu      $v0, $zero, 0x44C
     /* 133778 002335F8 800700AE */  sw         $zero, 0x780($s0)
     /* 13377C 002335FC 00008244 */  mtc1       $v0, $f0
-    /* 133780 00233600 180580A3 */  sb         $zero, %gp_rel(D_0066B708)($gp)
+    /* 133780 00233600 180580A3 */  sb         $zero, %gp_rel(m_bUseMouse3rdPerson__7CCamera)($gp)
     /* 133784 00233604 600000AE */  sw         $zero, 0x60($s0)
     /* 133788 00233608 03000324 */  addiu      $v1, $zero, 0x3
     /* 13378C 0023360C 20008046 */  cvt.s.w    $f0, $f0

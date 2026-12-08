@@ -410,7 +410,7 @@ glabel func_002CCDC0
     /* 1CD54C 002CD3CC 01000324 */  addiu      $v1, $zero, 0x1
     /* 1CD550 002CD3D0 0B004314 */  bne        $v0, $v1, .L002CD400
     /* 1CD554 002CD3D4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1CD558 002CD3D8 B0FE0A0C */  jal        func_002BFAC0
+    /* 1CD558 002CD3D8 B0FE0A0C */  jal        InList__14CStreamingInfoFv
     /* 1CD55C 002CD3DC 00000000 */   nop
     /* 1CD560 002CD3E0 0F004014 */  bnez       $v0, .L002CD420
     /* 1CD564 002CD3E4 00000000 */   nop

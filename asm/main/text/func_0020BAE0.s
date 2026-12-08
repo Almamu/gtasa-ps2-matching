@@ -32,7 +32,7 @@ glabel func_0020BAE0
     /* 10BCAC 0020BB2C 01000624 */  addiu      $a2, $zero, 0x1
     /* 10BCB0 0020BB30 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 10BCB4 0020BB34 0800A0E4 */  swc1       $f0, 0x8($a1)
-    /* 10BCB8 0020BB38 34F8090C */  jal        func_0027E0D0
+    /* 10BCB8 0020BB38 34F8090C */  jal        GetIsLineOfSightClear__6CWorldFRC7CVectorRC7CVectorbbbbbbb
     /* 10BCBC 0020BB3C 0000A0FF */   sd        $zero, 0x0($sp)
     /* 10BCC0 0020BB40 1000BFDF */  ld         $ra, 0x10($sp)
     /* 10BCC4 0020BB44 2B100200 */  sltu       $v0, $zero, $v0

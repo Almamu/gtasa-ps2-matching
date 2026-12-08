@@ -78,7 +78,7 @@ glabel func_00244530
     /* 144798 00244618 05008010 */  beqz       $a0, .L00244630
     /* 14479C 0024461C 2400053C */   lui       $a1, %hi(func_00244130)
     /* 1447A0 00244620 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1447A4 00244624 101A0D0C */  jal        func_00346840
+    /* 1447A4 00244624 101A0D0C */  jal        RwTexDictionaryForAllTextures
     /* 1447A8 00244628 3041A524 */   addiu     $a1, $a1, %lo(func_00244130)
     /* 1447AC 0024462C 00000000 */  nop
   .L00244630:

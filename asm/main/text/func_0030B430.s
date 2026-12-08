@@ -119,7 +119,7 @@ glabel func_0030B430
     /* 20B740 0030B5C0 2D202002 */  daddu      $a0, $s1, $zero
     /* 20B744 0030B5C4 2410A200 */  and        $v0, $a1, $v0
     /* 20B748 0030B5C8 25104300 */  or         $v0, $v0, $v1
-    /* 20B74C 0030B5CC D057120C */  jal        func_00495F40
+    /* 20B74C 0030B5CC D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* 20B750 0030B5D0 A60422A2 */   sb        $v0, 0x4A6($s1)
     /* 20B754 0030B5D4 2D904000 */  daddu      $s2, $v0, $zero
     /* 20B758 0030B5D8 07004012 */  beqz       $s2, .L0030B5F8
