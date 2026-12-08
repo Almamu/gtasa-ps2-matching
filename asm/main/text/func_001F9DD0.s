@@ -300,7 +300,7 @@ glabel func_001F9DD0
   .L001FA208:
     /* FA388 001FA208 6F00013C */  lui        $at, %hi(D_006F3C40)
     /* FA38C 001FA20C 403C258C */  lw         $a1, %lo(D_006F3C40)($at)
-    /* FA390 001FA210 1804848F */  lw         $a0, %gp_rel(D_0066B608)($gp)
+    /* FA390 001FA210 1804848F */  lw         $a0, %gp_rel(pActiveScripts__11CTheScripts)($gp)
     /* FA394 001FA214 6F00013C */  lui        $at, %hi(D_006F3C44)
     /* FA398 001FA218 2128B300 */  addu       $a1, $a1, $s3
     /* FA39C 001FA21C 443C238C */  lw         $v1, %lo(D_006F3C44)($at)

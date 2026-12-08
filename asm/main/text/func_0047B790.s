@@ -83,7 +83,7 @@ glabel func_0047B790
     /* 37BA18 0047B898 3401A327 */  addiu      $v1, $sp, 0x134
     /* 37BA1C 0047B89C 000065C4 */  lwc1       $f5, 0x0($v1)
     /* 37BA20 0047B8A0 3001A3C7 */  lwc1       $f3, 0x130($sp)
-    /* 37BA24 0047B8A4 1C1380C7 */  lwc1       $f0, %gp_rel(D_0066C50C)($gp)
+    /* 37BA24 0047B8A4 1C1380C7 */  lwc1       $f0, %gp_rel(ms_fThresholdDotProduct__23CPedAcquaintanceScanner)($gp)
     /* 37BA28 0047B8A8 140086C4 */  lwc1       $f6, 0x14($a0)
     /* 37BA2C 0047B8AC 100084C4 */  lwc1       $f4, 0x10($a0)
     /* 37BA30 0047B8B0 3801A327 */  addiu      $v1, $sp, 0x138

@@ -80,7 +80,7 @@ glabel func_00321690
     /* 221914 00321794 2000A527 */  addiu      $a1, $sp, 0x20
     /* 221918 00321798 00008244 */  mtc1       $v0, $f0
     /* 22191C 0032179C 01000724 */  addiu      $a3, $zero, 0x1
-    /* 221920 003217A0 C4830C0C */  jal        func_00320F10
+    /* 221920 003217A0 C4830C0C */  jal        WindowRespondsToCollision__6CGlassFP7CEntityf7CVector7CVectorb
     /* 221924 003217A4 20038046 */   cvt.s.w   $f12, $f0
     /* 221928 003217A8 0E000010 */  b          .L003217E4
     /* 22192C 003217AC 0000BFDF */   ld        $ra, 0x0($sp)

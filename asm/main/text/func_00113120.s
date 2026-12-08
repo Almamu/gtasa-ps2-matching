@@ -165,7 +165,7 @@ glabel func_00113120
     /* 134FC 0011337C 2D280000 */  daddu      $a1, $zero, $zero
     /* 13500 00113380 40ADE724 */  addiu      $a3, $a3, %lo(D_0067AD40)
     /* 13504 00113384 2D400000 */  daddu      $t0, $zero, $zero
-    /* 13508 00113388 440187AF */  sw         $a3, %gp_rel(D_0066B334)($gp)
+    /* 13508 00113388 440187AF */  sw         $a3, %gp_rel(pEmptyBunchList__8CShadows)($gp)
     /* 1350C 0011338C 2D18E000 */  daddu      $v1, $a3, $zero
   .L00113390:
     /* 13510 00113390 68000425 */  addiu      $a0, $t0, 0x68

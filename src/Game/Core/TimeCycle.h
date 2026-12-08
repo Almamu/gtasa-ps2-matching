@@ -27,9 +27,8 @@ public:
     float m_fAmbientRed_Obj;  // 0xc
     float m_fAmbientGreen_Obj;  // 0x10
     float m_fAmbientBlue_Obj;  // 0x14
-    float m_fAmbientRed_BeforeBrightness;  // 0x18
-    float m_fAmbientGreen_BeforeBrightness;  // 0x1c
-    float m_fAmbientBlue_BeforeBrightness;  // 0x20
+    // no before-brightness ambient on the PS2: its CColourSet(Time, Weather) (0x2769b0) stores the six ambient floats,
+    // then the sky's shorts from +0x18, and is 0xa0 bytes (CTimeCycle::FindFarClipForCoors' local, 0x27adb0)
     uint16 m_nSkyTopRed;  // 0x24
     uint16 m_nSkyTopGreen;  // 0x26
     uint16 m_nSkyTopBlue;  // 0x28
@@ -237,13 +236,6 @@ public:
     static float GetSpriteSize() { return m_CurrentColours.m_fSpriteSize / 10.0f; }
     static float GetSpriteBrightness() { return m_CurrentColours.m_fSpriteBrightness / 10.0f; }
     static float GetLightsOnGroundBrightness() { return m_CurrentColours.m_fLightsOnGroundBrightness / 10.0f; }
-    // Green before Red. cl calls the three of a flat sum in the reverse of their declaration order, whatever order the
-    // sum has (the commute log ranks them by it), and CPhysical::GetLightingFromCol calls Blue, Red, then Green. With
-    // libGTASA's flat R + G + B (its columns), only this order gives that, so PC's header had it; Android's DWARF
-    // declares them Red, Green, Blue (TimeCycle.h 313-315), a later revision's header
-    static float GetAmbientGreen_BeforeBrightness();
-    static float GetAmbientRed_BeforeBrightness();
-    static float GetAmbientBlue_BeforeBrightness();
     static Int16 GetLightShadowStrength() { return m_CurrentColours.m_nLightShadowStrength; }
     static Int16 GetPoleShadowStrength() { return m_CurrentColours.m_nPoleShadowStrength; }
     static float GetFarClip() { return m_CurrentColours.m_fFarClip; }

@@ -23,7 +23,7 @@ glabel func_0043DAC0
     /* 33DC68 0043DAE8 1800248E */  lw         $a0, 0x18($s1)
     /* 33DC6C 0043DAEC 0B008010 */  beqz       $a0, .L0043DB1C
     /* 33DC70 0043DAF0 00000000 */   nop
-    /* 33DC74 0043DAF4 182E0C0C */  jal        func_0030B860
+    /* 33DC74 0043DAF4 182E0C0C */  jal        CleanUpThisVehicle__11CTheScriptsFP8CVehicle
     /* 33DC78 0043DAF8 00000000 */   nop
     /* 33DC7C 0043DAFC 1800258E */  lw         $a1, 0x18($s1)
     /* 33DC80 0043DB00 C8FB050C */  jal        func_0017EF20

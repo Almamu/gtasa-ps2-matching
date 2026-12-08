@@ -135,7 +135,7 @@ glabel func_002430F0
     /* 143440 002432C0 A01A0F0C */  jal        func_003C6A80
     /* 143444 002432C4 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 143448 002432C8 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 14344C 002432CC 3C03160C */  jal        func_00580CF0
+    /* 14344C 002432CC 3C03160C */  jal        ResetSoundEffects__12CAudioEngineFv
     /* 143450 002432D0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 143454 002432D4 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 143458 002432D8 6C03160C */  jal        Restart__12CAudioEngineFv

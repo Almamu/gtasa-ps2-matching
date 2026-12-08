@@ -65,7 +65,7 @@ glabel func_0056EBF0
     /* 46EE30 0056ECB0 34080046 */  c.lt.s     $f1, $f0
     /* 46EE34 0056ECB4 04000145 */  bc1t       .L0056ECC8
     /* 46EE38 0056ECB8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 46EE3C 0056ECBC 88A8150C */  jal        func_0056A220
+    /* 46EE3C 0056ECBC 88A8150C */  jal        StopSound__8CAESoundFv
     /* 46EE40 0056ECC0 00000000 */   nop
     /* 46EE44 0056ECC4 00000000 */  nop
   .L0056ECC8:

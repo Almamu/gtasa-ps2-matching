@@ -192,7 +192,7 @@ glabel func_00598490
     /* 4988A0 00598720 24100201 */  and        $v0, $t0, $v0
     /* 4988A4 00598724 8900013C */  lui        $at, %hi(D_0088D596)
     /* 4988A8 00598728 25104300 */  or         $v0, $v0, $v1
-    /* 4988AC 0059872C CC03160C */  jal        func_00580F30
+    /* 4988AC 0059872C CC03160C */  jal        ReportWeaponEvent__12CAudioEngineFi11eWeaponTypeP9CPhysical
     /* 4988B0 00598730 96D522A0 */   sb        $v0, %lo(D_0088D596)($at)
     /* 4988B4 00598734 041A838F */  lw         $v1, %gp_rel(D_0066CBF4)($gp)
     /* 4988B8 00598738 FFFF6324 */  addiu      $v1, $v1, -0x1

@@ -212,7 +212,7 @@ glabel func_00111330
     /* 117C0 00111640 3400A1E7 */  swc1       $f1, 0x34($sp)
     /* 117C4 00111644 3800A0E7 */  swc1       $f0, 0x38($sp)
     /* 117C8 00111648 0400448C */  lw         $a0, 0x4($v0)
-    /* 117CC 0011164C C0FC0C0C */  jal        func_0033F300
+    /* 117CC 0011164C C0FC0C0C */  jal        RwFrameTransform
     /* 117D0 00111650 2D300000 */   daddu     $a2, $zero, $zero
     /* 117D4 00111654 00000000 */  nop
   .L00111658:

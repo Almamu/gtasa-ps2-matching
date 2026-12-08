@@ -22,7 +22,11 @@ class FxSystem_c;
 class CAEFireAudioEntity : public CAEAudioEntity
 {
     static Int8 m_snLastFireFrequencyIndex;
+    // the PS2's keeps a virtual channel ahead of each sound (names unknown): Initialise sets them to -1 and Terminate
+    // frees them with CAESoundManager::CancelVirtualChannelSound when there's no sound (0x5997A0)
+    Int16 m_nPS2FireSoundChannel;
     CAESound *m_pFireSound;
+    Int16 m_nPS2FireSound2Channel;
     CAESound *m_pFireSound2;
     FxSystem_c *m_pParentEffectSystem;
 public:
@@ -33,6 +37,7 @@ public:
     void Terminate();
     void AddAudioEvent(tAudioEvent AudioEvent, CVector &vPosition);
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
 private:
     void PlayFireSounds(tAudioEvent AudioEvent, CVector &vPosition);
     void PlayWaterSounds(tAudioEvent AudioEvent, CVector &vPosition);

@@ -167,7 +167,7 @@ glabel func_0057FE30
     /* 4801D8 00580058 04000524 */   addiu     $a1, $zero, 0x4
     /* 4801DC 0058005C 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 4801E0 00580060 2D300000 */   daddu     $a2, $zero, $zero
-    /* 4801E4 00580064 88A8150C */  jal        func_0056A220
+    /* 4801E4 00580064 88A8150C */  jal        StopSound__8CAESoundFv
     /* 4801E8 00580068 2C01448E */   lw        $a0, 0x12C($s2)
     /* 4801EC 0058006C 2C0140AE */  sw         $zero, 0x12C($s2)
     /* 4801F0 00580070 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -179,7 +179,7 @@ glabel func_0057FE30
     /* 480204 00580084 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 480208 00580088 0500A310 */  beq        $a1, $v1, .L005800A0
     /* 48020C 0058008C 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 480210 00580090 0CB1150C */  jal        func_0056C430
+    /* 480210 00580090 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 480214 00580094 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 480218 00580098 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 48021C 0058009C 2A0143A6 */  sh         $v1, 0x12A($s2)
@@ -227,7 +227,7 @@ glabel func_0057FE30
     /* 4802B8 00580138 04000524 */   addiu     $a1, $zero, 0x4
     /* 4802BC 0058013C 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 4802C0 00580140 2D300000 */   daddu     $a2, $zero, $zero
-    /* 4802C4 00580144 88A8150C */  jal        func_0056A220
+    /* 4802C4 00580144 88A8150C */  jal        StopSound__8CAESoundFv
     /* 4802C8 00580148 3401448E */   lw        $a0, 0x134($s2)
     /* 4802CC 0058014C 340140AE */  sw         $zero, 0x134($s2)
     /* 4802D0 00580150 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -239,7 +239,7 @@ glabel func_0057FE30
     /* 4802E4 00580164 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 4802E8 00580168 0500A310 */  beq        $a1, $v1, .L00580180
     /* 4802EC 0058016C 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 4802F0 00580170 0CB1150C */  jal        func_0056C430
+    /* 4802F0 00580170 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 4802F4 00580174 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 4802F8 00580178 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 4802FC 0058017C 320143A6 */  sh         $v1, 0x132($s2)

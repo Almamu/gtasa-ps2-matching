@@ -539,7 +539,7 @@ glabel func_0043DB60
   .L0043E2F0:
     /* 33E470 0043E2F0 12006014 */  bnez       $v1, .L0043E33C
     /* 33E474 0043E2F4 A000A427 */   addiu     $a0, $sp, 0xA0
-    /* 33E478 0043E2F8 182E0C0C */  jal        func_0030B860
+    /* 33E478 0043E2F8 182E0C0C */  jal        CleanUpThisVehicle__11CTheScriptsFP8CVehicle
     /* 33E47C 0043E2FC 1800248E */   lw        $a0, 0x18($s1)
     /* 33E480 0043E300 1800258E */  lw         $a1, 0x18($s1)
     /* 33E484 0043E304 C8FB050C */  jal        func_0017EF20

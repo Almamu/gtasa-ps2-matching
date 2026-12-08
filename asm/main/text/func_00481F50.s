@@ -128,7 +128,7 @@ glabel FlushImmediately__16CPedIntelligenceFb
     /* 382280 00482100 3400C426 */   addiu     $a0, $s6, 0x34
     /* 382284 00482104 1081110C */  jal        FlushImmediately__12CTaskManagerFv
     /* 382288 00482108 0400C426 */   addiu     $a0, $s6, 0x4
-    /* 38228C 0048210C 4438120C */  jal        func_0048E110
+    /* 38228C 0048210C 4438120C */  jal        Process__22CPedScriptedTaskRecordFv
     /* 382290 00482110 00000000 */   nop
     /* 382294 00482114 18008012 */  beqz       $s4, .L00482178
     /* 382298 00482118 00000000 */   nop

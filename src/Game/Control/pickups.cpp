@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 // Weapon.h ahead of TaskJumpFall.h (which brings in Physical.h through Ped.h): the original has Weapon.h's
 // WeaponGroupSharesAmmo copy (454920) ahead of Physical.h's SetIgnoresExplosions (454940), and its object has Camera.h's
 // _$E initialiser that nothing here reads, so it parsed Camera.h, and the Weapon.h and Physical.h that need it, itself

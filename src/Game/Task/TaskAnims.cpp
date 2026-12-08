@@ -231,8 +231,10 @@ bool CTaskSimpleRunNamedAnim::ProcessPed(CPed *pPed)
 
 void CTaskSimpleRunNamedAnim::StartAnim(CPed *pPed)
 {
-    if (m_iTime >= 0)
-        m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iTime);
+    // PS2: the time is read once (3fd8d0)
+    const int iTime = m_iTime;
+    if (iTime >= 0)
+        m_timer.Set(CTimer::GetTimeInMilliseconds(), iTime);
 
     if (!(m_flags & ABA_FLAG_ISFINISHAUTOREMOVE))
         m_flags |= ABA_FLAG_ISBLENDAUTOREMOVE;
@@ -533,34 +535,34 @@ void CTaskSimplePlayHandSignalAnim::StartAnim(CPed *pPed)
                     CObject::nNoTempObjects++;
                 }
             }
-
-            if (m_animId != (AnimationId)-1)
+        }
+        // the right hand is a test of its own here: the left hand's skips to it (3fe38c beq to 3fe480)
+        if (m_animId != (AnimationId)-1)
+        {
+            if (m_useFatHands)
             {
-                if (m_useFatHands)
+                m_pRightHand = new CHandObject(MODEL_FHANDR, pPed, false);
+                if (m_pRightHand)
                 {
-                    m_pRightHand = new CHandObject(MODEL_FHANDR, pPed, false);
-                    if (m_pRightHand)
-                    {
-                        CWorld::Add(m_pRightHand);
-                        CAnimBlendStaticAssociation *pBlendStaticAssoc =
-                            CAnimManager::GetAnimAssociation(ANIM_HANDSIGNAL_RHAND, m_animId);
-                        CAnimBlendHierarchy *pBlendHier = pBlendStaticAssoc->GetAnimHierarchy();
-                        CAnimManager::AddAnimation((RpClump *)m_pRightHand->GetRwObject(), pBlendHier, 0);
-                        CObject::nNoTempObjects++;
-                    }
+                    CWorld::Add(m_pRightHand);
+                    CAnimBlendStaticAssociation *pBlendStaticAssoc =
+                        CAnimManager::GetAnimAssociation(ANIM_HANDSIGNAL_RHAND, m_animId);
+                    CAnimBlendHierarchy *pBlendHier = pBlendStaticAssoc->GetAnimHierarchy();
+                    CAnimManager::AddAnimation((RpClump *)m_pRightHand->GetRwObject(), pBlendHier, 0);
+                    CObject::nNoTempObjects++;
                 }
-                else
+            }
+            else
+            {
+                m_pRightHand = new CHandObject(MODEL_SHANDR, pPed, false);
+                if (m_pRightHand)
                 {
-                    m_pRightHand = new CHandObject(MODEL_SHANDR, pPed, false);
-                    if (m_pRightHand)
-                    {
-                        CWorld::Add(m_pRightHand);
-                        CAnimBlendStaticAssociation *pBlendStaticAssoc =
-                            CAnimManager::GetAnimAssociation(ANIM_HANDSIGNAL_RHAND, m_animId);
-                        CAnimBlendHierarchy *pBlendHier = pBlendStaticAssoc->GetAnimHierarchy();
-                        CAnimManager::AddAnimation((RpClump *)m_pRightHand->GetRwObject(), pBlendHier, 0);
-                        CObject::nNoTempObjects++;
-                    }
+                    CWorld::Add(m_pRightHand);
+                    CAnimBlendStaticAssociation *pBlendStaticAssoc =
+                        CAnimManager::GetAnimAssociation(ANIM_HANDSIGNAL_RHAND, m_animId);
+                    CAnimBlendHierarchy *pBlendHier = pBlendStaticAssoc->GetAnimHierarchy();
+                    CAnimManager::AddAnimation((RpClump *)m_pRightHand->GetRwObject(), pBlendHier, 0);
+                    CObject::nNoTempObjects++;
                 }
             }
         }

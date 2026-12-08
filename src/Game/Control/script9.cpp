@@ -135,7 +135,9 @@ int32 CTheScripts::AddScriptSearchLight(float NewSourceX, float NewSourceY, floa
     ScriptSearchLightArray[Index].pSearchLightSourceEntity = pSourceEntity;
     if (pSourceEntity)
     {
-        REGREF(pSourceEntity, &ScriptSearchLightArray[Index].pSearchLightSourceEntity);
+        // the PS2 registers through the stored pointer (0x499770)
+        REGREF(ScriptSearchLightArray[Index].pSearchLightSourceEntity,
+            &ScriptSearchLightArray[Index].pSearchLightSourceEntity);
     }
 
     TIDYREF(ScriptSearchLightArray[Index].pSearchLightBase,

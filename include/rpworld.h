@@ -308,6 +308,15 @@ extern RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame);
 extern RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwUInt32 flags);
 extern RpAtomic *RpAtomicSetRenderCallBack(RpAtomic *atomic, RpAtomicCallBackRender callback);
 extern RwSphere *RpAtomicGetBoundingSphere(RpAtomic *atomic);
+/* RW 3.6's non-debug macro form: the game tests interpolator.flags & 2 and calls the resync (0x3778d8) inline
+   (cbsCalcMeanBSphereCenterCB 0x110830) */
+#define rpINTERPOLATORDIRTYSPHERE 0x02
+extern RpAtomic *_rpAtomicResyncInterpolatedSphere(RpAtomic *atomic);
+#define RpAtomicGetBoundingSphereMacro(_atomic)                                                                     \
+    ((((_atomic)->interpolator.flags & rpINTERPOLATORDIRTYSPHERE) ? _rpAtomicResyncInterpolatedSphere(_atomic), 0  \
+                                                                   : 0),                                           \
+     &((_atomic)->boundingSphere))
+#define RpAtomicGetBoundingSphere(_atomic) RpAtomicGetBoundingSphereMacro(_atomic)
 extern RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic);
 extern RwInt32 RpAtomicRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                       RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);

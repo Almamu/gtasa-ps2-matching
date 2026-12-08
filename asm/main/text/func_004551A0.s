@@ -505,7 +505,7 @@ glabel ComputePathNodes__27CTaskComplexFollowNodeRouteFPC4CPed
     /* 355A90 00455910 F803669A */  lwr        $a2, 0x3F8($s3)
     /* 355A94 00455914 0300858A */  lwl        $a1, 0x3($s4)
     /* 355A98 00455918 FB03668A */  lwl        $a2, 0x3FB($s3)
-    /* 355A9C 0045591C F0A5070C */  jal        func_001E97C0
+    /* 355A9C 0045591C F0A5070C */  jal        These2NodesAreAdjacent__9CPathFindF12CNodeAddress12CNodeAddress
     /* 355AA0 00455920 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 355AA4 00455924 43004014 */  bnez       $v0, .L00455A34
     /* 355AA8 00455928 00000000 */   nop
@@ -535,7 +535,7 @@ glabel ComputePathNodes__27CTaskComplexFollowNodeRouteFPC4CPed
     /* 355B00 00455980 F803469A */  lwr        $a2, 0x3F8($s2)
     /* 355B04 00455984 0300858A */  lwl        $a1, 0x3($s4)
     /* 355B08 00455988 FB03468A */  lwl        $a2, 0x3FB($s2)
-    /* 355B0C 0045598C F0A5070C */  jal        func_001E97C0
+    /* 355B0C 0045598C F0A5070C */  jal        These2NodesAreAdjacent__9CPathFindF12CNodeAddress12CNodeAddress
     /* 355B10 00455990 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* 355B14 00455994 27004014 */  bnez       $v0, .L00455A34
     /* 355B18 00455998 00000000 */   nop

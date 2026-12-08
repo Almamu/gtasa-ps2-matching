@@ -20,7 +20,7 @@ glabel func_0018E420
     /* 8E5BC 0018E43C 2000B27F */  sq         $s2, 0x20($sp)
     /* 8E5C0 0018E440 01000424 */  addiu      $a0, $zero, 0x1
     /* 8E5C4 0018E444 1000B17F */  sq         $s1, 0x10($sp)
-    /* 8E5C8 0018E448 7036060C */  jal        func_0018D9C0
+    /* 8E5C8 0018E448 7036060C */  jal        ClearAllMessagesDisplayedByGame__9CMessagesFUc
     /* 8E5CC 0018E44C 0000B07F */   sq        $s0, 0x0($sp)
     /* 8E5D0 0018E450 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 8E5D4 0018E454 349E8427 */   addiu     $a0, $gp, %gp_rel(D_00665024)

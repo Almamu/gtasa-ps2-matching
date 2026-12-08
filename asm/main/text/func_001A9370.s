@@ -184,7 +184,7 @@ glabel func_001A9370
     /* A9758 001A95D8 34080046 */  c.lt.s     $f1, $f0
     /* A975C 001A95DC 04000045 */  bc1f       .L001A95F0
     /* A9760 001A95E0 00000000 */   nop
-    /* A9764 001A95E4 78A6060C */  jal        func_001A99E0
+    /* A9764 001A95E4 78A6060C */  jal        ConvertToRealObject__11CPopulationFP12CDummyObject
     /* A9768 001A95E8 00000000 */   nop
     /* A976C 001A95EC 00000000 */  nop
   .L001A95F0:

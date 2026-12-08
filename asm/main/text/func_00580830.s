@@ -69,8 +69,8 @@ glabel func_00580830
     /* 480A88 00580908 401A8424 */   addiu     $a0, $a0, %lo(AERadioTrackManager)
     /* 480A8C 0058090C 00000000 */  nop
   .L00580910:
-    /* 480A90 00580910 8800043C */  lui        $a0, %hi(D_00880360)
-    /* 480A94 00580914 60038424 */  addiu      $a0, $a0, %lo(D_00880360)
+    /* 480A90 00580910 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
+    /* 480A94 00580914 60038424 */  addiu      $a0, $a0, %lo(AECutsceneTrackManager)
     /* 480A98 00580918 3466150C */  jal        func_005598D0
     /* 480A9C 0058091C 2D282002 */   daddu     $a1, $s1, $zero
     /* 480AA0 00580920 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
@@ -88,7 +88,7 @@ glabel func_00580830
     /* 480AD0 00580950 2461160C */  jal        func_00598490
     /* 480AD4 00580954 00000000 */   nop
   .L00580958:
-    /* 480AD8 00580958 1C0D160C */  jal        func_00583470
+    /* 480AD8 00580958 1C0D160C */  jal        Service__23CAECollisionAudioEntityFv
     /* 480ADC 0058095C D8040426 */   addiu     $a0, $s0, 0x4D8
     /* 480AE0 00580960 4C098293 */  lbu        $v0, %gp_rel(m_UserPause__6CTimer)($gp)
     /* 480AE4 00580964 04004014 */  bnez       $v0, .L00580978
@@ -126,7 +126,7 @@ glabel func_00580830
     /* 480B58 005809D8 9403160C */  jal        func_00580E50
     /* 480B5C 005809DC 2D200002 */   daddu     $a0, $s0, $zero
   .L005809E0:
-    /* 480B60 005809E0 E838160C */  jal        func_0058E3A0
+    /* 480B60 005809E0 E838160C */  jal        Service__20CAEScriptAudioEntityFv
     /* 480B64 005809E4 AC020426 */   addiu     $a0, $s0, 0x2AC
     /* 480B68 005809E8 2480150C */  jal        func_00560090
     /* 480B6C 005809EC 00000000 */   nop

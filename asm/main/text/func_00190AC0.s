@@ -55,7 +55,7 @@ glabel func_00190AC0
     /* 90CE4 00190B64 2D284000 */  daddu      $a1, $v0, $zero
     /* 90CE8 00190B68 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 90CEC 00190B6C 02000424 */   addiu     $a0, $zero, 0x2
-    /* 90CF0 00190B70 BC5E130C */  jal        func_004D7AF0
+    /* 90CF0 00190B70 BC5E130C */  jal        RemoveConversationForPed__14CConversationsFP4CPed
     /* 90CF4 00190B74 2D202002 */   daddu     $a0, $s1, $zero
     /* 90CF8 00190B78 CC05248E */  lw         $a0, 0x5CC($s1)
     /* 90CFC 00190B7C 03008010 */  beqz       $a0, .L00190B8C

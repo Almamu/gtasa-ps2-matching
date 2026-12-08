@@ -362,7 +362,7 @@ glabel func_001A0CD0
     /* A135C 001A11DC 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* A1360 001A11E0 B804228E */  lw         $v0, 0x4B8($s1)
     /* A1364 001A11E4 7000468C */  lw         $a2, 0x70($v0)
-    /* A1368 001A11E8 F077060C */  jal        func_0019DFC0
+    /* A1368 001A11E8 F077060C */  jal        GetTransformedBonePosition__4CPedFR5RwV3dUib
     /* A136C 001A11EC 2D380000 */   daddu     $a3, $zero, $zero
     /* A1370 001A11F0 00008044 */  mtc1       $zero, $f0
     /* A1374 001A11F4 00000000 */  nop

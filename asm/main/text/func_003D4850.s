@@ -134,14 +134,14 @@ glabel CreateFxSystem__11FxManager_cFP12FxSystemBP_cP5RwV3dP11RwMatrixTagUc
     /* 2D4B98 003D4A18 2D984000 */  daddu      $s3, $v0, $zero
     /* 2D4B9C 003D4A1C 04006012 */  beqz       $s3, .L003D4A30
     /* 2D4BA0 003D4A20 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2D4BA4 003D4A24 34550F0C */  jal        func_003D54D0
+    /* 2D4BA4 003D4A24 34550F0C */  jal        __ct__10FxSystem_cFv
     /* 2D4BA8 003D4A28 00000000 */   nop
     /* 2D4BAC 003D4A2C 2D984000 */  daddu      $s3, $v0, $zero
   .L003D4A30:
     /* 2D4BB0 003D4A30 2D282002 */  daddu      $a1, $s1, $zero
     /* 2D4BB4 003D4A34 2D380002 */  daddu      $a3, $s0, $zero
     /* 2D4BB8 003D4A38 2D206002 */  daddu      $a0, $s3, $zero
-    /* 2D4BBC 003D4A3C 10570F0C */  jal        func_003D5C40
+    /* 2D4BBC 003D4A3C 10570F0C */  jal        Init__10FxSystem_cFP12FxSystemBP_cP11RwMatrixTagP11RwMatrixTag
     /* 2D4BC0 003D4A40 B000A627 */   addiu     $a2, $sp, 0xB0
     /* 2D4BC4 003D4A44 0C004426 */  addiu      $a0, $s2, 0xC
     /* 2D4BC8 003D4A48 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c

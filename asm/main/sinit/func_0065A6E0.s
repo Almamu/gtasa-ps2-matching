@@ -10,10 +10,10 @@
 nonmatching func_0065A6E0, 0x24
 
 glabel func_0065A6E0
-    /* 55A860 0065A6E0 8500043C */  lui        $a0, %hi(D_0084CC60)
+    /* 55A860 0065A6E0 8500043C */  lui        $a0, %hi(g_breakMan)
     /* 55A864 0065A6E4 4A00053C */  lui        $a1, %hi(__ct__13BreakObject_cFv)
     /* 55A868 0065A6E8 4A00063C */  lui        $a2, %hi(func_004A0920)
-    /* 55A86C 0065A6EC 60CC8424 */  addiu      $a0, $a0, %lo(D_0084CC60)
+    /* 55A86C 0065A6EC 60CC8424 */  addiu      $a0, $a0, %lo(g_breakMan)
     /* 55A870 0065A6F0 0009A524 */  addiu      $a1, $a1, %lo(__ct__13BreakObject_cFv)
     /* 55A874 0065A6F4 2009C624 */  addiu      $a2, $a2, %lo(func_004A0920)
     /* 55A878 0065A6F8 20000724 */  addiu      $a3, $zero, 0x20

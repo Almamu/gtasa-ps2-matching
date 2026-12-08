@@ -906,8 +906,11 @@ void CWeather::ReleaseWeather()
 
 Int8 *CWeather::FindWeatherTypesList()
 {
+    // the PS2 compares (no jump table), the default region's case first (0x2bdfb0)
     switch (WeatherRegion)
     {
+    case WEATHERREGION_DEFAULT:
+        return WeatherTypesListDefault;
     case WEATHERREGION_LA:
         return WeatherTypesListLA;
     case WEATHERREGION_SF:
@@ -916,9 +919,6 @@ Int8 *CWeather::FindWeatherTypesList()
         return WeatherTypesListVegas;
     case WEATHERREGION_DESERT:
         return WeatherTypesListDesert;
-    // the jump table has an entry for the default region as well as the default label
-    case WEATHERREGION_DEFAULT:
-        return WeatherTypesListDefault;
     default:
         return WeatherTypesListDefault;
     }

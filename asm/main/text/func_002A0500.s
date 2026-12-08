@@ -19,7 +19,7 @@ glabel func_002A0500
     /* 1A0698 002A0518 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 1A069C 002A051C AC5C0B0C */  jal        func_002D72B0
     /* 1A06A0 002A0520 00000000 */   nop
-    /* 1A06A4 002A0524 488B0A0C */  jal        func_002A2D20
+    /* 1A06A4 002A0524 488B0A0C */  jal        SetPlayerWantedLevelForForbiddenTerritories__10CGameLogicFb
     /* 1A06A8 002A0528 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A06AC 002A052C 8C0F8393 */  lbu        $v1, %gp_rel(ms_cutsceneProcessing__12CCutsceneMgr)($gp)
     /* 1A06B0 002A0530 8B046014 */  bnez       $v1, .L002A1760
@@ -394,7 +394,7 @@ glabel func_002A0500
     /* 1A0C10 002A0A90 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A0C14 002A0A94 4082070C */  jal        ClearInterestingVehicleList__8CCarCtrlFv
     /* 1A0C18 002A0A98 00000000 */   nop
-    /* 1A0C1C 002A0A9C A8A90B0C */  jal        func_002EA6A0
+    /* 1A0C1C 002A0A9C A8A90B0C */  jal        CloseHideOutGaragesBeforeSave__8CGaragesFv
     /* 1A0C20 002A0AA0 00000000 */   nop
     /* 1A0C24 002A0AA4 8000A427 */  addiu      $a0, $sp, 0x80
     /* 1A0C28 002A0AA8 3C8F090C */  jal        GetPos__11CPlayerInfoFv
@@ -463,7 +463,7 @@ glabel func_002A0500
     /* 1A0D18 002A0B98 2D204000 */   daddu     $a0, $v0, $zero
     /* 1A0D1C 002A0B9C 00000000 */  nop
   .L002A0BA0:
-    /* 1A0D20 002A0BA0 68870A0C */  jal        func_002A1DA0
+    /* 1A0D20 002A0BA0 68870A0C */  jal        Remove2ndPlayerIfPresent__10CGameLogicFv
     /* 1A0D24 002A0BA4 00000000 */   nop
     /* 1A0D28 002A0BA8 C0880A0C */  jal        PassTime__10CGameLogicFUi
     /* 1A0D2C 002A0BAC D0020424 */   addiu     $a0, $zero, 0x2D0
@@ -733,7 +733,7 @@ glabel func_002A0500
     /* 1A10F0 002A0F70 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A10F4 002A0F74 4082070C */  jal        ClearInterestingVehicleList__8CCarCtrlFv
     /* 1A10F8 002A0F78 00000000 */   nop
-    /* 1A10FC 002A0F7C A8A90B0C */  jal        func_002EA6A0
+    /* 1A10FC 002A0F7C A8A90B0C */  jal        CloseHideOutGaragesBeforeSave__8CGaragesFv
     /* 1A1100 002A0F80 00000000 */   nop
     /* 1A1104 002A0F84 7000A427 */  addiu      $a0, $sp, 0x70
     /* 1A1108 002A0F88 3C8F090C */  jal        GetPos__11CPlayerInfoFv
@@ -802,7 +802,7 @@ glabel func_002A0500
     /* 1A11F8 002A1078 2D204000 */   daddu     $a0, $v0, $zero
     /* 1A11FC 002A107C 00000000 */  nop
   .L002A1080:
-    /* 1A1200 002A1080 68870A0C */  jal        func_002A1DA0
+    /* 1A1200 002A1080 68870A0C */  jal        Remove2ndPlayerIfPresent__10CGameLogicFv
     /* 1A1204 002A1084 00000000 */   nop
     /* 1A1208 002A1088 C0880A0C */  jal        PassTime__10CGameLogicFUi
     /* 1A120C 002A108C D0020424 */   addiu     $a0, $zero, 0x2D0
@@ -956,7 +956,7 @@ glabel func_002A0500
     /* 1A1434 002A12B4 2D200000 */   daddu     $a0, $zero, $zero
     /* 1A1438 002A12B8 4082070C */  jal        ClearInterestingVehicleList__8CCarCtrlFv
     /* 1A143C 002A12BC 00000000 */   nop
-    /* 1A1440 002A12C0 A8A90B0C */  jal        func_002EA6A0
+    /* 1A1440 002A12C0 A8A90B0C */  jal        CloseHideOutGaragesBeforeSave__8CGaragesFv
     /* 1A1444 002A12C4 00000000 */   nop
     /* 1A1448 002A12C8 6000A427 */  addiu      $a0, $sp, 0x60
     /* 1A144C 002A12CC 3C8F090C */  jal        GetPos__11CPlayerInfoFv
@@ -1024,7 +1024,7 @@ glabel func_002A0500
     /* 1A1538 002A13B8 2D204000 */   daddu     $a0, $v0, $zero
     /* 1A153C 002A13BC 00000000 */  nop
   .L002A13C0:
-    /* 1A1540 002A13C0 68870A0C */  jal        func_002A1DA0
+    /* 1A1540 002A13C0 68870A0C */  jal        Remove2ndPlayerIfPresent__10CGameLogicFv
     /* 1A1544 002A13C4 00000000 */   nop
     /* 1A1548 002A13C8 0000248E */  lw         $a0, 0x0($s1)
     /* 1A154C 002A13CC EC00ACC7 */  lwc1       $f12, 0xEC($sp)

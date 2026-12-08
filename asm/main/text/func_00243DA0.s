@@ -26,7 +26,7 @@ glabel func_00243DA0
     /* 143F50 00243DD0 8007828F */  lw         $v0, %gp_rel(D_0066B970)($gp)
     /* 143F54 00243DD4 01004224 */  addiu      $v0, $v0, 0x1
     /* 143F58 00243DD8 800782AF */  sw         $v0, %gp_rel(D_0066B970)($gp)
-    /* 143F5C 00243DDC F403040C */  jal        func_00100FD0
+    /* 143F5C 00243DDC F403040C */  jal        MoveMemory__10CMemoryMgrFPv
     /* 143F60 00243DE0 2000048E */   lw        $a0, 0x20($s0)
     /* 143F64 00243DE4 2000038E */  lw         $v1, 0x20($s0)
     /* 143F68 00243DE8 05004310 */  beq        $v0, $v1, .L00243E00
@@ -46,7 +46,7 @@ glabel func_00243DA0
     /* 143F98 00243E18 4D000010 */  b          .L00243F50
     /* 143F9C 00243E1C 00000000 */   nop
   .L00243E20:
-    /* 143FA0 00243E20 F403040C */  jal        func_00100FD0
+    /* 143FA0 00243E20 F403040C */  jal        MoveMemory__10CMemoryMgrFPv
     /* 143FA4 00243E24 5C00048E */   lw        $a0, 0x5C($s0)
     /* 143FA8 00243E28 5C00038E */  lw         $v1, 0x5C($s0)
     /* 143FAC 00243E2C 16004310 */  beq        $v0, $v1, .L00243E88
@@ -85,7 +85,7 @@ glabel func_00243DA0
     /* 144020 00243EA0 8007828F */  lw         $v0, %gp_rel(D_0066B970)($gp)
     /* 144024 00243EA4 01004224 */  addiu      $v0, $v0, 0x1
     /* 144028 00243EA8 800782AF */  sw         $v0, %gp_rel(D_0066B970)($gp)
-    /* 14402C 00243EAC F403040C */  jal        func_00100FD0
+    /* 14402C 00243EAC F403040C */  jal        MoveMemory__10CMemoryMgrFPv
     /* 144030 00243EB0 5400048E */   lw        $a0, 0x54($s0)
     /* 144034 00243EB4 5400038E */  lw         $v1, 0x54($s0)
     /* 144038 00243EB8 05004310 */  beq        $v0, $v1, .L00243ED0

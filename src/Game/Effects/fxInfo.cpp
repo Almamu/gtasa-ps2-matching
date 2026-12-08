@@ -337,7 +337,7 @@ void FxInfoEmRate_c::GetValue(float st, float pt, float dt, float len, bool8 use
         if (startTime < 0.0f)
         {
             ((EmissionInfo_t *)settings)->count = m_interpInfo.GetVal(0, len, -startTime);
-            ((EmissionInfo_t *)settings)->count += m_interpInfo.GetVal(0, st, startTime + dt);
+            ((EmissionInfo_t *)settings)->count += m_interpInfo.GetVal(0, st, dt + startTime);  // dt first on the PS2 (0x3CF614)
         }
         else
         {

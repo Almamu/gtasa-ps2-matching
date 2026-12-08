@@ -41,7 +41,7 @@ glabel func_00105BA0
     /* 5D90 00105C10 36000246 */  c.le.s     $f0, $f2
     /* 5D94 00105C14 04000045 */  bc1f       .L00105C28
     /* 5D98 00105C18 0C0060E6 */   swc1      $f0, 0xC($s3)
-    /* 5D9C 00105C1C 8C17040C */  jal        func_00105E30
+    /* 5D9C 00105C1C 8C17040C */  jal        NextKeyFrame__14CAnimBlendNodeFv
     /* 5DA0 00105C20 00000000 */   nop
     /* 5DA4 00105C24 FF005030 */  andi       $s0, $v0, 0xFF
   .L00105C28:

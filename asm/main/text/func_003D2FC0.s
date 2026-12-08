@@ -16,8 +16,8 @@ glabel func_003D2FC0
     /* 2D314C 003D2FCC 2D808000 */  daddu      $s0, $a0, $zero
     /* 2D3150 003D2FD0 09000012 */  beqz       $s0, .L003D2FF8
     /* 2D3154 003D2FD4 3C140500 */   dsll32    $v0, $a1, 16
-    /* 2D3158 003D2FD8 6600033C */  lui        $v1, %hi(D_0065D3A0)
-    /* 2D315C 003D2FDC A0D36324 */  addiu      $v1, $v1, %lo(D_0065D3A0)
+    /* 2D3158 003D2FD8 6600033C */  lui        $v1, %hi(__vt__14FxInterpInfo_c)
+    /* 2D315C 003D2FDC A0D36324 */  addiu      $v1, $v1, %lo(__vt__14FxInterpInfo_c)
     /* 2D3160 003D2FE0 3F140200 */  dsra32     $v0, $v0, 16
     /* 2D3164 003D2FE4 04004018 */  blez       $v0, .L003D2FF8
     /* 2D3168 003D2FE8 000003AE */   sw        $v1, 0x0($s0)

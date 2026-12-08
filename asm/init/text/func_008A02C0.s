@@ -43,9 +43,9 @@ glabel func_008A02C0
     /* 129B4 008A0334 2D100000 */   daddu     $v0, $zero, $zero
   .L008A0338:
     /* 129B8 008A0338 0400058E */  lw         $a1, 0x4($s0)
-    /* 129BC 008A033C 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 129BC 008A033C 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 129C0 008A0340 3084220C */  jal        func_008A10C0
-    /* 129C4 008A0344 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 129C4 008A0344 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 129C8 008A0348 FF004230 */  andi       $v0, $v0, 0xFF
     /* 129CC 008A034C 04004014 */  bnez       $v0, .L008A0360
     /* 129D0 008A0350 00000000 */   nop

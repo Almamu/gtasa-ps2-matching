@@ -241,9 +241,9 @@ glabel func_008961C0
     /* 8B90 00896510 2D900000 */   daddu     $s2, $zero, $zero
     /* 8B94 00896514 00000000 */  nop
   .L00896518:
-    /* 8B98 00896518 7000023C */  lui        $v0, %hi(D_006FD1F0)
+    /* 8B98 00896518 7000023C */  lui        $v0, %hi(ScriptConnectLodsObjects__11CTheScripts)
     /* 8B9C 0089651C C0181200 */  sll        $v1, $s2, 3
-    /* 8BA0 00896520 F0D14224 */  addiu      $v0, $v0, %lo(D_006FD1F0)
+    /* 8BA0 00896520 F0D14224 */  addiu      $v0, $v0, %lo(ScriptConnectLodsObjects__11CTheScripts)
     /* 8BA4 00896524 08000524 */  addiu      $a1, $zero, 0x8
     /* 8BA8 00896528 2039220C */  jal        func_0088E480
     /* 8BAC 0089652C 21204300 */   addu      $a0, $v0, $v1
@@ -260,9 +260,9 @@ glabel func_008961C0
     /* 8BD0 00896550 80101200 */  sll        $v0, $s2, 2
     /* 8BD4 00896554 21185200 */  addu       $v1, $v0, $s2
     /* 8BD8 00896558 14000524 */  addiu      $a1, $zero, 0x14
-    /* 8BDC 0089655C 7000023C */  lui        $v0, %hi(D_006FD150)
+    /* 8BDC 0089655C 7000023C */  lui        $v0, %hi(ScriptAttachedAnimGroups__11CTheScripts)
     /* 8BE0 00896560 80180300 */  sll        $v1, $v1, 2
-    /* 8BE4 00896564 50D14224 */  addiu      $v0, $v0, %lo(D_006FD150)
+    /* 8BE4 00896564 50D14224 */  addiu      $v0, $v0, %lo(ScriptAttachedAnimGroups__11CTheScripts)
     /* 8BE8 00896568 2039220C */  jal        func_0088E480
     /* 8BEC 0089656C 21204300 */   addu      $a0, $v0, $v1
     /* 8BF0 00896570 01005226 */  addiu      $s2, $s2, 0x1

@@ -77,7 +77,7 @@ glabel func_004BC070
     /* 3BC2D8 004BC158 04006330 */  andi       $v1, $v1, 0x4
     /* 3BC2DC 004BC15C 08006014 */  bnez       $v1, .L004BC180
     /* 3BC2E0 004BC160 2D286002 */   daddu     $a1, $s3, $zero
-    /* 3BC2E4 004BC164 9046150C */  jal        func_00551A40
+    /* 3BC2E4 004BC164 9046150C */  jal        strncasecmp
     /* 3BC2E8 004BC168 08000624 */   addiu     $a2, $zero, 0x8
     /* 3BC2EC 004BC16C 04004014 */  bnez       $v0, .L004BC180
     /* 3BC2F0 004BC170 00000000 */   nop

@@ -23,14 +23,16 @@ typedef struct
     CEntity *pEntityA;
     CEntity *pEntityB;
     CAESound *pSound;
+    Int16 nPS2VirtualChannel;  // PS2 only, name unknown: the sound's virtual channel, -1 once it has the sound (0x583820)
     UInt32 LoopStopTimeMs;
     Int8 SoundStatus;
     UInt8 SurfaceA;
     UInt8 SurfaceB;
 } tCollisionSound;
 
-// the collision sounds playing at once (m_CollisionSoundList). Real name unknown: Android has the literal
-#define COLLISION_SOUND_LIST_SIZE 300  // real name unknown
+// the collision sounds playing at once (m_CollisionSoundList): 200 on the PS2 (GetCollisionSoundStatus' loop, 0x584A54).
+// Real name unknown: Android has the literal (300)
+#define COLLISION_SOUND_LIST_SIZE 200  // real name unknown
 
 class CAECollisionAudioEntity : public CAEAudioEntity
 {
@@ -54,6 +56,7 @@ public:
     void Service();
     void Reset();
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
     static float GetSurfaceHardnessVolumeOffset(UInt8 Surface);
 private:
     void PlayOneShotCollisionSound(CEntity *pEntityA, CEntity *pEntityB, UInt8 SurfaceA, UInt8 SurfaceB,

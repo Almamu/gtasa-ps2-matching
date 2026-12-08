@@ -42,7 +42,7 @@ glabel func_00573F70
     /* 474158 00573FD8 2D300000 */  daddu      $a2, $zero, $zero
     /* 47415C 00573FDC 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 474160 00573FE0 E4005324 */   addiu     $s3, $v0, 0xE4
-    /* 474164 00573FE4 88A8150C */  jal        func_0056A220
+    /* 474164 00573FE4 88A8150C */  jal        StopSound__8CAESoundFv
     /* 474168 00573FE8 0000648E */   lw        $a0, 0x0($s3)
     /* 47416C 00573FEC 000060AE */  sw         $zero, 0x0($s3)
     /* 474170 00573FF0 21189202 */  addu       $v1, $s4, $s2
@@ -55,7 +55,7 @@ glabel func_00573F70
     /* 474188 00574008 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 47418C 0057400C 0800A310 */  beq        $a1, $v1, .L00574030
     /* 474190 00574010 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 474194 00574014 0CB1150C */  jal        func_0056C430
+    /* 474194 00574014 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 474198 00574018 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 47419C 0057401C C0181000 */  sll        $v1, $s0, 3
     /* 4741A0 00574020 FFFF0424 */  addiu      $a0, $zero, -0x1

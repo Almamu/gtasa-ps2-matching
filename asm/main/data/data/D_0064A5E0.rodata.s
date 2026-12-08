@@ -43,9 +43,9 @@ dlabel D_0064A5E0
     /* 54A7E4 0064A664 70EF5900 */ .word func_0059EF70
     /* 54A7E8 0064A668 00000000 */ .word 0x00000000
     /* 54A7EC 0064A66C 00000000 */ .word 0x00000000
-    /* 54A7F0 0064A670 B0EF5900 */ .word func_0059EFB0
-    /* 54A7F4 0064A674 00F05900 */ .word func_0059F000
-    /* 54A7F8 0064A678 50F05900 */ .word func_0059F050
+    /* 54A7F0 0064A670 B0EF5900 */ .word FatCheat__6CCheatFv
+    /* 54A7F4 0064A674 00F05900 */ .word MuscleCheat__6CCheatFv
+    /* 54A7F8 0064A678 50F05900 */ .word SkinnyCheat__6CCheatFv
     /* 54A7FC 0064A67C B0F05900 */ .word func_0059F0B0
     /* 54A800 0064A680 10F15900 */ .word VillagePeopleCheat__6CCheatFv
     /* 54A804 0064A684 90F15900 */ .word func_0059F190

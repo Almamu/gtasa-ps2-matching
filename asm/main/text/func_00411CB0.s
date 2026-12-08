@@ -575,7 +575,7 @@ glabel func_00411CB0
     /* 31268C 0041250C 23104300 */  subu       $v0, $v0, $v1
     /* 312690 00412510 80100200 */  sll        $v0, $v0, 2
     /* 312694 00412514 21102202 */  addu       $v0, $s1, $v0
-    /* 312698 00412518 B8CE040C */  jal        func_00133AE0
+    /* 312698 00412518 B8CE040C */  jal        Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 31269C 0041251C E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 3126A0 00412520 0F000010 */  b          .L00412560
     /* 3126A4 00412524 88CD8597 */   lhu       $a1, %gp_rel(D_00667F78)($gp)
@@ -591,12 +591,12 @@ glabel func_00411CB0
     /* 3126C8 00412548 23104300 */  subu       $v0, $v0, $v1
     /* 3126CC 0041254C 80100200 */  sll        $v0, $v0, 2
     /* 3126D0 00412550 21102202 */  addu       $v0, $s1, $v0
-    /* 3126D4 00412554 B8CE040C */  jal        func_00133AE0
+    /* 3126D4 00412554 B8CE040C */  jal        Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 3126D8 00412558 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 3126DC 0041255C 88CD8597 */  lhu        $a1, %gp_rel(D_00667F78)($gp)
   .L00412560:
     /* 3126E0 00412560 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3126E4 00412564 E467060C */  jal        func_00199F90
+    /* 3126E4 00412564 E467060C */  jal        DoGunFlash__4CPedFib
     /* 3126E8 00412568 2D300000 */   daddu     $a2, $zero, $zero
   .L0041256C:
     /* 3126EC 0041256C 4000BFDF */  ld         $ra, 0x40($sp)

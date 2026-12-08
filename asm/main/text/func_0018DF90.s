@@ -24,7 +24,7 @@ glabel func_0018DF90
     /* 8E13C 0018DFBC 0000B07F */  sq         $s0, 0x0($sp)
     /* 8E140 0018DFC0 2D888000 */  daddu      $s1, $a0, $zero
     /* 8E144 0018DFC4 210080A0 */  sb         $zero, 0x21($a0)
-    /* 8E148 0018DFC8 2C3B060C */  jal        func_0018ECB0
+    /* 8E148 0018DFC8 2C3B060C */  jal        Unload__5CTextFUc
     /* 8E14C 0018DFCC 2D800000 */   daddu     $s0, $zero, $zero
     /* 8E150 0018DFD0 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 8E154 0018DFD4 009E8427 */   addiu     $a0, $gp, %gp_rel(D_00664FF0)

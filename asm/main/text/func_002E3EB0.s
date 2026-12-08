@@ -252,7 +252,7 @@ glabel func_002E3EB0
     /* 1E43B0 002E4230 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1E43B4 002E4234 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1E43B8 002E4238 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1E43BC 002E423C D0A00B0C */  jal        func_002E8340
+    /* 1E43BC 002E423C D0A00B0C */  jal        IsCarSprayable__8CGaragesFP8CVehicle
     /* 1E43C0 002E4240 2D204000 */   daddu     $a0, $v0, $zero
     /* 1E43C4 002E4244 2E004010 */  beqz       $v0, .L002E4300
     /* 1E43C8 002E4248 00000000 */   nop
@@ -2242,7 +2242,7 @@ glabel func_002E3EB0
     /* 1E60C4 002E5F44 8100023C */  lui        $v0, %hi(aCarsInSafeHouse__8CGarages)
     /* 1E60C8 002E5F48 04000624 */  addiu      $a2, $zero, 0x4
     /* 1E60CC 002E5F4C D0D94224 */  addiu      $v0, $v0, %lo(aCarsInSafeHouse__8CGarages)
-    /* 1E60D0 002E5F50 74A40B0C */  jal        func_002E91D0
+    /* 1E60D0 002E5F50 74A40B0C */  jal        StoreAndRemoveCarsForThisHideOut__7CGarageFP10CStoredCari
     /* 1E60D4 002E5F54 21284300 */   addu      $a1, $v0, $v1
     /* 1E60D8 002E5F58 85030010 */  b          .L002E6D70
     /* 1E60DC 002E5F5C 00000000 */   nop
@@ -2299,7 +2299,7 @@ glabel func_002E3EB0
     /* 1E61A0 002E6020 2C000324 */  addiu      $v1, $zero, 0x2C
     /* 1E61A4 002E6024 E8008310 */  beq        $a0, $v1, .L002E63C8
     /* 1E61A8 002E6028 00000000 */   nop
-    /* 1E61AC 002E602C 1CAA0B0C */  jal        func_002EA870
+    /* 1E61AC 002E602C 1CAA0B0C */  jal        CountCarsInHideoutGarage__8CGaragesFUc
     /* 1E61B0 002E6030 00000000 */   nop
     /* 1E61B4 002E6034 2D804000 */  daddu      $s0, $v0, $zero
     /* 1E61B8 002E6038 40AA0B0C */  jal        FindMaxNumStoredCarsForGarage__7CGarageFv

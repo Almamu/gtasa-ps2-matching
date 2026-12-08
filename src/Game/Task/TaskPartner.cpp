@@ -669,7 +669,7 @@ CTask *CTaskComplexPartnerChat::GetPartnerSequence()
     int32 perc = (int32)(m_numLoops * PARTNER_CHAT_LOOP_SEED + m_targetPos.x + m_targetPos.y + m_targetPos.z);
     perc &= PARTNER_CHAT_SEED_MASK;
 
-    float ratio1 = perc / PARTNER_CHAT_SEED_RANGE;
+    float ratio1 = perc * (1.0f / PARTNER_CHAT_SEED_RANGE);  // PS2: by the reciprocal (4eafc8 mul.s by 0x3c000000)
     float ratio2 = 1.0f - ratio1;
 
     int32 chatTime1 = (int32)(PARTNER_CHAT_TIME_MIN + ratio1 * PARTNER_CHAT_TIME_RANGE);

@@ -26,7 +26,7 @@ glabel DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 7D814 0017D694 20028393 */  lbu        $v1, %gp_rel(D_0066B410)($gp)
     /* 7D818 0017D698 10036014 */  bnez       $v1, .L0017E2DC
     /* 7D81C 0017D69C 2D88C000 */   daddu     $s1, $a2, $zero
-    /* 7D820 0017D6A0 C8EF050C */  jal        func_0017BF20
+    /* 7D820 0017D6A0 C8EF050C */  jal        GetVehicleLightsStatus__8CVehicleFv
     /* 7D824 0017D6A4 00000000 */   nop
     /* 7D828 0017D6A8 30046392 */  lbu        $v1, 0x430($s3)
     /* 7D82C 0017D6AC FF004630 */  andi       $a2, $v0, 0xFF

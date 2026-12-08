@@ -48,7 +48,7 @@ glabel SetEntryExitFlag__17CEntryExitManagerFPCcUib
     /* 3BBBA4 004BBA24 2D202002 */  daddu      $a0, $s1, $zero
   .L004BBA28:
     /* 3BBBA8 004BBA28 2D28A002 */  daddu      $a1, $s5, $zero
-    /* 3BBBAC 004BBA2C 9046150C */  jal        func_00551A40
+    /* 3BBBAC 004BBA2C 9046150C */  jal        strncasecmp
     /* 3BBBB0 004BBA30 08000624 */   addiu     $a2, $zero, 0x8
     /* 3BBBB4 004BBA34 0C004014 */  bnez       $v0, .L004BBA68
     /* 3BBBB8 004BBA38 00000000 */   nop

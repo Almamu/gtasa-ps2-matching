@@ -121,7 +121,7 @@ glabel Add__22CInformGroupEventQueueFP4CPedP9CPedGroupP6CEvent
     /* 2DEF00 003DED80 2D308002 */  daddu      $a2, $s4, $zero
     /* 2DEF04 003DED84 2D386002 */  daddu      $a3, $s3, $zero
     /* 2DEF08 003DED88 2D400002 */  daddu      $t0, $s0, $zero
-    /* 2DEF0C 003DED8C A47A0F0C */  jal        func_003DEA90
+    /* 2DEF0C 003DED8C A47A0F0C */  jal        Set__17CInformGroupEventFP4CPedP9CPedGroupP6CEventi
     /* 2DEF10 003DED90 21204300 */   addu      $a0, $v0, $v1
     /* 2DEF14 003DED94 01000224 */  addiu      $v0, $zero, 0x1
   .L003DED98:

@@ -45,7 +45,7 @@ glabel PlayTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorffffUs
     /* 46D35C 0056D1DC FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 46D360 0056D1E0 0300A210 */  beq        $a1, $v0, .L0056D1F0
     /* 46D364 0056D1E4 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 46D368 0056D1E8 0CB1150C */  jal        func_0056C430
+    /* 46D368 0056D1E8 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 46D36C 0056D1EC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
   .L0056D1F0:
     /* 46D370 0056D1F0 A400648E */  lw         $a0, 0xA4($s3)
@@ -61,7 +61,7 @@ glabel PlayTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorffffUs
     /* 46D394 0056D214 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 46D398 0056D218 0300A210 */  beq        $a1, $v0, .L0056D228
     /* 46D39C 0056D21C 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 46D3A0 0056D220 0CB1150C */  jal        func_0056C430
+    /* 46D3A0 0056D220 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 46D3A4 0056D224 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
   .L0056D228:
     /* 46D3A8 0056D228 9A006386 */  lh         $v1, 0x9A($s3)

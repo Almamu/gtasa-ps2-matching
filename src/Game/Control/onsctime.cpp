@@ -54,11 +54,6 @@ void COnscreenCounterEntry::ProcessForDisplayCounter(UInt16 CounterDisplayMethod
     }
 }
 
-void COnscreenCounterEntry::SetColourID(uint8 iCol_id)
-{
-    iColour_id = iCol_id;
-}
-
 void COnscreenTimerEntry::Process()
 {
     Int32 TimeStep;

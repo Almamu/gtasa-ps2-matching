@@ -33,7 +33,7 @@ glabel func_00508DA0
     /* 408F70 00508DF0 0400248E */   lw        $a0, 0x4($s1)
     /* 408F74 00508DF4 3000A427 */  addiu      $a0, $sp, 0x30
     /* 408F78 00508DF8 1C002526 */  addiu      $a1, $s1, 0x1C
-    /* 408F7C 00508DFC 54E40C0C */  jal        func_00339150
+    /* 408F7C 00508DFC 54E40C0C */  jal        RwV3dTransformVector
     /* 408F80 00508E00 2D304000 */   daddu     $a2, $v0, $zero
     /* 408F84 00508E04 2C0021C6 */  lwc1       $f1, 0x2C($s1)
     /* 408F88 00508E08 06000624 */  addiu      $a2, $zero, 0x6

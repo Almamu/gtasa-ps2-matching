@@ -34,7 +34,7 @@ private:
 public:
     void ProcessForDisplayCounter(UInt16 CounterDisplayMethod);
     uint8 GetColourID() { return iColour_id; }
-    void SetColourID(uint8 iCol_id);
+    void SetColourID(uint8 iCol_id) { iColour_id = iCol_id; }  // inline on the PS2: AddCounter stores it (0x2931F8)
 };
 
 class COnscreenTimerEntry

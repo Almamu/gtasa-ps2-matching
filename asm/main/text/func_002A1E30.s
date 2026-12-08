@@ -33,7 +33,7 @@ glabel SortOutStreamingAndMemory__10CGameLogicFRC7CVectorf
     /* 1A1FFC 002A1E7C 0200022A */  slti       $v0, $s0, 0x2
     /* 1A2000 002A1E80 F5FF4014 */  bnez       $v0, .L002A1E58
     /* 1A2004 002A1E84 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1A2008 002A1E88 6CEB090C */  jal        func_0027ADB0
+    /* 1A2008 002A1E88 6CEB090C */  jal        FindFarClipForCoors__10CTimeCycleF7CVector
     /* 1A200C 002A1E8C 00000000 */   nop
     /* 1A2010 002A1E90 7000013C */  lui        $at, %hi(D_006FEF84)
     /* 1A2014 002A1E94 84EF248C */  lw         $a0, %lo(D_006FEF84)($at)

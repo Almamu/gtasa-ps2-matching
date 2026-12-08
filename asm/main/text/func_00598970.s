@@ -110,7 +110,7 @@ glabel func_00598970
     /* 498C6C 00598AEC 00000000 */   nop
     /* 498C70 00598AF0 09004014 */  bnez       $v0, .L00598B18
     /* 498C74 00598AF4 00000000 */   nop
-    /* 498C78 00598AF8 2C1E0C0C */  jal        func_003078B0
+    /* 498C78 00598AF8 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 498C7C 00598AFC 00000000 */   nop
     /* 498C80 00598B00 05004014 */  bnez       $v0, .L00598B18
     /* 498C84 00598B04 00000000 */   nop

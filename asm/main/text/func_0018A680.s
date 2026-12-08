@@ -27,7 +27,7 @@ glabel func_0018A680
     /* 8A838 0018A6B8 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 8A83C 0018A6BC 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 8A840 0018A6C0 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 8A844 0018A6C4 889D8393 */  lbu        $v1, %gp_rel(D_00664F78)($gp)
+    /* 8A844 0018A6C4 889D8393 */  lbu        $v1, %gp_rel(m_bWaterFog__11CWaterLevel)($gp)
     /* 8A848 0018A6C8 05006010 */  beqz       $v1, .L0018A6E0
     /* 8A84C 0018A6CC 00000000 */   nop
     /* 8A850 0018A6D0 8C9D8393 */  lbu        $v1, %gp_rel(m_bWaterFogScript__11CWaterLevel)($gp)
@@ -63,7 +63,7 @@ glabel func_0018A680
     /* 8A8B8 0018A738 E402918F */  lw         $s1, %gp_rel(D_0066B4D4)($gp)
     /* 8A8BC 0018A73C 00089044 */  mtc1       $s0, $f1
     /* 8A8C0 0018A740 E8028293 */  lbu        $v0, %gp_rel(D_0066B4D8)($gp)
-    /* 8A8C4 0018A744 949D80C7 */  lwc1       $f0, %gp_rel(D_00664F84)($gp)
+    /* 8A8C4 0018A744 949D80C7 */  lwc1       $f0, %gp_rel(m_fWaterFogHeight__11CWaterLevel)($gp)
     /* 8A8C8 0018A748 60088046 */  cvt.s.w    $f1, $f1
     /* 8A8CC 0018A74C E40280AF */  sw         $zero, %gp_rel(D_0066B4D4)($gp)
     /* 8A8D0 0018A750 03050146 */  div.s      $f20, $f0, $f1
@@ -212,9 +212,9 @@ glabel func_0018A680
     /* 8AAF4 0018A974 00001244 */  mfc1       $s2, $f0
     /* 8AAF8 0018A978 49002010 */  beqz       $at, .L0018AAA0
     /* 8AAFC 0018A97C 1301A2A3 */   sb        $v0, 0x113($sp)
-    /* 8AB00 0018A980 6A00143C */  lui        $s4, %hi(D_0069E6F0)
+    /* 8AB00 0018A980 6A00143C */  lui        $s4, %hi(ms_WaterFog__11CWaterLevel)
     /* 8AB04 0018A984 E400B627 */  addiu      $s6, $sp, 0xE4
-    /* 8AB08 0018A988 F0E69426 */  addiu      $s4, $s4, %lo(D_0069E6F0)
+    /* 8AB08 0018A988 F0E69426 */  addiu      $s4, $s4, %lo(ms_WaterFog__11CWaterLevel)
     /* 8AB0C 0018A98C E800B727 */  addiu      $s7, $sp, 0xE8
     /* 8AB10 0018A990 2D988002 */  daddu      $s3, $s4, $zero
     /* 8AB14 0018A994 EC00BE27 */  addiu      $fp, $sp, 0xEC

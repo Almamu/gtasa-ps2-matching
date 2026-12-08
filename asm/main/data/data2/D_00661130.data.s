@@ -18,7 +18,7 @@ dlabel __vt__25CTaskComplexGoToAttractor
     /* 5612D0 00661150 00A54500 */ .word MakeAbortable__23CTaskComplexTrackEntityFP4CPediPC6CEvent
     /* 5612D4 00661154 20CC3F00 */ .word func_003FCC20
     /* 5612D8 00661158 30A54500 */ .word CreateNextSubTask__25CTaskComplexGoToAttractorFP4CPed
-    /* 5612DC 0066115C C0A54500 */ .word func_0045A5C0
+    /* 5612DC 0066115C C0A54500 */ .word CreateFirstSubTask__25CTaskComplexGoToAttractorFP4CPed
     /* 5612E0 00661160 60A74500 */ .word func_0045A760
     /* 5612E4 00661164 00000000 */ .word 0x00000000
     /* 5612E8 00661168 00000000 */ .word 0x00000000

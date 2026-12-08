@@ -41,7 +41,7 @@ glabel func_00106850
     /* 6A40 001068C0 36000246 */  c.le.s     $f0, $f2
     /* 6A44 001068C4 04000045 */  bc1f       .L001068D8
     /* 6A48 001068C8 0C0060E6 */   swc1      $f0, 0xC($s3)
-    /* 6A4C 001068CC F01A040C */  jal        func_00106BC0
+    /* 6A4C 001068CC F01A040C */  jal        NextKeyFrameCompressed__14CAnimBlendNodeFv
     /* 6A50 001068D0 00000000 */   nop
     /* 6A54 001068D4 FF005030 */  andi       $s0, $v0, 0xFF
   .L001068D8:

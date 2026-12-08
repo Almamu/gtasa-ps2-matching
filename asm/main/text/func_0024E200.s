@@ -120,7 +120,7 @@ glabel func_0024E200
     /* 14E520 0024E3A0 2D200002 */  daddu      $a0, $s0, $zero
     /* 14E524 0024E3A4 3000A527 */  addiu      $a1, $sp, 0x30
     /* 14E528 0024E3A8 2000A627 */  addiu      $a2, $sp, 0x20
-    /* 14E52C 0024E3AC 2C32090C */  jal        func_0024C8B0
+    /* 14E52C 0024E3AC 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 14E530 0024E3B0 01000724 */   addiu     $a3, $zero, 0x1
     /* 14E534 0024E3B4 0E000010 */  b          .L0024E3F0
     /* 14E538 0024E3B8 00000000 */   nop

@@ -129,7 +129,7 @@ glabel func_0047BFA0
   .L0047C160:
     /* 37C2E0 0047C160 B404448E */  lw         $a0, 0x4B4($s2)
     /* 37C2E4 0047C164 2D282002 */  daddu      $a1, $s1, $zero
-    /* 37C2E8 0047C168 3C04120C */  jal        func_004810F0
+    /* 37C2E8 0047C168 3C04120C */  jal        CanSeeEntityWithLights__16CPedIntelligenceCFPC7CEntityb
     /* 37C2EC 0047C16C 2D300000 */   daddu     $a2, $zero, $zero
     /* 37C2F0 0047C170 00088044 */  mtc1       $zero, $f1
     /* 37C2F4 0047C174 00000000 */  nop

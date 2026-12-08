@@ -69,7 +69,7 @@ glabel func_003C6E10
     /* 2C7058 003C6ED8 1C07130C */  jal        UpdateNumTagged__11CTagManagerFv
     /* 2C705C 003C6EDC 00000000 */   nop
     /* 2C7060 003C6EE0 7100013C */  lui        $at, %hi(Players__6CWorld)
-    /* 2C7064 003C6EE4 E403130C */  jal        func_004C0F90
+    /* 2C7064 003C6EE4 E403130C */  jal        RebuildPlayer__8CClothesFP10CPlayerPed
     /* 2C7068 003C6EE8 D096248C */   lw        $a0, %lo(Players__6CWorld)($at)
     /* 2C706C 003C6EEC 84CD130C */  jal        Update__9CPopCycleFv
     /* 2C7070 003C6EF0 00000000 */   nop

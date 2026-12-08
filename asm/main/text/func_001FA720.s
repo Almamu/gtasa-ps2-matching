@@ -40,7 +40,7 @@ glabel func_001FA720
     /* FA900 001FA780 C6000292 */  lbu        $v0, 0xC6($s0)
     /* FA904 001FA784 04004010 */  beqz       $v0, .L001FA798
     /* FA908 001FA788 2D200002 */   daddu     $a0, $s0, $zero
-    /* FA90C 001FA78C 382A0C0C */  jal        func_0030A8E0
+    /* FA90C 001FA78C 382A0C0C */  jal        DoDeatharrestCheck__14CRunningScriptFv
     /* FA910 001FA790 00000000 */   nop
     /* FA914 001FA794 00000000 */  nop
   .L001FA798:

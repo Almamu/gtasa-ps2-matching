@@ -695,7 +695,8 @@ void CAEFrontendAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
             if (PlayTime >= 0 && PlayTime <= 350)
             {
                 ProportionThrough = PlayTime / 350.0f;
-                BulletPassPosition = CVector(-0.1f, 0.0f, 2.0f * ProportionThrough - 1.0f);
+                // the PS2 adds -1 (0x55BEA8)
+                BulletPassPosition = CVector(-0.1f, 0.0f, 2.0f * ProportionThrough + -1.0f);
                 pSound->SetPosition(BulletPassPosition);
             }
             break;
@@ -711,7 +712,7 @@ void CAEFrontendAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
             if (PlayTime >= 0 && PlayTime <= 350)
             {
                 ProportionThrough = PlayTime / 350.0f;
-                BulletPassPosition = CVector(0.1f, 0.0f, 2.0f * ProportionThrough - 1.0f);
+                BulletPassPosition = CVector(0.1f, 0.0f, 2.0f * ProportionThrough + -1.0f);
                 pSound->SetPosition(BulletPassPosition);
             }
             break;

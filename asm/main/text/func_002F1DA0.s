@@ -54,7 +54,7 @@ glabel func_002F1DA0
     /* 1F1FBC 002F1E3C 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 1F1FC0 002F1E40 0E744234 */  ori        $v0, $v0, (0x3B5A740E & 0xFFFF)
     /* 1F1FC4 002F1E44 00088244 */  mtc1       $v0, $f1
-    /* 1F1FC8 002F1E48 2C1E0C0C */  jal        func_003078B0
+    /* 1F1FC8 002F1E48 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 1F1FCC 002F1E4C 420E0046 */   mul.s     $f25, $f1, $f0
     /* 1F1FD0 002F1E50 05004010 */  beqz       $v0, .L002F1E68
     /* 1F1FD4 002F1E54 00000000 */   nop

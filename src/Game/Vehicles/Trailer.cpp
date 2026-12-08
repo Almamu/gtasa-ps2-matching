@@ -569,14 +569,12 @@ bool CTrailer::BreakTowLink()
         m_pTowingVehicle = NULL;
     }
 
-    if (GetStatus() == STATUS_TRAILER || GetStatus() == STATUS_SIMPLE_TRAILER)
-    {
-        SetStatus(STATUS_ABANDONED);
+    // the PS2 returns false first (0x3da5f0)
+    if (GetStatus() != STATUS_TRAILER && GetStatus() != STATUS_SIMPLE_TRAILER)
+        return false;
 
-        return true;
-    }
-
-    return false;
+    SetStatus(STATUS_ABANDONED);
+    return true;
 }
 
 void CTrailer::ScanForTowLink()

@@ -62,14 +62,14 @@ glabel func_0088E420
     /* B64 0088E4E4 2D300000 */   daddu     $a2, $zero, $zero
     /* B68 0088E4E8 9C05040C */  jal        func_00101670
     /* B6C 0088E4EC 19000424 */   addiu     $a0, $zero, 0x19
-    /* B70 0088E4F0 8500043C */  lui        $a0, %hi(D_0084CC60)
+    /* B70 0088E4F0 8500043C */  lui        $a0, %hi(g_breakMan)
     /* B74 0088E4F4 E88A120C */  jal        Init__14BreakManager_cFv
-    /* B78 0088E4F8 60CC8424 */   addiu     $a0, $a0, %lo(D_0084CC60)
+    /* B78 0088E4F8 60CC8424 */   addiu     $a0, $a0, %lo(g_breakMan)
     /* B7C 0088E4FC B005040C */  jal        func_001016C0
     /* B80 0088E500 00000000 */   nop
-    /* B84 0088E504 8600043C */  lui        $a0, %hi(D_0085EB10)
+    /* B84 0088E504 8600043C */  lui        $a0, %hi(g_boneNodeMan)
     /* B88 0088E508 64E6130C */  jal        Init__17BoneNodeManager_cFv
-    /* B8C 0088E50C 10EB8424 */   addiu     $a0, $a0, %lo(D_0085EB10)
+    /* B8C 0088E50C 10EB8424 */   addiu     $a0, $a0, %lo(g_boneNodeMan)
     /* B90 0088E510 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* B94 0088E514 6CE9130C */  jal        Init__16IKChainManager_cFv
     /* B98 0088E518 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)

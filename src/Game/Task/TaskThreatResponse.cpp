@@ -440,8 +440,9 @@ CTask *CTaskComplexExtinguishFires::CreateNextSubTask(CPed *pPed)
         else
             p = CreateFirstSubTask(pPed);
         break;
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+    // PS2: in this order (477a30 tests 203 first)
     case CTaskTypes::TASK_SIMPLE_GUN_CTRL:
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
         pFire = GetNearestFire(pPed);
         if (pFire == m_pFire)
         {

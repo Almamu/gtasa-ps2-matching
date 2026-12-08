@@ -63,7 +63,7 @@ glabel func_001A88F0
     /* A8B30 001A89B0 0CC48397 */  lhu        $v1, %gp_rel(D_006675FC)($gp)
     /* A8B34 001A89B4 04006410 */  beq        $v1, $a0, .L001A89C8
     /* A8B38 001A89B8 00000000 */   nop
-    /* A8B3C 001A89BC C0C48397 */  lhu        $v1, %gp_rel(D_006676B0)($gp)
+    /* A8B3C 001A89BC C0C48397 */  lhu        $v1, %gp_rel(MI_BEACHBALL)($gp)
     /* A8B40 001A89C0 13006414 */  bne        $v1, $a0, .L001A8A10
     /* A8B44 001A89C4 00000000 */   nop
   .L001A89C8:
@@ -86,11 +86,11 @@ glabel func_001A88F0
     /* A8B88 001A8A08 00000000 */   nop
     /* A8B8C 001A8A0C 00000000 */  nop
   .L001A8A10:
-    /* A8B90 001A8A10 14C58397 */  lhu        $v1, %gp_rel(D_00667704)($gp)
+    /* A8B90 001A8A10 14C58397 */  lhu        $v1, %gp_rel(MI_BEACHTOWEL01)($gp)
     /* A8B94 001A8A14 2B188300 */  sltu       $v1, $a0, $v1
     /* A8B98 001A8A18 21006014 */  bnez       $v1, .L001A8AA0
     /* A8B9C 001A8A1C 00000000 */   nop
-    /* A8BA0 001A8A20 20C58397 */  lhu        $v1, %gp_rel(D_00667710)($gp)
+    /* A8BA0 001A8A20 20C58397 */  lhu        $v1, %gp_rel(MI_BEACHTOWEL04)($gp)
     /* A8BA4 001A8A24 2B086400 */  sltu       $at, $v1, $a0
     /* A8BA8 001A8A28 1D002014 */  bnez       $at, .L001A8AA0
     /* A8BAC 001A8A2C 8142033C */   lui       $v1, (0x42810000 >> 16)

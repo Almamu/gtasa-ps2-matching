@@ -731,7 +731,7 @@ glabel func_002FB4C0
     /* 1FC0A4 002FBF24 91000524 */  addiu      $a1, $zero, 0x91
     /* 1FC0A8 002FBF28 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 1FC0AC 002FBF2C 1F000624 */  addiu      $a2, $zero, 0x1F
-    /* 1FC0B0 002FBF30 CC03160C */  jal        func_00580F30
+    /* 1FC0B0 002FBF30 CC03160C */  jal        ReportWeaponEvent__12CAudioEngineFi11eWeaponTypeP9CPhysical
     /* 1FC0B4 002FBF34 2D382002 */   daddu     $a3, $s1, $zero
     /* 1FC0B8 002FBF38 D240150C */  jal        rand
     /* 1FC0BC 002FBF3C 00000000 */   nop

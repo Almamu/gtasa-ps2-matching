@@ -1026,10 +1026,10 @@ glabel func_003B6F40
     /* 2B7F74 003B7DF4 00000000 */  nop
     /* 2B7F78 003B7DF8 36080046 */  c.le.s     $f1, $f0
     /* 2B7F7C 003B7DFC 04000145 */  bc1t       .L003B7E10
-    /* 2B7F80 003B7E00 8300043C */   lui       $a0, %hi(D_008344E0)
+    /* 2B7F80 003B7E00 8300043C */   lui       $a0, %hi(g_waterCreatureMan)
     /* 2B7F84 003B7E04 2D282002 */  daddu      $a1, $s1, $zero
     /* 2B7F88 003B7E08 30E20E0C */  jal        func_003B88C0
-    /* 2B7F8C 003B7E0C E0448424 */   addiu     $a0, $a0, %lo(D_008344E0)
+    /* 2B7F8C 003B7E0C E0448424 */   addiu     $a0, $a0, %lo(g_waterCreatureMan)
   .L003B7E10:
     /* 2B7F90 003B7E10 5000BFDF */  ld         $ra, 0x50($sp)
     /* 2B7F94 003B7E14 4000B17B */  lq         $s1, 0x40($sp)

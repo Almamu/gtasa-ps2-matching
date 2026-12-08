@@ -80,7 +80,8 @@ public:
     ePedStats GetDefaultPedStats() { return m_defaultPedStats; }
     void AddXtraAtomics(RpClump *pClump);
     void SetCanDriveCars(uint32 drives) { m_drivesWhichCars = drives; }
-    bool CanPedDriveCars(uint32 type) { return (m_drivesWhichCars & (1 << type)) ? true : false; }
+    // PS2: the mask converts to bool where it is tested (1ad1d4 and, beqz: no sltu)
+    bool CanPedDriveCars(uint32 type) { return m_drivesWhichCars & (1 << type); }
     void SetRace(UInt8 Race) { m_Race = Race; }
     UInt8 GetRace() { return m_Race; }
     void SetFlags(uint32 flags) { m_flags = flags; }

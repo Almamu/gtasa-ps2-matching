@@ -67,7 +67,7 @@ glabel func_001E9680
     /* E98D0 001E9750 0000069A */  lwr        $a2, 0x0($s0)
     /* E98D4 001E9754 0300658A */  lwl        $a1, 0x3($s3)
     /* E98D8 001E9758 0300068A */  lwl        $a2, 0x3($s0)
-    /* E98DC 001E975C F0A5070C */  jal        func_001E97C0
+    /* E98DC 001E975C F0A5070C */  jal        These2NodesAreAdjacent__9CPathFindF12CNodeAddress12CNodeAddress
     /* E98E0 001E9760 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
     /* E98E4 001E9764 08004014 */  bnez       $v0, .L001E9788
     /* E98E8 001E9768 80181100 */   sll       $v1, $s1, 2

@@ -74,10 +74,10 @@ glabel func_00246C90
     /* 146EFC 00246D7C 00000000 */   nop
     /* 146F00 00246D80 284E140C */  jal        func_005138A0
     /* 146F04 00246D84 00000000 */   nop
-    /* 146F08 00246D88 8500043C */  lui        $a0, %hi(D_0084CC60)
+    /* 146F08 00246D88 8500043C */  lui        $a0, %hi(g_breakMan)
     /* 146F0C 00246D8C 2D280000 */  daddu      $a1, $zero, $zero
     /* 146F10 00246D90 048B120C */  jal        func_004A2C10
-    /* 146F14 00246D94 60CC8424 */   addiu     $a0, $a0, %lo(D_0084CC60)
+    /* 146F14 00246D94 60CC8424 */   addiu     $a0, $a0, %lo(g_breakMan)
     /* 146F18 00246D98 ECBE090C */  jal        func_0026FBB0
     /* 146F1C 00246D9C 00000000 */   nop
     /* 146F20 00246DA0 0B002016 */  bnez       $s1, .L00246DD0
@@ -150,8 +150,8 @@ glabel func_00246C90
     /* 147020 00246EA0 54F60C0C */  jal        func_0033D950
     /* 147024 00246EA4 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
   .L00246EA8:
-    /* 147028 00246EA8 8500043C */  lui        $a0, %hi(D_0084CC60)
-    /* 14702C 00246EAC 60CC8424 */  addiu      $a0, $a0, %lo(D_0084CC60)
+    /* 147028 00246EA8 8500043C */  lui        $a0, %hi(g_breakMan)
+    /* 14702C 00246EAC 60CC8424 */  addiu      $a0, $a0, %lo(g_breakMan)
     /* 147030 00246EB0 048B120C */  jal        func_004A2C10
     /* 147034 00246EB4 01000524 */   addiu     $a1, $zero, 0x1
     /* 147038 00246EB8 1C25120C */  jal        func_00489470

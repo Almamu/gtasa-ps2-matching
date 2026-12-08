@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 #include <string.h>
 #include <utility>
 #include "script.h"
@@ -122,13 +124,11 @@ void CTheScripts::InitialiseSpecialAnimGroupsAttachedToCharModels()
 
 void CTheScripts::AddToListOfSpecialAnimGroupsAttachedToCharModels(Int32 modelId, Char *pAnimGroupName)
 {
-    int32 free_index;
     int32 loop;
+    int32 free_index = -1;
 
-    // free_index is set after loop, where Android initialises it at its declaration: cl keeps these two stores in
-    // source order (Android's order, or `free_index = -1;` before the for, stores it first), and the original stores
-    // loop's stack slot first
-    for (loop = 0, free_index = -1; loop < NUM_ATTACHED_ANIM_GROUPS; loop++)
+    // loop declared first: the PS2's registers (0x523770), where PC's stores loop's stack slot first
+    for (loop = 0; loop < NUM_ATTACHED_ANIM_GROUPS; loop++)
     {
         if (ScriptAttachedAnimGroups[loop].CharModelIndex == modelId)
         {

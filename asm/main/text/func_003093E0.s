@@ -41,18 +41,18 @@ glabel func_003093E0
   .L00309448:
     /* 2095C8 00309448 05002012 */  beqz       $s1, .L00309460
     /* 2095CC 0030944C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2095D0 00309450 F4DD070C */  jal        func_001F77D0
+    /* 2095D0 00309450 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 2095D4 00309454 09000524 */   addiu     $a1, $zero, 0x9
     /* 2095D8 00309458 05000010 */  b          .L00309470
     /* 2095DC 0030945C 00000000 */   nop
   .L00309460:
     /* 2095E0 00309460 2D206002 */  daddu      $a0, $s3, $zero
-    /* 2095E4 00309464 F4DD070C */  jal        func_001F77D0
+    /* 2095E4 00309464 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 2095E8 00309468 07000524 */   addiu     $a1, $zero, 0x7
     /* 2095EC 0030946C 00000000 */  nop
   .L00309470:
-    /* 2095F0 00309470 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 2095F4 00309474 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 2095F0 00309470 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 2095F4 00309474 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 2095F8 00309478 CCFE070C */  jal        func_001FFB30
     /* 2095FC 0030947C 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* 209600 00309480 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -302,7 +302,7 @@ glabel func_003093E0
     /* 209998 00309818 01000564 */  daddiu     $a1, $zero, 0x1
     /* 20999C 0030981C 00000000 */  nop
   .L00309820:
-    /* 2099A0 00309820 381E0C0C */  jal        func_003078E0
+    /* 2099A0 00309820 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 2099A4 00309824 2D206002 */   daddu     $a0, $s3, $zero
     /* 2099A8 00309828 23000012 */  beqz       $s0, .L003098B8
     /* 2099AC 0030982C 00000000 */   nop

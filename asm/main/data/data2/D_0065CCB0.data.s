@@ -15,7 +15,7 @@ dlabel __vt__18CTaskSimpleHandsUp
     /* 55CE44 0065CCC4 A0FA1F00 */ .word func_001FFAA0
     /* 55CE48 0065CCC8 20DD3B00 */ .word func_003BDD20
     /* 55CE4C 0065CCCC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55CE50 0065CCD0 10CF3F00 */ .word func_003FCF10
+    /* 55CE50 0065CCD0 10CF3F00 */ .word MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
     /* 55CE54 0065CCD4 80DD3F00 */ .word ProcessPed__23CTaskSimpleRunTimedAnimFP4CPed
     /* 55CE58 0065CCD8 B0FA1F00 */ .word func_001FFAB0
     /* 55CE5C 0065CCDC 10E03B00 */ .word func_003BE010

@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
+#pragma auto_inline on
 // Camera.h first, for MIN_HORIZONTAL_ACCEL's place among the header constants (969a48-96a71c)
 #include "../Core/Camera.h"
 #include <stdio.h>
@@ -215,6 +217,7 @@ bool CDarkel::ThisPedShouldBeKilledForFrenzy(const CPed *pPed)
 // Equivalent: The same but for one encoding: the original's cmp ax, 1 and cmp ax, 4 are 66 83 F8 imm8, and cl here gives 66 3D imm16, as it
 // does in ResetOnPlayerDeath, which matches. Tried a local copy, casts on either side, enums, char constants, an if, inline
 // functions, and a switch (that goes through movzx)
+#pragma auto_inline off
 bool CDarkel::ThisVehicleShouldBeKilledForFrenzy(const CVehicle *pVeh)
 {
     if (Status == DARKSTAT_FRENZYONGOING || Status == DARKSTAT_2PFRENZYONGOING)
@@ -227,6 +230,7 @@ bool CDarkel::ThisVehicleShouldBeKilledForFrenzy(const CVehicle *pVeh)
     }
     return false;
 }
+#pragma auto_inline on
 
 void CDarkel::StartFrenzy(eWeaponType ArgWeaponType, Int32 ArgTimeLimit, UInt16 NumKillsRequired, Int32 ArgModelToKill,
                           GxtChar *pArgStartMessage, Int32 Arg2ndModelToKill, Int32 Arg3rdModelToKill,

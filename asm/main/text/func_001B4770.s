@@ -188,8 +188,8 @@ glabel ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* B4B7C 001B49FC 0A000145 */  bc1t       .L001B4A28
     /* B4B80 001B4A00 00000000 */   nop
     /* B4B84 001B4A04 44004CC4 */  lwc1       $f12, 0x44($v0)
-    /* B4B88 001B4A08 8500043C */  lui        $a0, %hi(D_0084CC60)
-    /* B4B8C 001B4A0C 60CC8424 */  addiu      $a0, $a0, %lo(D_0084CC60)
+    /* B4B88 001B4A08 8500043C */  lui        $a0, %hi(g_breakMan)
+    /* B4B8C 001B4A0C 60CC8424 */  addiu      $a0, $a0, %lo(g_breakMan)
     /* B4B90 001B4A10 2D284002 */  daddu      $a1, $s2, $zero
     /* B4B94 001B4A14 2001A627 */  addiu      $a2, $sp, 0x120
     /* B4B98 001B4A18 308B120C */  jal        Add__14BreakManager_cFP7CObjectP5RwV3dfi
@@ -197,9 +197,9 @@ glabel ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
     /* B4BA0 001B4A20 09000010 */  b          .L001B4A48
     /* B4BA4 001B4A24 00000000 */   nop
   .L001B4A28:
-    /* B4BA8 001B4A28 8500043C */  lui        $a0, %hi(D_0084CC60)
+    /* B4BA8 001B4A28 8500043C */  lui        $a0, %hi(g_breakMan)
     /* B4BAC 001B4A2C 44004CC4 */  lwc1       $f12, 0x44($v0)
-    /* B4BB0 001B4A30 60CC8424 */  addiu      $a0, $a0, %lo(D_0084CC60)
+    /* B4BB0 001B4A30 60CC8424 */  addiu      $a0, $a0, %lo(g_breakMan)
     /* B4BB4 001B4A34 2D284002 */  daddu      $a1, $s2, $zero
     /* B4BB8 001B4A38 2001A627 */  addiu      $a2, $sp, 0x120
     /* B4BBC 001B4A3C 308B120C */  jal        Add__14BreakManager_cFP7CObjectP5RwV3dfi
@@ -430,7 +430,7 @@ glabel ObjectDamage__7CObjectFfP7CVectorP7CVectorP7CEntity11eWeaponType
   .L001B4D88:
     /* B4F08 001B4D88 8900043C */  lui        $a0, %hi(AudioEngine)
     /* B4F0C 001B4D8C 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* B4F10 001B4D90 B003160C */  jal        func_00580EC0
+    /* B4F10 001B4D90 B003160C */  jal        ReportObjectDestruction__12CAudioEngineFP7CEntity
     /* B4F14 001B4D94 2D284002 */   daddu     $a1, $s2, $zero
   .L001B4D98:
     /* B4F18 001B4D98 65008016 */  bnez       $s4, .L001B4F30

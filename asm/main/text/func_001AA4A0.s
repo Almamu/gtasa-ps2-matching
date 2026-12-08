@@ -1351,7 +1351,7 @@ glabel func_001AA4A0
     /* AB998 001AB818 00088244 */  mtc1       $v0, $f1
     /* AB99C 001AB81C 0B000524 */  addiu      $a1, $zero, 0xB
     /* AB9A0 001AB820 00080046 */  add.s      $f0, $f1, $f0
-    /* AB9A4 001AB824 E02A060C */  jal        func_0018AB80
+    /* AB9A4 001AB824 E02A060C */  jal        CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy
     /* AB9A8 001AB828 0802A0E7 */   swc1      $f0, 0x208($sp)
     /* AB9AC 001AB82C 2DA04000 */  daddu      $s4, $v0, $zero
     /* AB9B0 001AB830 8D008012 */  beqz       $s4, .L001ABA68
@@ -1497,7 +1497,7 @@ glabel func_001AA4A0
     /* ABBD0 001ABA50 00280446 */  add.s      $f0, $f5, $f4
     /* ABBD4 001ABA54 4001A6E7 */  swc1       $f6, 0x140($sp)
     /* ABBD8 001ABA58 F401A1E7 */  swc1       $f1, 0x1F4($sp)
-    /* ABBDC 001ABA5C E02A060C */  jal        func_0018AB80
+    /* ABBDC 001ABA5C E02A060C */  jal        CreateBeachToy__11CWaterLevelFRC7CVector9eBeachToy
     /* ABBE0 001ABA60 F001A0E7 */   swc1      $f0, 0x1F0($sp)
     /* ABBE4 001ABA64 00000000 */  nop
   .L001ABA68:

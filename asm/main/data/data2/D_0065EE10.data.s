@@ -19,7 +19,7 @@ dlabel __vt__25CTaskComplexKillPedOnFoot
     /* 55EFB4 0065EE34 20CC3F00 */ .word func_003FCC20
     /* 55EFB8 0065EE38 60A74000 */ .word func_0040A760
     /* 55EFBC 0065EE3C 30AC4000 */ .word CreateFirstSubTask__25CTaskComplexKillPedOnFootFP4CPed
-    /* 55EFC0 0065EE40 F0B54000 */ .word func_0040B5F0
+    /* 55EFC0 0065EE40 F0B54000 */ .word ControlSubTask__25CTaskComplexKillPedOnFootFP4CPed
     /* 55EFC4 0065EE44 00000000 */ .word 0x00000000
     /* 55EFC8 0065EE48 00000000 */ .word 0x00000000
     /* 55EFCC 0065EE4C 00000000 */ .word 0x00000000

@@ -6631,7 +6631,7 @@ bool CAutomobile::IsRoomForPedToLeaveCar(uint32 nDoor, CVector *pvecCarJackOffse
 
 bool16 CAutomobile::RcbanditCheckHitWheels() const
 {
-    float MinX, MinY, MaxX, MaxY;
+    float MinX, MaxX, MinY, MaxY;  // in this order on the PS2 (MaxX in $f22, MinY in $f21: 0x157438)
     Int32 nLeft, nTop, nRight, nBottom;
     Int32 LoopX, LoopY;
 
@@ -6717,8 +6717,8 @@ bool16 CAutomobile::RcbanditCheck1CarWheels(CPtrList &list) const
 
 void CPed::DeadPedMakesTyresBloody()
 {
-    float MinX, MinY, MaxX, MaxY;
-    Int32 nLeft, nTop, nRight, nBottom;
+    float MinX, MaxX, MinY, MaxY;  // in this order on the PS2, as in RcbanditCheckHitWheels (0x157afc)
+    Int32 nLeft, nRight, nTop, nBottom;
     Int32 LoopX, LoopY;
 
     MinX = GetPosition().x - 2.0f;

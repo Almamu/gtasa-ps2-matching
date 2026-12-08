@@ -179,7 +179,7 @@ glabel AddPedInCar__11CPopulationFP8CVehiclebiibb
     /* ADF94 001ADE14 00000000 */   nop
   .L001ADE18:
     /* ADF98 001ADE18 2D20A002 */  daddu      $a0, $s5, $zero
-    /* ADF9C 001ADE1C 14B4060C */  jal        func_001AD050
+    /* ADF9C 001ADE1C 14B4060C */  jal        ChooseCivilianOccupationForVehicle__11CPopulationFbP8CVehicle
     /* ADFA0 001ADE20 2D286002 */   daddu     $a1, $s3, $zero
     /* ADFA4 001ADE24 02004104 */  bgez       $v0, .L001ADE30
     /* ADFA8 001ADE28 00000000 */   nop

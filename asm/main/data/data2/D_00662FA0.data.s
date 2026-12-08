@@ -9,6 +9,6 @@ nonmatching D_00662FA0
 dlabel D_00662FA0
     /* 563120 00662FA0 00000000 */ .word 0x00000000
     /* 563124 00662FA4 00000000 */ .word 0x00000000
-    /* 563128 00662FA8 E0BD5500 */ .word func_0055BDE0
+    /* 563128 00662FA8 E0BD5500 */ .word UpdateParameters__22CAEFrontendAudioEntityFP8CAESounds
     /* 56312C 00662FAC E0C05500 */ .word func_0055C0E0
 enddlabel D_00662FA0

@@ -102,9 +102,9 @@ glabel func_004EE720
     /* 3EE9F4 004EE874 30003392 */  lbu        $s3, 0x30($s1)
     /* 3EE9F8 004EE878 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3EE9FC 004EE87C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3EEA00 004EE880 6600033C */  lui        $v1, %hi(D_00662E30)
+    /* 3EEA00 004EE880 6600033C */  lui        $v1, %hi(__vt__21CTaskComplexFleePoint)
     /* 3EEA04 004EE884 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 3EEA08 004EE888 302E6324 */  addiu      $v1, $v1, %lo(D_00662E30)
+    /* 3EEA08 004EE888 302E6324 */  addiu      $v1, $v1, %lo(__vt__21CTaskComplexFleePoint)
     /* 3EEA0C 004EE88C 000003AE */  sw         $v1, 0x0($s0)
     /* 3EEA10 004EE890 100022C6 */  lwc1       $f2, 0x10($s1)
     /* 3EEA14 004EE894 140021C6 */  lwc1       $f1, 0x14($s1)

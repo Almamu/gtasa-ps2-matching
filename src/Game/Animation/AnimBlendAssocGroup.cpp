@@ -150,7 +150,7 @@ void CAnimBlendAssocGroup::CreateAssociations(const char *pAnimBlockName, const 
         if (iCrossRefIndex == -1)
             continue;
 
-        pCurrModelName = pModelNames + iCrossRefIndex * iElementSize;
+        pCurrModelName = pModelNames + iElementSize * iCrossRefIndex;
 
         CModelInfo::ResetModelInfoSearch();
         CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(pCurrModelName, NULL);

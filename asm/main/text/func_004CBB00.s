@@ -53,7 +53,7 @@ glabel func_004CBB00
     /* 3CBD20 004CBBA0 00000000 */   nop
     /* 3CBD24 004CBBA4 B404228E */  lw         $v0, 0x4B4($s1)
     /* 3CBD28 004CBBA8 1400448C */  lw         $a0, 0x14($v0)
-    /* 3CBD2C 004CBBAC 288F110C */  jal        func_00463CA0
+    /* 3CBD2C 004CBBAC 288F110C */  jal        ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
     /* 3CBD30 004CBBB0 2D282002 */   daddu     $a1, $s1, $zero
   .L004CBBB4:
     /* 3CBD34 004CBBB4 A4042292 */  lbu        $v0, 0x4A4($s1)

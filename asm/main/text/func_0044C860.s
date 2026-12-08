@@ -31,7 +31,7 @@ glabel CreateSubTask__25CTaskComplexTreatAccidentFiPC4CPed
     /* 34CA28 0044C8A8 00000000 */   nop
     /* 34CA2C 0044C8AC 00000000 */  nop
   .L0044C8B0:
-    /* 34CA30 0044C8B0 6C32110C */  jal        func_0044C9B0
+    /* 34CA30 0044C8B0 6C32110C */  jal        ComputeHeading__25CTaskComplexTreatAccidentCFRC4CPed
     /* 34CA34 0044C8B4 2D28C000 */   daddu     $a1, $a2, $zero
     /* 34CA38 0044C8B8 06050046 */  mov.s      $f20, $f0
     /* 34CA3C 0044C8BC A4F20F0C */  jal        __nw__5CTaskFUi

@@ -20,6 +20,9 @@ class CAEFrontendAudioEntity : public CAEAudioEntity
     UInt32 m_LastBulletPassEventFrame;
     UInt32 m_nResprayStartTimeMs;
     UInt32 m_nLastFrontendTimerCountTimeMs;
+    // PS2 only, name unknown: the wake up sound's virtual channel, where AddAudioEvent keeps RequestNewSound's result
+    // (0x55B1A8)
+    Int16 m_nPS2WakeupAmplifierChannel;
     CAESound *m_pWakeupAmplifierSound;
     CAETwinLoopSoundEntity m_RadioTuneSound;
     CAETwinLoopSoundEntity m_RadioTuneSoundInPause;

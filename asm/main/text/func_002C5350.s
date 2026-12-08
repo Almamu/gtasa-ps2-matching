@@ -122,8 +122,8 @@ glabel func_002C5350
     /* 1C5660 002C54E0 D04D022A */  slti       $v0, $s0, 0x4DD0
     /* 1C5664 002C54E4 0C004014 */  bnez       $v0, .L002C5518
     /* 1C5668 002C54E8 30B20326 */   addiu     $v1, $s0, -0x4DD0
-    /* 1C566C 002C54EC 6F00023C */  lui        $v0, %hi(D_006F59A0)
-    /* 1C5670 002C54F0 A0594224 */  addiu      $v0, $v0, %lo(D_006F59A0)
+    /* 1C566C 002C54EC 6F00023C */  lui        $v0, %hi(StreamedScripts__11CTheScripts)
+    /* 1C5670 002C54F0 A0594224 */  addiu      $v0, $v0, %lo(StreamedScripts__11CTheScripts)
     /* 1C5674 002C54F4 40190300 */  sll        $v1, $v1, 5
     /* 1C5678 002C54F8 21104300 */  addu       $v0, $v0, $v1
     /* 1C567C 002C54FC 04004290 */  lbu        $v0, 0x4($v0)

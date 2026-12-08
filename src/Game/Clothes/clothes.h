@@ -101,7 +101,7 @@ class CClothes
     static uint32 ms_numRuleTags;
     static int32 ms_clothesImageId;
 public:
-    static void RebuildPlayer(CPlayerPed *pPlayer, bool bForReplay);
+    static void RebuildPlayer(CPlayerPed *pPlayer); // the PS2's has no replay flag (0x4C0F90)
     static void RebuildCutscenePlayer(CPlayerPed *pPlayer, int32 modelId);
     static void ConstructPedModel(uint32 modelId, CPedClothesDesc &clothesDesc, const CPedClothesDesc *pOldClothesDesc,
                                   bool bCutsceneVersion);

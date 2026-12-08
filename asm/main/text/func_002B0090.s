@@ -133,7 +133,7 @@ glabel func_002B0090
     /* 1B03D4 002B0254 14B20A0C */  jal        func_002AC850
     /* 1B03D8 002B0258 00000000 */   nop
   .L002B025C:
-    /* 1B03DC 002B025C 54890A0C */  jal        func_002A2550
+    /* 1B03DC 002B025C 54890A0C */  jal        SkipCanBeActivated__10CGameLogicFv
     /* 1B03E0 002B0260 00000000 */   nop
     /* 1B03E4 002B0264 06004010 */  beqz       $v0, .L002B0280
     /* 1B03E8 002B0268 00000000 */   nop

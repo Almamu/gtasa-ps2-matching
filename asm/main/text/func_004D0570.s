@@ -25,9 +25,9 @@ glabel func_004D0570
     /* 3D0720 004D05A0 21109100 */  addu       $v0, $a0, $s1
     /* 3D0724 004D05A4 2D808000 */  daddu      $s0, $a0, $zero
     /* 3D0728 004D05A8 00004584 */  lh         $a1, 0x0($v0)
-    /* 3D072C 004D05AC 6F00043C */  lui        $a0, %hi(D_006F59A0)
+    /* 3D072C 004D05AC 6F00043C */  lui        $a0, %hi(StreamedScripts__11CTheScripts)
     /* 3D0730 004D05B0 2C05140C */  jal        StartNewStreamedScript__16CStreamedScriptsFi
-    /* 3D0734 004D05B4 A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
+    /* 3D0734 004D05B4 A0598424 */   addiu     $a0, $a0, %lo(StreamedScripts__11CTheScripts)
     /* 3D0738 004D05B8 21283002 */  addu       $a1, $s1, $s0
     /* 3D073C 004D05BC 04000324 */  addiu      $v1, $zero, 0x4
     /* 3D0740 004D05C0 0200A480 */  lb         $a0, 0x2($a1)

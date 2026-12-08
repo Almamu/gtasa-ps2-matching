@@ -46,7 +46,7 @@ glabel func_004F9CF0
     /* 3F9EF0 004F9D70 1F000012 */  beqz       $s0, .L004F9DF0
     /* 3F9EF4 004F9D74 2D300002 */   daddu     $a2, $s0, $zero
     /* 3F9EF8 004F9D78 5001A427 */  addiu      $a0, $sp, 0x150
-    /* 3F9EFC 004F9D7C 54E40C0C */  jal        func_00339150
+    /* 3F9EFC 004F9D7C 54E40C0C */  jal        RwV3dTransformVector
     /* 3F9F00 004F9D80 38008526 */   addiu     $a1, $s4, 0x38
     /* 3F9F04 004F9D84 480081C6 */  lwc1       $f1, 0x48($s4)
     /* 3F9F08 004F9D88 5001A0C7 */  lwc1       $f0, 0x150($sp)
@@ -110,7 +110,7 @@ glabel func_004F9CF0
     /* 3F9FE0 004F9E60 780040C4 */  lwc1       $f0, 0x78($v0)
     /* 3F9FE4 004F9E64 000062E4 */  swc1       $f2, 0x0($v1)
     /* 3F9FE8 004F9E68 040061E4 */  swc1       $f1, 0x4($v1)
-    /* 3F9FEC 004F9E6C 54E40C0C */  jal        func_00339150
+    /* 3F9FEC 004F9E6C 54E40C0C */  jal        RwV3dTransformVector
     /* 3F9FF0 004F9E70 080060E4 */   swc1      $f0, 0x8($v1)
     /* 3F9FF4 004F9E74 2001A1C7 */  lwc1       $f1, 0x120($sp)
     /* 3F9FF8 004F9E78 1401A227 */  addiu      $v0, $sp, 0x114
@@ -195,7 +195,7 @@ glabel func_004F9CF0
     /* 3FA134 004F9FB4 34600046 */  c.lt.s     $f12, $f0
     /* 3FA138 004F9FB8 6F000045 */  bc1f       .L004FA178
     /* 3FA13C 004F9FBC 00000000 */   nop
-    /* 3FA140 004F9FC0 FEEC140C */  jal        func_0053B3F8
+    /* 3FA140 004F9FC0 FEEC140C */  jal        acosf
     /* 3FA144 004F9FC4 00000000 */   nop
     /* 3FA148 004F9FC8 06050046 */  mov.s      $f20, $f0
     /* 3FA14C 004F9FCC 18E4130C */  jal        GetSpeed__10BoneNode_cFv

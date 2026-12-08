@@ -94,7 +94,7 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1BE0 002C1A60 014A612A */   slti      $at, $s3, 0x4A01
     /* 1C1BE4 002C1A64 06002010 */  beqz       $at, .L002C1A80
     /* 1C1BE8 002C1A68 FEB66426 */   addiu     $a0, $s3, -0x4902
-    /* 1C1BEC 002C1A6C 387D0E0C */  jal        func_0039F4E0
+    /* 1C1BEC 002C1A6C 387D0E0C */  jal        RemoveCol__9CColStoreFi
     /* 1C1BF0 002C1A70 00000000 */   nop
     /* 1C1BF4 002C1A74 2C000010 */  b          .L002C1B28
     /* 1C1BF8 002C1A78 00000000 */   nop
@@ -142,10 +142,10 @@ glabel RemoveModel__10CStreamingFi
   .L002C1B10:
     /* 1C1C90 002C1B10 D04D622A */  slti       $v0, $s3, 0x4DD0
     /* 1C1C94 002C1B14 04004014 */  bnez       $v0, .L002C1B28
-    /* 1C1C98 002C1B18 6F00043C */   lui       $a0, %hi(D_006F59A0)
+    /* 1C1C98 002C1B18 6F00043C */   lui       $a0, %hi(StreamedScripts__11CTheScripts)
     /* 1C1C9C 002C1B1C 30B26526 */  addiu      $a1, $s3, -0x4DD0
     /* 1C1CA0 002C1B20 5005140C */  jal        RemoveStreamedScriptFromMemory__16CStreamedScriptsFi
-    /* 1C1CA4 002C1B24 A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
+    /* 1C1CA4 002C1B24 A0598424 */   addiu     $a0, $a0, %lo(StreamedScripts__11CTheScripts)
   .L002C1B28:
     /* 1C1CA8 002C1B28 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C1CAC 002C1B2C 07000424 */   addiu     $a0, $zero, 0x7
@@ -269,7 +269,7 @@ glabel RemoveModel__10CStreamingFi
     /* 1C1E60 002C1CE0 014A612A */   slti      $at, $s3, 0x4A01
     /* 1C1E64 002C1CE4 06002010 */  beqz       $at, .L002C1D00
     /* 1C1E68 002C1CE8 FEB66426 */   addiu     $a0, $s3, -0x4902
-    /* 1C1E6C 002C1CEC 387D0E0C */  jal        func_0039F4E0
+    /* 1C1E6C 002C1CEC 387D0E0C */  jal        RemoveCol__9CColStoreFi
     /* 1C1E70 002C1CF0 00000000 */   nop
     /* 1C1E74 002C1CF4 22000010 */  b          .L002C1D80
     /* 1C1E78 002C1CF8 00000000 */   nop
@@ -306,10 +306,10 @@ glabel RemoveModel__10CStreamingFi
   .L002C1D68:
     /* 1C1EE8 002C1D68 D04D622A */  slti       $v0, $s3, 0x4DD0
     /* 1C1EEC 002C1D6C 04004014 */  bnez       $v0, .L002C1D80
-    /* 1C1EF0 002C1D70 6F00043C */   lui       $a0, %hi(D_006F59A0)
+    /* 1C1EF0 002C1D70 6F00043C */   lui       $a0, %hi(StreamedScripts__11CTheScripts)
     /* 1C1EF4 002C1D74 30B26526 */  addiu      $a1, $s3, -0x4DD0
     /* 1C1EF8 002C1D78 5005140C */  jal        RemoveStreamedScriptFromMemory__16CStreamedScriptsFi
-    /* 1C1EFC 002C1D7C A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
+    /* 1C1EFC 002C1D7C A0598424 */   addiu     $a0, $a0, %lo(StreamedScripts__11CTheScripts)
   .L002C1D80:
     /* 1C1F00 002C1D80 9405040C */  jal        GetMemoryUsed__10CMemoryMgrFi
     /* 1C1F04 002C1D84 07000424 */   addiu     $a0, $zero, 0x7

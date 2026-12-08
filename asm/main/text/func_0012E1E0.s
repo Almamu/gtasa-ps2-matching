@@ -1540,7 +1540,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F91C 0012F79C 00808344 */  mtc1       $v1, $f16
     /* 2F920 0012F7A0 866B0046 */  mov.s      $f14, $f13
     /* 2F924 0012F7A4 00080046 */  add.s      $f0, $f1, $f0
-    /* 2F928 0012F7A8 584D040C */  jal        func_00113560
+    /* 2F928 0012F7A8 584D040C */  jal        AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
     /* 2F92C 0012F7AC B800A0E7 */   swc1      $f0, 0xB8($sp)
     /* 2F930 0012F7B0 340021C6 */  lwc1       $f1, 0x34($s1)
     /* 2F934 0012F7B4 00008044 */  mtc1       $zero, $f0

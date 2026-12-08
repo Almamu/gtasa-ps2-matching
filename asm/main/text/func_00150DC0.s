@@ -541,7 +541,7 @@ glabel PreRender__11CAutomobileFv
     /* 51710 00151590 7F088B26 */   addiu     $t3, $s4, 0x87F
     /* 51714 00151594 00000000 */  nop
   .L00151598:
-    /* 51718 00151598 2C1E0C0C */  jal        func_003078B0
+    /* 51718 00151598 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 5171C 0015159C 00000000 */   nop
     /* 51720 001515A0 19004014 */  bnez       $v0, .L00151608
     /* 51724 001515A4 00000000 */   nop
@@ -2191,20 +2191,20 @@ glabel PreRender__11CAutomobileFv
     /* 52EFC 00152D7C D005828E */  lw         $v0, 0x5D0($s4)
     /* 52F00 00152D80 05004014 */  bnez       $v0, .L00152D98
     /* 52F04 00152D84 2D208002 */   daddu     $a0, $s4, $zero
-    /* 52F08 00152D88 A850040C */  jal        func_001142A0
+    /* 52F08 00152D88 A850040C */  jal        StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 52F0C 00152D8C 2D280000 */   daddu     $a1, $zero, $zero
     /* 52F10 00152D90 0B000010 */  b          .L00152DC0
     /* 52F14 00152D94 00000000 */   nop
   .L00152D98:
     /* 52F18 00152D98 2D208002 */  daddu      $a0, $s4, $zero
-    /* 52F1C 00152D9C A850040C */  jal        func_001142A0
+    /* 52F1C 00152D9C A850040C */  jal        StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 52F20 00152DA0 04000524 */   addiu     $a1, $zero, 0x4
     /* 52F24 00152DA4 06000010 */  b          .L00152DC0
     /* 52F28 00152DA8 00000000 */   nop
     /* 52F2C 00152DAC 00000000 */  nop
   .L00152DB0:
     /* 52F30 00152DB0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 52F34 00152DB4 A850040C */  jal        func_001142A0
+    /* 52F34 00152DB4 A850040C */  jal        StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 52F38 00152DB8 2D280000 */   daddu     $a1, $zero, $zero
     /* 52F3C 00152DBC 00000000 */  nop
   .L00152DC0:
@@ -2494,32 +2494,32 @@ glabel PreRender__11CAutomobileFv
   .L001531E0:
     /* 53360 001531E0 2D208002 */  daddu      $a0, $s4, $zero
     /* 53364 001531E4 02000524 */  addiu      $a1, $zero, 0x2
-    /* 53368 001531E8 5040050C */  jal        func_00150140
+    /* 53368 001531E8 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 5336C 001531EC 2D302002 */   daddu     $a2, $s1, $zero
     /* 53370 001531F0 2D208002 */  daddu      $a0, $s4, $zero
     /* 53374 001531F4 05000524 */  addiu      $a1, $zero, 0x5
-    /* 53378 001531F8 5040050C */  jal        func_00150140
+    /* 53378 001531F8 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 5337C 001531FC 2D302002 */   daddu     $a2, $s1, $zero
     /* 53380 00153200 2D208002 */  daddu      $a0, $s4, $zero
     /* 53384 00153204 04000524 */  addiu      $a1, $zero, 0x4
-    /* 53388 00153208 5040050C */  jal        func_00150140
+    /* 53388 00153208 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 5338C 0015320C 2D302002 */   daddu     $a2, $s1, $zero
     /* 53390 00153210 2D208002 */  daddu      $a0, $s4, $zero
     /* 53394 00153214 07000524 */  addiu      $a1, $zero, 0x7
-    /* 53398 00153218 5040050C */  jal        func_00150140
+    /* 53398 00153218 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 5339C 0015321C 2D302002 */   daddu     $a2, $s1, $zero
     /* 533A0 00153220 9406828E */  lw         $v0, 0x694($s4)
     /* 533A4 00153224 04004010 */  beqz       $v0, .L00153238
     /* 533A8 00153228 2D208002 */   daddu     $a0, $s4, $zero
     /* 533AC 0015322C 03000524 */  addiu      $a1, $zero, 0x3
-    /* 533B0 00153230 5040050C */  jal        func_00150140
+    /* 533B0 00153230 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 533B4 00153234 2D302002 */   daddu     $a2, $s1, $zero
   .L00153238:
     /* 533B8 00153238 A006828E */  lw         $v0, 0x6A0($s4)
     /* 533BC 0015323C 04004010 */  beqz       $v0, .L00153250
     /* 533C0 00153240 2D302002 */   daddu     $a2, $s1, $zero
     /* 533C4 00153244 2D208002 */  daddu      $a0, $s4, $zero
-    /* 533C8 00153248 5040050C */  jal        func_00150140
+    /* 533C8 00153248 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 533CC 0015324C 06000524 */   addiu     $a1, $zero, 0x6
   .L00153250:
     /* 533D0 00153250 22008386 */  lh         $v1, 0x22($s4)

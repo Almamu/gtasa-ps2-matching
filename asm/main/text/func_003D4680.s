@@ -110,14 +110,14 @@ glabel func_003D4680
     /* 2D4968 003D47E8 2DA04000 */  daddu      $s4, $v0, $zero
     /* 2D496C 003D47EC 04008012 */  beqz       $s4, .L003D4800
     /* 2D4970 003D47F0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2D4974 003D47F4 34550F0C */  jal        func_003D54D0
+    /* 2D4974 003D47F4 34550F0C */  jal        __ct__10FxSystem_cFv
     /* 2D4978 003D47F8 00000000 */   nop
     /* 2D497C 003D47FC 2DA04000 */  daddu      $s4, $v0, $zero
   .L003D4800:
     /* 2D4980 003D4800 2D284002 */  daddu      $a1, $s2, $zero
     /* 2D4984 003D4804 2D302002 */  daddu      $a2, $s1, $zero
     /* 2D4988 003D4808 2D380002 */  daddu      $a3, $s0, $zero
-    /* 2D498C 003D480C 10570F0C */  jal        func_003D5C40
+    /* 2D498C 003D480C 10570F0C */  jal        Init__10FxSystem_cFP12FxSystemBP_cP11RwMatrixTagP11RwMatrixTag
     /* 2D4990 003D4810 2D208002 */   daddu     $a0, $s4, $zero
     /* 2D4994 003D4814 0C006426 */  addiu      $a0, $s3, 0xC
     /* 2D4998 003D4818 DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c

@@ -103,7 +103,7 @@ glabel func_0022E7F0
     /* 12EAC0 0022E940 00000000 */   nop
     /* 12EAC4 0022E944 46004010 */  beqz       $v0, .L0022EA60
     /* 12EAC8 0022E948 2D202002 */   daddu     $a0, $s1, $zero
-    /* 12EACC 0022E94C 4806130C */  jal        func_004C1920
+    /* 12EACC 0022E94C 4806130C */  jal        ResetAlpha__11CTagManagerFP7CEntity
     /* 12EAD0 0022E950 00000000 */   nop
     /* 12EAD4 0022E954 42000010 */  b          .L0022EA60
     /* 12EAD8 0022E958 00000000 */   nop

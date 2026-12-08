@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 #include <new>
 #include "IplStore.h"
 // FAKEMATCH (#4829): Pad.h is read here only for its IL (Android's IplStore.cpp doesn't include it). With it, the unit

@@ -348,7 +348,7 @@ glabel func_001F0BF0
     /* F123C 001F10BC 030B0046 */  div.s      $f12, $f1, $f0
     /* F1240 001F10C0 00000000 */  nop
     /* F1244 001F10C4 0000A48E */  lw         $a0, 0x0($s5)
-    /* F1248 001F10C8 24C5070C */  jal        func_001F1490
+    /* F1248 001F10C8 24C5070C */  jal        InterpolateInfoForCar__17CVehicleRecordingFP8CVehicleP22CVehicleStateEachFramef
     /* F124C 001F10CC 2D286002 */   daddu     $a1, $s3, $zero
     /* F1250 001F10D0 0000A48E */  lw         $a0, 0x0($s5)
     /* F1254 001F10D4 06000224 */  addiu      $v0, $zero, 0x6

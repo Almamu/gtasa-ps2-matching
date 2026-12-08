@@ -116,7 +116,7 @@ glabel func_00197550
     /* 97860 001976E0 422B0346 */  mul.s      $f13, $f5, $f3
     /* 97864 001976E4 82130146 */  mul.s      $f14, $f2, $f1
     /* 97868 001976E8 00888244 */  mtc1       $v0, $f17
-    /* 9786C 001976EC 584D040C */  jal        func_00113560
+    /* 9786C 001976EC 584D040C */  jal        AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
     /* 97870 001976F0 C2130046 */   mul.s     $f15, $f2, $f0
     /* 97874 001976F4 9007228E */  lw         $v0, 0x790($s1)
     /* 97878 001976F8 1500412C */  sltiu      $at, $v0, 0x15
@@ -210,7 +210,7 @@ glabel func_00197550
     /* 979C0 00197840 422B0346 */  mul.s      $f13, $f5, $f3
     /* 979C4 00197844 82130146 */  mul.s      $f14, $f2, $f1
     /* 979C8 00197848 00888244 */  mtc1       $v0, $f17
-    /* 979CC 0019784C 584D040C */  jal        func_00113560
+    /* 979CC 0019784C 584D040C */  jal        AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
     /* 979D0 00197850 C2130046 */   mul.s     $f15, $f2, $f0
   .L00197854:
     /* 979D4 00197854 6C0C81C7 */  lwc1       $f1, %gp_rel(Rain__8CWeather)($gp)
@@ -218,7 +218,7 @@ glabel func_00197550
     /* 979DC 0019785C 36080046 */  c.le.s     $f1, $f0
     /* 979E0 00197860 11000145 */  bc1t       .L001978A8
     /* 979E4 00197864 00000000 */   nop
-    /* 979E8 00197868 2C1E0C0C */  jal        func_003078B0
+    /* 979E8 00197868 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 979EC 0019786C 00000000 */   nop
     /* 979F0 00197870 0D004014 */  bnez       $v0, .L001978A8
     /* 979F4 00197874 00000000 */   nop

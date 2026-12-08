@@ -238,7 +238,7 @@ glabel FireFixedMachineGuns__8CVehicleFv
     /* 3E30C 0013E18C 95000524 */  addiu      $a1, $zero, 0x95
     /* 3E310 0013E190 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 3E314 0013E194 1F000624 */  addiu      $a2, $zero, 0x1F
-    /* 3E318 0013E198 CC03160C */  jal        func_00580F30
+    /* 3E318 0013E198 CC03160C */  jal        ReportWeaponEvent__12CAudioEngineFi11eWeaponTypeP9CPhysical
     /* 3E31C 0013E19C 2D380002 */   daddu     $a3, $s0, $zero
     /* 3E320 0013E1A0 B3040392 */  lbu        $v1, 0x4B3($s0)
     /* 3E324 0013E1A4 FFFF6324 */  addiu      $v1, $v1, -0x1

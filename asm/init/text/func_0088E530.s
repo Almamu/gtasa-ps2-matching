@@ -161,7 +161,7 @@ glabel func_0088E530
     /* DEC 0088E76C 00000000 */   nop
     /* DF0 0088E770 A42B060C */  jal        Init__9CMessagesFv
     /* DF4 0088E774 00000000 */   nop
-    /* DF8 0088E778 7036060C */  jal        func_0018D9C0
+    /* DF8 0088E778 7036060C */  jal        ClearAllMessagesDisplayedByGame__9CMessagesFUc
     /* DFC 0088E77C 2D200000 */   daddu     $a0, $zero, $zero
     /* E00 0088E780 00C0070C */  jal        Init__17CVehicleRecordingFv
     /* E04 0088E784 00000000 */   nop

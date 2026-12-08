@@ -10,7 +10,7 @@
 nonmatching __nw__7CObjectFUi, 0x8
 
 glabel __nw__7CObjectFUi
-    /* B10C0 001B0F40 90D80608 */  j          func_001B6240
+    /* B10C0 001B0F40 90D80608 */  j          New__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
     /* B10C4 001B0F44 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
 endlabel __nw__7CObjectFUi
     /* B10C8 001B0F48 00000000 */  nop

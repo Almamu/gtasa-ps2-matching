@@ -144,7 +144,7 @@ glabel func_00401B60
     /* 301ED0 00401D50 01080046 */  sub.s      $f0, $f1, $f0
     /* 301ED4 00401D54 7800A4E7 */  swc1       $f4, 0x78($sp)
     /* 301ED8 00401D58 7400A2E7 */  swc1       $f2, 0x74($sp)
-    /* 301EDC 00401D5C 2C32090C */  jal        func_0024C8B0
+    /* 301EDC 00401D5C 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 301EE0 00401D60 7000A0E7 */   swc1      $f0, 0x70($sp)
   .L00401D64:
     /* 301EE4 00401D64 58076382 */  lb         $v1, 0x758($s3)

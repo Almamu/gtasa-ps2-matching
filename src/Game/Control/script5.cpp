@@ -95,8 +95,7 @@ void CRunningScript::DoDeatharrestCheck()
             while (StackDepth > 1)
                 StackDepth--;
 
-            StackDepth--;
-            PCPointer = PCStack[StackDepth];
+            PCPointer = PCStack[--StackDepth]; // indexed with the decremented value, not read back (0x30A988)
 
             CMessages::ClearSmallMessagesOnly();
 
@@ -577,8 +576,8 @@ void CTheScripts::CleanUpThisVehicle(CVehicle *pVehicle)
         if (pVehicle->GetVehicleCreatedBy() == MISSION_VEHICLE)
         {
             pVehicle->m_nVehicleFlags.bIsLocked = FALSE;
+            pVehicle->m_nPhysicalFlags.bCoorsFrozenByScript = FALSE;  // stored first on the PS2 (0x30B890)
             pVehicle->m_nPhysicalFlags.bInfiniteMass = FALSE;
-            pVehicle->m_nPhysicalFlags.bCoorsFrozenByScript = FALSE;
             CCarCtrl::RemoveFromInterestingVehicleList(pVehicle);
 
             CVehicleRecording::StopPlaybackRecordedCar(pVehicle);

@@ -56,7 +56,7 @@ glabel StopCurrentSpeech__23CAEPedSpeechAudioEntityFv
     /* 4619E4 00561864 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 4619E8 00561868 0300A310 */  beq        $a1, $v1, .L00561878
     /* 4619EC 0056186C 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 4619F0 00561870 0CB1150C */  jal        func_0056C430
+    /* 4619F0 00561870 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 4619F4 00561874 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
   .L00561878:
     /* 4619F8 00561878 FFFF0324 */  addiu      $v1, $zero, -0x1

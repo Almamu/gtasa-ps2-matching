@@ -281,9 +281,9 @@ glabel func_00896740
     /* 9188 00896B08 1400022E */  sltiu      $v0, $s0, 0x14
     /* 918C 00896B0C FAFF4014 */  bnez       $v0, .L00896AF8
     /* 9190 00896B10 04003126 */   addiu     $s1, $s1, 0x4
-    /* 9194 00896B14 7000113C */  lui        $s1, %hi(D_006FD1F0)
+    /* 9194 00896B14 7000113C */  lui        $s1, %hi(ScriptConnectLodsObjects__11CTheScripts)
     /* 9198 00896B18 2D800000 */  daddu      $s0, $zero, $zero
-    /* 919C 00896B1C F0D13126 */  addiu      $s1, $s1, %lo(D_006FD1F0)
+    /* 919C 00896B1C F0D13126 */  addiu      $s1, $s1, %lo(ScriptConnectLodsObjects__11CTheScripts)
   .L00896B20:
     /* 91A0 00896B20 2D202002 */  daddu      $a0, $s1, $zero
     /* 91A4 00896B24 AC3A220C */  jal        func_0088EAB0
@@ -292,9 +292,9 @@ glabel func_00896740
     /* 91B0 00896B30 0A00022E */  sltiu      $v0, $s0, 0xA
     /* 91B4 00896B34 FAFF4014 */  bnez       $v0, .L00896B20
     /* 91B8 00896B38 08003126 */   addiu     $s1, $s1, 0x8
-    /* 91BC 00896B3C 7000113C */  lui        $s1, %hi(D_006FD150)
+    /* 91BC 00896B3C 7000113C */  lui        $s1, %hi(ScriptAttachedAnimGroups__11CTheScripts)
     /* 91C0 00896B40 2D800000 */  daddu      $s0, $zero, $zero
-    /* 91C4 00896B44 50D13126 */  addiu      $s1, $s1, %lo(D_006FD150)
+    /* 91C4 00896B44 50D13126 */  addiu      $s1, $s1, %lo(ScriptAttachedAnimGroups__11CTheScripts)
   .L00896B48:
     /* 91C8 00896B48 2D202002 */  daddu      $a0, $s1, $zero
     /* 91CC 00896B4C AC3A220C */  jal        func_0088EAB0
@@ -358,7 +358,7 @@ glabel func_00896740
     /* 92A4 00896C24 AC3A220C */  jal        func_0088EAB0
     /* 92A8 00896C28 02000524 */   addiu     $a1, $zero, 0x2
     /* 92AC 00896C2C 7C00A597 */  lhu        $a1, 0x7C($sp)
-    /* 92B0 00896C30 28E7070C */  jal        func_001F9CA0
+    /* 92B0 00896C30 28E7070C */  jal        StartNewScript__11CTheScriptsFPUcUs
     /* 92B4 00896C34 2D200000 */   daddu     $a0, $zero, $zero
     /* 92B8 00896C38 0000538C */  lw         $s3, 0x0($v0)
     /* 92BC 00896C3C 2D884000 */  daddu      $s1, $v0, $zero

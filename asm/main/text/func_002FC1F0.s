@@ -39,7 +39,7 @@ glabel func_002FC1F0
     /* 1FC3D8 002FC258 600F8293 */  lbu        $v0, %gp_rel(D_0066C150)($gp)
     /* 1FC3DC 002FC25C 30004014 */  bnez       $v0, .L002FC320
     /* 1FC3E0 002FC260 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1FC3E4 002FC264 0C24090C */  jal        func_00249030
+    /* 1FC3E4 002FC264 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 1FC3E8 002FC268 00000000 */   nop
     /* 1FC3EC 002FC26C 00088244 */  mtc1       $v0, $f1
     /* 1FC3F0 002FC270 2D200002 */  daddu      $a0, $s0, $zero
@@ -89,7 +89,7 @@ glabel func_002FC1F0
     /* 1FC498 002FC318 F40922AE */   sw        $v0, 0x9F4($s1)
     /* 1FC49C 002FC31C 00000000 */  nop
   .L002FC320:
-    /* 1FC4A0 002FC320 0C24090C */  jal        func_00249030
+    /* 1FC4A0 002FC320 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 1FC4A4 002FC324 2D200002 */   daddu     $a0, $s0, $zero
     /* 1FC4A8 002FC328 00088244 */  mtc1       $v0, $f1
     /* 1FC4AC 002FC32C 2D200002 */  daddu      $a0, $s0, $zero

@@ -360,7 +360,7 @@ glabel func_0013CD70
     /* 3D3E4 0013D264 4B000010 */  b          .L0013D394
     /* 3D3E8 0013D268 100083AE */   sw        $v1, 0x10($s4)
   .L0013D26C:
-    /* 3D3EC 0013D26C 9C04050C */  jal        func_00141270
+    /* 3D3EC 0013D26C 9C04050C */  jal        GetWeaponReloadTime__11CWeaponInfoFv
     /* 3D3F0 0013D270 00000000 */   nop
     /* 3D3F4 0013D274 1000848E */  lw         $a0, 0x10($s4)
     /* 3D3F8 0013D278 A7046392 */  lbu        $v1, 0x4A7($s3)

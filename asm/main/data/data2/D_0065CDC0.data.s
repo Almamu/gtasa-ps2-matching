@@ -33,7 +33,7 @@ dlabel __vt__13CMonsterTruck
     /* 55CF9C 0065CE1C C0EA1500 */ .word func_0015EAC0
     /* 55CFA0 0065CE20 B09F3C00 */ .word ProcessEntityCollision__13CMonsterTruckFP7CEntityP9CColPoint
     /* 55CFA4 0065CE24 90963C00 */ .word ProcessControlCollisionCheck__13CMonsterTruckFb
-    /* 55CFA8 0065CE28 70511500 */ .word func_00155170
+    /* 55CFA8 0065CE28 70511500 */ .word ProcessControlInputs__11CAutomobileFUc
     /* 55CFAC 0065CE2C 704E1400 */ .word func_00144E70
     /* 55CFB0 0065CE30 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55CFB4 0065CE34 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb

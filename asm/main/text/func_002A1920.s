@@ -61,7 +61,7 @@ glabel func_002A1920
     /* 1A1B54 002A19D4 05000624 */  addiu      $a2, $zero, 0x5
     /* 1A1B58 002A19D8 2D380000 */  daddu      $a3, $zero, $zero
     /* 1A1B5C 002A19DC 5000A0AF */  sw         $zero, 0x50($sp)
-    /* 1A1B60 002A19E0 F077060C */  jal        func_0019DFC0
+    /* 1A1B60 002A19E0 F077060C */  jal        GetTransformedBonePosition__4CPedFR5RwV3dUib
     /* 1A1B64 002A19E4 5400A0AF */   sw        $zero, 0x54($sp)
     /* 1A1B68 002A19E8 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 1A1B6C 002A19EC 2D200002 */   daddu     $a0, $s0, $zero

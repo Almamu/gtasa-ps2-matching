@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 #include <new>
 // an audio header first, as Android's file has AudioEngine.h first: the original holds every constructor that inlines
 // CAESound() to the end (the six entity constructors at 507450-5075b0, after ResumeAllSounds, then CAudioEngine()).
@@ -71,7 +73,7 @@ void CAudioEngine::Service()
     AERadioTrackManager.Service(TrackPlayTime);
 
     if (FindPlayerPed(0))
-        m_pGlobalWeaponAudioEntity->ServiceAmbientGunFire();
+        CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire();
 
     m_CollisionAudioEntity.Service();
 
@@ -110,31 +112,11 @@ Bool8 CAudioEngine::IsLoadingTuneActive()
     return m_FrontendAudioEntity.IsLoadingTuneActive();
 }
 
+// the PS2's doesn't announce the loading tune's end nor wait for the banks (0x580AC0)
 void CAudioEngine::InitialisePostLoading()
 {
-    m_FrontendAudioEntity.AddAudioEvent(AUDIO_EVENT_FRONTEND_LOADING_TUNE_STOP, 0.0f, 1.0f);
-    AudioEngine.Service();
-
     m_CollisionAudioEntity.InitialisePostLoading();
-
-    m_pGlobalWeaponAudioEntity = new CAEGlobalWeaponAudioEntity;
-    m_pGlobalWeaponAudioEntity->Initialise();
-
-    while (!(AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_BULLET_HITS, SND_BANK_SLOT_BULLET_HITS) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_VEHICLE_GEN, SND_BANK_SLOT_VEHICLE_GEN) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_FEET_GENERIC, SND_BANK_SLOT_FOOTSTEPS_GENERIC) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_FRONTEND_GAME, SND_BANK_SLOT_FRONTEND_GAME) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_EXPLOSIONS, SND_BANK_SLOT_EXPLOSIONS) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_WEAPONS, SND_BANK_SLOT_WEAPON_GEN) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_DOORS, SND_BANK_SLOT_DOORS) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_RAIN, SND_BANK_SLOT_WEATHER) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_HORN, SND_BANK_SLOT_HORN_AND_SIREN) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_SWIMMING, SND_BANK_SLOT_SWIMMING) &&
-             AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_APACHE_D, SND_BANK_SLOT_COP_HELI)))
-    {
-        AEAudioHardware.Service();
-    }
+    m_GlobalWeaponAudioEntity.Initialise();
 }
 
 void CAudioEngine::Reset()
@@ -177,8 +159,7 @@ void CAudioEngine::Reset()
 
     m_ScriptAudioEntity.Reset();
 
-    if (m_pGlobalWeaponAudioEntity)
-        m_pGlobalWeaponAudioEntity->Reset();
+    m_GlobalWeaponAudioEntity.Reset();
 
     CAEWeatherAudioEntity::StaticReset();
 
@@ -248,7 +229,6 @@ void CAudioEngine::Shutdown()
 
     CAEPedSpeechAudioEntity::Reset();
 
-    delete m_pGlobalWeaponAudioEntity;
 
     AESoundManager.Reset();
     AESoundManager.Terminate();
@@ -341,7 +321,7 @@ void CAudioEngine::ReportWaterSplash(CVector vPosition, float fForcedVolumeOffse
 
 void CAudioEngine::ReportWeaponEvent(tAudioEvent AudioEvent, eWeaponType WeaponType, CPhysical *pParentPhysical)
 {
-    m_pGlobalWeaponAudioEntity->AddAudioEvent(AudioEvent, WeaponType, pParentPhysical);
+    m_GlobalWeaponAudioEntity.AddAudioEvent(AudioEvent, WeaponType, pParentPhysical);
 }
 
 void CAudioEngine::ReportDoorMovement(CPhysical *pDoor)

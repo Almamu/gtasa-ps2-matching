@@ -370,7 +370,7 @@ glabel func_0050DD40
     /* 40E3E4 0050E264 2D204000 */  daddu      $a0, $v0, $zero
     /* 40E3E8 0050E268 03008010 */  beqz       $a0, .L0050E278
     /* 40E3EC 0050E26C 88130524 */   addiu     $a1, $zero, 0x1388
-    /* 40E3F0 0050E270 D82F060C */  jal        func_0018BF60
+    /* 40E3F0 0050E270 D82F060C */  jal        AddBigMessageQ__9CMessagesFPcUiUs
     /* 40E3F4 0050E274 04000624 */   addiu     $a2, $zero, 0x4
   .L0050E278:
     /* 40E3F8 0050E278 FC15838F */  lw         $v1, %gp_rel(D_0066C7EC)($gp)

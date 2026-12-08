@@ -10,7 +10,7 @@
 nonmatching func_003FE180, 0x8
 
 glabel func_003FE180
-    /* 2FE300 003FE180 C4F30F08 */  j          func_003FCF10
+    /* 2FE300 003FE180 C4F30F08 */  j          MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
     /* 2FE304 003FE184 00000000 */   nop
 endlabel func_003FE180
     /* 2FE308 003FE188 00000000 */  nop

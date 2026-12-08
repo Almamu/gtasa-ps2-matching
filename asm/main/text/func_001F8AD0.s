@@ -42,9 +42,9 @@ glabel func_001F8AD0
     /* F8CC0 001F8B40 5CE6070C */  jal        WipeLocalVariableMemoryForMissionScript__11CTheScriptsFv
     /* F8CC4 001F8B44 00000000 */   nop
     /* F8CC8 001F8B48 6B00113C */  lui        $s1, %hi(ScriptsArray__11CTheScripts)
-    /* F8CCC 001F8B4C 1C0480AF */  sw         $zero, %gp_rel(D_0066B60C)($gp)
+    /* F8CCC 001F8B4C 1C0480AF */  sw         $zero, %gp_rel(pIdleScripts__11CTheScripts)($gp)
     /* F8CD0 001F8B50 2D800000 */  daddu      $s0, $zero, $zero
-    /* F8CD4 001F8B54 180480AF */  sw         $zero, %gp_rel(D_0066B608)($gp)
+    /* F8CD4 001F8B54 180480AF */  sw         $zero, %gp_rel(pActiveScripts__11CTheScripts)($gp)
     /* F8CD8 001F8B58 F0CC3126 */  addiu      $s1, $s1, %lo(ScriptsArray__11CTheScripts)
     /* F8CDC 001F8B5C 00000000 */  nop
   .L001F8B60:
@@ -52,7 +52,7 @@ glabel func_001F8AD0
     /* F8CE4 001F8B64 2D202002 */   daddu     $a0, $s1, $zero
     /* F8CE8 001F8B68 2D202002 */  daddu      $a0, $s1, $zero
     /* F8CEC 001F8B6C F4E6070C */  jal        AddScriptToList__14CRunningScriptFPP14CRunningScript
-    /* F8CF0 001F8B70 1C048527 */   addiu     $a1, $gp, %gp_rel(D_0066B60C)
+    /* F8CF0 001F8B70 1C048527 */   addiu     $a1, $gp, %gp_rel(pIdleScripts__11CTheScripts)
     /* F8CF4 001F8B74 01001026 */  addiu      $s0, $s0, 0x1
     /* F8CF8 001F8B78 6000022A */  slti       $v0, $s0, 0x60
     /* F8CFC 001F8B7C F8FF4014 */  bnez       $v0, .L001F8B60
@@ -289,7 +289,7 @@ glabel func_001F8AD0
     /* F9070 001F8EF0 00000000 */   nop
     /* F9074 001F8EF4 01000224 */  addiu      $v0, $zero, 0x1
     /* F9078 001F8EF8 7000043C */  lui        $a0, %hi(D_006FD240)
-    /* F907C 001F8EFC 700480A3 */  sb         $zero, %gp_rel(D_0066B660)($gp)
+    /* F907C 001F8EFC 700480A3 */  sb         $zero, %gp_rel(bAlreadyRunningAMissionScript__11CTheScripts)($gp)
     /* F9080 001F8F00 2D180000 */  daddu      $v1, $zero, $zero
     /* F9084 001F8F04 580482A3 */  sb         $v0, %gp_rel(D_0066B648)($gp)
     /* F9088 001F8F08 40D28424 */  addiu      $a0, $a0, %lo(D_006FD240)
@@ -315,9 +315,9 @@ glabel func_001F8AD0
     /* F90D4 001F8F54 6C0480AF */   sw        $zero, %gp_rel(D_0066B65C)($gp)
     /* F90D8 001F8F58 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
     /* F90DC 001F8F5C 04004014 */  bnez       $v0, .L001F8F70
-    /* F90E0 001F8F60 6F00043C */   lui       $a0, %hi(D_006F59A0)
+    /* F90E0 001F8F60 6F00043C */   lui       $a0, %hi(StreamedScripts__11CTheScripts)
     /* F90E4 001F8F64 C803140C */  jal        func_00500F20
-    /* F90E8 001F8F68 A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
+    /* F90E8 001F8F68 A0598424 */   addiu     $a0, $a0, %lo(StreamedScripts__11CTheScripts)
     /* F90EC 001F8F6C 00000000 */  nop
   .L001F8F70:
     /* F90F0 001F8F70 01000324 */  addiu      $v1, $zero, 0x1
@@ -626,9 +626,9 @@ glabel func_001F8AD0
     /* F9588 001F9408 00000000 */   nop
     /* F958C 001F940C A83F130C */  jal        ClearAllVehicleModelsBlockedByScript__11CTheScriptsFv
     /* F9590 001F9410 00000000 */   nop
-    /* F9594 001F9414 7405140C */  jal        func_005015D0
+    /* F9594 001F9414 7405140C */  jal        InitialiseAllConnectLodObjects__11CTheScriptsFv
     /* F9598 001F9418 00000000 */   nop
-    /* F959C 001F941C B08D140C */  jal        func_005236C0
+    /* F959C 001F941C B08D140C */  jal        InitialiseSpecialAnimGroupsAttachedToCharModels__11CTheScriptsFv
     /* F95A0 001F9420 00000000 */   nop
     /* F95A4 001F9424 7000053C */  lui        $a1, %hi(ScriptEffectSystemArray__11CTheScripts)
     /* F95A8 001F9428 2D200000 */  daddu      $a0, $zero, $zero

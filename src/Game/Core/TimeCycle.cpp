@@ -468,20 +468,6 @@ float CTimeCycle::GetAmbientBlue_Obj()
     return m_CurrentColours.m_fAmbientBlue_Obj;
 }
 
-// These three go by the member each reads, red first: this binary's labels have them as green, blue and red
-float CTimeCycle::GetAmbientRed_BeforeBrightness()
-{
-    return m_CurrentColours.m_fAmbientRed_BeforeBrightness * gfLaRiotsLightMult;
-}
-float CTimeCycle::GetAmbientGreen_BeforeBrightness()
-{
-    return m_CurrentColours.m_fAmbientGreen_BeforeBrightness * gfLaRiotsLightMult;
-}
-float CTimeCycle::GetAmbientBlue_BeforeBrightness()
-{
-    return m_CurrentColours.m_fAmbientBlue_BeforeBrightness * gfLaRiotsLightMult;
-}
-
 
 // cl only emits the inline copy of CClock::GetGameClockSeconds (55f460) for this function (2026-11-11-1551).
 // The underwater colours' sky and ambient members are multiplied by DarknessMult, a constant 1.0f that Android's text
@@ -838,10 +824,6 @@ void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
         InterpValInt(bhg, 1.0f - CWeather::UnderWaterness, GetFogGreen(), CWeather::UnderWaterness);
     m_BelowHorizonGrey.blue =
         InterpValInt(bhg, 1.0f - CWeather::UnderWaterness, GetFogBlue(), CWeather::UnderWaterness);
-
-    pResult->m_fAmbientRed_BeforeBrightness = pResult->m_fAmbientRed;
-    pResult->m_fAmbientGreen_BeforeBrightness = pResult->m_fAmbientGreen;
-    pResult->m_fAmbientBlue_BeforeBrightness = pResult->m_fAmbientBlue;
 
     float AmbientMult = 1.0f;
     float brightnessSetting = FrontEndMenuManager.m_field3c;

@@ -109,7 +109,7 @@ glabel func_002449A0
     /* 144C7C 00244AFC 1800538E */   lw        $s3, 0x18($s2)
     /* 144C80 00244B00 1C00528C */  lw         $s2, 0x1C($v0)
     /* 144C84 00244B04 1800548E */  lw         $s4, 0x18($s2)
-    /* 144C88 00244B08 F403040C */  jal        func_00100FD0
+    /* 144C88 00244B08 F403040C */  jal        MoveMemory__10CMemoryMgrFPv
     /* 144C8C 00244B0C 2D208002 */   daddu     $a0, $s4, $zero
     /* 144C90 00244B10 1D005410 */  beq        $v0, $s4, .L00244B88
     /* 144C94 00244B14 00000000 */   nop
@@ -231,7 +231,7 @@ glabel func_002449A0
     /* 144E24 00244CA4 1800538E */   lw        $s3, 0x18($s2)
     /* 144E28 00244CA8 1C00528C */  lw         $s2, 0x1C($v0)
     /* 144E2C 00244CAC 1800548E */  lw         $s4, 0x18($s2)
-    /* 144E30 00244CB0 F403040C */  jal        func_00100FD0
+    /* 144E30 00244CB0 F403040C */  jal        MoveMemory__10CMemoryMgrFPv
     /* 144E34 00244CB4 2D208002 */   daddu     $a0, $s4, $zero
     /* 144E38 00244CB8 1D005410 */  beq        $v0, $s4, .L00244D30
     /* 144E3C 00244CBC 00000000 */   nop
@@ -375,7 +375,7 @@ glabel func_002449A0
   .L00244E98:
     /* 145018 00244E98 F5FF8010 */  beqz       $a0, .L00244E70
     /* 14501C 00244E9C 00000000 */   nop
-    /* 145020 00244EA0 0833040C */  jal        func_0010CC20
+    /* 145020 00244EA0 0833040C */  jal        MoveMemory__19CAnimBlendHierarchyFv
     /* 145024 00244EA4 8C0785AF */   sw        $a1, %gp_rel(D_0066B97C)($gp)
     /* 145028 00244EA8 5000BFDF */  ld         $ra, 0x50($sp)
     /* 14502C 00244EAC 4000B47B */  lq         $s4, 0x40($sp)

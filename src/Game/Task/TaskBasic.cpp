@@ -1666,11 +1666,12 @@ CTask *CTaskComplexSunbathe::CreateFirstSubTask(CPed *pPed)
 
     if (m_bStartStanding && bShouldLoadSunbatheAnims)
     {
-        if (!m_pTowel && m_pSunbatheAnimBlock->m_loaded)
+        // PS2: the pause first (41d790-41d7ac), the start after it
+        if (m_pTowel || !m_pSunbatheAnimBlock->m_loaded)
         {
-            return CreateSubTask(CTaskTypes::TASK_SIMPLE_START_SUNBATHING, pPed);
+            return CreateSubTask(CTaskTypes::TASK_SIMPLE_PAUSE, pPed);
         }
-        return CreateSubTask(CTaskTypes::TASK_SIMPLE_PAUSE, pPed);
+        return CreateSubTask(CTaskTypes::TASK_SIMPLE_START_SUNBATHING, pPed);
     }
 
     if (!bShouldLoadSunbatheAnims && !m_pBeachAnimBlock->m_loaded)
@@ -2431,7 +2432,7 @@ CTask *CTaskComplexBeInGroup::CreateNextSubTask(CPed *pPed)
 CTask *CTaskComplexBeInGroup::CreateFirstSubTask(CPed *pPed)
 {
     m_pPed = pPed;
-    REGREF(pPed, (CEntity **)&m_pPed);
+    REGREF(m_pPed, (CEntity **)&m_pPed);  // PS2: the member is read back (41f82c)
     CPedGroupIntelligence *pGroupIntelligence = CPedGroups::ms_groups[m_iGroupID].GetGroupIntelligence();
     const CTask *pTask = pGroupIntelligence->GetTaskMain(pPed);
     if (pTask)
@@ -3700,8 +3701,11 @@ CTask *CTaskComplexUseMobilePhone::CreateNextSubTask(CPed *pPed)
     switch (m_pSubTask->GetTaskType())
     {
     case CTaskTypes::TASK_SIMPLE_PHONE_IN:
-        if (m_iDuration >= 0)
-            m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iDuration);
+        {
+            const int iTime = m_iDuration;  // PS2: read once
+            if (iTime >= 0)
+                m_timer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+        }
         pNextSubTask = new CTaskSimpleRunAnim(ANIM_STD_PED, ANIM_STD_PHONE_TALK, 4.0f,
                                               CTaskTypes::TASK_SIMPLE_PHONE_TALK, "PhoneChat", false);
         break;

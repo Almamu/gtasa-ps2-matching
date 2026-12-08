@@ -69,7 +69,7 @@ dlabel __vt__6CTrain
     /* 55C72C 0065C5AC 00BE1600 */ .word func_0016BE00
     /* 55C730 0065C5B0 90BF1600 */ .word func_0016BF90
     /* 55C734 0065C5B4 50851700 */ .word GetTowHitchPos__8CVehicleFR7CVectorbP8CVehicle
-    /* 55C738 0065C5B8 F0851700 */ .word func_001785F0
+    /* 55C738 0065C5B8 F0851700 */ .word GetTowBarPos__8CVehicleFR7CVectorbP8CVehicle
     /* 55C73C 0065C5BC D0A11500 */ .word func_0015A1D0
     /* 55C740 0065C5C0 E0231600 */ .word func_001623E0
     /* 55C744 0065C5C4 30901700 */ .word FindWheelWidth__8CVehicleFb

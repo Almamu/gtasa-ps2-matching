@@ -57,45 +57,45 @@ glabel func_00580AF0
     /* 480D18 00580B98 9405160C */  jal        func_00581650
     /* 480D1C 00580B9C 01000524 */   addiu     $a1, $zero, 0x1
     /* 480D20 00580BA0 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
-    /* 480D24 00580BA4 2451160C */  jal        func_00594490
+    /* 480D24 00580BA4 2451160C */  jal        StopSpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFv
     /* 480D28 00580BA8 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 480D2C 00580BAC 20000010 */  b          .L00580C30
     /* 480D30 00580BB0 00000000 */   nop
     /* 480D34 00580BB4 00000000 */  nop
   .L00580BB8:
-    /* 480D38 00580BB8 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 480D38 00580BB8 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 480D3C 00580BBC CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
-    /* 480D40 00580BC0 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 480D40 00580BC0 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 480D44 00580BC4 1A004010 */  beqz       $v0, .L00580C30
-    /* 480D48 00580BC8 8800043C */   lui       $a0, %hi(D_00880360)
+    /* 480D48 00580BC8 8800043C */   lui       $a0, %hi(AECutsceneTrackManager)
     /* 480D4C 00580BCC C066150C */  jal        StopCutsceneTrack__23CAECutsceneTrackManagerFv
-    /* 480D50 00580BD0 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
-    /* 480D54 00580BD4 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 480D50 00580BD0 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
+    /* 480D54 00580BD4 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 480D58 00580BD8 CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
-    /* 480D5C 00580BDC 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 480D5C 00580BDC 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 480D60 00580BE0 13004010 */  beqz       $v0, .L00580C30
     /* 480D64 00580BE4 00000000 */   nop
   .L00580BE8:
     /* 480D68 00580BE8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 480D6C 00580BEC F05E150C */  jal        func_00557BC0
     /* 480D70 00580BF0 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
-    /* 480D74 00580BF4 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 480D74 00580BF4 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 480D78 00580BF8 2D284000 */  daddu      $a1, $v0, $zero
     /* 480D7C 00580BFC 3466150C */  jal        func_005598D0
-    /* 480D80 00580C00 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 480D80 00580C00 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 480D84 00580C04 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 480D88 00580C08 B85D150C */  jal        func_005576E0
     /* 480D8C 00580C0C 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 480D90 00580C10 46F2140C */  jal        DelayThread
     /* 480D94 00580C14 E8030424 */   addiu     $a0, $zero, 0x3E8
-    /* 480D98 00580C18 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 480D98 00580C18 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 480D9C 00580C1C CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
-    /* 480DA0 00580C20 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 480DA0 00580C20 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 480DA4 00580C24 F0FF4014 */  bnez       $v0, .L00580BE8
     /* 480DA8 00580C28 00000000 */   nop
     /* 480DAC 00580C2C 00000000 */  nop
   .L00580C30:
-    /* 480DB0 00580C30 540D160C */  jal        func_00583550
+    /* 480DB0 00580C30 540D160C */  jal        Reset__23CAECollisionAudioEntityFv
     /* 480DB4 00580C34 D8040426 */   addiu     $a0, $s0, 0x4D8
     /* 480DB8 00580C38 8800043C */  lui        $a0, %hi(AERadioTrackManager)
     /* 480DBC 00580C3C 5493150C */  jal        func_00564D50
@@ -117,7 +117,7 @@ glabel func_00580AF0
     /* 480DFC 00580C7C 23000524 */   addiu     $a1, $zero, 0x23
     /* 480E00 00580C80 7C67150C */  jal        Reset__22CAEFrontendAudioEntityFv
     /* 480E04 00580C84 B4000426 */   addiu     $a0, $s0, 0xB4
-    /* 480E08 00580C88 D038160C */  jal        func_0058E340
+    /* 480E08 00580C88 D038160C */  jal        Reset__20CAEScriptAudioEntityFv
     /* 480E0C 00580C8C AC020426 */   addiu     $a0, $s0, 0x2AC
     /* 480E10 00580C90 4862160C */  jal        StaticReset__21CAEWeatherAudioEntityFv
     /* 480E14 00580C94 00000000 */   nop
@@ -126,7 +126,7 @@ glabel func_00580AF0
     /* 480E20 00580CA0 6C81160C */  jal        Reset__27CAEPoliceScannerAudioEntityFv
     /* 480E24 00580CA4 00000000 */   nop
     /* 480E28 00580CA8 8800043C */  lui        $a0, %hi(AESoundManager)
-    /* 480E2C 00580CAC 6CA9150C */  jal        func_0056A5B0
+    /* 480E2C 00580CAC 6CA9150C */  jal        Reset__15CAESoundManagerFv
     /* 480E30 00580CB0 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 480E34 00580CB4 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 480E38 00580CB8 B8A9150C */  jal        Service__15CAESoundManagerFv

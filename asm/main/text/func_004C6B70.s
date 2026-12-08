@@ -288,7 +288,7 @@ glabel func_004C6B70
     /* 3C7104 004C6F84 C6D30046 */  mov.s      $f15, $f26
     /* 3C7108 004C6F88 86CB0046 */  mov.s      $f14, $f25
     /* 3C710C 004C6F8C 46C30046 */  mov.s      $f13, $f24
-    /* 3C7110 004C6F90 584D040C */  jal        func_00113560
+    /* 3C7110 004C6F90 584D040C */  jal        AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
     /* 3C7114 004C6F94 06BB0046 */   mov.s     $f12, $f23
     /* 3C7118 004C6F98 A000A0AF */  sw         $zero, 0xA0($sp)
     /* 3C711C 004C6F9C 000000AE */  sw         $zero, 0x0($s0)
@@ -337,7 +337,7 @@ glabel func_004C6B70
     /* 3C71C8 004C7048 00001646 */  add.s      $f0, $f0, $f22
     /* 3C71CC 004C704C 000020E6 */  swc1       $f0, 0x0($s1)
     /* 3C71D0 004C7050 3001858F */  lw         $a1, %gp_rel(gpBloodPoolTex)($gp)
-    /* 3C71D4 004C7054 584D040C */  jal        func_00113560
+    /* 3C71D4 004C7054 584D040C */  jal        AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
     /* 3C71D8 004C7058 C6D30046 */   mov.s     $f15, $f26
     /* 3C71DC 004C705C 9007438E */  lw         $v1, 0x790($s2)
     /* 3C71E0 004C7060 2900612C */  sltiu      $at, $v1, 0x29

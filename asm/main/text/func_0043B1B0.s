@@ -64,7 +64,7 @@ glabel func_0043B1B0
     /* 33B3E4 0043B264 0C00238E */  lw         $v1, 0xC($s1)
     /* 33B3E8 0043B268 05006014 */  bnez       $v1, .L0043B280
     /* 33B3EC 0043B26C 00000000 */   nop
-    /* 33B3F0 0043B270 28ED100C */  jal        func_0043B4A0
+    /* 33B3F0 0043B270 28ED100C */  jal        StartAnim__30CTaskSimpleCarSlowBeDraggedOutFPC4CPed
     /* 33B3F4 0043B274 00000000 */   nop
     /* 33B3F8 0043B278 24000010 */  b          .L0043B30C
     /* 33B3FC 0043B27C 2D100000 */   daddu     $v0, $zero, $zero

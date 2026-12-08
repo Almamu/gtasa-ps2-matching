@@ -108,7 +108,7 @@ glabel func_00158A10
     /* 58D0C 00158B8C 91000524 */  addiu      $a1, $zero, 0x91
     /* 58D10 00158B90 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
     /* 58D14 00158B94 26000624 */  addiu      $a2, $zero, 0x26
-    /* 58D18 00158B98 CC03160C */  jal        func_00580F30
+    /* 58D18 00158B98 CC03160C */  jal        ReportWeaponEvent__12CAudioEngineFi11eWeaponTypeP9CPhysical
     /* 58D1C 00158B9C 2D382002 */   daddu     $a3, $s1, $zero
     /* 58D20 00158BA0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 58D24 00158BA4 50020010 */  b          .L001594E8
@@ -591,7 +591,7 @@ glabel func_00158A10
     /* 59440 001592C0 02180046 */  mul.s      $f0, $f3, $f0
     /* 59444 001592C4 F000A2E7 */  swc1       $f2, 0xF0($sp)
     /* 59448 001592C8 EC00A1E7 */  swc1       $f1, 0xEC($sp)
-    /* 5944C 001592CC 2C32090C */  jal        func_0024C8B0
+    /* 5944C 001592CC 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 59450 001592D0 E800A0E7 */   swc1      $f0, 0xE8($sp)
     /* 59454 001592D4 F801A5C7 */  lwc1       $f5, 0x1F8($sp)
     /* 59458 001592D8 7042023C */  lui        $v0, (0x42700000 >> 16)

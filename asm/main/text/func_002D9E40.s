@@ -1390,7 +1390,7 @@ glabel func_002D9E40
     /* 1DB2E8 002DB168 DC05422C */  sltiu      $v0, $v0, 0x5DC
     /* 1DB2EC 002DB16C 06004014 */  bnez       $v0, .L002DB188
     /* 1DB2F0 002DB170 00000000 */   nop
-    /* 1DB2F4 002DB174 70820B0C */  jal        func_002E09C0
+    /* 1DB2F4 002DB174 70820B0C */  jal        PlayerCanPickUpThisWeaponTypeAtThisMoment__8CPickupsF11eWeaponType
     /* 1DB2F8 002DB178 2D200002 */   daddu     $a0, $s0, $zero
     /* 1DB2FC 002DB17C 82004014 */  bnez       $v0, .L002DB388
     /* 1DB300 002DB180 00000000 */   nop
@@ -1433,7 +1433,7 @@ glabel func_002D9E40
     /* 1DB388 002DB208 3CF3040C */  jal        Reload__7CWeaponFP4CPed
     /* 1DB38C 002DB20C E0054424 */   addiu     $a0, $v0, 0x5E0
   .L002DB210:
-    /* 1DB390 002DB210 70820B0C */  jal        func_002E09C0
+    /* 1DB390 002DB210 70820B0C */  jal        PlayerCanPickUpThisWeaponTypeAtThisMoment__8CPickupsF11eWeaponType
     /* 1DB394 002DB214 2D200002 */   daddu     $a0, $s0, $zero
     /* 1DB398 002DB218 03004014 */  bnez       $v0, .L002DB228
     /* 1DB39C 002DB21C 00000000 */   nop

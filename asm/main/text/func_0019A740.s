@@ -189,7 +189,7 @@ glabel PreRenderAfterTest__4CPedFv
     /* 9AB64 0019A9E4 30004424 */  addiu      $a0, $v0, 0x30
   .L0019A9E8:
     /* 9AB68 0019A9E8 6C01A527 */  addiu      $a1, $sp, 0x16C
-    /* 9AB6C 0019A9EC 9C7B0E0C */  jal        func_0039EE70
+    /* 9AB6C 0019A9EC 9C7B0E0C */  jal        FindWindModifier__14CWindModifiersF7CVectorPfPf
     /* 9AB70 0019A9F0 2D30A000 */   daddu     $a2, $a1, $zero
     /* 9AB74 0019A9F4 06004010 */  beqz       $v0, .L0019AA10
     /* 9AB78 0019A9F8 00000000 */   nop
@@ -868,7 +868,7 @@ glabel PreRenderAfterTest__4CPedFv
     /* 9B5B4 0019B434 34080046 */  c.lt.s     $f1, $f0
     /* 9B5B8 0019B438 DE000045 */  bc1f       .L0019B7B4
     /* 9B5BC 0019B43C 00000000 */   nop
-    /* 9B5C0 0019B440 2C1E0C0C */  jal        func_003078B0
+    /* 9B5C0 0019B440 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 9B5C4 0019B444 00000000 */   nop
     /* 9B5C8 0019B448 DA004014 */  bnez       $v0, .L0019B7B4
     /* 9B5CC 0019B44C 00000000 */   nop

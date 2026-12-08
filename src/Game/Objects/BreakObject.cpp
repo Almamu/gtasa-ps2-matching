@@ -307,7 +307,7 @@ void BreakObject_c::SetGroupData(RwMatrix *objMat, RwV3d *vel, float error)
         {
             m_groups[j].m_vel = *vel;
 
-            if (error != 0.0f)
+            if (error)  // the PS2 tests it as a bool (c.eq.s error, 0 at 0x4a0ec0)
             {
                 m_groups[j].m_vel.x += CGeneral::GetRandomNumberInRange(-error, error);
                 m_groups[j].m_vel.y += CGeneral::GetRandomNumberInRange(-error, error);

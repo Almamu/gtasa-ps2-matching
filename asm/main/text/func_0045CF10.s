@@ -17,7 +17,7 @@ glabel func_0045CF10
     /* 35D0A0 0045CF20 FE170200 */  dsrl32     $v0, $v0, 31
     /* 35D0A4 0045CF24 03004010 */  beqz       $v0, .L0045CF34
     /* 35D0A8 0045CF28 01000224 */   addiu     $v0, $zero, 0x1
-    /* 35D0AC 0045CF2C C4F30F0C */  jal        func_003FCF10
+    /* 35D0AC 0045CF2C C4F30F0C */  jal        MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
     /* 35D0B0 0045CF30 00000000 */   nop
   .L0045CF34:
     /* 35D0B4 0045CF34 0000BFDF */  ld         $ra, 0x0($sp)

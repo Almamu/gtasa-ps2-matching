@@ -82,7 +82,7 @@ glabel func_00103450
     /* 36D4 00103554 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 36D8 00103558 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 36DC 0010355C 00008244 */  mtc1       $v0, $f0
-    /* 36E0 00103560 3818040C */  jal        func_001060E0
+    /* 36E0 00103560 3818040C */  jal        GetCurrentTranslation__14CAnimBlendNodeFR7CVectorf
     /* 36E4 00103564 01031446 */   sub.s     $f12, $f0, $f20
     /* 36E8 00103568 D400A1C7 */  lwc1       $f1, 0xD4($sp)
     /* 36EC 0010356C A400A0C7 */  lwc1       $f0, 0xA4($sp)

@@ -584,7 +584,7 @@ glabel func_004D7DC0
     /* 3D8790 004D8610 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 3D8794 004D8614 B804428C */  lw         $v0, 0x4B8($v0)
     /* 3D8798 004D8618 0400448C */  lw         $a0, 0x4($v0)
-    /* 3D879C 004D861C 9001130C */  jal        func_004C0640
+    /* 3D879C 004D861C 9001130C */  jal        HasVisibleNewHairCut__15CPedClothesDescFi
     /* 3D87A0 004D8620 2D280000 */   daddu     $a1, $zero, $zero
     /* 3D87A4 004D8624 74014010 */  beqz       $v0, .L004D8BF8
     /* 3D87A8 004D8628 F501A12A */   slti      $at, $s5, 0x1F5

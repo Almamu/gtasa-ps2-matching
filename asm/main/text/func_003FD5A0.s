@@ -207,7 +207,7 @@ glabel func_003FD5A0
     /* 2FD9EC 003FD86C 00000000 */   nop
   .L003FD870:
     /* 2FD9F0 003FD870 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2FD9F4 003FD874 30F60F0C */  jal        func_003FD8C0
+    /* 2FD9F4 003FD874 30F60F0C */  jal        StartAnim__23CTaskSimpleRunNamedAnimFP4CPed
     /* 2FD9F8 003FD878 2D204002 */   daddu     $a0, $s2, $zero
     /* 2FD9FC 003FD87C 04000010 */  b          .L003FD890
     /* 2FDA00 003FD880 00000000 */   nop

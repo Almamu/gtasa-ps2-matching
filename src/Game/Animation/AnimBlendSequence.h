@@ -58,7 +58,7 @@ public:
     uint32 GetDataSize(bool bAsCompressed);
     void SetFlag(uint32 flag) { m_bitsFlag |= flag; }
     void ClearFlag(uint32 flag) { m_bitsFlag &= ~flag; }
-    bool IsFlagSet(uint32 flag) { return (m_bitsFlag & flag) ? true : false; }
+    bool IsFlagSet(uint32 flag) { return m_bitsFlag & flag; }
     void SetName(const char *pName);
     void SetNumFrames(int32 iNumKeyFrames, bool bHasTranslation, bool bCompressed, uint8 *pKeyMem);
     uint32 GetNameHashKey() { return m_nameHashKey; }

@@ -154,9 +154,9 @@ void CQuadBike::ProcessControlInputs(uint8 CtrlNum)
 {
     CAutomobile::ProcessControlInputs(CtrlNum);
 
-    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's)
+    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's); it divides by 128 (div.s at 0x3d89d4)
     RideAnimData.m_fLeanFwd +=
-        (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() * (1.0f / PAD_STICK_RANGE) - RideAnimData.m_fLeanFwd) * 0.2f *
+        (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - RideAnimData.m_fLeanFwd) * 0.2f *
         CTimer::GetTimeStep();
 
 

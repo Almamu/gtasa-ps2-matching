@@ -175,7 +175,7 @@ glabel func_002E94F0
     /* 1E98C8 002E9748 00190300 */  sll        $v1, $v1, 4
     /* 1E98CC 002E974C 23186400 */  subu       $v1, $v1, $a0
     /* 1E98D0 002E9750 80180300 */  sll        $v1, $v1, 2
-    /* 1E98D4 002E9754 EC92090C */  jal        func_00264BB0
+    /* 1E98D4 002E9754 EC92090C */  jal        CancelPlayerEnteringCars__11CPlayerInfoFP8CVehicle
     /* 1E98D8 002E9758 21204300 */   addu      $a0, $v0, $v1
     /* 1E98DC 002E975C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1E98E0 002E9760 2D206002 */   daddu     $a0, $s3, $zero

@@ -184,7 +184,7 @@ glabel func_00408DB0
     /* 3091A4 00409024 23104300 */  subu       $v0, $v0, $v1
     /* 3091A8 00409028 80100200 */  sll        $v0, $v0, 2
     /* 3091AC 0040902C 21102202 */  addu       $v0, $s1, $v0
-    /* 3091B0 00409030 B8CE040C */  jal        func_00133AE0
+    /* 3091B0 00409030 B8CE040C */  jal        Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 3091B4 00409034 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 3091B8 00409038 0E000010 */  b          .L00409074
     /* 3091BC 0040903C 00000000 */   nop
@@ -200,7 +200,7 @@ glabel func_00408DB0
     /* 3091E0 00409060 23104300 */  subu       $v0, $v0, $v1
     /* 3091E4 00409064 80100200 */  sll        $v0, $v0, 2
     /* 3091E8 00409068 21102202 */  addu       $v0, $s1, $v0
-    /* 3091EC 0040906C B8CE040C */  jal        func_00133AE0
+    /* 3091EC 0040906C B8CE040C */  jal        Fire__7CWeaponFP7CEntityP7CVectorP7CVectorP7CEntityP7CVectorP7CVector
     /* 3091F0 00409070 E0054424 */   addiu     $a0, $v0, 0x5E0
   .L00409074:
     /* 3091F4 00409074 2D100000 */  daddu      $v0, $zero, $zero

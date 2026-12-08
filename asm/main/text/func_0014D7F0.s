@@ -485,7 +485,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E06C 0014DEEC 040041E4 */  swc1       $f1, 0x4($v0)
     /* 4E070 0014DEF0 608F090C */  jal        FindPlayerCoors__Fi
     /* 4E074 0014DEF4 080040E4 */   swc1      $f0, 0x8($v0)
-    /* 4E078 0014DEF8 F05C050C */  jal        func_001573C0
+    /* 4E078 0014DEF8 F05C050C */  jal        RcbanditCheckHitWheels__11CAutomobileCFv
     /* 4E07C 0014DEFC 2D202002 */   daddu     $a0, $s1, $zero
     /* 4E080 0014DF00 05004014 */  bnez       $v0, .L0014DF18
     /* 4E084 0014DF04 00000000 */   nop
@@ -942,7 +942,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E728 0014E5A8 34A00046 */  c.lt.s     $f20, $f0
     /* 4E72C 0014E5AC 0A000045 */  bc1f       .L0014E5D8
     /* 4E730 0014E5B0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 4E734 0014E5B4 0C24090C */  jal        func_00249030
+    /* 4E734 0014E5B4 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 4E738 0014E5B8 00000000 */   nop
     /* 4E73C 0014E5BC 00088244 */  mtc1       $v0, $f1
     /* 4E740 0014E5C0 00008044 */  mtc1       $zero, $f0
@@ -959,7 +959,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E768 0014E5E8 36A00046 */  c.le.s     $f20, $f0
     /* 4E76C 0014E5EC 32000145 */  bc1t       .L0014E6B8
     /* 4E770 0014E5F0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 4E774 0014E5F4 0C24090C */  jal        func_00249030
+    /* 4E774 0014E5F4 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 4E778 0014E5F8 00000000 */   nop
     /* 4E77C 0014E5FC 00088244 */  mtc1       $v0, $f1
     /* 4E780 0014E600 00008044 */  mtc1       $zero, $f0
@@ -986,7 +986,7 @@ glabel ProcessAI__11CAutomobileFRUi
     /* 4E7D0 0014E650 E400A2E7 */  swc1       $f2, 0xE4($sp)
     /* 4E7D4 0014E654 E000A0E7 */  swc1       $f0, 0xE0($sp)
     /* 4E7D8 0014E658 1400228E */  lw         $v0, 0x14($s1)
-    /* 4E7DC 0014E65C 0C24090C */  jal        func_00249030
+    /* 4E7DC 0014E65C 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 4E7E0 0014E660 20005324 */   addiu     $s3, $v0, 0x20
     /* 4E7E4 0014E664 00008244 */  mtc1       $v0, $f0
     /* 4E7E8 0014E668 2D304002 */  daddu      $a2, $s2, $zero

@@ -69,7 +69,7 @@ dlabel D_0065BA40
     /* 55BCAC 0065BB2C 00BE1600 */ .word func_0016BE00
     /* 55BCB0 0065BB30 90BF1600 */ .word func_0016BF90
     /* 55BCB4 0065BB34 50851700 */ .word GetTowHitchPos__8CVehicleFR7CVectorbP8CVehicle
-    /* 55BCB8 0065BB38 F0851700 */ .word func_001785F0
+    /* 55BCB8 0065BB38 F0851700 */ .word GetTowBarPos__8CVehicleFR7CVectorbP8CVehicle
     /* 55BCBC 0065BB3C D0A11500 */ .word func_0015A1D0
     /* 55BCC0 0065BB40 E0231600 */ .word func_001623E0
     /* 55BCC4 0065BB44 30901700 */ .word FindWheelWidth__8CVehicleFb

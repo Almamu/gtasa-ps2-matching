@@ -202,15 +202,15 @@ glabel func_0031BA30
   .L0031BCEC:
     /* 21BE6C 0031BCEC 2D208002 */  daddu      $a0, $s4, $zero
     /* 21BE70 0031BCF0 04000524 */  addiu      $a1, $zero, 0x4
-    /* 21BE74 0031BCF4 5040050C */  jal        func_00150140
+    /* 21BE74 0031BCF4 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 21BE78 0031BCF8 2D302002 */   daddu     $a2, $s1, $zero
     /* 21BE7C 0031BCFC 2D208002 */  daddu      $a0, $s4, $zero
     /* 21BE80 0031BD00 07000524 */  addiu      $a1, $zero, 0x7
-    /* 21BE84 0031BD04 5040050C */  jal        func_00150140
+    /* 21BE84 0031BD04 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 21BE88 0031BD08 2D302002 */   daddu     $a2, $s1, $zero
     /* 21BE8C 0031BD0C 2D208002 */  daddu      $a0, $s4, $zero
     /* 21BE90 0031BD10 02000524 */  addiu      $a1, $zero, 0x2
-    /* 21BE94 0031BD14 5040050C */  jal        func_00150140
+    /* 21BE94 0031BD14 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 21BE98 0031BD18 2D302002 */   daddu     $a2, $s1, $zero
     /* 21BE9C 0031BD1C 22008386 */  lh         $v1, 0x22($s4)
     /* 21BEA0 0031BD20 08020224 */  addiu      $v0, $zero, 0x208
@@ -220,7 +220,7 @@ glabel func_0031BA30
     /* 21BEB0 0031BD30 2D302002 */  daddu      $a2, $s1, $zero
   .L0031BD34:
     /* 21BEB4 0031BD34 2D208002 */  daddu      $a0, $s4, $zero
-    /* 21BEB8 0031BD38 5040050C */  jal        func_00150140
+    /* 21BEB8 0031BD38 5040050C */  jal        UpdateWheelMatrix__11CAutomobileFii
     /* 21BEBC 0031BD3C 05000524 */   addiu     $a1, $zero, 0x5
     /* 21BEC0 0031BD40 400982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 21BEC4 0031BD44 2C0A81C6 */  lwc1       $f1, 0xA2C($s4)
@@ -911,7 +911,7 @@ glabel func_0031BA30
     /* 21C8B8 0031C738 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 21C8BC 0031C73C 2D208002 */  daddu      $a0, $s4, $zero
     /* 21C8C0 0031C740 00688244 */  mtc1       $v0, $f13
-    /* 21C8C4 0031C744 1C78050C */  jal        func_0015E070
+    /* 21C8C4 0031C744 1C78050C */  jal        DoHeliDustEffect__11CAutomobileFff
     /* 21C8C8 0031C748 06A30046 */   mov.s     $f12, $f20
     /* 21C8CC 0031C74C 09000010 */  b          .L0031C774
     /* 21C8D0 0031C750 A006838E */   lw        $v1, 0x6A0($s4)
@@ -1417,7 +1417,7 @@ glabel func_0031BA30
     /* 21D00C 0031CE8C 06006214 */  bne        $v1, $v0, .L0031CEA8
     /* 21D010 0031CE90 41020224 */   addiu     $v0, $zero, 0x241
     /* 21D014 0031CE94 2D208002 */  daddu      $a0, $s4, $zero
-    /* 21D018 0031CE98 A850040C */  jal        func_001142A0
+    /* 21D018 0031CE98 A850040C */  jal        StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 21D01C 0031CE9C 2D280000 */   daddu     $a1, $zero, $zero
     /* 21D020 0031CEA0 0E000010 */  b          .L0031CEDC
     /* 21D024 0031CEA4 33048292 */   lbu       $v0, 0x433($s4)
@@ -1428,13 +1428,13 @@ glabel func_0031BA30
     /* 21D034 0031CEB4 05006214 */  bne        $v1, $v0, .L0031CECC
     /* 21D038 0031CEB8 00000000 */   nop
   .L0031CEBC:
-    /* 21D03C 0031CEBC A850040C */  jal        func_001142A0
+    /* 21D03C 0031CEBC A850040C */  jal        StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 21D040 0031CEC0 05000524 */   addiu     $a1, $zero, 0x5
     /* 21D044 0031CEC4 04000010 */  b          .L0031CED8
     /* 21D048 0031CEC8 00000000 */   nop
   .L0031CECC:
     /* 21D04C 0031CECC 2D208002 */  daddu      $a0, $s4, $zero
-    /* 21D050 0031CED0 A850040C */  jal        func_001142A0
+    /* 21D050 0031CED0 A850040C */  jal        StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 21D054 0031CED4 03000524 */   addiu     $a1, $zero, 0x3
   .L0031CED8:
     /* 21D058 0031CED8 33048292 */  lbu        $v0, 0x433($s4)

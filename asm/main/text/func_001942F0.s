@@ -506,7 +506,7 @@ glabel func_001942F0
     /* 94BD0 00194A50 C800A527 */  addiu      $a1, $sp, 0xC8
     /* 94BD4 00194A54 05000624 */  addiu      $a2, $zero, 0x5
     /* 94BD8 00194A58 2D380000 */  daddu      $a3, $zero, $zero
-    /* 94BDC 00194A5C F077060C */  jal        func_0019DFC0
+    /* 94BDC 00194A5C F077060C */  jal        GetTransformedBonePosition__4CPedFR5RwV3dUib
     /* 94BE0 00194A60 000020E6 */   swc1      $f0, 0x0($s1)
     /* 94BE4 00194A64 6900013C */  lui        $at, %hi(D_0068AC80)
     /* 94BE8 00194A68 000021C6 */  lwc1       $f1, 0x0($s1)

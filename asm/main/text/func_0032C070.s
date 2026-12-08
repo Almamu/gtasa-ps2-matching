@@ -121,7 +121,7 @@ glabel func_0032C070
     /* 22C384 0032C204 400995C7 */  lwc1       $f21, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 22C388 0032C208 D823090C */  jal        GetPad__4CPadFi
     /* 22C38C 0032C20C FF000432 */   andi      $a0, $s0, 0xFF
-    /* 22C390 0032C210 0C24090C */  jal        func_00249030
+    /* 22C390 0032C210 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 22C394 0032C214 2D204000 */   daddu     $a0, $v0, $zero
     /* 22C398 0032C218 3C140200 */  dsll32     $v0, $v0, 16
     /* 22C39C 0032C21C 0043033C */  lui        $v1, (0x43000000 >> 16)

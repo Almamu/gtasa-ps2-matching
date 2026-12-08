@@ -1,3 +1,6 @@
+// the PS2's file inlines the functions it has already defined: Init takes FxSphere_c's operator new and constructor
+// (0x3D5D70), Kill and PlayAndKill their callees
+#pragma auto_inline on
 #include "fxSystem.h"
 #include "fx.h"
 #include "fxEmitter.h"

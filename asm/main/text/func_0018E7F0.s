@@ -24,7 +24,7 @@ glabel func_0018E7F0
     /* 8E99C 0018E81C 70078393 */  lbu        $v1, %gp_rel(D_0066B960)($gp)
     /* 8E9A0 0018E820 15016014 */  bnez       $v1, .L0018EC78
     /* 8E9A4 0018E824 2DA08000 */   daddu     $s4, $a0, $zero
-    /* 8E9A8 0018E828 7036060C */  jal        func_0018D9C0
+    /* 8E9A8 0018E828 7036060C */  jal        ClearAllMessagesDisplayedByGame__9CMessagesFUc
     /* 8E9AC 0018E82C 01000424 */   addiu     $a0, $zero, 0x1
     /* 8E9B0 0018E830 1000848E */  lw         $a0, 0x10($s4)
     /* 8E9B4 0018E834 04008010 */  beqz       $a0, .L0018E848

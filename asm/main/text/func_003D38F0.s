@@ -15,12 +15,12 @@ glabel func_003D38F0
     /* 2D3A78 003D38F8 0000B07F */  sq         $s0, 0x0($sp)
     /* 2D3A7C 003D38FC 2D808000 */  daddu      $s0, $a0, $zero
     /* 2D3A80 003D3900 0D000012 */  beqz       $s0, .L003D3938
-    /* 2D3A84 003D3904 6600023C */   lui       $v0, %hi(D_0065D370)
-    /* 2D3A88 003D3908 70D34224 */  addiu      $v0, $v0, %lo(D_0065D370)
+    /* 2D3A84 003D3904 6600023C */   lui       $v0, %hi(__vt__16FxInterpInfo32_c)
+    /* 2D3A88 003D3908 70D34224 */  addiu      $v0, $v0, %lo(__vt__16FxInterpInfo32_c)
     /* 2D3A8C 003D390C 04000012 */  beqz       $s0, .L003D3920
     /* 2D3A90 003D3910 000002AE */   sw        $v0, 0x0($s0)
-    /* 2D3A94 003D3914 6600023C */  lui        $v0, %hi(D_0065D3A0)
-    /* 2D3A98 003D3918 A0D34224 */  addiu      $v0, $v0, %lo(D_0065D3A0)
+    /* 2D3A94 003D3914 6600023C */  lui        $v0, %hi(__vt__14FxInterpInfo_c)
+    /* 2D3A98 003D3918 A0D34224 */  addiu      $v0, $v0, %lo(__vt__14FxInterpInfo_c)
     /* 2D3A9C 003D391C 000002AE */  sw         $v0, 0x0($s0)
   .L003D3920:
     /* 2D3AA0 003D3920 3C140500 */  dsll32     $v0, $a1, 16

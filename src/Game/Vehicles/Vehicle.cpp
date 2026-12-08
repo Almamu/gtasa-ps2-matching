@@ -3732,6 +3732,7 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
         pBoat->m_nBoatFlags.bBoatInWater = bBoatInWater;
 }
 
+// the PS2's operand orders (0x17331c, 0x173430) and a float half at the end, where PC's is a double
 void CVehicle::ApplyBoatWaterResistance(tBoatHandlingData *pBoatHandling, float fVolumeUnderWater)
 {
     CVector vecDeltaV;
@@ -3746,9 +3747,9 @@ void CVehicle::ApplyBoatWaterResistance(tBoatHandlingData *pBoatHandling, float 
 
     fDragDv = 1.0f / ABS(1.0f + fDragDv);
 
-    vecDeltaV.x = CMaths::Pow(pBoatHandling->vecMoveResistance.x * fDragDv, 0.5f * CTimer::GetTimeStep());
-    vecDeltaV.y = CMaths::Pow(pBoatHandling->vecMoveResistance.y * fDragDv, 0.5f * CTimer::GetTimeStep());
-    vecDeltaV.z = CMaths::Pow(pBoatHandling->vecMoveResistance.z * fDragDv, 0.5f * CTimer::GetTimeStep());
+    vecDeltaV.x = CMaths::Pow(fDragDv * pBoatHandling->vecMoveResistance.x, 0.5f * CTimer::GetTimeStep());
+    vecDeltaV.y = CMaths::Pow(fDragDv * pBoatHandling->vecMoveResistance.y, 0.5f * CTimer::GetTimeStep());
+    vecDeltaV.z = CMaths::Pow(fDragDv * pBoatHandling->vecMoveResistance.z, 0.5f * CTimer::GetTimeStep());
 
     m_vecMoveSpeed = Multiply3x3(m_vecMoveSpeed, GetMatrix());
     m_vecMoveSpeed.x *= vecDeltaV.x;
@@ -3757,14 +3758,14 @@ void CVehicle::ApplyBoatWaterResistance(tBoatHandlingData *pBoatHandling, float 
     fDragDv = m_vecMoveSpeed.y * (vecDeltaV.y - 1.0f);
     m_vecMoveSpeed = Multiply3x3(GetMatrix(), m_vecMoveSpeed);
 
-    ApplyTurnForce(fDragDv * m_fMass * GetMatrix().GetForward(), -1.0f * GetMatrix().GetUp());
+    ApplyTurnForce(m_fMass * fDragDv * GetMatrix().GetForward(), -1.0f * GetMatrix().GetUp());
 
     if (m_vecMoveSpeed.z > 0.0f)
         m_vecMoveSpeed.z *= vecDeltaV.z;
     else
     {
         float fTemp = 1.0f - vecDeltaV.z;
-        m_vecMoveSpeed.z *= vecDeltaV.z + fTemp * 0.5;
+        m_vecMoveSpeed.z *= vecDeltaV.z + fTemp * 0.5f;
     }
 }
 
@@ -5504,7 +5505,7 @@ bool CVehicle::GetTowBarPos(CVector &vecResult, bool bGenericPosOk, CVehicle *pV
     if (bGenericPosOk)
     {
         vecResult.x = 0.0f;
-        vecResult.y = CModelInfo::GetColModel(GetModelIndex()).GetBoundBox().m_vecMin.y - 1.0f;
+        vecResult.y = -1.0f + CModelInfo::GetColModel(GetModelIndex()).GetBoundBox().m_vecMin.y;  // added on the PS2 (0x178638)
         vecResult.z = 0.0f;
         vecResult = GetMatrix() * vecResult;
         return true;
@@ -6530,8 +6531,10 @@ bool8 CVehicle::GetVehicleLightsStatus()
         lightsOn = true;
     if (m_lightingFromCollision < 0.05f && CCullZones::CamNoRain())
         lightsOn = true;
-    // one return on the PS2 (0x17BF20)
-    if (lightsOn && pDriver && CPedType::IsGangType(pDriver->GetPedType()) && (pDriver->RandomSeed & 1) &&
+    // one return on the PS2 (0x17BF20), and the gang range tested in place: CPedType::IsGangType's bool would be
+    // materialised (xori), where 0x17c034 branches on each compare
+    if (lightsOn && pDriver && pDriver->GetPedType() >= PEDTYPE_GANG1 && pDriver->GetPedType() <= PEDTYPE_GANG10 &&
+        (pDriver->RandomSeed & 1) &&
         CPopCycle::m_bCurrentZoneIsGangArea)
         lightsOn = false;
     return lightsOn;
@@ -7173,7 +7176,7 @@ void CVehicle::FillVehicleWithPeds(bool bBigPeds)
         MI = 0;
         CStats::SetStatValue(FAT, 1000.0f);
         pPlayer->GetPlayerData()->m_pClothes->SetModel("afro", CLOTHES_HEAD);
-        CClothes::RebuildPlayer(pPlayer, false);
+        CClothes::RebuildPlayer(pPlayer);
     }
     else
         MI = MODEL_WMOST;

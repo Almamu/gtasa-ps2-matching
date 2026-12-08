@@ -84,7 +84,7 @@ glabel func_001049C0
     /* 4C48 00104AC8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 4C4C 00104ACC 9000A527 */  addiu      $a1, $sp, 0x90
     /* 4C50 00104AD0 00008244 */  mtc1       $v0, $f0
-    /* 4C54 00104AD4 3818040C */  jal        func_001060E0
+    /* 4C54 00104AD4 3818040C */  jal        GetCurrentTranslation__14CAnimBlendNodeFR7CVectorf
     /* 4C58 00104AD8 01031446 */   sub.s     $f12, $f0, $f20
     /* 4C5C 00104ADC D400A1C7 */  lwc1       $f1, 0xD4($sp)
     /* 4C60 00104AE0 9400A0C7 */  lwc1       $f0, 0x94($sp)

@@ -24,7 +24,7 @@ glabel SetModelIndex__8CVehicleFUi
     /* 68DCC 00168C4C 0000458C */  lw         $a1, 0x0($v0)
     /* 68DD0 00168C50 58A3050C */  jal        CustomCarPlate_TextureCreate__8CVehicleFP17CVehicleModelInfo
     /* 68DD4 00168C54 2D200002 */   daddu     $a0, $s0, $zero
-    /* 68DD8 00168C58 E0098283 */  lb         $v0, %gp_rel(D_0066BBD0)($gp)
+    /* 68DD8 00168C58 E0098283 */  lb         $v0, %gp_rel(ms_compsUsed__17CVehicleModelInfo)($gp)
     /* 68DDC 00168C5C 2D202002 */  daddu      $a0, $s1, $zero
     /* 68DE0 00168C60 400402A2 */  sb         $v0, 0x440($s0)
     /* 68DE4 00168C64 E1098283 */  lb         $v0, %gp_rel(D_0066BBD1)($gp)

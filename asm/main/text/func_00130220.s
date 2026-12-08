@@ -1049,7 +1049,7 @@ glabel func_00130220
     /* 312CC 0013114C 2D306002 */  daddu      $a2, $s3, $zero
     /* 312D0 00131150 0000478C */  lw         $a3, 0x0($v0)
     /* 312D4 00131154 809D8424 */  addiu      $a0, $a0, %lo(AudioEngine)
-    /* 312D8 00131158 CC03160C */  jal        func_00580F30
+    /* 312D8 00131158 CC03160C */  jal        ReportWeaponEvent__12CAudioEngineFi11eWeaponTypeP9CPhysical
     /* 312DC 0013115C 94000524 */   addiu     $a1, $zero, 0x94
     /* 312E0 00131160 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 312E4 00131164 FFFF0524 */  addiu      $a1, $zero, -0x1

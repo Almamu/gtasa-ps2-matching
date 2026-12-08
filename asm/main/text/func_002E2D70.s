@@ -162,7 +162,7 @@ glabel func_002E2D70
   .L002E2F78:
     /* 1E30F8 002E2F78 8100023C */  lui        $v0, %hi(aGarages__8CGarages)
     /* 1E30FC 002E2F7C 90AF4224 */  addiu      $v0, $v0, %lo(aGarages__8CGarages)
-    /* 1E3100 002E2F80 60A70B0C */  jal        func_002E9D80
+    /* 1E3100 002E2F80 60A70B0C */  jal        TidyUpGarage__7CGarageFv
     /* 1E3104 002E2F84 21204400 */   addu      $a0, $v0, $a0
     /* 1E3108 002E2F88 05000010 */  b          .L002E2FA0
     /* 1E310C 002E2F8C 00000000 */   nop

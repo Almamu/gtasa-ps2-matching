@@ -33,7 +33,7 @@ dlabel __vt__11CAutomobile
     /* 55B93C 0065B7BC C0EA1500 */ .word func_0015EAC0
     /* 55B940 0065B7C0 90471500 */ .word ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint
     /* 55B944 0065B7C4 60EE1400 */ .word ProcessControlCollisionCheck__11CAutomobileFb
-    /* 55B948 0065B7C8 70511500 */ .word func_00155170
+    /* 55B948 0065B7C8 70511500 */ .word ProcessControlInputs__11CAutomobileFUc
     /* 55B94C 0065B7CC 704E1400 */ .word func_00144E70
     /* 55B950 0065B7D0 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55B954 0065B7D4 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb

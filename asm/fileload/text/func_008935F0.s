@@ -264,7 +264,7 @@ glabel func_008935F0
     /* 605C 008939DC 60728424 */   addiu     $a0, $a0, %lo(D_00897260)
     /* 6060 008939E0 20F88427 */  addiu      $a0, $gp, %gp_rel(D_0066AA10)
     /* 6064 008939E4 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
-    /* 6068 008939E8 90C48527 */   addiu     $a1, $gp, %gp_rel(D_00667680)
+    /* 6068 008939E8 90C48527 */   addiu     $a1, $gp, %gp_rel(MI_BUOY)
     /* 606C 008939EC 8900043C */  lui        $a0, %hi(D_00897270)
     /* 6070 008939F0 94C48527 */  addiu      $a1, $gp, %gp_rel(D_00667684)
     /* 6074 008939F4 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
@@ -334,7 +334,7 @@ glabel func_008935F0
     /* 6174 00893AF4 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6178 00893AF8 BCC48527 */   addiu     $a1, $gp, %gp_rel(D_006676AC)
     /* 617C 00893AFC 8900043C */  lui        $a0, %hi(D_00897360)
-    /* 6180 00893B00 C0C48527 */  addiu      $a1, $gp, %gp_rel(D_006676B0)
+    /* 6180 00893B00 C0C48527 */  addiu      $a1, $gp, %gp_rel(MI_BEACHBALL)
     /* 6184 00893B04 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6188 00893B08 60738424 */   addiu     $a0, $a0, %lo(D_00897360)
     /* 618C 00893B0C 8900043C */  lui        $a0, %hi(D_00897370)
@@ -396,34 +396,34 @@ glabel func_008935F0
     /* 626C 00893BEC 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6270 00893BF0 00748424 */   addiu     $a0, $a0, %lo(D_00897400)
     /* 6274 00893BF4 8900043C */  lui        $a0, %hi(D_00897410)
-    /* 6278 00893BF8 04C58527 */  addiu      $a1, $gp, %gp_rel(D_006676F4)
+    /* 6278 00893BF8 04C58527 */  addiu      $a1, $gp, %gp_rel(miLoungeWoodUp)
     /* 627C 00893BFC 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6280 00893C00 10748424 */   addiu     $a0, $a0, %lo(D_00897410)
     /* 6284 00893C04 8900043C */  lui        $a0, %hi(D_00897420)
-    /* 6288 00893C08 08C58527 */  addiu      $a1, $gp, %gp_rel(D_006676F8)
+    /* 6288 00893C08 08C58527 */  addiu      $a1, $gp, %gp_rel(miLoungeTowelUp)
     /* 628C 00893C0C 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6290 00893C10 20748424 */   addiu     $a0, $a0, %lo(D_00897420)
     /* 6294 00893C14 8900043C */  lui        $a0, %hi(D_00897430)
-    /* 6298 00893C18 0CC58527 */  addiu      $a1, $gp, %gp_rel(D_006676FC)
+    /* 6298 00893C18 0CC58527 */  addiu      $a1, $gp, %gp_rel(miLoungeWoodDn)
     /* 629C 00893C1C 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 62A0 00893C20 30748424 */   addiu     $a0, $a0, %lo(D_00897430)
     /* 62A4 00893C24 78F88427 */  addiu      $a0, $gp, %gp_rel(D_0066AA68)
     /* 62A8 00893C28 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
-    /* 62AC 00893C2C 10C58527 */   addiu     $a1, $gp, %gp_rel(D_00667700)
+    /* 62AC 00893C2C 10C58527 */   addiu     $a1, $gp, %gp_rel(miLotion)
     /* 62B0 00893C30 8900043C */  lui        $a0, %hi(D_00897440)
-    /* 62B4 00893C34 14C58527 */  addiu      $a1, $gp, %gp_rel(D_00667704)
+    /* 62B4 00893C34 14C58527 */  addiu      $a1, $gp, %gp_rel(MI_BEACHTOWEL01)
     /* 62B8 00893C38 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 62BC 00893C3C 40748424 */   addiu     $a0, $a0, %lo(D_00897440)
     /* 62C0 00893C40 8900043C */  lui        $a0, %hi(D_00897450)
-    /* 62C4 00893C44 18C58527 */  addiu      $a1, $gp, %gp_rel(D_00667708)
+    /* 62C4 00893C44 18C58527 */  addiu      $a1, $gp, %gp_rel(miBeachtowel02)
     /* 62C8 00893C48 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 62CC 00893C4C 50748424 */   addiu     $a0, $a0, %lo(D_00897450)
     /* 62D0 00893C50 8900043C */  lui        $a0, %hi(D_00897460)
-    /* 62D4 00893C54 1CC58527 */  addiu      $a1, $gp, %gp_rel(D_0066770C)
+    /* 62D4 00893C54 1CC58527 */  addiu      $a1, $gp, %gp_rel(miBeachtowel03)
     /* 62D8 00893C58 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 62DC 00893C5C 60748424 */   addiu     $a0, $a0, %lo(D_00897460)
     /* 62E0 00893C60 8900043C */  lui        $a0, %hi(D_00897470)
-    /* 62E4 00893C64 20C58527 */  addiu      $a1, $gp, %gp_rel(D_00667710)
+    /* 62E4 00893C64 20C58527 */  addiu      $a1, $gp, %gp_rel(MI_BEACHTOWEL04)
     /* 62E8 00893C68 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 62EC 00893C6C 70748424 */   addiu     $a0, $a0, %lo(D_00897470)
     /* 62F0 00893C70 8900043C */  lui        $a0, %hi(D_00897480)
@@ -514,11 +514,11 @@ glabel func_008935F0
     /* 6444 00893DC4 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6448 00893DC8 00768424 */   addiu     $a0, $a0, %lo(D_00897600)
     /* 644C 00893DCC 8900043C */  lui        $a0, %hi(D_00897610)
-    /* 6450 00893DD0 7CC58527 */  addiu      $a1, $gp, %gp_rel(D_0066776C)
+    /* 6450 00893DD0 7CC58527 */  addiu      $a1, $gp, %gp_rel(MI_GRASSHOUSE)
     /* 6454 00893DD4 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6458 00893DD8 10768424 */   addiu     $a0, $a0, %lo(D_00897610)
     /* 645C 00893DDC 8900043C */  lui        $a0, %hi(D_00897620)
-    /* 6460 00893DE0 80C58527 */  addiu      $a1, $gp, %gp_rel(D_00667770)
+    /* 6460 00893DE0 80C58527 */  addiu      $a1, $gp, %gp_rel(MI_GRASSPLANT)
     /* 6464 00893DE4 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 6468 00893DE8 20768424 */   addiu     $a0, $a0, %lo(D_00897620)
     /* 646C 00893DEC 8900043C */  lui        $a0, %hi(D_00897630)
@@ -615,7 +615,7 @@ glabel func_008935F0
     /* 65D8 00893F58 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 65DC 00893F5C F8778424 */   addiu     $a0, $a0, %lo(D_008977F8)
     /* 65E0 00893F60 8900043C */  lui        $a0, %hi(D_00897808)
-    /* 65E4 00893F64 FCC58527 */  addiu      $a1, $gp, %gp_rel(D_006677EC)
+    /* 65E4 00893F64 FCC58527 */  addiu      $a1, $gp, %gp_rel(MI_POOL_CUE_BALL)
     /* 65E8 00893F68 4C2E0A0C */  jal        GetModelInfoUInt16__10CModelInfoFPCcPUs
     /* 65EC 00893F6C 08788424 */   addiu     $a0, $a0, %lo(D_00897808)
     /* 65F0 00893F70 8900043C */  lui        $a0, %hi(D_00897818)

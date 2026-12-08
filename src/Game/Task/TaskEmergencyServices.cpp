@@ -151,10 +151,11 @@ CTask *CTaskComplexTreatAccident::CreateNextSubTask(CPed *pPed)
             pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         }
         break;
-    case CTaskTypes::TASK_NONE:
+    // PS2: in this order (44c680 tests TASK_NONE first)
+    case CTaskTypes::TASK_SIMPLE_GIVE_CPR:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
-    case CTaskTypes::TASK_SIMPLE_GIVE_CPR:
+    case CTaskTypes::TASK_NONE:
         pNextSubTask = CreateSubTask(CTaskTypes::TASK_FINISHED, pPed);
         break;
     }

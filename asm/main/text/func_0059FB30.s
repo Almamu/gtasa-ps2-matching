@@ -45,7 +45,7 @@ glabel func_0059FB30
     /* 49FD2C 0059FBAC 6500053C */  lui        $a1, %hi(D_0064AA58)
     /* 49FD30 0059FBB0 58AAA524 */  addiu      $a1, $a1, %lo(D_0064AA58)
     /* 49FD34 0059FBB4 40DC8627 */  addiu      $a2, $gp, %gp_rel(D_00668E30)
-    /* 49FD38 0059FBB8 4001130C */  jal        func_004C0500
+    /* 49FD38 0059FBB8 4001130C */  jal        SetTextureAndModel__15CPedClothesDescFPCcPCci
     /* 49FD3C 0059FBBC 03000724 */   addiu     $a3, $zero, 0x3
     /* 49FD40 0059FBC0 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD44 0059FBC4 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -56,7 +56,7 @@ glabel func_0059FB30
     /* 49FD58 0059FBD8 6500063C */  lui        $a2, %hi(D_0064AA78)
     /* 49FD5C 0059FBDC 68AAA524 */  addiu      $a1, $a1, %lo(D_0064AA68)
     /* 49FD60 0059FBE0 78AAC624 */  addiu      $a2, $a2, %lo(D_0064AA78)
-    /* 49FD64 0059FBE4 4001130C */  jal        func_004C0500
+    /* 49FD64 0059FBE4 4001130C */  jal        SetTextureAndModel__15CPedClothesDescFPCcPCci
     /* 49FD68 0059FBE8 10000724 */   addiu     $a3, $zero, 0x10
     /* 49FD6C 0059FBEC 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD70 0059FBF0 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -67,7 +67,7 @@ glabel func_0059FB30
     /* 49FD84 0059FC04 6500063C */  lui        $a2, %hi(D_0064AA98)
     /* 49FD88 0059FC08 88AAA524 */  addiu      $a1, $a1, %lo(D_0064AA88)
     /* 49FD8C 0059FC0C 98AAC624 */  addiu      $a2, $a2, %lo(D_0064AA98)
-    /* 49FD90 0059FC10 4001130C */  jal        func_004C0500
+    /* 49FD90 0059FC10 4001130C */  jal        SetTextureAndModel__15CPedClothesDescFPCcPCci
     /* 49FD94 0059FC14 11000724 */   addiu     $a3, $zero, 0x11
     /* 49FD98 0059FC18 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FD9C 0059FC1C FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -77,7 +77,7 @@ glabel func_0059FB30
     /* 49FDAC 0059FC2C 4B000424 */   addiu     $a0, $zero, 0x4B
     /* 49FDB0 0059FC30 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FDB4 0059FC34 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49FDB8 0059FC38 E403130C */  jal        func_004C0F90
+    /* 49FDB8 0059FC38 E403130C */  jal        RebuildPlayer__8CClothesFP10CPlayerPed
     /* 49FDBC 0059FC3C 2D204000 */   daddu     $a0, $v0, $zero
     /* 49FDC0 0059FC40 4B000424 */  addiu      $a0, $zero, 0x4B
   .L0059FC44:

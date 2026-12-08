@@ -185,7 +185,7 @@ glabel func_00410520
   .L00410794:
     /* 310914 00410794 0300A010 */  beqz       $a1, .L004107A4
     /* 310918 00410798 00000000 */   nop
-    /* 31091C 0041079C 70DB050C */  jal        func_00176DC0
+    /* 31091C 0041079C 70DB050C */  jal        SetWindowOpenFlag__8CVehicleFUc
     /* 310920 004107A0 CC05048E */   lw        $a0, 0x5CC($s0)
   .L004107A4:
     /* 310924 004107A4 48000224 */  addiu      $v0, $zero, 0x48

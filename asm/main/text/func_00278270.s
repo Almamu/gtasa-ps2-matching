@@ -30,7 +30,7 @@ glabel func_00278270
     /* 17842C 002782AC C068A524 */  addiu      $a1, $a1, %lo(D_007068C0)
     /* 178430 002782B0 000082E4 */  swc1       $f2, 0x0($a0)
     /* 178434 002782B4 040081E4 */  swc1       $f1, 0x4($a0)
-    /* 178438 002782B8 B4E0090C */  jal        func_002782D0
+    /* 178438 002782B8 B4E0090C */  jal        CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17843C 002782BC 080080E4 */   swc1      $f0, 0x8($a0)
     /* 178440 002782C0 0000BFDF */  ld         $ra, 0x0($sp)
     /* 178444 002782C4 0800E003 */  jr         $ra

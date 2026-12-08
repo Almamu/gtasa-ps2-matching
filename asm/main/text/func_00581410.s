@@ -71,13 +71,13 @@ glabel func_00581410
     /* 481670 005814F0 1D000010 */  b          .L00581568
     /* 481674 005814F4 00000000 */   nop
   .L005814F8:
-    /* 481678 005814F8 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 481678 005814F8 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 48167C 005814FC CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
-    /* 481680 00581500 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 481680 00581500 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 481684 00581504 12004010 */  beqz       $v0, .L00581550
-    /* 481688 00581508 8800043C */   lui       $a0, %hi(D_00880360)
+    /* 481688 00581508 8800043C */   lui       $a0, %hi(AECutsceneTrackManager)
     /* 48168C 0058150C C066150C */  jal        StopCutsceneTrack__23CAECutsceneTrackManagerFv
-    /* 481690 00581510 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 481690 00581510 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 481694 00581514 0E000010 */  b          .L00581550
     /* 481698 00581518 00000000 */   nop
     /* 48169C 0058151C 00000000 */  nop
@@ -85,26 +85,26 @@ glabel func_00581410
     /* 4816A0 00581520 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 4816A4 00581524 F05E150C */  jal        func_00557BC0
     /* 4816A8 00581528 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
-    /* 4816AC 0058152C 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 4816AC 0058152C 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 4816B0 00581530 2D284000 */  daddu      $a1, $v0, $zero
     /* 4816B4 00581534 3466150C */  jal        func_005598D0
-    /* 4816B8 00581538 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 4816B8 00581538 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 4816BC 0058153C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 4816C0 00581540 B85D150C */  jal        func_005576E0
     /* 4816C4 00581544 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 4816C8 00581548 46F2140C */  jal        DelayThread
     /* 4816CC 0058154C E8030424 */   addiu     $a0, $zero, 0x3E8
   .L00581550:
-    /* 4816D0 00581550 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 4816D0 00581550 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 4816D4 00581554 CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
-    /* 4816D8 00581558 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 4816D8 00581558 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
     /* 4816DC 0058155C F0FF4014 */  bnez       $v0, .L00581520
     /* 4816E0 00581560 00000000 */   nop
     /* 4816E4 00581564 00000000 */  nop
   .L00581568:
-    /* 4816E8 00581568 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 4816E8 00581568 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 4816EC 0058156C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 4816F0 00581570 60038424 */  addiu      $a0, $a0, %lo(D_00880360)
+    /* 4816F0 00581570 60038424 */  addiu      $a0, $a0, %lo(AECutsceneTrackManager)
     /* 4816F4 00581574 E866150C */  jal        func_00559BA0
     /* 4816F8 00581578 2D300000 */   daddu     $a2, $zero, $zero
     /* 4816FC 0058157C 2000BFDF */  ld         $ra, 0x20($sp)

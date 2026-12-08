@@ -2190,7 +2190,7 @@ void CShadows::GunShotSetsOilOnFire(const CVector *pShotStart, const CVector *pS
 
 void CStaticShadow::Free()
 {
-    CPolyBunch *pCurrentBunch, *pOldEmptyBunchList;
+    CPolyBunch *pOldEmptyBunchList, *pCurrentBunch;  // in this order on the PS2 (registers at 0x11c5ec)
 
     if (pFirstBunch)
     {

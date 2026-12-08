@@ -109,7 +109,7 @@ glabel func_001FFCD0
     /* FFFB8 001FFE38 01000224 */  addiu      $v0, $zero, 0x1
     /* FFFBC 001FFE3C 05006214 */  bne        $v1, $v0, .L001FFE54
     /* FFFC0 001FFE40 00000000 */   nop
-    /* FFFC4 001FFE44 1C01080C */  jal        func_00200470
+    /* FFFC4 001FFE44 1C01080C */  jal        LightForCars1__14CTrafficLightsFv
     /* FFFC8 001FFE48 00000000 */   nop
     /* FFFCC 001FFE4C 0A004014 */  bnez       $v0, .L001FFE78
     /* FFFD0 001FFE50 00000000 */   nop
@@ -119,7 +119,7 @@ glabel func_001FFCD0
     /* FFFDC 001FFE5C 03006330 */  andi       $v1, $v1, 0x3
     /* FFFE0 001FFE60 44006214 */  bne        $v1, $v0, .L001FFF74
     /* FFFE4 001FFE64 2D100000 */   daddu     $v0, $zero, $zero
-    /* FFFE8 001FFE68 3801080C */  jal        func_002004E0
+    /* FFFE8 001FFE68 3801080C */  jal        LightForCars2__14CTrafficLightsFv
     /* FFFEC 001FFE6C 00000000 */   nop
     /* FFFF0 001FFE70 3F004010 */  beqz       $v0, .L001FFF70
     /* FFFF4 001FFE74 00000000 */   nop
@@ -275,7 +275,7 @@ glabel func_001FFCD0
     /* 10021C 0020009C 01000224 */  addiu      $v0, $zero, 0x1
     /* 100220 002000A0 05006214 */  bne        $v1, $v0, .L002000B8
     /* 100224 002000A4 00000000 */   nop
-    /* 100228 002000A8 1C01080C */  jal        func_00200470
+    /* 100228 002000A8 1C01080C */  jal        LightForCars1__14CTrafficLightsFv
     /* 10022C 002000AC 00000000 */   nop
     /* 100230 002000B0 0A004014 */  bnez       $v0, .L002000DC
     /* 100234 002000B4 00000000 */   nop
@@ -285,7 +285,7 @@ glabel func_001FFCD0
     /* 100240 002000C0 03006330 */  andi       $v1, $v1, 0x3
     /* 100244 002000C4 44006214 */  bne        $v1, $v0, .L002001D8
     /* 100248 002000C8 2D100000 */   daddu     $v0, $zero, $zero
-    /* 10024C 002000CC 3801080C */  jal        func_002004E0
+    /* 10024C 002000CC 3801080C */  jal        LightForCars2__14CTrafficLightsFv
     /* 100250 002000D0 00000000 */   nop
     /* 100254 002000D4 3F004010 */  beqz       $v0, .L002001D4
     /* 100258 002000D8 00000000 */   nop
@@ -446,7 +446,7 @@ glabel func_001FFCD0
     /* 100494 00200314 01000224 */  addiu      $v0, $zero, 0x1
     /* 100498 00200318 05006214 */  bne        $v1, $v0, .L00200330
     /* 10049C 0020031C 00000000 */   nop
-    /* 1004A0 00200320 1C01080C */  jal        func_00200470
+    /* 1004A0 00200320 1C01080C */  jal        LightForCars1__14CTrafficLightsFv
     /* 1004A4 00200324 00000000 */   nop
     /* 1004A8 00200328 0A004014 */  bnez       $v0, .L00200354
     /* 1004AC 0020032C 00000000 */   nop
@@ -456,7 +456,7 @@ glabel func_001FFCD0
     /* 1004B8 00200338 03006330 */  andi       $v1, $v1, 0x3
     /* 1004BC 0020033C 43006214 */  bne        $v1, $v0, .L0020044C
     /* 1004C0 00200340 00000000 */   nop
-    /* 1004C4 00200344 3801080C */  jal        func_002004E0
+    /* 1004C4 00200344 3801080C */  jal        LightForCars2__14CTrafficLightsFv
     /* 1004C8 00200348 00000000 */   nop
     /* 1004CC 0020034C 3F004010 */  beqz       $v0, .L0020044C
     /* 1004D0 00200350 00000000 */   nop

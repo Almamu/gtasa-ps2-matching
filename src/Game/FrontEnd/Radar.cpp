@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
+#pragma auto_inline on
 #include "Radar.h"
 #include "hud.h"
 #include "Frontend.h"
@@ -1716,6 +1718,7 @@ void CRadar::Draw3dMarkers()
     }
 }
 
+#pragma auto_inline off
 void CRadar::SetRadarMarkerState(int32 ActualIndex, Bool8 NewState)
 {
     CVehicle *pVehicle;
@@ -1735,6 +1738,7 @@ void CRadar::SetRadarMarkerState(int32 ActualIndex, Bool8 NewState)
         break;
     }
 }
+#pragma auto_inline on
 
 void CRadar::DrawRadarSprite(UInt16 SpriteID, float fXPos, float fYPos, UInt8 Alpha)
 {

@@ -1681,7 +1681,7 @@ glabel func_00305040
     /* 206A58 003068D8 A001A3E7 */  swc1       $f3, 0x1A0($sp)
     /* 206A5C 003068DC 9801A2E7 */  swc1       $f2, 0x198($sp)
     /* 206A60 003068E0 9401A1E7 */  swc1       $f1, 0x194($sp)
-    /* 206A64 003068E4 2C32090C */  jal        func_0024C8B0
+    /* 206A64 003068E4 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 206A68 003068E8 9001A0E7 */   swc1      $f0, 0x190($sp)
     /* 206A6C 003068EC 00000000 */  nop
   .L003068F0:

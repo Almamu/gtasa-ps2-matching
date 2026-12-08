@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 #include <string.h>
 #include "gamelogic.h"
 #include "../Collision/ColModel.h"
@@ -242,8 +244,8 @@ void CGarage::InitDoorsAtStart()
 
     Flags.bDeActivated = false;
     Flags.bResprayHappened = false;
+    Flags.bShouldDoorsHaveCollision = true;  // stored before bFreeResprays on the PS2 (0x2E3A30)
     Flags.bFreeResprays = false;
-    Flags.bShouldDoorsHaveCollision = true;
 
     switch (Type)
     {
@@ -1906,8 +1908,8 @@ bool CGarages::IsCarSprayable(CVehicle *pCar)
     switch (pCar->GetModelIndex())
     {
     // model ids (the DWARF has no names for them): fire truck, ambulance, bus, coach
+    case MODEL_AMBULAN:  // the PS2 compares the fire truck first (0x2E83A0)
     case MODEL_FIRETRUK:
-    case MODEL_AMBULAN:
     case MODEL_BUS:
     case MODEL_COACH:
     case -2:  // the original compares with -2 as well
@@ -1968,7 +1970,8 @@ void CGarages::SetTargetCarForMissionGarage(Int16 NumGarage, CAutomobile *pCar)
     else
     {
         aGarages[NumGarage].pCarToCollect = pCar;
-        REGREF((CEntity *)pCar, (CEntity **)&aGarages[NumGarage].pCarToCollect);
+        // the PS2 registers through the stored pointer (0x2E8568)
+        REGREF((CEntity *)aGarages[NumGarage].pCarToCollect, (CEntity **)&aGarages[NumGarage].pCarToCollect);
         if (aGarages[NumGarage].GetState() == CGarage::GSTATE_MISSIONCOMPLETED) aGarages[NumGarage].SetState(CGarage::GSTATE_CLOSED);
     }
 }
@@ -2485,9 +2488,9 @@ void CGarage::TidyUpGarage()
 {
     CVehiclePool &pool = CPools::GetVehiclePool();
     CVehicle *pVeh;
-    int32 i = pool.GetSize();
+    int32 i;
 
-    while (--i)
+    for (i = pool.GetSize() - 1; i; i--)  // the PS2 starts at the last slot (0x2E9DA4)
     {
         pVeh = pool.GetSlot(i);
         if (pVeh && (pVeh->GetBaseVehicleType() == VEHICLE_TYPE_CAR || pVeh->GetBaseVehicleType() == VEHICLE_TYPE_BIKE))
@@ -2813,7 +2816,7 @@ void CGarages::CloseHideOutGaragesBeforeSave()
 // a 2-byte `lea ecx, [ecx]` as the loop's padding, where cl has a 3-byte one
 Int32 CGarages::CountCarsInHideoutGarage(UInt8 Type)
 {
-    Int32 Result = 0, C;
+    Int32 C, Result = 0;
     for (C = 0; C < MAX_STORED_CARS_IN_SAFEHOUSE; C++)
     {
         if (aCarsInSafeHouse[FindSafeHouseIndexForGarageType(Type)][C].ModelIndex)

@@ -130,7 +130,7 @@ glabel func_00899280
     /* BAC8 00899448 200080AE */  sw         $zero, 0x20($s4)
     /* BACC 0089944C 2D208002 */  daddu      $a0, $s4, $zero
     /* BAD0 00899450 4406ACC7 */  lwc1       $f12, 0x644($sp)
-    /* BAD4 00899454 0C550F0C */  jal        func_003D5430
+    /* BAD4 00899454 0C550F0C */  jal        SetBoundingSphere__12FxSystemBP_cFP5RwV3df
     /* BAD8 00899458 3006A527 */   addiu     $a1, $sp, 0x630
     /* BADC 0089945C 00000000 */  nop
   .L00899460:

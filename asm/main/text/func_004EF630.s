@@ -91,9 +91,9 @@ glabel func_004EF630
     /* 3EF8D4 004EF754 24007192 */  lbu        $s1, 0x24($s3)
     /* 3EF8D8 004EF758 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3EF8DC 004EF75C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3EF8E0 004EF760 6600023C */  lui        $v0, %hi(D_00662DB0)
+    /* 3EF8E0 004EF760 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexSmartFleePoint)
     /* 3EF8E4 004EF764 07000324 */  addiu      $v1, $zero, 0x7
-    /* 3EF8E8 004EF768 B02D4224 */  addiu      $v0, $v0, %lo(D_00662DB0)
+    /* 3EF8E8 004EF768 B02D4224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexSmartFleePoint)
     /* 3EF8EC 004EF76C 000042AE */  sw         $v0, 0x0($s2)
     /* 3EF8F0 004EF770 100062C6 */  lwc1       $f2, 0x10($s3)
     /* 3EF8F4 004EF774 FFFF0224 */  addiu      $v0, $zero, -0x1

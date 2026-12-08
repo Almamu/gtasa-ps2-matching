@@ -354,7 +354,7 @@ glabel func_001750F0
     /* 7577C 001755FC 0000A2FF */  sd         $v0, 0x0($sp)
     /* 75780 00175600 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 75784 00175604 00608244 */  mtc1       $v0, $f12
-    /* 75788 00175608 A003160C */  jal        func_00580E80
+    /* 75788 00175608 A003160C */  jal        ReportCollision__12CAudioEngineFP7CEntityP7CEntityUcUcR7CVectorP7CVectorffUcUc
     /* 7578C 0017560C 46630046 */   mov.s     $f13, $f12
   .L00175610:
     /* 75790 00175610 23006592 */  lbu        $a1, 0x23($s3)

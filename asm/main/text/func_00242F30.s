@@ -60,9 +60,9 @@ glabel func_00242F30
     /* 143160 00242FE0 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 143164 00242FE4 B045140C */  jal        func_005116C0
     /* 143168 00242FE8 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
-    /* 14316C 00242FEC 8300043C */  lui        $a0, %hi(D_008344E0)
+    /* 14316C 00242FEC 8300043C */  lui        $a0, %hi(g_waterCreatureMan)
     /* 143170 00242FF0 A8DF0E0C */  jal        func_003B7EA0
-    /* 143174 00242FF4 E0448424 */   addiu     $a0, $a0, %lo(D_008344E0)
+    /* 143174 00242FF4 E0448424 */   addiu     $a0, $a0, %lo(g_waterCreatureMan)
     /* 143178 00242FF8 0CAC0E0C */  jal        Shutdown__6CRopesFv
     /* 14317C 00242FFC 00000000 */   nop
     /* 143180 00243000 9CF7090C */  jal        ClearForRestart__6CWorldFv
@@ -94,14 +94,14 @@ glabel func_00242F30
     /* 1431E8 00243068 8400043C */  lui        $a0, %hi(g_fx)
     /* 1431EC 0024306C A013120C */  jal        Reset__4Fx_cFv
     /* 1431F0 00243070 60078424 */   addiu     $a0, $a0, %lo(g_fx)
-    /* 1431F4 00243074 8500043C */  lui        $a0, %hi(D_0084CC60)
+    /* 1431F4 00243074 8500043C */  lui        $a0, %hi(g_breakMan)
     /* 1431F8 00243078 608B120C */  jal        func_004A2D80
-    /* 1431FC 0024307C 60CC8424 */   addiu     $a0, $a0, %lo(D_0084CC60)
-    /* 143200 00243080 8600043C */  lui        $a0, %hi(D_0085EB10)
-    /* 143204 00243084 7CE6130C */  jal        func_004F99F0
-    /* 143208 00243088 10EB8424 */   addiu     $a0, $a0, %lo(D_0085EB10)
+    /* 1431FC 0024307C 60CC8424 */   addiu     $a0, $a0, %lo(g_breakMan)
+    /* 143200 00243080 8600043C */  lui        $a0, %hi(g_boneNodeMan)
+    /* 143204 00243084 7CE6130C */  jal        Reset__17BoneNodeManager_cFv
+    /* 143208 00243088 10EB8424 */   addiu     $a0, $a0, %lo(g_boneNodeMan)
     /* 14320C 0024308C 8600043C */  lui        $a0, %hi(g_ikChainMan)
-    /* 143210 00243090 84E9130C */  jal        func_004FA610
+    /* 143210 00243090 84E9130C */  jal        Reset__16IKChainManager_cFv
     /* 143214 00243094 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 143218 00243098 A84D0A0C */  jal        ResetZonesRevealed__9CTheZonesFv
     /* 14321C 0024309C 00000000 */   nop

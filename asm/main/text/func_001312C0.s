@@ -57,7 +57,7 @@ glabel func_001312C0
     /* 314E4 00131364 62000012 */  beqz       $s0, .L001314F0
     /* 314E8 00131368 8900043C */   lui       $a0, %hi(AudioEngine)
     /* 314EC 0013136C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 314F0 00131370 B003160C */  jal        func_00580EC0
+    /* 314F0 00131370 B003160C */  jal        ReportObjectDestruction__12CAudioEngineFP7CEntity
     /* 314F4 00131374 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 314F8 00131378 5D000010 */  b          .L001314F0
     /* 314FC 0013137C 00000000 */   nop

@@ -158,11 +158,11 @@ public:
     bool DoCloseDoorAfterGettingOut() const { return (m_specialFlags & VAG_SPECIAL_NO_CLOSE_DOOR_AFTER_GETTING_OUT) == 0; }
     bool DoCloseDoorAfterGettingIn() const { return (m_specialFlags & VAG_SPECIAL_NO_CLOSE_DOOR_AFTER_GETTING_IN) == 0; }
     bool DoOpenDoorBeforeGettingIn() const { return (m_specialFlags & VAG_SPECIAL_NO_OPEN_DOOR_BEFORE_GETTING_IN) == 0; }
-    bool RunSpecialLockedDoor() const { return (m_specialFlags & VAG_SPECIAL_LOCKED_DOOR) ? true : false; }
+    bool RunSpecialLockedDoor() const { return m_specialFlags & VAG_SPECIAL_LOCKED_DOOR; }
     // from ProcessDrivingAnims's inlined copy (CVehicle)
-    bool UseKartDriveAnims() const { return (m_specialFlags & VAG_SPECIAL_KART_DRIVE_ANIMS) ? true : false; }
+    bool UseKartDriveAnims() const { return m_specialFlags & VAG_SPECIAL_KART_DRIVE_ANIMS; }
     // the body is from its inlined copy (CTaskSimpleCarDrive::ProcessArmBopping)
-    bool UseTruckDriveAnims() const { return (m_specialFlags & VAG_SPECIAL_TRUCK_DRIVE_ANIMS) ? true : false; }
+    bool UseTruckDriveAnims() const { return m_specialFlags & VAG_SPECIAL_TRUCK_DRIVE_ANIMS; }
     // libGTASA's DWARF declares this (VehicleAnimGroupData.h:161); no libGTASA unit defines it
     bool UseHoverDriveAnims() const;
 };

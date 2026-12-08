@@ -175,7 +175,7 @@ glabel func_00300A60
   .L00300CC8:
     /* 200E48 00300CC8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 200E4C 00300CCC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 200E50 00300CD0 6482080C */  jal        func_00220990
+    /* 200E50 00300CD0 6482080C */  jal        SetZoomValueCamStringScript__7CCameraFs
     /* 200E54 00300CD4 01000524 */   addiu     $a1, $zero, 0x1
     /* 200E58 00300CD8 2000BFDF */  ld         $ra, 0x20($sp)
     /* 200E5C 00300CDC 1000B17B */  lq         $s1, 0x10($sp)

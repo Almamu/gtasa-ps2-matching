@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined, except where it's compiled for size
+#pragma auto_inline on
 #include "../Peds/copped.h"
 #include "../Core/Camera.h"
 #include "script.h"
@@ -684,6 +686,7 @@ Bool8 CUpsideDownCarCheck::HasCarBeenUpsideDownForAWhile(Int32 CheckCarID)
 // The PS2 compiled CStuckCarCheck's functions for size, where the rest of the file is for speed: their code (0x1F6280 to
 // 0x1F7100, inside this file's) is -O4's, the int -5000 converted at run time and the loops not strength-reduced
 #pragma optimize_for_size on
+#pragma auto_inline off
 
 // Equivalent, and compiled as Init and RemoveCarFromCheck inline it. The protection rewrote the original: its `mov dword
 // ptr [esp], ...` and `mov edx, dword ptr [esp]` have no displacement byte where cl writes `[esp + 0]`, the bytes saved
@@ -798,6 +801,7 @@ Bool8 CStuckCarCheck::IsCarInStuckCarArray(Int32 CheckCarID)
 }
 
 #pragma optimize_for_size reset
+#pragma auto_inline on
 
 Int32 *CRunningScript::GetPointerToLocalVariable(UInt32 VarIndex)
 {

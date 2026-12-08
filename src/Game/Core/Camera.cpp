@@ -1213,8 +1213,9 @@ void CIdleCam::ProcessTargetSelection()
 
 void CIdleCam::FinaliseIdleCamera(float curAngleX, float curAngleZ, float shakeDegree)
 {
+    // the PS2's y is -sin(z) * cos(x) (0x207150 calls cos(x) ahead of sin(z))
     pCam->Front = CVector(-CMaths::Cos(curAngleZ) * CMaths::Cos(curAngleX),
-                          -CMaths::Cos(curAngleX) * CMaths::Sin(curAngleZ), CMaths::Sin(curAngleX));
+                          -CMaths::Sin(curAngleZ) * CMaths::Cos(curAngleX), CMaths::Sin(curAngleX));
     pCam->Front.Normalise();
 
     lastIdlePos = pCam->Source + pCam->Front;
@@ -5729,6 +5730,8 @@ void CCamera::SetZoomValueCamStringScript(Int16 ZoomVal)
         m_fCarZoomValueScript = ZOOM_TWO_DISTANCE[PositionInArray];
     else if (ZoomVal == SCRIPT_ZOOM_THREE)
         m_fCarZoomValueScript = ZOOM_THREE_DISTANCE[PositionInArray];
+    else
+        m_fCarZoomValueScript = m_fCarZoomValueScript;  // the PS2 copies it onto itself here (0x220a6c)
 
     m_bUseScriptZoomValueCar = true;
 }

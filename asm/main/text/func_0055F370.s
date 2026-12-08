@@ -18,7 +18,7 @@ glabel StopJetPackSound__17CAEPedAudioEntityFv
     /* 45F504 0055F384 0600A310 */  beq        $a1, $v1, .L0055F3A0
     /* 45F508 0055F388 2D808000 */   daddu     $s0, $a0, $zero
     /* 45F50C 0055F38C 8800043C */  lui        $a0, %hi(AESoundManager)
-    /* 45F510 0055F390 0CB1150C */  jal        func_0056C430
+    /* 45F510 0055F390 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 45F514 0055F394 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45F518 0055F398 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 45F51C 0055F39C A00003A6 */  sh         $v1, 0xA0($s0)
@@ -34,7 +34,7 @@ glabel StopJetPackSound__17CAEPedAudioEntityFv
     /* 45F53C 0055F3BC FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 45F540 0055F3C0 0500A310 */  beq        $a1, $v1, .L0055F3D8
     /* 45F544 0055F3C4 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 45F548 0055F3C8 0CB1150C */  jal        func_0056C430
+    /* 45F548 0055F3C8 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 45F54C 0055F3CC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45F550 0055F3D0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 45F554 0055F3D4 A80003A6 */  sh         $v1, 0xA8($s0)
@@ -50,7 +50,7 @@ glabel StopJetPackSound__17CAEPedAudioEntityFv
     /* 45F574 0055F3F4 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 45F578 0055F3F8 0500A310 */  beq        $a1, $v1, .L0055F410
     /* 45F57C 0055F3FC 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 45F580 0055F400 0CB1150C */  jal        func_0056C430
+    /* 45F580 0055F400 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 45F584 0055F404 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45F588 0055F408 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 45F58C 0055F40C B00003A6 */  sh         $v1, 0xB0($s0)

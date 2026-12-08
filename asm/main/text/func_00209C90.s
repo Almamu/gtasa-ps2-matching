@@ -153,7 +153,7 @@ glabel func_00209C90
     /* 10A00C 00209E8C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10A010 00209E90 2D284000 */  daddu      $a1, $v0, $zero
     /* 10A014 00209E94 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 10A018 00209E98 286C080C */  jal        func_0021B0A0
+    /* 10A018 00209E98 286C080C */  jal        GetArrPosForVehicleType__7CCameraFiRi
     /* 10A01C 00209E9C 7C02A627 */   addiu     $a2, $sp, 0x27C
     /* 10A020 00209EA0 36004392 */  lbu        $v1, 0x36($s2)
     /* 10A024 00209EA4 00E08044 */  mtc1       $zero, $f28
@@ -1345,7 +1345,7 @@ glabel func_00209C90
   .L0020B004:
     /* 10B184 0020B004 35000016 */  bnez       $s0, .L0020B0DC
     /* 10B188 0020B008 2D202002 */   daddu     $a0, $s1, $zero
-    /* 10B18C 0020B00C 0C24090C */  jal        func_00249030
+    /* 10B18C 0020B00C 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 10B190 0020B010 00000000 */   nop
     /* 10B194 0020B014 00088244 */  mtc1       $v0, $f1
     /* 10B198 0020B018 00000000 */  nop
@@ -1376,7 +1376,7 @@ glabel func_00209C90
     /* 10B1FC 0020B07C C0020324 */  addiu      $v1, $zero, 0x2C0
     /* 10B200 0020B080 16004310 */  beq        $v0, $v1, .L0020B0DC
     /* 10B204 0020B084 2D202002 */   daddu     $a0, $s1, $zero
-    /* 10B208 0020B088 0C24090C */  jal        func_00249030
+    /* 10B208 0020B088 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 10B20C 0020B08C 00000000 */   nop
     /* 10B210 0020B090 B40083C6 */  lwc1       $f3, 0xB4($s4)
     /* 10B214 0020B094 00008244 */  mtc1       $v0, $f0

@@ -819,7 +819,7 @@ void CCheat::FatCheat()
     CStats::SetStatValue(FAT, CHEAT_STAT_MAX);
     if (FindPlayerPed()->GetPedState() != PED_DRIVING)
     {
-        CClothes::RebuildPlayer(FindPlayerPed(), false);
+        CClothes::RebuildPlayer(FindPlayerPed());
     }
 }
 
@@ -829,7 +829,7 @@ void CCheat::MuscleCheat()
     CStats::SetStatValue(BODY_MUSCLE, CHEAT_STAT_MAX);
     if (FindPlayerPed()->GetPedState() != PED_DRIVING)
     {
-        CClothes::RebuildPlayer(FindPlayerPed(), false);
+        CClothes::RebuildPlayer(FindPlayerPed());
     }
 }
 
@@ -840,7 +840,7 @@ void CCheat::SkinnyCheat()
 
     if (FindPlayerPed()->GetPedState() != PED_DRIVING)
     {
-        CClothes::RebuildPlayer(FindPlayerPed(), false);
+        CClothes::RebuildPlayer(FindPlayerPed());
     }
 }
 
@@ -891,7 +891,7 @@ void CCheat::BeachPartyCheat()
 
         if (FindPlayerPed()->GetPedState() != PED_DRIVING)
         {
-            CClothes::RebuildPlayer(FindPlayerPed(), false);
+            CClothes::RebuildPlayer(FindPlayerPed());
         }
 
         ExtraSunnyWeatherCheat();
@@ -967,7 +967,7 @@ void CCheat::LoveConquersAllCheat()
 
         if (FindPlayerPed()->GetPedState() != PED_DRIVING)
         {
-            CClothes::RebuildPlayer(FindPlayerPed(), false);
+            CClothes::RebuildPlayer(FindPlayerPed());
         }
     }
 }
@@ -1096,7 +1096,7 @@ void CCheat::FunhouseCheat()
 
         if (FindPlayerPed()->GetPedState() != PED_DRIVING)
         {
-            CClothes::RebuildPlayer(FindPlayerPed(), false);
+            CClothes::RebuildPlayer(FindPlayerPed());
         }
 
         ClearVehiclePopulationCheats(FUNHOUSE_CHEAT);
@@ -1156,7 +1156,7 @@ void CCheat::CountrysideInvasionCheat()
 
         if (FindPlayerPed()->GetPedState() != PED_DRIVING)
         {
-            CClothes::RebuildPlayer(FindPlayerPed(), false);
+            CClothes::RebuildPlayer(FindPlayerPed());
         }
 
         ClearVehiclePopulationCheats(COUNTRYSIDEINVASION_CHEAT);

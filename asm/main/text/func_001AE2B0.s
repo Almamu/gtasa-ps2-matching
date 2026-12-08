@@ -434,10 +434,10 @@ glabel func_001AE2B0
     /* AEA58 001AE8D8 20000364 */  daddiu     $v1, $zero, 0x20
     /* AEA5C 001AE8DC 90184224 */  addiu      $v0, $v0, %lo(D_00651890)
     /* AEA60 001AE8E0 2D204002 */  daddu      $a0, $s2, $zero
-    /* AEA64 001AE8E4 1C7E060C */  jal        func_0019F870
+    /* AEA64 001AE8E4 1C7E060C */  jal        GetWalkAnimSpeed__4CPedFv
     /* AEA68 001AE8E8 21884300 */   addu      $s1, $v0, $v1
     /* AEA6C 001AE8EC 06050046 */  mov.s      $f20, $f0
-    /* AEA70 001AE8F0 1C7E060C */  jal        func_0019F870
+    /* AEA70 001AE8F0 1C7E060C */  jal        GetWalkAnimSpeed__4CPedFv
     /* AEA74 001AE8F4 2D206002 */   daddu     $a0, $s3, $zero
     /* AEA78 001AE8F8 403F033C */  lui        $v1, (0x3F400000 >> 16)
     /* AEA7C 001AE8FC 00088344 */  mtc1       $v1, $f1

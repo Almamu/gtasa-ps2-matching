@@ -250,7 +250,7 @@ glabel LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 2C8B24 003C89A4 34080046 */  c.lt.s     $f1, $f0
     /* 2C8B28 003C89A8 0F000045 */  bc1f       .L003C89E8
     /* 2C8B2C 003C89AC 00000000 */   nop
-    /* 2C8B30 003C89B0 FEEC140C */  jal        func_0053B3F8
+    /* 2C8B30 003C89B0 FEEC140C */  jal        acosf
     /* 2C8B34 003C89B4 18004CC6 */   lwc1      $f12, 0x18($s2)
     /* 2C8B38 003C89B8 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 2C8B3C 003C89BC 1400048E */  lw         $a0, 0x14($s0)
@@ -266,7 +266,7 @@ glabel LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
     /* 2C8B60 003C89E0 0F000010 */  b          .L003C8A20
     /* 2C8B64 003C89E4 10000CE6 */   swc1      $f12, 0x10($s0)
   .L003C89E8:
-    /* 2C8B68 003C89E8 FEEC140C */  jal        func_0053B3F8
+    /* 2C8B68 003C89E8 FEEC140C */  jal        acosf
     /* 2C8B6C 003C89EC 18004CC6 */   lwc1      $f12, 0x18($s2)
     /* 2C8B70 003C89F0 00C0023C */  lui        $v0, (0xC0000000 >> 16)
     /* 2C8B74 003C89F4 1400048E */  lw         $a0, 0x14($s0)

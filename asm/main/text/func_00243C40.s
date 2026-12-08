@@ -53,7 +53,7 @@ glabel func_00243C40
     /* 143E54 00243CD4 6C00A28F */  lw         $v0, 0x6C($sp)
     /* 143E58 00243CD8 0B004014 */  bnez       $v0, .L00243D08
     /* 143E5C 00243CDC 00000000 */   nop
-    /* 143E60 00243CE0 F403040C */  jal        func_00100FD0
+    /* 143E60 00243CE0 F403040C */  jal        MoveMemory__10CMemoryMgrFPv
     /* 143E64 00243CE4 0000248E */   lw        $a0, 0x0($s1)
     /* 143E68 00243CE8 0000238E */  lw         $v1, 0x0($s1)
     /* 143E6C 00243CEC 06006210 */  beq        $v1, $v0, .L00243D08

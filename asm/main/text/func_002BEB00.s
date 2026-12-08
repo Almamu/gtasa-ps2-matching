@@ -65,7 +65,7 @@ glabel func_002BEB00
     /* 1BED44 002BEBC4 B80C838F */  lw         $v1, %gp_rel(CurrentRainParticleStrength__8CWeather)($gp)
     /* 1BED48 002BEBC8 A9026010 */  beqz       $v1, .L002BF670
     /* 1BED4C 002BEBCC 00000000 */   nop
-    /* 1BED50 002BEBD0 2C1E0C0C */  jal        func_003078B0
+    /* 1BED50 002BEBD0 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 1BED54 002BEBD4 00000000 */   nop
     /* 1BED58 002BEBD8 1D004014 */  bnez       $v0, .L002BEC50
     /* 1BED5C 002BEBDC 00000000 */   nop

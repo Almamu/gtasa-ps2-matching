@@ -15,7 +15,7 @@ glabel func_0018F0D0
     /* 8F258 0018F0D8 1000B17F */  sq         $s1, 0x10($sp)
     /* 8F25C 0018F0DC 0000B07F */  sq         $s0, 0x0($sp)
     /* 8F260 0018F0E0 2D888000 */  daddu      $s1, $a0, $zero
-    /* 8F264 0018F0E4 443F060C */  jal        func_0018FD10
+    /* 8F264 0018F0E4 443F060C */  jal        __ct__4CPedFUi
     /* 8F268 0018F0E8 2D80C000 */   daddu     $s0, $a2, $zero
     /* 8F26C 0018F0EC 6600023C */  lui        $v0, %hi(D_0065BB50)
     /* 8F270 0018F0F0 2D280002 */  daddu      $a1, $s0, $zero

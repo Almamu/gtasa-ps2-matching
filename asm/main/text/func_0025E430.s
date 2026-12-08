@@ -928,7 +928,7 @@ glabel PositionAttachedEntity__9CPhysicalFv
     /* 15F364 0025F1E4 2D202002 */  daddu      $a0, $s1, $zero
     /* 15F368 0025F1E8 F002A527 */  addiu      $a1, $sp, 0x2F0
     /* 15F36C 0025F1EC D002A627 */  addiu      $a2, $sp, 0x2D0
-    /* 15F370 0025F1F0 2C32090C */  jal        func_0024C8B0
+    /* 15F370 0025F1F0 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 15F374 0025F1F4 01000724 */   addiu     $a3, $zero, 0x1
     /* 15F378 0025F1F8 FC00238E */  lw         $v1, 0xFC($s1)
     /* 15F37C 0025F1FC 02000224 */  addiu      $v0, $zero, 0x2
@@ -1006,7 +1006,7 @@ glabel PositionAttachedEntity__9CPhysicalFv
     /* 15F488 0025F308 4402A2E7 */  swc1       $f2, 0x244($sp)
     /* 15F48C 0025F30C 4002A0E7 */  swc1       $f0, 0x240($sp)
     /* 15F490 0025F310 FC00248E */  lw         $a0, 0xFC($s1)
-    /* 15F494 0025F314 2C32090C */  jal        func_0024C8B0
+    /* 15F494 0025F314 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 15F498 0025F318 01000724 */   addiu     $a3, $zero, 0x1
     /* 15F49C 0025F31C 00000000 */  nop
   .L0025F320:

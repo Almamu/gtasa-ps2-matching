@@ -300,7 +300,7 @@ glabel func_0013D810
     /* 3DDBC 0013DC3C 100043AE */   sw        $v1, 0x10($s2)
     /* 3DDC0 0013DC40 2D206002 */  daddu      $a0, $s3, $zero
     /* 3DDC4 0013DC44 FA000524 */  addiu      $a1, $zero, 0xFA
-    /* 3DDC8 0013DC48 E467060C */  jal        func_00199F90
+    /* 3DDC8 0013DC48 E467060C */  jal        DoGunFlash__4CPedFib
     /* 3DDCC 0013DC4C 2D300000 */   daddu     $a2, $zero, $zero
     /* 3DDD0 0013DC50 26000010 */  b          .L0013DCEC
     /* 3DDD4 0013DC54 00000000 */   nop

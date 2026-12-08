@@ -1,3 +1,6 @@
+// the PS2's file inlines the functions it has already defined (StopSound and StopSoundAndForget take
+// UnregisterWithPhysicalEntity's body, 0x56A220, where RegisterWithPhysicalEntity, ahead of it, calls it)
+#pragma auto_inline on
 #include "AESoundManager.h"
 #include "AEAudioEntity.h"
 #include "AEAudioEnvironment.h"
@@ -229,7 +232,7 @@ void CAESound::RegisterWithPhysicalEntity(CEntity *pPhysicalEntity)
     {
         m_pPhysicalEntity = pPhysicalEntity;
 
-        REGREF(m_pPhysicalEntity, &m_pPhysicalEntity);
+        REGREF(pPhysicalEntity, &m_pPhysicalEntity);  // through the argument on the PS2 (0x56A1B0)
     }
 }
 
@@ -923,6 +926,19 @@ CAESound *CAESoundManager::RequestNewSound(CAESound *pRequestedSound)
         return &m_VirtuallyPlayingSoundList[i];
 
     return NULL;
+}
+
+// PS2 only, real name unknown (0x56C430): frees a virtual channel's sound, which CAETwinLoopSoundEntity's
+// StopSoundAndForget calls with its halves
+void CAESoundManager::CancelVirtualChannelSound(Int16 VirtualChannel)
+{
+    m_VirtuallyPlayingSoundList[VirtualChannel].SetCurrentlyInUse(false);
+    if (m_VirtuallyPlayingSoundList[VirtualChannel].m_pPhysicalEntity)
+    {
+        m_VirtuallyPlayingSoundList[VirtualChannel].m_pPhysicalEntity->CleanUpOldReference(
+            &m_VirtuallyPlayingSoundList[VirtualChannel].m_pPhysicalEntity);
+        m_VirtuallyPlayingSoundList[VirtualChannel].m_pPhysicalEntity = NULL;
+    }
 }
 
 Int16 CAESoundManager::AreSoundsPlayingInBankSlot(Int16 BankSlotID)

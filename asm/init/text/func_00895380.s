@@ -463,9 +463,9 @@ glabel func_00895380
     /* 80B8 00895A38 F5FF8426 */  addiu      $a0, $s4, -0xB
     /* 80BC 00895A3C E801A0C7 */  lwc1       $f0, 0x1E8($sp)
     /* 80C0 00895A40 40180400 */  sll        $v1, $a0, 1
-    /* 80C4 00895A44 6900023C */  lui        $v0, %hi(D_0068A6B0)
+    /* 80C4 00895A44 6900023C */  lui        $v0, %hi(ms_aWeaponAimOffsets__11CWeaponInfo)
     /* 80C8 00895A48 21186400 */  addu       $v1, $v1, $a0
-    /* 80CC 00895A4C B0A64224 */  addiu      $v0, $v0, %lo(D_0068A6B0)
+    /* 80CC 00895A4C B0A64224 */  addiu      $v0, $v0, %lo(ms_aWeaponAimOffsets__11CWeaponInfo)
     /* 80D0 00895A50 C0180300 */  sll        $v1, $v1, 3
     /* 80D4 00895A54 21184300 */  addu       $v1, $v0, $v1
     /* 80D8 00895A58 000060E4 */  swc1       $f0, 0x0($v1)

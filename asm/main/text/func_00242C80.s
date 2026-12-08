@@ -143,9 +143,9 @@ glabel func_00242C80
     /* 143000 00242E80 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 143004 00242E84 9445140C */  jal        Init__15ProcObjectMan_cFv
     /* 143008 00242E88 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
-    /* 14300C 00242E8C 8300043C */  lui        $a0, %hi(D_008344E0)
+    /* 14300C 00242E8C 8300043C */  lui        $a0, %hi(g_waterCreatureMan)
     /* 143010 00242E90 90DF0E0C */  jal        Init__22WaterCreatureManager_cFv
-    /* 143014 00242E94 E0448424 */   addiu     $a0, $a0, %lo(D_008344E0)
+    /* 143014 00242E94 E0448424 */   addiu     $a0, $a0, %lo(g_waterCreatureMan)
     /* 143018 00242E98 3C320B0C */  jal        func_002CC8F0
     /* 14301C 00242E9C 00000000 */   nop
     /* 143020 00242EA0 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -157,7 +157,7 @@ glabel func_00242C80
     /* 143038 00242EB8 00000000 */   nop
     /* 14303C 00242EBC C8440B0C */  jal        func_002D1320
     /* 143040 00242EC0 00000000 */   nop
-    /* 143044 00242EC4 D0E8070C */  jal        func_001FA340
+    /* 143044 00242EC4 D0E8070C */  jal        StartTestScript__11CTheScriptsFv
     /* 143048 00242EC8 00000000 */   nop
     /* 14304C 00242ECC 74E7070C */  jal        func_001F9DD0
     /* 143050 00242ED0 00000000 */   nop

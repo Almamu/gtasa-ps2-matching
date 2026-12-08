@@ -55,8 +55,10 @@ CTaskComplexFleePoint::CTaskComplexFleePoint(const CVector &vFleePos, const bool
       m_iFleeTime(iFleeTime),
       m_bNewFleePoint(false)
 {
-    if (m_iFleeTime != -1)
-        m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iFleeTime);
+    // PS2: the time is read once (4edd2c)
+    const int iTime = m_iFleeTime;
+    if (iTime != -1)
+        m_timer.Set(CTimer::GetTimeInMilliseconds(), iTime);
 }
 
 CTaskComplexFleePoint::~CTaskComplexFleePoint()
@@ -323,8 +325,10 @@ CTaskComplexSmartFleePoint::CTaskComplexSmartFleePoint(const CVector &vFleePos, 
       m_bNewFleePoint(false),
       m_iMoveState(PEDMOVE_SPRINT)
 {
-    if (m_iFleeTime != -1)
-        m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iFleeTime);
+    // PS2: the time is read once (4edd2c)
+    const int iTime = m_iFleeTime;
+    if (iTime != -1)
+        m_timer.Set(CTimer::GetTimeInMilliseconds(), iTime);
 }
 
 CTaskComplexSmartFleePoint::~CTaskComplexSmartFleePoint()

@@ -431,7 +431,7 @@ glabel func_0055DF50
     /* 45E69C 0055E51C 3E000724 */  addiu      $a3, $zero, 0x3E
     /* 45E6A0 0055E520 2D500000 */  daddu      $t2, $zero, $zero
     /* 45E6A4 0055E524 01000B24 */  addiu      $t3, $zero, 0x1
-    /* 45E6A8 0055E528 A003160C */  jal        func_00580E80
+    /* 45E6A8 0055E528 A003160C */  jal        ReportCollision__12CAudioEngineFP7CEntityP7CEntityUcUcR7CVectorP7CVectorffUcUc
     /* 45E6AC 0055E52C 46630046 */   mov.s     $f13, $f12
     /* 45E6B0 0055E530 2D000010 */  b          .L0055E5E8
     /* 45E6B4 0055E534 00000000 */   nop
@@ -455,7 +455,7 @@ glabel func_0055DF50
     /* 45E6F0 0055E570 3E000724 */  addiu      $a3, $zero, 0x3E
     /* 45E6F4 0055E574 2D500000 */  daddu      $t2, $zero, $zero
     /* 45E6F8 0055E578 01000B24 */  addiu      $t3, $zero, 0x1
-    /* 45E6FC 0055E57C A003160C */  jal        func_00580E80
+    /* 45E6FC 0055E57C A003160C */  jal        ReportCollision__12CAudioEngineFP7CEntityP7CEntityUcUcR7CVectorP7CVectorffUcUc
     /* 45E700 0055E580 46630046 */   mov.s     $f13, $f12
     /* 45E704 0055E584 18000010 */  b          .L0055E5E8
     /* 45E708 0055E588 00000000 */   nop
@@ -483,7 +483,7 @@ glabel func_0055DF50
     /* 45E754 0055E5D4 3E000724 */  addiu      $a3, $zero, 0x3E
     /* 45E758 0055E5D8 2D500000 */  daddu      $t2, $zero, $zero
     /* 45E75C 0055E5DC 01000B24 */  addiu      $t3, $zero, 0x1
-    /* 45E760 0055E5E0 A003160C */  jal        func_00580E80
+    /* 45E760 0055E5E0 A003160C */  jal        ReportCollision__12CAudioEngineFP7CEntityP7CEntityUcUcR7CVectorP7CVectorffUcUc
     /* 45E764 0055E5E4 46630046 */   mov.s     $f13, $f12
   .L0055E5E8:
     /* 45E768 0055E5E8 3C1C1100 */  dsll32     $v1, $s1, 16

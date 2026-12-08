@@ -49,7 +49,7 @@ glabel func_00242B90
     /* 142DA0 00242C20 ACFA2290 */  lbu        $v0, %lo(D_006FFAAC)($at)
     /* 142DA4 00242C24 08004014 */  bnez       $v0, .L00242C48
     /* 142DA8 00242C28 00000000 */   nop
-    /* 142DAC 00242C2C D0E8070C */  jal        func_001FA340
+    /* 142DAC 00242C2C D0E8070C */  jal        StartTestScript__11CTheScriptsFv
     /* 142DB0 00242C30 00000000 */   nop
     /* 142DB4 00242C34 74E7070C */  jal        func_001F9DD0
     /* 142DB8 00242C38 00000000 */   nop

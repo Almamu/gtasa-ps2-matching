@@ -194,6 +194,7 @@ public:
     void Reset();
     void PauseManually(Bool8 On);
     CAESound *RequestNewSound(CAESound *pRequestedSound);
+    void CancelVirtualChannelSound(Int16 VirtualChannel);  // PS2 only, real name unknown
     Int16 AreSoundsPlayingInBankSlot(Int16 BankSlotID);
     Int16 AreSoundsOfThisEventPlayingForThisEntity(Int16 nAudioEvent, CAEAudioEntity *pAudioEntity);
     Int16 AreSoundsOfThisEventPlayingForThisEntityAndPhysical(Int16 nAudioEvent, CAEAudioEntity *pAudioEntity,

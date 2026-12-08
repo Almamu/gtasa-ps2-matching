@@ -94,7 +94,7 @@ glabel TidyUpMemory__5CGameFbb
   .L00244650:
     /* 1447D0 00244650 03002012 */  beqz       $s1, .L00244660
     /* 1447D4 00244654 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1447D8 00244658 0833040C */  jal        func_0010CC20
+    /* 1447D8 00244658 0833040C */  jal        MoveMemory__19CAnimBlendHierarchyFv
     /* 1447DC 0024465C 00000000 */   nop
   .L00244660:
     /* 1447E0 00244660 01001026 */  addiu      $s0, $s0, 0x1
@@ -161,7 +161,7 @@ glabel TidyUpMemory__5CGameFbb
     /* 1448C0 00244740 1800538E */   lw        $s3, 0x18($s2)
     /* 1448C4 00244744 1C00528C */  lw         $s2, 0x1C($v0)
     /* 1448C8 00244748 1800558E */  lw         $s5, 0x18($s2)
-    /* 1448CC 0024474C F403040C */  jal        func_00100FD0
+    /* 1448CC 0024474C F403040C */  jal        MoveMemory__10CMemoryMgrFPv
     /* 1448D0 00244750 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1448D4 00244754 1C005510 */  beq        $v0, $s5, .L002447C8
     /* 1448D8 00244758 00000000 */   nop
@@ -261,7 +261,7 @@ glabel TidyUpMemory__5CGameFbb
     /* 144A20 002448A0 1800538E */   lw        $s3, 0x18($s2)
     /* 144A24 002448A4 1C00528C */  lw         $s2, 0x1C($v0)
     /* 144A28 002448A8 1800558E */  lw         $s5, 0x18($s2)
-    /* 144A2C 002448AC F403040C */  jal        func_00100FD0
+    /* 144A2C 002448AC F403040C */  jal        MoveMemory__10CMemoryMgrFPv
     /* 144A30 002448B0 2D20A002 */   daddu     $a0, $s5, $zero
     /* 144A34 002448B4 1C005510 */  beq        $v0, $s5, .L00244928
     /* 144A38 002448B8 00000000 */   nop

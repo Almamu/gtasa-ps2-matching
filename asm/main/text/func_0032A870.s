@@ -659,7 +659,7 @@ glabel func_0032A870
     /* 22B378 0032B1F8 98F5050C */  jal        DoVehicleLights__8CVehicleFR7CMatrixUi
     /* 22B37C 0032B1FC 04000624 */   addiu     $a2, $zero, 0x4
     /* 22B380 0032B200 2D208002 */  daddu      $a0, $s4, $zero
-    /* 22B384 0032B204 A850040C */  jal        func_001142A0
+    /* 22B384 0032B204 A850040C */  jal        StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 22B388 0032B208 01000524 */   addiu     $a1, $zero, 0x1
     /* 22B38C 0032B20C 7C01A0AF */  sw         $zero, 0x17C($sp)
     /* 22B390 0032B210 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)

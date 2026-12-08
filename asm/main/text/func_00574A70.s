@@ -101,7 +101,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474D2C 00574BAC 04000524 */   addiu     $a1, $zero, 0x4
     /* 474D30 00574BB0 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 474D34 00574BB4 2D300000 */   daddu     $a2, $zero, $zero
-    /* 474D38 00574BB8 88A8150C */  jal        func_0056A220
+    /* 474D38 00574BB8 88A8150C */  jal        StopSound__8CAESoundFv
     /* 474D3C 00574BBC 5801048E */   lw        $a0, 0x158($s0)
     /* 474D40 00574BC0 580100AE */  sw         $zero, 0x158($s0)
     /* 474D44 00574BC4 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -114,7 +114,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474D5C 00574BDC FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474D60 00574BE0 0700A310 */  beq        $a1, $v1, .L00574C00
     /* 474D64 00574BE4 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 474D68 00574BE8 0CB1150C */  jal        func_0056C430
+    /* 474D68 00574BE8 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 474D6C 00574BEC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 474D70 00574BF0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474D74 00574BF4 540103A6 */  sh         $v1, 0x154($s0)
@@ -126,7 +126,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474D88 00574C08 04000524 */   addiu     $a1, $zero, 0x4
     /* 474D8C 00574C0C 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 474D90 00574C10 2D300000 */   daddu     $a2, $zero, $zero
-    /* 474D94 00574C14 88A8150C */  jal        func_0056A220
+    /* 474D94 00574C14 88A8150C */  jal        StopSound__8CAESoundFv
     /* 474D98 00574C18 6001048E */   lw        $a0, 0x160($s0)
     /* 474D9C 00574C1C 600100AE */  sw         $zero, 0x160($s0)
     /* 474DA0 00574C20 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -138,7 +138,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474DB4 00574C34 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474DB8 00574C38 0700A310 */  beq        $a1, $v1, .L00574C58
     /* 474DBC 00574C3C 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 474DC0 00574C40 0CB1150C */  jal        func_0056C430
+    /* 474DC0 00574C40 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 474DC4 00574C44 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 474DC8 00574C48 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474DCC 00574C4C 5E0103A6 */  sh         $v1, 0x15E($s0)
@@ -150,7 +150,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474DE0 00574C60 04000524 */   addiu     $a1, $zero, 0x4
     /* 474DE4 00574C64 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 474DE8 00574C68 2D300000 */   daddu     $a2, $zero, $zero
-    /* 474DEC 00574C6C 88A8150C */  jal        func_0056A220
+    /* 474DEC 00574C6C 88A8150C */  jal        StopSound__8CAESoundFv
     /* 474DF0 00574C70 6801048E */   lw        $a0, 0x168($s0)
     /* 474DF4 00574C74 680100AE */  sw         $zero, 0x168($s0)
     /* 474DF8 00574C78 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -162,7 +162,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474E0C 00574C8C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474E10 00574C90 0700A310 */  beq        $a1, $v1, .L00574CB0
     /* 474E14 00574C94 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 474E18 00574C98 0CB1150C */  jal        func_0056C430
+    /* 474E18 00574C98 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 474E1C 00574C9C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 474E20 00574CA0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474E24 00574CA4 660103A6 */  sh         $v1, 0x166($s0)
@@ -174,7 +174,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474E38 00574CB8 04000524 */   addiu     $a1, $zero, 0x4
     /* 474E3C 00574CBC 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 474E40 00574CC0 2D300000 */   daddu     $a2, $zero, $zero
-    /* 474E44 00574CC4 88A8150C */  jal        func_0056A220
+    /* 474E44 00574CC4 88A8150C */  jal        StopSound__8CAESoundFv
     /* 474E48 00574CC8 7001048E */   lw        $a0, 0x170($s0)
     /* 474E4C 00574CCC 700100AE */  sw         $zero, 0x170($s0)
     /* 474E50 00574CD0 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -186,7 +186,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474E64 00574CE4 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474E68 00574CE8 0700A310 */  beq        $a1, $v1, .L00574D08
     /* 474E6C 00574CEC 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 474E70 00574CF0 0CB1150C */  jal        func_0056C430
+    /* 474E70 00574CF0 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 474E74 00574CF4 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 474E78 00574CF8 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474E7C 00574CFC 6E0103A6 */  sh         $v1, 0x16E($s0)
@@ -198,7 +198,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474E90 00574D10 04000524 */   addiu     $a1, $zero, 0x4
     /* 474E94 00574D14 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 474E98 00574D18 2D300000 */   daddu     $a2, $zero, $zero
-    /* 474E9C 00574D1C 88A8150C */  jal        func_0056A220
+    /* 474E9C 00574D1C 88A8150C */  jal        StopSound__8CAESoundFv
     /* 474EA0 00574D20 7801048E */   lw        $a0, 0x178($s0)
     /* 474EA4 00574D24 780100AE */  sw         $zero, 0x178($s0)
     /* 474EA8 00574D28 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -210,7 +210,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474EBC 00574D3C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474EC0 00574D40 0500A310 */  beq        $a1, $v1, .L00574D58
     /* 474EC4 00574D44 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 474EC8 00574D48 0CB1150C */  jal        func_0056C430
+    /* 474EC8 00574D48 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 474ECC 00574D4C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 474ED0 00574D50 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474ED4 00574D54 760103A6 */  sh         $v1, 0x176($s0)
@@ -220,7 +220,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474EE0 00574D60 04000524 */   addiu     $a1, $zero, 0x4
     /* 474EE4 00574D64 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 474EE8 00574D68 2D300000 */   daddu     $a2, $zero, $zero
-    /* 474EEC 00574D6C 88A8150C */  jal        func_0056A220
+    /* 474EEC 00574D6C 88A8150C */  jal        StopSound__8CAESoundFv
     /* 474EF0 00574D70 8001048E */   lw        $a0, 0x180($s0)
     /* 474EF4 00574D74 800100AE */  sw         $zero, 0x180($s0)
     /* 474EF8 00574D78 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -232,7 +232,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474F0C 00574D8C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474F10 00574D90 0500A310 */  beq        $a1, $v1, .L00574DA8
     /* 474F14 00574D94 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 474F18 00574D98 0CB1150C */  jal        func_0056C430
+    /* 474F18 00574D98 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 474F1C 00574D9C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 474F20 00574DA0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474F24 00574DA4 7C0103A6 */  sh         $v1, 0x17C($s0)
@@ -242,7 +242,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474F30 00574DB0 04000524 */   addiu     $a1, $zero, 0x4
     /* 474F34 00574DB4 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 474F38 00574DB8 2D300000 */   daddu     $a2, $zero, $zero
-    /* 474F3C 00574DBC 88A8150C */  jal        func_0056A220
+    /* 474F3C 00574DBC 88A8150C */  jal        StopSound__8CAESoundFv
     /* 474F40 00574DC0 8801048E */   lw        $a0, 0x188($s0)
     /* 474F44 00574DC4 880100AE */  sw         $zero, 0x188($s0)
     /* 474F48 00574DC8 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -254,7 +254,7 @@ glabel JustWreckedVehicle__21CAEVehicleAudioEntityFv
     /* 474F5C 00574DDC FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474F60 00574DE0 0500A310 */  beq        $a1, $v1, .L00574DF8
     /* 474F64 00574DE4 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 474F68 00574DE8 0CB1150C */  jal        func_0056C430
+    /* 474F68 00574DE8 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 474F6C 00574DEC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 474F70 00574DF0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 474F74 00574DF4 840103A6 */  sh         $v1, 0x184($s0)

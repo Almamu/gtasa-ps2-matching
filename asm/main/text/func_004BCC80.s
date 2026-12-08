@@ -359,7 +359,7 @@ glabel func_004BCC80
     /* 3BD2EC 004BD16C A000A527 */   addiu     $a1, $sp, 0xA0
     /* 3BD2F0 004BD170 C421060C */  jal        FindNearestWaterAndItsFlow__11CWaterLevelFv
     /* 3BD2F4 004BD174 00000000 */   nop
-    /* 3BD2F8 004BD178 A8A90B0C */  jal        func_002EA6A0
+    /* 3BD2F8 004BD178 A8A90B0C */  jal        CloseHideOutGaragesBeforeSave__8CGaragesFv
     /* 3BD2FC 004BD17C 00000000 */   nop
     /* 3BD300 004BD180 28F9120C */  jal        ResetAreaCodeForVisibleObjects__17CEntryExitManagerFv
     /* 3BD304 004BD184 00000000 */   nop
@@ -378,7 +378,7 @@ glabel func_004BCC80
     /* 3BD338 004BD1B8 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3BD33C 004BD1BC 08004014 */  bnez       $v0, .L004BD1E0
     /* 3BD340 004BD1C0 A000A427 */   addiu     $a0, $sp, 0xA0
-    /* 3BD344 004BD1C4 6CEB090C */  jal        func_0027ADB0
+    /* 3BD344 004BD1C4 6CEB090C */  jal        FindFarClipForCoors__10CTimeCycleF7CVector
     /* 3BD348 004BD1C8 00000000 */   nop
     /* 3BD34C 004BD1CC 7000013C */  lui        $at, %hi(D_006FEF84)
     /* 3BD350 004BD1D0 84EF248C */  lw         $a0, %lo(D_006FEF84)($at)

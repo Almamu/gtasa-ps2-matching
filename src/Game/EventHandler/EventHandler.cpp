@@ -325,6 +325,11 @@ void CEventHandler::SetEventResponseTask(const CEvent &event) const
     }
 }
 
+// The PS2's unit is compiled for speed (-O4,p: CEventHandlerHistory's functions and SetEventResponseTask, 3ee530-
+// 3eea10, have the nop after a call that ends at a branch target), but HandleEvents through ComputeDangerResponse
+// (3eebb0-3fc2xx) were compiled for size (no such nop), then IsTemporaryEvent (3fc350) for speed again
+#pragma optimize_for_size on
+
 void CEventHandler::HandleEvents()
 {
     m_history.TickStoredEvent(m_pPed);
@@ -4795,6 +4800,8 @@ void CEventHandler::ComputeDangerResponse(CEvent *pEvent, CTask *pTaskActive, CT
         break;
     }
 }
+
+#pragma optimize_for_size reset
 
 bool CEventHandler::IsTemporaryEvent(const CEvent &event)
 {

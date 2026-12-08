@@ -1428,7 +1428,7 @@ glabel func_00171840
     /* 72ED0 00172D50 0400A016 */  bnez       $s5, .L00172D64
     /* 72ED4 00172D54 2D208002 */   daddu     $a0, $s4, $zero
     /* 72ED8 00172D58 2D286002 */  daddu      $a1, $s3, $zero
-    /* 72EDC 00172D5C 90CC050C */  jal        func_00173240
+    /* 72EDC 00172D5C 90CC050C */  jal        ApplyBoatWaterResistance__8CVehicleFP17tBoatHandlingDataf
     /* 72EE0 00172D60 06D30046 */   mov.s     $f12, $f26
   .L00172D64:
     /* 72EE4 00172D64 22008486 */  lh         $a0, 0x22($s4)

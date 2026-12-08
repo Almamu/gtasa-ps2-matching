@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
+#pragma auto_inline on
 #include "clothes.h"
 #include "ClothesBuilder.h"
 #include "../Animation/AnimManager.h"
@@ -34,6 +36,7 @@ int32 CClothes::ms_clothesImageId;
 // libGTASA DWARF: clothes.cpp:35, a file static there (was PlayerClothes, the label's name)
 CPedClothesDesc gOldClothesState;
 
+#pragma auto_inline off
 void CPedClothesDesc::Initialise()
 {
     int32 i;
@@ -45,6 +48,7 @@ void CPedClothesDesc::Initialise()
     m_fatStat = 0.0f;
     m_strengthStat = 0.0f;
 }
+#pragma auto_inline on
 
 void CPedClothesDesc::SetModel(uint32 model, int32 modelType)
 {
@@ -234,6 +238,7 @@ void CClothes::LoadClothesFile()
     CFileMgr::CloseFile(fd);
 }
 
+#pragma auto_inline off
 ePlayerClothesModels CClothes::GetTextureDependency(int32 tex)
 {
     switch (tex)
@@ -270,6 +275,7 @@ ePlayerClothesModels CClothes::GetTextureDependency(int32 tex)
         return CLOTHES_MAX_MODELS;
     }
 }
+#pragma auto_inline on
 
 ePlayerClothesTextures CClothes::GetDependentTexture(int32 model)
 {
@@ -298,6 +304,7 @@ ePlayerClothesTextures CClothes::GetDependentTexture(int32 model)
     }
 }
 
+#pragma auto_inline off
 AssocGroupId CClothes::GetPlayerMotionGroupToLoad()
 {
     if (CStats::GetStatValue(STAT_FAT) > CLOTHES_MOTION_STAT_THRESHOLD && CStats::GetStatValue(STAT_MUSCLE) < CStats::GetStatValue(STAT_FAT))
@@ -306,6 +313,7 @@ AssocGroupId CClothes::GetPlayerMotionGroupToLoad()
         return ANIM_PLAYER_MUSCLE_PED;
     return ANIM_PLAYER_PED;
 }
+#pragma auto_inline on
 
 CPedClothesDesc::CPedClothesDesc()
 {
@@ -343,6 +351,7 @@ void CClothes::Init()
 
 // An if chain where libGTASA has a switch (505:5): PC compares 0x37 and then 0x38 with the first arm between them, where
 // any switch on the two groups is `sub eax, 0x37; je; dec eax; je` under cl 13 (docs/symptoms 2026-11-21-0448)
+#pragma auto_inline off
 void CClothes::RequestMotionGroupAnims()
 {
     AssocGroupId grpId = GetPlayerMotionGroupToLoad();
@@ -365,6 +374,7 @@ void CClothes::RequestMotionGroupAnims()
         CStreaming::SetAnimationsAreDeletable(fatAnimBlockId);
     }
 }
+#pragma auto_inline on
 
 AssocGroupId CClothes::GetDefaultPlayerMotionGroup()
 {
@@ -407,7 +417,8 @@ void CClothes::RebuildCutscenePlayer(CPlayerPed *pPlayer, int32 modelId)
     ConstructPedModel(modelId, *pPlayer->GetPlayerData()->m_pClothes, NULL, true);
 }
 
-void CClothes::RebuildPlayer(CPlayerPed *pPlayer, bool bForReplay)
+#pragma auto_inline off
+void CClothes::RebuildPlayer(CPlayerPed *pPlayer)
 {
     CAnimBlendAssociation *pAnims = RpAnimBlendClumpExtractAssociations((RpClump *)pPlayer->GetRwObject());
 
@@ -418,35 +429,33 @@ void CClothes::RebuildPlayer(CPlayerPed *pPlayer, bool bForReplay)
     pPlayer->DeleteRwObject();
     CWorld::Remove(pPlayer);
 
-    if (!bForReplay)
-    {
-        pPlayer->GetPlayerData()->m_pClothes->SetFatStat(CStats::GetStatValue(STAT_FAT));
-        pPlayer->GetPlayerData()->m_pClothes->SetStrengthStat(CStats::GetStatValue(STAT_MUSCLE));
-    }
+    pPlayer->GetPlayerData()->m_pClothes->SetFatStat(CStats::GetStatValue(STAT_FAT));
+    pPlayer->GetPlayerData()->m_pClothes->SetStrengthStat(CStats::GetStatValue(STAT_MUSCLE));
 
     ConstructPedModel(pPlayer->GetModelIndex(), *pPlayer->GetPlayerData()->m_pClothes, &gOldClothesState, false);
     pPlayer->Dress();
     RpAnimBlendClumpGiveAssociations((RpClump *)pPlayer->GetRwObject(), pAnims);
     gOldClothesState = *pPlayer->GetPlayerData()->m_pClothes;
 }
+#pragma auto_inline on
 
 void CClothes::RebuildPlayerIfNeeded(CPlayerPed *pPlayer)
 {
     if (pPlayer->GetPlayerData()->m_pClothes->GetFatStat() != CStats::GetStatValue(STAT_FAT) ||
         pPlayer->GetPlayerData()->m_pClothes->GetStrengthStat() != CStats::GetStatValue(STAT_MUSCLE))
-        RebuildPlayer(pPlayer, false);
+        RebuildPlayer(pPlayer);
 }
 
 void SetFatStat(float fat)
 {
     CStats::SetStatValue(STAT_FAT, fat);
-    CClothes::RebuildPlayer(CWorld::Players[0].pPed, false);
+    CClothes::RebuildPlayer(CWorld::Players[0].pPed);
 }
 
 void SetMuscleStat(float muscle)
 {
     CStats::SetStatValue(STAT_MUSCLE, muscle);
-    CClothes::RebuildPlayer(CWorld::Players[0].pPed, false);
+    CClothes::RebuildPlayer(CWorld::Players[0].pPed);
 }
 
 void TryClothes(const char *pTex, const char *pModel, const char *pSection)
@@ -475,7 +484,7 @@ void TryClothes(const char *pTex, const char *pModel, const char *pSection)
         pData->m_pClothes->SetTextureAndModel(pTex, pModel, CLOTHES_TEX_HAT);
     if (!strcmp(pSection, "extra1"))
         pData->m_pClothes->SetTextureAndModel(pTex, pModel, CLOTHES_TEX_EXTRA1);
-    CClothes::RebuildPlayer(CWorld::Players[0].pPed, false);
+    CClothes::RebuildPlayer(CWorld::Players[0].pPed);
 }
 
 void TryTattoo(const char *pTex, const char *pTattoo)
@@ -489,5 +498,5 @@ void TryTattoo(const char *pTex, const char *pTattoo)
         return;
 
     pData->m_pClothes->SetTextureAndModel(pTex, NULL, tattoo + CLOTHES_TEX_TATTOOS1 - 1);
-    CClothes::RebuildPlayer(CWorld::Players[0].pPed, false);
+    CClothes::RebuildPlayer(CWorld::Players[0].pPed);
 }

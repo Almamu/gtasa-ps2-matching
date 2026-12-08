@@ -39,9 +39,9 @@ glabel SetupBones__9IKChain_cFi5RwV3diP18AnimBlendFrameData
     /* 3FA4B8 004FA338 2100B412 */  beq        $s5, $s4, .L004FA3C0
     /* 3FA4BC 004FA33C 2C0014A6 */   sh        $s4, 0x2C($s0)
   .L004FA340:
-    /* 3FA4C0 004FA340 8600043C */  lui        $a0, %hi(D_0085EB10)
+    /* 3FA4C0 004FA340 8600043C */  lui        $a0, %hi(g_boneNodeMan)
     /* 3FA4C4 004FA344 94E6130C */  jal        func_004F9A50
-    /* 3FA4C8 004FA348 10EB8424 */   addiu     $a0, $a0, %lo(D_0085EB10)
+    /* 3FA4C8 004FA348 10EB8424 */   addiu     $a0, $a0, %lo(g_boneNodeMan)
     /* 3FA4CC 004FA34C 2D884000 */  daddu      $s1, $v0, $zero
     /* 3FA4D0 004FA350 2D204002 */  daddu      $a0, $s2, $zero
     /* 3FA4D4 004FA354 86790E0C */  jal        RpHAnimIDGetIndex

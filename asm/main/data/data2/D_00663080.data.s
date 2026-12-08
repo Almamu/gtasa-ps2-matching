@@ -9,6 +9,6 @@ nonmatching D_00663080
 dlabel D_00663080
     /* 563200 00663080 00000000 */ .word 0x00000000
     /* 563204 00663084 00000000 */ .word 0x00000000
-    /* 563208 00663088 30E45800 */ .word func_0058E430
-    /* 56320C 0066308C 00E95800 */ .word func_0058E900
+    /* 563208 00663088 30E45800 */ .word UpdateParameters__20CAEScriptAudioEntityFP8CAESounds
+    /* 56320C 0066308C 00E95800 */ .word VirtualChannelSoundAllocated__20CAEScriptAudioEntityFsP8CAESound
 enddlabel D_00663080

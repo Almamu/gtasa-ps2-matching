@@ -18,7 +18,7 @@ dlabel __vt__39CTaskComplexGoToPointAndStandStillTimed
     /* 5616D0 00661550 C0114500 */ .word MakeAbortable__39CTaskComplexGoToPointAndStandStillTimedFP4CPediPC6CEvent
     /* 5616D4 00661554 20CC3F00 */ .word func_003FCC20
     /* 5616D8 00661558 400A4500 */ .word func_00450A40
-    /* 5616DC 0066155C 80124500 */ .word func_00451280
+    /* 5616DC 0066155C 80124500 */ .word CreateFirstSubTask__39CTaskComplexGoToPointAndStandStillTimedFP4CPed
     /* 5616E0 00661560 B0124500 */ .word ControlSubTask__39CTaskComplexGoToPointAndStandStillTimedFP4CPed
     /* 5616E4 00661564 00000000 */ .word 0x00000000
     /* 5616E8 00661568 00000000 */ .word 0x00000000

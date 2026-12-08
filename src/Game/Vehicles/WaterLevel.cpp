@@ -3065,7 +3065,7 @@ void CWaterLevel::SetUpWaterFog(Int32 minX, Int32 minY, Int32 maxX, Int32 maxY)
     if (posPlayer.y >= minY && posPlayer.y <= maxY)
         case2 = 1;
 
-    if (case2 + case1 + case3 == 3)
+    if (case3 + case1 + case2 == 3)  // the PS2 adds case3 and case1 first (0x18a5d0)
     {
         gbPlayerIsInsideWaterFog = true;
     }
@@ -3287,14 +3287,13 @@ CObject *CWaterLevel::CreateBeachToy(const CVector &pos, eBeachToy beachToy)
         case 7:
             beachToy = BEACHTOY_LOUNGE_WOOD_UP;
             break;
+        case 2:  // the PS2's jump table (0x64bdc0) sends 2 and 6 here and 4 to the default
+        case 6:
+            beachToy = BEACHTOY_LOUNGE_TOWEL_UP;
+            break;
         case 3:
         case 5:
             beachToy = BEACHTOY_LOUNGE_WOOD_DN;
-            break;
-        case 2:  // the original's jump table has an entry for each case, so 2, 4 and 6 are listed
-        case 4:
-        case 6:
-            beachToy = BEACHTOY_LOUNGE_TOWEL_UP;
             break;
         default:
             beachToy = BEACHTOY_LOUNGE_TOWEL_UP;

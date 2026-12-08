@@ -53,7 +53,7 @@ glabel func_005926D0
     /* 4928F0 00592770 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 4928F4 00592774 F01980AF */   sw        $zero, %gp_rel(D_0066CBE0)($gp)
     /* 4928F8 00592778 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 4928FC 0059277C B002160C */  jal        func_00580AC0
+    /* 4928FC 0059277C B002160C */  jal        InitialisePostLoading__12CAudioEngineFv
     /* 492900 00592780 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 492904 00592784 8900103C */  lui        $s0, %hi(D_0088D180)
     /* 492908 00592788 2D880000 */  daddu      $s1, $zero, $zero

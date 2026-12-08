@@ -41,33 +41,33 @@ glabel func_002BF6B0
     /* 1BF898 002BF718 00000000 */   nop
     /* 1BF89C 002BF71C 00000000 */  nop
   .L002BF720:
-    /* 1BF8A0 002BF720 6000023C */  lui        $v0, %hi(D_005FEFD0)
+    /* 1BF8A0 002BF720 6000023C */  lui        $v0, %hi(WeatherTypesListDefault)
     /* 1BF8A4 002BF724 14000010 */  b          .L002BF778
-    /* 1BF8A8 002BF728 D0EF4224 */   addiu     $v0, $v0, %lo(D_005FEFD0)
+    /* 1BF8A8 002BF728 D0EF4224 */   addiu     $v0, $v0, %lo(WeatherTypesListDefault)
     /* 1BF8AC 002BF72C 00000000 */  nop
   .L002BF730:
-    /* 1BF8B0 002BF730 6000023C */  lui        $v0, %hi(D_005FF010)
+    /* 1BF8B0 002BF730 6000023C */  lui        $v0, %hi(WeatherTypesListLA)
     /* 1BF8B4 002BF734 10000010 */  b          .L002BF778
-    /* 1BF8B8 002BF738 10F04224 */   addiu     $v0, $v0, %lo(D_005FF010)
+    /* 1BF8B8 002BF738 10F04224 */   addiu     $v0, $v0, %lo(WeatherTypesListLA)
     /* 1BF8BC 002BF73C 00000000 */  nop
   .L002BF740:
-    /* 1BF8C0 002BF740 6000023C */  lui        $v0, %hi(D_005FF050)
+    /* 1BF8C0 002BF740 6000023C */  lui        $v0, %hi(WeatherTypesListSF)
     /* 1BF8C4 002BF744 0C000010 */  b          .L002BF778
-    /* 1BF8C8 002BF748 50F04224 */   addiu     $v0, $v0, %lo(D_005FF050)
+    /* 1BF8C8 002BF748 50F04224 */   addiu     $v0, $v0, %lo(WeatherTypesListSF)
     /* 1BF8CC 002BF74C 00000000 */  nop
   .L002BF750:
-    /* 1BF8D0 002BF750 6000023C */  lui        $v0, %hi(D_005FF090)
+    /* 1BF8D0 002BF750 6000023C */  lui        $v0, %hi(WeatherTypesListVegas)
     /* 1BF8D4 002BF754 08000010 */  b          .L002BF778
-    /* 1BF8D8 002BF758 90F04224 */   addiu     $v0, $v0, %lo(D_005FF090)
+    /* 1BF8D8 002BF758 90F04224 */   addiu     $v0, $v0, %lo(WeatherTypesListVegas)
     /* 1BF8DC 002BF75C 00000000 */  nop
   .L002BF760:
-    /* 1BF8E0 002BF760 6000023C */  lui        $v0, %hi(D_005FF0D0)
+    /* 1BF8E0 002BF760 6000023C */  lui        $v0, %hi(WeatherTypesListDesert)
     /* 1BF8E4 002BF764 04000010 */  b          .L002BF778
-    /* 1BF8E8 002BF768 D0F04224 */   addiu     $v0, $v0, %lo(D_005FF0D0)
+    /* 1BF8E8 002BF768 D0F04224 */   addiu     $v0, $v0, %lo(WeatherTypesListDesert)
     /* 1BF8EC 002BF76C 00000000 */  nop
   .L002BF770:
-    /* 1BF8F0 002BF770 6000023C */  lui        $v0, %hi(D_005FEFD0)
-    /* 1BF8F4 002BF774 D0EF4224 */  addiu      $v0, $v0, %lo(D_005FEFD0)
+    /* 1BF8F0 002BF770 6000023C */  lui        $v0, %hi(WeatherTypesListDefault)
+    /* 1BF8F4 002BF774 D0EF4224 */  addiu      $v0, $v0, %lo(WeatherTypesListDefault)
   .L002BF778:
     /* 1BF8F8 002BF778 21104B00 */  addu       $v0, $v0, $t3
     /* 1BF8FC 002BF77C 00004280 */  lb         $v0, 0x0($v0)

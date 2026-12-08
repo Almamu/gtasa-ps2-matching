@@ -69,7 +69,8 @@ public:
     void ExtractYawAndPitchWorld(RwMatrix *pMatrix, float &yaw, float &pitch);
     void SetFlag(uint32 flag) { m_flags |= flag; }
     void ClearFlag(uint32 flag) { m_flags &= ~flag; }
-    bool IsFlagSet(uint32 flag) { return (m_flags & flag) ? true : false; }
+    // PS2: the mask converts to bool where it is tested (no sltu)
+    bool IsFlagSet(uint32 flag) { return m_flags & flag; }
     bool PointGunAtPosition(const CVector &pos, float fBlendAmount);
     bool PointGunInDirection(float yaw, float pitch, bool bRollPitch, float fBlendAmount);
     void RotateTorso(AnimBlendFrameData *pFrameData, LimbOrientation &torso, bool bCancelRoll);

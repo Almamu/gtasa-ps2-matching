@@ -46,7 +46,7 @@ glabel func_002B2D70
     /* 1B2F70 002B2DF0 00000000 */   nop
     /* 1B2F74 002B2DF4 061B0046 */  mov.s      $f12, $f3
   .L002B2DF8:
-    /* 1B2F78 002B2DF8 FEEC140C */  jal        func_0053B3F8
+    /* 1B2F78 002B2DF8 FEEC140C */  jal        acosf
     /* 1B2F7C 002B2DFC 00000000 */   nop
     /* 1B2F80 002B2E00 000040E6 */  swc1       $f0, 0x0($s2)
     /* 1B2F84 002B2E04 100001C6 */  lwc1       $f1, 0x10($s0)
@@ -89,7 +89,7 @@ glabel func_002B2D70
     /* 1B3010 002B2E90 00000000 */   nop
     /* 1B3014 002B2E94 06130046 */  mov.s      $f12, $f2
   .L002B2E98:
-    /* 1B3018 002B2E98 FEEC140C */  jal        func_0053B3F8
+    /* 1B3018 002B2E98 FEEC140C */  jal        acosf
     /* 1B301C 002B2E9C 00000000 */   nop
     /* 1B3020 002B2EA0 000020E6 */  swc1       $f0, 0x0($s1)
     /* 1B3024 002B2EA4 180001C6 */  lwc1       $f1, 0x18($s0)

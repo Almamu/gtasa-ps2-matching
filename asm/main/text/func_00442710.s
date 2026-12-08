@@ -41,7 +41,7 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342900 00442780 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 342904 00442784 70000524 */   addiu     $a1, $zero, 0x70
     /* 342908 00442788 0C00448C */  lw         $a0, 0xC($v0)
-    /* 34290C 0044278C E81D040C */  jal        func_001077A0
+    /* 34290C 0044278C E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 342910 00442790 0400908C */   lw        $s0, 0x4($a0)
     /* 342914 00442794 06000286 */  lh         $v0, 0x6($s0)
     /* 342918 00442798 0B004018 */  blez       $v0, .L004427C8
@@ -70,7 +70,7 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342970 004427F0 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 342974 004427F4 080320E4 */   swc1      $f0, %lo(D_00840308)($at)
     /* 342978 004427F8 0C00448C */  lw         $a0, 0xC($v0)
-    /* 34297C 004427FC E81D040C */  jal        func_001077A0
+    /* 34297C 004427FC E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 342980 00442800 0400908C */   lw        $s0, 0x4($a0)
     /* 342984 00442804 06000386 */  lh         $v1, 0x6($s0)
     /* 342988 00442808 2D006018 */  blez       $v1, .L004428C0
@@ -125,7 +125,7 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342A40 004428C0 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 342A44 004428C4 54010524 */   addiu     $a1, $zero, 0x154
     /* 342A48 004428C8 0C00448C */  lw         $a0, 0xC($v0)
-    /* 342A4C 004428CC E81D040C */  jal        func_001077A0
+    /* 342A4C 004428CC E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 342A50 004428D0 0400908C */   lw        $s0, 0x4($a0)
     /* 342A54 004428D4 06000386 */  lh         $v1, 0x6($s0)
     /* 342A58 004428D8 2D006018 */  blez       $v1, .L00442990
@@ -180,7 +180,7 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342B10 00442990 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 342B14 00442994 48010524 */   addiu     $a1, $zero, 0x148
     /* 342B18 00442998 0C00448C */  lw         $a0, 0xC($v0)
-    /* 342B1C 0044299C E81D040C */  jal        func_001077A0
+    /* 342B1C 0044299C E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 342B20 004429A0 0400908C */   lw        $s0, 0x4($a0)
     /* 342B24 004429A4 06000386 */  lh         $v1, 0x6($s0)
     /* 342B28 004429A8 2D006018 */  blez       $v1, .L00442A60
@@ -235,7 +235,7 @@ glabel SetAnimOffsetForEnterOrExitVehicle__13CCarEnterExitFv
     /* 342BE0 00442A60 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 342BE4 00442A64 57010524 */   addiu     $a1, $zero, 0x157
     /* 342BE8 00442A68 0C00448C */  lw         $a0, 0xC($v0)
-    /* 342BEC 00442A6C E81D040C */  jal        func_001077A0
+    /* 342BEC 00442A6C E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 342BF0 00442A70 0400908C */   lw        $s0, 0x4($a0)
     /* 342BF4 00442A74 06000386 */  lh         $v1, 0x6($s0)
     /* 342BF8 00442A78 2D006018 */  blez       $v1, .L00442B30

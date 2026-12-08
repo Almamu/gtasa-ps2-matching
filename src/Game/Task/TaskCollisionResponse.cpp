@@ -570,14 +570,16 @@ bool CTaskComplexHitPedWithCar::HitKillsPed(CPed *pPed) const
 bool CTaskComplexHitPedWithCar::HitHurtsPed(CPed *pPed) const
 {
     const float fMinDamageImpulse = pPed->IsPlayer() ? ms_fMinPlayerDamageImpulse : ms_fMinDamageImpulse;
-    bool bReturnValue = false;  // unused: libGTASA's DWARF (698, const 0)
+    // the PS2 returns it (4464fc daddiu: a bool variable's 1)
+    bool bReturnValue = false;
     if (m_fImpulseMagnitude > fMinDamageImpulse)
-        return true;
+        bReturnValue = true;
     else if (pPed->m_vecDamageNormal.z < -HIT_PED_VERT_DAMAGE_NORMAL_Z &&
              m_fImpulseMagnitude > HIT_PED_MIN_VERT_DAMAGE_IMPULSE)
-        return true;
+        bReturnValue = true;
     else
-        return false;
+        bReturnValue = false;
+    return bReturnValue;
 }
 
 CVector CTaskComplexHitPedWithCar::ComputeEvasiveStepMoveDir(const CPed &ped, CVehicle *pVehicle)
@@ -1523,11 +1525,12 @@ CTask *CTaskComplexWalkRoundBuildingAttempt::CreateSubTask(const int iSubTaskTyp
         pSubTask = new CTaskSimpleAchieveHeading(fDesiredHeading, 1.0f, WALK_ROUND_HEADING_TOLERANCE);
         break;
     }
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-        pSubTask = new CTaskSimpleStandStill(WALK_ROUND_BUILDING_STAND_STILL_TIME, false, false, 8.0f);
-        break;
+    // PS2: the stand still last (449f64 tests 203 first, its code ends the switch)
     case CTaskTypes::TASK_FINISHED:
         pSubTask = NULL;
+        break;
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+        pSubTask = new CTaskSimpleStandStill(WALK_ROUND_BUILDING_STAND_STILL_TIME, false, false, 8.0f);
         break;
     }
     return pSubTask;

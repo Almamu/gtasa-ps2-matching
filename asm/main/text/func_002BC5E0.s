@@ -132,7 +132,7 @@ glabel func_002BC5E0
   .L002BC790:
     /* 1BC910 002BC790 53008010 */  beqz       $a0, .L002BC8E0
     /* 1BC914 002BC794 00000000 */   nop
-    /* 1BC918 002BC798 2C1E0C0C */  jal        func_003078B0
+    /* 1BC918 002BC798 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 1BC91C 002BC79C 00000000 */   nop
     /* 1BC920 002BC7A0 4F004014 */  bnez       $v0, .L002BC8E0
     /* 1BC924 002BC7A4 00000000 */   nop
@@ -949,7 +949,7 @@ glabel func_002BC5E0
     /* 1BD494 002BD314 2F004290 */  lbu        $v0, 0x2F($v0)
     /* 1BD498 002BD318 09004014 */  bnez       $v0, .L002BD340
     /* 1BD49C 002BD31C 00000000 */   nop
-    /* 1BD4A0 002BD320 2C1E0C0C */  jal        func_003078B0
+    /* 1BD4A0 002BD320 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 1BD4A4 002BD324 00000000 */   nop
     /* 1BD4A8 002BD328 05004014 */  bnez       $v0, .L002BD340
     /* 1BD4AC 002BD32C 00000000 */   nop

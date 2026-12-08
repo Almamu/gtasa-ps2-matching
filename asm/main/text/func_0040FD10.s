@@ -182,7 +182,7 @@ glabel func_0040FD10
   .L0040FF8C:
     /* 31010C 0040FF8C C000A527 */  addiu      $a1, $sp, 0xC0
     /* 310110 0040FF90 05000624 */  addiu      $a2, $zero, 0x5
-    /* 310114 0040FF94 F077060C */  jal        func_0019DFC0
+    /* 310114 0040FF94 F077060C */  jal        GetTransformedBonePosition__4CPedFR5RwV3dUib
     /* 310118 0040FF98 2D380000 */   daddu     $a3, $zero, $zero
   .L0040FF9C:
     /* 31011C 0040FF9C 5C8480C7 */  lwc1       $f0, %gp_rel(D_0066364C)($gp)
@@ -192,7 +192,7 @@ glabel func_0040FD10
     /* 31012C 0040FFAC 05000624 */  addiu      $a2, $zero, 0x5
     /* 310130 0040FFB0 B000A0E7 */  swc1       $f0, 0xB0($sp)
     /* 310134 0040FFB4 0C00648E */  lw         $a0, 0xC($s3)
-    /* 310138 0040FFB8 F077060C */  jal        func_0019DFC0
+    /* 310138 0040FFB8 F077060C */  jal        GetTransformedBonePosition__4CPedFR5RwV3dUib
     /* 31013C 0040FFBC 2D380000 */   daddu     $a3, $zero, $zero
     /* 310140 0040FFC0 0C00628E */  lw         $v0, 0xC($s3)
     /* 310144 0040FFC4 2D200000 */  daddu      $a0, $zero, $zero

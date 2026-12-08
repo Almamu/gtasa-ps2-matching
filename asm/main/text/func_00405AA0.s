@@ -40,7 +40,7 @@ glabel func_00405AA0
     /* 305C88 00405B08 04004010 */  beqz       $v0, .L00405B1C
     /* 305C8C 00405B0C 2D202002 */   daddu     $a0, $s1, $zero
     /* 305C90 00405B10 2D280002 */  daddu      $a1, $s0, $zero
-    /* 305C94 00405B14 101C100C */  jal        func_00407040
+    /* 305C94 00405B14 101C100C */  jal        FireGun__17CTaskSimpleUseGunFP4CPedb
     /* 305C98 00405B18 2D300000 */   daddu     $a2, $zero, $zero
   .L00405B1C:
     /* 305C9C 00405B1C 0D002292 */  lbu        $v0, 0xD($s1)
@@ -48,7 +48,7 @@ glabel func_00405AA0
     /* 305CA4 00405B24 04004010 */  beqz       $v0, .L00405B38
     /* 305CA8 00405B28 2D280002 */   daddu     $a1, $s0, $zero
     /* 305CAC 00405B2C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 305CB0 00405B30 101C100C */  jal        func_00407040
+    /* 305CB0 00405B30 101C100C */  jal        FireGun__17CTaskSimpleUseGunFP4CPedb
     /* 305CB4 00405B34 01000624 */   addiu     $a2, $zero, 0x1
   .L00405B38:
     /* 305CB8 00405B38 0D0020A2 */  sb         $zero, 0xD($s1)

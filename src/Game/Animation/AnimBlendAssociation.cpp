@@ -269,7 +269,7 @@ void CAnimBlendAssociation::SetCurrentTime(float fCurrentTime)
 
     while (m_fCurrentTime >= m_pAnimBlendHierarchy->GetTotalTime())
     {
-        if (!IsFlagSet(ABA_FLAG_ISLOOPED))
+        if (!(m_bitsFlag & ABA_FLAG_ISLOOPED))  // the flag itself, no bool (0x10a9a8)
         {
             m_fCurrentTime = m_pAnimBlendHierarchy->GetTotalTime();
             break;

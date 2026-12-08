@@ -68,8 +68,8 @@ glabel PointGunAtPosition__6CPedIKFRC7CVectorf
     /* 1B3324 002B31A4 000066C4 */   lwc1      $f6, 0x0($v1)
   .L002B31A8:
     /* 1B3328 002B31A8 6C004584 */  lh         $a1, 0x6C($v0)
-    /* 1B332C 002B31AC 6900033C */  lui        $v1, %hi(D_0068A6B0)
-    /* 1B3330 002B31B0 B0A66324 */  addiu      $v1, $v1, %lo(D_0068A6B0)
+    /* 1B332C 002B31AC 6900033C */  lui        $v1, %hi(ms_aWeaponAimOffsets__11CWeaponInfo)
+    /* 1B3330 002B31B0 B0A66324 */  addiu      $v1, $v1, %lo(ms_aWeaponAimOffsets__11CWeaponInfo)
     /* 1B3334 002B31B4 40200500 */  sll        $a0, $a1, 1
     /* 1B3338 002B31B8 21208500 */  addu       $a0, $a0, $a1
     /* 1B333C 002B31BC C0200400 */  sll        $a0, $a0, 3

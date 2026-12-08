@@ -591,8 +591,11 @@ bool CTaskInteriorSitInChair::ProcessPed(CPed *pPed)
             {
                 if (m_doInstantly)
                 {
-                    if (m_duration >= 0)
-                        m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
+                    {
+                        const int iTime = m_duration;  // PS2: read once
+                        if (iTime >= 0)
+                            m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+                    }
                     m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_INT_HOUSE_PED,
                                                            ANIM_INT_LOUNGE_CHAIR_LOOP, 1000.0f);
                     m_pAnim->SetFinishCallback(FinishAnimCB, this);
@@ -607,8 +610,11 @@ bool CTaskInteriorSitInChair::ProcessPed(CPed *pPed)
             }
             else if (m_prevAnimId == ANIM_INT_LOUNGE_CHAIR_IN)
             {
-                if (m_duration >= 0)
-                    m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
+                {
+                    const int iTime = m_duration;  // PS2: read once
+                    if (iTime >= 0)
+                        m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+                }
                 m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_INT_HOUSE_PED,
                                                        ANIM_INT_LOUNGE_CHAIR_LOOP, 1000.0f);
                 m_pAnim->SetFinishCallback(FinishAnimCB, this);
@@ -821,8 +827,11 @@ bool CTaskInteriorLieInBed::ProcessPed(CPed *pPed)
             pPed->GetPedIntelligence()->SetPedThreatScannerActivationState(false, false, false);
             if (m_doInstantly)
             {
-                if (m_duration >= 0)
-                    m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
+                {
+                    const int iTime = m_duration;  // PS2: read once
+                    if (iTime >= 0)
+                        m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+                }
                 m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_INT_HOUSE_PED,
                                                        (AnimationId)(m_animOffset + 1), 1000.0f);
                 m_pAnim->SetFinishCallback(FinishAnimCB, this);
@@ -837,8 +846,11 @@ bool CTaskInteriorLieInBed::ProcessPed(CPed *pPed)
         }
         else if (m_prevAnimId == m_animOffset)
         {
-            if (m_duration >= 0)
-                m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
+            {
+                const int iTime = m_duration;  // PS2: read once
+                if (iTime >= 0)
+                    m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+            }
             m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_INT_HOUSE_PED,
                                                    (AnimationId)(m_animOffset + 1), 1000.0f);
             m_pAnim->SetFinishCallback(FinishAnimCB, this);
@@ -1007,8 +1019,11 @@ bool CTaskInteriorSitAtDesk::ProcessPed(CPed *pPed)
         {
             if (m_doInstantly)
             {
-                if (m_duration >= 0)
-                    m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
+                {
+                    const int iTime = m_duration;  // PS2: read once
+                    if (iTime >= 0)
+                        m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+                }
                 StartRandomLoopAnim(pPed, 1000.0f);
                 m_updatePedPos = true;
                 return false;
@@ -1019,8 +1034,11 @@ bool CTaskInteriorSitAtDesk::ProcessPed(CPed *pPed)
         }
         else if (m_prevAnimId == ANIM_INT_OFFICE_DESK_IN)
         {
-            if (m_duration >= 0)
-                m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
+            {
+                const int iTime = m_duration;  // PS2: read once
+                if (iTime >= 0)
+                    m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+            }
             StartRandomLoopAnim(pPed, 1000.0f);
             m_updatePedPos = true;
             return false;

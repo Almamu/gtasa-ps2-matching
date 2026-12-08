@@ -11,9 +11,9 @@ nonmatching func_002BFCF0, 0xC4
 
 glabel func_002BFCF0
     /* 1BFE70 002BFCF0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 1BFE74 002BFCF4 6F00043C */  lui        $a0, %hi(D_006F59A0)
+    /* 1BFE74 002BFCF4 6F00043C */  lui        $a0, %hi(StreamedScripts__11CTheScripts)
     /* 1BFE78 002BFCF8 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 1BFE7C 002BFCFC A0598424 */  addiu      $a0, $a0, %lo(D_006F59A0)
+    /* 1BFE7C 002BFCFC A0598424 */  addiu      $a0, $a0, %lo(StreamedScripts__11CTheScripts)
     /* 1BFE80 002BFD00 1000B17F */  sq         $s1, 0x10($sp)
     /* 1BFE84 002BFD04 A003140C */  jal        ReInitialise__16CStreamedScriptsFv
     /* 1BFE88 002BFD08 0000B07F */   sq        $s0, 0x0($sp)

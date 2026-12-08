@@ -15,8 +15,8 @@ glabel func_00896D00
     /* 9388 00896D08 1000B17F */  sq         $s1, 0x10($sp)
     /* 938C 00896D0C 0000B07F */  sq         $s0, 0x0($sp)
     /* 9390 00896D10 2D880000 */  daddu      $s1, $zero, $zero
-    /* 9394 00896D14 7000103C */  lui        $s0, %hi(D_006FD1F0)
-    /* 9398 00896D18 F0D11026 */  addiu      $s0, $s0, %lo(D_006FD1F0)
+    /* 9394 00896D14 7000103C */  lui        $s0, %hi(ScriptConnectLodsObjects__11CTheScripts)
+    /* 9398 00896D18 F0D11026 */  addiu      $s0, $s0, %lo(ScriptConnectLodsObjects__11CTheScripts)
     /* 939C 00896D1C 00000000 */  nop
   .L00896D20:
     /* 93A0 00896D20 0000048E */  lw         $a0, 0x0($s0)

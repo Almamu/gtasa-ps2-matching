@@ -112,7 +112,8 @@ public:
 
 inline bool CGlass::IsObjectGlass(CEntity *pEntity)
 {
-    if (!pEntity->GetIsTypeObject())
+    // compared with false on the PS2: the type test's bool is materialised (CGlass::WasGlassHitByBullet 0x321580)
+    if (pEntity->GetIsTypeObject() == false)
         return false;
     CAtomicModelInfo *pModel = CModelInfo::GetModelInfo(pEntity->GetModelIndex())->AsAtomicModelInfoPtr();
     if (!pModel)

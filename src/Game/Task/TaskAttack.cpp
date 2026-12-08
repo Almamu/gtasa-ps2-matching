@@ -1572,9 +1572,10 @@ bool CTaskSimpleFightingControl::ProcessPed(CPed *pPed)
         if (pPed->m_nExtraMeleeCombo != MCOMBO_UNARMED_1 && pPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_UNARMED)
             nCommand = MCOMMAND_ATTACK_2;
     }
+    // PS2: the rate is the second factor in both products (403de8, 403f48 mul.s)
     else if (m_pTargetEntity->GetIsTypePed() && m_nBlockCounter == 0 &&
              CGeneral::GetRandomNumberInRange(0.0f,
-                                              100.0f) < fShootRate * FIGHT_CONTROL_BLOCK_CHANCE /
+                                              100.0f) < FIGHT_CONTROL_BLOCK_CHANCE * fShootRate /
                                                   FIGHT_CONTROL_SHOOT_RATE_SCALE)
     {
         m_nBlockCounter =
@@ -1596,7 +1597,7 @@ bool CTaskSimpleFightingControl::ProcessPed(CPed *pPed)
         float fAttackTimeMult =
             CGeneral::GetRandomNumberInRange(FIGHT_CONTROL_ATTACK_TIME_RAND_MIN, FIGHT_CONTROL_ATTACK_TIME_RAND_MAX) /
             (FIGHT_CONTROL_ATTACK_TIME_BASE +
-             FIGHT_CONTROL_ATTACK_TIME_RATE_MULT * (fShootRate * m_fAttackFreq / FIGHT_CONTROL_SHOOT_RATE_SCALE));
+             FIGHT_CONTROL_ATTACK_TIME_RATE_MULT * (m_fAttackFreq * fShootRate / FIGHT_CONTROL_SHOOT_RATE_SCALE));
         m_nNextAttackTime = DEFAULT_FIGHT_ATTACK_PERIOD;
         m_nNextAttackTime *= fAttackTimeMult;
         m_nNextAttackTime += CTimer::GetTimeInMilliseconds();
@@ -3663,7 +3664,7 @@ bool CTaskSimpleChoking::ProcessPed(CPed *pPed)
     if (m_pAttacker && !pPed->IsPlayer() && !m_bIsTeargas)
     {
         CVector vecDir = m_pAttacker->GetPosition() - pPed->GetPosition();
-        if (DotProduct(vecDir, pPed->m_pMat->GetForward()) > 0.0f)
+        if (DotProduct(pPed->m_pMat->GetForward(), vecDir) > 0.0f)  // PS2: forward first (409b1c mula.s)
             pPed->m_fDesiredHeading = CMaths::ATan2(-vecDir.x, vecDir.y);
     }
     if (m_nTimeRemaining > CTimer::GetTimeElapsedInMilliseconds())
@@ -4560,8 +4561,11 @@ CTask *CTaskComplexKillPedOnFootStealth::ControlSubTask(CPed *pPed)
             m_vecLastPositionSeen = m_pTargetPed->GetPosition();
         }
     }
-    if (m_iCantSeePedStartTime != -1 &&
-        (int32)(CTimer::GetTimeInMilliseconds() - m_iCantSeePedStartTime) > KILL_PED_STEALTH_LOST_TIME)
+    // PS2: the time unseen is 0 while the ped is seen (40c540 daddu a0,zero ahead of the 5000 test)
+    int32 iTimeNotSeen = 0;
+    if (m_iCantSeePedStartTime != -1)
+        iTimeNotSeen = CTimer::GetTimeInMilliseconds() - m_iCantSeePedStartTime;
+    if (iTimeNotSeen > KILL_PED_STEALTH_LOST_TIME)
     {
         pPed->Say(CONTEXT_GLOBAL_STEALTH_NOTHING_THERE, 0, 1.0f, false, false, false);
         if (m_vecLastPositionSeen.z > -KILL_PED_STEALTH_NOT_SEEN_Z && m_pSubTask &&
@@ -6017,16 +6021,17 @@ void CTaskSimpleGangDriveBy::PlayerTarget(CPed *pPed)
         CVector vecFront = TheCamera.Cams[TheCamera.ActiveCam].Front;
         if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TWOPLAYER_IN_CAR_AND_SHOOTING)
             TheCamera.Cams[TheCamera.ActiveCam].Get_TwoPlayer_AimVector(vecFront);
-        float fCameraAngle = CMaths::ATan2(-vecFront.x, vecFront.y);
-        float fAngle = fCameraAngle - pPed->m_pMyVehicle->GetHeading();
+        // PS2: the angle is wrapped in the camera angle's register, the eighth turn added into another (411874)
+        float fAngle = CMaths::ATan2(-vecFront.x, vecFront.y);
+        fAngle -= pPed->m_pMyVehicle->GetHeading();
         if (fAngle > PI)
             fAngle -= TWOPI;
         else if (fAngle < -PI)
             fAngle += TWOPI;
-        fAngle += PI / 4.0f;
-        if (fAngle < 0.0f)
-            fAngle += TWOPI;
-        nChosenFireDirection = (int32)(fAngle / HALFPI);
+        float fDirAngle = fAngle + PI / 4.0f;
+        if (fDirAngle < 0.0f)
+            fDirAngle += TWOPI;
+        nChosenFireDirection = (int32)(fDirAngle / HALFPI);
         switch (nChosenFireDirection)
         {
         case 0:
@@ -7059,14 +7064,8 @@ CTask *CTaskComplexRoadRage::CreateSubTask(int iSubTaskType, CPed *pPed) const
     return NULL;
 }
 
-CTaskComplexKillAllThreats::CTaskComplexKillAllThreats(const uint32 nDuckingConditions, const uint32 nTimeToDuck,
-                                                       const uint32 nPercentageDuckChance)
-    : CTaskComplex(),
-      m_nDuckingConditions(nDuckingConditions),
-      m_nTimeToDuck(nTimeToDuck),
-      m_nPercentageDuckChance(nPercentageDuckChance)
-{
-}
+// No constructor on the PS2: nothing builds a CTaskComplexKillAllThreats, and the code its constructor would have
+// (4c3940, three words stored after CTaskComplex's) is CTaskComplexFallAndGetUp's, with that class's vtable (662530)
 
 CTaskComplexKillAllThreats::~CTaskComplexKillAllThreats()
 {

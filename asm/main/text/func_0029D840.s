@@ -520,7 +520,7 @@ glabel func_0029D840
     /* 19E12C 0029DFAC 0041023C */  lui        $v0, (0x41000000 >> 16)
     /* 19E130 0029DFB0 00008244 */  mtc1       $v0, $f0
     /* 19E134 0029DFB4 1400058E */  lw         $a1, 0x14($s0)
-    /* 19E138 0029DFB8 A4D4060C */  jal        func_001B5290
+    /* 19E138 0029DFB8 A4D4060C */  jal        ObjectFireDamage__7CObjectFfP7CEntity
     /* 19E13C 0029DFBC 02030146 */   mul.s     $f12, $f0, $f1
   .L0029DFC0:
     /* 19E140 0029DFC0 2D102002 */  daddu      $v0, $s1, $zero

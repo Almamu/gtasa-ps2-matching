@@ -283,7 +283,7 @@ glabel func_0016C9F0
     /* 6CF9C 0016CE1C 02000546 */  mul.s      $f0, $f0, $f5
     /* 6CFA0 0016CE20 0E002012 */  beqz       $s1, .L0016CE5C
     /* 6CFA4 0016CE24 43050146 */   div.s     $f21, $f0, $f1
-    /* 6CFA8 0016CE28 0C24090C */  jal        func_00249030
+    /* 6CFA8 0016CE28 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 6CFAC 0016CE2C 2D202002 */   daddu     $a0, $s1, $zero
     /* 6CFB0 0016CE30 00088244 */  mtc1       $v0, $f1
     /* 6CFB4 0016CE34 00000000 */  nop
@@ -512,7 +512,7 @@ glabel func_0016C9F0
     /* 6D2FC 0016D17C 00A08044 */  mtc1       $zero, $f20
     /* 6D300 0016D180 0A002012 */  beqz       $s1, .L0016D1AC
     /* 6D304 0016D184 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6D308 0016D188 0C24090C */  jal        func_00249030
+    /* 6D308 0016D188 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 6D30C 0016D18C 00000000 */   nop
     /* 6D310 0016D190 00088244 */  mtc1       $v0, $f1
     /* 6D314 0016D194 00000000 */  nop
@@ -2090,7 +2090,7 @@ glabel func_0016C9F0
     /* 6EA38 0016E8B8 9AEC140C */  jal        sinf
     /* 6EA3C 0016E8BC 00000000 */   nop
     /* 6EA40 0016E8C0 C806ACC7 */  lwc1       $f12, 0x6C8($sp)
-    /* 6EA44 0016E8C4 FEEC140C */  jal        func_0053B3F8
+    /* 6EA44 0016E8C4 FEEC140C */  jal        acosf
     /* 6EA48 0016E8C8 C406A0E7 */   swc1      $f0, 0x6C4($sp)
     /* 6EA4C 0016E8CC 803E023C */  lui        $v0, (0x3E800000 >> 16)
     /* 6EA50 0016E8D0 00088244 */  mtc1       $v0, $f1
@@ -2801,7 +2801,7 @@ glabel func_0016C9F0
     /* 6F4A4 0016F324 00A08044 */  mtc1       $zero, $f20
     /* 6F4A8 0016F328 0A002012 */  beqz       $s1, .L0016F354
     /* 6F4AC 0016F32C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6F4B0 0016F330 0C24090C */  jal        func_00249030
+    /* 6F4B0 0016F330 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 6F4B4 0016F334 00000000 */   nop
     /* 6F4B8 0016F338 00088244 */  mtc1       $v0, $f1
     /* 6F4BC 0016F33C 00000000 */  nop
@@ -2892,7 +2892,7 @@ glabel func_0016C9F0
     /* 6F5F8 0016F478 00A08044 */  mtc1       $zero, $f20
     /* 6F5FC 0016F47C 0A002012 */  beqz       $s1, .L0016F4A8
     /* 6F600 0016F480 2D202002 */   daddu     $a0, $s1, $zero
-    /* 6F604 0016F484 0C24090C */  jal        func_00249030
+    /* 6F604 0016F484 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 6F608 0016F488 00000000 */   nop
     /* 6F60C 0016F48C 00088244 */  mtc1       $v0, $f1
     /* 6F610 0016F490 00000000 */  nop

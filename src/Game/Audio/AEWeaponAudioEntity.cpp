@@ -240,7 +240,6 @@ void CAEWeaponAudioEntity::Reset()
     m_bMiniGunSpinActive = false;
     m_bMiniGunFireActive = false;
     m_nLastChainsawEventTimeMs = 0;
-    m_nLastGunFireTimeMs = 0;
 }
 
 void CAEWeaponAudioEntity::WeaponFire(eWeaponType WeaponType, CPhysical *pParentPhysical, tAudioEvent AudioEvent)
@@ -431,7 +430,7 @@ void CAEWeaponAudioEntity::WeaponReload(eWeaponType WeaponType, CPhysical *pPare
 
 void CAEWeaponAudioEntity::PlayFlameThrowerIdleGasLoop(CPhysical *pParentPhysical)
 {
-    if (m_pFlameThrowerIdleGasLoopSound == NULL)
+    if (m_nPS2FlameThrowerIdleGasLoopChannel == -1 && m_pFlameThrowerIdleGasLoopSound == NULL)
     {
         ScratchSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_GAS_LOOP, this,
                                 pParentPhysical->GetPosition(), m_pAudioEventVolumes[AUDIO_EVENT_FLAMETHROWER_IDLE],
@@ -444,7 +443,12 @@ void CAEWeaponAudioEntity::PlayFlameThrowerIdleGasLoop(CPhysical *pParentPhysica
 
 void CAEWeaponAudioEntity::StopFlameThrowerIdleGasLoop()
 {
-    if (m_pFlameThrowerIdleGasLoopSound)
+    if (m_nPS2FlameThrowerIdleGasLoopChannel >= 0)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2FlameThrowerIdleGasLoopChannel);
+        m_nPS2FlameThrowerIdleGasLoopChannel = -1;
+    }
+    else if (m_pFlameThrowerIdleGasLoopSound)
     {
         m_pFlameThrowerIdleGasLoopSound->StopSoundAndForget();
         m_pFlameThrowerIdleGasLoopSound = NULL;
@@ -569,11 +573,6 @@ void CAEWeaponAudioEntity::PlayGunSounds(CPhysical *pParentPhysical, Int16 DryFi
             AEAudioHardware.LoadSoundBank(SND_BANK_GENRL_WEAPONS, SND_BANK_SLOT_WEAPON_GEN);
         return;
     }
-
-    UInt32 CurrentTimeMs = CTimer::GetTimeInMilliseconds();
-    if (CurrentTimeMs < m_nLastGunFireTimeMs + 25)
-        return;
-    m_nLastGunFireTimeMs = CurrentTimeMs;
 
     fEventVolume = m_pAudioEventVolumes[AudioEvent] + fVolumeOffsetdB;
 
@@ -803,7 +802,7 @@ void CAEWeaponAudioEntity::PlayWeaponLoopSound(CPhysical *pParentPhysical, Int16
 
     ScratchSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, LoopSoundID, this, pParentPhysical->GetPosition(), fEventVolume,
                             1.0f,
-                            fFrequencyScalingFactor, 1.0f, 0, 0xa4, 0.0f, 0);
+                            fFrequencyScalingFactor, 1.0f, 50, 0xa4, 0.0f, 0); // the PS2's waits 50 (0x5979A8)
     ScratchSound.RegisterWithPhysicalEntity(pParentPhysical);
     ScratchSound.SetAudioEvent(SoundCategory);
     AESoundManager.RequestNewSound(&ScratchSound);

@@ -18,7 +18,7 @@ glabel func_001B0F70
     /* B1104 001B0F84 2D888000 */  daddu      $s1, $a0, $zero
     /* B1108 001B0F88 3408828F */  lw         $v0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* B110C 001B0F8C 110043A0 */  sb         $v1, 0x11($v0)
-    /* B1110 001B0F90 90D8060C */  jal        func_001B6240
+    /* B1110 001B0F90 90D8060C */  jal        New__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
     /* B1114 001B0F94 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* B1118 001B0F98 2D804000 */  daddu      $s0, $v0, $zero
     /* B111C 001B0F9C 0E000012 */  beqz       $s0, .L001B0FD8
@@ -40,13 +40,13 @@ glabel func_001B0F70
     /* B1158 001B0FD8 3408828F */  lw         $v0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* B115C 001B0FDC 1A000016 */  bnez       $s0, .L001B1048
     /* B1160 001B0FE0 110040A0 */   sb        $zero, 0x11($v0)
-    /* B1164 001B0FE4 CCD5060C */  jal        func_001B5730
+    /* B1164 001B0FE4 CCD5060C */  jal        TryToFreeUpTempObjects__7CObjectFi
     /* B1168 001B0FE8 05000424 */   addiu     $a0, $zero, 0x5
-    /* B116C 001B0FEC 8300043C */  lui        $a0, %hi(D_008344E0)
+    /* B116C 001B0FEC 8300043C */  lui        $a0, %hi(g_waterCreatureMan)
     /* B1170 001B0FF0 05000524 */  addiu      $a1, $zero, 0x5
-    /* B1174 001B0FF4 88E20E0C */  jal        func_003B8A20
-    /* B1178 001B0FF8 E0448424 */   addiu     $a0, $a0, %lo(D_008344E0)
-    /* B117C 001B0FFC 90D8060C */  jal        func_001B6240
+    /* B1174 001B0FF4 88E20E0C */  jal        TryToFreeUpWaterCreatures__22WaterCreatureManager_cFi
+    /* B1178 001B0FF8 E0448424 */   addiu     $a0, $a0, %lo(g_waterCreatureMan)
+    /* B117C 001B0FFC 90D8060C */  jal        New__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fv
     /* B1180 001B1000 3408848F */   lw        $a0, %gp_rel(ms_pObjectPool__6CPools)($gp)
     /* B1184 001B1004 2D804000 */  daddu      $s0, $v0, $zero
     /* B1188 001B1008 0F000012 */  beqz       $s0, .L001B1048

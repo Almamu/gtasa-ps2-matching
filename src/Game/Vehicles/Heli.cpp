@@ -671,11 +671,11 @@ void CHeli::PreRender()
 
     // Android has one statement, `* (GetModelIndex() == 417 ? 2.0f : 2.3f)`, which picks the factor and multiplies once;
     // the original multiplies in each arm (`fadd st(0), st(0)` and `fmul 2.3`) before a shared subtraction, so it had an
-    // if/else whose arms cl tail-merges
+    // if/else whose arms cl tail-merges; the PS2 multiplies the factor in first (0x2fd240)
     if (GetModelIndex() == MODEL_LEVIATHN)
-        m_fRearRotorAngle -= CTimer::GetTimeStep() * m_aWheelAngularVelocity[1] * 2.0f;
+        m_fRearRotorAngle -= CTimer::GetTimeStep() * (m_aWheelAngularVelocity[1] * 2.0f);
     else
-        m_fRearRotorAngle -= CTimer::GetTimeStep() * m_aWheelAngularVelocity[1] * 2.3f;
+        m_fRearRotorAngle -= CTimer::GetTimeStep() * (m_aWheelAngularVelocity[1] * 2.3f);
     while (m_fRearRotorAngle > 2.0f * PI)
         m_fRearRotorAngle -= 2.0f * PI;
 

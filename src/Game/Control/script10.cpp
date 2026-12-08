@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 #include "../Objects/CutsceneObject.h"
 #include "../Vehicles/Automobile.h"
 #include <stdlib.h>
@@ -810,7 +812,7 @@ Int8 CRunningScript::ProcessCommands1800To1899(Int32 CurrCommand)
         return 0;
     case COMMAND_BUILD_PLAYER_MODEL:
         CollectParameters(1);
-        CClothes::RebuildPlayer(CWorld::Players[ScriptParams[0]].pPed, false);
+        CClothes::RebuildPlayer(CWorld::Players[ScriptParams[0]].pPed);
         // PC starts the replay buffer again
         CReplay::Init();
         return 0;

@@ -386,9 +386,6 @@ void CTaskSimpleAchieveHeading::SetUpIK(CPed *pPed)
     m_bDoingIK = true;
 }
 
-const float CTaskComplexGoToPointAndStandStill::ms_fTargetRadius = 0.5f;
-const float CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance = 2.0f;
-
 bool CTaskSimpleAchieveHeading::ProcessPed(CPed *pPed)
 {
     if (pPed->m_nPedFlags.bInVehicle)
@@ -582,8 +579,11 @@ bool CTaskComplexGoToPointAndStandStillTimed::MakeAbortable(CPed *pPed, const in
 
 CTask *CTaskComplexGoToPointAndStandStillTimed::CreateFirstSubTask(CPed *pPed)
 {
-    if (m_iTime >= 0)
-        m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iTime);
+    {
+        const int iTime = m_iTime;  // PS2: read once
+        if (iTime >= 0)
+            m_timer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+    }
     return CTaskComplexGoToPointAndStandStill::CreateFirstSubTask(pPed);
 }
 
@@ -1576,8 +1576,11 @@ CTask *CTaskComplexFollowNodeRoute::CreateSubTask(const int iSubTaskType, CPed *
 
 CTask *CTaskComplexFollowNodeRoute::CreateFirstSubTask(CPed *pPed)
 {
-    if (m_iTime >= 0)
-        m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iTime);
+    {
+        const int iTime = m_iTime;  // PS2: read once
+        if (iTime >= 0)
+            m_timer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+    }
     if (m_bUseBlending)
     {
         m_SpeedDecreaseDistance = 0.0f;
@@ -4307,3 +4310,7 @@ CTask *CTaskComplexFollowNodeRouteShooting::ControlSubTask(CPed *pPed)
     }
     return CTaskComplexFollowNodeRoute::ControlSubTask(pPed);
 }
+
+// Defined after their uses on the PS2: the original reads them (45a6d0, 45d4xx lwc1), not their values
+const float CTaskComplexGoToPointAndStandStill::ms_fTargetRadius = 0.5f;
+const float CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance = 2.0f;

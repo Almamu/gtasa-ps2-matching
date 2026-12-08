@@ -75,7 +75,7 @@ public:
     uint32 m_ActivationTime;
     float m_fExplosionForce;
     float m_fGroundZ;
-    uint32 m_fuelTime;
+    uint8 m_fuelTime;  // the PS2's counts frames in a byte (ClearAllExplosions' sb at 0x12E14C)
     CVector m_fuelDir[NUM_EXPLOSION_FUEL_JETS];
     float m_fuelOffsetDist[NUM_EXPLOSION_FUEL_JETS];
     float m_fuelSpeed[NUM_EXPLOSION_FUEL_JETS];

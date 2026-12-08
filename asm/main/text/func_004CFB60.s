@@ -21,10 +21,10 @@ glabel func_004CFB60
     /* 3CFD00 004CFB80 07000524 */  addiu      $a1, $zero, 0x7
     /* 3CFD04 004CFB84 1000B17F */  sq         $s1, 0x10($sp)
     /* 3CFD08 004CFB88 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3CFD0C 004CFB8C F4DD070C */  jal        func_001F77D0
+    /* 3CFD0C 004CFB8C F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3CFD10 004CFB90 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3CFD14 004CFB94 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3CFD18 004CFB98 B0E0328C */  lw         $s2, %lo(D_006FE0B0)($at)
+    /* 3CFD14 004CFB94 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 3CFD18 004CFB98 B0E0328C */  lw         $s2, %lo(ScriptParams)($at)
     /* 3CFD1C 004CFB9C 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3CFD20 004CFBA0 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 3CFD24 004CFBA4 CCFE070C */  jal        func_001FFB30
@@ -69,10 +69,10 @@ glabel func_004CFB60
     /* 3CFDBC 004CFC3C 01001664 */  daddiu     $s6, $zero, 0x1
   .L004CFC40:
     /* 3CFDC0 004CFC40 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3CFDC4 004CFC44 F4DD070C */  jal        func_001F77D0
+    /* 3CFDC4 004CFC44 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3CFDC8 004CFC48 01000524 */   addiu     $a1, $zero, 0x1
-    /* 3CFDCC 004CFC4C 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3CFDD0 004CFC50 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
+    /* 3CFDCC 004CFC4C 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 3CFDD0 004CFC50 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 3CFDD4 004CFC54 02004014 */  bnez       $v0, .L004CFC60
     /* 3CFDD8 004CFC58 10001024 */   addiu     $s0, $zero, 0x10
     /* 3CFDDC 004CFC5C 08001036 */  ori        $s0, $s0, 0x8

@@ -31,7 +31,7 @@ glabel StopScanner__27CAEPoliceScannerAudioEntityFUc
     /* 4A16F4 005A1574 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 4A16F8 005A1578 0500A210 */  beq        $a1, $v0, .L005A1590
     /* 4A16FC 005A157C 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 4A1700 005A1580 0CB1150C */  jal        func_0056C430
+    /* 4A1700 005A1580 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 4A1704 005A1584 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 4A1708 005A1588 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 4A170C 005A158C 441A82A7 */  sh         $v0, %gp_rel(D_0066CC34)($gp)

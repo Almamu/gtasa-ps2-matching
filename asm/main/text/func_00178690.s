@@ -344,7 +344,7 @@ glabel UpdateTrailerLink__8CVehicleFbb
     /* 78D08 00178B88 02180046 */  mul.s      $f0, $f3, $f0
     /* 78D0C 00178B8C 4800A2E7 */  swc1       $f2, 0x48($sp)
     /* 78D10 00178B90 4400A1E7 */  swc1       $f1, 0x44($sp)
-    /* 78D14 00178B94 2C32090C */  jal        func_0024C8B0
+    /* 78D14 00178B94 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 78D18 00178B98 4000A0E7 */   swc1      $f0, 0x40($sp)
   .L00178B9C:
     /* 78D1C 00178B9C 3000BFDF */  ld         $ra, 0x30($sp)

@@ -15,7 +15,7 @@ dlabel __vt__18CTaskSimpleHitWall
     /* 560CD4 00660B54 A0FA1F00 */ .word func_001FFAA0
     /* 560CD8 00660B58 20DE3B00 */ .word func_003BDE20
     /* 560CDC 00660B5C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 560CE0 00660B60 10CF3F00 */ .word func_003FCF10
+    /* 560CE0 00660B60 10CF3F00 */ .word MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
     /* 560CE4 00660B64 00D33F00 */ .word ProcessPed__18CTaskSimpleRunAnimFP4CPed
     /* 560CE8 00660B68 B0FA1F00 */ .word func_001FFAB0
     /* 560CEC 00660B6C 70BB4400 */ .word func_0044BB70

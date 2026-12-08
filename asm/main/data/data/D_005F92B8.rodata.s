@@ -9,6 +9,6 @@ nonmatching D_005F92B8
 dlabel D_005F92B8
     /* 4F9438 005F92B8 00000000 */ .word 0x00000000
     /* 4F943C 005F92BC FFFFFFFF */ .word 0xFFFFFFFF
-    /* 4F9440 005F92C0 00AF1F00 */ .word func_001FAF00
+    /* 4F9440 005F92C0 00AF1F00 */ .word ProcessCommands0To99__14CRunningScriptFi
     /* 4F9444 005F92C4 00000000 */ .word 0x00000000
 enddlabel D_005F92B8

@@ -1996,9 +1996,10 @@ bool CTaskSimpleCarJumpOut::SetPedPosition(CPed *pPed)
                 pPed->GetMatrix().tz +=
                     (vecRoadHeight.z - pPed->GetMatrix().tz) * (m_pAnim->GetCurrentTime() / jumpOutTime);
         }
-        return true;
     }
-    return false;
+    else
+        return false;  // PS2: the true return comes last (439d64)
+    return true;
 }
 
 void CTaskSimpleCarJumpOut::ComputeAnimID(int &animGroupId, int &animId)
@@ -2500,7 +2501,7 @@ void CTaskSimpleCarSlowBeDraggedOut::ComputeAnimID(int &animGroup, int &animID) 
 void CTaskSimpleCarSlowBeDraggedOut::StartAnim(const CPed *pPed)
 {
     CCarEnterExit::RemoveCarSitAnim(*pPed);
-    int animID, animGroup;
+    int animGroup, animID;  // PS2: in this order (43b4c4 a1 = sp+0x3c)
     ComputeAnimID(animGroup, animID);
     m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, (AssocGroupId)animGroup, (AnimationId)animID,
                                            1000.0f);

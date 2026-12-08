@@ -197,7 +197,7 @@ void CGenericGameStorage::DoGameSpecificStuffAfterSucessLoad()
     TheCamera.Fade(0.0f, CCamera::FADE_OUT);
     CTheScripts::Process();
     CTagManager::UpdateNumTagged();
-    CClothes::RebuildPlayer(CWorld::Players[0].pPed, false);
+    CClothes::RebuildPlayer(CWorld::Players[0].pPed);
     CPopCycle::Update();
     CStreaming::RemoveInappropriatePedModels();
     CGangWars::ClearSpecificZonesToTriggerGangWar();

@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
+#pragma auto_inline on
 // PedGroup.h first: its header bodies ahead of the rest free a function waiting for a precompiled inline (#3750)
 #include "../Peds/PedGroup.h"
 #include "../Peds/Ped.h"
@@ -654,8 +656,8 @@ void CAEPedSpeechAudioEntity::SetCJMood(Int16 nBasicMood, UInt32 nTimeInMillisec
     s_nCJMoodOverrideTime = CTimer::GetTimeInMilliseconds() + nTimeInMilliseconds;
     switch (nBasicMood)
     {
+    case MOOD_CR:  // the PS2 compares MOOD_AR before MOOD_CR (0x561560)
     case MOOD_AR:
-    case MOOD_CR:
     case MOOD_PR:
     case MOOD_WR:
         s_nCJBasicMood = nBasicMood;
@@ -911,6 +913,7 @@ Bool8 CAEPedSpeechAudioEntity::IsCJDressedInForGangSpeech()
     return false;
 }
 
+#pragma auto_inline off
 Bool8 CAEPedSpeechAudioEntity::GetSoundAndBankIDsForScriptedSpeech(tAudioEvent ScriptID)
 {
     int BankID;
@@ -930,7 +933,9 @@ Bool8 CAEPedSpeechAudioEntity::GetSoundAndBankIDsForScriptedSpeech(tAudioEvent S
     m_SoundID = SoundID;
     return true;
 }
+#pragma auto_inline on
 
+#pragma auto_inline off
 Int16 CAEPedSpeechAudioEntity::GetSpecificSpeechContext(Int16 GlobalSpeechContext, Int16 m_PedType)
 {
     Int16 i;
@@ -954,6 +959,7 @@ Int16 CAEPedSpeechAudioEntity::GetSpecificSpeechContext(Int16 GlobalSpeechContex
 
     return gSpeechContextLookup[i][m_PedType + 1];
 }
+#pragma auto_inline on
 
 Bool8 CAEPedSpeechAudioEntity::IsGlobalContextPain(Int16 GlobalSpeechContext)
 {
@@ -1016,11 +1022,11 @@ Bool8 CAEPedSpeechAudioEntity::IsGlobalContextImportantForInterupting(Int16 Glob
 {
     switch (GlobalContext)
     {
+    case CONTEXT_GLOBAL_ARREST:  // the PS2 compares the gang contexts first (0x562C74)
+    case CONTEXT_GLOBAL_ARRESTED:
     case CONTEXT_GLOBAL_JOIN_GANG_NO:
     case CONTEXT_GLOBAL_JOIN_GANG_YES:
     case CONTEXT_GLOBAL_JOIN_ME_ASK:
-    case CONTEXT_GLOBAL_ARREST:
-    case CONTEXT_GLOBAL_ARRESTED:
         return true;
     default:
         return false;
@@ -1130,6 +1136,7 @@ Int16 CAEPedSpeechAudioEntity::GetRepeatTime(Int16 GlobalSpeechContext)
     return gSpeechContextLookup[i][SPEECH_LOOKUP_REPEAT_TIME];
 }
 
+#pragma auto_inline off
 void CAEPedSpeechAudioEntity::LoadAndPlaySpeech(UInt32 StartTimeDelay)
 {
     if (s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse() == SPEECH_SLOT_FREE ||
@@ -1146,7 +1153,9 @@ void CAEPedSpeechAudioEntity::LoadAndPlaySpeech(UInt32 StartTimeDelay)
         s_PedSpeechSlots[m_PedSpeechSlotID].SetForceAudible(m_bForceAudible);
     }
 }
+#pragma auto_inline on
 
+#pragma auto_inline off
 Int16 CAEPedSpeechAudioEntity::CanWePlayScriptedSpeech()
 {
     Int16 FreeSlot;
@@ -1166,6 +1175,7 @@ Int16 CAEPedSpeechAudioEntity::CanWePlayScriptedSpeech()
 
     return FreeSlot;
 }
+#pragma auto_inline on
 
 Int16 CAEPedSpeechAudioEntity::GetNumSlotsPlayingContext(Int16 GlobalSpeechContext)
 {
@@ -1711,6 +1721,7 @@ void CAEPedSpeechAudioEntity::DisablePedSpeechForScriptSpeech(Int16 Curtail)
     }
 }
 
+#pragma auto_inline off
 Bool8 CAEPedSpeechAudioEntity::CanPedSayGlobalContext(Int16 GlobalContext)
 {
     Int16 BankID;  // unused, as in the original
@@ -1750,6 +1761,7 @@ Bool8 CAEPedSpeechAudioEntity::CanPedSayGlobalContext(Int16 GlobalContext)
 
     return true;
 }
+#pragma auto_inline on
 
 Bool8 CAEPedSpeechAudioEntity::WillPedChatAboutTopic(Int16 ConversationTopic)
 {

@@ -166,7 +166,8 @@ UInt8 CTrafficLights::LightForCars1()
     if (CCheat::IsCheatActive(CCheat::TRAFFICLIGHTS_CHEAT))
         return LIGHT_GREEN;
 
-    Time = (CTimer::GetTimeInMilliseconds() / CYCLE_TIMER_DIVISOR) & (CYCLE_LENGTH - 1);
+    // the PS2's masks before dividing, as LightForPeds (0x2004E0)
+    Time = (CTimer::GetTimeInMilliseconds() & (CYCLE_LENGTH * CYCLE_TIMER_DIVISOR - 1)) / CYCLE_TIMER_DIVISOR;
     if (Time < CARS1_GREEN_END)
         return LIGHT_GREEN;
     if (Time < CARS1_YELLOW_END)
@@ -183,7 +184,7 @@ UInt8 CTrafficLights::LightForCars2()
     if (CCheat::IsCheatActive(CCheat::TRAFFICLIGHTS_CHEAT))
         return LIGHT_GREEN;
 
-    Time = (CTimer::GetTimeInMilliseconds() / CYCLE_TIMER_DIVISOR) & (CYCLE_LENGTH - 1);
+    Time = (CTimer::GetTimeInMilliseconds() & (CYCLE_LENGTH * CYCLE_TIMER_DIVISOR - 1)) / CYCLE_TIMER_DIVISOR;
     if (Time < CARS1_YELLOW_END)
         return LIGHT_RED;
     if (Time < CARS2_GREEN_END)
@@ -218,7 +219,8 @@ UInt8 CTrafficLights::LightForCars2_Visual()
 UInt8 CTrafficLights::LightForPeds()
 {
     UInt32 Time;
-    Time = (CTimer::GetTimeInMilliseconds() / CYCLE_TIMER_DIVISOR) & (CYCLE_LENGTH - 1);
+    // the PS2's masks before dividing (0x200614)
+    Time = (CTimer::GetTimeInMilliseconds() & (CYCLE_LENGTH * CYCLE_TIMER_DIVISOR - 1)) / CYCLE_TIMER_DIVISOR;
 
     if (Time < CARS2_YELLOW_END)
         return LIGHT_RED;

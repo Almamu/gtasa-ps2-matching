@@ -39,7 +39,7 @@ glabel func_00564580
     /* 464764 005645E4 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 464768 005645E8 0300A310 */  beq        $a1, $v1, .L005645F8
     /* 46476C 005645EC 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 464770 005645F0 0CB1150C */  jal        func_0056C430
+    /* 464770 005645F0 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 464774 005645F4 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
   .L005645F8:
     /* 464778 005645F8 FFFF0324 */  addiu      $v1, $zero, -0x1

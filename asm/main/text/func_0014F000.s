@@ -212,10 +212,10 @@ glabel func_0014F000
     /* 4F460 0014F2E0 75008010 */  beqz       $a0, .L0014F4B8
     /* 4F464 0014F2E4 00000000 */   nop
     /* 4F468 0014F2E8 22008584 */  lh         $a1, 0x22($a0)
-    /* 4F46C 0014F2EC 7CC58397 */  lhu        $v1, %gp_rel(D_0066776C)($gp)
+    /* 4F46C 0014F2EC 7CC58397 */  lhu        $v1, %gp_rel(MI_GRASSHOUSE)($gp)
     /* 4F470 0014F2F0 05006510 */  beq        $v1, $a1, .L0014F308
     /* 4F474 0014F2F4 00000000 */   nop
-    /* 4F478 0014F2F8 80C58397 */  lhu        $v1, %gp_rel(D_00667770)($gp)
+    /* 4F478 0014F2F8 80C58397 */  lhu        $v1, %gp_rel(MI_GRASSPLANT)($gp)
     /* 4F47C 0014F2FC 6E006514 */  bne        $v1, $a1, .L0014F4B8
     /* 4F480 0014F300 00000000 */   nop
     /* 4F484 0014F304 00000000 */  nop

@@ -58,9 +58,12 @@ Bool8 CAEScriptAudioEntity::IsMissionAudioSampleFinished(UInt8 Slot)
         return true;
 
     if (Slot >= NUM_MISSION_DIALOGUE_SLOTS)
-        return !AESoundManager.AreSoundsPlayingInBankSlot(Slot + SND_BANK_SLOT_MISSION1);
+        return AESoundManager.AreSoundsPlayingInBankSlot(Slot + SND_BANK_SLOT_MISSION1) == 0;
 
-    return m_MissionSlotSettings[Slot].pSound == NULL;
+    // the PS2's waits for the slot's virtual channel too (0x58EEEC)
+    if (m_MissionSlotSettings[Slot].nPS2VirtualChannel == -1 && m_MissionSlotSettings[Slot].pSound == NULL)
+        return true;
+    return false;
 }
 
 tAudioEvent CAEScriptAudioEntity::GetMissionAudioEvent(UInt8 Slot)
@@ -70,10 +73,11 @@ tAudioEvent CAEScriptAudioEntity::GetMissionAudioEvent(UInt8 Slot)
 
 void CAEScriptAudioEntity::ClearMissionAudio(UInt8 Slot)
 {
-    if (Slot < NUM_MISSION_AUDIO_SLOTS)
+    if (Slot >= 0 && Slot < NUM_MISSION_AUDIO_SLOTS)  // the PS2 tests both ends (0x58F098)
     {
         AESoundManager.CancelSoundsInBankSlot(Slot + SND_BANK_SLOT_MISSION1, true);
         m_MissionSlotSettings[Slot].pSound = NULL;
+        m_MissionSlotSettings[Slot].nPS2VirtualChannel = -1;
         m_MissionSlotSettings[Slot].pAttachedPhysical = NULL;
         m_MissionSlotSettings[Slot].vAudioPosition = CVector(AE_NO_AUDIO_POSITION, AE_NO_AUDIO_POSITION, AE_NO_AUDIO_POSITION);
     }
@@ -181,11 +185,12 @@ CVector *CAEScriptAudioEntity::GetMissionAudioPosition(UInt8 Slot)
     if (m_MissionSlotSettings[Slot].pAttachedPhysical)
         return &m_MissionSlotSettings[Slot].pAttachedPhysical->GetPosition();
 
-    if (!(m_MissionSlotSettings[Slot].vAudioPosition == CVector(AE_NO_AUDIO_POSITION, AE_NO_AUDIO_POSITION, AE_NO_AUDIO_POSITION)) &&
-        !(m_MissionSlotSettings[Slot].vAudioPosition == CVector(0.0f, 0.0f, 0.0f)))
-        return &m_MissionSlotSettings[Slot].vAudioPosition;
+    // the PS2's returns NULL first (0x58F058)
+    if (m_MissionSlotSettings[Slot].vAudioPosition == CVector(AE_NO_AUDIO_POSITION, AE_NO_AUDIO_POSITION, AE_NO_AUDIO_POSITION) ||
+        m_MissionSlotSettings[Slot].vAudioPosition == CVector(0.0f, 0.0f, 0.0f))
+        return NULL;
 
-    return NULL;
+    return &m_MissionSlotSettings[Slot].vAudioPosition;
 }
 
 void CAEScriptAudioEntity::PlayResidentSoundEvent(Int16 BankSlotID, Int16 BankID, Int16 SoundID, UInt16 Event,
@@ -323,8 +328,8 @@ void CAEScriptAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
             switch (pSound->GetAudioEvent())
             {
             case SOUND_DUAL_THRUST:
+            case SOUND_TEMPEST_SHIELD_GLOW:  // the PS2 compares the bee buzz first (0x58E4F8)
             case SOUND_BEE_BUZZ:
-            case SOUND_TEMPEST_SHIELD_GLOW:
                 if (CurrentTimeMs > m_nLastMiniGameLoopTriggerTimeMs + 300)
                 {
                     pSound->StopSoundAndForget();
@@ -386,7 +391,7 @@ void CAEScriptAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
                 }
                 else if (m_fMissionSoundEnvelopePhase == 2.0f)
                 {
-                    fEventVolume -= 18.0f;
+                    fEventVolume += -18.0f;  // the PS2 adds -18 (0x58E774)
                     fOldEmittedVolume = pSound->GetEmittedVolume();
                     if (fOldEmittedVolume > fEventVolume)
                     {
@@ -408,7 +413,7 @@ void CAEScriptAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
                 }
                 else if (m_fMissionSoundEnvelopePhase == 2.0f)
                 {
-                    fEventVolume -= 18.0f;
+                    fEventVolume += -18.0f;
                     fOldEmittedVolume = pSound->GetEmittedVolume();
                     if (fOldEmittedVolume > fEventVolume)
                     {
@@ -426,6 +431,28 @@ void CAEScriptAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
                 }
                 break;
             }
+        }
+    }
+}
+
+// PS2 only (0x58E900): the slot waiting for the channel takes its sound
+void CAEScriptAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    for (int i = 0; i < NUM_MISSION_AUDIO_SLOTS; i++)
+    {
+        if (VirtualChannel == m_MissionSlotSettings[i].nPS2VirtualChannel)
+        {
+            if (pSound)
+            {
+                m_MissionSlotSettings[i].pSound = pSound;
+                m_MissionSlotSettings[i].nPS2VirtualChannel = -1;
+            }
+            else
+            {
+                m_MissionSlotSettings[i].pSound = NULL;
+                m_MissionSlotSettings[i].nPS2VirtualChannel = -1;
+            }
+            return;
         }
     }
 }

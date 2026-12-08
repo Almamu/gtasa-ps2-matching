@@ -73,7 +73,7 @@ glabel ComputeAnimDoorOffsets__17CVehicleAnimGroupFi
     /* 423530 005233B0 DC1E040C */  jal        CreateAnimAssociation__12CAnimManagerF12AssocGroupId11AnimationId
     /* 423534 005233B4 2D204000 */   daddu     $a0, $v0, $zero
     /* 423538 005233B8 0C00448C */  lw         $a0, 0xC($v0)
-    /* 42353C 005233BC E81D040C */  jal        func_001077A0
+    /* 42353C 005233BC E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 423540 005233C0 0400908C */   lw        $s0, 0x4($a0)
     /* 423544 005233C4 06000486 */  lh         $a0, 0x6($s0)
     /* 423548 005233C8 1B008018 */  blez       $a0, .L00523438

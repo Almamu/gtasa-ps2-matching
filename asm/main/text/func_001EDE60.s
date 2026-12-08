@@ -11,13 +11,13 @@ nonmatching func_001EDE60, 0x404
 
 glabel func_001EDE60
     /* EDFE0 001EDE60 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* EDFE4 001EDE64 6B00043C */  lui        $a0, %hi(D_006A9F80)
+    /* EDFE4 001EDE64 6B00043C */  lui        $a0, %hi(ToBeStreamed)
     /* EDFE8 001EDE68 4000BFFF */  sd         $ra, 0x40($sp)
     /* EDFEC 001EDE6C 6000A327 */  addiu      $v1, $sp, 0x60
     /* EDFF0 001EDE70 3000B37F */  sq         $s3, 0x30($sp)
     /* EDFF4 001EDE74 2D300000 */  daddu      $a2, $zero, $zero
     /* EDFF8 001EDE78 2000B27F */  sq         $s2, 0x20($sp)
-    /* EDFFC 001EDE7C 809F8424 */  addiu      $a0, $a0, %lo(D_006A9F80)
+    /* EDFFC 001EDE7C 809F8424 */  addiu      $a0, $a0, %lo(ToBeStreamed)
     /* EE000 001EDE80 1000B17F */  sq         $s1, 0x10($sp)
     /* EE004 001EDE84 0000B07F */  sq         $s0, 0x0($sp)
     /* EE008 001EDE88 0000A2C4 */  lwc1       $f2, 0x0($a1)
@@ -255,9 +255,9 @@ glabel func_001EDE60
   .L001EE198:
     /* EE318 001EE198 2A088300 */  slt        $at, $a0, $v1
     /* EE31C 001EE19C 16002014 */  bnez       $at, .L001EE1F8
-    /* EE320 001EE1A0 6B00053C */   lui       $a1, %hi(D_006A9F80)
+    /* EE320 001EE1A0 6B00053C */   lui       $a1, %hi(ToBeStreamed)
     /* EE324 001EE1A4 C0300300 */  sll        $a2, $v1, 3
-    /* EE328 001EE1A8 809FA524 */  addiu      $a1, $a1, %lo(D_006A9F80)
+    /* EE328 001EE1A8 809FA524 */  addiu      $a1, $a1, %lo(ToBeStreamed)
     /* EE32C 001EE1AC 2138A600 */  addu       $a3, $a1, $a2
     /* EE330 001EE1B0 01000624 */  addiu      $a2, $zero, 0x1
     /* EE334 001EE1B4 00000000 */  nop
@@ -281,9 +281,9 @@ glabel func_001EDE60
     /* EE370 001EE1F0 F1FF2010 */  beqz       $at, .L001EE1B8
     /* EE374 001EE1F4 0800E724 */   addiu     $a3, $a3, 0x8
   .L001EE1F8:
-    /* EE378 001EE1F8 6B00123C */  lui        $s2, %hi(D_006A9F80)
+    /* EE378 001EE1F8 6B00123C */  lui        $s2, %hi(ToBeStreamed)
     /* EE37C 001EE1FC 2D800000 */  daddu      $s0, $zero, $zero
-    /* EE380 001EE200 809F5226 */  addiu      $s2, $s2, %lo(D_006A9F80)
+    /* EE380 001EE200 809F5226 */  addiu      $s2, $s2, %lo(ToBeStreamed)
     /* EE384 001EE204 00000000 */  nop
   .L001EE208:
     /* EE388 001EE208 2D980000 */  daddu      $s3, $zero, $zero

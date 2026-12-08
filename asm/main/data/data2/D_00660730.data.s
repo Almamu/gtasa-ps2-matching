@@ -17,6 +17,6 @@ dlabel D_00660730
     /* 5608CC 0066074C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5608D0 00660750 00984300 */ .word MakeAbortable__21CTaskSimpleCarJumpOutFP4CPediPC6CEvent
     /* 5608D4 00660754 E0984300 */ .word ProcessPed__21CTaskSimpleCarJumpOutFP4CPed
-    /* 5608D8 00660758 509C4300 */ .word func_00439C50
+    /* 5608D8 00660758 509C4300 */ .word SetPedPosition__21CTaskSimpleCarJumpOutFP4CPed
     /* 5608DC 0066075C 00000000 */ .word 0x00000000
 enddlabel D_00660730

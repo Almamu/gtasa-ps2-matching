@@ -272,7 +272,7 @@ glabel func_003E2D60
     /* 2E32A0 003E3120 4000A427 */   addiu     $a0, $sp, 0x40
     /* 2E32A4 003E3124 B404248E */  lw         $a0, 0x4B4($s1)
     /* 2E32A8 003E3128 1400458E */  lw         $a1, 0x14($s2)
-    /* 2E32AC 003E312C 3C04120C */  jal        func_004810F0
+    /* 2E32AC 003E312C 3C04120C */  jal        CanSeeEntityWithLights__16CPedIntelligenceCFPC7CEntityb
     /* 2E32B0 003E3130 2D300000 */   daddu     $a2, $zero, $zero
     /* 2E32B4 003E3134 00088044 */  mtc1       $zero, $f1
     /* 2E32B8 003E3138 00000000 */  nop
@@ -286,7 +286,7 @@ glabel func_003E2D60
     /* 2E32D4 003E3154 4000A5C7 */  lwc1       $f5, 0x40($sp)
     /* 2E32D8 003E3158 4400A3C7 */  lwc1       $f3, 0x44($sp)
     /* 2E32DC 003E315C 4800A1C7 */  lwc1       $f1, 0x48($sp)
-    /* 2E32E0 003E3160 1C1380C7 */  lwc1       $f0, %gp_rel(D_0066C50C)($gp)
+    /* 2E32E0 003E3160 1C1380C7 */  lwc1       $f0, %gp_rel(ms_fThresholdDotProduct__23CPedAcquaintanceScanner)($gp)
     /* 2E32E4 003E3164 100046C4 */  lwc1       $f6, 0x10($v0)
     /* 2E32E8 003E3168 140044C4 */  lwc1       $f4, 0x14($v0)
     /* 2E32EC 003E316C 180042C4 */  lwc1       $f2, 0x18($v0)

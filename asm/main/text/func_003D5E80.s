@@ -43,7 +43,7 @@ glabel Exit__10FxSystem_cFv
   .L003D5EF0:
     /* 2D6070 003D5EF0 F806040C */  jal        __dla__FPv
     /* 2D6074 003D5EF4 7800448E */   lw        $a0, 0x78($s2)
-    /* 2D6078 003D5EF8 F065160C */  jal        func_005997C0
+    /* 2D6078 003D5EF8 F065160C */  jal        Terminate__18CAEFireAudioEntityFv
     /* 2D607C 003D5EFC 7C004426 */   addiu     $a0, $s2, 0x7C
     /* 2D6080 003D5F00 3000BFDF */  ld         $ra, 0x30($sp)
     /* 2D6084 003D5F04 2000B27B */  lq         $s2, 0x20($sp)

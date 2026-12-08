@@ -16,9 +16,9 @@ glabel func_0065A110
     /* 55A29C 0065A11C 3B00063C */  lui        $a2, %hi(__dt__15WaterCreature_cFv)
     /* 55A2A0 0065A120 0000B07F */  sq         $s0, 0x0($sp)
     /* 55A2A4 0065A124 3069A524 */  addiu      $a1, $a1, %lo(__ct__15WaterCreature_cFv)
-    /* 55A2A8 0065A128 8300103C */  lui        $s0, %hi(D_008344E0)
+    /* 55A2A8 0065A128 8300103C */  lui        $s0, %hi(g_waterCreatureMan)
     /* 55A2AC 0065A12C 6069C624 */  addiu      $a2, $a2, %lo(__dt__15WaterCreature_cFv)
-    /* 55A2B0 0065A130 E0441026 */  addiu      $s0, $s0, %lo(D_008344E0)
+    /* 55A2B0 0065A130 E0441026 */  addiu      $s0, $s0, %lo(g_waterCreatureMan)
     /* 55A2B4 0065A134 34000724 */  addiu      $a3, $zero, 0x34
     /* 55A2B8 0065A138 2D200002 */  daddu      $a0, $s0, $zero
     /* 55A2BC 0065A13C 1859150C */  jal        __construct_array

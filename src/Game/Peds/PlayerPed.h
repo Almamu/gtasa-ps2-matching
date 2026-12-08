@@ -41,7 +41,7 @@ public:
     static void DeactivatePlayerPed(int32 nPlayerNum);
     static void ReactivatePlayerPed(int32 nPlayerNum);
     void KeepAreaAroundPlayerClear();
-    void SetInitialState(bool bReplay);
+    void SetInitialState(); // the PS2 has no replay flag (0x1A0940)
     bool IsHidden() const;
     void MakeChangesForNewWeapon(int weaponSlot);
     static bool PedCanBeTargettedVehicleWise(CPed *pPed);

@@ -345,9 +345,9 @@ glabel func_00893FA0
   .L008944A0:
     /* 6B20 008944A0 680D82AF */  sw         $v0, 0xD68($gp) /* Failed to symbolize address 0x0066BF58 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6B24 008944A4 FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 6B28 008944A8 6F00043C */  lui        $a0, %hi(D_006F59A0)
+    /* 6B28 008944A8 6F00043C */  lui        $a0, %hi(StreamedScripts__11CTheScripts)
     /* 6B2C 008944AC 240D82AF */  sw         $v0, 0xD24($gp) /* Failed to symbolize address 0x0066BF14 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 6B30 008944B0 A0598424 */  addiu      $a0, $a0, %lo(D_006F59A0)
+    /* 6B30 008944B0 A0598424 */  addiu      $a0, $a0, %lo(StreamedScripts__11CTheScripts)
     /* 6B34 008944B4 340D82AF */  sw         $v0, 0xD34($gp) /* Failed to symbolize address 0x0066BF24 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6B38 008944B8 2C0D80A7 */  sh         $zero, 0xD2C($gp) /* Failed to symbolize address 0x0066BF1C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6B3C 008944BC 6003140C */  jal        Initialise__16CStreamedScriptsFv

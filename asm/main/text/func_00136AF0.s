@@ -504,7 +504,7 @@ glabel func_00136AF0
     /* 373A8 00137228 00000000 */   nop
   .L0013722C:
     /* 373AC 0013722C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 373B0 00137230 54850C0C */  jal        func_00321550
+    /* 373B0 00137230 54850C0C */  jal        WasGlassHitByBullet__6CGlassFP7CEntity7CVector
     /* 373B4 00137234 2D280002 */   daddu     $a1, $s0, $zero
     /* 373B8 00137238 0200C012 */  beqz       $s6, .L00137244
     /* 373BC 0013723C 08001764 */   daddiu    $s7, $zero, 0x8
@@ -925,7 +925,7 @@ glabel func_00136AF0
     /* 379C0 00137840 01080046 */  sub.s      $f0, $f1, $f0
     /* 379C4 00137844 C001A4E7 */  swc1       $f4, 0x1C0($sp)
     /* 379C8 00137848 BC01A2E7 */  swc1       $f2, 0x1BC($sp)
-    /* 379CC 0013784C 2C32090C */  jal        func_0024C8B0
+    /* 379CC 0013784C 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 379D0 00137850 B801A0E7 */   swc1      $f0, 0x1B8($sp)
     /* 379D4 00137854 28020010 */  b          .L001380F8
     /* 379D8 00137858 00000000 */   nop
@@ -1503,7 +1503,7 @@ glabel func_00136AF0
     /* 3821C 0013809C 01080046 */  sub.s      $f0, $f1, $f0
     /* 38220 001380A0 A001A4E7 */  swc1       $f4, 0x1A0($sp)
     /* 38224 001380A4 9C01A2E7 */  swc1       $f2, 0x19C($sp)
-    /* 38228 001380A8 2C32090C */  jal        func_0024C8B0
+    /* 38228 001380A8 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 3822C 001380AC 9801A0E7 */   swc1      $f0, 0x198($sp)
   .L001380B0:
     /* 38230 001380B0 0000888E */  lw         $t0, 0x0($s4)

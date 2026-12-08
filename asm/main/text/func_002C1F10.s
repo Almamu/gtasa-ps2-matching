@@ -518,9 +518,9 @@ glabel func_002C1F10
     /* 1C2808 002C2688 0E000424 */   addiu     $a0, $zero, 0xE
     /* 1C280C 002C268C 9C05040C */  jal        func_00101670
     /* 1C2810 002C2690 00000000 */   nop
-    /* 1C2814 002C2694 6F00043C */  lui        $a0, %hi(D_006F59A0)
+    /* 1C2814 002C2694 6F00043C */  lui        $a0, %hi(StreamedScripts__11CTheScripts)
     /* 1C2818 002C2698 30B28626 */  addiu      $a2, $s4, -0x4DD0
-    /* 1C281C 002C269C A0598424 */  addiu      $a0, $a0, %lo(D_006F59A0)
+    /* 1C281C 002C269C A0598424 */  addiu      $a0, $a0, %lo(StreamedScripts__11CTheScripts)
     /* 1C2820 002C26A0 0C05140C */  jal        func_00501430
     /* 1C2824 002C26A4 2D282002 */   daddu     $a1, $s1, $zero
     /* 1C2828 002C26A8 B005040C */  jal        func_001016C0

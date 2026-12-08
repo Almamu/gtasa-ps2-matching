@@ -9,12 +9,12 @@
 // after AEScriptAudioEntity.h: the original's AudioEngine.obj has ~CAECollisionAudioEntity (506c30) after
 // ~CAEFrontendAudioEntity, ~CAEExplosionAudioEntity, ~CAEScriptAudioEntity and tMissionSlotSettings (506b20-506c20)
 #include "AECollisionAudioEntity.h"
+#include "AEGlobalWeaponAudioEntity.h"
 #include "AEVehicleAudioEntity.h"
 #include "IOPAudioRPC.h"
 #include "../Core/dma.h"
 #include "../Weapons/WeaponInfo.h"
 
-class CAEGlobalWeaponAudioEntity;
 class CEntity;
 class CObject;
 class CPed;
@@ -32,7 +32,7 @@ class CAudioEngine
     CAEFrontendAudioEntity m_FrontendAudioEntity;
     CAEScriptAudioEntity m_ScriptAudioEntity;
     CAECollisionAudioEntity m_CollisionAudioEntity;
-    CAEGlobalWeaponAudioEntity *m_pGlobalWeaponAudioEntity;
+    CAEGlobalWeaponAudioEntity m_GlobalWeaponAudioEntity;  // the PS2 holds it, at 0x19a0 (PC: a pointer)
     CAEPedlessSpeechAudioEntity m_PedlessSpeechAudioEntity;
     CAEDoorAudioEntity m_GlobalDoorAudioEntity;
 public:

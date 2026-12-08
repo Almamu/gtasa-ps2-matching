@@ -31,7 +31,7 @@ glabel func_00451610
   .L00451658:
     /* 3517D8 00451658 16050524 */  addiu      $a1, $zero, 0x516
   .L0045165C:
-    /* 3517DC 0045165C 1846110C */  jal        func_00451860
+    /* 3517DC 0045165C 1846110C */  jal        CreateSubTask__27CTaskComplexGoToPointAimingCFi
     /* 3517E0 00451660 00000000 */   nop
     /* 3517E4 00451664 2D804000 */  daddu      $s0, $v0, $zero
     /* 3517E8 00451668 2D100002 */  daddu      $v0, $s0, $zero

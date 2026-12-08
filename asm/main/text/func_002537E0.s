@@ -208,7 +208,7 @@ glabel func_002537E0
     /* 153C50 00253AD0 030B0046 */  div.s      $f12, $f1, $f0
     /* 153C54 00253AD4 00000000 */  nop
     /* 153C58 00253AD8 00000000 */  nop
-    /* 153C5C 00253ADC A003160C */  jal        func_00580E80
+    /* 153C5C 00253ADC A003160C */  jal        ReportCollision__12CAudioEngineFP7CEntityP7CEntityUcUcR7CVectorP7CVectorffUcUc
     /* 153C60 00253AE0 00000000 */   nop
     /* 153C64 00253AE4 8A020010 */  b          .L00254510
     /* 153C68 00253AE8 01000224 */   addiu     $v0, $zero, 0x1
@@ -694,7 +694,7 @@ glabel func_002537E0
     /* 1543A0 00254220 2D208002 */  daddu      $a0, $s4, $zero
     /* 1543A4 00254224 E001A527 */  addiu      $a1, $sp, 0x1E0
     /* 1543A8 00254228 2002A627 */  addiu      $a2, $sp, 0x220
-    /* 1543AC 0025422C 2C32090C */  jal        func_0024C8B0
+    /* 1543AC 0025422C 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 1543B0 00254230 01000724 */   addiu     $a3, $zero, 0x1
     /* 1543B4 00254234 A0000010 */  b          .L002544B8
     /* 1543B8 00254238 00000000 */   nop
@@ -879,7 +879,7 @@ glabel func_002537E0
     /* 154668 002544E8 03031646 */  div.s      $f12, $f0, $f22
     /* 15466C 002544EC 00000000 */  nop
     /* 154670 002544F0 00000000 */  nop
-    /* 154674 002544F4 A003160C */  jal        func_00580E80
+    /* 154674 002544F4 A003160C */  jal        ReportCollision__12CAudioEngineFP7CEntityP7CEntityUcUcR7CVectorP7CVectorffUcUc
     /* 154678 002544F8 00000000 */   nop
     /* 15467C 002544FC 04000010 */  b          .L00254510
     /* 154680 00254500 01000224 */   addiu     $v0, $zero, 0x1

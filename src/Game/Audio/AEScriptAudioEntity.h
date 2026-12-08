@@ -17,6 +17,7 @@ typedef struct
     CVector vAudioPosition;
     CPhysical *pAttachedPhysical;
     CAESound *pSound;
+    Int16 nPS2VirtualChannel;  // PS2 only, name unknown: the sound's virtual channel (ClearMissionAudio, 0x58F0E8)
     tAudioEvent AudioEvent;
     int BankID;
     int SoundID;
@@ -62,6 +63,7 @@ public:
     void Service();
     void AddAudioEvent(tAudioEvent AudioEvent);
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
     void PreloadMissionAudio(UInt8 Slot, tAudioEvent ScriptSlotAudioEvent);
     UInt8 GetMissionAudioLoadingStatus(UInt8 Slot);
     void PlayLoadedMissionAudio(UInt8 Slot);

@@ -292,7 +292,7 @@ glabel UpdateTractorLink__8CVehicleFbb
     /* 7917C 00178FFC 02180046 */  mul.s      $f0, $f3, $f0
     /* 79180 00179000 4800A2E7 */  swc1       $f2, 0x48($sp)
     /* 79184 00179004 4400A1E7 */  swc1       $f1, 0x44($sp)
-    /* 79188 00179008 2C32090C */  jal        func_0024C8B0
+    /* 79188 00179008 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 7918C 0017900C 4000A0E7 */   swc1      $f0, 0x40($sp)
     /* 79190 00179010 B80040A2 */  sb         $zero, 0xB8($s2)
   .L00179014:

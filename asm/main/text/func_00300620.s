@@ -200,7 +200,7 @@ glabel func_00300620
     /* 200A58 003008D8 2D40E000 */   daddu     $t0, $a3, $zero
     /* 200A5C 003008DC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 200A60 003008E0 01000524 */  addiu      $a1, $zero, 0x1
-    /* 200A64 003008E4 6482080C */  jal        func_00220990
+    /* 200A64 003008E4 6482080C */  jal        SetZoomValueCamStringScript__7CCameraFs
     /* 200A68 003008E8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 200A6C 003008EC 2000BFDF */  ld         $ra, 0x20($sp)
     /* 200A70 003008F0 0C00B7C7 */  lwc1       $f23, 0xC($sp)

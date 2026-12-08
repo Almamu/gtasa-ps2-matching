@@ -10,8 +10,8 @@
 nonmatching func_005813F0, 0xC
 
 glabel func_005813F0
-    /* 481570 005813F0 8800043C */  lui        $a0, %hi(D_00880360)
+    /* 481570 005813F0 8800043C */  lui        $a0, %hi(AECutsceneTrackManager)
     /* 481574 005813F4 CC661508 */  j          IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
-    /* 481578 005813F8 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
+    /* 481578 005813F8 60038424 */   addiu     $a0, $a0, %lo(AECutsceneTrackManager)
 endlabel func_005813F0
     /* 48157C 005813FC 00000000 */  nop

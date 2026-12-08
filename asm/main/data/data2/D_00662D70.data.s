@@ -19,7 +19,7 @@ dlabel __vt__27CTaskComplexSmartFleeEntity
     /* 562F14 00662D94 20CC3F00 */ .word func_003FCC20
     /* 562F18 00662D98 30F64E00 */ .word func_004EF630
     /* 562F1C 00662D9C 10F84E00 */ .word func_004EF810
-    /* 562F20 00662DA0 20FB4E00 */ .word func_004EFB20
+    /* 562F20 00662DA0 20FB4E00 */ .word ControlSubTask__27CTaskComplexSmartFleeEntityFP4CPed
     /* 562F24 00662DA4 00000000 */ .word 0x00000000
     /* 562F28 00662DA8 00000000 */ .word 0x00000000
     /* 562F2C 00662DAC 00000000 */ .word 0x00000000

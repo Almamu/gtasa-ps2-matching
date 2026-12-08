@@ -249,21 +249,21 @@ void CExplosion::Update()
         else
             pExplosion->m_cExplosionActive = 0;
 
-        pExplosion->m_fuelTime += CTimer::GetTimeElapsedInMilliseconds();
+        // the PS2's counts frames (a byte) and moves the jets on by 1.8 of their speed a frame (0x12FF00)
+        pExplosion->m_fuelTime++;
 
-        // vehicle explosions throw up to three jets of burning fuel for their first 200 ms (AddExplosion picks them)
+        // vehicle explosions throw up to three jets of burning fuel for their first 6 frames (AddExplosion picks them)
         if ((pExplosion->m_eExplosionType == EXP_TYPE_CAR || pExplosion->m_eExplosionType == EXP_TYPE_CAR_QUICK ||
              pExplosion->m_eExplosionType == EXP_TYPE_BOAT || pExplosion->m_eExplosionType == EXP_TYPE_HELI) &&
-            pExplosion->m_fuelTime <= 200)
+            pExplosion->m_fuelTime < 6)
         {
             for (int32 i = 0; i < NUM_EXPLOSION_FUEL_JETS; i++)
             {
                 if (pExplosion->m_fuelOffsetDist[i] > 0.0f)
                 {
-                    float fuelDist = pExplosion->m_fuelOffsetDist[i] +
-                                     pExplosion->m_fuelSpeed[i] * (pExplosion->m_fuelTime * 0.001f);
+                    pExplosion->m_fuelOffsetDist[i] += 1.8f * pExplosion->m_fuelSpeed[i];
                     CVector pos = pExplosion->m_vecExplosionPosition;
-                    pos += pExplosion->m_fuelDir[i] * fuelDist;
+                    pos += pExplosion->m_fuelDir[i] * pExplosion->m_fuelOffsetDist[i];
                     FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("explosion_fuel_car", &pos, NULL, false);
                     if (pFxSys)
                         pFxSys->PlayAndKill();

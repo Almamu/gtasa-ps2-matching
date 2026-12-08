@@ -55,7 +55,7 @@ glabel func_0057C9C0
     /* 47CBE4 0057CA64 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 47CBE8 0057CA68 0500A210 */  beq        $a1, $v0, .L0057CA80
     /* 47CBEC 0057CA6C 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 47CBF0 0057CA70 0CB1150C */  jal        func_0056C430
+    /* 47CBF0 0057CA70 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 47CBF4 0057CA74 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 47CBF8 0057CA78 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 47CBFC 0057CA7C 760162A6 */  sh         $v0, 0x176($s3)
@@ -247,7 +247,7 @@ glabel func_0057C9C0
     /* 47CE9C 0057CD1C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 47CEA0 0057CD20 0500A310 */  beq        $a1, $v1, .L0057CD38
     /* 47CEA4 0057CD24 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 47CEA8 0057CD28 0CB1150C */  jal        func_0056C430
+    /* 47CEA8 0057CD28 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 47CEAC 0057CD2C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 47CEB0 0057CD30 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 47CEB4 0057CD34 760163A6 */  sh         $v1, 0x176($s3)
@@ -382,7 +382,7 @@ glabel func_0057C9C0
     /* 47D08C 0057CF0C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 47D090 0057CF10 0500A310 */  beq        $a1, $v1, .L0057CF28
     /* 47D094 0057CF14 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 47D098 0057CF18 0CB1150C */  jal        func_0056C430
+    /* 47D098 0057CF18 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 47D09C 0057CF1C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 47D0A0 0057CF20 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 47D0A4 0057CF24 7C0163A6 */  sh         $v1, 0x17C($s3)
@@ -464,7 +464,7 @@ glabel func_0057C9C0
     /* 47D1BC 0057D03C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 47D1C0 0057D040 0500A310 */  beq        $a1, $v1, .L0057D058
     /* 47D1C4 0057D044 8800043C */   lui       $a0, %hi(AESoundManager)
-    /* 47D1C8 0057D048 0CB1150C */  jal        func_0056C430
+    /* 47D1C8 0057D048 0CB1150C */  jal        CancelVirtualChannelSound__15CAESoundManagerFs
     /* 47D1CC 0057D04C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 47D1D0 0057D050 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 47D1D4 0057D054 840163A6 */  sh         $v1, 0x184($s3)

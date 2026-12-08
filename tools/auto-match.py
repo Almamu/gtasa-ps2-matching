@@ -450,7 +450,7 @@ def main() -> None:
 
     write_names(names, game, args.fresh)
     write_aliases(aliases, names, game)
-    write_units(unit_matches)
+    write_units(unit_matches, game)
     total = sum(len(v[1]) for v in unit_matches.values())
     print(f"{total} functions matched in {sum(1 for v in unit_matches.values() if v[1])} files; {len(names)} names; skipped: {dict(skipped)}")
 
@@ -518,7 +518,7 @@ def write_names(names: dict[str, int], game: Game, fresh: bool = False) -> None:
     AUTO.write_text("\n".join(lines) + "\n")
 
 
-def write_units(unit_matches: dict) -> None:
+def write_units(unit_matches: dict, game: "Game") -> None:
     import yaml
     cfg = yaml.safe_load(build.UNITS.read_text()) or {}
     units = cfg.setdefault("main", [])
@@ -534,7 +534,9 @@ def write_units(unit_matches: dict) -> None:
         else:
             unit.pop("flags", None)
         # the file's functions as found now (a match that no longer holds goes); its variables, listed by hand, stay
-        kept = [s for s in unit.get("matched") or [] if s not in defined]
+        # (a function the file no longer defines goes: it was deleted from the source)
+        kept = [s for s in unit.get("matched") or [] if s not in defined and
+                not TEXT[0] <= game.known.get(s, 0) < TEXT[1]]
         unit["matched"] = sorted(set(kept) | set(funcs))
         # the anonymous constants and static variables they use, by address: their names are the object's own
         if constants:

@@ -52,7 +52,7 @@ glabel func_001F57C0
     /* F59D8 001F5858 00A08244 */  mtc1       $v0, $f20
     /* F59DC 001F585C 5C90090C */  jal        FindPlayerWanted__Fi
     /* F59E0 001F5860 C40F80A3 */   sb        $zero, %gp_rel(D_0066C1B4)($gp)
-    /* F59E4 001F5864 40830B0C */  jal        func_002E0D00
+    /* F59E4 001F5864 40830B0C */  jal        RemoveMissionPickUps__8CPickupsFv
     /* F59E8 001F5868 140054E4 */   swc1      $f20, 0x14($v0)
     /* F59EC 001F586C 58D3070C */  jal        ClearScriptRoadBlocks__11CRoadBlocksFv
     /* F59F0 001F5870 00000000 */   nop
@@ -407,7 +407,7 @@ glabel func_001F57C0
     /* F5F38 001F5DB8 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* F5F3C 001F5DBC 7E004010 */  beqz       $v0, .L001F5FB8
     /* F5F40 001F5DC0 2D204000 */   daddu     $a0, $v0, $zero
-    /* F5F44 001F5DC4 182E0C0C */  jal        func_0030B860
+    /* F5F44 001F5DC4 182E0C0C */  jal        CleanUpThisVehicle__11CTheScriptsFP8CVehicle
     /* F5F48 001F5DC8 00000000 */   nop
     /* F5F4C 001F5DCC 7A000010 */  b          .L001F5FB8
     /* F5F50 001F5DD0 00000000 */   nop

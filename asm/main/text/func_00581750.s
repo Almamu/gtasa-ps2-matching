@@ -10,7 +10,7 @@
 nonmatching func_00581750, 0x8
 
 glabel func_00581750
-    /* 4818D0 00581750 D43B1608 */  j          func_0058EF50
+    /* 4818D0 00581750 D43B1608 */  j          GetMissionAudioPosition__20CAEScriptAudioEntityFUc
     /* 4818D4 00581754 AC028424 */   addiu     $a0, $a0, 0x2AC
 endlabel func_00581750
     /* 4818D8 00581758 00000000 */  nop

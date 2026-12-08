@@ -206,7 +206,7 @@ glabel PreRender__7CEntityFv
     /* 12FE2C 0022FCAC 00000000 */  nop
   .L0022FCB0:
     /* 12FE30 0022FCB0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 12FE34 0022FCB4 98C9080C */  jal        func_00232660
+    /* 12FE34 0022FCB4 98C9080C */  jal        ModifyMatrixForTreeInWind__7CEntityFv
     /* 12FE38 0022FCB8 2CA081E7 */   swc1      $f1, %gp_rel(D_0066521C)($gp)
     /* 12FE3C 0022FCBC 00000000 */  nop
   .L0022FCC0:
@@ -231,7 +231,7 @@ glabel PreRender__7CEntityFv
     /* 12FE84 0022FD04 0100632C */  sltiu      $v1, $v1, 0x1
     /* 12FE88 0022FD08 C5046010 */  beqz       $v1, .L00231020
     /* 12FE8C 0022FD0C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 12FE90 0022FD10 4CCA080C */  jal        func_00232930
+    /* 12FE90 0022FD10 4CCA080C */  jal        ModifyMatrixForCrane__7CEntityFv
     /* 12FE94 0022FD14 00000000 */   nop
     /* 12FE98 0022FD18 C1040010 */  b          .L00231020
     /* 12FE9C 0022FD1C 00000000 */   nop
@@ -1141,7 +1141,7 @@ glabel PreRender__7CEntityFv
     /* 130BB0 00230A30 00000000 */   nop
     /* 130BB4 00230A34 00000000 */  nop
   .L00230A38:
-    /* 130BB8 00230A38 C0C48397 */  lhu        $v1, %gp_rel(D_006676B0)($gp)
+    /* 130BB8 00230A38 C0C48397 */  lhu        $v1, %gp_rel(MI_BEACHBALL)($gp)
     /* 130BBC 00230A3C 52008314 */  bne        $a0, $v1, .L00230B88
     /* 130BC0 00230A40 00000000 */   nop
     /* 130BC4 00230A44 1400438E */  lw         $v1, 0x14($s2)
@@ -1339,7 +1339,7 @@ glabel PreRender__7CEntityFv
     /* 130E88 00230D08 A0C58397 */  lhu        $v1, %gp_rel(D_00667790)($gp)
     /* 130E8C 00230D0C 04008314 */  bne        $a0, $v1, .L00230D20
     /* 130E90 00230D10 00000000 */   nop
-    /* 130E94 00230D14 10C4080C */  jal        func_00231040
+    /* 130E94 00230D14 10C4080C */  jal        BuildWindSockMatrix__7CEntityFv
     /* 130E98 00230D18 2D204002 */   daddu     $a0, $s2, $zero
     /* 130E9C 00230D1C 00000000 */  nop
   .L00230D20:

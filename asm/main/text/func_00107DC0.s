@@ -110,7 +110,7 @@ glabel BlendAnimation__12CAnimManagerFP7RpClumpP19CAnimBlendHierarchyif
     /* 80A4 00107F24 2A0052A4 */  sh         $s2, 0x2A($v0)
     /* 80A8 00107F28 482A040C */  jal        ReferenceAnimBlock__21CAnimBlendAssociationFv
     /* 80AC 00107F2C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 80B0 00107F30 E81D040C */  jal        func_001077A0
+    /* 80B0 00107F30 E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 80B4 00107F34 2D206002 */   daddu     $a0, $s3, $zero
     /* 80B8 00107F38 0000C28E */  lw         $v0, 0x0($s6)
     /* 80BC 00107F3C 02004010 */  beqz       $v0, .L00107F48
@@ -156,7 +156,7 @@ glabel BlendAnimation__12CAnimManagerFP7RpClumpP19CAnimBlendHierarchyif
     /* 8150 00107FD0 C42A040C */  jal        Start__21CAnimBlendAssociationFf
     /* 8154 00107FD4 2D200002 */   daddu     $a0, $s0, $zero
   .L00107FD8:
-    /* 8158 00107FD8 E81D040C */  jal        func_001077A0
+    /* 8158 00107FD8 E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 815C 00107FDC 1000048E */   lw        $a0, 0x10($s0)
     /* 8160 00107FE0 2D100002 */  daddu      $v0, $s0, $zero
     /* 8164 00107FE4 00000000 */  nop

@@ -336,7 +336,7 @@ glabel func_0024F5E0
   .L0024FAA0:
     /* 14FC20 0024FAA0 2D208002 */  daddu      $a0, $s4, $zero
     /* 14FC24 0024FAA4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 14FC28 0024FAA8 0466090C */  jal        func_00259810
+    /* 14FC28 0024FAA8 0466090C */  jal        ProcessCollisionSectorList__9CPhysicalFii
     /* 14FC2C 0024FAAC 2D302002 */   daddu     $a2, $s1, $zero
     /* 14FC30 0024FAB0 0F004010 */  beqz       $v0, .L0024FAF0
     /* 14FC34 0024FAB4 00000000 */   nop

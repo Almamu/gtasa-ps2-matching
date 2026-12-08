@@ -208,7 +208,7 @@ glabel PlayerControlZelda__23CTaskSimplePlayerOnFootFP10CPlayerPedb
     /* 36762C 004674AC 2D200002 */   daddu     $a0, $s0, $zero
     /* 367630 004674B0 0A004010 */  beqz       $v0, .L004674DC
     /* 367634 004674B4 2D206002 */   daddu     $a0, $s3, $zero
-    /* 367638 004674B8 9CD7110C */  jal        func_00475E70
+    /* 367638 004674B8 9CD7110C */  jal        CanPedDuck__15CTaskSimpleDuckFP4CPed
     /* 36763C 004674BC 00000000 */   nop
     /* 367640 004674C0 06004010 */  beqz       $v0, .L004674DC
     /* 367644 004674C4 00000000 */   nop

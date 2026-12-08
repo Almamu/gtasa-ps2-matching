@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 #include "gamelogic.h"
 // Camera.h and Pad.h first: the original's copies of this file's header inlines start with Placeable.h's
 // CSimpleTransform::GetHeading (4410b0), the precompiled CClock::GetGameClockMinutes (4410c0), Camera.h's
@@ -729,7 +731,7 @@ void CGameLogic::Remove2ndPlayerIfPresent()
         delete CWorld::Players[1].pPed;
         CWorld::Players[1].pPed = NULL;
 
-        CClothes::RebuildPlayer(CWorld::Players[0].pPed, false);
+        CClothes::RebuildPlayer(CWorld::Players[0].pPed);
         CWorld::Players[0].pPed->m_nPedFlags.CantBeKnockedOffBike = KNOCKOFFBIKE_DEFAULT;
     }
     n2PlayerPedInFocus = 2;
@@ -802,7 +804,7 @@ void CGameLogic::RestorePlayerStuffDuringResurrection(CPlayerPed *pPlayerPed, CV
 
     pPlayerPed->m_nFlags.bRemoveFromWorld = false;
     pPlayerPed->ClearWeaponTarget();
-    pPlayerPed->SetInitialState(false);
+    pPlayerPed->SetInitialState();
     pPlayerPed->m_acquaintances = CPedType::GetPedTypeAcquaintances(pPlayerPed->GetPedType());
 
     CCarCtrl::ClearInterestingVehicleList();
@@ -819,12 +821,12 @@ void CGameLogic::RestorePlayerStuffDuringResurrection(CPlayerPed *pPlayerPed, CV
     pPlayerPed->RestoreHeadingRate();
 
     pPlayerPed->SetAreaCode(AREA_MAIN_MAP);
+
+    // the PS2's has no police station flag and passes currArea, read back (0x2A21F8)
+    CGame::currArea = AREA_MAIN_MAP;
     pPlayerPed->m_pLastEntryExit = NULL;
     CEntryExitManager::ClearEntryExitStack();
-
-    CGame::currArea = AREA_MAIN_MAP;
-    CPopulation::bInPoliceStation = false;
-    CStreaming::RemoveBuildingsNotInArea(AREA_MAIN_MAP);
+    CStreaming::RemoveBuildingsNotInArea(CGame::currArea);
 
     TheCamera.SetCameraDirectlyBehindForFollowPed_CamOnAString();
     TheCamera.RestoreWithJumpCut();
@@ -852,15 +854,14 @@ void CGameLogic::RestorePlayerStuffDuringResurrection(CPlayerPed *pPlayerPed, CV
     if (pClothes->GetModel(CLOTHES_EXTRA1))
     {
         pClothes->SetTextureAndModel((UInt32)0, (UInt32)0, CLOTHES_TEX_EXTRA1);
-        CClothes::RebuildPlayer(pPlayerPed, false);
+        CClothes::RebuildPlayer(pPlayerPed);
     }
     else
         CClothes::RebuildPlayerIfNeeded(pPlayerPed);
 
     CAudioZones::Update(true, NewCoors);
     AudioEngine.StopPoliceScanner(true);
-    CWaterLevel::FindNearestWaterAndItsFlow();
-    TheCamera.DistanceToWater = 99999.9f;
+    CWaterLevel::FindNearestWaterAndItsFlow(); // the PS2's sets no DistanceToWater (0x2A22D8)
 }
 
 void CGameLogic::PassTime(UInt32 GameMinutes)
@@ -869,9 +870,10 @@ void CGameLogic::PassTime(UInt32 GameMinutes)
     Int32 Hours;
     int32 Days;
 
-    Minutes = CClock::GetGameClockMinutes() + GameMinutes;
+    Minutes = CClock::GetGameClockMinutes();
     Hours = CClock::GetGameClockHours();
     Days = CClock::CurrentDay;
+    Minutes += GameMinutes; // added after the loads (0x2A2324)
 
     while (Minutes >= 60)
     {
@@ -940,23 +942,21 @@ bool CGameLogic::SkipCanBeActivated()
     if (TheCamera.m_bFading)
         return false;
 
-    if (SkipState == SK_READY_TO_GO || SkipState == SK_READY_TO_GO_AFTER_MISSION)
+    // the PS2's tests the swim case after the vehicle's, outside it (0x2A2598 branches to it)
+    if ((SkipState == SK_READY_TO_GO || SkipState == SK_READY_TO_GO_AFTER_MISSION) && FindPlayerVehicle())
     {
-        if (FindPlayerVehicle())
+        if (FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_BIKE ||
+            FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_CAR ||
+            FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_MONSTERTRUCK ||
+            FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_QUADBIKE ||
+            FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_BMX)
         {
-            if (FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_BIKE ||
-                FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_CAR ||
-                FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_MONSTERTRUCK ||
-                FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_QUADBIKE ||
-                FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_BMX)
-            {
-                if (!SkipVehicle || SkipVehicle == FindPlayerVehicle())
-                    return true;
-            }
+            if (!SkipVehicle || SkipVehicle == FindPlayerVehicle())
+                return true;
         }
-        if (SkipState == SK_READY_TO_GO_AFTER_MISSION && FindPlayerPed()->GetPedIntelligence()->GetTaskSwim())
-            return true;
     }
+    if (SkipState == SK_READY_TO_GO_AFTER_MISSION && FindPlayerPed()->GetPedIntelligence()->GetTaskSwim())
+        return true;
 
     return false;
 }

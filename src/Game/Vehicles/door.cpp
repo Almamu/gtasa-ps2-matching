@@ -233,7 +233,10 @@ bool CDoor::ProcessImpact(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector 
     static float POP_OPEN_DOOR_ACCEL_LIMIT = 0.1f;
     float fLimit = CGeneral::GetRandomNumberInRange(0.75f, 1.5f) * POP_OPEN_DOOR_ACCEL_LIMIT;
 
-    bool bPosOpenRotation = !(m_fOpenAngle < m_fClosedAngle);
+    // set, then cleared on the PS2 (li 1 ahead of the compare, 0x163884)
+    bool bPosOpenRotation = true;
+    if (m_fOpenAngle < m_fClosedAngle)
+        bPosOpenRotation = false;
 
     if (bPosOpenRotation && fAngVel > fLimit)
         return true;

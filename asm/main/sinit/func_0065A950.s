@@ -10,9 +10,9 @@
 nonmatching func_0065A950, 0x7C
 
 glabel func_0065A950
-    /* 55AAD0 0065A950 8500043C */  lui        $a0, %hi(D_00857040)
+    /* 55AAD0 0065A950 8500043C */  lui        $a0, %hi(gOldClothesState)
     /* 55AAD4 0065A954 2D280000 */  daddu      $a1, $zero, $zero
-    /* 55AAD8 0065A958 40708424 */  addiu      $a0, $a0, %lo(D_00857040)
+    /* 55AAD8 0065A958 40708424 */  addiu      $a0, $a0, %lo(gOldClothesState)
     /* 55AADC 0065A95C 00000000 */  nop
   .L0065A960:
     /* 55AAE0 0065A960 000080AC */  sw         $zero, 0x0($a0)
@@ -24,9 +24,9 @@ glabel func_0065A950
     /* 55AAF8 0065A978 100080AC */  sw         $zero, 0x10($a0)
     /* 55AAFC 0065A97C F8FF6014 */  bnez       $v1, .L0065A960
     /* 55AB00 0065A980 14008424 */   addiu     $a0, $a0, 0x14
-    /* 55AB04 0065A984 8500053C */  lui        $a1, %hi(D_00857040)
+    /* 55AB04 0065A984 8500053C */  lui        $a1, %hi(gOldClothesState)
     /* 55AB08 0065A988 2D200000 */  daddu      $a0, $zero, $zero
-    /* 55AB0C 0065A98C 4070A524 */  addiu      $a1, $a1, %lo(D_00857040)
+    /* 55AB0C 0065A98C 4070A524 */  addiu      $a1, $a1, %lo(gOldClothesState)
   .L0065A990:
     /* 55AB10 0065A990 2800A0AC */  sw         $zero, 0x28($a1)
     /* 55AB14 0065A994 2C00A0AC */  sw         $zero, 0x2C($a1)

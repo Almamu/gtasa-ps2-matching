@@ -672,7 +672,7 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 71308 00171188 2D208002 */  daddu      $a0, $s4, $zero
     /* 7130C 0017118C 02AB0146 */  mul.s      $f12, $f21, $f1
     /* 71310 00171190 00688244 */  mtc1       $v0, $f13
-    /* 71314 00171194 3031090C */  jal        func_0024C4C0
+    /* 71314 00171194 3031090C */  jal        SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
     /* 71318 00171198 2D282002 */   daddu     $a1, $s1, $zero
     /* 7131C 0017119C 01000226 */  addiu      $v0, $s0, 0x1
   .L001711A0:
@@ -774,7 +774,7 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 71494 00171314 4802A0E7 */  swc1       $f0, 0x248($sp)
     /* 71498 00171318 0000A0FF */  sd         $zero, 0x0($sp)
     /* 7149C 0017131C AC878CC7 */  lwc1       $f12, %gp_rel(D_0066399C)($gp)
-    /* 714A0 00171320 A003160C */  jal        func_00580E80
+    /* 714A0 00171320 A003160C */  jal        ReportCollision__12CAudioEngineFP7CEntityP7CEntityUcUcR7CVectorP7CVectorffUcUc
     /* 714A4 00171324 2D580000 */   daddu     $t3, $zero, $zero
     /* 714A8 00171328 12000010 */  b          .L00171374
     /* 714AC 0017132C 5C9D918F */   lw        $s1, %gp_rel(D_00664F4C)($gp)
@@ -793,7 +793,7 @@ glabel BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf
     /* 714DC 0017135C 3F000824 */  addiu      $t0, $zero, 0x3F
     /* 714E0 00171360 4802A927 */  addiu      $t1, $sp, 0x248
     /* 714E4 00171364 2D500000 */  daddu      $t2, $zero, $zero
-    /* 714E8 00171368 A003160C */  jal        func_00580E80
+    /* 714E8 00171368 A003160C */  jal        ReportCollision__12CAudioEngineFP7CEntityP7CEntityUcUcR7CVectorP7CVectorffUcUc
     /* 714EC 0017136C 2D580000 */   daddu     $t3, $zero, $zero
   .L00171370:
     /* 714F0 00171370 5C9D918F */  lw         $s1, %gp_rel(D_00664F4C)($gp)

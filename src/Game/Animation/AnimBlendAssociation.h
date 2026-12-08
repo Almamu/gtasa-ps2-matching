@@ -56,7 +56,7 @@ public:
     void ClearFlag(uint32);
     uint32 GetFlags();
     void SetFlags(uint32);
-    bool IsFlagSet(uint32 flag) { return (m_bitsFlag & flag) ? true : false; }
+    bool IsFlagSet(uint32 flag) { return m_bitsFlag & flag; }
     CAnimBlendSequence *GetSequence(int32);
     int32 GetNumNodes() const;
 
@@ -162,7 +162,8 @@ public:
     void ClearFlag(uint32 flag) { m_bitsFlag &= ~flag; }
     uint32 GetFlags();
     void SetFlags(uint32 flags) { m_bitsFlag = flags; }
-    bool IsFlagSet(uint32 flag) { return (m_bitsFlag & flag) ? true : false; }
+    // PS2: the mask converts to bool where it is tested (3fda1c andi, bnez: no sltu)
+    bool IsFlagSet(uint32 flag) { return m_bitsFlag & flag; }
     void SetBlendAmount(float fBlendAmount) { m_fBlendAmount = fBlendAmount; }
     float GetBlendAmount() const { return m_fBlendAmount; }
     void SetBlendDelta(float fBlendDelta) { m_fBlendDelta = fBlendDelta; }

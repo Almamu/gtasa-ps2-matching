@@ -1281,11 +1281,11 @@ void CTaskComplexEnterCar::SetVehicleFlags(CPed *pPed)
     m_pTargetVehicle->SetGettingInFlags(nDoorGettingInFlag);
     m_nDoorFlagsSet = nDoorGettingInFlag;
     m_nNumGettingInSet = 1;
-    m_pTargetVehicle->m_nNumGettingIn++;
-    if (m_iTargetDoorOppositeToFlag)
+    m_pTargetVehicle->m_nNumGettingIn += m_nNumGettingInSet;  // PS2: adds the count set (429bc8)
+    const int iOppositeDoor = m_iTargetDoorOppositeToFlag;  // PS2: read once (429bd8)
+    if (iOppositeDoor)
     {
-        const uint8 nOppositeDoorFlag =
-            CCarEnterExit::ComputeDoorFlag(*m_pTargetVehicle, m_iTargetDoorOppositeToFlag, true);
+        const uint8 nOppositeDoorFlag = CCarEnterExit::ComputeDoorFlag(*m_pTargetVehicle, iOppositeDoor, true);
         if (nOppositeDoorFlag != nDoorGettingInFlag)
         {
             m_pTargetVehicle->SetGettingInFlags(nOppositeDoorFlag);
@@ -1452,8 +1452,11 @@ CTask *CTaskComplexEnterCarAsDriverTimed::CreateNextSubTask(CPed *pPed)
 
 CTask *CTaskComplexEnterCarAsDriverTimed::CreateFirstSubTask(CPed *pPed)
 {
-    if (m_iTime >= 0)
-        m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iTime);
+    {
+        const int iTime = m_iTime;  // PS2: read once
+        if (iTime >= 0)
+            m_timer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+    }
     CTaskComplexEnterCarAsDriver *p = new CTaskComplexEnterCarAsDriver(m_pTargetVehicle);
     p->SetMoveState(m_iMoveState);
     return p;
@@ -1525,8 +1528,11 @@ CTask *CTaskComplexEnterCarAsPassengerTimed::CreateFirstSubTask(CPed *pPed)
         return NULL;
     else
     {
-        if (m_iTime >= 0)
-            m_timer.Set(CTimer::GetTimeInMilliseconds(), m_iTime);
+        {
+            const int iTime = m_iTime;  // PS2: read once
+            if (iTime >= 0)
+                m_timer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+        }
         CTaskComplexEnterCarAsPassenger *pTask =
             new CTaskComplexEnterCarAsPassenger(m_pTargetVehicle, m_iTargetSeat, m_bCarryOnAfterFallingOff);
         pTask->SetMoveState(m_iMoveState);
@@ -3462,7 +3468,8 @@ void CTaskSimpleCarDrive::ProcessHeadBopping(CPed *pPed, bool8 active, float dis
         m_currHeadBop += (targetHeadBop - m_currHeadBop) * (1.0f - m_headBopBlend);
     }
 
-    if (distSqr < CAR_DRIVE_BOP_VISIBLE_RANGE_SQR && m_currHeadBop > 0.0f)
+    // PS2: >= (4308b0 c.lt.s skips only when below 0)
+    if (distSqr < CAR_DRIVE_BOP_VISIBLE_RANGE_SQR && m_currHeadBop >= 0.0f)
     {
         float angleHead = m_currHeadBop * m_headBopDepth;
         static const RwV3d xAxis = {1.0f, 0.0f, 0.0f};

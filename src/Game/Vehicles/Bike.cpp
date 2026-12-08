@@ -3172,7 +3172,10 @@ void CBike::PlaceOnRoadProperly()
     GetMatrix().yz = Up.y;
     GetMatrix().zz = Up.z;
 
-    ResultCoors = (FrontPoint + RearPoint) * 0.5f;
+    // component by component on the PS2: no temporaries, z ahead of the height (0x32e0b0)
+    ResultCoors.x = (FrontPoint.x + RearPoint.x) * 0.5f;
+    ResultCoors.y = (FrontPoint.y + RearPoint.y) * 0.5f;
+    ResultCoors.z = (FrontPoint.z + RearPoint.z) * 0.5f;
 
     ResultCoors.z += GetHeightAboveRoad();
 

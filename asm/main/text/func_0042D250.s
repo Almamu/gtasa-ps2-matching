@@ -368,7 +368,7 @@ glabel func_0042D250
     /* 32D8E8 0042D768 00000000 */   nop
   .L0042D76C:
     /* 32D8EC 0042D76C 1000458E */  lw         $a1, 0x10($s2)
-    /* 32D8F0 0042D770 2405110C */  jal        func_00441490
+    /* 32D8F0 0042D770 2405110C */  jal        CarHasDoorToClose__13CCarEnterExitFRC8CVehiclei
     /* 32D8F4 0042D774 0C00448E */   lw        $a0, 0xC($s2)
     /* 32D8F8 0042D778 06004010 */  beqz       $v0, .L0042D794
     /* 32D8FC 0042D77C 2D204002 */   daddu     $a0, $s2, $zero
@@ -382,7 +382,7 @@ glabel func_0042D250
     /* 32D918 0042D798 CC05828C */  lw         $v0, 0x5CC($a0)
     /* 32D91C 0042D79C 1B004014 */  bnez       $v0, .L0042D80C
     /* 32D920 0042D7A0 00000000 */   nop
-    /* 32D924 0042D7A4 2405110C */  jal        func_00441490
+    /* 32D924 0042D7A4 2405110C */  jal        CarHasDoorToClose__13CCarEnterExitFRC8CVehiclei
     /* 32D928 0042D7A8 1000458E */   lw        $a1, 0x10($s2)
     /* 32D92C 0042D7AC 18004010 */  beqz       $v0, .L0042D810
     /* 32D930 0042D7B0 2D204002 */   daddu     $a0, $s2, $zero

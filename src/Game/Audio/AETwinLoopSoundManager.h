@@ -59,6 +59,7 @@ public:
     void SetEnvironment(UInt16);
     void SetIndividualEnvironment(UInt16, Bool16);
     virtual void UpdateParameters(CAESound *pSound, Int16 PlayPosition);  // vtable 0
+    virtual void VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound);  // PS2 only
     void PlayTwinLoopSound(CVector Position, float Volume, float RelativeFrequency, float RollOffFactor, float Doppler,
                            UInt16 Environment);
     void UpdateTwinLoopSound(CVector Position, float Volume, float RelativeFrequency);

@@ -102,7 +102,7 @@ glabel func_004E72F0
     /* 3E75C4 004E7444 09000424 */  addiu      $a0, $zero, 0x9
     /* 3E75C8 004E7448 C0D44534 */  ori        $a1, $v0, (0x1D4C0 & 0xFFFF)
     /* 3E75CC 004E744C 2D38C000 */  daddu      $a3, $a2, $zero
-    /* 3E75D0 004E7450 4C85150C */  jal        func_00561530
+    /* 3E75D0 004E7450 4C85150C */  jal        SetCJMood__23CAEPedSpeechAudioEntityFsUisss
     /* 3E75D4 004E7454 2D40C000 */   daddu     $t0, $a2, $zero
     /* 3E75D8 004E7458 0C00848E */  lw         $a0, 0xC($s4)
     /* 3E75DC 004E745C 803F023C */  lui        $v0, (0x3F800000 >> 16)

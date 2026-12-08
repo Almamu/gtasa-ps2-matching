@@ -156,12 +156,15 @@ void CEntity::ResolveReferences()
     pRef = pReferences;
     if (pRef)
     {
+        // the PS2 walks with pRef and keeps the last one behind it (0x2ebcf8)
         pLastRef = pRef;
-        pLastRef->ppReferenceAddress = NULL;
-        while (pLastRef->pNext)
+        pRef->ppReferenceAddress = NULL;
+        pRef = pRef->pNext;
+        while (pRef)
         {
-            pLastRef = pLastRef->pNext;
-            pLastRef->ppReferenceAddress = NULL;
+            pRef->ppReferenceAddress = NULL;
+            pLastRef = pRef;
+            pRef = pRef->pNext;
         }
         pLastRef->pNext = CReferences::pEmptyList;
         CReferences::pEmptyList = pReferences;

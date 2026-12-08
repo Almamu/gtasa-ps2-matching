@@ -44,7 +44,7 @@ glabel func_00890040
     /* 273C 008900BC 00000000 */   nop
     /* 2740 008900C0 60F5858F */  lw         $a1, -0xAA0($gp) /* Failed to symbolize address 0x0066A750 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2744 008900C4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2748 008900C8 6C01130C */  jal        func_004C05B0
+    /* 2748 008900C8 6C01130C */  jal        SetModel__15CPedClothesDescFPCci
     /* 274C 008900CC 2D300000 */   daddu     $a2, $zero, $zero
   .L008900D0:
     /* 2750 008900D0 0400428E */  lw         $v0, 0x4($s2)
@@ -52,7 +52,7 @@ glabel func_00890040
     /* 2758 008900D8 00000000 */   nop
     /* 275C 008900DC 70F5858F */  lw         $a1, -0xA90($gp) /* Failed to symbolize address 0x0066A760 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2760 008900E0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2764 008900E4 6C01130C */  jal        func_004C05B0
+    /* 2764 008900E4 6C01130C */  jal        SetModel__15CPedClothesDescFPCci
     /* 2768 008900E8 01000624 */   addiu     $a2, $zero, 0x1
     /* 276C 008900EC 00000000 */  nop
   .L008900F0:
@@ -61,7 +61,7 @@ glabel func_00890040
     /* 2778 008900F8 00000000 */   nop
     /* 277C 008900FC 80F5858F */  lw         $a1, -0xA80($gp) /* Failed to symbolize address 0x0066A770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2780 00890100 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2784 00890104 6C01130C */  jal        func_004C05B0
+    /* 2784 00890104 6C01130C */  jal        SetModel__15CPedClothesDescFPCci
     /* 2788 00890108 02000624 */   addiu     $a2, $zero, 0x2
     /* 278C 0089010C 00000000 */  nop
   .L00890110:
@@ -70,7 +70,7 @@ glabel func_00890040
     /* 2798 00890118 00000000 */   nop
     /* 279C 0089011C 90F5858F */  lw         $a1, -0xA70($gp) /* Failed to symbolize address 0x0066A780 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 27A0 00890120 2D204002 */  daddu      $a0, $s2, $zero
-    /* 27A4 00890124 6C01130C */  jal        func_004C05B0
+    /* 27A4 00890124 6C01130C */  jal        SetModel__15CPedClothesDescFPCci
     /* 27A8 00890128 03000624 */   addiu     $a2, $zero, 0x3
     /* 27AC 0089012C 00000000 */  nop
   .L00890130:
@@ -79,7 +79,7 @@ glabel func_00890040
     /* 27B8 00890138 00000000 */   nop
     /* 27BC 0089013C A0F5858F */  lw         $a1, -0xA60($gp) /* Failed to symbolize address 0x0066A790 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 27C0 00890140 2D204002 */  daddu      $a0, $s2, $zero
-    /* 27C4 00890144 6C01130C */  jal        func_004C05B0
+    /* 27C4 00890144 6C01130C */  jal        SetModel__15CPedClothesDescFPCci
     /* 27C8 00890148 04000624 */   addiu     $a2, $zero, 0x4
     /* 27CC 0089014C 00000000 */  nop
   .L00890150:

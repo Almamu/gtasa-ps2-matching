@@ -15,7 +15,7 @@ dlabel __vt__15CTaskSimpleChat
     /* 562054 00661ED4 A0FA1F00 */ .word func_001FFAA0
     /* 562058 00661ED8 20DD3B00 */ .word func_003BDD20
     /* 56205C 00661EDC C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 562060 00661EE0 10CF3F00 */ .word func_003FCF10
+    /* 562060 00661EE0 10CF3F00 */ .word MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
     /* 562064 00661EE4 80DD3F00 */ .word ProcessPed__23CTaskSimpleRunTimedAnimFP4CPed
     /* 562068 00661EE8 B0FA1F00 */ .word func_001FFAB0
     /* 56206C 00661EEC 00944900 */ .word func_00499400

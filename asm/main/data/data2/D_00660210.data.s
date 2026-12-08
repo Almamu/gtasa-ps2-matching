@@ -18,7 +18,7 @@ dlabel __vt__33CTaskComplexEnterCarAsDriverTimed
     /* 5603B0 00660230 30A54200 */ .word MakeAbortable__33CTaskComplexEnterCarAsDriverTimedFP4CPediPC6CEvent
     /* 5603B4 00660234 20CC3F00 */ .word func_003FCC20
     /* 5603B8 00660238 00A64200 */ .word func_0042A600
-    /* 5603BC 0066023C 10A64200 */ .word func_0042A610
+    /* 5603BC 0066023C 10A64200 */ .word CreateFirstSubTask__33CTaskComplexEnterCarAsDriverTimedFP4CPed
     /* 5603C0 00660240 80A64200 */ .word ControlSubTask__33CTaskComplexEnterCarAsDriverTimedFP4CPed
     /* 5603C4 00660244 00000000 */ .word 0x00000000
     /* 5603C8 00660248 00000000 */ .word 0x00000000

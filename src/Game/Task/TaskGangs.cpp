@@ -2208,9 +2208,13 @@ CTask *CTaskComplexSignalAtPed::CreateNextSubTask(CPed *pPed)
     }
     if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_STAND_STILL)
         return new CTaskSimpleDoHandSignal();
-    if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_DO_HAND_SIGNAL && m_animsReferenced && m_playAnimAtEnd)
-        return new CTaskSimpleRunAnim(ANIM_GANG_PED, CTaskComplexGangLeader::GetRandomGangAmbientAnim(pPed, NULL), 4.0f,
-                                      false);
+    if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_DO_HAND_SIGNAL)
+    {
+        if (m_animsReferenced && m_playAnimAtEnd)
+            return new CTaskSimpleRunAnim(ANIM_GANG_PED, CTaskComplexGangLeader::GetRandomGangAmbientAnim(pPed, NULL),
+                                          4.0f, false);
+        return NULL;  // PS2: a return of its own (4e4dc8)
+    }
     return NULL;
 }
 
@@ -2544,8 +2548,11 @@ bool CTaskLeanOnVehicle::ProcessPed(CPed *pPed)
         {
             if (m_doInstantly)
             {
-                if (m_duration >= 0)
-                    m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
+                {
+                    const int iTime = m_duration;  // PS2: read once
+                    if (iTime >= 0)
+                        m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+                }
                 m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_GANG_PED,
                                                        ANIM_GANG_CARLEAN_LOOP, 1000.0f);
                 m_pAnim->SetFinishCallback(FinishAnimCB, this);
@@ -2559,8 +2566,11 @@ bool CTaskLeanOnVehicle::ProcessPed(CPed *pPed)
         }
         else if (m_prevAnimId == ANIM_GANG_CARLEAN_IN)
         {
-            if (m_duration >= 0)
-                m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), m_duration);
+            {
+                const int iTime = m_duration;  // PS2: read once
+                if (iTime >= 0)
+                    m_taskTimer.Set(CTimer::GetTimeInMilliseconds(), iTime);
+            }
             m_pAnim = CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, ANIM_GANG_PED, ANIM_GANG_CARLEAN_LOOP,
                                                    1000.0f);
             m_pAnim->SetFinishCallback(FinishAnimCB, this);

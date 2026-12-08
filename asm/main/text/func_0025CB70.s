@@ -263,7 +263,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D0A0 0025CF20 2D208002 */  daddu      $a0, $s4, $zero
     /* 15D0A4 0025CF24 21306500 */  addu       $a2, $v1, $a1
     /* 15D0A8 0025CF28 00688244 */  mtc1       $v0, $f13
-    /* 15D0AC 0025CF2C 3031090C */  jal        func_0024C4C0
+    /* 15D0AC 0025CF2C 3031090C */  jal        SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
     /* 15D0B0 0025CF30 2D280002 */   daddu     $a1, $s0, $zero
     /* 15D0B4 0025CF34 7801ACC7 */  lwc1       $f12, 0x178($sp)
     /* 15D0B8 0025CF38 40101100 */  sll        $v0, $s1, 1
@@ -275,7 +275,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D0D0 0025CF50 2D200002 */  daddu      $a0, $s0, $zero
     /* 15D0D4 0025CF54 21306500 */  addu       $a2, $v1, $a1
     /* 15D0D8 0025CF58 00688244 */  mtc1       $v0, $f13
-    /* 15D0DC 0025CF5C 3031090C */  jal        func_0024C4C0
+    /* 15D0DC 0025CF5C 3031090C */  jal        SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
     /* 15D0E0 0025CF60 2D288002 */   daddu     $a1, $s4, $zero
     /* 15D0E4 0025CF64 00000000 */  nop
   .L0025CF68:
@@ -359,7 +359,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D210 0025D090 2D208002 */  daddu      $a0, $s4, $zero
     /* 15D214 0025D094 21306500 */  addu       $a2, $v1, $a1
     /* 15D218 0025D098 00688244 */  mtc1       $v0, $f13
-    /* 15D21C 0025D09C 3031090C */  jal        func_0024C4C0
+    /* 15D21C 0025D09C 3031090C */  jal        SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
     /* 15D220 0025D0A0 2D280002 */   daddu     $a1, $s0, $zero
     /* 15D224 0025D0A4 7801ACC7 */  lwc1       $f12, 0x178($sp)
     /* 15D228 0025D0A8 40101100 */  sll        $v0, $s1, 1
@@ -371,7 +371,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D240 0025D0C0 2D200002 */  daddu      $a0, $s0, $zero
     /* 15D244 0025D0C4 21306500 */  addu       $a2, $v1, $a1
     /* 15D248 0025D0C8 00688244 */  mtc1       $v0, $f13
-    /* 15D24C 0025D0CC 3031090C */  jal        func_0024C4C0
+    /* 15D24C 0025D0CC 3031090C */  jal        SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
     /* 15D250 0025D0D0 2D288002 */   daddu     $a1, $s4, $zero
     /* 15D254 0025D0D4 40181100 */  sll        $v1, $s1, 1
     /* 15D258 0025D0D8 7000023C */  lui        $v0, %hi(D_00701370)
@@ -513,7 +513,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D468 0025D2E8 2D208002 */  daddu      $a0, $s4, $zero
     /* 15D46C 0025D2EC 21306500 */  addu       $a2, $v1, $a1
     /* 15D470 0025D2F0 00688244 */  mtc1       $v0, $f13
-    /* 15D474 0025D2F4 3031090C */  jal        func_0024C4C0
+    /* 15D474 0025D2F4 3031090C */  jal        SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
     /* 15D478 0025D2F8 2D280002 */   daddu     $a1, $s0, $zero
     /* 15D47C 0025D2FC 7801ACC7 */  lwc1       $f12, 0x178($sp)
     /* 15D480 0025D300 40101100 */  sll        $v0, $s1, 1
@@ -525,7 +525,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D498 0025D318 2D200002 */  daddu      $a0, $s0, $zero
     /* 15D49C 0025D31C 21306500 */  addu       $a2, $v1, $a1
     /* 15D4A0 0025D320 00688244 */  mtc1       $v0, $f13
-    /* 15D4A4 0025D324 3031090C */  jal        func_0024C4C0
+    /* 15D4A4 0025D324 3031090C */  jal        SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
     /* 15D4A8 0025D328 2D288002 */   daddu     $a1, $s4, $zero
     /* 15D4AC 0025D32C 40181100 */  sll        $v1, $s1, 1
     /* 15D4B0 0025D330 7000023C */  lui        $v0, %hi(D_00701370)
@@ -623,7 +623,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D610 0025D490 2D208002 */  daddu      $a0, $s4, $zero
     /* 15D614 0025D494 21306500 */  addu       $a2, $v1, $a1
     /* 15D618 0025D498 00688244 */  mtc1       $v0, $f13
-    /* 15D61C 0025D49C 3031090C */  jal        func_0024C4C0
+    /* 15D61C 0025D49C 3031090C */  jal        SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
     /* 15D620 0025D4A0 2D280002 */   daddu     $a1, $s0, $zero
     /* 15D624 0025D4A4 7801ACC7 */  lwc1       $f12, 0x178($sp)
     /* 15D628 0025D4A8 40101100 */  sll        $v0, $s1, 1
@@ -635,7 +635,7 @@ glabel ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
     /* 15D640 0025D4C0 2D200002 */  daddu      $a0, $s0, $zero
     /* 15D644 0025D4C4 21306500 */  addu       $a2, $v1, $a1
     /* 15D648 0025D4C8 00688244 */  mtc1       $v0, $f13
-    /* 15D64C 0025D4CC 3031090C */  jal        func_0024C4C0
+    /* 15D64C 0025D4CC 3031090C */  jal        SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
     /* 15D650 0025D4D0 2D288002 */   daddu     $a1, $s4, $zero
     /* 15D654 0025D4D4 40181100 */  sll        $v1, $s1, 1
     /* 15D658 0025D4D8 7000023C */  lui        $v0, %hi(D_00701370)

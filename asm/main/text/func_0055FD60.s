@@ -133,7 +133,7 @@ glabel func_0055FD60
     /* 4600A8 0055FF28 02000224 */  addiu      $v0, $zero, 0x2
     /* 4600AC 0055FF2C 08006214 */  bne        $v1, $v0, .L0055FF50
     /* 4600B0 0055FF30 00000000 */   nop
-    /* 4600B4 0055FF34 88A8150C */  jal        func_0056A220
+    /* 4600B4 0055FF34 88A8150C */  jal        StopSound__8CAESoundFv
     /* 4600B8 0055FF38 2D20A000 */   daddu     $a0, $a1, $zero
     /* 4600BC 0055FF3C 2000A427 */  addiu      $a0, $sp, 0x20
     /* 4600C0 0055FF40 E83A040C */  jal        __dt__7CMatrixFv

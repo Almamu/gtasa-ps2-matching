@@ -783,7 +783,7 @@ RwObject *CVehicleModelInfo::CreateInstance()
         ms_compsUsed[1] = -1;
     }
 
-    RpClumpForAllAtomics(pClump, SetEnvironmentMapAtomicCB, (void *)0);
+    // no environment map pass here on the PS2 (0x28d740 returns after the components)
 
     return (RwObject *)pClump;
 }

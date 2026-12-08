@@ -392,7 +392,7 @@ glabel func_00108A90
     /* 9190 00109010 2D202002 */   daddu     $a0, $s1, $zero
     /* 9194 00109014 BC31040C */  jal        RemoveQuaternionFlips__19CAnimBlendHierarchyFv
     /* 9198 00109018 00000000 */   nop
-    /* 919C 0010901C 1431040C */  jal        func_0010C450
+    /* 919C 0010901C 1431040C */  jal        CalcTotalTime__19CAnimBlendHierarchyFv
     /* 91A0 00109020 2D202002 */   daddu     $a0, $s1, $zero
     /* 91A4 00109024 00000000 */  nop
   .L00109028:
@@ -1317,7 +1317,7 @@ glabel func_00108A90
     /* 9F34 00109DB4 8001A3AF */   sw        $v1, 0x180($sp)
     /* 9F38 00109DB8 BC31040C */  jal        RemoveQuaternionFlips__19CAnimBlendHierarchyFv
     /* 9F3C 00109DBC 4C01A48F */   lw        $a0, 0x14C($sp)
-    /* 9F40 00109DC0 1431040C */  jal        func_0010C450
+    /* 9F40 00109DC0 1431040C */  jal        CalcTotalTime__19CAnimBlendHierarchyFv
     /* 9F44 00109DC4 4C01A48F */   lw        $a0, 0x14C($sp)
   .L00109DC8:
     /* 9F48 00109DC8 5001A38F */  lw         $v1, 0x150($sp)

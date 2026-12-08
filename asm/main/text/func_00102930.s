@@ -66,7 +66,7 @@ glabel RpAnimBlendClumpUpdateAnimations__FP7RpClumpfb
     /* 2B7C 001029FC 0000318E */  lw         $s1, 0x0($s1)
     /* 2B80 00102A00 000020CE */  pref       0x00, 0x0($s1)
     /* 2B84 00102A04 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2B88 00102A08 F809040C */  jal        func_001027E0
+    /* 2B88 00102A08 F809040C */  jal        UpdateBlend__21CAnimBlendAssociationFf
     /* 2B8C 00102A0C 06B30046 */   mov.s     $f12, $f22
     /* 2B90 00102A10 37004010 */  beqz       $v0, .L00102AF0
     /* 2B94 00102A14 00000000 */   nop
@@ -74,7 +74,7 @@ glabel RpAnimBlendClumpUpdateAnimations__FP7RpClumpfb
     /* 2B9C 00102A1C 0400828C */  lw         $v0, 0x4($a0)
     /* 2BA0 00102A20 33004010 */  beqz       $v0, .L00102AF0
     /* 2BA4 00102A24 00000000 */   nop
-    /* 2BA8 00102A28 E81D040C */  jal        func_001077A0
+    /* 2BA8 00102A28 E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 2BAC 00102A2C 00000000 */   nop
     /* 2BB0 00102A30 0800038E */  lw         $v1, 0x8($s0)
     /* 2BB4 00102A34 0B00812A */  slti       $at, $s4, 0xB
@@ -420,7 +420,7 @@ glabel RpAnimBlendClumpUpdateAnimations__FP7RpClumpfb
     /* 3068 00102EE8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 306C 00102EEC 2D202002 */  daddu      $a0, $s1, $zero
     /* 3070 00102EF0 00688244 */  mtc1       $v0, $f13
-    /* 3074 00102EF4 B409040C */  jal        func_001026D0
+    /* 3074 00102EF4 B409040C */  jal        UpdateTime__21CAnimBlendAssociationFff
     /* 3078 00102EF8 06B30046 */   mov.s     $f12, $f22
     /* 307C 00102EFC 09000010 */  b          .L00102F24
     /* 3080 00102F00 0000318E */   lw        $s1, 0x0($s1)
@@ -430,7 +430,7 @@ glabel RpAnimBlendClumpUpdateAnimations__FP7RpClumpfb
     /* 308C 00102F0C 43A31546 */  div.s      $f13, $f20, $f21
     /* 3090 00102F10 00000000 */  nop
     /* 3094 00102F14 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3098 00102F18 B409040C */  jal        func_001026D0
+    /* 3098 00102F18 B409040C */  jal        UpdateTime__21CAnimBlendAssociationFff
     /* 309C 00102F1C 06B30046 */   mov.s     $f12, $f22
     /* 30A0 00102F20 0000318E */  lw         $s1, 0x0($s1)
   .L00102F24:

@@ -85,8 +85,9 @@ void CAEGlobalWeaponAudioEntity::ProjectileFire(eWeaponType WeaponType, CPhysica
             return;
         }
 
+        // the PS2 adds -8 (0x598378)
         ScratchSound.Initialise(SND_BANK_SLOT_WEAPON_GEN, SND_GENRL_WEAPONS_ROCKET_LAUNCH, this,
-                                pParentPhysical->GetPosition(), fEventVolume - 8.0f, 3.0f,
+                                pParentPhysical->GetPosition(), -8.0f + fEventVolume, 3.0f,
                                 gfRocketFrequencyVariations[MissileFrequencyIndex], 1.0f, 0, 0x80, 0.02f, 0);
         ScratchSound.RegisterWithPhysicalEntity(pParentPhysical);
         AESoundManager.RequestNewSound(&ScratchSound);
@@ -106,43 +107,20 @@ void CAEGlobalWeaponAudioEntity::ProjectileFire(eWeaponType WeaponType, CPhysica
     }
 }
 
+// the PS2's only plays the ambient gunfire (no fog horn or waterfall: its State is 0 or 1), static, with a static
+// physical for the shots (its guard at 0x1a00($gp), 0x598490) in place of PC's m_pGunFirePhysical
 void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
 {
+    static CPhysical GunFirePhysical;
     static Int32 State = 0;
     static Int32 GunShots;
     static eWeaponType Weapon;
     static Int32 Delay, LastTime = CTimer::GetTimeInMilliseconds();
     CVector playerPos;
     float fMag;
-    CAESound LocalSound;
-    static CVector vFogHornPosition(-2683.0f, 1445.0f, 37.0f);
-    static CVector vFogHornPosition2(-2683.0f, 1804.0f, 69.0f);
-    static float fFogHornRadiusSqr = 4000000.0f;
-    static float AE_FOG_HORN_VOLUME = 12.0f;
-    static float AE_FOG_HORN_ROLL_OFF = 60.0f;
-    static Int32 AE_FOG_HORN_LENGTH = 5000;
-    static Int32 AE_FOG_HORN_FULL_VOLUME_LENGTH = 5000;
-    static Int32 AE_SECOND_FOG_HORN_DELAY = 6500;
-    static float AE_FOG_HORN_VOLUME_DEC = 3.3f;
-    static float AE_FOG_HORN_FREQ = 1.0f;
-    static float AE_FOG_HORN_FREQ_2 = 1.2f;
-
-    static CVector vWaterfallPosition1(2075.3f, 1925.9f, 13.0f);
-    static CVector vWaterfallPosition2(2085.8f, 1905.5f, 11.3f);
-    static CVector vWaterfallPosition3(2091.5f, 1888.9f, 11.1f);
-
-    static float AE_WATERFALL_VOLUME = -3.0f;
-    static float AE_WATERFALL_FREQ = 1.0f;
-    static float AE_WATERFALL_ROLL_OFF = 2.5f;
-    static float fWaterfallRadiusSqr = 10000.0f;
-    static float AE_WATERFALL_ANTIPHASE_FREQ = 0.01f;
-
-    float fDistanceToFogHornSqr;
-    float fDistanceToWaterfallSqr;
 
 #define AE_AMBIENT_SOUND_DUE() EVERY_N_FRAMES(1024)
-    // State: 0 idle (starts ambient gunfire in LA, the fog horn in SF's fog, the waterfall in Vegas), 1 gunfire,
-    // 2 the first fog horn, 3 the wait before the second, 4 the second, 5 the waterfall playing
+    // State: 0 idle (starts ambient gunfire in LA), 1 gunfire
     switch (State)
     {
     case 0:
@@ -150,85 +128,14 @@ void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
         {
             if (AE_AMBIENT_SOUND_DUE())
             {
-                m_pGunFirePhysical->SetPosition(TheCamera.GetPosition());
+                GunFirePhysical.SetPosition(TheCamera.GetPosition());
                 float Angle = CGeneral::GetRandomNumberInRange(0.0f, TWOPI);
                 float Dist = CGeneral::GetRandomNumberInRange(40.0f, 80.0f);
-                m_pGunFirePhysical->GetPosition().x += Dist * CMaths::Cos(Angle);
-                m_pGunFirePhysical->GetPosition().y += Dist * CMaths::Sin(Angle);
-                m_pGunFirePhysical->GetPosition().z = CMaths::Min(m_pGunFirePhysical->GetPosition().z, 20.0f);
+                GunFirePhysical.GetPosition().x += Dist * CMaths::Cos(Angle);
+                GunFirePhysical.GetPosition().y += Dist * CMaths::Sin(Angle);
+                GunFirePhysical.GetPosition().z = CMaths::Min(GunFirePhysical.GetPosition().z, 20.0f);
                 State = 1;
                 PickAmbientGunFire(GunShots, Weapon, Delay);
-            }
-        }
-        else if (CWeather::WeatherRegion != WEATHERREGION_VEGAS)
-        {
-            if (CWeather::WeatherRegion != WEATHERREGION_DESERT)
-            {
-                if (CWeather::Foggyness_SF >= 0.5f)
-                {
-                    if (AE_AMBIENT_SOUND_DUE())
-                    {
-                        fDistanceToFogHornSqr = (TheCamera.GetPosition() - vFogHornPosition).MagnitudeSqr();
-                        if (fDistanceToFogHornSqr < fFogHornRadiusSqr)
-                        {
-                            // the fog horn plays from the horn slot, but the test is on the frontend bank
-                            if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_FRONTEND_GAME,
-                                                                  SND_BANK_SLOT_FRONTEND_GAME))
-                            {
-                                if (!pFogHorn)
-                                {
-                                    LocalSound.Initialise(SND_BANK_SLOT_HORN_AND_SIREN, SND_GENRL_HORN_GOODFOGHORN,
-                                                          this, vFogHornPosition, AE_FOG_HORN_VOLUME, 1.0f, 1.0f, 1.0f,
-                                                          0, 0, 0.0f, 0);
-                                    LocalSound.SetRelativeFrequency(AE_FOG_HORN_FREQ);
-                                    LocalSound.SetRollOffFactor(AE_FOG_HORN_ROLL_OFF);
-                                    LocalSound.SetEnvironment(4);
-                                    pFogHorn = AESoundManager.RequestNewSound(&LocalSound);
-
-                                    LastTime = CTimer::GetTimeInMilliseconds();
-                                    State = 2;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        else
-        {
-            fDistanceToWaterfallSqr = (TheCamera.GetPosition() - vWaterfallPosition2).MagnitudeSqr();
-            if (fDistanceToWaterfallSqr < fWaterfallRadiusSqr)
-            {
-                if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
-                {
-                    if (!pWaterfall[0] && !pWaterfall[1] && !pWaterfall[2])
-                    {
-                        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_WATER_LOOP, this,
-                                              vWaterfallPosition1, AE_WATERFALL_VOLUME, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f,
-                                              0);
-                        LocalSound.SetRelativeFrequency(AE_WATERFALL_FREQ);
-                        LocalSound.SetRollOffFactor(AE_WATERFALL_ROLL_OFF);
-                        LocalSound.SetEnvironment(4);
-                        pWaterfall[0] = AESoundManager.RequestNewSound(&LocalSound);
-
-                        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_WATER_LOOP, this,
-                                              vWaterfallPosition2, AE_WATERFALL_VOLUME, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f,
-                                              0);
-                        LocalSound.SetRelativeFrequency(AE_WATERFALL_FREQ + AE_WATERFALL_ANTIPHASE_FREQ);
-                        LocalSound.SetRollOffFactor(AE_WATERFALL_ROLL_OFF);
-                        LocalSound.SetEnvironment(4);
-                        pWaterfall[1] = AESoundManager.RequestNewSound(&LocalSound);
-
-                        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_WATER_LOOP, this,
-                                              vWaterfallPosition3, AE_WATERFALL_VOLUME, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f,
-                                              0);
-                        LocalSound.SetRelativeFrequency(AE_WATERFALL_FREQ - AE_WATERFALL_ANTIPHASE_FREQ);
-                        LocalSound.SetRollOffFactor(AE_WATERFALL_ROLL_OFF);
-                        LocalSound.SetEnvironment(4);
-                        pWaterfall[2] = AESoundManager.RequestNewSound(&LocalSound);
-                        State = 5;
-                    }
-                }
             }
         }
         break;
@@ -236,7 +143,7 @@ void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
         if (LastTime + Delay <= CTimer::GetTimeInMilliseconds())
         {
             playerPos = FindPlayerCoors();
-            playerPos -= m_pGunFirePhysical->GetPosition();
+            playerPos -= GunFirePhysical.GetPosition();
             fMag = playerPos.Magnitude();
 
             if (fMag <= 24.0f)
@@ -245,8 +152,8 @@ void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
             }
             else
             {
-                m_pGunFirePhysical->SetType(ENTITY_TYPE_NOTINPOOLS);
-                AudioEngine.ReportWeaponEvent(AUDIO_EVENT_WEAPON_FIRE, Weapon, m_pGunFirePhysical);
+                GunFirePhysical.SetType(ENTITY_TYPE_NOTINPOOLS);
+                AudioEngine.ReportWeaponEvent(AUDIO_EVENT_WEAPON_FIRE, Weapon, &GunFirePhysical);
                 GunShots--;
                 if (GunShots == 0)
                 {
@@ -271,62 +178,6 @@ void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
                 }
             }
             LastTime = CTimer::GetTimeInMilliseconds();
-        }
-        break;
-    case 2:
-        if (CTimer::GetTimeInMilliseconds() > LastTime + AE_FOG_HORN_LENGTH)
-        {
-            if (pFogHorn)
-                pFogHorn->StopSound();
-            State = 3;
-        }
-        else if (CTimer::GetTimeInMilliseconds() > LastTime + AE_FOG_HORN_FULL_VOLUME_LENGTH)
-        {
-            if (pFogHorn)
-                pFogHorn->SetEmittedVolume(pFogHorn->GetEmittedVolume() - AE_FOG_HORN_VOLUME_DEC);
-        }
-        break;
-    case 3:
-        if (CTimer::GetTimeInMilliseconds() > LastTime + AE_SECOND_FOG_HORN_DELAY)
-        {
-            if (AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_FRONTEND_GAME, SND_BANK_SLOT_FRONTEND_GAME) &&
-                !pFogHorn)
-            {
-                LocalSound.Initialise(SND_BANK_SLOT_HORN_AND_SIREN, SND_GENRL_HORN_GOODFOGHORN, this, vFogHornPosition2,
-                                      AE_FOG_HORN_VOLUME, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-                LocalSound.SetRelativeFrequency(AE_FOG_HORN_FREQ_2);
-                LocalSound.SetRollOffFactor(AE_FOG_HORN_ROLL_OFF);
-                LocalSound.SetEnvironment(4);
-                pFogHorn = AESoundManager.RequestNewSound(&LocalSound);
-
-                LastTime = CTimer::GetTimeInMilliseconds();
-                State = 4;
-            }
-        }
-        break;
-    case 4:
-        if (CTimer::GetTimeInMilliseconds() > LastTime + AE_FOG_HORN_LENGTH)
-        {
-            if (pFogHorn)
-                pFogHorn->StopSound();
-            State = 0;
-        }
-        else if (CTimer::GetTimeInMilliseconds() > LastTime + AE_FOG_HORN_FULL_VOLUME_LENGTH)
-        {
-            if (pFogHorn)
-                pFogHorn->SetEmittedVolume(pFogHorn->GetEmittedVolume() - AE_FOG_HORN_VOLUME_DEC);
-        }
-        break;
-    case 5:
-        fDistanceToWaterfallSqr = (TheCamera.GetPosition() - vWaterfallPosition2).MagnitudeSqr();
-        if (CWeather::WeatherRegion != WEATHERREGION_VEGAS || fDistanceToWaterfallSqr > fWaterfallRadiusSqr)
-        {
-            for (int i = 0; i < 3; i++)
-            {
-                if (pWaterfall[i])
-                    pWaterfall[i]->StopSound();
-            }
-            State = 0;
         }
         break;
     }

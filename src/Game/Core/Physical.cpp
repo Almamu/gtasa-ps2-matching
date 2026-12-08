@@ -274,7 +274,7 @@ void CPhysical::AddToMovingList()
     if (!m_pMovingListNode && !m_nFlags.bIsStaticWaitingForCollision)
     {
         m_pMovingListNode = new CPtrNodeDoubleLink(this);
-        m_pMovingListNode->Add(CWorld::ms_listMovingEntityPtrs);
+        m_pMovingListNode->Add(CWorld::GetMovingEntityPtrList());  // through the accessor: &list in a register (0x24c418)
     }
 }
 
@@ -282,7 +282,7 @@ void CPhysical::RemoveFromMovingList()
 {
     if (m_pMovingListNode)
     {
-        m_pMovingListNode->Remove(CWorld::ms_listMovingEntityPtrs);
+        m_pMovingListNode->Remove(CWorld::GetMovingEntityPtrList());
         delete m_pMovingListNode;
         m_pMovingListNode = NULL;
     }
@@ -297,7 +297,7 @@ void CPhysical::SetDamagedPieceRecord(float fImpulseMagnitude, CEntity *pEntity,
         m_fDamageImpulseMagnitude = fImpulseMagnitude;
         TIDYREF(m_pDamageEntity, (CEntity **)&m_pDamageEntity);
         m_pDamageEntity = pEntity;
-        REGREF(pEntity, &m_pDamageEntity);
+        REGREF(m_pDamageEntity, &m_pDamageEntity);  // through the pointer just stored, on the PS2 (0x24c518)
         m_vecDamagePos = colPoint.GetPosition();
         m_vecDamageNormal = fReverseNormal * colPoint.GetNormal();
 
@@ -307,9 +307,14 @@ void CPhysical::SetDamagedPieceRecord(float fImpulseMagnitude, CEntity *pEntity,
             ((CObject *)pEntity)->m_nObjectFlags.bLandedOnMovingCol = true;
     }
 
+    // an if/else storing in each arm on the PS2 (0x24c628)
     if (m_nPhysicalFlags.bPoolBallPhysics && pEntity->GetModelIndex() == MI_POOL_CUE_BALL && GetIsTypeObject())
-        ((CObject *)this)->LastDamagedWeaponType =
-            ((CObject *)this)->LastDamagedWeaponType == -1 ? WEAPONTYPE_DROWNING : WEAPONTYPE_RUNOVERBYCAR;
+    {
+        if (((CObject *)this)->LastDamagedWeaponType == -1)
+            ((CObject *)this)->LastDamagedWeaponType = WEAPONTYPE_DROWNING;
+        else
+            ((CObject *)this)->LastDamagedWeaponType = WEAPONTYPE_RUNOVERBYCAR;
+    }
 }
 
 void CPhysical::ApplyMoveForce(CVector vecForce)
@@ -763,10 +768,9 @@ bool CPhysical::ApplySpringCollisionAlt(float fSpringStrength, CVector &vecDirec
         vecColNormal *= -1.0f;
 
     float timeStep = MIN(CTimer::GetTimeStep(), PHYSICAL_SPRING_MAX_TIMESTEP);
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2504).
-    // the original's product is Android's,
-    // timeStep * (fCompression * (m_fMass * 0.008f * 2.0f * fSpringStrength)) * fSuspensionBias
-    fImpulseMagnitude = timeStep * m_fMass * fCompression * fSpringStrength * fSuspensionBias * 0.016f;
+    // Android's product, which the PS2 has (0.008f and 2.0f at 0x257640); PC's was folded into 0.016f
+    // (FAKEMATCH #2504 there)
+    fImpulseMagnitude = timeStep * (fCompression * (m_fMass * 0.008f * 2.0f * fSpringStrength)) * fSuspensionBias;
     if (m_nPhysicalFlags.bExtraHeavy)
         fImpulseMagnitude *= 0.75f;
 
@@ -966,8 +970,8 @@ float CPhysical::GetLightingFromCol(bool bLightForRender) const
 {
     float fLight = m_lightingFromCollision;
     float fAmbientLight =
-        (CTimeCycle::GetAmbientRed_BeforeBrightness() + CTimeCycle::GetAmbientGreen_BeforeBrightness() +
-         CTimeCycle::GetAmbientBlue_BeforeBrightness()) *
+        // the PS2 has no before-brightness ambient: 0x25f680 calls GetAmbientRed, Green and Blue (0x27b3f0-0x27b430)
+        (CTimeCycle::GetAmbientRed() + CTimeCycle::GetAmbientGreen() + CTimeCycle::GetAmbientBlue()) *
         0.333333f;
     fLight += fAmbientLight;
 
@@ -4238,8 +4242,9 @@ bool CPhysical::CheckCollision()
 {
     SetCollisionProcessed(false);
 
-    if (GetIsTypePed() && !m_pAttachToEntity && !m_nPhysicalFlags.bSkipLineCol &&
-        !m_nPhysicalFlags.bHalfSpeedCollision && !m_nPhysicalFlags.bForceHitReturnFalse)
+    // the PS2 tests the three flags the other way round (0x24f264)
+    if (GetIsTypePed() && !m_pAttachToEntity && !m_nPhysicalFlags.bForceHitReturnFalse &&
+        !m_nPhysicalFlags.bHalfSpeedCollision && !m_nPhysicalFlags.bSkipLineCol)
     {
         ((CPed *)this)->m_pGroundPhysical = NULL;
         if (((CPed *)this)->GetIsStanding())

@@ -476,8 +476,8 @@ public:
     {
         TIDYREF(m_pEntLockOnTarget, &m_pEntLockOnTarget);
         m_pEntLockOnTarget = pEntLockOnTarget;
-        if (m_pEntLockOnTarget)
-            REGREF(m_pEntLockOnTarget, &m_pEntLockOnTarget);
+        if (pEntLockOnTarget)  // PS2: the argument is tested (CCopPed's NULL leaves no test, 18f4e0)
+            REGREF(pEntLockOnTarget, &m_pEntLockOnTarget);
     }
     CEntity *GetWeaponLockOnTarget() const { return m_pEntLockOnTarget; }
     // whether there's a lock-on target; PC only, and nothing names it, so the name follows #3299's rule (#2977). Its

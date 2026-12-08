@@ -76,7 +76,7 @@ glabel func_00894720
     /* 6E8C 0089480C 000040A0 */  sb         $zero, 0x0($v0)
     /* 6E90 00894810 01006426 */  addiu      $a0, $s3, 0x1
     /* 6E94 00894814 A4F88527 */  addiu      $a1, $gp, %gp_rel(D_0066AA94)
-    /* 6E98 00894818 9046150C */  jal        func_00551A40
+    /* 6E98 00894818 9046150C */  jal        strncasecmp
     /* 6E9C 0089481C 03000624 */   addiu     $a2, $zero, 0x3
     /* 6EA0 00894820 13004014 */  bnez       $v0, .L00894870
     /* 6EA4 00894824 8700043C */   lui       $a0, %hi(D_0086BDA0)
@@ -102,7 +102,7 @@ glabel func_00894720
   .L00894870:
     /* 6EF0 00894870 01006426 */  addiu      $a0, $s3, 0x1
     /* 6EF4 00894874 A8F88527 */  addiu      $a1, $gp, %gp_rel(D_0066AA98)
-    /* 6EF8 00894878 9046150C */  jal        func_00551A40
+    /* 6EF8 00894878 9046150C */  jal        strncasecmp
     /* 6EFC 0089487C 03000624 */   addiu     $a2, $zero, 0x3
     /* 6F00 00894880 15004014 */  bnez       $v0, .L008948D8
     /* 6F04 00894884 2D200002 */   daddu     $a0, $s0, $zero
@@ -130,7 +130,7 @@ glabel func_00894720
   .L008948D8:
     /* 6F58 008948D8 01006426 */  addiu      $a0, $s3, 0x1
     /* 6F5C 008948DC ACF88527 */  addiu      $a1, $gp, %gp_rel(D_0066AA9C)
-    /* 6F60 008948E0 9046150C */  jal        func_00551A40
+    /* 6F60 008948E0 9046150C */  jal        strncasecmp
     /* 6F64 008948E4 03000624 */   addiu     $a2, $zero, 0x3
     /* 6F68 008948E8 11004014 */  bnez       $v0, .L00894930
     /* 6F6C 008948EC 2D200002 */   daddu     $a0, $s0, $zero
@@ -154,7 +154,7 @@ glabel func_00894720
   .L00894930:
     /* 6FB0 00894930 01006426 */  addiu      $a0, $s3, 0x1
     /* 6FB4 00894934 B0F88527 */  addiu      $a1, $gp, %gp_rel(D_0066AAA0)
-    /* 6FB8 00894938 9046150C */  jal        func_00551A40
+    /* 6FB8 00894938 9046150C */  jal        strncasecmp
     /* 6FBC 0089493C 03000624 */   addiu     $a2, $zero, 0x3
     /* 6FC0 00894940 11004014 */  bnez       $v0, .L00894988
     /* 6FC4 00894944 2D200002 */   daddu     $a0, $s0, $zero
@@ -178,7 +178,7 @@ glabel func_00894720
   .L00894988:
     /* 7008 00894988 01006426 */  addiu      $a0, $s3, 0x1
     /* 700C 0089498C B4F88527 */  addiu      $a1, $gp, %gp_rel(D_0066AAA4)
-    /* 7010 00894990 9046150C */  jal        func_00551A40
+    /* 7010 00894990 9046150C */  jal        strncasecmp
     /* 7014 00894994 03000624 */   addiu     $a2, $zero, 0x3
     /* 7018 00894998 09004014 */  bnez       $v0, .L008949C0
     /* 701C 0089499C AD00A427 */   addiu     $a0, $sp, 0xAD
@@ -193,7 +193,7 @@ glabel func_00894720
   .L008949C0:
     /* 7040 008949C0 01006426 */  addiu      $a0, $s3, 0x1
     /* 7044 008949C4 BCF88527 */  addiu      $a1, $gp, %gp_rel(D_0066AAAC)
-    /* 7048 008949C8 9046150C */  jal        func_00551A40
+    /* 7048 008949C8 9046150C */  jal        strncasecmp
     /* 704C 008949CC 03000624 */   addiu     $a2, $zero, 0x3
     /* 7050 008949D0 09004014 */  bnez       $v0, .L008949F8
     /* 7054 008949D4 2D200002 */   daddu     $a0, $s0, $zero
@@ -208,7 +208,7 @@ glabel func_00894720
   .L008949F8:
     /* 7078 008949F8 01006426 */  addiu      $a0, $s3, 0x1
     /* 707C 008949FC C0F88527 */  addiu      $a1, $gp, %gp_rel(D_0066AAB0)
-    /* 7080 00894A00 9046150C */  jal        func_00551A40
+    /* 7080 00894A00 9046150C */  jal        strncasecmp
     /* 7084 00894A04 03000624 */   addiu     $a2, $zero, 0x3
     /* 7088 00894A08 09004014 */  bnez       $v0, .L00894A30
     /* 708C 00894A0C 2D200002 */   daddu     $a0, $s0, $zero
@@ -223,13 +223,13 @@ glabel func_00894720
   .L00894A30:
     /* 70B0 00894A30 01006426 */  addiu      $a0, $s3, 0x1
     /* 70B4 00894A34 C4F88527 */  addiu      $a1, $gp, %gp_rel(D_0066AAB4)
-    /* 70B8 00894A38 9046150C */  jal        func_00551A40
+    /* 70B8 00894A38 9046150C */  jal        strncasecmp
     /* 70BC 00894A3C 03000624 */   addiu     $a2, $zero, 0x3
     /* 70C0 00894A40 0B004014 */  bnez       $v0, .L00894A70
-    /* 70C4 00894A44 6F00043C */   lui       $a0, %hi(D_006F59A0)
+    /* 70C4 00894A44 6F00043C */   lui       $a0, %hi(StreamedScripts__11CTheScripts)
     /* 70C8 00894A48 2D280002 */  daddu      $a1, $s0, $zero
     /* 70CC 00894A4C B403140C */  jal        RegisterScript__16CStreamedScriptsFPCc
-    /* 70D0 00894A50 A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
+    /* 70D0 00894A50 A0598424 */   addiu     $a0, $a0, %lo(StreamedScripts__11CTheScripts)
     /* 70D4 00894A54 D400A2AF */  sw         $v0, 0xD4($sp)
     /* 70D8 00894A58 01001164 */  daddiu     $s1, $zero, 0x1
     /* 70DC 00894A5C D400A28F */  lw         $v0, 0xD4($sp)

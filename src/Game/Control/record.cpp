@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (84a300-84a3a0, #383); Camera.h first
 // for MIN_HORIZONTAL_ACCEL's place among them
 #include "../Core/Camera.h"

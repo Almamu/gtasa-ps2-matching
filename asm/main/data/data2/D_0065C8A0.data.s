@@ -69,7 +69,7 @@ dlabel __vt__5CBike
     /* 55CB0C 0065C98C 00BE1600 */ .word func_0016BE00
     /* 55CB10 0065C990 90BF1600 */ .word func_0016BF90
     /* 55CB14 0065C994 50851700 */ .word GetTowHitchPos__8CVehicleFR7CVectorbP8CVehicle
-    /* 55CB18 0065C998 F0851700 */ .word func_001785F0
+    /* 55CB18 0065C998 F0851700 */ .word GetTowBarPos__8CVehicleFR7CVectorbP8CVehicle
     /* 55CB1C 0065C99C D0A11500 */ .word func_0015A1D0
     /* 55CB20 0065C9A0 E0231600 */ .word func_001623E0
     /* 55CB24 0065C9A4 D0FD3200 */ .word FindWheelWidth__5CBikeFb

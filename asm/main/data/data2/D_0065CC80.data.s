@@ -15,7 +15,7 @@ dlabel __vt__17CTaskSimpleUseAtm
     /* 55CE14 0065CC94 A0FA1F00 */ .word func_001FFAA0
     /* 55CE18 0065CC98 20DE3B00 */ .word func_003BDE20
     /* 55CE1C 0065CC9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
-    /* 55CE20 0065CCA0 10CF3F00 */ .word func_003FCF10
+    /* 55CE20 0065CCA0 10CF3F00 */ .word MakeAbortable__15CTaskSimpleAnimFP4CPediPC6CEvent
     /* 55CE24 0065CCA4 00D33F00 */ .word ProcessPed__18CTaskSimpleRunAnimFP4CPed
     /* 55CE28 0065CCA8 B0FA1F00 */ .word func_001FFAB0
     /* 55CE2C 0065CCAC 10DF3B00 */ .word func_003BDF10

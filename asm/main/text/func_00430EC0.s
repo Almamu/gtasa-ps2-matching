@@ -96,12 +96,12 @@ glabel func_00430EC0
     /* 331178 00430FF8 2D204002 */  daddu      $a0, $s2, $zero
     /* 33117C 00430FFC 2D282002 */  daddu      $a1, $s1, $zero
     /* 331180 00431000 2D300002 */  daddu      $a2, $s0, $zero
-    /* 331184 00431004 70C1100C */  jal        func_004305C0
+    /* 331184 00431004 70C1100C */  jal        ProcessHeadBopping__19CTaskSimpleCarDriveFP4CPedUcf
     /* 331188 00431008 06A30046 */   mov.s     $f12, $f20
     /* 33118C 0043100C 2D282002 */  daddu      $a1, $s1, $zero
     /* 331190 00431010 2D300002 */  daddu      $a2, $s0, $zero
     /* 331194 00431014 06A30046 */  mov.s      $f12, $f20
-    /* 331198 00431018 64C2100C */  jal        func_00430990
+    /* 331198 00431018 64C2100C */  jal        ProcessArmBopping__19CTaskSimpleCarDriveFP4CPedUcf
     /* 33119C 0043101C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3311A0 00431020 F0C0100C */  jal        IsBopping__19CTaskSimpleCarDriveFv
     /* 3311A4 00431024 2D204002 */   daddu     $a0, $s2, $zero

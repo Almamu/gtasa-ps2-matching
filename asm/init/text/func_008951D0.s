@@ -54,9 +54,9 @@ glabel func_008951D0
     /* 78F0 00895270 6F00E5A0 */  sb         $a1, 0x6F($a3)
     /* 78F4 00895274 DEFF4014 */  bnez       $v0, .L008951F0
     /* 78F8 00895278 7000E724 */   addiu     $a3, $a3, 0x70
-    /* 78FC 0089527C 6900033C */  lui        $v1, %hi(D_0068A6B0)
+    /* 78FC 0089527C 6900033C */  lui        $v1, %hi(ms_aWeaponAimOffsets__11CWeaponInfo)
     /* 7900 00895280 2D200000 */  daddu      $a0, $zero, $zero
-    /* 7904 00895284 B0A66324 */  addiu      $v1, $v1, %lo(D_0068A6B0)
+    /* 7904 00895284 B0A66324 */  addiu      $v1, $v1, %lo(ms_aWeaponAimOffsets__11CWeaponInfo)
   .L00895288:
     /* 7908 00895288 000060AC */  sw         $zero, 0x0($v1)
     /* 790C 0089528C 040060AC */  sw         $zero, 0x4($v1)

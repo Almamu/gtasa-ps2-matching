@@ -16,7 +16,7 @@ dlabel __vt__18CTaskSimpleChoking
     /* 55F018 0065EE98 A0744100 */ .word func_004174A0
     /* 55F01C 0065EE9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F020 0065EEA0 80994000 */ .word MakeAbortable__18CTaskSimpleChokingFP4CPediPC6CEvent
-    /* 55F024 0065EEA4 709A4000 */ .word func_00409A70
+    /* 55F024 0065EEA4 709A4000 */ .word ProcessPed__18CTaskSimpleChokingFP4CPed
     /* 55F028 0065EEA8 B0FA1F00 */ .word func_001FFAB0
     /* 55F02C 0065EEAC 00000000 */ .word 0x00000000
 enddlabel __vt__18CTaskSimpleChoking

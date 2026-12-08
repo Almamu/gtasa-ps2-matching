@@ -216,7 +216,7 @@ glabel BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 8490 00108310 C42A040C */  jal        Start__21CAnimBlendAssociationFf
     /* 8494 00108314 2D204002 */   daddu     $a0, $s2, $zero
   .L00108318:
-    /* 8498 00108318 E81D040C */  jal        func_001077A0
+    /* 8498 00108318 E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* 849C 0010831C 1000448E */   lw        $a0, 0x10($s2)
     /* 84A0 00108320 2D104002 */  daddu      $v0, $s2, $zero
     /* 84A4 00108324 00000000 */  nop

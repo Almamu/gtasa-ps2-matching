@@ -550,6 +550,9 @@ void CEntity::GetBoundCentre(CVector &centre) const
     TransformIntoWorldSpace(centre, CModelInfo::GetBoundingBox(m_nModelIndex).GetBoundOffset());
 }
 
+// the PS2 auto-inlined from here: no function of the file calls UpdateRwFrame, ModifyMatrixForTreeInWind (232660) and
+// PreRender (22fa00) have its body
+#pragma auto_inline on
 void CEntity::UpdateRwFrame()
 {
     if (m_pRwObject)
@@ -1194,8 +1197,9 @@ bool CEntity::LivesInThisNonOverlapSector(Int32 x, Int32 y)
     int32 nTop = SECTOR_FROM_COORD(rect.top);
 
     // the macro's bracket round each midpoint is what cl needs (57 bytes off without)
-    int32 nMiddleX = SECTOR_FROM_COORD((rect.left + rect.right) * 0.5f);
-    int32 nMiddleY = SECTOR_FROM_COORD((rect.bottom + rect.top) * 0.5f);
+    // halved by a division on the PS2 (0x2324f0)
+    int32 nMiddleX = SECTOR_FROM_COORD((rect.left + rect.right) / 2.0f);
+    int32 nMiddleY = SECTOR_FROM_COORD((rect.bottom + rect.top) / 2.0f);
 
     return x == nMiddleX && y == nMiddleY;
 }
@@ -1371,6 +1375,9 @@ bool IsEntityPointerValid(CEntity *pEntity)
 
     switch (pEntity->GetType())
     {
+    // the PS2 has this case's block first (0x232ad4)
+    case ENTITY_TYPE_NOTHING:
+        return false;
     case ENTITY_TYPE_BUILDING:
         return IsBuildingPointerValid((CBuilding *)pEntity);
     case ENTITY_TYPE_VEHICLE:
@@ -1383,9 +1390,6 @@ bool IsEntityPointerValid(CEntity *pEntity)
         return IsDummyPointerValid((CDummy *)pEntity);
     case ENTITY_TYPE_NOTINPOOLS:
         return true;
-    // a case of its own, as the original's jump table starts at 0 (Android leaves it to the default)
-    case ENTITY_TYPE_NOTHING:
-        return false;
     default:
         return false;
     }

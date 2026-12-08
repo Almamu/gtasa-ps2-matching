@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 #include "../Objects/CutsceneObject.h"
 #include <new>
 #include <string.h>
@@ -277,10 +279,13 @@ Bool8 CScriptResourceManager::RemoveFromResourceManager(Int32 Index, UInt32 Type
                                                         CRunningScript *pScriptFreeingThisResource)
 {
     UInt32 loop;
-    Int32 found_index = -1;
-    UInt32 number_of_other_scripts_using_this_resource = 0;
+    Int32 found_index;
+    UInt32 number_of_other_scripts_using_this_resource;
 
+    // the PS2 sets them in this order (0x500C90)
     loop = 0;
+    found_index = -1;
+    number_of_other_scripts_using_this_resource = 0;
     while (loop < NUM_SCRIPT_RESOURCES)
     {
         if (ScriptResources[loop].ResourceIndex == Index && ScriptResources[loop].ResourceType == Type)
@@ -304,11 +309,11 @@ Bool8 CScriptResourceManager::RemoveFromResourceManager(Int32 Index, UInt32 Type
         ScriptResources[found_index].pUsedBy = NULL;
     }
 
-    if (number_of_other_scripts_using_this_resource <= 0)
+    if (number_of_other_scripts_using_this_resource > 0)
     {
-        return TRUE;
+        return FALSE;
     }
-    return FALSE;
+    return TRUE;
 }
 
 Bool8 CScriptResourceManager::HasResourceBeenRequested(Int32 Index, UInt32 Type)

@@ -231,7 +231,7 @@ public:
     // ?: rather than != 0: pickups.cpp's copy (454910) tests and setne's, where != 0 gives neg/sbb. PC's callers read
     // the flags through it (a bool) even where Android's text has `m_nFlags & ...` (Camera.cpp, PlayerPed.cpp,
     // TaskJumpFall.cpp): that form tests the dword and doesn't match there (was FAKEMATCH #2625)
-    bool IsWeaponFlagSet(uint32 flag) { return (m_nFlags & flag) ? true : false; }
+    bool IsWeaponFlagSet(uint32 flag) { return m_nFlags & flag; }
     AssocGroupId GetAnimGroup() { return m_animGroup; }
     int16 GetWeaponAmmo() { return m_nAmmo; }
     int16 GetWeaponDamage() { return m_nDamage; }

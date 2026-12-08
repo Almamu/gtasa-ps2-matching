@@ -849,7 +849,7 @@ glabel func_00194B00
     /* 958D8 00195758 C8000824 */  addiu      $t0, $zero, 0xC8
     /* 958DC 0019575C 06A30046 */  mov.s      $f12, $f20
     /* 958E0 00195760 2D480000 */  daddu      $t1, $zero, $zero
-    /* 958E4 00195764 584D040C */  jal        func_00113560
+    /* 958E4 00195764 584D040C */  jal        AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
     /* 958E8 00195768 2D500000 */   daddu     $t2, $zero, $zero
   .L0019576C:
     /* 958EC 0019576C A5042492 */  lbu        $a0, 0x4A5($s1)

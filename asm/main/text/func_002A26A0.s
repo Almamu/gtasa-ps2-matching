@@ -84,7 +84,7 @@ glabel func_002A26A0
     /* 1A2930 002A27B0 00000000 */   nop
     /* 1A2934 002A27B4 00000000 */  nop
   .L002A27B8:
-    /* 1A2938 002A27B8 54890A0C */  jal        func_002A2550
+    /* 1A2938 002A27B8 54890A0C */  jal        SkipCanBeActivated__10CGameLogicFv
     /* 1A293C 002A27BC 00000000 */   nop
     /* 1A2940 002A27C0 45014010 */  beqz       $v0, .L002A2CD8
     /* 1A2944 002A27C4 2D200000 */   daddu     $a0, $zero, $zero

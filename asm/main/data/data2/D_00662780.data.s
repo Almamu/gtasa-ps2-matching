@@ -16,7 +16,7 @@ dlabel __vt__18CTaskLeanOnVehicle
     /* 562918 00662798 B0864E00 */ .word func_004E86B0
     /* 56291C 0066279C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562920 006627A0 005B4E00 */ .word MakeAbortable__18CTaskLeanOnVehicleFP4CPediPC6CEvent
-    /* 562924 006627A4 805B4E00 */ .word func_004E5B80
+    /* 562924 006627A4 805B4E00 */ .word ProcessPed__18CTaskLeanOnVehicleFP4CPed
     /* 562928 006627A8 B0FA1F00 */ .word func_001FFAB0
     /* 56292C 006627AC 00000000 */ .word 0x00000000
 enddlabel __vt__18CTaskLeanOnVehicle

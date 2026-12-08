@@ -26,7 +26,7 @@ dlabel __vt__5CHeli
     /* 55C800 0065C680 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55C804 0065C684 10811600 */ .word func_00168110
     /* 55C808 0065C688 00871600 */ .word func_00168700
-    /* 55C80C 0065C68C 00CF2F00 */ .word func_002FCF00
+    /* 55C80C 0065C68C 00CF2F00 */ .word PreRender__5CHeliFv
     /* 55C810 0065C690 F0D42F00 */ .word func_002FD4F0
     /* 55C814 0065C694 D0072700 */ .word func_002707D0
     /* 55C818 0065C698 10092700 */ .word func_00270910

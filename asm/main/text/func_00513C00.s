@@ -2171,7 +2171,7 @@ glabel func_00513C00
     /* 415BC0 00515A40 01000010 */  b          .L00515A48
     /* 415BC4 00515A44 2D100000 */   daddu     $v0, $zero, $zero
   .L00515A48:
-    /* 415BC8 00515A48 2C1E0C0C */  jal        func_003078B0
+    /* 415BC8 00515A48 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 415BCC 00515A4C 8C1682AF */   sw        $v0, %gp_rel(D_0066C87C)($gp)
     /* 415BD0 00515A50 23004014 */  bnez       $v0, .L00515AE0
     /* 415BD4 00515A54 00000000 */   nop

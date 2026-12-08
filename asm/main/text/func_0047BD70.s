@@ -31,7 +31,7 @@ glabel func_0047BD70
     /* 37BF38 0047BDB8 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 37BF3C 0047BDBC 2D300000 */  daddu      $a2, $zero, $zero
     /* 37BF40 0047BDC0 B404A48C */  lw         $a0, 0x4B4($a1)
-    /* 37BF44 0047BDC4 3C04120C */  jal        func_004810F0
+    /* 37BF44 0047BDC4 3C04120C */  jal        CanSeeEntityWithLights__16CPedIntelligenceCFPC7CEntityb
     /* 37BF48 0047BDC8 2D284002 */   daddu     $a1, $s2, $zero
     /* 37BF4C 0047BDCC 06050046 */  mov.s      $f20, $f0
     /* 37BF50 0047BDD0 5D000010 */  b          .L0047BF48

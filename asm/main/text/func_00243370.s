@@ -274,9 +274,9 @@ glabel func_00243370
     /* 1438D8 00243758 9C05040C */  jal        func_00101670
     /* 1438DC 0024375C 19000424 */   addiu     $a0, $zero, 0x19
     /* 1438E0 00243760 40098CC7 */  lwc1       $f12, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 1438E4 00243764 8500043C */  lui        $a0, %hi(D_0084CC60)
+    /* 1438E4 00243764 8500043C */  lui        $a0, %hi(g_breakMan)
     /* 1438E8 00243768 EC8A120C */  jal        Update__14BreakManager_cFf
-    /* 1438EC 0024376C 60CC8424 */   addiu     $a0, $a0, %lo(D_0084CC60)
+    /* 1438EC 0024376C 60CC8424 */   addiu     $a0, $a0, %lo(g_breakMan)
     /* 1438F0 00243770 B005040C */  jal        func_001016C0
     /* 1438F4 00243774 00000000 */   nop
     /* 1438F8 00243778 9C05040C */  jal        func_00101670
@@ -298,8 +298,8 @@ glabel func_00243370
     /* 143938 002437B8 400980C7 */  lwc1       $f0, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 14393C 002437BC 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 143940 002437C0 00088244 */  mtc1       $v0, $f1
-    /* 143944 002437C4 8300043C */  lui        $a0, %hi(D_008344E0)
-    /* 143948 002437C8 E0448424 */  addiu      $a0, $a0, %lo(D_008344E0)
+    /* 143944 002437C4 8300043C */  lui        $a0, %hi(g_waterCreatureMan)
+    /* 143948 002437C8 E0448424 */  addiu      $a0, $a0, %lo(g_waterCreatureMan)
     /* 14394C 002437CC 03030146 */  div.s      $f12, $f0, $f1
     /* 143950 002437D0 00000000 */  nop
     /* 143954 002437D4 00000000 */  nop

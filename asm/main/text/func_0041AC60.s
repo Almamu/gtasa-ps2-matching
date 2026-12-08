@@ -317,7 +317,7 @@ glabel func_0041AC60
     /* 31B244 0041B0C4 500540E6 */  swc1       $f0, 0x550($s2)
     /* 31B248 0041B0C8 2D204002 */  daddu      $a0, $s2, $zero
   .L0041B0CC:
-    /* 31B24C 0041B0CC A05E050C */  jal        func_00157A80
+    /* 31B24C 0041B0CC A05E050C */  jal        DeadPedMakesTyresBloody__4CPedFv
     /* 31B250 0041B0D0 00000000 */   nop
     /* 31B254 0041B0D4 4037120C */  jal        Blood__13CLocalisationFv
     /* 31B258 0041B0D8 00000000 */   nop
@@ -571,7 +571,7 @@ glabel func_0041AC60
     /* 31B5D4 0041B454 866B0046 */  mov.s      $f14, $f13
     /* 31B5D8 0041B458 2D480000 */  daddu      $t1, $zero, $zero
     /* 31B5DC 0041B45C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 31B5E0 0041B460 584D040C */  jal        func_00113560
+    /* 31B5E0 0041B460 584D040C */  jal        AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
     /* 31B5E4 0041B464 409C0B34 */   ori       $t3, $zero, 0x9C40
     /* 31B5E8 0041B468 0C006492 */  lbu        $a0, 0xC($s3)
     /* 31B5EC 0041B46C FBFF0224 */  addiu      $v0, $zero, -0x5

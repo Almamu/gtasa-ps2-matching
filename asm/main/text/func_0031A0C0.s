@@ -79,7 +79,7 @@ glabel func_0031A0C0
     /* 21A338 0031A1B8 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 21A33C 0031A1BC D823090C */  jal        GetPad__4CPadFi
     /* 21A340 0031A1C0 FF000432 */   andi      $a0, $s0, 0xFF
-    /* 21A344 0031A1C4 0C24090C */  jal        func_00249030
+    /* 21A344 0031A1C4 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 21A348 0031A1C8 2D204000 */   daddu     $a0, $v0, $zero
     /* 21A34C 0031A1CC 00008244 */  mtc1       $v0, $f0
     /* 21A350 0031A1D0 F40922C6 */  lwc1       $f2, 0x9F4($s1)

@@ -34,7 +34,7 @@ glabel func_00506490
     /* 406664 005064E4 380040C4 */  lwc1       $f0, 0x38($v0)
     /* 406668 005064E8 0000A2E4 */  swc1       $f2, 0x0($a1)
     /* 40666C 005064EC 0400A1E4 */  swc1       $f1, 0x4($a1)
-    /* 406670 005064F0 54E40C0C */  jal        func_00339150
+    /* 406670 005064F0 54E40C0C */  jal        RwV3dTransformVector
     /* 406674 005064F4 0800A0E4 */   swc1      $f0, 0x8($a1)
     /* 406678 005064F8 2D200002 */  daddu      $a0, $s0, $zero
     /* 40667C 005064FC C2E30C0C */  jal        RwV3dNormalize

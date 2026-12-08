@@ -22,7 +22,7 @@ glabel func_0010B880
     /* BA24 0010B8A4 21804300 */  addu       $s0, $v0, $v1
     /* BA28 0010B8A8 0B000012 */  beqz       $s0, .L0010B8D8
     /* BA2C 0010B8AC 00000000 */   nop
-    /* BA30 0010B8B0 E81D040C */  jal        func_001077A0
+    /* BA30 0010B8B0 E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* BA34 0010B8B4 0C00048E */   lw        $a0, 0xC($s0)
     /* BA38 0010B8B8 C005040C */  jal        __nw__FUi
     /* BA3C 0010B8BC 3C000424 */   addiu     $a0, $zero, 0x3C

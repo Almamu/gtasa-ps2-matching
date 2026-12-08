@@ -11,11 +11,11 @@ nonmatching func_0065AB30, 0x44
 
 glabel func_0065AB30
     /* 55ACB0 0065AB30 F0FFBD27 */  addiu      $sp, $sp, -0x10
-    /* 55ACB4 0065AB34 8600043C */  lui        $a0, %hi(D_0085EB10)
+    /* 55ACB4 0065AB34 8600043C */  lui        $a0, %hi(g_boneNodeMan)
     /* 55ACB8 0065AB38 5000053C */  lui        $a1, %hi(__ct__10BoneNode_cFv)
     /* 55ACBC 0065AB3C 5000063C */  lui        $a2, %hi(__dt__10BoneNode_cFv)
     /* 55ACC0 0065AB40 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 55ACC4 0065AB44 10EB8424 */  addiu      $a0, $a0, %lo(D_0085EB10)
+    /* 55ACC4 0065AB44 10EB8424 */  addiu      $a0, $a0, %lo(g_boneNodeMan)
     /* 55ACC8 0065AB48 C08AA524 */  addiu      $a1, $a1, %lo(__ct__10BoneNode_cFv)
     /* 55ACCC 0065AB4C F08AC624 */  addiu      $a2, $a2, %lo(__dt__10BoneNode_cFv)
     /* 55ACD0 0065AB50 A0000724 */  addiu      $a3, $zero, 0xA0

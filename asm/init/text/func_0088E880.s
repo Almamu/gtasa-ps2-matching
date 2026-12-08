@@ -58,7 +58,7 @@ glabel func_0088E880
     /* FB0 0088E930 581DA524 */  addiu      $a1, $a1, %lo(D_008A1D58)
     /* FB4 0088E934 B419090C */  jal        func_002466D0
     /* FB8 0088E938 2D300000 */   daddu     $a2, $zero, $zero
-    /* FBC 0088E93C 5002130C */  jal        func_004C0940
+    /* FBC 0088E93C 5002130C */  jal        Init__8CClothesFv
     /* FC0 0088E940 00000000 */   nop
     /* FC4 0088E944 34FC050C */  jal        func_0017F0D0
     /* FC8 0088E948 00000000 */   nop

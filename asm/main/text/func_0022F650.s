@@ -70,7 +70,7 @@ glabel HasPreRenderEffects__7CEntityFv
     /* 12F8A8 0022F728 0200412C */  sltiu      $at, $v0, 0x2
     /* 12F8AC 0022F72C 4A002014 */  bnez       $at, .L0022F858
     /* 12F8B0 0022F730 00000000 */   nop
-    /* 12F8B4 0022F734 C0C48297 */  lhu        $v0, %gp_rel(D_006676B0)($gp)
+    /* 12F8B4 0022F734 C0C48297 */  lhu        $v0, %gp_rel(MI_BEACHBALL)($gp)
     /* 12F8B8 0022F738 47006210 */  beq        $v1, $v0, .L0022F858
     /* 12F8BC 0022F73C 00000000 */   nop
     /* 12F8C0 0022F740 68C58297 */  lhu        $v0, %gp_rel(D_00667758)($gp)

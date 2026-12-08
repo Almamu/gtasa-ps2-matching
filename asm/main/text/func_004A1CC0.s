@@ -50,7 +50,7 @@ glabel Init__13BreakObject_cFP7CObjectP5RwV3dfi
     /* 3A1ECC 004A1D4C 2D304002 */  daddu      $a2, $s2, $zero
     /* 3A1ED0 004A1D50 06A30046 */  mov.s      $f12, $f20
     /* 3A1ED4 004A1D54 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3A1ED8 004A1D58 4483120C */  jal        func_004A0D10
+    /* 3A1ED8 004A1D58 4483120C */  jal        SetGroupData__13BreakObject_cFP11RwMatrixTagP5RwV3df
     /* 3A1EDC 004A1D5C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3A1EE0 004A1D60 000091A2 */  sb         $s1, 0x0($s4)
     /* 3A1EE4 004A1D64 01000224 */  addiu      $v0, $zero, 0x1

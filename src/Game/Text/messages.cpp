@@ -1,3 +1,5 @@
+// the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
+#pragma auto_inline on
 #include "messages.h"
 #include "../Control/script.h"
 #include "../Core/Timer.h"

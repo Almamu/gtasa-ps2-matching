@@ -42,7 +42,7 @@ glabel func_00265400
     /* 1655F4 00265474 12004010 */  beqz       $v0, .L002654C0
     /* 1655F8 00265478 00000000 */   nop
     /* 1655FC 0026547C 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 165600 00265480 0C24090C */  jal        func_00249030
+    /* 165600 00265480 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 165604 00265484 2D200002 */   daddu     $a0, $s0, $zero
     /* 165608 00265488 00088244 */  mtc1       $v0, $f1
     /* 16560C 0026548C 080040C6 */  lwc1       $f0, 0x8($s2)
@@ -60,7 +60,7 @@ glabel func_00265400
     /* 16563C 002654BC 00000000 */  nop
   .L002654C0:
     /* 165640 002654C0 400994C7 */  lwc1       $f20, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 165644 002654C4 0C24090C */  jal        func_00249030
+    /* 165644 002654C4 0C24090C */  jal        GetSteeringUpDown__4CPadFv
     /* 165648 002654C8 2D200002 */   daddu     $a0, $s0, $zero
     /* 16564C 002654CC 00088244 */  mtc1       $v0, $f1
     /* 165650 002654D0 080040C6 */  lwc1       $f0, 0x8($s2)

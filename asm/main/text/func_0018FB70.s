@@ -15,7 +15,7 @@ glabel func_0018FB70
     /* 8FCF8 0018FB78 1000B17F */  sq         $s1, 0x10($sp)
     /* 8FCFC 0018FB7C 0000B07F */  sq         $s0, 0x0($sp)
     /* 8FD00 0018FB80 2D888000 */  daddu      $s1, $a0, $zero
-    /* 8FD04 0018FB84 443F060C */  jal        func_0018FD10
+    /* 8FD04 0018FB84 443F060C */  jal        __ct__4CPedFUi
     /* 8FD08 0018FB88 2D80C000 */   daddu     $s0, $a2, $zero
     /* 8FD0C 0018FB8C 6600023C */  lui        $v0, %hi(D_0065BC30)
     /* 8FD10 0018FB90 2D280002 */  daddu      $a1, $s0, $zero

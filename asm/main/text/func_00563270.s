@@ -195,7 +195,7 @@ glabel func_00563270
     /* 463678 005634F8 2409918F */  lw         $s1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 46367C 005634FC 00000000 */  nop
     /* 463680 00563500 10100000 */  mfhi       $v0
-    /* 463684 00563504 788D150C */  jal        func_005635E0
+    /* 463684 00563504 788D150C */  jal        GetNextPlayTime__23CAEPedSpeechAudioEntityFs
     /* 463688 00563508 901782A7 */   sh        $v0, %gp_rel(D_0066C980)($gp)
     /* 46368C 0056350C 2B082202 */  sltu       $at, $s1, $v0
     /* 463690 00563510 02002010 */  beqz       $at, .L0056351C

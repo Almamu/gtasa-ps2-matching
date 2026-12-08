@@ -307,7 +307,7 @@ glabel func_00427710
     /* 327CE4 00427B64 2D202002 */   daddu     $a0, $s1, $zero
     /* 327CE8 00427B68 2D202002 */  daddu      $a0, $s1, $zero
   .L00427B6C:
-    /* 327CEC 00427B6C E0A6100C */  jal        func_00429B80
+    /* 327CEC 00427B6C E0A6100C */  jal        SetVehicleFlags__20CTaskComplexEnterCarFP4CPed
     /* 327CF0 00427B70 2D280002 */   daddu     $a1, $s0, $zero
     /* 327CF4 00427B74 2D202002 */  daddu      $a0, $s1, $zero
     /* 327CF8 00427B78 0CA7100C */  jal        PrepareVehicleForPedEnter__20CTaskComplexEnterCarFP4CPed
@@ -374,7 +374,7 @@ glabel func_00427710
     /* 327DD0 00427C50 00000000 */   nop
     /* 327DD4 00427C54 2D202002 */  daddu      $a0, $s1, $zero
   .L00427C58:
-    /* 327DD8 00427C58 E0A6100C */  jal        func_00429B80
+    /* 327DD8 00427C58 E0A6100C */  jal        SetVehicleFlags__20CTaskComplexEnterCarFP4CPed
     /* 327DDC 00427C5C 2D280002 */   daddu     $a1, $s0, $zero
     /* 327DE0 00427C60 2D202002 */  daddu      $a0, $s1, $zero
     /* 327DE4 00427C64 0CA7100C */  jal        PrepareVehicleForPedEnter__20CTaskComplexEnterCarFP4CPed
@@ -599,7 +599,7 @@ glabel func_00427710
     /* 328104 00427F84 12004010 */  beqz       $v0, .L00427FD0
     /* 328108 00427F88 00000000 */   nop
     /* 32810C 00427F8C 1400258E */  lw         $a1, 0x14($s1)
-    /* 328110 00427F90 2405110C */  jal        func_00441490
+    /* 328110 00427F90 2405110C */  jal        CarHasDoorToClose__13CCarEnterExitFRC8CVehiclei
     /* 328114 00427F94 0C00248E */   lw        $a0, 0xC($s1)
     /* 328118 00427F98 08004010 */  beqz       $v0, .L00427FBC
     /* 32811C 00427F9C 2D202002 */   daddu     $a0, $s1, $zero
@@ -633,7 +633,7 @@ glabel func_00427710
     /* 328184 00428004 6C04428C */  lw         $v0, 0x46C($v0)
     /* 328188 00428008 11004216 */  bne        $s2, $v0, .L00428050
     /* 32818C 0042800C 00000000 */   nop
-    /* 328190 00428010 2405110C */  jal        func_00441490
+    /* 328190 00428010 2405110C */  jal        CarHasDoorToClose__13CCarEnterExitFRC8CVehiclei
     /* 328194 00428014 1400258E */   lw        $a1, 0x14($s1)
     /* 328198 00428018 08004010 */  beqz       $v0, .L0042803C
     /* 32819C 0042801C 2D202002 */   daddu     $a0, $s1, $zero
@@ -943,7 +943,7 @@ glabel func_00427710
     /* 328608 00428488 01001264 */   daddiu    $s2, $zero, 0x1
   .L0042848C:
     /* 32860C 0042848C 1400258E */  lw         $a1, 0x14($s1)
-    /* 328610 00428490 2405110C */  jal        func_00441490
+    /* 328610 00428490 2405110C */  jal        CarHasDoorToClose__13CCarEnterExitFRC8CVehiclei
     /* 328614 00428494 0C00248E */   lw        $a0, 0xC($s1)
     /* 328618 00428498 0A004010 */  beqz       $v0, .L004284C4
     /* 32861C 0042849C 00000000 */   nop
@@ -960,7 +960,7 @@ glabel func_00427710
     /* 328644 004284C4 01001264 */  daddiu     $s2, $zero, 0x1
   .L004284C8:
     /* 328648 004284C8 1400258E */  lw         $a1, 0x14($s1)
-    /* 32864C 004284CC 2405110C */  jal        func_00441490
+    /* 32864C 004284CC 2405110C */  jal        CarHasDoorToClose__13CCarEnterExitFRC8CVehiclei
     /* 328650 004284D0 0C00248E */   lw        $a0, 0xC($s1)
     /* 328654 004284D4 09004010 */  beqz       $v0, .L004284FC
     /* 328658 004284D8 00000000 */   nop

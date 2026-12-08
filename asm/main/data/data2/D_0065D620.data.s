@@ -33,7 +33,7 @@ dlabel __vt__8CTrailer
     /* 55D7FC 0065D67C C0EA1500 */ .word func_0015EAC0
     /* 55D800 0065D680 00A83D00 */ .word ProcessEntityCollision__8CTrailerFP7CEntityP9CColPoint
     /* 55D804 0065D684 60EE1400 */ .word ProcessControlCollisionCheck__11CAutomobileFb
-    /* 55D808 0065D688 70511500 */ .word func_00155170
+    /* 55D808 0065D688 70511500 */ .word ProcessControlInputs__11CAutomobileFUc
     /* 55D80C 0065D68C 704E1400 */ .word func_00144E70
     /* 55D810 0065D690 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55D814 0065D694 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
@@ -71,7 +71,7 @@ dlabel __vt__8CTrailer
     /* 55D894 0065D714 80A03D00 */ .word GetTowHitchPos__8CTrailerFR7CVectorbP8CVehicle
     /* 55D898 0065D718 D0A13D00 */ .word GetTowBarPos__8CTrailerFR7CVectorbP8CVehicle
     /* 55D89C 0065D71C A0A23D00 */ .word SetTowLink__8CTrailerFP8CVehicleb
-    /* 55D8A0 0065D720 70A53D00 */ .word func_003DA570
+    /* 55D8A0 0065D720 70A53D00 */ .word BreakTowLink__8CTrailerFv
     /* 55D8A4 0065D724 E0DE1500 */ .word func_0015DEE0
     /* 55D8A8 0065D728 20518900 */ .word 0x00895120
     /* 55D8AC 0065D72C 20528900 */ .word 0x00895220

@@ -220,7 +220,7 @@ glabel func_004BBB30
     /* 3BBFBC 004BBE3C 04004230 */  andi       $v0, $v0, 0x4
     /* 3BBFC0 004BBE40 03004010 */  beqz       $v0, .L004BBE50
     /* 3BBFC4 004BBE44 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3BBFC8 004BBE48 D0EF120C */  jal        func_004BBF40
+    /* 3BBFC8 004BBE48 D0EF120C */  jal        LinkEntryExit__17CEntryExitManagerFP10CEntryExit
     /* 3BBFCC 004BBE4C 00000000 */   nop
   .L004BBE50:
     /* 3BBFD0 004BBE50 1C14848F */  lw         $a0, %gp_rel(mp_poolEntryExits__17CEntryExitManager)($gp)

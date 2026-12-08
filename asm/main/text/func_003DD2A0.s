@@ -352,7 +352,7 @@ glabel func_003DD2A0
     /* 2DD914 003DD794 50B80C0C */  jal        func_0032E140
     /* 2DD918 003DD798 080680A2 */   sb        $zero, 0x608($s4)
     /* 2DD91C 003DD79C 2D208002 */  daddu      $a0, $s4, $zero
-    /* 2DD920 003DD7A0 A850040C */  jal        func_001142A0
+    /* 2DD920 003DD7A0 A850040C */  jal        StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE
     /* 2DD924 003DD7A4 01000524 */   addiu     $a1, $zero, 0x1
     /* 2DD928 003DD7A8 3C01A0AF */  sw         $zero, 0x13C($sp)
     /* 2DD92C 003DD7AC 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)

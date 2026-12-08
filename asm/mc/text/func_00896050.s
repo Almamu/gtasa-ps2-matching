@@ -15,7 +15,7 @@ glabel func_00896050
     /* 86D8 00896058 3000B37F */  sq         $s3, 0x30($sp)
     /* 86DC 0089605C 2000B27F */  sq         $s2, 0x20($sp)
     /* 86E0 00896060 1000B17F */  sq         $s1, 0x10($sp)
-    /* 86E4 00896064 A8A90B0C */  jal        func_002EA6A0
+    /* 86E4 00896064 A8A90B0C */  jal        CloseHideOutGaragesBeforeSave__8CGaragesFv
     /* 86E8 00896068 0000B07F */   sq        $s0, 0x0($sp)
     /* 86EC 0089606C 780E8427 */  addiu      $a0, $gp, %gp_rel(NumGarages__8CGarages)
     /* 86F0 00896070 AC3A220C */  jal        func_0088EAB0

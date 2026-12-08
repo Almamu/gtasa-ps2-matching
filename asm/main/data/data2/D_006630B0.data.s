@@ -9,6 +9,6 @@ nonmatching __vt__18CAEFireAudioEntity
 dlabel __vt__18CAEFireAudioEntity
     /* 563230 006630B0 00000000 */ .word 0x00000000
     /* 563234 006630B4 00000000 */ .word 0x00000000
-    /* 563238 006630B8 C0995900 */ .word func_005999C0
-    /* 56323C 006630BC 50995900 */ .word func_00599950
+    /* 563238 006630B8 C0995900 */ .word UpdateParameters__18CAEFireAudioEntityFP8CAESounds
+    /* 56323C 006630BC 50995900 */ .word VirtualChannelSoundAllocated__18CAEFireAudioEntityFsP8CAESound
 enddlabel __vt__18CAEFireAudioEntity

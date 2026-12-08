@@ -29,7 +29,7 @@ glabel Exit__10Interior_cFv
     /* 3A5710 004A5590 C0030346 */  add.s      $f15, $f0, $f3
     /* 3A5714 004A5594 010C0046 */  sub.s      $f16, $f1, $f0
     /* 3A5718 004A5598 40040146 */  add.s      $f17, $f0, $f1
-    /* 3A571C 004A559C C8820B0C */  jal        func_002E0B20
+    /* 3A571C 004A559C C8820B0C */  jal        RemovePickUpsInArea__8CPickupsFffffff
     /* 3A5720 004A55A0 2800A1E7 */   swc1      $f1, 0x28($sp)
     /* 3A5724 004A55A4 CC99120C */  jal        Unfurnish__10Interior_cFv
     /* 3A5728 004A55A8 2D200002 */   daddu     $a0, $s0, $zero

@@ -23,7 +23,7 @@ glabel func_002BE050
     /* 1BE1F8 002BE078 2000B07F */  sq         $s0, 0x20($sp)
     /* 1BE1FC 002BE07C 1800B6E7 */  swc1       $f22, 0x18($sp)
     /* 1BE200 002BE080 1400B5E7 */  swc1       $f21, 0x14($sp)
-    /* 1BE204 002BE084 2C1E0C0C */  jal        func_003078B0
+    /* 1BE204 002BE084 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 1BE208 002BE088 1000B4E7 */   swc1      $f20, 0x10($sp)
     /* 1BE20C 002BE08C 18004014 */  bnez       $v0, .L002BE0F0
     /* 1BE210 002BE090 00000000 */   nop
@@ -120,7 +120,7 @@ glabel func_002BE050
     /* 1BE35C 002BE1DC 36080046 */  c.le.s     $f1, $f0
     /* 1BE360 002BE1E0 85000145 */  bc1t       .L002BE3F8
     /* 1BE364 002BE1E4 00000000 */   nop
-    /* 1BE368 002BE1E8 2C1E0C0C */  jal        func_003078B0
+    /* 1BE368 002BE1E8 2C1E0C0C */  jal        CamNoRain__10CCullZonesFv
     /* 1BE36C 002BE1EC 00000000 */   nop
     /* 1BE370 002BE1F0 81004014 */  bnez       $v0, .L002BE3F8
     /* 1BE374 002BE1F4 00000000 */   nop

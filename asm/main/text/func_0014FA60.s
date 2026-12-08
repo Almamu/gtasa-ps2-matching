@@ -100,7 +100,7 @@ glabel func_0014FA60
     /* 4FD2C 0014FBAC 1C098726 */  addiu      $a3, $s4, 0x91C
     /* 4FD30 0014FBB0 21108202 */  addu       $v0, $s4, $v0
     /* 4FD34 0014FBB4 3001A827 */  addiu      $t0, $sp, 0x130
-    /* 4FD38 0014FBB8 9C8D050C */  jal        func_00163670
+    /* 4FD38 0014FBB8 9C8D050C */  jal        ProcessImpact__5CDoorFP8CVehicleR7CVectorR7CVectorR7CVector
     /* 4FD3C 0014FBBC F8054424 */   addiu     $a0, $v0, 0x5F8
     /* 4FD40 0014FBC0 07004010 */  beqz       $v0, .L0014FBE0
     /* 4FD44 0014FBC4 00000000 */   nop

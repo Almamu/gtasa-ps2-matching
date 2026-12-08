@@ -19,7 +19,7 @@ dlabel __vt__17CVehicleModelInfo
     /* 55C5B4 0065C434 00AB2800 */ .word func_0028AB00
     /* 55C5B8 0065C438 70D72800 */ .word func_0028D770
     /* 55C5BC 0065C43C 70B52800 */ .word func_0028B570
-    /* 55C5C0 0065C440 70D52800 */ .word func_0028D570
+    /* 55C5C0 0065C440 70D52800 */ .word CreateInstance__17CVehicleModelInfoFv
     /* 55C5C4 0065C444 B0AE2800 */ .word CreateInstance__15CClumpModelInfoFP11RwMatrixTag
     /* 55C5C8 0065C448 F0D32800 */ .word SetAnimFile__17CVehicleModelInfoFPCc
     /* 55C5CC 0065C44C 60D42800 */ .word ConvertAnimFileIndex__17CVehicleModelInfoFv

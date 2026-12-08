@@ -21,12 +21,36 @@ void CAEFireAudioEntity::Initialise(FxSystem_c *pParent)
 {
     m_pParentEffectSystem = pParent;
 
+    m_nPS2FireSoundChannel = -1;
     m_pFireSound = NULL;
+    m_nPS2FireSound2Channel = -1;
     m_pFireSound2 = NULL;
 }
 
 void CAEFireAudioEntity::Terminate()
 {
+    if (m_pFireSound)
+    {
+        m_pFireSound->StopSoundAndForget();
+        m_pFireSound = NULL;
+    }
+    else if (m_nPS2FireSoundChannel >= 0)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2FireSoundChannel);
+        m_nPS2FireSoundChannel = -1;
+    }
+
+    if (m_pFireSound2)
+    {
+        m_pFireSound2->StopSoundAndForget();
+        m_pFireSound2 = NULL;
+    }
+    else if (m_nPS2FireSound2Channel >= 0)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2FireSound2Channel);
+        m_nPS2FireSound2Channel = -1;
+    }
+
     AESoundManager.CancelSoundsOwnedByAudioEntity(this, true);
 
     m_pParentEffectSystem = NULL;
@@ -37,21 +61,47 @@ void CAEFireAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, CVector &vPositio
     switch (AudioEvent)
     {
     case AUDIO_EVENT_FIRE_HYDRANT:
-        if (m_pParentEffectSystem && !m_pFireSound && !m_pFireSound2)
-            PlayWaterSounds(AUDIO_EVENT_FIRE_HYDRANT, vPosition);
+        // the PS2's also waits for the channels to be free (0x5998C4)
+        if (m_pParentEffectSystem && m_nPS2FireSoundChannel == -1 && !m_pFireSound && m_nPS2FireSound2Channel == -1 &&
+            !m_pFireSound2)
+            PlayWaterSounds(AudioEvent, vPosition);
         break;
     case AUDIO_EVENT_SMOKE_FLARE:
     case AUDIO_EVENT_TEARGAS:
     case AUDIO_EVENT_HELI_DUST:
         break;
     default:
-        if (m_pParentEffectSystem && !m_pFireSound)
+        if (m_pParentEffectSystem && m_nPS2FireSoundChannel == -1 && !m_pFireSound)
             PlayFireSounds(AudioEvent, vPosition);
         break;
     }
 }
 
 #define AE_FIRE_SOUND_STEP(step) (step)
+
+void CAEFireAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    if (VirtualChannel == m_nPS2FireSoundChannel)
+    {
+        if (pSound)
+        {
+            m_pFireSound = pSound;
+            m_nPS2FireSoundChannel = -1;
+        }
+        else
+            m_nPS2FireSoundChannel = -1;
+    }
+    if (VirtualChannel == m_nPS2FireSound2Channel)
+    {
+        if (pSound)
+        {
+            m_pFireSound2 = pSound;
+            m_nPS2FireSound2Channel = -1;
+        }
+        else
+            m_nPS2FireSound2Channel = -1;
+    }
+}
 
 void CAEFireAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
 {
@@ -98,13 +148,7 @@ void CAEFireAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
             }
         }
     }
-    else if (PlayTime == -1)
-    {
-        if (pSound == m_pFireSound)
-            m_pFireSound = NULL;
-        else if (pSound == m_pFireSound2)
-            m_pFireSound2 = NULL;
-    }
+    // the PS2's doesn't forget its sounds when they end (0x599B68)
 }
 
 void CAEFireAudioEntity::PlayFireSounds(tAudioEvent AudioEvent, CVector &vPosition)

@@ -33,7 +33,7 @@ dlabel __vt__9CQuadBike
     /* 55D6CC 0065D54C C0EA1500 */ .word func_0015EAC0
     /* 55D6D0 0065D550 90471500 */ .word ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint
     /* 55D6D4 0065D554 60EE1400 */ .word ProcessControlCollisionCheck__11CAutomobileFb
-    /* 55D6D8 0065D558 70893D00 */ .word func_003D8970
+    /* 55D6D8 0065D558 70893D00 */ .word ProcessControlInputs__9CQuadBikeFUc
     /* 55D6DC 0065D55C 704E1400 */ .word func_00144E70
     /* 55D6E0 0065D560 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55D6E4 0065D564 004F1400 */ .word OpenDoor__11CAutomobileFP4CPedi6eDoorsfb

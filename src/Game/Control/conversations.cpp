@@ -1,3 +1,6 @@
+// the PS2's file inlines the functions it has already defined, except in CConversationNode's (ClearRecursively
+// calls Clear and itself, 0x4D68C0)
+#pragma auto_inline on
 #include <string.h>
 #include "conversations.h"
 // ahead of what brings in handlingMgr.h, as the original's .bss has Camera.h's MIN_HORIZONTAL_ACCEL first (969a24)
@@ -61,6 +64,7 @@ UInt32 CPedToPlayerConversations::m_TimeOfLastPlayerConversation;
 bool CPedToPlayerConversations::m_bPositiveOpening;
 bool CPedToPlayerConversations::m_bPositiveReply;
 
+#pragma auto_inline off
 void CConversationNode::Clear()
 {
     m_Name[0] = '\0';
@@ -80,6 +84,7 @@ void CConversationNode::ClearRecursively()
     }
     Clear();
 }
+#pragma auto_inline on
 
 void CConversationForPed::Clear(bool bDontClearNodes)
 {

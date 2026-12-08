@@ -180,7 +180,7 @@ glabel ProcessTrainCrossingBehaviour__7CObjectFv
     /* B46E8 001B4568 7B006410 */  beq        $v1, $a0, .L001B4758
     /* B46EC 001B456C 00000000 */   nop
     /* B46F0 001B4570 1400028E */  lw         $v0, 0x14($s0)
-    /* B46F4 001B4574 FEEC140C */  jal        func_0053B3F8
+    /* B46F4 001B4574 FEEC140C */  jal        acosf
     /* B46F8 001B4578 28004CC4 */   lwc1      $f12, 0x28($v0)
     /* B46FC 001B457C 3D010292 */  lbu        $v0, 0x13D($s0)
     /* B4700 001B4580 3C170200 */  dsll32     $v0, $v0, 28

@@ -303,8 +303,8 @@ void CInformGroupEvent::Flush()
 void CInformGroupEvent::Set(CPed *pPed, CPedGroup *pGroup, CEvent *pEvent, const int iTime)
 {
     m_pPedWhoInformed = pPed;
-    if (pPed)
-        REGREF(pPed, (CEntity **)&m_pPedWhoInformed);
+    if (m_pPedWhoInformed)  // PS2: the member is read back (3deab8)
+        REGREF(m_pPedWhoInformed, (CEntity **)&m_pPedWhoInformed);
     m_pPedWhoInformedGroup = pGroup;
     m_pEvent = pEvent;
     m_informTime = CTimer::GetTimeInMilliseconds() + iTime;

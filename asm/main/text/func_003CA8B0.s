@@ -169,7 +169,7 @@ glabel func_003CA8B0
     /* 2CAC7C 003CAAFC 54004CC4 */  lwc1       $f12, 0x54($v0)
     /* 2CAC80 003CAB00 0800428C */  lw         $v0, 0x8($v0)
     /* 2CAC84 003CAB04 0C004FC4 */  lwc1       $f15, 0xC($v0)
-    /* 2CAC88 003CAB08 E43C0F0C */  jal        func_003CF390
+    /* 2CAC88 003CAB08 E43C0F0C */  jal        ProcessRenderInfo__15FxInfoManager_cFffffUcP12RenderInfo_t
     /* 2CAC8C 003CAB0C 430B0046 */   div.s     $f13, $f1, $f0
     /* 2CAC90 003CAB10 C301A227 */  addiu      $v0, $sp, 0x1C3
     /* 2CAC94 003CAB14 00004280 */  lb         $v0, 0x0($v0)

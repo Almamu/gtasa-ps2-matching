@@ -250,7 +250,7 @@ glabel RestorePlayerStuffDuringResurrection__10CGameLogicFP10CPlayerPed7CVectorf
     /* 1A2414 002A2294 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A2418 002A2298 2401130C */  jal        SetTextureAndModel__15CPedClothesDescFUiUii
     /* 1A241C 002A229C 11000724 */   addiu     $a3, $zero, 0x11
-    /* 1A2420 002A22A0 E403130C */  jal        func_004C0F90
+    /* 1A2420 002A22A0 E403130C */  jal        RebuildPlayer__8CClothesFP10CPlayerPed
     /* 1A2424 002A22A4 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A2428 002A22A8 03000010 */  b          .L002A22B8
     /* 1A242C 002A22AC 00000000 */   nop

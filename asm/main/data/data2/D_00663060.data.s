@@ -9,6 +9,6 @@ nonmatching D_00663060
 dlabel D_00663060
     /* 5631E0 00663060 00000000 */ .word 0x00000000
     /* 5631E4 00663064 00000000 */ .word 0x00000000
-    /* 5631E8 00663068 10365800 */ .word func_00583610
-    /* 5631EC 0066306C 20385800 */ .word func_00583820
+    /* 5631E8 00663068 10365800 */ .word UpdateParameters__23CAECollisionAudioEntityFP8CAESounds
+    /* 5631EC 0066306C 20385800 */ .word VirtualChannelSoundAllocated__23CAECollisionAudioEntityFsP8CAESound
 enddlabel D_00663060

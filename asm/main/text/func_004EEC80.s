@@ -17,9 +17,9 @@ glabel func_004EEC80
     /* 3EEE10 004EEC90 2D888000 */  daddu      $s1, $a0, $zero
     /* 3EEE14 004EEC94 0C002012 */  beqz       $s1, .L004EECC8
     /* 3EEE18 004EEC98 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3EEE1C 004EEC9C 6600023C */  lui        $v0, %hi(D_00662DB0)
+    /* 3EEE1C 004EEC9C 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexSmartFleePoint)
     /* 3EEE20 004EECA0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3EEE24 004EECA4 B02D4224 */  addiu      $v0, $v0, %lo(D_00662DB0)
+    /* 3EEE24 004EECA4 B02D4224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexSmartFleePoint)
     /* 3EEE28 004EECA8 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 3EEE2C 004EECAC 000022AE */   sw        $v0, 0x0($s1)
     /* 3EEE30 004EECB0 3C141000 */  dsll32     $v0, $s0, 16

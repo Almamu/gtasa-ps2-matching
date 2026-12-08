@@ -58,7 +58,7 @@ glabel func_0088E990
     /* 10C4 0088EA44 C01A8527 */  addiu      $a1, $gp, %gp_rel(D_0066CCB0)
     /* 10C8 0088EA48 C043C624 */  addiu      $a2, $a2, %lo(D_008943C0)
     /* 10CC 0088EA4C 803DE724 */  addiu      $a3, $a3, %lo(D_00893D80)
-    /* 10D0 0088EA50 BC2C040C */  jal        func_0010B2F0
+    /* 10D0 0088EA50 BC2C040C */  jal        CreateAssociations__20CAnimBlendAssocGroupFPCcPCcPCci
     /* 10D4 0088EA54 20000824 */   addiu     $t0, $zero, 0x20
     /* 10D8 0088EA58 441D0B0C */  jal        func_002C7510
     /* 10DC 0088EA5C 00000000 */   nop

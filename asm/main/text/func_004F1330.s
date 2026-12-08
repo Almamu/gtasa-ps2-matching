@@ -27,9 +27,9 @@ glabel func_004F1330
     /* 3F14E8 004F1368 24007192 */  lbu        $s1, 0x24($s3)
     /* 3F14EC 004F136C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3F14F0 004F1370 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3F14F4 004F1374 6600023C */  lui        $v0, %hi(D_00662DB0)
+    /* 3F14F4 004F1374 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexSmartFleePoint)
     /* 3F14F8 004F1378 07000324 */  addiu      $v1, $zero, 0x7
-    /* 3F14FC 004F137C B02D4224 */  addiu      $v0, $v0, %lo(D_00662DB0)
+    /* 3F14FC 004F137C B02D4224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexSmartFleePoint)
     /* 3F1500 004F1380 000042AE */  sw         $v0, 0x0($s2)
     /* 3F1504 004F1384 180062C6 */  lwc1       $f2, 0x18($s3)
     /* 3F1508 004F1388 FFFF0224 */  addiu      $v0, $zero, -0x1

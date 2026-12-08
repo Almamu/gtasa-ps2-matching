@@ -10,5 +10,5 @@ dlabel __vt__22CAETwinLoopSoundEntity
     /* 5631A0 00663020 00000000 */ .word 0x00000000
     /* 5631A4 00663024 00000000 */ .word 0x00000000
     /* 5631A8 00663028 30CF5600 */ .word UpdateParameters__22CAETwinLoopSoundEntityFP8CAESounds
-    /* 5631AC 0066302C 60D05600 */ .word func_0056D060
+    /* 5631AC 0066302C 60D05600 */ .word VirtualChannelSoundAllocated__22CAETwinLoopSoundEntityFsP8CAESound
 enddlabel __vt__22CAETwinLoopSoundEntity

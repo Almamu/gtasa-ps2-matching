@@ -328,14 +328,18 @@ void CAECollisionAudioEntity::Service()
         if (m_CollisionSoundList[CollisionIndex].SoundStatus == COLLISION_SOUND_LOOPING &&
             CurrentTimeMs >= m_CollisionSoundList[CollisionIndex].LoopStopTimeMs)
         {
+            // the PS2 frees the virtual channel of a sound it hasn't got yet (0x5834D8)
             if (m_CollisionSoundList[CollisionIndex].pSound)
                 m_CollisionSoundList[CollisionIndex].pSound->StopSoundAndForget();
+            else if (m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel >= 0)
+                AESoundManager.CancelVirtualChannelSound(m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel);
 
             m_CollisionSoundList[CollisionIndex].pEntityA = NULL;
             m_CollisionSoundList[CollisionIndex].pEntityB = NULL;
             m_CollisionSoundList[CollisionIndex].SurfaceA = AE_SURFACE_TYPE_LAST;
             m_CollisionSoundList[CollisionIndex].SurfaceB = AE_SURFACE_TYPE_LAST;
             m_CollisionSoundList[CollisionIndex].pSound = NULL;
+            m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel = -1;
 
             m_CollisionSoundList[CollisionIndex].SoundStatus = COLLISION_SOUND_INACTIVE;
 
@@ -350,14 +354,18 @@ void CAECollisionAudioEntity::Reset()
     {
         if (m_CollisionSoundList[CollisionIndex].SoundStatus == COLLISION_SOUND_LOOPING)
         {
+            // the PS2 frees the virtual channel of a sound it hasn't got yet (0x5834D8)
             if (m_CollisionSoundList[CollisionIndex].pSound)
                 m_CollisionSoundList[CollisionIndex].pSound->StopSoundAndForget();
+            else if (m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel >= 0)
+                AESoundManager.CancelVirtualChannelSound(m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel);
 
             m_CollisionSoundList[CollisionIndex].pEntityA = NULL;
             m_CollisionSoundList[CollisionIndex].pEntityB = NULL;
             m_CollisionSoundList[CollisionIndex].SurfaceA = AE_SURFACE_TYPE_LAST;
             m_CollisionSoundList[CollisionIndex].SurfaceB = AE_SURFACE_TYPE_LAST;
             m_CollisionSoundList[CollisionIndex].pSound = NULL;
+            m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel = -1;
 
             m_CollisionSoundList[CollisionIndex].SoundStatus = COLLISION_SOUND_INACTIVE;
 
@@ -405,6 +413,7 @@ void CAECollisionAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
                     m_CollisionSoundList[CollisionIndex].SurfaceA = AE_SURFACE_TYPE_LAST;
                     m_CollisionSoundList[CollisionIndex].SurfaceB = AE_SURFACE_TYPE_LAST;
                     m_CollisionSoundList[CollisionIndex].pSound = NULL;
+                    m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel = -1;
 
                     m_CollisionSoundList[CollisionIndex].SoundStatus = COLLISION_SOUND_INACTIVE;
 
@@ -414,6 +423,36 @@ void CAECollisionAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
             }
         }
         break;
+    }
+}
+
+// PS2 only (0x583820): the entry waiting for the channel takes its sound, or is freed when there's none
+void CAECollisionAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    for (int CollisionIndex = 0; CollisionIndex < COLLISION_SOUND_LIST_SIZE; CollisionIndex++)
+    {
+        if (m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel == VirtualChannel)
+        {
+            if (pSound)
+            {
+                m_CollisionSoundList[CollisionIndex].pSound = pSound;
+                m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel = -1;
+            }
+            else
+            {
+                m_CollisionSoundList[CollisionIndex].pEntityA = NULL;
+                m_CollisionSoundList[CollisionIndex].pEntityB = NULL;
+                m_CollisionSoundList[CollisionIndex].SurfaceA = AE_SURFACE_TYPE_LAST;
+                m_CollisionSoundList[CollisionIndex].SurfaceB = AE_SURFACE_TYPE_LAST;
+                m_CollisionSoundList[CollisionIndex].pSound = NULL;
+                m_CollisionSoundList[CollisionIndex].nPS2VirtualChannel = -1;
+
+                m_CollisionSoundList[CollisionIndex].SoundStatus = COLLISION_SOUND_INACTIVE;
+
+                m_nActiveCollisionSounds--;
+            }
+            return;
+        }
     }
 }
 

@@ -54,7 +54,7 @@ glabel func_0010CAC0
   .L0010CB50:
     /* CCD0 0010CB50 0400028E */  lw         $v0, 0x4($s0)
     /* CCD4 0010CB54 01000524 */  addiu      $a1, $zero, 0x1
-    /* CCD8 0010CB58 782E040C */  jal        func_0010B9E0
+    /* CCD8 0010CB58 782E040C */  jal        GetDataSize__18CAnimBlendSequenceFb
     /* CCDC 0010CB5C 21205100 */   addu      $a0, $v0, $s1
     /* CCE0 0010CB60 21986202 */  addu       $s3, $s3, $v0
     /* CCE4 0010CB64 01005226 */  addiu      $s2, $s2, 0x1
@@ -80,7 +80,7 @@ glabel func_0010CAC0
     /* CD2C 0010CBAC 21205100 */   addu      $a0, $v0, $s1
     /* CD30 0010CBB0 0400028E */  lw         $v0, 0x4($s0)
     /* CD34 0010CBB4 01000524 */  addiu      $a1, $zero, 0x1
-    /* CD38 0010CBB8 782E040C */  jal        func_0010B9E0
+    /* CD38 0010CBB8 782E040C */  jal        GetDataSize__18CAnimBlendSequenceFb
     /* CD3C 0010CBBC 21205100 */   addu      $a0, $v0, $s1
     /* CD40 0010CBC0 21986202 */  addu       $s3, $s3, $v0
     /* CD44 0010CBC4 01005226 */  addiu      $s2, $s2, 0x1

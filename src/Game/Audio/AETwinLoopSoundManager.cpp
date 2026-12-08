@@ -27,6 +27,8 @@ void CAETwinLoopSoundEntity::Initialise(Int16 BankSlotID, Int16 FirstSoundID, In
     m_nSecondLength = -1;
     m_pFirstSoundPtr = NULL;
     m_pSecondSoundPtr = NULL;
+    m_nPS2Unknown1 = -1;  // the PS2's clears its two halves too (0x56CF14)
+    m_nPS2Unknown2 = -1;
 
     m_StartPercentFirst = StartPercentFirst;
     m_StartPercentSecond = StartPercentSecond;
@@ -45,16 +47,27 @@ void CAETwinLoopSoundEntity::StopSound()
 
 void CAETwinLoopSoundEntity::StopSoundAndForget()
 {
+    // the PS2's frees the halves' virtual channels when there's no sound (0x56D0E0)
     if (m_pFirstSoundPtr)
     {
         m_pFirstSoundPtr->StopSoundAndForget();
         m_pFirstSoundPtr = NULL;
+    }
+    else if (m_nPS2Unknown1 != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2Unknown1);
+        m_nPS2Unknown1 = -1;
     }
 
     if (m_pSecondSoundPtr)
     {
         m_pSecondSoundPtr->StopSoundAndForget();
         m_pSecondSoundPtr = NULL;
+    }
+    else if (m_nPS2Unknown2 != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2Unknown2);
+        m_nPS2Unknown2 = -1;
     }
 
     m_bCurrentlyInUse = false;
@@ -148,23 +161,38 @@ CAETwinLoopSoundEntity::~CAETwinLoopSoundEntity()
 
 void CAETwinLoopSoundEntity::SwapSounds()
 {
-    if (m_pFirstSoundPtr && m_pSecondSoundPtr)
-    {
-        if (m_bPlayingFirst)
-        {
-            m_pSecondSoundPtr->SetEmittedVolume(m_pFirstSoundPtr->GetEmittedVolume());
-            m_pFirstSoundPtr->SetEmittedVolume(AE_VOLUME_SILENT);
-            m_bPlayingFirst = false;
-        }
-        else
-        {
-            m_pFirstSoundPtr->SetEmittedVolume(m_pSecondSoundPtr->GetEmittedVolume());
-            m_pSecondSoundPtr->SetEmittedVolume(AE_VOLUME_SILENT);
-            m_bPlayingFirst = true;
-        }
+    // the PS2's returns early (0x56CFC8)
+    if (!m_pFirstSoundPtr || !m_pSecondSoundPtr)
+        return;
 
-        m_SwapTime =
-            CTimer::GetCurrentTimeInPauseMode() + CAEAudioUtility::GetRandomNumberInRange(m_MinSwapTime, m_MaxSwapTime);
+    if (m_bPlayingFirst)
+    {
+        m_pSecondSoundPtr->SetEmittedVolume(m_pFirstSoundPtr->GetEmittedVolume());
+        m_pFirstSoundPtr->SetEmittedVolume(AE_VOLUME_SILENT);
+        m_bPlayingFirst = false;
+    }
+    else
+    {
+        m_pFirstSoundPtr->SetEmittedVolume(m_pSecondSoundPtr->GetEmittedVolume());
+        m_pSecondSoundPtr->SetEmittedVolume(AE_VOLUME_SILENT);
+        m_bPlayingFirst = true;
+    }
+
+    m_SwapTime =
+        CTimer::GetCurrentTimeInPauseMode() + CAEAudioUtility::GetRandomNumberInRange(m_MinSwapTime, m_MaxSwapTime);
+}
+
+void CAETwinLoopSoundEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
+{
+    if (m_nPS2Unknown1 == VirtualChannel)
+    {
+        m_pFirstSoundPtr = pSound;
+        m_nPS2Unknown1 = -1;
+    }
+    else if (m_nPS2Unknown2 == VirtualChannel)
+    {
+        m_pSecondSoundPtr = pSound;
+        m_nPS2Unknown2 = -1;
     }
 }
 

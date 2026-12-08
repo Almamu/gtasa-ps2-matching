@@ -69,10 +69,11 @@ bool CPedPlacement::FindZCoorForPed(CVector *pCoors)
     if (MaxZ > PED_PLACEMENT_GROUND_MIN_Z)
     {
         pCoors->z = MaxZ + 1.0f;
-        return true;
     }
+    else
+        return false;  // PS2: the true return comes last (2b2d18)
 
-    return false;
+    return true;
 }
 
 CEntity *CPedPlacement::IsPositionClearOfCars(const CPed *pPed)

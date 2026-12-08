@@ -51,7 +51,7 @@ glabel func_008917A0
     /* 3EB8 00891838 2A44150C */  jal        sscanf
     /* 3EBC 0089183C C800AB27 */   addiu     $t3, $sp, 0xC8
     /* 3EC0 00891840 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 3EC4 00891844 1048150C */  jal        func_00552040
+    /* 3EC4 00891844 1048150C */  jal        strrchr
     /* 3EC8 00891848 22000524 */   addiu     $a1, $zero, 0x22
     /* 3ECC 0089184C 04004010 */  beqz       $v0, .L00891860
     /* 3ED0 00891850 00000000 */   nop

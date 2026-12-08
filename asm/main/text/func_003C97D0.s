@@ -431,7 +431,7 @@ glabel func_003C97D0
     /* 2C9F80 003C9E00 D400A2E7 */  swc1       $f2, 0xD4($sp)
     /* 2C9F84 003C9E04 D000A0E7 */  swc1       $f0, 0xD0($sp)
     /* 2C9F88 003C9E08 4409448C */  lw         $a0, 0x944($v0)
-    /* 2C9F8C 003C9E0C 2C32090C */  jal        func_0024C8B0
+    /* 2C9F8C 003C9E0C 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 2C9F90 003C9E10 01000724 */   addiu     $a3, $zero, 0x1
     /* 2C9F94 003C9E14 00000000 */  nop
   .L003C9E18:

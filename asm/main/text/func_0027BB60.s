@@ -174,7 +174,7 @@ glabel func_0027BB60
     /* 17BF2C 0027BDAC 000042AE */  sw         $v0, 0x0($s2)
     /* 17BF30 0027BDB0 E4EF090C */  jal        UpdateWantedLevel__7CWantedFv
     /* 17BF34 0027BDB4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 17BF38 0027BDB8 488B0A0C */  jal        func_002A2D20
+    /* 17BF38 0027BDB8 488B0A0C */  jal        SetPlayerWantedLevelForForbiddenTerritories__10CGameLogicFb
     /* 17BF3C 0027BDBC 01000424 */   addiu     $a0, $zero, 0x1
     /* 17BF40 0027BDC0 03000010 */  b          .L0027BDD0
     /* 17BF44 0027BDC4 00000000 */   nop

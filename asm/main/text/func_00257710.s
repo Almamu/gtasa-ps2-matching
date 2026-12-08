@@ -255,7 +255,7 @@ glabel ApplySpringDampening__9CPhysicalFffR7CVectorR7CVectorR7CVector
     /* 157C2C 00257AAC 02A00046 */  mul.s      $f0, $f20, $f0
     /* 157C30 00257AB0 C800A2E7 */  swc1       $f2, 0xC8($sp)
     /* 157C34 00257AB4 C400A1E7 */  swc1       $f1, 0xC4($sp)
-    /* 157C38 00257AB8 2C32090C */  jal        func_0024C8B0
+    /* 157C38 00257AB8 2C32090C */  jal        ApplyForce__9CPhysicalF7CVector7CVectorb
     /* 157C3C 00257ABC C000A0E7 */   swc1      $f0, 0xC0($sp)
     /* 157C40 00257AC0 4000BFDF */  ld         $ra, 0x40($sp)
     /* 157C44 00257AC4 0800B6C7 */  lwc1       $f22, 0x8($sp)

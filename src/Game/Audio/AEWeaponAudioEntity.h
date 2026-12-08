@@ -21,7 +21,9 @@ class CAEWeaponAudioEntity : public CAEAudioEntity
     UInt32 m_nLastFireExtFireTimeMs;  // 0x8c
     UInt32 m_nLastMiniGunFireTimeMs;  // 0x90
     UInt32 m_nLastChainsawEventTimeMs;  // 0x94
-    UInt32 m_nLastGunFireTimeMs;  // 0x98
+    // PC's m_nLastGunFireTimeMs isn't on the PS2 (PlayGunSounds has no 25 ms gap): its 0x98 is the idle gas loop's
+    // virtual channel (name unknown), which StopFlameThrowerIdleGasLoop (0x596880) frees when there's no sound
+    Int16 m_nPS2FlameThrowerIdleGasLoopChannel;  // 0x98
     CAESound *m_pFlameThrowerIdleGasLoopSound;  // 0x9c
 public:
     // PC's stores come in this order in all three copies (CAEWeaponAudioEntity's, CAEPedWeaponAudioEntity's and
@@ -37,7 +39,6 @@ public:
         m_bMiniGunSpinActive = false;
         m_bMiniGunFireActive = false;
         m_nLastChainsawEventTimeMs = 0;
-        m_nLastGunFireTimeMs = 0;
     }
     // Declared as libGTASA's DWARF (AEWeaponAudioEntity.h:52) and Android have it. With the implicit one, its first user
     // is CAEGlobalWeaponAudioEntity's in-class destructor, which then waits for it (cl 13 makes a compiler-generated

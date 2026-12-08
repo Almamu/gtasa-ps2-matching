@@ -37,7 +37,7 @@ glabel func_0059F8B0
     /* 49FA90 0059F910 0400448C */  lw         $a0, 0x4($v0)
     /* 49FA94 0059F914 10DC8527 */  addiu      $a1, $gp, %gp_rel(D_00668E00)
     /* 49FA98 0059F918 18DC8627 */  addiu      $a2, $gp, %gp_rel(D_00668E08)
-    /* 49FA9C 0059F91C 4001130C */  jal        func_004C0500
+    /* 49FA9C 0059F91C 4001130C */  jal        SetTextureAndModel__15CPedClothesDescFPCcPCci
     /* 49FAA0 0059F920 2D380000 */   daddu     $a3, $zero, $zero
     /* 49FAA4 0059F924 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FAA8 0059F928 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -47,7 +47,7 @@ glabel func_0059F8B0
     /* 49FAB8 0059F938 6500053C */  lui        $a1, %hi(D_0064A9F0)
     /* 49FABC 0059F93C F0A9A524 */  addiu      $a1, $a1, %lo(D_0064A9F0)
     /* 49FAC0 0059F940 20DC8627 */  addiu      $a2, $gp, %gp_rel(D_00668E10)
-    /* 49FAC4 0059F944 4001130C */  jal        func_004C0500
+    /* 49FAC4 0059F944 4001130C */  jal        SetTextureAndModel__15CPedClothesDescFPCcPCci
     /* 49FAC8 0059F948 02000724 */   addiu     $a3, $zero, 0x2
     /* 49FACC 0059F94C 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FAD0 0059F950 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -57,7 +57,7 @@ glabel func_0059F8B0
     /* 49FAE0 0059F960 6500053C */  lui        $a1, %hi(D_0064AA00)
     /* 49FAE4 0059F964 00AAA524 */  addiu      $a1, $a1, %lo(D_0064AA00)
     /* 49FAE8 0059F968 28DC8627 */  addiu      $a2, $gp, %gp_rel(D_00668E18)
-    /* 49FAEC 0059F96C 4001130C */  jal        func_004C0500
+    /* 49FAEC 0059F96C 4001130C */  jal        SetTextureAndModel__15CPedClothesDescFPCcPCci
     /* 49FAF0 0059F970 03000724 */   addiu     $a3, $zero, 0x3
     /* 49FAF4 0059F974 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FAF8 0059F978 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -67,7 +67,7 @@ glabel func_0059F8B0
     /* 49FB08 0059F988 6500063C */  lui        $a2, %hi(D_0064AA10)
     /* 49FB0C 0059F98C 30DC8527 */  addiu      $a1, $gp, %gp_rel(D_00668E20)
     /* 49FB10 0059F990 10AAC624 */  addiu      $a2, $a2, %lo(D_0064AA10)
-    /* 49FB14 0059F994 4001130C */  jal        func_004C0500
+    /* 49FB14 0059F994 4001130C */  jal        SetTextureAndModel__15CPedClothesDescFPCcPCci
     /* 49FB18 0059F998 0F000724 */   addiu     $a3, $zero, 0xF
     /* 49FB1C 0059F99C 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FB20 0059F9A0 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -77,7 +77,7 @@ glabel func_0059F8B0
     /* 49FB30 0059F9B0 6500053C */  lui        $a1, %hi(D_0064AA20)
     /* 49FB34 0059F9B4 20AAA524 */  addiu      $a1, $a1, %lo(D_0064AA20)
     /* 49FB38 0059F9B8 38DC8627 */  addiu      $a2, $gp, %gp_rel(D_00668E28)
-    /* 49FB3C 0059F9BC 4001130C */  jal        func_004C0500
+    /* 49FB3C 0059F9BC 4001130C */  jal        SetTextureAndModel__15CPedClothesDescFPCcPCci
     /* 49FB40 0059F9C0 01000724 */   addiu     $a3, $zero, 0x1
     /* 49FB44 0059F9C4 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FB48 0059F9C8 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -87,7 +87,7 @@ glabel func_0059F8B0
     /* 49FB58 0059F9D8 46000424 */   addiu     $a0, $zero, 0x46
     /* 49FB5C 0059F9DC 4C90090C */  jal        FindPlayerPed__Fi
     /* 49FB60 0059F9E0 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* 49FB64 0059F9E4 E403130C */  jal        func_004C0F90
+    /* 49FB64 0059F9E4 E403130C */  jal        RebuildPlayer__8CClothesFP10CPlayerPed
     /* 49FB68 0059F9E8 2D204000 */   daddu     $a0, $v0, $zero
     /* 49FB6C 0059F9EC 46000424 */  addiu      $a0, $zero, 0x46
   .L0059F9F0:

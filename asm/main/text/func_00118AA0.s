@@ -2291,7 +2291,7 @@ glabel func_00118AA0
     /* 1AE24 0011ACA4 1402A38F */  lw         $v1, 0x214($sp)
     /* 1AE28 0011ACA8 4B006010 */  beqz       $v1, .L0011ADD8
     /* 1AE2C 0011ACAC 00000000 */   nop
-    /* 1AE30 0011ACB0 4401848F */  lw         $a0, %gp_rel(D_0066B334)($gp)
+    /* 1AE30 0011ACB0 4401848F */  lw         $a0, %gp_rel(pEmptyBunchList__8CShadows)($gp)
     /* 1AE34 0011ACB4 B2008010 */  beqz       $a0, .L0011AF80
     /* 1AE38 0011ACB8 004F053C */   lui       $a1, (0x4F000000 >> 16)
     /* 1AE3C 0011ACBC 5400888C */  lw         $t0, 0x54($a0)
@@ -2301,7 +2301,7 @@ glabel func_00118AA0
     /* 1AE4C 0011ACCC 2D180000 */  daddu      $v1, $zero, $zero
     /* 1AE50 0011ACD0 1402A58F */  lw         $a1, 0x214($sp)
     /* 1AE54 0011ACD4 0080073C */  lui        $a3, (0x80000000 >> 16)
-    /* 1AE58 0011ACD8 440188AF */  sw         $t0, %gp_rel(D_0066B334)($gp)
+    /* 1AE58 0011ACD8 440188AF */  sw         $t0, %gp_rel(pEmptyBunchList__8CShadows)($gp)
     /* 1AE5C 0011ACDC 0000A58C */  lw         $a1, 0x0($a1)
     /* 1AE60 0011ACE0 540085AC */  sw         $a1, 0x54($a0)
     /* 1AE64 0011ACE4 1402A58F */  lw         $a1, 0x214($sp)

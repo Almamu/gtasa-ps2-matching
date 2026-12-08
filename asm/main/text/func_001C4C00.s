@@ -145,7 +145,7 @@ glabel func_001C4C00
     /* C4F74 001C4DF4 6F00043C */  lui        $a0, %hi(D_006F4BC0)
     /* C4F78 001C4DF8 2D284000 */  daddu      $a1, $v0, $zero
     /* C4F7C 001C4DFC C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
-    /* C4F80 001C4E00 48D5070C */  jal        func_001F5520
+    /* C4F80 001C4E00 48D5070C */  jal        AddEntityToList__15CMissionCleanupFiUc
     /* C4F84 001C4E04 01000624 */   addiu     $a2, $zero, 0x1
   .L001C4E08:
     /* C4F88 001C4E08 9D000010 */  b          .L001C5080
@@ -297,7 +297,7 @@ glabel func_001C4C00
     /* C51A4 001C5024 6F00043C */  lui        $a0, %hi(D_006F4BC0)
     /* C51A8 001C5028 2D284000 */  daddu      $a1, $v0, $zero
     /* C51AC 001C502C C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
-    /* C51B0 001C5030 48D5070C */  jal        func_001F5520
+    /* C51B0 001C5030 48D5070C */  jal        AddEntityToList__15CMissionCleanupFiUc
     /* C51B4 001C5034 01000624 */   addiu     $a2, $zero, 0x1
   .L001C5038:
     /* C51B8 001C5038 D005038E */  lw         $v1, 0x5D0($s0)

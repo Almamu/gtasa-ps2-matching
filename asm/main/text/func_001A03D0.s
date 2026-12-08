@@ -16,7 +16,7 @@ glabel func_001A03D0
     /* A055C 001A03DC 0000B07F */  sq         $s0, 0x0($sp)
     /* A0560 001A03E0 2D888000 */  daddu      $s1, $a0, $zero
     /* A0564 001A03E4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* A0568 001A03E8 443F060C */  jal        func_0018FD10
+    /* A0568 001A03E8 443F060C */  jal        __ct__4CPedFUi
     /* A056C 001A03EC 2D280000 */   daddu     $a1, $zero, $zero
     /* A0570 001A03F0 6600033C */  lui        $v1, %hi(D_0065BEB0)
     /* A0574 001A03F4 C0101000 */  sll        $v0, $s0, 3

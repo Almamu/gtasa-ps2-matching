@@ -149,7 +149,7 @@ public:
             m_flags &= ~MI_OWNS_COLMODEL;
     }
     bool HasColModel() { return m_pColModel != NULL; }
-    bool DoesItOwnTheColModel() { return (m_flags & MI_OWNS_COLMODEL) ? true : false; }
+    bool DoesItOwnTheColModel() { return m_flags & MI_OWNS_COLMODEL; }  // no ?: on the PS2 (CColStore::RemoveCol 0x39f580 tests the bit)
     CColModel &GetColModel() { return *m_pColModel; }
     // Android's body (the DWARF's BaseModelInfo.h:122). Through CModelInfo::GetBoundingBox(int), streaming.cpp gives the
     // copies of that (4082f0) and of this (406e00), so ColStore.cpp's 410330 is GetColModel and carctrl.cpp's 424200

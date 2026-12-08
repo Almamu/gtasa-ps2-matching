@@ -84,7 +84,7 @@ glabel func_00407320
     /* 3075A8 00407428 B804428E */  lw         $v0, 0x4B8($s2)
     /* 3075AC 0040742C 1C00648E */  lw         $a0, 0x1C($s3)
     /* 3075B0 00407430 7000468C */  lw         $a2, 0x70($v0)
-    /* 3075B4 00407434 F077060C */  jal        func_0019DFC0
+    /* 3075B4 00407434 F077060C */  jal        GetTransformedBonePosition__4CPedFR5RwV3dUib
     /* 3075B8 00407438 2D380000 */   daddu     $a3, $zero, $zero
     /* 3075BC 0040743C 12000010 */  b          .L00407488
     /* 3075C0 00407440 2D204002 */   daddu     $a0, $s2, $zero

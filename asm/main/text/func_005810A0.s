@@ -10,7 +10,7 @@
 nonmatching func_005810A0, 0x8
 
 glabel func_005810A0
-    /* 481220 005810A0 4C701508 */  j          func_0055C130
+    /* 481220 005810A0 4C701508 */  j          IsRadioTuneSoundActive__22CAEFrontendAudioEntityFv
     /* 481224 005810A4 B4008424 */   addiu     $a0, $a0, 0xB4
 endlabel func_005810A0
     /* 481228 005810A8 00000000 */  nop

@@ -25,8 +25,8 @@ glabel func_00501630
     /* 4017E0 00501660 2D280002 */  daddu      $a1, $s0, $zero
     /* 4017E4 00501664 30CB040C */  jal        func_00132CC0
     /* 4017E8 00501668 2D804000 */   daddu     $s0, $v0, $zero
-    /* 4017EC 0050166C 7000063C */  lui        $a2, %hi(D_006FD1F0)
-    /* 4017F0 00501670 F0D1C624 */  addiu      $a2, $a2, %lo(D_006FD1F0)
+    /* 4017EC 0050166C 7000063C */  lui        $a2, %hi(ScriptConnectLodsObjects__11CTheScripts)
+    /* 4017F0 00501670 F0D1C624 */  addiu      $a2, $a2, %lo(ScriptConnectLodsObjects__11CTheScripts)
     /* 4017F4 00501674 2D202002 */  daddu      $a0, $s1, $zero
   .L00501678:
     /* 4017F8 00501678 0000C58C */  lw         $a1, 0x0($a2)
@@ -47,9 +47,9 @@ glabel func_00501630
     /* 40182C 005016AC 0800C624 */   addiu     $a2, $a2, 0x8
     /* 401830 005016B0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 401834 005016B4 0A002312 */  beq        $s1, $v1, .L005016E0
-    /* 401838 005016B8 7000033C */   lui       $v1, %hi(D_006FD1F0)
+    /* 401838 005016B8 7000033C */   lui       $v1, %hi(ScriptConnectLodsObjects__11CTheScripts)
     /* 40183C 005016BC C0281100 */  sll        $a1, $s1, 3
-    /* 401840 005016C0 F0D16324 */  addiu      $v1, $v1, %lo(D_006FD1F0)
+    /* 401840 005016C0 F0D16324 */  addiu      $v1, $v1, %lo(ScriptConnectLodsObjects__11CTheScripts)
     /* 401844 005016C4 21206500 */  addu       $a0, $v1, $a1
     /* 401848 005016C8 7000033C */  lui        $v1, %hi(D_006FD1F4)
     /* 40184C 005016CC 000090AC */  sw         $s0, 0x0($a0)

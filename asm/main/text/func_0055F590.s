@@ -130,7 +130,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F8B8 0055F738 2D284002 */   daddu     $a1, $s2, $zero
     /* 45F8BC 0055F73C 06004014 */  bnez       $v0, .L0055F758
     /* 45F8C0 0055F740 2D208002 */   daddu     $a0, $s4, $zero
-    /* 45F8C4 0055F744 1C8B150C */  jal        func_00562C70
+    /* 45F8C4 0055F744 1C8B150C */  jal        IsGlobalContextImportantForInterupting__23CAEPedSpeechAudioEntityFs
     /* 45F8C8 0055F748 2D284002 */   daddu     $a1, $s2, $zero
     /* 45F8CC 0055F74C 2A004010 */  beqz       $v0, .L0055F7F8
     /* 45F8D0 0055F750 00000000 */   nop
@@ -155,7 +155,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45F918 0055F798 40190300 */  sll        $v1, $v1, 5
     /* 45F91C 0055F79C 21104300 */  addu       $v0, $v0, $v1
     /* 45F920 0055F7A0 18004584 */  lh         $a1, 0x18($v0)
-    /* 45F924 0055F7A4 1C8B150C */  jal        func_00562C70
+    /* 45F924 0055F7A4 1C8B150C */  jal        IsGlobalContextImportantForInterupting__23CAEPedSpeechAudioEntityFs
     /* 45F928 0055F7A8 2D208002 */   daddu     $a0, $s4, $zero
     /* 45F92C 0055F7AC 0E004010 */  beqz       $v0, .L0055F7E8
     /* 45F930 0055F7B0 00000000 */   nop
@@ -315,7 +315,7 @@ glabel AddSayEvent__23CAEPedSpeechAudioEntityFisUifUcUcUc
     /* 45FB5C 0055F9DC 00000000 */   nop
     /* 45FB60 0055F9E0 2409908F */  lw         $s0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 45FB64 0055F9E4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 45FB68 0055F9E8 788D150C */  jal        func_005635E0
+    /* 45FB68 0055F9E8 788D150C */  jal        GetNextPlayTime__23CAEPedSpeechAudioEntityFs
     /* 45FB6C 0055F9EC 2D284002 */   daddu     $a1, $s2, $zero
     /* 45FB70 0055F9F0 2B080202 */  sltu       $at, $s0, $v0
     /* 45FB74 0055F9F4 04002010 */  beqz       $at, .L0055FA08

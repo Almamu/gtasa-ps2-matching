@@ -3081,14 +3081,12 @@ void CPedIntelligence::ClearTasks(const bool bClearMainTask, const bool bClearSe
             if (i == TASK_SECONDARY_FACIAL_COMPLEX)
                 continue;
 
+            // PS2: the task is tested again for the leisurely abort (481ef8)
             CTask *pTask = m_taskManager.GetTaskSecondary(i);
-            if (pTask)
-            {
-                if (pTask->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_URGENT, NULL))
-                    m_taskManager.SetTaskSecondary(NULL, i);
-                else
-                    pTask->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_LEISURE, NULL);
-            }
+            if (pTask && pTask->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_URGENT, NULL))
+                m_taskManager.SetTaskSecondary(NULL, i);
+            else if (pTask)
+                pTask->MakeAbortable(m_pPed, CTask::ABORT_PRIORITY_LEISURE, NULL);
         }
     }
 }

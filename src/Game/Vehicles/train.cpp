@@ -147,8 +147,8 @@ CTrain::CTrain(int nModelIndex, UInt8 CreatedBy)
     m_nTrainFlags.bAtStation = false;
     m_nTrainFlags.bPassengersCanBoard = false;
     m_nTrainFlags.bMissionTrain = false;
+    m_nTrainFlags.bDerailed = false;  // stored ahead of bStopForStations on the PS2 (0x2b47e8)
     m_nTrainFlags.bStopForStations = true;
-    m_nTrainFlags.bDerailed = false;
     m_nTrainFlags.bIsForcedToSlowDown = true;
     m_nTrainFlags.bHasPassengerCarriages = false;
 

@@ -1056,7 +1056,7 @@ glabel Update__11CBulletInfoFv
     /* 2E154 0012DFD4 00000000 */   nop
   .L0012DFD8:
     /* 2E158 0012DFD8 5C01A48F */  lw         $a0, 0x15C($sp)
-    /* 2E15C 0012DFDC 54850C0C */  jal        func_00321550
+    /* 2E15C 0012DFDC 54850C0C */  jal        WasGlassHitByBullet__6CGlassFP7CEntity7CVector
     /* 2E160 0012DFE0 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 2E164 0012DFE4 00000000 */  nop
   .L0012DFE8:

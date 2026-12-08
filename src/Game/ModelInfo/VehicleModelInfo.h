@@ -442,7 +442,7 @@ public:
     // Android's declarations (VehicleModelInfo.h:298), with no body there either
     void SetFlag(int32);
     void ClearFlag(int32);
-    bool GetFlag(int32 flag) { return (m_flags & (1 << flag)) ? true : false; }
+    bool GetFlag(int32 flag) { return m_flags & (1 << flag); }
     void SetComponentRulesMask(uint32 rules) { m_compRules = rules; }
     // GetClump is CClumpModelInfo's only, as in Android and the DWARF (4c73a0 is its copy, in this unit's range)
     bool IsCompDamageModelAvailable(uint32 nCompIndex)

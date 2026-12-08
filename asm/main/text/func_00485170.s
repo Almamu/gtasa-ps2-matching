@@ -292,7 +292,7 @@ glabel func_00485170
     /* 38573C 004855BC FF000724 */  addiu      $a3, $zero, 0xFF
     /* 385740 004855C0 C8000824 */  addiu      $t0, $zero, 0xC8
     /* 385744 004855C4 2D480000 */  daddu      $t1, $zero, $zero
-    /* 385748 004855C8 584D040C */  jal        func_00113560
+    /* 385748 004855C8 584D040C */  jal        AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
     /* 38574C 004855CC 2D500000 */   daddu     $t2, $zero, $zero
     /* 385750 004855D0 1D000010 */  b          .L00485648
     /* 385754 004855D4 00000000 */   nop
@@ -322,7 +322,7 @@ glabel func_00485170
     /* 3857B0 00485630 FF000724 */  addiu      $a3, $zero, 0xFF
     /* 3857B4 00485634 C8000824 */  addiu      $t0, $zero, 0xC8
     /* 3857B8 00485638 2D480000 */  daddu      $t1, $zero, $zero
-    /* 3857BC 0048563C 584D040C */  jal        func_00113560
+    /* 3857BC 0048563C 584D040C */  jal        AddPermanentShadow__8CShadowsFUcP9RwTextureP7CVectorffffsUcUcUcfUif
     /* 3857C0 00485640 2D500000 */   daddu     $t2, $zero, $zero
     /* 3857C4 00485644 00000000 */  nop
   .L00485648:

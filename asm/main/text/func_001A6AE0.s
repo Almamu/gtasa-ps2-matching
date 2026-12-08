@@ -81,7 +81,7 @@ glabel func_001A6AE0
     /* A6D5C 001A6BDC 10270524 */  addiu      $a1, $zero, 0x2710
     /* A6D60 001A6BE0 01000624 */  addiu      $a2, $zero, 0x1
     /* A6D64 001A6BE4 2D388000 */  daddu      $a3, $a0, $zero
-    /* A6D68 001A6BE8 4C85150C */  jal        func_00561530
+    /* A6D68 001A6BE8 4C85150C */  jal        SetCJMood__23CAEPedSpeechAudioEntityFsUisss
     /* A6D6C 001A6BEC 2D408000 */   daddu     $t0, $a0, $zero
     /* A6D70 001A6BF0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* A6D74 001A6BF4 2D204002 */  daddu      $a0, $s2, $zero

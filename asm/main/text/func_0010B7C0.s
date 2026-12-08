@@ -44,7 +44,7 @@ glabel func_0010B7C0
   .L0010B830:
     /* B9B0 0010B830 0B000012 */  beqz       $s0, .L0010B860
     /* B9B4 0010B834 00000000 */   nop
-    /* B9B8 0010B838 E81D040C */  jal        func_001077A0
+    /* B9B8 0010B838 E81D040C */  jal        UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
     /* B9BC 0010B83C 0C00048E */   lw        $a0, 0xC($s0)
     /* B9C0 0010B840 C005040C */  jal        __nw__FUi
     /* B9C4 0010B844 3C000424 */   addiu     $a0, $zero, 0x3C

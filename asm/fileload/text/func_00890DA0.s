@@ -677,7 +677,7 @@ glabel func_00890DA0
     /* 3DD8 00891758 807C4224 */  addiu      $v0, $v0, %lo(D_00897C80)
     /* 3DDC 0089175C 2D200002 */  daddu      $a0, $s0, $zero
     /* 3DE0 00891760 21304300 */  addu       $a2, $v0, $v1
-    /* 3DE4 00891764 1C70130C */  jal        func_004DC070
+    /* 3DE4 00891764 1C70130C */  jal        SetupRelatedIpls__9CIplStoreFPCciPP7CEntity
     /* 3DE8 00891768 2D282002 */   daddu     $a1, $s1, $zero
     /* 3DEC 0089176C 104A220C */  jal        func_00892840
     /* 3DF0 00891770 2D204000 */   daddu     $a0, $v0, $zero

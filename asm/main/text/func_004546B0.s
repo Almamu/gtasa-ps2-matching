@@ -141,7 +141,7 @@ glabel func_004546B0
     /* 354A10 00454890 2D204002 */   daddu     $a0, $s2, $zero
     /* 354A14 00454894 2D204002 */  daddu      $a0, $s2, $zero
     /* 354A18 00454898 2D282002 */  daddu      $a1, $s1, $zero
-    /* 354A1C 0045489C 0C50110C */  jal        func_00454030
+    /* 354A1C 0045489C 0C50110C */  jal        CalcGoToTaskType__27CTaskComplexFollowNodeRouteFP4CPedi
     /* 354A20 004548A0 2D304000 */   daddu     $a2, $v0, $zero
     /* 354A24 004548A4 2D204002 */  daddu      $a0, $s2, $zero
   .L004548A8:
@@ -168,7 +168,7 @@ glabel func_004546B0
     /* 354A74 004548F4 2D204002 */   daddu     $a0, $s2, $zero
     /* 354A78 004548F8 2D204002 */  daddu      $a0, $s2, $zero
     /* 354A7C 004548FC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 354A80 00454900 0C50110C */  jal        func_00454030
+    /* 354A80 00454900 0C50110C */  jal        CalcGoToTaskType__27CTaskComplexFollowNodeRouteFP4CPedi
     /* 354A84 00454904 2D304000 */   daddu     $a2, $v0, $zero
     /* 354A88 00454908 2D204002 */  daddu      $a0, $s2, $zero
   .L0045490C:
@@ -229,7 +229,7 @@ glabel func_004546B0
     /* 354B58 004549D8 2D204002 */   daddu     $a0, $s2, $zero
     /* 354B5C 004549DC 2D204002 */  daddu      $a0, $s2, $zero
     /* 354B60 004549E0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 354B64 004549E4 0C50110C */  jal        func_00454030
+    /* 354B64 004549E4 0C50110C */  jal        CalcGoToTaskType__27CTaskComplexFollowNodeRouteFP4CPedi
     /* 354B68 004549E8 2D304000 */   daddu     $a2, $v0, $zero
     /* 354B6C 004549EC 2D204002 */  daddu      $a0, $s2, $zero
   .L004549F0:

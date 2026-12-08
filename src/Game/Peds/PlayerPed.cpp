@@ -110,7 +110,7 @@ CPlayerPed::CPlayerPed(int32 nPlayerInfoIndex, bool bForReplay)
     m_pPlayerData->AllocateData();
 
     SetModelIndex(0);
-    SetInitialState(bForReplay);
+    SetInitialState();
 
     SetWeaponLockOnTarget(NULL);
 
@@ -215,7 +215,7 @@ void CPlayerPed::ReactivatePlayerPed(int32 nPlayerNum)
     CWorld::Add(CWorld::Players[nPlayerNum].pPed);
 }
 
-void CPlayerPed::SetInitialState(bool bReplay)
+void CPlayerPed::SetInitialState()
 {
     CMBlur::ClearDrunkBlur();
     CTimer::SetTimeScale(1.0f);
@@ -259,8 +259,7 @@ void CPlayerPed::SetInitialState(bool bReplay)
 
     m_pPedIntelligence->AddTaskSecondaryFacialComplex(new CTaskComplexFacial());
 
-    if (!bReplay)
-        TellGroupToStartFollowingPlayer(true, false, true);
+    TellGroupToStartFollowingPlayer(true, false, true);
 
     if (GetPlayerData())
         GetPlayerData()->SetInitialState();

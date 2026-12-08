@@ -858,7 +858,7 @@ void CPedGroupIntelligence::SetTask(CPed *pPed, const CTask &Task, CPedTaskPair 
                 p[i].m_pTask = Task.Clone();
                 p[i].m_iSlot = iSlot;
             }
-            return;
+            break;  // PS2: (4902c4 b to the epilogue, no return block)
         }
     }
 }
@@ -951,11 +951,11 @@ bool CPedGroupIntelligence::ReportFinishedTask(const CPed *pPed, const CTask &fi
     {
         b = ReportFinishedTask(pPed, finishedTask, m_pedTaskPairs);
     }
+    // PS2: tested before each (4904c8 bnez)
     if (!b)
-    {
         ReportFinishedTask(pPed, finishedTask, m_secondaryPedTaskPairs);
+    if (!b)
         ReportFinishedTask(pPed, finishedTask, m_defaultPedTaskPairs);
-    }
     return b;
 }
 

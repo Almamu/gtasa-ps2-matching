@@ -54,10 +54,10 @@ glabel func_0049D820
     /* 39DA40 0049D8C0 7F0A0010 */  b          .L004A02C0
     /* 39DA44 0049D8C4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049D8C8
-    /* 39DA48 0049D8C8 F4DD070C */  jal        func_001F77D0
+    /* 39DA48 0049D8C8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39DA4C 0049D8CC 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39DA50 0049D8D0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39DA54 0049D8D4 B0E0348C */  lw         $s4, %lo(D_006FE0B0)($at)
+    /* 39DA50 0049D8D0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39DA54 0049D8D4 B0E0348C */  lw         $s4, %lo(ScriptParams)($at)
     /* 39DA58 0049D8D8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39DA5C 0049D8DC B4E0338C */  lw         $s3, %lo(D_006FE0B4)($at)
     /* 39DA60 0049D8E0 A4F20F0C */  jal        __nw__5CTaskFUi
@@ -91,10 +91,10 @@ glabel func_0049D820
     /* 39DAC8 0049D948 5D0A0010 */  b          .L004A02C0
     /* 39DACC 0049D94C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049D950
-    /* 39DAD0 0049D950 F4DD070C */  jal        func_001F77D0
+    /* 39DAD0 0049D950 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39DAD4 0049D954 09000524 */   addiu     $a1, $zero, 0x9
-    /* 39DAD8 0049D958 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39DADC 0049D95C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39DAD8 0049D958 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39DADC 0049D95C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39DAE0 0049D960 ECFE070C */  jal        func_001FFBB0
     /* 39DAE4 0049D964 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 39DAE8 0049D968 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -142,11 +142,11 @@ glabel func_0049D820
     /* 39DB90 0049DA10 2D100000 */   daddu     $v0, $zero, $zero
     /* 39DB94 0049DA14 00000000 */  nop
   jlabel .L0049DA18
-    /* 39DB98 0049DA18 F4DD070C */  jal        func_001F77D0
+    /* 39DB98 0049DA18 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39DB9C 0049DA1C 05000524 */   addiu     $a1, $zero, 0x5
-    /* 39DBA0 0049DA20 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39DBA0 0049DA20 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39DBA4 0049DA24 4940023C */  lui        $v0, (0x40490FDB >> 16)
-    /* 39DBA8 0049DA28 B0E0338C */  lw         $s3, %lo(D_006FE0B0)($at)
+    /* 39DBA8 0049DA28 B0E0338C */  lw         $s3, %lo(ScriptParams)($at)
     /* 39DBAC 0049DA2C DB0F4234 */  ori        $v0, $v0, (0x40490FDB & 0xFFFF)
     /* 39DBB0 0049DA30 00108244 */  mtc1       $v0, $f2
     /* 39DBB4 0049DA34 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
@@ -240,11 +240,11 @@ glabel func_0049D820
     /* 39DD08 0049DB88 F802A3AF */   sw        $v1, 0x2F8($sp)
     /* 39DD0C 0049DB8C 00000000 */  nop
   jlabel .L0049DB90
-    /* 39DD10 0049DB90 F4DD070C */  jal        func_001F77D0
+    /* 39DD10 0049DB90 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39DD14 0049DB94 05000524 */   addiu     $a1, $zero, 0x5
-    /* 39DD18 0049DB98 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39DD18 0049DB98 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39DD1C 0049DB9C FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 39DD20 0049DBA0 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39DD20 0049DBA0 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39DD24 0049DBA4 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39DD28 0049DBA8 B4E036C4 */  lwc1       $f22, %lo(D_006FE0B4)($at)
     /* 39DD2C 0049DBAC 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -352,23 +352,23 @@ glabel func_0049D820
     /* 39DEA0 0049DD20 67090010 */  b          .L004A02C0
     /* 39DEA4 0049DD24 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049DD28
-    /* 39DEA8 0049DD28 F4DD070C */  jal        func_001F77D0
+    /* 39DEA8 0049DD28 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39DEAC 0049DD2C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39DEB0 0049DD30 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39DEB4 0049DD34 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39DEB0 0049DD30 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39DEB4 0049DD34 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39DEB8 0049DD38 DCFE070C */  jal        func_001FFB70
     /* 39DEBC 0049DD3C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39DEC0 0049DD40 2D980000 */  daddu      $s3, $zero, $zero
     /* 39DEC4 0049DD44 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39DEC8 0049DD48 381E0C0C */  jal        func_003078E0
+    /* 39DEC8 0049DD48 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39DECC 0049DD4C 2D286002 */   daddu     $a1, $s3, $zero
     /* 39DED0 0049DD50 5B090010 */  b          .L004A02C0
     /* 39DED4 0049DD54 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049DD58
-    /* 39DED8 0049DD58 F4DD070C */  jal        func_001F77D0
+    /* 39DED8 0049DD58 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39DEDC 0049DD5C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39DEE0 0049DD60 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39DEE4 0049DD64 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39DEE0 0049DD60 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39DEE4 0049DD64 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39DEE8 0049DD68 ECFE070C */  jal        func_001FFBB0
     /* 39DEEC 0049DD6C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 39DEF0 0049DD70 2D884000 */  daddu      $s1, $v0, $zero
@@ -396,10 +396,10 @@ glabel func_0049D820
     /* 39DF40 0049DDC0 3F090010 */  b          .L004A02C0
     /* 39DF44 0049DDC4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049DDC8
-    /* 39DF48 0049DDC8 F4DD070C */  jal        func_001F77D0
+    /* 39DF48 0049DDC8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39DF4C 0049DDCC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39DF50 0049DDD0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39DF54 0049DDD4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39DF50 0049DDD0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39DF54 0049DDD4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39DF58 0049DDD8 ECFE070C */  jal        func_001FFBB0
     /* 39DF5C 0049DDDC 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 39DF60 0049DDE0 2D884000 */  daddu      $s1, $v0, $zero
@@ -440,23 +440,23 @@ glabel func_0049D820
   .L0049DE60:
     /* 39DFE0 0049DE60 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 39DFE4 0049DE64 4803A0C7 */  lwc1       $f0, 0x348($sp)
-    /* 39DFE8 0049DE68 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39DFE8 0049DE68 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39DFEC 0049DE6C 00088244 */  mtc1       $v0, $f1
     /* 39DFF0 0049DE70 2D204002 */  daddu      $a0, $s2, $zero
     /* 39DFF4 0049DE74 01000524 */  addiu      $a1, $zero, 0x1
     /* 39DFF8 0049DE78 02000146 */  mul.s      $f0, $f0, $f1
     /* 39DFFC 0049DE7C 4803A0E7 */  swc1       $f0, 0x348($sp)
     /* 39E000 0049DE80 4803A28F */  lw         $v0, 0x348($sp)
-    /* 39E004 0049DE84 48DF070C */  jal        func_001F7D20
-    /* 39E008 0049DE88 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39E004 0049DE84 48DF070C */  jal        StoreParameters__14CRunningScriptFs
+    /* 39E008 0049DE88 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
     /* 39E00C 0049DE8C 0C090010 */  b          .L004A02C0
     /* 39E010 0049DE90 2D100000 */   daddu     $v0, $zero, $zero
     /* 39E014 0049DE94 00000000 */  nop
   jlabel .L0049DE98
-    /* 39E018 0049DE98 F4DD070C */  jal        func_001F77D0
+    /* 39E018 0049DE98 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E01C 0049DE9C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39E020 0049DEA0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E024 0049DEA4 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E020 0049DEA0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E024 0049DEA4 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E028 0049DEA8 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E02C 0049DEAC 08000524 */   addiu     $a1, $zero, 0x8
     /* 39E030 0049DEB0 2D804000 */  daddu      $s0, $v0, $zero
@@ -486,10 +486,10 @@ glabel func_0049D820
     /* 39E088 0049DF08 ED080010 */  b          .L004A02C0
     /* 39E08C 0049DF0C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049DF10
-    /* 39E090 0049DF10 F4DD070C */  jal        func_001F77D0
+    /* 39E090 0049DF10 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E094 0049DF14 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39E098 0049DF18 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E09C 0049DF1C B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E098 0049DF18 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E09C 0049DF1C B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E0A0 0049DF20 64F7110C */  jal        GetGrpDMName__29CDecisionMakerTypesFileLoaderFiPc
     /* 39E0A4 0049DF24 E000A527 */   addiu     $a1, $sp, 0xE0
     /* 39E0A8 0049DF28 A8DE070C */  jal        func_001F7AA0
@@ -504,29 +504,29 @@ glabel func_0049D820
     /* 39E0CC 0049DF4C 2D204000 */  daddu      $a0, $v0, $zero
     /* 39E0D0 0049DF50 F0550C0C */  jal        GetNewUniqueScriptThingIndex__11CTheScriptsFiUc
     /* 39E0D4 0049DF54 07000524 */   addiu     $a1, $zero, 0x7
-    /* 39E0D8 0049DF58 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E0D8 0049DF58 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E0DC 0049DF5C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39E0E0 0049DF60 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
-    /* 39E0E4 0049DF64 48DF070C */  jal        func_001F7D20
+    /* 39E0E0 0049DF60 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
+    /* 39E0E4 0049DF64 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39E0E8 0049DF68 01000524 */   addiu     $a1, $zero, 0x1
     /* 39E0EC 0049DF6C C6004292 */  lbu        $v0, 0xC6($s2)
     /* 39E0F0 0049DF70 07004010 */  beqz       $v0, .L0049DF90
     /* 39E0F4 0049DF74 00000000 */   nop
-    /* 39E0F8 0049DF78 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E0F8 0049DF78 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E0FC 0049DF7C 6F00043C */  lui        $a0, %hi(D_006F4BC0)
-    /* 39E100 0049DF80 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39E100 0049DF80 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39E104 0049DF84 C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
-    /* 39E108 0049DF88 48D5070C */  jal        func_001F5520
+    /* 39E108 0049DF88 48D5070C */  jal        AddEntityToList__15CMissionCleanupFiUc
     /* 39E10C 0049DF8C 09000624 */   addiu     $a2, $zero, 0x9
   .L0049DF90:
     /* 39E110 0049DF90 CB080010 */  b          .L004A02C0
     /* 39E114 0049DF94 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049DF98
-    /* 39E118 0049DF98 F4DD070C */  jal        func_001F77D0
+    /* 39E118 0049DF98 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E11C 0049DF9C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39E120 0049DFA0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E120 0049DFA0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E124 0049DFA4 7100033C */  lui        $v1, %hi(Players__6CWorld)
-    /* 39E128 0049DFA8 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39E128 0049DFA8 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39E12C 0049DFAC D0966324 */  addiu      $v1, $v1, %lo(Players__6CWorld)
     /* 39E130 0049DFB0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E134 0049DFB4 C0200500 */  sll        $a0, $a1, 3
@@ -551,11 +551,11 @@ glabel func_0049D820
     /* 39E178 0049DFF8 B1080010 */  b          .L004A02C0
     /* 39E17C 0049DFFC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049E000
-    /* 39E180 0049E000 F4DD070C */  jal        func_001F77D0
+    /* 39E180 0049E000 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E184 0049E004 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39E188 0049E008 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E188 0049E008 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E18C 0049E00C FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 39E190 0049E010 B0E0338C */  lw         $s3, %lo(D_006FE0B0)($at)
+    /* 39E190 0049E010 B0E0338C */  lw         $s3, %lo(ScriptParams)($at)
     /* 39E194 0049E014 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E198 0049E018 B4E0308C */  lw         $s0, %lo(D_006FE0B4)($at)
     /* 39E19C 0049E01C 0E000216 */  bne        $s0, $v0, .L0049E058
@@ -595,15 +595,15 @@ glabel func_0049D820
     /* 39E218 0049E098 2D100000 */   daddu     $v0, $zero, $zero
     /* 39E21C 0049E09C 00000000 */  nop
   jlabel .L0049E0A0
-    /* 39E220 0049E0A0 F4DD070C */  jal        func_001F77D0
+    /* 39E220 0049E0A0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E224 0049E0A4 08000524 */   addiu     $a1, $zero, 0x8
     /* 39E228 0049E0A8 A8DE070C */  jal        func_001F7AA0
     /* 39E22C 0049E0AC 2D204002 */   daddu     $a0, $s2, $zero
     /* 39E230 0049E0B0 2D204000 */  daddu      $a0, $v0, $zero
     /* 39E234 0049E0B4 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E238 0049E0B8 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39E23C 0049E0BC 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E240 0049E0C0 B0E02CC4 */  lwc1       $f12, %lo(D_006FE0B0)($at)
+    /* 39E23C 0049E0BC 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E240 0049E0C0 B0E02CC4 */  lwc1       $f12, %lo(ScriptParams)($at)
     /* 39E244 0049E0C4 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E248 0049E0C8 B4E02DC4 */  lwc1       $f13, %lo(D_006FE0B4)($at)
     /* 39E24C 0049E0CC 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -618,44 +618,44 @@ glabel func_0049D820
     /* 39E270 0049E0F0 C8E032C4 */  lwc1       $f18, %lo(D_006FE0C8)($at)
     /* 39E274 0049E0F4 7000013C */  lui        $at, %hi(D_006FE0CC)
     /* 39E278 0049E0F8 CCE033C4 */  lwc1       $f19, %lo(D_006FE0CC)($at)
-    /* 39E27C 0049E0FC 6065120C */  jal        func_00499580
+    /* 39E27C 0049E0FC 6065120C */  jal        AddScriptSearchLight__11CTheScriptsFfffP7CEntityfffff
     /* 39E280 0049E100 2D200000 */   daddu     $a0, $zero, $zero
-    /* 39E284 0049E104 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E288 0049E108 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
+    /* 39E284 0049E104 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E288 0049E108 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
     /* 39E28C 0049E10C C6004292 */  lbu        $v0, 0xC6($s2)
     /* 39E290 0049E110 07004010 */  beqz       $v0, .L0049E130
     /* 39E294 0049E114 00000000 */   nop
-    /* 39E298 0049E118 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E298 0049E118 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E29C 0049E11C 6F00043C */  lui        $a0, %hi(D_006F4BC0)
-    /* 39E2A0 0049E120 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39E2A0 0049E120 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39E2A4 0049E124 C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
-    /* 39E2A8 0049E128 48D5070C */  jal        func_001F5520
+    /* 39E2A8 0049E128 48D5070C */  jal        AddEntityToList__15CMissionCleanupFiUc
     /* 39E2AC 0049E12C 0B000624 */   addiu     $a2, $zero, 0xB
   .L0049E130:
     /* 39E2B0 0049E130 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39E2B4 0049E134 48DF070C */  jal        func_001F7D20
+    /* 39E2B4 0049E134 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39E2B8 0049E138 01000524 */   addiu     $a1, $zero, 0x1
     /* 39E2BC 0049E13C 60080010 */  b          .L004A02C0
     /* 39E2C0 0049E140 2D100000 */   daddu     $v0, $zero, $zero
     /* 39E2C4 0049E144 00000000 */  nop
   jlabel .L0049E148
-    /* 39E2C8 0049E148 F4DD070C */  jal        func_001F77D0
+    /* 39E2C8 0049E148 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E2CC 0049E14C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39E2D0 0049E150 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E2D4 0049E154 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E2D0 0049E150 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E2D4 0049E154 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E2D8 0049E158 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E2DC 0049E15C 02000524 */   addiu     $a1, $zero, 0x2
     /* 39E2E0 0049E160 0D004004 */  bltz       $v0, .L0049E198
     /* 39E2E4 0049E164 00000000 */   nop
-    /* 39E2E8 0049E168 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E2E8 0049E168 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E2EC 0049E16C 0C66120C */  jal        RemoveScriptSearchLight__11CTheScriptsFi
-    /* 39E2F0 0049E170 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
+    /* 39E2F0 0049E170 B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
     /* 39E2F4 0049E174 C6004292 */  lbu        $v0, 0xC6($s2)
     /* 39E2F8 0049E178 07004010 */  beqz       $v0, .L0049E198
     /* 39E2FC 0049E17C 00000000 */   nop
-    /* 39E300 0049E180 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E300 0049E180 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E304 0049E184 6F00043C */  lui        $a0, %hi(D_006F4BC0)
-    /* 39E308 0049E188 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39E308 0049E188 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39E30C 0049E18C C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
     /* 39E310 0049E190 60D5070C */  jal        func_001F5580
     /* 39E314 0049E194 0B000624 */   addiu     $a2, $zero, 0xB
@@ -663,11 +663,11 @@ glabel func_0049D820
     /* 39E318 0049E198 49080010 */  b          .L004A02C0
     /* 39E31C 0049E19C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049E1A0
-    /* 39E320 0049E1A0 F4DD070C */  jal        func_001F77D0
+    /* 39E320 0049E1A0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E324 0049E1A4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39E328 0049E1A8 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E328 0049E1A8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E32C 0049E1AC 02000524 */  addiu      $a1, $zero, 0x2
-    /* 39E330 0049E1B0 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E330 0049E1B0 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E334 0049E1B4 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E338 0049E1B8 2D980000 */   daddu     $s3, $zero, $zero
     /* 39E33C 0049E1BC 02004004 */  bltz       $v0, .L0049E1C8
@@ -675,16 +675,16 @@ glabel func_0049D820
     /* 39E344 0049E1C4 01001364 */  daddiu     $s3, $zero, 0x1
   .L0049E1C8:
     /* 39E348 0049E1C8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39E34C 0049E1CC 381E0C0C */  jal        func_003078E0
+    /* 39E34C 0049E1CC 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39E350 0049E1D0 2D286002 */   daddu     $a1, $s3, $zero
     /* 39E354 0049E1D4 3A080010 */  b          .L004A02C0
     /* 39E358 0049E1D8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39E35C 0049E1DC 00000000 */  nop
   jlabel .L0049E1E0
-    /* 39E360 0049E1E0 F4DD070C */  jal        func_001F77D0
+    /* 39E360 0049E1E0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E364 0049E1E4 08000524 */   addiu     $a1, $zero, 0x8
-    /* 39E368 0049E1E8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E36C 0049E1EC B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E368 0049E1E8 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E36C 0049E1EC B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E370 0049E1F0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E374 0049E1F4 B4E02CC4 */  lwc1       $f12, %lo(D_006FE0B4)($at)
     /* 39E378 0049E1F8 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -704,7 +704,7 @@ glabel func_0049D820
     /* 39E3B0 0049E230 2D100000 */   daddu     $v0, $zero, $zero
     /* 39E3B4 0049E234 00000000 */  nop
   jlabel .L0049E238
-    /* 39E3B8 0049E238 F4DD070C */  jal        func_001F77D0
+    /* 39E3B8 0049E238 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E3BC 0049E23C 05000524 */   addiu     $a1, $zero, 0x5
     /* 39E3C0 0049E240 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 39E3C4 0049E244 C0E034C4 */  lwc1       $f20, %lo(D_006FE0C0)($at)
@@ -714,8 +714,8 @@ glabel func_0049D820
     /* 39E3D4 0049E254 B8E036C4 */  lwc1       $f22, %lo(D_006FE0B8)($at)
     /* 39E3D8 0049E258 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E3DC 0049E25C B4E037C4 */  lwc1       $f23, %lo(D_006FE0B4)($at)
-    /* 39E3E0 0049E260 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E3E4 0049E264 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E3E0 0049E260 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E3E4 0049E264 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E3E8 0049E268 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E3EC 0049E26C 02000524 */   addiu     $a1, $zero, 0x2
     /* 39E3F0 0049E270 17004004 */  bltz       $v0, .L0049E2D0
@@ -747,7 +747,7 @@ glabel func_0049D820
     /* 39E450 0049E2D0 FB070010 */  b          .L004A02C0
     /* 39E454 0049E2D4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049E2D8
-    /* 39E458 0049E2D8 F4DD070C */  jal        func_001F77D0
+    /* 39E458 0049E2D8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E45C 0049E2DC 03000524 */   addiu     $a1, $zero, 0x3
     /* 39E460 0049E2E0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E464 0049E2E4 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
@@ -756,8 +756,8 @@ glabel func_0049D820
     /* 39E470 0049E2F0 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 39E474 0049E2F4 2D884000 */  daddu      $s1, $v0, $zero
     /* 39E478 0049E2F8 B8E034C4 */  lwc1       $f20, %lo(D_006FE0B8)($at)
-    /* 39E47C 0049E2FC 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E480 0049E300 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E47C 0049E2FC 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E480 0049E300 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E484 0049E304 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E488 0049E308 02000524 */   addiu     $a1, $zero, 0x2
     /* 39E48C 0049E30C 1A004004 */  bltz       $v0, .L0049E378
@@ -792,15 +792,15 @@ glabel func_0049D820
     /* 39E4F8 0049E378 D1070010 */  b          .L004A02C0
     /* 39E4FC 0049E37C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049E380
-    /* 39E500 0049E380 F4DD070C */  jal        func_001F77D0
+    /* 39E500 0049E380 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E504 0049E384 02000524 */   addiu     $a1, $zero, 0x2
     /* 39E508 0049E388 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E50C 0049E38C B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39E510 0049E390 ECFE070C */  jal        func_001FFBB0
     /* 39E514 0049E394 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
-    /* 39E518 0049E398 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E518 0049E398 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E51C 0049E39C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 39E520 0049E3A0 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E520 0049E3A0 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E524 0049E3A4 02000524 */  addiu      $a1, $zero, 0x2
     /* 39E528 0049E3A8 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E52C 0049E3AC 2D980000 */   daddu     $s3, $zero, $zero
@@ -840,7 +840,7 @@ glabel func_0049D820
     /* 39E5A4 0049E424 00000000 */  nop
   .L0049E428:
     /* 39E5A8 0049E428 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39E5AC 0049E42C 381E0C0C */  jal        func_003078E0
+    /* 39E5AC 0049E42C 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39E5B0 0049E430 2D286002 */   daddu     $a1, $s3, $zero
     /* 39E5B4 0049E434 A2070010 */  b          .L004A02C0
     /* 39E5B8 0049E438 2D100000 */   daddu     $v0, $zero, $zero
@@ -854,13 +854,13 @@ glabel func_0049D820
     /* 39E5D4 0049E454 00000000 */  nop
   .L0049E458:
     /* 39E5D8 0049E458 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39E5DC 0049E45C 381E0C0C */  jal        func_003078E0
+    /* 39E5DC 0049E45C 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39E5E0 0049E460 2D286002 */   daddu     $a1, $s3, $zero
     /* 39E5E4 0049E464 96070010 */  b          .L004A02C0
     /* 39E5E8 0049E468 2D100000 */   daddu     $v0, $zero, $zero
     /* 39E5EC 0049E46C 00000000 */  nop
   jlabel .L0049E470
-    /* 39E5F0 0049E470 F4DD070C */  jal        func_001F77D0
+    /* 39E5F0 0049E470 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E5F4 0049E474 04000524 */   addiu     $a1, $zero, 0x4
     /* 39E5F8 0049E478 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E5FC 0049E47C B4E036C4 */  lwc1       $f22, %lo(D_006FE0B4)($at)
@@ -883,8 +883,8 @@ glabel func_0049D820
     /* 39E640 0049E4C0 FC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFRC7CVectorff
     /* 39E644 0049E4C4 B002B4E7 */   swc1      $f20, 0x2B0($sp)
   .L0049E4C8:
-    /* 39E648 0049E4C8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E64C 0049E4CC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39E648 0049E4C8 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E64C 0049E4CC B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39E650 0049E4D0 2D204002 */  daddu      $a0, $s2, $zero
     /* 39E654 0049E4D4 2D304000 */  daddu      $a2, $v0, $zero
     /* 39E658 0049E4D8 18E9070C */  jal        func_001FA460
@@ -892,10 +892,10 @@ glabel func_0049D820
     /* 39E660 0049E4E0 77070010 */  b          .L004A02C0
     /* 39E664 0049E4E4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049E4E8
-    /* 39E668 0049E4E8 F4DD070C */  jal        func_001F77D0
+    /* 39E668 0049E4E8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E66C 0049E4EC 03000524 */   addiu     $a1, $zero, 0x3
-    /* 39E670 0049E4F0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E674 0049E4F4 B0E0338C */  lw         $s3, %lo(D_006FE0B0)($at)
+    /* 39E670 0049E4F0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E674 0049E4F4 B0E0338C */  lw         $s3, %lo(ScriptParams)($at)
     /* 39E678 0049E4F8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E67C 0049E4FC B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39E680 0049E500 0500A004 */  bltz       $a1, .L0049E518
@@ -933,11 +933,11 @@ glabel func_0049D820
     /* 39E6F8 0049E578 2D100000 */   daddu     $v0, $zero, $zero
     /* 39E6FC 0049E57C 00000000 */  nop
   jlabel .L0049E580
-    /* 39E700 0049E580 F4DD070C */  jal        func_001F77D0
+    /* 39E700 0049E580 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E704 0049E584 07000524 */   addiu     $a1, $zero, 0x7
-    /* 39E708 0049E588 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E708 0049E588 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E70C 0049E58C 3803A427 */  addiu      $a0, $sp, 0x338
-    /* 39E710 0049E590 B0E025C4 */  lwc1       $f5, %lo(D_006FE0B0)($at)
+    /* 39E710 0049E590 B0E025C4 */  lwc1       $f5, %lo(ScriptParams)($at)
     /* 39E714 0049E594 2803A527 */  addiu      $a1, $sp, 0x328
     /* 39E718 0049E598 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E71C 0049E59C B4E024C4 */  lwc1       $f4, %lo(D_006FE0B4)($at)
@@ -962,11 +962,11 @@ glabel func_0049D820
     /* 39E768 0049E5E8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39E76C 0049E5EC 00000000 */  nop
   jlabel .L0049E5F0
-    /* 39E770 0049E5F0 F4DD070C */  jal        func_001F77D0
+    /* 39E770 0049E5F0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E774 0049E5F4 0B000524 */   addiu     $a1, $zero, 0xB
-    /* 39E778 0049E5F8 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E778 0049E5F8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E77C 0049E5FC 3803A427 */  addiu      $a0, $sp, 0x338
-    /* 39E780 0049E600 B0E025C4 */  lwc1       $f5, %lo(D_006FE0B0)($at)
+    /* 39E780 0049E600 B0E025C4 */  lwc1       $f5, %lo(ScriptParams)($at)
     /* 39E784 0049E604 2803A527 */  addiu      $a1, $sp, 0x328
     /* 39E788 0049E608 2D580000 */  daddu      $t3, $zero, $zero
     /* 39E78C 0049E60C 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -1004,31 +1004,31 @@ glabel func_0049D820
     /* 39E80C 0049E68C 2B500200 */   sltu      $t2, $zero, $v0
     /* 39E810 0049E690 FF005330 */  andi       $s3, $v0, 0xFF
     /* 39E814 0049E694 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39E818 0049E698 381E0C0C */  jal        func_003078E0
+    /* 39E818 0049E698 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39E81C 0049E69C 2D286002 */   daddu     $a1, $s3, $zero
     /* 39E820 0049E6A0 07070010 */  b          .L004A02C0
     /* 39E824 0049E6A4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049E6A8
-    /* 39E828 0049E6A8 F4DD070C */  jal        func_001F77D0
+    /* 39E828 0049E6A8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E82C 0049E6AC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39E830 0049E6B0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E834 0049E6B4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39E830 0049E6B0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E834 0049E6B4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39E838 0049E6B8 DCFE070C */  jal        func_001FFB70
     /* 39E83C 0049E6BC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39E840 0049E6C0 2D804000 */  daddu      $s0, $v0, $zero
     /* 39E844 0049E6C4 7C77050C */  jal        func_0015DDF0
     /* 39E848 0049E6C8 2D200002 */   daddu     $a0, $s0, $zero
     /* 39E84C 0049E6CC 5803A0E7 */  swc1       $f0, 0x358($sp)
-    /* 39E850 0049E6D0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E850 0049E6D0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E854 0049E6D4 5803A28F */  lw         $v0, 0x358($sp)
     /* 39E858 0049E6D8 2D204002 */  daddu      $a0, $s2, $zero
     /* 39E85C 0049E6DC 01000524 */  addiu      $a1, $zero, 0x1
-    /* 39E860 0049E6E0 48DF070C */  jal        func_001F7D20
-    /* 39E864 0049E6E4 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39E860 0049E6E0 48DF070C */  jal        StoreParameters__14CRunningScriptFs
+    /* 39E864 0049E6E4 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
     /* 39E868 0049E6E8 F5060010 */  b          .L004A02C0
     /* 39E86C 0049E6EC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049E6F0
-    /* 39E870 0049E6F0 F4DD070C */  jal        func_001F77D0
+    /* 39E870 0049E6F0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E874 0049E6F4 03000524 */   addiu     $a1, $zero, 0x3
     /* 39E878 0049E6F8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E87C 0049E6FC B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
@@ -1037,8 +1037,8 @@ glabel func_0049D820
     /* 39E888 0049E708 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 39E88C 0049E70C 2D804000 */  daddu      $s0, $v0, $zero
     /* 39E890 0049E710 B8E034C4 */  lwc1       $f20, %lo(D_006FE0B8)($at)
-    /* 39E894 0049E714 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E898 0049E718 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E894 0049E714 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E898 0049E718 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E89C 0049E71C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E8A0 0049E720 02000524 */   addiu     $a1, $zero, 0x2
     /* 39E8A4 0049E724 1A004004 */  bltz       $v0, .L0049E790
@@ -1073,15 +1073,15 @@ glabel func_0049D820
     /* 39E910 0049E790 CB060010 */  b          .L004A02C0
     /* 39E914 0049E794 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049E798
-    /* 39E918 0049E798 F4DD070C */  jal        func_001F77D0
+    /* 39E918 0049E798 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E91C 0049E79C 02000524 */   addiu     $a1, $zero, 0x2
     /* 39E920 0049E7A0 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39E924 0049E7A4 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39E928 0049E7A8 DCFE070C */  jal        func_001FFB70
     /* 39E92C 0049E7AC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* 39E930 0049E7B0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39E930 0049E7B0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39E934 0049E7B4 2D804000 */  daddu      $s0, $v0, $zero
-    /* 39E938 0049E7B8 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39E938 0049E7B8 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39E93C 0049E7BC 02000524 */  addiu      $a1, $zero, 0x2
     /* 39E940 0049E7C0 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E944 0049E7C4 2D980000 */   daddu     $s3, $zero, $zero
@@ -1121,21 +1121,21 @@ glabel func_0049D820
     /* 39E9BC 0049E83C 00000000 */  nop
   .L0049E840:
     /* 39E9C0 0049E840 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39E9C4 0049E844 381E0C0C */  jal        func_003078E0
+    /* 39E9C4 0049E844 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39E9C8 0049E848 2D286002 */   daddu     $a1, $s3, $zero
     /* 39E9CC 0049E84C 9C060010 */  b          .L004A02C0
     /* 39E9D0 0049E850 2D100000 */   daddu     $v0, $zero, $zero
     /* 39E9D4 0049E854 00000000 */  nop
   jlabel .L0049E858
-    /* 39E9D8 0049E858 F4DD070C */  jal        func_001F77D0
+    /* 39E9D8 0049E858 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39E9DC 0049E85C 09000524 */   addiu     $a1, $zero, 0x9
     /* 39E9E0 0049E860 A8DE070C */  jal        func_001F7AA0
     /* 39E9E4 0049E864 2D204002 */   daddu     $a0, $s2, $zero
     /* 39E9E8 0049E868 2D204000 */  daddu      $a0, $v0, $zero
     /* 39E9EC 0049E86C 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39E9F0 0049E870 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39E9F4 0049E874 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39E9F8 0049E878 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39E9F4 0049E874 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39E9F8 0049E878 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39E9FC 0049E87C DCFE070C */  jal        func_001FFB70
     /* 39EA00 0049E880 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39EA04 0049E884 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -1155,32 +1155,32 @@ glabel func_0049D820
     /* 39EA3C 0049E8BC CCE032C4 */  lwc1       $f18, %lo(D_006FE0CC)($at)
     /* 39EA40 0049E8C0 7000013C */  lui        $at, %hi(D_006FE0D0)
     /* 39EA44 0049E8C4 D0E033C4 */  lwc1       $f19, %lo(D_006FE0D0)($at)
-    /* 39EA48 0049E8C8 6065120C */  jal        func_00499580
+    /* 39EA48 0049E8C8 6065120C */  jal        AddScriptSearchLight__11CTheScriptsFfffP7CEntityfffff
     /* 39EA4C 0049E8CC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 39EA50 0049E8D0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EA54 0049E8D4 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
+    /* 39EA50 0049E8D0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EA54 0049E8D4 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
     /* 39EA58 0049E8D8 C6004292 */  lbu        $v0, 0xC6($s2)
     /* 39EA5C 0049E8DC 08004010 */  beqz       $v0, .L0049E900
     /* 39EA60 0049E8E0 00000000 */   nop
-    /* 39EA64 0049E8E4 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39EA64 0049E8E4 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39EA68 0049E8E8 6F00043C */  lui        $a0, %hi(D_006F4BC0)
-    /* 39EA6C 0049E8EC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39EA6C 0049E8EC B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39EA70 0049E8F0 C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
-    /* 39EA74 0049E8F4 48D5070C */  jal        func_001F5520
+    /* 39EA74 0049E8F4 48D5070C */  jal        AddEntityToList__15CMissionCleanupFiUc
     /* 39EA78 0049E8F8 0B000624 */   addiu     $a2, $zero, 0xB
     /* 39EA7C 0049E8FC 00000000 */  nop
   .L0049E900:
     /* 39EA80 0049E900 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39EA84 0049E904 48DF070C */  jal        func_001F7D20
+    /* 39EA84 0049E904 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39EA88 0049E908 01000524 */   addiu     $a1, $zero, 0x1
     /* 39EA8C 0049E90C 6C060010 */  b          .L004A02C0
     /* 39EA90 0049E910 2D100000 */   daddu     $v0, $zero, $zero
     /* 39EA94 0049E914 00000000 */  nop
   jlabel .L0049E918
-    /* 39EA98 0049E918 F4DD070C */  jal        func_001F77D0
+    /* 39EA98 0049E918 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EA9C 0049E91C 0B000524 */   addiu     $a1, $zero, 0xB
-    /* 39EAA0 0049E920 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EAA4 0049E924 B0E0338C */  lw         $s3, %lo(D_006FE0B0)($at)
+    /* 39EAA0 0049E920 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EAA4 0049E924 B0E0338C */  lw         $s3, %lo(ScriptParams)($at)
     /* 39EAA8 0049E928 7000013C */  lui        $at, %hi(D_006FE0C4)
     /* 39EAAC 0049E92C C4E03BC4 */  lwc1       $f27, %lo(D_006FE0C4)($at)
     /* 39EAB0 0049E930 7000013C */  lui        $at, %hi(D_006FE0C8)
@@ -1239,7 +1239,7 @@ glabel func_0049D820
     /* 39EB78 0049E9F8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39EB7C 0049E9FC 00000000 */  nop
   jlabel .L0049EA00
-    /* 39EB80 0049EA00 F4DD070C */  jal        func_001F77D0
+    /* 39EB80 0049EA00 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EB84 0049EA04 04000524 */   addiu     $a1, $zero, 0x4
     /* 39EB88 0049EA08 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 39EB8C 0049EA0C 7C00043C */  lui        $a0, %hi(gFireManager)
@@ -1250,8 +1250,8 @@ glabel func_0049D820
     /* 39EBA0 0049EA20 B4E021C4 */  lwc1       $f1, %lo(D_006FE0B4)($at)
     /* 39EBA4 0049EA24 8002A0E7 */  swc1       $f0, 0x280($sp)
     /* 39EBA8 0049EA28 8002A0C7 */  lwc1       $f0, 0x280($sp)
-    /* 39EBAC 0049EA2C 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EBB0 0049EA30 B0E022C4 */  lwc1       $f2, %lo(D_006FE0B0)($at)
+    /* 39EBAC 0049EA2C 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EBB0 0049EA30 B0E022C4 */  lwc1       $f2, %lo(ScriptParams)($at)
     /* 39EBB4 0049EA34 7C02A1E7 */  swc1       $f1, 0x27C($sp)
     /* 39EBB8 0049EA38 7C02A1C7 */  lwc1       $f1, 0x27C($sp)
     /* 39EBBC 0049EA3C 4003A0E7 */  swc1       $f0, 0x340($sp)
@@ -1263,19 +1263,19 @@ glabel func_0049D820
     /* 39EBD4 0049EA54 06930046 */  mov.s      $f12, $f18
     /* 39EBD8 0049EA58 7C7D0A0C */  jal        GetNumFiresInRange__12CFireManagerFP7CVectorf
     /* 39EBDC 0049EA5C 3803A2E7 */   swc1      $f2, 0x338($sp)
-    /* 39EBE0 0049EA60 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39EBE0 0049EA60 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39EBE4 0049EA64 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39EBE8 0049EA68 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
-    /* 39EBEC 0049EA6C 48DF070C */  jal        func_001F7D20
+    /* 39EBE8 0049EA68 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
+    /* 39EBEC 0049EA6C 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39EBF0 0049EA70 01000524 */   addiu     $a1, $zero, 0x1
     /* 39EBF4 0049EA74 12060010 */  b          .L004A02C0
     /* 39EBF8 0049EA78 2D100000 */   daddu     $v0, $zero, $zero
     /* 39EBFC 0049EA7C 00000000 */  nop
   jlabel .L0049EA80
-    /* 39EC00 0049EA80 F4DD070C */  jal        func_001F77D0
+    /* 39EC00 0049EA80 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EC04 0049EA84 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39EC08 0049EA88 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EC0C 0049EA8C B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39EC08 0049EA88 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EC0C 0049EA8C B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39EC10 0049EA90 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39EC14 0049EA94 02000524 */   addiu     $a1, $zero, 0x2
     /* 39EC18 0049EA98 A8DE070C */  jal        func_001F7AA0
@@ -1283,9 +1283,9 @@ glabel func_0049D820
     /* 39EC20 0049EAA0 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EC24 0049EAA4 209F090C */  jal        func_00267C80
     /* 39EC28 0049EAA8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 39EC2C 0049EAAC 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39EC2C 0049EAAC 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39EC30 0049EAB0 06000424 */  addiu      $a0, $zero, 0x6
-    /* 39EC34 0049EAB4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39EC34 0049EAB4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39EC38 0049EAB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 39EC3C 0049EABC 03000724 */  addiu      $a3, $zero, 0x3
     /* 39EC40 0049EAC0 80AD090C */  jal        func_0026B600
@@ -1294,19 +1294,19 @@ glabel func_0049D820
     /* 39EC4C 0049EACC 03000524 */  addiu      $a1, $zero, 0x3
     /* 39EC50 0049EAD0 88AF090C */  jal        func_0026BE20
     /* 39EC54 0049EAD4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 39EC58 0049EAD8 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39EC58 0049EAD8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39EC5C 0049EADC 2D204002 */  daddu      $a0, $s2, $zero
     /* 39EC60 0049EAE0 01000524 */  addiu      $a1, $zero, 0x1
-    /* 39EC64 0049EAE4 48DF070C */  jal        func_001F7D20
-    /* 39EC68 0049EAE8 B0E030AC */   sw        $s0, %lo(D_006FE0B0)($at)
+    /* 39EC64 0049EAE4 48DF070C */  jal        StoreParameters__14CRunningScriptFs
+    /* 39EC68 0049EAE8 B0E030AC */   sw        $s0, %lo(ScriptParams)($at)
     /* 39EC6C 0049EAEC F4050010 */  b          .L004A02C0
     /* 39EC70 0049EAF0 2D100000 */   daddu     $v0, $zero, $zero
     /* 39EC74 0049EAF4 00000000 */  nop
   jlabel .L0049EAF8
-    /* 39EC78 0049EAF8 F4DD070C */  jal        func_001F77D0
+    /* 39EC78 0049EAF8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EC7C 0049EAFC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39EC80 0049EB00 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EC84 0049EB04 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39EC80 0049EB00 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EC84 0049EB04 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39EC88 0049EB08 DCFE070C */  jal        func_001FFB70
     /* 39EC8C 0049EB0C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39EC90 0049EB10 2D804000 */  daddu      $s0, $v0, $zero
@@ -1319,11 +1319,11 @@ glabel func_0049D820
     /* 39ECA8 0049EB28 E5050010 */  b          .L004A02C0
     /* 39ECAC 0049EB2C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049EB30
-    /* 39ECB0 0049EB30 F4DD070C */  jal        func_001F77D0
+    /* 39ECB0 0049EB30 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39ECB4 0049EB34 04000524 */   addiu     $a1, $zero, 0x4
-    /* 39ECB8 0049EB38 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39ECB8 0049EB38 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39ECBC 0049EB3C FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 39ECC0 0049EB40 B0E0338C */  lw         $s3, %lo(D_006FE0B0)($at)
+    /* 39ECC0 0049EB40 B0E0338C */  lw         $s3, %lo(ScriptParams)($at)
     /* 39ECC4 0049EB44 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39ECC8 0049EB48 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39ECCC 0049EB4C 0400A210 */  beq        $a1, $v0, .L0049EB60
@@ -1356,10 +1356,10 @@ glabel func_0049D820
     /* 39ED30 0049EBB0 2D100000 */   daddu     $v0, $zero, $zero
     /* 39ED34 0049EBB4 00000000 */  nop
   jlabel .L0049EBB8
-    /* 39ED38 0049EBB8 F4DD070C */  jal        func_001F77D0
+    /* 39ED38 0049EBB8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39ED3C 0049EBBC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39ED40 0049EBC0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39ED44 0049EBC4 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
+    /* 39ED40 0049EBC0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39ED44 0049EBC4 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 39ED48 0049EBC8 05004010 */  beqz       $v0, .L0049EBE0
     /* 39ED4C 0049EBCC 00000000 */   nop
     /* 39ED50 0049EBD0 01000224 */  addiu      $v0, $zero, 0x1
@@ -1373,10 +1373,10 @@ glabel func_0049D820
     /* 39ED68 0049EBE8 B5050010 */  b          .L004A02C0
     /* 39ED6C 0049EBEC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049EBF0
-    /* 39ED70 0049EBF0 F4DD070C */  jal        func_001F77D0
+    /* 39ED70 0049EBF0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39ED74 0049EBF4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39ED78 0049EBF8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39ED7C 0049EBFC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39ED78 0049EBF8 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39ED7C 0049EBFC B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39ED80 0049EC00 ECFE070C */  jal        func_001FFBB0
     /* 39ED84 0049EC04 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 39ED88 0049EC08 2D884000 */  daddu      $s1, $v0, $zero
@@ -1399,7 +1399,7 @@ glabel func_0049D820
     /* 39EDC8 0049EC48 9D050010 */  b          .L004A02C0
     /* 39EDCC 0049EC4C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049EC50
-    /* 39EDD0 0049EC50 F4DD070C */  jal        func_001F77D0
+    /* 39EDD0 0049EC50 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EDD4 0049EC54 07000524 */   addiu     $a1, $zero, 0x7
     /* 39EDD8 0049EC58 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39EDDC 0049EC5C B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
@@ -1426,8 +1426,8 @@ glabel func_0049D820
     /* 39EE30 0049ECB0 7000013C */  lui        $at, %hi(D_006FE0C8)
     /* 39EE34 0049ECB4 C8E034C4 */  lwc1       $f20, %lo(D_006FE0C8)($at)
     /* 39EE38 0049ECB8 46AB0046 */  mov.s      $f13, $f21
-    /* 39EE3C 0049ECBC 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EE40 0049ECC0 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39EE3C 0049ECBC 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EE40 0049ECC0 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39EE44 0049ECC4 8467120C */  jal        func_00499E10
     /* 39EE48 0049ECC8 86A30046 */   mov.s     $f14, $f20
     /* 39EE4C 0049ECCC 7C050010 */  b          .L004A02C0
@@ -1440,15 +1440,15 @@ glabel func_0049D820
     /* 39EE60 0049ECE0 77050010 */  b          .L004A02C0
     /* 39EE64 0049ECE4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049ECE8
-    /* 39EE68 0049ECE8 F4DD070C */  jal        func_001F77D0
+    /* 39EE68 0049ECE8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EE6C 0049ECEC 01000524 */   addiu     $a1, $zero, 0x1
     /* 39EE70 0049ECF0 73050010 */  b          .L004A02C0
     /* 39EE74 0049ECF4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049ECF8
-    /* 39EE78 0049ECF8 F4DD070C */  jal        func_001F77D0
+    /* 39EE78 0049ECF8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EE7C 0049ECFC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39EE80 0049ED00 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EE84 0049ED04 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
+    /* 39EE80 0049ED00 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EE84 0049ED04 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 39EE88 0049ED08 05004010 */  beqz       $v0, .L0049ED20
     /* 39EE8C 0049ED0C 00000000 */   nop
     /* 39EE90 0049ED10 01000224 */  addiu      $v0, $zero, 0x1
@@ -1462,7 +1462,7 @@ glabel func_0049D820
     /* 39EEA8 0049ED28 65050010 */  b          .L004A02C0
     /* 39EEAC 0049ED2C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049ED30
-    /* 39EEB0 0049ED30 C0E0070C */  jal        func_001F8300
+    /* 39EEB0 0049ED30 C0E0070C */  jal        GetPointerToScriptVariable__14CRunningScriptFUc
     /* 39EEB4 0049ED34 02000524 */   addiu     $a1, $zero, 0x2
     /* 39EEB8 0049ED38 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EEBC 0049ED3C 2D204002 */  daddu      $a0, $s2, $zero
@@ -1477,7 +1477,7 @@ glabel func_0049D820
     /* 39EEE0 0049ED60 2D100000 */   daddu     $v0, $zero, $zero
     /* 39EEE4 0049ED64 00000000 */  nop
   jlabel .L0049ED68
-    /* 39EEE8 0049ED68 C0E0070C */  jal        func_001F8300
+    /* 39EEE8 0049ED68 C0E0070C */  jal        GetPointerToScriptVariable__14CRunningScriptFUc
     /* 39EEEC 0049ED6C 01000524 */   addiu     $a1, $zero, 0x1
     /* 39EEF0 0049ED70 2D804000 */  daddu      $s0, $v0, $zero
     /* 39EEF4 0049ED74 2D204002 */  daddu      $a0, $s2, $zero
@@ -1492,7 +1492,7 @@ glabel func_0049D820
     /* 39EF18 0049ED98 2D100000 */   daddu     $v0, $zero, $zero
     /* 39EF1C 0049ED9C 00000000 */  nop
   jlabel .L0049EDA0
-    /* 39EF20 0049EDA0 F4DD070C */  jal        func_001F77D0
+    /* 39EF20 0049EDA0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EF24 0049EDA4 08000524 */   addiu     $a1, $zero, 0x8
     /* 39EF28 0049EDA8 A8DE070C */  jal        func_001F7AA0
     /* 39EF2C 0049EDAC 2D204002 */   daddu     $a0, $s2, $zero
@@ -1513,39 +1513,39 @@ glabel func_0049D820
     /* 39EF68 0049EDE8 C8E031C4 */  lwc1       $f17, %lo(D_006FE0C8)($at)
     /* 39EF6C 0049EDEC 7000013C */  lui        $at, %hi(D_006FE0CC)
     /* 39EF70 0049EDF0 CCE032C4 */  lwc1       $f18, %lo(D_006FE0CC)($at)
-    /* 39EF74 0049EDF4 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39EF74 0049EDF4 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39EF78 0049EDF8 286A120C */  jal        AddScriptCheckpoint__11CTheScriptsFfffffffi
-    /* 39EF7C 0049EDFC B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
-    /* 39EF80 0049EE00 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EF84 0049EE04 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
+    /* 39EF7C 0049EDFC B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
+    /* 39EF80 0049EE00 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EF84 0049EE04 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
     /* 39EF88 0049EE08 C6004292 */  lbu        $v0, 0xC6($s2)
     /* 39EF8C 0049EE0C 08004010 */  beqz       $v0, .L0049EE30
     /* 39EF90 0049EE10 00000000 */   nop
-    /* 39EF94 0049EE14 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39EF94 0049EE14 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39EF98 0049EE18 6F00043C */  lui        $a0, %hi(D_006F4BC0)
-    /* 39EF9C 0049EE1C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39EF9C 0049EE1C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39EFA0 0049EE20 C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
-    /* 39EFA4 0049EE24 48D5070C */  jal        func_001F5520
+    /* 39EFA4 0049EE24 48D5070C */  jal        AddEntityToList__15CMissionCleanupFiUc
     /* 39EFA8 0049EE28 0C000624 */   addiu     $a2, $zero, 0xC
     /* 39EFAC 0049EE2C 00000000 */  nop
   .L0049EE30:
     /* 39EFB0 0049EE30 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39EFB4 0049EE34 48DF070C */  jal        func_001F7D20
+    /* 39EFB4 0049EE34 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39EFB8 0049EE38 01000524 */   addiu     $a1, $zero, 0x1
     /* 39EFBC 0049EE3C 20050010 */  b          .L004A02C0
     /* 39EFC0 0049EE40 2D100000 */   daddu     $v0, $zero, $zero
     /* 39EFC4 0049EE44 00000000 */  nop
   jlabel .L0049EE48
-    /* 39EFC8 0049EE48 F4DD070C */  jal        func_001F77D0
+    /* 39EFC8 0049EE48 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39EFCC 0049EE4C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39EFD0 0049EE50 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EFD4 0049EE54 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39EFD0 0049EE50 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EFD4 0049EE54 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39EFD8 0049EE58 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39EFDC 0049EE5C 03000524 */   addiu     $a1, $zero, 0x3
     /* 39EFE0 0049EE60 29004004 */  bltz       $v0, .L0049EF08
     /* 39EFE4 0049EE64 00000000 */   nop
-    /* 39EFE8 0049EE68 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39EFEC 0049EE6C B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39EFE8 0049EE68 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39EFEC 0049EE6C B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39EFF0 0049EE70 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39EFF4 0049EE74 03000524 */   addiu     $a1, $zero, 0x3
     /* 39EFF8 0049EE78 2D804000 */  daddu      $s0, $v0, $zero
@@ -1579,9 +1579,9 @@ glabel func_0049D820
     /* 39F060 0049EEE0 C6004292 */  lbu        $v0, 0xC6($s2)
     /* 39F064 0049EEE4 08004010 */  beqz       $v0, .L0049EF08
     /* 39F068 0049EEE8 00000000 */   nop
-    /* 39F06C 0049EEEC 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F06C 0049EEEC 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F070 0049EEF0 6F00043C */  lui        $a0, %hi(D_006F4BC0)
-    /* 39F074 0049EEF4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F074 0049EEF4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F078 0049EEF8 C04B8424 */  addiu      $a0, $a0, %lo(D_006F4BC0)
     /* 39F07C 0049EEFC 60D5070C */  jal        func_001F5580
     /* 39F080 0049EF00 0C000624 */   addiu     $a2, $zero, 0xC
@@ -1590,10 +1590,10 @@ glabel func_0049D820
     /* 39F088 0049EF08 ED040010 */  b          .L004A02C0
     /* 39F08C 0049EF0C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049EF10
-    /* 39F090 0049EF10 F4DD070C */  jal        func_001F77D0
+    /* 39F090 0049EF10 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F094 0049EF14 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39F098 0049EF18 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F09C 0049EF1C B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
+    /* 39F098 0049EF18 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F09C 0049EF1C B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 39F0A0 0049EF20 05004010 */  beqz       $v0, .L0049EF38
     /* 39F0A4 0049EF24 00000000 */   nop
     /* 39F0A8 0049EF28 E4E10A0C */  jal        DisableRandomTrains__6CTrainFb
@@ -1607,7 +1607,7 @@ glabel func_0049D820
     /* 39F0C0 0049EF40 DF040010 */  b          .L004A02C0
     /* 39F0C4 0049EF44 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049EF48
-    /* 39F0C8 0049EF48 F4DD070C */  jal        func_001F77D0
+    /* 39F0C8 0049EF48 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F0CC 0049EF4C 05000524 */   addiu     $a1, $zero, 0x5
     /* 39F0D0 0049EF50 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F0D4 0049EF54 FFFF0924 */  addiu      $t1, $zero, -0x1
@@ -1626,17 +1626,17 @@ glabel func_0049D820
     /* 39F108 0049EF88 7000013C */  lui        $at, %hi(D_006FE0C0)
     /* 39F10C 0049EF8C C0E0228C */  lw         $v0, %lo(D_006FE0C0)($at)
     /* 39F110 0049EF90 7002B4E7 */  swc1       $f20, 0x270($sp)
-    /* 39F114 0049EF94 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F118 0049EF98 B0E0268C */  lw         $a2, %lo(D_006FE0B0)($at)
+    /* 39F114 0049EF94 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F118 0049EF98 B0E0268C */  lw         $a2, %lo(ScriptParams)($at)
     /* 39F11C 0049EF9C E8E10A0C */  jal        func_002B87A0
     /* 39F120 0049EFA0 2B280200 */   sltu      $a1, $zero, $v0
     /* 39F124 0049EFA4 5003A58F */  lw         $a1, 0x350($sp)
     /* 39F128 0049EFA8 C8FB050C */  jal        func_0017EF20
     /* 39F12C 0049EFAC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* 39F130 0049EFB0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F130 0049EFB0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F134 0049EFB4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39F138 0049EFB8 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
-    /* 39F13C 0049EFBC 48DF070C */  jal        func_001F7D20
+    /* 39F138 0049EFB8 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
+    /* 39F13C 0049EFBC 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39F140 0049EFC0 01000524 */   addiu     $a1, $zero, 0x1
     /* 39F144 0049EFC4 BE040010 */  b          .L004A02C0
     /* 39F148 0049EFC8 2D100000 */   daddu     $v0, $zero, $zero
@@ -1657,10 +1657,10 @@ glabel func_0049D820
     /* 39F178 0049EFF8 B1040010 */  b          .L004A02C0
     /* 39F17C 0049EFFC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049F000
-    /* 39F180 0049F000 F4DD070C */  jal        func_001F77D0
+    /* 39F180 0049F000 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F184 0049F004 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39F188 0049F008 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F18C 0049F00C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F188 0049F008 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F18C 0049F00C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F190 0049F010 DCFE070C */  jal        func_001FFB70
     /* 39F194 0049F014 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F198 0049F018 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -1674,10 +1674,10 @@ glabel func_0049D820
     /* 39F1B8 0049F038 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F1BC 0049F03C 00000000 */  nop
   jlabel .L0049F040
-    /* 39F1C0 0049F040 F4DD070C */  jal        func_001F77D0
+    /* 39F1C0 0049F040 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F1C4 0049F044 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39F1C8 0049F048 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F1CC 0049F04C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F1C8 0049F048 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F1CC 0049F04C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F1D0 0049F050 DCFE070C */  jal        func_001FFB70
     /* 39F1D4 0049F054 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F1D8 0049F058 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -1691,10 +1691,10 @@ glabel func_0049D820
     /* 39F1F8 0049F078 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F1FC 0049F07C 00000000 */  nop
   jlabel .L0049F080
-    /* 39F200 0049F080 F4DD070C */  jal        func_001F77D0
+    /* 39F200 0049F080 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F204 0049F084 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39F208 0049F088 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F20C 0049F08C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F208 0049F088 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F20C 0049F08C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F210 0049F090 DCFE070C */  jal        func_001FFB70
     /* 39F214 0049F094 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F218 0049F098 5003A2AF */  sw         $v0, 0x350($sp)
@@ -1703,25 +1703,25 @@ glabel func_0049D820
     /* 39F224 0049F0A4 2C08848F */  lw         $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F228 0049F0A8 C8FB050C */  jal        func_0017EF20
     /* 39F22C 0049F0AC 2D284000 */   daddu     $a1, $v0, $zero
-    /* 39F230 0049F0B0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F230 0049F0B0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F234 0049F0B4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39F238 0049F0B8 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
-    /* 39F23C 0049F0BC 48DF070C */  jal        func_001F7D20
+    /* 39F238 0049F0B8 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
+    /* 39F23C 0049F0BC 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39F240 0049F0C0 01000524 */   addiu     $a1, $zero, 0x1
     /* 39F244 0049F0C4 7E040010 */  b          .L004A02C0
     /* 39F248 0049F0C8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F24C 0049F0CC 00000000 */  nop
   jlabel .L0049F0D0
-    /* 39F250 0049F0D0 F4DD070C */  jal        func_001F77D0
+    /* 39F250 0049F0D0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F254 0049F0D4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39F258 0049F0D8 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F258 0049F0D8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F25C 0049F0DC 0882060C */  jal        RemovePlayerPed__10CPlayerPedFi
-    /* 39F260 0049F0E0 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
+    /* 39F260 0049F0E0 B0E0248C */   lw        $a0, %lo(ScriptParams)($at)
     /* 39F264 0049F0E4 76040010 */  b          .L004A02C0
     /* 39F268 0049F0E8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F26C 0049F0EC 00000000 */  nop
   jlabel .L0049F0F0
-    /* 39F270 0049F0F0 F4DD070C */  jal        func_001F77D0
+    /* 39F270 0049F0F0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F274 0049F0F4 01000524 */   addiu     $a1, $zero, 0x1
     /* 39F278 0049F0F8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 39F27C 0049F0FC 7C86080C */  jal        StartCooperativeCamMode__7CCameraFv
@@ -1730,10 +1730,10 @@ glabel func_0049D820
     /* 39F288 0049F108 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F28C 0049F10C 00000000 */  nop
   jlabel .L0049F110
-    /* 39F290 0049F110 F4DD070C */  jal        func_001F77D0
+    /* 39F290 0049F110 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F294 0049F114 06000524 */   addiu     $a1, $zero, 0x6
-    /* 39F298 0049F118 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F29C 0049F11C B0E0348C */  lw         $s4, %lo(D_006FE0B0)($at)
+    /* 39F298 0049F118 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F29C 0049F11C B0E0348C */  lw         $s4, %lo(ScriptParams)($at)
     /* 39F2A0 0049F120 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F2A4 0049F124 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39F2A8 0049F128 0500A004 */  bltz       $a1, .L0049F140
@@ -1780,10 +1780,10 @@ glabel func_0049D820
     /* 39F340 0049F1C0 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F344 0049F1C4 00000000 */  nop
   jlabel .L0049F1C8
-    /* 39F348 0049F1C8 F4DD070C */  jal        func_001F77D0
+    /* 39F348 0049F1C8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F34C 0049F1CC 04000524 */   addiu     $a1, $zero, 0x4
-    /* 39F350 0049F1D0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F354 0049F1D4 B0E0348C */  lw         $s4, %lo(D_006FE0B0)($at)
+    /* 39F350 0049F1D0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F354 0049F1D4 B0E0348C */  lw         $s4, %lo(ScriptParams)($at)
     /* 39F358 0049F1D8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F35C 0049F1DC B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39F360 0049F1E0 CCFE070C */  jal        func_001FFB30
@@ -1820,10 +1820,10 @@ glabel func_0049D820
     /* 39F3D8 0049F258 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F3DC 0049F25C 00000000 */  nop
   jlabel .L0049F260
-    /* 39F3E0 0049F260 F4DD070C */  jal        func_001F77D0
+    /* 39F3E0 0049F260 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F3E4 0049F264 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39F3E8 0049F268 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F3EC 0049F26C B0E0308C */  lw         $s0, %lo(D_006FE0B0)($at)
+    /* 39F3E8 0049F268 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F3EC 0049F26C B0E0308C */  lw         $s0, %lo(ScriptParams)($at)
     /* 39F3F0 0049F270 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F3F4 0049F274 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 39F3F8 0049F278 0F004010 */  beqz       $v0, .L0049F2B8
@@ -1866,10 +1866,10 @@ glabel func_0049D820
     /* 39F480 0049F300 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F484 0049F304 00000000 */  nop
   jlabel .L0049F308
-    /* 39F488 0049F308 F4DD070C */  jal        func_001F77D0
+    /* 39F488 0049F308 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F48C 0049F30C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39F490 0049F310 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F494 0049F314 B0E0338C */  lw         $s3, %lo(D_006FE0B0)($at)
+    /* 39F490 0049F310 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F494 0049F314 B0E0338C */  lw         $s3, %lo(ScriptParams)($at)
     /* 39F498 0049F318 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39F49C 0049F31C B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 39F4A0 0049F320 ECFE070C */  jal        func_001FFBB0
@@ -1892,10 +1892,10 @@ glabel func_0049D820
     /* 39F4E0 0049F360 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F4E4 0049F364 00000000 */  nop
   jlabel .L0049F368
-    /* 39F4E8 0049F368 F4DD070C */  jal        func_001F77D0
+    /* 39F4E8 0049F368 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F4EC 0049F36C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39F4F0 0049F370 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F4F4 0049F374 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F4F0 0049F370 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F4F4 0049F374 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F4F8 0049F378 DCFE070C */  jal        func_001FFB70
     /* 39F4FC 0049F37C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F500 0049F380 22004384 */  lh         $v1, 0x22($v0)
@@ -1905,22 +1905,22 @@ glabel func_0049D820
     /* 39F510 0049F390 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 39F514 0049F394 80180300 */  sll        $v1, $v1, 2
     /* 39F518 0049F398 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
-    /* 39F51C 0049F39C 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F51C 0049F39C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F520 0049F3A0 21184300 */  addu       $v1, $v0, $v1
     /* 39F524 0049F3A4 40100400 */  sll        $v0, $a0, 1
     /* 39F528 0049F3A8 0000648C */  lw         $a0, 0x0($v1)
     /* 39F52C 0049F3AC 21104400 */  addu       $v0, $v0, $a0
     /* 39F530 0049F3B0 86004284 */  lh         $v0, 0x86($v0)
     /* 39F534 0049F3B4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39F538 0049F3B8 48DF070C */  jal        func_001F7D20
-    /* 39F53C 0049F3BC B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F538 0049F3B8 48DF070C */  jal        StoreParameters__14CRunningScriptFs
+    /* 39F53C 0049F3BC B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
     /* 39F540 0049F3C0 BF030010 */  b          .L004A02C0
     /* 39F544 0049F3C4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049F3C8
-    /* 39F548 0049F3C8 F4DD070C */  jal        func_001F77D0
+    /* 39F548 0049F3C8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F54C 0049F3CC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39F550 0049F3D0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F554 0049F3D4 B0E0318C */  lw         $s1, %lo(D_006FE0B0)($at)
+    /* 39F550 0049F3D0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F554 0049F3D4 B0E0318C */  lw         $s1, %lo(ScriptParams)($at)
     /* 39F558 0049F3D8 09002106 */  bgez       $s1, .L0049F400
     /* 39F55C 0049F3DC 00000000 */   nop
     /* 39F560 0049F3E0 23201100 */  negu       $a0, $s1
@@ -1970,34 +1970,34 @@ glabel func_0049D820
     /* 39F60C 0049F48C 00000000 */   nop
   .L0049F490:
     /* 39F610 0049F490 0B000224 */  addiu      $v0, $zero, 0xB
-    /* 39F614 0049F494 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F614 0049F494 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F618 0049F498 4B000010 */  b          .L0049F5C8
-    /* 39F61C 0049F49C B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F61C 0049F49C B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   .L0049F4A0:
-    /* 39F620 0049F4A0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F620 0049F4A0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F624 0049F4A4 48000010 */  b          .L0049F5C8
-    /* 39F628 0049F4A8 B0E023AC */   sw        $v1, %lo(D_006FE0B0)($at)
+    /* 39F628 0049F4A8 B0E023AC */   sw        $v1, %lo(ScriptParams)($at)
     /* 39F62C 0049F4AC 00000000 */  nop
   .L0049F4B0:
-    /* 39F630 0049F4B0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F630 0049F4B0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F634 0049F4B4 44000010 */  b          .L0049F5C8
-    /* 39F638 0049F4B8 B0E024AC */   sw        $a0, %lo(D_006FE0B0)($at)
+    /* 39F638 0049F4B8 B0E024AC */   sw        $a0, %lo(ScriptParams)($at)
     /* 39F63C 0049F4BC 00000000 */  nop
   .L0049F4C0:
     /* 39F640 0049F4C0 0E000224 */  addiu      $v0, $zero, 0xE
-    /* 39F644 0049F4C4 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F644 0049F4C4 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F648 0049F4C8 3F000010 */  b          .L0049F5C8
-    /* 39F64C 0049F4CC B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F64C 0049F4CC B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   .L0049F4D0:
     /* 39F650 0049F4D0 0F000224 */  addiu      $v0, $zero, 0xF
-    /* 39F654 0049F4D4 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F654 0049F4D4 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F658 0049F4D8 3B000010 */  b          .L0049F5C8
-    /* 39F65C 0049F4DC B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F65C 0049F4DC B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   .L0049F4E0:
     /* 39F660 0049F4E0 10000224 */  addiu      $v0, $zero, 0x10
-    /* 39F664 0049F4E4 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F664 0049F4E4 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F668 0049F4E8 37000010 */  b          .L0049F5C8
-    /* 39F66C 0049F4EC B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F66C 0049F4EC B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   .L0049F4F0:
     /* 39F670 0049F4F0 1200A12C */  sltiu      $at, $a1, 0x12
     /* 39F674 0049F4F4 34002010 */  beqz       $at, .L0049F5C8
@@ -2010,72 +2010,72 @@ glabel func_0049D820
     /* 39F690 0049F510 08004000 */  jr         $v0
     /* 39F694 0049F514 00000000 */   nop
   jlabel .L0049F518
-    /* 39F698 0049F518 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F698 0049F518 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F69C 0049F51C 2A000010 */  b          .L0049F5C8
-    /* 39F6A0 0049F520 B0E020AC */   sw        $zero, %lo(D_006FE0B0)($at)
+    /* 39F6A0 0049F520 B0E020AC */   sw        $zero, %lo(ScriptParams)($at)
     /* 39F6A4 0049F524 00000000 */  nop
   jlabel .L0049F528
     /* 39F6A8 0049F528 01000224 */  addiu      $v0, $zero, 0x1
-    /* 39F6AC 0049F52C 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F6AC 0049F52C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F6B0 0049F530 25000010 */  b          .L0049F5C8
-    /* 39F6B4 0049F534 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F6B4 0049F534 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   jlabel .L0049F538
     /* 39F6B8 0049F538 02000224 */  addiu      $v0, $zero, 0x2
-    /* 39F6BC 0049F53C 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F6BC 0049F53C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F6C0 0049F540 21000010 */  b          .L0049F5C8
-    /* 39F6C4 0049F544 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F6C4 0049F544 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   jlabel .L0049F548
     /* 39F6C8 0049F548 03000224 */  addiu      $v0, $zero, 0x3
-    /* 39F6CC 0049F54C 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F6CC 0049F54C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F6D0 0049F550 1D000010 */  b          .L0049F5C8
-    /* 39F6D4 0049F554 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F6D4 0049F554 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   jlabel .L0049F558
     /* 39F6D8 0049F558 04000224 */  addiu      $v0, $zero, 0x4
-    /* 39F6DC 0049F55C 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F6DC 0049F55C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F6E0 0049F560 19000010 */  b          .L0049F5C8
-    /* 39F6E4 0049F564 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F6E4 0049F564 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   jlabel .L0049F568
     /* 39F6E8 0049F568 05000224 */  addiu      $v0, $zero, 0x5
-    /* 39F6EC 0049F56C 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F6EC 0049F56C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F6F0 0049F570 15000010 */  b          .L0049F5C8
-    /* 39F6F4 0049F574 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F6F4 0049F574 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   jlabel .L0049F578
     /* 39F6F8 0049F578 06000224 */  addiu      $v0, $zero, 0x6
-    /* 39F6FC 0049F57C 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F6FC 0049F57C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F700 0049F580 11000010 */  b          .L0049F5C8
-    /* 39F704 0049F584 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F704 0049F584 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   jlabel .L0049F588
     /* 39F708 0049F588 07000224 */  addiu      $v0, $zero, 0x7
-    /* 39F70C 0049F58C 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F70C 0049F58C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F710 0049F590 0D000010 */  b          .L0049F5C8
-    /* 39F714 0049F594 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F714 0049F594 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   jlabel .L0049F598
     /* 39F718 0049F598 08000224 */  addiu      $v0, $zero, 0x8
-    /* 39F71C 0049F59C 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F71C 0049F59C 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F720 0049F5A0 09000010 */  b          .L0049F5C8
-    /* 39F724 0049F5A4 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F724 0049F5A4 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   jlabel .L0049F5A8
     /* 39F728 0049F5A8 09000224 */  addiu      $v0, $zero, 0x9
-    /* 39F72C 0049F5AC 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F72C 0049F5AC 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F730 0049F5B0 05000010 */  b          .L0049F5C8
-    /* 39F734 0049F5B4 B0E022AC */   sw        $v0, %lo(D_006FE0B0)($at)
+    /* 39F734 0049F5B4 B0E022AC */   sw        $v0, %lo(ScriptParams)($at)
   jlabel .L0049F5B8
     /* 39F738 0049F5B8 0A000224 */  addiu      $v0, $zero, 0xA
-    /* 39F73C 0049F5BC 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F740 0049F5C0 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
+    /* 39F73C 0049F5BC 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F740 0049F5C0 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
     /* 39F744 0049F5C4 00000000 */  nop
   jlabel .L0049F5C8
     /* 39F748 0049F5C8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39F74C 0049F5CC 48DF070C */  jal        func_001F7D20
+    /* 39F74C 0049F5CC 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39F750 0049F5D0 01000524 */   addiu     $a1, $zero, 0x1
     /* 39F754 0049F5D4 3A030010 */  b          .L004A02C0
     /* 39F758 0049F5D8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F75C 0049F5DC 00000000 */  nop
   jlabel .L0049F5E0
-    /* 39F760 0049F5E0 F4DD070C */  jal        func_001F77D0
+    /* 39F760 0049F5E0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F764 0049F5E4 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39F768 0049F5E8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F76C 0049F5EC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F768 0049F5E8 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F76C 0049F5EC B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F770 0049F5F0 DCFE070C */  jal        func_001FFB70
     /* 39F774 0049F5F4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F778 0049F5F8 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -2094,18 +2094,18 @@ glabel func_0049D820
     /* 39F7A8 0049F628 2D200002 */  daddu      $a0, $s0, $zero
     /* 39F7AC 0049F62C 90DB050C */  jal        AddVehicleUpgrade__8CVehicleFi
     /* 39F7B0 0049F630 2D282002 */   daddu     $a1, $s1, $zero
-    /* 39F7B4 0049F634 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F7B4 0049F634 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F7B8 0049F638 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39F7BC 0049F63C B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
-    /* 39F7C0 0049F640 48DF070C */  jal        func_001F7D20
+    /* 39F7BC 0049F63C B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
+    /* 39F7C0 0049F640 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39F7C4 0049F644 01000524 */   addiu     $a1, $zero, 0x1
     /* 39F7C8 0049F648 1D030010 */  b          .L004A02C0
     /* 39F7CC 0049F64C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049F650
-    /* 39F7D0 0049F650 F4DD070C */  jal        func_001F77D0
+    /* 39F7D0 0049F650 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F7D4 0049F654 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39F7D8 0049F658 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F7DC 0049F65C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F7D8 0049F658 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F7DC 0049F65C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F7E0 0049F660 DCFE070C */  jal        func_001FFB70
     /* 39F7E4 0049F664 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F7E8 0049F668 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -2128,10 +2128,10 @@ glabel func_0049D820
     /* 39F828 0049F6A8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F82C 0049F6AC 00000000 */  nop
   jlabel .L0049F6B0
-    /* 39F830 0049F6B0 F4DD070C */  jal        func_001F77D0
+    /* 39F830 0049F6B0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F834 0049F6B4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39F838 0049F6B8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F83C 0049F6BC B0E0318C */  lw         $s1, %lo(D_006FE0B0)($at)
+    /* 39F838 0049F6B8 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F83C 0049F6BC B0E0318C */  lw         $s1, %lo(ScriptParams)($at)
     /* 39F840 0049F6C0 09002106 */  bgez       $s1, .L0049F6E8
     /* 39F844 0049F6C4 00000000 */   nop
     /* 39F848 0049F6C8 23201100 */  negu       $a0, $s1
@@ -2150,10 +2150,10 @@ glabel func_0049D820
     /* 39F878 0049F6F8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F87C 0049F6FC 00000000 */  nop
   jlabel .L0049F700
-    /* 39F880 0049F700 F4DD070C */  jal        func_001F77D0
+    /* 39F880 0049F700 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F884 0049F704 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39F888 0049F708 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F88C 0049F70C B0E0318C */  lw         $s1, %lo(D_006FE0B0)($at)
+    /* 39F888 0049F708 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F88C 0049F70C B0E0318C */  lw         $s1, %lo(ScriptParams)($at)
     /* 39F890 0049F710 09002106 */  bgez       $s1, .L0049F738
     /* 39F894 0049F714 00000000 */   nop
     /* 39F898 0049F718 23201100 */  negu       $a0, $s1
@@ -2173,16 +2173,16 @@ glabel func_0049D820
     /* 39F8CC 0049F74C 01001364 */  daddiu     $s3, $zero, 0x1
   .L0049F750:
     /* 39F8D0 0049F750 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39F8D4 0049F754 381E0C0C */  jal        func_003078E0
+    /* 39F8D4 0049F754 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39F8D8 0049F758 2D286002 */   daddu     $a1, $s3, $zero
     /* 39F8DC 0049F75C D8020010 */  b          .L004A02C0
     /* 39F8E0 0049F760 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F8E4 0049F764 00000000 */  nop
   jlabel .L0049F768
-    /* 39F8E8 0049F768 F4DD070C */  jal        func_001F77D0
+    /* 39F8E8 0049F768 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F8EC 0049F76C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39F8F0 0049F770 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F8F4 0049F774 B0E0318C */  lw         $s1, %lo(D_006FE0B0)($at)
+    /* 39F8F0 0049F770 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F8F4 0049F774 B0E0318C */  lw         $s1, %lo(ScriptParams)($at)
     /* 39F8F8 0049F778 09002106 */  bgez       $s1, .L0049F7A0
     /* 39F8FC 0049F77C 00000000 */   nop
     /* 39F900 0049F780 23201100 */  negu       $a0, $s1
@@ -2212,10 +2212,10 @@ glabel func_0049D820
     /* 39F958 0049F7D8 B9020010 */  b          .L004A02C0
     /* 39F95C 0049F7DC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049F7E0
-    /* 39F960 0049F7E0 F4DD070C */  jal        func_001F77D0
+    /* 39F960 0049F7E0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F964 0049F7E4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39F968 0049F7E8 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F96C 0049F7EC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F968 0049F7E8 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F96C 0049F7EC B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F970 0049F7F0 DCFE070C */  jal        func_001FFB70
     /* 39F974 0049F7F4 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F978 0049F7F8 22004384 */  lh         $v1, 0x22($v0)
@@ -2225,18 +2225,18 @@ glabel func_0049D820
     /* 39F988 0049F808 21104300 */  addu       $v0, $v0, $v1
     /* 39F98C 0049F80C 803E0A0C */  jal        GetNumRemaps__17CVehicleModelInfoFv
     /* 39F990 0049F810 0000448C */   lw        $a0, 0x0($v0)
-    /* 39F994 0049F814 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39F994 0049F814 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39F998 0049F818 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39F99C 0049F81C B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
-    /* 39F9A0 0049F820 48DF070C */  jal        func_001F7D20
+    /* 39F99C 0049F81C B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
+    /* 39F9A0 0049F820 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39F9A4 0049F824 01000524 */   addiu     $a1, $zero, 0x1
     /* 39F9A8 0049F828 A5020010 */  b          .L004A02C0
     /* 39F9AC 0049F82C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049F830
-    /* 39F9B0 0049F830 F4DD070C */  jal        func_001F77D0
+    /* 39F9B0 0049F830 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F9B4 0049F834 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39F9B8 0049F838 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F9BC 0049F83C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F9B8 0049F838 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F9BC 0049F83C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F9C0 0049F840 DCFE070C */  jal        func_001FFB70
     /* 39F9C4 0049F844 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39F9C8 0049F848 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -2248,10 +2248,10 @@ glabel func_0049D820
     /* 39F9E0 0049F860 2D100000 */   daddu     $v0, $zero, $zero
     /* 39F9E4 0049F864 00000000 */  nop
   jlabel .L0049F868
-    /* 39F9E8 0049F868 F4DD070C */  jal        func_001F77D0
+    /* 39F9E8 0049F868 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39F9EC 0049F86C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39F9F0 0049F870 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39F9F4 0049F874 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39F9F0 0049F870 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39F9F4 0049F874 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39F9F8 0049F878 ECFE070C */  jal        func_001FFBB0
     /* 39F9FC 0049F87C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 39FA00 0049F880 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -2282,16 +2282,16 @@ glabel func_0049D820
     /* 39FA64 0049F8E4 01001364 */  daddiu     $s3, $zero, 0x1
   .L0049F8E8:
     /* 39FA68 0049F8E8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39FA6C 0049F8EC 381E0C0C */  jal        func_003078E0
+    /* 39FA6C 0049F8EC 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39FA70 0049F8F0 2D286002 */   daddu     $a1, $s3, $zero
     /* 39FA74 0049F8F4 72020010 */  b          .L004A02C0
     /* 39FA78 0049F8F8 2D100000 */   daddu     $v0, $zero, $zero
     /* 39FA7C 0049F8FC 00000000 */  nop
   jlabel .L0049F900
-    /* 39FA80 0049F900 F4DD070C */  jal        func_001F77D0
+    /* 39FA80 0049F900 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FA84 0049F904 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39FA88 0049F908 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39FA8C 0049F90C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39FA88 0049F908 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39FA8C 0049F90C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39FA90 0049F910 ECFE070C */  jal        func_001FFBB0
     /* 39FA94 0049F914 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 39FA98 0049F918 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -2318,16 +2318,16 @@ glabel func_0049D820
     /* 39FAEC 0049F96C 00000000 */  nop
   .L0049F970:
     /* 39FAF0 0049F970 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39FAF4 0049F974 381E0C0C */  jal        func_003078E0
+    /* 39FAF4 0049F974 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39FAF8 0049F978 2D286002 */   daddu     $a1, $s3, $zero
     /* 39FAFC 0049F97C 50020010 */  b          .L004A02C0
     /* 39FB00 0049F980 2D100000 */   daddu     $v0, $zero, $zero
     /* 39FB04 0049F984 00000000 */  nop
   jlabel .L0049F988
-    /* 39FB08 0049F988 F4DD070C */  jal        func_001F77D0
+    /* 39FB08 0049F988 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FB0C 0049F98C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39FB10 0049F990 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39FB14 0049F994 B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39FB10 0049F990 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39FB14 0049F994 B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39FB18 0049F998 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39FB1C 0049F99C 08000524 */   addiu     $a1, $zero, 0x8
     /* 39FB20 0049F9A0 0D004004 */  bltz       $v0, .L0049F9D8
@@ -2348,11 +2348,11 @@ glabel func_0049D820
     /* 39FB58 0049F9D8 39020010 */  b          .L004A02C0
     /* 39FB5C 0049F9DC 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049F9E0
-    /* 39FB60 0049F9E0 F4DD070C */  jal        func_001F77D0
+    /* 39FB60 0049F9E0 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FB64 0049F9E4 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39FB68 0049F9E8 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39FB68 0049F9E8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39FB6C 0049F9EC 01000224 */  addiu      $v0, $zero, 0x1
-    /* 39FB70 0049F9F0 B0E020C4 */  lwc1       $f0, %lo(D_006FE0B0)($at)
+    /* 39FB70 0049F9F0 B0E020C4 */  lwc1       $f0, %lo(ScriptParams)($at)
     /* 39FB74 0049F9F4 B0BB82A3 */  sb         $v0, %gp_rel(D_00666DA0)($gp)
     /* 39FB78 0049F9F8 2D100000 */  daddu      $v0, $zero, $zero
     /* 39FB7C 0049F9FC 30020010 */  b          .L004A02C0
@@ -2364,10 +2364,10 @@ glabel func_0049D820
     /* 39FB90 0049FA10 2D100000 */   daddu     $v0, $zero, $zero
     /* 39FB94 0049FA14 00000000 */  nop
   jlabel .L0049FA18
-    /* 39FB98 0049FA18 F4DD070C */  jal        func_001F77D0
+    /* 39FB98 0049FA18 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FB9C 0049FA1C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39FBA0 0049FA20 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39FBA4 0049FA24 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
+    /* 39FBA0 0049FA20 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39FBA4 0049FA24 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 39FBA8 0049FA28 03004010 */  beqz       $v0, .L0049FA38
     /* 39FBAC 0049FA2C 00000000 */   nop
     /* 39FBB0 0049FA30 03000010 */  b          .L0049FA40
@@ -2382,10 +2382,10 @@ glabel func_0049D820
     /* 39FBC8 0049FA48 1D020010 */  b          .L004A02C0
     /* 39FBCC 0049FA4C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049FA50
-    /* 39FBD0 0049FA50 F4DD070C */  jal        func_001F77D0
+    /* 39FBD0 0049FA50 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FBD4 0049FA54 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39FBD8 0049FA58 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39FBDC 0049FA5C B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
+    /* 39FBD8 0049FA58 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39FBDC 0049FA5C B0E0248C */  lw         $a0, %lo(ScriptParams)($at)
     /* 39FBE0 0049FA60 0C590C0C */  jal        GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 39FBE4 0049FA64 05000524 */   addiu     $a1, $zero, 0x5
     /* 39FBE8 0049FA68 19004004 */  bltz       $v0, .L0049FAD0
@@ -2399,7 +2399,7 @@ glabel func_0049D820
     /* 39FC08 0049FA88 747D0A0C */  jal        GetScriptFireCoords__12CFireManagerFs
     /* 39FC0C 0049FA8C B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
     /* 39FC10 0049FA90 000040C4 */  lwc1       $f0, 0x0($v0)
-    /* 39FC14 0049FA94 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39FC14 0049FA94 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39FC18 0049FA98 3803A0E7 */  swc1       $f0, 0x338($sp)
     /* 39FC1C 0049FA9C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 39FC20 0049FAA0 3803A38F */  lw         $v1, 0x338($sp)
@@ -2407,7 +2407,7 @@ glabel func_0049D820
     /* 39FC28 0049FAA8 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 39FC2C 0049FAAC 3C03A28F */  lw         $v0, 0x33C($sp)
     /* 39FC30 0049FAB0 4003A0E7 */  swc1       $f0, 0x340($sp)
-    /* 39FC34 0049FAB4 B0E023AC */  sw         $v1, %lo(D_006FE0B0)($at)
+    /* 39FC34 0049FAB4 B0E023AC */  sw         $v1, %lo(ScriptParams)($at)
     /* 39FC38 0049FAB8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39FC3C 0049FABC B4E022AC */  sw         $v0, %lo(D_006FE0B4)($at)
     /* 39FC40 0049FAC0 4003A28F */  lw         $v0, 0x340($sp)
@@ -2415,13 +2415,13 @@ glabel func_0049D820
     /* 39FC48 0049FAC8 0D000010 */  b          .L0049FB00
     /* 39FC4C 0049FACC B8E022AC */   sw        $v0, %lo(D_006FE0B8)($at)
   .L0049FAD0:
-    /* 39FC50 0049FAD0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39FC50 0049FAD0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39FC54 0049FAD4 00008044 */  mtc1       $zero, $f0
     /* 39FC58 0049FAD8 5803A0AF */  sw         $zero, 0x358($sp)
     /* 39FC5C 0049FADC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 39FC60 0049FAE0 00000244 */  mfc1       $v0, $f0
     /* 39FC64 0049FAE4 00000000 */  nop
-    /* 39FC68 0049FAE8 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
+    /* 39FC68 0049FAE8 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
     /* 39FC6C 0049FAEC 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39FC70 0049FAF0 B4E022AC */  sw         $v0, %lo(D_006FE0B4)($at)
     /* 39FC74 0049FAF4 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -2429,7 +2429,7 @@ glabel func_0049D820
     /* 39FC7C 0049FAFC 00000000 */  nop
   .L0049FB00:
     /* 39FC80 0049FB00 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39FC84 0049FB04 48DF070C */  jal        func_001F7D20
+    /* 39FC84 0049FB04 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39FC88 0049FB08 03000524 */   addiu     $a1, $zero, 0x3
     /* 39FC8C 0049FB0C EC010010 */  b          .L004A02C0
     /* 39FC90 0049FB10 2D100000 */   daddu     $v0, $zero, $zero
@@ -2441,11 +2441,11 @@ glabel func_0049D820
     /* 39FCA0 0049FB20 E7010010 */  b          .L004A02C0
     /* 39FCA4 0049FB24 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049FB28
-    /* 39FCA8 0049FB28 F4DD070C */  jal        func_001F77D0
+    /* 39FCA8 0049FB28 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FCAC 0049FB2C 04000524 */   addiu     $a1, $zero, 0x4
-    /* 39FCB0 0049FB30 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39FCB0 0049FB30 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39FCB4 0049FB34 C8C2023C */  lui        $v0, (0xC2C80000 >> 16)
-    /* 39FCB8 0049FB38 B0E036C4 */  lwc1       $f22, %lo(D_006FE0B0)($at)
+    /* 39FCB8 0049FB38 B0E036C4 */  lwc1       $f22, %lo(ScriptParams)($at)
     /* 39FCBC 0049FB3C 00008244 */  mtc1       $v0, $f0
     /* 39FCC0 0049FB40 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39FCC4 0049FB44 B4E035C4 */  lwc1       $f21, %lo(D_006FE0B4)($at)
@@ -2494,13 +2494,13 @@ glabel func_0049D820
     /* 39FD6C 0049FBEC 14004010 */  beqz       $v0, .L0049FC40
     /* 39FD70 0049FBF0 00000000 */   nop
     /* 39FD74 0049FBF4 C802A68F */  lw         $a2, 0x2C8($sp)
-    /* 39FD78 0049FBF8 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39FD78 0049FBF8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39FD7C 0049FBFC 6A00043C */  lui        $a0, %hi(ThePaths)
     /* 39FD80 0049FC00 CC02A38F */  lw         $v1, 0x2CC($sp)
     /* 39FD84 0049FC04 D002A28F */  lw         $v0, 0x2D0($sp)
     /* 39FD88 0049FC08 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* 39FD8C 0049FC0C 4C03A58F */  lw         $a1, 0x34C($sp)
-    /* 39FD90 0049FC10 B0E026AC */  sw         $a2, %lo(D_006FE0B0)($at)
+    /* 39FD90 0049FC10 B0E026AC */  sw         $a2, %lo(ScriptParams)($at)
     /* 39FD94 0049FC14 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39FD98 0049FC18 B4E023AC */  sw         $v1, %lo(D_006FE0B4)($at)
     /* 39FD9C 0049FC1C 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -2515,9 +2515,9 @@ glabel func_0049D820
   .L0049FC40:
     /* 39FDC0 0049FC40 5803A0AF */  sw         $zero, 0x358($sp)
     /* 39FDC4 0049FC44 5803A28F */  lw         $v0, 0x358($sp)
-    /* 39FDC8 0049FC48 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39FDC8 0049FC48 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39FDCC 0049FC4C 2D980000 */  daddu      $s3, $zero, $zero
-    /* 39FDD0 0049FC50 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
+    /* 39FDD0 0049FC50 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
     /* 39FDD4 0049FC54 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39FDD8 0049FC58 B4E022AC */  sw         $v0, %lo(D_006FE0B4)($at)
     /* 39FDDC 0049FC5C 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -2527,10 +2527,10 @@ glabel func_0049D820
     /* 39FDEC 0049FC6C 00000000 */  nop
   .L0049FC70:
     /* 39FDF0 0049FC70 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39FDF4 0049FC74 48DF070C */  jal        func_001F7D20
+    /* 39FDF4 0049FC74 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 39FDF8 0049FC78 04000524 */   addiu     $a1, $zero, 0x4
     /* 39FDFC 0049FC7C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39FE00 0049FC80 381E0C0C */  jal        func_003078E0
+    /* 39FE00 0049FC80 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39FE04 0049FC84 2D286002 */   daddu     $a1, $s3, $zero
     /* 39FE08 0049FC88 8D010010 */  b          .L004A02C0
     /* 39FE0C 0049FC8C 2D100000 */   daddu     $v0, $zero, $zero
@@ -2538,10 +2538,10 @@ glabel func_0049D820
     /* 39FE10 0049FC90 8B010010 */  b          .L004A02C0
     /* 39FE14 0049FC94 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049FC98
-    /* 39FE18 0049FC98 F4DD070C */  jal        func_001F77D0
+    /* 39FE18 0049FC98 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FE1C 0049FC9C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39FE20 0049FCA0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39FE24 0049FCA4 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
+    /* 39FE20 0049FCA0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39FE24 0049FCA4 B0E0228C */  lw         $v0, %lo(ScriptParams)($at)
     /* 39FE28 0049FCA8 05004010 */  beqz       $v0, .L0049FCC0
     /* 39FE2C 0049FCAC 00000000 */   nop
     /* 39FE30 0049FCB0 01000224 */  addiu      $v0, $zero, 0x1
@@ -2558,15 +2558,15 @@ glabel func_0049D820
     /* 39FE50 0049FCD0 7B010010 */  b          .L004A02C0
     /* 39FE54 0049FCD4 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049FCD8
-    /* 39FE58 0049FCD8 F4DD070C */  jal        func_001F77D0
+    /* 39FE58 0049FCD8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FE5C 0049FCDC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 39FE60 0049FCE0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39FE64 0049FCE4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39FE60 0049FCE0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39FE64 0049FCE4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39FE68 0049FCE8 DCFE070C */  jal        func_001FFB70
     /* 39FE6C 0049FCEC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
-    /* 39FE70 0049FCF0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 39FE70 0049FCF0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 39FE74 0049FCF4 6F00043C */  lui        $a0, %hi(D_006F4E50)
-    /* 39FE78 0049FCF8 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39FE78 0049FCF8 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39FE7C 0049FCFC 504E8424 */  addiu      $a0, $a0, %lo(D_006F4E50)
     /* 39FE80 0049FD00 30DC070C */  jal        IsCarInStuckCarArray__14CStuckCarCheckFi
     /* 39FE84 0049FD04 2D980000 */   daddu     $s3, $zero, $zero
@@ -2576,16 +2576,16 @@ glabel func_0049D820
     /* 39FE94 0049FD14 00000000 */  nop
   .L0049FD18:
     /* 39FE98 0049FD18 2D204002 */  daddu      $a0, $s2, $zero
-    /* 39FE9C 0049FD1C 381E0C0C */  jal        func_003078E0
+    /* 39FE9C 0049FD1C 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 39FEA0 0049FD20 2D286002 */   daddu     $a1, $s3, $zero
     /* 39FEA4 0049FD24 66010010 */  b          .L004A02C0
     /* 39FEA8 0049FD28 2D100000 */   daddu     $v0, $zero, $zero
     /* 39FEAC 0049FD2C 00000000 */  nop
   jlabel .L0049FD30
-    /* 39FEB0 0049FD30 F4DD070C */  jal        func_001F77D0
+    /* 39FEB0 0049FD30 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FEB4 0049FD34 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39FEB8 0049FD38 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39FEBC 0049FD3C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39FEB8 0049FD38 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39FEBC 0049FD3C B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39FEC0 0049FD40 DCFE070C */  jal        func_001FFB70
     /* 39FEC4 0049FD44 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 39FEC8 0049FD48 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -2602,10 +2602,10 @@ glabel func_0049D820
     /* 39FEF0 0049FD70 53010010 */  b          .L004A02C0
     /* 39FEF4 0049FD74 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L0049FD78
-    /* 39FEF8 0049FD78 F4DD070C */  jal        func_001F77D0
+    /* 39FEF8 0049FD78 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 39FEFC 0049FD7C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 39FF00 0049FD80 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 39FF04 0049FD84 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 39FF00 0049FD80 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 39FF04 0049FD84 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 39FF08 0049FD88 ECFE070C */  jal        func_001FFBB0
     /* 39FF0C 0049FD8C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 39FF10 0049FD90 2D884000 */  daddu      $s1, $v0, $zero
@@ -2708,7 +2708,7 @@ glabel func_0049D820
     /* 3A0074 0049FEF4 00000000 */   nop
   .L0049FEF8:
     /* 3A0078 0049FEF8 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3A007C 0049FEFC 381E0C0C */  jal        func_003078E0
+    /* 3A007C 0049FEFC 381E0C0C */  jal        UpdateCompareFlag__14CRunningScriptFUc
     /* 3A0080 0049FF00 2D286002 */   daddu     $a1, $s3, $zero
     /* 3A0084 0049FF04 EE000010 */  b          .L004A02C0
     /* 3A0088 0049FF08 2D100000 */   daddu     $v0, $zero, $zero
@@ -2722,10 +2722,10 @@ glabel func_0049D820
     /* 3A00A0 0049FF20 2D100000 */   daddu     $v0, $zero, $zero
     /* 3A00A4 0049FF24 00000000 */  nop
   jlabel .L0049FF28
-    /* 3A00A8 0049FF28 F4DD070C */  jal        func_001F77D0
+    /* 3A00A8 0049FF28 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3A00AC 0049FF2C 04000524 */   addiu     $a1, $zero, 0x4
-    /* 3A00B0 0049FF30 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3A00B4 0049FF34 B0E023C4 */  lwc1       $f3, %lo(D_006FE0B0)($at)
+    /* 3A00B0 0049FF30 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 3A00B4 0049FF34 B0E023C4 */  lwc1       $f3, %lo(ScriptParams)($at)
     /* 3A00B8 0049FF38 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3A00BC 0049FF3C B4E022C4 */  lwc1       $f2, %lo(D_006FE0B4)($at)
     /* 3A00C0 0049FF40 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -2760,19 +2760,19 @@ glabel func_0049D820
     /* 3A012C 0049FFAC E401A2E7 */  swc1       $f2, 0x1E4($sp)
     /* 3A0130 0049FFB0 B406130C */  jal        GetPercentageTaggedInArea__11CTagManagerFR5CRect
     /* 3A0134 0049FFB4 EC01A0E7 */   swc1      $f0, 0x1EC($sp)
-    /* 3A0138 0049FFB8 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 3A0138 0049FFB8 7000013C */  lui        $at, %hi(ScriptParams)
     /* 3A013C 0049FFBC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3A0140 0049FFC0 B0E022AC */  sw         $v0, %lo(D_006FE0B0)($at)
-    /* 3A0144 0049FFC4 48DF070C */  jal        func_001F7D20
+    /* 3A0140 0049FFC0 B0E022AC */  sw         $v0, %lo(ScriptParams)($at)
+    /* 3A0144 0049FFC4 48DF070C */  jal        StoreParameters__14CRunningScriptFs
     /* 3A0148 0049FFC8 01000524 */   addiu     $a1, $zero, 0x1
     /* 3A014C 0049FFCC BC000010 */  b          .L004A02C0
     /* 3A0150 0049FFD0 2D100000 */   daddu     $v0, $zero, $zero
     /* 3A0154 0049FFD4 00000000 */  nop
   jlabel .L0049FFD8
-    /* 3A0158 0049FFD8 F4DD070C */  jal        func_001F77D0
+    /* 3A0158 0049FFD8 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3A015C 0049FFDC 05000524 */   addiu     $a1, $zero, 0x5
-    /* 3A0160 0049FFE0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3A0164 0049FFE4 B0E023C4 */  lwc1       $f3, %lo(D_006FE0B0)($at)
+    /* 3A0160 0049FFE0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 3A0164 0049FFE4 B0E023C4 */  lwc1       $f3, %lo(ScriptParams)($at)
     /* 3A0168 0049FFE8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 3A016C 0049FFEC B4E022C4 */  lwc1       $f2, %lo(D_006FE0B4)($at)
     /* 3A0170 0049FFF0 7000013C */  lui        $at, %hi(D_006FE0B8)
@@ -2809,23 +2809,23 @@ glabel func_0049D820
     /* 3A01E4 004A0064 06004010 */  beqz       $v0, .L004A0080
     /* 3A01E8 004A0068 EC01A0E7 */   swc1      $f0, 0x1EC($sp)
     /* 3A01EC 004A006C E001A427 */  addiu      $a0, $sp, 0x1E0
-    /* 3A01F0 004A0070 6C06130C */  jal        func_004C19B0
+    /* 3A01F0 004A0070 6C06130C */  jal        SetAlphaInArea__11CTagManagerFR5CRectUc
     /* 3A01F4 004A0074 FF000524 */   addiu     $a1, $zero, 0xFF
     /* 3A01F8 004A0078 05000010 */  b          .L004A0090
     /* 3A01FC 004A007C 00000000 */   nop
   .L004A0080:
     /* 3A0200 004A0080 E001A427 */  addiu      $a0, $sp, 0x1E0
-    /* 3A0204 004A0084 6C06130C */  jal        func_004C19B0
+    /* 3A0204 004A0084 6C06130C */  jal        SetAlphaInArea__11CTagManagerFR5CRectUc
     /* 3A0208 004A0088 2D280000 */   daddu     $a1, $zero, $zero
     /* 3A020C 004A008C 00000000 */  nop
   .L004A0090:
     /* 3A0210 004A0090 8B000010 */  b          .L004A02C0
     /* 3A0214 004A0094 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004A0098
-    /* 3A0218 004A0098 F4DD070C */  jal        func_001F77D0
+    /* 3A0218 004A0098 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3A021C 004A009C 04000524 */   addiu     $a1, $zero, 0x4
-    /* 3A0220 004A00A0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3A0224 004A00A4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 3A0220 004A00A0 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 3A0224 004A00A4 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 3A0228 004A00A8 DCFE070C */  jal        func_001FFB70
     /* 3A022C 004A00AC 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3A0230 004A00B0 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -2926,10 +2926,10 @@ glabel func_0049D820
     /* 3A0390 004A0210 B40303AE */   sw        $v1, 0x3B4($s0)
     /* 3A0394 004A0214 00000000 */  nop
   jlabel .L004A0218
-    /* 3A0398 004A0218 F4DD070C */  jal        func_001F77D0
+    /* 3A0398 004A0218 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3A039C 004A021C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 3A03A0 004A0220 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3A03A4 004A0224 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 3A03A0 004A0220 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 3A03A4 004A0224 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 3A03A8 004A0228 DCFE070C */  jal        func_001FFB70
     /* 3A03AC 004A022C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3A03B0 004A0230 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -2943,10 +2943,10 @@ glabel func_0049D820
     /* 3A03D0 004A0250 2D100000 */   daddu     $v0, $zero, $zero
     /* 3A03D4 004A0254 00000000 */  nop
   jlabel .L004A0258
-    /* 3A03D8 004A0258 F4DD070C */  jal        func_001F77D0
+    /* 3A03D8 004A0258 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3A03DC 004A025C 02000524 */   addiu     $a1, $zero, 0x2
-    /* 3A03E0 004A0260 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3A03E4 004A0264 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
+    /* 3A03E0 004A0260 7000013C */  lui        $at, %hi(ScriptParams)
+    /* 3A03E4 004A0264 B0E0258C */  lw         $a1, %lo(ScriptParams)($at)
     /* 3A03E8 004A0268 DCFE070C */  jal        func_001FFB70
     /* 3A03EC 004A026C 2C08848F */   lw        $a0, %gp_rel(ms_pVehiclePool__6CPools)($gp)
     /* 3A03F0 004A0270 7000013C */  lui        $at, %hi(D_006FE0B4)
@@ -2960,11 +2960,11 @@ glabel func_0049D820
     /* 3A0410 004A0290 2D100000 */   daddu     $v0, $zero, $zero
     /* 3A0414 004A0294 00000000 */  nop
   jlabel .L004A0298
-    /* 3A0418 004A0298 F4DD070C */  jal        func_001F77D0
+    /* 3A0418 004A0298 F4DD070C */  jal        CollectParameters__14CRunningScriptFs
     /* 3A041C 004A029C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 3A0420 004A02A0 7000013C */  lui        $at, %hi(D_006FE0B0)
+    /* 3A0420 004A02A0 7000013C */  lui        $at, %hi(ScriptParams)
     /* 3A0424 004A02A4 2D100000 */  daddu      $v0, $zero, $zero
-    /* 3A0428 004A02A8 B0E0238C */  lw         $v1, %lo(D_006FE0B0)($at)
+    /* 3A0428 004A02A8 B0E0238C */  lw         $v1, %lo(ScriptParams)($at)
     /* 3A042C 004A02AC 04000010 */  b          .L004A02C0
     /* 3A0430 004A02B0 D80043AE */   sw        $v1, 0xD8($s2)
     /* 3A0434 004A02B4 00000000 */  nop
