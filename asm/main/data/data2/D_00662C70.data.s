@@ -14,7 +14,7 @@ dlabel __vt__23CTaskComplexPartnerDeal
     /* 562E00 00662C80 70B02B00 */ .word func_002BB070
     /* 562E04 00662C84 80B02B00 */ .word func_002BB080
     /* 562E08 00662C88 709F4E00 */ .word func_004E9F70
-    /* 562E0C 00662C8C C0FA1F00 */ .word func_001FFAC0
+    /* 562E0C 00662C8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562E10 00662C90 C0F71900 */ .word func_0019F7C0
     /* 562E14 00662C94 20CC3F00 */ .word func_003FCC20
     /* 562E18 00662C98 808C4E00 */ .word func_004E8C80

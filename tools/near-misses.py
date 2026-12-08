@@ -34,19 +34,53 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*")
     ap.add_argument("--limit", type=int, default=50)
+    ap.add_argument("--guess", action="store_true",
+                    help="also place functions whose address isn't known: the closest code among the unmatched functions "
+                         "in their file's range (the linker lays a file out in one piece), when clearly the closest")
     args = ap.parse_args()
     game = am.Game()
     matched = {s for u in build.units("main") for s in u.get("matched") or []}
     wanted = {str(Path(f).resolve().relative_to(ROOT)) for f in args.files}
     rows = []
     seen = set()
+    by_addr = {a: n for n, a in game.known.items()}
+    starts = sorted(game.starts)
+    previous = {u["src"]: u.get("matched") or [] for u in build.units("main")}
     for obj in sorted((ROOT / "build/automatch").rglob("*.o")):
         src = str(obj.relative_to(ROOT / "build/automatch")).rsplit(".cpp.", 1)[0] + ".cpp"
         if wanted and src not in wanted:
             continue
-        funcs, _ = am.functions(obj)
+        funcs, binding = am.functions(obj)
+        free = []
+        if args.guess:
+            own = [game.known[n] for n in previous.get(src, ()) if n in game.known and binding.get(n) == "g"]
+            if own:
+                import bisect
+                lo, hi = min(own) - am.LOCALITY, max(own) + am.LOCALITY
+                free = [a for a in starts[bisect.bisect_left(starts, lo):bisect.bisect_right(starts, hi)]
+                        if a not in by_addr or am.AUTO_NAME.match(by_addr[a])]
         for name, (words, _) in funcs.items():
-            if name in matched or name in seen or name not in game.known:
+            if name in matched or name in seen:
+                continue
+            if name not in game.known:
+                if not free or binding.get(name) != "g":
+                    continue
+                words = am.trim(words)
+                if len(words) < am.MIN_WORDS:
+                    continue
+                scored = []
+                for a in free:
+                    size = original_size(game, a)
+                    if not size or abs(size - len(words)) > max(4, len(words) // 4):
+                        continue
+                    same = sum(1 for i, (w, m) in enumerate(words[:size]) if (game.word(a + 4 * i) ^ w) & m == 0)
+                    scored.append((same / max(size, len(words)), same, size, a))
+                scored.sort(reverse=True)
+                if not scored or scored[0][0] < 0.5 or (len(scored) > 1 and scored[0][0] - scored[1][0] < 0.15):
+                    continue
+                score, same, size, addr = scored[0]
+                seen.add(name)
+                rows.append((score, same, size, len(words), name + "  [guess]", addr, src))
                 continue
             addr = game.known[name]
             if addr not in game.starts:

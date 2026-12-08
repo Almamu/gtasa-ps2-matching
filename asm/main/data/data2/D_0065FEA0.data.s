@@ -14,7 +14,7 @@ dlabel __vt__20CTaskComplexCarDrive
     /* 560030 0065FEB0 70B02B00 */ .word func_002BB070
     /* 560034 0065FEB4 80B02B00 */ .word func_002BB080
     /* 560038 0065FEB8 F0364300 */ .word func_004336F0
-    /* 56003C 0065FEBC C0FA1F00 */ .word func_001FFAC0
+    /* 56003C 0065FEBC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560040 0065FEC0 C0F71900 */ .word func_0019F7C0
     /* 560044 0065FEC4 20CC3F00 */ .word func_003FCC20
     /* 560048 0065FEC8 50124300 */ .word func_00431250

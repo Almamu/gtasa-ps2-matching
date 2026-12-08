@@ -75,7 +75,7 @@ glabel func_002430F0
     /* 14335C 002431DC A01A0F0C */  jal        func_003C6A80
     /* 143360 002431E0 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 143364 002431E4 7000013C */  lui        $at, %hi(D_006FFAAC)
-    /* 143368 002431E8 801B0F0C */  jal        func_003C6E00
+    /* 143368 002431E8 801B0F0C */  jal        InitRadioStationPositionList__19CGenericGameStorageFv
     /* 14336C 002431EC ACFA20A0 */   sb        $zero, %lo(D_006FFAAC)($at)
     /* 143370 002431F0 6837220C */  jal        func_88DDA0
     /* 143374 002431F4 2F00A427 */   addiu     $a0, $sp, 0x2F
@@ -94,7 +94,7 @@ glabel func_002430F0
     /* 1433A4 00243224 00000000 */   nop
     /* 1433A8 00243228 001C0F0C */  jal        func_003C7000
     /* 1433AC 0024322C 00000000 */   nop
-    /* 1433B0 00243230 10D40A0C */  jal        func_002B5040
+    /* 1433B0 00243230 10D40A0C */  jal        InitTrains__6CTrainFv
     /* 1433B4 00243234 00000000 */   nop
     /* 1433B8 00243238 1D000010 */  b          .L002432B0
     /* 1433BC 0024323C 00000000 */   nop

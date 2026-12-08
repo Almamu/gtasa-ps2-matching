@@ -42,7 +42,7 @@ glabel func_002D6F40
     /* 1D7130 002D6FB0 2C8882C7 */  lwc1       $f2, %gp_rel(D_00663A1C)($gp)
     /* 1D7134 002D6FB4 642324C4 */  lwc1       $f4, %lo(D_00802364)($at)
     /* 1D7138 002D6FB8 148381C7 */  lwc1       $f1, %gp_rel(D_00663504)($gp)
-    /* 1D713C 002D6FBC 001783C7 */  lwc1       $f3, %gp_rel(D_0066C8F0)($gp)
+    /* 1D713C 002D6FBC 001783C7 */  lwc1       $f3, %gp_rel(TerritoryUnderControlPercentage__9CGangWars)($gp)
     /* 1D7140 002D6FC0 A88580C7 */  lwc1       $f0, %gp_rel(D_00663798)($gp)
     /* 1D7144 002D6FC4 82100546 */  mul.s      $f2, $f2, $f5
     /* 1D7148 002D6FC8 42080446 */  mul.s      $f1, $f1, $f4

@@ -254,7 +254,7 @@ glabel func_004D6C50
     /* 3D7170 004D6FF0 01000624 */  addiu      $a2, $zero, 0x1
     /* 3D7174 004D6FF4 2D204000 */  daddu      $a0, $v0, $zero
     /* 3D7178 004D6FF8 A00F0524 */  addiu      $a1, $zero, 0xFA0
-    /* 3D717C 004D6FFC 5C2D060C */  jal        func_0018B570
+    /* 3D717C 004D6FFC 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* 3D7180 004D7000 2D38C000 */   daddu     $a3, $a2, $zero
     /* 3D7184 004D7004 00000000 */  nop
   .L004D7008:
@@ -385,7 +385,7 @@ glabel func_004D6C50
     /* 3D7368 004D71E8 01000624 */  addiu      $a2, $zero, 0x1
     /* 3D736C 004D71EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 3D7370 004D71F0 A00F0524 */  addiu      $a1, $zero, 0xFA0
-    /* 3D7374 004D71F4 5C2D060C */  jal        func_0018B570
+    /* 3D7374 004D71F4 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* 3D7378 004D71F8 2D38C000 */   daddu     $a3, $a2, $zero
     /* 3D737C 004D71FC 00000000 */  nop
   .L004D7200:

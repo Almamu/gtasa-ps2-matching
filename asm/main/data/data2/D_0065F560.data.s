@@ -14,7 +14,7 @@ dlabel __vt__21CTaskComplexBeInGroup
     /* 55F6F0 0065F570 70B02B00 */ .word func_002BB070
     /* 55F6F4 0065F574 80B02B00 */ .word func_002BB080
     /* 55F6F8 0065F578 304D4200 */ .word func_00424D30
-    /* 55F6FC 0065F57C C0FA1F00 */ .word func_001FFAC0
+    /* 55F6FC 0065F57C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F700 0065F580 60F64100 */ .word MakeAbortable__21CTaskComplexBeInGroupFP4CPediPC6CEvent
     /* 55F704 0065F584 20CC3F00 */ .word func_003FCC20
     /* 55F708 0065F588 50F74100 */ .word CreateNextSubTask__21CTaskComplexBeInGroupFP4CPed

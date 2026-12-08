@@ -107,7 +107,7 @@ glabel func_0018F600
     /* 8F8E8 0018F768 00000146 */  add.s      $f0, $f0, $f1
     /* 8F8EC 0018F76C 7800A3E7 */  swc1       $f3, 0x78($sp)
     /* 8F8F0 0018F770 7400A2E7 */  swc1       $f2, 0x74($sp)
-    /* 8F8F4 0018F774 DC6B080C */  jal        func_0021AF70
+    /* 8F8F4 0018F774 DC6B080C */  jal        GetGameCamPosition__7CCameraFv
     /* 8F8F8 0018F778 7000A0E7 */   swc1      $f0, 0x70($sp)
     /* 8F8FC 0018F77C 0000A0FF */  sd         $zero, 0x0($sp)
     /* 8F900 0018F780 2D204000 */  daddu      $a0, $v0, $zero

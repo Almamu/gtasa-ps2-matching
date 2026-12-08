@@ -14,7 +14,7 @@ dlabel __vt__26CTaskComplexUseMobilePhone
     /* 55F330 0065F1B0 70B02B00 */ .word func_002BB070
     /* 55F334 0065F1B4 80B02B00 */ .word func_002BB080
     /* 55F338 0065F1B8 A0474200 */ .word func_004247A0
-    /* 55F33C 0065F1BC C0FA1F00 */ .word func_001FFAC0
+    /* 55F33C 0065F1BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F340 0065F1C0 F0294200 */ .word func_004229F0
     /* 55F344 0065F1C4 20CC3F00 */ .word func_003FCC20
     /* 55F348 0065F1C8 002C4200 */ .word func_00422C00

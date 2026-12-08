@@ -39,7 +39,7 @@ glabel func_0021A800
     /* 11A9E8 0021A868 03006214 */  bne        $v1, $v0, .L0021A878
     /* 11A9EC 0021A86C 00000000 */   nop
   .L0021A870:
-    /* 11A9F0 0021A870 A481080C */  jal        func_00220690
+    /* 11A9F0 0021A870 A481080C */  jal        SetMotionBlurAlpha__7CCameraFi
     /* 11A9F4 0021A874 50000524 */   addiu     $a1, $zero, 0x50
   .L0021A878:
     /* 11A9F8 0021A878 8200013C */  lui        $at, %hi(D_008250D0)

@@ -93,7 +93,7 @@ glabel func_005999C0
     /* 499C64 00599AE4 8C00248E */  lw         $a0, 0x8C($s1)
     /* 499C68 00599AE8 1F008010 */  beqz       $a0, .L00599B68
     /* 499C6C 00599AEC 00000000 */   nop
-    /* 499C70 00599AF0 2C5A0F0C */  jal        func_003D68B0
+    /* 499C70 00599AF0 2C5A0F0C */  jal        GetPlayStatus__10FxSystem_cFv
     /* 499C74 00599AF4 00000000 */   nop
     /* 499C78 00599AF8 01000324 */  addiu      $v1, $zero, 0x1
     /* 499C7C 00599AFC 1A004314 */  bne        $v0, $v1, .L00599B68
@@ -108,7 +108,7 @@ glabel func_005999C0
     /* 499C9C 00599B1C 8C00248E */  lw         $a0, 0x8C($s1)
     /* 499CA0 00599B20 11008010 */  beqz       $a0, .L00599B68
     /* 499CA4 00599B24 00000000 */   nop
-    /* 499CA8 00599B28 2C5A0F0C */  jal        func_003D68B0
+    /* 499CA8 00599B28 2C5A0F0C */  jal        GetPlayStatus__10FxSystem_cFv
     /* 499CAC 00599B2C 00000000 */   nop
     /* 499CB0 00599B30 01000324 */  addiu      $v1, $zero, 0x1
     /* 499CB4 00599B34 0C004314 */  bne        $v0, $v1, .L00599B68

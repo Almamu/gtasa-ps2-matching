@@ -26,7 +26,7 @@ glabel func_00306A00
     /* 206BB4 00306A34 00000000 */   nop
   .L00306A38:
     /* 206BB8 00306A38 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 206BBC 00306A3C DC6B080C */  jal        func_0021AF70
+    /* 206BBC 00306A3C DC6B080C */  jal        GetGameCamPosition__7CCameraFv
     /* 206BC0 00306A40 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 206BC4 00306A44 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 206BC8 00306A48 2000A427 */  addiu      $a0, $sp, 0x20

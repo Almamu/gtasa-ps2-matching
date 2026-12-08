@@ -17,7 +17,7 @@ dlabel __vt__16CEventFireNearby
     /* 55DBEC 0065DA6C C0AD3E00 */ .word AffectsPed__16CEventFireNearbyCFP4CPed
     /* 55DBF0 0065DA70 A0F31300 */ .word func_0013F3A0
     /* 55DBF4 0065DA74 B0F31300 */ .word func_0013F3B0
-    /* 55DBF8 0065DA78 C0F31300 */ .word func_0013F3C0
+    /* 55DBF8 0065DA78 C0F31300 */ .word nullsub_479__Fv
     /* 55DBFC 0065DA7C 90F31300 */ .word func_0013F390
     /* 55DC00 0065DA80 C0821A00 */ .word func_001A82C0
     /* 55DC04 0065DA84 10AE3E00 */ .word func_003EAE10

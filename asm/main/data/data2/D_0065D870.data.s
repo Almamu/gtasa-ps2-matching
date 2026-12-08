@@ -17,7 +17,7 @@ dlabel __vt__12CEventDanger
     /* 55DA0C 0065D88C 90BB3E00 */ .word func_003EBB90
     /* 55DA10 0065D890 60BC3E00 */ .word func_003EBC60
     /* 55DA14 0065D894 B0F31300 */ .word func_0013F3B0
-    /* 55DA18 0065D898 C0F31300 */ .word func_0013F3C0
+    /* 55DA18 0065D898 C0F31300 */ .word nullsub_479__Fv
     /* 55DA1C 0065D89C 90F31300 */ .word func_0013F390
     /* 55DA20 0065D8A0 80BD3E00 */ .word GetSourceEntity__12CEventDangerCFv
     /* 55DA24 0065D8A4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

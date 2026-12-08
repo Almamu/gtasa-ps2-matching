@@ -15,7 +15,7 @@ glabel func_00564D50
     /* 464ED8 00564D58 0000B07F */  sq         $s0, 0x0($sp)
     /* 464EDC 00564D5C 000080A0 */  sb         $zero, 0x0($a0)
     /* 464EE0 00564D60 2D808000 */  daddu      $s0, $a0, $zero
-    /* 464EE4 00564D64 F84C0B0C */  jal        func_002D33E0
+    /* 464EE4 00564D64 F84C0B0C */  jal        GetFullFavoriteRadioStationList__6CStatsFv
     /* 464EE8 00564D68 010080A0 */   sb        $zero, 0x1($a0)
     /* 464EEC 00564D6C 2D284000 */  daddu      $a1, $v0, $zero
     /* 464EF0 00564D70 18000426 */  addiu      $a0, $s0, 0x18

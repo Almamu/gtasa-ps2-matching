@@ -72,7 +72,7 @@ glabel func_00581410
     /* 481674 005814F4 00000000 */   nop
   .L005814F8:
     /* 481678 005814F8 8800043C */  lui        $a0, %hi(D_00880360)
-    /* 48167C 005814FC CC66150C */  jal        func_00559B30
+    /* 48167C 005814FC CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
     /* 481680 00581500 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 481684 00581504 12004010 */  beqz       $v0, .L00581550
     /* 481688 00581508 8800043C */   lui       $a0, %hi(D_00880360)
@@ -96,7 +96,7 @@ glabel func_00581410
     /* 4816CC 0058154C E8030424 */   addiu     $a0, $zero, 0x3E8
   .L00581550:
     /* 4816D0 00581550 8800043C */  lui        $a0, %hi(D_00880360)
-    /* 4816D4 00581554 CC66150C */  jal        func_00559B30
+    /* 4816D4 00581554 CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
     /* 4816D8 00581558 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 4816DC 0058155C F0FF4014 */  bnez       $v0, .L00581520
     /* 4816E0 00581560 00000000 */   nop

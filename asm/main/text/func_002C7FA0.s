@@ -241,7 +241,7 @@ glabel func_002C7FA0
     /* 1C8460 002C82E0 8800A627 */  addiu      $a2, $sp, 0x88
     /* 1C8464 002C82E4 44130C0C */  jal        func_00304D10
     /* 1C8468 002C82E8 8C00A727 */   addiu     $a3, $sp, 0x8C
-    /* 1C846C 002C82EC 28410A0C */  jal        func_002904A0
+    /* 1C846C 002C82EC 28410A0C */  jal        ClearTexDictionary__14CBaseModelInfoFv
     /* 1C8470 002C82F0 2D200002 */   daddu     $a0, $s0, $zero
     /* 1C8474 002C82F4 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 1C8478 002C82F8 2D20A002 */   daddu     $a0, $s5, $zero

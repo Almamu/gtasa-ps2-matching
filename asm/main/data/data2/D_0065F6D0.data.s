@@ -14,7 +14,7 @@ dlabel __vt__27CTaskComplexWaitAtAttractor
     /* 55F860 0065F6E0 70B02B00 */ .word func_002BB070
     /* 55F864 0065F6E4 80B02B00 */ .word func_002BB080
     /* 55F868 0065F6E8 904F4200 */ .word func_00424F90
-    /* 55F86C 0065F6EC C0FA1F00 */ .word func_001FFAC0
+    /* 55F86C 0065F6EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F870 0065F6F0 C0F71900 */ .word func_0019F7C0
     /* 55F874 0065F6F4 20CC3F00 */ .word func_003FCC20
     /* 55F878 0065F6F8 D0E54100 */ .word func_0041E5D0

@@ -41,7 +41,7 @@ glabel func_0059D340
     /* 49D52C 0059D3AC 000040A0 */  sb         $zero, 0x0($v0)
     /* 49D530 0059D3B0 0300A224 */  addiu      $v0, $a1, 0x3
     /* 49D534 0059D3B4 21108200 */  addu       $v0, $a0, $v0
-    /* 49D538 0059D3B8 E8F70A0C */  jal        func_002BDFA0
+    /* 49D538 0059D3B8 E8F70A0C */  jal        ReleaseWeather__8CWeatherFv
     /* 49D53C 0059D3BC 000040A0 */   sb        $zero, 0x0($v0)
     /* 49D540 0059D3C0 8900013C */  lui        $at, %hi(D_0088D860)
     /* 49D544 0059D3C4 803F033C */  lui        $v1, (0x3F800000 >> 16)

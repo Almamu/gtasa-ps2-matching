@@ -1596,12 +1596,12 @@ glabel func_0049D820
     /* 39F09C 0049EF1C B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
     /* 39F0A0 0049EF20 05004010 */  beqz       $v0, .L0049EF38
     /* 39F0A4 0049EF24 00000000 */   nop
-    /* 39F0A8 0049EF28 E4E10A0C */  jal        func_002B8790
+    /* 39F0A8 0049EF28 E4E10A0C */  jal        DisableRandomTrains__6CTrainFb
     /* 39F0AC 0049EF2C 2D200000 */   daddu     $a0, $zero, $zero
     /* 39F0B0 0049EF30 03000010 */  b          .L0049EF40
     /* 39F0B4 0049EF34 00000000 */   nop
   .L0049EF38:
-    /* 39F0B8 0049EF38 E4E10A0C */  jal        func_002B8790
+    /* 39F0B8 0049EF38 E4E10A0C */  jal        DisableRandomTrains__6CTrainFb
     /* 39F0BC 0049EF3C 01000424 */   addiu     $a0, $zero, 0x1
   .L0049EF40:
     /* 39F0C0 0049EF40 DF040010 */  b          .L004A02C0

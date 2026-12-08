@@ -14,7 +14,7 @@ dlabel __vt__33CTaskSimpleCarOpenDoorFromOutside
     /* 560B30 006609B0 90FA1F00 */ .word func_001FFA90
     /* 560B34 006609B4 A0FA1F00 */ .word func_001FFAA0
     /* 560B38 006609B8 D0F34300 */ .word func_0043F3D0
-    /* 560B3C 006609BC C0FA1F00 */ .word func_001FFAC0
+    /* 560B3C 006609BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560B40 006609C0 805C4300 */ .word MakeAbortable__33CTaskSimpleCarOpenDoorFromOutsideFP4CPediPC6CEvent
     /* 560B44 006609C4 505D4300 */ .word func_00435D50
     /* 560B48 006609C8 00604300 */ .word SetPedPosition__33CTaskSimpleCarOpenDoorFromOutsideFP4CPed

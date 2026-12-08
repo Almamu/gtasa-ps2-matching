@@ -2218,7 +2218,7 @@ glabel func_002D9E40
     /* 1DBEE4 002DBD64 2D500000 */  daddu      $t2, $zero, $zero
     /* 1DBEE8 002DBD68 1C31060C */  jal        func_0018C470
     /* 1DBEEC 002DBD6C 20FE6B25 */   addiu     $t3, $t3, %lo(D_0069FE20)
-    /* 1DBEF0 002DBD70 64A40A0C */  jal        func_002A9190
+    /* 1DBEF0 002DBD70 64A40A0C */  jal        HelpMessageShown__4CHudFv
     /* 1DBEF4 002DBD74 00000000 */   nop
     /* 1DBEF8 002DBD78 07004014 */  bnez       $v0, .L002DBD98
     /* 1DBEFC 002DBD7C 00000000 */   nop

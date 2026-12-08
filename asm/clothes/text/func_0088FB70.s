@@ -37,9 +37,9 @@ glabel func_0088FB70
     /* 2250 0088FBD0 0D012010 */  beqz       $at, .L00890008
     /* 2254 0088FBD4 BF00A5A3 */   sb        $a1, 0xBF($sp)
   .L0088FBD8:
-    /* 2258 0088FBD8 8500033C */  lui        $v1, %hi(D_008566E0)
+    /* 2258 0088FBD8 8500033C */  lui        $v1, %hi(ms_clothesRules__8CClothes)
     /* 225C 0088FBDC 80201E00 */  sll        $a0, $fp, 2
-    /* 2260 0088FBE0 E0666324 */  addiu      $v1, $v1, %lo(D_008566E0)
+    /* 2260 0088FBE0 E0666324 */  addiu      $v1, $v1, %lo(ms_clothesRules__8CClothes)
     /* 2264 0088FBE4 21206400 */  addu       $a0, $v1, $a0
     /* 2268 0088FBE8 0100DE27 */  addiu      $fp, $fp, 0x1
     /* 226C 0088FBEC 0000968C */  lw         $s6, 0x0($a0)
@@ -59,9 +59,9 @@ glabel func_0088FB70
   .L0088FC20:
     /* 22A0 0088FC20 0000838C */  lw         $v1, 0x0($a0)
     /* 22A4 0088FC24 0E007114 */  bne        $v1, $s1, .L0088FC60
-    /* 22A8 0088FC28 8500033C */   lui       $v1, %hi(D_008566E0)
+    /* 22A8 0088FC28 8500033C */   lui       $v1, %hi(ms_clothesRules__8CClothes)
     /* 22AC 0088FC2C 80201E00 */  sll        $a0, $fp, 2
-    /* 22B0 0088FC30 E0666324 */  addiu      $v1, $v1, %lo(D_008566E0)
+    /* 22B0 0088FC30 E0666324 */  addiu      $v1, $v1, %lo(ms_clothesRules__8CClothes)
     /* 22B4 0088FC34 0100DE27 */  addiu      $fp, $fp, 0x1
     /* 22B8 0088FC38 21206400 */  addu       $a0, $v1, $a0
     /* 22BC 0088FC3C 0000868C */  lw         $a2, 0x0($a0)
@@ -111,9 +111,9 @@ glabel func_0088FB70
   .L0088FCD8:
     /* 2358 0088FCD8 0000838C */  lw         $v1, 0x0($a0)
     /* 235C 0088FCDC 0C007114 */  bne        $v1, $s1, .L0088FD10
-    /* 2360 0088FCE0 8500033C */   lui       $v1, %hi(D_008566E0)
+    /* 2360 0088FCE0 8500033C */   lui       $v1, %hi(ms_clothesRules__8CClothes)
     /* 2364 0088FCE4 80201E00 */  sll        $a0, $fp, 2
-    /* 2368 0088FCE8 E0666324 */  addiu      $v1, $v1, %lo(D_008566E0)
+    /* 2368 0088FCE8 E0666324 */  addiu      $v1, $v1, %lo(ms_clothesRules__8CClothes)
     /* 236C 0088FCEC 0100DE27 */  addiu      $fp, $fp, 0x1
     /* 2370 0088FCF0 21206400 */  addu       $a0, $v1, $a0
     /* 2374 0088FCF4 0000858C */  lw         $a1, 0x0($a0)

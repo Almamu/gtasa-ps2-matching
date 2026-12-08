@@ -14,7 +14,7 @@ dlabel __vt__36CTaskComplexWalkRoundBuildingAttempt
     /* 560D00 00660B80 70B02B00 */ .word func_002BB070
     /* 560D04 00660B84 80B02B00 */ .word func_002BB080
     /* 560D08 00660B88 D0BB4400 */ .word func_0044BBD0
-    /* 560D0C 00660B8C C0FA1F00 */ .word func_001FFAC0
+    /* 560D0C 00660B8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560D10 00660B90 B08C4400 */ .word MakeAbortable__36CTaskComplexWalkRoundBuildingAttemptFP4CPediPC6CEvent
     /* 560D14 00660B94 20CC3F00 */ .word func_003FCC20
     /* 560D18 00660B98 108D4400 */ .word func_00448D10

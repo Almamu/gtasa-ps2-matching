@@ -14,7 +14,7 @@ dlabel __vt__26CTaskComplexKillAllThreats
     /* 5626C0 00662540 70B02B00 */ .word func_002BB070
     /* 5626C4 00662544 80B02B00 */ .word func_002BB080
     /* 5626C8 00662548 A0E14C00 */ .word func_004CE1A0
-    /* 5626CC 0066254C C0FA1F00 */ .word func_001FFAC0
+    /* 5626CC 0066254C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5626D0 00662550 703B4C00 */ .word func_004C3B70
     /* 5626D4 00662554 20CC3F00 */ .word func_003FCC20
     /* 5626D8 00662558 703C4C00 */ .word CreateNextSubTask__24CTaskComplexFallAndGetUpFP4CPed

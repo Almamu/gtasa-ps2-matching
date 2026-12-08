@@ -14,7 +14,7 @@ dlabel __vt__23CTaskComplexWanderMedic
     /* 561050 00660ED0 70B02B00 */ .word func_002BB070
     /* 561054 00660ED4 80B02B00 */ .word func_002BB080
     /* 561058 00660ED8 60F24400 */ .word func_0044F260
-    /* 56105C 00660EDC C0FA1F00 */ .word func_001FFAC0
+    /* 56105C 00660EDC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561060 00660EE0 C0F71900 */ .word func_0019F7C0
     /* 561064 00660EE4 20CC3F00 */ .word func_003FCC20
     /* 561068 00660EE8 40624500 */ .word CreateNextSubTask__18CTaskComplexWanderFP4CPed

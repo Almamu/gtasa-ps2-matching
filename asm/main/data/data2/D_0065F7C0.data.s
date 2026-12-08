@@ -14,7 +14,7 @@ dlabel __vt__23CTaskSimpleHitFromFront
     /* 55F950 0065F7D0 90FA1F00 */ .word func_001FFA90
     /* 55F954 0065F7D4 A0FA1F00 */ .word func_001FFAA0
     /* 55F958 0065F7D8 20DE3B00 */ .word func_003BDE20
-    /* 55F95C 0065F7DC C0FA1F00 */ .word func_001FFAC0
+    /* 55F95C 0065F7DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F960 0065F7E0 10CF3F00 */ .word func_003FCF10
     /* 55F964 0065F7E4 00D33F00 */ .word ProcessPed__18CTaskSimpleRunAnimFP4CPed
     /* 55F968 0065F7E8 B0FA1F00 */ .word func_001FFAB0

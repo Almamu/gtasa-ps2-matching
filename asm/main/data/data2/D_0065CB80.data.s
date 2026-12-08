@@ -14,7 +14,7 @@ dlabel __vt__17CTaskComplexBeCop
     /* 55CD10 0065CB90 70B02B00 */ .word func_002BB070
     /* 55CD14 0065CB94 80B02B00 */ .word func_002BB080
     /* 55CD18 0065CB98 100E3B00 */ .word func_003B0E10
-    /* 55CD1C 0065CB9C C0FA1F00 */ .word func_001FFAC0
+    /* 55CD1C 0065CB9C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55CD20 0065CBA0 C0F71900 */ .word func_0019F7C0
     /* 55CD24 0065CBA4 20CC3F00 */ .word func_003FCC20
     /* 55CD28 0065CBA8 F0954500 */ .word CreateNextSubTask__21CTaskComplexWanderCopFP4CPed

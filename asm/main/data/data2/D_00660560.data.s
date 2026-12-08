@@ -14,7 +14,7 @@ dlabel D_00660560
     /* 5606F0 00660570 90FA1F00 */ .word func_001FFA90
     /* 5606F4 00660574 A0FA1F00 */ .word func_001FFAA0
     /* 5606F8 00660578 70EB4300 */ .word func_0043EB70
-    /* 5606FC 0066057C C0FA1F00 */ .word func_001FFAC0
+    /* 5606FC 0066057C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560700 00660580 F0CD4300 */ .word MakeAbortable__21CTaskSimpleCarFallOutFP4CPediPC6CEvent
     /* 560704 00660584 A0CE4300 */ .word func_0043CEA0
     /* 560708 00660588 70CF4300 */ .word SetPedPosition__21CTaskSimpleCarFallOutFP4CPed

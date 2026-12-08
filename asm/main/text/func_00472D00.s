@@ -87,7 +87,7 @@ glabel func_00472D00
     /* 372FA4 00472E24 2400028E */  lw         $v0, 0x24($s0)
     /* 372FA8 00472E28 A8CF110C */  jal        func_00473EA0
     /* 372FAC 00472E2C 240042AE */   sw        $v0, 0x24($s2)
-    /* 372FB0 00472E30 44CE110C */  jal        func_00473910
+    /* 372FB0 00472E30 44CE110C */  jal        ReleaseEntity__21CTaskSimpleHoldEntityFv
     /* 372FB4 00472E34 2D200002 */   daddu     $a0, $s0, $zero
     /* 372FB8 00472E38 04000010 */  b          .L00472E4C
     /* 372FBC 00472E3C 0800468E */   lw        $a2, 0x8($s2)

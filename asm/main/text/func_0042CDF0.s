@@ -289,7 +289,7 @@ glabel CreateSubTask__20CTaskComplexLeaveCarFiP4CPed
     /* 32D34C 0042D1CC 2D904000 */   daddu     $s2, $v0, $zero
     /* 32D350 0042D1D0 0C00058E */  lw         $a1, 0xC($s0)
     /* 32D354 0042D1D4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 32D358 0042D1D8 C8B7100C */  jal        func_0042DF20
+    /* 32D358 0042D1D8 C8B7100C */  jal        __ct__21CTaskComplexLeaveBoatFP8CVehiclei
     /* 32D35C 0042D1DC 2D300000 */   daddu     $a2, $zero, $zero
     /* 32D360 0042D1E0 2D904000 */  daddu      $s2, $v0, $zero
   .L0042D1E4:

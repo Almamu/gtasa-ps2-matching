@@ -169,7 +169,7 @@ glabel func_00494490
     /* 394840 004946C0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 394844 004946C4 00001044 */  mfc1       $s0, $f0
     /* 394848 004946C8 06A30046 */  mov.s      $f12, $f20
-    /* 39484C 004946CC BCA8130C */  jal        func_004EA2F0
+    /* 39484C 004946CC BCA8130C */  jal        __ct__24CTaskComplexPartnerGreetFPcP4CPedUcfi7CVector
     /* 394850 004946D0 2D400002 */   daddu     $t0, $s0, $zero
     /* 394854 004946D4 4801B627 */  addiu      $s6, $sp, 0x148
     /* 394858 004946D8 ACF20F0C */  jal        __ct__11CTaskSimpleFv

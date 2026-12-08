@@ -14,7 +14,7 @@ dlabel __vt__34CTaskComplexInvestigateDisturbance
     /* 561150 00660FD0 70B02B00 */ .word func_002BB070
     /* 561154 00660FD4 80B02B00 */ .word func_002BB080
     /* 561158 00660FD8 B0D84500 */ .word func_0045D8B0
-    /* 56115C 00660FDC C0FA1F00 */ .word func_001FFAC0
+    /* 56115C 00660FDC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561160 00660FE0 20D34500 */ .word MakeAbortable__34CTaskComplexInvestigateDisturbanceFP4CPediPC6CEvent
     /* 561164 00660FE4 20CC3F00 */ .word func_003FCC20
     /* 561168 00660FE8 50D34500 */ .word func_0045D350

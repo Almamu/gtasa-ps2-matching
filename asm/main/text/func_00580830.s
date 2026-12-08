@@ -61,7 +61,7 @@ glabel func_00580830
     /* 480A68 005808E8 010000A2 */   sb        $zero, 0x1($s0)
     /* 480A6C 005808EC 08004010 */  beqz       $v0, .L00580910
     /* 480A70 005808F0 00000000 */   nop
-    /* 480A74 005808F4 98BC150C */  jal        func_0056F260
+    /* 480A74 005808F4 98BC150C */  jal        StaticGetPlayerVehicleAudioSettingsForRadio__21CAEVehicleAudioEntityFv
     /* 480A78 005808F8 00000000 */   nop
     /* 480A7C 005808FC 8800043C */  lui        $a0, %hi(D_00881A40)
     /* 480A80 00580900 2D284000 */  daddu      $a1, $v0, $zero
@@ -73,10 +73,10 @@ glabel func_00580830
     /* 480A94 00580914 60038424 */  addiu      $a0, $a0, %lo(D_00880360)
     /* 480A98 00580918 3466150C */  jal        func_005598D0
     /* 480A9C 0058091C 2D282002 */   daddu     $a1, $s1, $zero
-    /* 480AA0 00580920 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 480AA0 00580920 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 480AA4 00580924 2D282002 */  daddu      $a1, $s1, $zero
     /* 480AA8 00580928 5C50160C */  jal        func_00594170
-    /* 480AAC 0058092C 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 480AAC 0058092C 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 480AB0 00580930 8800043C */  lui        $a0, %hi(D_00881A40)
     /* 480AB4 00580934 2D282002 */  daddu      $a1, $s1, $zero
     /* 480AB8 00580938 4092150C */  jal        func_00564900

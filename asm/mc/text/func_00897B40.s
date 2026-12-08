@@ -29,10 +29,10 @@ glabel func_00897B40
     /* A200 00897B80 000E8427 */  addiu      $a0, $gp, %gp_rel(D_0066BFF0)
     /* A204 00897B84 AC3A220C */  jal        func_0088EAB0
     /* A208 00897B88 08000524 */   addiu     $a1, $zero, 0x8
-    /* A20C 00897B8C 8000043C */  lui        $a0, %hi(D_008028A0)
+    /* A20C 00897B8C 8000043C */  lui        $a0, %hi(FavoriteRadioStationList__6CStats)
     /* A210 00897B90 34000524 */  addiu      $a1, $zero, 0x34
     /* A214 00897B94 AC3A220C */  jal        func_0088EAB0
-    /* A218 00897B98 A0288424 */   addiu     $a0, $a0, %lo(D_008028A0)
+    /* A218 00897B98 A0288424 */   addiu     $a0, $a0, %lo(FavoriteRadioStationList__6CStats)
     /* A21C 00897B9C 8000043C */  lui        $a0, %hi(D_008028E0)
     /* A220 00897BA0 90010524 */  addiu      $a1, $zero, 0x190
     /* A224 00897BA4 AC3A220C */  jal        func_0088EAB0

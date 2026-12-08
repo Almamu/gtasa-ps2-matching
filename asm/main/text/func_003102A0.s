@@ -2503,7 +2503,7 @@ glabel func_003102A0
     /* 2127BC 0031263C B0E0248C */  lw         $a0, %lo(D_006FE0B0)($at)
     /* 2127C0 00312640 46730046 */  mov.s      $f13, $f14
     /* 2127C4 00312644 86030046 */  mov.s      $f14, $f0
-    /* 2127C8 00312648 18C0040C */  jal        func_00130060
+    /* 2127C8 00312648 18C0040C */  jal        TestForExplosionInArea__10CExplosionFiffffff
     /* 2127CC 0031264C 2D980000 */   daddu     $s3, $zero, $zero
     /* 2127D0 00312650 03004010 */  beqz       $v0, .L00312660
     /* 2127D4 00312654 00000000 */   nop

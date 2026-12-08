@@ -14,7 +14,7 @@ dlabel __vt__24CTaskSimplePutDownEntity
     /* 561A10 00661890 90FA1F00 */ .word func_001FFA90
     /* 561A14 00661894 A0FA1F00 */ .word func_001FFAA0
     /* 561A18 00661898 E0604700 */ .word func_004760E0
-    /* 561A1C 0066189C C0FA1F00 */ .word func_001FFAC0
+    /* 561A1C 0066189C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561A20 006618A0 602C4700 */ .word MakeAbortable__21CTaskSimpleHoldEntityFP4CPediPC6CEvent
     /* 561A24 006618A4 002D4700 */ .word func_00472D00
     /* 561A28 006618A8 10334700 */ .word func_00473310

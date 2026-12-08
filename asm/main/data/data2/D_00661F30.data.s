@@ -14,7 +14,7 @@ dlabel __vt__30CTaskComplexFollowPedFootsteps
     /* 5620C0 00661F40 70B02B00 */ .word func_002BB070
     /* 5620C4 00661F44 80B02B00 */ .word func_002BB080
     /* 5620C8 00661F48 D0034B00 */ .word func_004B03D0
-    /* 5620CC 00661F4C C0FA1F00 */ .word func_001FFAC0
+    /* 5620CC 00661F4C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5620D0 00661F50 A0F34A00 */ .word func_004AF3A0
     /* 5620D4 00661F54 20CC3F00 */ .word func_003FCC20
     /* 5620D8 00661F58 E0F54A00 */ .word func_004AF5E0

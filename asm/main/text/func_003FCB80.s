@@ -33,8 +33,8 @@ glabel __dt__12CTaskComplexFv
   .L003FCBD0:
     /* 2FCD50 003FCBD0 05002012 */  beqz       $s1, .L003FCBE8
     /* 2FCD54 003FCBD4 080020AE */   sw        $zero, 0x8($s1)
-    /* 2FCD58 003FCBD8 6600023C */  lui        $v0, %hi(D_0065E9A0)
-    /* 2FCD5C 003FCBDC A0E94224 */  addiu      $v0, $v0, %lo(D_0065E9A0)
+    /* 2FCD58 003FCBD8 6600023C */  lui        $v0, %hi(__vt__5CTask)
+    /* 2FCD5C 003FCBDC A0E94224 */  addiu      $v0, $v0, %lo(__vt__5CTask)
     /* 2FCD60 003FCBE0 000022AE */  sw         $v0, 0x0($s1)
     /* 2FCD64 003FCBE4 00000000 */  nop
   .L003FCBE8:

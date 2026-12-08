@@ -17,7 +17,7 @@ dlabel D_0065E360
     /* 55E4FC 0065E37C 40593E00 */ .word AffectsPed__30CEventPotentialWalkIntoVehicleCFP4CPed
     /* 55E500 0065E380 A0F31300 */ .word func_0013F3A0
     /* 55E504 0065E384 B0F31300 */ .word func_0013F3B0
-    /* 55E508 0065E388 C0F31300 */ .word func_0013F3C0
+    /* 55E508 0065E388 C0F31300 */ .word nullsub_479__Fv
     /* 55E50C 0065E38C 90F31300 */ .word func_0013F390
     /* 55E510 0065E390 C0821A00 */ .word func_001A82C0
     /* 55E514 0065E394 D05B3E00 */ .word func_003E5BD0

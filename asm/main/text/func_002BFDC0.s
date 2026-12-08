@@ -177,7 +177,7 @@ glabel func_002BFDC0
     /* 1C0190 002C0010 7C97228C */  lw         $v0, %lo(D_0070977C)($at)
     /* 1C0194 002C0014 28004010 */  beqz       $v0, .L002C00B8
     /* 1C0198 002C0018 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 1C019C 002C001C D47D0E0C */  jal        func_0039F750
+    /* 1C019C 002C001C D47D0E0C */  jal        AddCollisionNeededAtPosn__9CColStoreFRC7CVector
     /* 1C01A0 002C0020 00000000 */   nop
     /* 1C01A4 002C0024 7100013C */  lui        $at, %hi(D_0070977C)
     /* 1C01A8 002C0028 7C97238C */  lw         $v1, %lo(D_0070977C)($at)

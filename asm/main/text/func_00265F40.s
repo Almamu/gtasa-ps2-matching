@@ -50,7 +50,7 @@ glabel func_00265F40
     /* 166148 00265FC8 00000000 */   nop
     /* 16614C 00265FCC 04004010 */  beqz       $v0, .L00265FE0
     /* 166150 00265FD0 2D204000 */   daddu     $a0, $v0, $zero
-    /* 166154 00265FD4 FC00130C */  jal        func_004C03F0
+    /* 166154 00265FD4 FC00130C */  jal        __ct__15CPedClothesDescFv
     /* 166158 00265FD8 00000000 */   nop
     /* 16615C 00265FDC 00000000 */  nop
   .L00265FE0:

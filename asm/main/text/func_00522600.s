@@ -158,9 +158,9 @@ glabel func_00522600
     /* 4229B0 00522830 7B00023C */  lui        $v0, %hi(NavigationZoneArray__9CTheZones)
     /* 4229B4 00522834 00794224 */  addiu      $v0, $v0, %lo(NavigationZoneArray__9CTheZones)
     /* 4229B8 00522838 21184300 */  addu       $v1, $v0, $v1
-    /* 4229BC 0052283C C01683AF */  sw         $v1, %gp_rel(D_0066C8B0)($gp)
+    /* 4229BC 0052283C C01683AF */  sw         $v1, %gp_rel(pZoneToFightOver__9CGangWars)($gp)
     /* 4229C0 00522840 003F023C */  lui        $v0, (0x3F000000 >> 16)
-    /* 4229C4 00522844 C016838F */  lw         $v1, %gp_rel(D_0066C8B0)($gp)
+    /* 4229C4 00522844 C016838F */  lw         $v1, %gp_rel(pZoneToFightOver__9CGangWars)($gp)
     /* 4229C8 00522848 00108244 */  mtc1       $v0, $f2
     /* 4229CC 0052284C 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 4229D0 00522850 12006884 */  lh         $t0, 0x12($v1)

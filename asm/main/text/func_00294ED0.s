@@ -73,7 +73,7 @@ glabel func_00294ED0
     /* 19512C 00294FAC 608F090C */  jal        FindPlayerCoors__Fi
     /* 195130 00294FB0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 195134 00294FB4 E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 195138 00294FB8 68510A0C */  jal        func_002945A0
+    /* 195138 00294FB8 68510A0C */  jal        GetZoneInfo__9CTheZonesFPC7CVectorPP5CZone
     /* 19513C 00294FBC 2D280000 */   daddu     $a1, $zero, $zero
     /* 195140 00294FC0 6A00043C */  lui        $a0, %hi(m_AppropriateLoadedCars__11CPopulation)
     /* 195144 00294FC4 01000524 */  addiu      $a1, $zero, 0x1

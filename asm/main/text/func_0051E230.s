@@ -16,12 +16,12 @@ glabel func_0051E230
     /* 41E3BC 0051E23C 00000000 */   nop
     /* 41E3C0 0051E240 8F004010 */  beqz       $v0, .L0051E480
     /* 41E3C4 0051E244 00000000 */   nop
-    /* 41E3C8 0051E248 001780C7 */  lwc1       $f0, %gp_rel(D_0066C8F0)($gp)
+    /* 41E3C8 0051E248 001780C7 */  lwc1       $f0, %gp_rel(TerritoryUnderControlPercentage__9CGangWars)($gp)
     /* 41E3CC 0051E24C 6A00043C */  lui        $a0, %hi(TheText)
     /* 41E3D0 0051E250 90F38424 */  addiu      $a0, $a0, %lo(TheText)
     /* 41E3D4 0051E254 08D58527 */  addiu      $a1, $gp, %gp_rel(D_006686F8)
     /* 41E3D8 0051E258 643B060C */  jal        Get__5CTextFPCc
-    /* 41E3DC 0051E25C D01680E7 */   swc1      $f0, %gp_rel(D_0066C8C0)($gp)
+    /* 41E3DC 0051E25C D01680E7 */   swc1      $f0, %gp_rel(Difficulty__9CGangWars)($gp)
     /* 41E3E0 0051E260 01000524 */  addiu      $a1, $zero, 0x1
     /* 41E3E4 0051E264 2D204000 */  daddu      $a0, $v0, $zero
     /* 41E3E8 0051E268 2D300000 */  daddu      $a2, $zero, $zero

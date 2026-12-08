@@ -14,7 +14,7 @@ dlabel D_0065EA10
     /* 55EBA0 0065EA20 90FA1F00 */ .word func_001FFA90
     /* 55EBA4 0065EA24 A0FA1F00 */ .word func_001FFAA0
     /* 55EBA8 0065EA28 E0EF3F00 */ .word func_003FEFE0
-    /* 55EBAC 0065EA2C C0FA1F00 */ .word func_001FFAC0
+    /* 55EBAC 0065EA2C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EBB0 0065EA30 80E13F00 */ .word func_003FE180
     /* 55EBB4 0065EA34 C0E03F00 */ .word ProcessPed__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 55EBB8 0065EA38 B0FA1F00 */ .word func_001FFAB0

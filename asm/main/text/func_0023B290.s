@@ -15,8 +15,8 @@ glabel func_0023B290
     /* 13B418 0023B298 0000B07F */  sq         $s0, 0x0($sp)
     /* 13B41C 0023B29C 2D808000 */  daddu      $s0, $a0, $zero
     /* 13B420 0023B2A0 2D200000 */  daddu      $a0, $zero, $zero
-    /* 13B424 0023B2A4 8000033C */  lui        $v1, %hi(D_008028A0)
-    /* 13B428 0023B2A8 A0286324 */  addiu      $v1, $v1, %lo(D_008028A0)
+    /* 13B424 0023B2A4 8000033C */  lui        $v1, %hi(FavoriteRadioStationList__6CStats)
+    /* 13B428 0023B2A8 A0286324 */  addiu      $v1, $v1, %lo(FavoriteRadioStationList__6CStats)
   .L0023B2AC:
     /* 13B42C 0023B2AC 80100400 */  sll        $v0, $a0, 2
     /* 13B430 0023B2B0 21106200 */  addu       $v0, $v1, $v0

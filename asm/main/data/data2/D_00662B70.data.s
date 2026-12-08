@@ -14,7 +14,7 @@ dlabel __vt__24CTaskComplexPartnerShove
     /* 562D00 00662B80 70B02B00 */ .word func_002BB070
     /* 562D04 00662B84 80B02B00 */ .word func_002BB080
     /* 562D08 00662B88 50B94E00 */ .word func_004EB950
-    /* 562D0C 00662B8C C0FA1F00 */ .word func_001FFAC0
+    /* 562D0C 00662B8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562D10 00662B90 C0F71900 */ .word func_0019F7C0
     /* 562D14 00662B94 20CC3F00 */ .word func_003FCC20
     /* 562D18 00662B98 808C4E00 */ .word func_004E8C80

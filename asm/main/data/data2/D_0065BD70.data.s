@@ -17,7 +17,7 @@ dlabel __vt__32CEventPlayerCommandToGroupGather
     /* 55BF0C 0065BD8C 60811A00 */ .word func_001A8160
     /* 55BF10 0065BD90 C0B83E00 */ .word AffectsPedGroup__26CEventPlayerCommandToGroupCFP9CPedGroup
     /* 55BF14 0065BD94 B0F31300 */ .word func_0013F3B0
-    /* 55BF18 0065BD98 C0F31300 */ .word func_0013F3C0
+    /* 55BF18 0065BD98 C0F31300 */ .word nullsub_479__Fv
     /* 55BF1C 0065BD9C 90F31300 */ .word func_0013F390
     /* 55BF20 0065BDA0 70811A00 */ .word func_001A8170
     /* 55BF24 0065BDA4 00B93E00 */ .word func_003EB900

@@ -112,7 +112,7 @@ glabel func_00100B10
     /* DF8 00100C78 6405040C */  jal        func_00101590
     /* DFC 00100C7C 2D202002 */   daddu     $a0, $s1, $zero
     /* E00 00100C80 2D286002 */  daddu      $a1, $s3, $zero
-    /* E04 00100C84 F036040C */  jal        func_0010DBC0
+    /* E04 00100C84 F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi
     /* E08 00100C88 2D202002 */   daddu     $a0, $s1, $zero
     /* E0C 00100C8C 9000040C */  jal        func_00100240
     /* E10 00100C90 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)

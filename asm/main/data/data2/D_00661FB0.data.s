@@ -14,7 +14,7 @@ dlabel __vt__32CTaskComplexFollowLeaderAnyMeans
     /* 562140 00661FC0 70B02B00 */ .word func_002BB070
     /* 562144 00661FC4 80B02B00 */ .word func_002BB080
     /* 562148 00661FC8 20054B00 */ .word func_004B0520
-    /* 56214C 00661FCC C0FA1F00 */ .word func_001FFAC0
+    /* 56214C 00661FCC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562150 00661FD0 C0F71900 */ .word func_0019F7C0
     /* 562154 00661FD4 20CC3F00 */ .word func_003FCC20
     /* 562158 00661FD8 70E94A00 */ .word CreateNextSubTask__32CTaskComplexFollowLeaderAnyMeansFP4CPed

@@ -14,7 +14,7 @@ dlabel __vt__24CTaskSimpleGoToPointFine
     /* 562AF0 00662970 90FA1F00 */ .word func_001FFA90
     /* 562AF4 00662974 A0FA1F00 */ .word func_001FFAA0
     /* 562AF8 00662978 60884E00 */ .word func_004E8860
-    /* 562AFC 0066297C C0FA1F00 */ .word func_001FFAC0
+    /* 562AFC 0066297C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562B00 00662980 40124E00 */ .word MakeAbortable__24CTaskSimpleGoToPointFineFP4CPediPC6CEvent
     /* 562B04 00662984 F0124E00 */ .word func_004E12F0
     /* 562B08 00662988 B0FA1F00 */ .word func_001FFAB0

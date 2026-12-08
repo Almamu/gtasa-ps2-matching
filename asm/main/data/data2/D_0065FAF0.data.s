@@ -14,7 +14,7 @@ dlabel __vt__16CTaskSimpleDrown
     /* 55FC80 0065FB00 90FA1F00 */ .word func_001FFA90
     /* 55FC84 0065FB04 A0FA1F00 */ .word func_001FFAA0
     /* 55FC88 0065FB08 10594200 */ .word func_00425910
-    /* 55FC8C 0065FB0C C0FA1F00 */ .word func_001FFAC0
+    /* 55FC8C 0065FB0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FC90 0065FB10 C0974100 */ .word MakeAbortable__14CTaskSimpleDieFP4CPediPC6CEvent
     /* 55FC94 0065FB14 D0A24100 */ .word ProcessPed__16CTaskSimpleDrownFP4CPed
     /* 55FC98 0065FB18 B0FA1F00 */ .word func_001FFAB0

@@ -39,10 +39,10 @@ glabel func_00897A60
     /* A148 00897AC8 08000524 */   addiu     $a1, $zero, 0x8
     /* A14C 00897ACC DC4C0B0C */  jal        func_002D3370
     /* A150 00897AD0 00000000 */   nop
-    /* A154 00897AD4 8000043C */  lui        $a0, %hi(D_008028A0)
+    /* A154 00897AD4 8000043C */  lui        $a0, %hi(FavoriteRadioStationList__6CStats)
     /* A158 00897AD8 34000524 */  addiu      $a1, $zero, 0x34
     /* A15C 00897ADC 2039220C */  jal        func_0088E480
-    /* A160 00897AE0 A0288424 */   addiu     $a0, $a0, %lo(D_008028A0)
+    /* A160 00897AE0 A0288424 */   addiu     $a0, $a0, %lo(FavoriteRadioStationList__6CStats)
     /* A164 00897AE4 8000043C */  lui        $a0, %hi(D_008028E0)
     /* A168 00897AE8 90010524 */  addiu      $a1, $zero, 0x190
     /* A16C 00897AEC 2039220C */  jal        func_0088E480

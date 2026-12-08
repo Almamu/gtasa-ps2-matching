@@ -14,7 +14,7 @@ dlabel __vt__31CTaskSimpleSetCharDecisionMaker
     /* 55F280 0065F100 90FA1F00 */ .word func_001FFA90
     /* 55F284 0065F104 A0FA1F00 */ .word func_001FFAA0
     /* 55F288 0065F108 C0464200 */ .word func_004246C0
-    /* 55F28C 0065F10C C0FA1F00 */ .word func_001FFAC0
+    /* 55F28C 0065F10C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F290 0065F110 D0464200 */ .word func_004246D0
     /* 55F294 0065F114 90374200 */ .word ProcessPed__31CTaskSimpleSetCharDecisionMakerFP4CPed
     /* 55F298 0065F118 B0FA1F00 */ .word func_001FFAB0

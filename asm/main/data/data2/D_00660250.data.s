@@ -14,7 +14,7 @@ dlabel __vt__26CTaskComplexDragPedFromCar
     /* 5603E0 00660260 70B02B00 */ .word func_002BB070
     /* 5603E4 00660264 80B02B00 */ .word func_002BB080
     /* 5603E8 00660268 603D4300 */ .word func_00433D60
-    /* 5603EC 0066026C C0FA1F00 */ .word func_001FFAC0
+    /* 5603EC 0066026C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5603F0 00660270 40674200 */ .word func_00426740
     /* 5603F4 00660274 20CC3F00 */ .word func_003FCC20
     /* 5603F8 00660278 10774200 */ .word func_00427710

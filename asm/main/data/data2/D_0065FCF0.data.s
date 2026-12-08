@@ -14,7 +14,7 @@ dlabel __vt__27CTaskSimpleCarSetTempAction
     /* 55FE80 0065FD00 90FA1F00 */ .word func_001FFA90
     /* 55FE84 0065FD04 A0FA1F00 */ .word func_001FFAA0
     /* 55FE88 0065FD08 60344300 */ .word func_00433460
-    /* 55FE8C 0065FD0C C0FA1F00 */ .word func_001FFAC0
+    /* 55FE8C 0065FD0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FE90 0065FD10 D0324300 */ .word MakeAbortable__27CTaskSimpleCarSetTempActionFP4CPediPC6CEvent
     /* 55FE94 0065FD14 20334300 */ .word ProcessPed__27CTaskSimpleCarSetTempActionFP4CPed
     /* 55FE98 0065FD18 D0004300 */ .word SetPedPosition__19CTaskSimpleCarDriveFP4CPed

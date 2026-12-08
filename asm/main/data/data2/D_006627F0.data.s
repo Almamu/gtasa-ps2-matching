@@ -14,7 +14,7 @@ dlabel __vt__23CTaskComplexSignalAtPed
     /* 562980 00662800 70B02B00 */ .word func_002BB070
     /* 562984 00662804 80B02B00 */ .word func_002BB080
     /* 562988 00662808 60874E00 */ .word func_004E8760
-    /* 56298C 0066280C C0FA1F00 */ .word func_001FFAC0
+    /* 56298C 0066280C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562990 00662810 C0F71900 */ .word func_0019F7C0
     /* 562994 00662814 20CC3F00 */ .word func_003FCC20
     /* 562998 00662818 504C4E00 */ .word func_004E4C50

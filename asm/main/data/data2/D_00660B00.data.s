@@ -14,7 +14,7 @@ dlabel __vt__27CTaskComplexWalkRoundObject
     /* 560C90 00660B10 70B02B00 */ .word func_002BB070
     /* 560C94 00660B14 80B02B00 */ .word func_002BB080
     /* 560C98 00660B18 80BA4400 */ .word func_0044BA80
-    /* 560C9C 00660B1C C0FA1F00 */ .word func_001FFAC0
+    /* 560C9C 00660B1C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560CA0 00660B20 C0F71900 */ .word func_0019F7C0
     /* 560CA4 00660B24 20CC3F00 */ .word func_003FCC20
     /* 560CA8 00660B28 A0A34400 */ .word func_0044A3A0

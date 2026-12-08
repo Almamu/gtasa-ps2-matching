@@ -17,7 +17,7 @@ dlabel __vt__23CEventCreatePartnerTask
     /* 561FEC 00661E6C E0924900 */ .word func_004992E0
     /* 561FF0 00661E70 A0F31300 */ .word func_0013F3A0
     /* 561FF4 00661E74 B0F31300 */ .word func_0013F3B0
-    /* 561FF8 00661E78 C0F31300 */ .word func_0013F3C0
+    /* 561FF8 00661E78 C0F31300 */ .word nullsub_479__Fv
     /* 561FFC 00661E7C B0821A00 */ .word func_001A82B0
     /* 562000 00661E80 C0821A00 */ .word func_001A82C0
     /* 562004 00661E84 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

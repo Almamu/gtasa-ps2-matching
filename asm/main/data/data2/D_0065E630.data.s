@@ -17,7 +17,7 @@ dlabel __vt__25CEventPedCollisionWithPed
     /* 55E7CC 0065E64C 900D3E00 */ .word func_003E0D90
     /* 55E7D0 0065E650 A0F31300 */ .word func_0013F3A0
     /* 55E7D4 0065E654 B0F31300 */ .word func_0013F3B0
-    /* 55E7D8 0065E658 C0F31300 */ .word func_0013F3C0
+    /* 55E7D8 0065E658 C0F31300 */ .word nullsub_479__Fv
     /* 55E7DC 0065E65C B0821A00 */ .word func_001A82B0
     /* 55E7E0 0065E660 C0821A00 */ .word func_001A82C0
     /* 55E7E4 0065E664 200D3E00 */ .word func_003E0D20

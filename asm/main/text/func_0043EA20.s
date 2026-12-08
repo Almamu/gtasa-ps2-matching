@@ -19,7 +19,7 @@ glabel func_0043EA20
     /* 33EBB8 0043EA38 05004010 */  beqz       $v0, .L0043EA50
     /* 33EBBC 0043EA3C 00000000 */   nop
     /* 33EBC0 0043EA40 0C00058E */  lw         $a1, 0xC($s0)
-    /* 33EBC4 0043EA44 1CF6100C */  jal        func_0043D870
+    /* 33EBC4 0043EA44 1CF6100C */  jal        __ct__25CTaskComplexGetOnBoatSeatFP8CVehicle
     /* 33EBC8 0043EA48 2D204000 */   daddu     $a0, $v0, $zero
     /* 33EBCC 0043EA4C 00000000 */  nop
   .L0043EA50:

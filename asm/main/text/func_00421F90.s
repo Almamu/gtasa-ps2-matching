@@ -78,7 +78,7 @@ glabel func_00421F90
     /* 322208 00422088 54E9130C */  jal        UpdateOffset__9IKChain_cFi5RwV3d
     /* 32220C 0042208C 30002626 */   addiu     $a2, $s1, 0x30
     /* 322210 00422090 1000248E */  lw         $a0, 0x10($s1)
-    /* 322214 00422094 68E9130C */  jal        func_004FA5A0
+    /* 322214 00422094 68E9130C */  jal        UpdateTarget__9IKChain_cFUc
     /* 322218 00422098 01000524 */   addiu     $a1, $zero, 0x1
   .L0042209C:
     /* 32221C 0042209C 5000BFDF */  ld         $ra, 0x50($sp)

@@ -707,7 +707,7 @@ glabel func_001707C0
     /* 71388 00171208 49006014 */  bnez       $v1, .L00171330
     /* 7138C 0017120C 08000224 */   addiu     $v0, $zero, 0x8
     /* 71390 00171210 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 71394 00171214 DC6B080C */  jal        func_0021AF70
+    /* 71394 00171214 DC6B080C */  jal        GetGameCamPosition__7CCameraFv
     /* 71398 00171218 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 7139C 0017121C 080045C4 */  lwc1       $f5, 0x8($v0)
     /* 713A0 00171220 4802A427 */  addiu      $a0, $sp, 0x248
@@ -742,7 +742,7 @@ glabel func_001707C0
     /* 71414 00171294 02180046 */  mul.s      $f0, $f3, $f0
     /* 71418 00171298 2001A2E7 */  swc1       $f2, 0x120($sp)
     /* 7141C 0017129C 1C01A1E7 */  swc1       $f1, 0x11C($sp)
-    /* 71420 001712A0 DC6B080C */  jal        func_0021AF70
+    /* 71420 001712A0 DC6B080C */  jal        GetGameCamPosition__7CCameraFv
     /* 71424 001712A4 1801A0E7 */   swc1      $f0, 0x118($sp)
     /* 71428 001712A8 080045C4 */  lwc1       $f5, 0x8($v0)
     /* 7142C 001712AC 803F033C */  lui        $v1, (0x3F800000 >> 16)

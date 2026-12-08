@@ -10,7 +10,7 @@
 nonmatching func_0048CA00, 0x8
 
 glabel func_0048CA00
-    /* 38CB80 0048CA00 18321208 */  j          func_0048C860
+    /* 38CB80 0048CA00 18321208 */  j          SetGlobalWindBending__14CGrassRendererFf
     /* 38CB84 0048CA04 00000000 */   nop
 endlabel func_0048CA00
     /* 38CB88 0048CA08 00000000 */  nop

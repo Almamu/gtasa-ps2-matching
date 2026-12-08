@@ -14,7 +14,7 @@ dlabel __vt__18CTaskGangHasslePed
     /* 562A30 006628B0 70B02B00 */ .word func_002BB070
     /* 562A34 006628B4 80B02B00 */ .word func_002BB080
     /* 562A38 006628B8 E0874E00 */ .word func_004E87E0
-    /* 562A3C 006628BC C0FA1F00 */ .word func_001FFAC0
+    /* 562A3C 006628BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562A40 006628C0 C0F71900 */ .word func_0019F7C0
     /* 562A44 006628C4 20CC3F00 */ .word func_003FCC20
     /* 562A48 006628C8 C03C4E00 */ .word func_004E3CC0

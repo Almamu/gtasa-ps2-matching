@@ -20,7 +20,7 @@ glabel func_00433A60
     /* 333BFC 00433A7C 00000000 */   nop
     /* 333C00 00433A80 0C00058E */  lw         $a1, 0xC($s0)
     /* 333C04 00433A84 1000068E */  lw         $a2, 0x10($s0)
-    /* 333C08 00433A88 C8B7100C */  jal        func_0042DF20
+    /* 333C08 00433A88 C8B7100C */  jal        __ct__21CTaskComplexLeaveBoatFP8CVehiclei
     /* 333C0C 00433A8C 2D204000 */   daddu     $a0, $v0, $zero
   .L00433A90:
     /* 333C10 00433A90 1000BFDF */  ld         $ra, 0x10($sp)

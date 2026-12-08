@@ -116,7 +116,7 @@ glabel func_00101150
     /* 1448 001012C8 6405040C */  jal        func_00101590
     /* 144C 001012CC 2D204002 */   daddu     $a0, $s2, $zero
     /* 1450 001012D0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1454 001012D4 F036040C */  jal        func_0010DBC0
+    /* 1454 001012D4 F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi
     /* 1458 001012D8 2D280000 */   daddu     $a1, $zero, $zero
     /* 145C 001012DC 9000040C */  jal        func_00100240
     /* 1460 001012E0 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)
@@ -213,7 +213,7 @@ glabel func_00101150
     /* 15A8 00101428 6405040C */  jal        func_00101590
     /* 15AC 0010142C 2D204002 */   daddu     $a0, $s2, $zero
     /* 15B0 00101430 2D204002 */  daddu      $a0, $s2, $zero
-    /* 15B4 00101434 F036040C */  jal        func_0010DBC0
+    /* 15B4 00101434 F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi
     /* 15B8 00101438 2D280000 */   daddu     $a1, $zero, $zero
     /* 15BC 0010143C 9000040C */  jal        func_00100240
     /* 15C0 00101440 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)

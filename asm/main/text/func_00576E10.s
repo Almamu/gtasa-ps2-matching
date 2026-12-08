@@ -113,7 +113,7 @@ glabel func_00576E10
     /* 4770F8 00576F78 A4002392 */  lbu        $v1, 0xA4($s1)
     /* 4770FC 00576F7C 32006014 */  bnez       $v1, .L00577048
     /* 477100 00576F80 00000000 */   nop
-    /* 477104 00576F84 BC188293 */  lbu        $v0, %gp_rel(D_0066CAAC)($gp)
+    /* 477104 00576F84 BC188293 */  lbu        $v0, %gp_rel(s_HelicoptorsDisabled__21CAEVehicleAudioEntity)($gp)
     /* 477108 00576F88 05004014 */  bnez       $v0, .L00576FA0
     /* 47710C 00576F8C 00000000 */   nop
     /* 477110 00576F90 B9002292 */  lbu        $v0, 0xB9($s1)

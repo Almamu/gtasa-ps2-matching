@@ -24,13 +24,13 @@ glabel FindPositionOnTrackFromCoors__6CTrainFv
     /* 1BA258 002BA0D8 00064992 */  lbu        $t1, 0x600($s2)
     /* 1BA25C 002BA0DC 0041043C */  lui        $a0, (0x41000000 >> 16)
     /* 1BA260 002BA0E0 80281100 */  sll        $a1, $s1, 2
-    /* 1BA264 002BA0E4 7C00083C */  lui        $t0, %hi(D_007C3C50)
+    /* 1BA264 002BA0E4 7C00083C */  lui        $t0, %hi(NumTrackNodes)
     /* 1BA268 002BA0E8 00088444 */  mtc1       $a0, $f1
     /* 1BA26C 002BA0EC 2128B100 */  addu       $a1, $a1, $s1
-    /* 1BA270 002BA0F0 7C00033C */  lui        $v1, %hi(D_007C3C60)
-    /* 1BA274 002BA0F4 503C0825 */  addiu      $t0, $t0, %lo(D_007C3C50)
+    /* 1BA270 002BA0F0 7C00033C */  lui        $v1, %hi(pTrackNodes)
+    /* 1BA274 002BA0F4 503C0825 */  addiu      $t0, $t0, %lo(NumTrackNodes)
     /* 1BA278 002BA0F8 40300500 */  sll        $a2, $a1, 1
-    /* 1BA27C 002BA0FC 603C6324 */  addiu      $v1, $v1, %lo(D_007C3C60)
+    /* 1BA27C 002BA0FC 603C6324 */  addiu      $v1, $v1, %lo(pTrackNodes)
     /* 1BA280 002BA100 01002726 */  addiu      $a3, $s1, 0x1
     /* 1BA284 002BA104 80200900 */  sll        $a0, $t1, 2
     /* 1BA288 002BA108 21280401 */  addu       $a1, $t0, $a0
@@ -230,9 +230,9 @@ glabel FindPositionOnTrackFromCoors__6CTrainFv
     /* 1BA58C 002BA40C 00064692 */  lbu        $a2, 0x600($s2)
     /* 1BA590 002BA410 80181100 */  sll        $v1, $s1, 2
     /* 1BA594 002BA414 21187100 */  addu       $v1, $v1, $s1
-    /* 1BA598 002BA418 7C00053C */  lui        $a1, %hi(D_007C3C60)
+    /* 1BA598 002BA418 7C00053C */  lui        $a1, %hi(pTrackNodes)
     /* 1BA59C 002BA41C 40200300 */  sll        $a0, $v1, 1
-    /* 1BA5A0 002BA420 603CA524 */  addiu      $a1, $a1, %lo(D_007C3C60)
+    /* 1BA5A0 002BA420 603CA524 */  addiu      $a1, $a1, %lo(pTrackNodes)
     /* 1BA5A4 002BA424 80180600 */  sll        $v1, $a2, 2
     /* 1BA5A8 002BA428 2118A300 */  addu       $v1, $a1, $v1
     /* 1BA5AC 002BA42C 0000638C */  lw         $v1, 0x0($v1)
@@ -253,10 +253,10 @@ glabel FindPositionOnTrackFromCoors__6CTrainFv
     /* 1BA5E4 002BA464 40080146 */  add.s      $f1, $f1, $f1
   .L002BA468:
     /* 1BA5E8 002BA468 4040033C */  lui        $v1, (0x40400000 >> 16)
-    /* 1BA5EC 002BA46C 7C00053C */  lui        $a1, %hi(D_007C3C60)
+    /* 1BA5EC 002BA46C 7C00053C */  lui        $a1, %hi(pTrackNodes)
     /* 1BA5F0 002BA470 00008344 */  mtc1       $v1, $f0
     /* 1BA5F4 002BA474 00064692 */  lbu        $a2, 0x600($s2)
-    /* 1BA5F8 002BA478 603CA524 */  addiu      $a1, $a1, %lo(D_007C3C60)
+    /* 1BA5F8 002BA478 603CA524 */  addiu      $a1, $a1, %lo(pTrackNodes)
     /* 1BA5FC 002BA47C 80181000 */  sll        $v1, $s0, 2
     /* 1BA600 002BA480 21187000 */  addu       $v1, $v1, $s0
     /* 1BA604 002BA484 40200300 */  sll        $a0, $v1, 1
@@ -280,10 +280,10 @@ glabel FindPositionOnTrackFromCoors__6CTrainFv
     /* 1BA648 002BA4C8 40080146 */  add.s      $f1, $f1, $f1
   .L002BA4CC:
     /* 1BA64C 002BA4CC 4040033C */  lui        $v1, (0x40400000 >> 16)
-    /* 1BA650 002BA4D0 7C00053C */  lui        $a1, %hi(D_007C3C60)
+    /* 1BA650 002BA4D0 7C00053C */  lui        $a1, %hi(pTrackNodes)
     /* 1BA654 002BA4D4 00008344 */  mtc1       $v1, $f0
     /* 1BA658 002BA4D8 00064692 */  lbu        $a2, 0x600($s2)
-    /* 1BA65C 002BA4DC 603CA524 */  addiu      $a1, $a1, %lo(D_007C3C60)
+    /* 1BA65C 002BA4DC 603CA524 */  addiu      $a1, $a1, %lo(pTrackNodes)
     /* 1BA660 002BA4E0 80181100 */  sll        $v1, $s1, 2
     /* 1BA664 002BA4E4 21187100 */  addu       $v1, $v1, $s1
     /* 1BA668 002BA4E8 40200300 */  sll        $a0, $v1, 1
@@ -397,9 +397,9 @@ glabel FindPositionOnTrackFromCoors__6CTrainFv
     /* 1BA804 002BA684 00064592 */  lbu        $a1, 0x600($s2)
     /* 1BA808 002BA688 80101100 */  sll        $v0, $s1, 2
     /* 1BA80C 002BA68C 21105100 */  addu       $v0, $v0, $s1
-    /* 1BA810 002BA690 7C00043C */  lui        $a0, %hi(D_007C3C60)
+    /* 1BA810 002BA690 7C00043C */  lui        $a0, %hi(pTrackNodes)
     /* 1BA814 002BA694 40180200 */  sll        $v1, $v0, 1
-    /* 1BA818 002BA698 603C8424 */  addiu      $a0, $a0, %lo(D_007C3C60)
+    /* 1BA818 002BA698 603C8424 */  addiu      $a0, $a0, %lo(pTrackNodes)
     /* 1BA81C 002BA69C 80100500 */  sll        $v0, $a1, 2
     /* 1BA820 002BA6A0 21108200 */  addu       $v0, $a0, $v0
     /* 1BA824 002BA6A4 0000428C */  lw         $v0, 0x0($v0)
@@ -414,10 +414,10 @@ glabel FindPositionOnTrackFromCoors__6CTrainFv
     /* 1BA848 002BA6C8 00188244 */  mtc1       $v0, $f3
     /* 1BA84C 002BA6CC 03390300 */  sra        $a3, $v1, 4
     /* 1BA850 002BA6D0 20008046 */  cvt.s.w    $f0, $f0
-    /* 1BA854 002BA6D4 7C00043C */  lui        $a0, %hi(D_007C3C60)
+    /* 1BA854 002BA6D4 7C00043C */  lui        $a0, %hi(pTrackNodes)
     /* 1BA858 002BA6D8 7041023C */  lui        $v0, (0x41700000 >> 16)
     /* 1BA85C 002BA6DC 803F063C */  lui        $a2, (0x3F800000 >> 16)
-    /* 1BA860 002BA6E0 603C8424 */  addiu      $a0, $a0, %lo(D_007C3C60)
+    /* 1BA860 002BA6E0 603C8424 */  addiu      $a0, $a0, %lo(pTrackNodes)
     /* 1BA864 002BA6E4 00088744 */  mtc1       $a3, $f1
     /* 1BA868 002BA6E8 00000000 */  nop
     /* 1BA86C 002BA6EC 02000346 */  mul.s      $f0, $f0, $f3
@@ -473,8 +473,8 @@ glabel FindPositionOnTrackFromCoors__6CTrainFv
     /* 1BA930 002BA7B0 01003126 */  addiu      $s1, $s1, 0x1
   .L002BA7B4:
     /* 1BA934 002BA7B4 00064492 */  lbu        $a0, 0x600($s2)
-    /* 1BA938 002BA7B8 7C00033C */  lui        $v1, %hi(D_007C3C50)
-    /* 1BA93C 002BA7BC 503C6324 */  addiu      $v1, $v1, %lo(D_007C3C50)
+    /* 1BA938 002BA7B8 7C00033C */  lui        $v1, %hi(NumTrackNodes)
+    /* 1BA93C 002BA7BC 503C6324 */  addiu      $v1, $v1, %lo(NumTrackNodes)
     /* 1BA940 002BA7C0 80200400 */  sll        $a0, $a0, 2
     /* 1BA944 002BA7C4 21186400 */  addu       $v1, $v1, $a0
     /* 1BA948 002BA7C8 0000638C */  lw         $v1, 0x0($v1)

@@ -14,7 +14,7 @@ dlabel __vt__24CTaskComplexInAirAndLand
     /* 562680 00662500 70B02B00 */ .word func_002BB070
     /* 562684 00662504 80B02B00 */ .word func_002BB080
     /* 562688 00662508 40E14C00 */ .word func_004CE140
-    /* 56268C 0066250C C0FA1F00 */ .word func_001FFAC0
+    /* 56268C 0066250C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562690 00662510 C0F71900 */ .word func_0019F7C0
     /* 562694 00662514 20CC3F00 */ .word func_003FCC20
     /* 562698 00662518 003F4C00 */ .word func_004C3F00

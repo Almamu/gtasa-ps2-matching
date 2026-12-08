@@ -88,7 +88,7 @@ glabel func_00522AE0
     /* 422D6C 00522BEC 04006014 */  bnez       $v1, .L00522C00
     /* 422D70 00522BF0 00000000 */   nop
     /* 422D74 00522BF4 32000010 */  b          .L00522CC0
-    /* 422D78 00522BF8 001780AF */   sw        $zero, %gp_rel(D_0066C8F0)($gp)
+    /* 422D78 00522BF8 001780AF */   sw        $zero, %gp_rel(TerritoryUnderControlPercentage__9CGangWars)($gp)
     /* 422D7C 00522BFC 00000000 */  nop
   .L00522C00:
     /* 422D80 00522C00 8700013C */  lui        $at, %hi(D_0086AC2C)
@@ -110,7 +110,7 @@ glabel func_00522AE0
     /* 422DC0 00522C40 8700013C */  lui        $at, %hi(D_0086AC20)
     /* 422DC4 00522C44 20AC23AC */  sw         $v1, %lo(D_0086AC20)($at)
     /* 422DC8 00522C48 03080046 */  div.s      $f0, $f1, $f0
-    /* 422DCC 00522C4C 001780E7 */  swc1       $f0, %gp_rel(D_0066C8F0)($gp)
+    /* 422DCC 00522C4C 001780E7 */  swc1       $f0, %gp_rel(TerritoryUnderControlPercentage__9CGangWars)($gp)
   .L00522C50:
     /* 422DD0 00522C50 8700063C */  lui        $a2, %hi(D_0086AC28)
     /* 422DD4 00522C54 8700053C */  lui        $a1, %hi(D_0086AC18)

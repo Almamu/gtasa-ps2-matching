@@ -56,22 +56,22 @@ glabel func_00580AF0
     /* 480D14 00580B94 2D200002 */   daddu     $a0, $s0, $zero
     /* 480D18 00580B98 9405160C */  jal        func_00581650
     /* 480D1C 00580B9C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 480D20 00580BA0 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 480D20 00580BA0 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 480D24 00580BA4 2451160C */  jal        func_00594490
-    /* 480D28 00580BA8 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 480D28 00580BA8 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 480D2C 00580BAC 20000010 */  b          .L00580C30
     /* 480D30 00580BB0 00000000 */   nop
     /* 480D34 00580BB4 00000000 */  nop
   .L00580BB8:
     /* 480D38 00580BB8 8800043C */  lui        $a0, %hi(D_00880360)
-    /* 480D3C 00580BBC CC66150C */  jal        func_00559B30
+    /* 480D3C 00580BBC CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
     /* 480D40 00580BC0 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 480D44 00580BC4 1A004010 */  beqz       $v0, .L00580C30
     /* 480D48 00580BC8 8800043C */   lui       $a0, %hi(D_00880360)
     /* 480D4C 00580BCC C066150C */  jal        StopCutsceneTrack__23CAECutsceneTrackManagerFv
     /* 480D50 00580BD0 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 480D54 00580BD4 8800043C */  lui        $a0, %hi(D_00880360)
-    /* 480D58 00580BD8 CC66150C */  jal        func_00559B30
+    /* 480D58 00580BD8 CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
     /* 480D5C 00580BDC 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 480D60 00580BE0 13004010 */  beqz       $v0, .L00580C30
     /* 480D64 00580BE4 00000000 */   nop
@@ -89,7 +89,7 @@ glabel func_00580AF0
     /* 480D90 00580C10 46F2140C */  jal        DelayThread
     /* 480D94 00580C14 E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 480D98 00580C18 8800043C */  lui        $a0, %hi(D_00880360)
-    /* 480D9C 00580C1C CC66150C */  jal        func_00559B30
+    /* 480D9C 00580C1C CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
     /* 480DA0 00580C20 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 480DA4 00580C24 F0FF4014 */  bnez       $v0, .L00580BE8
     /* 480DA8 00580C28 00000000 */   nop
@@ -100,9 +100,9 @@ glabel func_00580AF0
     /* 480DB8 00580C38 8800043C */  lui        $a0, %hi(D_00881A40)
     /* 480DBC 00580C3C 5493150C */  jal        func_00564D50
     /* 480DC0 00580C40 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
-    /* 480DC4 00580C44 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 480DC4 00580C44 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 480DC8 00580C48 0051160C */  jal        Reset__23CAEAmbienceTrackManagerFv
-    /* 480DCC 00580C4C 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 480DCC 00580C4C 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 480DD0 00580C50 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 480DD4 00580C54 2D200002 */  daddu      $a0, $s0, $zero
     /* 480DD8 00580C58 00608044 */  mtc1       $zero, $f12

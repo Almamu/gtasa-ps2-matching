@@ -198,7 +198,7 @@ glabel func_00520FF0
     /* 42143C 005212BC 36080046 */  c.le.s     $f1, $f0
     /* 421440 005212C0 63020145 */  bc1t       .L00521C50
     /* 421444 005212C4 00000000 */   nop
-    /* 421448 005212C8 D01681C7 */  lwc1       $f1, %gp_rel(D_0066C8C0)($gp)
+    /* 421448 005212C8 D01681C7 */  lwc1       $f1, %gp_rel(Difficulty__9CGangWars)($gp)
     /* 42144C 005212CC CC3E023C */  lui        $v0, (0x3ECCCCCD >> 16)
     /* 421450 005212D0 CDCC4234 */  ori        $v0, $v0, (0x3ECCCCCD & 0xFFFF)
     /* 421454 005212D4 193F033C */  lui        $v1, (0x3F19999A >> 16)
@@ -447,7 +447,7 @@ glabel func_00520FF0
     /* 4217F4 00521674 2D300000 */  daddu      $a2, $zero, $zero
     /* 4217F8 00521678 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 4217FC 0052167C 68004424 */   addiu     $a0, $v0, 0x68
-    /* 421800 00521680 D01681C7 */  lwc1       $f1, %gp_rel(D_0066C8C0)($gp)
+    /* 421800 00521680 D01681C7 */  lwc1       $f1, %gp_rel(Difficulty__9CGangWars)($gp)
     /* 421804 00521684 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* 421808 00521688 00108244 */  mtc1       $v0, $f2
     /* 42180C 0052168C B442033C */  lui        $v1, (0x42B40000 >> 16)

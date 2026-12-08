@@ -21,7 +21,7 @@ glabel func_005812B0
     /* 481450 005812D0 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 481454 005812D4 38000012 */  beqz       $s0, .L005813B8
     /* 481458 005812D8 8800043C */   lui       $a0, %hi(D_00880360)
-    /* 48145C 005812DC CC66150C */  jal        func_00559B30
+    /* 48145C 005812DC CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
     /* 481460 005812E0 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 481464 005812E4 14004010 */  beqz       $v0, .L00581338
     /* 481468 005812E8 00000000 */   nop
@@ -40,7 +40,7 @@ glabel func_005812B0
     /* 481498 00581318 46F2140C */  jal        DelayThread
     /* 48149C 0058131C E8030424 */   addiu     $a0, $zero, 0x3E8
     /* 4814A0 00581320 8800043C */  lui        $a0, %hi(D_00880360)
-    /* 4814A4 00581324 CC66150C */  jal        func_00559B30
+    /* 4814A4 00581324 CC66150C */  jal        IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
     /* 4814A8 00581328 60038424 */   addiu     $a0, $a0, %lo(D_00880360)
     /* 4814AC 0058132C F0FF4014 */  bnez       $v0, .L005812F0
     /* 4814B0 00581330 00000000 */   nop
@@ -71,7 +71,7 @@ glabel func_005812B0
     /* 481508 00581388 401A8424 */   addiu     $a0, $a0, %lo(D_00881A40)
     /* 48150C 0058138C 08004010 */  beqz       $v0, .L005813B0
     /* 481510 00581390 00000000 */   nop
-    /* 481514 00581394 98BC150C */  jal        func_0056F260
+    /* 481514 00581394 98BC150C */  jal        StaticGetPlayerVehicleAudioSettingsForRadio__21CAEVehicleAudioEntityFv
     /* 481518 00581398 00000000 */   nop
     /* 48151C 0058139C 8800043C */  lui        $a0, %hi(D_00881A40)
     /* 481520 005813A0 2D284000 */  daddu      $a1, $v0, $zero

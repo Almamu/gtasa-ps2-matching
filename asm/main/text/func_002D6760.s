@@ -30,7 +30,7 @@ glabel DisplayScriptStatUpdateMessage__6CStatsFUcUif
     /* 1D6924 002D67A4 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
     /* 1D6928 002D67A8 0B006014 */  bnez       $v1, .L002D67D8
     /* 1D692C 002D67AC 00000000 */   nop
-    /* 1D6930 002D67B0 64A40A0C */  jal        func_002A9190
+    /* 1D6930 002D67B0 64A40A0C */  jal        HelpMessageShown__4CHudFv
     /* 1D6934 002D67B4 00000000 */   nop
     /* 1D6938 002D67B8 07004014 */  bnez       $v0, .L002D67D8
     /* 1D693C 002D67BC 00000000 */   nop

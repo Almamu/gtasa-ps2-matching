@@ -9,10 +9,10 @@ nonmatching __vt__13FxEmitterBP_c
 dlabel __vt__13FxEmitterBP_c
     /* 55D090 0065CF10 00000000 */ .word 0x00000000
     /* 55D094 0065CF14 00000000 */ .word 0x00000000
-    /* 55D098 0065CF18 E0A63C00 */ .word func_003CA6E0
+    /* 55D098 0065CF18 E0A63C00 */ .word __dt__13FxEmitterBP_cFv
     /* 55D09C 0065CF1C 10988900 */ .word 0x00899810
     /* 55D0A0 0065CF20 B0968900 */ .word 0x008996B0
-    /* 55D0A4 0065CF24 60A73C00 */ .word func_003CA760
+    /* 55D0A4 0065CF24 60A73C00 */ .word CreateInstance__13FxEmitterBP_cFv
     /* 55D0A8 0065CF28 B0A73C00 */ .word Update__13FxEmitterBP_cFf
     /* 55D0AC 0065CF2C B0A83C00 */ .word func_003CA8B0
     /* 55D0B0 0065CF30 40D33C00 */ .word FreePrtFromPrim__13FxEmitterBP_cFP10FxSystem_c

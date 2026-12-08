@@ -14,7 +14,7 @@ dlabel __vt__18CTaskSimpleGiveCPR
     /* 561120 00660FA0 90FA1F00 */ .word func_001FFA90
     /* 561124 00660FA4 A0FA1F00 */ .word func_001FFAA0
     /* 561128 00660FA8 30F44400 */ .word func_0044F430
-    /* 56112C 00660FAC C0FA1F00 */ .word func_001FFAC0
+    /* 56112C 00660FAC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561130 00660FB0 20C44400 */ .word func_0044C420
     /* 561134 00660FB4 A0C24400 */ .word ProcessPed__18CTaskSimpleGiveCPRFP4CPed
     /* 561138 00660FB8 B0FA1F00 */ .word func_001FFAB0

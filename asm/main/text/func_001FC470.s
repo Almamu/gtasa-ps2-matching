@@ -1943,7 +1943,7 @@ glabel func_001FC470
     /* FE19C 001FE01C BC048293 */  lbu        $v0, %gp_rel(D_0066B6AC)($gp)
     /* FE1A0 001FE020 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* FE1A4 001FE024 B4E02694 */  lhu        $a2, %lo(D_006FE0B4)($at)
-    /* FE1A8 001FE028 5C2D060C */  jal        func_0018B570
+    /* FE1A8 001FE028 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* FE1AC 001FE02C 2B380200 */   sltu      $a3, $zero, $v0
   .L001FE030:
     /* FE1B0 001FE030 01000224 */  addiu      $v0, $zero, 0x1

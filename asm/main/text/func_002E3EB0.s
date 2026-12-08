@@ -83,7 +83,7 @@ glabel func_002E3EB0
     /* 1E4140 002E3FC0 01000324 */  addiu      $v1, $zero, 0x1
     /* 1E4144 002E3FC4 04008314 */  bne        $a0, $v1, .L002E3FD8
     /* 1E4148 002E3FC8 7000013C */   lui       $at, %hi(D_006FEE4C)
-    /* 1E414C 002E3FCC B80E83A3 */  sb         $v1, %gp_rel(D_0066C0A8)($gp)
+    /* 1E414C 002E3FCC B80E83A3 */  sb         $v1, %gp_rel(bCamShouldBeOutside__8CGarages)($gp)
     /* 1E4150 002E3FD0 4CEE34AC */  sw         $s4, %lo(D_006FEE4C)($at)
     /* 1E4154 002E3FD4 00000000 */  nop
   .L002E3FD8:
@@ -152,7 +152,7 @@ glabel func_002E3EB0
     /* 1E4240 002E40C0 01000324 */  addiu      $v1, $zero, 0x1
     /* 1E4244 002E40C4 4CEE34AC */  sw         $s4, %lo(D_006FEE4C)($at)
     /* 1E4248 002E40C8 01000010 */  b          .L002E40D0
-    /* 1E424C 002E40CC B80E83A3 */   sb        $v1, %gp_rel(D_0066C0A8)($gp)
+    /* 1E424C 002E40CC B80E83A3 */   sb        $v1, %gp_rel(bCamShouldBeOutside__8CGarages)($gp)
   .L002E40D0:
     /* 1E4250 002E40D0 4E008392 */  lbu        $v1, 0x4E($s4)
     /* 1E4254 002E40D4 BC1F0300 */  dsll32     $v1, $v1, 30

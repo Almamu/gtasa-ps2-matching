@@ -16,7 +16,7 @@ glabel func_00890110
     /* 279C 0089011C 0E004010 */  beqz       $v0, .L00890158
     /* 27A0 00890120 01000224 */   addiu     $v0, $zero, 0x1
     /* 27A4 00890124 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 27A8 00890128 486C080C */  jal        func_0021B120
+    /* 27A8 00890128 486C080C */  jal        GetPositionAlongSpline__7CCameraFv
     /* 27AC 0089012C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 27B0 00890130 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 27B4 00890134 00088344 */  mtc1       $v1, $f1

@@ -14,7 +14,7 @@ dlabel __vt__29CTaskComplexOpenPassengerDoor
     /* 560420 006602A0 70B02B00 */ .word func_002BB070
     /* 560424 006602A4 80B02B00 */ .word func_002BB080
     /* 560428 006602A8 C03D4300 */ .word func_00433DC0
-    /* 56042C 006602AC C0FA1F00 */ .word func_001FFAC0
+    /* 56042C 006602AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560430 006602B0 40674200 */ .word func_00426740
     /* 560434 006602B4 20CC3F00 */ .word func_003FCC20
     /* 560438 006602B8 10774200 */ .word func_00427710

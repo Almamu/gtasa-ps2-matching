@@ -39,16 +39,16 @@ glabel func_002B87A0
     /* 1B8988 002B8808 05008106 */  bgez       $s4, .L002B8820
     /* 1B898C 002B880C 080060E4 */   swc1      $f0, 0x8($v1)
     /* 1B8990 002B8810 2D206000 */  daddu      $a0, $v1, $zero
-    /* 1B8994 002B8814 48E40A0C */  jal        func_002B9120
+    /* 1B8994 002B8814 48E40A0C */  jal        FindClosestTrackNode__6CTrainF7CVectorPi
     /* 1B8998 002B8818 FC00A527 */   addiu     $a1, $sp, 0xFC
     /* 1B899C 002B881C 2DA04000 */  daddu      $s4, $v0, $zero
   .L002B8820:
     /* 1B89A0 002B8820 FC00A68F */  lw         $a2, 0xFC($sp)
     /* 1B89A4 002B8824 80181400 */  sll        $v1, $s4, 2
     /* 1B89A8 002B8828 21187400 */  addu       $v1, $v1, $s4
-    /* 1B89AC 002B882C 7C00053C */  lui        $a1, %hi(D_007C3C60)
+    /* 1B89AC 002B882C 7C00053C */  lui        $a1, %hi(pTrackNodes)
     /* 1B89B0 002B8830 40200300 */  sll        $a0, $v1, 1
-    /* 1B89B4 002B8834 603CA524 */  addiu      $a1, $a1, %lo(D_007C3C60)
+    /* 1B89B4 002B8834 603CA524 */  addiu      $a1, $a1, %lo(pTrackNodes)
     /* 1B89B8 002B8838 80180600 */  sll        $v1, $a2, 2
     /* 1B89BC 002B883C 2118A300 */  addu       $v1, $a1, $v1
     /* 1B89C0 002B8840 0000638C */  lw         $v1, 0x0($v1)

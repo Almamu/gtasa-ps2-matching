@@ -14,7 +14,7 @@ dlabel __vt__17CTaskComplexClimb
     /* 5627A0 00662620 70B02B00 */ .word func_002BB070
     /* 5627A4 00662624 80B02B00 */ .word func_002BB080
     /* 5627A8 00662628 40624D00 */ .word func_004D6240
-    /* 5627AC 0066262C C0FA1F00 */ .word func_001FFAC0
+    /* 5627AC 0066262C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5627B0 00662630 90714C00 */ .word func_004C7190
     /* 5627B4 00662634 20CC3F00 */ .word func_003FCC20
     /* 5627B8 00662638 30734C00 */ .word func_004C7330

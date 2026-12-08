@@ -421,7 +421,7 @@ glabel func_0088DA00
     /* 67C 0088DFFC 00000000 */   nop
     /* 680 0088E000 28810E0C */  jal        BoundingBoxesPostProcess__9CColStoreFv
     /* 684 0088E004 00000000 */   nop
-    /* 688 0088E008 10D40A0C */  jal        func_002B5040
+    /* 688 0088E008 10D40A0C */  jal        InitTrains__6CTrainFv
     /* 68C 0088E00C 00000000 */   nop
     /* 690 0088E010 C4800E0C */  jal        RemoveAllCollision__9CColStoreFv
     /* 694 0088E014 00000000 */   nop

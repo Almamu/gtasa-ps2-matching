@@ -74,7 +74,7 @@ glabel ComputeResponseLeaderExitedCar__18CGroupEventHandlerFRC6CEventP9CPedGroup
     /* 391E00 00491C80 B805648E */  lw         $a0, 0x5B8($s3)
     /* 391E04 00491C84 3A008010 */  beqz       $a0, .L00491D70
     /* 391E08 00491C88 00000000 */   nop
-    /* 391E0C 00491C8C 2C5A0F0C */  jal        func_003D68B0
+    /* 391E0C 00491C8C 2C5A0F0C */  jal        GetPlayStatus__10FxSystem_cFv
     /* 391E10 00491C90 00000000 */   nop
     /* 391E14 00491C94 36004014 */  bnez       $v0, .L00491D70
     /* 391E18 00491C98 2001A427 */   addiu     $a0, $sp, 0x120
@@ -164,7 +164,7 @@ glabel ComputeResponseLeaderExitedCar__18CGroupEventHandlerFRC6CEventP9CPedGroup
     /* 391F58 00491DD8 B805648E */  lw         $a0, 0x5B8($s3)
     /* 391F5C 00491DDC 50008010 */  beqz       $a0, .L00491F20
     /* 391F60 00491DE0 00000000 */   nop
-    /* 391F64 00491DE4 2C5A0F0C */  jal        func_003D68B0
+    /* 391F64 00491DE4 2C5A0F0C */  jal        GetPlayStatus__10FxSystem_cFv
     /* 391F68 00491DE8 00000000 */   nop
     /* 391F6C 00491DEC 4C004014 */  bnez       $v0, .L00491F20
     /* 391F70 00491DF0 00000000 */   nop

@@ -79,7 +79,7 @@ glabel func_002D2930
     /* 1D2BA4 002D2A24 00000000 */   nop
     /* 1D2BA8 002D2A28 DC4C0B0C */  jal        func_002D3370
     /* 1D2BAC 002D2A2C 00000000 */   nop
-    /* 1D2BB0 002D2A30 705B0B0C */  jal        func_002D6DC0
+    /* 1D2BB0 002D2A30 705B0B0C */  jal        LoadActionReactionStats__6CStatsFv
     /* 1D2BB4 002D2A34 00000000 */   nop
     /* 1D2BB8 002D2A38 285B0B0C */  jal        LoadStatUpdateConditions__6CStatsFv
     /* 1D2BBC 002D2A3C 00000000 */   nop

@@ -25,7 +25,7 @@ glabel func_00270AA0
   .L00270AD0:
     /* 170C50 00270AD0 9846040C */  jal        func_00111A60
     /* 170C54 00270AD4 00000000 */   nop
-    /* 170C58 00270AD8 9046040C */  jal        func_00111A40
+    /* 170C58 00270AD8 9046040C */  jal        DeActivateDirectional__Fv
     /* 170C5C 00270ADC 00000000 */   nop
     /* 170C60 00270AE0 1000BFDF */  ld         $ra, 0x10($sp)
     /* 170C64 00270AE4 0000B07B */  lq         $s0, 0x0($sp)

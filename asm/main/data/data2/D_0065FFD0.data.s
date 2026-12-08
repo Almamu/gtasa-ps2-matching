@@ -14,7 +14,7 @@ dlabel __vt__23CTaskComplexLeaveAnyCar
     /* 560160 0065FFE0 70B02B00 */ .word func_002BB070
     /* 560164 0065FFE4 80B02B00 */ .word func_002BB080
     /* 560168 0065FFE8 70394300 */ .word func_00433970
-    /* 56016C 0065FFEC C0FA1F00 */ .word func_001FFAC0
+    /* 56016C 0065FFEC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560170 0065FFF0 C0F71900 */ .word func_0019F7C0
     /* 560174 0065FFF4 20CC3F00 */ .word func_003FCC20
     /* 560178 0065FFF8 B0E04200 */ .word func_0042E0B0

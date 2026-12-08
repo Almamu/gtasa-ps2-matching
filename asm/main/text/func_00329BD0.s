@@ -335,7 +335,7 @@ glabel func_00329BD0
     /* 22A22C 0032A0AC 2D204000 */   daddu     $a0, $v0, $zero
     /* 22A230 0032A0B0 19014010 */  beqz       $v0, .L0032A518
     /* 22A234 0032A0B4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 22A238 0032A0B8 DCB1050C */  jal        func_0016C770
+    /* 22A238 0032A0B8 DCB1050C */  jal        ActivateBomb__8CVehicleFv
     /* 22A23C 0032A0BC 00000000 */   nop
     /* 22A240 0032A0C0 15010010 */  b          .L0032A518
     /* 22A244 0032A0C4 00000000 */   nop

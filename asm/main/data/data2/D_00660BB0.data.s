@@ -14,7 +14,7 @@ dlabel __vt__24CTaskComplexWalkRoundCar
     /* 560D40 00660BC0 70B02B00 */ .word func_002BB070
     /* 560D44 00660BC4 80B02B00 */ .word func_002BB080
     /* 560D48 00660BC8 40BC4400 */ .word func_0044BC40
-    /* 560D4C 00660BCC C0FA1F00 */ .word func_001FFAC0
+    /* 560D4C 00660BCC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560D50 00660BD0 C0F71900 */ .word func_0019F7C0
     /* 560D54 00660BD4 20CC3F00 */ .word func_003FCC20
     /* 560D58 00660BD8 50794400 */ .word CreateNextSubTask__24CTaskComplexWalkRoundCarFP4CPed

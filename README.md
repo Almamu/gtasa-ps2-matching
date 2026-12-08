@@ -112,12 +112,19 @@ placed by the first. Every `%hi`/`%lo` has to agree with the address it names (a
 PS2's class shows there), and a match has to fill its asm file. Functions under 4 instructions are only matched
 where their name is known already (code calls them): short code is in too many places to find.
 
+Code that's in several places in the game (or short code, at an unknown address) is placed by locality: the
+linker lays a file's code out in one piece, so the one place among the file's other functions is its. A variable
+splat split at its members (a static `CColLine` is two asm files) covers them all, as long as none has a name of
+its own: the build gives each covered file's name to its offset in the variable. The game was compiled with
+`-str noreuse` (a string written twice is two objects).
+
 The Metrowerks linker folds identical functions into one copy (every `CPool<...>::Flush` is at 0x301870): the
 other names are aliases, in `config/symbol_aliases.auto.txt`, which the linker script assigns (splat takes one
 name an address).
 
 `python tools/auto-match.py -v` says why each function found isn't matched, and `python tools/near-misses.py`
-lists the functions whose address is known but whose code doesn't match yet, closest first: one or two
+lists the functions whose address is known but whose code doesn't match yet, closest first (`--guess` adds
+those whose address isn't known, at the closest code among the unmatched functions in their file's range): one or two
 instructions off is usually a PS2 difference in the source (a field's signedness, a member's offset, an array's
 size). One to know: Metrowerks puts a class's vtable pointer where its first virtual function is declared, after
 the data members declared before it (MSVC always puts it first), so the game's offset for it says where the

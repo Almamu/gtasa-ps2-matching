@@ -550,7 +550,7 @@ glabel func_003DB210
     /* 2DBB94 003DBA14 2D202002 */   daddu     $a0, $s1, $zero
     /* 2DBB98 003DBA18 43014010 */  beqz       $v0, .L003DBF28
     /* 2DBB9C 003DBA1C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2DBBA0 003DBA20 DCB1050C */  jal        func_0016C770
+    /* 2DBBA0 003DBA20 DCB1050C */  jal        ActivateBomb__8CVehicleFv
     /* 2DBBA4 003DBA24 00000000 */   nop
     /* 2DBBA8 003DBA28 3F010010 */  b          .L003DBF28
     /* 2DBBAC 003DBA2C 00000000 */   nop

@@ -14,7 +14,7 @@ dlabel __vt__18CTaskSimpleJetPack
     /* 562510 00662390 90FA1F00 */ .word func_001FFA90
     /* 562514 00662394 A0FA1F00 */ .word func_001FFAA0
     /* 562518 00662398 90DE4C00 */ .word func_004CDE90
-    /* 56251C 0066239C C0FA1F00 */ .word func_001FFAC0
+    /* 56251C 0066239C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562520 006623A0 10B64C00 */ .word MakeAbortable__18CTaskSimpleJetPackFP4CPediPC6CEvent
     /* 562524 006623A4 50B74C00 */ .word func_004CB750
     /* 562528 006623A8 B0FA1F00 */ .word func_001FFAB0

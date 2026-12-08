@@ -11,16 +11,16 @@ nonmatching func_00581650, 0x90
 
 glabel func_00581650
     /* 4817D0 00581650 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 4817D4 00581654 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 4817D4 00581654 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 4817D8 00581658 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 4817DC 0058165C 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
+    /* 4817DC 0058165C 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 4817E0 00581660 0000B07F */  sq         $s0, 0x0($sp)
     /* 4817E4 00581664 0C51160C */  jal        StopAmbienceTrack__23CAEAmbienceTrackManagerFv
     /* 4817E8 00581668 2D80A000 */   daddu     $s0, $a1, $zero
     /* 4817EC 0058166C 18000012 */  beqz       $s0, .L005816D0
-    /* 4817F0 00581670 8900043C */   lui       $a0, %hi(D_0088D270)
+    /* 4817F0 00581670 8900043C */   lui       $a0, %hi(AEAmbienceTrackManager)
     /* 4817F4 00581674 1851160C */  jal        func_00594460
-    /* 4817F8 00581678 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 4817F8 00581678 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 4817FC 0058167C 14004010 */  beqz       $v0, .L005816D0
     /* 481800 00581680 00000000 */   nop
     /* 481804 00581684 00000000 */  nop
@@ -28,18 +28,18 @@ glabel func_00581650
     /* 481808 00581688 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 48180C 0058168C F05E150C */  jal        func_00557BC0
     /* 481810 00581690 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
-    /* 481814 00581694 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 481814 00581694 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 481818 00581698 2D284000 */  daddu      $a1, $v0, $zero
     /* 48181C 0058169C 5C50160C */  jal        func_00594170
-    /* 481820 005816A0 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 481820 005816A0 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 481824 005816A4 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 481828 005816A8 B85D150C */  jal        func_005576E0
     /* 48182C 005816AC 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 481830 005816B0 46F2140C */  jal        DelayThread
     /* 481834 005816B4 E8030424 */   addiu     $a0, $zero, 0x3E8
-    /* 481838 005816B8 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 481838 005816B8 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 48183C 005816BC 1851160C */  jal        func_00594460
-    /* 481840 005816C0 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 481840 005816C0 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 481844 005816C4 F0FF4014 */  bnez       $v0, .L00581688
     /* 481848 005816C8 00000000 */   nop
     /* 48184C 005816CC 00000000 */  nop

@@ -20,14 +20,14 @@ glabel func_00895E80
     /* 851C 00895E9C 3000B37F */  sq         $s3, 0x30($sp)
     /* 8520 00895EA0 2000B27F */  sq         $s2, 0x20($sp)
     /* 8524 00895EA4 1000B17F */  sq         $s1, 0x10($sp)
-    /* 8528 00895EA8 04CC080C */  jal        func_00233010
+    /* 8528 00895EA8 04CC080C */  jal        ChangeDir__8CFileMgrFPCc
     /* 852C 00895EAC 0000B07F */   sq        $s0, 0x0($sp)
     /* 8530 00895EB0 8A00043C */  lui        $a0, %hi(D_008A2620)
     /* 8534 00895EB4 30F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A320)
     /* 8538 00895EB8 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 853C 00895EBC 20268424 */   addiu     $a0, $a0, %lo(D_008A2620)
     /* 8540 00895EC0 2DB84000 */  daddu      $s7, $v0, $zero
-    /* 8544 00895EC4 04CC080C */  jal        func_00233010
+    /* 8544 00895EC4 04CC080C */  jal        ChangeDir__8CFileMgrFPCc
     /* 8548 00895EC8 34F18427 */   addiu     $a0, $gp, %gp_rel(D_0066A324)
     /* 854C 00895ECC 2D20E002 */  daddu      $a0, $s7, $zero
     /* 8550 00895ED0 9001A527 */  addiu      $a1, $sp, 0x190

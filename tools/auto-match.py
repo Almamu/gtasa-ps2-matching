@@ -43,6 +43,7 @@ FLAG_SETS = ["-O4,p", "-O4"]
 # (CBox::Recalc only matches without them): tried only for files that don't compile without
 EXTENSIONS = " -pragma 'cpp_extensions on'"
 MIN_WORDS = 4
+LOCALITY = 0x400  # how far before or after a file's other functions one of its functions can be
 SYMBOL = re.compile(r"^[0-9a-f]+ <(\S+)>:$")
 INSN = re.compile(r"^\s*([0-9a-f]+):\s+([0-9a-f]{8})\s")
 RELOC = re.compile(r"^\s*([0-9a-f]+): (R_MIPS_\w+)\s+(\S+)")
@@ -101,6 +102,7 @@ class Game:
         objects = build.asm_objects(t)
         self.starts = {a for a, (_, sec) in objects.items() if sec == ".text"}
         self.known = build.symbol_addresses(t)
+        self.by_addr = {a: n for n, a in self.known.items()}
         self.image = img
         # the asm files of data, and the address each one ends at (the next one's start)
         self.data_objects = {a: sec for a, (_, sec) in objects.items() if sec != ".text"}
@@ -120,8 +122,17 @@ class Game:
         if nxt is None:
             return False
         end = addr + size
+        # splat splits a variable at each member code reaches (a static CColLine is two files): it can cover several
+        # asm files of the same kind, unnamed ones (the build gives each one's name to its offset in it)
+        while nxt is not None and nxt < end:
+            if self.data_objects.get(nxt) != own or \
+                    (nxt in self.by_addr and not AUTO_NAME.match(self.by_addr[nxt])):
+                return False
+            nxt = self.next_start.get(nxt)
+        if nxt is None:
+            return False
         align = build.lowest_bit_alignment(nxt)
-        if size > nxt - addr or (end + align - 1) & ~(align - 1) != nxt:
+        if (end + align - 1) & ~(align - 1) != nxt:
             return False  # anything else moves what follows
         if own in (".sbss", ".bss"):
             return True  # no bytes to compare
@@ -291,6 +302,7 @@ def main() -> None:
         if args.verbose and name:
             print(f"  {src}: {name}: {reason}{': ' + detail if detail else ''}")
     # inline copies and template instances other units already place (when only some files are processed)
+    previous = {u["src"]: u.get("matched") or [] for u in build.units("main")}
     claimed: dict[str, str] = {}
     # constants' addresses: the Metrowerks linker merges files' literal pools (one 1.0f for all), but a file's
     # constants are its own symbols, so an address is placed by one file
@@ -314,25 +326,42 @@ def main() -> None:
             data_syms = mwobj.data_symbols(obj)
             data_relocs = mwobj.data_relocations(obj)
             found = []
+            ambiguous = []  # (name, words, relocs, hits): the code is in several places
             for name, (words, relocs) in funcs.items():
                 # global functions, and inline copies and template instances (Metrowerks' binding 13, which
                 # objdump shows as none): the game has one copy of each, claimed by the first unit found with it
                 if binding.get(name, "g") != "g":
                     continue  # static functions
                 words = trim(words)
-                # a short function's code is in too many places to find, but one whose name is known already (code
-                # calls it) only has to be at its address
-                if not words or (len(words) < MIN_WORDS and name not in game.known):
+                if not words:
                     continue
                 hits = game.find(name, words)
-                if len(hits) != 1:
+                # a short function's code is in too many places to find, but one whose name is known already (code
+                # calls it) only has to be at its address
+                if len(hits) != 1 or (len(words) < MIN_WORDS and name not in game.known):
+                    if hits and name in binding:  # inline copies go wherever their first file put them
+                        ambiguous.append((name, words, relocs, hits))
                     continue
-                result = game.references(hits[0], words, relocs, binding, data_syms, funcs, None, data_relocs, name)
+                found.append((name, hits[0], words, relocs))
+            # the linker lays a file's code out in one piece: of several places, the one among this file's other
+            # functions (those found once, and those it matched before) is this one
+            own = [a for n, a, _, _ in found if n in binding] + \
+                  [game.known[n] for n in previous.get(src, ()) if n in game.known and n in binding]
+            if own and ambiguous:
+                lo, hi = min(own) - LOCALITY, max(own) + LOCALITY
+                for name, words, relocs, hits in ambiguous:
+                    near = [h for h in hits if lo <= h <= hi]
+                    if len(near) == 1:
+                        found.append((name, near[0], words, relocs))
+            resolved = []
+            for name, addr, words, relocs in found:
+                result = game.references(addr, words, relocs, binding, data_syms, funcs, None, data_relocs, name)
                 if result is None:
                     skip("uses a constant or static function that doesn't fit", src, name, game.why)
                     continue
                 refs, consts = result
-                found.append((name, hits[0], refs, consts))
+                resolved.append((name, addr, refs, consts))
+            found = resolved
             if best is None or len(found) > len(best[1]):
                 best = (flags, found, set(funcs))
         if not best:

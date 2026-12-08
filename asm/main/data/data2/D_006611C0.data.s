@@ -14,7 +14,7 @@ dlabel __vt__28CTaskComplexWanderProstitute
     /* 561350 006611D0 70B02B00 */ .word func_002BB070
     /* 561354 006611D4 80B02B00 */ .word func_002BB080
     /* 561358 006611D8 60F24400 */ .word func_0044F260
-    /* 56135C 006611DC C0FA1F00 */ .word func_001FFAC0
+    /* 56135C 006611DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561360 006611E0 C0F71900 */ .word func_0019F7C0
     /* 561364 006611E4 20CC3F00 */ .word func_003FCC20
     /* 561368 006611E8 40624500 */ .word CreateNextSubTask__18CTaskComplexWanderFP4CPed

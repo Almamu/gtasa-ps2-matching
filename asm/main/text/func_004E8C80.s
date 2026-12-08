@@ -163,7 +163,7 @@ glabel func_004E8C80
     /* 3E9030 004E8EB0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 3E9034 004E8EB4 6813228C */  lw         $v0, %lo(D_00651368)($at)
     /* 3E9038 004E8EB8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3E903C 004E8EBC 0C65110C */  jal        func_00459430
+    /* 3E903C 004E8EBC 0C65110C */  jal        SetNextScanTime__26CTaskComplexWanderStandardFi
     /* 3E9040 004E8EC0 21284300 */   addu      $a1, $v0, $v1
     /* 3E9044 004E8EC4 B404228E */  lw         $v0, 0x4B4($s1)
     /* 3E9048 004E8EC8 2D280002 */  daddu      $a1, $s0, $zero
@@ -533,7 +533,7 @@ glabel func_004E8C80
     /* 3E9588 004E9408 78A7130C */  jal        SetFirstToTargetFlag__19CTaskComplexPartnerFUc
     /* 3E958C 004E940C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3E9590 004E9410 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3E9594 004E9414 70A7130C */  jal        func_004E9DC0
+    /* 3E9594 004E9414 70A7130C */  jal        SetTargetPos__19CTaskComplexPartnerFP7CVector
     /* 3E9598 004E9418 4C004526 */   addiu     $a1, $s2, 0x4C
     /* 3E959C 004E941C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E95A0 004E9420 20000424 */   addiu     $a0, $zero, 0x20
@@ -680,7 +680,7 @@ glabel func_004E8C80
     /* 3E97AC 004E962C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3E97B0 004E9630 04004424 */   addiu     $a0, $v0, 0x4
     /* 3E97B4 004E9634 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3E97B8 004E9638 70A7130C */  jal        func_004E9DC0
+    /* 3E97B8 004E9638 70A7130C */  jal        SetTargetPos__19CTaskComplexPartnerFP7CVector
     /* 3E97BC 004E963C 4C004526 */   addiu     $a1, $s2, 0x4C
     /* 3E97C0 004E9640 02000224 */  addiu      $v0, $zero, 0x2
     /* 3E97C4 004E9644 20000424 */  addiu      $a0, $zero, 0x20

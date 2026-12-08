@@ -134,7 +134,7 @@ glabel func_00894720
     /* 6F64 008948E4 03000624 */   addiu     $a2, $zero, 0x3
     /* 6F68 008948E8 11004014 */  bnez       $v0, .L00894930
     /* 6F6C 008948EC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 6F70 008948F0 047D0E0C */  jal        func_0039F410
+    /* 6F70 008948F0 047D0E0C */  jal        FindColSlot__9CColStoreFPCc
     /* 6F74 008948F4 00000000 */   nop
     /* 6F78 008948F8 D400A2AF */  sw         $v0, 0xD4($sp)
     /* 6F7C 008948FC D400A38F */  lw         $v1, 0xD4($sp)

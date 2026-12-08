@@ -14,7 +14,7 @@ dlabel __vt__28CTaskComplexUseEffectRunning
     /* 55F3B0 0065F230 70B02B00 */ .word func_002BB070
     /* 55F3B4 0065F234 80B02B00 */ .word func_002BB080
     /* 55F3B8 0065F238 40494200 */ .word func_00424940
-    /* 55F3BC 0065F23C C0FA1F00 */ .word func_001FFAC0
+    /* 55F3BC 0065F23C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F3C0 0065F240 00E14100 */ .word func_0041E100
     /* 55F3C4 0065F244 20CC3F00 */ .word func_003FCC20
     /* 55F3C8 0065F248 E0E24100 */ .word func_0041E2E0

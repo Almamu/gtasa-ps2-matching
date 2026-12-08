@@ -27,7 +27,7 @@ glabel func_0026FB30
     /* 16FCE8 0026FB68 14000424 */  addiu      $a0, $zero, 0x14
     /* 16FCEC 0026FB6C 09F84000 */  jalr       $v0
     /* 16FCF0 0026FB70 02000524 */   addiu     $a1, $zero, 0x2
-    /* 16FCF4 0026FB74 9046040C */  jal        func_00111A40
+    /* 16FCF4 0026FB74 9046040C */  jal        DeActivateDirectional__Fv
     /* 16FCF8 0026FB78 00000000 */   nop
     /* 16FCFC 0026FB7C 9846040C */  jal        func_00111A60
     /* 16FD00 0026FB80 00000000 */   nop

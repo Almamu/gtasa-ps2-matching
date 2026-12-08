@@ -14,7 +14,7 @@ dlabel __vt__16CTaskSimpleClimb
     /* 562540 006623C0 90FA1F00 */ .word func_001FFA90
     /* 562544 006623C4 A0FA1F00 */ .word func_001FFAA0
     /* 562548 006623C8 F0DE4C00 */ .word func_004CDEF0
-    /* 56254C 006623CC C0FA1F00 */ .word func_001FFAC0
+    /* 56254C 006623CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562550 006623D0 10794C00 */ .word MakeAbortable__16CTaskSimpleClimbFP4CPediPC6CEvent
     /* 562554 006623D4 707A4C00 */ .word func_004C7A70
     /* 562558 006623D8 B0FA1F00 */ .word func_001FFAB0

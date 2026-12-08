@@ -1279,7 +1279,7 @@ glabel func_00214E80
     /* 116218 00216098 01000224 */  addiu      $v0, $zero, 0x1
     /* 11621C 0021609C 4E0082A2 */  sb         $v0, 0x4E($s4)
   .L002160A0:
-    /* 116220 002160A0 38A70B0C */  jal        func_002E9CE0
+    /* 116220 002160A0 38A70B0C */  jal        CameraShouldBeOutside__8CGaragesFv
     /* 116224 002160A4 00000000 */   nop
     /* 116228 002160A8 03004014 */  bnez       $v0, .L002160B8
     /* 11622C 002160AC 00000000 */   nop
@@ -2995,7 +2995,7 @@ glabel func_00214E80
     /* 117A3C 002178BC 01000224 */  addiu      $v0, $zero, 0x1
     /* 117A40 002178C0 4E0082A2 */  sb         $v0, 0x4E($s4)
   .L002178C4:
-    /* 117A44 002178C4 38A70B0C */  jal        func_002E9CE0
+    /* 117A44 002178C4 38A70B0C */  jal        CameraShouldBeOutside__8CGaragesFv
     /* 117A48 002178C8 00000000 */   nop
     /* 117A4C 002178CC 03004014 */  bnez       $v0, .L002178DC
     /* 117A50 002178D0 00000000 */   nop
@@ -4143,7 +4143,7 @@ glabel func_00214E80
   .L0021897C:
     /* 118AFC 0021897C 2D208002 */  daddu      $a0, $s4, $zero
   .L00218980:
-    /* 118B00 00218980 D869080C */  jal        func_0021A760
+    /* 118B00 00218980 D869080C */  jal        DontProcessObbeCinemaCamera__7CCameraFv
     /* 118B04 00218984 2D800000 */   daddu     $s0, $zero, $zero
   .L00218988:
     /* 118B08 00218988 2B008392 */  lbu        $v1, 0x2B($s4)

@@ -20,7 +20,7 @@ glabel func_00246F70
     /* 14710C 00246F8C 00000000 */   nop
     /* 147110 00246F90 7C7E0C0C */  jal        func_0031F9F0
     /* 147114 00246F94 00000000 */   nop
-    /* 147118 00246F98 A0830B0C */  jal        func_002E0E80
+    /* 147118 00246F98 A0830B0C */  jal        Render__13CMovingThingsFv
     /* 14711C 00246F9C 00000000 */   nop
     /* 147120 00246FA0 444A0A0C */  jal        func_00292910
     /* 147124 00246FA4 00000000 */   nop
@@ -54,7 +54,7 @@ glabel func_00246F70
     /* 14718C 0024700C 00000000 */   nop
     /* 147190 00247010 20CC0B0C */  jal        Render__10CSpecialFXFv
     /* 147194 00247014 00000000 */   nop
-    /* 147198 00247018 9CC6070C */  jal        func_001F1A70
+    /* 147198 00247018 9CC6070C */  jal        Render__17CVehicleRecordingFv
     /* 14719C 0024701C 00000000 */   nop
     /* 1471A0 00247020 FC900A0C */  jal        func_002A43F0
     /* 1471A4 00247024 00000000 */   nop

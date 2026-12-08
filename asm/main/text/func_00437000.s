@@ -109,7 +109,7 @@ glabel func_00437000
     /* 3372DC 0043715C CC05838C */  lw         $v1, 0x5CC($a0)
     /* 3372E0 00437160 07006014 */  bnez       $v1, .L00437180
     /* 3372E4 00437164 2D880000 */   daddu     $s1, $zero, $zero
-    /* 3372E8 00437168 B889050C */  jal        func_001626E0
+    /* 3372E8 00437168 B889050C */  jal        GetEngineStatus__14CDamageManagerCFv
     /* 3372EC 0043716C E0058424 */   addiu     $a0, $a0, 0x5E0
     /* 3372F0 00437170 E100432C */  sltiu      $v1, $v0, 0xE1
     /* 3372F4 00437174 02006014 */  bnez       $v1, .L00437180

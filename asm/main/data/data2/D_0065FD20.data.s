@@ -14,7 +14,7 @@ dlabel __vt__24CTaskComplexShuffleSeats
     /* 55FEB0 0065FD30 70B02B00 */ .word func_002BB070
     /* 55FEB4 0065FD34 80B02B00 */ .word func_002BB080
     /* 55FEB8 0065FD38 B0344300 */ .word func_004334B0
-    /* 55FEBC 0065FD3C C0FA1F00 */ .word func_001FFAC0
+    /* 55FEBC 0065FD3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FEC0 0065FD40 802B4300 */ .word func_00432B80
     /* 55FEC4 0065FD44 20CC3F00 */ .word func_003FCC20
     /* 55FEC8 0065FD48 602D4300 */ .word func_00432D60

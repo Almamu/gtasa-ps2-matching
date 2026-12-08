@@ -14,7 +14,7 @@ dlabel __vt__34CTaskSimpleWaitUntilAreaCodesMatch
     /* 55F210 0065F090 90FA1F00 */ .word func_001FFA90
     /* 55F214 0065F094 A0FA1F00 */ .word func_001FFAA0
     /* 55F218 0065F098 80454200 */ .word func_00424580
-    /* 55F21C 0065F09C C0FA1F00 */ .word func_001FFAC0
+    /* 55F21C 0065F09C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F220 0065F0A0 90454200 */ .word func_00424590
     /* 55F224 0065F0A4 D03B4200 */ .word ProcessPed__34CTaskSimpleWaitUntilAreaCodesMatchFP4CPed
     /* 55F228 0065F0A8 B0FA1F00 */ .word func_001FFAB0

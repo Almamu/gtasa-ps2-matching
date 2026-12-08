@@ -17,9 +17,9 @@ glabel func_0041EDB0
     /* 31EF40 0041EDC0 2D888000 */  daddu      $s1, $a0, $zero
     /* 31EF44 0041EDC4 0C002012 */  beqz       $s1, .L0041EDF8
     /* 31EF48 0041EDC8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 31EF4C 0041EDCC 6600023C */  lui        $v0, %hi(D_0065F610)
+    /* 31EF4C 0041EDCC 6600023C */  lui        $v0, %hi(__vt__22CTaskComplexWaitForBus)
     /* 31EF50 0041EDD0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 31EF54 0041EDD4 10F64224 */  addiu      $v0, $v0, %lo(D_0065F610)
+    /* 31EF54 0041EDD4 10F64224 */  addiu      $v0, $v0, %lo(__vt__22CTaskComplexWaitForBus)
     /* 31EF58 0041EDD8 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 31EF5C 0041EDDC 000022AE */   sw        $v0, 0x0($s1)
     /* 31EF60 0041EDE0 3C141000 */  dsll32     $v0, $s0, 16

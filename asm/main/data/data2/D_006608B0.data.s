@@ -14,7 +14,7 @@ dlabel __vt__19CTaskSimpleCarGetIn
     /* 560A40 006608C0 90FA1F00 */ .word func_001FFA90
     /* 560A44 006608C4 A0FA1F00 */ .word func_001FFAA0
     /* 560A48 006608C8 F0F14300 */ .word func_0043F1F0
-    /* 560A4C 006608CC C0FA1F00 */ .word func_001FFAC0
+    /* 560A4C 006608CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560A50 006608D0 C0744300 */ .word func_004374C0
     /* 560A54 006608D4 F0744300 */ .word func_004374F0
     /* 560A58 006608D8 B0764300 */ .word SetPedPosition__19CTaskSimpleCarGetInFP4CPed

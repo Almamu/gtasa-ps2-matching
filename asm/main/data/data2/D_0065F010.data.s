@@ -14,7 +14,7 @@ dlabel __vt__28CTaskComplexUseScriptedBrain
     /* 55F1A0 0065F020 70B02B00 */ .word func_002BB070
     /* 55F1A4 0065F024 80B02B00 */ .word func_002BB080
     /* 55F1A8 0065F028 70444200 */ .word func_00424470
-    /* 55F1AC 0065F02C C0FA1F00 */ .word func_001FFAC0
+    /* 55F1AC 0065F02C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F1B0 0065F030 60414200 */ .word MakeAbortable__28CTaskComplexUseScriptedBrainFP4CPediPC6CEvent
     /* 55F1B4 0065F034 20CC3F00 */ .word func_003FCC20
     /* 55F1B8 0065F038 20424200 */ .word CreateNextSubTask__28CTaskComplexUseScriptedBrainFP4CPed

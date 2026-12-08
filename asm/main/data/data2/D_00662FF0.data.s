@@ -14,7 +14,7 @@ dlabel D_00662FF0
     /* 563180 00663000 80FB5500 */ .word AddScriptSayEvent__23CAEPedSpeechAudioEntityFiiUcUcUc
     /* 563184 00663004 80165600 */ .word func_00561680
     /* 563188 00663008 60305600 */ .word func_00563060
-    /* 56318C 0066300C 101A5600 */ .word func_00561A10
+    /* 56318C 0066300C 101A5600 */ .word GetAllocatedVoice__23CAEPedSpeechAudioEntityFv
     /* 563190 00663010 D01B5600 */ .word WillPedChatAboutTopic__23CAEPedSpeechAudioEntityFs
     /* 563194 00663014 701C5600 */ .word GetPedType__23CAEPedSpeechAudioEntityFv
     /* 563198 00663018 901C5600 */ .word IsPedFemaleForAudio__23CAEPedSpeechAudioEntityFv

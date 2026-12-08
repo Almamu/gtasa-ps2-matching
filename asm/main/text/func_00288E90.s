@@ -304,7 +304,7 @@ glabel ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
     /* 18942C 002892AC 04260A0C */  jal        func_00289810
     /* 189430 002892B0 06A30046 */   mov.s     $f12, $f20
     /* 189434 002892B4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 189438 002892B8 44C0040C */  jal        func_00130110
+    /* 189438 002892B8 44C0040C */  jal        RemoveAllExplosionsInArea__10CExplosionF7CVectorf
     /* 18943C 002892BC 06A30046 */   mov.s     $f12, $f20
     /* 189440 002892C0 CF00A293 */  lbu        $v0, 0xCF($sp)
     /* 189444 002892C4 06004010 */  beqz       $v0, .L002892E0

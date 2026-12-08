@@ -11,7 +11,7 @@ nonmatching func_0065AA50, 0xC
 
 glabel func_0065AA50
     /* 55ABD0 0065AA50 8600043C */  lui        $a0, %hi(D_0085BAF0)
-    /* 55ABD4 0065AA54 FC001308 */  j          func_004C03F0
+    /* 55ABD4 0065AA54 FC001308 */  j          __ct__15CPedClothesDescFv
     /* 55ABD8 0065AA58 F0BA8424 */   addiu     $a0, $a0, %lo(D_0085BAF0)
 endlabel func_0065AA50
     /* 55ABDC 0065AA5C 00000000 */  nop

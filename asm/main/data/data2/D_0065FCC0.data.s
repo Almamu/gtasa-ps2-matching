@@ -14,7 +14,7 @@ dlabel __vt__21CTaskSimpleStandStill
     /* 55FE50 0065FCD0 90FA1F00 */ .word func_001FFA90
     /* 55FE54 0065FCD4 A0FA1F00 */ .word func_001FFAA0
     /* 55FE58 0065FCD8 E05D4200 */ .word func_00425DE0
-    /* 55FE5C 0065FCDC C0FA1F00 */ .word func_001FFAC0
+    /* 55FE5C 0065FCDC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FE60 0065FCE0 605D4200 */ .word func_00425D60
     /* 55FE64 0065FCE4 B08C4100 */ .word ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 55FE68 0065FCE8 B0FA1F00 */ .word func_001FFAB0

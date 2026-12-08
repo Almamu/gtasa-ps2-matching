@@ -188,7 +188,7 @@ glabel func_00309900
     /* 209D0C 00309B8C 00000000 */  nop
   .L00309B90:
     /* 209D10 00309B90 FF006432 */  andi       $a0, $s3, 0xFF
-    /* 209D14 00309B94 E8CD040C */  jal        func_001337A0
+    /* 209D14 00309B94 E8CD040C */  jal        GetPositionOfPossibleFlame__9CShotInfoFUcR7CVector
     /* 209D18 00309B98 D000A527 */   addiu     $a1, $sp, 0xD0
     /* 209D1C 00309B9C 68004010 */  beqz       $v0, .L00309D40
     /* 209D20 00309BA0 00000000 */   nop

@@ -49,8 +49,8 @@ glabel func_002B9260
     /* 1B946C 002B92EC 21288600 */  addu       $a1, $a0, $a2
     /* 1B9470 002B92F0 F43B6324 */  addiu      $v1, $v1, %lo(D_007C3BF4)
     /* 1B9474 002B92F4 21206600 */  addu       $a0, $v1, $a2
-    /* 1B9478 002B92F8 7C00033C */  lui        $v1, %hi(D_007C3BF0)
-    /* 1B947C 002B92FC F03B6324 */  addiu      $v1, $v1, %lo(D_007C3BF0)
+    /* 1B9478 002B92F8 7C00033C */  lui        $v1, %hi(aStationCoors__6CTrain)
+    /* 1B947C 002B92FC F03B6324 */  addiu      $v1, $v1, %lo(aStationCoors__6CTrain)
     /* 1B9480 002B9300 21186600 */  addu       $v1, $v1, $a2
     /* 1B9484 002B9304 000061C4 */  lwc1       $f1, 0x0($v1)
     /* 1B9488 002B9308 9801A0C7 */  lwc1       $f0, 0x198($sp)
@@ -225,10 +225,10 @@ glabel func_002B9260
   .L002B9560:
     /* 1B96E0 002B9560 9EFF6014 */  bnez       $v1, .L002B93DC
     /* 1B96E4 002B9564 FFFF3126 */   addiu     $s1, $s1, -0x1
-    /* 1B96E8 002B9568 100C8393 */  lbu        $v1, %gp_rel(D_0066BE00)($gp)
+    /* 1B96E8 002B9568 100C8393 */  lbu        $v1, %gp_rel(bDisableRandomTrains__6CTrain)($gp)
     /* 1B96EC 002B956C BF026014 */  bnez       $v1, .L002BA06C
     /* 1B96F0 002B9570 00000000 */   nop
-    /* 1B96F4 002B9574 140C848F */  lw         $a0, %gp_rel(D_0066BE04)($gp)
+    /* 1B96F4 002B9574 140C848F */  lw         $a0, %gp_rel(GenTrain_Status__6CTrain)($gp)
     /* 1B96F8 002B9578 01000324 */  addiu      $v1, $zero, 0x1
     /* 1B96FC 002B957C AA018310 */  beq        $a0, $v1, .L002B9C28
     /* 1B9700 002B9580 00000000 */   nop
@@ -257,19 +257,19 @@ glabel func_002B9260
     /* 1B9750 002B95D0 D240150C */  jal        rand
     /* 1B9754 002B95D4 240C80AF */   sw        $zero, %gp_rel(D_0066BE14)($gp)
     /* 1B9758 002B95D8 240C8B8F */  lw         $t3, %gp_rel(D_0066BE14)($gp)
-    /* 1B975C 002B95DC 7C000A3C */  lui        $t2, %hi(D_007C3C50)
+    /* 1B975C 002B95DC 7C000A3C */  lui        $t2, %hi(NumTrackNodes)
     /* 1B9760 002B95E0 240C898F */  lw         $t1, %gp_rel(D_0066BE14)($gp)
-    /* 1B9764 002B95E4 7C00083C */  lui        $t0, %hi(D_007C3C60)
+    /* 1B9764 002B95E4 7C00083C */  lui        $t0, %hi(pTrackNodes)
     /* 1B9768 002B95E8 240C858F */  lw         $a1, %gp_rel(D_0066BE14)($gp)
-    /* 1B976C 002B95EC 7C00043C */  lui        $a0, %hi(D_007C3C60)
+    /* 1B976C 002B95EC 7C00043C */  lui        $a0, %hi(pTrackNodes)
     /* 1B9770 002B95F0 240C878F */  lw         $a3, %gp_rel(D_0066BE14)($gp)
-    /* 1B9774 002B95F4 7C00063C */  lui        $a2, %hi(D_007C3C60)
+    /* 1B9774 002B95F4 7C00063C */  lui        $a2, %hi(pTrackNodes)
     /* 1B9778 002B95F8 0041033C */  lui        $v1, (0x41000000 >> 16)
-    /* 1B977C 002B95FC 503C4A25 */  addiu      $t2, $t2, %lo(D_007C3C50)
+    /* 1B977C 002B95FC 503C4A25 */  addiu      $t2, $t2, %lo(NumTrackNodes)
     /* 1B9780 002B9600 00308344 */  mtc1       $v1, $f6
-    /* 1B9784 002B9604 603C0825 */  addiu      $t0, $t0, %lo(D_007C3C60)
+    /* 1B9784 002B9604 603C0825 */  addiu      $t0, $t0, %lo(pTrackNodes)
     /* 1B9788 002B9608 80580B00 */  sll        $t3, $t3, 2
-    /* 1B978C 002B960C 603C8424 */  addiu      $a0, $a0, %lo(D_007C3C60)
+    /* 1B978C 002B960C 603C8424 */  addiu      $a0, $a0, %lo(pTrackNodes)
     /* 1B9790 002B9610 80480900 */  sll        $t1, $t1, 2
     /* 1B9794 002B9614 21504B01 */  addu       $t2, $t2, $t3
     /* 1B9798 002B9618 21400901 */  addu       $t0, $t0, $t1
@@ -278,7 +278,7 @@ glabel func_002B9260
     /* 1B97A4 002B9624 0041033C */  lui        $v1, (0x41000000 >> 16)
     /* 1B97A8 002B9628 00288344 */  mtc1       $v1, $f5
     /* 1B97AC 002B962C 21208500 */  addu       $a0, $a0, $a1
-    /* 1B97B0 002B9630 603CC624 */  addiu      $a2, $a2, %lo(D_007C3C60)
+    /* 1B97B0 002B9630 603CC624 */  addiu      $a2, $a2, %lo(pTrackNodes)
     /* 1B97B4 002B9634 80380700 */  sll        $a3, $a3, 2
     /* 1B97B8 002B9638 0041033C */  lui        $v1, (0x41000000 >> 16)
     /* 1B97BC 002B963C 2130C700 */  addu       $a2, $a2, $a3
@@ -371,15 +371,15 @@ glabel func_002B9260
     /* 1B9914 002B9794 240C878F */  lw         $a3, %gp_rel(D_0066BE14)($gp)
     /* 1B9918 002B9798 01004330 */  andi       $v1, $v0, 0x1
     /* 1B991C 002B979C 2B180300 */  sltu       $v1, $zero, $v1
-    /* 1B9920 002B97A0 7C00063C */  lui        $a2, %hi(D_007C3C50)
+    /* 1B9920 002B97A0 7C00063C */  lui        $a2, %hi(NumTrackNodes)
     /* 1B9924 002B97A4 1C0C83A3 */  sb         $v1, %gp_rel(D_0066BE0C)($gp)
-    /* 1B9928 002B97A8 7C00053C */  lui        $a1, %hi(D_007C3C60)
+    /* 1B9928 002B97A8 7C00053C */  lui        $a1, %hi(pTrackNodes)
     /* 1B992C 002B97AC 0041033C */  lui        $v1, (0x41000000 >> 16)
     /* 1B9930 002B97B0 1C0C8493 */  lbu        $a0, %gp_rel(D_0066BE0C)($gp)
     /* 1B9934 002B97B4 00488344 */  mtc1       $v1, $f9
-    /* 1B9938 002B97B8 503CC624 */  addiu      $a2, $a2, %lo(D_007C3C50)
+    /* 1B9938 002B97B8 503CC624 */  addiu      $a2, $a2, %lo(NumTrackNodes)
     /* 1B993C 002B97BC E001A7C7 */  lwc1       $f7, 0x1E0($sp)
-    /* 1B9940 002B97C0 603CA524 */  addiu      $a1, $a1, %lo(D_007C3C60)
+    /* 1B9940 002B97C0 603CA524 */  addiu      $a1, $a1, %lo(pTrackNodes)
     /* 1B9944 002B97C4 80380700 */  sll        $a3, $a3, 2
     /* 1B9948 002B97C8 2118C700 */  addu       $v1, $a2, $a3
     /* 1B994C 002B97CC 2158A700 */  addu       $t3, $a1, $a3
@@ -460,7 +460,7 @@ glabel func_002B9260
     /* 1B9A68 002B98E8 00000000 */   nop
     /* 1B9A6C 002B98EC 2C0C838F */  lw         $v1, %gp_rel(D_0066BE1C)($gp)
     /* 1B9A70 002B98F0 01000424 */  addiu      $a0, $zero, 0x1
-    /* 1B9A74 002B98F4 140C84AF */  sw         $a0, %gp_rel(D_0066BE04)($gp)
+    /* 1B9A74 002B98F4 140C84AF */  sw         $a0, %gp_rel(GenTrain_Status__6CTrain)($gp)
     /* 1B9A78 002B98F8 01006324 */  addiu      $v1, $v1, 0x1
     /* 1B9A7C 002B98FC 2C0C83AF */  sw         $v1, %gp_rel(D_0066BE1C)($gp)
     /* 1B9A80 002B9900 2C0C848F */  lw         $a0, %gp_rel(D_0066BE1C)($gp)
@@ -479,7 +479,7 @@ glabel func_002B9260
     /* 1B9AB0 002B9930 200C83AF */   sw        $v1, %gp_rel(D_0066BE10)($gp)
     /* 1B9AB4 002B9934 180C95AF */  sw         $s5, %gp_rel(D_0066BE08)($gp)
   .L002B9938:
-    /* 1B9AB8 002B9938 140C838F */  lw         $v1, %gp_rel(D_0066BE04)($gp)
+    /* 1B9AB8 002B9938 140C838F */  lw         $v1, %gp_rel(GenTrain_Status__6CTrain)($gp)
     /* 1B9ABC 002B993C CB016014 */  bnez       $v1, .L002BA06C
     /* 1B9AC0 002B9940 00000000 */   nop
     /* 1B9AC4 002B9944 400C8487 */  lh         $a0, %gp_rel(WeatherRegion__8CWeather)($gp)
@@ -492,17 +492,17 @@ glabel func_002B9260
     /* 1B9AE0 002B9960 0041033C */  lui        $v1, (0x41000000 >> 16)
     /* 1B9AE4 002B9964 240C898F */  lw         $t1, %gp_rel(D_0066BE14)($gp)
     /* 1B9AE8 002B9968 00308344 */  mtc1       $v1, $f6
-    /* 1B9AEC 002B996C 7C00083C */  lui        $t0, %hi(D_007C3C50)
+    /* 1B9AEC 002B996C 7C00083C */  lui        $t0, %hi(NumTrackNodes)
     /* 1B9AF0 002B9970 240C878F */  lw         $a3, %gp_rel(D_0066BE14)($gp)
-    /* 1B9AF4 002B9974 7C00063C */  lui        $a2, %hi(D_007C3C60)
+    /* 1B9AF4 002B9974 7C00063C */  lui        $a2, %hi(pTrackNodes)
     /* 1B9AF8 002B9978 0041033C */  lui        $v1, (0x41000000 >> 16)
-    /* 1B9AFC 002B997C 7C00043C */  lui        $a0, %hi(D_007C3C60)
+    /* 1B9AFC 002B997C 7C00043C */  lui        $a0, %hi(pTrackNodes)
     /* 1B9B00 002B9980 00208344 */  mtc1       $v1, $f4
-    /* 1B9B04 002B9984 503C0825 */  addiu      $t0, $t0, %lo(D_007C3C50)
+    /* 1B9B04 002B9984 503C0825 */  addiu      $t0, $t0, %lo(NumTrackNodes)
     /* 1B9B08 002B9988 240C858F */  lw         $a1, %gp_rel(D_0066BE14)($gp)
-    /* 1B9B0C 002B998C 603CC624 */  addiu      $a2, $a2, %lo(D_007C3C60)
+    /* 1B9B0C 002B998C 603CC624 */  addiu      $a2, $a2, %lo(pTrackNodes)
     /* 1B9B10 002B9990 80180900 */  sll        $v1, $t1, 2
-    /* 1B9B14 002B9994 603C8424 */  addiu      $a0, $a0, %lo(D_007C3C60)
+    /* 1B9B14 002B9994 603C8424 */  addiu      $a0, $a0, %lo(pTrackNodes)
     /* 1B9B18 002B9998 21400301 */  addu       $t0, $t0, $v1
     /* 1B9B1C 002B999C 80180700 */  sll        $v1, $a3, 2
     /* 1B9B20 002B99A0 0000078D */  lw         $a3, 0x0($t0)
@@ -565,15 +565,15 @@ glabel func_002B9260
     /* 1B9C04 002B9A84 240C878F */  lw         $a3, %gp_rel(D_0066BE14)($gp)
     /* 1B9C08 002B9A88 01004330 */  andi       $v1, $v0, 0x1
     /* 1B9C0C 002B9A8C 2B180300 */  sltu       $v1, $zero, $v1
-    /* 1B9C10 002B9A90 7C00063C */  lui        $a2, %hi(D_007C3C50)
+    /* 1B9C10 002B9A90 7C00063C */  lui        $a2, %hi(NumTrackNodes)
     /* 1B9C14 002B9A94 1C0C83A3 */  sb         $v1, %gp_rel(D_0066BE0C)($gp)
-    /* 1B9C18 002B9A98 7C00053C */  lui        $a1, %hi(D_007C3C60)
+    /* 1B9C18 002B9A98 7C00053C */  lui        $a1, %hi(pTrackNodes)
     /* 1B9C1C 002B9A9C 0041033C */  lui        $v1, (0x41000000 >> 16)
     /* 1B9C20 002B9AA0 1C0C8493 */  lbu        $a0, %gp_rel(D_0066BE0C)($gp)
     /* 1B9C24 002B9AA4 00488344 */  mtc1       $v1, $f9
-    /* 1B9C28 002B9AA8 503CC624 */  addiu      $a2, $a2, %lo(D_007C3C50)
+    /* 1B9C28 002B9AA8 503CC624 */  addiu      $a2, $a2, %lo(NumTrackNodes)
     /* 1B9C2C 002B9AAC E001A7C7 */  lwc1       $f7, 0x1E0($sp)
-    /* 1B9C30 002B9AB0 603CA524 */  addiu      $a1, $a1, %lo(D_007C3C60)
+    /* 1B9C30 002B9AB0 603CA524 */  addiu      $a1, $a1, %lo(pTrackNodes)
     /* 1B9C34 002B9AB4 80380700 */  sll        $a3, $a3, 2
     /* 1B9C38 002B9AB8 2118C700 */  addu       $v1, $a2, $a3
     /* 1B9C3C 002B9ABC 2158A700 */  addu       $t3, $a1, $a3
@@ -662,7 +662,7 @@ glabel func_002B9260
     /* 1B9D78 002B9BF8 00000000 */   nop
     /* 1B9D7C 002B9BFC 01000224 */  addiu      $v0, $zero, 0x1
     /* 1B9D80 002B9C00 D240150C */  jal        rand
-    /* 1B9D84 002B9C04 140C82AF */   sw        $v0, %gp_rel(D_0066BE04)($gp)
+    /* 1B9D84 002B9C04 140C82AF */   sw        $v0, %gp_rel(GenTrain_Status__6CTrain)($gp)
     /* 1B9D88 002B9C08 04004104 */  bgez       $v0, .L002B9C1C
     /* 1B9D8C 002B9C0C 01004330 */   andi      $v1, $v0, 0x1
     /* 1B9D90 002B9C10 02006010 */  beqz       $v1, .L002B9C1C
@@ -716,13 +716,13 @@ glabel func_002B9260
     /* 1B9E34 002B9CB4 000063C4 */  lwc1       $f3, 0x0($v1)
     /* 1B9E38 002B9CB8 0041043C */  lui        $a0, (0x41000000 >> 16)
     /* 1B9E3C 002B9CBC 040062C4 */  lwc1       $f2, 0x4($v1)
-    /* 1B9E40 002B9CC0 7C00073C */  lui        $a3, %hi(D_007C3C60)
+    /* 1B9E40 002B9CC0 7C00073C */  lui        $a3, %hi(pTrackNodes)
     /* 1B9E44 002B9CC4 080061C4 */  lwc1       $f1, 0x8($v1)
     /* 1B9E48 002B9CC8 B801A627 */  addiu      $a2, $sp, 0x1B8
     /* 1B9E4C 002B9CCC 00308444 */  mtc1       $a0, $f6
-    /* 1B9E50 002B9CD0 7C00053C */  lui        $a1, %hi(D_007C3C60)
-    /* 1B9E54 002B9CD4 603CE724 */  addiu      $a3, $a3, %lo(D_007C3C60)
-    /* 1B9E58 002B9CD8 603CA524 */  addiu      $a1, $a1, %lo(D_007C3C60)
+    /* 1B9E50 002B9CD0 7C00053C */  lui        $a1, %hi(pTrackNodes)
+    /* 1B9E54 002B9CD4 603CE724 */  addiu      $a3, $a3, %lo(pTrackNodes)
+    /* 1B9E58 002B9CD8 603CA524 */  addiu      $a1, $a1, %lo(pTrackNodes)
     /* 1B9E5C 002B9CDC 7042043C */  lui        $a0, (0x42700000 >> 16)
     /* 1B9E60 002B9CE0 00008444 */  mtc1       $a0, $f0
     /* 1B9E64 002B9CE4 00288044 */  mtc1       $zero, $f5
@@ -805,15 +805,15 @@ glabel func_002B9260
     /* 1B9F98 002B9E18 1A004400 */  div        $zero, $v0, $a0
     /* 1B9F9C 002B9E1C 240C878F */  lw         $a3, %gp_rel(D_0066BE14)($gp)
     /* 1B9FA0 002B9E20 00088344 */  mtc1       $v1, $f1
-    /* 1B9FA4 002B9E24 7C00093C */  lui        $t1, %hi(D_007C3C60)
-    /* 1B9FA8 002B9E28 7C00053C */  lui        $a1, %hi(D_007C3C60)
+    /* 1B9FA4 002B9E24 7C00093C */  lui        $t1, %hi(pTrackNodes)
+    /* 1B9FA8 002B9E28 7C00053C */  lui        $a1, %hi(pTrackNodes)
     /* 1B9FAC 002B9E2C 0041083C */  lui        $t0, (0x41000000 >> 16)
     /* 1B9FB0 002B9E30 240C838F */  lw         $v1, %gp_rel(D_0066BE14)($gp)
     /* 1B9FB4 002B9E34 60088046 */  cvt.s.w    $f1, $f1
     /* 1B9FB8 002B9E38 180C8A8F */  lw         $t2, %gp_rel(D_0066BE08)($gp)
-    /* 1B9FBC 002B9E3C 603C2925 */  addiu      $t1, $t1, %lo(D_007C3C60)
+    /* 1B9FBC 002B9E3C 603C2925 */  addiu      $t1, $t1, %lo(pTrackNodes)
     /* 1B9FC0 002B9E40 180C868F */  lw         $a2, %gp_rel(D_0066BE08)($gp)
-    /* 1B9FC4 002B9E44 603CA524 */  addiu      $a1, $a1, %lo(D_007C3C60)
+    /* 1B9FC4 002B9E44 603CA524 */  addiu      $a1, $a1, %lo(pTrackNodes)
     /* 1B9FC8 002B9E48 80380700 */  sll        $a3, $a3, 2
     /* 1B9FCC 002B9E4C 2138A700 */  addu       $a3, $a1, $a3
     /* 1B9FD0 002B9E50 80580300 */  sll        $t3, $v1, 2
@@ -895,7 +895,7 @@ glabel func_002B9260
     /* 1BA0F8 002B9F78 07005024 */  addiu      $s0, $v0, 0x7
   .L002B9F7C:
     /* 1BA0FC 002B9F7C EC01A48F */  lw         $a0, 0x1EC($sp)
-    /* 1BA100 002B9F80 F0DE0A0C */  jal        func_002B7BC0
+    /* 1BA100 002B9F80 F0DE0A0C */  jal        FindMaximumSpeedToStopAtStations__6CTrainFPf
     /* 1BA104 002B9F84 E801A527 */   addiu     $a1, $sp, 0x1E8
     /* 1BA108 002B9F88 00089044 */  mtc1       $s0, $f1
     /* 1BA10C 002B9F8C E801A0C7 */  lwc1       $f0, 0x1E8($sp)
@@ -960,7 +960,7 @@ glabel func_002B9260
     /* 1BA1DC 002BA05C 0000038E */  lw         $v1, 0x0($s0)
     /* 1BA1E0 002BA060 F9FF6014 */  bnez       $v1, .L002BA048
     /* 1BA1E4 002BA064 00000000 */   nop
-    /* 1BA1E8 002BA068 140C80AF */  sw         $zero, %gp_rel(D_0066BE04)($gp)
+    /* 1BA1E8 002BA068 140C80AF */  sw         $zero, %gp_rel(GenTrain_Status__6CTrain)($gp)
   .L002BA06C:
     /* 1BA1EC 002BA06C 8000BFDF */  ld         $ra, 0x80($sp)
   .L002BA070:

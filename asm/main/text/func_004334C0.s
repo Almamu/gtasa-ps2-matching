@@ -16,7 +16,7 @@ glabel func_004334C0
     /* 33364C 004334CC 0C000424 */   addiu     $a0, $zero, 0xC
     /* 333650 004334D0 03004010 */  beqz       $v0, .L004334E0
     /* 333654 004334D4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 333658 004334D8 F4C9100C */  jal        func_004327D0
+    /* 333658 004334D8 F4C9100C */  jal        __ct__31CTaskComplexEnterAnyCarAsDriverFv
     /* 33365C 004334DC 00000000 */   nop
   .L004334E0:
     /* 333660 004334E0 0000BFDF */  ld         $ra, 0x0($sp)

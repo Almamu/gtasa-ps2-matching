@@ -14,7 +14,7 @@ dlabel __vt__30CTaskSimpleWaitUntilPedIsInCar
     /* 5605B0 00660430 90FA1F00 */ .word func_001FFA90
     /* 5605B4 00660434 A0FA1F00 */ .word func_001FFAA0
     /* 5605B8 00660438 40E94300 */ .word func_0043E940
-    /* 5605BC 0066043C C0FA1F00 */ .word func_001FFAC0
+    /* 5605BC 0066043C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5605C0 00660440 50E94300 */ .word func_0043E950
     /* 5605C4 00660444 10E64300 */ .word ProcessPed__30CTaskSimpleWaitUntilPedIsInCarFP4CPed
     /* 5605C8 00660448 B0FA1F00 */ .word func_001FFAB0

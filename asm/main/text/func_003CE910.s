@@ -17,9 +17,9 @@ glabel func_003CE910
     /* 2CEAA0 003CE920 2D888000 */  daddu      $s1, $a0, $zero
     /* 2CEAA4 003CE924 0C002012 */  beqz       $s1, .L003CE958
     /* 2CEAA8 003CE928 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2CEAAC 003CE92C 6600023C */  lui        $v0, %hi(D_0065CEF0)
+    /* 2CEAAC 003CE92C 6600023C */  lui        $v0, %hi(__vt__11FxEmitter_c)
     /* 2CEAB0 003CE930 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2CEAB4 003CE934 F0CE4224 */  addiu      $v0, $v0, %lo(D_0065CEF0)
+    /* 2CEAB4 003CE934 F0CE4224 */  addiu      $v0, $v0, %lo(__vt__11FxEmitter_c)
     /* 2CEAB8 003CE938 20540F0C */  jal        __dt__8FxPrim_cFv
     /* 2CEABC 003CE93C 000022AE */   sw        $v0, 0x0($s1)
     /* 2CEAC0 003CE940 3C141000 */  dsll32     $v0, $s0, 16

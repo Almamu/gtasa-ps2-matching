@@ -146,7 +146,7 @@ glabel func_0040CE10
     /* 30D180 0040D000 10000424 */   addiu     $a0, $zero, 0x10
     /* 30D184 0040D004 04004010 */  beqz       $v0, .L0040D018
     /* 30D188 0040D008 2D284000 */   daddu     $a1, $v0, $zero
-    /* 30D18C 0040D00C 5CC6110C */  jal        func_00471970
+    /* 30D18C 0040D00C 5CC6110C */  jal        __ct__20CTaskSimpleShakeFistFv
     /* 30D190 0040D010 2D204000 */   daddu     $a0, $v0, $zero
     /* 30D194 0040D014 2D284000 */  daddu      $a1, $v0, $zero
   .L0040D018:

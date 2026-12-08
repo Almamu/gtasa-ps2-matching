@@ -24,10 +24,10 @@ glabel func_00482F80
     /* 38312C 00482FAC 580000AE */  sw         $zero, 0x58($s0)
     /* 383130 00482FB0 5C0000AE */  sw         $zero, 0x5C($s0)
     /* 383134 00482FB4 600000AE */  sw         $zero, 0x60($s0)
-    /* 383138 00482FB8 DCB90F0C */  jal        func_003EE770
+    /* 383138 00482FB8 DCB90F0C */  jal        ClearAllEvents__20CEventHandlerHistoryFv
     /* 38313C 00482FBC 640000AE */   sw        $zero, 0x64($s0)
     /* 383140 00482FC0 68000426 */  addiu      $a0, $s0, 0x68
-    /* 383144 00482FC4 D4B50F0C */  jal        func_003ED750
+    /* 383144 00482FC4 D4B50F0C */  jal        Flush__11CEventGroupFb
     /* 383148 00482FC8 2D280000 */   daddu     $a1, $zero, $zero
     /* 38314C 00482FCC 2D980000 */  daddu      $s3, $zero, $zero
     /* 383150 00482FD0 2D900002 */  daddu      $s2, $s0, $zero

@@ -17,7 +17,7 @@ dlabel __vt__22CEventVehicleCollision
     /* 55E81C 0065E69C 80083E00 */ .word func_003E0880
     /* 55E820 0065E6A0 A0F31300 */ .word func_0013F3A0
     /* 55E824 0065E6A4 B0F31300 */ .word func_0013F3B0
-    /* 55E828 0065E6A8 C0F31300 */ .word func_0013F3C0
+    /* 55E828 0065E6A8 C0F31300 */ .word nullsub_479__Fv
     /* 55E82C 0065E6AC B0821A00 */ .word func_001A82B0
     /* 55E830 0065E6B0 C0821A00 */ .word func_001A82C0
     /* 55E834 0065E6B4 70083E00 */ .word func_003E0870

@@ -14,7 +14,7 @@ dlabel __vt__28CTaskComplexEnterCarAsDriver
     /* 5604E0 00660360 70B02B00 */ .word func_002BB070
     /* 5604E4 00660364 80B02B00 */ .word func_002BB080
     /* 5604E8 00660368 F03E4300 */ .word func_00433EF0
-    /* 5604EC 0066036C C0FA1F00 */ .word func_001FFAC0
+    /* 5604EC 0066036C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5604F0 00660370 40674200 */ .word func_00426740
     /* 5604F4 00660374 20CC3F00 */ .word func_003FCC20
     /* 5604F8 00660378 10774200 */ .word func_00427710

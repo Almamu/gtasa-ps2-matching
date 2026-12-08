@@ -19,7 +19,7 @@ glabel func_001C04C0
     /* C0658 001C04D8 53000010 */  b          .L001C0628
     /* C065C 001C04DC 940383A3 */   sb        $v1, %gp_rel(D_0066B584)($gp)
   .L001C04E0:
-    /* C0660 001C04E0 A07D140C */  jal        func_0051F680
+    /* C0660 001C04E0 A07D140C */  jal        DontCreateCivilians__9CGangWarsFv
     /* C0664 001C04E4 00000000 */   nop
     /* C0668 001C04E8 4F004014 */  bnez       $v0, .L001C0628
     /* C066C 001C04EC 00000000 */   nop

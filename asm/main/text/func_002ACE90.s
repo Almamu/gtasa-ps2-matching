@@ -13,7 +13,7 @@ glabel func_002ACE90
     /* 1AD010 002ACE90 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 1AD014 002ACE94 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1AD018 002ACE98 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1AD01C 002ACE9C 100B868F */  lw         $a2, %gp_rel(D_0066BD00)($gp)
+    /* 1AD01C 002ACE9C 100B868F */  lw         $a2, %gp_rel(m_pZoneName__4CHud)($gp)
     /* 1AD020 002ACEA0 A701C010 */  beqz       $a2, .L002AD540
     /* 1AD024 002ACEA4 00000000 */   nop
     /* 1AD028 002ACEA8 140B838F */  lw         $v1, %gp_rel(m_pLastZoneName__4CHud)($gp)
@@ -99,7 +99,7 @@ glabel func_002ACE90
     /* 1AD140 002ACFC0 00000000 */   nop
   .L002ACFC4:
     /* 1AD144 002ACFC4 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 1AD148 002ACFC8 C06B080C */  jal        func_0021AF00
+    /* 1AD148 002ACFC8 C06B080C */  jal        GetFading__7CCameraFv
     /* 1AD14C 002ACFCC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD150 002ACFD0 20004014 */  bnez       $v0, .L002AD054
     /* 1AD154 002ACFD4 7000043C */   lui       $a0, %hi(TheCamera)
@@ -175,7 +175,7 @@ glabel func_002ACE90
     /* 1AD258 002AD0D8 02050146 */   mul.s     $f20, $f0, $f1
   .L002AD0DC:
     /* 1AD25C 002AD0DC 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 1AD260 002AD0E0 C06B080C */  jal        func_0021AF00
+    /* 1AD260 002AD0E0 C06B080C */  jal        GetFading__7CCameraFv
     /* 1AD264 002AD0E4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD268 002AD0E8 20004014 */  bnez       $v0, .L002AD16C
     /* 1AD26C 002AD0EC 7000043C */   lui       $a0, %hi(TheCamera)

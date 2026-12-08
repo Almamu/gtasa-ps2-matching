@@ -14,7 +14,7 @@ dlabel __vt__30CTaskComplexKillPedGroupOnFoot
     /* 55ED70 0065EBF0 70B02B00 */ .word func_002BB070
     /* 55ED74 0065EBF4 80B02B00 */ .word func_002BB080
     /* 55ED78 0065EBF8 50704100 */ .word func_00417050
-    /* 55ED7C 0065EBFC C0FA1F00 */ .word func_001FFAC0
+    /* 55ED7C 0065EBFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55ED80 0065EC00 C0F71900 */ .word func_0019F7C0
     /* 55ED84 0065EC04 20CC3F00 */ .word func_003FCC20
     /* 55ED88 0065EC08 B0544100 */ .word func_004154B0

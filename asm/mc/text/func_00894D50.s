@@ -18,7 +18,7 @@ glabel func_00894D50
     /* 73E4 00894D64 C801B127 */  addiu      $s1, $sp, 0x1C8
     /* 73E8 00894D68 2D808000 */  daddu      $s0, $a0, $zero
     /* 73EC 00894D6C 4C02A2AF */  sw         $v0, 0x24C($sp)
-    /* 73F0 00894D70 FC00130C */  jal        func_004C03F0
+    /* 73F0 00894D70 FC00130C */  jal        __ct__15CPedClothesDescFv
     /* 73F4 00894D74 2D202002 */   daddu     $a0, $s1, $zero
     /* 73F8 00894D78 2D202002 */  daddu      $a0, $s1, $zero
     /* 73FC 00894D7C B804118E */  lw         $s1, 0x4B8($s0)

@@ -446,7 +446,7 @@ glabel func_00527550
     /* 427CF8 00527B78 1F070010 */  b          .L005297F8
     /* 427CFC 00527B7C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00527B80
-    /* 427D00 00527B80 CC28060C */  jal        func_0018A330
+    /* 427D00 00527B80 CC28060C */  jal        SyncWater__11CWaterLevelFv
     /* 427D04 00527B84 00000000 */   nop
     /* 427D08 00527B88 1B070010 */  b          .L005297F8
     /* 427D0C 00527B8C 2D100000 */   daddu     $v0, $zero, $zero

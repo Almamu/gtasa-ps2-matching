@@ -1317,7 +1317,7 @@ glabel func_00201AC0
     /* 102F18 00202D98 B4012726 */  addiu      $a3, $s1, 0x1B4
     /* 102F1C 00202D9C A4002826 */  addiu      $t0, $s1, 0xA4
     /* 102F20 00202DA0 A0002926 */  addiu      $t1, $s1, 0xA0
-    /* 102F24 00202DA4 1C12080C */  jal        func_00204870
+    /* 102F24 00202DA4 1C12080C */  jal        KeepTrackOfTheSpeed__4CCamFRC7CVectorRC7CVectorRC7CVectorRCfRCfRCf
     /* 102F28 00202DA8 B4002A26 */   addiu     $t2, $s1, 0xB4
   .L00202DAC:
     /* 102F2C 00202DAC 090020A2 */  sb         $zero, 0x9($s1)

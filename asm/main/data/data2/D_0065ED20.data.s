@@ -14,7 +14,7 @@ dlabel __vt__22CTaskSimpleGangDriveBy
     /* 55EEB0 0065ED30 90FA1F00 */ .word func_001FFA90
     /* 55EEB4 0065ED34 A0FA1F00 */ .word func_001FFAA0
     /* 55EEB8 0065ED38 20724100 */ .word func_00417220
-    /* 55EEBC 0065ED3C C0FA1F00 */ .word func_001FFAC0
+    /* 55EEBC 0065ED3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EEC0 0065ED40 50034100 */ .word func_00410350
     /* 55EEC4 0065ED44 20054100 */ .word func_00410520
     /* 55EEC8 0065ED48 B0FA1F00 */ .word func_001FFAB0

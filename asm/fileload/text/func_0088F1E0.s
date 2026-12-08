@@ -22,7 +22,7 @@ glabel func_0088F1E0
     /* 1884 0088F204 7400AB27 */  addiu      $t3, $sp, 0x74
     /* 1888 0088F208 2A44150C */  jal        sscanf
     /* 188C 0088F20C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 1890 0088F210 0C2F0A0C */  jal        func_0028BC30
+    /* 1890 0088F210 0C2F0A0C */  jal        AddWeaponModel__10CModelInfoFi
     /* 1894 0088F214 7C00A48F */   lw        $a0, 0x7C($sp)
     /* 1898 0088F218 2D804000 */  daddu      $s0, $v0, $zero
     /* 189C 0088F21C A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc

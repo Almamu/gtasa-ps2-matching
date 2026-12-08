@@ -14,7 +14,7 @@ dlabel __vt__19CTaskSimpleCarAlign
     /* 560B60 006609E0 90FA1F00 */ .word func_001FFA90
     /* 560B64 006609E4 A0FA1F00 */ .word func_001FFAA0
     /* 560B68 006609E8 30F44300 */ .word func_0043F430
-    /* 560B6C 006609EC C0FA1F00 */ .word func_001FFAC0
+    /* 560B6C 006609EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560B70 006609F0 30564300 */ .word func_00435630
     /* 560B74 006609F4 60564300 */ .word ProcessPed__19CTaskSimpleCarAlignFP4CPed
     /* 560B78 006609F8 E0564300 */ .word SetPedPosition__19CTaskSimpleCarAlignFP4CPed

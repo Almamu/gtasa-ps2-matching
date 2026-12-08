@@ -22,9 +22,9 @@ glabel func_0065A280
     /* 55A424 0065A2A4 6CE68424 */   addiu     $a0, $a0, %lo(D_0083E66C)
     /* 55A428 0065A2A8 C04F0F0C */  jal        __ct__6List_cFv
     /* 55A42C 0065A2AC 1C000426 */   addiu     $a0, $s0, 0x1C
-    /* 55A430 0065A2B0 3C540F0C */  jal        func_003D50F0
+    /* 55A430 0065A2B0 3C540F0C */  jal        __ct__10FxSphere_cFv
     /* 55A434 0065A2B4 34000426 */   addiu     $a0, $s0, 0x34
-    /* 55A438 0065A2B8 58ED130C */  jal        func_004FB560
+    /* 55A438 0065A2B8 58ED130C */  jal        __ct__14FxMemoryPool_cFv
     /* 55A43C 0065A2BC 88000426 */   addiu     $a0, $s0, 0x88
     /* 55A440 0065A2C0 180000AE */  sw         $zero, 0x18($s0)
     /* 55A444 0065A2C4 1000BFDF */  ld         $ra, 0x10($sp)

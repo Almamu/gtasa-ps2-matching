@@ -14,7 +14,7 @@ dlabel D_00660940
     /* 560AD0 00660950 90FA1F00 */ .word func_001FFA90
     /* 560AD4 00660954 A0FA1F00 */ .word func_001FFAA0
     /* 560AD8 00660958 10F34300 */ .word func_0043F310
-    /* 560ADC 0066095C C0FA1F00 */ .word func_001FFAC0
+    /* 560ADC 0066095C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560AE0 00660960 90654300 */ .word MakeAbortable__21CTaskSimplePickUpBikeFP4CPediPC6CEvent
     /* 560AE4 00660964 E0654300 */ .word ProcessPed__21CTaskSimplePickUpBikeFP4CPed
     /* 560AE8 00660968 F0664300 */ .word func_004366F0

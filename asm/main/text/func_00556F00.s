@@ -21,7 +21,7 @@ glabel func_00556F00
     /* 4570A0 00556F20 2D80A000 */  daddu      $s0, $a1, $zero
     /* 4570A4 00556F24 016D0C46 */  sub.s      $f20, $f13, $f12
     /* 4570A8 00556F28 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
-    /* 4570AC 00556F2C C46B080C */  jal        func_0021AF10
+    /* 4570AC 00556F2C C46B080C */  jal        Get_Just_Switched_Status__7CCameraFv
     /* 4570B0 00556F30 46750046 */   mov.s     $f21, $f14
     /* 4570B4 00556F34 0C004014 */  bnez       $v0, .L00556F68
     /* 4570B8 00556F38 00000000 */   nop

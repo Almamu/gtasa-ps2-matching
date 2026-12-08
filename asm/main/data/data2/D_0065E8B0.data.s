@@ -14,7 +14,7 @@ dlabel __vt__46CTaskComplexUseClosestFreeScriptedAttractorRun
     /* 55EA40 0065E8C0 70B02B00 */ .word func_002BB070
     /* 55EA44 0065E8C4 80B02B00 */ .word func_002BB080
     /* 55EA48 0065E8C8 60C83F00 */ .word func_003FC860
-    /* 55EA4C 0065E8CC C0FA1F00 */ .word func_001FFAC0
+    /* 55EA4C 0065E8CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EA50 0065E8D0 C0F71900 */ .word func_0019F7C0
     /* 55EA54 0065E8D4 20CC3F00 */ .word func_003FCC20
     /* 55EA58 0065E8D8 00254200 */ .word func_00422500

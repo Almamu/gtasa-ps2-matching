@@ -245,7 +245,7 @@ glabel func_005944E0
     /* 4949D4 00594854 A040023C */  lui        $v0, (0x40A00000 >> 16)
     /* 4949D8 00594858 44000046 */  c1         0x44
     /* 4949DC 0059485C 00008244 */  mtc1       $v0, $f0
-    /* 4949E0 00594860 685D150C */  jal        func_005575A0
+    /* 4949E0 00594860 685D150C */  jal        GetDistanceAttenuation__19CAEAudioEnvironmentFf
     /* 4949E4 00594864 030B0046 */   div.s     $f12, $f1, $f0
     /* 4949E8 00594868 C0C0023C */  lui        $v0, (0xC0C00000 >> 16)
     /* 4949EC 0059486C 00088244 */  mtc1       $v0, $f1
@@ -266,7 +266,7 @@ glabel func_005944E0
     /* 494A24 005948A4 A040023C */  lui        $v0, (0x40A00000 >> 16)
     /* 494A28 005948A8 44000046 */  c1         0x44
     /* 494A2C 005948AC 00008244 */  mtc1       $v0, $f0
-    /* 494A30 005948B0 685D150C */  jal        func_005575A0
+    /* 494A30 005948B0 685D150C */  jal        GetDistanceAttenuation__19CAEAudioEnvironmentFf
     /* 494A34 005948B4 030B0046 */   div.s     $f12, $f1, $f0
     /* 494A38 005948B8 C0C0033C */  lui        $v1, (0xC0C00000 >> 16)
     /* 494A3C 005948BC 01000224 */  addiu      $v0, $zero, 0x1
@@ -298,7 +298,7 @@ glabel func_005944E0
     /* 494A94 00594914 A040023C */  lui        $v0, (0x40A00000 >> 16)
     /* 494A98 00594918 44000046 */  c1         0x44
     /* 494A9C 0059491C 00008244 */  mtc1       $v0, $f0
-    /* 494AA0 00594920 685D150C */  jal        func_005575A0
+    /* 494AA0 00594920 685D150C */  jal        GetDistanceAttenuation__19CAEAudioEnvironmentFf
     /* 494AA4 00594924 030B0046 */   div.s     $f12, $f1, $f0
     /* 494AA8 00594928 C0C0023C */  lui        $v0, (0xC0C00000 >> 16)
     /* 494AAC 0059492C 00088244 */  mtc1       $v0, $f1
@@ -646,7 +646,7 @@ glabel func_005944E0
     /* 494F28 00594DA8 40180146 */  add.s      $f1, $f3, $f1
     /* 494F2C 00594DAC 44000146 */  c1         0x10044
     /* 494F30 00594DB0 00008244 */  mtc1       $v0, $f0
-    /* 494F34 00594DB4 685D150C */  jal        func_005575A0
+    /* 494F34 00594DB4 685D150C */  jal        GetDistanceAttenuation__19CAEAudioEnvironmentFf
     /* 494F38 00594DB8 030B0046 */   div.s     $f12, $f1, $f0
     /* 494F3C 00594DBC 40C1043C */  lui        $a0, (0xC1400000 >> 16)
     /* 494F40 00594DC0 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -971,7 +971,7 @@ glabel func_005944E0
     /* 4953B0 00595230 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 4953B4 00595234 08004010 */  beqz       $v0, .L00595258
     /* 4953B8 00595238 00000000 */   nop
-    /* 4953BC 0059523C 98BC150C */  jal        func_0056F260
+    /* 4953BC 0059523C 98BC150C */  jal        StaticGetPlayerVehicleAudioSettingsForRadio__21CAEVehicleAudioEntityFv
     /* 4953C0 00595240 00000000 */   nop
     /* 4953C4 00595244 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 4953C8 00595248 2D284000 */  daddu      $a1, $v0, $zero

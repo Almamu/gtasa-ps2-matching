@@ -100,7 +100,7 @@ glabel func_003C76E0
     /* 2C79A8 003C7828 00000000 */   nop
     /* 2C79AC 003C782C 06006012 */  beqz       $s3, .L003C7848
     /* 2C79B0 003C7830 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2C79B4 003C7834 3459130C */  jal        func_004D64D0
+    /* 2C79B4 003C7834 3459130C */  jal        SetModelInfo__16CCollisionPluginFP15CClumpModelInfo
     /* 2C79B8 003C7838 00000000 */   nop
     /* 2C79BC 003C783C C0340A0C */  jal        UseCommonVehicleTexDicationary__17CVehicleModelInfoFv
     /* 2C79C0 003C7840 00000000 */   nop
@@ -110,7 +110,7 @@ glabel func_003C76E0
     /* 2C79CC 003C784C 2D204002 */   daddu     $a0, $s2, $zero
     /* 2C79D0 003C7850 05006012 */  beqz       $s3, .L003C7868
     /* 2C79D4 003C7854 2D904000 */   daddu     $s2, $v0, $zero
-    /* 2C79D8 003C7858 3459130C */  jal        func_004D64D0
+    /* 2C79D8 003C7858 3459130C */  jal        SetModelInfo__16CCollisionPluginFP15CClumpModelInfo
     /* 2C79DC 003C785C 2D200000 */   daddu     $a0, $zero, $zero
     /* 2C79E0 003C7860 CC340A0C */  jal        StopUsingCommonVehicleTexDicationary__17CVehicleModelInfoFv
     /* 2C79E4 003C7864 00000000 */   nop

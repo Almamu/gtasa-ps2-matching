@@ -14,7 +14,7 @@ dlabel __vt__22CTaskSimpleFinishBrain
     /* 55C1F0 0065C070 90FA1F00 */ .word func_001FFA90
     /* 55C1F4 0065C074 A0FA1F00 */ .word func_001FFAA0
     /* 55C1F8 0065C078 60FA1F00 */ .word func_001FFA60
-    /* 55C1FC 0065C07C C0FA1F00 */ .word func_001FFAC0
+    /* 55C1FC 0065C07C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55C200 0065C080 70FA1F00 */ .word func_001FFA70
     /* 55C204 0065C084 80FA1F00 */ .word func_001FFA80
     /* 55C208 0065C088 B0FA1F00 */ .word func_001FFAB0

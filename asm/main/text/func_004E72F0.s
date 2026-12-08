@@ -537,7 +537,7 @@ glabel func_004E72F0
     /* 3E7C30 004E7AB0 01000624 */  addiu      $a2, $zero, 0x1
     /* 3E7C34 004E7AB4 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E7C38 004E7AB8 D0070524 */  addiu      $a1, $zero, 0x7D0
-    /* 3E7C3C 004E7ABC 5C2D060C */  jal        func_0018B570
+    /* 3E7C3C 004E7ABC 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* 3E7C40 004E7AC0 2D38C000 */   daddu     $a3, $a2, $zero
     /* 3E7C44 004E7AC4 A3010010 */  b          .L004E8154
     /* 3E7C48 004E7AC8 00000000 */   nop
@@ -553,7 +553,7 @@ glabel func_004E72F0
     /* 3E7C6C 004E7AEC 01000624 */  addiu      $a2, $zero, 0x1
     /* 3E7C70 004E7AF0 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E7C74 004E7AF4 B80B0524 */  addiu      $a1, $zero, 0xBB8
-    /* 3E7C78 004E7AF8 5C2D060C */  jal        func_0018B570
+    /* 3E7C78 004E7AF8 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* 3E7C7C 004E7AFC 2D38C000 */   daddu     $a3, $a2, $zero
     /* 3E7C80 004E7B00 2D008492 */  lbu        $a0, 0x2D($s4)
     /* 3E7C84 004E7B04 EFFF0224 */  addiu      $v0, $zero, -0x11
@@ -673,7 +673,7 @@ glabel func_004E72F0
     /* 3E7E30 004E7CB0 01000624 */  addiu      $a2, $zero, 0x1
     /* 3E7E34 004E7CB4 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E7E38 004E7CB8 B80B0524 */  addiu      $a1, $zero, 0xBB8
-    /* 3E7E3C 004E7CBC 5C2D060C */  jal        func_0018B570
+    /* 3E7E3C 004E7CBC 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* 3E7E40 004E7CC0 2D38C000 */   daddu     $a3, $a2, $zero
     /* 3E7E44 004E7CC4 23010010 */  b          .L004E8154
     /* 3E7E48 004E7CC8 00000000 */   nop
@@ -699,7 +699,7 @@ glabel func_004E72F0
     /* 3E7E90 004E7D10 01000624 */  addiu      $a2, $zero, 0x1
     /* 3E7E94 004E7D14 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E7E98 004E7D18 B80B0524 */  addiu      $a1, $zero, 0xBB8
-    /* 3E7E9C 004E7D1C 5C2D060C */  jal        func_0018B570
+    /* 3E7E9C 004E7D1C 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* 3E7EA0 004E7D20 2D38C000 */   daddu     $a3, $a2, $zero
     /* 3E7EA4 004E7D24 401F0224 */  addiu      $v0, $zero, 0x1F40
     /* 3E7EA8 004E7D28 0A010010 */  b          .L004E8154
@@ -974,7 +974,7 @@ glabel func_004E72F0
     /* 3E8280 004E8100 01000624 */  addiu      $a2, $zero, 0x1
     /* 3E8284 004E8104 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E8288 004E8108 D0070524 */  addiu      $a1, $zero, 0x7D0
-    /* 3E828C 004E810C 5C2D060C */  jal        func_0018B570
+    /* 3E828C 004E810C 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* 3E8290 004E8110 2D38C000 */   daddu     $a3, $a2, $zero
     /* 3E8294 004E8114 6A00043C */  lui        $a0, %hi(TheText)
     /* 3E8298 004E8118 08D28527 */  addiu      $a1, $gp, %gp_rel(D_006683F8)
@@ -983,7 +983,7 @@ glabel func_004E72F0
     /* 3E82A4 004E8124 01000624 */  addiu      $a2, $zero, 0x1
     /* 3E82A8 004E8128 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E82AC 004E812C B80B0524 */  addiu      $a1, $zero, 0xBB8
-    /* 3E82B0 004E8130 5C2D060C */  jal        func_0018B570
+    /* 3E82B0 004E8130 5C2D060C */  jal        AddMessage__9CMessagesFPcUiUsb
     /* 3E82B4 004E8134 2D38C000 */   daddu     $a3, $a2, $zero
   .L004E8138:
     /* 3E82B8 004E8138 2D008292 */  lbu        $v0, 0x2D($s4)

@@ -1062,7 +1062,7 @@ glabel Service__15CAESoundManagerFv
     /* 46B79C 0056B61C 21105300 */  addu       $v0, $v0, $s3
     /* 46B7A0 0056B620 1C2260C4 */  lwc1       $f0, 0x221C($v1)
     /* 46B7A4 0056B624 182254C4 */  lwc1       $f20, 0x2218($v0)
-    /* 46B7A8 0056B628 685D150C */  jal        func_005575A0
+    /* 46B7A8 0056B628 685D150C */  jal        GetDistanceAttenuation__19CAEAudioEnvironmentFf
     /* 46B7AC 0056B62C 030B0046 */   div.s     $f12, $f1, $f0
     /* 46B7B0 0056B630 00A50046 */  add.s      $f20, $f20, $f0
     /* 46B7B4 0056B634 845D150C */  jal        GetDirectionalMikeAttenuation__19CAEAudioEnvironmentFRC7CVector

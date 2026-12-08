@@ -14,7 +14,7 @@ dlabel __vt__21CTaskComplexArrestPed
     /* 561930 006617B0 70B02B00 */ .word func_002BB070
     /* 561934 006617B4 80B02B00 */ .word func_002BB080
     /* 561938 006617B8 D0184700 */ .word func_004718D0
-    /* 56193C 006617BC C0FA1F00 */ .word func_001FFAC0
+    /* 56193C 006617BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561940 006617C0 00B34600 */ .word func_0046B300
     /* 561944 006617C4 20CC3F00 */ .word func_003FCC20
     /* 561948 006617C8 20B34600 */ .word func_0046B320

@@ -14,7 +14,7 @@ dlabel __vt__23CTaskSimpleCarSetPedOut
     /* 560860 006606E0 90FA1F00 */ .word func_001FFA90
     /* 560864 006606E4 A0FA1F00 */ .word func_001FFAA0
     /* 560868 006606E8 20EE4300 */ .word func_0043EE20
-    /* 56086C 006606EC C0FA1F00 */ .word func_001FFAC0
+    /* 56086C 006606EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560870 006606F0 30EE4300 */ .word func_0043EE30
     /* 560874 006606F4 20A64300 */ .word ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 560878 006606F8 B0FA1F00 */ .word func_001FFAB0

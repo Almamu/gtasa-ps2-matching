@@ -329,7 +329,7 @@ glabel func_003F0D60
     /* 2F1384 003F1204 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F1388 003F1208 04008010 */  beqz       $a0, .L003F121C
     /* 2F138C 003F120C 00000000 */   nop
-    /* 2F1390 003F1210 5CC6110C */  jal        func_00471970
+    /* 2F1390 003F1210 5CC6110C */  jal        __ct__20CTaskSimpleShakeFistFv
     /* 2F1394 003F1214 00000000 */   nop
     /* 2F1398 003F1218 2D204000 */  daddu      $a0, $v0, $zero
   .L003F121C:

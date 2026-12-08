@@ -14,7 +14,7 @@ dlabel __vt__32CTaskComplexScreamInCarThenLeave
     /* 5600A0 0065FF20 70B02B00 */ .word func_002BB070
     /* 5600A4 0065FF24 80B02B00 */ .word func_002BB080
     /* 5600A8 0065FF28 C0374300 */ .word func_004337C0
-    /* 5600AC 0065FF2C C0FA1F00 */ .word func_001FFAC0
+    /* 5600AC 0065FF2C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5600B0 0065FF30 10EA4200 */ .word func_0042EA10
     /* 5600B4 0065FF34 20CC3F00 */ .word func_003FCC20
     /* 5600B8 0065FF38 50EA4200 */ .word CreateNextSubTask__32CTaskComplexScreamInCarThenLeaveFP4CPed

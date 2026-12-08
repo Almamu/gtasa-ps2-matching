@@ -12,7 +12,7 @@ nonmatching func_0026FBB0, 0x34
 glabel func_0026FBB0
     /* 16FD30 0026FBB0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 16FD34 0026FBB4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 16FD38 0026FBB8 9046040C */  jal        func_00111A40
+    /* 16FD38 0026FBB8 9046040C */  jal        DeActivateDirectional__Fv
     /* 16FD3C 0026FBBC 00000000 */   nop
     /* 16FD40 0026FBC0 9846040C */  jal        func_00111A60
     /* 16FD44 0026FBC4 00000000 */   nop

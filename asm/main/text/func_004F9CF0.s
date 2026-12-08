@@ -198,7 +198,7 @@ glabel func_004F9CF0
     /* 3FA140 004F9FC0 FEEC140C */  jal        func_0053B3F8
     /* 3FA144 004F9FC4 00000000 */   nop
     /* 3FA148 004F9FC8 06050046 */  mov.s      $f20, $f0
-    /* 3FA14C 004F9FCC 18E4130C */  jal        func_004F9060
+    /* 3FA14C 004F9FCC 18E4130C */  jal        GetSpeed__10BoneNode_cFv
     /* 3FA150 004F9FD0 2D204002 */   daddu     $a0, $s2, $zero
     /* 3FA154 004F9FD4 6542023C */  lui        $v0, (0x42652EE0 >> 16)
     /* 3FA158 004F9FD8 E02E4234 */  ori        $v0, $v0, (0x42652EE0 & 0xFFFF)

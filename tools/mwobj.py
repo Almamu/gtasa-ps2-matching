@@ -223,3 +223,9 @@ def strengthen(path: Path, symbols: set[str]) -> None:
         if name in symbols and info >> 4 == STB_WEAK and shndx != 0:
             obj.data[off + 12] = (STB_GLOBAL << 4) | (info & 0xF)
     obj.path.write_bytes(obj.data)
+
+
+def section_sizes(path: Path) -> dict[str, int]:
+    """every section's size, by name (after split_sections, one per symbol)"""
+    obj = Object(path)
+    return {obj.section_name(i): sh[5] for i, sh in enumerate(obj.sections) if i}

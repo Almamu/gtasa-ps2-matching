@@ -17,7 +17,7 @@ dlabel __vt__29CEventLeaderExitedCarAsDriver
     /* 55E97C 0065E7FC E0C53F00 */ .word func_003FC5E0
     /* 55E980 0065E800 40993E00 */ .word func_003E9940
     /* 55E984 0065E804 B0F31300 */ .word func_0013F3B0
-    /* 55E988 0065E808 C0F31300 */ .word func_0013F3C0
+    /* 55E988 0065E808 C0F31300 */ .word nullsub_479__Fv
     /* 55E98C 0065E80C 90F31300 */ .word func_0013F390
     /* 55E990 0065E810 C0821A00 */ .word func_001A82C0
     /* 55E994 0065E814 30993E00 */ .word func_003E9930

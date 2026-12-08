@@ -14,7 +14,7 @@ dlabel __vt__19CTaskSimpleDieInCar
     /* 55FCF0 0065FB70 90FA1F00 */ .word func_001FFA90
     /* 55FCF4 0065FB74 A0FA1F00 */ .word func_001FFAA0
     /* 55FCF8 0065FB78 105A4200 */ .word func_00425A10
-    /* 55FCFC 0065FB7C C0FA1F00 */ .word func_001FFAC0
+    /* 55FCFC 0065FB7C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FD00 0065FB80 C0974100 */ .word MakeAbortable__14CTaskSimpleDieFP4CPediPC6CEvent
     /* 55FD04 0065FB84 A09B4100 */ .word func_00419BA0
     /* 55FD08 0065FB88 B0FA1F00 */ .word func_001FFAB0

@@ -174,7 +174,7 @@ glabel func_0023ADA0
     /* 13B16C 0023AFEC 04000010 */  b          .L0023B000
     /* 13B170 0023AFF0 10010292 */   lbu       $v0, 0x110($s0)
   .L0023AFF4:
-    /* 13B174 0023AFF4 2C81160C */  jal        func_005A04B0
+    /* 13B174 0023AFF4 2C81160C */  jal        MotionBlurOpen__6CMBlurFP8RwCamera
     /* 13B178 0023AFF8 00000000 */   nop
     /* 13B17C 0023AFFC 10010292 */  lbu        $v0, 0x110($s0)
   .L0023B000:

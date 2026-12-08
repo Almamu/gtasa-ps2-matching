@@ -203,7 +203,7 @@ glabel func_00108A90
     /* 8ECC 00108D4C 2D904000 */  daddu      $s2, $v0, $zero
   .L00108D50:
     /* 8ED0 00108D50 2D202002 */  daddu      $a0, $s1, $zero
-    /* 8ED4 00108D54 0831040C */  jal        func_0010C420
+    /* 8ED4 00108D54 0831040C */  jal        SetName__19CAnimBlendHierarchyFPCc
     /* 8ED8 00108D58 7002A527 */   addiu     $a1, $sp, 0x270
     /* 8EDC 00108D5C B000A28F */  lw         $v0, 0xB0($sp)
     /* 8EE0 00108D60 0C0022AE */  sw         $v0, 0xC($s1)
@@ -252,7 +252,7 @@ glabel func_00108A90
     /* 8F88 00108E08 0400228E */  lw         $v0, 0x4($s1)
     /* 8F8C 00108E0C 7002A527 */  addiu      $a1, $sp, 0x270
     /* 8F90 00108E10 21805600 */  addu       $s0, $v0, $s6
-    /* 8F94 00108E14 602E040C */  jal        func_0010B980
+    /* 8F94 00108E14 602E040C */  jal        SetName__18CAnimBlendSequenceFPCc
     /* 8F98 00108E18 2D200002 */   daddu     $a0, $s0, $zero
     /* 8F9C 00108E1C B403A58F */  lw         $a1, 0x3B4($sp)
     /* 8FA0 00108E20 6C2E040C */  jal        func_0010B9B0
@@ -607,7 +607,7 @@ glabel func_00108A90
     /* 94A4 00109324 F000A2AF */  sw         $v0, 0xF0($sp)
     /* 94A8 00109328 A000A28F */  lw         $v0, 0xA0($sp)
     /* 94AC 0010932C 01004224 */  addiu      $v0, $v0, 0x1
-    /* 94B0 00109330 0831040C */  jal        func_0010C420
+    /* 94B0 00109330 0831040C */  jal        SetName__19CAnimBlendHierarchyFPCc
     /* 94B4 00109334 A000A2AF */   sw        $v0, 0xA0($sp)
     /* 94B8 00109338 E000A38F */  lw         $v1, 0xE0($sp)
     /* 94BC 0010933C 4C01A28F */  lw         $v0, 0x14C($sp)
@@ -754,7 +754,7 @@ glabel func_00108A90
     /* 96D0 00109550 0400438C */  lw         $v1, 0x4($v0)
     /* 96D4 00109554 D000A28F */  lw         $v0, 0xD0($sp)
     /* 96D8 00109558 21806200 */  addu       $s0, $v1, $v0
-    /* 96DC 0010955C 602E040C */  jal        func_0010B980
+    /* 96DC 0010955C 602E040C */  jal        SetName__18CAnimBlendSequenceFPCc
     /* 96E0 00109560 2D200002 */   daddu     $a0, $s0, $zero
     /* 96E4 00109564 9C03A327 */  addiu      $v1, $sp, 0x39C
     /* 96E8 00109568 0000648C */  lw         $a0, 0x0($v1)

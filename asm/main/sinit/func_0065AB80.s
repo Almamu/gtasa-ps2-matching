@@ -11,13 +11,13 @@ nonmatching func_0065AB80, 0x58
 
 glabel func_0065AB80
     /* 55AD00 0065AB80 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 55AD04 0065AB84 5000053C */  lui        $a1, %hi(func_004F9A70)
+    /* 55AD04 0065AB84 5000053C */  lui        $a1, %hi(__ct__9IKChain_cFv)
     /* 55AD08 0065AB88 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 55AD0C 0065AB8C 5000063C */  lui        $a2, %hi(func_004F9AA0)
+    /* 55AD0C 0065AB8C 5000063C */  lui        $a2, %hi(__dt__9IKChain_cFv)
     /* 55AD10 0065AB90 0000B07F */  sq         $s0, 0x0($sp)
-    /* 55AD14 0065AB94 709AA524 */  addiu      $a1, $a1, %lo(func_004F9A70)
+    /* 55AD14 0065AB94 709AA524 */  addiu      $a1, $a1, %lo(__ct__9IKChain_cFv)
     /* 55AD18 0065AB98 8600103C */  lui        $s0, %hi(g_ikChainMan)
-    /* 55AD1C 0065AB9C A09AC624 */  addiu      $a2, $a2, %lo(func_004F9AA0)
+    /* 55AD1C 0065AB9C A09AC624 */  addiu      $a2, $a2, %lo(__dt__9IKChain_cFv)
     /* 55AD20 0065ABA0 203B1026 */  addiu      $s0, $s0, %lo(g_ikChainMan)
     /* 55AD24 0065ABA4 58000724 */  addiu      $a3, $zero, 0x58
     /* 55AD28 0065ABA8 2D200002 */  daddu      $a0, $s0, $zero

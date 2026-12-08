@@ -14,7 +14,7 @@ dlabel __vt__16CTaskSimpleInAir
     /* 562650 006624D0 90FA1F00 */ .word func_001FFA90
     /* 562654 006624D4 A0FA1F00 */ .word func_001FFAA0
     /* 562658 006624D8 E0E04C00 */ .word func_004CE0E0
-    /* 56265C 006624DC C0FA1F00 */ .word func_001FFAC0
+    /* 56265C 006624DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562660 006624E0 80474C00 */ .word func_004C4780
     /* 562664 006624E4 D0484C00 */ .word func_004C48D0
     /* 562668 006624E8 B0FA1F00 */ .word func_001FFAB0

@@ -358,7 +358,7 @@ glabel func_005238D0
   .L00523DC8:
     /* 423F48 00523DC8 03000012 */  beqz       $s0, .L00523DD8
     /* 423F4C 00523DCC 2D100000 */   daddu     $v0, $zero, $zero
-    /* 423F50 00523DD0 C008120C */  jal        func_00482300
+    /* 423F50 00523DD0 C008120C */  jal        GetEffectInUse__16CPedIntelligenceCFv
     /* 423F54 00523DD4 B404048E */   lw        $a0, 0x4B4($s0)
   .L00523DD8:
     /* 423F58 00523DD8 03006016 */  bnez       $s3, .L00523DE8
@@ -416,7 +416,7 @@ glabel func_005238D0
     /* 424020 00523EA0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 424024 00523EA4 68004424 */   addiu     $a0, $v0, 0x68
     /* 424028 00523EA8 EC02A58F */  lw         $a1, 0x2EC($sp)
-    /* 42402C 00523EAC C408120C */  jal        func_00482310
+    /* 42402C 00523EAC C408120C */  jal        SetEffectInUse__16CPedIntelligenceFP9C2dEffect
     /* 424030 00523EB0 B404048E */   lw        $a0, 0x4B4($s0)
     /* 424034 00523EB4 2001A427 */  addiu      $a0, $sp, 0x120
     /* 424038 00523EB8 FFFF0524 */  addiu      $a1, $zero, -0x1
@@ -607,12 +607,12 @@ glabel func_005238D0
     /* 4242D4 00524154 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
     /* 4242D8 00524158 05004010 */  beqz       $v0, .L00524170
     /* 4242DC 0052415C 01000424 */   addiu     $a0, $zero, 0x1
-    /* 4242E0 00524160 50DD0B0C */  jal        func_002F7540
+    /* 4242E0 00524160 50DD0B0C */  jal        ForceRender__10C3dMarkersFUc
     /* 4242E4 00524164 00000000 */   nop
     /* 4242E8 00524168 03000010 */  b          .L00524178
     /* 4242EC 0052416C 00000000 */   nop
   .L00524170:
-    /* 4242F0 00524170 50DD0B0C */  jal        func_002F7540
+    /* 4242F0 00524170 50DD0B0C */  jal        ForceRender__10C3dMarkersFUc
     /* 4242F4 00524174 2D200000 */   daddu     $a0, $zero, $zero
   .L00524178:
     /* 4242F8 00524178 95050010 */  b          .L005257D0
@@ -1466,7 +1466,7 @@ glabel func_005238D0
     /* 424F04 00524D84 00000000 */  nop
   jlabel .L00524D88
     /* 424F08 00524D88 C842023C */  lui        $v0, (0x42C80000 >> 16)
-    /* 424F0C 00524D8C 001781C7 */  lwc1       $f1, %gp_rel(D_0066C8F0)($gp)
+    /* 424F0C 00524D8C 001781C7 */  lwc1       $f1, %gp_rel(TerritoryUnderControlPercentage__9CGangWars)($gp)
     /* 424F10 00524D90 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 424F14 00524D94 00008244 */  mtc1       $v0, $f0
     /* 424F18 00524D98 01000524 */  addiu      $a1, $zero, 0x1

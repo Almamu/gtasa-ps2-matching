@@ -14,7 +14,7 @@ dlabel __vt__35CTaskComplexTurnToFaceEntityOrCoord
     /* 561240 006610C0 70B02B00 */ .word func_002BB070
     /* 561244 006610C4 80B02B00 */ .word func_002BB080
     /* 561248 006610C8 70DA4500 */ .word func_0045DA70
-    /* 56124C 006610CC C0FA1F00 */ .word func_001FFAC0
+    /* 56124C 006610CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561250 006610D0 C0F71900 */ .word func_0019F7C0
     /* 561254 006610D4 20CC3F00 */ .word func_003FCC20
     /* 561258 006610D8 F0B04500 */ .word func_0045B0F0

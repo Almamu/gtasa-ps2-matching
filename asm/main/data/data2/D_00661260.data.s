@@ -14,7 +14,7 @@ dlabel __vt__21CTaskComplexWanderCop
     /* 5613F0 00661270 70B02B00 */ .word func_002BB070
     /* 5613F4 00661274 80B02B00 */ .word func_002BB080
     /* 5613F8 00661278 60F24400 */ .word func_0044F260
-    /* 5613FC 0066127C C0FA1F00 */ .word func_001FFAC0
+    /* 5613FC 0066127C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561400 00661280 C0F71900 */ .word func_0019F7C0
     /* 561404 00661284 20CC3F00 */ .word func_003FCC20
     /* 561408 00661288 F0954500 */ .word CreateNextSubTask__21CTaskComplexWanderCopFP4CPed

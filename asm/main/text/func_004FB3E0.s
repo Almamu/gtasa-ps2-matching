@@ -30,7 +30,7 @@ glabel func_004FB3E0
     /* 3FB5A0 004FB420 2D204000 */   daddu     $a0, $v0, $zero
     /* 3FB5A4 004FB424 44004010 */  beqz       $v0, .L004FB538
     /* 3FB5A8 004FB428 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3FB5AC 004FB42C 9885100C */  jal        func_00421660
+    /* 3FB5AC 004FB42C 9885100C */  jal        GetIKChain__18CTaskSimpleIKChainFv
     /* 3FB5B0 004FB430 00000000 */   nop
     /* 3FB5B4 004FB434 1000438C */  lw         $v1, 0x10($v0)
     /* 3FB5B8 004FB438 2D804000 */  daddu      $s0, $v0, $zero

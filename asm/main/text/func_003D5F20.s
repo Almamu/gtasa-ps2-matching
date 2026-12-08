@@ -128,7 +128,7 @@ glabel Update__10FxSystem_cFP8RwCameraf
     /* 2D6258 003D60D8 000000AE */   sw        $zero, 0x0($s0)
     /* 2D625C 003D60DC 42004010 */  beqz       $v0, .L003D61E8
     /* 2D6260 003D60E0 8400043C */   lui       $a0, %hi(g_fxMan)
-    /* 2D6264 003D60E4 90500F0C */  jal        func_003D4240
+    /* 2D6264 003D60E4 90500F0C */  jal        GetFrustumInfo__11FxManager_cFv
     /* 2D6268 003D60E8 60E68424 */   addiu     $a0, $a0, %lo(g_fxMan)
     /* 2D626C 003D60EC 7400A327 */  addiu      $v1, $sp, 0x74
     /* 2D6270 003D60F0 000067C4 */  lwc1       $f7, 0x0($v1)

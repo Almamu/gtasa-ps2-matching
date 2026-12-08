@@ -14,7 +14,7 @@ dlabel __vt__23CTaskComplexFallToDeath
     /* 5625E0 00662460 70B02B00 */ .word func_002BB070
     /* 5625E4 00662464 80B02B00 */ .word func_002BB080
     /* 5625E8 00662468 20E04C00 */ .word func_004CE020
-    /* 5625EC 0066246C C0FA1F00 */ .word func_001FFAC0
+    /* 5625EC 0066246C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5625F0 00662470 C0584C00 */ .word MakeAbortable__23CTaskComplexFallToDeathFP4CPediPC6CEvent
     /* 5625F4 00662474 20CC3F00 */ .word func_003FCC20
     /* 5625F8 00662478 A05A4C00 */ .word func_004C5AA0

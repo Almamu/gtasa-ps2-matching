@@ -165,7 +165,7 @@ glabel func_0058BCB0
     /* 48C088 0058BF08 4041023C */  lui        $v0, (0x41400000 >> 16)
     /* 48C08C 0058BF0C 44000046 */  c1         0x44
     /* 48C090 0058BF10 00008244 */  mtc1       $v0, $f0
-    /* 48C094 0058BF14 685D150C */  jal        func_005575A0
+    /* 48C094 0058BF14 685D150C */  jal        GetDistanceAttenuation__19CAEAudioEnvironmentFf
     /* 48C098 0058BF18 030B0046 */   div.s     $f12, $f1, $f0
     /* 48C09C 0058BF1C 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 48C0A0 0058BF20 00608244 */  mtc1       $v0, $f12

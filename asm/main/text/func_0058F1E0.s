@@ -463,12 +463,12 @@ glabel ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 48FA68 0058F8E8 5F090010 */  b          .L00591E68
     /* 48FA6C 0058F8EC 00000000 */   nop
   .L0058F8F0:
-    /* 48FA70 0058F8F0 9CBC150C */  jal        func_0056F270
+    /* 48FA70 0058F8F0 9CBC150C */  jal        DisableHelicoptors__21CAEVehicleAudioEntityFv
     /* 48FA74 0058F8F4 00000000 */   nop
     /* 48FA78 0058F8F8 5B090010 */  b          .L00591E68
     /* 48FA7C 0058F8FC 00000000 */   nop
   .L0058F900:
-    /* 48FA80 0058F900 A0BC150C */  jal        func_0056F280
+    /* 48FA80 0058F900 A0BC150C */  jal        EnableHelicoptors__21CAEVehicleAudioEntityFv
     /* 48FA84 0058F904 00000000 */   nop
     /* 48FA88 0058F908 57090010 */  b          .L00591E68
     /* 48FA8C 0058F90C 00000000 */   nop
@@ -616,16 +616,16 @@ glabel ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 48FC98 0058FB18 00000000 */   nop
     /* 48FC9C 0058FB1C 00000000 */  nop
   .L0058FB20:
-    /* 48FCA0 0058FB20 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 48FCA4 0058FB24 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
-    /* 48FCA8 0058FB28 2051160C */  jal        func_00594480
+    /* 48FCA0 0058FB20 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
+    /* 48FCA4 0058FB24 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
+    /* 48FCA8 0058FB28 2051160C */  jal        PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
     /* 48FCAC 0058FB2C 96000524 */   addiu     $a1, $zero, 0x96
     /* 48FCB0 0058FB30 CD080010 */  b          .L00591E68
     /* 48FCB4 0058FB34 00000000 */   nop
   .L0058FB38:
-    /* 48FCB8 0058FB38 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 48FCB8 0058FB38 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 48FCBC 0058FB3C 2451160C */  jal        func_00594490
-    /* 48FCC0 0058FB40 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 48FCC0 0058FB40 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 48FCC4 0058FB44 C8080010 */  b          .L00591E68
     /* 48FCC8 0058FB48 00000000 */   nop
     /* 48FCCC 0058FB4C 00000000 */  nop
@@ -721,16 +721,16 @@ glabel ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 48FE18 0058FC98 00000000 */   nop
     /* 48FE1C 0058FC9C 00000000 */  nop
   .L0058FCA0:
-    /* 48FE20 0058FCA0 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 48FE24 0058FCA4 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
-    /* 48FE28 0058FCA8 2051160C */  jal        func_00594480
+    /* 48FE20 0058FCA0 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
+    /* 48FE24 0058FCA4 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
+    /* 48FE28 0058FCA8 2051160C */  jal        PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
     /* 48FE2C 0058FCAC 99000524 */   addiu     $a1, $zero, 0x99
     /* 48FE30 0058FCB0 6D080010 */  b          .L00591E68
     /* 48FE34 0058FCB4 00000000 */   nop
   .L0058FCB8:
-    /* 48FE38 0058FCB8 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 48FE38 0058FCB8 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 48FE3C 0058FCBC 2451160C */  jal        func_00594490
-    /* 48FE40 0058FCC0 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 48FE40 0058FCC0 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 48FE44 0058FCC4 68080010 */  b          .L00591E68
     /* 48FE48 0058FCC8 00000000 */   nop
     /* 48FE4C 0058FCCC 00000000 */  nop
@@ -813,16 +813,16 @@ glabel ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 48FF68 0058FDE8 00000000 */   nop
     /* 48FF6C 0058FDEC 00000000 */  nop
   .L0058FDF0:
-    /* 48FF70 0058FDF0 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 48FF74 0058FDF4 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
-    /* 48FF78 0058FDF8 2051160C */  jal        func_00594480
+    /* 48FF70 0058FDF0 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
+    /* 48FF74 0058FDF4 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
+    /* 48FF78 0058FDF8 2051160C */  jal        PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
     /* 48FF7C 0058FDFC A0000524 */   addiu     $a1, $zero, 0xA0
     /* 48FF80 0058FE00 19080010 */  b          .L00591E68
     /* 48FF84 0058FE04 00000000 */   nop
   .L0058FE08:
-    /* 48FF88 0058FE08 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 48FF88 0058FE08 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 48FF8C 0058FE0C 2451160C */  jal        func_00594490
-    /* 48FF90 0058FE10 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 48FF90 0058FE10 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 48FF94 0058FE14 14080010 */  b          .L00591E68
     /* 48FF98 0058FE18 00000000 */   nop
     /* 48FF9C 0058FE1C 00000000 */  nop
@@ -931,16 +931,16 @@ glabel ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 490118 0058FF98 B3070010 */  b          .L00591E68
     /* 49011C 0058FF9C 800023AE */   sw        $v1, 0x80($s1)
   .L0058FFA0:
-    /* 490120 0058FFA0 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 490124 0058FFA4 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
-    /* 490128 0058FFA8 2051160C */  jal        func_00594480
+    /* 490120 0058FFA0 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
+    /* 490124 0058FFA4 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
+    /* 490128 0058FFA8 2051160C */  jal        PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
     /* 49012C 0058FFAC 8D000524 */   addiu     $a1, $zero, 0x8D
     /* 490130 0058FFB0 AD070010 */  b          .L00591E68
     /* 490134 0058FFB4 00000000 */   nop
   .L0058FFB8:
-    /* 490138 0058FFB8 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 490138 0058FFB8 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 49013C 0058FFBC 2451160C */  jal        func_00594490
-    /* 490140 0058FFC0 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 490140 0058FFC0 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 490144 0058FFC4 A8070010 */  b          .L00591E68
     /* 490148 0058FFC8 00000000 */   nop
     /* 49014C 0058FFCC 00000000 */  nop
@@ -1088,16 +1088,16 @@ glabel ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 490358 005901D8 00000000 */   nop
     /* 49035C 005901DC 00000000 */  nop
   .L005901E0:
-    /* 490360 005901E0 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 490364 005901E4 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
-    /* 490368 005901E8 2051160C */  jal        func_00594480
+    /* 490360 005901E0 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
+    /* 490364 005901E4 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
+    /* 490368 005901E8 2051160C */  jal        PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
     /* 49036C 005901EC AC000524 */   addiu     $a1, $zero, 0xAC
     /* 490370 005901F0 1D070010 */  b          .L00591E68
     /* 490374 005901F4 00000000 */   nop
   .L005901F8:
-    /* 490378 005901F8 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 490378 005901F8 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 49037C 005901FC 2451160C */  jal        func_00594490
-    /* 490380 00590200 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 490380 00590200 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 490384 00590204 18070010 */  b          .L00591E68
     /* 490388 00590208 00000000 */   nop
     /* 49038C 0059020C 00000000 */  nop
@@ -2883,58 +2883,58 @@ glabel ProcessMissionAudioEvent__20CAEScriptAudioEntityFUsR7CVectorP9CPhysicalff
     /* 491D70 00591BF0 00000000 */   nop
     /* 491D74 00591BF4 00000000 */  nop
   .L00591BF8:
-    /* 491D78 00591BF8 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 491D7C 00591BFC 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
-    /* 491D80 00591C00 2051160C */  jal        func_00594480
+    /* 491D78 00591BF8 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
+    /* 491D7C 00591BFC 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
+    /* 491D80 00591C00 2051160C */  jal        PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
     /* 491D84 00591C04 91000524 */   addiu     $a1, $zero, 0x91
     /* 491D88 00591C08 97000010 */  b          .L00591E68
     /* 491D8C 00591C0C 00000000 */   nop
   .L00591C10:
-    /* 491D90 00591C10 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 491D90 00591C10 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 491D94 00591C14 2451160C */  jal        func_00594490
-    /* 491D98 00591C18 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 491D98 00591C18 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 491D9C 00591C1C 92000010 */  b          .L00591E68
     /* 491DA0 00591C20 00000000 */   nop
     /* 491DA4 00591C24 00000000 */  nop
   .L00591C28:
-    /* 491DA8 00591C28 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 491DAC 00591C2C 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
-    /* 491DB0 00591C30 2051160C */  jal        func_00594480
+    /* 491DA8 00591C28 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
+    /* 491DAC 00591C2C 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
+    /* 491DB0 00591C30 2051160C */  jal        PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
     /* 491DB4 00591C34 95000524 */   addiu     $a1, $zero, 0x95
     /* 491DB8 00591C38 8B000010 */  b          .L00591E68
     /* 491DBC 00591C3C 00000000 */   nop
   .L00591C40:
-    /* 491DC0 00591C40 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 491DC0 00591C40 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 491DC4 00591C44 2451160C */  jal        func_00594490
-    /* 491DC8 00591C48 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 491DC8 00591C48 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 491DCC 00591C4C 86000010 */  b          .L00591E68
     /* 491DD0 00591C50 00000000 */   nop
     /* 491DD4 00591C54 00000000 */  nop
   .L00591C58:
-    /* 491DD8 00591C58 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 491DDC 00591C5C 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
-    /* 491DE0 00591C60 2051160C */  jal        func_00594480
+    /* 491DD8 00591C58 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
+    /* 491DDC 00591C5C 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
+    /* 491DE0 00591C60 2051160C */  jal        PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
     /* 491DE4 00591C64 8E000524 */   addiu     $a1, $zero, 0x8E
     /* 491DE8 00591C68 7F000010 */  b          .L00591E68
     /* 491DEC 00591C6C 00000000 */   nop
   .L00591C70:
-    /* 491DF0 00591C70 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 491DF0 00591C70 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 491DF4 00591C74 2451160C */  jal        func_00594490
-    /* 491DF8 00591C78 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 491DF8 00591C78 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 491DFC 00591C7C 7A000010 */  b          .L00591E68
     /* 491E00 00591C80 00000000 */   nop
     /* 491E04 00591C84 00000000 */  nop
   .L00591C88:
-    /* 491E08 00591C88 8900043C */  lui        $a0, %hi(D_0088D270)
-    /* 491E0C 00591C8C 70D28424 */  addiu      $a0, $a0, %lo(D_0088D270)
-    /* 491E10 00591C90 2051160C */  jal        func_00594480
+    /* 491E08 00591C88 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
+    /* 491E0C 00591C8C 70D28424 */  addiu      $a0, $a0, %lo(AEAmbienceTrackManager)
+    /* 491E10 00591C90 2051160C */  jal        PlaySpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFi
     /* 491E14 00591C94 A1000524 */   addiu     $a1, $zero, 0xA1
     /* 491E18 00591C98 73000010 */  b          .L00591E68
     /* 491E1C 00591C9C 00000000 */   nop
   .L00591CA0:
-    /* 491E20 00591CA0 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 491E20 00591CA0 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 491E24 00591CA4 2451160C */  jal        func_00594490
-    /* 491E28 00591CA8 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 491E28 00591CA8 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 491E2C 00591CAC 6E000010 */  b          .L00591E68
     /* 491E30 00591CB0 00000000 */   nop
     /* 491E34 00591CB4 00000000 */  nop

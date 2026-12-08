@@ -34,7 +34,7 @@ glabel func_0088F0A0
     /* 1774 0088F0F4 78EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A168)
     /* 1778 0088F0F8 3CC20A0C */  jal        func_002B08F0
     /* 177C 0088F0FC 80EF8627 */   addiu     $a2, $gp, %gp_rel(D_0066A170)
-    /* 1780 0088F100 94950A0C */  jal        func_002A5650
+    /* 1780 0088F100 94950A0C */  jal        LoadFontValues__5CFontFv
     /* 1784 0088F104 00000000 */   nop
     /* 1788 0088F108 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 178C 0088F10C 00608244 */  mtc1       $v0, $f12

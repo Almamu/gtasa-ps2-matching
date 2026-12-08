@@ -14,7 +14,7 @@ dlabel __vt__36CTaskComplexCarDriveMissionFleeScene
     /* 55EA80 0065E900 70B02B00 */ .word func_002BB070
     /* 55EA84 0065E904 80B02B00 */ .word func_002BB080
     /* 55EA88 0065E908 40C93F00 */ .word func_003FC940
-    /* 55EA8C 0065E90C C0FA1F00 */ .word func_001FFAC0
+    /* 55EA8C 0065E90C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EA90 0065E910 C0F71900 */ .word func_0019F7C0
     /* 55EA94 0065E914 20CC3F00 */ .word func_003FCC20
     /* 55EA98 0065E918 50124300 */ .word func_00431250

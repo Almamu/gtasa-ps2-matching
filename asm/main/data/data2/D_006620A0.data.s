@@ -14,7 +14,7 @@ dlabel __vt__22CTaskInteriorSitAtDesk
     /* 562230 006620B0 90FA1F00 */ .word func_001FFA90
     /* 562234 006620B4 A0FA1F00 */ .word func_001FFAA0
     /* 562238 006620B8 804F4B00 */ .word func_004B4F80
-    /* 56223C 006620BC C0FA1F00 */ .word func_001FFAC0
+    /* 56223C 006620BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562240 006620C0 00454B00 */ .word MakeAbortable__22CTaskInteriorSitAtDeskFP4CPediPC6CEvent
     /* 562244 006620C4 70454B00 */ .word func_004B4570
     /* 562248 006620C8 B0FA1F00 */ .word func_001FFAB0

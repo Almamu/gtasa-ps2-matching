@@ -5093,7 +5093,7 @@ glabel func_001B6C20
     /* BB440 001BB2C0 02000324 */  addiu      $v1, $zero, 0x2
     /* BB444 001BB2C4 06004314 */  bne        $v0, $v1, .L001BB2E0
     /* BB448 001BB2C8 00000000 */   nop
-    /* BB44C 001BB2CC A0F6060C */  jal        func_001BDA80
+    /* BB44C 001BB2CC A0F6060C */  jal        FindPoliceBikeMissionForWantedLevel__6CCarAIFv
     /* BB450 001BB2D0 00000000 */   nop
     /* BB454 001BB2D4 06000010 */  b          .L001BB2F0
     /* BB458 001BB2D8 C20302A2 */   sb        $v0, 0x3C2($s0)

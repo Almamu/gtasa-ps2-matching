@@ -1982,7 +1982,7 @@ glabel func_003B8B10
     /* 2BA914 003BA794 10000424 */   addiu     $a0, $zero, 0x10
     /* 2BA918 003BA798 03004010 */  beqz       $v0, .L003BA7A8
     /* 2BA91C 003BA79C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2BA920 003BA7A0 5CC6110C */  jal        func_00471970
+    /* 2BA920 003BA7A0 5CC6110C */  jal        __ct__20CTaskSimpleShakeFistFv
     /* 2BA924 003BA7A4 00000000 */   nop
   .L003BA7A8:
     /* 2BA928 003BA7A8 2D804000 */  daddu      $s0, $v0, $zero

@@ -17,7 +17,7 @@ dlabel __vt__17CEventVehicleDied
     /* 55DF0C 0065DD8C 70973E00 */ .word func_003E9770
     /* 55DF10 0065DD90 A0F31300 */ .word func_0013F3A0
     /* 55DF14 0065DD94 B0F31300 */ .word func_0013F3B0
-    /* 55DF18 0065DD98 C0F31300 */ .word func_0013F3C0
+    /* 55DF18 0065DD98 C0F31300 */ .word nullsub_479__Fv
     /* 55DF1C 0065DD9C B0821A00 */ .word func_001A82B0
     /* 55DF20 0065DDA0 C0821A00 */ .word func_001A82C0
     /* 55DF24 0065DDA4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

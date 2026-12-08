@@ -969,7 +969,7 @@ glabel func_004DFF80
     /* 3E0F1C 004E0D9C 2D284002 */   daddu     $a1, $s2, $zero
     /* 3E0F20 004E0DA0 2D200002 */  daddu      $a0, $s0, $zero
     /* 3E0F24 004E0DA4 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3E0F28 004E0DA8 14D0110C */  jal        func_00474050
+    /* 3E0F28 004E0DA8 14D0110C */  jal        PlayAnim__21CTaskSimpleHoldEntityF11AnimationId12AssocGroupId
     /* 3E0F2C 004E0DAC 34000624 */   addiu     $a2, $zero, 0x34
     /* 3E0F30 004E0DB0 DB000010 */  b          .L004E1120
     /* 3E0F34 004E0DB4 0800828E */   lw        $v0, 0x8($s4)

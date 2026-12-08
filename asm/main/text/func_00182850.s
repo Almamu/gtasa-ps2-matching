@@ -43,7 +43,7 @@ glabel func_00182850
     /* 82A40 001828C0 00000000 */   nop
     /* 82A44 001828C4 2C41040C */  jal        func_001104B0
     /* 82A48 001828C8 00000000 */   nop
-    /* 82A4C 001828CC A8130F0C */  jal        func_003C4EA0
+    /* 82A4C 001828CC A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
     /* 82A50 001828D0 00000000 */   nop
     /* 82A54 001828D4 8200013C */  lui        $at, %hi(D_008250D0)
     /* 82A58 001828D8 9802858F */  lw         $a1, %gp_rel(D_0066B488)($gp)
@@ -663,7 +663,7 @@ glabel func_00182850
     /* 83374 001831F4 00000000 */   nop
     /* 83378 001831F8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8337C 001831FC 88130224 */  addiu      $v0, $zero, 0x1388
-    /* 83380 00183200 7C02838F */  lw         $v1, %gp_rel(D_0066B46C)($gp)
+    /* 83380 00183200 7C02838F */  lw         $v1, %gp_rel(m_nWaterTimeOffset__11CWaterLevel)($gp)
     /* 83384 00183204 23188300 */  subu       $v1, $a0, $v1
     /* 83388 00183208 1B006200 */  divu       $zero, $v1, $v0
     /* 8338C 0018320C 00000000 */  nop
@@ -688,7 +688,7 @@ glabel func_00182850
     /* 833D0 00183250 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 833D4 00183254 00088344 */  mtc1       $v1, $f1
     /* 833D8 00183258 00008244 */  mtc1       $v0, $f0
-    /* 833DC 0018325C 7C02838F */  lw         $v1, %gp_rel(D_0066B46C)($gp)
+    /* 833DC 0018325C 7C02838F */  lw         $v1, %gp_rel(m_nWaterTimeOffset__11CWaterLevel)($gp)
     /* 833E0 00183260 42080246 */  mul.s      $f1, $f1, $f2
     /* 833E4 00183264 AC0D0224 */  addiu      $v0, $zero, 0xDAC
     /* 833E8 00183268 23188300 */  subu       $v1, $a0, $v1
@@ -716,7 +716,7 @@ glabel func_00182850
     /* 83438 001832B8 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 8343C 001832BC 00088344 */  mtc1       $v1, $f1
     /* 83440 001832C0 00008244 */  mtc1       $v0, $f0
-    /* 83444 001832C4 7C02838F */  lw         $v1, %gp_rel(D_0066B46C)($gp)
+    /* 83444 001832C4 7C02838F */  lw         $v1, %gp_rel(m_nWaterTimeOffset__11CWaterLevel)($gp)
     /* 83448 001832C8 42080246 */  mul.s      $f1, $f1, $f2
     /* 8344C 001832CC B80B0224 */  addiu      $v0, $zero, 0xBB8
     /* 83450 001832D0 23188300 */  subu       $v1, $a0, $v1

@@ -14,7 +14,7 @@ dlabel __vt__29CTaskComplexReactToGunAimedAt
     /* 561BB0 00661A30 70B02B00 */ .word func_002BB070
     /* 561BB4 00661A34 80B02B00 */ .word func_002BB080
     /* 561BB8 00661A38 C07F4700 */ .word func_00477FC0
-    /* 561BBC 00661A3C C0FA1F00 */ .word func_001FFAC0
+    /* 561BBC 00661A3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561BC0 00661A40 C0F71900 */ .word func_0019F7C0
     /* 561BC4 00661A44 20CC3F00 */ .word func_003FCC20
     /* 561BC8 00661A48 50724700 */ .word func_00477250

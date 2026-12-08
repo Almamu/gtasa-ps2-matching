@@ -46,7 +46,7 @@ glabel PlayerAboutToExitVehicleAsDriver__21CAEVehicleAudioEntityFv
     /* 474BAC 00574A2C 00000000 */  nop
   jlabel .L00574A30
     /* 474BB0 00574A30 C41880AF */  sw         $zero, %gp_rel(D_0066CAB4)($gp)
-    /* 474BB4 00574A34 B41880AF */  sw         $zero, %gp_rel(D_0066CAA4)($gp)
+    /* 474BB4 00574A34 B41880AF */  sw         $zero, %gp_rel(s_pVehicleAudioSettingsForRadio__21CAEVehicleAudioEntity)($gp)
   .L00574A38:
     /* 474BB8 00574A38 0000BFDF */  ld         $ra, 0x0($sp)
     /* 474BBC 00574A3C 0800E003 */  jr         $ra

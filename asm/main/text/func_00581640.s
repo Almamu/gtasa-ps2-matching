@@ -10,8 +10,8 @@
 nonmatching func_00581640, 0xC
 
 glabel func_00581640
-    /* 4817C0 00581640 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 4817C0 00581640 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 4817C4 00581644 18511608 */  j          func_00594460
-    /* 4817C8 00581648 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 4817C8 00581648 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
 endlabel func_00581640
     /* 4817CC 0058164C 00000000 */  nop

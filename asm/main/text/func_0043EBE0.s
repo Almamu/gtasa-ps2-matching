@@ -20,7 +20,7 @@ glabel func_0043EBE0
     /* 33ED7C 0043EBFC 00000000 */   nop
     /* 33ED80 0043EC00 0C00058E */  lw         $a1, 0xC($s0)
     /* 33ED84 0043EC04 1000068E */  lw         $a2, 0x10($s0)
-    /* 33ED88 0043EC08 28F0100C */  jal        func_0043C0A0
+    /* 33ED88 0043EC08 28F0100C */  jal        __ct__41CTaskComplexCarSlowBeDraggedOutAndStandUpFP8CVehiclei
     /* 33ED8C 0043EC0C 2D204000 */   daddu     $a0, $v0, $zero
   .L0043EC10:
     /* 33ED90 0043EC10 1000BFDF */  ld         $ra, 0x10($sp)

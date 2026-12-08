@@ -17,7 +17,7 @@ dlabel D_0065B890
     /* 55BA2C 0065B8AC D0A63E00 */ .word AffectsPed__19CEventVehicleDamageCFP4CPed
     /* 55BA30 0065B8B0 A0F31300 */ .word func_0013F3A0
     /* 55BA34 0065B8B4 B0F31300 */ .word func_0013F3B0
-    /* 55BA38 0065B8B8 C0F31300 */ .word func_0013F3C0
+    /* 55BA38 0065B8B8 C0F31300 */ .word nullsub_479__Fv
     /* 55BA3C 0065B8BC 90F31300 */ .word func_0013F390
     /* 55BA40 0065B8C0 90A73E00 */ .word GetSourceEntity__19CEventVehicleDamageCFv
     /* 55BA44 0065B8C4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

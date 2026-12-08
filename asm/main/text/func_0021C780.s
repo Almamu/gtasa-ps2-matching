@@ -157,7 +157,7 @@ glabel func_0021C780
     /* 11CB04 0021C984 A053080C */  jal        func_00214E80
     /* 11CB08 0021C988 00000000 */   nop
     /* 11CB0C 0021C98C 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 11CB10 0021C990 589D080C */  jal        func_00227560
+    /* 11CB10 0021C990 589D080C */  jal        ProcessScriptedCommands__7CCameraFv
     /* 11CB14 0021C994 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 11CB18 0021C998 51002292 */  lbu        $v0, 0x51($s1)
     /* 11CB1C 0021C99C 03004010 */  beqz       $v0, .L0021C9AC
@@ -1299,7 +1299,7 @@ glabel func_0021C780
     /* 11DC04 0021DA84 23104300 */  subu       $v0, $v0, $v1
     /* 11DC08 0021DA88 C0100200 */  sll        $v0, $v0, 3
     /* 11DC0C 0021DA8C 21102202 */  addu       $v0, $s1, $v0
-    /* 11DC10 0021DA90 1C12080C */  jal        func_00204870
+    /* 11DC10 0021DA90 1C12080C */  jal        KeepTrackOfTheSpeed__4CCamFRC7CVectorRC7CVectorRC7CVectorRCfRCfRCf
     /* 11DC14 0021DA94 74014424 */   addiu     $a0, $v0, 0x174
   .L0021DA98:
     /* 11DC18 0021DA98 58002292 */  lbu        $v0, 0x58($s1)
@@ -1582,7 +1582,7 @@ glabel func_0021C780
     /* 11E048 0021DEC8 96000524 */  addiu      $a1, $zero, 0x96
     /* 11E04C 0021DECC 2D202002 */  daddu      $a0, $s1, $zero
   .L0021DED0:
-    /* 11E050 0021DED0 A481080C */  jal        func_00220690
+    /* 11E050 0021DED0 A481080C */  jal        SetMotionBlurAlpha__7CCameraFi
     /* 11E054 0021DED4 00000000 */   nop
   .L0021DED8:
     /* 11E058 0021DED8 59002492 */  lbu        $a0, 0x59($s1)

@@ -26,7 +26,7 @@ glabel func_00890040
     /* 26F4 00890074 2D880001 */  daddu      $s1, $t0, $zero
     /* 26F8 00890078 AC00A4AF */  sw         $a0, 0xAC($sp)
     /* 26FC 0089007C 2D80E000 */  daddu      $s0, $a3, $zero
-    /* 2700 00890080 FC00130C */  jal        func_004C03F0
+    /* 2700 00890080 FC00130C */  jal        __ct__15CPedClothesDescFv
     /* 2704 00890084 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 2708 00890088 8A00043C */  lui        $a0, %hi(D_00898D90)
     /* 270C 0089008C 8900063C */  lui        $a2, %hi(D_008948D0)

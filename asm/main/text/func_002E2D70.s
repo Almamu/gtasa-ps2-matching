@@ -21,7 +21,7 @@ glabel func_002E2D70
     /* 1E2F10 002E2D90 50EE20AC */  sw         $zero, %lo(D_006FEE50)($at)
     /* 1E2F14 002E2D94 2D880000 */  daddu      $s1, $zero, $zero
     /* 1E2F18 002E2D98 7000013C */  lui        $at, %hi(D_006FEE4C)
-    /* 1E2F1C 002E2D9C B80E80A3 */  sb         $zero, %gp_rel(D_0066C0A8)($gp)
+    /* 1E2F1C 002E2D9C B80E80A3 */  sb         $zero, %gp_rel(bCamShouldBeOutside__8CGarages)($gp)
     /* 1E2F20 002E2DA0 4CEE238C */  lw         $v1, %lo(D_006FEE4C)($at)
     /* 1E2F24 002E2DA4 90AF1026 */  addiu      $s0, $s0, %lo(aGarages__8CGarages)
     /* 1E2F28 002E2DA8 7000013C */  lui        $at, %hi(D_006FEE4C)

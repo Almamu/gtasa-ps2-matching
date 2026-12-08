@@ -19,7 +19,7 @@ glabel func_001F57C0
     /* F5958 001F57D8 1000B07F */  sq         $s0, 0x10($sp)
     /* F595C 001F57DC 48FE070C */  jal        func_001FF920
     /* F5960 001F57E0 0000B4E7 */   swc1      $f20, 0x0($sp)
-    /* F5964 001F57E4 E4E10A0C */  jal        func_002B8790
+    /* F5964 001F57E4 E4E10A0C */  jal        DisableRandomTrains__6CTrainFb
     /* F5968 001F57E8 2D200000 */   daddu     $a0, $zero, $zero
     /* F596C 001F57EC C0E30A0C */  jal        func_002B8F00
     /* F5970 001F57F0 00000000 */   nop
@@ -126,7 +126,7 @@ glabel func_001F57C0
     /* F5AF8 001F5978 0400022A */  slti       $v0, $s0, 0x4
     /* F5AFC 001F597C F8FF4014 */  bnez       $v0, .L001F5960
     /* F5B00 001F5980 00000000 */   nop
-    /* F5B04 001F5984 E8F70A0C */  jal        func_002BDFA0
+    /* F5B04 001F5984 E8F70A0C */  jal        ReleaseWeather__8CWeatherFv
     /* F5B08 001F5988 00000000 */   nop
     /* F5B0C 001F598C 0100023C */  lui        $v0, (0x1869F >> 16)
     /* F5B10 001F5990 7C00013C */  lui        $at, %hi(D_007C1280)
@@ -156,7 +156,7 @@ glabel func_001F57C0
     /* F5B6C 001F59EC 78FA20A0 */  sb         $zero, %lo(D_006FFA78)($at)
     /* F5B70 001F59F0 900480A3 */  sb         $zero, %gp_rel(D_0066B680)($gp)
     /* F5B74 001F59F4 940480A3 */  sb         $zero, %gp_rel(D_0066B684)($gp)
-    /* F5B78 001F59F8 50DD0B0C */  jal        func_002F7540
+    /* F5B78 001F59F8 50DD0B0C */  jal        ForceRender__10C3dMarkersFUc
     /* F5B7C 001F59FC 980480A3 */   sb        $zero, %gp_rel(D_0066B688)($gp)
     /* F5B80 001F5A00 7C00013C */  lui        $at, %hi(D_007BC861)
     /* F5B84 001F5A04 01000524 */  addiu      $a1, $zero, 0x1

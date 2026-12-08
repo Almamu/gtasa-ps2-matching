@@ -14,7 +14,7 @@ dlabel __vt__24CTaskComplexDriveToPoint
     /* 55FF70 0065FDF0 70B02B00 */ .word func_002BB070
     /* 55FF74 0065FDF4 80B02B00 */ .word func_002BB080
     /* 55FF78 0065FDF8 D0354300 */ .word func_004335D0
-    /* 55FF7C 0065FDFC C0FA1F00 */ .word func_001FFAC0
+    /* 55FF7C 0065FDFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FF80 0065FE00 C0F71900 */ .word func_0019F7C0
     /* 55FF84 0065FE04 20CC3F00 */ .word func_003FCC20
     /* 55FF88 0065FE08 50124300 */ .word func_00431250

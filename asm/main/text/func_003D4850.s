@@ -102,7 +102,7 @@ glabel CreateFxSystem__11FxManager_cFP12FxSystemBP_cP5RwV3dP11RwMatrixTagUc
     /* 2D4B28 003D49A8 96D40C0C */  jal        RwMatrixMultiply
     /* 2D4B2C 003D49AC 2D300002 */   daddu     $a2, $s0, $zero
   .L003D49B0:
-    /* 2D4B30 003D49B0 3C540F0C */  jal        func_003D50F0
+    /* 2D4B30 003D49B0 3C540F0C */  jal        __ct__10FxSphere_cFv
     /* 2D4B34 003D49B4 5000A427 */   addiu     $a0, $sp, 0x50
     /* 2D4B38 003D49B8 2000258E */  lw         $a1, 0x20($s1)
     /* 2D4B3C 003D49BC 5000A427 */  addiu      $a0, $sp, 0x50

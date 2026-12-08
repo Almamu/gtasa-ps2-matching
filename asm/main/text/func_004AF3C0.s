@@ -147,7 +147,7 @@ glabel func_004AF3C0
     /* 3AF724 004AF5A4 10000424 */   addiu     $a0, $zero, 0x10
     /* 3AF728 004AF5A8 03004010 */  beqz       $v0, .L004AF5B8
     /* 3AF72C 004AF5AC 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3AF730 004AF5B0 4814110C */  jal        func_00445120
+    /* 3AF730 004AF5B0 4814110C */  jal        __ct__18CTaskSimpleHitHeadFv
     /* 3AF734 004AF5B4 00000000 */   nop
   .L004AF5B8:
     /* 3AF738 004AF5B8 01000010 */  b          .L004AF5C0

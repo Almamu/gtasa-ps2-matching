@@ -17,7 +17,7 @@ dlabel __vt__22CEventHitByWaterCannon
     /* 55DE6C 0065DCEC 909E3E00 */ .word AffectsPed__22CEventHitByWaterCannonCFP4CPed
     /* 55DE70 0065DCF0 A0F31300 */ .word func_0013F3A0
     /* 55DE74 0065DCF4 B0F31300 */ .word func_0013F3B0
-    /* 55DE78 0065DCF8 C0F31300 */ .word func_0013F3C0
+    /* 55DE78 0065DCF8 C0F31300 */ .word nullsub_479__Fv
     /* 55DE7C 0065DCFC B0821A00 */ .word func_001A82B0
     /* 55DE80 0065DD00 C0821A00 */ .word func_001A82C0
     /* 55DE84 0065DD04 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

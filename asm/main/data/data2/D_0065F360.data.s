@@ -14,7 +14,7 @@ dlabel __vt__18CTaskSimpleIKChain
     /* 55F4F0 0065F370 90FA1F00 */ .word func_001FFA90
     /* 55F4F4 0065F374 A0FA1F00 */ .word func_001FFAA0
     /* 55F4F8 0065F378 004A4200 */ .word func_00424A00
-    /* 55F4FC 0065F37C C0FA1F00 */ .word func_001FFAC0
+    /* 55F4FC 0065F37C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F500 0065F380 80154200 */ .word MakeAbortable__18CTaskSimpleIKChainFP4CPediPC6CEvent
     /* 55F504 0065F384 70164200 */ .word func_00421670
     /* 55F508 0065F388 B0FA1F00 */ .word func_001FFAB0

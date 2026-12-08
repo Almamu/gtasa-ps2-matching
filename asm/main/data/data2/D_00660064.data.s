@@ -9,7 +9,7 @@ nonmatching D_00660064
 dlabel D_00660064
     /* 5601E4 00660064 80B02B00 */ .word func_002BB080
     /* 5601E8 00660068 A03A4300 */ .word func_00433AA0
-    /* 5601EC 0066006C C0FA1F00 */ .word func_001FFAC0
+    /* 5601EC 0066006C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5601F0 00660070 C0F71900 */ .word func_0019F7C0
     /* 5601F4 00660074 20CC3F00 */ .word func_003FCC20
     /* 5601F8 00660078 10E04200 */ .word func_0042E010

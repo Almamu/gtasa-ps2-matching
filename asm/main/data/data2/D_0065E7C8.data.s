@@ -9,7 +9,7 @@ nonmatching __vt__11CEventGroup
 dlabel __vt__11CEventGroup
     /* 55E948 0065E7C8 00000000 */ .word 0x00000000
     /* 55E94C 0065E7CC 00000000 */ .word 0x00000000
-    /* 55E950 0065E7D0 F0D63E00 */ .word func_003ED6F0
+    /* 55E950 0065E7D0 F0D63E00 */ .word __dt__11CEventGroupFv
     /* 55E954 0065E7D4 00000000 */ .word 0x00000000
     /* 55E958 0065E7D8 00000000 */ .word 0x00000000
     /* 55E95C 0065E7DC 00000000 */ .word 0x00000000

@@ -2884,7 +2884,7 @@ glabel func_00501780
     /* 404250 005040D0 01000724 */  addiu      $a3, $zero, 0x1
     /* 404254 005040D4 A801A0AF */  sw         $zero, 0x1A8($sp)
     /* 404258 005040D8 AC01A0AF */  sw         $zero, 0x1AC($sp)
-    /* 40425C 005040DC BCA8130C */  jal        func_004EA2F0
+    /* 40425C 005040DC BCA8130C */  jal        __ct__24CTaskComplexPartnerGreetFPcP4CPedUcfi7CVector
     /* 404260 005040E0 B001A0AF */   sw        $zero, 0x1B0($sp)
     /* 404264 005040E4 00000000 */  nop
   .L005040E8:
@@ -2908,7 +2908,7 @@ glabel func_00501780
     /* 4042AC 0050412C 2D380000 */  daddu      $a3, $zero, $zero
     /* 4042B0 00504130 9801A0AF */  sw         $zero, 0x198($sp)
     /* 4042B4 00504134 9C01A0AF */  sw         $zero, 0x19C($sp)
-    /* 4042B8 00504138 BCA8130C */  jal        func_004EA2F0
+    /* 4042B8 00504138 BCA8130C */  jal        __ct__24CTaskComplexPartnerGreetFPcP4CPedUcfi7CVector
     /* 4042BC 0050413C A001A0AF */   sw        $zero, 0x1A0($sp)
   .L00504140:
     /* 4042C0 00504140 7000013C */  lui        $at, %hi(D_006FE0B4)

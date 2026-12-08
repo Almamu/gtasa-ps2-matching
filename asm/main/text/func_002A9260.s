@@ -54,7 +54,7 @@ glabel SetHelpMessage__4CHudFPCcbbb
     /* 1A9480 002A9300 7C00043C */  lui        $a0, %hi(D_007C3090)
     /* 1A9484 002A9304 E432060C */  jal        func_0018CB90
     /* 1A9488 002A9308 90308424 */   addiu     $a0, $a0, %lo(D_007C3090)
-    /* 1A948C 002A930C 300B838F */  lw         $v1, %gp_rel(D_0066BD20)($gp)
+    /* 1A948C 002A930C 300B838F */  lw         $v1, %gp_rel(m_HelpMessageState__4CHud)($gp)
     /* 1A9490 002A9310 0A006010 */  beqz       $v1, .L002A933C
     /* 1A9494 002A9314 2D300000 */   daddu     $a2, $zero, $zero
     /* 1A9498 002A9318 7C00043C */  lui        $a0, %hi(D_007C3090)
@@ -89,7 +89,7 @@ glabel SetHelpMessage__4CHudFPCcbbb
     /* 1A9500 002A9380 7C00043C */  lui        $a0, %hi(D_007C3290)
     /* 1A9504 002A9384 7C00053C */  lui        $a1, %hi(D_007C3090)
     /* 1A9508 002A9388 90328424 */  addiu      $a0, $a0, %lo(D_007C3290)
-    /* 1A950C 002A938C 300B82AF */  sw         $v0, %gp_rel(D_0066BD20)($gp)
+    /* 1A950C 002A938C 300B82AF */  sw         $v0, %gp_rel(m_HelpMessageState__4CHud)($gp)
     /* 1A9510 002A9390 9030A524 */  addiu      $a1, $a1, %lo(D_007C3090)
     /* 1A9514 002A9394 E82B060C */  jal        GxtStringCopy__9CMessagesFPcPcUs
     /* 1A9518 002A9398 00010624 */   addiu     $a2, $zero, 0x100
@@ -102,7 +102,7 @@ glabel SetHelpMessage__4CHudFPCcbbb
     /* 1A9534 002A93B4 02000010 */  b          .L002A93C0
     /* 1A9538 002A93B8 00000000 */   nop
   .L002A93BC:
-    /* 1A953C 002A93BC 300B80AF */  sw         $zero, %gp_rel(D_0066BD20)($gp)
+    /* 1A953C 002A93BC 300B80AF */  sw         $zero, %gp_rel(m_HelpMessageState__4CHud)($gp)
   .L002A93C0:
     /* 1A9540 002A93C0 0B000012 */  beqz       $s0, .L002A93F0
     /* 1A9544 002A93C4 E8030324 */   addiu     $v1, $zero, 0x3E8

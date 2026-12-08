@@ -14,7 +14,7 @@ dlabel __vt__24CTaskSimpleHitFromBehind
     /* 560DE0 00660C60 90FA1F00 */ .word func_001FFA90
     /* 560DE4 00660C64 A0FA1F00 */ .word func_001FFAA0
     /* 560DE8 00660C68 20DE3B00 */ .word func_003BDE20
-    /* 560DEC 00660C6C C0FA1F00 */ .word func_001FFAC0
+    /* 560DEC 00660C6C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560DF0 00660C70 10CF3F00 */ .word func_003FCF10
     /* 560DF4 00660C74 00D33F00 */ .word ProcessPed__18CTaskSimpleRunAnimFP4CPed
     /* 560DF8 00660C78 B0FA1F00 */ .word func_001FFAB0

@@ -14,7 +14,7 @@ dlabel __vt__24CTaskComplexGangFollower
     /* 562B20 006629A0 70B02B00 */ .word func_002BB070
     /* 562B24 006629A4 80B02B00 */ .word func_002BB080
     /* 562B28 006629A8 70884E00 */ .word func_004E8870
-    /* 562B2C 006629AC C0FA1F00 */ .word func_001FFAC0
+    /* 562B2C 006629AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562B30 006629B0 10F54D00 */ .word MakeAbortable__24CTaskComplexGangFollowerFP4CPediPC6CEvent
     /* 562B34 006629B4 20CC3F00 */ .word func_003FCC20
     /* 562B38 006629B8 50F64D00 */ .word func_004DF650

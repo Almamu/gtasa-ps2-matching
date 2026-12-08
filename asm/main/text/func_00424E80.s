@@ -16,7 +16,7 @@ glabel func_00424E80
     /* 32500C 00424E8C 10000424 */   addiu     $a0, $zero, 0x10
     /* 325010 00424E90 03004010 */  beqz       $v0, .L00424EA0
     /* 325014 00424E94 2D204000 */   daddu     $a0, $v0, $zero
-    /* 325018 00424E98 5C7B100C */  jal        func_0041ED70
+    /* 325018 00424E98 5C7B100C */  jal        __ct__22CTaskComplexWaitForBusFv
     /* 32501C 00424E9C 00000000 */   nop
   .L00424EA0:
     /* 325020 00424EA0 0000BFDF */  ld         $ra, 0x0($sp)

@@ -14,7 +14,7 @@ dlabel D_0065F050
     /* 55F1E0 0065F060 90FA1F00 */ .word func_001FFA90
     /* 55F1E4 0065F064 A0FA1F00 */ .word func_001FFAA0
     /* 55F1E8 0065F068 603D4200 */ .word func_00423D60
-    /* 55F1EC 0065F06C C0FA1F00 */ .word func_001FFAC0
+    /* 55F1EC 0065F06C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F1F0 0065F070 703C4200 */ .word MakeAbortable__40CTaskSimpleWaitUntilLeaderAreaCodesMatchFP4CPediPC6CEvent
     /* 55F1F4 0065F074 A03C4200 */ .word ProcessPed__40CTaskSimpleWaitUntilLeaderAreaCodesMatchFP4CPed
     /* 55F1F8 0065F078 B0FA1F00 */ .word func_001FFAB0

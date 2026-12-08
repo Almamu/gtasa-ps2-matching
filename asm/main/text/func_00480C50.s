@@ -91,7 +91,7 @@ glabel func_00480C50
     /* 380EF4 00480D74 00000000 */  nop
   .L00480D78:
     /* 380EF8 00480D78 68002426 */  addiu      $a0, $s1, 0x68
-    /* 380EFC 00480D7C BCB50F0C */  jal        func_003ED6F0
+    /* 380EFC 00480D7C BCB50F0C */  jal        __dt__11CEventGroupFv
     /* 380F00 00480D80 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 380F04 00480D84 34002426 */  addiu      $a0, $s1, 0x34
     /* 380F08 00480D88 30BA0F0C */  jal        func_003EE8C0

@@ -9,7 +9,7 @@ nonmatching __vt__6CDummy
 dlabel __vt__6CDummy
     /* 55C310 0065C190 00000000 */ .word 0x00000000
     /* 55C314 0065C194 00000000 */ .word 0x00000000
-    /* 55C318 0065C198 70D52200 */ .word func_0022D570
+    /* 55C318 0065C198 70D52200 */ .word __dt__6CDummyFv
     /* 55C31C 0065C19C B0182300 */ .word Add__7CEntityFv
     /* 55C320 0065C1A0 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55C324 0065C1A4 101E2300 */ .word func_00231E10

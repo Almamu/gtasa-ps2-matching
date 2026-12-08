@@ -788,7 +788,7 @@ glabel func_001A0CD0
   .L001A1810:
     /* A1990 001A1810 1C000012 */  beqz       $s0, .L001A1884
     /* A1994 001A1814 2D202002 */   daddu     $a0, $s1, $zero
-    /* A1998 001A1818 6061060C */  jal        func_00198580
+    /* A1998 001A1818 6061060C */  jal        IsPedShootable__4CPedFv
     /* A199C 001A181C 2D202002 */   daddu     $a0, $s1, $zero
     /* A19A0 001A1820 17004010 */  beqz       $v0, .L001A1880
     /* A19A4 001A1824 00000000 */   nop
@@ -1409,7 +1409,7 @@ glabel func_001A0CD0
     /* A2284 001A2104 00000000 */   nop
     /* A2288 001A2108 0E004010 */  beqz       $v0, .L001A2144
     /* A228C 001A210C 00000000 */   nop
-    /* A2290 001A2110 8CF0120C */  jal        func_004BC230
+    /* A2290 001A2110 8CF0120C */  jal        WeAreInInteriorTransition__17CEntryExitManagerFv
     /* A2294 001A2114 00000000 */   nop
     /* A2298 001A2118 0A004014 */  bnez       $v0, .L001A2144
     /* A229C 001A211C 00000000 */   nop

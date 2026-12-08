@@ -17,7 +17,7 @@ dlabel __vt__23CEventHighAngerAtPlayer
     /* 561DEC 00661C6C 50983E00 */ .word func_003E9850
     /* 561DF0 00661C70 A0F31300 */ .word func_0013F3A0
     /* 561DF4 00661C74 B0F31300 */ .word func_0013F3B0
-    /* 561DF8 00661C78 C0F31300 */ .word func_0013F3C0
+    /* 561DF8 00661C78 C0F31300 */ .word nullsub_479__Fv
     /* 561DFC 00661C7C 90F31300 */ .word func_0013F390
     /* 561E00 00661C80 C0821A00 */ .word func_001A82C0
     /* 561E04 00661C84 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

@@ -19,7 +19,7 @@ glabel SetZoneName__4CHudFPcUc
     /* 1A93C8 002A9248 02006014 */  bnez       $v1, .L002A9254
     /* 1A93CC 002A924C 00000000 */   nop
   .L002A9250:
-    /* 1A93D0 002A9250 100B84AF */  sw         $a0, %gp_rel(D_0066BD00)($gp)
+    /* 1A93D0 002A9250 100B84AF */  sw         $a0, %gp_rel(m_pZoneName__4CHud)($gp)
   .L002A9254:
     /* 1A93D4 002A9254 0800E003 */  jr         $ra
     /* 1A93D8 002A9258 00000000 */   nop

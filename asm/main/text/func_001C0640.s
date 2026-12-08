@@ -773,7 +773,7 @@ glabel func_001C0640
     /* C1300 001C1180 F014828F */  lw         $v0, %gp_rel(D_0066C6E0)($gp)
     /* C1304 001C1184 14004010 */  beqz       $v0, .L001C11D8
     /* C1308 001C1188 0805A427 */   addiu     $a0, $sp, 0x508
-    /* C130C 001C118C 68510A0C */  jal        func_002945A0
+    /* C130C 001C118C 68510A0C */  jal        GetZoneInfo__9CTheZonesFPC7CVectorPP5CZone
     /* C1310 001C1190 2D280000 */   daddu     $a1, $zero, $zero
     /* C1314 001C1194 0F004490 */  lbu        $a0, 0xF($v0)
     /* C1318 001C1198 12000324 */  addiu      $v1, $zero, 0x12
@@ -868,7 +868,7 @@ glabel func_001C0640
     /* C1464 001C12E4 02000324 */  addiu      $v1, $zero, 0x2
     /* C1468 001C12E8 05004314 */  bne        $v0, $v1, .L001C1300
     /* C146C 001C12EC 00000000 */   nop
-    /* C1470 001C12F0 A0F6060C */  jal        func_001BDA80
+    /* C1470 001C12F0 A0F6060C */  jal        FindPoliceBikeMissionForWantedLevel__6CCarAIFv
     /* C1474 001C12F4 00000000 */   nop
     /* C1478 001C12F8 05000010 */  b          .L001C1310
     /* C147C 001C12FC C20362A2 */   sb        $v0, 0x3C2($s3)

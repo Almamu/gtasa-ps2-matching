@@ -267,7 +267,7 @@ glabel func_00318A00
     /* 218F48 00318DC8 F4DD070C */  jal        func_001F77D0
     /* 218F4C 00318DCC 01000524 */   addiu     $a1, $zero, 0x1
     /* 218F50 00318DD0 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 218F54 00318DD4 CCF70A0C */  jal        func_002BDF30
+    /* 218F54 00318DD4 CCF70A0C */  jal        ForceWeather__8CWeatherFs
     /* 218F58 00318DD8 B0E02484 */   lh        $a0, %lo(D_006FE0B0)($at)
     /* 218F5C 00318DDC C8020010 */  b          .L00319900
     /* 218F60 00318DE0 2D100000 */   daddu     $v0, $zero, $zero
@@ -282,7 +282,7 @@ glabel func_00318A00
     /* 218F80 00318E00 2D100000 */   daddu     $v0, $zero, $zero
     /* 218F84 00318E04 00000000 */  nop
   .L00318E08:
-    /* 218F88 00318E08 E8F70A0C */  jal        func_002BDFA0
+    /* 218F88 00318E08 E8F70A0C */  jal        ReleaseWeather__8CWeatherFv
     /* 218F8C 00318E0C 00000000 */   nop
     /* 218F90 00318E10 BB020010 */  b          .L00319900
     /* 218F94 00318E14 2D100000 */   daddu     $v0, $zero, $zero

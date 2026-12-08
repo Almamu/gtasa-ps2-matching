@@ -127,7 +127,7 @@ glabel func_0041E7E0
     /* 31EB14 0041E994 10000424 */   addiu     $a0, $zero, 0x10
     /* 31EB18 0041E998 04004010 */  beqz       $v0, .L0041E9AC
     /* 31EB1C 0041E99C 2D804000 */   daddu     $s0, $v0, $zero
-    /* 31EB20 0041E9A0 5C7B100C */  jal        func_0041ED70
+    /* 31EB20 0041E9A0 5C7B100C */  jal        __ct__22CTaskComplexWaitForBusFv
     /* 31EB24 0041E9A4 2D204000 */   daddu     $a0, $v0, $zero
     /* 31EB28 0041E9A8 2D804000 */  daddu      $s0, $v0, $zero
   .L0041E9AC:
@@ -277,7 +277,7 @@ glabel func_0041E7E0
     /* 31ED34 0041EBB4 2D804000 */   daddu     $s0, $v0, $zero
     /* 31ED38 0041EBB8 2D204000 */  daddu      $a0, $v0, $zero
     /* 31ED3C 0041EBBC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 31ED40 0041EBC0 4874100C */  jal        func_0041D120
+    /* 31ED40 0041EBC0 4874100C */  jal        __ct__20CTaskComplexSunbatheFP7CObjectb
     /* 31ED44 0041EBC4 01000624 */   addiu     $a2, $zero, 0x1
     /* 31ED48 0041EBC8 2D804000 */  daddu      $s0, $v0, $zero
   .L0041EBCC:

@@ -61,12 +61,12 @@ glabel func_002B51F0
     /* 1B5424 002B52A4 00064692 */  lbu        $a2, 0x600($s2)
   .L002B52A8:
     /* 1B5428 002B52A8 7C00053C */  lui        $a1, %hi(D_007C3C40)
-    /* 1B542C 002B52AC 7C00043C */  lui        $a0, %hi(D_007C3C60)
-    /* 1B5430 002B52B0 7C00033C */  lui        $v1, %hi(D_007C3C50)
+    /* 1B542C 002B52AC 7C00043C */  lui        $a0, %hi(pTrackNodes)
+    /* 1B5430 002B52B0 7C00033C */  lui        $v1, %hi(NumTrackNodes)
     /* 1B5434 002B52B4 F9054292 */  lbu        $v0, 0x5F9($s2)
     /* 1B5438 002B52B8 403CA524 */  addiu      $a1, $a1, %lo(D_007C3C40)
-    /* 1B543C 002B52BC 603C8424 */  addiu      $a0, $a0, %lo(D_007C3C60)
-    /* 1B5440 002B52C0 503C6324 */  addiu      $v1, $v1, %lo(D_007C3C50)
+    /* 1B543C 002B52BC 603C8424 */  addiu      $a0, $a0, %lo(pTrackNodes)
+    /* 1B5440 002B52C0 503C6324 */  addiu      $v1, $v1, %lo(NumTrackNodes)
     /* 1B5444 002B52C4 80300600 */  sll        $a2, $a2, 2
     /* 1B5448 002B52C8 2128A600 */  addu       $a1, $a1, $a2
     /* 1B544C 002B52CC 21208600 */  addu       $a0, $a0, $a2
@@ -301,7 +301,7 @@ glabel func_002B51F0
     /* 1B5794 002B5614 11004010 */  beqz       $v0, .L002B565C
     /* 1B5798 002B5618 00000000 */   nop
     /* 1B579C 002B561C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1B57A0 002B5620 F0DE0A0C */  jal        func_002B7BC0
+    /* 1B57A0 002B5620 F0DE0A0C */  jal        FindMaximumSpeedToStopAtStations__6CTrainFPf
     /* 1B57A4 002B5624 FC02A527 */   addiu     $a1, $sp, 0x2FC
     /* 1B57A8 002B5628 05004010 */  beqz       $v0, .L002B5640
     /* 1B57AC 002B562C 00000000 */   nop

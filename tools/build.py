@@ -11,6 +11,7 @@ The linker script places every segment at its file offset (AT(...)), so `objcopy
 reproduces the original file byte for byte when the disassembly is complete and correct.
 """
 import argparse
+import bisect
 import hashlib
 import json
 import os
@@ -36,7 +37,7 @@ MWCC = "tools/compilers/mwcps2-3.0b52-030722/mwccps2.exe"
 # Metrowerks' Standard Library as CodeWarrior for PS2 R3.04 ships it (MSL C++ 0x8100, the game's std::vector), over
 # the SDK's C library: MSL C's PS2 <cstddef> and the like are its newlib headers'
 MSL = "deps/codewarrior-ps2-r3.04/PS2_Support/Msl"
-MWCC_FLAGS = ["-nostdinc", "-gccinc", "-wchar_t", "on", "-Iinclude",
+MWCC_FLAGS = ["-nostdinc", "-gccinc", "-wchar_t", "on", "-str", "noreuse", "-Iinclude",
               f"-I{MSL}/MSL_C++/MSL_MIPS/Include", f"-I{MSL}/MSL_C++/MSL_Common/Include",
               f"-I{MSL}/MSL_C/MSL_MIPS/Include/PS2/cname", "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/ee/include",
               "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921/include", "-Isrc", "-prefix", "ps2_prefix.h"]
@@ -312,6 +313,8 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
         rel = obj.relative_to(ROOT)
         placed = sections if nonmatching else {s: sections[s] for s in unit.get("matched") or []}
         constants = unit.get("constants") or {}
+        section_sizes = mwobj.section_sizes(obj)
+        starts = sorted(objects)
         if missing := [s for s in constants if s not in sections]:
             # Metrowerks numbers a file's anonymous constants (@NNNN) through everything it includes: a header that
             # changed renumbers them
@@ -340,6 +343,14 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
             if not m:
                 raise SystemExit(f"{unit['src']}: {asm} ({sym}) isn't in the linker script")
             script = script[:m.start()] + f"{m.group(1)}{rel}({section});\n" + script[m.end():]
+            # the asm files a variable covers after its first (splat split it at its members)
+            if sym in constants:
+                size = section_sizes[section]
+                i = bisect.bisect_right(starts, addrs[sym])
+                while i < len(starts) and starts[i] < addrs[sym] + size:
+                    covered, _ = objects[starts[i]]
+                    script = re.sub(rf"^\s*build/{re.escape(covered)}\.o\(\.\w+\);\n", "", script, flags=re.M)
+                    i += 1
             # drop the asm object from every other section: ld would load it for those, and with it {sym}
             script = re.sub(rf"^\s*build/{re.escape(asm)}\.o\(\.\w+\);\n", "", script, flags=re.M)
             kinds.add(section.split(".")[1])
@@ -369,6 +380,17 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
         return f"{by_addr.get(a, f'func_{a:08X}' if is_code else f'D_{a:08X}')}={sections[s]}:0,global," + \
             ("function" if is_code else "object")
     aliases = [asm_name(s, a) for s, a in constants.items() if s in sections]
+    # a variable splat split at its members covers the asm files after its first: their names, at their offsets
+    sizes = mwobj.section_sizes(obj)
+    starts = sorted(asm_objects(t))
+    for s_, a in constants.items():
+        if s_ not in sections:
+            continue
+        i = bisect.bisect_right(starts, a)
+        while i < len(starts) and starts[i] < a + sizes.get(sections[s_], 0):
+            b = starts[i]
+            aliases.append(f"{by_addr.get(b, f'D_{b:08X}')}={sections[s_]}:{b - a},global,object")
+            i += 1
     if aliases:
         run([PREFIX + "objcopy", *[f for a in aliases for f in ("--add-symbol", a)], str(obj)])
     if nonmatching:

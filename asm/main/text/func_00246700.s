@@ -69,7 +69,7 @@ glabel func_00246700
   .L002467D0:
     /* 146950 002467D0 60C20A0C */  jal        func_002B0980
     /* 146954 002467D4 00000000 */   nop
-    /* 146958 002467D8 74960A0C */  jal        func_002A59D0
+    /* 146958 002467D8 74960A0C */  jal        InitPerFrame__5CFontFv
     /* 14695C 002467DC 00000000 */   nop
     /* 146960 002467E0 12000424 */  addiu      $a0, $zero, 0x12
     /* 146964 002467E4 9C05040C */  jal        func_00101670
@@ -262,7 +262,7 @@ glabel func_00246700
     /* 146C34 00246AB4 04000145 */  bc1t       .L00246AC8
     /* 146C38 00246AB8 7000043C */   lui       $a0, %hi(TheCamera)
     /* 146C3C 00246ABC 96000524 */  addiu      $a1, $zero, 0x96
-    /* 146C40 00246AC0 A481080C */  jal        func_00220690
+    /* 146C40 00246AC0 A481080C */  jal        SetMotionBlurAlpha__7CCameraFi
     /* 146C44 00246AC4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L00246AC8:
     /* 146C48 00246AC8 7000043C */  lui        $a0, %hi(TheCamera)

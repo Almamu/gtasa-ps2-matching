@@ -67,7 +67,7 @@ glabel func_0048BBA0
     /* 38BDF8 0048BC78 03000346 */  div.s      $f0, $f0, $f3
     /* 38BDFC 0048BC7C 2000A1E7 */  swc1       $f1, 0x20($sp)
     /* 38BE00 0048BC80 0000A0E4 */  swc1       $f0, 0x0($a1)
-    /* 38BE04 0048BC84 4C1380C7 */  lwc1       $f0, %gp_rel(D_0066C53C)($gp)
+    /* 38BE04 0048BC84 4C1380C7 */  lwc1       $f0, %gp_rel(m_windBending__14CGrassRenderer)($gp)
     /* 38BE08 0048BC88 0000C0E4 */  swc1       $f0, 0x0($a2)
     /* 38BE0C 0048BC8C 00008BAC */  sw         $t3, 0x0($a0)
     /* 38BE10 0048BC90 2000AB7B */  lq         $t3, 0x20($sp)

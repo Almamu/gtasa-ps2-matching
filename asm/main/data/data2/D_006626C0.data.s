@@ -14,7 +14,7 @@ dlabel __vt__29CTaskComplexProstituteSolicit
     /* 562850 006626D0 70B02B00 */ .word func_002BB070
     /* 562854 006626D4 80B02B00 */ .word func_002BB080
     /* 562858 006626D8 00864E00 */ .word func_004E8600
-    /* 56285C 006626DC C0FA1F00 */ .word func_001FFAC0
+    /* 56285C 006626DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562860 006626E0 506B4E00 */ .word MakeAbortable__29CTaskComplexProstituteSolicitFP4CPediPC6CEvent
     /* 562864 006626E4 20CC3F00 */ .word func_003FCC20
     /* 562868 006626E8 B06F4E00 */ .word func_004E6FB0

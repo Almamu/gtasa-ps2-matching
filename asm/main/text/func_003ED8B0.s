@@ -123,7 +123,7 @@ glabel Add__11CEventGroupFR6CEventb
     /* 2EDBD0 003EDA50 05000012 */  beqz       $s0, .L003EDA68
     /* 2EDBD4 003EDA54 00000000 */   nop
     /* 2EDBD8 003EDA58 0400C58E */  lw         $a1, 0x4($s6)
-    /* 2EDBDC 003EDA5C F07F0F0C */  jal        func_003DFFC0
+    /* 2EDBDC 003EDA5C F07F0F0C */  jal        TriggerLookAt__22CEventEditableResponseCFP4CPed
     /* 2EDBE0 003EDA60 2D20A002 */   daddu     $a0, $s5, $zero
     /* 2EDBE4 003EDA64 00000000 */  nop
   .L003EDA68:

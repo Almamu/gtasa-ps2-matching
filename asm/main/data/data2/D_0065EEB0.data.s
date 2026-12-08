@@ -14,7 +14,7 @@ dlabel __vt__23CTaskSimpleThrowControl
     /* 55F040 0065EEC0 90FA1F00 */ .word func_001FFA90
     /* 55F044 0065EEC4 A0FA1F00 */ .word func_001FFAA0
     /* 55F048 0065EEC8 F0744100 */ .word func_004174F0
-    /* 55F04C 0065EECC C0FA1F00 */ .word func_001FFAC0
+    /* 55F04C 0065EECC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F050 0065EED0 30954000 */ .word MakeAbortable__23CTaskSimpleThrowControlFP4CPediPC6CEvent
     /* 55F054 0065EED4 B0954000 */ .word func_004095B0
     /* 55F058 0065EED8 B0FA1F00 */ .word func_001FFAB0

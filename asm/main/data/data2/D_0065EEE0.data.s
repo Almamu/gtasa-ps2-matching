@@ -14,7 +14,7 @@ dlabel __vt__26CTaskSimpleThrowProjectile
     /* 55F070 0065EEF0 90FA1F00 */ .word func_001FFA90
     /* 55F074 0065EEF4 A0FA1F00 */ .word func_001FFAA0
     /* 55F078 0065EEF8 40754100 */ .word func_00417540
-    /* 55F07C 0065EEFC C0FA1F00 */ .word func_001FFAC0
+    /* 55F07C 0065EEFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F080 0065EF00 B08C4000 */ .word MakeAbortable__26CTaskSimpleThrowProjectileFP4CPediPC6CEvent
     /* 55F084 0065EF04 B08D4000 */ .word func_00408DB0
     /* 55F088 0065EF08 B0FA1F00 */ .word func_001FFAB0

@@ -657,13 +657,13 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FF44 0042FDC4 2D204002 */   daddu     $a0, $s2, $zero
     /* 32FF48 0042FDC8 2D204002 */  daddu      $a0, $s2, $zero
     /* 32FF4C 0042FDCC AA000524 */  addiu      $a1, $zero, 0xAA
-    /* 32FF50 0042FDD0 14D0110C */  jal        func_00474050
+    /* 32FF50 0042FDD0 14D0110C */  jal        PlayAnim__21CTaskSimpleHoldEntityF11AnimationId12AssocGroupId
     /* 32FF54 0042FDD4 2D300000 */   daddu     $a2, $zero, $zero
     /* 32FF58 0042FDD8 05000010 */  b          .L0042FDF0
     /* 32FF5C 0042FDDC 1800048E */   lw        $a0, 0x18($s0)
   .L0042FDE0:
     /* 32FF60 0042FDE0 A9000524 */  addiu      $a1, $zero, 0xA9
-    /* 32FF64 0042FDE4 14D0110C */  jal        func_00474050
+    /* 32FF64 0042FDE4 14D0110C */  jal        PlayAnim__21CTaskSimpleHoldEntityF11AnimationId12AssocGroupId
     /* 32FF68 0042FDE8 2D300000 */   daddu     $a2, $zero, $zero
   .L0042FDEC:
     /* 32FF6C 0042FDEC 1800048E */  lw         $a0, 0x18($s0)
@@ -679,7 +679,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FF90 0042FE10 2D202002 */   daddu     $a0, $s1, $zero
     /* 32FF94 0042FE14 07004010 */  beqz       $v0, .L0042FE34
     /* 32FF98 0042FE18 2D202002 */   daddu     $a0, $s1, $zero
-    /* 32FF9C 0042FE1C 50C1100C */  jal        func_00430540
+    /* 32FF9C 0042FE1C 50C1100C */  jal        StopBopping__19CTaskSimpleCarDriveFv
     /* 32FFA0 0042FE20 00000000 */   nop
     /* 32FFA4 0042FE24 04000010 */  b          .L0042FE38
     /* 32FFA8 0042FE28 BC040392 */   lbu       $v1, 0x4BC($s0)

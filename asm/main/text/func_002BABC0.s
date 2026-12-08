@@ -37,8 +37,8 @@ glabel func_002BABC0
     /* 1BAD94 002BAC14 78EB0A0C */  jal        func_002BADE0
     /* 1BAD98 002BAC18 2B200200 */   sltu      $a0, $zero, $v0
     /* 1BAD9C 002BAC1C 4800A48F */  lw         $a0, 0x48($sp)
-    /* 1BADA0 002BAC20 7C00023C */  lui        $v0, %hi(D_007C3BF0)
-    /* 1BADA4 002BAC24 F03B4224 */  addiu      $v0, $v0, %lo(D_007C3BF0)
+    /* 1BADA0 002BAC20 7C00023C */  lui        $v0, %hi(aStationCoors__6CTrain)
+    /* 1BADA4 002BAC24 F03B4224 */  addiu      $v0, $v0, %lo(aStationCoors__6CTrain)
     /* 1BADA8 002BAC28 40180400 */  sll        $v1, $a0, 1
     /* 1BADAC 002BAC2C 21186400 */  addu       $v1, $v1, $a0
     /* 1BADB0 002BAC30 80180300 */  sll        $v1, $v1, 2
@@ -82,8 +82,8 @@ glabel func_002BABC0
     /* 1BAE44 002BACC4 E40500E6 */  swc1       $f0, 0x5E4($s0)
   .L002BACC8:
     /* 1BAE48 002BACC8 4800A48F */  lw         $a0, 0x48($sp)
-    /* 1BAE4C 002BACCC 7C00023C */  lui        $v0, %hi(D_007C3BF0)
-    /* 1BAE50 002BACD0 F03B4224 */  addiu      $v0, $v0, %lo(D_007C3BF0)
+    /* 1BAE4C 002BACCC 7C00023C */  lui        $v0, %hi(aStationCoors__6CTrain)
+    /* 1BAE50 002BACD0 F03B4224 */  addiu      $v0, $v0, %lo(aStationCoors__6CTrain)
     /* 1BAE54 002BACD4 40180400 */  sll        $v1, $a0, 1
     /* 1BAE58 002BACD8 21186400 */  addu       $v1, $v1, $a0
     /* 1BAE5C 002BACDC 80180300 */  sll        $v1, $v1, 2
@@ -99,9 +99,9 @@ glabel func_002BABC0
     /* 1BAE80 002BAD00 4800A48F */  lw         $a0, 0x48($sp)
     /* 1BAE84 002BAD04 080064C4 */  lwc1       $f4, 0x8($v1)
     /* 1BAE88 002BAD08 040062C4 */  lwc1       $f2, 0x4($v1)
-    /* 1BAE8C 002BAD0C 7C00023C */  lui        $v0, %hi(D_007C3BF0)
+    /* 1BAE8C 002BAD0C 7C00023C */  lui        $v0, %hi(aStationCoors__6CTrain)
     /* 1BAE90 002BAD10 000060C4 */  lwc1       $f0, 0x0($v1)
-    /* 1BAE94 002BAD14 F03B4224 */  addiu      $v0, $v0, %lo(D_007C3BF0)
+    /* 1BAE94 002BAD14 F03B4224 */  addiu      $v0, $v0, %lo(aStationCoors__6CTrain)
     /* 1BAE98 002BAD18 3800A527 */  addiu      $a1, $sp, 0x38
     /* 1BAE9C 002BAD1C 40180400 */  sll        $v1, $a0, 1
     /* 1BAEA0 002BAD20 21186400 */  addu       $v1, $v1, $a0

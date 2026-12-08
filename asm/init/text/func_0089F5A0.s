@@ -32,7 +32,7 @@ glabel func_0089F5A0
     /* 11C68 0089F5E8 2D880002 */  daddu      $s1, $s0, $zero
     /* 11C6C 0089F5EC 00000000 */  nop
   .L0089F5F0:
-    /* 11C70 0089F5F0 1CAF120C */  jal        func_004ABC70
+    /* 11C70 0089F5F0 1CAF120C */  jal        Init__16FurnitureGroup_cFv
     /* 11C74 0089F5F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 11C78 0089F5F8 01005226 */  addiu      $s2, $s2, 0x1
     /* 11C7C 0089F5FC 0C003126 */  addiu      $s1, $s1, 0xC

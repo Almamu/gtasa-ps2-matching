@@ -14,7 +14,7 @@ dlabel __vt__20CTaskComplexDieInCar
     /* 55FCB0 0065FB30 70B02B00 */ .word func_002BB070
     /* 55FCB4 0065FB34 80B02B00 */ .word func_002BB080
     /* 55FCB8 0065FB38 60594200 */ .word func_00425960
-    /* 55FCBC 0065FB3C C0FA1F00 */ .word func_001FFAC0
+    /* 55FCBC 0065FB3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FCC0 0065FB40 70594200 */ .word func_00425970
     /* 55FCC4 0065FB44 20CC3F00 */ .word func_003FCC20
     /* 55FCC8 0065FB48 20A04100 */ .word CreateNextSubTask__20CTaskComplexDieInCarFP4CPed

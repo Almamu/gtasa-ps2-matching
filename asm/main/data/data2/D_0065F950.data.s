@@ -14,7 +14,7 @@ dlabel __vt__38CTaskComplexSitDownThenIdleThenStandUp
     /* 55FAE0 0065F960 70B02B00 */ .word func_002BB070
     /* 55FAE4 0065F964 80B02B00 */ .word func_002BB080
     /* 55FAE8 0065F968 40564200 */ .word func_00425640
-    /* 55FAEC 0065F96C C0FA1F00 */ .word func_001FFAC0
+    /* 55FAEC 0065F96C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FAF0 0065F970 D0C44100 */ .word func_0041C4D0
     /* 55FAF4 0065F974 20CC3F00 */ .word func_003FCC20
     /* 55FAF8 0065F978 30C54100 */ .word func_0041C530

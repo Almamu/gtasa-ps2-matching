@@ -14,7 +14,7 @@ dlabel __vt__20CTaskSimpleIKManager
     /* 55F520 0065F3A0 90FA1F00 */ .word func_001FFA90
     /* 55F524 0065F3A4 A0FA1F00 */ .word func_001FFAA0
     /* 55F528 0065F3A8 104A4200 */ .word func_00424A10
-    /* 55F52C 0065F3AC C0FA1F00 */ .word func_001FFAC0
+    /* 55F52C 0065F3AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F530 0065F3B0 40114200 */ .word MakeAbortable__20CTaskSimpleIKManagerFP4CPediPC6CEvent
     /* 55F534 0065F3B4 D0114200 */ .word ProcessPed__20CTaskSimpleIKManagerFP4CPed
     /* 55F538 0065F3B8 B0FA1F00 */ .word func_001FFAB0

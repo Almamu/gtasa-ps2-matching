@@ -48,7 +48,7 @@ glabel func_001AA4A0
     /* AA6AC 001AA52C 00190300 */  sll        $v1, $v1, 4
     /* AA6B0 001AA530 23186400 */  subu       $v1, $v1, $a0
     /* AA6B4 001AA534 80180300 */  sll        $v1, $v1, 2
-    /* AA6B8 001AA538 A07D140C */  jal        func_0051F680
+    /* AA6B8 001AA538 A07D140C */  jal        DontCreateCivilians__9CGangWarsFv
     /* AA6BC 001AA53C 21904300 */   addu      $s2, $v0, $v1
     /* AA6C0 001AA540 03004010 */  beqz       $v0, .L001AA550
     /* AA6C4 001AA544 00000000 */   nop
@@ -230,7 +230,7 @@ glabel func_001AA4A0
     /* AA940 001AA7C0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* AA944 001AA7C4 00C88244 */  mtc1       $v0, $f25
   .L001AA7C8:
-    /* AA948 001AA7C8 10C0060C */  jal        func_001B0040
+    /* AA948 001AA7C8 10C0060C */  jal        FindPedMultiplierMotorway__11CPopulationFv
     /* AA94C 001AA7CC 00000000 */   nop
     /* AA950 001AA7D0 BC9F82C7 */  lwc1       $f2, %gp_rel(PedDensityMultiplier__11CPopulation)($gp)
     /* AA954 001AA7D4 300381C7 */  lwc1       $f1, %gp_rel(ms_nTotalPeds__11CPopulation)($gp)
@@ -1511,7 +1511,7 @@ glabel func_001AA4A0
     /* ABC04 001ABA84 04004010 */  beqz       $v0, .L001ABA98
     /* ABC08 001ABA88 2D288002 */   daddu     $a1, $s4, $zero
     /* ABC0C 001ABA8C 2D204000 */  daddu      $a0, $v0, $zero
-    /* ABC10 001ABA90 4874100C */  jal        func_0041D120
+    /* ABC10 001ABA90 4874100C */  jal        __ct__20CTaskComplexSunbatheFP7CObjectb
     /* ABC14 001ABA94 2D300000 */   daddu     $a2, $zero, $zero
   .L001ABA98:
     /* ABC18 001ABA98 2D284000 */  daddu      $a1, $v0, $zero
@@ -1528,7 +1528,7 @@ glabel func_001AA4A0
     /* ABC40 001ABAC0 05004010 */  beqz       $v0, .L001ABAD8
     /* ABC44 001ABAC4 2D288002 */   daddu     $a1, $s4, $zero
     /* ABC48 001ABAC8 2D204000 */  daddu      $a0, $v0, $zero
-    /* ABC4C 001ABACC 4874100C */  jal        func_0041D120
+    /* ABC4C 001ABACC 4874100C */  jal        __ct__20CTaskComplexSunbatheFP7CObjectb
     /* ABC50 001ABAD0 01000624 */   addiu     $a2, $zero, 0x1
     /* ABC54 001ABAD4 00000000 */  nop
   .L001ABAD8:

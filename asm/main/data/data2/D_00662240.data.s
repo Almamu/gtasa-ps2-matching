@@ -14,7 +14,7 @@ dlabel D_00662240
     /* 5623D0 00662250 70B02B00 */ .word func_002BB070
     /* 5623D4 00662254 80B02B00 */ .word func_002BB080
     /* 5623D8 00662258 C0504B00 */ .word func_004B50C0
-    /* 5623DC 0066225C C0FA1F00 */ .word func_001FFAC0
+    /* 5623DC 0066225C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5623E0 00662260 C0F71900 */ .word func_0019F7C0
     /* 5623E4 00662264 20CC3F00 */ .word func_003FCC20
     /* 5623E8 00662268 40624500 */ .word CreateNextSubTask__18CTaskComplexWanderFP4CPed

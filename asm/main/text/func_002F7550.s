@@ -16,7 +16,7 @@ glabel Render__10C3dMarkersFv
     /* 1F76DC 002F755C 1000B17F */  sq         $s1, 0x10($sp)
     /* 1F76E0 002F7560 0000B07F */  sq         $s0, 0x0($sp)
     /* 1F76E4 002F7564 9446040C */  jal        ActivateDirectional__Fv
-    /* 1F76E8 002F7568 080F80AF */   sw        $zero, %gp_rel(D_0066C0F8)($gp)
+    /* 1F76E8 002F7568 080F80AF */   sw        $zero, %gp_rel(NumActiveMarkers__10C3dMarkers)($gp)
     /* 1F76EC 002F756C 8200043C */  lui        $a0, %hi(D_0081B050)
     /* 1F76F0 002F7570 9C46040C */  jal        func_00111A70
     /* 1F76F4 002F7574 50B08424 */   addiu     $a0, $a0, %lo(D_0081B050)
@@ -45,7 +45,7 @@ glabel Render__10C3dMarkersFv
     /* 1F774C 002F75CC 34080046 */  c.lt.s     $f1, $f0
     /* 1F7750 002F75D0 09000145 */  bc1t       .L002F75F8
     /* 1F7754 002F75D4 00000000 */   nop
-    /* 1F7758 002F75D8 100F8293 */  lbu        $v0, %gp_rel(D_0066C100)($gp)
+    /* 1F7758 002F75D8 100F8293 */  lbu        $v0, %gp_rel(IgnoreRenderLimit__10C3dMarkers)($gp)
     /* 1F775C 002F75DC 06004014 */  bnez       $v0, .L002F75F8
     /* 1F7760 002F75E0 00000000 */   nop
     /* 1F7764 002F75E4 48000396 */  lhu        $v1, 0x48($s0)
@@ -162,10 +162,10 @@ glabel Render__10C3dMarkersFv
   .L002F7778:
     /* 1F78F8 002F7778 4A0000A2 */  sb         $zero, 0x4A($s0)
     /* 1F78FC 002F777C 4B0000A2 */  sb         $zero, 0x4B($s0)
-    /* 1F7900 002F7780 080F828F */  lw         $v0, %gp_rel(D_0066C0F8)($gp)
+    /* 1F7900 002F7780 080F828F */  lw         $v0, %gp_rel(NumActiveMarkers__10C3dMarkers)($gp)
     /* 1F7904 002F7784 01004224 */  addiu      $v0, $v0, 0x1
     /* 1F7908 002F7788 11000010 */  b          .L002F77D0
-    /* 1F790C 002F778C 080F82AF */   sw        $v0, %gp_rel(D_0066C0F8)($gp)
+    /* 1F790C 002F778C 080F82AF */   sw        $v0, %gp_rel(NumActiveMarkers__10C3dMarkers)($gp)
   .L002F7790:
     /* 1F7910 002F7790 4000028E */  lw         $v0, 0x40($s0)
     /* 1F7914 002F7794 0E004010 */  beqz       $v0, .L002F77D0

@@ -70,7 +70,7 @@ glabel func_005650C0
     /* 465318 00565198 50098293 */  lbu        $v0, %gp_rel(D_0066BB40)($gp)
     /* 46531C 0056519C 0E004014 */  bnez       $v0, .L005651D8
     /* 465320 005651A0 8900043C */   lui       $a0, %hi(AudioEngine)
-    /* 465324 005651A4 B805160C */  jal        func_005816E0
+    /* 465324 005651A4 B805160C */  jal        DoesAmbienceTrackOverrideRadio__12CAudioEngineFv
     /* 465328 005651A8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 46532C 005651AC 0A004010 */  beqz       $v0, .L005651D8
     /* 465330 005651B0 00000000 */   nop

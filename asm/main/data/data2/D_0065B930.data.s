@@ -14,7 +14,7 @@ dlabel __vt__5CBoat
     /* 55BAC0 0065B940 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55BAC4 0065B944 A0BE2400 */ .word func_0024BEA0
     /* 55BAC8 0065B948 D0EA1500 */ .word SetIsStatic__7CEntityFb
-    /* 55BACC 0065B94C 00F11500 */ .word func_0015F100
+    /* 55BACC 0065B94C 00F11500 */ .word SetModelIndex__5CBoatFUi
     /* 55BAD0 0065B950 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55BAD4 0065B954 F0E72200 */ .word func_0022E7F0
     /* 55BAD8 0065B958 A07B1600 */ .word DeleteRwObject__8CVehicleFv
@@ -38,7 +38,7 @@ dlabel __vt__5CBoat
     /* 55BB20 0065B9A0 E0F11500 */ .word func_0015F1E0
     /* 55BB24 0065B9A4 40221600 */ .word func_00162240
     /* 55BB28 0065B9A8 20221600 */ .word func_00162220
-    /* 55BB2C 0065B9AC 10E31700 */ .word func_0017E310
+    /* 55BB2C 0065B9AC 10E31700 */ .word GetDooorAngleOpenRatio__8CVehicleCF6eDoors
     /* 55BB30 0065B9B0 70221600 */ .word func_00162270
     /* 55BB34 0065B9B4 90221600 */ .word func_00162290
     /* 55BB38 0065B9B8 B0221600 */ .word func_001622B0
@@ -72,7 +72,7 @@ dlabel __vt__5CBoat
     /* 55BBA8 0065BA28 F0851700 */ .word func_001785F0
     /* 55BBAC 0065BA2C D0A11500 */ .word func_0015A1D0
     /* 55BBB0 0065BA30 E0231600 */ .word func_001623E0
-    /* 55BBB4 0065BA34 30901700 */ .word func_00179030
+    /* 55BBB4 0065BA34 30901700 */ .word FindWheelWidth__8CVehicleFb
     /* 55BBB8 0065BA38 404F8900 */ .word 0x00894F40
     /* 55BBBC 0065BA3C 30508900 */ .word 0x00895030
 enddlabel __vt__5CBoat

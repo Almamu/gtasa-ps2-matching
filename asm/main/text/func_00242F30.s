@@ -78,7 +78,7 @@ glabel func_00242F30
     /* 1431A8 00243028 7000043C */  lui        $a0, %hi(D_006FFA40)
     /* 1431AC 0024302C 58CE080C */  jal        func_00233960
     /* 1431B0 00243030 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
-    /* 1431B4 00243034 FCBB0E0C */  jal        func_003AEFF0
+    /* 1431B4 00243034 FCBB0E0C */  jal        Init__10CSetPiecesFv
     /* 1431B8 00243038 00000000 */   nop
     /* 1431BC 0024303C 505A130C */  jal        func_004D6940
     /* 1431C0 00243040 00000000 */   nop

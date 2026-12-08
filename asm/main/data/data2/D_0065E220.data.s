@@ -17,7 +17,7 @@ dlabel __vt__25CEventPedEnteredMyVehicle
     /* 55E3BC 0065E23C 20643E00 */ .word func_003E6420
     /* 55E3C0 0065E240 A0F31300 */ .word func_0013F3A0
     /* 55E3C4 0065E244 B0F31300 */ .word func_0013F3B0
-    /* 55E3C8 0065E248 C0F31300 */ .word func_0013F3C0
+    /* 55E3C8 0065E248 C0F31300 */ .word nullsub_479__Fv
     /* 55E3CC 0065E24C 90F31300 */ .word func_0013F390
     /* 55E3D0 0065E250 40CC3E00 */ .word func_003ECC40
     /* 55E3D4 0065E254 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

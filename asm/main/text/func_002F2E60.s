@@ -83,7 +83,7 @@ glabel func_002F2E60
     /* 1F30F8 002F2F78 00000000 */   nop
     /* 1F30FC 002F2F7C ECD70B0C */  jal        func_002F5FB0
     /* 1F3100 002F2F80 00000000 */   nop
-    /* 1F3104 002F2F84 54DC0B0C */  jal        func_002F7150
+    /* 1F3104 002F2F84 54DC0B0C */  jal        Init__10C3dMarkersFv
     /* 1F3108 002F2F88 00000000 */   nop
     /* 1F310C 002F2F8C 74E40B0C */  jal        Init__12CCheckpointsFv
     /* 1F3110 002F2F90 00000000 */   nop

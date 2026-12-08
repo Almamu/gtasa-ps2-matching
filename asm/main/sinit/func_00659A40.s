@@ -36,9 +36,9 @@ glabel func_00659A40
     /* 559C1C 00659A9C E841033C */  lui        $v1, (0x41E80000 >> 16)
     /* 559C20 00659AA0 7C00013C */  lui        $at, %hi(D_007C3C10)
     /* 559C24 00659AA4 103C23AC */  sw         $v1, %lo(D_007C3C10)($at)
-    /* 559C28 00659AA8 7C00013C */  lui        $at, %hi(D_007C3BF0)
+    /* 559C28 00659AA8 7C00013C */  lui        $at, %hi(aStationCoors__6CTrain)
     /* 559C2C 00659AAC 5041033C */  lui        $v1, (0x41500000 >> 16)
-    /* 559C30 00659AB0 F03B21E4 */  swc1       $f1, %lo(D_007C3BF0)($at)
+    /* 559C30 00659AB0 F03B21E4 */  swc1       $f1, %lo(aStationCoors__6CTrain)($at)
     /* 559C34 00659AB4 7C00013C */  lui        $at, %hi(D_007C3C1C)
     /* 559C38 00659AB8 1C3C23AC */  sw         $v1, %lo(D_007C3C1C)($at)
     /* 559C3C 00659ABC 00088B44 */  mtc1       $t3, $f1

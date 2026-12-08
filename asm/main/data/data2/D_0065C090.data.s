@@ -14,7 +14,7 @@ dlabel __vt__15CTaskSimpleNone
     /* 55C220 0065C0A0 90FA1F00 */ .word func_001FFA90
     /* 55C224 0065C0A4 A0FA1F00 */ .word func_001FFAA0
     /* 55C228 0065C0A8 20FB1F00 */ .word func_001FFB20
-    /* 55C22C 0065C0AC C0FA1F00 */ .word func_001FFAC0
+    /* 55C22C 0065C0AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55C230 0065C0B0 70FA1F00 */ .word func_001FFA70
     /* 55C234 0065C0B4 80FA1F00 */ .word func_001FFA80
     /* 55C238 0065C0B8 B0FA1F00 */ .word func_001FFAB0

@@ -10,8 +10,8 @@
 nonmatching RemoveLoadedShop__9CShoppingFv, 0xC
 
 glabel RemoveLoadedShop__9CShoppingFv
-    /* 3F2680 004F2500 8600013C */  lui        $at, %hi(D_0085B620)
+    /* 3F2680 004F2500 8600013C */  lui        $at, %hi(ms_shopLoaded__9CShopping)
     /* 3F2684 004F2504 78C81308 */  j          RemoveLoadedPrices__9CShoppingFv
-    /* 3F2688 004F2508 20B620A0 */   sb        $zero, %lo(D_0085B620)($at)
+    /* 3F2688 004F2508 20B620A0 */   sb        $zero, %lo(ms_shopLoaded__9CShopping)($at)
 endlabel RemoveLoadedShop__9CShoppingFv
     /* 3F268C 004F250C 00000000 */  nop

@@ -17,7 +17,7 @@ glabel func_004891A0
     /* 389330 004891B0 2D808000 */  daddu      $s0, $a0, $zero
     /* 389334 004891B4 01004224 */  addiu      $v0, $v0, 0x1
     /* 389338 004891B8 301382A7 */  sh         $v0, %gp_rel(D_0066C520)($gp)
-    /* 38933C 004891BC 1C32120C */  jal        func_0048C870
+    /* 38933C 004891BC 1C32120C */  jal        SetCurrentScanCode__14CGrassRendererFUs
     /* 389340 004891C0 30138497 */   lhu       $a0, %gp_rel(D_0066C520)($gp)
     /* 389344 004891C4 7832120C */  jal        func_0048C9E0
     /* 389348 004891C8 2D200002 */   daddu     $a0, $s0, $zero

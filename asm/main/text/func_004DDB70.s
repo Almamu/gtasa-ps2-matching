@@ -551,7 +551,7 @@ glabel func_004DDB70
     /* 3DE4DC 004DE35C 2D284002 */   daddu     $a1, $s2, $zero
     /* 3DE4E0 004DE360 2D200002 */  daddu      $a0, $s0, $zero
     /* 3DE4E4 004DE364 2D284000 */  daddu      $a1, $v0, $zero
-    /* 3DE4E8 004DE368 14D0110C */  jal        func_00474050
+    /* 3DE4E8 004DE368 14D0110C */  jal        PlayAnim__21CTaskSimpleHoldEntityF11AnimationId12AssocGroupId
     /* 3DE4EC 004DE36C 34000624 */   addiu     $a2, $zero, 0x34
     /* 3DE4F0 004DE370 4B000010 */  b          .L004DE4A0
     /* 3DE4F4 004DE374 0800828E */   lw        $v0, 0x8($s4)

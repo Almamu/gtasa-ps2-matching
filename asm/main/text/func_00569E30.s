@@ -12,7 +12,7 @@ nonmatching func_00569E30, 0x54
 glabel func_00569E30
     /* 469FB0 00569E30 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 469FB4 00569E34 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 469FB8 00569E38 98BC150C */  jal        func_0056F260
+    /* 469FB8 00569E38 98BC150C */  jal        StaticGetPlayerVehicleAudioSettingsForRadio__21CAEVehicleAudioEntityFv
     /* 469FBC 00569E3C 00000000 */   nop
     /* 469FC0 00569E40 0B004010 */  beqz       $v0, .L00569E70
     /* 469FC4 00569E44 00000000 */   nop

@@ -1160,7 +1160,7 @@ glabel func_002D3F40
   .L002D4F60:
     /* 1D50E0 002D4F60 0F003216 */  bne        $s1, $s2, .L002D4FA0
     /* 1D50E4 002D4F64 00000000 */   nop
-    /* 1D50E8 002D4F68 001780C7 */  lwc1       $f0, %gp_rel(D_0066C8F0)($gp)
+    /* 1D50E8 002D4F68 001780C7 */  lwc1       $f0, %gp_rel(TerritoryUnderControlPercentage__9CGangWars)($gp)
     /* 1D50EC 002D4F6C C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 1D50F0 002D4F70 00088244 */  mtc1       $v0, $f1
     /* 1D50F4 002D4F74 7000043C */  lui        $a0, %hi(D_006FF700)
@@ -1924,8 +1924,8 @@ glabel func_002D3F40
     /* 1D5B90 002D5A10 3404160C */  jal        func_005810D0
     /* 1D5B94 002D5A14 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1D5B98 002D5A18 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1D5B9C 002D5A1C 8000043C */  lui        $a0, %hi(D_008028A0)
-    /* 1D5BA0 002D5A20 A0288424 */  addiu      $a0, $a0, %lo(D_008028A0)
+    /* 1D5B9C 002D5A1C 8000043C */  lui        $a0, %hi(FavoriteRadioStationList__6CStats)
+    /* 1D5BA0 002D5A20 A0288424 */  addiu      $a0, $a0, %lo(FavoriteRadioStationList__6CStats)
     /* 1D5BA4 002D5A24 80180600 */  sll        $v1, $a2, 2
   .L002D5A28:
     /* 1D5BA8 002D5A28 21288300 */  addu       $a1, $a0, $v1
@@ -1957,8 +1957,8 @@ glabel func_002D3F40
   .L002D5A8C:
     /* 1D5C0C 002D5A8C 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D5C10 002D5A90 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 1D5C14 002D5A94 8000033C */  lui        $v1, %hi(D_008028A0)
-    /* 1D5C18 002D5A98 A0286324 */  addiu      $v1, $v1, %lo(D_008028A0)
+    /* 1D5C14 002D5A94 8000033C */  lui        $v1, %hi(FavoriteRadioStationList__6CStats)
+    /* 1D5C18 002D5A98 A0286324 */  addiu      $v1, $v1, %lo(FavoriteRadioStationList__6CStats)
     /* 1D5C1C 002D5A9C 80100400 */  sll        $v0, $a0, 2
   .L002D5AA0:
     /* 1D5C20 002D5AA0 21106200 */  addu       $v0, $v1, $v0
@@ -2001,8 +2001,8 @@ glabel func_002D3F40
     /* 1D5CA8 002D5B28 3404160C */  jal        func_005810D0
     /* 1D5CAC 002D5B2C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 1D5CB0 002D5B30 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1D5CB4 002D5B34 8000043C */  lui        $a0, %hi(D_008028A0)
-    /* 1D5CB8 002D5B38 A0288424 */  addiu      $a0, $a0, %lo(D_008028A0)
+    /* 1D5CB4 002D5B34 8000043C */  lui        $a0, %hi(FavoriteRadioStationList__6CStats)
+    /* 1D5CB8 002D5B38 A0288424 */  addiu      $a0, $a0, %lo(FavoriteRadioStationList__6CStats)
     /* 1D5CBC 002D5B3C 80180600 */  sll        $v1, $a2, 2
   .L002D5B40:
     /* 1D5CC0 002D5B40 21288300 */  addu       $a1, $a0, $v1
@@ -2035,8 +2035,8 @@ glabel func_002D3F40
     /* 1D5D24 002D5BA4 01000524 */  addiu      $a1, $zero, 0x1
     /* 1D5D28 002D5BA8 A428268C */  lw         $a2, %lo(D_008028A4)($at)
     /* 1D5D2C 002D5BAC 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 1D5D30 002D5BB0 8000033C */  lui        $v1, %hi(D_008028A0)
-    /* 1D5D34 002D5BB4 A0286324 */  addiu      $v1, $v1, %lo(D_008028A0)
+    /* 1D5D30 002D5BB0 8000033C */  lui        $v1, %hi(FavoriteRadioStationList__6CStats)
+    /* 1D5D34 002D5BB4 A0286324 */  addiu      $v1, $v1, %lo(FavoriteRadioStationList__6CStats)
     /* 1D5D38 002D5BB8 80100400 */  sll        $v0, $a0, 2
   .L002D5BBC:
     /* 1D5D3C 002D5BBC 21106200 */  addu       $v0, $v1, $v0

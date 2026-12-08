@@ -10,9 +10,9 @@
 nonmatching func_0065B420, 0x48
 
 glabel func_0065B420
-    /* 55B5A0 0065B420 8900013C */  lui        $at, %hi(D_0088D270)
+    /* 55B5A0 0065B420 8900013C */  lui        $at, %hi(AEAmbienceTrackManager)
     /* 55B5A4 0065B424 FFFF0324 */  addiu      $v1, $zero, -0x1
-    /* 55B5A8 0065B428 70D220A0 */  sb         $zero, %lo(D_0088D270)($at)
+    /* 55B5A8 0065B428 70D220A0 */  sb         $zero, %lo(AEAmbienceTrackManager)($at)
     /* 55B5AC 0065B42C 8900013C */  lui        $at, %hi(D_0088D271)
     /* 55B5B0 0065B430 71D220A0 */  sb         $zero, %lo(D_0088D271)($at)
     /* 55B5B4 0065B434 8900013C */  lui        $at, %hi(D_0088D274)

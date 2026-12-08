@@ -14,7 +14,7 @@ dlabel __vt__21CTaskSimpleBikeJacked
     /* 560720 006605A0 90FA1F00 */ .word func_001FFA90
     /* 560724 006605A4 A0FA1F00 */ .word func_001FFAA0
     /* 560728 006605A8 D0EB4300 */ .word func_0043EBD0
-    /* 56072C 006605AC C0FA1F00 */ .word func_001FFAC0
+    /* 56072C 006605AC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560730 006605B0 10C94300 */ .word func_0043C910
     /* 560734 006605B4 40C94300 */ .word func_0043C940
     /* 560738 006605B8 70CC4300 */ .word SetPedPosition__21CTaskSimpleBikeJackedFP4CPed

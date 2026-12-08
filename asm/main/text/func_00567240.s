@@ -48,7 +48,7 @@ glabel func_00567240
     /* 467448 005672C8 00000000 */   nop
     /* 46744C 005672CC 3A004010 */  beqz       $v0, .L005673B8
     /* 467450 005672D0 00000000 */   nop
-    /* 467454 005672D4 98BC150C */  jal        func_0056F260
+    /* 467454 005672D4 98BC150C */  jal        StaticGetPlayerVehicleAudioSettingsForRadio__21CAEVehicleAudioEntityFv
     /* 467458 005672D8 00000000 */   nop
     /* 46745C 005672DC 17004380 */  lb         $v1, 0x17($v0)
     /* 467460 005672E0 9B006014 */  bnez       $v1, .L00567550

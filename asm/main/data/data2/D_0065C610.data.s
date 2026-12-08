@@ -14,7 +14,7 @@ dlabel __vt__24CTaskSimpleCarDriveTimed
     /* 55C7A0 0065C620 90FA1F00 */ .word func_001FFA90
     /* 55C7A4 0065C624 A0FA1F00 */ .word func_001FFAA0
     /* 55C7A8 0065C628 D0C42B00 */ .word func_002BC4D0
-    /* 55C7AC 0065C62C C0FA1F00 */ .word func_001FFAC0
+    /* 55C7AC 0065C62C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55C7B0 0065C630 50F34200 */ .word MakeAbortable__19CTaskSimpleCarDriveFP4CPediPC6CEvent
     /* 55C7B4 0065C634 E0C42B00 */ .word ProcessPed__24CTaskSimpleCarDriveTimedFP4CPed
     /* 55C7B8 0065C638 D0004300 */ .word SetPedPosition__19CTaskSimpleCarDriveFP4CPed

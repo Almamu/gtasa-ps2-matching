@@ -14,7 +14,7 @@ dlabel __vt__25CTaskSimpleHurtPedWithCar
     /* 560D80 00660C00 90FA1F00 */ .word func_001FFA90
     /* 560D84 00660C04 A0FA1F00 */ .word func_001FFAA0
     /* 560D88 00660C08 E0BC4400 */ .word func_0044BCE0
-    /* 560D8C 00660C0C C0FA1F00 */ .word func_001FFAC0
+    /* 560D8C 00660C0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560D90 00660C10 F0BC4400 */ .word func_0044BCF0
     /* 560D94 00660C14 30754400 */ .word func_00447530
     /* 560D98 00660C18 B0FA1F00 */ .word func_001FFAB0

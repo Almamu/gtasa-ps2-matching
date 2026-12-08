@@ -14,7 +14,7 @@ dlabel __vt__20CTaskSimpleGoToPoint
     /* 561770 006615F0 90FA1F00 */ .word func_001FFA90
     /* 561774 006615F4 A0FA1F00 */ .word func_001FFAA0
     /* 561778 006615F8 30E44500 */ .word func_0045E430
-    /* 56177C 006615FC C0FA1F00 */ .word func_001FFAC0
+    /* 56177C 006615FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561780 00661600 60FB4400 */ .word MakeAbortable__20CTaskSimpleGoToPointFP4CPediPC6CEvent
     /* 561784 00661604 20FC4400 */ .word func_0044FC20
     /* 561788 00661608 B0FA1F00 */ .word func_001FFAB0

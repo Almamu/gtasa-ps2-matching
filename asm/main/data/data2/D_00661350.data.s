@@ -14,7 +14,7 @@ dlabel __vt__39CTaskComplexAvoidOtherPedWhileWandering
     /* 5614E0 00661360 70B02B00 */ .word func_002BB070
     /* 5614E4 00661364 80B02B00 */ .word func_002BB080
     /* 5614E8 00661368 A0DF4500 */ .word func_0045DFA0
-    /* 5614EC 0066136C C0FA1F00 */ .word func_001FFAC0
+    /* 5614EC 0066136C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5614F0 00661370 E0774500 */ .word MakeAbortable__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPediPC6CEvent
     /* 5614F4 00661374 20CC3F00 */ .word func_003FCC20
     /* 5614F8 00661378 60784500 */ .word CreateNextSubTask__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed

@@ -14,7 +14,7 @@ dlabel __vt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUse
     /* 560980 00660800 90FA1F00 */ .word func_001FFA90
     /* 560984 00660804 A0FA1F00 */ .word func_001FFAA0
     /* 560988 00660808 60F04300 */ .word func_0043F060
-    /* 56098C 0066080C C0FA1F00 */ .word func_001FFAC0
+    /* 56098C 0066080C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560990 00660810 70F04300 */ .word func_0043F070
     /* 560994 00660814 50824300 */ .word ProcessPed__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFP4CPed
     /* 560998 00660818 B0FA1F00 */ .word func_001FFAB0

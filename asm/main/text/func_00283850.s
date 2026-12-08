@@ -61,7 +61,7 @@ glabel func_00283850
     /* 183A7C 002838FC 6CB80F0C */  jal        func_003EE1B0
     /* 183A80 00283900 00000000 */   nop
     /* 183A84 00283904 2D204000 */  daddu      $a0, $v0, $zero
-    /* 183A88 00283908 D4B50F0C */  jal        func_003ED750
+    /* 183A88 00283908 D4B50F0C */  jal        Flush__11CEventGroupFb
     /* 183A8C 0028390C 2D280000 */   daddu     $a1, $zero, $zero
     /* 183A90 00283910 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 183A94 00283914 3F006330 */  andi       $v1, $v1, 0x3F

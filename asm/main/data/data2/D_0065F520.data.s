@@ -14,7 +14,7 @@ dlabel __vt__30CTaskComplexUsePairedAttractor
     /* 55F6B0 0065F530 70B02B00 */ .word func_002BB070
     /* 55F6B4 0065F534 80B02B00 */ .word func_002BB080
     /* 55F6B8 0065F538 E04C4200 */ .word func_00424CE0
-    /* 55F6BC 0065F53C C0FA1F00 */ .word func_001FFAC0
+    /* 55F6BC 0065F53C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F6C0 0065F540 C0F71900 */ .word func_0019F7C0
     /* 55F6C4 0065F544 20CC3F00 */ .word func_003FCC20
     /* 55F6C8 0065F548 70FE4100 */ .word CreateNextSubTask__30CTaskComplexUsePairedAttractorFP4CPed

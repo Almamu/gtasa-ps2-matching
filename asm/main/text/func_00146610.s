@@ -1386,7 +1386,7 @@ glabel func_00146610
     /* 47B98 00147A18 34080046 */  c.lt.s     $f1, $f0
     /* 47B9C 00147A1C 20000045 */  bc1f       .L00147AA0
     /* 47BA0 00147A20 E0058426 */   addiu     $a0, $s4, 0x5E0
-    /* 47BA4 00147A24 B889050C */  jal        func_001626E0
+    /* 47BA4 00147A24 B889050C */  jal        GetEngineStatus__14CDamageManagerCFv
     /* 47BA8 00147A28 00000000 */   nop
     /* 47BAC 00147A2C E100412C */  sltiu      $at, $v0, 0xE1
     /* 47BB0 00147A30 31002010 */  beqz       $at, .L00147AF8

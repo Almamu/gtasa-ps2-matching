@@ -84,7 +84,7 @@ glabel CreateSubTask__26CTaskComplexDriveFireTruckCFiP4CPed
     /* 34E4C0 0044E340 05004010 */  beqz       $v0, .L0044E358
     /* 34E4C4 0044E344 00000000 */   nop
     /* 34E4C8 0044E348 1800058E */  lw         $a1, 0x18($s0)
-    /* 34E4CC 0044E34C E83A110C */  jal        func_0044EBA0
+    /* 34E4CC 0044E34C E83A110C */  jal        __ct__25CTaskComplexTreatAccidentFP9CAccident
     /* 34E4D0 0044E350 2D204000 */   daddu     $a0, $v0, $zero
     /* 34E4D4 0044E354 00000000 */  nop
   .L0044E358:

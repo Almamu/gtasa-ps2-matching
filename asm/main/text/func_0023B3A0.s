@@ -68,7 +68,7 @@ glabel func_0023B3A0
     /* 13B5F8 0023B478 4C000010 */  b          .L0023B5AC
     /* 13B5FC 0023B47C 00000000 */   nop
   .L0023B480:
-    /* 13B600 0023B480 2C81160C */  jal        func_005A04B0
+    /* 13B600 0023B480 2C81160C */  jal        MotionBlurOpen__6CMBlurFP8RwCamera
     /* 13B604 0023B484 00000000 */   nop
     /* 13B608 0023B488 48000010 */  b          .L0023B5AC
     /* 13B60C 0023B48C 00000000 */   nop

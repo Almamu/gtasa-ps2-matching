@@ -312,7 +312,7 @@ glabel Terminate__21CAEVehicleAudioEntityFv
     /* 46FDB4 0056FC34 C01880AF */  sw         $zero, %gp_rel(D_0066CAB0)($gp)
     /* 46FDB8 0056FC38 C41880AF */  sw         $zero, %gp_rel(D_0066CAB4)($gp)
     /* 46FDBC 0056FC3C 08000010 */  b          .L0056FC60
-    /* 46FDC0 0056FC40 B41880AF */   sw        $zero, %gp_rel(D_0066CAA4)($gp)
+    /* 46FDC0 0056FC40 B41880AF */   sw        $zero, %gp_rel(s_pVehicleAudioSettingsForRadio__21CAEVehicleAudioEntity)($gp)
     /* 46FDC4 0056FC44 00000000 */  nop
   .L0056FC48:
     /* 46FDC8 0056FC48 A2004392 */  lbu        $v1, 0xA2($s2)
@@ -320,7 +320,7 @@ glabel Terminate__21CAEVehicleAudioEntityFv
     /* 46FDD0 0056FC50 00000000 */   nop
     /* 46FDD4 0056FC54 A20040A2 */  sb         $zero, 0xA2($s2)
     /* 46FDD8 0056FC58 C41880AF */  sw         $zero, %gp_rel(D_0066CAB4)($gp)
-    /* 46FDDC 0056FC5C B41880AF */  sw         $zero, %gp_rel(D_0066CAA4)($gp)
+    /* 46FDDC 0056FC5C B41880AF */  sw         $zero, %gp_rel(s_pVehicleAudioSettingsForRadio__21CAEVehicleAudioEntity)($gp)
   .L0056FC60:
     /* 46FDE0 0056FC60 A30040A2 */  sb         $zero, 0xA3($s2)
     /* 46FDE4 0056FC64 A00040A2 */  sb         $zero, 0xA0($s2)

@@ -3416,7 +3416,7 @@ glabel func_004D1080
     /* 3D4270 004D40F0 D000A527 */  addiu      $a1, $sp, 0xD0
     /* 3D4274 004D40F4 80DC070C */  jal        func_001F7200
     /* 3D4278 004D40F8 10000624 */   addiu     $a2, $zero, 0x10
-    /* 3D427C 004D40FC F0C6130C */  jal        func_004F1BC0
+    /* 3D427C 004D40FC F0C6130C */  jal        LoadPrices__9CShoppingFPCc
     /* 3D4280 004D4100 D000A427 */   addiu     $a0, $sp, 0xD0
     /* 3D4284 004D4104 CA000010 */  b          .L004D4430
     /* 3D4288 004D4108 2D100000 */   daddu     $v0, $zero, $zero
@@ -3425,13 +3425,13 @@ glabel func_004D1080
     /* 3D4290 004D4110 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 3D4294 004D4114 80DC070C */  jal        func_001F7200
     /* 3D4298 004D4118 10000624 */   addiu     $a2, $zero, 0x10
-    /* 3D429C 004D411C E8C7130C */  jal        func_004F1FA0
+    /* 3D429C 004D411C E8C7130C */  jal        LoadShop__9CShoppingFPCc
     /* 3D42A0 004D4120 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 3D42A4 004D4124 C2000010 */  b          .L004D4430
     /* 3D42A8 004D4128 2D100000 */   daddu     $v0, $zero, $zero
     /* 3D42AC 004D412C 00000000 */  nop
   jlabel .L004D4130
-    /* 3D42B0 004D4130 D814828F */  lw         $v0, %gp_rel(D_0066C6C8)($gp)
+    /* 3D42B0 004D4130 D814828F */  lw         $v0, %gp_rel(ms_numItemsInShop__9CShopping)($gp)
     /* 3D42B4 004D4134 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 3D42B8 004D4138 01000524 */  addiu      $a1, $zero, 0x1
     /* 3D42BC 004D413C 48DF070C */  jal        func_001F7D20
@@ -3443,9 +3443,9 @@ glabel func_004D1080
     /* 3D42D0 004D4150 F4DD070C */  jal        func_001F77D0
     /* 3D42D4 004D4154 01000524 */   addiu     $a1, $zero, 0x1
     /* 3D42D8 004D4158 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3D42DC 004D415C 8600023C */  lui        $v0, %hi(D_0085B640)
+    /* 3D42DC 004D415C 8600023C */  lui        $v0, %hi(ms_shopContents__9CShopping)
     /* 3D42E0 004D4160 B0E0238C */  lw         $v1, %lo(D_006FE0B0)($at)
-    /* 3D42E4 004D4164 40B64224 */  addiu      $v0, $v0, %lo(D_0085B640)
+    /* 3D42E4 004D4164 40B64224 */  addiu      $v0, $v0, %lo(ms_shopContents__9CShopping)
     /* 3D42E8 004D4168 2D208002 */  daddu      $a0, $s4, $zero
     /* 3D42EC 004D416C 01000524 */  addiu      $a1, $zero, 0x1
     /* 3D42F0 004D4170 80180300 */  sll        $v1, $v1, 2

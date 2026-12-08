@@ -10,9 +10,9 @@
 nonmatching __ct__12CTaskComplexFv, 0x28
 
 glabel __ct__12CTaskComplexFv
-    /* 2FCCD0 003FCB50 6600023C */  lui        $v0, %hi(D_0065E9A0)
+    /* 2FCCD0 003FCB50 6600023C */  lui        $v0, %hi(__vt__5CTask)
     /* 2FCCD4 003FCB54 6600033C */  lui        $v1, %hi(D_0065E930)
-    /* 2FCCD8 003FCB58 A0E94224 */  addiu      $v0, $v0, %lo(D_0065E9A0)
+    /* 2FCCD8 003FCB58 A0E94224 */  addiu      $v0, $v0, %lo(__vt__5CTask)
     /* 2FCCDC 003FCB5C 30E96324 */  addiu      $v1, $v1, %lo(D_0065E930)
     /* 2FCCE0 003FCB60 000082AC */  sw         $v0, 0x0($a0)
     /* 2FCCE4 003FCB64 040080AC */  sw         $zero, 0x4($a0)

@@ -14,7 +14,7 @@ dlabel __vt__28CTaskSimpleCarWaitToSlowDown
     /* 5609E0 00660860 90FA1F00 */ .word func_001FFA90
     /* 5609E4 00660864 A0FA1F00 */ .word func_001FFAA0
     /* 5609E8 00660868 30F14300 */ .word func_0043F130
-    /* 5609EC 0066086C C0FA1F00 */ .word func_001FFAC0
+    /* 5609EC 0066086C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5609F0 00660870 307C4300 */ .word func_00437C30
     /* 5609F4 00660874 007D4300 */ .word ProcessPed__28CTaskSimpleCarWaitToSlowDownFP4CPed
     /* 5609F8 00660878 D07C4300 */ .word SetPedPosition__28CTaskSimpleCarWaitToSlowDownFP4CPed

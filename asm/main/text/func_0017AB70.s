@@ -164,7 +164,7 @@ glabel func_0017AB70
     /* 7AEF4 0017AD74 88130624 */   addiu     $a2, $zero, 0x1388
     /* 7AEF8 0017AD78 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 7AEFC 0017AD7C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 7AF00 0017AD80 80E6050C */  jal        func_00179A00
+    /* 7AF00 0017AD80 80E6050C */  jal        GetPlaneOrdnancePosition__8CVehicleF13eOrdnanceType
     /* 7AF04 0017AD84 2D306002 */   daddu     $a2, $s3, $zero
     /* 7AF08 0017AD88 1400858E */  lw         $a1, 0x14($s4)
     /* 7AF0C 0017AD8C 480085C6 */  lwc1       $f5, 0x48($s4)
@@ -221,7 +221,7 @@ glabel func_0017AB70
     /* 7AFD0 0017AE50 3D004012 */  beqz       $s2, .L0017AF48
     /* 7AFD4 0017AE54 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 7AFD8 0017AE58 2D288002 */  daddu      $a1, $s4, $zero
-    /* 7AFDC 0017AE5C 80E6050C */  jal        func_00179A00
+    /* 7AFDC 0017AE5C 80E6050C */  jal        GetPlaneOrdnancePosition__8CVehicleF13eOrdnanceType
     /* 7AFE0 0017AE60 2D306002 */   daddu     $a2, $s3, $zero
     /* 7AFE4 0017AE64 B000A1C7 */  lwc1       $f1, 0xB0($sp)
     /* 7AFE8 0017AE68 B400A0C7 */  lwc1       $f0, 0xB4($sp)

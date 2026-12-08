@@ -63,7 +63,7 @@ glabel func_003FA7D0
     /* 2FAA0C 003FA88C 18000CC6 */  lwc1       $f12, 0x18($s0)
     /* 2FAA10 003FA890 1000068E */  lw         $a2, 0x10($s0)
     /* 2FAA14 003FA894 14000792 */  lbu        $a3, 0x14($s0)
-    /* 2FAA18 003FA898 BCA8130C */  jal        func_004EA2F0
+    /* 2FAA18 003FA898 BCA8130C */  jal        __ct__24CTaskComplexPartnerGreetFPcP4CPedUcfi7CVector
     /* 2FAA1C 003FA89C FFFF4824 */   addiu     $t0, $v0, -0x1
     /* 2FAA20 003FA8A0 2D204000 */  daddu      $a0, $v0, $zero
   .L003FA8A4:

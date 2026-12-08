@@ -53,13 +53,13 @@ glabel func_00294D50
     /* 194F68 00294DE8 0000428C */  lw         $v0, 0x0($v0)
     /* 194F6C 00294DEC 643B060C */  jal        Get__5CTextFPCc
     /* 194F70 00294DF0 32004524 */   addiu     $a1, $v0, 0x32
-    /* 194F74 00294DF4 B4A50A0C */  jal        func_002A96D0
+    /* 194F74 00294DF4 B4A50A0C */  jal        SetVehicleName__4CHudFPc
     /* 194F78 00294DF8 2D204000 */   daddu     $a0, $v0, $zero
     /* 194F7C 00294DFC 04000010 */  b          .L00294E10
     /* 194F80 00294E00 00000000 */   nop
     /* 194F84 00294E04 00000000 */  nop
   .L00294E08:
-    /* 194F88 00294E08 B4A50A0C */  jal        func_002A96D0
+    /* 194F88 00294E08 B4A50A0C */  jal        SetVehicleName__4CHudFPc
     /* 194F8C 00294E0C 2D200000 */   daddu     $a0, $zero, $zero
   .L00294E10:
     /* 194F90 00294E10 0000BFDF */  ld         $ra, 0x0($sp)

@@ -14,7 +14,7 @@ dlabel __vt__5CBike
     /* 55CA30 0065C8B0 00192300 */ .word Add__7CEntityFRC5CRect
     /* 55CA34 0065C8B4 A0BE2400 */ .word func_0024BEA0
     /* 55CA38 0065C8B8 D0EA1500 */ .word SetIsStatic__7CEntityFb
-    /* 55CA3C 0065C8BC 20353200 */ .word func_00323520
+    /* 55CA3C 0065C8BC 20353200 */ .word SetModelIndex__5CBikeFUi
     /* 55CA40 0065C8C0 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55CA44 0065C8C4 F0E72200 */ .word func_0022E7F0
     /* 55CA48 0065C8C8 A07B1600 */ .word DeleteRwObject__8CVehicleFv
@@ -38,7 +38,7 @@ dlabel __vt__5CBike
     /* 55CA90 0065C910 D03E3200 */ .word IsComponentPresent__5CBikeCFi
     /* 55CA94 0065C914 40221600 */ .word func_00162240
     /* 55CA98 0065C918 10FE3200 */ .word func_0032FE10
-    /* 55CA9C 0065C91C 10E31700 */ .word func_0017E310
+    /* 55CA9C 0065C91C 10E31700 */ .word GetDooorAngleOpenRatio__8CVehicleCF6eDoors
     /* 55CAA0 0065C920 30FE3200 */ .word func_0032FE30
     /* 55CAA4 0065C924 50FE3200 */ .word func_0032FE50
     /* 55CAA8 0065C928 70FE3200 */ .word func_0032FE70

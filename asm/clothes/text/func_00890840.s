@@ -28,7 +28,7 @@ glabel func_00890840
     /* 2EFC 0089087C 86650046 */  mov.s      $f22, $f12
     /* 2F00 00890880 A41A848F */  lw         $a0, 0x1AA4($gp) /* Failed to symbolize address 0x0066CC94 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 2F04 00890884 466D0046 */  mov.s      $f21, $f13
-    /* 2F08 00890888 D0050C0C */  jal        func_00301740
+    /* 2F08 00890888 D0050C0C */  jal        GetSpecialTxdSlot__9CTxdStoreFi
     /* 2F0C 0089088C 06750046 */   mov.s     $f20, $f14
     /* 2F10 00890890 03000016 */  bnez       $s0, .L008908A0
     /* 2F14 00890894 2D884000 */   daddu     $s1, $v0, $zero
@@ -104,7 +104,7 @@ glabel func_00890840
     /* 3010 00890990 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3014 00890994 01000424 */   addiu     $a0, $zero, 0x1
     /* 3018 00890998 0000708E */  lw         $s0, 0x0($s3)
-    /* 301C 0089099C D0050C0C */  jal        func_00301740
+    /* 301C 0089099C D0050C0C */  jal        GetSpecialTxdSlot__9CTxdStoreFi
     /* 3020 008909A0 A41A848F */   lw        $a0, 0x1AA4($gp) /* Failed to symbolize address 0x0066CC94 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3024 008909A4 04000016 */  bnez       $s0, .L008909B8
     /* 3028 008909A8 2D884000 */   daddu     $s1, $v0, $zero
@@ -218,7 +218,7 @@ glabel func_00890840
     /* 31BC 00890B3C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 31C0 00890B40 01000424 */   addiu     $a0, $zero, 0x1
     /* 31C4 00890B44 0800708E */  lw         $s0, 0x8($s3)
-    /* 31C8 00890B48 D0050C0C */  jal        func_00301740
+    /* 31C8 00890B48 D0050C0C */  jal        GetSpecialTxdSlot__9CTxdStoreFi
     /* 31CC 00890B4C A41A848F */   lw        $a0, 0x1AA4($gp) /* Failed to symbolize address 0x0066CC94 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 31D0 00890B50 03000016 */  bnez       $s0, .L00890B60
     /* 31D4 00890B54 2D884000 */   daddu     $s1, $v0, $zero
@@ -329,7 +329,7 @@ glabel func_00890840
     /* 335C 00890CDC 0C00708E */  lw         $s0, 0xC($s3)
     /* 3360 00890CE0 21000012 */  beqz       $s0, .L00890D68
     /* 3364 00890CE4 00000000 */   nop
-    /* 3368 00890CE8 D0050C0C */  jal        func_00301740
+    /* 3368 00890CE8 D0050C0C */  jal        GetSpecialTxdSlot__9CTxdStoreFi
     /* 336C 00890CEC A41A848F */   lw        $a0, 0x1AA4($gp) /* Failed to symbolize address 0x0066CC94 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3370 00890CF0 03000016 */  bnez       $s0, .L00890D00
     /* 3374 00890CF4 2D904000 */   daddu     $s2, $v0, $zero
@@ -368,7 +368,7 @@ glabel func_00890840
     /* 33E8 00890D68 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 33EC 00890D6C B0F5848F */   lw        $a0, -0xA50($gp) /* Failed to symbolize address 0x0066A7A0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 33F0 00890D70 A41A848F */  lw         $a0, 0x1AA4($gp) /* Failed to symbolize address 0x0066CC94 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 33F4 00890D74 D0050C0C */  jal        func_00301740
+    /* 33F4 00890D74 D0050C0C */  jal        GetSpecialTxdSlot__9CTxdStoreFi
     /* 33F8 00890D78 2D804000 */   daddu     $s0, $v0, $zero
     /* 33FC 00890D7C 04000016 */  bnez       $s0, .L00890D90
     /* 3400 00890D80 2D904000 */   daddu     $s2, $v0, $zero

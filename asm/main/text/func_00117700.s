@@ -20,7 +20,7 @@ glabel func_00117700
     /* 1789C 0011771C 3000B37F */  sq         $s3, 0x30($sp)
     /* 178A0 00117720 2000B27F */  sq         $s2, 0x20($sp)
     /* 178A4 00117724 1000B17F */  sq         $s1, 0x10($sp)
-    /* 178A8 00117728 A8130F0C */  jal        func_003C4EA0
+    /* 178A8 00117728 A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
     /* 178AC 0011772C 0000B07F */   sq        $s0, 0x0($sp)
     /* 178B0 00117730 8200023C */  lui        $v0, %hi(D_008250D0)
     /* 178B4 00117734 08000424 */  addiu      $a0, $zero, 0x8

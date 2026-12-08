@@ -14,7 +14,7 @@ dlabel __vt__16CTaskSimpleTired
     /* 55FBB0 0065FA30 90FA1F00 */ .word func_001FFA90
     /* 55FBB4 0065FA34 A0FA1F00 */ .word func_001FFAA0
     /* 55FBB8 0065FA38 80574200 */ .word func_00425780
-    /* 55FBBC 0065FA3C C0FA1F00 */ .word func_001FFAC0
+    /* 55FBBC 0065FA3C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FBC0 0065FA40 50B74100 */ .word MakeAbortable__16CTaskSimpleTiredFP4CPediPC6CEvent
     /* 55FBC4 0065FA44 E0B54100 */ .word ProcessPed__16CTaskSimpleTiredFP4CPed
     /* 55FBC8 0065FA48 B0FA1F00 */ .word func_001FFAB0

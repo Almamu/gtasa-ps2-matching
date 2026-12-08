@@ -399,7 +399,7 @@ glabel func_0015F1F0
     /* 5F930 0015F7B0 01004230 */  andi       $v0, $v0, 0x1
     /* 5F934 0015F7B4 0C004014 */  bnez       $v0, .L0015F7E8
     /* 5F938 0015F7B8 00000000 */   nop
-    /* 5F93C 0015F7BC 2C5A0F0C */  jal        func_003D68B0
+    /* 5F93C 0015F7BC 2C5A0F0C */  jal        GetPlayStatus__10FxSystem_cFv
     /* 5F940 0015F7C0 00000000 */   nop
     /* 5F944 0015F7C4 3C004014 */  bnez       $v0, .L0015F8B8
     /* 5F948 0015F7C8 00000000 */   nop
@@ -411,7 +411,7 @@ glabel func_0015F1F0
     /* 5F960 0015F7E0 00000000 */   nop
     /* 5F964 0015F7E4 00000000 */  nop
   .L0015F7E8:
-    /* 5F968 0015F7E8 2C5A0F0C */  jal        func_003D68B0
+    /* 5F968 0015F7E8 2C5A0F0C */  jal        GetPlayStatus__10FxSystem_cFv
     /* 5F96C 0015F7EC 00000000 */   nop
     /* 5F970 0015F7F0 01000324 */  addiu      $v1, $zero, 0x1
     /* 5F974 0015F7F4 06004314 */  bne        $v0, $v1, .L0015F810

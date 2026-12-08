@@ -205,10 +205,10 @@ glabel func_004C89D0
   jlabel .L004C8C84
     /* 3C8E04 004C8C84 2C00248E */  lw         $a0, 0x2C($s1)
     /* 3C8E08 004C8C88 17008010 */  beqz       $a0, .L004C8CE8
-    /* 3C8E0C 004C8C8C 4D00053C */   lui       $a1, %hi(func_004C8D00)
+    /* 3C8E0C 004C8C8C 4D00053C */   lui       $a1, %hi(DeleteAnimClimbCB__16CTaskSimpleClimbFP21CAnimBlendAssociationPv)
     /* 3C8E10 004C8C90 2D302002 */  daddu      $a2, $s1, $zero
     /* 3C8E14 004C8C94 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
-    /* 3C8E18 004C8C98 008DA524 */   addiu     $a1, $a1, %lo(func_004C8D00)
+    /* 3C8E18 004C8C98 008DA524 */   addiu     $a1, $a1, %lo(DeleteAnimClimbCB__16CTaskSimpleClimbFP21CAnimBlendAssociationPv)
     /* 3C8E1C 004C8C9C B804038E */  lw         $v1, 0x4B8($s0)
     /* 3C8E20 004C8CA0 11006010 */  beqz       $v1, .L004C8CE8
     /* 3C8E24 004C8CA4 00000000 */   nop

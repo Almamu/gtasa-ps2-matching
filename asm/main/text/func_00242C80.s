@@ -68,7 +68,7 @@ glabel func_00242C80
     /* 142ED8 00242D58 00000000 */   nop
     /* 142EDC 00242D5C FA43023C */  lui        $v0, (0x43FA0000 >> 16)
     /* 142EE0 00242D60 780780AF */  sw         $zero, %gp_rel(currArea__5CGame)($gp)
-    /* 142EE4 00242D64 5C43060C */  jal        func_00190D70
+    /* 142EE4 00242D64 5C43060C */  jal        Initialise__4CPedFv
     /* 142EE8 00242D68 F80082AF */   sw        $v0, %gp_rel(D_0066B2E8)($gp)
     /* 142EEC 00242D6C 34CE040C */  jal        InitialiseWeapons__7CWeaponFv
     /* 142EF0 00242D70 00000000 */   nop
@@ -86,7 +86,7 @@ glabel func_00242C80
     /* 142F1C 00242D9C 0200222A */  slti       $v0, $s1, 0x2
     /* 142F20 00242DA0 F9FF4014 */  bnez       $v0, .L00242D88
     /* 142F24 00242DA4 BC011026 */   addiu     $s0, $s0, 0x1BC
-    /* 142F28 00242DA8 4C7D0C0C */  jal        func_0031F530
+    /* 142F28 00242DA8 4C7D0C0C */  jal        Init__6CGlassFv
     /* 142F2C 00242DAC 840980A3 */   sb        $zero, %gp_rel(D_0066BB74)($gp)
     /* 142F30 00242DB0 13000424 */  addiu      $a0, $zero, 0x13
     /* 142F34 00242DB4 A00780A3 */  sb         $zero, %gp_rel(D_0066B990)($gp)
@@ -112,7 +112,7 @@ glabel func_00242C80
     /* 142F84 00242E04 00000000 */   nop
     /* 142F88 00242E08 E0F50B0C */  jal        InitHelis__5CHeliFv
     /* 142F8C 00242E0C 00000000 */   nop
-    /* 142F90 00242E10 80830B0C */  jal        func_002E0E00
+    /* 142F90 00242E10 80830B0C */  jal        Init__13CMovingThingsFv
     /* 142F94 00242E14 00000000 */   nop
     /* 142F98 00242E18 D8440B0C */  jal        func_002D1360
     /* 142F9C 00242E1C 00000000 */   nop
@@ -164,7 +164,7 @@ glabel func_00242C80
     /* 143054 00242ED4 7000043C */  lui        $a0, %hi(TheCamera)
     /* 143058 00242ED8 E071080C */  jal        func_0021C780
     /* 14305C 00242EDC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
-    /* 143060 00242EE0 10D40A0C */  jal        func_002B5040
+    /* 143060 00242EE0 10D40A0C */  jal        InitTrains__6CTrainFv
     /* 143064 00242EE4 00000000 */   nop
   .L00242EE8:
     /* 143068 00242EE8 D823090C */  jal        GetPad__4CPadFi

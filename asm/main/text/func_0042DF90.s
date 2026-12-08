@@ -17,8 +17,8 @@ glabel func_0042DF90
     /* 32E120 0042DFA0 2D888000 */  daddu      $s1, $a0, $zero
     /* 32E124 0042DFA4 14002012 */  beqz       $s1, .L0042DFF8
     /* 32E128 0042DFA8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 32E12C 0042DFAC 6600023C */  lui        $v0, %hi(D_00660050)
-    /* 32E130 0042DFB0 50004224 */  addiu      $v0, $v0, %lo(D_00660050)
+    /* 32E12C 0042DFAC 6600023C */  lui        $v0, %hi(__vt__21CTaskComplexLeaveBoat)
+    /* 32E130 0042DFB0 50004224 */  addiu      $v0, $v0, %lo(__vt__21CTaskComplexLeaveBoat)
     /* 32E134 0042DFB4 000022AE */  sw         $v0, 0x0($s1)
     /* 32E138 0042DFB8 0C00248E */  lw         $a0, 0xC($s1)
     /* 32E13C 0042DFBC 05008010 */  beqz       $a0, .L0042DFD4

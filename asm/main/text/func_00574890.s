@@ -16,7 +16,7 @@ glabel func_00574890
     /* 474A1C 0057489C 0400838C */  lw         $v1, 0x4($a0)
     /* 474A20 005748A0 6804638C */  lw         $v1, 0x468($v1)
     /* 474A24 005748A4 C41883AF */  sw         $v1, %gp_rel(D_0066CAB4)($gp)
-    /* 474A28 005748A8 B41885AF */  sw         $a1, %gp_rel(D_0066CAA4)($gp)
+    /* 474A28 005748A8 B41885AF */  sw         $a1, %gp_rel(s_pVehicleAudioSettingsForRadio__21CAEVehicleAudioEntity)($gp)
     /* 474A2C 005748AC 97008380 */  lb         $v1, 0x97($a0)
     /* 474A30 005748B0 01006324 */  addiu      $v1, $v1, 0x1
     /* 474A34 005748B4 0600612C */  sltiu      $at, $v1, 0x6

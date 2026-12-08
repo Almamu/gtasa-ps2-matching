@@ -52,7 +52,7 @@ glabel func_003CC2D0
     /* 2CC4EC 003CC36C 0000428C */  lw         $v0, 0x0($v0)
     /* 2CC4F0 003CC370 09F84000 */  jalr       $v0
     /* 2CC4F4 003CC374 02000524 */   addiu     $a1, $zero, 0x2
-    /* 2CC4F8 003CC378 A8130F0C */  jal        func_003C4EA0
+    /* 2CC4F8 003CC378 A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
     /* 2CC4FC 003CC37C 00000000 */   nop
     /* 2CC500 003CC380 A000A28F */  lw         $v0, 0xA0($sp)
     /* 2CC504 003CC384 B000A58F */  lw         $a1, 0xB0($sp)

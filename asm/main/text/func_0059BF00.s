@@ -86,7 +86,7 @@ glabel func_0059BF00
     /* 49C194 0059C014 643B060C */  jal        Get__5CTextFPCc
     /* 49C198 0059C018 90F38424 */   addiu     $a0, $a0, %lo(TheText)
     /* 49C19C 0059C01C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 49C1A0 0059C020 64A40A0C */  jal        func_002A9190
+    /* 49C1A0 0059C020 64A40A0C */  jal        HelpMessageShown__4CHudFv
     /* 49C1A4 0059C024 2D800000 */   daddu     $s0, $zero, $zero
     /* 49C1A8 0059C028 09004010 */  beqz       $v0, .L0059C050
     /* 49C1AC 0059C02C 2D202002 */   daddu     $a0, $s1, $zero

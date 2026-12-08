@@ -14,7 +14,7 @@ dlabel D_0065F8D0
     /* 55FA60 0065F8E0 70B02B00 */ .word func_002BB070
     /* 55FA64 0065F8E4 80B02B00 */ .word func_002BB080
     /* 55FA68 0065F8E8 40554200 */ .word func_00425540
-    /* 55FA6C 0065F8EC C0FA1F00 */ .word func_001FFAC0
+    /* 55FA6C 0065F8EC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FA70 0065F8F0 50554200 */ .word func_00425550
     /* 55FA74 0065F8F4 20CC3F00 */ .word func_003FCC20
     /* 55FA78 0065F8F8 F0CB4100 */ .word CreateNextSubTask__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFP4CPed

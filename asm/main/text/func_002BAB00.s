@@ -34,8 +34,8 @@ glabel func_002BAB00
     /* 1BACCC 002BAB4C 78EB0A0C */  jal        func_002BADE0
     /* 1BACD0 002BAB50 2B200200 */   sltu      $a0, $zero, $v0
     /* 1BACD4 002BAB54 2800A48F */  lw         $a0, 0x28($sp)
-    /* 1BACD8 002BAB58 7C00023C */  lui        $v0, %hi(D_007C3BF0)
-    /* 1BACDC 002BAB5C F03B4224 */  addiu      $v0, $v0, %lo(D_007C3BF0)
+    /* 1BACD8 002BAB58 7C00023C */  lui        $v0, %hi(aStationCoors__6CTrain)
+    /* 1BACDC 002BAB5C F03B4224 */  addiu      $v0, $v0, %lo(aStationCoors__6CTrain)
     /* 1BACE0 002BAB60 40180400 */  sll        $v1, $a0, 1
     /* 1BACE4 002BAB64 21186400 */  addu       $v1, $v1, $a0
     /* 1BACE8 002BAB68 80180300 */  sll        $v1, $v1, 2

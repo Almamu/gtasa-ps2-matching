@@ -14,7 +14,7 @@ dlabel __vt__31CTaskComplexEvasiveDiveAndGetUp
     /* 560E50 00660CD0 70B02B00 */ .word func_002BB070
     /* 560E54 00660CD4 80B02B00 */ .word func_002BB080
     /* 560E58 00660CD8 F0BF4400 */ .word func_0044BFF0
-    /* 560E5C 00660CDC C0FA1F00 */ .word func_001FFAC0
+    /* 560E5C 00660CDC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560E60 00660CE0 D05B4400 */ .word MakeAbortable__31CTaskComplexEvasiveDiveAndGetUpFP4CPediPC6CEvent
     /* 560E64 00660CE4 20CC3F00 */ .word func_003FCC20
     /* 560E68 00660CE8 505C4400 */ .word func_00445C50

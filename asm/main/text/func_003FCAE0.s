@@ -19,8 +19,8 @@ glabel __dt__11CTaskSimpleFv
     /* 2FCC78 003FCAF8 70E94224 */  addiu      $v0, $v0, %lo(D_0065E970)
     /* 2FCC7C 003FCAFC 04000012 */  beqz       $s0, .L003FCB10
     /* 2FCC80 003FCB00 000002AE */   sw        $v0, 0x0($s0)
-    /* 2FCC84 003FCB04 6600023C */  lui        $v0, %hi(D_0065E9A0)
-    /* 2FCC88 003FCB08 A0E94224 */  addiu      $v0, $v0, %lo(D_0065E9A0)
+    /* 2FCC84 003FCB04 6600023C */  lui        $v0, %hi(__vt__5CTask)
+    /* 2FCC88 003FCB08 A0E94224 */  addiu      $v0, $v0, %lo(__vt__5CTask)
     /* 2FCC8C 003FCB0C 000002AE */  sw         $v0, 0x0($s0)
   .L003FCB10:
     /* 2FCC90 003FCB10 3C140500 */  dsll32     $v0, $a1, 16

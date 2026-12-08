@@ -254,7 +254,7 @@ glabel func_00317150
     /* 217680 00317500 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
     /* 217684 00317504 06004014 */  bnez       $v0, .L00317520
     /* 217688 00317508 21886400 */   addu      $s1, $v1, $a0
-    /* 21768C 0031750C A0530A0C */  jal        func_00294E80
+    /* 21768C 0031750C A0530A0C */  jal        SwitchOff__13CCarGeneratorFv
     /* 217690 00317510 2D202002 */   daddu     $a0, $s1, $zero
     /* 217694 00317514 0E000010 */  b          .L00317550
     /* 217698 00317518 00000000 */   nop
@@ -717,7 +717,7 @@ glabel func_00317150
     /* 217D1C 00317B9C 2D100000 */   daddu     $v0, $zero, $zero
   .L00317BA0:
     /* 217D20 00317BA0 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 217D24 00317BA4 C06B080C */  jal        func_0021AF00
+    /* 217D24 00317BA4 C06B080C */  jal        GetFading__7CCameraFv
     /* 217D28 00317BA8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 217D2C 00317BAC 04004010 */  beqz       $v0, .L00317BC0
     /* 217D30 00317BB0 00000000 */   nop

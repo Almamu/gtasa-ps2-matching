@@ -130,7 +130,7 @@ glabel func_0026F870
     /* 16FB94 0026FA14 54784224 */  addiu      $v0, $v0, %lo(D_007B7854)
     /* 16FB98 0026FA18 E9FF0216 */  bne        $s0, $v0, .L0026F9C0
     /* 16FB9C 0026FA1C 00000000 */   nop
-    /* 16FBA0 0026FA20 74FD0B0C */  jal        func_002FF5D0
+    /* 16FBA0 0026FA20 74FD0B0C */  jal        nullsub_428__Fv
     /* 16FBA4 0026FA24 00000000 */   nop
     /* 16FBA8 0026FA28 E071040C */  jal        func_0011C780
     /* 16FBAC 0026FA2C 00000000 */   nop

@@ -15,7 +15,7 @@ glabel func_002CD470
     /* 1CD5F8 002CD478 EC14838F */  lw         $v1, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 1CD5FC 002CD47C 0C006010 */  beqz       $v1, .L002CD4B0
     /* 1CD600 002CD480 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1CD604 002CD484 68510A0C */  jal        func_002945A0
+    /* 1CD604 002CD484 68510A0C */  jal        GetZoneInfo__9CTheZonesFPC7CVectorPP5CZone
     /* 1CD608 002CD488 00000000 */   nop
     /* 1CD60C 002CD48C 1CD3130C */  jal        func_004F4C70
     /* 1CD610 002CD490 00000000 */   nop

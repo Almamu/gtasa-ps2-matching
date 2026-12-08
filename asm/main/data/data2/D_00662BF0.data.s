@@ -14,7 +14,7 @@ dlabel __vt__23CTaskComplexPartnerChat
     /* 562D80 00662C00 70B02B00 */ .word func_002BB070
     /* 562D84 00662C04 80B02B00 */ .word func_002BB080
     /* 562D88 00662C08 90AD4E00 */ .word func_004EAD90
-    /* 562D8C 00662C0C C0FA1F00 */ .word func_001FFAC0
+    /* 562D8C 00662C0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562D90 00662C10 70AE4E00 */ .word MakeAbortable__23CTaskComplexPartnerChatFP4CPediPC6CEvent
     /* 562D94 00662C14 20CC3F00 */ .word func_003FCC20
     /* 562D98 00662C18 808C4E00 */ .word func_004E8C80

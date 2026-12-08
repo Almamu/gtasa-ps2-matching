@@ -14,7 +14,7 @@ dlabel __vt__16CTaskSimpleGetUp
     /* 562770 006625F0 90FA1F00 */ .word func_001FFA90
     /* 562774 006625F4 A0FA1F00 */ .word func_001FFAA0
     /* 562778 006625F8 80E24C00 */ .word func_004CE280
-    /* 56277C 006625FC C0FA1F00 */ .word func_001FFAC0
+    /* 56277C 006625FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562780 00662600 20274C00 */ .word func_004C2720
     /* 562784 00662604 C0294C00 */ .word ProcessPed__16CTaskSimpleGetUpFP4CPed
     /* 562788 00662608 B0FA1F00 */ .word func_001FFAB0

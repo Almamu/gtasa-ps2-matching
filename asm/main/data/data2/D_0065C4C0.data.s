@@ -54,7 +54,7 @@ dlabel __vt__6CTrain
     /* 55C6F0 0065C570 00231600 */ .word func_00162300
     /* 55C6F4 0065C574 10231600 */ .word func_00162310
     /* 55C6F8 0065C578 C0E01200 */ .word func_0012E0C0
-    /* 55C6FC 0065C57C A0A02B00 */ .word func_002BA0A0
+    /* 55C6FC 0065C57C A0A02B00 */ .word IsRoomForPedToLeaveCar__6CTrainFUiP7CVector
     /* 55C700 0065C580 50661700 */ .word func_00176650
     /* 55C704 0065C584 20DD1300 */ .word func_0013DD20
     /* 55C708 0065C588 30231600 */ .word func_00162330
@@ -72,7 +72,7 @@ dlabel __vt__6CTrain
     /* 55C738 0065C5B8 F0851700 */ .word func_001785F0
     /* 55C73C 0065C5BC D0A11500 */ .word func_0015A1D0
     /* 55C740 0065C5C0 E0231600 */ .word func_001623E0
-    /* 55C744 0065C5C4 30901700 */ .word func_00179030
+    /* 55C744 0065C5C4 30901700 */ .word FindWheelWidth__8CVehicleFb
     /* 55C748 0065C5C8 404F8900 */ .word 0x00894F40
     /* 55C74C 0065C5CC 30508900 */ .word 0x00895030
 enddlabel __vt__6CTrain

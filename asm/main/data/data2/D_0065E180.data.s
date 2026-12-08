@@ -17,7 +17,7 @@ dlabel __vt__17CEventChatPartner
     /* 55E31C 0065E19C 80663E00 */ .word func_003E6680
     /* 55E320 0065E1A0 A0F31300 */ .word func_0013F3A0
     /* 55E324 0065E1A4 B0F31300 */ .word func_0013F3B0
-    /* 55E328 0065E1A8 C0F31300 */ .word func_0013F3C0
+    /* 55E328 0065E1A8 C0F31300 */ .word nullsub_479__Fv
     /* 55E32C 0065E1AC B0821A00 */ .word func_001A82B0
     /* 55E330 0065E1B0 C0821A00 */ .word func_001A82C0
     /* 55E334 0065E1B4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

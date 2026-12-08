@@ -42,7 +42,7 @@ glabel func_00574920
     /* 474B0C 0057498C 00000000 */  nop
   jlabel .L00574990
     /* 474B10 00574990 C41880AF */  sw         $zero, %gp_rel(D_0066CAB4)($gp)
-    /* 474B14 00574994 B41880AF */  sw         $zero, %gp_rel(D_0066CAA4)($gp)
+    /* 474B14 00574994 B41880AF */  sw         $zero, %gp_rel(s_pVehicleAudioSettingsForRadio__21CAEVehicleAudioEntity)($gp)
     /* 474B18 00574998 0000BFDF */  ld         $ra, 0x0($sp)
     /* 474B1C 0057499C 0800E003 */  jr         $ra
     /* 474B20 005749A0 1000BD27 */   addiu     $sp, $sp, 0x10

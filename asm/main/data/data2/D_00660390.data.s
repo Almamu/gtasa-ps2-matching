@@ -17,7 +17,7 @@ dlabel D_00660390
     /* 56052C 006603AC E03F4300 */ .word func_00433FE0
     /* 560530 006603B0 109A3E00 */ .word AffectsPedGroup__35CEventLeaderQuitEnteringCarAsDriverCFP9CPedGroup
     /* 560534 006603B4 B0F31300 */ .word func_0013F3B0
-    /* 560538 006603B8 C0F31300 */ .word func_0013F3C0
+    /* 560538 006603B8 C0F31300 */ .word nullsub_479__Fv
     /* 56053C 006603BC B0821A00 */ .word func_001A82B0
     /* 560540 006603C0 C0821A00 */ .word func_001A82C0
     /* 560544 006603C4 609A3E00 */ .word func_003E9A60

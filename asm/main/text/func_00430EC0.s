@@ -115,7 +115,7 @@ glabel func_00430EC0
     /* 3311C4 00431044 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 3311C8 00431048 03006014 */  bnez       $v1, .L00431058
     /* 3311CC 0043104C 00000000 */   nop
-    /* 3311D0 00431050 50C1100C */  jal        func_00430540
+    /* 3311D0 00431050 50C1100C */  jal        StopBopping__19CTaskSimpleCarDriveFv
     /* 3311D4 00431054 2D204002 */   daddu     $a0, $s2, $zero
   .L00431058:
     /* 3311D8 00431058 5000BFDF */  ld         $ra, 0x50($sp)

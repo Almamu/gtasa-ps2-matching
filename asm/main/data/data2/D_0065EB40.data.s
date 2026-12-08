@@ -14,7 +14,7 @@ dlabel __vt__39CTaskSimpleSetCharIgnoreWeaponRangeFlag
     /* 55ECD0 0065EB50 90FA1F00 */ .word func_001FFA90
     /* 55ECD4 0065EB54 A0FA1F00 */ .word func_001FFAA0
     /* 55ECD8 0065EB58 406F4100 */ .word func_00416F40
-    /* 55ECDC 0065EB5C C0FA1F00 */ .word func_001FFAC0
+    /* 55ECDC 0065EB5C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55ECE0 0065EB60 506F4100 */ .word func_00416F50
     /* 55ECE4 0065EB64 C0644100 */ .word ProcessPed__39CTaskSimpleSetCharIgnoreWeaponRangeFlagFP4CPed
     /* 55ECE8 0065EB68 B0FA1F00 */ .word func_001FFAB0

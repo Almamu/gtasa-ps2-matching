@@ -724,7 +724,7 @@ glabel func_00427710
     /* 3282D8 00428158 2D284000 */   daddu     $a1, $v0, $zero
     /* 3282DC 0042815C 0C00258E */  lw         $a1, 0xC($s1)
     /* 3282E0 00428160 1400268E */  lw         $a2, 0x14($s1)
-    /* 3282E4 00428164 28F0100C */  jal        func_0043C0A0
+    /* 3282E4 00428164 28F0100C */  jal        __ct__41CTaskComplexCarSlowBeDraggedOutAndStandUpFP8CVehiclei
     /* 3282E8 00428168 2D204000 */   daddu     $a0, $v0, $zero
     /* 3282EC 0042816C 2D284000 */  daddu      $a1, $v0, $zero
   .L00428170:

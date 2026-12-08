@@ -54,7 +54,7 @@ glabel func_00658B60
     /* 558D80 00658C00 90508424 */  addiu      $a0, $a0, %lo(D_006F5090)
     /* 558D84 00658C04 080040AC */  sw         $zero, 0x8($v0)
     /* 558D88 00658C08 100060A0 */  sb         $zero, 0x10($v1)
-    /* 558D8C 00658C0C CC3F130C */  jal        func_004CFF30
+    /* 558D8C 00658C0C CC3F130C */  jal        __ct__17CScriptsForBrainsFv
     /* 558D90 00658C10 100040AC */   sw        $zero, 0x10($v0)
     /* 558D94 00658C14 7000043C */  lui        $a0, %hi(ScriptSphereArray__11CTheScripts)
     /* 558D98 00658C18 2000053C */  lui        $a1, %hi(func_001FFCC0)

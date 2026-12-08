@@ -14,7 +14,7 @@ dlabel __vt__32CTaskComplexObserveTrafficLights
     /* 55FAA0 0065F920 70B02B00 */ .word func_002BB070
     /* 55FAA4 0065F924 80B02B00 */ .word func_002BB080
     /* 55FAA8 0065F928 E0554200 */ .word func_004255E0
-    /* 55FAAC 0065F92C C0FA1F00 */ .word func_001FFAC0
+    /* 55FAAC 0065F92C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55FAB0 0065F930 E0C84100 */ .word func_0041C8E0
     /* 55FAB4 0065F934 20CC3F00 */ .word func_003FCC20
     /* 55FAB8 0065F938 F0C84100 */ .word func_0041C8F0

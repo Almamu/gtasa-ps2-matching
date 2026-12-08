@@ -12,7 +12,7 @@ nonmatching func_002A9040, 0x148
 glabel func_002A9040
     /* 1A91C0 002A9040 1C0B80AF */  sw         $zero, %gp_rel(D_0066BD0C)($gp)
     /* 1A91C4 002A9044 2D480000 */  daddu      $t1, $zero, $zero
-    /* 1A91C8 002A9048 100B80AF */  sw         $zero, %gp_rel(D_0066BD00)($gp)
+    /* 1A91C8 002A9048 100B80AF */  sw         $zero, %gp_rel(m_pZoneName__4CHud)($gp)
     /* 1A91CC 002A904C 240B80AF */  sw         $zero, %gp_rel(m_ZoneState__4CHud)($gp)
     /* 1A91D0 002A9050 7C00083C */  lui        $t0, %hi(D_007C3090)
     /* 1A91D4 002A9054 7C00073C */  lui        $a3, %hi(D_007C3190)
@@ -38,12 +38,12 @@ glabel func_002A9040
     /* 1A9220 002A90A0 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 1A9224 002A90A4 2C0B80AF */  sw         $zero, %gp_rel(D_0066BD1C)($gp)
     /* 1A9228 002A90A8 480B83AF */  sw         $v1, %gp_rel(D_0066BD38)($gp)
-    /* 1A922C 002A90AC 300B80AF */  sw         $zero, %gp_rel(D_0066BD20)($gp)
+    /* 1A922C 002A90AC 300B80AF */  sw         $zero, %gp_rel(m_HelpMessageState__4CHud)($gp)
     /* 1A9230 002A90B0 340B80A3 */  sb         $zero, %gp_rel(D_0066BD24)($gp)
     /* 1A9234 002A90B4 380B80A7 */  sh         $zero, %gp_rel(D_0066BD28)($gp)
     /* 1A9238 002A90B8 400B80AF */  sw         $zero, %gp_rel(D_0066BD30)($gp)
     /* 1A923C 002A90BC 440B80A3 */  sb         $zero, %gp_rel(D_0066BD34)($gp)
-    /* 1A9240 002A90C0 580B80AF */  sw         $zero, %gp_rel(D_0066BD48)($gp)
+    /* 1A9240 002A90C0 580B80AF */  sw         $zero, %gp_rel(m_pVehicleName__4CHud)($gp)
     /* 1A9244 002A90C4 6C0B80AF */  sw         $zero, %gp_rel(D_0066BD5C)($gp)
     /* 1A9248 002A90C8 600B80AF */  sw         $zero, %gp_rel(D_0066BD50)($gp)
     /* 1A924C 002A90CC 640B80AF */  sw         $zero, %gp_rel(D_0066BD54)($gp)

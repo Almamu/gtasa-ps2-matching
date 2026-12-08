@@ -52,7 +52,7 @@ glabel func_003F9DB0
     /* 2F9FCC 003F9E4C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F9FD0 003F9E50 59008010 */  beqz       $a0, .L003F9FB8
     /* 2F9FD4 003F9E54 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2F9FD8 003F9E58 0838120C */  jal        func_0048E020
+    /* 2F9FD8 003F9E58 0838120C */  jal        AssociateWithEvent__26CPedScriptedTaskRecordDataFP19CEventScriptCommand
     /* 2F9FDC 003F9E5C 00000000 */   nop
     /* 2F9FE0 003F9E60 56000010 */  b          .L003F9FBC
     /* 2F9FE4 003F9E64 3000BFDF */   ld        $ra, 0x30($sp)
@@ -115,7 +115,7 @@ glabel func_003F9DB0
     /* 2FA0C0 003F9F40 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA0C4 003F9F44 1C008010 */  beqz       $a0, .L003F9FB8
     /* 2FA0C8 003F9F48 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2FA0CC 003F9F4C 0838120C */  jal        func_0048E020
+    /* 2FA0CC 003F9F4C 0838120C */  jal        AssociateWithEvent__26CPedScriptedTaskRecordDataFP19CEventScriptCommand
     /* 2FA0D0 003F9F50 00000000 */   nop
     /* 2FA0D4 003F9F54 18000010 */  b          .L003F9FB8
     /* 2FA0D8 003F9F58 00000000 */   nop

@@ -36,8 +36,8 @@ glabel func_004EDAD0
     /* 3EDCAC 004EDB2C 040041E5 */  swc1       $f1, 0x4($t2)
     /* 3EDCB0 004EDB30 BCA2130C */  jal        __ct__19CTaskComplexPartnerFPcP4CPedUcfUci7CVector
     /* 3EDCB4 004EDB34 080040E5 */   swc1      $f0, 0x8($t2)
-    /* 3EDCB8 004EDB38 6600023C */  lui        $v0, %hi(D_00662C30)
-    /* 3EDCBC 004EDB3C 302C4224 */  addiu      $v0, $v0, %lo(D_00662C30)
+    /* 3EDCB8 004EDB38 6600023C */  lui        $v0, %hi(__vt__24CTaskComplexPartnerGreet)
+    /* 3EDCBC 004EDB3C 302C4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskComplexPartnerGreet)
     /* 3EDCC0 004EDB40 000022AE */  sw         $v0, 0x0($s1)
     /* 3EDCC4 004EDB44 740030AE */  sw         $s0, 0x74($s1)
     /* 3EDCC8 004EDB48 0000398E */  lw         $t9, 0x0($s1)

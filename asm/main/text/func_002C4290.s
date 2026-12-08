@@ -120,11 +120,11 @@ glabel func_002C4290
     /* 1C459C 002C441C 20BD8293 */  lbu        $v0, %gp_rel(D_00666F10)($gp)
     /* 1C45A0 002C4420 13004010 */  beqz       $v0, .L002C4470
     /* 1C45A4 002C4424 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1C45A8 002C4428 68510A0C */  jal        func_002945A0
+    /* 1C45A8 002C4428 68510A0C */  jal        GetZoneInfo__9CTheZonesFPC7CVectorPP5CZone
     /* 1C45AC 002C442C 2D280000 */   daddu     $a1, $zero, $zero
     /* 1C45B0 002C4430 2D804000 */  daddu      $s0, $v0, $zero
     /* 1C45B4 002C4434 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 1C45B8 002C4438 68510A0C */  jal        func_002945A0
+    /* 1C45B8 002C4438 68510A0C */  jal        GetZoneInfo__9CTheZonesFPC7CVectorPP5CZone
     /* 1C45BC 002C443C 2D280000 */   daddu     $a1, $zero, $zero
     /* 1C45C0 002C4440 0B000212 */  beq        $s0, $v0, .L002C4470
     /* 1C45C4 002C4444 00000000 */   nop

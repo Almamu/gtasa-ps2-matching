@@ -191,7 +191,7 @@ glabel func_00264BC0
   .L00264E58:
     /* 164FD8 00264E58 7A45023C */  lui        $v0, (0x457A0000 >> 16)
     /* 164FDC 00264E5C 00608244 */  mtc1       $v0, $f12
-    /* 164FE0 00264E60 44C0040C */  jal        func_00130110
+    /* 164FE0 00264E60 44C0040C */  jal        RemoveAllExplosionsInArea__10CExplosionF7CVectorf
     /* 164FE4 00264E64 00000000 */   nop
     /* 164FE8 00264E68 BCCA040C */  jal        RemoveAllProjectiles__15CProjectileInfoFv
     /* 164FEC 00264E6C 00000000 */   nop

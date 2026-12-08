@@ -186,7 +186,7 @@ glabel func_003F3CB0
     /* 2F40C0 003F3F40 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F40C4 003F3F44 04008010 */  beqz       $a0, .L003F3F58
     /* 2F40C8 003F3F48 00000000 */   nop
-    /* 2F40CC 003F3F4C 642B110C */  jal        func_0044AD90
+    /* 2F40CC 003F3F4C 642B110C */  jal        __ct__27CTaskComplexMoveBackAndJumpFv
     /* 2F40D0 003F3F50 00000000 */   nop
     /* 2F40D4 003F3F54 2D204000 */  daddu      $a0, $v0, $zero
   .L003F3F58:
@@ -530,7 +530,7 @@ glabel func_003F3CB0
     /* 2F4590 003F4410 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F4594 003F4414 04008010 */  beqz       $a0, .L003F4428
     /* 2F4598 003F4418 00000000 */   nop
-    /* 2F459C 003F441C 4814110C */  jal        func_00445120
+    /* 2F459C 003F441C 4814110C */  jal        __ct__18CTaskSimpleHitHeadFv
     /* 2F45A0 003F4420 00000000 */   nop
     /* 2F45A4 003F4424 2D204000 */  daddu      $a0, $v0, $zero
   .L003F4428:

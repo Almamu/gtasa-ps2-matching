@@ -28,7 +28,7 @@ glabel CheckForStatsMessage__6CStatsFv
     /* 1D6C7C 002D6AFC 8C0F8393 */  lbu        $v1, %gp_rel(D_0066C17C)($gp)
     /* 1D6C80 002D6B00 62006014 */  bnez       $v1, .L002D6C8C
     /* 1D6C84 002D6B04 00000000 */   nop
-    /* 1D6C88 002D6B08 64A40A0C */  jal        func_002A9190
+    /* 1D6C88 002D6B08 64A40A0C */  jal        HelpMessageShown__4CHudFv
     /* 1D6C8C 002D6B0C 00000000 */   nop
     /* 1D6C90 002D6B10 5E004014 */  bnez       $v0, .L002D6C8C
     /* 1D6C94 002D6B14 00000000 */   nop

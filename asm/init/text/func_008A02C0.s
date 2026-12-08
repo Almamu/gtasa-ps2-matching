@@ -54,9 +54,9 @@ glabel func_008A02C0
     /* 129DC 008A035C 00000000 */  nop
   .L008A0360:
     /* 129E0 008A0360 0400058E */  lw         $a1, 0x4($s0)
-    /* 129E4 008A0364 8900043C */  lui        $a0, %hi(D_0088D270)
+    /* 129E4 008A0364 8900043C */  lui        $a0, %hi(AEAmbienceTrackManager)
     /* 129E8 008A0368 4084220C */  jal        func_008A1100
-    /* 129EC 008A036C 70D28424 */   addiu     $a0, $a0, %lo(D_0088D270)
+    /* 129EC 008A036C 70D28424 */   addiu     $a0, $a0, %lo(AEAmbienceTrackManager)
     /* 129F0 008A0370 FF004230 */  andi       $v0, $v0, 0xFF
     /* 129F4 008A0374 04004014 */  bnez       $v0, .L008A0388
     /* 129F8 008A0378 00000000 */   nop

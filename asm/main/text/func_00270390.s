@@ -17,7 +17,7 @@ glabel func_00270390
     /* 170520 002703A0 00000000 */   nop
     /* 170524 002703A4 9846040C */  jal        func_00111A60
     /* 170528 002703A8 00000000 */   nop
-    /* 17052C 002703AC 9046040C */  jal        func_00111A40
+    /* 17052C 002703AC 9046040C */  jal        DeActivateDirectional__Fv
     /* 170530 002703B0 00000000 */   nop
     /* 170534 002703B4 F8900A0C */  jal        RemoveLightsAffectingObject__12CPointLightsFv
     /* 170538 002703B8 00000000 */   nop

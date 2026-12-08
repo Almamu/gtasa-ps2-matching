@@ -14,7 +14,7 @@ dlabel __vt__20CTaskInteriorUseInfo
     /* 5622C0 00662140 70B02B00 */ .word func_002BB070
     /* 5622C4 00662144 80B02B00 */ .word func_002BB080
     /* 5622C8 00662148 B04F4B00 */ .word func_004B4FB0
-    /* 5622CC 0066214C C0FA1F00 */ .word func_001FFAC0
+    /* 5622CC 0066214C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5622D0 00662150 C02B4B00 */ .word func_004B2BC0
     /* 5622D4 00662154 20CC3F00 */ .word func_003FCC20
     /* 5622D8 00662158 F02B4B00 */ .word func_004B2BF0

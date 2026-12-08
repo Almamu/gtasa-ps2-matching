@@ -1272,12 +1272,12 @@ glabel func_00599E90
     /* 49B244 0059B0C4 B0E0228C */  lw         $v0, %lo(D_006FE0B0)($at)
     /* 49B248 0059B0C8 05004010 */  beqz       $v0, .L0059B0E0
     /* 49B24C 0059B0CC 00000000 */   nop
-    /* 49B250 0059B0D0 2C84150C */  jal        func_005610B0
+    /* 49B250 0059B0D0 2C84150C */  jal        DisableAllPedSpeech__23CAEPedSpeechAudioEntityFv
     /* 49B254 0059B0D4 00000000 */   nop
     /* 49B258 0059B0D8 03000010 */  b          .L0059B0E8
     /* 49B25C 0059B0DC 00000000 */   nop
   .L0059B0E0:
-    /* 49B260 0059B0E0 3084150C */  jal        func_005610C0
+    /* 49B260 0059B0E0 3084150C */  jal        EnableAllPedSpeech__23CAEPedSpeechAudioEntityFv
     /* 49B264 0059B0E4 00000000 */   nop
   .L0059B0E8:
     /* 49B268 0059B0E8 7B030010 */  b          .L0059BED8

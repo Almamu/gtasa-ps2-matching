@@ -14,7 +14,7 @@ dlabel __vt__15CTaskSimpleSwim
     /* 561810 00661690 90FA1F00 */ .word func_001FFA90
     /* 561814 00661694 A0FA1F00 */ .word func_001FFAA0
     /* 561818 00661698 C0AC4600 */ .word func_0046ACC0
-    /* 56181C 0066169C C0FA1F00 */ .word func_001FFAC0
+    /* 56181C 0066169C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561820 006616A0 A0794600 */ .word func_004679A0
     /* 561824 006616A4 C07A4600 */ .word func_00467AC0
     /* 561828 006616A8 B0FA1F00 */ .word func_001FFAB0

@@ -14,7 +14,7 @@ dlabel __vt__23CTaskInteriorShopKeeper
     /* 562340 006621C0 70B02B00 */ .word func_002BB070
     /* 562344 006621C4 80B02B00 */ .word func_002BB080
     /* 562348 006621C8 D04F4B00 */ .word func_004B4FD0
-    /* 56234C 006621CC C0FA1F00 */ .word func_001FFAC0
+    /* 56234C 006621CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562350 006621D0 C0F71900 */ .word func_0019F7C0
     /* 562354 006621D4 20CC3F00 */ .word func_003FCC20
     /* 562358 006621D8 A0234B00 */ .word func_004B23A0

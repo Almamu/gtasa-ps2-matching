@@ -63,7 +63,7 @@ glabel StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 19D638 0029D4B8 CC05828E */  lw         $v0, 0x5CC($s4)
     /* 19D63C 0029D4BC 08004014 */  bnez       $v0, .L0029D4E0
     /* 19D640 0029D4C0 00000000 */   nop
-    /* 19D644 0029D4C4 B889050C */  jal        func_001626E0
+    /* 19D644 0029D4C4 B889050C */  jal        GetEngineStatus__14CDamageManagerCFv
     /* 19D648 0029D4C8 E0058426 */   addiu     $a0, $s4, 0x5E0
     /* 19D64C 0029D4CC E100422C */  sltiu      $v0, $v0, 0xE1
     /* 19D650 0029D4D0 03004014 */  bnez       $v0, .L0029D4E0

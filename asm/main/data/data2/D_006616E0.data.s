@@ -14,7 +14,7 @@ dlabel __vt__20CTaskComplexCopInCar
     /* 561870 006616F0 70B02B00 */ .word func_002BB070
     /* 561874 006616F4 80B02B00 */ .word func_002BB080
     /* 561878 006616F8 50174700 */ .word func_00471750
-    /* 56187C 006616FC C0FA1F00 */ .word func_001FFAC0
+    /* 56187C 006616FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561880 00661700 C0044700 */ .word MakeAbortable__20CTaskComplexCopInCarFP4CPediPC6CEvent
     /* 561884 00661704 20CC3F00 */ .word func_003FCC20
     /* 561888 00661708 50064700 */ .word func_00470650

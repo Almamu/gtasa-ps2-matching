@@ -82,7 +82,7 @@ glabel func_0088E880
     /* 100C 0088E98C 901DA524 */  addiu      $a1, $a1, %lo(D_008A1D90)
     /* 1010 0088E990 B419090C */  jal        func_002466D0
     /* 1014 0088E994 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1018 0088E998 18350B0C */  jal        func_002CD460
+    /* 1018 0088E998 18350B0C */  jal        EmptyStreamingFunction0__Fv
     /* 101C 0088E99C 00000000 */   nop
     /* 1020 0088E9A0 3C210B0C */  jal        func_002C84F0
     /* 1024 0088E9A4 00000000 */   nop
@@ -116,7 +116,7 @@ glabel func_0088E880
     /* 1094 0088EA14 181EA524 */  addiu      $a1, $a1, %lo(D_008A1E18)
     /* 1098 0088EA18 B419090C */  jal        func_002466D0
     /* 109C 0088EA1C 2D300000 */   daddu     $a2, $zero, $zero
-    /* 10A0 0088EA20 5C43060C */  jal        func_00190D70
+    /* 10A0 0088EA20 5C43060C */  jal        Initialise__4CPedFv
     /* 10A4 0088EA24 00000000 */   nop
     /* 10A8 0088EA28 5CBD090C */  jal        func_0026F570
     /* 10AC 0088EA2C 00000000 */   nop
@@ -160,7 +160,7 @@ glabel func_0088E880
     /* 1144 0088EAC4 00000000 */   nop
     /* 1148 0088EAC8 CC3F0B0C */  jal        func_002CFF30
     /* 114C 0088EACC 00000000 */   nop
-    /* 1150 0088EAD0 4C7D0C0C */  jal        func_0031F530
+    /* 1150 0088EAD0 4C7D0C0C */  jal        Init__6CGlassFv
     /* 1154 0088EAD4 00000000 */   nop
     /* 1158 0088EAD8 2C8B0B0C */  jal        Init_AfterRestart__8CGaragesFv
     /* 115C 0088EADC 00000000 */   nop
@@ -194,7 +194,7 @@ glabel func_0088E880
     /* 11CC 0088EB4C 2D280000 */  daddu      $a1, $zero, $zero
     /* 11D0 0088EB50 B419090C */  jal        func_002466D0
     /* 11D4 0088EB54 2D300000 */   daddu     $a2, $zero, $zero
-    /* 11D8 0088EB58 80830B0C */  jal        func_002E0E00
+    /* 11D8 0088EB58 80830B0C */  jal        Init__13CMovingThingsFv
     /* 11DC 0088EB5C 00000000 */   nop
     /* 11E0 0088EB60 D8440B0C */  jal        func_002D1360
     /* 11E4 0088EB64 00000000 */   nop

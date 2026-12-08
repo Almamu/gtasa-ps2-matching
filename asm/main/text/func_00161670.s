@@ -117,8 +117,8 @@ glabel func_00161670
     /* 61980 00161800 6C00A0AF */  sw         $zero, 0x6C($sp)
     /* 61984 00161804 6C00B427 */  addiu      $s4, $sp, 0x6C
     /* 61988 00161808 F405048E */  lw         $a0, 0x5F4($s0)
-    /* 6198C 0016180C 1600053C */  lui        $a1, %hi(func_0015ECD0)
-    /* 61990 00161810 D0ECA524 */  addiu      $a1, $a1, %lo(func_0015ECD0)
+    /* 6198C 0016180C 1600053C */  lui        $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
+    /* 61990 00161810 D0ECA524 */  addiu      $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 61994 00161814 42FC0C0C */  jal        RwFrameForAllObjects
     /* 61998 00161818 2D308002 */   daddu     $a2, $s4, $zero
     /* 6199C 0016181C 6C00A38F */  lw         $v1, 0x6C($sp)
@@ -335,11 +335,11 @@ glabel func_00161670
     /* 61CCC 00161B4C E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 61CD0 00161B50 380040E4 */   swc1      $f0, 0x38($v0)
     /* 61CD4 00161B54 6C00A0AF */  sw         $zero, 0x6C($sp)
-    /* 61CD8 00161B58 1600053C */  lui        $a1, %hi(func_0015ECD0)
+    /* 61CD8 00161B58 1600053C */  lui        $a1, %hi(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 61CDC 00161B5C F405048E */  lw         $a0, 0x5F4($s0)
     /* 61CE0 00161B60 2D308002 */  daddu      $a2, $s4, $zero
     /* 61CE4 00161B64 42FC0C0C */  jal        RwFrameForAllObjects
-    /* 61CE8 00161B68 D0ECA524 */   addiu     $a1, $a1, %lo(func_0015ECD0)
+    /* 61CE8 00161B68 D0ECA524 */   addiu     $a1, $a1, %lo(GetCurrentAtomicObjectCB__FP8RwObjectPv)
     /* 61CEC 00161B6C 6C00A38F */  lw         $v1, 0x6C($sp)
     /* 61CF0 00161B70 03006010 */  beqz       $v1, .L00161B80
     /* 61CF4 00161B74 00000000 */   nop

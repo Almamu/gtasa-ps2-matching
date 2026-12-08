@@ -17,7 +17,7 @@ dlabel __vt__23CEventCopCarBeingStolen
     /* 55DD7C 0065DBFC F0A43E00 */ .word func_003EA4F0
     /* 55DD80 0065DC00 A0F31300 */ .word func_0013F3A0
     /* 55DD84 0065DC04 B0F31300 */ .word func_0013F3B0
-    /* 55DD88 0065DC08 C0F31300 */ .word func_0013F3C0
+    /* 55DD88 0065DC08 C0F31300 */ .word nullsub_479__Fv
     /* 55DD8C 0065DC0C B0821A00 */ .word func_001A82B0
     /* 55DD90 0065DC10 C0821A00 */ .word func_001A82C0
     /* 55DD94 0065DC14 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

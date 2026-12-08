@@ -17,7 +17,7 @@ dlabel __vt__15CEventHealthLow
     /* 561E3C 00661CBC 20983E00 */ .word func_003E9820
     /* 561E40 00661CC0 A0F31300 */ .word func_0013F3A0
     /* 561E44 00661CC4 B0F31300 */ .word func_0013F3B0
-    /* 561E48 00661CC8 C0F31300 */ .word func_0013F3C0
+    /* 561E48 00661CC8 C0F31300 */ .word nullsub_479__Fv
     /* 561E4C 00661CCC 90F31300 */ .word func_0013F390
     /* 561E50 00661CD0 C0821A00 */ .word func_001A82C0
     /* 561E54 00661CD4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

@@ -14,7 +14,7 @@ dlabel D_0065F650
     /* 55F7E0 0065F660 70B02B00 */ .word func_002BB070
     /* 55F7E4 0065F664 80B02B00 */ .word func_002BB080
     /* 55F7E8 0065F668 F04E4200 */ .word func_00424EF0
-    /* 55F7EC 0065F66C C0FA1F00 */ .word func_001FFAC0
+    /* 55F7EC 0065F66C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F7F0 0065F670 C0F71900 */ .word func_0019F7C0
     /* 55F7F4 0065F674 20CC3F00 */ .word func_003FCC20
     /* 55F7F8 0065F678 E0EC4100 */ .word CreateNextSubTask__29CTaskComplexWaitForDryWeatherFP4CPed

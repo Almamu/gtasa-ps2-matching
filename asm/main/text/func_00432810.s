@@ -17,9 +17,9 @@ glabel func_00432810
     /* 3329A0 00432820 2D888000 */  daddu      $s1, $a0, $zero
     /* 3329A4 00432824 0C002012 */  beqz       $s1, .L00432858
     /* 3329A8 00432828 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3329AC 0043282C 6600023C */  lui        $v0, %hi(D_0065FD60)
+    /* 3329AC 0043282C 6600023C */  lui        $v0, %hi(__vt__31CTaskComplexEnterAnyCarAsDriver)
     /* 3329B0 00432830 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3329B4 00432834 60FD4224 */  addiu      $v0, $v0, %lo(D_0065FD60)
+    /* 3329B4 00432834 60FD4224 */  addiu      $v0, $v0, %lo(__vt__31CTaskComplexEnterAnyCarAsDriver)
     /* 3329B8 00432838 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 3329BC 0043283C 000022AE */   sw        $v0, 0x0($s1)
     /* 3329C0 00432840 3C141000 */  dsll32     $v0, $s0, 16

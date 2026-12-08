@@ -14,7 +14,7 @@ dlabel __vt__29CTaskComplexGoToPointShooting
     /* 561640 006614C0 70B02B00 */ .word func_002BB070
     /* 561644 006614C4 80B02B00 */ .word func_002BB080
     /* 561648 006614C8 50E24500 */ .word func_0045E250
-    /* 56164C 006614CC C0FA1F00 */ .word func_001FFAC0
+    /* 56164C 006614CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561650 006614D0 C0F71900 */ .word func_0019F7C0
     /* 561654 006614D4 20CC3F00 */ .word func_003FCC20
     /* 561658 006614D8 10164500 */ .word func_00451610

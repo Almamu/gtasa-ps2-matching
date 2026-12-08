@@ -14,7 +14,7 @@ dlabel __vt__17CTaskSimpleAbseil
     /* 560FA0 00660E20 90FA1F00 */ .word func_001FFA90
     /* 560FA4 00660E24 A0FA1F00 */ .word func_001FFAA0
     /* 560FA8 00660E28 20DE3B00 */ .word func_003BDE20
-    /* 560FAC 00660E2C C0FA1F00 */ .word func_001FFAC0
+    /* 560FAC 00660E2C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560FB0 00660E30 10CF3F00 */ .word func_003FCF10
     /* 560FB4 00660E34 00D33F00 */ .word ProcessPed__18CTaskSimpleRunAnimFP4CPed
     /* 560FB8 00660E38 B0FA1F00 */ .word func_001FFAB0

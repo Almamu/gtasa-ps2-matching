@@ -23,11 +23,11 @@ glabel func_00108360
     /* 8508 00108388 8006040C */  jal        __nwa__FUi
     /* 850C 0010838C 10004424 */   addiu     $a0, $v0, 0x10
     /* 8510 00108390 1100053C */  lui        $a1, %hi(__ct__20CAnimBlendAssocGroupFv)
-    /* 8514 00108394 1100063C */  lui        $a2, %hi(func_0010B0C0)
+    /* 8514 00108394 1100063C */  lui        $a2, %hi(__dt__20CAnimBlendAssocGroupFv)
     /* 8518 00108398 2D400002 */  daddu      $t0, $s0, $zero
     /* 851C 0010839C 2D204000 */  daddu      $a0, $v0, $zero
     /* 8520 001083A0 A0B0A524 */  addiu      $a1, $a1, %lo(__ct__20CAnimBlendAssocGroupFv)
-    /* 8524 001083A4 C0B0C624 */  addiu      $a2, $a2, %lo(func_0010B0C0)
+    /* 8524 001083A4 C0B0C624 */  addiu      $a2, $a2, %lo(__dt__20CAnimBlendAssocGroupFv)
     /* 8528 001083A8 6459150C */  jal        func_00556590
     /* 852C 001083AC 14000724 */   addiu     $a3, $zero, 0x14
     /* 8530 001083B0 B421040C */  jal        func_001086D0

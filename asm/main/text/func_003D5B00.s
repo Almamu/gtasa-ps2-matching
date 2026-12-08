@@ -14,7 +14,7 @@ glabel func_003D5B00
     /* 2D5C84 003D5B04 80180500 */  sll        $v1, $a1, 2
     /* 2D5C88 003D5B08 21104300 */  addu       $v0, $v0, $v1
     /* 2D5C8C 003D5B0C 0000448C */  lw         $a0, 0x0($v0)
-    /* 2D5C90 003D5B10 38540F08 */  j          func_003D50E0
+    /* 2D5C90 003D5B10 38540F08 */  j          Enable__8FxPrim_cFUc
     /* 2D5C94 003D5B14 2D28C000 */   daddu     $a1, $a2, $zero
 endlabel func_003D5B00
     /* 2D5C98 003D5B18 00000000 */  nop

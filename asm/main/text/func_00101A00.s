@@ -129,7 +129,7 @@ glabel __nwa__FUi
     /* 1D2C 00101BAC 000062AC */  sw         $v0, 0x0($v1)
   .L00101BB0:
     /* 1D30 00101BB0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1D34 00101BB4 F036040C */  jal        func_0010DBC0
+    /* 1D34 00101BB4 F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi
     /* 1D38 00101BB8 2D280000 */   daddu     $a1, $zero, $zero
     /* 1D3C 00101BBC 9000040C */  jal        func_00100240
     /* 1D40 00101BC0 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)

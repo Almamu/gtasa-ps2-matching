@@ -14,8 +14,8 @@ dlabel __vt__22CTaskComplexPassObject
     /* 5628D0 00662750 70B02B00 */ .word func_002BB070
     /* 5628D4 00662754 80B02B00 */ .word func_002BB080
     /* 5628D8 00662758 A0864E00 */ .word func_004E86A0
-    /* 5628DC 0066275C C0FA1F00 */ .word func_001FFAC0
-    /* 5628E0 00662760 E05F4E00 */ .word func_004E5FE0
+    /* 5628DC 0066275C C0FA1F00 */ .word EmptyScriptFunction2__Fv
+    /* 5628E0 00662760 E05F4E00 */ .word MakeAbortable__22CTaskComplexPassObjectFP4CPediPC6CEvent
     /* 5628E4 00662764 20CC3F00 */ .word func_003FCC20
     /* 5628E8 00662768 50604E00 */ .word func_004E6050
     /* 5628EC 0066276C 30614E00 */ .word func_004E6130

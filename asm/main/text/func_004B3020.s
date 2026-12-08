@@ -28,7 +28,7 @@ glabel func_004B3020
     /* 3B31D8 004B3058 0C00058E */  lw         $a1, 0xC($s0)
     /* 3B31DC 004B305C 1000068E */  lw         $a2, 0x10($s0)
     /* 3B31E0 004B3060 18000792 */  lbu        $a3, 0x18($s0)
-    /* 3B31E4 004B3064 40C9120C */  jal        func_004B2500
+    /* 3B31E4 004B3064 40C9120C */  jal        __ct__21CTaskInteriorGoToInfoFP14InteriorInfo_tP10Interior_cUc
     /* 3B31E8 004B3068 2D204000 */   daddu     $a0, $v0, $zero
   .L004B306C:
     /* 3B31EC 004B306C 1000BFDF */  ld         $ra, 0x10($sp)

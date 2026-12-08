@@ -239,7 +239,7 @@ glabel func_004E2AE0
     /* 3E2FAC 004E2E2C 9D030324 */  addiu      $v1, $zero, 0x39D
     /* 3E2FB0 004E2E30 05004314 */  bne        $v0, $v1, .L004E2E48
     /* 3E2FB4 004E2E34 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3E2FB8 004E2E38 5889130C */  jal        func_004E2560
+    /* 3E2FB8 004E2E38 5889130C */  jal        GetDistToTargetSq__23CTaskComplexTrackEntityFv
     /* 3E2FBC 004E2E3C 0800248E */   lw        $a0, 0x8($s1)
     /* 3E2FC0 004E2E40 06050046 */  mov.s      $f20, $f0
     /* 3E2FC4 004E2E44 2D200002 */  daddu      $a0, $s0, $zero
@@ -394,7 +394,7 @@ glabel func_004E2AE0
     /* 3E3208 004E3088 10000424 */   addiu     $a0, $zero, 0x10
     /* 3E320C 004E308C 04004010 */  beqz       $v0, .L004E30A0
     /* 3E3210 004E3090 2D284000 */   daddu     $a1, $v0, $zero
-    /* 3E3214 004E3094 5CC6110C */  jal        func_00471970
+    /* 3E3214 004E3094 5CC6110C */  jal        __ct__20CTaskSimpleShakeFistFv
     /* 3E3218 004E3098 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E321C 004E309C 2D284000 */  daddu      $a1, $v0, $zero
   .L004E30A0:

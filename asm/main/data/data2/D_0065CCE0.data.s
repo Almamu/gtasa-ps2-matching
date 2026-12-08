@@ -14,7 +14,7 @@ dlabel D_0065CCE0
     /* 55CE70 0065CCF0 90FA1F00 */ .word func_001FFA90
     /* 55CE74 0065CCF4 A0FA1F00 */ .word func_001FFAA0
     /* 55CE78 0065CCF8 20DE3B00 */ .word func_003BDE20
-    /* 55CE7C 0065CCFC C0FA1F00 */ .word func_001FFAC0
+    /* 55CE7C 0065CCFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55CE80 0065CD00 10CF3F00 */ .word func_003FCF10
     /* 55CE84 0065CD04 00D33F00 */ .word ProcessPed__18CTaskSimpleRunAnimFP4CPed
     /* 55CE88 0065CD08 B0FA1F00 */ .word func_001FFAB0

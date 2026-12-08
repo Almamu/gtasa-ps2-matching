@@ -13,7 +13,7 @@ glabel func_0027BB30
     /* 17BCB0 0027BB30 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 17BCB4 0027BB34 1000BFFF */  sd         $ra, 0x10($sp)
     /* 17BCB8 0027BB38 0000B07F */  sq         $s0, 0x0($sp)
-    /* 17BCBC 0027BB3C C0F1090C */  jal        func_0027C700
+    /* 17BCBC 0027BB3C C0F1090C */  jal        ResetPolicePursuit__7CWantedFv
     /* 17BCC0 0027BB40 2D808000 */   daddu     $s0, $a0, $zero
     /* 17BCC4 0027BB44 78EE090C */  jal        Initialise__7CWantedFv
     /* 17BCC8 0027BB48 2D200002 */   daddu     $a0, $s0, $zero

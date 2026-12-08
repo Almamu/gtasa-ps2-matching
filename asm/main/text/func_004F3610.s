@@ -77,7 +77,7 @@ glabel func_004F3610
     /* 3F3874 004F36F4 00000000 */  nop
   .L004F36F8:
     /* 3F3878 004F36F8 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 3F387C 004F36FC 68510A0C */  jal        func_002945A0
+    /* 3F387C 004F36FC 68510A0C */  jal        GetZoneInfo__9CTheZonesFPC7CVectorPP5CZone
     /* 3F3880 004F3700 F0148527 */   addiu     $a1, $gp, %gp_rel(D_0066C6E0)
     /* 3F3884 004F3704 EC1482AF */  sw         $v0, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)
     /* 3F3888 004F3708 EC14828F */  lw         $v0, %gp_rel(m_pCurrZoneInfo__9CPopCycle)($gp)

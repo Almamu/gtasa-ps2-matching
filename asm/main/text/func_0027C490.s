@@ -30,7 +30,7 @@ glabel func_0027C490
     /* 17C654 0027C4D4 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 17C658 0027C4D8 100002AE */  sw         $v0, 0x10($s0)
     /* 17C65C 0027C4DC 000000AE */  sw         $zero, 0x0($s0)
-    /* 17C660 0027C4E0 C0F1090C */  jal        func_0027C700
+    /* 17C660 0027C4E0 C0F1090C */  jal        ResetPolicePursuit__7CWantedFv
     /* 17C664 0027C4E4 2C0000AE */   sw        $zero, 0x2C($s0)
     /* 17C668 0027C4E8 1000BFDF */  ld         $ra, 0x10($sp)
     /* 17C66C 0027C4EC 0000B07B */  lq         $s0, 0x0($sp)

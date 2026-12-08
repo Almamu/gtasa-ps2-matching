@@ -527,7 +527,7 @@ glabel func_00504520
     /* 404E10 00504C90 07004010 */  beqz       $v0, .L00504CB0
     /* 404E14 00504C94 8500043C */   lui       $a0, %hi(g_interiorMan)
     /* 404E18 00504C98 01000524 */  addiu      $a1, $zero, 0x1
-    /* 404E1C 00504C9C 1CA9120C */  jal        func_004AA470
+    /* 404E1C 00504C9C 1CA9120C */  jal        ActivatePeds__17InteriorManager_cFUc
     /* 404E20 00504CA0 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 404E24 00504CA4 06000010 */  b          .L00504CC0
     /* 404E28 00504CA8 00000000 */   nop
@@ -535,7 +535,7 @@ glabel func_00504520
   .L00504CB0:
     /* 404E30 00504CB0 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 404E34 00504CB4 00168424 */  addiu      $a0, $a0, %lo(g_interiorMan)
-    /* 404E38 00504CB8 1CA9120C */  jal        func_004AA470
+    /* 404E38 00504CB8 1CA9120C */  jal        ActivatePeds__17InteriorManager_cFUc
     /* 404E3C 00504CBC 2D280000 */   daddu     $a1, $zero, $zero
   .L00504CC0:
     /* 404E40 00504CC0 E7050010 */  b          .L00506460

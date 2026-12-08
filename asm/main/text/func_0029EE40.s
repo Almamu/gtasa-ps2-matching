@@ -66,7 +66,7 @@ glabel func_0029EE40
     /* 19F08C 0029EF0C 0A004014 */  bnez       $v0, .L0029EF38
     /* 19F090 0029EF10 00000000 */   nop
     /* 19F094 0029EF14 E0053426 */  addiu      $s4, $s1, 0x5E0
-    /* 19F098 0029EF18 B889050C */  jal        func_001626E0
+    /* 19F098 0029EF18 B889050C */  jal        GetEngineStatus__14CDamageManagerCFv
     /* 19F09C 0029EF1C 2D208002 */   daddu     $a0, $s4, $zero
     /* 19F0A0 0029EF20 E100422C */  sltiu      $v0, $v0, 0xE1
     /* 19F0A4 0029EF24 04004014 */  bnez       $v0, .L0029EF38

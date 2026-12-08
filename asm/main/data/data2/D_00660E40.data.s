@@ -14,7 +14,7 @@ dlabel __vt__23CTaskComplexUseSwatRope
     /* 560FD0 00660E50 70B02B00 */ .word func_002BB070
     /* 560FD4 00660E54 80B02B00 */ .word func_002BB080
     /* 560FD8 00660E58 80F04400 */ .word func_0044F080
-    /* 560FDC 00660E5C C0FA1F00 */ .word func_001FFAC0
+    /* 560FDC 00660E5C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560FE0 00660E60 00E54400 */ .word func_0044E500
     /* 560FE4 00660E64 20CC3F00 */ .word func_003FCC20
     /* 560FE8 00660E68 C0E64400 */ .word CreateNextSubTask__23CTaskComplexUseSwatRopeFP4CPed

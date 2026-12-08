@@ -14,7 +14,7 @@ dlabel __vt__22CTaskComplexFleeEntity
     /* 562F80 00662E00 70B02B00 */ .word func_002BB070
     /* 562F84 00662E04 80B02B00 */ .word func_002BB080
     /* 562F88 00662E08 F0144F00 */ .word func_004F14F0
-    /* 562F8C 00662E0C C0FA1F00 */ .word func_001FFAC0
+    /* 562F8C 00662E0C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562F90 00662E10 C0F71900 */ .word func_0019F7C0
     /* 562F94 00662E14 20CC3F00 */ .word func_003FCC20
     /* 562F98 00662E18 C0E64E00 */ .word func_004EE6C0

@@ -43,7 +43,7 @@ glabel func_0088FB40
     /* 2238 0088FBB8 3000A3FF */  sd         $v1, 0x30($sp)
     /* 223C 0088FBBC 2A44150C */  jal        sscanf
     /* 2240 0088FBC0 3800A2FF */   sd        $v0, 0x38($sp)
-    /* 2244 0088FBC4 802F0A0C */  jal        func_0028BE00
+    /* 2244 0088FBC4 802F0A0C */  jal        AddPedModel__10CModelInfoFi
     /* 2248 0088FBC8 DC01A48F */   lw        $a0, 0x1DC($sp)
     /* 224C 0088FBCC 2D904000 */  daddu      $s2, $v0, $zero
     /* 2250 0088FBD0 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc

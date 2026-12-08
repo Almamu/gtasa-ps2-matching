@@ -14,7 +14,7 @@ dlabel __vt__26CTaskComplexGoPickUpEntity
     /* 5619D0 00661850 70B02B00 */ .word func_002BB070
     /* 5619D4 00661854 80B02B00 */ .word func_002BB080
     /* 5619D8 00661858 D05F4700 */ .word func_00475FD0
-    /* 5619DC 0066185C C0FA1F00 */ .word func_001FFAC0
+    /* 5619DC 0066185C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 5619E0 00661860 C0F71900 */ .word func_0019F7C0
     /* 5619E4 00661864 20CC3F00 */ .word func_003FCC20
     /* 5619E8 00661868 D0484700 */ .word func_004748D0

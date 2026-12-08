@@ -13,8 +13,8 @@ dlabel __vt__20CTaskComplexSequence
     /* 55F72C 0065F5AC 404D4200 */ .word func_00424D40
     /* 55F730 0065F5B0 70B02B00 */ .word func_002BB070
     /* 55F734 0065F5B4 80B02B00 */ .word func_002BB080
-    /* 55F738 0065F5B8 20F24100 */ .word func_0041F220
-    /* 55F73C 0065F5BC C0FA1F00 */ .word func_001FFAC0
+    /* 55F738 0065F5B8 20F24100 */ .word GetTaskType__20CTaskComplexSequenceCFv
+    /* 55F73C 0065F5BC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F740 0065F5C0 104E4200 */ .word func_00424E10
     /* 55F744 0065F5C4 20CC3F00 */ .word func_003FCC20
     /* 55F748 0065F5C8 30F24100 */ .word func_0041F230

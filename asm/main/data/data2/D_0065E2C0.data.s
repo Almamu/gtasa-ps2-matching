@@ -17,7 +17,7 @@ dlabel __vt__26CEventPotentialWalkIntoPed
     /* 55E45C 0065E2DC C05F3E00 */ .word func_003E5FC0
     /* 55E460 0065E2E0 A0F31300 */ .word func_0013F3A0
     /* 55E464 0065E2E4 B0F31300 */ .word func_0013F3B0
-    /* 55E468 0065E2E8 C0F31300 */ .word func_0013F3C0
+    /* 55E468 0065E2E8 C0F31300 */ .word nullsub_479__Fv
     /* 55E46C 0065E2EC 90F31300 */ .word func_0013F390
     /* 55E470 0065E2F0 A0CE3E00 */ .word func_003ECEA0
     /* 55E474 0065E2F4 A0613E00 */ .word func_003E61A0

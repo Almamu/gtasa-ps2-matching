@@ -135,7 +135,7 @@ glabel func_0088E530
     /* D84 0088E704 2D280000 */  daddu      $a1, $zero, $zero
     /* D88 0088E708 B419090C */  jal        func_002466D0
     /* D8C 0088E70C 2D300000 */   daddu     $a2, $zero, $zero
-    /* D90 0088E710 7405130C */  jal        func_004C15D0
+    /* D90 0088E710 7405130C */  jal        Init__11CTagManagerFv
     /* D94 0088E714 00000000 */   nop
     /* D98 0088E718 64F10A0C */  jal        Init__8CWeatherFv
     /* D9C 0088E71C 00000000 */   nop
@@ -153,7 +153,7 @@ glabel func_0088E530
     /* DCC 0088E74C 00000000 */   nop
     /* DD0 0088E750 2C37140C */  jal        func_0050DCB0
     /* DD4 0088E754 00000000 */   nop
-    /* DD8 0088E758 FCBB0E0C */  jal        func_003AEFF0
+    /* DD8 0088E758 FCBB0E0C */  jal        Init__10CSetPiecesFv
     /* DDC 0088E75C 00000000 */   nop
     /* DE0 0088E760 D04C0A0C */  jal        func_00293340
     /* DE4 0088E764 00000000 */   nop

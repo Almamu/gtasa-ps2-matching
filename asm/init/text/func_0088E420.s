@@ -18,7 +18,7 @@ glabel func_0088E420
     /* AB4 0088E434 D841220C */  jal        func_00890760
     /* AB8 0088E438 F0AC8424 */   addiu     $a0, $a0, %lo(D_0068ACF0)
     /* ABC 0088E43C 7000043C */  lui        $a0, %hi(g_surfaceInfos)
-    /* AC0 0088E440 30D0090C */  jal        func_002740C0
+    /* AC0 0088E440 30D0090C */  jal        Init__14SurfaceInfos_cFv
     /* AC4 0088E444 C05F8424 */   addiu     $a0, $a0, %lo(g_surfaceInfos)
     /* AC8 0088E448 E046220C */  jal        func_00891B80
     /* ACC 0088E44C 00000000 */   nop
@@ -63,7 +63,7 @@ glabel func_0088E420
     /* B68 0088E4E8 9C05040C */  jal        func_00101670
     /* B6C 0088E4EC 19000424 */   addiu     $a0, $zero, 0x19
     /* B70 0088E4F0 8500043C */  lui        $a0, %hi(D_0084CC60)
-    /* B74 0088E4F4 E88A120C */  jal        func_004A2BA0
+    /* B74 0088E4F4 E88A120C */  jal        Init__14BreakManager_cFv
     /* B78 0088E4F8 60CC8424 */   addiu     $a0, $a0, %lo(D_0084CC60)
     /* B7C 0088E4FC B005040C */  jal        func_001016C0
     /* B80 0088E500 00000000 */   nop

@@ -11,9 +11,9 @@ nonmatching func_0065A620, 0x20
 
 glabel func_0065A620
     /* 55A7A0 0065A620 8400043C */  lui        $a0, %hi(D_00847E30)
-    /* 55A7A4 0065A624 4900053C */  lui        $a1, %hi(func_0048DC60)
+    /* 55A7A4 0065A624 4900053C */  lui        $a1, %hi(__ct__17CPlantSurfPropMgrFv)
     /* 55A7A8 0065A628 307E8424 */  addiu      $a0, $a0, %lo(D_00847E30)
-    /* 55A7AC 0065A62C 60DCA524 */  addiu      $a1, $a1, %lo(func_0048DC60)
+    /* 55A7AC 0065A62C 60DCA524 */  addiu      $a1, $a1, %lo(__ct__17CPlantSurfPropMgrFv)
     /* 55A7B0 0065A630 2D300000 */  daddu      $a2, $zero, $zero
     /* 55A7B4 0065A634 94000724 */  addiu      $a3, $zero, 0x94
     /* 55A7B8 0065A638 18591508 */  j          __construct_array

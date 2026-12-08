@@ -12,10 +12,10 @@ nonmatching func_00659E40, 0x24
 glabel func_00659E40
     /* 559FC0 00659E40 8200043C */  lui        $a0, %hi(Gang__6CGangs)
     /* 559FC4 00659E44 3000053C */  lui        $a1, %hi(__ct__9CGangInfoFv)
-    /* 559FC8 00659E48 3000063C */  lui        $a2, %hi(func_003002E0)
+    /* 559FC8 00659E48 3000063C */  lui        $a2, %hi(__dt__9CGangInfoFv)
     /* 559FCC 00659E4C 80B38424 */  addiu      $a0, $a0, %lo(Gang__6CGangs)
     /* 559FD0 00659E50 C002A524 */  addiu      $a1, $a1, %lo(__ct__9CGangInfoFv)
-    /* 559FD4 00659E54 E002C624 */  addiu      $a2, $a2, %lo(func_003002E0)
+    /* 559FD4 00659E54 E002C624 */  addiu      $a2, $a2, %lo(__dt__9CGangInfoFv)
     /* 559FD8 00659E58 10000724 */  addiu      $a3, $zero, 0x10
     /* 559FDC 00659E5C 18591508 */  j          __construct_array
     /* 559FE0 00659E60 0A000824 */   addiu     $t0, $zero, 0xA

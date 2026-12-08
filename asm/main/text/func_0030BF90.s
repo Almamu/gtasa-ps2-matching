@@ -316,7 +316,7 @@ glabel func_0030BF90
     /* 20C590 0030C410 E7030010 */  b          .L0030D3B0
     /* 20C594 0030C414 2D100000 */   daddu     $v0, $zero, $zero
   .L0030C418:
-    /* 20C598 0030C418 14460B0C */  jal        func_002D1850
+    /* 20C598 0030C418 14460B0C */  jal        ReadStatus__7CDarkelFv
     /* 20C59C 0030C41C 00000000 */   nop
     /* 20C5A0 0030C420 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 20C5A4 0030C424 7000013C */  lui        $at, %hi(D_006FE0B0)

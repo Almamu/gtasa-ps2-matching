@@ -1341,9 +1341,9 @@ glabel func_004D4470
     /* 3D58C0 004D5740 87020010 */  b          .L004D6160
     /* 3D58C4 004D5744 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L004D5748
-    /* 3D58C8 004D5748 8600053C */  lui        $a1, %hi(D_0085B620)
+    /* 3D58C8 004D5748 8600053C */  lui        $a1, %hi(ms_shopLoaded__9CShopping)
     /* 3D58CC 004D574C 8801A427 */  addiu      $a0, $sp, 0x188
-    /* 3D58D0 004D5750 20B6A524 */  addiu      $a1, $a1, %lo(D_0085B620)
+    /* 3D58D0 004D5750 20B6A524 */  addiu      $a1, $a1, %lo(ms_shopLoaded__9CShopping)
     /* 3D58D4 004D5754 A047150C */  jal        strncpy
     /* 3D58D8 004D5758 08000624 */   addiu     $a2, $zero, 0x8
     /* 3D58DC 004D575C 80950A0C */  jal        func_002A5600

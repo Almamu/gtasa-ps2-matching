@@ -11,7 +11,7 @@ dlabel __vt__18FxInfoUnderwater_c
     /* 55D244 0065D0C4 00000000 */ .word 0x00000000
     /* 55D248 0065D0C8 C0253D00 */ .word func_003D25C0
     /* 55D24C 0065D0CC 50103D00 */ .word func_003D1050
-    /* 55D250 0065D0D0 70103D00 */ .word func_003D1070
+    /* 55D250 0065D0D0 70103D00 */ .word GetValue__18FxInfoUnderwater_cFffffUcPv
     /* 55D254 0065D0D4 00000000 */ .word 0x00000000
     /* 55D258 0065D0D8 00000000 */ .word 0x00000000
     /* 55D25C 0065D0DC 00000000 */ .word 0x00000000

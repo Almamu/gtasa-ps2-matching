@@ -14,7 +14,7 @@ dlabel __vt__27CTaskComplexGoToPointAiming
     /* 561680 00661500 70B02B00 */ .word func_002BB070
     /* 561684 00661504 80B02B00 */ .word func_002BB080
     /* 561688 00661508 50184500 */ .word func_00451850
-    /* 56168C 0066150C C0FA1F00 */ .word func_001FFAC0
+    /* 56168C 0066150C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561690 00661510 C0F71900 */ .word func_0019F7C0
     /* 561694 00661514 20CC3F00 */ .word func_003FCC20
     /* 561698 00661518 10164500 */ .word func_00451610

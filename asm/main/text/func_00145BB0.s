@@ -18,7 +18,7 @@ glabel func_00145BB0
     /* 45D44 00145BC4 1000B17F */  sq         $s1, 0x10($sp)
     /* 45D48 00145BC8 E0056426 */  addiu      $a0, $s3, 0x5E0
     /* 45D4C 00145BCC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 45D50 00145BD0 B889050C */  jal        func_001626E0
+    /* 45D50 00145BD0 B889050C */  jal        GetEngineStatus__14CDamageManagerCFv
     /* 45D54 00145BD4 2D80A000 */   daddu     $s0, $a1, $zero
     /* 45D58 00145BD8 C80461C6 */  lwc1       $f1, 0x4C8($s3)
     /* 45D5C 00145BDC FF005230 */  andi       $s2, $v0, 0xFF

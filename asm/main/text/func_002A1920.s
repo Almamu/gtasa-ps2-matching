@@ -68,7 +68,7 @@ glabel func_002A1920
     /* 1A1B70 002A19F0 11004010 */  beqz       $v0, .L002A1A38
     /* 1A1B74 002A19F4 00000000 */   nop
     /* 1A1B78 002A19F8 7000043C */  lui        $a0, %hi(TheCamera)
-    /* 1A1B7C 002A19FC DC6B080C */  jal        func_0021AF70
+    /* 1A1B7C 002A19FC DC6B080C */  jal        GetGameCamPosition__7CCameraFv
     /* 1A1B80 002A1A00 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1A1B84 002A1A04 01000624 */  addiu      $a2, $zero, 0x1
     /* 1A1B88 002A1A08 2D204000 */  daddu      $a0, $v0, $zero

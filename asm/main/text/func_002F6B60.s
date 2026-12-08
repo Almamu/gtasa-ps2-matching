@@ -39,9 +39,9 @@ glabel func_002F6B60
     /* 1F6D48 002F6BC8 09006214 */  bne        $v1, $v0, .L002F6BF0
     /* 1F6D4C 002F6BCC BC00A0AF */   sw        $zero, 0xBC($sp)
     /* 1F6D50 002F6BD0 8200013C */  lui        $at, %hi(D_00818904)
-    /* 1F6D54 002F6BD4 2F00053C */  lui        $a1, %hi(func_002F6B50)
+    /* 1F6D54 002F6BD4 2F00053C */  lui        $a1, %hi(MarkerAtomicCB__FP8RpAtomicPv)
     /* 1F6D58 002F6BD8 0489248C */  lw         $a0, %lo(D_00818904)($at)
-    /* 1F6D5C 002F6BDC 506BA524 */  addiu      $a1, $a1, %lo(func_002F6B50)
+    /* 1F6D5C 002F6BDC 506BA524 */  addiu      $a1, $a1, %lo(MarkerAtomicCB__FP8RpAtomicPv)
     /* 1F6D60 002F6BE0 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F6D64 002F6BE4 BC00A627 */   addiu     $a2, $sp, 0xBC
     /* 1F6D68 002F6BE8 15000010 */  b          .L002F6C40
@@ -49,22 +49,22 @@ glabel func_002F6B60
   .L002F6BF0:
     /* 1F6D70 002F6BF0 03000224 */  addiu      $v0, $zero, 0x3
     /* 1F6D74 002F6BF4 08006214 */  bne        $v1, $v0, .L002F6C18
-    /* 1F6D78 002F6BF8 8200013C */   lui       $at, %hi(D_00818900)
-    /* 1F6D7C 002F6BFC 2F00053C */  lui        $a1, %hi(func_002F6B50)
-    /* 1F6D80 002F6C00 0089248C */  lw         $a0, %lo(D_00818900)($at)
-    /* 1F6D84 002F6C04 506BA524 */  addiu      $a1, $a1, %lo(func_002F6B50)
+    /* 1F6D78 002F6BF8 8200013C */   lui       $at, %hi(m_pRpClumpArray__10C3dMarkers)
+    /* 1F6D7C 002F6BFC 2F00053C */  lui        $a1, %hi(MarkerAtomicCB__FP8RpAtomicPv)
+    /* 1F6D80 002F6C00 0089248C */  lw         $a0, %lo(m_pRpClumpArray__10C3dMarkers)($at)
+    /* 1F6D84 002F6C04 506BA524 */  addiu      $a1, $a1, %lo(MarkerAtomicCB__FP8RpAtomicPv)
     /* 1F6D88 002F6C08 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F6D8C 002F6C0C BC00A627 */   addiu     $a2, $sp, 0xBC
     /* 1F6D90 002F6C10 0B000010 */  b          .L002F6C40
     /* 1F6D94 002F6C14 00000000 */   nop
   .L002F6C18:
-    /* 1F6D98 002F6C18 8200023C */  lui        $v0, %hi(D_00818900)
+    /* 1F6D98 002F6C18 8200023C */  lui        $v0, %hi(m_pRpClumpArray__10C3dMarkers)
     /* 1F6D9C 002F6C1C 80180300 */  sll        $v1, $v1, 2
-    /* 1F6DA0 002F6C20 00894224 */  addiu      $v0, $v0, %lo(D_00818900)
+    /* 1F6DA0 002F6C20 00894224 */  addiu      $v0, $v0, %lo(m_pRpClumpArray__10C3dMarkers)
     /* 1F6DA4 002F6C24 21104300 */  addu       $v0, $v0, $v1
-    /* 1F6DA8 002F6C28 2F00053C */  lui        $a1, %hi(func_002F6B50)
+    /* 1F6DA8 002F6C28 2F00053C */  lui        $a1, %hi(MarkerAtomicCB__FP8RpAtomicPv)
     /* 1F6DAC 002F6C2C 0000448C */  lw         $a0, 0x0($v0)
-    /* 1F6DB0 002F6C30 506BA524 */  addiu      $a1, $a1, %lo(func_002F6B50)
+    /* 1F6DB0 002F6C30 506BA524 */  addiu      $a1, $a1, %lo(MarkerAtomicCB__FP8RpAtomicPv)
     /* 1F6DB4 002F6C34 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F6DB8 002F6C38 BC00A627 */   addiu     $a2, $sp, 0xBC
     /* 1F6DBC 002F6C3C 00000000 */  nop

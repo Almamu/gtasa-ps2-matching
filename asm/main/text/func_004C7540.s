@@ -87,7 +87,7 @@ glabel func_004C7540
     /* 3C77D0 004C7650 00000000 */   nop
     /* 3C77D4 004C7654 04004010 */  beqz       $v0, .L004C7668
     /* 3C77D8 004C7658 2D804000 */   daddu     $s0, $v0, $zero
-    /* 3C77DC 004C765C 4814110C */  jal        func_00445120
+    /* 3C77DC 004C765C 4814110C */  jal        __ct__18CTaskSimpleHitHeadFv
     /* 3C77E0 004C7660 2D204000 */   daddu     $a0, $v0, $zero
     /* 3C77E4 004C7664 2D804000 */  daddu      $s0, $v0, $zero
   .L004C7668:

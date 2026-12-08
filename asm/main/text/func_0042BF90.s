@@ -58,7 +58,7 @@ glabel func_0042BF90
     /* 32C1B8 0042C038 04004010 */  beqz       $v0, .L0042C04C
     /* 32C1BC 0042C03C 00000000 */   nop
     /* 32C1C0 0042C040 0C00058E */  lw         $a1, 0xC($s0)
-    /* 32C1C4 0042C044 1CF6100C */  jal        func_0043D870
+    /* 32C1C4 0042C044 1CF6100C */  jal        __ct__25CTaskComplexGetOnBoatSeatFP8CVehicle
     /* 32C1C8 0042C048 2D204000 */   daddu     $a0, $v0, $zero
   .L0042C04C:
     /* 32C1CC 0042C04C 1000BFDF */  ld         $ra, 0x10($sp)

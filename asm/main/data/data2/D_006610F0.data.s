@@ -14,7 +14,7 @@ dlabel __vt__29CTaskComplexGoToPointAnyMeans
     /* 561280 00661100 70B02B00 */ .word func_002BB070
     /* 561284 00661104 80B02B00 */ .word func_002BB080
     /* 561288 00661108 D0DA4500 */ .word func_0045DAD0
-    /* 56128C 0066110C C0FA1F00 */ .word func_001FFAC0
+    /* 56128C 0066110C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 561290 00661110 C0F71900 */ .word func_0019F7C0
     /* 561294 00661114 20CC3F00 */ .word func_003FCC20
     /* 561298 00661118 50A94500 */ .word func_0045A950

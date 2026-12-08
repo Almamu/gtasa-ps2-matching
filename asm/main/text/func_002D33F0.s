@@ -13,8 +13,8 @@ glabel func_002D33F0
     /* 1D3570 002D33F0 01000224 */  addiu      $v0, $zero, 0x1
     /* 1D3574 002D33F4 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D3578 002D33F8 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1D357C 002D33FC 8000043C */  lui        $a0, %hi(D_008028A0)
-    /* 1D3580 002D3400 A0288424 */  addiu      $a0, $a0, %lo(D_008028A0)
+    /* 1D357C 002D33FC 8000043C */  lui        $a0, %hi(FavoriteRadioStationList__6CStats)
+    /* 1D3580 002D3400 A0288424 */  addiu      $a0, $a0, %lo(FavoriteRadioStationList__6CStats)
     /* 1D3584 002D3404 80180500 */  sll        $v1, $a1, 2
   .L002D3408:
     /* 1D3588 002D3408 21188300 */  addu       $v1, $a0, $v1

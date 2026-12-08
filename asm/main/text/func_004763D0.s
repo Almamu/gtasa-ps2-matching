@@ -16,7 +16,7 @@ glabel func_004763D0
     /* 37655C 004763DC 10000424 */   addiu     $a0, $zero, 0x10
     /* 376560 004763E0 03004010 */  beqz       $v0, .L004763F0
     /* 376564 004763E4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 376568 004763E8 5CC6110C */  jal        func_00471970
+    /* 376568 004763E8 5CC6110C */  jal        __ct__20CTaskSimpleShakeFistFv
     /* 37656C 004763EC 00000000 */   nop
   .L004763F0:
     /* 376570 004763F0 0000BFDF */  ld         $ra, 0x0($sp)

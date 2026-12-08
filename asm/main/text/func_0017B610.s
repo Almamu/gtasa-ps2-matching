@@ -137,7 +137,7 @@ glabel func_0017B610
     /* 7B938 0017B7B8 2D300002 */  daddu      $a2, $s0, $zero
     /* 7B93C 0017B7BC 000042E4 */  swc1       $f2, 0x0($v0)
     /* 7B940 0017B7C0 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 7B944 0017B7C4 80E6050C */  jal        func_00179A00
+    /* 7B944 0017B7C4 80E6050C */  jal        GetPlaneOrdnancePosition__8CVehicleF13eOrdnanceType
     /* 7B948 0017B7C8 080040E4 */   swc1      $f0, 0x8($v0)
     /* 7B94C 0017B7CC B1042292 */  lbu        $v0, 0x4B1($s1)
     /* 7B950 0017B7D0 3C170200 */  dsll32     $v0, $v0, 28

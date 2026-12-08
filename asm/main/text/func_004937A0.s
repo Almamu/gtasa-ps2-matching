@@ -133,7 +133,7 @@ glabel func_004937A0
     /* 393AE0 00493960 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 393AE4 00493964 C800A2AF */   sw        $v0, 0xC8($sp)
     /* 393AE8 00493968 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 393AEC 0049396C A890130C */  jal        func_004E42A0
+    /* 393AEC 0049396C A890130C */  jal        __dt__22CTaskComplexStareAtPedFv
     /* 393AF0 00493970 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 393AF4 00493974 00000000 */  nop
   .L00493978:

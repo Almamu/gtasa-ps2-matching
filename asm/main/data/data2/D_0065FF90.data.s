@@ -14,7 +14,7 @@ dlabel __vt__29CTaskComplexLeaveCarAndWander
     /* 560120 0065FFA0 70B02B00 */ .word func_002BB070
     /* 560124 0065FFA4 80B02B00 */ .word func_002BB080
     /* 560128 0065FFA8 80384300 */ .word func_00433880
-    /* 56012C 0065FFAC C0FA1F00 */ .word func_001FFAC0
+    /* 56012C 0065FFAC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560130 0065FFB0 C0F71900 */ .word func_0019F7C0
     /* 560134 0065FFB4 20CC3F00 */ .word func_003FCC20
     /* 560138 0065FFB8 90E24200 */ .word CreateNextSubTask__29CTaskComplexLeaveCarAndWanderFP4CPed

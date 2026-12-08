@@ -14,7 +14,7 @@ dlabel __vt__23CTaskComplexEvasiveStep
     /* 560EC0 00660D40 70B02B00 */ .word func_002BB070
     /* 560EC4 00660D44 80B02B00 */ .word func_002BB080
     /* 560EC8 00660D48 20C14400 */ .word func_0044C120
-    /* 560ECC 00660D4C C0FA1F00 */ .word func_001FFAC0
+    /* 560ECC 00660D4C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560ED0 00660D50 C0F71900 */ .word func_0019F7C0
     /* 560ED4 00660D54 20CC3F00 */ .word func_003FCC20
     /* 560ED8 00660D58 90564400 */ .word func_00445690

@@ -53,7 +53,7 @@ glabel func_003C6E10
     /* 2C7020 003C6EA0 03000010 */  b          .L003C6EB0
     /* 2C7024 003C6EA4 00000000 */   nop
   .L003C6EA8:
-    /* 2C7028 003C6EA8 2C81160C */  jal        func_005A04B0
+    /* 2C7028 003C6EA8 2C81160C */  jal        MotionBlurOpen__6CMBlurFP8RwCamera
     /* 2C702C 003C6EAC 00000000 */   nop
   .L003C6EB0:
     /* 2C7030 003C6EB0 01000224 */  addiu      $v0, $zero, 0x1

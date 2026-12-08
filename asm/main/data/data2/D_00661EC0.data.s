@@ -14,7 +14,7 @@ dlabel __vt__15CTaskSimpleChat
     /* 562050 00661ED0 90FA1F00 */ .word func_001FFA90
     /* 562054 00661ED4 A0FA1F00 */ .word func_001FFAA0
     /* 562058 00661ED8 20DD3B00 */ .word func_003BDD20
-    /* 56205C 00661EDC C0FA1F00 */ .word func_001FFAC0
+    /* 56205C 00661EDC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562060 00661EE0 10CF3F00 */ .word func_003FCF10
     /* 562064 00661EE4 80DD3F00 */ .word ProcessPed__23CTaskSimpleRunTimedAnimFP4CPed
     /* 562068 00661EE8 B0FA1F00 */ .word func_001FFAB0

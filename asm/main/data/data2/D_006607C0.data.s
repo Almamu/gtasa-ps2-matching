@@ -14,7 +14,7 @@ dlabel __vt__33CTaskSimpleCarSetPedInAsPassenger
     /* 560950 006607D0 90FA1F00 */ .word func_001FFA90
     /* 560954 006607D4 A0FA1F00 */ .word func_001FFAA0
     /* 560958 006607D8 40F04300 */ .word func_0043F040
-    /* 56095C 006607DC C0FA1F00 */ .word func_001FFAC0
+    /* 56095C 006607DC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 560960 006607E0 50F04300 */ .word func_0043F050
     /* 560964 006607E4 A0854300 */ .word ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 560968 006607E8 B0FA1F00 */ .word func_001FFAB0

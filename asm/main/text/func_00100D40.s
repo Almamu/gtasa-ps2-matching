@@ -114,7 +114,7 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* 1030 00100EB0 6405040C */  jal        func_00101590
     /* 1034 00100EB4 2D202002 */   daddu     $a0, $s1, $zero
     /* 1038 00100EB8 2D286002 */  daddu      $a1, $s3, $zero
-    /* 103C 00100EBC F036040C */  jal        func_0010DBC0
+    /* 103C 00100EBC F036040C */  jal        SetDebugInfo__11CMemoryHeapFPvUi
     /* 1040 00100EC0 2D202002 */   daddu     $a0, $s1, $zero
     /* 1044 00100EC4 9000040C */  jal        func_00100240
     /* 1048 00100EC8 A400848F */   lw        $a0, %gp_rel(D_0066B294)($gp)

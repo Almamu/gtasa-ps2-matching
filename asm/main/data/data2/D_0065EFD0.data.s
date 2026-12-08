@@ -14,7 +14,7 @@ dlabel __vt__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOf
     /* 55F160 0065EFE0 70B02B00 */ .word func_002BB070
     /* 55F164 0065EFE4 80B02B00 */ .word func_002BB080
     /* 55F168 0065EFE8 10794100 */ .word func_00417910
-    /* 55F16C 0065EFEC C0FA1F00 */ .word func_001FFAC0
+    /* 55F16C 0065EFEC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F170 0065EFF0 20794100 */ .word func_00417920
     /* 55F174 0065EFF4 20CC3F00 */ .word func_003FCC20
     /* 55F178 0065EFF8 A0794100 */ .word func_004179A0

@@ -85,7 +85,7 @@ glabel func_004317E0
     /* 331A70 004318F0 0C000424 */   addiu     $a0, $zero, 0xC
     /* 331A74 004318F4 25004010 */  beqz       $v0, .L0043198C
     /* 331A78 004318F8 00000000 */   nop
-    /* 331A7C 004318FC F4C9100C */  jal        func_004327D0
+    /* 331A7C 004318FC F4C9100C */  jal        __ct__31CTaskComplexEnterAnyCarAsDriverFv
     /* 331A80 00431900 2D204000 */   daddu     $a0, $v0, $zero
     /* 331A84 00431904 21000010 */  b          .L0043198C
     /* 331A88 00431908 00000000 */   nop

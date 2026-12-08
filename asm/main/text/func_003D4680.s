@@ -78,7 +78,7 @@ glabel func_003D4680
     /* 2D48F8 003D4778 96D40C0C */  jal        RwMatrixMultiply
     /* 2D48FC 003D477C 2D300002 */   daddu     $a2, $s0, $zero
   .L003D4780:
-    /* 2D4900 003D4780 3C540F0C */  jal        func_003D50F0
+    /* 2D4900 003D4780 3C540F0C */  jal        __ct__10FxSphere_cFv
     /* 2D4904 003D4784 6000A427 */   addiu     $a0, $sp, 0x60
     /* 2D4908 003D4788 2000458E */  lw         $a1, 0x20($s2)
     /* 2D490C 003D478C 6000A427 */  addiu      $a0, $sp, 0x60

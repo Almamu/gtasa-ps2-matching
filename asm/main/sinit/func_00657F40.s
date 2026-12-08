@@ -13,11 +13,11 @@ glabel func_00657F40
     /* 5580C0 00657F40 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 5580C4 00657F44 6700043C */  lui        $a0, %hi(ms_aAnimations__12CAnimManager)
     /* 5580C8 00657F48 1100053C */  lui        $a1, %hi(__ct__19CAnimBlendHierarchyFv)
-    /* 5580CC 00657F4C 1100063C */  lui        $a2, %hi(func_0010C390)
+    /* 5580CC 00657F4C 1100063C */  lui        $a2, %hi(__dt__19CAnimBlendHierarchyFv)
     /* 5580D0 00657F50 0000BFFF */  sd         $ra, 0x0($sp)
     /* 5580D4 00657F54 40D18424 */  addiu      $a0, $a0, %lo(ms_aAnimations__12CAnimManager)
     /* 5580D8 00657F58 60C3A524 */  addiu      $a1, $a1, %lo(__ct__19CAnimBlendHierarchyFv)
-    /* 5580DC 00657F5C 90C3C624 */  addiu      $a2, $a2, %lo(func_0010C390)
+    /* 5580DC 00657F5C 90C3C624 */  addiu      $a2, $a2, %lo(__dt__19CAnimBlendHierarchyFv)
     /* 5580E0 00657F60 18000724 */  addiu      $a3, $zero, 0x18
     /* 5580E4 00657F64 1859150C */  jal        __construct_array
     /* 5580E8 00657F68 3A070824 */   addiu     $t0, $zero, 0x73A

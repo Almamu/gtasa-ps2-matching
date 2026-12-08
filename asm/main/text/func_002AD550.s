@@ -13,7 +13,7 @@ glabel func_002AD550
     /* 1AD6D0 002AD550 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 1AD6D4 002AD554 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1AD6D8 002AD558 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1AD6DC 002AD55C 580B868F */  lw         $a2, %gp_rel(D_0066BD48)($gp)
+    /* 1AD6DC 002AD55C 580B868F */  lw         $a2, %gp_rel(m_pVehicleName__4CHud)($gp)
     /* 1AD6E0 002AD560 0600C014 */  bnez       $a2, .L002AD57C
     /* 1AD6E4 002AD564 00000000 */   nop
     /* 1AD6E8 002AD568 680B80AF */  sw         $zero, %gp_rel(D_0066BD58)($gp)

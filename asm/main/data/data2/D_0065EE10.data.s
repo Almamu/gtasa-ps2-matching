@@ -14,7 +14,7 @@ dlabel __vt__25CTaskComplexKillPedOnFoot
     /* 55EFA0 0065EE20 70B02B00 */ .word func_002BB070
     /* 55EFA4 0065EE24 80B02B00 */ .word func_002BB080
     /* 55EFA8 0065EE28 E0734100 */ .word func_004173E0
-    /* 55EFAC 0065EE2C C0FA1F00 */ .word func_001FFAC0
+    /* 55EFAC 0065EE2C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EFB0 0065EE30 D0A64000 */ .word MakeAbortable__25CTaskComplexKillPedOnFootFP4CPediPC6CEvent
     /* 55EFB4 0065EE34 20CC3F00 */ .word func_003FCC20
     /* 55EFB8 0065EE38 60A74000 */ .word func_0040A760

@@ -23,7 +23,7 @@ glabel func_00116180
     /* 16328 001161A8 2C00B7E7 */  swc1       $f23, 0x2C($sp)
     /* 1632C 001161AC 2800B6E7 */  swc1       $f22, 0x28($sp)
     /* 16330 001161B0 2400B5E7 */  swc1       $f21, 0x24($sp)
-    /* 16334 001161B4 A8130F0C */  jal        func_003C4EA0
+    /* 16334 001161B4 A8130F0C */  jal        InitSpriteBuffer__7CSpriteFv
     /* 16338 001161B8 2000B4E7 */   swc1      $f20, 0x20($sp)
     /* 1633C 001161BC 8200013C */  lui        $at, %hi(D_008250D0)
     /* 16340 001161C0 08000424 */  addiu      $a0, $zero, 0x8

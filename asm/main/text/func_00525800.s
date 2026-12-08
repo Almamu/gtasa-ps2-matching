@@ -45,7 +45,7 @@ glabel func_00525800
     /* 4259F8 00525878 2B070010 */  b          .L00527528
     /* 4259FC 0052587C 2D100000 */   daddu     $v0, $zero, $zero
   jlabel .L00525880
-    /* 425A00 00525880 64A40A0C */  jal        func_002A9190
+    /* 425A00 00525880 64A40A0C */  jal        HelpMessageShown__4CHudFv
     /* 425A04 00525884 00000000 */   nop
     /* 425A08 00525888 FF004530 */  andi       $a1, $v0, 0xFF
     /* 425A0C 0052588C 381E0C0C */  jal        func_003078E0

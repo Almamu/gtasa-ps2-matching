@@ -14,7 +14,7 @@ dlabel __vt__22CTaskComplexDestroyCar
     /* 55EE70 0065ECF0 70B02B00 */ .word func_002BB070
     /* 55EE74 0065ECF4 80B02B00 */ .word func_002BB080
     /* 55EE78 0065ECF8 B0714100 */ .word func_004171B0
-    /* 55EE7C 0065ECFC C0FA1F00 */ .word func_001FFAC0
+    /* 55EE7C 0065ECFC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EE80 0065ED00 F02C4100 */ .word func_00412CF0
     /* 55EE84 0065ED04 20CC3F00 */ .word func_003FCC20
     /* 55EE88 0065ED08 B02D4100 */ .word func_00412DB0

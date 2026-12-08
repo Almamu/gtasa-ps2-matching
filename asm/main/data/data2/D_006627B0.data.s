@@ -14,7 +14,7 @@ dlabel __vt__23CTaskGoToVehicleAndLean
     /* 562940 006627C0 70B02B00 */ .word func_002BB070
     /* 562944 006627C4 80B02B00 */ .word func_002BB080
     /* 562948 006627C8 00874E00 */ .word func_004E8700
-    /* 56294C 006627CC C0FA1F00 */ .word func_001FFAC0
+    /* 56294C 006627CC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562950 006627D0 00514E00 */ .word MakeAbortable__23CTaskGoToVehicleAndLeanFP4CPediPC6CEvent
     /* 562954 006627D4 20CC3F00 */ .word func_003FCC20
     /* 562958 006627D8 F0514E00 */ .word func_004E51F0

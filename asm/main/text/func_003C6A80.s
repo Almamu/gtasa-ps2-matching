@@ -27,7 +27,7 @@ glabel func_003C6A80
     /* 2C6C38 003C6AB8 2B000010 */  b          .L003C6B68
     /* 2C6C3C 003C6ABC 01000224 */   addiu     $v0, $zero, 0x1
   .L003C6AC0:
-    /* 2C6C40 003C6AC0 D0FE0A0C */  jal        func_002BFB40
+    /* 2C6C40 003C6AC0 D0FE0A0C */  jal        IsInitialised__10CStreamingFv
     /* 2C6C44 003C6AC4 00000000 */   nop
     /* 2C6C48 003C6AC8 03004010 */  beqz       $v0, .L003C6AD8
     /* 2C6C4C 003C6ACC 00000000 */   nop

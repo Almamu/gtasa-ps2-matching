@@ -14,7 +14,7 @@ dlabel __vt__16CTaskComplexJump
     /* 562570 006623F0 70B02B00 */ .word func_002BB070
     /* 562574 006623F4 80B02B00 */ .word func_002BB080
     /* 562578 006623F8 50DF4C00 */ .word func_004CDF50
-    /* 56257C 006623FC C0FA1F00 */ .word func_001FFAC0
+    /* 56257C 006623FC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 562580 00662400 90714C00 */ .word func_004C7190
     /* 562584 00662404 20CC3F00 */ .word func_003FCC20
     /* 562588 00662408 30734C00 */ .word func_004C7330

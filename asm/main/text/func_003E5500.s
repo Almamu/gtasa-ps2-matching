@@ -17,8 +17,8 @@ glabel __dt__16CEventGroupEventFv
     /* 2E5690 003E5510 2D888000 */  daddu      $s1, $a0, $zero
     /* 2E5694 003E5514 1B002012 */  beqz       $s1, .L003E5584
     /* 2E5698 003E5518 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2E569C 003E551C 6600023C */  lui        $v0, %hi(D_0065E400)
-    /* 2E56A0 003E5520 00E44224 */  addiu      $v0, $v0, %lo(D_0065E400)
+    /* 2E569C 003E551C 6600023C */  lui        $v0, %hi(__vt__16CEventGroupEvent)
+    /* 2E56A0 003E5520 00E44224 */  addiu      $v0, $v0, %lo(__vt__16CEventGroupEvent)
     /* 2E56A4 003E5524 000022AE */  sw         $v0, 0x0($s1)
     /* 2E56A8 003E5528 0C00248E */  lw         $a0, 0xC($s1)
     /* 2E56AC 003E552C 03008010 */  beqz       $a0, .L003E553C

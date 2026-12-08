@@ -14,7 +14,7 @@ dlabel __vt__26CTaskSimpleFightingControl
     /* 55F100 0065EF80 90FA1F00 */ .word func_001FFA90
     /* 55F104 0065EF84 A0FA1F00 */ .word func_001FFAA0
     /* 55F108 0065EF88 70764100 */ .word func_00417670
-    /* 55F10C 0065EF8C C0FA1F00 */ .word func_001FFAC0
+    /* 55F10C 0065EF8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55F110 0065EF90 A0374000 */ .word func_004037A0
     /* 55F114 0065EF94 703B4000 */ .word func_00403B70
     /* 55F118 0065EF98 B0FA1F00 */ .word func_001FFAB0

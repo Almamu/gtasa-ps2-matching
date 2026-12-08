@@ -14,7 +14,7 @@ dlabel __vt__32CTaskComplexKillPedOnFootStealth
     /* 55EF60 0065EDE0 70B02B00 */ .word func_002BB070
     /* 55EF64 0065EDE4 80B02B00 */ .word func_002BB080
     /* 55EF68 0065EDE8 30734100 */ .word func_00417330
-    /* 55EF6C 0065EDEC C0FA1F00 */ .word func_001FFAC0
+    /* 55EF6C 0065EDEC C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EF70 0065EDF0 D0A64000 */ .word MakeAbortable__25CTaskComplexKillPedOnFootFP4CPediPC6CEvent
     /* 55EF74 0065EDF4 20CC3F00 */ .word func_003FCC20
     /* 55EF78 0065EDF8 80C24000 */ .word CreateNextSubTask__32CTaskComplexKillPedOnFootStealthFP4CPed

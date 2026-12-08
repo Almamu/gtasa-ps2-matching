@@ -14,7 +14,7 @@ dlabel __vt__23CTaskSimpleRunNamedAnim
     /* 55EC00 0065EA80 90FA1F00 */ .word func_001FFA90
     /* 55EC04 0065EA84 A0FA1F00 */ .word func_001FFAA0
     /* 55EC08 0065EA88 A0F23F00 */ .word func_003FF2A0
-    /* 55EC0C 0065EA8C C0FA1F00 */ .word func_001FFAC0
+    /* 55EC0C 0065EA8C C0FA1F00 */ .word EmptyScriptFunction2__Fv
     /* 55EC10 0065EA90 10CF3F00 */ .word func_003FCF10
     /* 55EC14 0065EA94 A0D53F00 */ .word func_003FD5A0
     /* 55EC18 0065EA98 B0FA1F00 */ .word func_001FFAB0
