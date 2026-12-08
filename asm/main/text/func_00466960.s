@@ -19,7 +19,7 @@ glabel func_00466960
     /* 366AF8 00466978 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 366AFC 0046697C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 366B00 00466980 B404A48C */  lw         $a0, 0x4B4($a1)
-    /* 366B04 00466984 2C05120C */  jal        func_004814B0
+    /* 366B04 00466984 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 366B08 00466988 2D90A000 */   daddu     $s2, $a1, $zero
     /* 366B0C 0046698C 2D884000 */  daddu      $s1, $v0, $zero
     /* 366B10 00466990 C3002012 */  beqz       $s1, .L00466CA0
@@ -27,7 +27,7 @@ glabel func_00466960
     /* 366B18 00466998 FC00438E */  lw         $v1, 0xFC($s2)
     /* 366B1C 0046699C C0006014 */  bnez       $v1, .L00466CA0
     /* 366B20 004669A0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 366B24 004669A4 E082060C */  jal        func_001A0B80
+    /* 366B24 004669A4 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 366B28 004669A8 00000000 */   nop
     /* 366B2C 004669AC 2D804000 */  daddu      $s0, $v0, $zero
     /* 366B30 004669B0 9800A0AF */  sw         $zero, 0x98($sp)
@@ -40,9 +40,9 @@ glabel func_00466960
     /* 366B4C 004669CC 38870A0C */  jal        func_002A1CE0
     /* 366B50 004669D0 2D204002 */   daddu     $a0, $s2, $zero
     /* 366B54 004669D4 15004014 */  bnez       $v0, .L00466A2C
-    /* 366B58 004669D8 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 366B58 004669D8 7000043C */   lui       $a0, %hi(TheCamera)
     /* 366B5C 004669DC B481080C */  jal        Using1stPersonWeaponMode__7CCameraFv
-    /* 366B60 004669E0 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 366B60 004669E0 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 366B64 004669E4 20004010 */  beqz       $v0, .L00466A68
     /* 366B68 004669E8 2D200002 */   daddu     $a0, $s0, $zero
     /* 366B6C 004669EC 442C090C */  jal        func_0024B110
@@ -64,11 +64,11 @@ glabel func_00466960
   .L00466A2C:
     /* 366BAC 00466A2C 2D200002 */  daddu      $a0, $s0, $zero
   .L00466A30:
-    /* 366BB0 00466A30 BC24090C */  jal        func_002492F0
+    /* 366BB0 00466A30 BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* 366BB4 00466A34 00000000 */   nop
     /* 366BB8 00466A38 00008244 */  mtc1       $v0, $f0
     /* 366BBC 00466A3C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 366BC0 00466A40 7024090C */  jal        func_002491C0
+    /* 366BC0 00466A40 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* 366BC4 00466A44 20058046 */   cvt.s.w   $f20, $f0
     /* 366BC8 00466A48 6C00B4E7 */  swc1       $f20, 0x6C($sp)
     /* 366BCC 00466A4C 00088244 */  mtc1       $v0, $f1

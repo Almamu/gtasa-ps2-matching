@@ -48,7 +48,7 @@ glabel func_003B64B0
     /* 2B66B8 003B6538 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 2B66BC 003B653C 9400A0E7 */  swc1       $f0, 0x94($sp)
     /* 2B66C0 003B6540 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 2B66C4 003B6544 C440040C */  jal        func_00110310
+    /* 2B66C4 003B6544 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 2B66C8 003B6548 9800A0E7 */   swc1      $f0, 0x98($sp)
     /* 2B66CC 003B654C A000A327 */  addiu      $v1, $sp, 0xA0
     /* 2B66D0 003B6550 5000A227 */  addiu      $v0, $sp, 0x50

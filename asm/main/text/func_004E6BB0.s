@@ -52,16 +52,16 @@ glabel func_004E6BB0
     /* 3E6DBC 004E6C3C 75000010 */  b          .L004E6E14
     /* 3E6DC0 004E6C40 2D100000 */   daddu     $v0, $zero, $zero
   .L004E6C44:
-    /* 3E6DC4 004E6C44 E8A2050C */  jal        func_00168BA0
+    /* 3E6DC4 004E6C44 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 3E6DC8 004E6C48 CC05048E */   lw        $a0, 0x5CC($s0)
     /* 3E6DCC 004E6C4C 01000324 */  addiu      $v1, $zero, 0x1
     /* 3E6DD0 004E6C50 09004314 */  bne        $v0, $v1, .L004E6C78
     /* 3E6DD4 004E6C54 00000000 */   nop
-    /* 3E6DD8 004E6C58 04AF050C */  jal        func_0016BC10
+    /* 3E6DD8 004E6C58 04AF050C */  jal        IsUpsideDown__8CVehicleCFv
     /* 3E6DDC 004E6C5C CC05048E */   lw        $a0, 0x5CC($s0)
     /* 3E6DE0 004E6C60 05004014 */  bnez       $v0, .L004E6C78
     /* 3E6DE4 004E6C64 00000000 */   nop
-    /* 3E6DE8 004E6C68 10AF050C */  jal        func_0016BC40
+    /* 3E6DE8 004E6C68 10AF050C */  jal        IsOnItsSide__8CVehicleCFv
     /* 3E6DEC 004E6C6C CC05048E */   lw        $a0, 0x5CC($s0)
     /* 3E6DF0 004E6C70 03004010 */  beqz       $v0, .L004E6C80
     /* 3E6DF4 004E6C74 00000000 */   nop
@@ -173,7 +173,7 @@ glabel func_004E6BB0
     /* 3E6F6C 004E6DEC 00000000 */   nop
     /* 3E6F70 004E6DF0 05004014 */  bnez       $v0, .L004E6E08
     /* 3E6F74 004E6DF4 00000000 */   nop
-    /* 3E6F78 004E6DF8 58870A0C */  jal        func_002A1D60
+    /* 3E6F78 004E6DF8 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 3E6F7C 004E6DFC 00000000 */   nop
     /* 3E6F80 004E6E00 03004010 */  beqz       $v0, .L004E6E10
     /* 3E6F84 004E6E04 00000000 */   nop

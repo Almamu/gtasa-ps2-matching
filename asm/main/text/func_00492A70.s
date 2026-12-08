@@ -52,7 +52,7 @@ glabel ComputeResponseGunAimedAt__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPe
     /* 392C8C 00492B0C 08004014 */  bnez       $v0, .L00492B30
     /* 392C90 00492B10 00000000 */   nop
     /* 392C94 00492B14 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 392C98 00492B18 8C0A120C */  jal        func_00482A30
+    /* 392C98 00492B18 8C0A120C */  jal        IsFriendlyWith__16CPedIntelligenceCFRC4CPed
     /* 392C9C 00492B1C 2D282002 */   daddu     $a1, $s1, $zero
     /* 392CA0 00492B20 03004014 */  bnez       $v0, .L00492B30
     /* 392CA4 00492B24 00000000 */   nop

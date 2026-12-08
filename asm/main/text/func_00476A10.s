@@ -48,7 +48,7 @@ glabel func_00476A10
     /* 376C14 00476A94 00000244 */  mfc1       $v0, $f0
     /* 376C18 00476A98 00000000 */  nop
     /* 376C1C 00476A9C 88134224 */  addiu      $v0, $v0, 0x1388
-    /* 376C20 00476AA0 98DB110C */  jal        func_00476E60
+    /* 376C20 00476AA0 98DB110C */  jal        CreateSubTask__30CTaskComplexInvestigateDeadPedFiP4CPed
     /* 376C24 00476AA4 380002AE */   sw        $v0, 0x38($s0)
     /* 376C28 00476AA8 2000BFDF */  ld         $ra, 0x20($sp)
     /* 376C2C 00476AAC 1000B17B */  lq         $s1, 0x10($sp)

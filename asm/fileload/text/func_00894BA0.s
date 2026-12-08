@@ -26,7 +26,7 @@ glabel func_00894BA0
     /* 7254 00894BD4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 7258 00894BD8 05000216 */  bne        $s0, $v0, .L00894BF0
     /* 725C 00894BDC D0F88427 */   addiu     $a0, $gp, %gp_rel(D_0066AAC0)
-    /* 7260 00894BE0 90030C0C */  jal        func_00300E40
+    /* 7260 00894BE0 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* 7264 00894BE4 00000000 */   nop
     /* 7268 00894BE8 2D804000 */  daddu      $s0, $v0, $zero
     /* 726C 00894BEC 00000000 */  nop

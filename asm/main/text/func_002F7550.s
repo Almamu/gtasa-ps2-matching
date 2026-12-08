@@ -31,9 +31,9 @@ glabel Render__10C3dMarkersFv
   .L002F7598:
     /* 1F7718 002F7598 80101100 */  sll        $v0, $s1, 2
     /* 1F771C 002F759C 21185100 */  addu       $v1, $v0, $s1
-    /* 1F7720 002F75A0 8200023C */  lui        $v0, %hi(D_00818920)
+    /* 1F7720 002F75A0 8200023C */  lui        $v0, %hi(m_aMarkerArray__10C3dMarkers)
     /* 1F7724 002F75A4 40190300 */  sll        $v1, $v1, 5
-    /* 1F7728 002F75A8 20894224 */  addiu      $v0, $v0, %lo(D_00818920)
+    /* 1F7728 002F75A8 20894224 */  addiu      $v0, $v0, %lo(m_aMarkerArray__10C3dMarkers)
     /* 1F772C 002F75AC 21804300 */  addu       $s0, $v0, $v1
     /* 1F7730 002F75B0 4B000292 */  lbu        $v0, 0x4B($s0)
     /* 1F7734 002F75B4 76004010 */  beqz       $v0, .L002F7790

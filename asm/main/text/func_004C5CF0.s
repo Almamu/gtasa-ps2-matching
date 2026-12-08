@@ -36,7 +36,7 @@ glabel func_004C5CF0
     /* 3C5ECC 004C5D4C 28000424 */  addiu      $a0, $zero, 0x28
     /* 3C5ED0 004C5D50 2410A200 */  and        $v0, $a1, $v0
     /* 3C5ED4 004C5D54 25104300 */  or         $v0, $v0, $v1
-    /* 3C5ED8 004C5D58 A4F20F0C */  jal        func_003FCA90
+    /* 3C5ED8 004C5D58 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C5EDC 004C5D5C AA0422A2 */   sb        $v0, 0x4AA($s1)
     /* 3C5EE0 004C5D60 0F004010 */  beqz       $v0, .L004C5DA0
     /* 3C5EE4 004C5D64 2D804000 */   daddu     $s0, $v0, $zero
@@ -51,7 +51,7 @@ glabel func_004C5CF0
     /* 3C5F08 004C5D88 2D400000 */  daddu      $t0, $zero, $zero
     /* 3C5F0C 004C5D8C 2D480000 */  daddu      $t1, $zero, $zero
     /* 3C5F10 004C5D90 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3C5F14 004C5D94 3469100C */  jal        func_0041A4D0
+    /* 3C5F14 004C5D94 3469100C */  jal        __ct__15CTaskComplexDieF11eWeaponType12AssocGroupId11AnimationIdffbbib
     /* 3C5F18 004C5D98 2D580000 */   daddu     $t3, $zero, $zero
     /* 3C5F1C 004C5D9C 2D804000 */  daddu      $s0, $v0, $zero
   .L004C5DA0:
@@ -118,12 +118,12 @@ glabel func_004C5CF0
   .L004C5E84:
     /* 3C6004 004C5E84 14000424 */  addiu      $a0, $zero, 0x14
   .L004C5E88:
-    /* 3C6008 004C5E88 A4F20F0C */  jal        func_003FCA90
+    /* 3C6008 004C5E88 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C600C 004C5E8C 00000000 */   nop
     /* 3C6010 004C5E90 05004010 */  beqz       $v0, .L004C5EA8
     /* 3C6014 004C5E94 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C6018 004C5E98 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3C601C 004C5E9C 7C14130C */  jal        func_004C51F0
+    /* 3C601C 004C5E9C 7C14130C */  jal        __ct__15CTaskSimpleLandF11AnimationId
     /* 3C6020 004C5EA0 18000524 */   addiu     $a1, $zero, 0x18
     /* 3C6024 004C5EA4 2D804000 */  daddu      $s0, $v0, $zero
   .L004C5EA8:

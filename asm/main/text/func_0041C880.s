@@ -17,16 +17,16 @@ glabel func_0041C880
     /* 31CA10 0041C890 2D888000 */  daddu      $s1, $a0, $zero
     /* 31CA14 0041C894 0C002012 */  beqz       $s1, .L0041C8C8
     /* 31CA18 0041C898 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 31CA1C 0041C89C 6600023C */  lui        $v0, %hi(D_0065F910)
+    /* 31CA1C 0041C89C 6600023C */  lui        $v0, %hi(__vt__32CTaskComplexObserveTrafficLights)
     /* 31CA20 0041C8A0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 31CA24 0041C8A4 10F94224 */  addiu      $v0, $v0, %lo(D_0065F910)
-    /* 31CA28 0041C8A8 E0F20F0C */  jal        func_003FCB80
+    /* 31CA24 0041C8A4 10F94224 */  addiu      $v0, $v0, %lo(__vt__32CTaskComplexObserveTrafficLights)
+    /* 31CA28 0041C8A8 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 31CA2C 0041C8AC 000022AE */   sw        $v0, 0x0($s1)
     /* 31CA30 0041C8B0 3C141000 */  dsll32     $v0, $s0, 16
     /* 31CA34 0041C8B4 3F140200 */  dsra32     $v0, $v0, 16
     /* 31CA38 0041C8B8 04004018 */  blez       $v0, .L0041C8CC
     /* 31CA3C 0041C8BC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 31CA40 0041C8C0 A8F20F0C */  jal        func_003FCAA0
+    /* 31CA40 0041C8C0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 31CA44 0041C8C4 2D202002 */   daddu     $a0, $s1, $zero
   .L0041C8C8:
     /* 31CA48 0041C8C8 2D102002 */  daddu      $v0, $s1, $zero

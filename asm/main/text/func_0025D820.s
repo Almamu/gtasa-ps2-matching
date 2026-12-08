@@ -28,7 +28,7 @@ glabel func_0025D820
     /* 15D9DC 0025D85C 040041E4 */  swc1       $f1, 0x4($v0)
     /* 15D9E0 0025D860 080040E4 */  swc1       $f0, 0x8($v0)
     /* 15D9E4 0025D864 1400258E */  lw         $a1, 0x14($s1)
-    /* 15D9E8 0025D868 C440040C */  jal        func_00110310
+    /* 15D9E8 0025D868 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 15D9EC 0025D86C 2D304000 */   daddu     $a2, $v0, $zero
     /* 15D9F0 0025D870 400983C7 */  lwc1       $f3, %gp_rel(ms_fTimeStep__6CTimer)($gp)
     /* 15D9F4 0025D874 663F023C */  lui        $v0, (0x3F666666 >> 16)
@@ -47,10 +47,10 @@ glabel func_0025D820
     /* 15DA28 0025D8A8 02180046 */  mul.s      $f0, $f3, $f0
     /* 15DA2C 0025D8AC 80B50246 */  add.s      $f22, $f22, $f2
     /* 15DA30 0025D8B0 40AD0146 */  add.s      $f21, $f21, $f1
-    /* 15DA34 0025D8B4 14F8090C */  jal        func_0027E050
+    /* 15DA34 0025D8B4 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 15DA38 0025D8B8 00A50046 */   add.s     $f20, $f20, $f0
     /* 15DA3C 0025D8BC 1400258E */  lw         $a1, 0x14($s1)
-    /* 15DA40 0025D8C0 7C3B040C */  jal        func_0010EDF0
+    /* 15DA40 0025D8C0 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 15DA44 0025D8C4 1400048E */   lw        $a0, 0x14($s0)
     /* 15DA48 0025D8C8 1400028E */  lw         $v0, 0x14($s0)
     /* 15DA4C 0025D8CC 08004010 */  beqz       $v0, .L0025D8F0
@@ -81,7 +81,7 @@ glabel func_0025D820
     /* 15DAA8 0025D928 1400048E */  lw         $a0, 0x14($s0)
     /* 15DAAC 0025D92C 06008010 */  beqz       $a0, .L0025D948
     /* 15DAB0 0025D930 10004524 */   addiu     $a1, $v0, 0x10
-    /* 15DAB4 0025D934 603B040C */  jal        func_0010ED80
+    /* 15DAB4 0025D934 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 15DAB8 0025D938 00000000 */   nop
     /* 15DABC 0025D93C 04000010 */  b          .L0025D950
     /* 15DAC0 0025D940 00000000 */   nop
@@ -92,7 +92,7 @@ glabel func_0025D820
   .L0025D950:
     /* 15DAD0 0025D950 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 15DAD4 0025D954 2D200002 */   daddu     $a0, $s0, $zero
-    /* 15DAD8 0025D958 E4F7090C */  jal        func_0027DF90
+    /* 15DAD8 0025D958 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 15DADC 0025D95C 2D200002 */   daddu     $a0, $s0, $zero
     /* 15DAE0 0025D960 3000BFDF */  ld         $ra, 0x30($sp)
     /* 15DAE4 0025D964 0800B6C7 */  lwc1       $f22, 0x8($sp)

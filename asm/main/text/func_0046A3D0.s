@@ -35,7 +35,7 @@ glabel func_0046A3D0
     /* 36A5A0 0046A420 2C0020C6 */  lwc1       $f0, 0x2C($s1)
     /* 36A5A4 0046A424 BC00A0E7 */  swc1       $f0, 0xBC($sp)
     /* 36A5A8 0046A428 C404058E */  lw         $a1, 0x4C4($s0)
-    /* 36A5AC 0046A42C A4CD0A0C */  jal        func_002B3690
+    /* 36A5AC 0046A42C A4CD0A0C */  jal        RotateTorso__6CPedIKFP18AnimBlendFrameDataR15LimbOrientationb
     /* 36A5B0 0046A430 2D380000 */   daddu     $a3, $zero, $zero
     /* 36A5B4 0046A434 1800028E */  lw         $v0, 0x18($s0)
     /* 36A5B8 0046A438 03004010 */  beqz       $v0, .L0046A448
@@ -44,7 +44,7 @@ glabel func_0046A3D0
     /* 36A5C4 0046A444 10004524 */  addiu      $a1, $v0, 0x10
   .L0046A448:
     /* 36A5C8 0046A448 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 36A5CC 0046A44C DC3A040C */  jal        func_0010EB70
+    /* 36A5CC 0046A44C DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 36A5D0 0046A450 2D300000 */   daddu     $a2, $zero, $zero
     /* 36A5D4 0046A454 00608044 */  mtc1       $zero, $f12
     /* 36A5D8 0046A458 3000A427 */  addiu      $a0, $sp, 0x30
@@ -62,7 +62,7 @@ glabel func_0046A3D0
     /* 36A608 0046A488 7000A427 */  addiu      $a0, $sp, 0x70
     /* 36A60C 0046A48C 1C3F040C */  jal        func_0010FC70
     /* 36A610 0046A490 3000A527 */   addiu     $a1, $sp, 0x30
-    /* 36A614 0046A494 543B040C */  jal        func_0010ED50
+    /* 36A614 0046A494 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 36A618 0046A498 7000A427 */   addiu     $a0, $sp, 0x70
     /* 36A61C 0046A49C 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 36A620 0046A4A0 2D200002 */   daddu     $a0, $s0, $zero

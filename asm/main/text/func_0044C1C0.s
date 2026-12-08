@@ -13,14 +13,14 @@ glabel func_0044C1C0
     /* 34C340 0044C1C0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 34C344 0044C1C4 10000424 */  addiu      $a0, $zero, 0x10
     /* 34C348 0044C1C8 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 34C34C 0044C1CC A4F20F0C */  jal        func_003FCA90
+    /* 34C34C 0044C1CC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34C350 0044C1D0 0000B07F */   sq        $s0, 0x0($sp)
     /* 34C354 0044C1D4 08004010 */  beqz       $v0, .L0044C1F8
     /* 34C358 0044C1D8 2D804000 */   daddu     $s0, $v0, $zero
-    /* 34C35C 0044C1DC ACF20F0C */  jal        func_003FCAB0
+    /* 34C35C 0044C1DC ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 34C360 0044C1E0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 34C364 0044C1E4 6600023C */  lui        $v0, %hi(D_00660DA0)
-    /* 34C368 0044C1E8 A00D4224 */  addiu      $v0, $v0, %lo(D_00660DA0)
+    /* 34C364 0044C1E4 6600023C */  lui        $v0, %hi(__vt__18CTaskSimpleHitHead)
+    /* 34C368 0044C1E8 A00D4224 */  addiu      $v0, $v0, %lo(__vt__18CTaskSimpleHitHead)
     /* 34C36C 0044C1EC 000002AE */  sw         $v0, 0x0($s0)
     /* 34C370 0044C1F0 080000A2 */  sb         $zero, 0x8($s0)
     /* 34C374 0044C1F4 0C0000AE */  sw         $zero, 0xC($s0)

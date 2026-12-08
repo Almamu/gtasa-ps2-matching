@@ -20,10 +20,10 @@ glabel func_00890DA0
     /* 343C 00890DBC FFFF1224 */  addiu      $s2, $zero, -0x1
     /* 3440 00890DC0 4000B07F */  sq         $s0, 0x40($sp)
     /* 3444 00890DC4 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3448 00890DC8 84CC080C */  jal        func_00233210
+    /* 3448 00890DC8 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 344C 00890DCC BC1A80AF */   sw        $zero, 0x1ABC($gp) /* Failed to symbolize address 0x0066CCAC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3450 00890DD0 2D884000 */  daddu      $s1, $v0, $zero
-    /* 3454 00890DD4 641C0F0C */  jal        func_003C7190
+    /* 3454 00890DD4 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 3458 00890DD8 2D202002 */   daddu     $a0, $s1, $zero
     /* 345C 00890DDC 44024010 */  beqz       $v0, .L008916F0
     /* 3460 00890DE0 00000000 */   nop
@@ -641,12 +641,12 @@ glabel func_00890DA0
     /* 3D58 008916D8 00000000 */   nop
     /* 3D5C 008916DC 00000000 */  nop
   .L008916E0:
-    /* 3D60 008916E0 641C0F0C */  jal        func_003C7190
+    /* 3D60 008916E0 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 3D64 008916E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3D68 008916E8 BFFD4014 */  bnez       $v0, .L00890DE8
     /* 3D6C 008916EC 00000000 */   nop
   .L008916F0:
-    /* 3D70 008916F0 DCCC080C */  jal        func_00233370
+    /* 3D70 008916F0 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 3D74 008916F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3D78 008916F8 BC1A848F */  lw         $a0, 0x1ABC($gp) /* Failed to symbolize address 0x0066CCAC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 3D7C 008916FC 14008018 */  blez       $a0, .L00891750

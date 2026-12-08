@@ -28,7 +28,7 @@ glabel func_004F32E0
     /* 3F3498 004F3318 42046584 */  lh         $a1, 0x442($v1)
     /* 3F349C 004F331C 0300A210 */  beq        $a1, $v0, .L004F332C
     /* 3F34A0 004F3320 42047124 */   addiu     $s1, $v1, 0x442
-    /* 3F34A4 004F3324 20DC050C */  jal        func_00177080
+    /* 3F34A4 004F3324 20DC050C */  jal        RemoveVehicleUpgrade__8CVehicleFi
     /* 3F34A8 004F3328 2D206002 */   daddu     $a0, $s3, $zero
   .L004F332C:
     /* 3F34AC 004F332C 8600033C */  lui        $v1, %hi(D_0085BB70)
@@ -49,7 +49,7 @@ glabel func_004F32E0
     /* 3F34E4 004F3364 40801200 */   sll       $s0, $s2, 1
     /* 3F34E8 004F3368 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3F34EC 004F336C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3F34F0 004F3370 90E0050C */  jal        func_00178240
+    /* 3F34F0 004F3370 90E0050C */  jal        SetupUpgradesAfterLoad__8CVehicleFv
     /* 3F34F4 004F3374 2D206002 */   daddu     $a0, $s3, $zero
     /* 3F34F8 004F3378 2D800000 */  daddu      $s0, $zero, $zero
   .L004F337C:
@@ -104,7 +104,7 @@ glabel func_004F32E0
     /* 3F35B0 004F3430 00006680 */  lb         $a2, 0x0($v1)
     /* 3F35B4 004F3434 5200C018 */  blez       $a2, .L004F3580
     /* 3F35B8 004F3438 E0056426 */   addiu     $a0, $s3, 0x5E0
-    /* 3F35BC 004F343C 6089050C */  jal        func_00162580
+    /* 3F35BC 004F343C 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 3F35C0 004F3440 2D280000 */   daddu     $a1, $zero, $zero
     /* 3F35C4 004F3444 4E000010 */  b          .L004F3580
     /* 3F35C8 004F3448 00000000 */   nop
@@ -114,7 +114,7 @@ glabel func_004F32E0
     /* 3F35D4 004F3454 00006680 */  lb         $a2, 0x0($v1)
     /* 3F35D8 004F3458 4900C018 */  blez       $a2, .L004F3580
     /* 3F35DC 004F345C E0056426 */   addiu     $a0, $s3, 0x5E0
-    /* 3F35E0 004F3460 6089050C */  jal        func_00162580
+    /* 3F35E0 004F3460 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 3F35E4 004F3464 01000524 */   addiu     $a1, $zero, 0x1
     /* 3F35E8 004F3468 45000010 */  b          .L004F3580
     /* 3F35EC 004F346C 00000000 */   nop
@@ -124,7 +124,7 @@ glabel func_004F32E0
     /* 3F35F8 004F3478 00006680 */  lb         $a2, 0x0($v1)
     /* 3F35FC 004F347C 4000C018 */  blez       $a2, .L004F3580
     /* 3F3600 004F3480 E0056426 */   addiu     $a0, $s3, 0x5E0
-    /* 3F3604 004F3484 6089050C */  jal        func_00162580
+    /* 3F3604 004F3484 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 3F3608 004F3488 00000000 */   nop
     /* 3F360C 004F348C 3C000010 */  b          .L004F3580
     /* 3F3610 004F3490 00000000 */   nop
@@ -134,7 +134,7 @@ glabel func_004F32E0
     /* 3F361C 004F349C 00006680 */  lb         $a2, 0x0($v1)
     /* 3F3620 004F34A0 3700C018 */  blez       $a2, .L004F3580
     /* 3F3624 004F34A4 E0056426 */   addiu     $a0, $s3, 0x5E0
-    /* 3F3628 004F34A8 6089050C */  jal        func_00162580
+    /* 3F3628 004F34A8 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 3F362C 004F34AC 03000524 */   addiu     $a1, $zero, 0x3
     /* 3F3630 004F34B0 33000010 */  b          .L004F3580
     /* 3F3634 004F34B4 00000000 */   nop
@@ -148,7 +148,7 @@ glabel func_004F32E0
     /* 3F3650 004F34D0 05000524 */   addiu     $a1, $zero, 0x5
     /* 3F3654 004F34D4 2D206002 */  daddu      $a0, $s3, $zero
     /* 3F3658 004F34D8 05000524 */  addiu      $a1, $zero, 0x5
-    /* 3F365C 004F34DC F81F050C */  jal        func_00147FE0
+    /* 3F365C 004F34DC F81F050C */  jal        SetPanelDamage__11CAutomobileF7ePanelsb
     /* 3F3660 004F34E0 01000624 */   addiu     $a2, $zero, 0x1
     /* 3F3664 004F34E4 26000010 */  b          .L004F3580
     /* 3F3668 004F34E8 00000000 */   nop
@@ -162,7 +162,7 @@ glabel func_004F32E0
     /* 3F3684 004F3504 06000524 */   addiu     $a1, $zero, 0x6
     /* 3F3688 004F3508 2D206002 */  daddu      $a0, $s3, $zero
     /* 3F368C 004F350C 06000524 */  addiu      $a1, $zero, 0x6
-    /* 3F3690 004F3510 F81F050C */  jal        func_00147FE0
+    /* 3F3690 004F3510 F81F050C */  jal        SetPanelDamage__11CAutomobileF7ePanelsb
     /* 3F3694 004F3514 01000624 */   addiu     $a2, $zero, 0x1
     /* 3F3698 004F3518 19000010 */  b          .L004F3580
     /* 3F369C 004F351C 00000000 */   nop
@@ -176,7 +176,7 @@ glabel func_004F32E0
     /* 3F36B8 004F3538 2D280000 */   daddu     $a1, $zero, $zero
     /* 3F36BC 004F353C 2D206002 */  daddu      $a0, $s3, $zero
     /* 3F36C0 004F3540 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3F36C4 004F3544 8420050C */  jal        func_00148210
+    /* 3F36C4 004F3544 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 3F36C8 004F3548 01000624 */   addiu     $a2, $zero, 0x1
     /* 3F36CC 004F354C 0C000010 */  b          .L004F3580
     /* 3F36D0 004F3550 00000000 */   nop
@@ -190,7 +190,7 @@ glabel func_004F32E0
     /* 3F36EC 004F356C 01000524 */   addiu     $a1, $zero, 0x1
     /* 3F36F0 004F3570 01000524 */  addiu      $a1, $zero, 0x1
     /* 3F36F4 004F3574 2D206002 */  daddu      $a0, $s3, $zero
-    /* 3F36F8 004F3578 8420050C */  jal        func_00148210
+    /* 3F36F8 004F3578 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 3F36FC 004F357C 2D30A000 */   daddu     $a2, $a1, $zero
   .L004F3580:
     /* 3F3700 004F3580 01001026 */  addiu      $s0, $s0, 0x1

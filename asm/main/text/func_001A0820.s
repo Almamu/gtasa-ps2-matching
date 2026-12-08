@@ -42,7 +42,7 @@ glabel func_001A0820
     /* A0A14 001A0894 988780C7 */  lwc1       $f0, %gp_rel(D_00663988)($gp)
     /* A0A18 001A0898 A80440E4 */  swc1       $f0, 0x4A8($v0)
   .L001A089C:
-    /* A0A1C 001A089C 14F8090C */  jal        func_0027E050
+    /* A0A1C 001A089C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* A0A20 001A08A0 0000048E */   lw        $a0, 0x0($s0)
     /* A0A24 001A08A4 0000048E */  lw         $a0, 0x0($s0)
     /* A0A28 001A08A8 05008010 */  beqz       $a0, .L001A08C0

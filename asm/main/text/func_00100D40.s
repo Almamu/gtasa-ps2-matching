@@ -86,7 +86,7 @@ glabel MallocAlign__10CMemoryMgrFUiUiUi
     /* FD0 00100E50 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* FD4 00100E54 04004010 */  beqz       $v0, .L00100E68
     /* FD8 00100E58 00000000 */   nop
-    /* FDC 00100E5C 94110C0C */  jal        func_00304650
+    /* FDC 00100E5C 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
     /* FE0 00100E60 00000000 */   nop
     /* FE4 00100E64 00000000 */  nop
   .L00100E68:

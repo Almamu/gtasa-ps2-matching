@@ -94,7 +94,7 @@ glabel func_0040D0A0
     /* 30D354 0040D1D4 8B000010 */  b          .L0040D404
     /* 30D358 0040D1D8 2D804000 */   daddu     $s0, $v0, $zero
   .L0040D1DC:
-    /* 30D35C 0040D1DC 0833100C */  jal        func_0040CC20
+    /* 30D35C 0040D1DC 0833100C */  jal        CalculateSearchPositionAndRanges__30CTaskComplexKillPedOnFootMeleeFP4CPed
     /* 30D360 0040D1E0 2D282002 */   daddu     $a1, $s1, $zero
     /* 30D364 0040D1E4 1400228E */  lw         $v0, 0x14($s1)
     /* 30D368 0040D1E8 02004010 */  beqz       $v0, .L0040D1F4
@@ -173,7 +173,7 @@ glabel func_0040D0A0
     /* 30D480 0040D300 40000010 */  b          .L0040D404
     /* 30D484 0040D304 2D804000 */   daddu     $s0, $v0, $zero
   .L0040D308:
-    /* 30D488 0040D308 0833100C */  jal        func_0040CC20
+    /* 30D488 0040D308 0833100C */  jal        CalculateSearchPositionAndRanges__30CTaskComplexKillPedOnFootMeleeFP4CPed
     /* 30D48C 0040D30C 2D282002 */   daddu     $a1, $s1, $zero
     /* 30D490 0040D310 1400228E */  lw         $v0, 0x14($s1)
     /* 30D494 0040D314 02004010 */  beqz       $v0, .L0040D320

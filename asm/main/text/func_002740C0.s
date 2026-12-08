@@ -13,11 +13,11 @@ glabel func_002740C0
     /* 174240 002740C0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 174244 002740C4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 174248 002740C8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 17424C 002740CC 40D0090C */  jal        func_00274100
+    /* 17424C 002740CC 40D0090C */  jal        LoadAdhesiveLimits__14SurfaceInfos_cFv
     /* 174250 002740D0 2D808000 */   daddu     $s0, $a0, $zero
     /* 174254 002740D4 B0D0090C */  jal        func_002742C0
     /* 174258 002740D8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 17425C 002740DC E0D2090C */  jal        func_00274B80
+    /* 17425C 002740DC E0D2090C */  jal        LoadSurfaceAudioInfos__14SurfaceInfos_cFv
     /* 174260 002740E0 2D200002 */   daddu     $a0, $s0, $zero
     /* 174264 002740E4 1000BFDF */  ld         $ra, 0x10($sp)
     /* 174268 002740E8 0000B07B */  lq         $s0, 0x0($sp)

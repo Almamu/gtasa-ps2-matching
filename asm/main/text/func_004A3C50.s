@@ -22,7 +22,7 @@ glabel func_004A3C50
     /* 3A3DF4 004A3C74 1033E724 */  addiu      $a3, $a3, %lo(func_004A3310)
     /* 3A3DF8 004A3C78 B2F20D0C */  jal        RpGeometryRegisterPlugin
     /* 3A3DFC 004A3C7C 60340825 */   addiu     $t0, $t0, %lo(func_004A3460)
-    /* 3A3E00 004A3C80 AC1382AF */  sw         $v0, %gp_rel(D_0066C59C)($gp)
+    /* 3A3E00 004A3C80 AC1382AF */  sw         $v0, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 3A3E04 004A3C84 4A00053C */  lui        $a1, %hi(func_004A3480)
     /* 3A3E08 004A3C88 5302023C */  lui        $v0, (0x253F2F8 >> 16)
     /* 3A3E0C 004A3C8C 4A00063C */  lui        $a2, %hi(func_004A3C30)
@@ -32,7 +32,7 @@ glabel func_004A3C50
     /* 3A3E1C 004A3C9C 303CC624 */  addiu      $a2, $a2, %lo(func_004A3C30)
     /* 3A3E20 004A3CA0 C4F20D0C */  jal        RpGeometryRegisterPluginStream
     /* 3A3E24 004A3CA4 403CE724 */   addiu     $a3, $a3, %lo(func_004A3C40)
-    /* 3A3E28 004A3CA8 AC13828F */  lw         $v0, %gp_rel(D_0066C59C)($gp)
+    /* 3A3E28 004A3CA8 AC13828F */  lw         $v0, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 3A3E2C 004A3CAC 0000BFDF */  ld         $ra, 0x0($sp)
     /* 3A3E30 004A3CB0 27104000 */  not        $v0, $v0
     /* 3A3E34 004A3CB4 2B100200 */  sltu       $v0, $zero, $v0

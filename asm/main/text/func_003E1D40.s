@@ -45,7 +45,7 @@ glabel func_003E1D40
     /* 2E1F38 003E1DB8 15004010 */  beqz       $v0, .L003E1E10
     /* 2E1F3C 003E1DBC 00000000 */   nop
     /* 2E1F40 003E1DC0 0000258E */  lw         $a1, 0x0($s1)
-    /* 2E1F44 003E1DC4 4858120C */  jal        func_00496120
+    /* 2E1F44 003E1DC4 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 2E1F48 003E1DC8 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E1F4C 003E1DCC 48004010 */  beqz       $v0, .L003E1EF0
     /* 2E1F50 003E1DD0 00000000 */   nop
@@ -104,7 +104,7 @@ glabel func_003E1D40
     /* 2E201C 003E1E9C 02000324 */  addiu      $v1, $zero, 0x2
     /* 2E2020 003E1EA0 13008314 */  bne        $a0, $v1, .L003E1EF0
     /* 2E2024 003E1EA4 00000000 */   nop
-    /* 2E2028 003E1EA8 4858120C */  jal        func_00496120
+    /* 2E2028 003E1EA8 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 2E202C 003E1EAC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E2030 003E1EB0 0F004010 */  beqz       $v0, .L003E1EF0
     /* 2E2034 003E1EB4 00000000 */   nop

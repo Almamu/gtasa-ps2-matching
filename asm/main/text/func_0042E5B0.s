@@ -88,27 +88,27 @@ glabel func_0042E5B0
     /* 32E850 0042E6D0 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 32E854 0042E6D4 4800A0C7 */  lwc1       $f0, 0x48($sp)
     /* 32E858 0042E6D8 00080046 */  add.s      $f0, $f1, $f0
-    /* 32E85C 0042E6DC ECB9100C */  jal        func_0042E7B0
+    /* 32E85C 0042E6DC ECB9100C */  jal        CreateSubTask__27CTaskComplexLeaveCarAndFleeCFi
     /* 32E860 0042E6E0 1C0000E6 */   swc1      $f0, 0x1C($s0)
     /* 32E864 0042E6E4 15000010 */  b          .L0042E73C
     /* 32E868 0042E6E8 2D884000 */   daddu     $s1, $v0, $zero
   .L0042E6EC:
     /* 32E86C 0042E6EC 8E030524 */  addiu      $a1, $zero, 0x38E
   .L0042E6F0:
-    /* 32E870 0042E6F0 ECB9100C */  jal        func_0042E7B0
+    /* 32E870 0042E6F0 ECB9100C */  jal        CreateSubTask__27CTaskComplexLeaveCarAndFleeCFi
     /* 32E874 0042E6F4 00000000 */   nop
     /* 32E878 0042E6F8 10000010 */  b          .L0042E73C
     /* 32E87C 0042E6FC 2D884000 */   daddu     $s1, $v0, $zero
   .L0042E700:
-    /* 32E880 0042E700 ECB9100C */  jal        func_0042E7B0
+    /* 32E880 0042E700 ECB9100C */  jal        CreateSubTask__27CTaskComplexLeaveCarAndFleeCFi
     /* 32E884 0042E704 00000000 */   nop
     /* 32E888 0042E708 0C000010 */  b          .L0042E73C
     /* 32E88C 0042E70C 2D884000 */   daddu     $s1, $v0, $zero
   .L0042E710:
-    /* 32E890 0042E710 ECB9100C */  jal        func_0042E7B0
+    /* 32E890 0042E710 ECB9100C */  jal        CreateSubTask__27CTaskComplexLeaveCarAndFleeCFi
     /* 32E894 0042E714 16050524 */   addiu     $a1, $zero, 0x516
     /* 32E898 0042E718 2D884000 */  daddu      $s1, $v0, $zero
-    /* 32E89C 0042E71C 2457110C */  jal        func_00455C90
+    /* 32E89C 0042E71C 2457110C */  jal        GetWanderTaskByPedType__18CTaskComplexWanderFRC4CPed
     /* 32E8A0 0042E720 2D204002 */   daddu     $a0, $s2, $zero
     /* 32E8A4 0042E724 B404438E */  lw         $v1, 0x4B4($s2)
     /* 32E8A8 0042E728 2D284000 */  daddu      $a1, $v0, $zero

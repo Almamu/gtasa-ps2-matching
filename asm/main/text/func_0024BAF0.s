@@ -26,7 +26,7 @@ glabel func_0024BAF0
     /* 14BCA4 0024BB24 00000000 */   nop
   .L0024BB28:
     /* 14BCA8 0024BB28 2D202002 */  daddu      $a0, $s1, $zero
-    /* 14BCAC 0024BB2C B0B6080C */  jal        func_0022DAC0
+    /* 14BCAC 0024BB2C B0B6080C */  jal        __dt__7CEntityFv
     /* 14BCB0 0024BB30 2D280000 */   daddu     $a1, $zero, $zero
     /* 14BCB4 0024BB34 3C141000 */  dsll32     $v0, $s0, 16
     /* 14BCB8 0024BB38 3F140200 */  dsra32     $v0, $v0, 16

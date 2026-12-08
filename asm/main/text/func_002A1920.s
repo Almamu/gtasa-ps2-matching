@@ -22,7 +22,7 @@ glabel func_002A1920
     /* 1A1AC4 002A1944 06650046 */  mov.s      $f20, $f12
     /* 1A1AC8 002A1948 000042E4 */  swc1       $f2, 0x0($v0)
     /* 1A1ACC 002A194C 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 1A1AD0 002A1950 58870A0C */  jal        func_002A1D60
+    /* 1A1AD0 002A1950 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 1A1AD4 002A1954 080040E4 */   swc1      $f0, 0x8($v0)
     /* 1A1AD8 002A1958 05004010 */  beqz       $v0, .L002A1970
     /* 1A1ADC 002A195C 00000000 */   nop
@@ -63,13 +63,13 @@ glabel func_002A1920
     /* 1A1B5C 002A19DC 5000A0AF */  sw         $zero, 0x50($sp)
     /* 1A1B60 002A19E0 F077060C */  jal        func_0019DFC0
     /* 1A1B64 002A19E4 5400A0AF */   sw        $zero, 0x54($sp)
-    /* 1A1B68 002A19E8 40C5080C */  jal        func_00231500
+    /* 1A1B68 002A19E8 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 1A1B6C 002A19EC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1A1B70 002A19F0 11004010 */  beqz       $v0, .L002A1A38
     /* 1A1B74 002A19F4 00000000 */   nop
-    /* 1A1B78 002A19F8 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1A1B78 002A19F8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A1B7C 002A19FC DC6B080C */  jal        func_0021AF70
-    /* 1A1B80 002A1A00 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1A1B80 002A1A00 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1A1B84 002A1A04 01000624 */  addiu      $a2, $zero, 0x1
     /* 1A1B88 002A1A08 2D204000 */  daddu      $a0, $v0, $zero
     /* 1A1B8C 002A1A0C 5000A527 */  addiu      $a1, $sp, 0x50

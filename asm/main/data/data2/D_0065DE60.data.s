@@ -17,7 +17,7 @@ dlabel D_0065DE60
     /* 55DFFC 0065DE7C F08E3E00 */ .word func_003E8EF0
     /* 55E000 0065DE80 A0F31300 */ .word func_0013F3A0
     /* 55E004 0065DE84 50903E00 */ .word IsCriminalEvent__16CEventGunAimedAtCFv
-    /* 55E008 0065DE88 90903E00 */ .word func_003E9090
+    /* 55E008 0065DE88 90903E00 */ .word ReportCriminalEvent__16CEventGunAimedAtCFP4CPed
     /* 55E00C 0065DE8C 90F31300 */ .word func_0013F390
     /* 55E010 0065DE90 80C63E00 */ .word func_003EC680
     /* 55E014 0065DE94 C08D3E00 */ .word TakesPriorityOver__16CEventGunAimedAtCFRC6CEvent

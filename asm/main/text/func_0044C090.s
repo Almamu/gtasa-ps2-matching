@@ -16,15 +16,15 @@ glabel func_0044C090
     /* 34C21C 0044C09C 2D908000 */  daddu      $s2, $a0, $zero
     /* 34C220 0044C0A0 1000B17F */  sq         $s1, 0x10($sp)
     /* 34C224 0044C0A4 1C000424 */  addiu      $a0, $zero, 0x1C
-    /* 34C228 0044C0A8 A4F20F0C */  jal        func_003FCA90
+    /* 34C228 0044C0A8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34C22C 0044C0AC 0000B07F */   sq        $s0, 0x0($sp)
     /* 34C230 0044C0B0 13004010 */  beqz       $v0, .L0044C100
     /* 34C234 0044C0B4 2D884000 */   daddu     $s1, $v0, $zero
     /* 34C238 0044C0B8 1800508E */  lw         $s0, 0x18($s2)
-    /* 34C23C 0044C0BC D4F20F0C */  jal        func_003FCB50
+    /* 34C23C 0044C0BC D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 34C240 0044C0C0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34C244 0044C0C4 6600023C */  lui        $v0, %hi(D_00660D30)
-    /* 34C248 0044C0C8 300D4224 */  addiu      $v0, $v0, %lo(D_00660D30)
+    /* 34C244 0044C0C4 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexEvasiveStep)
+    /* 34C248 0044C0C8 300D4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexEvasiveStep)
     /* 34C24C 0044C0CC 000022AE */  sw         $v0, 0x0($s1)
     /* 34C250 0044C0D0 0C0042C6 */  lwc1       $f2, 0xC($s2)
     /* 34C254 0044C0D4 100041C6 */  lwc1       $f1, 0x10($s2)

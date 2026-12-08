@@ -36,7 +36,7 @@ glabel func_00155170
     /* 5534C 001551CC 1C0D0046 */   madd.s    $f20, $f1, $f0
     /* 55350 001551D0 B404428C */  lw         $v0, 0x4B4($v0)
     /* 55354 001551D4 2E030524 */  addiu      $a1, $zero, 0x32E
-    /* 55358 001551D8 0C7F110C */  jal        func_0045FC30
+    /* 55358 001551D8 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 5535C 001551DC 04004424 */   addiu     $a0, $v0, 0x4
     /* 55360 001551E0 29004014 */  bnez       $v0, .L00155288
     /* 55364 001551E4 00000000 */   nop
@@ -47,21 +47,21 @@ glabel func_00155170
     /* 55378 001551F8 00000000 */   nop
     /* 5537C 001551FC B404828C */  lw         $v0, 0x4B4($a0)
     /* 55380 00155200 37030524 */  addiu      $a1, $zero, 0x337
-    /* 55384 00155204 0C7F110C */  jal        func_0045FC30
+    /* 55384 00155204 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 55388 00155208 04004424 */   addiu     $a0, $v0, 0x4
     /* 5538C 0015520C 16004014 */  bnez       $v0, .L00155268
     /* 55390 00155210 00000000 */   nop
     /* 55394 00155214 6804628E */  lw         $v0, 0x468($s3)
     /* 55398 00155218 39030524 */  addiu      $a1, $zero, 0x339
     /* 5539C 0015521C B404428C */  lw         $v0, 0x4B4($v0)
-    /* 553A0 00155220 0C7F110C */  jal        func_0045FC30
+    /* 553A0 00155220 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 553A4 00155224 04004424 */   addiu     $a0, $v0, 0x4
     /* 553A8 00155228 0F004014 */  bnez       $v0, .L00155268
     /* 553AC 0015522C 00000000 */   nop
     /* 553B0 00155230 6804628E */  lw         $v0, 0x468($s3)
     /* 553B4 00155234 29030524 */  addiu      $a1, $zero, 0x329
     /* 553B8 00155238 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 553BC 0015523C 0C7F110C */  jal        func_0045FC30
+    /* 553BC 0015523C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 553C0 00155240 04004424 */   addiu     $a0, $v0, 0x4
     /* 553C4 00155244 08004014 */  bnez       $v0, .L00155268
     /* 553C8 00155248 FF004432 */   andi      $a0, $s2, 0xFF

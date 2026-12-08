@@ -32,7 +32,7 @@ glabel func_004E65B0
     /* 3E6778 004E65F8 01000224 */  addiu      $v0, $zero, 0x1
     /* 3E677C 004E65FC 0F006214 */  bne        $v1, $v0, .L004E663C
     /* 3E6780 004E6600 20000424 */   addiu     $a0, $zero, 0x20
-    /* 3E6784 004E6604 A4F20F0C */  jal        func_003FCA90
+    /* 3E6784 004E6604 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E6788 004E6608 20000424 */   addiu     $a0, $zero, 0x20
     /* 3E678C 004E660C 2D004010 */  beqz       $v0, .L004E66C4
     /* 3E6790 004E6610 00000000 */   nop
@@ -47,7 +47,7 @@ glabel func_004E65B0
     /* 3E67B4 004E6634 1000BFDF */   ld        $ra, 0x10($sp)
     /* 3E67B8 004E6638 20000424 */  addiu      $a0, $zero, 0x20
   .L004E663C:
-    /* 3E67BC 004E663C A4F20F0C */  jal        func_003FCA90
+    /* 3E67BC 004E663C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E67C0 004E6640 00000000 */   nop
     /* 3E67C4 004E6644 1F004010 */  beqz       $v0, .L004E66C4
     /* 3E67C8 004E6648 00000000 */   nop
@@ -72,7 +72,7 @@ glabel func_004E65B0
     /* 3E6810 004E6690 2D100000 */   daddu     $v0, $zero, $zero
     /* 3E6814 004E6694 20000424 */  addiu      $a0, $zero, 0x20
   .L004E6698:
-    /* 3E6818 004E6698 A4F20F0C */  jal        func_003FCA90
+    /* 3E6818 004E6698 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E681C 004E669C 00000000 */   nop
     /* 3E6820 004E66A0 08004010 */  beqz       $v0, .L004E66C4
     /* 3E6824 004E66A4 00000000 */   nop

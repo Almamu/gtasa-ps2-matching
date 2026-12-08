@@ -27,7 +27,7 @@ glabel func_002E0900
     /* 1E0AB4 002E0934 00000000 */   nop
     /* 1E0AB8 002E0938 0D008010 */  beqz       $a0, .L002E0970
     /* 1E0ABC 002E093C 00000000 */   nop
-    /* 1E0AC0 002E0940 14F8090C */  jal        func_0027E050
+    /* 1E0AC0 002E0940 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1E0AC4 002E0944 00000000 */   nop
     /* 1E0AC8 002E0948 0400048E */  lw         $a0, 0x4($s0)
     /* 1E0ACC 002E094C 06008010 */  beqz       $a0, .L002E0968

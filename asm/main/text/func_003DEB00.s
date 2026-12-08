@@ -36,7 +36,7 @@ glabel func_003DEB00
     /* 2DECD8 003DEB58 0858120C */  jal        GetGroupId__10CPedGroupsFP9CPedGroup
     /* 2DECDC 003DEB5C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2DECE0 003DEB60 14004004 */  bltz       $v0, .L003DEBB4
-    /* 2DECE4 003DEB64 98138327 */   addiu     $v1, $gp, %gp_rel(D_0066C588)
+    /* 2DECE4 003DEB64 98138327 */   addiu     $v1, $gp, %gp_rel(ms_activeGroups__10CPedGroups)
     /* 2DECE8 003DEB68 21106200 */  addu       $v0, $v1, $v0
     /* 2DECEC 003DEB6C 00004290 */  lbu        $v0, 0x0($v0)
     /* 2DECF0 003DEB70 10004010 */  beqz       $v0, .L003DEBB4
@@ -48,13 +48,13 @@ glabel func_003DEB00
     /* 2DED08 003DEB88 00000000 */   nop
     /* 2DED0C 003DEB8C 0000058E */  lw         $a1, 0x0($s0)
     /* 2DED10 003DEB90 2D304000 */  daddu      $a2, $v0, $zero
-    /* 2DED14 003DEB94 24950F0C */  jal        func_003E5490
+    /* 2DED14 003DEB94 24950F0C */  jal        __ct__16CEventGroupEventFP4CPedP6CEvent
     /* 2DED18 003DEB98 3000A427 */   addiu     $a0, $sp, 0x30
     /* 2DED1C 003DEB9C 30002426 */  addiu      $a0, $s1, 0x30
-    /* 2DED20 003DEBA0 BC3F120C */  jal        func_0048FEF0
+    /* 2DED20 003DEBA0 BC3F120C */  jal        AddEvent__21CPedGroupIntelligenceFR6CEvent
     /* 2DED24 003DEBA4 3000A527 */   addiu     $a1, $sp, 0x30
     /* 2DED28 003DEBA8 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 2DED2C 003DEBAC 40950F0C */  jal        func_003E5500
+    /* 2DED2C 003DEBAC 40950F0C */  jal        __dt__16CEventGroupEventFv
     /* 2DED30 003DEBB0 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L003DEBB4:
     /* 2DED34 003DEBB4 2D200002 */  daddu      $a0, $s0, $zero

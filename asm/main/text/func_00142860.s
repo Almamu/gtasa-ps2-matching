@@ -80,7 +80,7 @@ glabel func_00142860
     /* 42AE0 00142960 00000000 */   nop
     /* 42AE4 00142964 00000000 */  nop
   .L00142968:
-    /* 42AE8 00142968 30D9050C */  jal        func_001764C0
+    /* 42AE8 00142968 30D9050C */  jal        GetSpecialColModel__8CVehicleFv
     /* 42AEC 0014296C 2D202002 */   daddu     $a0, $s1, $zero
     /* 42AF0 00142970 AD034010 */  beqz       $v0, .L00143828
     /* 42AF4 00142974 00000000 */   nop
@@ -88,9 +88,9 @@ glabel func_00142860
     /* 42AFC 0014297C C842033C */  lui        $v1, (0x42C80000 >> 16)
     /* 42B00 00142980 00008344 */  mtc1       $v1, $f0
     /* 42B04 00142984 6900043C */  lui        $a0, %hi(D_006973F8)
-    /* 42B08 00142988 6900063C */  lui        $a2, %hi(D_00697320)
+    /* 42B08 00142988 6900063C */  lui        $a2, %hi(m_aSpecialColModel__8CVehicle)
     /* 42B0C 0014298C F8738424 */  addiu      $a0, $a0, %lo(D_006973F8)
-    /* 42B10 00142990 2073C624 */  addiu      $a2, $a2, %lo(D_00697320)
+    /* 42B10 00142990 2073C624 */  addiu      $a2, $a2, %lo(m_aSpecialColModel__8CVehicle)
     /* 42B14 00142994 40280700 */  sll        $a1, $a3, 1
     /* 42B18 00142998 80180700 */  sll        $v1, $a3, 2
     /* 42B1C 0014299C 2128A700 */  addu       $a1, $a1, $a3
@@ -152,10 +152,10 @@ glabel func_00142860
     /* 42BEC 00142A6C 00000000 */  nop
   .L00142A70:
     /* 42BF0 00142A70 93042782 */  lb         $a3, 0x493($s1)
-    /* 42BF4 00142A74 6900053C */  lui        $a1, %hi(D_006973F0)
+    /* 42BF4 00142A74 6900053C */  lui        $a1, %hi(m_aSpecialHydraulicData__8CVehicle)
     /* 42BF8 00142A78 6900043C */  lui        $a0, %hi(D_006973F4)
     /* 42BFC 00142A7C 00DF1A46 */  add.s      $f28, $f27, $f26
-    /* 42C00 00142A80 F073A524 */  addiu      $a1, $a1, %lo(D_006973F0)
+    /* 42C00 00142A80 F073A524 */  addiu      $a1, $a1, %lo(m_aSpecialHydraulicData__8CVehicle)
     /* 42C04 00142A84 F4738424 */  addiu      $a0, $a0, %lo(D_006973F4)
     /* 42C08 00142A88 0100033C */  lui        $v1, (0x10000 >> 16)
     /* 42C0C 00142A8C 80300700 */  sll        $a2, $a3, 2
@@ -259,8 +259,8 @@ glabel func_00142860
     /* 42D88 00142C08 0F000010 */  b          .L00142C48
     /* 42D8C 00142C0C 000060E4 */   swc1      $f0, 0x0($v1)
   .L00142C10:
-    /* 42D90 00142C10 6900033C */  lui        $v1, %hi(D_006973F0)
-    /* 42D94 00142C14 F0736324 */  addiu      $v1, $v1, %lo(D_006973F0)
+    /* 42D90 00142C10 6900033C */  lui        $v1, %hi(m_aSpecialHydraulicData__8CVehicle)
+    /* 42D94 00142C14 F0736324 */  addiu      $v1, $v1, %lo(m_aSpecialHydraulicData__8CVehicle)
     /* 42D98 00142C18 21206500 */  addu       $a0, $v1, $a1
     /* 42D9C 00142C1C 6900033C */  lui        $v1, %hi(D_006973F4)
     /* 42DA0 00142C20 F4736324 */  addiu      $v1, $v1, %lo(D_006973F4)
@@ -333,7 +333,7 @@ glabel func_00142860
   .L00142D20:
     /* 42EA0 00142D20 B5008012 */  beqz       $s4, .L00142FF8
     /* 42EA4 00142D24 2D208002 */   daddu     $a0, $s4, $zero
-    /* 42EA8 00142D28 E082060C */  jal        func_001A0B80
+    /* 42EA8 00142D28 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 42EAC 00142D2C 00000000 */   nop
     /* 42EB0 00142D30 B025090C */  jal        func_002496C0
     /* 42EB4 00142D34 2D204000 */   daddu     $a0, $v0, $zero
@@ -576,19 +576,19 @@ glabel func_00142860
   .L001430C0:
     /* 43240 001430C0 37008012 */  beqz       $s4, .L001431A0
     /* 43244 001430C4 2D208002 */   daddu     $a0, $s4, $zero
-    /* 43248 001430C8 E082060C */  jal        func_001A0B80
+    /* 43248 001430C8 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 4324C 001430CC 00000000 */   nop
     /* 43250 001430D0 F025090C */  jal        func_002497C0
     /* 43254 001430D4 2D204000 */   daddu     $a0, $v0, $zero
     /* 43258 001430D8 31004014 */  bnez       $v0, .L001431A0
     /* 4325C 001430DC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 43260 001430E0 E082060C */  jal        func_001A0B80
+    /* 43260 001430E0 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 43264 001430E4 00000000 */   nop
     /* 43268 001430E8 4C24090C */  jal        func_00249130
     /* 4326C 001430EC 2D204000 */   daddu     $a0, $v0, $zero
     /* 43270 001430F0 00008244 */  mtc1       $v0, $f0
     /* 43274 001430F4 2D208002 */  daddu      $a0, $s4, $zero
-    /* 43278 001430F8 E082060C */  jal        func_001A0B80
+    /* 43278 001430F8 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 4327C 001430FC 20058046 */   cvt.s.w   $f20, $f0
     /* 43280 00143100 2824090C */  jal        func_002490A0
     /* 43284 00143104 2D204000 */   daddu     $a0, $v0, $zero

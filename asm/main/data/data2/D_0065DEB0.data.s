@@ -14,10 +14,10 @@ dlabel __vt__18CEventKnockOffBike
     /* 55E040 0065DEC0 A0C63E00 */ .word func_003EC6A0
     /* 55E044 0065DEC4 B0C63E00 */ .word func_003EC6B0
     /* 55E048 0065DEC8 C0C63E00 */ .word func_003EC6C0
-    /* 55E04C 0065DECC 107C3E00 */ .word func_003E7C10
+    /* 55E04C 0065DECC 107C3E00 */ .word AffectsPed__18CEventKnockOffBikeCFP4CPed
     /* 55E050 0065DED0 A0F31300 */ .word func_0013F3A0
     /* 55E054 0065DED4 308C3E00 */ .word func_003E8C30
-    /* 55E058 0065DED8 408C3E00 */ .word func_003E8C40
+    /* 55E058 0065DED8 408C3E00 */ .word ReportCriminalEvent__18CEventKnockOffBikeCFP4CPed
     /* 55E05C 0065DEDC B0821A00 */ .word func_001A82B0
     /* 55E060 0065DEE0 C0821A00 */ .word func_001A82C0
     /* 55E064 0065DEE4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent

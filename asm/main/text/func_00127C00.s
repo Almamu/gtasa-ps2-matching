@@ -43,7 +43,7 @@ glabel func_00127C00
     /* 27DF4 00127C74 3C004310 */  beq        $v0, $v1, .L00127D68
     /* 27DF8 00127C78 00000000 */   nop
     /* 27DFC 00127C7C 2C0003A6 */  sh         $v1, 0x2C($s0)
-    /* 27E00 00127C80 94280A0C */  jal        func_0028A250
+    /* 27E00 00127C80 94280A0C */  jal        CameraToIgnoreThisObject__6CWorldFP7CEntity
     /* 27E04 00127C84 2D200002 */   daddu     $a0, $s0, $zero
     /* 27E08 00127C88 37004014 */  bnez       $v0, .L00127D68
     /* 27E0C 00127C8C 00000000 */   nop
@@ -59,7 +59,7 @@ glabel func_00127C00
     /* 27E34 00127CB4 0000428C */  lw         $v0, 0x0($v0)
     /* 27E38 00127CB8 1400428C */  lw         $v0, 0x14($v0)
     /* 27E3C 00127CBC 240054C4 */  lwc1       $f20, 0x24($v0)
-    /* 27E40 00127CC0 ECBC080C */  jal        func_0022F3B0
+    /* 27E40 00127CC0 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 27E44 00127CC4 2D280002 */   daddu     $a1, $s0, $zero
     /* 27E48 00127CC8 06A30046 */  mov.s      $f12, $f20
     /* 27E4C 00127CCC 8000A427 */  addiu      $a0, $sp, 0x80

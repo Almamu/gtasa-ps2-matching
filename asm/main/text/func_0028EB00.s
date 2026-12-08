@@ -90,7 +90,7 @@ glabel func_0028EB00
     /* 18EDAC 0028EC2C 4400A0C7 */  lwc1       $f0, 0x44($sp)
     /* 18EDB0 0028EC30 040040E6 */  swc1       $f0, 0x4($s2)
     /* 18EDB4 0028EC34 4800A0C7 */  lwc1       $f0, 0x48($sp)
-    /* 18EDB8 0028EC38 64D40C0C */  jal        func_00335190
+    /* 18EDB8 0028EC38 64D40C0C */  jal        RwMatrixDestroy
     /* 18EDBC 0028EC3C 080040E6 */   swc1      $f0, 0x8($s2)
     /* 18EDC0 0028EC40 07000010 */  b          .L0028EC60
     /* 18EDC4 0028EC44 00000000 */   nop

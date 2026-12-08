@@ -57,7 +57,7 @@ glabel func_001397D0
     /* 399F8 00139878 A80183A3 */  sb         $v1, %gp_rel(ms_bTakePhoto__7CWeapon)($gp)
     /* 399FC 0013987C C04A0B0C */  jal        IncrementStat__6CStatsFUsf
     /* 39A00 00139880 A6000424 */   addiu     $a0, $zero, 0xA6
-    /* 39A04 00139884 2808918F */  lw         $s1, %gp_rel(D_0066BA18)($gp)
+    /* 39A04 00139884 2808918F */  lw         $s1, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 39A08 00139888 C7000010 */  b          .L00139BA8
     /* 39A0C 0013988C 0800328E */   lw        $s2, 0x8($s1)
   .L00139890:
@@ -120,7 +120,7 @@ glabel func_001397D0
     /* 39ADC 0013995C 2D200002 */   daddu     $a0, $s0, $zero
     /* 39AE0 00139960 5801A527 */  addiu      $a1, $sp, 0x158
     /* 39AE4 00139964 05000624 */  addiu      $a2, $zero, 0x5
-    /* 39AE8 00139968 AC77060C */  jal        func_0019DEB0
+    /* 39AE8 00139968 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 39AEC 0013996C 2D380000 */   daddu     $a3, $zero, $zero
     /* 39AF0 00139970 5801A427 */  addiu      $a0, $sp, 0x158
     /* 39AF4 00139974 6801A527 */  addiu      $a1, $sp, 0x168

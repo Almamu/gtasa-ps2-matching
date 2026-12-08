@@ -238,7 +238,7 @@ glabel func_003D98A0
     /* 2D9D84 003D9C04 E800B727 */  addiu      $s7, $sp, 0xE8
   .L003D9C08:
     /* 2D9D88 003D9C08 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 2D9D8C 003D9C0C 6489050C */  jal        func_00162590
+    /* 2D9D8C 003D9C0C 6489050C */  jal        GetWheelStatus__14CDamageManagerCFi
     /* 2D9D90 003D9C10 2D286002 */   daddu     $a1, $s3, $zero
     /* 2D9D94 003D9C14 000022A2 */  sb         $v0, 0x0($s1)
     /* 2D9D98 003D9C18 600A81C6 */  lwc1       $f1, 0xA60($s4)
@@ -264,7 +264,7 @@ glabel func_003D98A0
     /* 2D9DE8 003D9C68 0000A0C6 */  lwc1       $f0, 0x0($s5)
     /* 2D9DEC 003D9C6C 040040E6 */  swc1       $f0, 0x4($s2)
     /* 2D9DF0 003D9C70 0000E0C6 */  lwc1       $f0, 0x0($s7)
-    /* 2D9DF4 003D9C74 6089050C */  jal        func_00162580
+    /* 2D9DF4 003D9C74 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 2D9DF8 003D9C78 080040E6 */   swc1      $f0, 0x8($s2)
     /* 2D9DFC 003D9C7C 06000010 */  b          .L003D9C98
     /* 2D9E00 003D9C80 00000000 */   nop
@@ -272,7 +272,7 @@ glabel func_003D98A0
   .L003D9C88:
     /* 2D9E08 003D9C88 E0058426 */  addiu      $a0, $s4, 0x5E0
     /* 2D9E0C 003D9C8C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 2D9E10 003D9C90 6089050C */  jal        func_00162580
+    /* 2D9E10 003D9C90 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 2D9E14 003D9C94 02000624 */   addiu     $a2, $zero, 0x2
   .L003D9C98:
     /* 2D9E18 003D9C98 01007326 */  addiu      $s3, $s3, 0x1
@@ -307,11 +307,11 @@ glabel func_003D98A0
     /* 2D9E8C 003D9D0C 00000000 */   nop
     /* 2D9E90 003D9D10 2C01A693 */  lbu        $a2, 0x12C($sp)
     /* 2D9E94 003D9D14 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 2D9E98 003D9D18 6089050C */  jal        func_00162580
+    /* 2D9E98 003D9D18 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 2D9E9C 003D9D1C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2D9EA0 003D9D20 2D01A693 */  lbu        $a2, 0x12D($sp)
     /* 2D9EA4 003D9D24 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 2D9EA8 003D9D28 6089050C */  jal        func_00162580
+    /* 2D9EA8 003D9D28 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 2D9EAC 003D9D2C 01000524 */   addiu     $a1, $zero, 0x1
   .L003D9D30:
     /* 2D9EB0 003D9D30 9000BFDF */  ld         $ra, 0x90($sp)

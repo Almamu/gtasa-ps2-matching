@@ -14,7 +14,7 @@ glabel func_00417550
     /* 3176D4 00417554 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3176D8 00417558 0000B07F */  sq         $s0, 0x0($sp)
     /* 3176DC 0041755C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3176E0 00417560 A4F20F0C */  jal        func_003FCA90
+    /* 3176E0 00417560 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3176E4 00417564 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 3176E8 00417568 09004010 */  beqz       $v0, .L00417590
     /* 3176EC 0041756C 00000000 */   nop
@@ -24,7 +24,7 @@ glabel func_00417550
     /* 3176FC 0041757C 10000626 */  addiu      $a2, $s0, 0x10
     /* 317700 00417580 2C000986 */  lh         $t1, 0x2C($s0)
     /* 317704 00417584 28000A8E */  lw         $t2, 0x28($s0)
-    /* 317708 00417588 141F100C */  jal        func_00407C50
+    /* 317708 00417588 141F100C */  jal        __ct__21CTaskSimpleGunControlFP7CEntityPC7CVectorPC7CVectorScsi
     /* 31770C 0041758C 1C000726 */   addiu     $a3, $s0, 0x1C
   .L00417590:
     /* 317710 00417590 3A000392 */  lbu        $v1, 0x3A($s0)

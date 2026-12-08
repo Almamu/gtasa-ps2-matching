@@ -19,7 +19,7 @@ glabel func_004E51F0
     /* 3E5388 004E5208 0C00828C */  lw         $v0, 0xC($a0)
     /* 3E538C 004E520C 05004014 */  bnez       $v0, .L004E5224
     /* 3E5390 004E5210 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3E5394 004E5214 6494130C */  jal        func_004E5190
+    /* 3E5394 004E5214 6494130C */  jal        DoTidyUp__23CTaskGoToVehicleAndLeanFP4CPed
     /* 3E5398 004E5218 00000000 */   nop
     /* 3E539C 004E521C 63000010 */  b          .L004E53AC
     /* 3E53A0 004E5220 2D100000 */   daddu     $v0, $zero, $zero
@@ -62,7 +62,7 @@ glabel func_004E51F0
     /* 3E542C 004E52AC 06050046 */  mov.s      $f20, $f0
     /* 3E5430 004E52B0 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3E5434 004E52B4 06A30046 */   mov.s     $f12, $f20
-    /* 3E5438 004E52B8 A4F20F0C */  jal        func_003FCA90
+    /* 3E5438 004E52B8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E543C 004E52BC 18000424 */   addiu     $a0, $zero, 0x18
     /* 3E5440 004E52C0 3A004010 */  beqz       $v0, .L004E53AC
     /* 3E5444 004E52C4 00000000 */   nop
@@ -71,7 +71,7 @@ glabel func_004E51F0
     /* 3E5450 004E52D0 F8122DC4 */  lwc1       $f13, %lo(D_006512F8)($at)
     /* 3E5454 004E52D4 6500013C */  lui        $at, %hi(D_00651300)
     /* 3E5458 004E52D8 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
-    /* 3E545C 004E52DC C040110C */  jal        func_00450300
+    /* 3E545C 004E52DC C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 3E5460 004E52E0 06A30046 */   mov.s     $f12, $f20
     /* 3E5464 004E52E4 32000010 */  b          .L004E53B0
     /* 3E5468 004E52E8 3000BFDF */   ld        $ra, 0x30($sp)
@@ -96,20 +96,20 @@ glabel func_004E51F0
     /* 3E54AC 004E532C 14000292 */  lbu        $v0, 0x14($s0)
     /* 3E54B0 004E5330 0D004010 */  beqz       $v0, .L004E5368
     /* 3E54B4 004E5334 20000424 */   addiu     $a0, $zero, 0x20
-    /* 3E54B8 004E5338 A4F20F0C */  jal        func_003FCA90
+    /* 3E54B8 004E5338 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E54BC 004E533C 2C000424 */   addiu     $a0, $zero, 0x2C
     /* 3E54C0 004E5340 1A004010 */  beqz       $v0, .L004E53AC
     /* 3E54C4 004E5344 00000000 */   nop
     /* 3E54C8 004E5348 0C00058E */  lw         $a1, 0xC($s0)
     /* 3E54CC 004E534C 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E54D0 004E5350 1000068E */  lw         $a2, 0x10($s0)
-    /* 3E54D4 004E5354 5C96130C */  jal        func_004E5970
+    /* 3E54D4 004E5354 5C96130C */  jal        __ct__18CTaskLeanOnVehicleFP7CEntityiUc
     /* 3E54D8 004E5358 2D380000 */   daddu     $a3, $zero, $zero
     /* 3E54DC 004E535C 13000010 */  b          .L004E53AC
     /* 3E54E0 004E5360 00000000 */   nop
     /* 3E54E4 004E5364 20000424 */  addiu      $a0, $zero, 0x20
   .L004E5368:
-    /* 3E54E8 004E5368 A4F20F0C */  jal        func_003FCA90
+    /* 3E54E8 004E5368 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E54EC 004E536C 00000000 */   nop
     /* 3E54F0 004E5370 0E004010 */  beqz       $v0, .L004E53AC
     /* 3E54F4 004E5374 00000000 */   nop
@@ -124,7 +124,7 @@ glabel func_004E51F0
     /* 3E5518 004E5398 00000000 */   nop
     /* 3E551C 004E539C 2D200002 */  daddu      $a0, $s0, $zero
   .L004E53A0:
-    /* 3E5520 004E53A0 6494130C */  jal        func_004E5190
+    /* 3E5520 004E53A0 6494130C */  jal        DoTidyUp__23CTaskGoToVehicleAndLeanFP4CPed
     /* 3E5524 004E53A4 2D282002 */   daddu     $a1, $s1, $zero
     /* 3E5528 004E53A8 2D100000 */  daddu      $v0, $zero, $zero
   .L004E53AC:

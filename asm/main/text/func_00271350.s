@@ -82,9 +82,9 @@ glabel func_00271350
     /* 1715DC 0027145C 2D280000 */   daddu     $a1, $zero, $zero
     /* 1715E0 00271460 49005114 */  bne        $v0, $s1, .L00271588
     /* 1715E4 00271464 7000013C */   lui       $at, %hi(D_006FE689)
-    /* 1715E8 00271468 7000033C */  lui        $v1, %hi(D_006FE630)
+    /* 1715E8 00271468 7000033C */  lui        $v1, %hi(TheCamera)
     /* 1715EC 0027146C 89E62590 */  lbu        $a1, %lo(D_006FE689)($at)
-    /* 1715F0 00271470 30E66324 */  addiu      $v1, $v1, %lo(D_006FE630)
+    /* 1715F0 00271470 30E66324 */  addiu      $v1, $v1, %lo(TheCamera)
     /* 1715F4 00271474 04058293 */  lbu        $v0, %gp_rel(D_0066B6F4)($gp)
     /* 1715F8 00271478 C0200500 */  sll        $a0, $a1, 3
     /* 1715FC 0027147C 21208500 */  addu       $a0, $a0, $a1
@@ -201,7 +201,7 @@ glabel func_00271350
     /* 171790 00271610 00000000 */   nop
     /* 171794 00271614 00000000 */  nop
   .L00271618:
-    /* 171798 00271618 40C5080C */  jal        func_00231500
+    /* 171798 00271618 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 17179C 0027161C 2D202002 */   daddu     $a0, $s1, $zero
     /* 1717A0 00271620 39004010 */  beqz       $v0, .L00271708
     /* 1717A4 00271624 2D202002 */   daddu     $a0, $s1, $zero
@@ -346,7 +346,7 @@ glabel func_00271350
     /* 1719A8 00271828 A5010010 */  b          .L00271EC0
     /* 1719AC 0027182C 2D100000 */   daddu     $v0, $zero, $zero
   .L00271830:
-    /* 1719B0 00271830 40C5080C */  jal        func_00231500
+    /* 1719B0 00271830 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 1719B4 00271834 2D202002 */   daddu     $a0, $s1, $zero
     /* 1719B8 00271838 3B004010 */  beqz       $v0, .L00271928
     /* 1719BC 0027183C 2D202002 */   daddu     $a0, $s1, $zero
@@ -632,7 +632,7 @@ glabel func_00271350
     /* 171DC0 00271C40 9F000010 */  b          .L00271EC0
     /* 171DC4 00271C44 2D100000 */   daddu     $v0, $zero, $zero
   .L00271C48:
-    /* 171DC8 00271C48 40C5080C */  jal        func_00231500
+    /* 171DC8 00271C48 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 171DCC 00271C4C 2D202002 */   daddu     $a0, $s1, $zero
     /* 171DD0 00271C50 2D004010 */  beqz       $v0, .L00271D08
     /* 171DD4 00271C54 2D202002 */   daddu     $a0, $s1, $zero
@@ -737,7 +737,7 @@ glabel func_00271350
     /* 171F38 00271DB8 41000010 */  b          .L00271EC0
     /* 171F3C 00271DBC 2D100000 */   daddu     $v0, $zero, $zero
   .L00271DC0:
-    /* 171F40 00271DC0 40C5080C */  jal        func_00231500
+    /* 171F40 00271DC0 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 171F44 00271DC4 2D202002 */   daddu     $a0, $s1, $zero
     /* 171F48 00271DC8 1D004010 */  beqz       $v0, .L00271E40
     /* 171F4C 00271DCC 2D202002 */   daddu     $a0, $s1, $zero

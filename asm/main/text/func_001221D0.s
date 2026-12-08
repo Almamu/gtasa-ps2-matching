@@ -35,9 +35,9 @@ glabel func_001221D0
   .L00122228:
     /* 223A8 00122228 2D20C002 */  daddu      $a0, $s6, $zero
     /* 223AC 0012222C C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 223B0 00122230 700180AF */  sw         $zero, %gp_rel(D_0066B360)($gp)
+    /* 223B0 00122230 700180AF */  sw         $zero, %gp_rel(ms_iProcessLineNumCrossings__10CCollision)($gp)
     /* 223B4 00122234 CC00A0AF */  sw         $zero, 0xCC($sp)
-    /* 223B8 00122238 FC3E040C */  jal        func_0010FBF0
+    /* 223B8 00122238 FC3E040C */  jal        Invert__FRC7CMatrixR7CMatrix
     /* 223BC 0012223C DC00A0AF */   sw        $zero, 0xDC($sp)
     /* 223C0 00122240 2D38A002 */  daddu      $a3, $s5, $zero
     /* 223C4 00122244 A000A427 */  addiu      $a0, $sp, 0xA0
@@ -313,7 +313,7 @@ glabel func_001221D0
     /* 227AC 0012262C 1E000045 */  bc1f       .L001226A8
     /* 227B0 00122630 1001A427 */   addiu     $a0, $sp, 0x110
     /* 227B4 00122634 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 227B8 00122638 C440040C */  jal        func_00110310
+    /* 227B8 00122638 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 227BC 0012263C 2D306002 */   daddu     $a2, $s3, $zero
     /* 227C0 00122640 1001A0C7 */  lwc1       $f0, 0x110($sp)
     /* 227C4 00122644 2D28C002 */  daddu      $a1, $s6, $zero
@@ -323,7 +323,7 @@ glabel func_001221D0
     /* 227D4 00122654 1401A0C7 */  lwc1       $f0, 0x114($sp)
     /* 227D8 00122658 040060E6 */  swc1       $f0, 0x4($s3)
     /* 227DC 0012265C 1801A0C7 */  lwc1       $f0, 0x118($sp)
-    /* 227E0 00122660 3440040C */  jal        func_001100D0
+    /* 227E0 00122660 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 227E4 00122664 080060E6 */   swc1      $f0, 0x8($s3)
     /* 227E8 00122668 0001A0C7 */  lwc1       $f0, 0x100($sp)
     /* 227EC 0012266C C000A427 */  addiu      $a0, $sp, 0xC0

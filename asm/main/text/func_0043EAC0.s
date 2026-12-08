@@ -14,12 +14,12 @@ glabel func_0043EAC0
     /* 33EC44 0043EAC4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 33EC48 0043EAC8 0000B07F */  sq         $s0, 0x0($sp)
     /* 33EC4C 0043EACC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 33EC50 0043EAD0 A4F20F0C */  jal        func_003FCA90
+    /* 33EC50 0043EAD0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 33EC54 0043EAD4 0C000424 */   addiu     $a0, $zero, 0xC
     /* 33EC58 0043EAD8 05004010 */  beqz       $v0, .L0043EAF0
     /* 33EC5C 0043EADC 00000000 */   nop
     /* 33EC60 0043EAE0 0800058E */  lw         $a1, 0x8($s0)
-    /* 33EC64 0043EAE4 60F4100C */  jal        func_0043D180
+    /* 33EC64 0043EAE4 60F4100C */  jal        __ct__29CTaskSimpleSetPedAsAutoDriverFP8CVehicle
     /* 33EC68 0043EAE8 2D204000 */   daddu     $a0, $v0, $zero
     /* 33EC6C 0043EAEC 00000000 */  nop
   .L0043EAF0:

@@ -127,7 +127,7 @@ glabel func_001CB540
     /* CB854 001CB6D4 00000000 */   nop
     /* CB858 001CB6D8 0700A014 */  bnez       $a1, .L001CB6F8
     /* CB85C 001CB6DC 2D200002 */   daddu     $a0, $s0, $zero
-    /* CB860 001CB6E0 6080090C */  jal        func_00260180
+    /* CB860 001CB6E0 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* CB864 001CB6E4 00000000 */   nop
     /* CB868 001CB6E8 1400058E */  lw         $a1, 0x14($s0)
     /* CB86C 001CB6EC EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

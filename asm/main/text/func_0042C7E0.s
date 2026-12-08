@@ -70,7 +70,7 @@ glabel func_0042C7E0
     /* 32CA3C 0042C8BC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0042C8C0:
     /* 32CA40 0042C8C0 20006592 */  lbu        $a1, 0x20($s3)
-    /* 32CA44 0042C8C4 68DB050C */  jal        func_00176DA0
+    /* 32CA44 0042C8C4 68DB050C */  jal        ClearGettingOutFlags__8CVehicleFUc
     /* 32CA48 0042C8C8 0C00648E */   lw        $a0, 0xC($s3)
     /* 32CA4C 0042C8CC 200060A2 */  sb         $zero, 0x20($s3)
     /* 32CA50 0042C8D0 01000224 */  addiu      $v0, $zero, 0x1
@@ -114,7 +114,7 @@ glabel func_0042C7E0
     /* 32CAE0 0042C960 0B000012 */  beqz       $s0, .L0042C990
     /* 32CAE4 0042C964 00000000 */   nop
     /* 32CAE8 0042C968 20006592 */  lbu        $a1, 0x20($s3)
-    /* 32CAEC 0042C96C 68DB050C */  jal        func_00176DA0
+    /* 32CAEC 0042C96C 68DB050C */  jal        ClearGettingOutFlags__8CVehicleFUc
     /* 32CAF0 0042C970 0C00648E */   lw        $a0, 0xC($s3)
     /* 32CAF4 0042C974 200060A2 */  sb         $zero, 0x20($s3)
     /* 32CAF8 0042C978 0C00638E */  lw         $v1, 0xC($s3)
@@ -168,7 +168,7 @@ glabel func_0042C7E0
     /* 32CBAC 0042CA2C 0B000012 */  beqz       $s0, .L0042CA5C
     /* 32CBB0 0042CA30 00000000 */   nop
     /* 32CBB4 0042CA34 20006592 */  lbu        $a1, 0x20($s3)
-    /* 32CBB8 0042CA38 68DB050C */  jal        func_00176DA0
+    /* 32CBB8 0042CA38 68DB050C */  jal        ClearGettingOutFlags__8CVehicleFUc
     /* 32CBBC 0042CA3C 0C00648E */   lw        $a0, 0xC($s3)
     /* 32CBC0 0042CA40 200060A2 */  sb         $zero, 0x20($s3)
     /* 32CBC4 0042CA44 0C00638E */  lw         $v1, 0xC($s3)
@@ -223,7 +223,7 @@ glabel func_0042C7E0
     /* 32CC78 0042CAF8 0B000012 */  beqz       $s0, .L0042CB28
     /* 32CC7C 0042CAFC 00000000 */   nop
     /* 32CC80 0042CB00 20006592 */  lbu        $a1, 0x20($s3)
-    /* 32CC84 0042CB04 68DB050C */  jal        func_00176DA0
+    /* 32CC84 0042CB04 68DB050C */  jal        ClearGettingOutFlags__8CVehicleFUc
     /* 32CC88 0042CB08 0C00648E */   lw        $a0, 0xC($s3)
     /* 32CC8C 0042CB0C 200060A2 */  sb         $zero, 0x20($s3)
     /* 32CC90 0042CB10 0C00638E */  lw         $v1, 0xC($s3)

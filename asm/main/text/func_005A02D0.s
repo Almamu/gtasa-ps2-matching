@@ -54,7 +54,7 @@ glabel func_005A02D0
     /* 4A04F4 005A0374 C66B0046 */  mov.s      $f15, $f13
     /* 4A04F8 005A0378 2D500000 */  daddu      $t2, $zero, $zero
     /* 4A04FC 005A037C 06AB0046 */  mov.s      $f12, $f21
-    /* 4A0500 005A0380 18A8150C */  jal        func_0056A060
+    /* 4A0500 005A0380 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 4A0504 005A0384 2D580000 */   daddu     $t3, $zero, $zero
     /* 4A0508 005A0388 200034E6 */  swc1       $f20, 0x20($s1)
     /* 4A050C 005A038C 8800043C */  lui        $a0, %hi(AESoundManager)
@@ -63,7 +63,7 @@ glabel func_005A02D0
     /* 4A0518 005A0398 240036E6 */  swc1       $f22, 0x24($s1)
     /* 4A051C 005A039C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 4A0520 005A03A0 08002526 */  addiu      $a1, $s1, 0x8
-    /* 4A0524 005A03A4 E0B0150C */  jal        func_0056C380
+    /* 4A0524 005A03A4 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 4A0528 005A03A8 5E0022A6 */   sh        $v0, 0x5E($s1)
     /* 4A052C 005A03AC 22000010 */  b          .L005A0438
     /* 4A0530 005A03B0 000002A6 */   sh        $v0, 0x0($s0)

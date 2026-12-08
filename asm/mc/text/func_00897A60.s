@@ -47,9 +47,9 @@ glabel func_00897A60
     /* A168 00897AE8 90010524 */  addiu      $a1, $zero, 0x190
     /* A16C 00897AEC 2039220C */  jal        func_0088E480
     /* A170 00897AF0 E0288424 */   addiu     $a0, $a0, %lo(D_008028E0)
-    /* A174 00897AF4 8000103C */  lui        $s0, %hi(D_00802A70)
+    /* A174 00897AF4 8000103C */  lui        $s0, %hi(StatMessage__6CStats)
     /* A178 00897AF8 2D880000 */  daddu      $s1, $zero, $zero
-    /* A17C 00897AFC 702A1026 */  addiu      $s0, $s0, %lo(D_00802A70)
+    /* A17C 00897AFC 702A1026 */  addiu      $s0, $s0, %lo(StatMessage__6CStats)
   .L00897B00:
     /* A180 00897B00 02000426 */  addiu      $a0, $s0, 0x2
     /* A184 00897B04 2039220C */  jal        func_0088E480

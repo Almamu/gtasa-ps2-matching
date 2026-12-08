@@ -14,7 +14,7 @@ glabel func_00580AC0
     /* 480C44 00580AC4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 480C48 00580AC8 0000B07F */  sq         $s0, 0x0($sp)
     /* 480C4C 00580ACC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 480C50 00580AD0 CC08160C */  jal        func_00582330
+    /* 480C50 00580AD0 CC08160C */  jal        InitialisePostLoading__23CAECollisionAudioEntityFv
     /* 480C54 00580AD4 D8040426 */   addiu     $a0, $s0, 0x4D8
     /* 480C58 00580AD8 3058160C */  jal        Initialise__20CAEWeaponAudioEntityFv
     /* 480C5C 00580ADC A0190426 */   addiu     $a0, $s0, 0x19A0

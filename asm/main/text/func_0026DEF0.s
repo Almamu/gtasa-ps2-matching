@@ -122,7 +122,7 @@ glabel func_0026DEF0
     /* 16E20C 0026E08C 0000648C */  lw         $a0, 0x0($v1)
     /* 16E210 0026E090 04008010 */  beqz       $a0, .L0026E0A4
     /* 16E214 0026E094 00000000 */   nop
-    /* 16E218 0026E098 0042040C */  jal        func_00110800
+    /* 16E218 0026E098 0042040C */  jal        GetFirstTexture__FP15RwTexDictionary
     /* 16E21C 0026E09C 00000000 */   nop
     /* 16E220 0026E0A0 2D884000 */  daddu      $s1, $v0, $zero
   .L0026E0A4:

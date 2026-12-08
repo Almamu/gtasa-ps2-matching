@@ -32,7 +32,7 @@ glabel func_003FC050
     /* 2FC218 003FC098 20000010 */  b          .L003FC11C
     /* 2FC21C 003FC09C 240020AE */   sw        $zero, 0x24($s1)
   .L003FC0A0:
-    /* 2FC220 003FC0A0 A4F20F0C */  jal        func_003FCA90
+    /* 2FC220 003FC0A0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FC224 003FC0A4 40000424 */   addiu     $a0, $zero, 0x40
     /* 2FC228 003FC0A8 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FC22C 003FC0AC 0C008010 */  beqz       $a0, .L003FC0E0
@@ -45,14 +45,14 @@ glabel func_003FC050
     /* 2FC248 003FC0C8 A01E288C */  lw         $t0, %lo(D_00651EA0)($at)
     /* 2FC24C 003FC0CC 6500013C */  lui        $at, %hi(D_00651EA8)
     /* 2FC250 003FC0D0 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* 2FC254 003FC0D4 38BD130C */  jal        func_004EF4E0
+    /* 2FC254 003FC0D4 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 2FC258 003FC0D8 2D300000 */   daddu     $a2, $zero, $zero
     /* 2FC25C 003FC0DC 2D204000 */  daddu      $a0, $v0, $zero
   .L003FC0E0:
     /* 2FC260 003FC0E0 0E000010 */  b          .L003FC11C
     /* 2FC264 003FC0E4 240024AE */   sw        $a0, 0x24($s1)
   .L003FC0E8:
-    /* 2FC268 003FC0E8 A4F20F0C */  jal        func_003FCA90
+    /* 2FC268 003FC0E8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FC26C 003FC0EC 38000424 */   addiu     $a0, $zero, 0x38
     /* 2FC270 003FC0F0 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FC274 003FC0F4 08008010 */  beqz       $a0, .L003FC118
@@ -61,7 +61,7 @@ glabel func_003FC050
     /* 2FC280 003FC100 2D380000 */  daddu      $a3, $zero, $zero
     /* 2FC284 003FC104 2D400000 */  daddu      $t0, $zero, $zero
     /* 2FC288 003FC108 2D480000 */  daddu      $t1, $zero, $zero
-    /* 2FC28C 003FC10C 4429100C */  jal        func_0040A510
+    /* 2FC28C 003FC10C 4429100C */  jal        __ct__25CTaskComplexKillPedOnFootFP4CPediUiUiUii
     /* 2FC290 003FC110 01000A24 */   addiu     $t2, $zero, 0x1
     /* 2FC294 003FC114 2D204000 */  daddu      $a0, $v0, $zero
   .L003FC118:

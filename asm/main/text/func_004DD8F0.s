@@ -59,7 +59,7 @@ glabel func_004DD8F0
     /* 3DDB24 004DD9A4 2D904000 */  daddu      $s2, $v0, $zero
     /* 3DDB28 004DD9A8 0E004012 */  beqz       $s2, .L004DD9E4
     /* 3DDB2C 004DD9AC 00000000 */   nop
-    /* 3DDB30 004DD9B0 A4F20F0C */  jal        func_003FCA90
+    /* 3DDB30 004DD9B0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DDB34 004DD9B4 28000424 */   addiu     $a0, $zero, 0x28
     /* 3DDB38 004DD9B8 61004010 */  beqz       $v0, .L004DDB40
     /* 3DDB3C 004DD9BC 00000000 */   nop
@@ -68,7 +68,7 @@ glabel func_004DD8F0
     /* 3DDB48 004DD9C8 F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
     /* 3DDB4C 004DD9CC 6500013C */  lui        $at, %hi(D_00651300)
     /* 3DDB50 004DD9D0 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
-    /* 3DDB54 004DD9D4 DC6B110C */  jal        func_0045AF70
+    /* 3DDB54 004DD9D4 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 3DDB58 004DD9D8 2D204000 */   daddu     $a0, $v0, $zero
     /* 3DDB5C 004DD9DC 59000010 */  b          .L004DDB44
     /* 3DDB60 004DD9E0 3000BFDF */   ld        $ra, 0x30($sp)
@@ -118,7 +118,7 @@ glabel func_004DD8F0
     /* 3DDC08 004DDA88 00000000 */  nop
     /* 3DDC0C 004DDA8C 983A6324 */  addiu      $v1, $v1, 0x3A98
     /* 3DDC10 004DDA90 140023AE */  sw         $v1, 0x14($s1)
-    /* 3DDC14 004DDA94 A4F20F0C */  jal        func_003FCA90
+    /* 3DDC14 004DDA94 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DDC18 004DDA98 180022A2 */   sb        $v0, 0x18($s1)
     /* 3DDC1C 004DDA9C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3DDC20 004DDAA0 19000012 */  beqz       $s0, .L004DDB08
@@ -126,10 +126,10 @@ glabel func_004DD8F0
     /* 3DDC28 004DDAA8 D240150C */  jal        rand
     /* 3DDC2C 004DDAAC 00000000 */   nop
     /* 3DDC30 004DDAB0 FFFF4230 */  andi       $v0, $v0, 0xFFFF
-    /* 3DDC34 004DDAB4 6500013C */  lui        $at, %hi(D_00651358)
+    /* 3DDC34 004DDAB4 6500013C */  lui        $at, %hi(ms_fTargetRadius__18CTaskComplexWander)
     /* 3DDC38 004DDAB8 00088244 */  mtc1       $v0, $f1
     /* 3DDC3C 004DDABC 01000724 */  addiu      $a3, $zero, 0x1
-    /* 3DDC40 004DDAC0 58132CC4 */  lwc1       $f12, %lo(D_00651358)($at)
+    /* 3DDC40 004DDAC0 58132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__18CTaskComplexWander)($at)
     /* 3DDC44 004DDAC4 2D200002 */  daddu      $a0, $s0, $zero
     /* 3DDC48 004DDAC8 60088046 */  cvt.s.w    $f1, $f1
     /* 3DDC4C 004DDACC 8047023C */  lui        $v0, (0x47800000 >> 16)
@@ -144,7 +144,7 @@ glabel func_004DD8F0
     /* 3DDC70 004DDAF0 02080046 */  mul.s      $f0, $f1, $f0
     /* 3DDC74 004DDAF4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3DDC78 004DDAF8 00000244 */  mfc1       $v0, $f0
-    /* 3DDC7C 004DDAFC 985C110C */  jal        func_00457260
+    /* 3DDC7C 004DDAFC 985C110C */  jal        __ct__22CTaskComplexWanderGangFiUcibf
     /* 3DDC80 004DDB00 FF004630 */   andi      $a2, $v0, 0xFF
     /* 3DDC84 004DDB04 2D804000 */  daddu      $s0, $v0, $zero
   .L004DDB08:
@@ -152,7 +152,7 @@ glabel func_004DD8F0
     /* 3DDC8C 004DDB0C 2D100002 */   daddu     $v0, $s0, $zero
     /* 3DDC90 004DDB10 20000424 */  addiu      $a0, $zero, 0x20
   .L004DDB14:
-    /* 3DDC94 004DDB14 A4F20F0C */  jal        func_003FCA90
+    /* 3DDC94 004DDB14 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DDC98 004DDB18 00000000 */   nop
     /* 3DDC9C 004DDB1C 08004010 */  beqz       $v0, .L004DDB40
     /* 3DDCA0 004DDB20 00000000 */   nop

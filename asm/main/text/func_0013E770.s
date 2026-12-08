@@ -43,7 +43,7 @@ glabel func_0013E770
     /* 3E968 0013E7E8 000066E4 */  swc1       $f6, 0x0($v1)
     /* 3E96C 0013E7EC 040065E4 */  swc1       $f5, 0x4($v1)
     /* 3E970 0013E7F0 080064E4 */  swc1       $f4, 0x8($v1)
-    /* 3E974 0013E7F4 2808928F */  lw         $s2, %gp_rel(D_0066BA18)($gp)
+    /* 3E974 0013E7F4 2808928F */  lw         $s2, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 3E978 0013E7F8 42180046 */  mul.s      $f1, $f3, $f0
     /* 3E97C 0013E7FC 00008244 */  mtc1       $v0, $f0
     /* 3E980 0013E800 388294C7 */  lwc1       $f20, %gp_rel(D_00663428)($gp)
@@ -77,7 +77,7 @@ glabel func_0013E770
     /* 3E9E4 0013E864 01004230 */  andi       $v0, $v0, 0x1
     /* 3E9E8 0013E868 49004014 */  bnez       $v0, .L0013E990
     /* 3E9EC 0013E86C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3E9F0 0013E870 F0470B0C */  jal        func_002D1FC0
+    /* 3E9F0 0013E870 F0470B0C */  jal        ThisPedShouldBeKilledForFrenzy__7CDarkelFPC4CPed
     /* 3E9F4 0013E874 00000000 */   nop
     /* 3E9F8 0013E878 45004010 */  beqz       $v0, .L0013E990
     /* 3E9FC 0013E87C 00000000 */   nop
@@ -184,7 +184,7 @@ glabel func_0013E770
     /* 3EB74 0013E9F4 2D280000 */   daddu     $a1, $zero, $zero
     /* 3EB78 0013E9F8 4E002212 */  beq        $s1, $v0, .L0013EB34
     /* 3EB7C 0013E9FC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3EB80 0013EA00 14480B0C */  jal        func_002D2050
+    /* 3EB80 0013EA00 14480B0C */  jal        ThisVehicleShouldBeKilledForFrenzy__7CDarkelFPC8CVehicle
     /* 3EB84 0013EA04 00000000 */   nop
     /* 3EB88 0013EA08 4A004010 */  beqz       $v0, .L0013EB34
     /* 3EB8C 0013EA0C 00000000 */   nop

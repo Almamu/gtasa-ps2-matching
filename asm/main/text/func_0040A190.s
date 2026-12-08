@@ -25,7 +25,7 @@ glabel func_0040A190
     /* 30A340 0040A1C0 0800228E */  lw         $v0, 0x8($s1)
     /* 30A344 0040A1C4 19004010 */  beqz       $v0, .L0040A22C
     /* 30A348 0040A1C8 00000000 */   nop
-    /* 30A34C 0040A1CC 1005120C */  jal        func_00481440
+    /* 30A34C 0040A1CC 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 30A350 0040A1D0 B404448C */   lw        $a0, 0x4B4($v0)
     /* 30A354 0040A1D4 15004010 */  beqz       $v0, .L0040A22C
     /* 30A358 0040A1D8 00000000 */   nop
@@ -42,9 +42,9 @@ glabel func_0040A190
     /* 30A384 0040A204 100022AE */  sw         $v0, 0x10($s1)
     /* 30A388 0040A208 00110300 */  sll        $v0, $v1, 4
     /* 30A38C 0040A20C 21184300 */  addu       $v1, $v0, $v1
-    /* 30A390 0040A210 8400023C */  lui        $v0, %hi(D_0083E7F0)
+    /* 30A390 0040A210 8400023C */  lui        $v0, %hi(m_aComboData__16CTaskSimpleFight)
     /* 30A394 0040A214 C0180300 */  sll        $v1, $v1, 3
-    /* 30A398 0040A218 F0E74224 */  addiu      $v0, $v0, %lo(D_0083E7F0)
+    /* 30A398 0040A218 F0E74224 */  addiu      $v0, $v0, %lo(m_aComboData__16CTaskSimpleFight)
     /* 30A39C 0040A21C 21104300 */  addu       $v0, $v0, $v1
     /* 30A3A0 0040A220 0000428C */  lw         $v0, 0x0($v0)
     /* 30A3A4 0040A224 2F000010 */  b          .L0040A2E4
@@ -117,7 +117,7 @@ glabel func_0040A190
     /* 30A484 0040A304 1800048E */   lw        $a0, 0x18($s0)
     /* 30A488 0040A308 240022AE */  sw         $v0, 0x24($s1)
     /* 30A48C 0040A30C 00608044 */  mtc1       $zero, $f12
-    /* 30A490 0040A310 5C2A040C */  jal        func_0010A970
+    /* 30A490 0040A310 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 30A494 0040A314 2400248E */   lw        $a0, 0x24($s1)
     /* 30A498 0040A318 01000224 */  addiu      $v0, $zero, 0x1
     /* 30A49C 0040A31C 0A000010 */  b          .L0040A348

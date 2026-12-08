@@ -138,9 +138,9 @@ glabel func_0039FCE0
     /* 2A0024 0039FEA4 02496426 */   addiu     $a0, $s3, 0x4902
     /* 2A0028 0039FEA8 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 2A002C 0039FEAC 60000524 */   addiu     $a1, $zero, 0x60
-    /* 2A0030 0039FEB0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 2A0030 0039FEB0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 2A0034 0039FEB4 C86B080C */  jal        func_0021AF20
-    /* 2A0038 0039FEB8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 2A0038 0039FEB8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 2A003C 0039FEBC 06004014 */  bnez       $v0, .L0039FED8
     /* 2A0040 0039FEC0 7000043C */   lui       $a0, %hi(D_006FFA40)
     /* 2A0044 0039FEC4 E8CA8527 */  addiu      $a1, $gp, %gp_rel(D_00667CD8)
@@ -149,11 +149,11 @@ glabel func_0039FCE0
     /* 2A0050 0039FED0 58FA080C */  jal        func_0023E960
     /* 2A0054 0039FED4 2D380000 */   daddu     $a3, $zero, $zero
   .L0039FED8:
-    /* 2A0058 0039FED8 20EE090C */  jal        func_0027B880
+    /* 2A0058 0039FED8 20EE090C */  jal        Suspend__6CTimerFv
     /* 2A005C 0039FEDC 00000000 */   nop
     /* 2A0060 0039FEE0 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 2A0064 0039FEE4 01000424 */   addiu     $a0, $zero, 0x1
-    /* 2A0068 0039FEE8 34EE090C */  jal        func_0027B8D0
+    /* 2A0068 0039FEE8 34EE090C */  jal        Resume__6CTimerFv
     /* 2A006C 0039FEEC 00000000 */   nop
   .L0039FEF0:
     /* 2A0070 0039FEF0 290040A2 */  sb         $zero, 0x29($s2)

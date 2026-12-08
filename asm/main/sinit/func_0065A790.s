@@ -15,9 +15,9 @@ glabel func_0065A790
     /* 55A918 0065A798 1000BFFF */  sd         $ra, 0x10($sp)
     /* 55A91C 0065A79C 04168424 */  addiu      $a0, $a0, %lo(D_00851604)
     /* 55A920 0065A7A0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 55A924 0065A7A4 8500103C */  lui        $s0, %hi(D_00851600)
+    /* 55A924 0065A7A4 8500103C */  lui        $s0, %hi(g_interiorMan)
     /* 55A928 0065A7A8 C04F0F0C */  jal        __ct__6List_cFv
-    /* 55A92C 0065A7AC 00161026 */   addiu     $s0, $s0, %lo(D_00851600)
+    /* 55A92C 0065A7AC 00161026 */   addiu     $s0, $s0, %lo(g_interiorMan)
     /* 55A930 0065A7B0 8500043C */  lui        $a0, %hi(D_00851610)
     /* 55A934 0065A7B4 4B00053C */  lui        $a1, %hi(func_004AB8F0)
     /* 55A938 0065A7B8 4B00063C */  lui        $a2, %hi(func_004AB890)

@@ -36,9 +36,9 @@ glabel func_001734D0
     /* 736AC 0017352C 280061C4 */  lwc1       $f1, 0x28($v1)
     /* 736B0 00173530 36080046 */  c.le.s     $f1, $f0
     /* 736B4 00173534 4B020145 */  bc1t       .L00173E64
-    /* 736B8 00173538 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 736B8 00173538 7000043C */   lui       $a0, %hi(TheCamera)
     /* 736BC 0017353C 146C080C */  jal        GetLookingForwardFirstPerson__7CCameraFv
-    /* 736C0 00173540 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 736C0 00173540 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 736C4 00173544 47024014 */  bnez       $v0, .L00173E64
     /* 736C8 00173548 2D202002 */   daddu     $a0, $s1, $zero
     /* 736CC 0017354C 2CC5080C */  jal        func_002314B0
@@ -375,7 +375,7 @@ glabel func_001734D0
     /* 73B90 00173A10 3401A1E7 */  swc1       $f1, 0x134($sp)
     /* 73B94 00173A14 3001A0E7 */  swc1       $f0, 0x130($sp)
     /* 73B98 00173A18 1400258E */  lw         $a1, 0x14($s1)
-    /* 73B9C 00173A1C C440040C */  jal        func_00110310
+    /* 73B9C 00173A1C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 73BA0 00173A20 3001A627 */   addiu     $a2, $sp, 0x130
     /* 73BA4 00173A24 F000A2C7 */  lwc1       $f2, 0xF0($sp)
     /* 73BA8 00173A28 F400A1C7 */  lwc1       $f1, 0xF4($sp)
@@ -519,7 +519,7 @@ glabel func_001734D0
     /* 73DD0 00173C50 1401A1E7 */  swc1       $f1, 0x114($sp)
     /* 73DD4 00173C54 1001A0E7 */  swc1       $f0, 0x110($sp)
     /* 73DD8 00173C58 1400258E */  lw         $a1, 0x14($s1)
-    /* 73DDC 00173C5C C440040C */  jal        func_00110310
+    /* 73DDC 00173C5C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 73DE0 00173C60 1001A627 */   addiu     $a2, $sp, 0x110
     /* 73DE4 00173C64 A000A2C7 */  lwc1       $f2, 0xA0($sp)
     /* 73DE8 00173C68 A400A1C7 */  lwc1       $f1, 0xA4($sp)

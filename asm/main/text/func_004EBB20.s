@@ -17,7 +17,7 @@ glabel func_004EBB20
     /* 3EBCB0 004EBB30 2D888000 */  daddu      $s1, $a0, $zero
     /* 3EBCB4 004EBB34 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 3EBCB8 004EBB38 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 3EBCBC 004EBB3C D4F20F0C */  jal        func_003FCB50
+    /* 3EBCBC 004EBB3C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3EBCC0 004EBB40 06650046 */   mov.s     $f20, $f12
     /* 3EBCC4 004EBB44 6600033C */  lui        $v1, %hi(D_00662B30)
     /* 3EBCC8 004EBB48 4000A227 */  addiu      $v0, $sp, 0x40

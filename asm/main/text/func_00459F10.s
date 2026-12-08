@@ -108,7 +108,7 @@ glabel func_00459F10
     /* 35A1F4 0045A074 B404628E */  lw         $v0, 0x4B4($s3)
     /* 35A1F8 0045A078 9000A527 */  addiu      $a1, $sp, 0x90
     /* 35A1FC 0045A07C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 35A200 0045A080 2CB60F0C */  jal        func_003ED8B0
+    /* 35A200 0045A080 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 35A204 0045A084 68004424 */   addiu     $a0, $v0, 0x68
     /* 35A208 0045A088 9000A427 */  addiu      $a0, $sp, 0x90
     /* 35A20C 0045A08C 689C0F0C */  jal        func_003E71A0

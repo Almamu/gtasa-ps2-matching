@@ -33,7 +33,7 @@ glabel func_00232930
     /* 132AFC 0023297C 10004524 */  addiu      $a1, $v0, 0x10
   .L00232980:
     /* 132B00 00232980 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 132B04 00232984 DC3A040C */  jal        func_0010EB70
+    /* 132B04 00232984 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 132B08 00232988 2D300000 */   daddu     $a2, $zero, $zero
     /* 132B0C 0023298C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 132B10 00232990 FF034230 */  andi       $v0, $v0, 0x3FF
@@ -56,7 +56,7 @@ glabel func_00232930
     /* 132B4C 002329CC 00008244 */  mtc1       $v0, $f0
     /* 132B50 002329D0 043C040C */  jal        SetRotateZOnly__7CMatrixFf
     /* 132B54 002329D4 02030146 */   mul.s     $f12, $f0, $f1
-    /* 132B58 002329D8 543B040C */  jal        func_0010ED50
+    /* 132B58 002329D8 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 132B5C 002329DC 2000A427 */   addiu     $a0, $sp, 0x20
     /* 132B60 002329E0 1800028E */  lw         $v0, 0x18($s0)
     /* 132B64 002329E4 04004010 */  beqz       $v0, .L002329F8

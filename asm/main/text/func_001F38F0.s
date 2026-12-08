@@ -585,7 +585,7 @@ glabel func_001F38F0
     /* F42E4 001F4164 EC01A1E7 */  swc1       $f1, 0x1EC($sp)
     /* F42E8 001F4168 080041C4 */  lwc1       $f1, 0x8($v0)
     /* F42EC 001F416C 00000146 */  add.s      $f0, $f0, $f1
-    /* F42F0 001F4170 F8D3070C */  jal        func_001F4FE0
+    /* F42F0 001F4170 F8D3070C */  jal        ClearSpaceForRoadBlockObject__11CRoadBlocksF7CVector7CVector
     /* F42F4 001F4174 F001A0E7 */   swc1      $f0, 0x1F0($sp)
     /* F42F8 001F4178 71014010 */  beqz       $v0, .L001F4740
     /* F42FC 001F417C 00000000 */   nop
@@ -606,12 +606,12 @@ glabel func_001F38F0
     /* F4334 001F41B4 00000000 */   nop
     /* F4338 001F41B8 08C48597 */  lhu        $a1, %gp_rel(D_006675F8)($gp)
     /* F433C 001F41BC 2D204000 */  daddu      $a0, $v0, $zero
-    /* F4340 001F41C0 D0C2060C */  jal        func_001B0B40
+    /* F4340 001F41C0 D0C2060C */  jal        __ct__7CObjectFib
     /* F4344 001F41C4 01000624 */   addiu     $a2, $zero, 0x1
   .L001F41C8:
     /* F4348 001F41C8 1400448C */  lw         $a0, 0x14($v0)
     /* F434C 001F41CC 2D804000 */  daddu      $s0, $v0, $zero
-    /* F4350 001F41D0 7C3B040C */  jal        func_0010EDF0
+    /* F4350 001F41D0 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* F4354 001F41D4 9000A527 */   addiu     $a1, $sp, 0x90
     /* F4358 001F41D8 1400028E */  lw         $v0, 0x14($s0)
     /* F435C 001F41DC C400A1C7 */  lwc1       $f1, 0xC4($sp)
@@ -646,7 +646,7 @@ glabel func_001F38F0
     /* F43C8 001F4248 380103A2 */  sb         $v1, 0x138($s0)
     /* F43CC 001F424C 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* F43D0 001F4250 21106200 */  addu       $v0, $v1, $v0
-    /* F43D4 001F4254 E4F7090C */  jal        func_0027DF90
+    /* F43D4 001F4254 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* F43D8 001F4258 4C0102AE */   sw        $v0, 0x14C($s0)
     /* F43DC 001F425C 3340023C */  lui        $v0, (0x40333333 >> 16)
     /* F43E0 001F4260 7C00043C */  lui        $a0, %hi(gFireManager)
@@ -657,7 +657,7 @@ glabel func_001F38F0
     /* F43F4 001F4274 2D300000 */  daddu      $a2, $zero, $zero
     /* F43F8 001F4278 01000724 */  addiu      $a3, $zero, 0x1
     /* F43FC 001F427C 60EA0834 */  ori        $t0, $zero, 0xEA60
-    /* F4400 001F4280 00750A0C */  jal        func_0029D400
+    /* F4400 001F4280 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* F4404 001F4284 02000924 */   addiu     $t1, $zero, 0x2
     /* F4408 001F4288 6001038E */  lw         $v1, 0x160($s0)
     /* F440C 001F428C 2C016010 */  beqz       $v1, .L001F4740
@@ -694,9 +694,9 @@ glabel func_001F38F0
     /* F4480 001F4300 00080046 */  add.s      $f0, $f1, $f0
     /* F4484 001F4304 C800A0E7 */  swc1       $f0, 0xC8($sp)
     /* F4488 001F4308 1400048E */  lw         $a0, 0x14($s0)
-    /* F448C 001F430C 7C3B040C */  jal        func_0010EDF0
+    /* F448C 001F430C 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* F4490 001F4310 9000A527 */   addiu     $a1, $sp, 0x90
-    /* F4494 001F4314 806A050C */  jal        func_0015AA00
+    /* F4494 001F4314 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* F4498 001F4318 2D200002 */   daddu     $a0, $s0, $zero
     /* F449C 001F431C 0000198E */  lw         $t9, 0x0($s0)
     /* F44A0 001F4320 2D200002 */  daddu      $a0, $s0, $zero
@@ -710,7 +710,7 @@ glabel func_001F38F0
     /* F44C0 001F4340 1400048E */  lw         $a0, 0x14($s0)
     /* F44C4 001F4344 06008010 */  beqz       $a0, .L001F4360
     /* F44C8 001F4348 10004524 */   addiu     $a1, $v0, 0x10
-    /* F44CC 001F434C 603B040C */  jal        func_0010ED80
+    /* F44CC 001F434C 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* F44D0 001F4350 00000000 */   nop
     /* F44D4 001F4354 04000010 */  b          .L001F4368
     /* F44D8 001F4358 00000000 */   nop
@@ -721,7 +721,7 @@ glabel func_001F38F0
   .L001F4368:
     /* F44E8 001F4368 01000224 */  addiu      $v0, $zero, 0x1
     /* F44EC 001F436C 000502AE */  sw         $v0, 0x500($s0)
-    /* F44F0 001F4370 8082070C */  jal        func_001E0A00
+    /* F44F0 001F4370 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* F44F4 001F4374 2D200002 */   daddu     $a0, $s0, $zero
     /* F44F8 001F4378 30040592 */  lbu        $a1, 0x430($s0)
     /* F44FC 001F437C 01000230 */  andi       $v0, $zero, 0x1
@@ -837,7 +837,7 @@ glabel func_001F38F0
     /* F46A0 001F4520 1800048E */  lw         $a0, 0x18($s0)
     /* F46A4 001F4524 58480A0C */  jal        SetClumpAlpha__18CVisibilityPluginsFP7RpClumpi
     /* F46A8 001F4528 2D280000 */   daddu     $a1, $zero, $zero
-    /* F46AC 001F452C E4F7090C */  jal        func_0027DF90
+    /* F46AC 001F452C E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* F46B0 001F4530 2D200002 */   daddu     $a0, $s0, $zero
     /* F46B4 001F4534 32040492 */  lbu        $a0, 0x432($s0)
     /* F46B8 001F4538 EFFF0224 */  addiu      $v0, $zero, -0x11
@@ -962,7 +962,7 @@ glabel func_001F38F0
     /* F4874 001F46F4 2D300000 */  daddu      $a2, $zero, $zero
     /* F4878 001F46F8 01000724 */  addiu      $a3, $zero, 0x1
     /* F487C 001F46FC 60EA0834 */  ori        $t0, $zero, 0xEA60
-    /* F4880 001F4700 00750A0C */  jal        func_0029D400
+    /* F4880 001F4700 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* F4884 001F4704 02000924 */   addiu     $t1, $zero, 0x2
     /* F4888 001F4708 9804038E */  lw         $v1, 0x498($s0)
     /* F488C 001F470C 0C006010 */  beqz       $v1, .L001F4740
@@ -1225,7 +1225,7 @@ glabel func_001F38F0
     /* F4C7C 001F4AFC EC01A1E7 */  swc1       $f1, 0x1EC($sp)
     /* F4C80 001F4B00 080041C4 */  lwc1       $f1, 0x8($v0)
     /* F4C84 001F4B04 00000146 */  add.s      $f0, $f0, $f1
-    /* F4C88 001F4B08 F8D3070C */  jal        func_001F4FE0
+    /* F4C88 001F4B08 F8D3070C */  jal        ClearSpaceForRoadBlockObject__11CRoadBlocksF7CVector7CVector
     /* F4C8C 001F4B0C F001A0E7 */   swc1      $f0, 0x1F0($sp)
     /* F4C90 001F4B10 29004010 */  beqz       $v0, .L001F4BB8
     /* F4C94 001F4B14 78010424 */   addiu     $a0, $zero, 0x178
@@ -1234,13 +1234,13 @@ glabel func_001F38F0
     /* F4CA0 001F4B20 05004010 */  beqz       $v0, .L001F4B38
     /* F4CA4 001F4B24 2D204000 */   daddu     $a0, $v0, $zero
     /* F4CA8 001F4B28 2D282002 */  daddu      $a1, $s1, $zero
-    /* F4CAC 001F4B2C D0C2060C */  jal        func_001B0B40
+    /* F4CAC 001F4B2C D0C2060C */  jal        __ct__7CObjectFib
     /* F4CB0 001F4B30 01000624 */   addiu     $a2, $zero, 0x1
     /* F4CB4 001F4B34 00000000 */  nop
   .L001F4B38:
     /* F4CB8 001F4B38 1400448C */  lw         $a0, 0x14($v0)
     /* F4CBC 001F4B3C 2D804000 */  daddu      $s0, $v0, $zero
-    /* F4CC0 001F4B40 7C3B040C */  jal        func_0010EDF0
+    /* F4CC0 001F4B40 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* F4CC4 001F4B44 9000A527 */   addiu     $a1, $sp, 0x90
     /* F4CC8 001F4B48 1400028E */  lw         $v0, 0x14($s0)
     /* F4CCC 001F4B4C C400A1C7 */  lwc1       $f1, 0xC4($sp)
@@ -1270,7 +1270,7 @@ glabel func_001F38F0
     /* F4D24 001F4BA4 380103A2 */  sb         $v1, 0x138($s0)
     /* F4D28 001F4BA8 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* F4D2C 001F4BAC 21106200 */  addu       $v0, $v1, $v0
-    /* F4D30 001F4BB0 E4F7090C */  jal        func_0027DF90
+    /* F4D30 001F4BB0 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* F4D34 001F4BB4 4C0102AE */   sw        $v0, 0x14C($s0)
   .L001F4BB8:
     /* F4D38 001F4BB8 01007326 */  addiu      $s3, $s3, 0x1

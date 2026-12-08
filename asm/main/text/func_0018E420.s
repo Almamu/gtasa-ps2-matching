@@ -22,7 +22,7 @@ glabel func_0018E420
     /* 8E5C4 0018E444 1000B17F */  sq         $s1, 0x10($sp)
     /* 8E5C8 0018E448 7036060C */  jal        func_0018D9C0
     /* 8E5CC 0018E44C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 8E5D0 0018E450 2CCC080C */  jal        func_002330B0
+    /* 8E5D0 0018E450 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 8E5D4 0018E454 349E8427 */   addiu     $a0, $gp, %gp_rel(D_00665024)
     /* 8E5D8 0018E458 1000848E */  lw         $a0, 0x10($s4)
     /* 8E5DC 0018E45C 04008010 */  beqz       $a0, .L0018E470

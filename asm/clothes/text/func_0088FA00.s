@@ -61,7 +61,7 @@ glabel func_0088FA00
     /* 2138 0088FAB8 38E00C0C */  jal        func_003380E0
     /* 213C 0088FABC 3800A527 */   addiu     $a1, $sp, 0x38
   .L0088FAC0:
-    /* 2140 0088FAC0 24DF0D0C */  jal        func_00377C90
+    /* 2140 0088FAC0 24DF0D0C */  jal        RpClumpDestroy
     /* 2144 0088FAC4 2D200002 */   daddu     $a0, $s0, $zero
     /* 2148 0088FAC8 03000424 */  addiu      $a0, $zero, 0x3
     /* 214C 0088FACC 01000524 */  addiu      $a1, $zero, 0x1
@@ -77,7 +77,7 @@ glabel func_0088FA00
     /* 2174 0088FAF4 2D380000 */   daddu     $a3, $zero, $zero
     /* 2178 0088FAF8 05004010 */  beqz       $v0, .L0088FB10
     /* 217C 0088FAFC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2180 0088FB00 C6E10D0C */  jal        func_00378718
+    /* 2180 0088FB00 C6E10D0C */  jal        RpClumpStreamRead
     /* 2184 0088FB04 00000000 */   nop
     /* 2188 0088FB08 2D804000 */  daddu      $s0, $v0, $zero
     /* 218C 0088FB0C 00000000 */  nop

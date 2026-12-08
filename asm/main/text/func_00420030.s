@@ -11,7 +11,7 @@ nonmatching func_00420030, 0xC
 
 glabel func_00420030
     /* 3201B0 00420030 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 3201B4 00420034 B4801008 */  j          func_004202D0
+    /* 3201B4 00420034 B4801008 */  j          CreateSubTask__30CTaskComplexUsePairedAttractorFiP4CPed
     /* 3201B8 00420038 F9000524 */   addiu     $a1, $zero, 0xF9
 endlabel func_00420030
     /* 3201BC 0042003C 00000000 */  nop

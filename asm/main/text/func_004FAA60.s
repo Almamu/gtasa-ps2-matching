@@ -38,7 +38,7 @@ glabel func_004FAA60
     /* 3FAC38 004FAAB8 3F000010 */  b          .L004FABB8
     /* 3FAC3C 004FAABC 2D100000 */   daddu     $v0, $zero, $zero
   .L004FAAC0:
-    /* 3FAC40 004FAAC0 40C5080C */  jal        func_00231500
+    /* 3FAC40 004FAAC0 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 3FAC44 004FAAC4 2D200002 */   daddu     $a0, $s0, $zero
     /* 3FAC48 004FAAC8 FF004230 */  andi       $v0, $v0, 0xFF
     /* 3FAC4C 004FAACC 04004014 */  bnez       $v0, .L004FAAE0

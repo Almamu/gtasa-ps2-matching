@@ -89,7 +89,7 @@ glabel func_003C9E50
     /* 2CA0F0 003C9F70 2D200002 */  daddu      $a0, $s0, $zero
     /* 2CA0F4 003C9F74 2D300000 */  daddu      $a2, $zero, $zero
     /* 2CA0F8 003C9F78 01000724 */  addiu      $a3, $zero, 0x1
-    /* 2CA0FC 003C9F7C 58C5050C */  jal        func_00171560
+    /* 2CA0FC 003C9F7C 58C5050C */  jal        SetComponentRotation__8CVehicleFP7RwFrameifb
     /* 2CA100 003C9F80 02030146 */   mul.s     $f12, $f0, $f1
     /* 2CA104 003C9F84 00000000 */  nop
   .L003C9F88:

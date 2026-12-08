@@ -52,7 +52,7 @@ glabel func_004234A0
     /* 3236B4 00423534 30000424 */   addiu     $a0, $zero, 0x30
     /* 3236B8 00423538 02001064 */  daddiu     $s0, $zero, 0x2
   .L0042353C:
-    /* 3236BC 0042353C A4F20F0C */  jal        func_003FCA90
+    /* 3236BC 0042353C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3236C0 00423540 00000000 */   nop
     /* 3236C4 00423544 0A004010 */  beqz       $v0, .L00423570
     /* 3236C8 00423548 00000000 */   nop
@@ -63,7 +63,7 @@ glabel func_004234A0
     /* 3236DC 0042355C 3F460800 */  dsra32     $t0, $t0, 24
     /* 3236E0 00423560 2D204000 */  daddu      $a0, $v0, $zero
     /* 3236E4 00423564 3C002626 */  addiu      $a2, $s1, 0x3C
-    /* 3236E8 00423568 E41D130C */  jal        func_004C7790
+    /* 3236E8 00423568 E41D130C */  jal        __ct__16CTaskSimpleClimbFP7CEntityRC7CVectorfUcScb
     /* 3236EC 0042356C 2D480000 */   daddu     $t1, $zero, $zero
   .L00423570:
     /* 3236F0 00423570 2D804000 */  daddu      $s0, $v0, $zero

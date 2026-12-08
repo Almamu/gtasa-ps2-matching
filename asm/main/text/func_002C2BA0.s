@@ -106,7 +106,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2E8C 002C2D0C 2A104300 */  slt        $v0, $v0, $v1
     /* 1C2E90 002C2D10 21004014 */  bnez       $v0, .L002C2D98
     /* 1C2E94 002C2D14 00000000 */   nop
-    /* 1C2E98 002C2D18 A03E0B0C */  jal        func_002CFA80
+    /* 1C2E98 002C2D18 A03E0B0C */  jal        RemoveLoadedVehicle__10CStreamingFv
     /* 1C2E9C 002C2D1C 00000000 */   nop
     /* 1C2EA0 002C2D20 1D004014 */  bnez       $v0, .L002C2D98
     /* 1C2EA4 002C2D24 00000000 */   nop
@@ -117,7 +117,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2EB8 002C2D38 06003626 */   addiu     $s6, $s1, 0x6
     /* 1C2EBC 002C2D3C 0000028E */  lw         $v0, 0x0($s0)
     /* 1C2EC0 002C2D40 0A005084 */  lh         $s0, 0xA($v0)
-    /* 1C2EC4 002C2D44 4C060B0C */  jal        func_002C1930
+    /* 1C2EC4 002C2D44 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C2EC8 002C2D48 2D204002 */   daddu     $a0, $s2, $zero
     /* 1C2ECC 002C2D4C 0000C392 */  lbu        $v1, 0x0($s6)
     /* 1C2ED0 002C2D50 18006230 */  andi       $v0, $v1, 0x18
@@ -135,7 +135,7 @@ glabel ProcessLoadingChannel__10CStreamingFi
     /* 1C2EFC 002C2D7C 2D200002 */   daddu     $a0, $s0, $zero
     /* 1C2F00 002C2D80 25004014 */  bnez       $v0, .L002C2E18
     /* 1C2F04 002C2D84 E83A0426 */   addiu     $a0, $s0, 0x3AE8
-    /* 1C2F08 002C2D88 4C060B0C */  jal        func_002C1930
+    /* 1C2F08 002C2D88 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C2F0C 002C2D8C 00000000 */   nop
     /* 1C2F10 002C2D90 21000010 */  b          .L002C2E18
     /* 1C2F14 002C2D94 00000000 */   nop

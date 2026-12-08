@@ -17,8 +17,8 @@ glabel func_0043B070
     /* 33B200 0043B080 2D888000 */  daddu      $s1, $a0, $zero
     /* 33B204 0043B084 1A002012 */  beqz       $s1, .L0043B0F0
     /* 33B208 0043B088 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 33B20C 0043B08C 6600023C */  lui        $v0, %hi(D_00660670)
-    /* 33B210 0043B090 70064224 */  addiu      $v0, $v0, %lo(D_00660670)
+    /* 33B20C 0043B08C 6600023C */  lui        $v0, %hi(__vt__30CTaskSimpleCarSlowBeDraggedOut)
+    /* 33B210 0043B090 70064224 */  addiu      $v0, $v0, %lo(__vt__30CTaskSimpleCarSlowBeDraggedOut)
     /* 33B214 0043B094 000022AE */  sw         $v0, 0x0($s1)
     /* 33B218 0043B098 1000248E */  lw         $a0, 0x10($s1)
     /* 33B21C 0043B09C 05008010 */  beqz       $a0, .L0043B0B4
@@ -36,13 +36,13 @@ glabel func_0043B070
     /* 33B248 0043B0C8 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L0043B0CC:
     /* 33B24C 0043B0CC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 33B250 0043B0D0 B8F20F0C */  jal        func_003FCAE0
+    /* 33B250 0043B0D0 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 33B254 0043B0D4 2D280000 */   daddu     $a1, $zero, $zero
     /* 33B258 0043B0D8 3C141000 */  dsll32     $v0, $s0, 16
     /* 33B25C 0043B0DC 3F140200 */  dsra32     $v0, $v0, 16
     /* 33B260 0043B0E0 04004018 */  blez       $v0, .L0043B0F4
     /* 33B264 0043B0E4 2D102002 */   daddu     $v0, $s1, $zero
-    /* 33B268 0043B0E8 A8F20F0C */  jal        func_003FCAA0
+    /* 33B268 0043B0E8 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 33B26C 0043B0EC 2D202002 */   daddu     $a0, $s1, $zero
   .L0043B0F0:
     /* 33B270 0043B0F0 2D102002 */  daddu      $v0, $s1, $zero

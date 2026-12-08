@@ -21,3 +21,4 @@ __pycache__/
 
 # third-party SDKs extracted locally (proprietary, never commit)
 /deps/
+.claude/worktrees/

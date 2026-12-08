@@ -31,7 +31,7 @@ glabel CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
     /* 345F68 00445DE8 43000010 */  b          .L00445EF8
     /* 345F6C 00445DEC 00000000 */   nop
   .L00445DF0:
-    /* 345F70 00445DF0 A4F20F0C */  jal        func_003FCA90
+    /* 345F70 00445DF0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 345F74 00445DF4 18000424 */   addiu     $a0, $zero, 0x18
     /* 345F78 00445DF8 2D804000 */  daddu      $s0, $v0, $zero
     /* 345F7C 00445DFC 0E000012 */  beqz       $s0, .L00445E38
@@ -46,19 +46,19 @@ glabel CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
     /* 345FA0 00445E20 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
     /* 345FA4 00445E24 2D200002 */  daddu      $a0, $s0, $zero
     /* 345FA8 00445E28 00688244 */  mtc1       $v0, $f13
-    /* 345FAC 00445E2C C040110C */  jal        func_00450300
+    /* 345FAC 00445E2C C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 345FB0 00445E30 06030046 */   mov.s     $f12, $f0
     /* 345FB4 00445E34 2D804000 */  daddu      $s0, $v0, $zero
   .L00445E38:
     /* 345FB8 00445E38 2F000010 */  b          .L00445EF8
     /* 345FBC 00445E3C 00000000 */   nop
   .L00445E40:
-    /* 345FC0 00445E40 A4F20F0C */  jal        func_003FCA90
+    /* 345FC0 00445E40 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 345FC4 00445E44 14000424 */   addiu     $a0, $zero, 0x14
     /* 345FC8 00445E48 0F004010 */  beqz       $v0, .L00445E88
     /* 345FCC 00445E4C 2D804000 */   daddu     $s0, $v0, $zero
     /* 345FD0 00445E50 0C00318E */  lw         $s1, 0xC($s1)
-    /* 345FD4 00445E54 ACF20F0C */  jal        func_003FCAB0
+    /* 345FD4 00445E54 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 345FD8 00445E58 2D200002 */   daddu     $a0, $s0, $zero
     /* 345FDC 00445E5C 6600023C */  lui        $v0, %hi(D_00660D00)
     /* 345FE0 00445E60 000D4224 */  addiu      $v0, $v0, %lo(D_00660D00)
@@ -75,15 +75,15 @@ glabel CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
     /* 346008 00445E88 1B000010 */  b          .L00445EF8
     /* 34600C 00445E8C 00000000 */   nop
   .L00445E90:
-    /* 346010 00445E90 A4F20F0C */  jal        func_003FCA90
+    /* 346010 00445E90 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 346014 00445E94 18000424 */   addiu     $a0, $zero, 0x18
     /* 346018 00445E98 0D004010 */  beqz       $v0, .L00445ED0
     /* 34601C 00445E9C 2D804000 */   daddu     $s0, $v0, $zero
     /* 346020 00445EA0 1000318E */  lw         $s1, 0x10($s1)
-    /* 346024 00445EA4 ACF20F0C */  jal        func_003FCAB0
+    /* 346024 00445EA4 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 346028 00445EA8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 34602C 00445EAC 6600023C */  lui        $v0, %hi(D_0065CD40)
-    /* 346030 00445EB0 40CD4224 */  addiu      $v0, $v0, %lo(D_0065CD40)
+    /* 34602C 00445EAC 6600023C */  lui        $v0, %hi(__vt__16CTaskSimplePause)
+    /* 346030 00445EB0 40CD4224 */  addiu      $v0, $v0, %lo(__vt__16CTaskSimplePause)
     /* 346034 00445EB4 000002AE */  sw         $v0, 0x0($s0)
     /* 346038 00445EB8 080000AE */  sw         $zero, 0x8($s0)
     /* 34603C 00445EBC 0C0000AE */  sw         $zero, 0xC($s0)
@@ -95,11 +95,11 @@ glabel CreateSubTask__31CTaskComplexEvasiveDiveAndGetUpCFi
     /* 346050 00445ED0 09000010 */  b          .L00445EF8
     /* 346054 00445ED4 00000000 */   nop
   .L00445ED8:
-    /* 346058 00445ED8 A4F20F0C */  jal        func_003FCA90
+    /* 346058 00445ED8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34605C 00445EDC 10000424 */   addiu     $a0, $zero, 0x10
     /* 346060 00445EE0 03004010 */  beqz       $v0, .L00445EF0
     /* 346064 00445EE4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 346068 00445EE8 9809130C */  jal        func_004C2660
+    /* 346068 00445EE8 9809130C */  jal        __ct__16CTaskSimpleGetUpFv
     /* 34606C 00445EEC 00000000 */   nop
   .L00445EF0:
     /* 346070 00445EF0 01000010 */  b          .L00445EF8

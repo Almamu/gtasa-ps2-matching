@@ -55,7 +55,7 @@ glabel func_0031EF00
     /* 21F118 0031EF98 01000324 */  addiu      $v1, $zero, 0x1
     /* 21F11C 0031EF9C 0A008314 */  bne        $a0, $v1, .L0031EFC8
     /* 21F120 0031EFA0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 21F124 0031EFA4 14F8090C */  jal        func_0027E050
+    /* 21F124 0031EFA4 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 21F128 0031EFA8 00000000 */   nop
     /* 21F12C 0031EFAC 06000012 */  beqz       $s0, .L0031EFC8
     /* 21F130 0031EFB0 00000000 */   nop

@@ -44,7 +44,7 @@ glabel func_0015A5E0
     /* 5A7D0 0015A650 02000224 */  addiu      $v0, $zero, 0x2
     /* 5A7D4 0015A654 04006214 */  bne        $v1, $v0, .L0015A668
     /* 5A7D8 0015A658 2D206002 */   daddu     $a0, $s3, $zero
-    /* 5A7DC 0015A65C 7082070C */  jal        func_001E09C0
+    /* 5A7DC 0015A65C 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* 5A7E0 0015A660 00000000 */   nop
     /* 5A7E4 0015A664 00000000 */  nop
   .L0015A668:
@@ -66,9 +66,9 @@ glabel func_0015A5E0
     /* 5A824 0015A6A4 2D206002 */   daddu     $a0, $s3, $zero
     /* 5A828 0015A6A8 1031090C */  jal        func_0024C440
     /* 5A82C 0015A6AC CC04648E */   lw        $a0, 0x4CC($s3)
-    /* 5A830 0015A6B0 F030090C */  jal        func_0024C3C0
+    /* 5A830 0015A6B0 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 5A834 0015A6B4 2D206002 */   daddu     $a0, $s3, $zero
-    /* 5A838 0015A6B8 F030090C */  jal        func_0024C3C0
+    /* 5A838 0015A6B8 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 5A83C 0015A6BC CC04648E */   lw        $a0, 0x4CC($s3)
     /* 5A840 0015A6C0 6D000012 */  beqz       $s0, .L0015A878
     /* 5A844 0015A6C4 00000000 */   nop
@@ -188,7 +188,7 @@ glabel func_0015A5E0
     /* 5A9E0 0015A860 0C0062E6 */  swc1       $f2, 0xC($s3)
     /* 5A9E4 0015A864 00000000 */  nop
   .L0015A868:
-    /* 5A9E8 0015A868 806A050C */  jal        func_0015AA00
+    /* 5A9E8 0015A868 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* 5A9EC 0015A86C 2D206002 */   daddu     $a0, $s3, $zero
     /* 5A9F0 0015A870 05000010 */  b          .L0015A888
     /* 5A9F4 0015A874 00000000 */   nop

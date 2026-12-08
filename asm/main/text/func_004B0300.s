@@ -15,16 +15,16 @@ glabel func_004B0300
     /* 3B0488 004B0308 1000B17F */  sq         $s1, 0x10($sp)
     /* 3B048C 004B030C 2D888000 */  daddu      $s1, $a0, $zero
     /* 3B0490 004B0310 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3B0494 004B0314 A4F20F0C */  jal        func_003FCA90
+    /* 3B0494 004B0314 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B0498 004B0318 20000424 */   addiu     $a0, $zero, 0x20
     /* 3B049C 004B031C 26004010 */  beqz       $v0, .L004B03B8
     /* 3B04A0 004B0320 2D804000 */   daddu     $s0, $v0, $zero
     /* 3B04A4 004B0324 0C00318E */  lw         $s1, 0xC($s1)
-    /* 3B04A8 004B0328 D4F20F0C */  jal        func_003FCB50
+    /* 3B04A8 004B0328 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3B04AC 004B032C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3B04B0 004B0330 6600023C */  lui        $v0, %hi(D_00661F30)
+    /* 3B04B0 004B0330 6600023C */  lui        $v0, %hi(__vt__30CTaskComplexFollowPedFootsteps)
     /* 3B04B4 004B0334 04000424 */  addiu      $a0, $zero, 0x4
-    /* 3B04B8 004B0338 301F4224 */  addiu      $v0, $v0, %lo(D_00661F30)
+    /* 3B04B8 004B0338 301F4224 */  addiu      $v0, $v0, %lo(__vt__30CTaskComplexFollowPedFootsteps)
     /* 3B04BC 004B033C 01000330 */  andi       $v1, $zero, 0x1
     /* 3B04C0 004B0340 000002AE */  sw         $v0, 0x0($s0)
     /* 3B04C4 004B0344 0C0011AE */  sw         $s1, 0xC($s0)
@@ -45,7 +45,7 @@ glabel func_004B0300
     /* 3B0500 004B0380 00000000 */   nop
     /* 3B0504 004B0384 00000000 */  nop
   .L004B0388:
-    /* 3B0508 004B0388 3859130C */  jal        func_004D64E0
+    /* 3B0508 004B0388 3859130C */  jal        __nw__11CPointRouteFUi
     /* 3B050C 004B038C 64000424 */   addiu     $a0, $zero, 0x64
     /* 3B0510 004B0390 03004010 */  beqz       $v0, .L004B03A0
     /* 3B0514 004B0394 00000000 */   nop

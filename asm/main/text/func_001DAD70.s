@@ -296,7 +296,7 @@ glabel func_001DAD70
     /* DB308 001DB188 34000146 */  c.lt.s     $f0, $f1
     /* DB30C 001DB18C 04000045 */  bc1f       .L001DB1A0
     /* DB310 001DB190 2D20A002 */   daddu     $a0, $s5, $zero
-    /* DB314 001DB194 84F7040C */  jal        func_0013DE10
+    /* DB314 001DB194 84F7040C */  jal        FireFixedMachineGuns__8CVehicleFv
     /* DB318 001DB198 00000000 */   nop
     /* DB31C 001DB19C 00000000 */  nop
   .L001DB1A0:

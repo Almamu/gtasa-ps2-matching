@@ -33,14 +33,14 @@ glabel func_0041EE40
     /* 31F00C 0041EE8C 0800228E */  lw         $v0, 0x8($s1)
     /* 31F010 0041EE90 50000424 */  addiu      $a0, $zero, 0x50
     /* 31F014 0041EE94 0800428C */  lw         $v0, 0x8($v0)
-    /* 31F018 0041EE98 A4F20F0C */  jal        func_003FCA90
+    /* 31F018 0041EE98 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31F01C 0041EE9C 0C0022AE */   sw        $v0, 0xC($s1)
     /* 31F020 0041EEA0 07004010 */  beqz       $v0, .L0041EEC0
     /* 31F024 0041EEA4 2D904000 */   daddu     $s2, $v0, $zero
     /* 31F028 0041EEA8 0C00258E */  lw         $a1, 0xC($s1)
     /* 31F02C 0041EEAC 2D204000 */  daddu      $a0, $v0, $zero
     /* 31F030 0041EEB0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 31F034 0041EEB4 B0A7100C */  jal        func_00429EC0
+    /* 31F034 0041EEB4 B0A7100C */  jal        __ct__31CTaskComplexEnterCarAsPassengerFP8CVehicleib
     /* 31F038 0041EEB8 2D380000 */   daddu     $a3, $zero, $zero
     /* 31F03C 0041EEBC 2D904000 */  daddu      $s2, $v0, $zero
   .L0041EEC0:
@@ -65,13 +65,13 @@ glabel func_0041EE40
     /* 31F084 0041EF04 06000012 */  beqz       $s0, .L0041EF20
     /* 31F088 0041EF08 00000000 */   nop
     /* 31F08C 0041EF0C 0C00248E */  lw         $a0, 0xC($s1)
-    /* 31F090 0041EF10 84AE050C */  jal        func_0016BA10
+    /* 31F090 0041EF10 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 31F094 0041EF14 2D280002 */   daddu     $a1, $s0, $zero
     /* 31F098 0041EF18 06004014 */  bnez       $v0, .L0041EF34
     /* 31F09C 0041EF1C 00000000 */   nop
   .L0041EF20:
     /* 31F0A0 0041EF20 0C00248E */  lw         $a0, 0xC($s1)
-    /* 31F0A4 0041EF24 98AE050C */  jal        func_0016BA60
+    /* 31F0A4 0041EF24 98AE050C */  jal        IsDriver__8CVehicleCFPC4CPed
     /* 31F0A8 0041EF28 2D280002 */   daddu     $a1, $s0, $zero
     /* 31F0AC 0041EF2C 06004010 */  beqz       $v0, .L0041EF48
     /* 31F0B0 0041EF30 2D900000 */   daddu     $s2, $zero, $zero

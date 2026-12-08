@@ -17,8 +17,8 @@ glabel func_00432AE0
     /* 332C70 00432AF0 2D888000 */  daddu      $s1, $a0, $zero
     /* 332C74 00432AF4 19002012 */  beqz       $s1, .L00432B5C
     /* 332C78 00432AF8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 332C7C 00432AFC 6600023C */  lui        $v0, %hi(D_0065FD20)
-    /* 332C80 00432B00 20FD4224 */  addiu      $v0, $v0, %lo(D_0065FD20)
+    /* 332C7C 00432AFC 6600023C */  lui        $v0, %hi(__vt__24CTaskComplexShuffleSeats)
+    /* 332C80 00432B00 20FD4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskComplexShuffleSeats)
     /* 332C84 00432B04 000022AE */  sw         $v0, 0x0($s1)
     /* 332C88 00432B08 0C00248E */  lw         $a0, 0xC($s1)
     /* 332C8C 00432B0C 05008010 */  beqz       $a0, .L00432B24
@@ -31,17 +31,17 @@ glabel func_00432AE0
     /* 332CA4 00432B24 2400248E */  lw         $a0, 0x24($s1)
     /* 332CA8 00432B28 03008010 */  beqz       $a0, .L00432B38
     /* 332CAC 00432B2C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 332CB0 00432B30 E80A110C */  jal        func_00442BA0
+    /* 332CB0 00432B30 E80A110C */  jal        __dt__28CTaskUtilityLineUpPedWithCarFv
     /* 332CB4 00432B34 00000000 */   nop
   .L00432B38:
     /* 332CB8 00432B38 2D202002 */  daddu      $a0, $s1, $zero
-    /* 332CBC 00432B3C E0F20F0C */  jal        func_003FCB80
+    /* 332CBC 00432B3C E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 332CC0 00432B40 2D280000 */   daddu     $a1, $zero, $zero
     /* 332CC4 00432B44 3C141000 */  dsll32     $v0, $s0, 16
     /* 332CC8 00432B48 3F140200 */  dsra32     $v0, $v0, 16
     /* 332CCC 00432B4C 04004018 */  blez       $v0, .L00432B60
     /* 332CD0 00432B50 2D102002 */   daddu     $v0, $s1, $zero
-    /* 332CD4 00432B54 A8F20F0C */  jal        func_003FCAA0
+    /* 332CD4 00432B54 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 332CD8 00432B58 2D202002 */   daddu     $a0, $s1, $zero
   .L00432B5C:
     /* 332CDC 00432B5C 2D102002 */  daddu      $v0, $s1, $zero

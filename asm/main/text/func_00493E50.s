@@ -96,14 +96,14 @@ glabel ComputeFleePedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 3940FC 00493F7C 2D300000 */  daddu      $a2, $zero, $zero
     /* 394100 00493F80 6500013C */  lui        $at, %hi(D_00651EA8)
     /* 394104 00493F84 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* 394108 00493F88 38BD130C */  jal        func_004EF4E0
+    /* 394108 00493F88 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 39410C 00493F8C 10270724 */   addiu     $a3, $zero, 0x2710
     /* 394110 00493F90 B800B027 */  addiu      $s0, $sp, 0xB8
-    /* 394114 00493F94 ACF20F0C */  jal        func_003FCAB0
+    /* 394114 00493F94 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 394118 00493F98 2D200002 */   daddu     $a0, $s0, $zero
-    /* 39411C 00493F9C 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 39411C 00493F9C 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 394120 00493FA0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 394124 00493FA4 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 394124 00493FA4 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 394128 00493FA8 2D206002 */  daddu      $a0, $s3, $zero
     /* 39412C 00493FAC 000002AE */  sw         $v0, 0x0($s0)
     /* 394130 00493FB0 7000A627 */  addiu      $a2, $sp, 0x70
@@ -111,11 +111,11 @@ glabel ComputeFleePedResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPedUc
     /* 394138 00493FB8 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 39413C 00493FBC 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 394140 00493FC0 2D480000 */   daddu     $t1, $zero, $zero
-    /* 394144 00493FC4 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 394144 00493FC4 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 394148 00493FC8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 39414C 00493FCC 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 39414C 00493FCC 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 394150 00493FD0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 394154 00493FD4 B8F20F0C */  jal        func_003FCAE0
+    /* 394154 00493FD4 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 394158 00493FD8 B800A2AF */   sw        $v0, 0xB8($sp)
     /* 39415C 00493FDC 7000A427 */  addiu      $a0, $sp, 0x70
     /* 394160 00493FE0 6CBD130C */  jal        func_004EF5B0

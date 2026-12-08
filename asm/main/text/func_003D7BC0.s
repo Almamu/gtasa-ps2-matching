@@ -21,16 +21,16 @@ glabel func_003D7BC0
     /* 2D7D60 003D7BE0 F4092426 */  addiu      $a0, $s1, 0x9F4
     /* 2D7D64 003D7BE4 F0D44224 */  addiu      $v0, $v0, %lo(D_0065D4F0)
     /* 2D7D68 003D7BE8 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 2D7D6C 003D7BEC B89B050C */  jal        func_00166EE0
+    /* 2D7D6C 003D7BEC B89B050C */  jal        __dt__13CRideAnimDataFv
     /* 2D7D70 003D7BF0 000022AE */   sw        $v0, 0x0($s1)
     /* 2D7D74 003D7BF4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2D7D78 003D7BF8 F007050C */  jal        func_00141FC0
+    /* 2D7D78 003D7BF8 F007050C */  jal        __dt__11CAutomobileFv
     /* 2D7D7C 003D7BFC 2D280000 */   daddu     $a1, $zero, $zero
     /* 2D7D80 003D7C00 3C141000 */  dsll32     $v0, $s0, 16
     /* 2D7D84 003D7C04 3F140200 */  dsra32     $v0, $v0, 16
     /* 2D7D88 003D7C08 03004018 */  blez       $v0, .L003D7C18
     /* 2D7D8C 003D7C0C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2D7D90 003D7C10 E49E050C */  jal        func_00167B90
+    /* 2D7D90 003D7C10 E49E050C */  jal        __dl__8CVehicleFPv
     /* 2D7D94 003D7C14 00000000 */   nop
   .L003D7C18:
     /* 2D7D98 003D7C18 2D102002 */  daddu      $v0, $s1, $zero

@@ -34,14 +34,14 @@ glabel func_003A40A0
     /* 2A4270 003A40F0 1400228E */  lw         $v0, 0x14($s1)
     /* 2A4274 003A40F4 06004014 */  bnez       $v0, .L003A4110
     /* 2A4278 003A40F8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2A427C 003A40FC 6080090C */  jal        func_00260180
+    /* 2A427C 003A40FC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2A4280 003A4100 00000000 */   nop
     /* 2A4284 003A4104 1400258E */  lw         $a1, 0x14($s1)
     /* 2A4288 003A4108 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 2A428C 003A410C 04002426 */   addiu     $a0, $s1, 0x4
   .L003A4110:
     /* 2A4290 003A4110 1400258E */  lw         $a1, 0x14($s1)
-    /* 2A4294 003A4114 7C3B040C */  jal        func_0010EDF0
+    /* 2A4294 003A4114 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 2A4298 003A4118 5000A427 */   addiu     $a0, $sp, 0x50
     /* 2A429C 003A411C 00000000 */  nop
   .L003A4120:
@@ -57,7 +57,7 @@ glabel func_003A40A0
     /* 2A42C4 003A4144 200040C6 */  lwc1       $f0, 0x20($s2)
     /* 2A42C8 003A4148 D400A0E7 */  swc1       $f0, 0xD4($sp)
     /* 2A42CC 003A414C 240040C6 */  lwc1       $f0, 0x24($s2)
-    /* 2A42D0 003A4150 3440040C */  jal        func_001100D0
+    /* 2A42D0 003A4150 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 2A42D4 003A4154 D800A0E7 */   swc1      $f0, 0xD8($sp)
     /* 2A42D8 003A4158 280040C6 */  lwc1       $f0, 0x28($s2)
     /* 2A42DC 003A415C C000A427 */  addiu      $a0, $sp, 0xC0
@@ -69,7 +69,7 @@ glabel func_003A40A0
     /* 2A42F4 003A4174 2C0040C6 */  lwc1       $f0, 0x2C($s2)
     /* 2A42F8 003A4178 B400A0E7 */  swc1       $f0, 0xB4($sp)
     /* 2A42FC 003A417C 300040C6 */  lwc1       $f0, 0x30($s2)
-    /* 2A4300 003A4180 3440040C */  jal        func_001100D0
+    /* 2A4300 003A4180 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 2A4304 003A4184 B800A0E7 */   swc1      $f0, 0xB8($sp)
     /* 2A4308 003A4188 C000A2C7 */  lwc1       $f2, 0xC0($sp)
     /* 2A430C 003A418C A000A427 */  addiu      $a0, $sp, 0xA0
@@ -85,7 +85,7 @@ glabel func_003A40A0
     /* 2A4334 003A41B4 140040C6 */  lwc1       $f0, 0x14($s2)
     /* 2A4338 003A41B8 9400A0E7 */  swc1       $f0, 0x94($sp)
     /* 2A433C 003A41BC 180040C6 */  lwc1       $f0, 0x18($s2)
-    /* 2A4340 003A41C0 3440040C */  jal        func_001100D0
+    /* 2A4340 003A41C0 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 2A4344 003A41C4 9800A0E7 */   swc1      $f0, 0x98($sp)
     /* 2A4348 003A41C8 1001A527 */  addiu      $a1, $sp, 0x110
     /* 2A434C 003A41CC 0001A327 */  addiu      $v1, $sp, 0x100
@@ -114,7 +114,7 @@ glabel func_003A40A0
     /* 2A43A8 003A4228 0801A5E7 */  swc1       $f5, 0x108($sp)
     /* 2A43AC 003A422C F000A4E7 */  swc1       $f4, 0xF0($sp)
     /* 2A43B0 003A4230 F400A2E7 */  swc1       $f2, 0xF4($sp)
-    /* 2A43B4 003A4234 ECCA0A0C */  jal        func_002B2BB0
+    /* 2A43B4 003A4234 ECCA0A0C */  jal        FindZCoorForPed__13CPedPlacementFP7CVector
     /* 2A43B8 003A4238 F800A0E7 */   swc1      $f0, 0xF8($sp)
     /* 2A43BC 003A423C 1400028E */  lw         $v0, 0x14($s0)
     /* 2A43C0 003A4240 F400A1C7 */  lwc1       $f1, 0xF4($sp)

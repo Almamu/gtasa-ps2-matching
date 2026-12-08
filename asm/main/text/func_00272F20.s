@@ -40,7 +40,7 @@ glabel ScanPtrList_RequestModels__9CRendererFR8CPtrList
     /* 173108 00272F88 883C20C4 */  lwc1       $f0, %lo(D_00703C80 + 0x8)($at)
     /* 17310C 00272F8C 000000E6 */  swc1       $f0, 0x0($s0)
     /* 173110 00272F90 AC088CC7 */  lwc1       $f12, %gp_rel(D_0066BA9C)($gp)
-    /* 173114 00272F94 FCCE090C */  jal        func_00273BF0
+    /* 173114 00272F94 FCCE090C */  jal        ShouldModelBeStreamed__9CRendererFP7CEntityRC7CVectorf
     /* 173118 00272F98 5000A527 */   addiu     $a1, $sp, 0x50
     /* 17311C 00272F9C 04004010 */  beqz       $v0, .L00272FB0
     /* 173120 00272FA0 00000000 */   nop

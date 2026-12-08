@@ -112,7 +112,7 @@ glabel func_00454A20
     /* 354D14 00454B94 1800248E */   lw        $a0, 0x18($s1)
   .L00454B98:
     /* 354D18 00454B98 0800248E */  lw         $a0, 0x8($s1)
-    /* 354D1C 00454B9C C886130C */  jal        func_004E1B20
+    /* 354D1C 00454B9C C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 354D20 00454BA0 06030046 */   mov.s     $f12, $f0
     /* 354D24 00454BA4 2E000010 */  b          .L00454C60
     /* 354D28 00454BA8 4C002392 */   lbu       $v1, 0x4C($s1)
@@ -139,7 +139,7 @@ glabel func_00454A20
     /* 354D78 00454BF8 06000145 */  bc1t       .L00454C14
     /* 354D7C 00454BFC 00000000 */   nop
     /* 354D80 00454C00 0800248E */  lw         $a0, 0x8($s1)
-    /* 354D84 00454C04 C886130C */  jal        func_004E1B20
+    /* 354D84 00454C04 C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 354D88 00454C08 06030046 */   mov.s     $f12, $f0
     /* 354D8C 00454C0C 13000010 */  b          .L00454C5C
     /* 354D90 00454C10 00000000 */   nop
@@ -154,7 +154,7 @@ glabel func_00454A20
     /* 354DB0 00454C30 0485130C */  jal        func_004E1410
     /* 354DB4 00454C34 1800248E */   lw        $a0, 0x18($s1)
     /* 354DB8 00454C38 0800248E */  lw         $a0, 0x8($s1)
-    /* 354DBC 00454C3C C886130C */  jal        func_004E1B20
+    /* 354DBC 00454C3C C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 354DC0 00454C40 06030046 */   mov.s     $f12, $f0
     /* 354DC4 00454C44 2D202002 */  daddu      $a0, $s1, $zero
     /* 354DC8 00454C48 2D300002 */  daddu      $a2, $s0, $zero
@@ -220,13 +220,13 @@ glabel func_00454A20
     /* 354EB0 00454D30 2D300002 */   daddu     $a2, $s0, $zero
     /* 354EB4 00454D34 2D804000 */  daddu      $s0, $v0, $zero
     /* 354EB8 00454D38 06A30046 */  mov.s      $f12, $f20
-    /* 354EBC 00454D3C C886130C */  jal        func_004E1B20
+    /* 354EBC 00454D3C C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 354EC0 00454D40 2D200002 */   daddu     $a0, $s0, $zero
     /* 354EC4 00454D44 07000010 */  b          .L00454D64
     /* 354EC8 00454D48 2D100002 */   daddu     $v0, $s0, $zero
   .L00454D4C:
     /* 354ECC 00454D4C 0800248E */  lw         $a0, 0x8($s1)
-    /* 354ED0 00454D50 C886130C */  jal        func_004E1B20
+    /* 354ED0 00454D50 C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 354ED4 00454D54 06A30046 */   mov.s     $f12, $f20
   .L00454D58:
     /* 354ED8 00454D58 02000010 */  b          .L00454D64

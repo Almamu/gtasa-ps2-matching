@@ -66,15 +66,15 @@ glabel func_00478220
     /* 378468 004782E8 00000000 */   nop
     /* 37846C 004782EC 00000000 */  nop
   .L004782F0:
-    /* 378470 004782F0 9C05120C */  jal        func_00481670
+    /* 378470 004782F0 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 378474 004782F4 B404448E */   lw        $a0, 0x4B4($s2)
     /* 378478 004782F8 31034014 */  bnez       $v0, .L00478FC0
     /* 37847C 004782FC 00000000 */   nop
-    /* 378480 00478300 E405120C */  jal        func_00481790
+    /* 378480 00478300 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 378484 00478304 B404448E */   lw        $a0, 0x4B4($s2)
     /* 378488 00478308 2D034014 */  bnez       $v0, .L00478FC0
     /* 37848C 0047830C 00000000 */   nop
-    /* 378490 00478310 1806120C */  jal        func_00481860
+    /* 378490 00478310 1806120C */  jal        GetTaskClimb__16CPedIntelligenceCFv
     /* 378494 00478314 B404448E */   lw        $a0, 0x4B4($s2)
     /* 378498 00478318 29034014 */  bnez       $v0, .L00478FC0
     /* 37849C 0047831C 00000000 */   nop
@@ -941,7 +941,7 @@ glabel func_00478220
     /* 3790D8 00478F58 040041E4 */  swc1       $f1, 0x4($v0)
     /* 3790DC 00478F5C 080040E4 */  swc1       $f0, 0x8($v0)
     /* 3790E0 00478F60 1400448E */  lw         $a0, 0x14($s2)
-    /* 3790E4 00478F64 803C040C */  jal        func_0010F200
+    /* 3790E4 00478F64 803C040C */  jal        SetRotate__7CMatrixFfff
     /* 3790E8 00478F68 46630046 */   mov.s     $f13, $f12
     /* 3790EC 00478F6C 1400428E */  lw         $v0, 0x14($s2)
     /* 3790F0 00478F70 E000A3C7 */  lwc1       $f3, 0xE0($sp)
@@ -974,11 +974,11 @@ glabel func_00478220
     /* 37914C 00478FCC 28004010 */  beqz       $v0, .L00479070
     /* 379150 00478FD0 2D202002 */   daddu     $a0, $s1, $zero
     /* 379154 00478FD4 42000524 */  addiu      $a1, $zero, 0x42
-    /* 379158 00478FD8 2CB70F0C */  jal        func_003EDCB0
+    /* 379158 00478FD8 2CB70F0C */  jal        GetEventOfType__11CEventGroupCFi
     /* 37915C 00478FDC 2D800000 */   daddu     $s0, $zero, $zero
     /* 379160 00478FE0 0B004010 */  beqz       $v0, .L00479010
     /* 379164 00478FE4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 379168 00478FE8 2CB70F0C */  jal        func_003EDCB0
+    /* 379168 00478FE8 2CB70F0C */  jal        GetEventOfType__11CEventGroupCFi
     /* 37916C 00478FEC 42000524 */   addiu     $a1, $zero, 0x42
     /* 379170 00478FF0 0C0041C4 */  lwc1       $f1, 0xC($v0)
     /* 379174 00478FF4 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -1005,7 +1005,7 @@ glabel func_00478220
     /* 3791C0 00479040 7000A427 */   addiu     $a0, $sp, 0x70
     /* 3791C4 00479044 2D202002 */  daddu      $a0, $s1, $zero
     /* 3791C8 00479048 7000A527 */  addiu      $a1, $sp, 0x70
-    /* 3791CC 0047904C 2CB60F0C */  jal        func_003ED8B0
+    /* 3791CC 0047904C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3791D0 00479050 2D300000 */   daddu     $a2, $zero, $zero
     /* 3791D4 00479054 7000A427 */  addiu      $a0, $sp, 0x70
     /* 3791D8 00479058 FFFF0524 */  addiu      $a1, $zero, -0x1

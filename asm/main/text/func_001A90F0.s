@@ -28,7 +28,7 @@ glabel func_001A90F0
     /* A92AC 001A912C 4C90090C */  jal        FindPlayerPed__Fi
     /* A92B0 001A9130 080060E4 */   swc1      $f0, 0x8($v1)
     /* A92B4 001A9134 B404448C */  lw         $a0, 0x4B4($v0)
-    /* A92B8 001A9138 6405120C */  jal        func_00481590
+    /* A92B8 001A9138 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* A92BC 001A913C 2D280000 */   daddu     $a1, $zero, $zero
     /* A92C0 001A9140 2D804000 */  daddu      $s0, $v0, $zero
     /* A92C4 001A9144 10000012 */  beqz       $s0, .L001A9188

@@ -30,7 +30,7 @@ glabel ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 318E74 00418CF4 01004230 */  andi       $v0, $v0, 0x1
     /* 318E78 00418CF8 22004014 */  bnez       $v0, .L00418D84
     /* 318E7C 00418CFC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 318E80 00418D00 744A060C */  jal        func_001929D0
+    /* 318E80 00418D00 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 318E84 00418D04 00000000 */   nop
     /* 318E88 00418D08 01000224 */  addiu      $v0, $zero, 0x1
     /* 318E8C 00418D0C 740502AE */  sw         $v0, 0x574($s0)
@@ -40,14 +40,14 @@ glabel ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 318E9C 00418D1C 10004010 */  beqz       $v0, .L00418D60
     /* 318EA0 00418D20 00000000 */   nop
     /* 318EA4 00418D24 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 318EA8 00418D28 B405120C */  jal        func_004816D0
+    /* 318EA8 00418D28 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 318EAC 00418D2C 2D280000 */   daddu     $a1, $zero, $zero
     /* 318EB0 00418D30 0B004010 */  beqz       $v0, .L00418D60
     /* 318EB4 00418D34 00000000 */   nop
     /* 318EB8 00418D38 3800A0AF */  sw         $zero, 0x38($sp)
     /* 318EBC 00418D3C 3C00A0AF */  sw         $zero, 0x3C($sp)
     /* 318EC0 00418D40 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 318EC4 00418D44 B405120C */  jal        func_004816D0
+    /* 318EC4 00418D44 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 318EC8 00418D48 2D280000 */   daddu     $a1, $zero, $zero
     /* 318ECC 00418D4C 3800A5DF */  ld         $a1, 0x38($sp)
     /* 318ED0 00418D50 70D6110C */  jal        func_004759C0
@@ -72,14 +72,14 @@ glabel ProcessPed__21CTaskSimpleStandStillFP4CPed
     /* 318F10 00418D90 11004010 */  beqz       $v0, .L00418DD8
     /* 318F14 00418D94 2D200002 */   daddu     $a0, $s0, $zero
     /* 318F18 00418D98 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 318F1C 00418D9C B405120C */  jal        func_004816D0
+    /* 318F1C 00418D9C B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 318F20 00418DA0 2D280000 */   daddu     $a1, $zero, $zero
     /* 318F24 00418DA4 0B004010 */  beqz       $v0, .L00418DD4
     /* 318F28 00418DA8 00000000 */   nop
     /* 318F2C 00418DAC 3000A0AF */  sw         $zero, 0x30($sp)
     /* 318F30 00418DB0 3400A0AF */  sw         $zero, 0x34($sp)
     /* 318F34 00418DB4 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 318F38 00418DB8 B405120C */  jal        func_004816D0
+    /* 318F38 00418DB8 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 318F3C 00418DBC 2D280000 */   daddu     $a1, $zero, $zero
     /* 318F40 00418DC0 3000A5DF */  ld         $a1, 0x30($sp)
     /* 318F44 00418DC4 70D6110C */  jal        func_004759C0
@@ -89,7 +89,7 @@ glabel ProcessPed__21CTaskSimpleStandStillFP4CPed
   .L00418DD4:
     /* 318F54 00418DD4 2D200002 */  daddu      $a0, $s0, $zero
   .L00418DD8:
-    /* 318F58 00418DD8 744A060C */  jal        func_001929D0
+    /* 318F58 00418DD8 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 318F5C 00418DDC 01000524 */   addiu     $a1, $zero, 0x1
     /* 318F60 00418DE0 19002292 */  lbu        $v0, 0x19($s1)
   .L00418DE4:

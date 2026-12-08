@@ -45,7 +45,7 @@ glabel func_004834B0
     /* 3836A4 00483524 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 3836A8 00483528 05004014 */  bnez       $v0, .L00483540
     /* 3836AC 0048352C 00000000 */   nop
-    /* 3836B0 00483530 40C5080C */  jal        func_00231500
+    /* 3836B0 00483530 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 3836B4 00483534 0000248E */   lw        $a0, 0x0($s1)
     /* 3836B8 00483538 03004014 */  bnez       $v0, .L00483548
     /* 3836BC 0048353C 00000000 */   nop
@@ -94,7 +94,7 @@ glabel func_004834B0
     /* 383758 004835D8 00040724 */  addiu      $a3, $zero, 0x400
     /* 38375C 004835DC 6000A827 */  addiu      $t0, $sp, 0x60
     /* 383760 004835E0 2D480000 */  daddu      $t1, $zero, $zero
-    /* 383764 004835E4 E0110A0C */  jal        func_00284780
+    /* 383764 004835E4 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 383768 004835E8 2D584001 */   daddu     $t3, $t2, $zero
     /* 38376C 004835EC 7E10A587 */  lh         $a1, 0x107E($sp)
     /* 383770 004835F0 2A080500 */  slt        $at, $zero, $a1

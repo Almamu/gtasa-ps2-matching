@@ -280,7 +280,7 @@ glabel func_0047AED0
     /* 37B42C 0047B2AC B404428E */  lw         $v0, 0x4B4($s2)
     /* 37B430 0047B2B0 6000A527 */  addiu      $a1, $sp, 0x60
     /* 37B434 0047B2B4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 37B438 0047B2B8 2CB60F0C */  jal        func_003ED8B0
+    /* 37B438 0047B2B8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 37B43C 0047B2BC 68004424 */   addiu     $a0, $v0, 0x68
     /* 37B440 0047B2C0 6000A427 */  addiu      $a0, $sp, 0x60
     /* 37B444 0047B2C4 30960F0C */  jal        func_003E58C0

@@ -76,7 +76,7 @@ glabel func_004A3310
     /* 3A3570 004A33F0 01003126 */  addiu      $s1, $s1, 0x1
     /* 3A3574 004A33F4 00000000 */  nop
   .L004A33F8:
-    /* 3A3578 004A33F8 AC13838F */  lw         $v1, %gp_rel(D_0066C59C)($gp)
+    /* 3A3578 004A33F8 AC13838F */  lw         $v1, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 3A357C 004A33FC 21104302 */  addu       $v0, $s2, $v1
     /* 3A3580 004A3400 0000448C */  lw         $a0, 0x0($v0)
     /* 3A3584 004A3404 02008010 */  beqz       $a0, .L004A3410

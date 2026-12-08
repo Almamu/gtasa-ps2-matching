@@ -19,13 +19,13 @@ glabel func_00109F40
     /* A0D8 00109F58 1000B17F */  sq         $s1, 0x10($sp)
     /* A0DC 00109F5C 21906400 */  addu       $s2, $v1, $a0
     /* A0E0 00109F60 0000B07F */  sq         $s0, 0x0($sp)
-    /* A0E4 00109F64 C000838F */  lw         $v1, %gp_rel(D_0066B2B0)($gp)
+    /* A0E4 00109F64 C000838F */  lw         $v1, %gp_rel(ms_numAnimAssocDefinitions__12CAnimManager)($gp)
     /* A0E8 00109F68 2A080300 */  slt        $at, $zero, $v1
     /* A0EC 00109F6C 10002010 */  beqz       $at, .L00109FB0
     /* A0F0 00109F70 2D880000 */   daddu     $s1, $zero, $zero
     /* A0F4 00109F74 2D800000 */  daddu      $s0, $zero, $zero
   .L00109F78:
-    /* A0F8 00109F78 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* A0F8 00109F78 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* A0FC 00109F7C 21207000 */  addu       $a0, $v1, $s0
     /* A100 00109F80 0000838C */  lw         $v1, 0x0($a0)
     /* A104 00109F84 04007214 */  bne        $v1, $s2, .L00109F98
@@ -34,7 +34,7 @@ glabel func_00109F40
     /* A110 00109F90 00000000 */   nop
     /* A114 00109F94 00000000 */  nop
   .L00109F98:
-    /* A118 00109F98 C000838F */  lw         $v1, %gp_rel(D_0066B2B0)($gp)
+    /* A118 00109F98 C000838F */  lw         $v1, %gp_rel(ms_numAnimAssocDefinitions__12CAnimManager)($gp)
     /* A11C 00109F9C 01003126 */  addiu      $s1, $s1, 0x1
     /* A120 00109FA0 2A182302 */  slt        $v1, $s1, $v1
     /* A124 00109FA4 F4FF6014 */  bnez       $v1, .L00109F78

@@ -17,16 +17,16 @@ glabel func_004219D0
     /* 321B60 004219E0 2D888000 */  daddu      $s1, $a0, $zero
     /* 321B64 004219E4 0C002012 */  beqz       $s1, .L00421A18
     /* 321B68 004219E8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 321B6C 004219EC 6600023C */  lui        $v0, %hi(D_0065F330)
+    /* 321B6C 004219EC 6600023C */  lui        $v0, %hi(__vt__19CTaskSimpleIKLookAt)
     /* 321B70 004219F0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 321B74 004219F4 30F34224 */  addiu      $v0, $v0, %lo(D_0065F330)
+    /* 321B74 004219F4 30F34224 */  addiu      $v0, $v0, %lo(__vt__19CTaskSimpleIKLookAt)
     /* 321B78 004219F8 1085100C */  jal        func_00421440
     /* 321B7C 004219FC 000022AE */   sw        $v0, 0x0($s1)
     /* 321B80 00421A00 3C141000 */  dsll32     $v0, $s0, 16
     /* 321B84 00421A04 3F140200 */  dsra32     $v0, $v0, 16
     /* 321B88 00421A08 04004018 */  blez       $v0, .L00421A1C
     /* 321B8C 00421A0C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 321B90 00421A10 A8F20F0C */  jal        func_003FCAA0
+    /* 321B90 00421A10 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 321B94 00421A14 2D202002 */   daddu     $a0, $s1, $zero
   .L00421A18:
     /* 321B98 00421A18 2D102002 */  daddu      $v0, $s1, $zero

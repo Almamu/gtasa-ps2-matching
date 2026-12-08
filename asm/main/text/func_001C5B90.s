@@ -64,7 +64,7 @@ glabel func_001C5B90
     /* C5DD0 001C5C50 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* C5DD4 001C5C54 32006014 */  bnez       $v1, .L001C5D20
     /* C5DD8 001C5C58 2D202002 */   daddu     $a0, $s1, $zero
-    /* C5DDC 001C5C5C 90A3050C */  jal        func_00168E40
+    /* C5DDC 001C5C5C 90A3050C */  jal        CanBeDeleted__8CVehicleCFv
     /* C5DE0 001C5C60 00000000 */   nop
     /* C5DE4 001C5C64 2E004010 */  beqz       $v0, .L001C5D20
     /* C5DE8 001C5C68 2D202002 */   daddu     $a0, $s1, $zero
@@ -123,7 +123,7 @@ glabel func_001C5B90
     /* C5EA8 001C5D28 FFFF5226 */   addiu     $s2, $s2, -0x1
     /* C5EAC 001C5D2C 0A000012 */  beqz       $s0, .L001C5D58
     /* C5EB0 001C5D30 2D200002 */   daddu     $a0, $s0, $zero
-    /* C5EB4 001C5D34 14F8090C */  jal        func_0027E050
+    /* C5EB4 001C5D34 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* C5EB8 001C5D38 00000000 */   nop
     /* C5EBC 001C5D3C 06000012 */  beqz       $s0, .L001C5D58
     /* C5EC0 001C5D40 00000000 */   nop

@@ -11,16 +11,16 @@ nonmatching func_003CF930, 0x70
 
 glabel func_003CF930
     /* 2CFAB0 003CF930 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 2CFAB4 003CF934 6600033C */  lui        $v1, %hi(D_0065D340)
+    /* 2CFAB4 003CF934 6600033C */  lui        $v1, %hi(__vt__8FxInfo_c)
     /* 2CFAB8 003CF938 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2CFABC 003CF93C 6600023C */  lui        $v0, %hi(D_0065D2A0)
     /* 2CFAC0 003CF940 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2CFAC4 003CF944 40D36324 */  addiu      $v1, $v1, %lo(D_0065D340)
+    /* 2CFAC4 003CF944 40D36324 */  addiu      $v1, $v1, %lo(__vt__8FxInfo_c)
     /* 2CFAC8 003CF948 A0D24224 */  addiu      $v0, $v0, %lo(D_0065D2A0)
     /* 2CFACC 003CF94C 000083AC */  sw         $v1, 0x0($a0)
     /* 2CFAD0 003CF950 2D808000 */  daddu      $s0, $a0, $zero
     /* 2CFAD4 003CF954 000082AC */  sw         $v0, 0x0($a0)
-    /* 2CFAD8 003CF958 044C0F0C */  jal        func_003D3010
+    /* 2CFAD8 003CF958 044C0F0C */  jal        __ct__19FxInterpInfoFloat_cFv
     /* 2CFADC 003CF95C 08000426 */   addiu     $a0, $s0, 0x8
     /* 2CFAE0 003CF960 20100324 */  addiu      $v1, $zero, 0x1020
     /* 2CFAE4 003CF964 8400043C */  lui        $a0, %hi(D_0083E6E8)

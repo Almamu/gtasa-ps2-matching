@@ -155,7 +155,7 @@ glabel func_0020F690
     /* 10FA14 0020F894 1800248E */   lw        $a0, 0x18($s1)
     /* 10FA18 0020F898 2D884000 */  daddu      $s1, $v0, $zero
     /* 10FA1C 0020F89C 05000524 */  addiu      $a1, $zero, 0x5
-    /* 10FA20 0020F8A0 86790E0C */  jal        func_0039E618
+    /* 10FA20 0020F8A0 86790E0C */  jal        RpHAnimIDGetIndex
     /* 10FA24 0020F8A4 2D202002 */   daddu     $a0, $s1, $zero
     /* 10FA28 0020F8A8 2D202002 */  daddu      $a0, $s1, $zero
     /* 10FA2C 0020F8AC 84790E0C */  jal        func_0039E610

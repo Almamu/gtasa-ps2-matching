@@ -28,7 +28,7 @@ glabel func_00422240
   .L0042227C:
     /* 3223FC 0042227C 30000424 */  addiu      $a0, $zero, 0x30
   .L00422280:
-    /* 322400 00422280 A4F20F0C */  jal        func_003FCA90
+    /* 322400 00422280 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 322404 00422284 00000000 */   nop
     /* 322408 00422288 0B004010 */  beqz       $v0, .L004222B8
     /* 32240C 0042228C 00000000 */   nop
@@ -40,7 +40,7 @@ glabel func_00422240
     /* 322424 004222A4 2D382002 */  daddu      $a3, $s1, $zero
     /* 322428 004222A8 28004A8E */  lw         $t2, 0x28($s2)
     /* 32242C 004222AC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 322430 004222B0 3088100C */  jal        func_004220C0
+    /* 322430 004222B0 3088100C */  jal        __ct__24CTaskSimpleTriggerLookAtFP7CEntityii5RwV3dUcfii
     /* 322434 004222B4 14004826 */   addiu     $t0, $s2, 0x14
   .L004222B8:
     /* 322438 004222B8 3000BFDF */  ld         $ra, 0x30($sp)

@@ -17,8 +17,8 @@ glabel func_00438A80
     /* 338C10 00438A90 2D888000 */  daddu      $s1, $a0, $zero
     /* 338C14 00438A94 14002012 */  beqz       $s1, .L00438AE8
     /* 338C18 00438A98 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 338C1C 00438A9C 6600023C */  lui        $v0, %hi(D_00660790)
-    /* 338C20 00438AA0 90074224 */  addiu      $v0, $v0, %lo(D_00660790)
+    /* 338C1C 00438A9C 6600023C */  lui        $v0, %hi(__vt__30CTaskSimpleCarSetPedInAsDriver)
+    /* 338C20 00438AA0 90074224 */  addiu      $v0, $v0, %lo(__vt__30CTaskSimpleCarSetPedInAsDriver)
     /* 338C24 00438AA4 000022AE */  sw         $v0, 0x0($s1)
     /* 338C28 00438AA8 1000248E */  lw         $a0, 0x10($s1)
     /* 338C2C 00438AAC 05008010 */  beqz       $a0, .L00438AC4
@@ -29,13 +29,13 @@ glabel func_00438A80
     /* 338C40 00438AC0 00000000 */   nop
   .L00438AC4:
     /* 338C44 00438AC4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 338C48 00438AC8 B8F20F0C */  jal        func_003FCAE0
+    /* 338C48 00438AC8 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 338C4C 00438ACC 2D280000 */   daddu     $a1, $zero, $zero
     /* 338C50 00438AD0 3C141000 */  dsll32     $v0, $s0, 16
     /* 338C54 00438AD4 3F140200 */  dsra32     $v0, $v0, 16
     /* 338C58 00438AD8 04004018 */  blez       $v0, .L00438AEC
     /* 338C5C 00438ADC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 338C60 00438AE0 A8F20F0C */  jal        func_003FCAA0
+    /* 338C60 00438AE0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 338C64 00438AE4 2D202002 */   daddu     $a0, $s1, $zero
   .L00438AE8:
     /* 338C68 00438AE8 2D102002 */  daddu      $v0, $s1, $zero

@@ -176,9 +176,9 @@ glabel func_0014A960
   .L0014ABC0:
     /* 4AD40 0014ABC0 74B0050C */  jal        func_0016C1D0
     /* 4AD44 0014ABC4 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4AD48 0014ABC8 B0CF050C */  jal        func_00173EC0
+    /* 4AD48 0014ABC8 B0CF050C */  jal        UpdateClumpAlpha__8CVehicleFv
     /* 4AD4C 0014ABCC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4AD50 0014ABD0 D0CF050C */  jal        func_00173F40
+    /* 4AD50 0014ABD0 D0CF050C */  jal        UpdatePassengerList__8CVehicleFv
     /* 4AD54 0014ABD4 2D208002 */   daddu     $a0, $s4, $zero
     /* 4AD58 0014ABD8 6804828E */  lw         $v0, 0x468($s4)
     /* 4AD5C 0014ABDC 1C004010 */  beqz       $v0, .L0014AC50
@@ -224,7 +224,7 @@ glabel func_0014A960
     /* 4ADF0 0014AC70 8C048292 */  lbu        $v0, 0x48C($s4)
     /* 4ADF4 0014AC74 08004018 */  blez       $v0, .L0014AC98
     /* 4ADF8 0014AC78 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4ADFC 0014AC7C 04AF050C */  jal        func_0016BC10
+    /* 4ADFC 0014AC7C 04AF050C */  jal        IsUpsideDown__8CVehicleCFv
     /* 4AE00 0014AC80 00000000 */   nop
     /* 4AE04 0014AC84 04004010 */  beqz       $v0, .L0014AC98
     /* 4AE08 0014AC88 2D208002 */   daddu     $a0, $s4, $zero
@@ -752,7 +752,7 @@ glabel func_0014A960
     /* 4B59C 0014B41C 00000000 */  nop
   .L0014B420:
     /* 4B5A0 0014B420 2D208002 */  daddu      $a0, $s4, $zero
-    /* 4B5A4 0014B424 580D0C0C */  jal        func_00303560
+    /* 4B5A4 0014B424 580D0C0C */  jal        FireTruckControl__11CAutomobileFP5CFire
     /* 4B5A8 0014B428 2D280000 */   daddu     $a1, $zero, $zero
     /* 4B5AC 0014B42C 54000010 */  b          .L0014B580
     /* 4B5B0 0014B430 00000000 */   nop
@@ -860,7 +860,7 @@ glabel func_0014A960
     /* 4B720 0014B5A0 00000000 */   nop
     /* 4B724 0014B5A4 00000000 */  nop
   .L0014B5A8:
-    /* 4B728 0014B5A8 8C66050C */  jal        func_00159A30
+    /* 4B728 0014B5A8 8C66050C */  jal        StopNitroEffect__11CAutomobileFv
     /* 4B72C 0014B5AC 2D208002 */   daddu     $a0, $s4, $zero
   .L0014B5B0:
     /* 4B730 0014B5B0 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -1022,7 +1022,7 @@ glabel func_0014A960
     /* 4B980 0014B800 00000000 */   nop
     /* 4B984 0014B804 06004010 */  beqz       $v0, .L0014B820
     /* 4B988 0014B808 00000000 */   nop
-    /* 4B98C 0014B80C B89F060C */  jal        func_001A7EE0
+    /* 4B98C 0014B80C B89F060C */  jal        ResetPlayerBreath__10CPlayerPedFv
     /* 4B990 0014B810 6804848E */   lw        $a0, 0x468($s4)
     /* 4B994 0014B814 18000010 */  b          .L0014B878
     /* 4B998 0014B818 00000000 */   nop
@@ -1042,7 +1042,7 @@ glabel func_0014A960
     /* 4B9C8 0014B848 00000000 */   nop
     /* 4B9CC 0014B84C 80101000 */  sll        $v0, $s0, 2
     /* 4B9D0 0014B850 21105400 */  addu       $v0, $v0, $s4
-    /* 4B9D4 0014B854 B89F060C */  jal        func_001A7EE0
+    /* 4B9D4 0014B854 B89F060C */  jal        ResetPlayerBreath__10CPlayerPedFv
     /* 4B9D8 0014B858 6C04448C */   lw        $a0, 0x46C($v0)
     /* 4B9DC 0014B85C 00000000 */  nop
   .L0014B860:
@@ -1189,7 +1189,7 @@ glabel func_0014A960
     /* 4BBE4 0014BA64 01000146 */  sub.s      $f0, $f0, $f1
     /* 4BBE8 0014BA68 E80060E4 */  swc1       $f0, 0xE8($v1)
     /* 4BBEC 0014BA6C 1400858E */  lw         $a1, 0x14($s4)
-    /* 4BBF0 0014BA70 3440040C */  jal        func_001100D0
+    /* 4BBF0 0014BA70 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 4BBF4 0014BA74 E0006624 */   addiu     $a2, $v1, 0xE0
     /* 4BBF8 0014BA78 1802A0C7 */  lwc1       $f0, 0x218($sp)
     /* 4BBFC 0014BA7C 40101000 */  sll        $v0, $s0, 1
@@ -1209,7 +1209,7 @@ glabel func_0014A960
     /* 4BC30 0014BAB0 1400858E */  lw         $a1, 0x14($s4)
     /* 4BC34 0014BAB4 0802A427 */  addiu      $a0, $sp, 0x208
     /* 4BC38 0014BAB8 21104300 */  addu       $v0, $v0, $v1
-    /* 4BC3C 0014BABC 3440040C */  jal        func_001100D0
+    /* 4BC3C 0014BABC 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 4BC40 0014BAC0 10004624 */   addiu     $a2, $v0, 0x10
     /* 4BC44 0014BAC4 0802A0C7 */  lwc1       $f0, 0x208($sp)
     /* 4BC48 0014BAC8 40101000 */  sll        $v0, $s0, 1
@@ -1488,7 +1488,7 @@ glabel func_0014A960
     /* 4C054 0014BED4 02080046 */  mul.s      $f0, $f1, $f0
     /* 4C058 0014BED8 D001A4E7 */  swc1       $f4, 0x1D0($sp)
     /* 4C05C 0014BEDC CC01A2E7 */  swc1       $f2, 0x1CC($sp)
-    /* 4C060 0014BEE0 D031090C */  jal        func_0024C740
+    /* 4C060 0014BEE0 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 4C064 0014BEE4 C801A0E7 */   swc1      $f0, 0x1C8($sp)
   .L0014BEE8:
     /* 4C068 0014BEE8 8C03848E */  lw         $a0, 0x38C($s4)
@@ -2101,7 +2101,7 @@ glabel func_0014A960
     /* 4C924 0014C7A4 36A80046 */  c.le.s     $f21, $f0
     /* 4C928 0014C7A8 07000145 */  bc1t       .L0014C7C8
     /* 4C92C 0014C7AC E0058426 */   addiu     $a0, $s4, 0x5E0
-    /* 4C930 0014C7B0 6489050C */  jal        func_00162590
+    /* 4C930 0014C7B0 6489050C */  jal        GetWheelStatus__14CDamageManagerCFi
     /* 4C934 0014C7B4 2D280002 */   daddu     $a1, $s0, $zero
     /* 4C938 0014C7B8 36C01746 */  c.le.s     $f24, $f23
     /* 4C93C 0014C7BC 02000145 */  bc1t       .L0014C7C8
@@ -2612,7 +2612,7 @@ glabel func_0014A960
     /* 4D084 0014CF04 00000000 */   nop
     /* 4D088 0014CF08 1B004010 */  beqz       $v0, .L0014CF78
     /* 4D08C 0014CF0C 00000000 */   nop
-    /* 4D090 0014CF10 E082060C */  jal        func_001A0B80
+    /* 4D090 0014CF10 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 4D094 0014CF14 6804848E */   lw        $a0, 0x468($s4)
     /* 4D098 0014CF18 2D904000 */  daddu      $s2, $v0, $zero
     /* 4D09C 0014CF1C 4C24090C */  jal        func_00249130
@@ -2701,7 +2701,7 @@ glabel func_0014A960
     /* 4D1E4 0014D064 CC02A1E7 */  swc1       $f1, 0x2CC($sp)
     /* 4D1E8 0014D068 C802A0E7 */  swc1       $f0, 0x2C8($sp)
     /* 4D1EC 0014D06C 1400858E */  lw         $a1, 0x14($s4)
-    /* 4D1F0 0014D070 3440040C */  jal        func_001100D0
+    /* 4D1F0 0014D070 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 4D1F4 0014D074 A4008626 */   addiu     $a2, $s4, 0xA4
     /* 4D1F8 0014D078 1400828E */  lw         $v0, 0x14($s4)
     /* 4D1FC 0014D07C A001A4C7 */  lwc1       $f4, 0x1A0($sp)
@@ -2718,7 +2718,7 @@ glabel func_0014A960
     /* 4D228 0014D0A8 00080046 */  add.s      $f0, $f1, $f0
     /* 4D22C 0014D0AC C002A4E7 */  swc1       $f4, 0x2C0($sp)
     /* 4D230 0014D0B0 BC02A2E7 */  swc1       $f2, 0x2BC($sp)
-    /* 4D234 0014D0B4 D031090C */  jal        func_0024C740
+    /* 4D234 0014D0B4 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 4D238 0014D0B8 B802A0E7 */   swc1      $f0, 0x2B8($sp)
     /* 4D23C 0014D0BC 00000000 */  nop
   .L0014D0C0:
@@ -2822,7 +2822,7 @@ glabel func_0014A960
     /* 4D3A8 0014D228 00000000 */   nop
     /* 4D3AC 0014D22C 1031090C */  jal        func_0024C440
     /* 4D3B0 0014D230 2D208002 */   daddu     $a0, $s4, $zero
-    /* 4D3B4 0014D234 F030090C */  jal        func_0024C3C0
+    /* 4D3B4 0014D234 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 4D3B8 0014D238 2D208002 */   daddu     $a0, $s4, $zero
     /* 4D3BC 0014D23C 00000000 */  nop
   .L0014D240:

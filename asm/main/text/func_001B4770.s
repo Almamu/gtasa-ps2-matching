@@ -422,7 +422,7 @@ glabel func_001B4770
     /* B4EE8 001B4D68 01000324 */  addiu      $v1, $zero, 0x1
     /* B4EEC 001B4D6C 0A006316 */  bne        $s3, $v1, .L001B4D98
     /* B4EF0 001B4D70 2DA00000 */   daddu     $s4, $zero, $zero
-    /* B4EF4 001B4D74 D8D3060C */  jal        func_001B4F60
+    /* B4EF4 001B4D74 D8D3060C */  jal        TryToExplode__7CObjectFv
     /* B4EF8 001B4D78 2D204002 */   daddu     $a0, $s2, $zero
     /* B4EFC 001B4D7C 02004010 */  beqz       $v0, .L001B4D88
     /* B4F00 001B4D80 00000000 */   nop
@@ -485,7 +485,7 @@ glabel func_001B4770
     /* B4FD4 001B4E54 2D984000 */   daddu     $s3, $v0, $zero
   .L001B4E58:
     /* B4FD8 001B4E58 1400458E */  lw         $a1, 0x14($s2)
-    /* B4FDC 001B4E5C D03A040C */  jal        func_0010EB40
+    /* B4FDC 001B4E5C D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* B4FE0 001B4E60 7000A427 */   addiu     $a0, $sp, 0x70
     /* B4FE4 001B4E64 5C01428E */  lw         $v0, 0x15C($s2)
     /* B4FE8 001B4E68 0001A427 */  addiu      $a0, $sp, 0x100
@@ -496,7 +496,7 @@ glabel func_001B4770
     /* B4FFC 001B4E7C 280040C4 */  lwc1       $f0, 0x28($v0)
     /* B5000 001B4E80 F400A0E7 */  swc1       $f0, 0xF4($sp)
     /* B5004 001B4E84 2C0040C4 */  lwc1       $f0, 0x2C($v0)
-    /* B5008 001B4E88 3440040C */  jal        func_001100D0
+    /* B5008 001B4E88 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* B500C 001B4E8C F800A0E7 */   swc1      $f0, 0xF8($sp)
     /* B5010 001B4E90 0001A1C7 */  lwc1       $f1, 0x100($sp)
     /* B5014 001B4E94 1401A327 */  addiu      $v1, $sp, 0x114

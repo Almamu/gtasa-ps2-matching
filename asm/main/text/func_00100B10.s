@@ -84,7 +84,7 @@ glabel func_00100B10
     /* D98 00100C18 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* D9C 00100C1C 04004010 */  beqz       $v0, .L00100C30
     /* DA0 00100C20 00000000 */   nop
-    /* DA4 00100C24 94110C0C */  jal        func_00304650
+    /* DA4 00100C24 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
     /* DA8 00100C28 00000000 */   nop
     /* DAC 00100C2C 00000000 */  nop
   .L00100C30:

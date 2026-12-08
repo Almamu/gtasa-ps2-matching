@@ -18,7 +18,7 @@ glabel func_00521C90
     /* 421E24 00521CA4 2000B27F */  sq         $s2, 0x20($sp)
     /* 421E28 00521CA8 1000B17F */  sq         $s1, 0x10($sp)
     /* 421E2C 00521CAC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 421E30 00521CB0 2808928F */  lw         $s2, %gp_rel(D_0066BA18)($gp)
+    /* 421E30 00521CB0 2808928F */  lw         $s2, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 421E34 00521CB4 0800508E */  lw         $s0, 0x8($s2)
     /* 421E38 00521CB8 4B000010 */  b          .L00521DE8
     /* 421E3C 00521CBC 2D980000 */   daddu     $s3, $zero, $zero
@@ -100,7 +100,7 @@ glabel func_00521C90
     /* 421F54 00521DD4 01000524 */  addiu      $a1, $zero, 0x1
     /* 421F58 00521DD8 2410C200 */  and        $v0, $a2, $v0
     /* 421F5C 00521DDC 25104300 */  or         $v0, $v0, $v1
-    /* 421F60 00521DE0 6843060C */  jal        func_00190DA0
+    /* 421F60 00521DE0 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* 421F64 00521DE4 AD0422A2 */   sb        $v0, 0x4AD($s1)
   .L00521DE8:
     /* 421F68 00521DE8 2D100002 */  daddu      $v0, $s0, $zero

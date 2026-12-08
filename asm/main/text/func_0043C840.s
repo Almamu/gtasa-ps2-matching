@@ -17,8 +17,8 @@ glabel func_0043C840
     /* 33C9D0 0043C850 2D888000 */  daddu      $s1, $a0, $zero
     /* 33C9D4 0043C854 26002012 */  beqz       $s1, .L0043C8F0
     /* 33C9D8 0043C858 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 33C9DC 0043C85C 6600023C */  lui        $v0, %hi(D_00660590)
-    /* 33C9E0 0043C860 90054224 */  addiu      $v0, $v0, %lo(D_00660590)
+    /* 33C9DC 0043C85C 6600023C */  lui        $v0, %hi(__vt__21CTaskSimpleBikeJacked)
+    /* 33C9E0 0043C860 90054224 */  addiu      $v0, $v0, %lo(__vt__21CTaskSimpleBikeJacked)
     /* 33C9E4 0043C864 000022AE */  sw         $v0, 0x0($s1)
     /* 33C9E8 0043C868 1400248E */  lw         $a0, 0x14($s1)
     /* 33C9EC 0043C86C 05008010 */  beqz       $a0, .L0043C884
@@ -39,7 +39,7 @@ glabel func_0043C840
     /* 33CA20 0043C8A0 2800248E */  lw         $a0, 0x28($s1)
     /* 33CA24 0043C8A4 03008010 */  beqz       $a0, .L0043C8B4
     /* 33CA28 0043C8A8 01000524 */   addiu     $a1, $zero, 0x1
-    /* 33CA2C 0043C8AC E80A110C */  jal        func_00442BA0
+    /* 33CA2C 0043C8AC E80A110C */  jal        __dt__28CTaskUtilityLineUpPedWithCarFv
     /* 33CA30 0043C8B0 00000000 */   nop
   .L0043C8B4:
     /* 33CA34 0043C8B4 0C00248E */  lw         $a0, 0xC($s1)
@@ -50,13 +50,13 @@ glabel func_0043C840
     /* 33CA48 0043C8C8 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L0043C8CC:
     /* 33CA4C 0043C8CC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 33CA50 0043C8D0 B8F20F0C */  jal        func_003FCAE0
+    /* 33CA50 0043C8D0 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 33CA54 0043C8D4 2D280000 */   daddu     $a1, $zero, $zero
     /* 33CA58 0043C8D8 3C141000 */  dsll32     $v0, $s0, 16
     /* 33CA5C 0043C8DC 3F140200 */  dsra32     $v0, $v0, 16
     /* 33CA60 0043C8E0 04004018 */  blez       $v0, .L0043C8F4
     /* 33CA64 0043C8E4 2D102002 */   daddu     $v0, $s1, $zero
-    /* 33CA68 0043C8E8 A8F20F0C */  jal        func_003FCAA0
+    /* 33CA68 0043C8E8 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 33CA6C 0043C8EC 2D202002 */   daddu     $a0, $s1, $zero
   .L0043C8F0:
     /* 33CA70 0043C8F0 2D102002 */  daddu      $v0, $s1, $zero

@@ -147,7 +147,7 @@ glabel func_00432D60
     /* 3330BC 00432F3C 22000010 */  b          .L00432FC8
     /* 3330C0 00432F40 2D804000 */   daddu     $s0, $v0, $zero
   .L00432F44:
-    /* 3330C4 00432F44 4C07110C */  jal        func_00441D30
+    /* 3330C4 00432F44 4C07110C */  jal        ComputePassengerIndexFromCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 3330C8 00432F48 0C00448E */   lw        $a0, 0xC($s2)
     /* 3330CC 00432F4C 0C00438E */  lw         $v1, 0xC($s2)
     /* 3330D0 00432F50 80100200 */  sll        $v0, $v0, 2

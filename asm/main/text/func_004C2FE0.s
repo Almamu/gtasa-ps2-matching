@@ -10,7 +10,7 @@
 nonmatching func_004C2FE0, 0x8
 
 glabel func_004C2FE0
-    /* 3C3160 004C2FE0 A80B1308 */  j          func_004C2EA0
+    /* 3C3160 004C2FE0 A80B1308 */  j          CreateSubTask__30CTaskComplexGetUpAndStandStillFi
     /* 3C3164 004C2FE4 CD000524 */   addiu     $a1, $zero, 0xCD
 endlabel func_004C2FE0
     /* 3C3168 004C2FE8 00000000 */  nop

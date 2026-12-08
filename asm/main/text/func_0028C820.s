@@ -13,12 +13,12 @@ glabel func_0028C820
     /* 18C9A0 0028C820 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 18C9A4 0028C824 1000BFFF */  sd         $ra, 0x10($sp)
     /* 18C9A8 0028C828 0000B07F */  sq         $s0, 0x0($sp)
-    /* 18C9AC 0028C82C C42A0A0C */  jal        func_0028AB10
+    /* 18C9AC 0028C82C C42A0A0C */  jal        DeleteRwObject__15CClumpModelInfoFv
     /* 18C9B0 0028C830 2D808000 */   daddu     $s0, $a0, $zero
     /* 18C9B4 0028C834 3400048E */  lw         $a0, 0x34($s0)
     /* 18C9B8 0028C838 03008010 */  beqz       $a0, .L0028C848
     /* 18C9BC 0028C83C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 18C9C0 0028C840 B0AF040C */  jal        func_0012BEC0
+    /* 18C9C0 0028C840 B0AF040C */  jal        __dt__9CColModelFv
     /* 18C9C4 0028C844 00000000 */   nop
   .L0028C848:
     /* 18C9C8 0028C848 340000AE */  sw         $zero, 0x34($s0)

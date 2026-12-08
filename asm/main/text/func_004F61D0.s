@@ -52,7 +52,7 @@ glabel func_004F61D0
     /* 3F63E8 004F6268 2D286002 */  daddu      $a1, $s3, $zero
     /* 3F63EC 004F626C 4001A1E7 */  swc1       $f1, 0x140($sp)
     /* 3F63F0 004F6270 4801A0AF */  sw         $zero, 0x148($sp)
-    /* 3F63F4 004F6274 C440040C */  jal        func_00110310
+    /* 3F63F4 004F6274 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3F63F8 004F6278 4401A0E7 */   swc1      $f0, 0x144($sp)
     /* 3F63FC 004F627C 5001A2C7 */  lwc1       $f2, 0x150($sp)
     /* 3F6400 004F6280 2001A627 */  addiu      $a2, $sp, 0x120
@@ -67,7 +67,7 @@ glabel func_004F61D0
     /* 3F6424 004F62A4 000021C6 */  lwc1       $f1, 0x0($s1)
     /* 3F6428 004F62A8 2001A1E7 */  swc1       $f1, 0x120($sp)
     /* 3F642C 004F62AC 2801A0AF */  sw         $zero, 0x128($sp)
-    /* 3F6430 004F62B0 C440040C */  jal        func_00110310
+    /* 3F6430 004F62B0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3F6434 004F62B4 2401A0E7 */   swc1      $f0, 0x124($sp)
     /* 3F6438 004F62B8 3001A2C7 */  lwc1       $f2, 0x130($sp)
     /* 3F643C 004F62BC 0001A627 */  addiu      $a2, $sp, 0x100
@@ -82,7 +82,7 @@ glabel func_004F61D0
     /* 3F6460 004F62E0 000001C6 */  lwc1       $f1, 0x0($s0)
     /* 3F6464 004F62E4 0001A1E7 */  swc1       $f1, 0x100($sp)
     /* 3F6468 004F62E8 0801A0AF */  sw         $zero, 0x108($sp)
-    /* 3F646C 004F62EC C440040C */  jal        func_00110310
+    /* 3F646C 004F62EC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3F6470 004F62F0 0401A0E7 */   swc1      $f0, 0x104($sp)
     /* 3F6474 004F62F4 1001A2C7 */  lwc1       $f2, 0x110($sp)
     /* 3F6478 004F62F8 2D286002 */  daddu      $a1, $s3, $zero
@@ -97,7 +97,7 @@ glabel func_004F61D0
     /* 3F649C 004F631C 000001C6 */  lwc1       $f1, 0x0($s0)
     /* 3F64A0 004F6320 E000A1E7 */  swc1       $f1, 0xE0($sp)
     /* 3F64A4 004F6324 E800A0AF */  sw         $zero, 0xE8($sp)
-    /* 3F64A8 004F6328 C440040C */  jal        func_00110310
+    /* 3F64A8 004F6328 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3F64AC 004F632C E400A0E7 */   swc1      $f0, 0xE4($sp)
     /* 3F64B0 004F6330 F000A2C7 */  lwc1       $f2, 0xF0($sp)
     /* 3F64B4 004F6334 2D800000 */  daddu      $s0, $zero, $zero

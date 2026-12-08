@@ -21,9 +21,9 @@ glabel func_00322F80
     /* 223120 00322FA0 2D28C000 */  daddu      $a1, $a2, $zero
     /* 223124 00322FA4 CC9B050C */  jal        func_00166F30
     /* 223128 00322FA8 0000B07F */   sq        $s0, 0x0($sp)
-    /* 22312C 00322FAC 6600023C */  lui        $v0, %hi(D_0065C8A0)
+    /* 22312C 00322FAC 6600023C */  lui        $v0, %hi(__vt__5CBike)
     /* 223130 00322FB0 7C066426 */  addiu      $a0, $s3, 0x67C
-    /* 223134 00322FB4 A0C84224 */  addiu      $v0, $v0, %lo(D_0065C8A0)
+    /* 223134 00322FB4 A0C84224 */  addiu      $v0, $v0, %lo(__vt__5CBike)
     /* 223138 00322FB8 000062AE */  sw         $v0, 0x0($s3)
     /* 22313C 00322FBC 1C0660AE */  sw         $zero, 0x61C($s3)
     /* 223140 00322FC0 AC9B050C */  jal        __ct__13CRideAnimDataFv
@@ -321,7 +321,7 @@ glabel func_00322F80
     /* 2235B8 00323438 310462A2 */  sb         $v0, 0x431($s3)
     /* 2235BC 0032343C 080660A2 */  sb         $zero, 0x608($s3)
     /* 2235C0 00323440 1400658E */  lw         $a1, 0x14($s3)
-    /* 2235C4 00323444 7C3B040C */  jal        func_0010EDF0
+    /* 2235C4 00323444 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 2235C8 00323448 10066426 */   addiu     $a0, $s3, 0x610
     /* 2235CC 0032344C 6C0660AE */  sw         $zero, 0x66C($s3)
     /* 2235D0 00323450 34016426 */  addiu      $a0, $s3, 0x134

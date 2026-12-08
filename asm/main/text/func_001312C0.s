@@ -179,7 +179,7 @@ glabel func_001312C0
     /* 31698 00131518 2D284000 */  daddu      $a1, $v0, $zero
     /* 3169C 0013151C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 316A0 00131520 03000424 */   addiu     $a0, $zero, 0x3
-    /* 316A4 00131524 14F8090C */  jal        func_0027E050
+    /* 316A4 00131524 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 316A8 00131528 2D200002 */   daddu     $a0, $s0, $zero
     /* 316AC 0013152C 06000012 */  beqz       $s0, .L00131548
     /* 316B0 00131530 00000000 */   nop

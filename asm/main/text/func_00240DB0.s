@@ -74,7 +74,7 @@ glabel func_00240DB0
     /* 141020 00240EA0 2D480000 */  daddu      $t1, $zero, $zero
     /* 141024 00240EA4 2D500000 */  daddu      $t2, $zero, $zero
     /* 141028 00240EA8 2D580000 */  daddu      $t3, $zero, $zero
-    /* 14102C 00240EAC D8BA140C */  jal        func_0052EB60
+    /* 14102C 00240EAC D8BA140C */  jal        InsertMenu__11CMenuSystemFUcUcPcPcPcPcPcPcPcPcPcPcPcPcPc
     /* 141030 00240EB0 3000A0FF */   sd        $zero, 0x30($sp)
     /* 141034 00240EB4 70EE090C */  jal        func_0027B9C0
     /* 141038 00240EB8 00000000 */   nop

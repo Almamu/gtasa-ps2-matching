@@ -39,7 +39,7 @@ glabel func_0026D6E0
     /* 16D8C0 0026D740 0000848C */  lw         $a0, 0x0($a0)
     /* 16D8C4 0026D744 03008310 */  beq        $a0, $v1, .L0026D754
     /* 16D8C8 0026D748 00000000 */   nop
-    /* 16D8CC 0026D74C 4C060B0C */  jal        func_002C1930
+    /* 16D8CC 0026D74C 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 16D8D0 0026D750 E83A8424 */   addiu     $a0, $a0, 0x3AE8
   .L0026D754:
     /* 16D8D4 0026D754 0000BFDF */  ld         $ra, 0x0($sp)

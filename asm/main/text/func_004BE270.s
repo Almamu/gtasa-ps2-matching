@@ -40,7 +40,7 @@ glabel func_004BE270
     /* 3BE45C 004BE2DC E801A0E7 */  swc1       $f0, 0x1E8($sp)
     /* 3BE460 004BE2E0 E001A427 */  addiu      $a0, $sp, 0x1E0
     /* 3BE464 004BE2E4 0000A2FF */  sd         $v0, 0x0($sp)
-    /* 3BE468 004BE2E8 E0110A0C */  jal        func_00284780
+    /* 3BE468 004BE2E8 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 3BE46C 004BE2EC 0800A0FF */   sd        $zero, 0x8($sp)
     /* 3BE470 004BE2F0 E801A6C7 */  lwc1       $f6, 0x1E8($sp)
     /* 3BE474 004BE2F4 E401A5C7 */  lwc1       $f5, 0x1E4($sp)

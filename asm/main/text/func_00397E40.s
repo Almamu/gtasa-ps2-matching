@@ -171,13 +171,13 @@ glabel func_00397E40
     /* 29822C 003980AC 40080C46 */  add.s      $f1, $f1, $f12
     /* 298230 003980B0 380001E6 */  swc1       $f1, 0x38($s0)
     /* 298234 003980B4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 298238 003980B8 C2E30C0C */  jal        func_00338F08
+    /* 298238 003980B8 C2E30C0C */  jal        RwV3dNormalize
     /* 29823C 003980BC 2D280002 */   daddu     $a1, $s0, $zero
     /* 298240 003980C0 10000426 */  addiu      $a0, $s0, 0x10
-    /* 298244 003980C4 C2E30C0C */  jal        func_00338F08
+    /* 298244 003980C4 C2E30C0C */  jal        RwV3dNormalize
     /* 298248 003980C8 2D288000 */   daddu     $a1, $a0, $zero
     /* 29824C 003980CC 20000426 */  addiu      $a0, $s0, 0x20
-    /* 298250 003980D0 C2E30C0C */  jal        func_00338F08
+    /* 298250 003980D0 C2E30C0C */  jal        RwV3dNormalize
     /* 298254 003980D4 2D288000 */   daddu     $a1, $a0, $zero
     /* 298258 003980D8 34000010 */  b          .L003981AC
     /* 29825C 003980DC 2D100002 */   daddu     $v0, $s0, $zero

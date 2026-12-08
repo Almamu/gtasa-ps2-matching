@@ -21,7 +21,7 @@ glabel func_00419CD0
     /* 319E70 00419CF0 1000B17F */  sq         $s1, 0x10($sp)
     /* 319E74 00419CF4 2D204002 */  daddu      $a0, $s2, $zero
     /* 319E78 00419CF8 36000524 */  addiu      $a1, $zero, 0x36
-    /* 319E7C 00419CFC F87D060C */  jal        func_0019F7E0
+    /* 319E7C 00419CFC F87D060C */  jal        SetPedState__4CPedF9ePedState
     /* 319E80 00419D00 0000B07F */   sq        $s0, 0x0($sp)
     /* 319E84 00419D04 B404428E */  lw         $v0, 0x4B4($s2)
     /* 319E88 00419D08 10BA0F0C */  jal        GetCurrentEvent__20CEventHandlerHistoryCFv
@@ -51,7 +51,7 @@ glabel func_00419CD0
     /* 319EE8 00419D68 B404828E */  lw         $v0, 0x4B4($s4)
     /* 319EEC 00419D6C 2D280002 */  daddu      $a1, $s0, $zero
     /* 319EF0 00419D70 2D300000 */  daddu      $a2, $zero, $zero
-    /* 319EF4 00419D74 2CB60F0C */  jal        func_003ED8B0
+    /* 319EF4 00419D74 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 319EF8 00419D78 68004424 */   addiu     $a0, $v0, 0x68
     /* 319EFC 00419D7C 06000012 */  beqz       $s0, .L00419D98
     /* 319F00 00419D80 00000000 */   nop
@@ -81,7 +81,7 @@ glabel func_00419CD0
     /* 319F54 00419DD4 B404A28E */  lw         $v0, 0x4B4($s5)
     /* 319F58 00419DD8 2D288002 */  daddu      $a1, $s4, $zero
     /* 319F5C 00419DDC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 319F60 00419DE0 2CB60F0C */  jal        func_003ED8B0
+    /* 319F60 00419DE0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 319F64 00419DE4 68004424 */   addiu     $a0, $v0, 0x68
     /* 319F68 00419DE8 06008012 */  beqz       $s4, .L00419E04
     /* 319F6C 00419DEC 00000000 */   nop
@@ -119,7 +119,7 @@ glabel func_00419CD0
     /* 319FDC 00419E5C 2D206002 */  daddu      $a0, $s3, $zero
   .L00419E60:
     /* 319FE0 00419E60 2D304002 */  daddu      $a2, $s2, $zero
-    /* 319FE4 00419E64 3868100C */  jal        func_0041A0E0
+    /* 319FE4 00419E64 3868100C */  jal        CreateSubTask__20CTaskComplexDieInCarCFiP4CPed
     /* 319FE8 00419E68 D6000524 */   addiu     $a1, $zero, 0xD6
     /* 319FEC 00419E6C 27000010 */  b          .L00419F0C
     /* 319FF0 00419E70 6000BFDF */   ld        $ra, 0x60($sp)
@@ -131,12 +131,12 @@ glabel func_00419CD0
     /* 31A004 00419E84 06004010 */  beqz       $v0, .L00419EA0
     /* 31A008 00419E88 2D206002 */   daddu     $a0, $s3, $zero
     /* 31A00C 00419E8C 2D304002 */  daddu      $a2, $s2, $zero
-    /* 31A010 00419E90 3868100C */  jal        func_0041A0E0
+    /* 31A010 00419E90 3868100C */  jal        CreateSubTask__20CTaskComplexDieInCarCFiP4CPed
     /* 31A014 00419E94 C1020524 */   addiu     $a1, $zero, 0x2C1
     /* 31A018 00419E98 1B000010 */  b          .L00419F08
     /* 31A01C 00419E9C 00000000 */   nop
   .L00419EA0:
-    /* 31A020 00419EA0 E8A2050C */  jal        func_00168BA0
+    /* 31A020 00419EA0 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 31A024 00419EA4 CC05448E */   lw        $a0, 0x5CC($s2)
     /* 31A028 00419EA8 01000324 */  addiu      $v1, $zero, 0x1
     /* 31A02C 00419EAC 13004314 */  bne        $v0, $v1, .L00419EFC
@@ -145,7 +145,7 @@ glabel func_00419CD0
     /* 31A038 00419EB8 6804A28C */  lw         $v0, 0x468($a1)
     /* 31A03C 00419EBC 10005214 */  bne        $v0, $s2, .L00419F00
     /* 31A040 00419EC0 2D304002 */   daddu     $a2, $s2, $zero
-    /* 31A044 00419EC4 1C67100C */  jal        func_00419C70
+    /* 31A044 00419EC4 1C67100C */  jal        PreparePedVehicleForPedDeath__20CTaskComplexDieInCarCFP8CVehicle
     /* 31A048 00419EC8 2D206002 */   daddu     $a0, $s3, $zero
     /* 31A04C 00419ECC 2409878F */  lw         $a3, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 31A050 00419ED0 D0070324 */  addiu      $v1, $zero, 0x7D0
@@ -155,14 +155,14 @@ glabel func_00419CD0
     /* 31A060 00419EE0 C5020524 */  addiu      $a1, $zero, 0x2C5
     /* 31A064 00419EE4 100067AE */  sw         $a3, 0x10($s3)
     /* 31A068 00419EE8 140063AE */  sw         $v1, 0x14($s3)
-    /* 31A06C 00419EEC 3868100C */  jal        func_0041A0E0
+    /* 31A06C 00419EEC 3868100C */  jal        CreateSubTask__20CTaskComplexDieInCarCFiP4CPed
     /* 31A070 00419EF0 180062A2 */   sb        $v0, 0x18($s3)
     /* 31A074 00419EF4 04000010 */  b          .L00419F08
     /* 31A078 00419EF8 00000000 */   nop
   .L00419EFC:
     /* 31A07C 00419EFC 2D304002 */  daddu      $a2, $s2, $zero
   .L00419F00:
-    /* 31A080 00419F00 3868100C */  jal        func_0041A0E0
+    /* 31A080 00419F00 3868100C */  jal        CreateSubTask__20CTaskComplexDieInCarCFiP4CPed
     /* 31A084 00419F04 D6000524 */   addiu     $a1, $zero, 0xD6
   .L00419F08:
     /* 31A088 00419F08 6000BFDF */  ld         $ra, 0x60($sp)

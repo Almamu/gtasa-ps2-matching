@@ -15,7 +15,7 @@ glabel func_00897810
     /* 9E98 00897818 1000B17F */  sq         $s1, 0x10($sp)
     /* 9E9C 0089781C 7C5A0A0C */  jal        func_002969F0
     /* 9EA0 00897820 0000B07F */   sq        $s0, 0x0($sp)
-    /* 9EA4 00897824 5C0A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC4C)
+    /* 9EA4 00897824 5C0A8427 */  addiu      $a0, $gp, %gp_rel(NumOfCarGenerators__17CTheCarGenerators)
     /* 9EA8 00897828 AC3A220C */  jal        func_0088EAB0
     /* 9EAC 0089782C 04000524 */   addiu     $a1, $zero, 0x4
     /* 9EB0 00897830 600A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC50)

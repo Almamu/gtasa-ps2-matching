@@ -40,7 +40,7 @@ glabel func_00573F70
     /* 474150 00573FD0 04000524 */  addiu      $a1, $zero, 0x4
     /* 474154 00573FD4 21109202 */  addu       $v0, $s4, $s2
     /* 474158 00573FD8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 47415C 00573FDC 5CA9150C */  jal        func_0056A570
+    /* 47415C 00573FDC 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 474160 00573FE0 E4005324 */   addiu     $s3, $v0, 0xE4
     /* 474164 00573FE4 88A8150C */  jal        func_0056A220
     /* 474168 00573FE8 0000648E */   lw        $a0, 0x0($s3)

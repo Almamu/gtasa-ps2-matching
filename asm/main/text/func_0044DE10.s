@@ -17,8 +17,8 @@ glabel func_0044DE10
     /* 34DFA0 0044DE20 2D888000 */  daddu      $s1, $a0, $zero
     /* 34DFA4 0044DE24 1E002012 */  beqz       $s1, .L0044DEA0
     /* 34DFA8 0044DE28 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 34DFAC 0044DE2C 6600023C */  lui        $v0, %hi(D_00660E80)
-    /* 34DFB0 0044DE30 800E4224 */  addiu      $v0, $v0, %lo(D_00660E80)
+    /* 34DFAC 0044DE2C 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexDriveFireTruck)
+    /* 34DFB0 0044DE30 800E4224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexDriveFireTruck)
     /* 34DFB4 0044DE34 000022AE */  sw         $v0, 0x0($s1)
     /* 34DFB8 0044DE38 0C00248E */  lw         $a0, 0xC($s1)
     /* 34DFBC 0044DE3C 06008010 */  beqz       $a0, .L0044DE58
@@ -39,13 +39,13 @@ glabel func_0044DE10
     /* 34DFF4 0044DE74 00000000 */  nop
   .L0044DE78:
     /* 34DFF8 0044DE78 2D202002 */  daddu      $a0, $s1, $zero
-    /* 34DFFC 0044DE7C E0F20F0C */  jal        func_003FCB80
+    /* 34DFFC 0044DE7C E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 34E000 0044DE80 2D280000 */   daddu     $a1, $zero, $zero
     /* 34E004 0044DE84 3C141000 */  dsll32     $v0, $s0, 16
     /* 34E008 0044DE88 3F140200 */  dsra32     $v0, $v0, 16
     /* 34E00C 0044DE8C 04004018 */  blez       $v0, .L0044DEA0
     /* 34E010 0044DE90 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34E014 0044DE94 A8F20F0C */  jal        func_003FCAA0
+    /* 34E014 0044DE94 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 34E018 0044DE98 00000000 */   nop
     /* 34E01C 0044DE9C 00000000 */  nop
   .L0044DEA0:

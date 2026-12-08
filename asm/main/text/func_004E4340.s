@@ -31,14 +31,14 @@ glabel func_004E4340
     /* 3E4500 004E4380 1400118E */  lw         $s1, 0x14($s0)
     /* 3E4504 004E4384 28000424 */  addiu      $a0, $zero, 0x28
   .L004E4388:
-    /* 3E4508 004E4388 A4F20F0C */  jal        func_003FCA90
+    /* 3E4508 004E4388 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E450C 004E438C 00000000 */   nop
     /* 3E4510 004E4390 06004010 */  beqz       $v0, .L004E43AC
     /* 3E4514 004E4394 00000000 */   nop
     /* 3E4518 004E4398 0C00058E */  lw         $a1, 0xC($s0)
     /* 3E451C 004E439C 2D382002 */  daddu      $a3, $s1, $zero
     /* 3E4520 004E43A0 1000068E */  lw         $a2, 0x10($s0)
-    /* 3E4524 004E43A4 7C90130C */  jal        func_004E41F0
+    /* 3E4524 004E43A4 7C90130C */  jal        __ct__22CTaskComplexStareAtPedFP9CPedGroupP4CPedi
     /* 3E4528 004E43A8 2D204000 */   daddu     $a0, $v0, $zero
   .L004E43AC:
     /* 3E452C 004E43AC 2000BFDF */  ld         $ra, 0x20($sp)

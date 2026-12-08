@@ -41,7 +41,7 @@ glabel func_0019EE70
     /* 9F05C 0019EEDC 3C004014 */  bnez       $v0, .L0019EFD0
     /* 9F060 0019EEE0 00000000 */   nop
     /* 9F064 0019EEE4 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 9F068 0019EEE8 6405120C */  jal        func_00481590
+    /* 9F068 0019EEE8 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* 9F06C 0019EEEC 2D280000 */   daddu     $a1, $zero, $zero
     /* 9F070 0019EEF0 37004010 */  beqz       $v0, .L0019EFD0
     /* 9F074 0019EEF4 00000000 */   nop
@@ -54,19 +54,19 @@ glabel func_0019EE70
     /* 9F090 0019EF10 00000000 */   nop
     /* 9F094 0019EF14 B404028E */  lw         $v0, 0x4B4($s0)
     /* 9F098 0019EF18 33010524 */  addiu      $a1, $zero, 0x133
-    /* 9F09C 0019EF1C 0C7F110C */  jal        func_0045FC30
+    /* 9F09C 0019EF1C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9F0A0 0019EF20 04004424 */   addiu     $a0, $v0, 0x4
     /* 9F0A4 0019EF24 0B004014 */  bnez       $v0, .L0019EF54
     /* 9F0A8 0019EF28 00000000 */   nop
     /* 9F0AC 0019EF2C B404028E */  lw         $v0, 0x4B4($s0)
     /* 9F0B0 0019EF30 34010524 */  addiu      $a1, $zero, 0x134
-    /* 9F0B4 0019EF34 0C7F110C */  jal        func_0045FC30
+    /* 9F0B4 0019EF34 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9F0B8 0019EF38 04004424 */   addiu     $a0, $v0, 0x4
     /* 9F0BC 0019EF3C 05004014 */  bnez       $v0, .L0019EF54
     /* 9F0C0 0019EF40 00000000 */   nop
     /* 9F0C4 0019EF44 B404028E */  lw         $v0, 0x4B4($s0)
     /* 9F0C8 0019EF48 35010524 */  addiu      $a1, $zero, 0x135
-    /* 9F0CC 0019EF4C 0C7F110C */  jal        func_0045FC30
+    /* 9F0CC 0019EF4C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9F0D0 0019EF50 04004424 */   addiu     $a0, $v0, 0x4
   .L0019EF54:
     /* 9F0D4 0019EF54 1E004010 */  beqz       $v0, .L0019EFD0
@@ -92,7 +92,7 @@ glabel func_0019EE70
     /* 9F120 0019EFA0 2800398F */  lw         $t9, 0x28($t9)
     /* 9F124 0019EFA4 09F82003 */  jalr       $t9
     /* 9F128 0019EFA8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 9F12C 0019EFAC 14F8090C */  jal        func_0027E050
+    /* 9F12C 0019EFAC 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 9F130 0019EFB0 2D202002 */   daddu     $a0, $s1, $zero
     /* 9F134 0019EFB4 06002012 */  beqz       $s1, .L0019EFD0
     /* 9F138 0019EFB8 00000000 */   nop
@@ -165,7 +165,7 @@ glabel func_0019EE70
     /* 9F230 0019F0B0 5007058E */  lw         $a1, 0x750($s0)
     /* 9F234 0019F0B4 2D200002 */  daddu      $a0, $s0, $zero
     /* 9F238 0019F0B8 5407068E */  lw         $a2, 0x754($s0)
-    /* 9F23C 0019F0BC 1464060C */  jal        func_00199050
+    /* 9F23C 0019F0BC 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 9F240 0019F0C0 01000724 */   addiu     $a3, $zero, 0x1
     /* 9F244 0019F0C4 37000224 */  addiu      $v0, $zero, 0x37
     /* 9F248 0019F0C8 500702AE */  sw         $v0, 0x750($s0)
@@ -189,7 +189,7 @@ glabel func_0019EE70
     /* 9F288 0019F108 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9F28C 0019F10C 00000000 */   nop
     /* 9F290 0019F110 0C00458C */  lw         $a1, 0xC($v0)
-    /* 9F294 0019F114 4462060C */  jal        func_00198910
+    /* 9F294 0019F114 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 9F298 0019F118 2D200002 */   daddu     $a0, $s0, $zero
   .L0019F11C:
     /* 9F29C 0019F11C 580711A2 */  sb         $s1, 0x758($s0)
@@ -235,7 +235,7 @@ glabel func_0019EE70
     /* 9F330 0019F1B0 3C004014 */  bnez       $v0, .L0019F2A4
     /* 9F334 0019F1B4 00000000 */   nop
     /* 9F338 0019F1B8 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 9F33C 0019F1BC 6405120C */  jal        func_00481590
+    /* 9F33C 0019F1BC 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* 9F340 0019F1C0 2D280000 */   daddu     $a1, $zero, $zero
     /* 9F344 0019F1C4 37004010 */  beqz       $v0, .L0019F2A4
     /* 9F348 0019F1C8 00000000 */   nop
@@ -248,19 +248,19 @@ glabel func_0019EE70
     /* 9F364 0019F1E4 00000000 */   nop
     /* 9F368 0019F1E8 B404028E */  lw         $v0, 0x4B4($s0)
     /* 9F36C 0019F1EC 33010524 */  addiu      $a1, $zero, 0x133
-    /* 9F370 0019F1F0 0C7F110C */  jal        func_0045FC30
+    /* 9F370 0019F1F0 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9F374 0019F1F4 04004424 */   addiu     $a0, $v0, 0x4
     /* 9F378 0019F1F8 0B004014 */  bnez       $v0, .L0019F228
     /* 9F37C 0019F1FC 00000000 */   nop
     /* 9F380 0019F200 B404028E */  lw         $v0, 0x4B4($s0)
     /* 9F384 0019F204 34010524 */  addiu      $a1, $zero, 0x134
-    /* 9F388 0019F208 0C7F110C */  jal        func_0045FC30
+    /* 9F388 0019F208 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9F38C 0019F20C 04004424 */   addiu     $a0, $v0, 0x4
     /* 9F390 0019F210 05004014 */  bnez       $v0, .L0019F228
     /* 9F394 0019F214 00000000 */   nop
     /* 9F398 0019F218 B404028E */  lw         $v0, 0x4B4($s0)
     /* 9F39C 0019F21C 35010524 */  addiu      $a1, $zero, 0x135
-    /* 9F3A0 0019F220 0C7F110C */  jal        func_0045FC30
+    /* 9F3A0 0019F220 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9F3A4 0019F224 04004424 */   addiu     $a0, $v0, 0x4
   .L0019F228:
     /* 9F3A8 0019F228 1E004010 */  beqz       $v0, .L0019F2A4
@@ -286,7 +286,7 @@ glabel func_0019EE70
     /* 9F3F4 0019F274 2800398F */  lw         $t9, 0x28($t9)
     /* 9F3F8 0019F278 09F82003 */  jalr       $t9
     /* 9F3FC 0019F27C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 9F400 0019F280 14F8090C */  jal        func_0027E050
+    /* 9F400 0019F280 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 9F404 0019F284 2D202002 */   daddu     $a0, $s1, $zero
     /* 9F408 0019F288 06002012 */  beqz       $s1, .L0019F2A4
     /* 9F40C 0019F28C 00000000 */   nop
@@ -359,7 +359,7 @@ glabel func_0019EE70
     /* 9F504 0019F384 5007058E */  lw         $a1, 0x750($s0)
     /* 9F508 0019F388 2D200002 */  daddu      $a0, $s0, $zero
     /* 9F50C 0019F38C 5407068E */  lw         $a2, 0x754($s0)
-    /* 9F510 0019F390 1464060C */  jal        func_00199050
+    /* 9F510 0019F390 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 9F514 0019F394 01000724 */   addiu     $a3, $zero, 0x1
     /* 9F518 0019F398 37000224 */  addiu      $v0, $zero, 0x37
     /* 9F51C 0019F39C 500702AE */  sw         $v0, 0x750($s0)
@@ -383,7 +383,7 @@ glabel func_0019EE70
     /* 9F55C 0019F3DC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9F560 0019F3E0 00000000 */   nop
     /* 9F564 0019F3E4 0C00458C */  lw         $a1, 0xC($v0)
-    /* 9F568 0019F3E8 4462060C */  jal        func_00198910
+    /* 9F568 0019F3E8 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 9F56C 0019F3EC 2D200002 */   daddu     $a0, $s0, $zero
   .L0019F3F0:
     /* 9F570 0019F3F0 580711A2 */  sb         $s1, 0x758($s0)
@@ -425,7 +425,7 @@ glabel func_0019EE70
     /* 9F5F4 0019F474 3C004014 */  bnez       $v0, .L0019F568
     /* 9F5F8 0019F478 00000000 */   nop
     /* 9F5FC 0019F47C B404048E */  lw         $a0, 0x4B4($s0)
-    /* 9F600 0019F480 6405120C */  jal        func_00481590
+    /* 9F600 0019F480 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* 9F604 0019F484 2D280000 */   daddu     $a1, $zero, $zero
     /* 9F608 0019F488 37004010 */  beqz       $v0, .L0019F568
     /* 9F60C 0019F48C 00000000 */   nop
@@ -438,19 +438,19 @@ glabel func_0019EE70
     /* 9F628 0019F4A8 00000000 */   nop
     /* 9F62C 0019F4AC B404028E */  lw         $v0, 0x4B4($s0)
     /* 9F630 0019F4B0 33010524 */  addiu      $a1, $zero, 0x133
-    /* 9F634 0019F4B4 0C7F110C */  jal        func_0045FC30
+    /* 9F634 0019F4B4 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9F638 0019F4B8 04004424 */   addiu     $a0, $v0, 0x4
     /* 9F63C 0019F4BC 0B004014 */  bnez       $v0, .L0019F4EC
     /* 9F640 0019F4C0 00000000 */   nop
     /* 9F644 0019F4C4 B404028E */  lw         $v0, 0x4B4($s0)
     /* 9F648 0019F4C8 34010524 */  addiu      $a1, $zero, 0x134
-    /* 9F64C 0019F4CC 0C7F110C */  jal        func_0045FC30
+    /* 9F64C 0019F4CC 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9F650 0019F4D0 04004424 */   addiu     $a0, $v0, 0x4
     /* 9F654 0019F4D4 05004014 */  bnez       $v0, .L0019F4EC
     /* 9F658 0019F4D8 00000000 */   nop
     /* 9F65C 0019F4DC B404028E */  lw         $v0, 0x4B4($s0)
     /* 9F660 0019F4E0 35010524 */  addiu      $a1, $zero, 0x135
-    /* 9F664 0019F4E4 0C7F110C */  jal        func_0045FC30
+    /* 9F664 0019F4E4 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9F668 0019F4E8 04004424 */   addiu     $a0, $v0, 0x4
   .L0019F4EC:
     /* 9F66C 0019F4EC 1E004010 */  beqz       $v0, .L0019F568
@@ -476,7 +476,7 @@ glabel func_0019EE70
     /* 9F6B8 0019F538 2800398F */  lw         $t9, 0x28($t9)
     /* 9F6BC 0019F53C 09F82003 */  jalr       $t9
     /* 9F6C0 0019F540 2D202002 */   daddu     $a0, $s1, $zero
-    /* 9F6C4 0019F544 14F8090C */  jal        func_0027E050
+    /* 9F6C4 0019F544 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 9F6C8 0019F548 2D202002 */   daddu     $a0, $s1, $zero
     /* 9F6CC 0019F54C 06002012 */  beqz       $s1, .L0019F568
     /* 9F6D0 0019F550 00000000 */   nop
@@ -549,7 +549,7 @@ glabel func_0019EE70
     /* 9F7C8 0019F648 5007058E */  lw         $a1, 0x750($s0)
     /* 9F7CC 0019F64C 2D200002 */  daddu      $a0, $s0, $zero
     /* 9F7D0 0019F650 5407068E */  lw         $a2, 0x754($s0)
-    /* 9F7D4 0019F654 1464060C */  jal        func_00199050
+    /* 9F7D4 0019F654 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 9F7D8 0019F658 01000724 */   addiu     $a3, $zero, 0x1
     /* 9F7DC 0019F65C 37000224 */  addiu      $v0, $zero, 0x37
     /* 9F7E0 0019F660 500702AE */  sw         $v0, 0x750($s0)
@@ -573,7 +573,7 @@ glabel func_0019EE70
     /* 9F820 0019F6A0 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9F824 0019F6A4 00000000 */   nop
     /* 9F828 0019F6A8 0C00458C */  lw         $a1, 0xC($v0)
-    /* 9F82C 0019F6AC 4462060C */  jal        func_00198910
+    /* 9F82C 0019F6AC 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 9F830 0019F6B0 2D200002 */   daddu     $a0, $s0, $zero
   .L0019F6B4:
     /* 9F834 0019F6B4 580711A2 */  sb         $s1, 0x758($s0)

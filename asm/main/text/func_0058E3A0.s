@@ -39,7 +39,7 @@ glabel func_0058E3A0
     /* 48E588 0058E408 2D380000 */  daddu      $a3, $zero, $zero
     /* 48E58C 0058E40C FB030824 */  addiu      $t0, $zero, 0x3FB
     /* 48E590 0058E410 2000A927 */  addiu      $t1, $sp, 0x20
-    /* 48E594 0058E414 A447160C */  jal        func_00591E90
+    /* 48E594 0058E414 A447160C */  jal        PlayResidentSoundEvent__20CAEScriptAudioEntityFsssUsR7CVectorP9CPhysicalffsf
     /* 48E598 0058E418 2D580000 */   daddu     $t3, $zero, $zero
     /* 48E59C 0058E41C 00000000 */  nop
   .L0058E420:

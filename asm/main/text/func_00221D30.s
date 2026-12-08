@@ -102,7 +102,7 @@ glabel func_00221D30
     /* 121FF0 00221E70 2D280000 */   daddu     $a1, $zero, $zero
     /* 121FF4 00221E74 18004010 */  beqz       $v0, .L00221ED8
     /* 121FF8 00221E78 00000000 */   nop
-    /* 121FFC 00221E7C 58870A0C */  jal        func_002A1D60
+    /* 121FFC 00221E7C 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 122000 00221E80 00000000 */   nop
     /* 122004 00221E84 59004014 */  bnez       $v0, .L00221FEC
     /* 122008 00221E88 FFFF0424 */   addiu     $a0, $zero, -0x1

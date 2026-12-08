@@ -28,7 +28,7 @@ glabel func_00300910
     /* 200ACC 0030094C AC048590 */  lbu        $a1, 0x4AC($a0)
     /* 200AD0 00300950 1500A314 */  bne        $a1, $v1, .L003009A8
     /* 200AD4 00300954 01000524 */   addiu     $a1, $zero, 0x1
-    /* 200AD8 00300958 A4FB050C */  jal        func_0017EE90
+    /* 200AD8 00300958 A4FB050C */  jal        SetVehicleCreatedBy__8CVehicleFi
     /* 200ADC 0030095C 00000000 */   nop
     /* 200AE0 00300960 84098593 */  lbu        $a1, %gp_rel(D_0066BB74)($gp)
     /* 200AE4 00300964 7100023C */  lui        $v0, %hi(D_0070977C)

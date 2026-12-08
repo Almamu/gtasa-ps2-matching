@@ -513,7 +513,7 @@ glabel func_0043DB60
     /* 33E40C 0043E28C 180022AE */  sw         $v0, 0x18($s1)
     /* 33E410 0043E290 8000A427 */  addiu      $a0, $sp, 0x80
     /* 33E414 0043E294 1800258E */  lw         $a1, 0x18($s1)
-    /* 33E418 0043E298 80E2100C */  jal        func_00438A00
+    /* 33E418 0043E298 80E2100C */  jal        __ct__30CTaskSimpleCarSetPedInAsDriverFP8CVehicleP28CTaskUtilityLineUpPedWithCar
     /* 33E41C 0043E29C 2D300000 */   daddu     $a2, $zero, $zero
     /* 33E420 0043E2A0 01000224 */  addiu      $v0, $zero, 0x1
     /* 33E424 0043E2A4 2D280002 */  daddu      $a1, $s0, $zero

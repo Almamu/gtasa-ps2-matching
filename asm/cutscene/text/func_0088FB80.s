@@ -25,11 +25,11 @@ glabel func_0088FB80
     /* 2230 0088FBB0 01000624 */  addiu      $a2, $zero, 0x1
     /* 2234 0088FBB4 0A006614 */  bne        $v1, $a2, .L0088FBE0
     /* 2238 0088FBB8 00000000 */   nop
-    /* 223C 0088FBBC 20EE090C */  jal        func_0027B880
+    /* 223C 0088FBBC 20EE090C */  jal        Suspend__6CTimerFv
     /* 2240 0088FBC0 00000000 */   nop
     /* 2244 0088FBC4 D83A220C */  jal        func_0088EB60
     /* 2248 0088FBC8 00000000 */   nop
-    /* 224C 0088FBCC 34EE090C */  jal        func_0027B8D0
+    /* 224C 0088FBCC 34EE090C */  jal        Resume__6CTimerFv
     /* 2250 0088FBD0 00000000 */   nop
     /* 2254 0088FBD4 F2000010 */  b          .L0088FFA0
     /* 2258 0088FBD8 00000000 */   nop
@@ -111,7 +111,7 @@ glabel func_0088FB80
     /* 2370 0088FCF0 2B087000 */  sltu       $at, $v1, $s0
     /* 2374 0088FCF4 06002010 */  beqz       $at, .L0088FD10
     /* 2378 0088FCF8 00000000 */   nop
-    /* 237C 0088FCFC C8550F0C */  jal        func_003D5720
+    /* 237C 0088FCFC C8550F0C */  jal        Stop__10FxSystem_cFv
     /* 2380 0088FD00 00000000 */   nop
     /* 2384 0088FD04 680020A2 */  sb         $zero, 0x68($s1)
     /* 2388 0088FD08 01000324 */  addiu      $v1, $zero, 0x1
@@ -262,9 +262,9 @@ glabel func_0088FB80
     /* 25A8 0088FF28 800F848F */  lw         $a0, 0xF80($gp) /* Failed to symbolize address 0x0066C170 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 25AC 0088FF2C 02000324 */  addiu      $v1, $zero, 0x2
     /* 25B0 0088FF30 1B008314 */  bne        $a0, $v1, .L0088FFA0
-    /* 25B4 0088FF34 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 25B4 0088FF34 7000043C */   lui       $a0, %hi(TheCamera)
     /* 25B8 0088FF38 A06B080C */  jal        GetCutSceneFinishTime__7CCameraFv
-    /* 25BC 0088FF3C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 25BC 0088FF3C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 25C0 0088FF40 E8030326 */  addiu      $v1, $s0, 0x3E8
     /* 25C4 0088FF44 2B084300 */  sltu       $at, $v0, $v1
     /* 25C8 0088FF48 0B002010 */  beqz       $at, .L0088FF78
@@ -273,10 +273,10 @@ glabel func_0088FB80
     /* 25D4 0088FF54 08004014 */  bnez       $v0, .L0088FF78
     /* 25D8 0088FF58 803F023C */   lui       $v0, (0x3F800000 >> 16)
     /* 25DC 0088FF5C 01000324 */  addiu      $v1, $zero, 0x1
-    /* 25E0 0088FF60 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 25E0 0088FF60 7000043C */  lui        $a0, %hi(TheCamera)
     /* 25E4 0088FF64 0C1B83A3 */  sb         $v1, 0x1B0C($gp) /* Failed to symbolize address 0x0066CCFC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 25E8 0088FF68 00608244 */  mtc1       $v0, $f12
-    /* 25EC 0088FF6C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 25EC 0088FF6C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 25F0 0088FF70 486A080C */  jal        func_0021A920
     /* 25F4 0088FF74 2D280000 */   daddu     $a1, $zero, $zero
   .L0088FF78:

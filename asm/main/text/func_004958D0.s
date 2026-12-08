@@ -11,7 +11,7 @@ nonmatching func_004958D0, 0x16C
 
 glabel func_004958D0
     /* 395A50 004958D0 90FFBD27 */  addiu      $sp, $sp, -0x70
-    /* 395A54 004958D4 98138327 */  addiu      $v1, $gp, %gp_rel(D_0066C588)
+    /* 395A54 004958D4 98138327 */  addiu      $v1, $gp, %gp_rel(ms_activeGroups__10CPedGroups)
     /* 395A58 004958D8 6000BFFF */  sd         $ra, 0x60($sp)
     /* 395A5C 004958DC 21186400 */  addu       $v1, $v1, $a0
     /* 395A60 004958E0 5000B57F */  sq         $s5, 0x50($sp)
@@ -59,7 +59,7 @@ glabel func_004958D0
     /* 395B00 00495980 0F004010 */  beqz       $v0, .L004959C0
     /* 395B04 00495984 00000000 */   nop
     /* 395B08 00495988 887E060C */  jal        func_0019FA20
-    /* 395B0C 0049598C 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 395B0C 0049598C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 395B10 00495990 2D284000 */  daddu      $a1, $v0, $zero
     /* 395B14 00495994 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 395B18 00495998 02000424 */   addiu     $a0, $zero, 0x2

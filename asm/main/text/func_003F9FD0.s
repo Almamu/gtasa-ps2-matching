@@ -49,7 +49,7 @@ glabel func_003F9FD0
   .L003FA05C:
     /* 2FA1DC 003FA05C 28000424 */  addiu      $a0, $zero, 0x28
   .L003FA060:
-    /* 2FA1E0 003FA060 A4F20F0C */  jal        func_003FCA90
+    /* 2FA1E0 003FA060 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA1E4 003FA064 00000000 */   nop
     /* 2FA1E8 003FA068 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA1EC 003FA06C 0D008010 */  beqz       $a0, .L003FA0A4
@@ -63,7 +63,7 @@ glabel func_003F9FD0
     /* 2FA20C 003FA08C 2D400000 */  daddu      $t0, $zero, $zero
     /* 2FA210 003FA090 2D480000 */  daddu      $t1, $zero, $zero
     /* 2FA214 003FA094 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2FA218 003FA098 3469100C */  jal        func_0041A4D0
+    /* 2FA218 003FA098 3469100C */  jal        __ct__15CTaskComplexDieF11eWeaponType12AssocGroupId11AnimationIdffbbib
     /* 2FA21C 003FA09C 2D580000 */   daddu     $t3, $zero, $zero
     /* 2FA220 003FA0A0 2D204000 */  daddu      $a0, $v0, $zero
   .L003FA0A4:

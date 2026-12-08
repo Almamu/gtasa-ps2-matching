@@ -68,9 +68,9 @@ glabel func_001FAF00
     /* FB144 001FAFC4 833A023C */  lui        $v0, (0x3A83126F >> 16)
     /* FB148 001FAFC8 B0E020C4 */  lwc1       $f0, %lo(D_006FE0B0)($at)
     /* FB14C 001FAFCC 6F124234 */  ori        $v0, $v0, (0x3A83126F & 0xFFFF)
-    /* FB150 001FAFD0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* FB150 001FAFD0 7000043C */  lui        $a0, %hi(TheCamera)
     /* FB154 001FAFD4 00088244 */  mtc1       $v0, $f1
-    /* FB158 001FAFD8 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* FB158 001FAFD8 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* FB15C 001FAFDC 20008046 */  cvt.s.w    $f0, $f0
     /* FB160 001FAFE0 3869080C */  jal        CamShakeNoPos__FP7CCameraf
     /* FB164 001FAFE4 020B0046 */   mul.s     $f12, $f1, $f0
@@ -1272,7 +1272,7 @@ glabel func_001FAF00
     /* FC270 001FC0F0 80180300 */  sll        $v1, $v1, 2
     /* FC274 001FC0F4 21884300 */  addu       $s1, $v0, $v1
     /* FC278 001FC0F8 0000248E */  lw         $a0, 0x0($s1)
-    /* FC27C 001FC0FC 6843060C */  jal        func_00190DA0
+    /* FC27C 001FC0FC 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* FC280 001FC100 02000524 */   addiu     $a1, $zero, 0x2
     /* FC284 001FC104 3882060C */  jal        func_001A08E0
     /* FC288 001FC108 2D200002 */   daddu     $a0, $s0, $zero
@@ -1314,7 +1314,7 @@ glabel func_001FAF00
     /* FC30C 001FC18C 5400B5E7 */  swc1       $f21, 0x54($sp)
     /* FC310 001FC190 5800B4E7 */  swc1       $f20, 0x58($sp)
     /* FC314 001FC194 0000258E */  lw         $a1, 0x0($s1)
-    /* FC318 001FC198 C02A0C0C */  jal        func_0030AB00
+    /* FC318 001FC198 C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* FC31C 001FC19C 5000A427 */   addiu     $a0, $sp, 0x50
     /* FC320 001FC1A0 4482060C */  jal        func_001A0910
     /* FC324 001FC1A4 2D200002 */   daddu     $a0, $s0, $zero
@@ -1323,11 +1323,11 @@ glabel func_001FAF00
     /* FC330 001FC1B0 01000524 */  addiu      $a1, $zero, 0x1
     /* FC334 001FC1B4 48DF070C */  jal        func_001F7D20
     /* FC338 001FC1B8 B0E030AC */   sw        $s0, %lo(D_006FE0B0)($at)
-    /* FC33C 001FC1BC A4F20F0C */  jal        func_003FCA90
+    /* FC33C 001FC1BC A4F20F0C */  jal        __nw__5CTaskFUi
     /* FC340 001FC1C0 1C000424 */   addiu     $a0, $zero, 0x1C
     /* FC344 001FC1C4 04004010 */  beqz       $v0, .L001FC1D8
     /* FC348 001FC1C8 2D204000 */   daddu     $a0, $v0, $zero
-    /* FC34C 001FC1CC 3C8E110C */  jal        func_004638F0
+    /* FC34C 001FC1CC 3C8E110C */  jal        __ct__23CTaskSimplePlayerOnFootFv
     /* FC350 001FC1D0 00000000 */   nop
     /* FC354 001FC1D4 00000000 */  nop
   .L001FC1D8:

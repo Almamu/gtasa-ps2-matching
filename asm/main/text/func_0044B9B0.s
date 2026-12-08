@@ -17,16 +17,16 @@ glabel func_0044B9B0
     /* 34BB40 0044B9C0 2D988000 */  daddu      $s3, $a0, $zero
     /* 34BB44 0044B9C4 1000B17F */  sq         $s1, 0x10($sp)
     /* 34BB48 0044B9C8 54000424 */  addiu      $a0, $zero, 0x54
-    /* 34BB4C 0044B9CC A4F20F0C */  jal        func_003FCA90
+    /* 34BB4C 0044B9CC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34BB50 0044B9D0 0000B07F */   sq        $s0, 0x0($sp)
     /* 34BB54 0044B9D4 22004010 */  beqz       $v0, .L0044BA60
     /* 34BB58 0044B9D8 2D904000 */   daddu     $s2, $v0, $zero
     /* 34BB5C 0044B9DC 1C00708E */  lw         $s0, 0x1C($s3)
     /* 34BB60 0044B9E0 0C00718E */  lw         $s1, 0xC($s3)
-    /* 34BB64 0044B9E4 D4F20F0C */  jal        func_003FCB50
+    /* 34BB64 0044B9E4 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 34BB68 0044B9E8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 34BB6C 0044B9EC 6600023C */  lui        $v0, %hi(D_00660B00)
-    /* 34BB70 0044B9F0 000B4224 */  addiu      $v0, $v0, %lo(D_00660B00)
+    /* 34BB6C 0044B9EC 6600023C */  lui        $v0, %hi(__vt__27CTaskComplexWalkRoundObject)
+    /* 34BB70 0044B9F0 000B4224 */  addiu      $v0, $v0, %lo(__vt__27CTaskComplexWalkRoundObject)
     /* 34BB74 0044B9F4 000042AE */  sw         $v0, 0x0($s2)
     /* 34BB78 0044B9F8 0C0051AE */  sw         $s1, 0xC($s2)
     /* 34BB7C 0044B9FC 100062C6 */  lwc1       $f2, 0x10($s3)
@@ -47,7 +47,7 @@ glabel func_0044B9B0
     /* 34BBB8 0044BA38 00000000 */   nop
     /* 34BBBC 0044BA3C 00000000 */  nop
   .L0044BA40:
-    /* 34BBC0 0044BA40 3859130C */  jal        func_004D64E0
+    /* 34BBC0 0044BA40 3859130C */  jal        __nw__11CPointRouteFUi
     /* 34BBC4 0044BA44 64000424 */   addiu     $a0, $zero, 0x64
     /* 34BBC8 0044BA48 03004010 */  beqz       $v0, .L0044BA58
     /* 34BBCC 0044BA4C 00000000 */   nop

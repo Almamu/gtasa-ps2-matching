@@ -60,7 +60,7 @@ glabel func_004E3D90
     /* 3E3FC8 004E3E48 00000000 */  nop
     /* 3E3FCC 004E3E4C 21180302 */  addu       $v1, $s0, $v1
     /* 3E3FD0 004E3E50 240023AE */  sw         $v1, 0x24($s1)
-    /* 3E3FD4 004E3E54 A4F20F0C */  jal        func_003FCA90
+    /* 3E3FD4 004E3E54 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E3FD8 004E3E58 280022A2 */   sb        $v0, 0x28($s1)
     /* 3E3FDC 004E3E5C 10004010 */  beqz       $v0, .L004E3EA0
     /* 3E3FE0 004E3E60 6500013C */   lui       $at, %hi(D_0064D610)
@@ -77,7 +77,7 @@ glabel func_004E3D90
     /* 3E400C 004E3E8C 18D62DC4 */  lwc1       $f13, %lo(D_0064D618)($at)
     /* 3E4010 004E3E90 6500013C */  lui        $at, %hi(D_0064D620)
     /* 3E4014 004E3E94 20D62EC4 */  lwc1       $f14, %lo(D_0064D620)($at)
-    /* 3E4018 004E3E98 14F90E0C */  jal        func_003BE450
+    /* 3E4018 004E3E98 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 3E401C 004E3E9C 02031446 */   mul.s     $f12, $f0, $f20
   .L004E3EA0:
     /* 3E4020 004E3EA0 4000BFDF */  ld         $ra, 0x40($sp)

@@ -51,7 +51,7 @@ glabel func_0046C990
   .L0046CA28:
     /* 36CBA8 0046CA28 2D204002 */  daddu      $a0, $s2, $zero
   .L0046CA2C:
-    /* 36CBAC 0046CA2C EC64060C */  jal        func_001993B0
+    /* 36CBAC 0046CA2C EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 36CBB0 0046CA30 16000524 */   addiu     $a1, $zero, 0x16
     /* 36CBB4 0046CA34 A6044492 */  lbu        $a0, 0x4A6($s2)
     /* 36CBB8 0046CA38 DFFF0224 */  addiu      $v0, $zero, -0x21
@@ -140,7 +140,7 @@ glabel func_0046C990
     /* 36CCE4 0046CB64 03002316 */  bne        $s1, $v1, .L0046CB74
     /* 36CCE8 0046CB68 00000000 */   nop
   .L0046CB6C:
-    /* 36CCEC 0046CB6C 0CB3110C */  jal        func_0046CC30
+    /* 36CCEC 0046CB6C 0CB3110C */  jal        SetWeapon__25CTaskComplexPolicePursuitFP4CPed
     /* 36CCF0 0046CB70 2D284002 */   daddu     $a1, $s2, $zero
   .L0046CB74:
     /* 36CCF4 0046CB74 C8000224 */  addiu      $v0, $zero, 0xC8
@@ -164,7 +164,7 @@ glabel func_0046C990
     /* 36CD3C 0046CBBC B404428E */  lw         $v0, 0x4B4($s2)
     /* 36CD40 0046CBC0 5000A527 */  addiu      $a1, $sp, 0x50
     /* 36CD44 0046CBC4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 36CD48 0046CBC8 2CB60F0C */  jal        func_003ED8B0
+    /* 36CD48 0046CBC8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 36CD4C 0046CBCC 68004424 */   addiu     $a0, $v0, 0x68
     /* 36CD50 0046CBD0 2D206002 */  daddu      $a0, $s3, $zero
     /* 36CD54 0046CBD4 2D304002 */  daddu      $a2, $s2, $zero

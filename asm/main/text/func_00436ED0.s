@@ -60,7 +60,7 @@ glabel func_00436ED0
     /* 3370FC 00436F7C 2D202002 */  daddu      $a0, $s1, $zero
   .L00436F80:
     /* 337100 00436F80 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 337104 00436F84 B8DC100C */  jal        func_004372E0
+    /* 337104 00436F84 B8DC100C */  jal        ComputeAnimID__34CTaskSimpleCarCloseDoorFromOutsideFRiRi
     /* 337108 00436F88 3800A627 */   addiu     $a2, $sp, 0x38
     /* 33710C 00436F8C 1000248E */  lw         $a0, 0x10($s1)
     /* 337110 00436F90 0C00228E */  lw         $v0, 0xC($s1)

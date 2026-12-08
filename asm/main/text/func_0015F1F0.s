@@ -18,7 +18,7 @@ glabel func_0015F1F0
     /* 5F384 0015F204 2000B17F */  sq         $s1, 0x20($sp)
     /* 5F388 0015F208 1000B07F */  sq         $s0, 0x10($sp)
     /* 5F38C 0015F20C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 5F390 0015F210 809F050C */  jal        func_00167E00
+    /* 5F390 0015F210 809F050C */  jal        PreRender__8CVehicleFv
     /* 5F394 0015F214 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 5F398 0015F218 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 5F39C 0015F21C 2D200002 */  daddu      $a0, $s0, $zero
@@ -31,21 +31,21 @@ glabel func_0015F1F0
     /* 5F3B8 0015F238 5C01A0AF */  sw         $zero, 0x15C($sp)
     /* 5F3BC 0015F23C 9C0400C6 */  lwc1       $f0, 0x49C($s0)
     /* 5F3C0 0015F240 FC05058E */  lw         $a1, 0x5FC($s0)
-    /* 5F3C4 0015F244 58C5050C */  jal        func_00171560
+    /* 5F3C4 0015F244 58C5050C */  jal        SetComponentRotation__8CVehicleFP7RwFrameifb
     /* 5F3C8 0015F248 07030046 */   neg.s     $f12, $f0
     /* 5F3CC 0015F24C 9C0400C6 */  lwc1       $f0, 0x49C($s0)
     /* 5F3D0 0015F250 0806058E */  lw         $a1, 0x608($s0)
     /* 5F3D4 0015F254 2D200002 */  daddu      $a0, $s0, $zero
     /* 5F3D8 0015F258 02000624 */  addiu      $a2, $zero, 0x2
     /* 5F3DC 0015F25C 01000724 */  addiu      $a3, $zero, 0x1
-    /* 5F3E0 0015F260 58C5050C */  jal        func_00171560
+    /* 5F3E0 0015F260 58C5050C */  jal        SetComponentRotation__8CVehicleFP7RwFrameifb
     /* 5F3E4 0015F264 07030046 */   neg.s     $f12, $f0
     /* 5F3E8 0015F268 9C0400C6 */  lwc1       $f0, 0x49C($s0)
     /* 5F3EC 0015F26C 0C06058E */  lw         $a1, 0x60C($s0)
     /* 5F3F0 0015F270 2D200002 */  daddu      $a0, $s0, $zero
     /* 5F3F4 0015F274 02000624 */  addiu      $a2, $zero, 0x2
     /* 5F3F8 0015F278 01000724 */  addiu      $a3, $zero, 0x1
-    /* 5F3FC 0015F27C 58C5050C */  jal        func_00171560
+    /* 5F3FC 0015F27C 58C5050C */  jal        SetComponentRotation__8CVehicleFP7RwFrameifb
     /* 5F400 0015F280 07030046 */   neg.s     $f12, $f0
     /* 5F404 0015F284 E40501C6 */  lwc1       $f1, 0x5E4($s0)
     /* 5F408 0015F288 0040023C */  lui        $v0, (0x40000000 >> 16)
@@ -113,7 +113,7 @@ glabel func_0015F1F0
     /* 5F4EC 0015F36C E80500C6 */  lwc1       $f0, 0x5E8($s0)
     /* 5F4F0 0015F370 2D38C000 */  daddu      $a3, $a2, $zero
     /* 5F4F4 0015F374 42081446 */  mul.s      $f1, $f1, $f20
-    /* 5F4F8 0015F378 58C5050C */  jal        func_00171560
+    /* 5F4F8 0015F378 58C5050C */  jal        SetComponentRotation__8CVehicleFP7RwFrameifb
     /* 5F4FC 0015F37C 020B0046 */   mul.s     $f12, $f1, $f0
     /* 5F500 0015F380 80101200 */  sll        $v0, $s2, 2
     /* 5F504 0015F384 1400053C */  lui        $a1, %hi(func_001413D0)
@@ -140,7 +140,7 @@ glabel func_0015F1F0
     /* 5F554 0015F3D4 47A00046 */  neg.s      $f1, $f20
     /* 5F558 0015F3D8 2D200002 */  daddu      $a0, $s0, $zero
     /* 5F55C 0015F3DC 2D38C000 */  daddu      $a3, $a2, $zero
-    /* 5F560 0015F3E0 58C5050C */  jal        func_00171560
+    /* 5F560 0015F3E0 58C5050C */  jal        SetComponentRotation__8CVehicleFP7RwFrameifb
     /* 5F564 0015F3E4 020B0046 */   mul.s     $f12, $f1, $f0
     /* 5F568 0015F3E8 80101100 */  sll        $v0, $s1, 2
     /* 5F56C 0015F3EC 1400053C */  lui        $a1, %hi(func_001413D0)
@@ -187,7 +187,7 @@ glabel func_0015F1F0
     /* 5F600 0015F480 00000000 */   nop
     /* 5F604 0015F484 10004524 */  addiu      $a1, $v0, 0x10
     /* 5F608 0015F488 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 5F60C 0015F48C 043B040C */  jal        func_0010EC10
+    /* 5F60C 0015F48C 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 5F610 0015F490 2D300000 */   daddu     $a2, $zero, $zero
     /* 5F614 0015F494 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 5F618 0015F498 4001A327 */  addiu      $v1, $sp, 0x140
@@ -210,7 +210,7 @@ glabel func_0015F1F0
   .L0015F4D8:
     /* 5F658 0015F4D8 1400058E */  lw         $a1, 0x14($s0)
     /* 5F65C 0015F4DC 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 5F660 0015F4E0 3440040C */  jal        func_001100D0
+    /* 5F660 0015F4E0 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 5F664 0015F4E4 5001A627 */   addiu     $a2, $sp, 0x150
     /* 5F668 0015F4E8 20060426 */  addiu      $a0, $s0, 0x620
     /* 5F66C 0015F4EC 2D280002 */  daddu      $a1, $s0, $zero
@@ -226,7 +226,7 @@ glabel func_0015F1F0
     /* 5F694 0015F514 4001ACC7 */  lwc1       $f12, 0x140($sp)
     /* 5F698 0015F518 4401ADC7 */  lwc1       $f13, 0x144($sp)
     /* 5F69C 0015F51C 4801AEC7 */  lwc1       $f14, 0x148($sp)
-    /* 5F6A0 0015F520 803C040C */  jal        func_0010F200
+    /* 5F6A0 0015F520 803C040C */  jal        SetRotate__7CMatrixFfff
     /* 5F6A4 0015F524 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 5F6A8 0015F528 5801A3C7 */  lwc1       $f3, 0x158($sp)
     /* 5F6AC 0015F52C B000A427 */  addiu      $a0, $sp, 0xB0
@@ -240,7 +240,7 @@ glabel func_0015F1F0
     /* 5F6CC 0015F54C 40080446 */  add.s      $f1, $f1, $f4
     /* 5F6D0 0015F550 E000A2E7 */  swc1       $f2, 0xE0($sp)
     /* 5F6D4 0015F554 E400A1E7 */  swc1       $f1, 0xE4($sp)
-    /* 5F6D8 0015F558 543B040C */  jal        func_0010ED50
+    /* 5F6D8 0015F558 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 5F6DC 0015F55C E800A0E7 */   swc1      $f0, 0xE8($sp)
   .L0015F560:
     /* 5F6E0 0015F560 22000386 */  lh         $v1, 0x22($s0)
@@ -260,7 +260,7 @@ glabel func_0015F1F0
     /* 5F714 0015F594 E0050CC6 */  lwc1       $f12, 0x5E0($s0)
     /* 5F718 0015F598 2D200002 */  daddu      $a0, $s0, $zero
     /* 5F71C 0015F59C 02000624 */  addiu      $a2, $zero, 0x2
-    /* 5F720 0015F5A0 58C5050C */  jal        func_00171560
+    /* 5F720 0015F5A0 58C5050C */  jal        SetComponentRotation__8CVehicleFP7RwFrameifb
     /* 5F724 0015F5A4 01000724 */   addiu     $a3, $zero, 0x1
     /* 5F728 0015F5A8 8900013C */  lui        $at, %hi(D_0088D81B)
     /* 5F72C 0015F5AC 1BD82290 */  lbu        $v0, %lo(D_0088D81B)($at)
@@ -355,7 +355,7 @@ glabel func_0015F1F0
     /* 5F884 0015F704 380040C4 */  lwc1       $f0, 0x38($v0)
     /* 5F888 0015F708 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* 5F88C 0015F70C 1400058E */  lw         $a1, 0x14($s0)
-    /* 5F890 0015F710 7C3B040C */  jal        func_0010EDF0
+    /* 5F890 0015F710 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 5F894 0015F714 7000A427 */   addiu     $a0, $sp, 0x70
     /* 5F898 0015F718 2001A2C7 */  lwc1       $f2, 0x120($sp)
     /* 5F89C 0015F71C 8400043C */  lui        $a0, %hi(g_fxMan)
@@ -405,7 +405,7 @@ glabel func_0015F1F0
     /* 5F948 0015F7C8 00000000 */   nop
     /* 5F94C 0015F7CC 80101100 */  sll        $v0, $s1, 2
     /* 5F950 0015F7D0 21105000 */  addu       $v0, $v0, $s0
-    /* 5F954 0015F7D4 C8550F0C */  jal        func_003D5720
+    /* 5F954 0015F7D4 C8550F0C */  jal        Stop__10FxSystem_cFv
     /* 5F958 0015F7D8 6806448C */   lw        $a0, 0x668($v0)
     /* 5F95C 0015F7DC 36000010 */  b          .L0015F8B8
     /* 5F960 0015F7E0 00000000 */   nop
@@ -433,7 +433,7 @@ glabel func_0015F1F0
     /* 5F9B0 0015F830 380040C4 */  lwc1       $f0, 0x38($v0)
     /* 5F9B4 0015F834 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* 5F9B8 0015F838 1400058E */  lw         $a1, 0x14($s0)
-    /* 5F9BC 0015F83C 7C3B040C */  jal        func_0010EDF0
+    /* 5F9BC 0015F83C 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 5F9C0 0015F840 7000A427 */   addiu     $a0, $sp, 0x70
     /* 5F9C4 0015F844 2001A2C7 */  lwc1       $f2, 0x120($sp)
     /* 5F9C8 0015F848 80101100 */  sll        $v0, $s1, 2

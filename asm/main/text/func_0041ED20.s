@@ -12,7 +12,7 @@ nonmatching func_0041ED20, 0x3C
 glabel func_0041ED20
     /* 31EEA0 0041ED20 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 31EEA4 0041ED24 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 31EEA8 0041ED28 A4F20F0C */  jal        func_003FCA90
+    /* 31EEA8 0041ED28 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31EEAC 0041ED2C 20000424 */   addiu     $a0, $zero, 0x20
     /* 31EEB0 0041ED30 07004010 */  beqz       $v0, .L0041ED50
     /* 31EEB4 0041ED34 0041033C */   lui       $v1, (0x41000000 >> 16)

@@ -60,7 +60,7 @@ glabel func_003E0D90
     /* 2E0FB8 003E0E38 7A000010 */  b          .L003E1024
     /* 2E0FBC 003E0E3C 00000000 */   nop
   .L003E0E40:
-    /* 2E0FC0 003E0E40 B80A120C */  jal        func_00482AE0
+    /* 2E0FC0 003E0E40 B80A120C */  jal        IsThreatenedBy__16CPedIntelligenceCFRC4CPed
     /* 2E0FC4 003E0E44 B404248E */   lw        $a0, 0x4B4($s1)
     /* 2E0FC8 003E0E48 03004010 */  beqz       $v0, .L003E0E58
     /* 2E0FCC 003E0E4C 00000000 */   nop
@@ -105,13 +105,13 @@ glabel func_003E0D90
   .L003E0EDC:
     /* 2E105C 003E0EDC B404228E */  lw         $v0, 0x4B4($s1)
     /* 2E1060 003E0EE0 B2040524 */  addiu      $a1, $zero, 0x4B2
-    /* 2E1064 003E0EE4 0C7F110C */  jal        func_0045FC30
+    /* 2E1064 003E0EE4 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2E1068 003E0EE8 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E106C 003E0EEC 07004014 */  bnez       $v0, .L003E0F0C
     /* 2E1070 003E0EF0 2D804000 */   daddu     $s0, $v0, $zero
     /* 2E1074 003E0EF4 B404228E */  lw         $v0, 0x4B4($s1)
     /* 2E1078 003E0EF8 B3040524 */  addiu      $a1, $zero, 0x4B3
-    /* 2E107C 003E0EFC 0C7F110C */  jal        func_0045FC30
+    /* 2E107C 003E0EFC 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2E1080 003E0F00 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E1084 003E0F04 1C004010 */  beqz       $v0, .L003E0F78
     /* 2E1088 003E0F08 2D804000 */   daddu     $s0, $v0, $zero
@@ -119,14 +119,14 @@ glabel func_003E0D90
     /* 2E108C 003E0F0C 1400428E */  lw         $v0, 0x14($s2)
     /* 2E1090 003E0F10 B2040524 */  addiu      $a1, $zero, 0x4B2
     /* 2E1094 003E0F14 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2E1098 003E0F18 0C7F110C */  jal        func_0045FC30
+    /* 2E1098 003E0F18 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2E109C 003E0F1C 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E10A0 003E0F20 08004014 */  bnez       $v0, .L003E0F44
     /* 2E10A4 003E0F24 2D984000 */   daddu     $s3, $v0, $zero
     /* 2E10A8 003E0F28 1400428E */  lw         $v0, 0x14($s2)
     /* 2E10AC 003E0F2C B3040524 */  addiu      $a1, $zero, 0x4B3
     /* 2E10B0 003E0F30 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2E10B4 003E0F34 0C7F110C */  jal        func_0045FC30
+    /* 2E10B4 003E0F34 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2E10B8 003E0F38 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E10BC 003E0F3C 0E004010 */  beqz       $v0, .L003E0F78
     /* 2E10C0 003E0F40 2D984000 */   daddu     $s3, $v0, $zero
@@ -172,7 +172,7 @@ glabel func_003E0D90
   .L003E0FD8:
     /* 2E1158 003E0FD8 B404228E */  lw         $v0, 0x4B4($s1)
     /* 2E115C 003E0FDC E8030524 */  addiu      $a1, $zero, 0x3E8
-    /* 2E1160 003E0FE0 0C7F110C */  jal        func_0045FC30
+    /* 2E1160 003E0FE0 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2E1164 003E0FE4 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E1168 003E0FE8 0D004010 */  beqz       $v0, .L003E1020
     /* 2E116C 003E0FEC 00000000 */   nop
@@ -182,7 +182,7 @@ glabel func_003E0D90
     /* 2E117C 003E0FFC 00000000 */   nop
     /* 2E1180 003E1000 B404228E */  lw         $v0, 0x4B4($s1)
     /* 2E1184 003E1004 FB030524 */  addiu      $a1, $zero, 0x3FB
-    /* 2E1188 003E1008 0C7F110C */  jal        func_0045FC30
+    /* 2E1188 003E1008 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2E118C 003E100C 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E1190 003E1010 03004010 */  beqz       $v0, .L003E1020
     /* 2E1194 003E1014 00000000 */   nop

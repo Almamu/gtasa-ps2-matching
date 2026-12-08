@@ -12,6 +12,6 @@ nonmatching func_0010AB10, 0x10
 glabel func_0010AB10
     /* AC90 0010AB10 2A008294 */  lhu        $v0, 0x2A($a0)
     /* AC94 0010AB14 01004234 */  ori        $v0, $v0, 0x1
-    /* AC98 0010AB18 5C2A0408 */  j          func_0010A970
+    /* AC98 0010AB18 5C2A0408 */  j          SetCurrentTime__21CAnimBlendAssociationFf
     /* AC9C 0010AB1C 2A0082A4 */   sh        $v0, 0x2A($a0)
 endlabel func_0010AB10

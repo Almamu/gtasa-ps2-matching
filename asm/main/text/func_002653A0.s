@@ -24,7 +24,7 @@ glabel func_002653A0
     /* 16554C 002653CC 00000000 */   nop
     /* 165550 002653D0 0000048E */  lw         $a0, 0x0($s0)
     /* 165554 002653D4 2E000524 */  addiu      $a1, $zero, 0x2E
-    /* 165558 002653D8 1464060C */  jal        func_00199050
+    /* 165558 002653D8 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 16555C 002653DC 2D38C000 */   daddu     $a3, $a2, $zero
     /* 165560 002653E0 0000038E */  lw         $v1, 0x0($s0)
     /* 165564 002653E4 2E000424 */  addiu      $a0, $zero, 0x2E

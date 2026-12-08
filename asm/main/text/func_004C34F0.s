@@ -121,7 +121,7 @@ glabel func_004C34F0
     /* 3C3804 004C3684 36000146 */  c.le.s     $f0, $f1
     /* 3C3808 004C3688 3C000045 */  bc1f       .L004C377C
     /* 3C380C 004C368C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3C3810 004C3690 5C2A040C */  jal        func_0010A970
+    /* 3C3810 004C3690 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 3C3814 004C3694 00000000 */   nop
     /* 3C3818 004C3698 2A004396 */  lhu        $v1, 0x2A($s2)
     /* 3C381C 004C369C 01006334 */  ori        $v1, $v1, 0x1

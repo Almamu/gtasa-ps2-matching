@@ -105,7 +105,7 @@ glabel func_003217F0
     /* 221AC8 00321948 02080046 */  mul.s      $f0, $f1, $f0
     /* 221ACC 0032194C 0000A0E6 */  swc1       $f0, 0x0($s5)
     /* 221AD0 00321950 1400858E */  lw         $a1, 0x14($s4)
-    /* 221AD4 00321954 3440040C */  jal        func_001100D0
+    /* 221AD4 00321954 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 221AD8 00321958 0002A427 */   addiu     $a0, $sp, 0x200
     /* 221ADC 0032195C 0002A1C7 */  lwc1       $f1, 0x200($sp)
     /* 221AE0 00321960 F001A427 */  addiu      $a0, $sp, 0x1F0
@@ -303,7 +303,7 @@ glabel func_003217F0
     /* 221DE0 00321C60 02000146 */  mul.s      $f0, $f0, $f1
     /* 221DE4 00321C64 000040E4 */  swc1       $f0, 0x0($v0)
     /* 221DE8 00321C68 1400858E */  lw         $a1, 0x14($s4)
-    /* 221DEC 00321C6C C440040C */  jal        func_00110310
+    /* 221DEC 00321C6C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 221DF0 00321C70 D001A427 */   addiu     $a0, $sp, 0x1D0
     /* 221DF4 00321C74 D001A1C7 */  lwc1       $f1, 0x1D0($sp)
     /* 221DF8 00321C78 0401A227 */  addiu      $v0, $sp, 0x104
@@ -315,7 +315,7 @@ glabel func_003217F0
     /* 221E10 00321C90 0801A227 */  addiu      $v0, $sp, 0x108
     /* 221E14 00321C94 000040E4 */  swc1       $f0, 0x0($v0)
     /* 221E18 00321C98 1400858E */  lw         $a1, 0x14($s4)
-    /* 221E1C 00321C9C C440040C */  jal        func_00110310
+    /* 221E1C 00321C9C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 221E20 00321CA0 2D302002 */   daddu     $a2, $s1, $zero
     /* 221E24 00321CA4 C001A0C7 */  lwc1       $f0, 0x1C0($sp)
     /* 221E28 00321CA8 1001A227 */  addiu      $v0, $sp, 0x110
@@ -327,7 +327,7 @@ glabel func_003217F0
     /* 221E40 00321CC0 1401A227 */  addiu      $v0, $sp, 0x114
     /* 221E44 00321CC4 000040E4 */  swc1       $f0, 0x0($v0)
     /* 221E48 00321CC8 1400858E */  lw         $a1, 0x14($s4)
-    /* 221E4C 00321CCC C440040C */  jal        func_00110310
+    /* 221E4C 00321CCC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 221E50 00321CD0 2D30A002 */   daddu     $a2, $s5, $zero
     /* 221E54 00321CD4 B001A0C7 */  lwc1       $f0, 0x1B0($sp)
     /* 221E58 00321CD8 1C01A227 */  addiu      $v0, $sp, 0x11C
@@ -339,7 +339,7 @@ glabel func_003217F0
     /* 221E70 00321CF0 2001A227 */  addiu      $v0, $sp, 0x120
     /* 221E74 00321CF4 000040E4 */  swc1       $f0, 0x0($v0)
     /* 221E78 00321CF8 1400858E */  lw         $a1, 0x14($s4)
-    /* 221E7C 00321CFC C440040C */  jal        func_00110310
+    /* 221E7C 00321CFC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 221E80 00321D00 2D30C002 */   daddu     $a2, $s6, $zero
     /* 221E84 00321D04 A001A0C7 */  lwc1       $f0, 0x1A0($sp)
     /* 221E88 00321D08 2801A227 */  addiu      $v0, $sp, 0x128
@@ -351,7 +351,7 @@ glabel func_003217F0
     /* 221EA0 00321D20 2C01A227 */  addiu      $v0, $sp, 0x12C
     /* 221EA4 00321D24 000040E4 */  swc1       $f0, 0x0($v0)
     /* 221EA8 00321D28 1400858E */  lw         $a1, 0x14($s4)
-    /* 221EAC 00321D2C C440040C */  jal        func_00110310
+    /* 221EAC 00321D2C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 221EB0 00321D30 2D30E002 */   daddu     $a2, $s7, $zero
     /* 221EB4 00321D34 9001A0C7 */  lwc1       $f0, 0x190($sp)
     /* 221EB8 00321D38 3401A227 */  addiu      $v0, $sp, 0x134
@@ -363,7 +363,7 @@ glabel func_003217F0
     /* 221ED0 00321D50 3801A227 */  addiu      $v0, $sp, 0x138
     /* 221ED4 00321D54 000040E4 */  swc1       $f0, 0x0($v0)
     /* 221ED8 00321D58 1400858E */  lw         $a1, 0x14($s4)
-    /* 221EDC 00321D5C C440040C */  jal        func_00110310
+    /* 221EDC 00321D5C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 221EE0 00321D60 2D30C003 */   daddu     $a2, $fp, $zero
     /* 221EE4 00321D64 8001A0C7 */  lwc1       $f0, 0x180($sp)
     /* 221EE8 00321D68 4001A227 */  addiu      $v0, $sp, 0x140
@@ -513,7 +513,7 @@ glabel func_003217F0
   .L00321F94:
     /* 222114 00321F94 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 222118 00321F98 7E000524 */  addiu      $a1, $zero, 0x7E
-    /* 22211C 00321F9C B403160C */  jal        func_00580ED0
+    /* 22211C 00321F9C B403160C */  jal        ReportGlassCollisionEvent__12CAudioEngineFiR7CVector
     /* 222120 00321FA0 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 222124 00321FA4 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 222128 00321FA8 02000424 */  addiu      $a0, $zero, 0x2

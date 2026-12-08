@@ -11,11 +11,11 @@ nonmatching func_008960D0, 0x580
 
 glabel func_008960D0
     /* 8750 008960D0 D0FEBD27 */  addiu      $sp, $sp, -0x130
-    /* 8754 008960D4 84000A3C */  lui        $t2, %hi(D_0083E7F0)
+    /* 8754 008960D4 84000A3C */  lui        $t2, %hi(m_aComboData__16CTaskSimpleFight)
     /* 8758 008960D8 B000BFFF */  sd         $ra, 0xB0($sp)
     /* 875C 008960DC 2D600000 */  daddu      $t4, $zero, $zero
     /* 8760 008960E0 A000BE7F */  sq         $fp, 0xA0($sp)
-    /* 8764 008960E4 F0E74A25 */  addiu      $t2, $t2, %lo(D_0083E7F0)
+    /* 8764 008960E4 F0E74A25 */  addiu      $t2, $t2, %lo(m_aComboData__16CTaskSimpleFight)
     /* 8768 008960E8 9000B77F */  sq         $s7, 0x90($sp)
     /* 876C 008960EC 8000B67F */  sq         $s6, 0x80($sp)
     /* 8770 008960F0 7000B57F */  sq         $s5, 0x70($sp)
@@ -103,20 +103,20 @@ glabel func_008960D0
     /* 88B0 00896230 8400013C */  lui        $at, (0x840000 >> 16)
     /* 88B4 00896234 28EF20E4 */  swc1       $f0, -0x10D8($at)
     /* 88B8 00896238 8400013C */  lui        $at, (0x840000 >> 16)
-    /* 88BC 0089623C 84CC080C */  jal        func_00233210
+    /* 88BC 0089623C 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 88C0 00896240 30EF20E4 */   swc1      $f0, -0x10D0($at)
     /* 88C4 00896244 2DB84000 */  daddu      $s7, $v0, $zero
     /* 88C8 00896248 2D900000 */  daddu      $s2, $zero, $zero
     /* 88CC 0089624C 2D20E002 */  daddu      $a0, $s7, $zero
     /* 88D0 00896250 2D880000 */  daddu      $s1, $zero, $zero
     /* 88D4 00896254 2D800000 */  daddu      $s0, $zero, $zero
-    /* 88D8 00896258 641C0F0C */  jal        func_003C7190
+    /* 88D8 00896258 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 88DC 0089625C 2DA80000 */   daddu     $s5, $zero, $zero
     /* 88E0 00896260 ED004010 */  beqz       $v0, .L00896618
     /* 88E4 00896264 2D984000 */   daddu     $s3, $v0, $zero
-    /* 88E8 00896268 8400143C */  lui        $s4, %hi(D_0083E7F0)
+    /* 88E8 00896268 8400143C */  lui        $s4, %hi(m_aComboData__16CTaskSimpleFight)
     /* 88EC 0089626C 0801BE27 */  addiu      $fp, $sp, 0x108
-    /* 88F0 00896270 F0E79426 */  addiu      $s4, $s4, %lo(D_0083E7F0)
+    /* 88F0 00896270 F0E79426 */  addiu      $s4, $s4, %lo(m_aComboData__16CTaskSimpleFight)
     /* 88F4 00896274 00000000 */  nop
   .L00896278:
     /* 88F8 00896278 00006392 */  lbu        $v1, 0x0($s3)
@@ -367,12 +367,12 @@ glabel func_008960D0
     /* 8C80 00896600 00000000 */   nop
     /* 8C84 00896604 01001564 */  daddiu     $s5, $zero, 0x1
   jlabel .L00896608
-    /* 8C88 00896608 641C0F0C */  jal        func_003C7190
+    /* 8C88 00896608 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 8C8C 0089660C 2D20E002 */   daddu     $a0, $s7, $zero
     /* 8C90 00896610 19FF4014 */  bnez       $v0, .L00896278
     /* 8C94 00896614 2D984000 */   daddu     $s3, $v0, $zero
   .L00896618:
-    /* 8C98 00896618 DCCC080C */  jal        func_00233370
+    /* 8C98 00896618 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 8C9C 0089661C 2D20E002 */   daddu     $a0, $s7, $zero
     /* 8CA0 00896620 B000BFDF */  ld         $ra, 0xB0($sp)
     /* 8CA4 00896624 A000BE7B */  lq         $fp, 0xA0($sp)

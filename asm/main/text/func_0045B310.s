@@ -24,11 +24,11 @@ glabel func_0045B310
     /* 35B4BC 0045B33C 2D80A000 */  daddu      $s0, $a1, $zero
     /* 35B4C0 0045B340 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 35B4C4 0045B344 46650046 */  mov.s      $f21, $f12
-    /* 35B4C8 0045B348 D4F20F0C */  jal        func_003FCB50
+    /* 35B4C8 0045B348 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 35B4CC 0045B34C 066D0046 */   mov.s     $f20, $f13
-    /* 35B4D0 0045B350 6600033C */  lui        $v1, %hi(D_00661070)
+    /* 35B4D0 0045B350 6600033C */  lui        $v1, %hi(__vt__29CTaskComplexFollowPatrolRoute)
     /* 35B4D4 0045B354 01000230 */  andi       $v0, $zero, 0x1
-    /* 35B4D8 0045B358 70106324 */  addiu      $v1, $v1, %lo(D_00661070)
+    /* 35B4D8 0045B358 70106324 */  addiu      $v1, $v1, %lo(__vt__29CTaskComplexFollowPatrolRoute)
     /* 35B4DC 0045B35C A4010424 */  addiu      $a0, $zero, 0x1A4
     /* 35B4E0 0045B360 000063AE */  sw         $v1, 0x0($s3)
     /* 35B4E4 0045B364 0C0071A6 */  sh         $s1, 0xC($s3)
@@ -43,10 +43,10 @@ glabel func_0045B310
     /* 35B508 0045B388 25004010 */  beqz       $v0, .L0045B420
     /* 35B50C 0045B38C 2D884000 */   daddu     $s1, $v0, $zero
     /* 35B510 0045B390 4600053C */  lui        $a1, %hi(func_0045B4C0)
-    /* 35B514 0045B394 4600063C */  lui        $a2, %hi(func_0045B470)
+    /* 35B514 0045B394 4600063C */  lui        $a2, %hi(__dt__19CAnimNameDescriptorFv)
     /* 35B518 0045B398 04002426 */  addiu      $a0, $s1, 0x4
     /* 35B51C 0045B39C C0B4A524 */  addiu      $a1, $a1, %lo(func_0045B4C0)
-    /* 35B520 0045B3A0 70B4C624 */  addiu      $a2, $a2, %lo(func_0045B470)
+    /* 35B520 0045B3A0 70B4C624 */  addiu      $a2, $a2, %lo(__dt__19CAnimNameDescriptorFv)
     /* 35B524 0045B3A4 28000724 */  addiu      $a3, $zero, 0x28
     /* 35B528 0045B3A8 08000824 */  addiu      $t0, $zero, 0x8
     /* 35B52C 0045B3AC 1859150C */  jal        __construct_array

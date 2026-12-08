@@ -48,7 +48,7 @@ glabel func_0020FA90
     /* 10FC98 0020FB18 02000224 */   addiu     $v0, $zero, 0x2
     /* 10FC9C 0020FB1C 2D204002 */  daddu      $a0, $s2, $zero
     /* 10FCA0 0020FB20 9001A527 */  addiu      $a1, $sp, 0x190
-    /* 10FCA4 0020FB24 AC77060C */  jal        func_0019DEB0
+    /* 10FCA4 0020FB24 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 10FCA8 0020FB28 01000724 */   addiu     $a3, $zero, 0x1
     /* 10FCAC 0020FB2C 4C90090C */  jal        FindPlayerPed__Fi
     /* 10FCB0 0020FB30 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -122,7 +122,7 @@ glabel func_0020FA90
     /* 10FDB0 0020FC30 9001A527 */  addiu      $a1, $sp, 0x190
     /* 10FDB4 0020FC34 03000624 */  addiu      $a2, $zero, 0x3
     /* 10FDB8 0020FC38 01000724 */  addiu      $a3, $zero, 0x1
-    /* 10FDBC 0020FC3C AC77060C */  jal        func_0019DEB0
+    /* 10FDBC 0020FC3C AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 10FDC0 0020FC40 2D204002 */   daddu     $a0, $s2, $zero
     /* 10FDC4 0020FC44 0E000010 */  b          .L0020FC80
     /* 10FDC8 0020FC48 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -289,7 +289,7 @@ glabel func_0020FA90
     /* 110008 0020FE88 00000000 */   nop
     /* 11000C 0020FE8C B404C28E */  lw         $v0, 0x4B4($s6)
     /* 110010 0020FE90 4C040524 */  addiu      $a1, $zero, 0x44C
-    /* 110014 0020FE94 0C7F110C */  jal        func_0045FC30
+    /* 110014 0020FE94 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 110018 0020FE98 04004424 */   addiu     $a0, $v0, 0x4
     /* 11001C 0020FE9C 13004010 */  beqz       $v0, .L0020FEEC
     /* 110020 0020FEA0 00000000 */   nop
@@ -346,7 +346,7 @@ glabel func_0020FA90
     /* 1100D8 0020FF58 00000000 */   nop
     /* 1100DC 0020FF5C B404C28E */  lw         $v0, 0x4B4($s6)
     /* 1100E0 0020FF60 4C040524 */  addiu      $a1, $zero, 0x44C
-    /* 1100E4 0020FF64 0C7F110C */  jal        func_0045FC30
+    /* 1100E4 0020FF64 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 1100E8 0020FF68 04004424 */   addiu     $a0, $v0, 0x4
     /* 1100EC 0020FF6C 13004010 */  beqz       $v0, .L0020FFBC
     /* 1100F0 0020FF70 00000000 */   nop
@@ -465,10 +465,10 @@ glabel func_0020FA90
     /* 110288 00210108 00000000 */   nop
   .L0021010C:
     /* 11028C 0021010C A001A0C7 */  lwc1       $f0, 0x1A0($sp)
-    /* 110290 00210110 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 110290 00210110 7000043C */  lui        $a0, %hi(TheCamera)
     /* 110294 00210114 8001A527 */  addiu      $a1, $sp, 0x180
     /* 110298 00210118 9C018726 */  addiu      $a3, $s4, 0x19C
-    /* 11029C 0021011C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 11029C 0021011C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1102A0 00210120 9C0180E6 */  swc1       $f0, 0x19C($s4)
     /* 1102A4 00210124 A401A0C7 */  lwc1       $f0, 0x1A4($sp)
     /* 1102A8 00210128 A00180E6 */  swc1       $f0, 0x1A0($s4)
@@ -566,7 +566,7 @@ glabel func_0020FA90
     /* 110404 00210284 07004330 */  andi       $v1, $v0, 0x7
     /* 110408 00210288 05006614 */  bne        $v1, $a2, .L002102A0
     /* 11040C 0021028C 02000224 */   addiu     $v0, $zero, 0x2
-    /* 110410 00210290 AC77060C */  jal        func_0019DEB0
+    /* 110410 00210290 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 110414 00210294 9001A527 */   addiu     $a1, $sp, 0x190
     /* 110418 00210298 25000010 */  b          .L00210330
     /* 11041C 0021029C B805838F */   lw        $v1, %gp_rel(D_0066B7A8)($gp)
@@ -585,7 +585,7 @@ glabel func_0020FA90
     /* 11044C 002102CC 88EF228C */  lw         $v0, %lo(D_006FEF88)($at)
     /* 110450 002102D0 03000624 */  addiu      $a2, $zero, 0x3
     /* 110454 002102D4 6804448C */  lw         $a0, 0x468($v0)
-    /* 110458 002102D8 AC77060C */  jal        func_0019DEB0
+    /* 110458 002102D8 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 11045C 002102DC 01000724 */   addiu     $a3, $zero, 0x1
     /* 110460 002102E0 12000010 */  b          .L0021032C
     /* 110464 002102E4 00000000 */   nop
@@ -892,10 +892,10 @@ glabel func_0020FA90
     /* 1108E4 00210764 37006012 */  beqz       $s3, .L00210844
     /* 1108E8 00210768 00000000 */   nop
     /* 1108EC 0021076C A001A0C7 */  lwc1       $f0, 0x1A0($sp)
-    /* 1108F0 00210770 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1108F0 00210770 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1108F4 00210774 4001A527 */  addiu      $a1, $sp, 0x140
     /* 1108F8 00210778 9C018726 */  addiu      $a3, $s4, 0x19C
-    /* 1108FC 0021077C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1108FC 0021077C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 110900 00210780 9C0180E6 */  swc1       $f0, 0x19C($s4)
     /* 110904 00210784 A401A0C7 */  lwc1       $f0, 0x1A4($sp)
     /* 110908 00210788 A00180E6 */  swc1       $f0, 0x1A0($s4)
@@ -947,12 +947,12 @@ glabel func_0020FA90
     /* 1109C0 00210840 BC0180E6 */   swc1      $f0, 0x1BC($s4)
   .L00210844:
     /* 1109C4 00210844 9C0182C6 */  lwc1       $f2, 0x19C($s4)
-    /* 1109C8 00210848 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1109C8 00210848 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1109CC 0021084C A00181C6 */  lwc1       $f1, 0x1A0($s4)
     /* 1109D0 00210850 2001A527 */  addiu      $a1, $sp, 0x120
     /* 1109D4 00210854 A40180C6 */  lwc1       $f0, 0x1A4($s4)
     /* 1109D8 00210858 9C018726 */  addiu      $a3, $s4, 0x19C
-    /* 1109DC 0021085C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1109DC 0021085C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1109E0 00210860 0000A2E4 */  swc1       $f2, 0x0($a1)
     /* 1109E4 00210864 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 1109E8 00210868 0800A0E4 */  swc1       $f0, 0x8($a1)

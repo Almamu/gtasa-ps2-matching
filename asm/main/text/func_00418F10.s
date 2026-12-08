@@ -15,7 +15,7 @@ glabel func_00418F10
     /* 319098 00418F18 1000B17F */  sq         $s1, 0x10($sp)
     /* 31909C 00418F1C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3190A0 00418F20 2D888000 */  daddu      $s1, $a0, $zero
-    /* 3190A4 00418F24 ACF20F0C */  jal        func_003FCAB0
+    /* 3190A4 00418F24 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 3190A8 00418F28 2D80A000 */   daddu     $s0, $a1, $zero
     /* 3190AC 00418F2C 6600033C */  lui        $v1, %hi(D_0065FC60)
     /* 3190B0 00418F30 2D102002 */  daddu      $v0, $s1, $zero

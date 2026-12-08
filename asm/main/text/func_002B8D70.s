@@ -18,7 +18,7 @@ glabel func_002B8D70
     /* 1B8F04 002B8D84 2D888000 */   daddu     $s1, $a0, $zero
   .L002B8D88:
     /* 1B8F08 002B8D88 1406308E */  lw         $s0, 0x614($s1)
-    /* 1B8F0C 002B8D8C 14F8090C */  jal        func_0027E050
+    /* 1B8F0C 002B8D8C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1B8F10 002B8D90 2D202002 */   daddu     $a0, $s1, $zero
     /* 1B8F14 002B8D94 06002012 */  beqz       $s1, .L002B8DB0
     /* 1B8F18 002B8D98 00000000 */   nop

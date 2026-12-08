@@ -80,7 +80,7 @@ glabel func_002F24F0
     /* 1F2774 002F25F4 000064E4 */  swc1       $f4, 0x0($v1)
     /* 1F2778 002F25F8 040063E4 */  swc1       $f3, 0x4($v1)
     /* 1F277C 002F25FC 080061E4 */  swc1       $f1, 0x8($v1)
-    /* 1F2780 002F2600 0C0F81C7 */  lwc1       $f1, %gp_rel(D_0066C0FC)($gp)
+    /* 1F2780 002F2600 0C0F81C7 */  lwc1       $f1, %gp_rel(m_angleDiamond__10C3dMarkers)($gp)
     /* 1F2784 002F2604 0400758E */  lw         $s5, 0x4($s3)
     /* 1F2788 002F2608 42100146 */  mul.s      $f1, $f2, $f1
     /* 1F278C 002F260C 030B0046 */  div.s      $f12, $f1, $f0

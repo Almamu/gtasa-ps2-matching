@@ -323,7 +323,7 @@ glabel func_0012F950
     /* 2FF6C 0012FDEC 2801ACC7 */  lwc1       $f12, 0x128($sp)
     /* 2FF70 0012FDF0 3001A227 */  addiu      $v0, $sp, 0x130
     /* 2FF74 0012FDF4 00004EC4 */  lwc1       $f14, 0x0($v0)
-    /* 2FF78 0012FDF8 BC1C0A0C */  jal        func_002872F0
+    /* 2FF78 0012FDF8 BC1C0A0C */  jal        SetPedsOnFire__6CWorldFffffP7CEntity
     /* 2FF7C 0012FDFC 1800648E */   lw        $a0, 0x18($s3)
     /* 2FF80 0012FE00 C040023C */  lui        $v0, (0x40C00000 >> 16)
     /* 2FF84 0012FE04 00788244 */  mtc1       $v0, $f15

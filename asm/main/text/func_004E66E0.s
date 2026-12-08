@@ -14,7 +14,7 @@ glabel func_004E66E0
     /* 3E6864 004E66E4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3E6868 004E66E8 0000B07F */  sq         $s0, 0x0($sp)
     /* 3E686C 004E66EC 100080AC */  sw         $zero, 0x10($a0)
-    /* 3E6870 004E66F0 A4F20F0C */  jal        func_003FCA90
+    /* 3E6870 004E66F0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E6874 004E66F4 28000424 */   addiu     $a0, $zero, 0x28
     /* 3E6878 004E66F8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3E687C 004E66FC 0B000012 */  beqz       $s0, .L004E672C
@@ -26,7 +26,7 @@ glabel func_004E66E0
     /* 3E6894 004E6714 F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
     /* 3E6898 004E6718 6500013C */  lui        $at, %hi(D_00651300)
     /* 3E689C 004E671C 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
-    /* 3E68A0 004E6720 DC6B110C */  jal        func_0045AF70
+    /* 3E68A0 004E6720 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 3E68A4 004E6724 2D284000 */   daddu     $a1, $v0, $zero
     /* 3E68A8 004E6728 2D804000 */  daddu      $s0, $v0, $zero
   .L004E672C:

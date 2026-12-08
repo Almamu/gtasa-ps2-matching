@@ -58,7 +58,7 @@ glabel func_001651D0
     /* 653FC 0016527C 30014010 */  beqz       $v0, .L00165740
     /* 65400 00165280 00000000 */   nop
     /* 65404 00165284 1400658E */  lw         $a1, 0x14($s3)
-    /* 65408 00165288 7C3B040C */  jal        func_0010EDF0
+    /* 65408 00165288 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 6540C 0016528C 10008426 */   addiu     $a0, $s4, 0x10
     /* 65410 00165290 06A30046 */  mov.s      $f12, $f20
     /* 65414 00165294 2D208002 */  daddu      $a0, $s4, $zero
@@ -116,7 +116,7 @@ glabel func_001651D0
     /* 654DC 0016535C 0000C0AF */  sw         $zero, 0x0($fp)
     /* 654E0 00165360 6001A627 */  addiu      $a2, $sp, 0x160
     /* 654E4 00165364 000043AC */  sw         $v1, 0x0($v0)
-    /* 654E8 00165368 3440040C */  jal        func_001100D0
+    /* 654E8 00165368 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 654EC 0016536C 01001224 */   addiu     $s2, $zero, 0x1
     /* 654F0 00165370 E000A1C7 */  lwc1       $f1, 0xE0($sp)
     /* 654F4 00165374 E400A227 */  addiu      $v0, $sp, 0xE4
@@ -246,7 +246,7 @@ glabel func_001651D0
     /* 656C8 00165548 4801A227 */  addiu      $v0, $sp, 0x148
     /* 656CC 0016554C 000040AC */  sw         $zero, 0x0($v0)
     /* 656D0 00165550 1400658E */  lw         $a1, 0x14($s3)
-    /* 656D4 00165554 3440040C */  jal        func_001100D0
+    /* 656D4 00165554 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 656D8 00165558 020D0046 */   mul.s     $f20, $f1, $f0
     /* 656DC 0016555C 3001A0C7 */  lwc1       $f0, 0x130($sp)
     /* 656E0 00165560 3401A227 */  addiu      $v0, $sp, 0x134
@@ -320,11 +320,11 @@ glabel func_001651D0
     /* 657EC 0016566C 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 657F0 00165670 02A00046 */  mul.s      $f0, $f20, $f0
     /* 657F4 00165674 1801A227 */  addiu      $v0, $sp, 0x118
-    /* 657F8 00165678 3440040C */  jal        func_001100D0
+    /* 657F8 00165678 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 657FC 0016567C 000040E4 */   swc1      $f0, 0x0($v0)
     /* 65800 00165680 2D206002 */  daddu      $a0, $s3, $zero
     /* 65804 00165684 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 65808 00165688 D031090C */  jal        func_0024C740
+    /* 65808 00165688 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6580C 0016568C 0001A627 */   addiu     $a2, $sp, 0x100
   .L00165690:
     /* 65810 00165690 0C001026 */  addiu      $s0, $s0, 0xC
@@ -354,7 +354,7 @@ glabel func_001651D0
     /* 65868 001656E8 10008526 */  addiu      $a1, $s4, 0x10
     /* 6586C 001656EC BC008626 */  addiu      $a2, $s4, 0xBC
     /* 65870 001656F0 02001546 */  mul.s      $f0, $f0, $f21
-    /* 65874 001656F4 3440040C */  jal        func_001100D0
+    /* 65874 001656F4 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 65878 001656F8 B80080E6 */   swc1      $f0, 0xB8($s4)
     /* 6587C 001656FC F000A0C7 */  lwc1       $f0, 0xF0($sp)
     /* 65880 00165700 DC00A28F */  lw         $v0, 0xDC($sp)

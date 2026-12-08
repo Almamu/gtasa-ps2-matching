@@ -15,7 +15,7 @@ glabel func_0041E630
     /* 31E7B8 0041E638 1000B17F */  sq         $s1, 0x10($sp)
     /* 31E7BC 0041E63C 0000B07F */  sq         $s0, 0x0($sp)
     /* 31E7C0 0041E640 2D888000 */  daddu      $s1, $a0, $zero
-    /* 31E7C4 0041E644 D4F20F0C */  jal        func_003FCB50
+    /* 31E7C4 0041E644 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 31E7C8 0041E648 2D80A000 */   daddu     $s0, $a1, $zero
     /* 31E7CC 0041E64C 6600033C */  lui        $v1, %hi(D_0065F690)
     /* 31E7D0 0041E650 2D102002 */  daddu      $v0, $s1, $zero

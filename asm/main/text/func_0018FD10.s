@@ -22,20 +22,20 @@ glabel func_0018FD10
     /* 8FEB4 0018FD34 1000B17F */  sq         $s1, 0x10($sp)
     /* 8FEB8 0018FD38 0000B07F */  sq         $s0, 0x0($sp)
     /* 8FEBC 0018FD3C 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 8FEC0 0018FD40 CC2D090C */  jal        func_0024B730
+    /* 8FEC0 0018FD40 CC2D090C */  jal        __ct__9CPhysicalFv
     /* 8FEC4 0018FD44 2D808000 */   daddu     $s0, $a0, $zero
     /* 8FEC8 0018FD48 6600023C */  lui        $v0, %hi(D_0065BCA0)
-    /* 8FECC 0018FD4C 6600053C */  lui        $a1, %hi(D_00663050)
+    /* 8FECC 0018FD4C 6600053C */  lui        $a1, %hi(__vt__14CAEAudioEntity)
     /* 8FED0 0018FD50 A0BC4224 */  addiu      $v0, $v0, %lo(D_0065BCA0)
     /* 8FED4 0018FD54 6600043C */  lui        $a0, %hi(D_00662FB0)
     /* 8FED8 0018FD58 000002AE */  sw         $v0, 0x0($s0)
-    /* 8FEDC 0018FD5C 5030A524 */  addiu      $a1, $a1, %lo(D_00663050)
+    /* 8FEDC 0018FD5C 5030A524 */  addiu      $a1, $a1, %lo(__vt__14CAEAudioEntity)
     /* 8FEE0 0018FD60 340105AE */  sw         $a1, 0x134($s0)
-    /* 8FEE4 0018FD64 6600033C */  lui        $v1, %hi(D_00663020)
+    /* 8FEE4 0018FD64 6600033C */  lui        $v1, %hi(__vt__22CAETwinLoopSoundEntity)
     /* 8FEE8 0018FD68 B02F8424 */  addiu      $a0, $a0, %lo(D_00662FB0)
     /* 8FEEC 0018FD6C 440100AE */  sw         $zero, 0x144($s0)
     /* 8FEF0 0018FD70 340104AE */  sw         $a0, 0x134($s0)
-    /* 8FEF4 0018FD74 20306324 */  addiu      $v1, $v1, %lo(D_00663020)
+    /* 8FEF4 0018FD74 20306324 */  addiu      $v1, $v1, %lo(__vt__22CAETwinLoopSoundEntity)
     /* 8FEF8 0018FD78 E80105AE */  sw         $a1, 0x1E8($s0)
     /* 8FEFC 0018FD7C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 8FF00 0018FD80 F80100AE */  sw         $zero, 0x1F8($s0)
@@ -55,9 +55,9 @@ glabel func_0018FD10
     /* 8FF38 0018FDB8 E00100AE */  sw         $zero, 0x1E0($s0)
     /* 8FF3C 0018FDBC 4C7D150C */  jal        func_0055F530
     /* 8FF40 0018FDC0 E40102A6 */   sh        $v0, 0x1E4($s0)
-    /* 8FF44 0018FDC4 6600023C */  lui        $v0, %hi(D_00663050)
+    /* 8FF44 0018FDC4 6600023C */  lui        $v0, %hi(__vt__14CAEAudioEntity)
     /* 8FF48 0018FDC8 6600043C */  lui        $a0, %hi(D_00663090)
-    /* 8FF4C 0018FDCC 50304224 */  addiu      $v0, $v0, %lo(D_00663050)
+    /* 8FF4C 0018FDCC 50304224 */  addiu      $v0, $v0, %lo(__vt__14CAEAudioEntity)
     /* 8FF50 0018FDD0 90308424 */  addiu      $a0, $a0, %lo(D_00663090)
     /* 8FF54 0018FDD4 B00302AE */  sw         $v0, 0x3B0($s0)
     /* 8FF58 0018FDD8 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -717,7 +717,7 @@ glabel func_0018FD10
     /* 90984 00190804 6D0702A2 */  sb         $v0, 0x76D($s0)
     /* 90988 00190808 2D280000 */  daddu      $a1, $zero, $zero
     /* 9098C 0019080C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 90990 00190810 1464060C */  jal        func_00199050
+    /* 90990 00190810 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 90994 00190814 6E0700A2 */   sb        $zero, 0x76E($s0)
     /* 90998 00190818 3C000324 */  addiu      $v1, $zero, 0x3C
     /* 9099C 0019081C FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -761,7 +761,7 @@ glabel func_0018FD10
     /* 90A30 001908B0 2D200002 */   daddu     $a0, $s0, $zero
     /* 90A34 001908B4 0D004014 */  bnez       $v0, .L001908EC
     /* 90A38 001908B8 20000424 */   addiu     $a0, $zero, 0x20
-    /* 90A3C 001908BC A4F20F0C */  jal        func_003FCA90
+    /* 90A3C 001908BC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 90A40 001908C0 20000424 */   addiu     $a0, $zero, 0x20
     /* 90A44 001908C4 04004010 */  beqz       $v0, .L001908D8
     /* 90A48 001908C8 2D284000 */   daddu     $a1, $v0, $zero
@@ -771,11 +771,11 @@ glabel func_0018FD10
   .L001908D8:
     /* 90A58 001908D8 03000624 */  addiu      $a2, $zero, 0x3
     /* 90A5C 001908DC B404028E */  lw         $v0, 0x4B4($s0)
-    /* 90A60 001908E0 8C7F110C */  jal        func_0045FE30
+    /* 90A60 001908E0 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 90A64 001908E4 04004424 */   addiu     $a0, $v0, 0x4
     /* 90A68 001908E8 20000424 */  addiu      $a0, $zero, 0x20
   .L001908EC:
-    /* 90A6C 001908EC A4F20F0C */  jal        func_003FCA90
+    /* 90A6C 001908EC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 90A70 001908F0 00000000 */   nop
     /* 90A74 001908F4 09004010 */  beqz       $v0, .L0019091C
     /* 90A78 001908F8 2D284000 */   daddu     $a1, $v0, $zero
@@ -839,7 +839,7 @@ glabel func_0018FD10
     /* 90B5C 001909DC A000A527 */  addiu      $a1, $sp, 0xA0
     /* 90B60 001909E0 B404028E */  lw         $v0, 0x4B4($s0)
     /* 90B64 001909E4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 90B68 001909E8 2CB60F0C */  jal        func_003ED8B0
+    /* 90B68 001909E8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 90B6C 001909EC 68004424 */   addiu     $a0, $v0, 0x68
     /* 90B70 001909F0 6600023C */  lui        $v0, %hi(D_0065BD10)
     /* 90B74 001909F4 A000A427 */  addiu      $a0, $sp, 0xA0

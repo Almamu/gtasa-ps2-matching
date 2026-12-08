@@ -19,12 +19,12 @@ glabel func_0028C2A0
     /* 18C438 0028C2B8 C0C94224 */  addiu      $v0, $v0, %lo(D_0065C9C0)
     /* 18C43C 0028C2BC 08000012 */  beqz       $s0, .L0028C2E0
     /* 18C440 0028C2C0 000002AE */   sw        $v0, 0x0($s0)
-    /* 18C444 0028C2C4 6600023C */  lui        $v0, %hi(D_0065C2D0)
-    /* 18C448 0028C2C8 D0C24224 */  addiu      $v0, $v0, %lo(D_0065C2D0)
+    /* 18C444 0028C2C4 6600023C */  lui        $v0, %hi(__vt__15CClumpModelInfo)
+    /* 18C448 0028C2C8 D0C24224 */  addiu      $v0, $v0, %lo(__vt__15CClumpModelInfo)
     /* 18C44C 0028C2CC 04000012 */  beqz       $s0, .L0028C2E0
     /* 18C450 0028C2D0 000002AE */   sw        $v0, 0x0($s0)
-    /* 18C454 0028C2D4 6600023C */  lui        $v0, %hi(D_0065C460)
-    /* 18C458 0028C2D8 60C44224 */  addiu      $v0, $v0, %lo(D_0065C460)
+    /* 18C454 0028C2D4 6600023C */  lui        $v0, %hi(__vt__14CBaseModelInfo)
+    /* 18C458 0028C2D8 60C44224 */  addiu      $v0, $v0, %lo(__vt__14CBaseModelInfo)
     /* 18C45C 0028C2DC 000002AE */  sw         $v0, 0x0($s0)
   .L0028C2E0:
     /* 18C460 0028C2E0 3C140500 */  dsll32     $v0, $a1, 16

@@ -19,7 +19,7 @@ glabel func_00304BB0
     /* 204D48 00304BC8 2D20A000 */  daddu      $a0, $a1, $zero
     /* 204D4C 00304BCC 1000B17F */  sq         $s1, 0x10($sp)
     /* 204D50 00304BD0 0CC68527 */  addiu      $a1, $gp, %gp_rel(D_006677FC)
-    /* 204D54 00304BD4 84CC080C */  jal        func_00233210
+    /* 204D54 00304BD4 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 204D58 00304BD8 0000B07F */   sq        $s0, 0x0($sp)
     /* 204D5C 00304BDC 2D984000 */  daddu      $s3, $v0, $zero
     /* 204D60 00304BE0 8000A327 */  addiu      $v1, $sp, 0x80
@@ -95,7 +95,7 @@ glabel func_00304BB0
     /* 204E60 00304CE0 D9FF6014 */  bnez       $v1, .L00304C48
     /* 204E64 00304CE4 8C00A2AF */   sw        $v0, 0x8C($sp)
   .L00304CE8:
-    /* 204E68 00304CE8 DCCC080C */  jal        func_00233370
+    /* 204E68 00304CE8 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 204E6C 00304CEC 2D206002 */   daddu     $a0, $s3, $zero
     /* 204E70 00304CF0 5000BFDF */  ld         $ra, 0x50($sp)
     /* 204E74 00304CF4 4000B47B */  lq         $s4, 0x40($sp)

@@ -105,7 +105,7 @@ glabel func_0051DF50
     /* 41E230 0051E0B0 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 41E234 0051E0B4 01000224 */  addiu      $v0, $zero, 0x1
     /* 41E238 0051E0B8 D81682AF */  sw         $v0, %gp_rel(State__9CGangWars)($gp)
-    /* 41E23C 0051E0BC CC7D140C */  jal        func_0051F730
+    /* 41E23C 0051E0BC CC7D140C */  jal        ClearTheStreets__9CGangWarsFv
     /* 41E240 0051E0C0 DC1683AF */   sw        $v1, %gp_rel(D_0066C8CC)($gp)
     /* 41E244 0051E0C4 8888023C */  lui        $v0, (0x88888889 >> 16)
     /* 41E248 0051E0C8 C21F1200 */  srl        $v1, $s2, 31

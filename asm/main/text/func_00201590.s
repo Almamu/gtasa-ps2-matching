@@ -17,7 +17,7 @@ glabel FindOrientationForTrafficLightType__14CTrafficLightsFP7CEntity
     /* 101720 002015A0 1400828C */  lw         $v0, 0x14($a0)
     /* 101724 002015A4 06004014 */  bnez       $v0, .L002015C0
     /* 101728 002015A8 2D888000 */   daddu     $s1, $a0, $zero
-    /* 10172C 002015AC 6080090C */  jal        func_00260180
+    /* 10172C 002015AC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 101730 002015B0 00000000 */   nop
     /* 101734 002015B4 1400258E */  lw         $a1, 0x14($s1)
     /* 101738 002015B8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -26,7 +26,7 @@ glabel FindOrientationForTrafficLightType__14CTrafficLightsFP7CEntity
     /* 101740 002015C0 1400228E */  lw         $v0, 0x14($s1)
     /* 101744 002015C4 06004014 */  bnez       $v0, .L002015E0
     /* 101748 002015C8 10005024 */   addiu     $s0, $v0, 0x10
-    /* 10174C 002015CC 6080090C */  jal        func_00260180
+    /* 10174C 002015CC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 101750 002015D0 2D202002 */   daddu     $a0, $s1, $zero
     /* 101754 002015D4 1400258E */  lw         $a1, 0x14($s1)
     /* 101758 002015D8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

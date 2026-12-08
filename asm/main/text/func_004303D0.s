@@ -24,7 +24,7 @@ glabel func_004303D0
     /* 33057C 004303FC 2D908000 */   daddu     $s2, $a0, $zero
     /* 330580 00430400 0300B110 */  beq        $a1, $s1, .L00430410
     /* 330584 00430404 4C00A627 */   addiu     $a2, $sp, 0x4C
-    /* 330588 00430408 D8C0100C */  jal        func_00430360
+    /* 330588 00430408 D8C0100C */  jal        GetPedsBopInfo__19CTaskSimpleCarDriveFP4CPedPiPi
     /* 33058C 0043040C 4800A727 */   addiu     $a3, $sp, 0x48
   .L00430410:
     /* 330590 00430410 4C00A48F */  lw         $a0, 0x4C($sp)
@@ -44,7 +44,7 @@ glabel func_004303D0
     /* 3305C4 00430444 00000000 */   nop
     /* 3305C8 00430448 2D204002 */  daddu      $a0, $s2, $zero
     /* 3305CC 0043044C 4C00A627 */  addiu      $a2, $sp, 0x4C
-    /* 3305D0 00430450 D8C0100C */  jal        func_00430360
+    /* 3305D0 00430450 D8C0100C */  jal        GetPedsBopInfo__19CTaskSimpleCarDriveFP4CPedPiPi
     /* 3305D4 00430454 4800A727 */   addiu     $a3, $sp, 0x48
     /* 3305D8 00430458 4C00A48F */  lw         $a0, 0x4C($sp)
     /* 3305DC 0043045C FFFF0224 */  addiu      $v0, $zero, -0x1

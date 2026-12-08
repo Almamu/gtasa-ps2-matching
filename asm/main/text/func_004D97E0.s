@@ -23,7 +23,7 @@ glabel func_004D97E0
     /* 3D9988 004D9808 2D100000 */   daddu     $v0, $zero, $zero
     /* 3D998C 004D980C 00000000 */  nop
   .L004D9810:
-    /* 3D9990 004D9810 1005120C */  jal        func_00481440
+    /* 3D9990 004D9810 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 3D9994 004D9814 B404048E */   lw        $a0, 0x4B4($s0)
     /* 3D9998 004D9818 03004010 */  beqz       $v0, .L004D9828
     /* 3D999C 004D981C 00000000 */   nop
@@ -78,7 +78,7 @@ glabel func_004D97E0
   .L004D98C8:
     /* 3D9A48 004D98C8 B404028E */  lw         $v0, 0x4B4($s0)
     /* 3D9A4C 004D98CC 13000524 */  addiu      $a1, $zero, 0x13
-    /* 3D9A50 004D98D0 2CB70F0C */  jal        func_003EDCB0
+    /* 3D9A50 004D98D0 2CB70F0C */  jal        GetEventOfType__11CEventGroupCFi
     /* 3D9A54 004D98D4 68004424 */   addiu     $a0, $v0, 0x68
     /* 3D9A58 004D98D8 03004010 */  beqz       $v0, .L004D98E8
     /* 3D9A5C 004D98DC 00000000 */   nop

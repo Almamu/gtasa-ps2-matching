@@ -83,7 +83,7 @@ glabel func_003E2D60
     /* 2E2FE4 003E2E64 00000000 */   nop
     /* 2E2FE8 003E2E68 B404828C */  lw         $v0, 0x4B4($a0)
     /* 2E2FEC 003E2E6C E8030524 */  addiu      $a1, $zero, 0x3E8
-    /* 2E2FF0 003E2E70 0C7F110C */  jal        func_0045FC30
+    /* 2E2FF0 003E2E70 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2E2FF4 003E2E74 04004424 */   addiu     $a0, $v0, 0x4
     /* 2E2FF8 003E2E78 04004010 */  beqz       $v0, .L003E2E8C
     /* 2E2FFC 003E2E7C 00000000 */   nop
@@ -313,7 +313,7 @@ glabel func_003E2D60
     /* 2E333C 003E31BC 0C004014 */  bnez       $v0, .L003E31F0
     /* 2E3340 003E31C0 00000000 */   nop
     /* 2E3344 003E31C4 1400458E */  lw         $a1, 0x14($s2)
-    /* 2E3348 003E31C8 4858120C */  jal        func_00496120
+    /* 2E3348 003E31C8 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 2E334C 003E31CC 2D202002 */   daddu     $a0, $s1, $zero
     /* 2E3350 003E31D0 07004010 */  beqz       $v0, .L003E31F0
     /* 2E3354 003E31D4 00000000 */   nop
@@ -353,7 +353,7 @@ glabel func_003E2D60
     /* 2E33D0 003E3250 36080046 */  c.le.s     $f1, $f0
     /* 2E33D4 003E3254 07000145 */  bc1t       .L003E3274
     /* 2E33D8 003E3258 2D100002 */   daddu     $v0, $s0, $zero
-    /* 2E33DC 003E325C E405120C */  jal        func_00481790
+    /* 2E33DC 003E325C E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 2E33E0 003E3260 B404248E */   lw        $a0, 0x4B4($s1)
     /* 2E33E4 003E3264 02004010 */  beqz       $v0, .L003E3270
     /* 2E33E8 003E3268 00000000 */   nop

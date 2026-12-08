@@ -51,18 +51,18 @@ glabel LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 3FAED0 004FAD50 2DA84000 */  daddu      $s5, $v0, $zero
     /* 3FAED4 004FAD54 1200A016 */  bnez       $s5, .L004FADA0
     /* 3FAED8 004FAD58 1C000424 */   addiu     $a0, $zero, 0x1C
-    /* 3FAEDC 004FAD5C A4F20F0C */  jal        func_003FCA90
+    /* 3FAEDC 004FAD5C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3FAEE0 004FAD60 00000000 */   nop
     /* 3FAEE4 004FAD64 04004010 */  beqz       $v0, .L004FAD78
     /* 3FAEE8 004FAD68 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3FAEEC 004FAD6C E483100C */  jal        func_00420F90
+    /* 3FAEEC 004FAD6C E483100C */  jal        __ct__20CTaskSimpleIKManagerFv
     /* 3FAEF0 004FAD70 00000000 */   nop
     /* 3FAEF4 004FAD74 00000000 */  nop
   .L004FAD78:
     /* 3FAEF8 004FAD78 2D284000 */  daddu      $a1, $v0, $zero
     /* 3FAEFC 004FAD7C B404628E */  lw         $v0, 0x4B4($s3)
     /* 3FAF00 004FAD80 05000624 */  addiu      $a2, $zero, 0x5
-    /* 3FAF04 004FAD84 8C7F110C */  jal        func_0045FE30
+    /* 3FAF04 004FAD84 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3FAF08 004FAD88 04004424 */   addiu     $a0, $v0, 0x4
     /* 3FAF0C 004FAD8C B404628E */  lw         $v0, 0x4B4($s3)
     /* 3FAF10 004FAD90 05000524 */  addiu      $a1, $zero, 0x5
@@ -140,7 +140,7 @@ glabel LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 3FB018 004FAE98 00000000 */   nop
     /* 3FB01C 004FAE9C 00000000 */  nop
   .L004FAEA0:
-    /* 3FB020 004FAEA0 A4F20F0C */  jal        func_003FCA90
+    /* 3FB020 004FAEA0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3FB024 004FAEA4 5C000424 */   addiu     $a0, $zero, 0x5C
     /* 3FB028 004FAEA8 0D004010 */  beqz       $v0, .L004FAEE0
     /* 3FB02C 004FAEAC 00000000 */   nop
@@ -154,7 +154,7 @@ glabel LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 3FB04C 004FAECC 2D204000 */  daddu      $a0, $v0, $zero
     /* 3FB050 004FAED0 0000A3FF */  sd         $v1, 0x0($sp)
     /* 3FB054 004FAED4 D000AB8F */  lw         $t3, 0xD0($sp)
-    /* 3FB058 004FAED8 2086100C */  jal        func_00421880
+    /* 3FB058 004FAED8 2086100C */  jal        __ct__19CTaskSimpleIKLookAtFPcP7CEntityii5RwV3dUcfii
     /* 3FB05C 004FAEDC C000A927 */   addiu     $t1, $sp, 0xC0
   .L004FAEE0:
     /* 3FB060 004FAEE0 2D20A002 */  daddu      $a0, $s5, $zero

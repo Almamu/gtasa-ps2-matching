@@ -49,7 +49,7 @@ glabel func_001C0640
     /* C0850 001C06D0 8004A0E7 */   swc1      $f0, 0x480($sp)
     /* C0854 001C06D4 000040C4 */  lwc1       $f0, 0x0($v0)
     /* C0858 001C06D8 6803878F */  lw         $a3, %gp_rel(D_0066B558)($gp)
-    /* C085C 001C06DC 6C03868F */  lw         $a2, %gp_rel(D_0066B55C)($gp)
+    /* C085C 001C06DC 6C03868F */  lw         $a2, %gp_rel(NumLawEnforcerCars__8CCarCtrl)($gp)
     /* C0860 001C06E0 44A095C7 */  lwc1       $f21, %gp_rel(D_00665234)($gp)
     /* C0864 001C06E4 7003858F */  lw         $a1, %gp_rel(D_0066B560)($gp)
     /* C0868 001C06E8 7C03848F */  lw         $a0, %gp_rel(D_0066B56C)($gp)
@@ -108,7 +108,7 @@ glabel func_001C0640
     /* C0938 001C07B8 02004128 */  slti       $at, $v0, 0x2
     /* C093C 001C07BC 36002014 */  bnez       $at, .L001C0898
     /* C0940 001C07C0 00000000 */   nop
-    /* C0944 001C07C4 6C03928F */  lw         $s2, %gp_rel(D_0066B55C)($gp)
+    /* C0944 001C07C4 6C03928F */  lw         $s2, %gp_rel(NumLawEnforcerCars__8CCarCtrl)($gp)
     /* C0948 001C07C8 5C90090C */  jal        FindPlayerWanted__Fi
     /* C094C 001C07CC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* C0950 001C07D0 1A004290 */  lbu        $v0, 0x1A($v0)
@@ -863,7 +863,7 @@ glabel func_001C0640
     /* C1450 001C12D0 C8F6060C */  jal        func_001BDB20
     /* C1454 001C12D4 2D206002 */   daddu     $a0, $s3, $zero
     /* C1458 001C12D8 D80362A2 */  sb         $v0, 0x3D8($s3)
-    /* C145C 001C12DC E8A2050C */  jal        func_00168BA0
+    /* C145C 001C12DC E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* C1460 001C12E0 2D206002 */   daddu     $a0, $s3, $zero
     /* C1464 001C12E4 02000324 */  addiu      $v1, $zero, 0x2
     /* C1468 001C12E8 05004314 */  bne        $v0, $v1, .L001C1300
@@ -1194,7 +1194,7 @@ glabel func_001C0640
     /* C1910 001C1790 11000010 */  b          .L001C17D8
     /* C1914 001C1794 00000000 */   nop
   .L001C1798:
-    /* C1918 001C1798 E8A2050C */  jal        func_00168BA0
+    /* C1918 001C1798 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* C191C 001C179C 2D206002 */   daddu     $a0, $s3, $zero
     /* C1920 001C17A0 04000324 */  addiu      $v1, $zero, 0x4
     /* C1924 001C17A4 08004310 */  beq        $v0, $v1, .L001C17C8
@@ -3531,7 +3531,7 @@ glabel func_001C0640
     /* C3CB8 001C3B38 7D030010 */  b          .L001C4930
     /* C3CBC 001C3B3C 00000000 */   nop
   .L001C3B40:
-    /* C3CC0 001C3B40 A42F0A0C */  jal        func_0028BE90
+    /* C3CC0 001C3B40 A42F0A0C */  jal        IsBoatModel__10CModelInfoFi
     /* C3CC4 001C3B44 22006486 */   lh        $a0, 0x22($s3)
     /* C3CC8 001C3B48 05004010 */  beqz       $v0, .L001C3B60
     /* C3CCC 001C3B4C 00000000 */   nop
@@ -3701,12 +3701,12 @@ glabel func_001C0640
     /* C3F34 001C3DB4 CC05628E */  lw         $v0, 0x5CC($s3)
     /* C3F38 001C3DB8 05004014 */  bnez       $v0, .L001C3DD0
     /* C3F3C 001C3DBC 00000000 */   nop
-    /* C3F40 001C3DC0 F0C58597 */  lhu        $a1, %gp_rel(D_006677E0)($gp)
-    /* C3F44 001C3DC4 90DB050C */  jal        func_00176E40
+    /* C3F40 001C3DC0 F0C58597 */  lhu        $a1, %gp_rel(MI_HYDRAULICS)($gp)
+    /* C3F44 001C3DC4 90DB050C */  jal        AddVehicleUpgrade__8CVehicleFi
     /* C3F48 001C3DC8 2D206002 */   daddu     $a0, $s3, $zero
     /* C3F4C 001C3DCC 00000000 */  nop
   .L001C3DD0:
-    /* C3F50 001C3DD0 40C5080C */  jal        func_00231500
+    /* C3F50 001C3DD0 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* C3F54 001C3DD4 2D206002 */   daddu     $a0, $s3, $zero
     /* C3F58 001C3DD8 83004010 */  beqz       $v0, .L001C3FE8
     /* C3F5C 001C3DDC 00000000 */   nop
@@ -3967,7 +3967,7 @@ glabel func_001C0640
     /* C4308 001C4188 0000448C */  lw         $a0, 0x0($v0)
     /* C430C 001C418C BC3D0A0C */  jal        func_0028F6F0
     /* C4310 001C4190 01000924 */   addiu     $t1, $zero, 0x1
-    /* C4314 001C4194 E4F7090C */  jal        func_0027DF90
+    /* C4314 001C4194 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* C4318 001C4198 2D206002 */   daddu     $a0, $s3, $zero
     /* C431C 001C419C 22006386 */  lh         $v1, 0x22($s3)
     /* C4320 001C41A0 13020224 */  addiu      $v0, $zero, 0x213
@@ -4435,14 +4435,14 @@ glabel func_001C0640
     /* C49E4 001C4864 00000000 */  nop
   .L001C4868:
     /* C49E8 001C4868 01000224 */  addiu      $v0, $zero, 0x1
-    /* C49EC 001C486C 9C0382A3 */  sb         $v0, %gp_rel(D_0066B58C)($gp)
+    /* C49EC 001C486C 9C0382A3 */  sb         $v0, %gp_rel(bCarIsBeingCreated__8CCarCtrl)($gp)
     /* C49F0 001C4870 2D206002 */  daddu      $a0, $s3, $zero
     /* C49F4 001C4874 2D300000 */  daddu      $a2, $zero, $zero
     /* C49F8 001C4878 2D380000 */  daddu      $a3, $zero, $zero
     /* C49FC 001C487C 2D400000 */  daddu      $t0, $zero, $zero
     /* C4A00 001C4880 6C12070C */  jal        func_001C49B0
     /* C4A04 001C4884 63000924 */   addiu     $t1, $zero, 0x63
-    /* C4A08 001C4888 9C0380A3 */  sb         $zero, %gp_rel(D_0066B58C)($gp)
+    /* C4A08 001C4888 9C0380A3 */  sb         $zero, %gp_rel(bCarIsBeingCreated__8CCarCtrl)($gp)
     /* C4A0C 001C488C 00000000 */  nop
   .L001C4890:
     /* C4A10 001C4890 0C06A38F */  lw         $v1, 0x60C($sp)
@@ -4453,7 +4453,7 @@ glabel func_001C0640
     /* C4A24 001C48A4 00000000 */   nop
   .L001C48A8:
     /* C4A28 001C48A8 2D206002 */  daddu      $a0, $s3, $zero
-    /* C4A2C 001C48AC 64B1050C */  jal        func_0016C590
+    /* C4A2C 001C48AC 64B1050C */  jal        ChangeLawEnforcerState__8CVehicleFUc
     /* C4A30 001C48B0 01000524 */   addiu     $a1, $zero, 0x1
     /* C4A34 001C48B4 00000000 */  nop
   .L001C48B8:

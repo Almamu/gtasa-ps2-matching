@@ -17,10 +17,10 @@ glabel func_003CA6E0
     /* 2CA870 003CA6F0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2CA874 003CA6F4 0C002012 */  beqz       $s1, .L003CA728
     /* 2CA878 003CA6F8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2CA87C 003CA6FC 6600023C */  lui        $v0, %hi(D_0065CF10)
+    /* 2CA87C 003CA6FC 6600023C */  lui        $v0, %hi(__vt__13FxEmitterBP_c)
     /* 2CA880 003CA700 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2CA884 003CA704 10CF4224 */  addiu      $v0, $v0, %lo(D_0065CF10)
-    /* 2CA888 003CA708 74530F0C */  jal        func_003D4DD0
+    /* 2CA884 003CA704 10CF4224 */  addiu      $v0, $v0, %lo(__vt__13FxEmitterBP_c)
+    /* 2CA888 003CA708 74530F0C */  jal        __dt__10FxPrimBP_cFv
     /* 2CA88C 003CA70C 000022AE */   sw        $v0, 0x0($s1)
     /* 2CA890 003CA710 3C141000 */  dsll32     $v0, $s0, 16
     /* 2CA894 003CA714 3F140200 */  dsra32     $v0, $v0, 16

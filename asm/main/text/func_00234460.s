@@ -589,21 +589,21 @@ glabel func_00234460
     /* 134E4C 00234CCC 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
     /* 134E50 00234CD0 20FEA524 */  addiu      $a1, $a1, %lo(D_0069FE20)
     /* 134E54 00234CD4 21108200 */  addu       $v0, $a0, $v0
-    /* 134E58 00234CD8 34950A0C */  jal        func_002A54D0
+    /* 134E58 00234CD8 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 134E5C 00234CDC FEFF40A0 */   sb        $zero, -0x2($v0)
     /* 134E60 00234CE0 6A00123C */  lui        $s2, %hi(D_0069FE20)
     /* 134E64 00234CE4 20FE5226 */  addiu      $s2, $s2, %lo(D_0069FE20)
-    /* 134E68 00234CE8 70950A0C */  jal        func_002A55C0
+    /* 134E68 00234CE8 70950A0C */  jal        GxtCharStrlen__FPCc
     /* 134E6C 00234CEC 2D204002 */   daddu     $a0, $s2, $zero
     /* 134E70 00234CF0 1800422C */  sltiu      $v0, $v0, 0x18
     /* 134E74 00234CF4 08004014 */  bnez       $v0, .L00234D18
     /* 134E78 00234CF8 6A00053C */   lui       $a1, %hi(D_0069FF80)
     /* 134E7C 00234CFC ACA58427 */  addiu      $a0, $gp, %gp_rel(D_0066579C)
-    /* 134E80 00234D00 34950A0C */  jal        func_002A54D0
+    /* 134E80 00234D00 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 134E84 00234D04 80FFA524 */   addiu     $a1, $a1, %lo(D_0069FF80)
     /* 134E88 00234D08 6A00053C */  lui        $a1, %hi(D_0069FF80)
     /* 134E8C 00234D0C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 134E90 00234D10 44950A0C */  jal        func_002A5510
+    /* 134E90 00234D10 44950A0C */  jal        GxtCharStrcat__FPcPc
     /* 134E94 00234D14 80FFA524 */   addiu     $a1, $a1, %lo(D_0069FF80)
   .L00234D18:
     /* 134E98 00234D18 FFFF0226 */  addiu      $v0, $s0, -0x1
@@ -679,7 +679,7 @@ glabel func_00234460
     /* 134F9C 00234E1C 20FEA524 */  addiu      $a1, $a1, %lo(D_0069FE20)
     /* 134FA0 00234E20 21104300 */  addu       $v0, $v0, $v1
     /* 134FA4 00234E24 21102202 */  addu       $v0, $s1, $v0
-    /* 134FA8 00234E28 34950A0C */  jal        func_002A54D0
+    /* 134FA8 00234E28 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 134FAC 00234E2C 7A014424 */   addiu     $a0, $v0, 0x17A
     /* 134FB0 00234E30 71012482 */  lb         $a0, 0x171($s1)
     /* 134FB4 00234E34 6000023C */  lui        $v0, %hi(D_00601640)

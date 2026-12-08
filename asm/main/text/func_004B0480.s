@@ -17,16 +17,16 @@ glabel func_004B0480
     /* 3B0610 004B0490 2D988000 */  daddu      $s3, $a0, $zero
     /* 3B0614 004B0494 1000B17F */  sq         $s1, 0x10($sp)
     /* 3B0618 004B0498 24000424 */  addiu      $a0, $zero, 0x24
-    /* 3B061C 004B049C A4F20F0C */  jal        func_003FCA90
+    /* 3B061C 004B049C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B0620 004B04A0 0000B07F */   sq        $s0, 0x0($sp)
     /* 3B0624 004B04A4 16004010 */  beqz       $v0, .L004B0500
     /* 3B0628 004B04A8 2D904000 */   daddu     $s2, $v0, $zero
     /* 3B062C 004B04AC 1000708E */  lw         $s0, 0x10($s3)
     /* 3B0630 004B04B0 0C00718E */  lw         $s1, 0xC($s3)
-    /* 3B0634 004B04B4 D4F20F0C */  jal        func_003FCB50
+    /* 3B0634 004B04B4 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3B0638 004B04B8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3B063C 004B04BC 6600023C */  lui        $v0, %hi(D_00661FB0)
-    /* 3B0640 004B04C0 B01F4224 */  addiu      $v0, $v0, %lo(D_00661FB0)
+    /* 3B063C 004B04BC 6600023C */  lui        $v0, %hi(__vt__32CTaskComplexFollowLeaderAnyMeans)
+    /* 3B0640 004B04C0 B01F4224 */  addiu      $v0, $v0, %lo(__vt__32CTaskComplexFollowLeaderAnyMeans)
     /* 3B0644 004B04C4 000042AE */  sw         $v0, 0x0($s2)
     /* 3B0648 004B04C8 0C0051AE */  sw         $s1, 0xC($s2)
     /* 3B064C 004B04CC 100050AE */  sw         $s0, 0x10($s2)

@@ -2348,7 +2348,7 @@ glabel func_002D3F40
     /* 1D6194 002D6014 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1D6198 002D6018 6A00053C */  lui        $a1, %hi(D_0069FF80)
     /* 1D619C 002D601C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 1D61A0 002D6020 34950A0C */  jal        func_002A54D0
+    /* 1D61A0 002D6020 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1D61A4 002D6024 80FFA524 */   addiu     $a1, $a1, %lo(D_0069FF80)
     /* 1D61A8 002D6028 01002226 */  addiu      $v0, $s1, 0x1
     /* 1D61AC 002D602C 08005214 */  bne        $v0, $s2, .L002D6050

@@ -14,7 +14,7 @@ glabel func_004DF5D0
     /* 3DF754 004DF5D4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3DF758 004DF5D8 0000B07F */  sq         $s0, 0x0($sp)
     /* 3DF75C 004DF5DC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3DF760 004DF5E0 A4F20F0C */  jal        func_003FCA90
+    /* 3DF760 004DF5E0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DF764 004DF5E4 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 3DF768 004DF5E8 08004010 */  beqz       $v0, .L004DF60C
     /* 3DF76C 004DF5EC 00000000 */   nop
@@ -23,7 +23,7 @@ glabel func_004DF5D0
     /* 3DF778 004DF5F8 1000068E */  lw         $a2, 0x10($s0)
     /* 3DF77C 004DF5FC 2D204000 */  daddu      $a0, $v0, $zero
     /* 3DF780 004DF600 3C000792 */  lbu        $a3, 0x3C($s0)
-    /* 3DF784 004DF604 A47C130C */  jal        func_004DF290
+    /* 3DF784 004DF604 A47C130C */  jal        __ct__24CTaskComplexGangFollowerFP9CPedGroupP4CPedUc7CVectorf
     /* 3DF788 004DF608 20000826 */   addiu     $t0, $s0, 0x20
   .L004DF60C:
     /* 3DF78C 004DF60C 3D000592 */  lbu        $a1, 0x3D($s0)

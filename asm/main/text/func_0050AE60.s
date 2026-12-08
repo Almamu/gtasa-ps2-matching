@@ -34,7 +34,7 @@ glabel func_0050AE60
     /* 40B034 0050AEB4 1400428E */  lw         $v0, 0x14($s2)
     /* 40B038 0050AEB8 07004014 */  bnez       $v0, .L0050AED8
     /* 40B03C 0050AEBC 2D204002 */   daddu     $a0, $s2, $zero
-    /* 40B040 0050AEC0 6080090C */  jal        func_00260180
+    /* 40B040 0050AEC0 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 40B044 0050AEC4 00000000 */   nop
     /* 40B048 0050AEC8 1400458E */  lw         $a1, 0x14($s2)
     /* 40B04C 0050AECC EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -43,7 +43,7 @@ glabel func_0050AE60
   .L0050AED8:
     /* 40B058 0050AED8 1400458E */  lw         $a1, 0x14($s2)
     /* 40B05C 0050AEDC 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 40B060 0050AEE0 C440040C */  jal        func_00110310
+    /* 40B060 0050AEE0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 40B064 0050AEE4 9000A627 */   addiu     $a2, $sp, 0x90
     /* 40B068 0050AEE8 8000A1C7 */  lwc1       $f1, 0x80($sp)
     /* 40B06C 0050AEEC 8400A0C7 */  lwc1       $f0, 0x84($sp)
@@ -129,8 +129,8 @@ glabel func_0050AE60
     /* 40B198 0050B018 2A081300 */  slt        $at, $zero, $s3
     /* 40B19C 0050B01C 58002010 */  beqz       $at, .L0050B180
     /* 40B1A0 0050B020 2D900000 */   daddu     $s2, $zero, $zero
-    /* 40B1A4 0050B024 8500113C */  lui        $s1, %hi(D_00851600)
-    /* 40B1A8 0050B028 00163126 */  addiu      $s1, $s1, %lo(D_00851600)
+    /* 40B1A4 0050B024 8500113C */  lui        $s1, %hi(g_interiorMan)
+    /* 40B1A8 0050B028 00163126 */  addiu      $s1, $s1, %lo(g_interiorMan)
     /* 40B1AC 0050B02C 00000000 */  nop
   .L0050B030:
     /* 40B1B0 0050B030 0500C012 */  beqz       $s6, .L0050B048
@@ -191,13 +191,13 @@ glabel func_0050AE60
     /* 40B27C 0050B0FC B441130C */  jal        func_004D06D0
     /* 40B280 0050B100 03000724 */   addiu     $a3, $zero, 0x3
     /* 40B284 0050B104 0000048E */  lw         $a0, 0x0($s0)
-    /* 40B288 0050B108 6843060C */  jal        func_00190DA0
+    /* 40B288 0050B108 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* 40B28C 0050B10C 02000524 */   addiu     $a1, $zero, 0x2
     /* 40B290 0050B110 0000028E */  lw         $v0, 0x0($s0)
     /* 40B294 0050B114 B404448C */  lw         $a0, 0x4B4($v0)
     /* 40B298 0050B118 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* 40B29C 0050B11C 07000524 */   addiu     $a1, $zero, 0x7
-    /* 40B2A0 0050B120 A4F20F0C */  jal        func_003FCA90
+    /* 40B2A0 0050B120 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 40B2A4 0050B124 18000424 */   addiu     $a0, $zero, 0x18
     /* 40B2A8 0050B128 03004010 */  beqz       $v0, .L0050B138
     /* 40B2AC 0050B12C 2D204000 */   daddu     $a0, $v0, $zero

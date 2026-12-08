@@ -81,7 +81,7 @@ glabel func_004157E0
     /* 315A64 004158E4 00000000 */   nop
     /* 315A68 004158E8 3D009212 */  beq        $s4, $s2, .L004159E0
     /* 315A6C 004158EC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 315A70 004158F0 4858120C */  jal        func_00496120
+    /* 315A70 004158F0 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 315A74 004158F4 2D284002 */   daddu     $a1, $s2, $zero
     /* 315A78 004158F8 39004014 */  bnez       $v0, .L004159E0
     /* 315A7C 004158FC 00000000 */   nop

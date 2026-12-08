@@ -76,7 +76,7 @@ glabel func_0026E440
   .L0026E528:
     /* 16E6A8 0026E528 04008010 */  beqz       $a0, .L0026E53C
     /* 16E6AC 0026E52C 00000000 */   nop
-    /* 16E6B0 0026E530 0042040C */  jal        func_00110800
+    /* 16E6B0 0026E530 0042040C */  jal        GetFirstTexture__FP15RwTexDictionary
     /* 16E6B4 0026E534 00000000 */   nop
     /* 16E6B8 0026E538 2D184000 */  daddu      $v1, $v0, $zero
   .L0026E53C:

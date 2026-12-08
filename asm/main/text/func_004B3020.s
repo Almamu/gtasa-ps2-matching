@@ -21,7 +21,7 @@ glabel func_004B3020
   .L004B3040:
     /* 3B31C0 004B3040 01000224 */  addiu      $v0, $zero, 0x1
     /* 3B31C4 004B3044 18000424 */  addiu      $a0, $zero, 0x18
-    /* 3B31C8 004B3048 A4F20F0C */  jal        func_003FCA90
+    /* 3B31C8 004B3048 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B31CC 004B304C 010062A0 */   sb        $v0, 0x1($v1)
     /* 3B31D0 004B3050 06004010 */  beqz       $v0, .L004B306C
     /* 3B31D4 004B3054 00000000 */   nop

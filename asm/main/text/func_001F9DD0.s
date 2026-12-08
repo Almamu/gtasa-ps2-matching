@@ -27,7 +27,7 @@ glabel func_001F9DD0
     /* F9F88 001F9E08 2000B27F */  sq         $s2, 0x20($sp)
     /* F9F8C 001F9E0C 1000B17F */  sq         $s1, 0x10($sp)
     /* F9F90 001F9E10 0000B07F */  sq         $s0, 0x0($sp)
-    /* F9F94 001F9E14 440982C7 */  lwc1       $f2, %gp_rel(D_0066BB34)($gp)
+    /* F9F94 001F9E14 440982C7 */  lwc1       $f2, %gp_rel(ms_fTimeStepNonClipped__6CTimer)($gp)
     /* F9F98 001F9E18 4C0480A7 */  sh         $zero, %gp_rel(D_0066B63C)($gp)
     /* F9F9C 001F9E1C 480480A7 */  sh         $zero, %gp_rel(D_0066B638)($gp)
     /* F9FA0 001F9E20 83100346 */  div.s      $f2, $f2, $f3
@@ -332,7 +332,7 @@ glabel func_001F9DD0
   .L001FA280:
     /* FA400 001FA280 EDFF8014 */  bnez       $a0, .L001FA238
     /* FA404 001FA284 00000000 */   nop
-    /* FA408 001FA288 2808928F */  lw         $s2, %gp_rel(D_0066BA18)($gp)
+    /* FA408 001FA288 2808928F */  lw         $s2, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* FA40C 001FA28C 0800518E */  lw         $s1, 0x8($s2)
     /* FA410 001FA290 2D182002 */  daddu      $v1, $s1, $zero
     /* FA414 001FA294 1C006010 */  beqz       $v1, .L001FA308

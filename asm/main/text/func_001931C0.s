@@ -18,7 +18,7 @@ glabel func_001931C0
     /* 93354 001931D4 23104300 */  subu       $v0, $v0, $v1
     /* 93358 001931D8 80100200 */  sll        $v0, $v0, 2
     /* 9335C 001931DC 21108200 */  addu       $v0, $a0, $v0
-    /* 93360 001931E0 6868060C */  jal        func_0019A1A0
+    /* 93360 001931E0 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 93364 001931E4 E005508C */   lw        $s0, 0x5E0($v0)
     /* 93368 001931E8 2D200002 */  daddu      $a0, $s0, $zero
     /* 9336C 001931EC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc

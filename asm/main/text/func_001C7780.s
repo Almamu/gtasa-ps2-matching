@@ -626,7 +626,7 @@ glabel func_001C7780
     /* C81D0 001C8050 B404228E */  lw         $v0, 0x4B4($s1)
     /* C81D4 001C8054 D000A527 */  addiu      $a1, $sp, 0xD0
     /* C81D8 001C8058 2D300000 */  daddu      $a2, $zero, $zero
-    /* C81DC 001C805C 2CB60F0C */  jal        func_003ED8B0
+    /* C81DC 001C805C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* C81E0 001C8060 68004424 */   addiu     $a0, $v0, 0x68
     /* C81E4 001C8064 D000A427 */  addiu      $a0, $sp, 0xD0
     /* C81E8 001C8068 D0950F0C */  jal        func_003E5740
@@ -699,7 +699,7 @@ glabel func_001C7780
     /* C82E0 001C8160 B404228E */  lw         $v0, 0x4B4($s1)
     /* C82E4 001C8164 B000A527 */  addiu      $a1, $sp, 0xB0
     /* C82E8 001C8168 2D300000 */  daddu      $a2, $zero, $zero
-    /* C82EC 001C816C 2CB60F0C */  jal        func_003ED8B0
+    /* C82EC 001C816C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* C82F0 001C8170 68004424 */   addiu     $a0, $v0, 0x68
     /* C82F4 001C8174 6804848E */  lw         $a0, 0x468($s4)
     /* C82F8 001C8178 25008010 */  beqz       $a0, .L001C8210

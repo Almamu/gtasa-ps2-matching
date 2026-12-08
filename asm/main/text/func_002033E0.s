@@ -15,9 +15,9 @@ glabel func_002033E0
     /* 103568 002033E8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 10356C 002033EC 0000B07F */  sq         $s0, 0x0($sp)
     /* 103570 002033F0 2D808000 */  daddu      $s0, $a0, $zero
-    /* 103574 002033F4 7000043C */  lui        $a0, %hi(D_006FF3C0)
-    /* 103578 002033F8 B81A080C */  jal        func_00206AE0
-    /* 10357C 002033FC C0F38424 */   addiu     $a0, $a0, %lo(D_006FF3C0)
+    /* 103574 002033F4 7000043C */  lui        $a0, %hi(gIdleCam)
+    /* 103578 002033F8 B81A080C */  jal        Reset__8CIdleCamFb
+    /* 10357C 002033FC C0F38424 */   addiu     $a0, $a0, %lo(gIdleCam)
     /* 103580 00203400 442E080C */  jal        func_0020B910
     /* 103584 00203404 2D200002 */   daddu     $a0, $s0, $zero
     /* 103588 00203408 04000424 */  addiu      $a0, $zero, 0x4

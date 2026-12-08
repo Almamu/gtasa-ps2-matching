@@ -30,7 +30,7 @@ glabel func_0044B540
     /* 34B6FC 0044B57C 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 34B700 0044B580 B42D110C */  jal        ComputeDetourTarget__25CTaskComplexWalkRoundFireFRC4CPedR7CVector
     /* 34B704 0044B584 340000E6 */   swc1      $f0, 0x34($s0)
-    /* 34B708 0044B588 A4F20F0C */  jal        func_003FCA90
+    /* 34B708 0044B588 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34B70C 0044B58C 30000424 */   addiu     $a0, $zero, 0x30
     /* 34B710 0044B590 09004010 */  beqz       $v0, .L0044B5B8
     /* 34B714 0044B594 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
@@ -39,7 +39,7 @@ glabel func_0044B540
     /* 34B720 0044B5A0 2D204000 */  daddu      $a0, $v0, $zero
     /* 34B724 0044B5A4 2000A627 */  addiu      $a2, $sp, 0x20
     /* 34B728 0044B5A8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 34B72C 0044B5AC 8C3E110C */  jal        func_0044FA30
+    /* 34B72C 0044B5AC 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 34B730 0044B5B0 2D400000 */   daddu     $t0, $zero, $zero
     /* 34B734 0044B5B4 00000000 */  nop
   .L0044B5B8:

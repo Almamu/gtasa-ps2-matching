@@ -14,7 +14,7 @@ glabel func_003D76B0
     /* 2D7834 003D76B4 2000BFFF */  sd         $ra, 0x20($sp)
     /* 2D7838 003D76B8 1000B17F */  sq         $s1, 0x10($sp)
     /* 2D783C 003D76BC 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2D7840 003D76C0 F4128293 */  lbu        $v0, %gp_rel(D_0066C4E4)($gp)
+    /* 2D7840 003D76C0 F4128293 */  lbu        $v0, %gp_rel(m_bCreateDamagedVersion__22CDamageAtomicModelInfo)($gp)
     /* 2D7844 003D76C4 10004010 */  beqz       $v0, .L003D7708
     /* 2D7848 003D76C8 2D888000 */   daddu     $s1, $a0, $zero
     /* 2D784C 003D76CC 2000248E */  lw         $a0, 0x20($s1)
@@ -25,7 +25,7 @@ glabel func_003D76B0
   .L003D76E0:
     /* 2D7860 003D76E0 24E60D0C */  jal        RpAtomicClone
     /* 2D7864 003D76E4 00000000 */   nop
-    /* 2D7868 003D76E8 78FE0C0C */  jal        func_0033F9E0
+    /* 2D7868 003D76E8 78FE0C0C */  jal        RwFrameCreate
     /* 2D786C 003D76EC 2D804000 */   daddu     $s0, $v0, $zero
     /* 2D7870 003D76F0 2D284000 */  daddu      $a1, $v0, $zero
     /* 2D7874 003D76F4 D0E40D0C */  jal        RpAtomicSetFrame
@@ -45,7 +45,7 @@ glabel func_003D76B0
     /* 2D78A4 003D7724 00000000 */   nop
     /* 2D78A8 003D7728 24E60D0C */  jal        RpAtomicClone
     /* 2D78AC 003D772C 1C00248E */   lw        $a0, 0x1C($s1)
-    /* 2D78B0 003D7730 78FE0C0C */  jal        func_0033F9E0
+    /* 2D78B0 003D7730 78FE0C0C */  jal        RwFrameCreate
     /* 2D78B4 003D7734 2D804000 */   daddu     $s0, $v0, $zero
     /* 2D78B8 003D7738 2D284000 */  daddu      $a1, $v0, $zero
     /* 2D78BC 003D773C D0E40D0C */  jal        RpAtomicSetFrame

@@ -24,14 +24,14 @@ glabel func_003BE020
     /* 2BE1CC 003BE04C 6600023C */  lui        $v0, %hi(D_0065EAA0)
     /* 2BE1D0 003BE050 2D280000 */  daddu      $a1, $zero, $zero
     /* 2BE1D4 003BE054 A0EA4224 */  addiu      $v0, $v0, %lo(D_0065EAA0)
-    /* 2BE1D8 003BE058 8CF30F0C */  jal        func_003FCE30
+    /* 2BE1D8 003BE058 8CF30F0C */  jal        __dt__15CTaskSimpleAnimFv
     /* 2BE1DC 003BE05C 000022AE */   sw        $v0, 0x0($s1)
   .L003BE060:
     /* 2BE1E0 003BE060 3C141000 */  dsll32     $v0, $s0, 16
     /* 2BE1E4 003BE064 3F140200 */  dsra32     $v0, $v0, 16
     /* 2BE1E8 003BE068 03004018 */  blez       $v0, .L003BE078
     /* 2BE1EC 003BE06C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2BE1F0 003BE070 A8F20F0C */  jal        func_003FCAA0
+    /* 2BE1F0 003BE070 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 2BE1F4 003BE074 00000000 */   nop
   .L003BE078:
     /* 2BE1F8 003BE078 2D102002 */  daddu      $v0, $s1, $zero

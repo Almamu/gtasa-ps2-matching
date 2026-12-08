@@ -24,7 +24,7 @@ glabel func_0088F530
     /* 1BDC 0088F55C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1BE0 0088F560 05000216 */  bne        $s0, $v0, .L0088F578
     /* 1BE4 0088F564 18F78427 */   addiu     $a0, $gp, %gp_rel(D_0066A908)
-    /* 1BE8 0088F568 90030C0C */  jal        func_00300E40
+    /* 1BE8 0088F568 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* 1BEC 0088F56C 00000000 */   nop
     /* 1BF0 0088F570 2D804000 */  daddu      $s0, $v0, $zero
     /* 1BF4 0088F574 00000000 */  nop
@@ -64,7 +64,7 @@ glabel func_0088F530
     /* 1C78 0088F5F8 F000A427 */   addiu     $a0, $sp, 0xF0
     /* 1C7C 0088F5FC 040022AE */  sw         $v0, 0x4($s1)
     /* 1C80 0088F600 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1C84 0088F604 10410A0C */  jal        func_00290440
+    /* 1C84 0088F604 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 1C88 0088F608 D000A527 */   addiu     $a1, $sp, 0xD0
     /* 1C8C 0088F60C 640F838F */  lw         $v1, 0xF64($gp) /* Failed to symbolize address 0x0066C154 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1C90 0088F610 3C241000 */  dsll32     $a0, $s0, 16

@@ -122,7 +122,7 @@ glabel func_003A1CE0
     /* 2A1FF4 003A1E74 09F82003 */  jalr       $t9
     /* 2A1FF8 003A1E78 8800A627 */   addiu     $a2, $sp, 0x88
     /* 2A1FFC 003A1E7C 380074C6 */  lwc1       $f20, 0x38($s3)
-    /* 2A2000 003A1E80 A4F20F0C */  jal        func_003FCA90
+    /* 2A2000 003A1E80 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2A2004 003A1E84 2C000424 */   addiu     $a0, $zero, 0x2C
     /* 2A2008 003A1E88 09004010 */  beqz       $v0, .L003A1EB0
     /* 2A200C 003A1E8C 00000000 */   nop
@@ -132,7 +132,7 @@ glabel func_003A1CE0
     /* 2A201C 003A1E9C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2A2020 003A1EA0 2D286002 */  daddu      $a1, $s3, $zero
     /* 2A2024 003A1EA4 7000A627 */  addiu      $a2, $sp, 0x70
-    /* 2A2028 003A1EA8 FC68110C */  jal        func_0045A3F0
+    /* 2A2028 003A1EA8 FC68110C */  jal        __ct__25CTaskComplexGoToAttractorFP13CPedAttractorRC7CVectorffii
     /* 2A202C 003A1EAC 04000824 */   addiu     $t0, $zero, 0x4
   .L003A1EB0:
     /* 2A2030 003A1EB0 2D288002 */  daddu      $a1, $s4, $zero

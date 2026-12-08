@@ -84,7 +84,7 @@ glabel func_002A9B50
     /* 1A9DE0 002A9C60 4B984224 */  addiu      $v0, $v0, %lo(D_0070984B)
     /* 1A9DE4 002A9C64 21104500 */  addu       $v0, $v0, $a1
     /* 1A9DE8 002A9C68 00005090 */  lbu        $s0, 0x0($v0)
-    /* 1A9DEC 002A9C6C 44630B0C */  jal        func_002D8D10
+    /* 1A9DEC 002A9C6C 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 1A9DF0 002A9C70 0A000424 */   addiu     $a0, $zero, 0xA
     /* 1A9DF4 002A9C74 DA42023C */  lui        $v0, (0x42DA0000 >> 16)
     /* 1A9DF8 002A9C78 00108244 */  mtc1       $v0, $f2

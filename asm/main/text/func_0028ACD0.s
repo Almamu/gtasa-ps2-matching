@@ -18,12 +18,12 @@ glabel SetClump__15CClumpModelInfoFP7RpClump
     /* 18AE64 0028ACE4 1C00848C */  lw         $a0, 0x1C($a0)
     /* 18AE68 0028ACE8 13008010 */  beqz       $a0, .L0028AD38
     /* 18AE6C 0028ACEC 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 18AE70 0028ACF0 D041040C */  jal        func_00110740
+    /* 18AE70 0028ACF0 D041040C */  jal        Get2DEffectAtomic__FP7RpClump
     /* 18AE74 0028ACF4 00000000 */   nop
     /* 18AE78 0028ACF8 0F004010 */  beqz       $v0, .L0028AD38
     /* 18AE7C 0028ACFC 00000000 */   nop
     /* 18AE80 0028AD00 1800438C */  lw         $v1, 0x18($v0)
-    /* 18AE84 0028AD04 AC13828F */  lw         $v0, %gp_rel(D_0066C59C)($gp)
+    /* 18AE84 0028AD04 AC13828F */  lw         $v0, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 18AE88 0028AD08 21106200 */  addu       $v0, $v1, $v0
     /* 18AE8C 0028AD0C 0000428C */  lw         $v0, 0x0($v0)
     /* 18AE90 0028AD10 03004010 */  beqz       $v0, .L0028AD20
@@ -43,12 +43,12 @@ glabel SetClump__15CClumpModelInfoFP7RpClump
     /* 18AEBC 0028AD3C 1C00248E */  lw         $a0, 0x1C($s1)
     /* 18AEC0 0028AD40 13008010 */  beqz       $a0, .L0028AD90
     /* 18AEC4 0028AD44 00000000 */   nop
-    /* 18AEC8 0028AD48 D041040C */  jal        func_00110740
+    /* 18AEC8 0028AD48 D041040C */  jal        Get2DEffectAtomic__FP7RpClump
     /* 18AECC 0028AD4C 00000000 */   nop
     /* 18AED0 0028AD50 0F004010 */  beqz       $v0, .L0028AD90
     /* 18AED4 0028AD54 00000000 */   nop
     /* 18AED8 0028AD58 1800438C */  lw         $v1, 0x18($v0)
-    /* 18AEDC 0028AD5C AC13828F */  lw         $v0, %gp_rel(D_0066C59C)($gp)
+    /* 18AEDC 0028AD5C AC13828F */  lw         $v0, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 18AEE0 0028AD60 21106200 */  addu       $v0, $v1, $v0
     /* 18AEE4 0028AD64 0000428C */  lw         $v0, 0x0($v0)
     /* 18AEE8 0028AD68 03004010 */  beqz       $v0, .L0028AD78
@@ -67,7 +67,7 @@ glabel SetClump__15CClumpModelInfoFP7RpClump
     /* 18AF10 0028AD90 1C00248E */  lw         $a0, 0x1C($s1)
     /* 18AF14 0028AD94 24480A0C */  jal        func_00292090
     /* 18AF18 0028AD98 2D282002 */   daddu     $a1, $s1, $zero
-    /* 18AF1C 0028AD9C 2C410A0C */  jal        func_002904B0
+    /* 18AF1C 0028AD9C 2C410A0C */  jal        AddTexDictionaryRef__14CBaseModelInfoFv
     /* 18AF20 0028ADA0 2D202002 */   daddu     $a0, $s1, $zero
     /* 18AF24 0028ADA4 0000398E */  lw         $t9, 0x0($s1)
     /* 18AF28 0028ADA8 4000398F */  lw         $t9, 0x40($t9)
@@ -124,7 +124,7 @@ glabel SetClump__15CClumpModelInfoFP7RpClump
     /* 18AFE4 0028AE64 5C00628C */  lw         $v0, 0x5C($v1)
     /* 18AFE8 0028AE68 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 18AFEC 0028AE6C 02000146 */  mul.s      $f0, $f0, $f1
-    /* 18AFF0 0028AE70 6443040C */  jal        func_00110D90
+    /* 18AFF0 0028AE70 6443040C */  jal        GetAnimHierarchyFromClump__FP7RpClump
     /* 18AFF4 0028AE74 100040E4 */   swc1      $f0, 0x10($v0)
     /* 18AFF8 0028AE78 2D200002 */  daddu      $a0, $s0, $zero
     /* 18AFFC 0028AE7C 2900053C */  lui        $a1, %hi(func_0028ABF0)

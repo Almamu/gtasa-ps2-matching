@@ -228,7 +228,7 @@ glabel func_0015E070
     /* 5E4F0 0015E370 00000000 */   nop
     /* 5E4F4 0015E374 2D204000 */  daddu      $a0, $v0, $zero
     /* 5E4F8 0015E378 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 5E4FC 0015E37C 2CB60F0C */  jal        func_003ED8B0
+    /* 5E4FC 0015E37C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 5E500 0015E380 2D300000 */   daddu     $a2, $zero, $zero
     /* 5E504 0015E384 6000A427 */  addiu      $a0, $sp, 0x60
     /* 5E508 0015E388 C4AE0F0C */  jal        func_003EBB10

@@ -119,7 +119,7 @@ glabel func_001CB760
     /* CBA60 001CB8E0 1400628E */  lw         $v0, 0x14($s3)
     /* CBA64 001CB8E4 06004014 */  bnez       $v0, .L001CB900
     /* CBA68 001CB8E8 00000000 */   nop
-    /* CBA6C 001CB8EC 6080090C */  jal        func_00260180
+    /* CBA6C 001CB8EC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* CBA70 001CB8F0 2D206002 */   daddu     $a0, $s3, $zero
     /* CBA74 001CB8F4 1400658E */  lw         $a1, 0x14($s3)
     /* CBA78 001CB8F8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -128,7 +128,7 @@ glabel func_001CB760
     /* CBA80 001CB900 1400628E */  lw         $v0, 0x14($s3)
     /* CBA84 001CB904 06004014 */  bnez       $v0, .L001CB920
     /* CBA88 001CB908 10005424 */   addiu     $s4, $v0, 0x10
-    /* CBA8C 001CB90C 6080090C */  jal        func_00260180
+    /* CBA8C 001CB90C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* CBA90 001CB910 2D206002 */   daddu     $a0, $s3, $zero
     /* CBA94 001CB914 1400658E */  lw         $a1, 0x14($s3)
     /* CBA98 001CB918 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -147,7 +147,7 @@ glabel func_001CB760
     /* CBAC8 001CB948 1400628E */  lw         $v0, 0x14($s3)
     /* CBACC 001CB94C 06004014 */  bnez       $v0, .L001CB968
     /* CBAD0 001CB950 00000000 */   nop
-    /* CBAD4 001CB954 6080090C */  jal        func_00260180
+    /* CBAD4 001CB954 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* CBAD8 001CB958 2D206002 */   daddu     $a0, $s3, $zero
     /* CBADC 001CB95C 1400658E */  lw         $a1, 0x14($s3)
     /* CBAE0 001CB960 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -156,7 +156,7 @@ glabel func_001CB760
     /* CBAE8 001CB968 1400628E */  lw         $v0, 0x14($s3)
     /* CBAEC 001CB96C 06004014 */  bnez       $v0, .L001CB988
     /* CBAF0 001CB970 10005424 */   addiu     $s4, $v0, 0x10
-    /* CBAF4 001CB974 6080090C */  jal        func_00260180
+    /* CBAF4 001CB974 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* CBAF8 001CB978 2D206002 */   daddu     $a0, $s3, $zero
     /* CBAFC 001CB97C 1400658E */  lw         $a1, 0x14($s3)
     /* CBB00 001CB980 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

@@ -30,17 +30,17 @@ glabel func_008A1870
     /* 13F34 008A18B4 980082A4 */  sh         $v0, 0x98($a0)
     /* 13F38 008A18B8 9C0080AC */  sw         $zero, 0x9C($a0)
     /* 13F3C 008A18BC 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 13F40 008A18C0 905F150C */  jal        func_00557E40
+    /* 13F40 008A18C0 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 13F44 008A18C4 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 13F48 008A18C8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 13F4C 008A18CC 3B000524 */  addiu      $a1, $zero, 0x3B
     /* 13F50 008A18D0 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 13F54 008A18D4 905F150C */  jal        func_00557E40
+    /* 13F54 008A18D4 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 13F58 008A18D8 01000624 */   addiu     $a2, $zero, 0x1
     /* 13F5C 008A18DC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 13F60 008A18E0 1C000524 */  addiu      $a1, $zero, 0x1C
     /* 13F64 008A18E4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 13F68 008A18E8 905F150C */  jal        func_00557E40
+    /* 13F68 008A18E8 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 13F6C 008A18EC 2B000624 */   addiu     $a2, $zero, 0x2B
     /* 13F70 008A18F0 2D200000 */  daddu      $a0, $zero, $zero
     /* 13F74 008A18F4 2C65150C */  jal        GetRandomNumberInRange__15CAEAudioUtilityFii
@@ -52,7 +52,7 @@ glabel func_008A1870
     /* 13F8C 008A190C 52000524 */  addiu      $a1, $zero, 0x52
     /* 13F90 008A1910 03000724 */  addiu      $a3, $zero, 0x3
     /* 13F94 008A1914 40100200 */  sll        $v0, $v0, 1
-    /* 13F98 008A1918 0460150C */  jal        func_00558010
+    /* 13F98 008A1918 0460150C */  jal        LoadSound__16CAEAudioHardwareFUsUss
     /* 13F9C 008A191C FFFF4630 */   andi      $a2, $v0, 0xFFFF
     /* 13FA0 008A1920 7D000282 */  lb         $v0, 0x7D($s0)
     /* 13FA4 008A1924 8700043C */  lui        $a0, %hi(AEAudioHardware)
@@ -61,7 +61,7 @@ glabel func_008A1870
     /* 13FB0 008A1930 06000724 */  addiu      $a3, $zero, 0x6
     /* 13FB4 008A1934 40100200 */  sll        $v0, $v0, 1
     /* 13FB8 008A1938 01004224 */  addiu      $v0, $v0, 0x1
-    /* 13FBC 008A193C 0460150C */  jal        func_00558010
+    /* 13FBC 008A193C 0460150C */  jal        LoadSound__16CAEAudioHardwareFUsUss
     /* 13FC0 008A1940 FFFF4630 */   andi      $a2, $v0, 0xFFFF
     /* 13FC4 008A1944 1000BFDF */  ld         $ra, 0x10($sp)
     /* 13FC8 008A1948 0000B07B */  lq         $s0, 0x0($sp)

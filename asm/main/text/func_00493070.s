@@ -57,17 +57,17 @@ glabel ComputeResponseNewGangMember__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
   .L00493108:
     /* 393288 00493108 4F006010 */  beqz       $v1, .L00493248
     /* 39328C 0049310C 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 393290 00493110 307C100C */  jal        func_0041F0C0
+    /* 393290 00493110 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 393294 00493114 00000000 */   nop
-    /* 393298 00493118 A4F20F0C */  jal        func_003FCA90
+    /* 393298 00493118 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 39329C 0049311C 14000424 */   addiu     $a0, $zero, 0x14
     /* 3932A0 00493120 0B004010 */  beqz       $v0, .L00493150
     /* 3932A4 00493124 2D984000 */   daddu     $s3, $v0, $zero
-    /* 3932A8 00493128 D4F20F0C */  jal        func_003FCB50
+    /* 3932A8 00493128 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3932AC 0049312C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3932B0 00493130 6600033C */  lui        $v1, %hi(D_0065FFD0)
+    /* 3932B0 00493130 6600033C */  lui        $v1, %hi(__vt__23CTaskComplexLeaveAnyCar)
     /* 3932B4 00493134 01000224 */  addiu      $v0, $zero, 0x1
-    /* 3932B8 00493138 D0FF6324 */  addiu      $v1, $v1, %lo(D_0065FFD0)
+    /* 3932B8 00493138 D0FF6324 */  addiu      $v1, $v1, %lo(__vt__23CTaskComplexLeaveAnyCar)
     /* 3932BC 0049313C 000063AE */  sw         $v1, 0x0($s3)
     /* 3932C0 00493140 0C0060AE */  sw         $zero, 0xC($s3)
     /* 3932C4 00493144 100060A2 */  sb         $zero, 0x10($s3)
@@ -77,11 +77,11 @@ glabel ComputeResponseNewGangMember__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 3932D0 00493150 2D286002 */  daddu      $a1, $s3, $zero
     /* 3932D4 00493154 F07C100C */  jal        func_0041F3C0
     /* 3932D8 00493158 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 3932DC 0049315C A4F20F0C */  jal        func_003FCA90
+    /* 3932DC 0049315C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3932E0 00493160 14000424 */   addiu     $a0, $zero, 0x14
     /* 3932E4 00493164 04004010 */  beqz       $v0, .L00493178
     /* 3932E8 00493168 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3932EC 0049316C 3099130C */  jal        func_004E64C0
+    /* 3932EC 0049316C 3099130C */  jal        __ct__27CTaskComplexGangJoinRespondFUc
     /* 3932F0 00493170 01000524 */   addiu     $a1, $zero, 0x1
     /* 3932F4 00493174 00000000 */  nop
   .L00493178:
@@ -93,7 +93,7 @@ glabel ComputeResponseNewGangMember__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 39330C 0049318C 2D200000 */   daddu     $a0, $zero, $zero
     /* 393310 00493190 17002216 */  bne        $s1, $v0, .L004931F0
     /* 393314 00493194 30000424 */   addiu     $a0, $zero, 0x30
-    /* 393318 00493198 A4F20F0C */  jal        func_003FCA90
+    /* 393318 00493198 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 39331C 0049319C 00000000 */   nop
     /* 393320 004931A0 0F004010 */  beqz       $v0, .L004931E0
     /* 393324 004931A4 2D884000 */   daddu     $s1, $v0, $zero
@@ -109,7 +109,7 @@ glabel ComputeResponseNewGangMember__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 393348 004931C8 00608244 */  mtc1       $v0, $f12
     /* 39334C 004931CC 06000524 */  addiu      $a1, $zero, 0x6
     /* 393350 004931D0 01000724 */  addiu      $a3, $zero, 0x1
-    /* 393354 004931D4 8C3E110C */  jal        func_0044FA30
+    /* 393354 004931D4 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 393358 004931D8 2D400000 */   daddu     $t0, $zero, $zero
     /* 39335C 004931DC 2D884000 */  daddu      $s1, $v0, $zero
   .L004931E0:
@@ -118,11 +118,11 @@ glabel ComputeResponseNewGangMember__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 393368 004931E8 5000A427 */   addiu     $a0, $sp, 0x50
     /* 39336C 004931EC 00000000 */  nop
   .L004931F0:
-    /* 393370 004931F0 ACF20F0C */  jal        func_003FCAB0
+    /* 393370 004931F0 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 393374 004931F4 9800A427 */   addiu     $a0, $sp, 0x98
-    /* 393378 004931F8 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 393378 004931F8 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 39337C 004931FC 2D284002 */  daddu      $a1, $s2, $zero
-    /* 393380 00493200 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 393380 00493200 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 393384 00493204 2D200002 */  daddu      $a0, $s0, $zero
     /* 393388 00493208 9800A2AF */  sw         $v0, 0x98($sp)
     /* 39338C 0049320C 0C000726 */  addiu      $a3, $s0, 0xC
@@ -130,14 +130,14 @@ glabel ComputeResponseNewGangMember__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 393394 00493214 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 393398 00493218 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 39339C 0049321C 2D480000 */   daddu     $t1, $zero, $zero
-    /* 3933A0 00493220 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 3933A0 00493220 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 3933A4 00493224 9800A427 */  addiu      $a0, $sp, 0x98
-    /* 3933A8 00493228 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 3933A8 00493228 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 3933AC 0049322C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3933B0 00493230 B8F20F0C */  jal        func_003FCAE0
+    /* 3933B0 00493230 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 3933B4 00493234 9800A2AF */   sw        $v0, 0x98($sp)
     /* 3933B8 00493238 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 3933BC 0049323C 4C7C100C */  jal        func_0041F130
+    /* 3933BC 0049323C 4C7C100C */  jal        __dt__20CTaskComplexSequenceFv
     /* 3933C0 00493240 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3933C4 00493244 00000000 */  nop
   .L00493248:

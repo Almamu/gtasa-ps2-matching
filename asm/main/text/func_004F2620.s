@@ -30,10 +30,10 @@ glabel func_004F2620
     /* 3F27E0 004F2660 07000624 */   addiu     $a2, $zero, 0x7
     /* 3F27E4 004F2664 08004014 */  bnez       $v0, .L004F2688
     /* 3F27E8 004F2668 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3F27EC 004F266C 204C150C */  jal        func_00553080
+    /* 3F27EC 004F266C 204C150C */  jal        strtok
     /* 3F27F0 004F2670 2D282002 */   daddu     $a1, $s1, $zero
     /* 3F27F4 004F2674 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3F27F8 004F2678 204C150C */  jal        func_00553080
+    /* 3F27F8 004F2678 204C150C */  jal        strtok
     /* 3F27FC 004F267C 2D200000 */   daddu     $a0, $zero, $zero
     /* 3F2800 004F2680 16000010 */  b          .L004F26DC
     /* 3F2804 004F2684 3000BFDF */   ld        $ra, 0x30($sp)
@@ -55,7 +55,7 @@ glabel func_004F2620
   .L004F26C0:
     /* 3F2840 004F26C0 2D204002 */  daddu      $a0, $s2, $zero
   .L004F26C4:
-    /* 3F2844 004F26C4 641C0F0C */  jal        func_003C7190
+    /* 3F2844 004F26C4 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 3F2848 004F26C8 00000000 */   nop
     /* 3F284C 004F26CC DCFF4014 */  bnez       $v0, .L004F2640
     /* 3F2850 004F26D0 2D804000 */   daddu     $s0, $v0, $zero

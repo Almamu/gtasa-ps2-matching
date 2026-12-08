@@ -51,7 +51,7 @@ glabel func_002ADF50
     /* 1AE164 002ADFE4 9030A524 */  addiu      $a1, $a1, %lo(D_007C3090)
     /* 1AE168 002ADFE8 00010624 */  addiu      $a2, $zero, 0x100
     /* 1AE16C 002ADFEC 280B80AF */  sw         $zero, %gp_rel(D_0066BD18)($gp)
-    /* 1AE170 002ADFF0 E82B060C */  jal        func_0018AFA0
+    /* 1AE170 002ADFF0 E82B060C */  jal        GxtStringCopy__9CMessagesFPcPcUs
     /* 1AE174 002ADFF4 2C0B80AF */   sw        $zero, %gp_rel(D_0066BD1C)($gp)
     /* 1AE178 002ADFF8 50A30A0C */  jal        SetOrientation__5CFontFUc
     /* 1AE17C 002ADFFC 01000424 */   addiu     $a0, $zero, 0x1
@@ -112,7 +112,7 @@ glabel func_002ADF50
     /* 1AE244 002AE0C4 7C00053C */  lui        $a1, %hi(D_007C3090)
     /* 1AE248 002AE0C8 90318424 */  addiu      $a0, $a0, %lo(D_007C3190)
     /* 1AE24C 002AE0CC 9030A524 */  addiu      $a1, $a1, %lo(D_007C3090)
-    /* 1AE250 002AE0D0 E82B060C */  jal        func_0018AFA0
+    /* 1AE250 002AE0D0 E82B060C */  jal        GxtStringCopy__9CMessagesFPcPcUs
     /* 1AE254 002AE0D4 00010624 */   addiu     $a2, $zero, 0x100
   .L002AE0D8:
     /* 1AE258 002AE0D8 300B848F */  lw         $a0, %gp_rel(D_0066BD20)($gp)
@@ -282,7 +282,7 @@ glabel func_002ADF50
     /* 1AE4B8 002AE338 90328424 */  addiu      $a0, $a0, %lo(D_007C3290)
     /* 1AE4BC 002AE33C 9031A524 */  addiu      $a1, $a1, %lo(D_007C3190)
     /* 1AE4C0 002AE340 00010624 */  addiu      $a2, $zero, 0x100
-    /* 1AE4C4 002AE344 E82B060C */  jal        func_0018AFA0
+    /* 1AE4C4 002AE344 E82B060C */  jal        GxtStringCopy__9CMessagesFPcPcUs
     /* 1AE4C8 002AE348 2C0B80AF */   sw        $zero, %gp_rel(D_0066BD1C)($gp)
   .L002AE34C:
     /* 1AE4CC 002AE34C 2C0B82C7 */  lwc1       $f2, %gp_rel(D_0066BD1C)($gp)
@@ -621,7 +621,7 @@ glabel func_002ADF50
     /* 1AE9A4 002AE824 40030146 */   add.s     $f13, $f0, $f1
     /* 1AE9A8 002AE828 6A00053C */  lui        $a1, %hi(D_0069FE20)
     /* 1AE9AC 002AE82C E0BC8427 */  addiu      $a0, $gp, %gp_rel(D_00666ED0)
-    /* 1AE9B0 002AE830 34950A0C */  jal        func_002A54D0
+    /* 1AE9B0 002AE830 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1AE9B4 002AE834 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 1AE9B8 002AE838 380B8497 */  lhu        $a0, %gp_rel(D_0066BD28)($gp)
     /* 1AE9BC 002AE83C 50010224 */  addiu      $v0, $zero, 0x150

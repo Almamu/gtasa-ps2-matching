@@ -38,7 +38,7 @@ glabel func_001F0500
     /* F06D8 001F0558 1000E128 */  slti       $at, $a3, 0x10
     /* F06DC 001F055C 04002010 */  beqz       $at, .L001F0570
     /* F06E0 001F0560 2D20E000 */   daddu     $a0, $a3, $zero
-    /* F06E4 001F0564 60C1070C */  jal        func_001F0580
+    /* F06E4 001F0564 60C1070C */  jal        StopPlaybackWithIndex__17CVehicleRecordingFi
     /* F06E8 001F0568 00000000 */   nop
     /* F06EC 001F056C 00000000 */  nop
   .L001F0570:

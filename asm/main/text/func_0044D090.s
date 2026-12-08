@@ -19,12 +19,12 @@ glabel func_0044D090
     /* 34D228 0044D0A8 2D888000 */  daddu      $s1, $a0, $zero
     /* 34D22C 0044D0AC 2D80C000 */  daddu      $s0, $a2, $zero
     /* 34D230 0044D0B0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 34D234 0044D0B4 AC77060C */  jal        func_0019DEB0
+    /* 34D234 0044D0B4 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 34D238 0044D0B8 29000624 */   addiu     $a2, $zero, 0x29
     /* 34D23C 0044D0BC 2D200002 */  daddu      $a0, $s0, $zero
     /* 34D240 0044D0C0 3000A527 */  addiu      $a1, $sp, 0x30
     /* 34D244 0044D0C4 33000624 */  addiu      $a2, $zero, 0x33
-    /* 34D248 0044D0C8 AC77060C */  jal        func_0019DEB0
+    /* 34D248 0044D0C8 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 34D24C 0044D0CC 2D380000 */   daddu     $a3, $zero, $zero
     /* 34D250 0044D0D0 4000A1C7 */  lwc1       $f1, 0x40($sp)
     /* 34D254 0044D0D4 003F033C */  lui        $v1, (0x3F000000 >> 16)

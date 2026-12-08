@@ -10,7 +10,7 @@
 nonmatching func_0045A180, 0x8
 
 glabel func_0045A180
-    /* 35A300 0045A180 6C581108 */  j          func_004561B0
+    /* 35A300 0045A180 6C581108 */  j          CreateFirstSubTask__18CTaskComplexWanderFP4CPed
     /* 35A304 0045A184 00000000 */   nop
 endlabel func_0045A180
     /* 35A308 0045A188 00000000 */  nop

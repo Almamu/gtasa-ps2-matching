@@ -71,7 +71,7 @@ glabel func_002F6B60
   .L002F6C40:
     /* 1F6DC0 002F6C40 24E60D0C */  jal        RpAtomicClone
     /* 1F6DC4 002F6C44 BC00A48F */   lw        $a0, 0xBC($sp)
-    /* 1F6DC8 002F6C48 78FE0C0C */  jal        func_0033F9E0
+    /* 1F6DC8 002F6C48 78FE0C0C */  jal        RwFrameCreate
     /* 1F6DCC 002F6C4C 2D884000 */   daddu     $s1, $v0, $zero
     /* 1F6DD0 002F6C50 2D284000 */  daddu      $a1, $v0, $zero
     /* 1F6DD4 002F6C54 D0E40D0C */  jal        RpAtomicSetFrame
@@ -88,7 +88,7 @@ glabel func_002F6B60
     /* 1F6E00 002F6C80 400091AE */  sw         $s1, 0x40($s4)
     /* 1F6E04 002F6C84 4000828E */  lw         $v0, 0x40($s4)
     /* 1F6E08 002F6C88 0400428C */  lw         $v0, 0x4($v0)
-    /* 1F6E0C 002F6C8C 043B040C */  jal        func_0010EC10
+    /* 1F6E0C 002F6C8C 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 1F6E10 002F6C90 10004524 */   addiu     $a1, $v0, 0x10
     /* 1F6E14 002F6C94 2000038E */  lw         $v1, 0x20($s0)
     /* 1F6E18 002F6C98 7F47023C */  lui        $v0, (0x477FFF00 >> 16)

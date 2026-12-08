@@ -55,8 +55,8 @@ glabel func_001F0A50
     /* F0C6C 001F0AEC 01000230 */  andi       $v0, $zero, 0x1
     /* F0C70 001F0AF0 0000458E */  lw         $a1, 0x0($s2)
     /* F0C74 001F0AF4 80200200 */  sll        $a0, $v0, 2
-    /* F0C78 001F0AF8 6B00023C */  lui        $v0, %hi(D_006AA5D0)
-    /* F0C7C 001F0AFC D0A54224 */  addiu      $v0, $v0, %lo(D_006AA5D0)
+    /* F0C78 001F0AF8 6B00023C */  lui        $v0, %hi(PlaybackBufferSize__17CVehicleRecording)
+    /* F0C7C 001F0AFC D0A54224 */  addiu      $v0, $v0, %lo(PlaybackBufferSize__17CVehicleRecording)
     /* F0C80 001F0B00 21805300 */  addu       $s0, $v0, $s3
     /* F0C84 001F0B04 6B00023C */  lui        $v0, %hi(pPlaybackBuffer__17CVehicleRecording)
     /* F0C88 001F0B08 50A54224 */  addiu      $v0, $v0, %lo(pPlaybackBuffer__17CVehicleRecording)
@@ -84,9 +84,9 @@ glabel func_001F0A50
     /* F0CE0 001F0B60 000000AE */  sw         $zero, 0x0($s0)
     /* F0CE4 001F0B64 000060A0 */  sb         $zero, 0x0($v1)
     /* F0CE8 001F0B68 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* F0CEC 001F0B6C 6B00033C */  lui        $v1, %hi(D_006AA6D0)
+    /* F0CEC 001F0B6C 6B00033C */  lui        $v1, %hi(PlayBackStreamingIndex__17CVehicleRecording)
     /* F0CF0 001F0B70 2C04A4A2 */  sb         $a0, 0x42C($s5)
-    /* F0CF4 001F0B74 D0A66324 */  addiu      $v1, $v1, %lo(D_006AA6D0)
+    /* F0CF4 001F0B74 D0A66324 */  addiu      $v1, $v1, %lo(PlayBackStreamingIndex__17CVehicleRecording)
     /* F0CF8 001F0B78 21187300 */  addu       $v1, $v1, $s3
     /* F0CFC 001F0B7C 0000708C */  lw         $s0, 0x0($v1)
     /* F0D00 001F0B80 6B00033C */  lui        $v1, %hi(D_006AA71C)
@@ -105,7 +105,7 @@ glabel func_001F0A50
     /* F0D34 001F0BB4 E001040C */  jal        Free__10CMemoryMgrFPv
     /* F0D38 001F0BB8 0000248E */   lw        $a0, 0x0($s1)
     /* F0D3C 001F0BBC F54B0426 */  addiu      $a0, $s0, 0x4BF5
-    /* F0D40 001F0BC0 4C060B0C */  jal        func_002C1930
+    /* F0D40 001F0BC0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* F0D44 001F0BC4 000020AE */   sw        $zero, 0x0($s1)
   .L001F0BC8:
     /* F0D48 001F0BC8 6000BFDF */  ld         $ra, 0x60($sp)

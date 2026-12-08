@@ -47,7 +47,7 @@ glabel func_00194B00
     /* 94D08 00194B88 01006330 */  andi       $v1, $v1, 0x1
     /* 94D0C 00194B8C 05006010 */  beqz       $v1, .L00194BA4
     /* 94D10 00194B90 00000000 */   nop
-    /* 94D14 00194B94 9C05120C */  jal        func_00481670
+    /* 94D14 00194B94 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 94D18 00194B98 B404248E */   lw        $a0, 0x4B4($s1)
     /* 94D1C 00194B9C 04004014 */  bnez       $v0, .L00194BB0
     /* 94D20 00194BA0 00000000 */   nop
@@ -72,7 +72,7 @@ glabel func_00194B00
     /* 94D60 00194BE0 1800248E */   lw        $a0, 0x18($s1)
     /* 94D64 00194BE4 2D904000 */  daddu      $s2, $v0, $zero
     /* 94D68 00194BE8 18000524 */  addiu      $a1, $zero, 0x18
-    /* 94D6C 00194BEC 86790E0C */  jal        func_0039E618
+    /* 94D6C 00194BEC 86790E0C */  jal        RpHAnimIDGetIndex
     /* 94D70 00194BF0 2D204002 */   daddu     $a0, $s2, $zero
     /* 94D74 00194BF4 2D204002 */  daddu      $a0, $s2, $zero
     /* 94D78 00194BF8 84790E0C */  jal        func_0039E610
@@ -491,7 +491,7 @@ glabel func_00194B00
     /* 9538C 0019520C 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 95390 00195210 18188300 */  mult       $v1, $a0, $v1
     /* 95394 00195214 21104300 */  addu       $v0, $v0, $v1
-    /* 95398 00195218 743A120C */  jal        func_0048E9D0
+    /* 95398 00195218 743A120C */  jal        IsMember__19CPedGroupMembershipCFPC4CPed
     /* 9539C 0019521C 08004424 */   addiu     $a0, $v0, 0x8
     /* 953A0 00195220 07004010 */  beqz       $v0, .L00195240
     /* 953A4 00195224 00000000 */   nop
@@ -918,17 +918,17 @@ glabel func_00194B00
     /* 959D4 00195854 01004230 */  andi       $v0, $v0, 0x1
     /* 959D8 00195858 08004014 */  bnez       $v0, .L0019587C
     /* 959DC 0019585C 00000000 */   nop
-    /* 959E0 00195860 9C05120C */  jal        func_00481670
+    /* 959E0 00195860 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 959E4 00195864 B404248E */   lw        $a0, 0x4B4($s1)
     /* 959E8 00195868 04004014 */  bnez       $v0, .L0019587C
     /* 959EC 0019586C 00000000 */   nop
     /* 959F0 00195870 B0032426 */  addiu      $a0, $s1, 0x3B0
-    /* 959F4 00195874 D091150C */  jal        func_00564740
+    /* 959F4 00195874 D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 959F8 00195878 99000524 */   addiu     $a1, $zero, 0x99
   .L0019587C:
     /* 959FC 0019587C B0032426 */  addiu      $a0, $s1, 0x3B0
   .L00195880:
-    /* 95A00 00195880 1092150C */  jal        func_00564840
+    /* 95A00 00195880 1092150C */  jal        Service__23CAEPedWeaponAudioEntityFv
     /* 95A04 00195884 00000000 */   nop
   .L00195888:
     /* 95A08 00195888 4000BFDF */  ld         $ra, 0x40($sp)

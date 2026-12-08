@@ -157,7 +157,7 @@ glabel func_0050B1F0
     /* 40B594 0050B414 01004224 */  addiu      $v0, $v0, 0x1
     /* 40B598 0050B418 360042A2 */  sb         $v0, 0x36($s2)
     /* 40B59C 0050B41C 0000048E */  lw         $a0, 0x0($s0)
-    /* 40B5A0 0050B420 6843060C */  jal        func_00190DA0
+    /* 40B5A0 0050B420 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* 40B5A4 0050B424 02000524 */   addiu     $a1, $zero, 0x2
     /* 40B5A8 0050B428 0000028E */  lw         $v0, 0x0($s0)
     /* 40B5AC 0050B42C B404448C */  lw         $a0, 0x4B4($v0)
@@ -165,12 +165,12 @@ glabel func_0050B1F0
     /* 40B5B4 0050B434 07000524 */   addiu     $a1, $zero, 0x7
     /* 40B5B8 0050B438 13002016 */  bnez       $s1, .L0050B488
     /* 40B5BC 0050B43C 20000424 */   addiu     $a0, $zero, 0x20
-    /* 40B5C0 0050B440 A4F20F0C */  jal        func_003FCA90
+    /* 40B5C0 0050B440 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 40B5C4 0050B444 00000000 */   nop
     /* 40B5C8 0050B448 05004010 */  beqz       $v0, .L0050B460
     /* 40B5CC 0050B44C 2D204000 */   daddu     $a0, $v0, $zero
     /* 40B5D0 0050B450 2D284002 */  daddu      $a1, $s2, $zero
-    /* 40B5D4 0050B454 A0C8120C */  jal        func_004B2280
+    /* 40B5D4 0050B454 A0C8120C */  jal        __ct__23CTaskInteriorShopKeeperFP15InteriorGroup_cUc
     /* 40B5D8 0050B458 2D300000 */   daddu     $a2, $zero, $zero
     /* 40B5DC 0050B45C 00000000 */  nop
   .L0050B460:
@@ -185,7 +185,7 @@ glabel func_0050B1F0
     /* 40B600 0050B480 00000000 */   nop
     /* 40B604 0050B484 00000000 */  nop
   .L0050B488:
-    /* 40B608 0050B488 A4F20F0C */  jal        func_003FCA90
+    /* 40B608 0050B488 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 40B60C 0050B48C 34000424 */   addiu     $a0, $zero, 0x34
     /* 40B610 0050B490 03004010 */  beqz       $v0, .L0050B4A0
     /* 40B614 0050B494 2D204000 */   daddu     $a0, $v0, $zero

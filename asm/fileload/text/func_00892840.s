@@ -136,7 +136,7 @@ glabel func_00892840
     /* 5084 00892A04 00000000 */   nop
     /* 5088 00892A08 15006010 */  beqz       $v1, .L00892A60
     /* 508C 00892A0C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 5090 00892A10 74410A0C */  jal        func_002905D0
+    /* 5090 00892A10 74410A0C */  jal        DeleteCollisionModel__14CBaseModelInfoFv
     /* 5094 00892A14 00000000 */   nop
     /* 5098 00892A18 1400A58E */  lw         $a1, 0x14($s5)
     /* 509C 00892A1C 2D208002 */  daddu      $a0, $s4, $zero
@@ -177,7 +177,7 @@ glabel func_00892840
     /* 5118 00892A98 807C3126 */  addiu      $s1, $s1, %lo(D_00897C80)
     /* 511C 00892A9C 00000000 */  nop
   .L00892AA0:
-    /* 5120 00892AA0 E4F7090C */  jal        func_0027DF90
+    /* 5120 00892AA0 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 5124 00892AA4 0000248E */   lw        $a0, 0x0($s1)
     /* 5128 00892AA8 BC1A838F */  lw         $v1, 0x1ABC($gp) /* Failed to symbolize address 0x0066CCAC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 512C 00892AAC 01001026 */  addiu      $s0, $s0, 0x1

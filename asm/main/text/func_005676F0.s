@@ -214,7 +214,7 @@ glabel func_005676F0
   .L005679E8:
     /* 467B68 005679E8 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 467B6C 005679EC 00608244 */  mtc1       $v0, $f12
-    /* 467B70 005679F0 6065150C */  jal        func_00559580
+    /* 467B70 005679F0 6065150C */  jal        ResolveProbability__15CAEAudioUtilityFf
     /* 467B74 005679F4 00000000 */   nop
     /* 467B78 005679F8 07004010 */  beqz       $v0, .L00567A18
     /* 467B7C 005679FC 00000000 */   nop
@@ -377,13 +377,13 @@ glabel func_005676F0
   .L00567C48:
     /* 467DC8 00567C48 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 467DCC 00567C4C 00608244 */  mtc1       $v0, $f12
-    /* 467DD0 00567C50 6065150C */  jal        func_00559580
+    /* 467DD0 00567C50 6065150C */  jal        ResolveProbability__15CAEAudioUtilityFf
     /* 467DD4 00567C54 00000000 */   nop
     /* 467DD8 00567C58 15004010 */  beqz       $v0, .L00567CB0
     /* 467DDC 00567C5C 00000000 */   nop
     /* 467DE0 00567C60 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 467DE4 00567C64 00608244 */  mtc1       $v0, $f12
-    /* 467DE8 00567C68 6065150C */  jal        func_00559580
+    /* 467DE8 00567C68 6065150C */  jal        ResolveProbability__15CAEAudioUtilityFf
     /* 467DEC 00567C6C 00000000 */   nop
     /* 467DF0 00567C70 07004010 */  beqz       $v0, .L00567C90
     /* 467DF4 00567C74 00000000 */   nop
@@ -405,7 +405,7 @@ glabel func_005676F0
   .L00567CB0:
     /* 467E30 00567CB0 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 467E34 00567CB4 00608244 */  mtc1       $v0, $f12
-    /* 467E38 00567CB8 6065150C */  jal        func_00559580
+    /* 467E38 00567CB8 6065150C */  jal        ResolveProbability__15CAEAudioUtilityFf
     /* 467E3C 00567CBC 00000000 */   nop
     /* 467E40 00567CC0 07004010 */  beqz       $v0, .L00567CE0
     /* 467E44 00567CC4 00000000 */   nop

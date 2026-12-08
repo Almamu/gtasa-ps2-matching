@@ -20,7 +20,7 @@ glabel func_004F1420
     /* 3F15BC 004F143C 3C000424 */  addiu      $a0, $zero, 0x3C
     /* 3F15C0 004F1440 1000B07F */  sq         $s0, 0x10($sp)
     /* 3F15C4 004F1444 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 3F15C8 004F1448 A4F20F0C */  jal        func_003FCA90
+    /* 3F15C8 004F1448 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3F15CC 004F144C 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 3F15D0 004F1450 1B004010 */  beqz       $v0, .L004F14C0
     /* 3F15D4 004F1454 2DA04000 */   daddu     $s4, $v0, $zero
@@ -30,10 +30,10 @@ glabel func_004F1420
     /* 3F15E4 004F1464 2C0075C6 */  lwc1       $f21, 0x2C($s3)
     /* 3F15E8 004F1468 30007292 */  lbu        $s2, 0x30($s3)
     /* 3F15EC 004F146C 0C00738E */  lw         $s3, 0xC($s3)
-    /* 3F15F0 004F1470 D4F20F0C */  jal        func_003FCB50
+    /* 3F15F0 004F1470 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3F15F4 004F1474 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3F15F8 004F1478 6600023C */  lui        $v0, %hi(D_00662DF0)
-    /* 3F15FC 004F147C F02D4224 */  addiu      $v0, $v0, %lo(D_00662DF0)
+    /* 3F15F8 004F1478 6600023C */  lui        $v0, %hi(__vt__22CTaskComplexFleeEntity)
+    /* 3F15FC 004F147C F02D4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskComplexFleeEntity)
     /* 3F1600 004F1480 000082AE */  sw         $v0, 0x0($s4)
     /* 3F1604 004F1484 0C0093AE */  sw         $s3, 0xC($s4)
     /* 3F1608 004F1488 1C0091AE */  sw         $s1, 0x1C($s4)

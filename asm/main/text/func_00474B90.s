@@ -26,7 +26,7 @@ glabel func_00474B90
     /* 374D44 00474BC4 30006292 */  lbu        $v0, 0x30($s3)
     /* 374D48 00474BC8 1F004014 */  bnez       $v0, .L00474C48
     /* 374D4C 00474BCC 00000000 */   nop
-    /* 374D50 00474BD0 BC00828F */  lw         $v0, %gp_rel(D_0066B2AC)($gp)
+    /* 374D50 00474BD0 BC00828F */  lw         $v0, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 374D54 00474BD4 80180400 */  sll        $v1, $a0, 2
     /* 374D58 00474BD8 21186400 */  addu       $v1, $v1, $a0
     /* 374D5C 00474BDC 80180300 */  sll        $v1, $v1, 2
@@ -96,16 +96,16 @@ glabel func_00474B90
     /* 374E44 00474CC4 8C004010 */  beqz       $v0, .L00474EF8
     /* 374E48 00474CC8 00000000 */   nop
     /* 374E4C 00474CCC 0800718E */  lw         $s1, 0x8($s3)
-    /* 374E50 00474CD0 E082060C */  jal        func_001A0B80
+    /* 374E50 00474CD0 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 374E54 00474CD4 2D204002 */   daddu     $a0, $s2, $zero
     /* 374E58 00474CD8 2D804000 */  daddu      $s0, $v0, $zero
     /* 374E5C 00474CDC 86000012 */  beqz       $s0, .L00474EF8
     /* 374E60 00474CE0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 374E64 00474CE4 BC24090C */  jal        func_002492F0
+    /* 374E64 00474CE4 BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* 374E68 00474CE8 00000000 */   nop
     /* 374E6C 00474CEC 00008244 */  mtc1       $v0, $f0
     /* 374E70 00474CF0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 374E74 00474CF4 7024090C */  jal        func_002491C0
+    /* 374E74 00474CF4 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* 374E78 00474CF8 20058046 */   cvt.s.w   $f20, $f0
     /* 374E7C 00474CFC 00088244 */  mtc1       $v0, $f1
     /* 374E80 00474D00 6C00B4E7 */  swc1       $f20, 0x6C($sp)

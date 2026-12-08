@@ -57,13 +57,13 @@ glabel func_0042A680
     /* 32A8A4 0042A724 6804428C */  lw         $v0, 0x468($v0)
     /* 32A8A8 0042A728 0C004014 */  bnez       $v0, .L0042A75C
     /* 32A8AC 0042A72C 1C000424 */   addiu     $a0, $zero, 0x1C
-    /* 32A8B0 0042A730 A4F20F0C */  jal        func_003FCA90
+    /* 32A8B0 0042A730 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32A8B4 0042A734 00000000 */   nop
     /* 32A8B8 0042A738 06004010 */  beqz       $v0, .L0042A754
     /* 32A8BC 0042A73C 01000324 */   addiu     $v1, $zero, 0x1
     /* 32A8C0 0042A740 0C00258E */  lw         $a1, 0xC($s1)
     /* 32A8C4 0042A744 2D204000 */  daddu      $a0, $v0, $zero
-    /* 32A8C8 0042A748 80E2100C */  jal        func_00438A00
+    /* 32A8C8 0042A748 80E2100C */  jal        __ct__30CTaskSimpleCarSetPedInAsDriverFP8CVehicleP28CTaskUtilityLineUpPedWithCar
     /* 32A8CC 0042A74C 2D300000 */   daddu     $a2, $zero, $zero
     /* 32A8D0 0042A750 01000324 */  addiu      $v1, $zero, 0x1
   .L0042A754:

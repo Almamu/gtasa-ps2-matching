@@ -138,9 +138,9 @@ glabel func_003B09C0
     /* 2B0D28 003B0BA8 DE00A287 */  lh         $v0, 0xDE($sp)
     /* 2B0D2C 003B0BAC 08004014 */  bnez       $v0, .L003B0BD0
     /* 2B0D30 003B0BB0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2B0D34 003B0BB4 64B1050C */  jal        func_0016C590
+    /* 2B0D34 003B0BB4 64B1050C */  jal        ChangeLawEnforcerState__8CVehicleFUc
     /* 2B0D38 003B0BB8 01000524 */   addiu     $a1, $zero, 0x1
-    /* 2B0D3C 003B0BBC E4F7090C */  jal        func_0027DF90
+    /* 2B0D3C 003B0BBC E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2B0D40 003B0BC0 2D206002 */   daddu     $a0, $s3, $zero
     /* 2B0D44 003B0BC4 0C000010 */  b          .L003B0BF8
     /* 2B0D48 003B0BC8 2D106002 */   daddu     $v0, $s3, $zero

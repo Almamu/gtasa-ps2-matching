@@ -46,13 +46,13 @@ glabel DeleteRwObject__7CEntityFv
     /* 12EFAC 0022EE2C 00000000 */  nop
   .L0022EE30:
     /* 12EFB0 0022EE30 05004010 */  beqz       $v0, .L0022EE48
-    /* 12EFB4 0022EE34 1100053C */   lui       $a1, %hi(func_00111100)
+    /* 12EFB4 0022EE34 1100053C */   lui       $a1, %hi(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
     /* 12EFB8 0022EE38 2D202002 */  daddu      $a0, $s1, $zero
-    /* 12EFBC 0022EE3C 0011A524 */  addiu      $a1, $a1, %lo(func_00111100)
+    /* 12EFBC 0022EE3C 0011A524 */  addiu      $a1, $a1, %lo(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
     /* 12EFC0 0022EE40 72E40D0C */  jal        RpClumpForAllAtomics
     /* 12EFC4 0022EE44 2D300000 */   daddu     $a2, $zero, $zero
   .L0022EE48:
-    /* 12EFC8 0022EE48 24DF0D0C */  jal        func_00377C90
+    /* 12EFC8 0022EE48 24DF0D0C */  jal        RpClumpDestroy
     /* 12EFCC 0022EE4C 2D202002 */   daddu     $a0, $s1, $zero
   .L0022EE50:
     /* 12EFD0 0022EE50 180000AE */  sw         $zero, 0x18($s0)
@@ -99,9 +99,9 @@ glabel DeleteRwObject__7CEntityFv
     /* 12F070 0022EEF0 07006330 */  andi       $v1, $v1, 0x7
     /* 12F074 0022EEF4 20006210 */  beq        $v1, $v0, .L0022EF78
     /* 12F078 0022EEF8 00000000 */   nop
-    /* 12F07C 0022EEFC B409848F */  lw         $a0, %gp_rel(D_0066BBA4)($gp)
+    /* 12F07C 0022EEFC B409848F */  lw         $a0, %gp_rel(ms_listMovingEntityPtrs__6CWorld)($gp)
     /* 12F080 0022EF00 1D008010 */  beqz       $a0, .L0022EF78
-    /* 12F084 0022EF04 B4098527 */   addiu     $a1, $gp, %gp_rel(D_0066BBA4)
+    /* 12F084 0022EF04 B4098527 */   addiu     $a1, $gp, %gp_rel(ms_listMovingEntityPtrs__6CWorld)
   .L0022EF08:
     /* 12F088 0022EF08 0000828C */  lw         $v0, 0x0($a0)
     /* 12F08C 0022EF0C 16005014 */  bne        $v0, $s0, .L0022EF68
@@ -126,7 +126,7 @@ glabel DeleteRwObject__7CEntityFv
     /* 12F0D0 0022EF50 080062AC */  sw         $v0, 0x8($v1)
     /* 12F0D4 0022EF54 00000000 */  nop
   .L0022EF58:
-    /* 12F0D8 0022EF58 E89D090C */  jal        func_002677A0
+    /* 12F0D8 0022EF58 E89D090C */  jal        __dl__18CPtrNodeDoubleLinkFPv
     /* 12F0DC 0022EF5C 00000000 */   nop
     /* 12F0E0 0022EF60 05000010 */  b          .L0022EF78
     /* 12F0E4 0022EF64 00000000 */   nop
@@ -138,7 +138,7 @@ glabel DeleteRwObject__7CEntityFv
   .L0022EF78:
     /* 12F0F8 0022EF78 60B9080C */  jal        func_0022E580
     /* 12F0FC 0022EF7C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 12F100 0022EF80 58860B0C */  jal        func_002E1960
+    /* 12F100 0022EF80 58860B0C */  jal        RemoveEscalatorsForEntity__7CEntityFv
     /* 12F104 0022EF84 2D200002 */   daddu     $a0, $s0, $zero
   .L0022EF88:
     /* 12F108 0022EF88 2000BFDF */  ld         $ra, 0x20($sp)

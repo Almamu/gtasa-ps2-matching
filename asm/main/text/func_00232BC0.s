@@ -34,7 +34,7 @@ glabel func_00232BC0
     /* 132D94 00232C14 2D880000 */   daddu     $s1, $zero, $zero
   .L00232C18:
     /* 132D98 00232C18 2D206002 */  daddu      $a0, $s3, $zero
-    /* 132D9C 00232C1C 88410A0C */  jal        func_00290620
+    /* 132D9C 00232C1C 88410A0C */  jal        Get2dEffect__14CBaseModelInfoFi
     /* 132DA0 00232C20 2D282002 */   daddu     $a1, $s1, $zero
     /* 132DA4 00232C24 0C004490 */  lbu        $a0, 0xC($v0)
     /* 132DA8 00232C28 08000324 */  addiu      $v1, $zero, 0x8
@@ -46,7 +46,7 @@ glabel func_00232BC0
     /* 132DC0 00232C40 1400A28E */  lw         $v0, 0x14($s5)
     /* 132DC4 00232C44 06004014 */  bnez       $v0, .L00232C60
     /* 132DC8 00232C48 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 132DCC 00232C4C 6080090C */  jal        func_00260180
+    /* 132DCC 00232C4C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 132DD0 00232C50 00000000 */   nop
     /* 132DD4 00232C54 1400A58E */  lw         $a1, 0x14($s5)
     /* 132DD8 00232C58 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -54,7 +54,7 @@ glabel func_00232BC0
   .L00232C60:
     /* 132DE0 00232C60 1400A58E */  lw         $a1, 0x14($s5)
     /* 132DE4 00232C64 2D20C002 */  daddu      $a0, $s6, $zero
-    /* 132DE8 00232C68 C440040C */  jal        func_00110310
+    /* 132DE8 00232C68 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 132DEC 00232C6C 2D300002 */   daddu     $a2, $s0, $zero
     /* 132DF0 00232C70 09000010 */  b          .L00232C98
     /* 132DF4 00232C74 00000000 */   nop

@@ -29,7 +29,7 @@ glabel func_00451680
     /* 351840 004516C0 80100200 */  sll        $v0, $v0, 2
     /* 351844 004516C4 2110A200 */  addu       $v0, $a1, $v0
     /* 351848 004516C8 E005528C */  lw         $s2, 0x5E0($v0)
-    /* 35184C 004516CC 6868060C */  jal        func_0019A1A0
+    /* 35184C 004516CC 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 351850 004516D0 2D200002 */   daddu     $a0, $s0, $zero
     /* 351854 004516D4 2D204002 */  daddu      $a0, $s2, $zero
     /* 351858 004516D8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -51,7 +51,7 @@ glabel func_00451680
     /* 351898 00451718 85030324 */  addiu      $v1, $zero, 0x385
     /* 35189C 0045171C 13004314 */  bne        $v0, $v1, .L0045176C
     /* 3518A0 00451720 3C000424 */   addiu     $a0, $zero, 0x3C
-    /* 3518A4 00451724 A4F20F0C */  jal        func_003FCA90
+    /* 3518A4 00451724 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3518A8 00451728 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 3518AC 0045172C 08004010 */  beqz       $v0, .L00451750
     /* 3518B0 00451730 00000000 */   nop
@@ -60,18 +60,18 @@ glabel func_00451680
     /* 3518BC 0045173C 2D204000 */  daddu      $a0, $v0, $zero
     /* 3518C0 00451740 14002626 */  addiu      $a2, $s1, 0x14
     /* 3518C4 00451744 2D40E000 */  daddu      $t0, $a3, $zero
-    /* 3518C8 00451748 F810100C */  jal        func_004043E0
+    /* 3518C8 00451748 F810100C */  jal        __ct__17CTaskSimpleUseGunFP7CEntity7CVectorScsUc
     /* 3518CC 0045174C 2D480000 */   daddu     $t1, $zero, $zero
   .L00451750:
     /* 3518D0 00451750 B404038E */  lw         $v1, 0x4B4($s0)
     /* 3518D4 00451754 2D284000 */  daddu      $a1, $v0, $zero
     /* 3518D8 00451758 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3518DC 0045175C 8C7F110C */  jal        func_0045FE30
+    /* 3518DC 0045175C 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3518E0 00451760 04006424 */   addiu     $a0, $v1, 0x4
     /* 3518E4 00451764 1F000010 */  b          .L004517E4
     /* 3518E8 00451768 2D202002 */   daddu     $a0, $s1, $zero
   .L0045176C:
-    /* 3518EC 0045176C A4F20F0C */  jal        func_003FCA90
+    /* 3518EC 0045176C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3518F0 00451770 00000000 */   nop
     /* 3518F4 00451774 08004010 */  beqz       $v0, .L00451798
     /* 3518F8 00451778 00000000 */   nop
@@ -80,13 +80,13 @@ glabel func_00451680
     /* 351904 00451784 2D204000 */  daddu      $a0, $v0, $zero
     /* 351908 00451788 14002626 */  addiu      $a2, $s1, 0x14
     /* 35190C 0045178C 2D40E000 */  daddu      $t0, $a3, $zero
-    /* 351910 00451790 F810100C */  jal        func_004043E0
+    /* 351910 00451790 F810100C */  jal        __ct__17CTaskSimpleUseGunFP7CEntity7CVectorScsUc
     /* 351914 00451794 2D480000 */   daddu     $t1, $zero, $zero
   .L00451798:
     /* 351918 00451798 B404038E */  lw         $v1, 0x4B4($s0)
     /* 35191C 0045179C 2D284000 */  daddu      $a1, $v0, $zero
     /* 351920 004517A0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 351924 004517A4 8C7F110C */  jal        func_0045FE30
+    /* 351924 004517A4 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 351928 004517A8 04006424 */   addiu     $a0, $v1, 0x4
     /* 35192C 004517AC 0C000010 */  b          .L004517E0
     /* 351930 004517B0 00000000 */   nop

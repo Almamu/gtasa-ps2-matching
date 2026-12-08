@@ -14,14 +14,14 @@ glabel func_0045DF20
     /* 35E0A4 0045DF24 1000BFFF */  sd         $ra, 0x10($sp)
     /* 35E0A8 0045DF28 0000B07F */  sq         $s0, 0x0($sp)
     /* 35E0AC 0045DF2C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 35E0B0 0045DF30 A4F20F0C */  jal        func_003FCA90
+    /* 35E0B0 0045DF30 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35E0B4 0045DF34 60000424 */   addiu     $a0, $zero, 0x60
     /* 35E0B8 0045DF38 07004010 */  beqz       $v0, .L0045DF58
     /* 35E0BC 0045DF3C 00000000 */   nop
     /* 35E0C0 0045DF40 0C00058E */  lw         $a1, 0xC($s0)
     /* 35E0C4 0045DF44 2D204000 */  daddu      $a0, $v0, $zero
     /* 35E0C8 0045DF48 5800078E */  lw         $a3, 0x58($s0)
-    /* 35E0CC 0045DF4C 805D110C */  jal        func_00457600
+    /* 35E0CC 0045DF4C 805D110C */  jal        __ct__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPedRC7CVectori
     /* 35E0D0 0045DF50 1C000626 */   addiu     $a2, $s0, 0x1C
     /* 35E0D4 0045DF54 00000000 */  nop
   .L0045DF58:

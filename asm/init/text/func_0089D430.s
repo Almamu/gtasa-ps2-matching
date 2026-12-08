@@ -56,7 +56,7 @@ glabel func_0089D430
     /* FB48 0089D4C8 7015828F */  lw         $v0, 0x1570($gp) /* Failed to symbolize address 0x0066C760 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* FB4C 0089D4CC 30004014 */  bnez       $v0, .L0089D590
     /* FB50 0089D4D0 00000000 */   nop
-    /* FB54 0089D4D4 78FE0C0C */  jal        func_0033F9E0
+    /* FB54 0089D4D4 78FE0C0C */  jal        RwFrameCreate
     /* FB58 0089D4D8 00000000 */   nop
     /* FB5C 0089D4DC 701582AF */  sw         $v0, 0x1570($gp) /* Failed to symbolize address 0x0066C760 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* FB60 0089D4E0 8A00083C */  lui        $t0, %hi(D_008A2E28)
@@ -107,7 +107,7 @@ glabel func_0089D430
     /* FC10 0089D590 8015828F */  lw         $v0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* FC14 0089D594 08004014 */  bnez       $v0, .L0089D5B8
     /* FC18 0089D598 00000000 */   nop
-    /* FC1C 0089D59C 78FE0C0C */  jal        func_0033F9E0
+    /* FC1C 0089D59C 78FE0C0C */  jal        RwFrameCreate
     /* FC20 0089D5A0 00000000 */   nop
     /* FC24 0089D5A4 801582AF */  sw         $v0, 0x1580($gp) /* Failed to symbolize address 0x0066C770 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* FC28 0089D5A8 00FD0C0C */  jal        func_0033F400

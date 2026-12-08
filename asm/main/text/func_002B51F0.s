@@ -91,13 +91,13 @@ glabel func_002B51F0
     /* 1B5498 002B5318 00000000 */   nop
     /* 1B549C 002B531C 05004010 */  beqz       $v0, .L002B5334
     /* 1B54A0 002B5320 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1B54A4 002B5324 E082060C */  jal        func_001A0B80
+    /* 1B54A4 002B5324 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 1B54A8 002B5328 6804448E */   lw        $a0, 0x468($s2)
     /* 1B54AC 002B532C 2D984000 */  daddu      $s3, $v0, $zero
   .L002B5330:
     /* 1B54B0 002B5330 2D204002 */  daddu      $a0, $s2, $zero
   .L002B5334:
-    /* 1B54B4 002B5334 60DF0A0C */  jal        func_002B7D80
+    /* 1B54B4 002B5334 60DF0A0C */  jal        FindNumCarriagesPulled__6CTrainFv
     /* 1B54B8 002B5338 00000000 */   nop
     /* 1B54BC 002B533C 2DA04000 */  daddu      $s4, $v0, $zero
     /* 1B54C0 002B5340 F8054292 */  lbu        $v0, 0x5F8($s2)
@@ -600,9 +600,9 @@ glabel func_002B51F0
     /* 1B5BCC 002B5A4C 04006EC4 */  lwc1       $f14, 0x4($v1)
     /* 1B5BD0 002B5A50 08004FC4 */  lwc1       $f15, 0x8($v0)
     /* 1B5BD4 002B5A54 74858CC7 */  lwc1       $f12, %gp_rel(D_00663764)($gp)
-    /* 1B5BD8 002B5A58 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1B5BD8 002B5A58 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1B5BDC 002B5A5C 6469080C */  jal        func_0021A590
-    /* 1B5BE0 002B5A60 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1B5BE0 002B5A60 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L002B5A64:
     /* 1B5BE4 002B5A64 E40541C6 */  lwc1       $f1, 0x5E4($s2)
     /* 1B5BE8 002B5A68 00008044 */  mtc1       $zero, $f0
@@ -2165,7 +2165,7 @@ glabel func_002B51F0
     /* 1B72D8 002B7158 580040E6 */   swc1      $f0, 0x58($s2)
     /* 1B72DC 002B715C 2D204002 */  daddu      $a0, $s2, $zero
     /* 1B72E0 002B7160 6802A527 */  addiu      $a1, $sp, 0x268
-    /* 1B72E4 002B7164 D031090C */  jal        func_0024C740
+    /* 1B72E4 002B7164 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 1B72E8 002B7168 7802A627 */   addiu     $a2, $sp, 0x278
   .L002B716C:
     /* 1B72EC 002B716C 91000010 */  b          .L002B73B4
@@ -2179,7 +2179,7 @@ glabel func_002B51F0
     /* 1B7304 002B7184 1400448E */  lw         $a0, 0x14($s2)
     /* 1B7308 002B7188 05008010 */  beqz       $a0, .L002B71A0
     /* 1B730C 002B718C 10004524 */   addiu     $a1, $v0, 0x10
-    /* 1B7310 002B7190 603B040C */  jal        func_0010ED80
+    /* 1B7310 002B7190 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 1B7314 002B7194 00000000 */   nop
     /* 1B7318 002B7198 03000010 */  b          .L002B71A8
     /* 1B731C 002B719C 00000000 */   nop

@@ -404,7 +404,7 @@ glabel func_00146610
     /* 46D68 00146BE8 4C90090C */  jal        FindPlayerPed__Fi
     /* 46D6C 00146BEC 00000000 */   nop
     /* 46D70 00146BF0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 46D74 00146BF4 8896060C */  jal        func_001A5A20
+    /* 46D74 00146BF4 8896060C */  jal        SetWantedLevelNoDrop__10CPlayerPedFi
     /* 46D78 00146BF8 01000524 */   addiu     $a1, $zero, 0x1
     /* 46D7C 00146BFC 00000000 */  nop
   .L00146C00:
@@ -701,7 +701,7 @@ glabel func_00146610
     /* 471C4 00147044 00000000 */  nop
   .L00147048:
     /* 471C8 00147048 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 471CC 0014704C 5889050C */  jal        func_00162560
+    /* 471CC 0014704C 5889050C */  jal        GetPanelStatus__14CDamageManagerCFi
     /* 471D0 00147050 05000524 */   addiu     $a1, $zero, 0x5
     /* 471D4 00147054 10004010 */  beqz       $v0, .L00147098
     /* 471D8 00147058 00000000 */   nop
@@ -723,7 +723,7 @@ glabel func_00146610
     /* 47214 00147094 00000000 */  nop
   .L00147098:
     /* 47218 00147098 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 4721C 0014709C 5889050C */  jal        func_00162560
+    /* 4721C 0014709C 5889050C */  jal        GetPanelStatus__14CDamageManagerCFi
     /* 47220 001470A0 05000524 */   addiu     $a1, $zero, 0x5
     /* 47224 001470A4 0200432C */  sltiu      $v1, $v0, 0x2
     /* 47228 001470A8 09006014 */  bnez       $v1, .L001470D0
@@ -896,7 +896,7 @@ glabel func_00146610
     /* 47484 00147304 00000000 */  nop
   .L00147308:
     /* 47488 00147308 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 4748C 0014730C 5889050C */  jal        func_00162560
+    /* 4748C 0014730C 5889050C */  jal        GetPanelStatus__14CDamageManagerCFi
     /* 47490 00147310 06000524 */   addiu     $a1, $zero, 0x6
     /* 47494 00147314 0200412C */  sltiu      $at, $v0, 0x2
     /* 47498 00147318 03002010 */  beqz       $at, .L00147328
@@ -1092,7 +1092,7 @@ glabel func_00146610
     /* 47750 001475D0 000002AE */  sw         $v0, 0x0($s0)
     /* 47754 001475D4 6804828E */  lw         $v0, 0x468($s4)
     /* 47758 001475D8 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 4775C 001475DC 2CB60F0C */  jal        func_003ED8B0
+    /* 4775C 001475DC 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 47760 001475E0 68004424 */   addiu     $a0, $v0, 0x68
     /* 47764 001475E4 DC00828E */  lw         $v0, 0xDC($s4)
     /* 47768 001475E8 6804458C */  lw         $a1, 0x468($v0)
@@ -1224,7 +1224,7 @@ glabel func_00146610
     /* 47940 001477C0 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 47944 001477C4 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 47948 001477C8 11000524 */  addiu      $a1, $zero, 0x11
-    /* 4794C 001477CC 4410120C */  jal        func_00484110
+    /* 4794C 001477CC 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 47950 001477D0 2D308002 */   daddu     $a2, $s4, $zero
     /* 47954 001477D4 00000000 */  nop
   .L001477D8:

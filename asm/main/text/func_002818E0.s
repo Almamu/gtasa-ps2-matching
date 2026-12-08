@@ -111,7 +111,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181BD8 00281A58 CA00A293 */  lbu        $v0, 0xCA($sp)
     /* 181BDC 00281A5C 06004010 */  beqz       $v0, .L00281A78
     /* 181BE0 00281A60 00000000 */   nop
-    /* 181BE4 00281A64 94280A0C */  jal        func_0028A250
+    /* 181BE4 00281A64 94280A0C */  jal        CameraToIgnoreThisObject__6CWorldFP7CEntity
     /* 181BE8 00281A68 2D204002 */   daddu     $a0, $s2, $zero
     /* 181BEC 00281A6C 64014014 */  bnez       $v0, .L00282000
     /* 181BF0 00281A70 00000000 */   nop
@@ -261,7 +261,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181E00 00281C80 1400428E */  lw         $v0, 0x14($s2)
     /* 181E04 00281C84 06004014 */  bnez       $v0, .L00281CA0
     /* 181E08 00281C88 00000000 */   nop
-    /* 181E0C 00281C8C 6080090C */  jal        func_00260180
+    /* 181E0C 00281C8C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 181E10 00281C90 2D204002 */   daddu     $a0, $s2, $zero
     /* 181E14 00281C94 1400458E */  lw         $a1, 0x14($s2)
     /* 181E18 00281C98 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -279,7 +279,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181E44 00281CC4 00000000 */   nop
     /* 181E48 00281CC8 0000D2AE */  sw         $s2, 0x0($s6)
     /* 181E4C 00281CCC B009838F */  lw         $v1, %gp_rel(ms_iProcessLineNumCrossings__6CWorld)($gp)
-    /* 181E50 00281CD0 7001828F */  lw         $v0, %gp_rel(D_0066B360)($gp)
+    /* 181E50 00281CD0 7001828F */  lw         $v0, %gp_rel(ms_iProcessLineNumCrossings__10CCollision)($gp)
     /* 181E54 00281CD4 21106200 */  addu       $v0, $v1, $v0
     /* 181E58 00281CD8 B00982AF */  sw         $v0, %gp_rel(ms_iProcessLineNumCrossings__6CWorld)($gp)
     /* 181E5C 00281CDC 00000000 */  nop
@@ -342,7 +342,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181F30 00281DB0 1400428E */  lw         $v0, 0x14($s2)
     /* 181F34 00281DB4 06004014 */  bnez       $v0, .L00281DD0
     /* 181F38 00281DB8 00000000 */   nop
-    /* 181F3C 00281DBC 6080090C */  jal        func_00260180
+    /* 181F3C 00281DBC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 181F40 00281DC0 2D204002 */   daddu     $a0, $s2, $zero
     /* 181F44 00281DC4 1400458E */  lw         $a1, 0x14($s2)
     /* 181F48 00281DC8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -361,7 +361,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181F78 00281DF8 1802A1C7 */  lwc1       $f1, 0x218($sp)
     /* 181F7C 00281DFC B009838F */  lw         $v1, %gp_rel(ms_iProcessLineNumCrossings__6CWorld)($gp)
     /* 181F80 00281E00 1C02A0C7 */  lwc1       $f0, 0x21C($sp)
-    /* 181F84 00281E04 7001828F */  lw         $v0, %gp_rel(D_0066B360)($gp)
+    /* 181F84 00281E04 7001828F */  lw         $v0, %gp_rel(ms_iProcessLineNumCrossings__10CCollision)($gp)
     /* 181F88 00281E08 21106200 */  addu       $v0, $v1, $v0
     /* 181F8C 00281E0C 34080046 */  c.lt.s     $f1, $f0
     /* 181F90 00281E10 07000045 */  bc1f       .L00281E30
@@ -376,7 +376,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 181FB0 00281E30 1400428E */  lw         $v0, 0x14($s2)
     /* 181FB4 00281E34 06004014 */  bnez       $v0, .L00281E50
     /* 181FB8 00281E38 00000000 */   nop
-    /* 181FBC 00281E3C 6080090C */  jal        func_00260180
+    /* 181FBC 00281E3C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 181FC0 00281E40 2D204002 */   daddu     $a0, $s2, $zero
     /* 181FC4 00281E44 1400458E */  lw         $a1, 0x14($s2)
     /* 181FC8 00281E48 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -407,7 +407,7 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 182028 00281EA8 18200246 */  adda.s     $f4, $f2
     /* 18202C 00281EAC 06004014 */  bnez       $v0, .L00281EC8
     /* 182030 00281EB0 1C0D0046 */   madd.s    $f20, $f1, $f0
-    /* 182034 00281EB4 6080090C */  jal        func_00260180
+    /* 182034 00281EB4 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 182038 00281EB8 2D204002 */   daddu     $a0, $s2, $zero
     /* 18203C 00281EBC 1400458E */  lw         $a1, 0x14($s2)
     /* 182040 00281EC0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -508,14 +508,14 @@ glabel ProcessLineOfSightSectorList__6CWorldFR8CPtrListRC8CColLineR9CColPointRfR
     /* 1821A4 00282024 000041E4 */  swc1       $f1, 0x0($v0)
     /* 1821A8 00282028 7001A427 */  addiu      $a0, $sp, 0x170
     /* 1821AC 0028202C FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 1821B0 00282030 B0AF040C */  jal        func_0012BEC0
+    /* 1821B0 00282030 B0AF040C */  jal        __dt__9CColModelFv
     /* 1821B4 00282034 01001064 */   daddiu    $s0, $zero, 0x1
     /* 1821B8 00282038 07000010 */  b          .L00282058
     /* 1821BC 0028203C 2D100002 */   daddu     $v0, $s0, $zero
   .L00282040:
     /* 1821C0 00282040 7001A427 */  addiu      $a0, $sp, 0x170
     /* 1821C4 00282044 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 1821C8 00282048 B0AF040C */  jal        func_0012BEC0
+    /* 1821C8 00282048 B0AF040C */  jal        __dt__9CColModelFv
     /* 1821CC 0028204C 2D800000 */   daddu     $s0, $zero, $zero
     /* 1821D0 00282050 2D100002 */  daddu      $v0, $s0, $zero
     /* 1821D4 00282054 00000000 */  nop

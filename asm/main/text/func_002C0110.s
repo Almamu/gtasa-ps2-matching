@@ -60,7 +60,7 @@ glabel func_002C0110
     /* 1C0338 002C01B8 FF006330 */  andi       $v1, $v1, 0xFF
     /* 1C033C 002C01BC 04006014 */  bnez       $v1, .L002C01D0
     /* 1C0340 002C01C0 00000000 */   nop
-    /* 1C0344 002C01C4 4C060B0C */  jal        func_002C1930
+    /* 1C0344 002C01C4 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C0348 002C01C8 00000000 */   nop
     /* 1C034C 002C01CC 00000000 */  nop
   .L002C01D0:

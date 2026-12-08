@@ -17,16 +17,16 @@ glabel func_00429F20
     /* 32A0B0 00429F30 2D888000 */  daddu      $s1, $a0, $zero
     /* 32A0B4 00429F34 0C002012 */  beqz       $s1, .L00429F68
     /* 32A0B8 00429F38 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 32A0BC 00429F3C 6600023C */  lui        $v0, %hi(D_00660310)
+    /* 32A0BC 00429F3C 6600023C */  lui        $v0, %hi(__vt__31CTaskComplexEnterCarAsPassenger)
     /* 32A0C0 00429F40 2D280000 */  daddu      $a1, $zero, $zero
-    /* 32A0C4 00429F44 10034224 */  addiu      $v0, $v0, %lo(D_00660310)
+    /* 32A0C4 00429F44 10034224 */  addiu      $v0, $v0, %lo(__vt__31CTaskComplexEnterCarAsPassenger)
     /* 32A0C8 00429F48 E097100C */  jal        func_00425F80
     /* 32A0CC 00429F4C 000022AE */   sw        $v0, 0x0($s1)
     /* 32A0D0 00429F50 3C141000 */  dsll32     $v0, $s0, 16
     /* 32A0D4 00429F54 3F140200 */  dsra32     $v0, $v0, 16
     /* 32A0D8 00429F58 04004018 */  blez       $v0, .L00429F6C
     /* 32A0DC 00429F5C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 32A0E0 00429F60 A8F20F0C */  jal        func_003FCAA0
+    /* 32A0E0 00429F60 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 32A0E4 00429F64 2D202002 */   daddu     $a0, $s1, $zero
   .L00429F68:
     /* 32A0E8 00429F68 2D102002 */  daddu      $v0, $s1, $zero

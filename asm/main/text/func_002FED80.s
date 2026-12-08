@@ -322,12 +322,12 @@ glabel func_002FED80
     /* 1FF388 002FF208 2D202002 */  daddu      $a0, $s1, $zero
     /* 1FF38C 002FF20C 200000AE */  sw         $zero, 0x20($s0)
     /* 1FF390 002FF210 240000AE */  sw         $zero, 0x24($s0)
-    /* 1FF394 002FF214 E4F7090C */  jal        func_0027DF90
+    /* 1FF394 002FF214 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 1FF398 002FF218 280002AE */   sw        $v0, 0x28($s0)
     /* 1FF39C 002FF21C 2D202002 */  daddu      $a0, $s1, $zero
     /* 1FF3A0 002FF220 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 1FF3A4 002FF224 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1FF3A8 002FF228 F8AD050C */  jal        func_0016B7E0
+    /* 1FF3A8 002FF228 F8AD050C */  jal        SetUpDriver__8CVehicleFibb
     /* 1FF3AC 002FF22C 2D380000 */   daddu     $a3, $zero, $zero
     /* 1FF3B0 002FF230 2D102002 */  daddu      $v0, $s1, $zero
     /* 1FF3B4 002FF234 4000BFDF */  ld         $ra, 0x40($sp)

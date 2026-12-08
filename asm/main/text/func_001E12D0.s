@@ -67,7 +67,7 @@ glabel func_001E12D0
     /* E151C 001E139C 6A00043C */  lui        $a0, %hi(ThePaths)
     /* E1520 001E13A0 00040626 */  addiu      $a2, $s0, 0x400
     /* E1524 001E13A4 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
-    /* E1528 001E13A8 CC99070C */  jal        func_001E6730
+    /* E1528 001E13A8 CC99070C */  jal        RemoveBadStartNode__9CPathFindF7CVectorP12CNodeAddressPs
     /* E152C 001E13AC 20040726 */   addiu     $a3, $s0, 0x420
     /* E1530 001E13B0 20040286 */  lh         $v0, 0x420($s0)
     /* E1534 001E13B4 02004228 */  slti       $v0, $v0, 0x2
@@ -94,7 +94,7 @@ glabel func_001E12D0
     /* E1588 001E1408 C00300A2 */   sb        $zero, 0x3C0($s0)
     /* E158C 001E140C 00000000 */  nop
   .L001E1410:
-    /* E1590 001E1410 8082070C */  jal        func_001E0A00
+    /* E1590 001E1410 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* E1594 001E1414 2D200002 */   daddu     $a0, $s0, $zero
     /* E1598 001E1418 200400A6 */  sh         $zero, 0x420($s0)
     /* E159C 001E141C 01000224 */  addiu      $v0, $zero, 0x1

@@ -51,7 +51,7 @@ glabel func_00420D30
   .L00420DBC:
     /* 320F3C 00420DBC 05004014 */  bnez       $v0, .L00420DD4
     /* 320F40 00420DC0 00000000 */   nop
-    /* 320F44 00420DC4 9C05120C */  jal        func_00481670
+    /* 320F44 00420DC4 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 320F48 00420DC8 B404048E */   lw        $a0, 0x4B4($s0)
     /* 320F4C 00420DCC 05004010 */  beqz       $v0, .L00420DE4
     /* 320F50 00420DD0 7100013C */   lui       $at, %hi(D_007096D0)
@@ -128,7 +128,7 @@ glabel func_00420D30
     /* 321058 00420ED8 9B00A293 */  lbu        $v0, 0x9B($sp)
     /* 32105C 00420EDC 0B0062A0 */  sb         $v0, 0xB($v1)
     /* 321060 00420EE0 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 321064 00420EE4 2CB60F0C */  jal        func_003ED8B0
+    /* 321064 00420EE4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 321068 00420EE8 68004424 */   addiu     $a0, $v0, 0x68
     /* 32106C 00420EEC 01000224 */  addiu      $v0, $zero, 0x1
     /* 321070 00420EF0 4000A427 */  addiu      $a0, $sp, 0x40

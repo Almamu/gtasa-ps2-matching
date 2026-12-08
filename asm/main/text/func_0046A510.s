@@ -217,7 +217,7 @@ glabel func_0046A510
     /* 36A98C 0046A80C 1800048E */   lw        $a0, 0x18($s0)
     /* 36A990 0046A810 2D884000 */  daddu      $s1, $v0, $zero
     /* 36A994 0046A814 18000524 */  addiu      $a1, $zero, 0x18
-    /* 36A998 0046A818 86790E0C */  jal        func_0039E618
+    /* 36A998 0046A818 86790E0C */  jal        RpHAnimIDGetIndex
     /* 36A99C 0046A81C 2D202002 */   daddu     $a0, $s1, $zero
     /* 36A9A0 0046A820 2DA84000 */  daddu      $s5, $v0, $zero
     /* 36A9A4 0046A824 84790E0C */  jal        func_0039E610
@@ -226,7 +226,7 @@ glabel func_0046A510
     /* 36A9B0 0046A830 2D202002 */  daddu      $a0, $s1, $zero
     /* 36A9B4 0046A834 21104300 */  addu       $v0, $v0, $v1
     /* 36A9B8 0046A838 22000524 */  addiu      $a1, $zero, 0x22
-    /* 36A9BC 0046A83C 86790E0C */  jal        func_0039E618
+    /* 36A9BC 0046A83C 86790E0C */  jal        RpHAnimIDGetIndex
     /* 36A9C0 0046A840 30005424 */   addiu     $s4, $v0, 0x30
     /* 36A9C4 0046A844 2DA84000 */  daddu      $s5, $v0, $zero
     /* 36A9C8 0046A848 84790E0C */  jal        func_0039E610
@@ -235,7 +235,7 @@ glabel func_0046A510
     /* 36A9D4 0046A854 2D202002 */  daddu      $a0, $s1, $zero
     /* 36A9D8 0046A858 21104300 */  addu       $v0, $v0, $v1
     /* 36A9DC 0046A85C 35000524 */  addiu      $a1, $zero, 0x35
-    /* 36A9E0 0046A860 86790E0C */  jal        func_0039E618
+    /* 36A9E0 0046A860 86790E0C */  jal        RpHAnimIDGetIndex
     /* 36A9E4 0046A864 30005324 */   addiu     $s3, $v0, 0x30
     /* 36A9E8 0046A868 2DA84000 */  daddu      $s5, $v0, $zero
     /* 36A9EC 0046A86C 84790E0C */  jal        func_0039E610
@@ -244,7 +244,7 @@ glabel func_0046A510
     /* 36A9F8 0046A878 2D202002 */  daddu      $a0, $s1, $zero
     /* 36A9FC 0046A87C 21104300 */  addu       $v0, $v0, $v1
     /* 36AA00 0046A880 2B000524 */  addiu      $a1, $zero, 0x2B
-    /* 36AA04 0046A884 86790E0C */  jal        func_0039E618
+    /* 36AA04 0046A884 86790E0C */  jal        RpHAnimIDGetIndex
     /* 36AA08 0046A888 30005224 */   addiu     $s2, $v0, 0x30
     /* 36AA0C 0046A88C 2D202002 */  daddu      $a0, $s1, $zero
     /* 36AA10 0046A890 84790E0C */  jal        func_0039E610
@@ -419,7 +419,7 @@ glabel func_0046A510
     /* 36AC98 0046AB18 10004010 */  beqz       $v0, .L0046AB5C
     /* 36AC9C 0046AB1C 00000000 */   nop
     /* 36ACA0 0046AB20 B804118E */  lw         $s1, 0x4B8($s0)
-    /* 36ACA4 0046AB24 44630B0C */  jal        func_002D8D10
+    /* 36ACA4 0046AB24 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 36ACA8 0046AB28 08000424 */   addiu     $a0, $zero, 0x8
     /* 36ACAC 0046AB2C 440023C6 */  lwc1       $f3, 0x44($s1)
     /* 36ACB0 0046AB30 C842023C */  lui        $v0, (0x42C80000 >> 16)

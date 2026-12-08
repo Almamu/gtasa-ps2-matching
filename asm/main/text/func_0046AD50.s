@@ -54,18 +54,18 @@ glabel func_0046AD50
     /* 36AF6C 0046ADEC 3F000224 */  addiu      $v0, $zero, 0x3F
     /* 36AF70 0046ADF0 03006214 */  bne        $v1, $v0, .L0046AE00
     /* 36AF74 0046ADF4 32000524 */   addiu     $a1, $zero, 0x32
-    /* 36AF78 0046ADF8 F87D060C */  jal        func_0019F7E0
+    /* 36AF78 0046ADF8 F87D060C */  jal        SetPedState__4CPedF9ePedState
     /* 36AF7C 0046ADFC 00000000 */   nop
   .L0046AE00:
     /* 36AF80 0046AE00 2D202002 */  daddu      $a0, $s1, $zero
   .L0046AE04:
-    /* 36AF84 0046AE04 B8F20F0C */  jal        func_003FCAE0
+    /* 36AF84 0046AE04 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 36AF88 0046AE08 2D280000 */   daddu     $a1, $zero, $zero
     /* 36AF8C 0046AE0C 3C141000 */  dsll32     $v0, $s0, 16
     /* 36AF90 0046AE10 3F140200 */  dsra32     $v0, $v0, 16
     /* 36AF94 0046AE14 04004018 */  blez       $v0, .L0046AE28
     /* 36AF98 0046AE18 2D102002 */   daddu     $v0, $s1, $zero
-    /* 36AF9C 0046AE1C A8F20F0C */  jal        func_003FCAA0
+    /* 36AF9C 0046AE1C A8F20F0C */  jal        __dl__5CTaskFPv
     /* 36AFA0 0046AE20 2D202002 */   daddu     $a0, $s1, $zero
   .L0046AE24:
     /* 36AFA4 0046AE24 2D102002 */  daddu      $v0, $s1, $zero

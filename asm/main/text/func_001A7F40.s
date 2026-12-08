@@ -50,13 +50,13 @@ glabel func_001A7F40
     /* A8150 001A7FD0 02000246 */  mul.s      $f0, $f0, $f2
     /* A8154 001A7FD4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* A8158 001A7FD8 00000744 */  mfc1       $a3, $f0
-    /* A815C 001A7FDC 90D9040C */  jal        func_00136640
+    /* A815C 001A7FDC 90D9040C */  jal        GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTypesi
     /* A8160 001A7FE0 2D480000 */   daddu     $t1, $zero, $zero
     /* A8164 001A7FE4 12000010 */  b          .L001A8030
     /* A8168 001A7FE8 B804068E */   lw        $a2, 0x4B8($s0)
   .L001A7FEC:
     /* A816C 001A7FEC B804118E */  lw         $s1, 0x4B8($s0)
-    /* A8170 001A7FF0 44630B0C */  jal        func_002D8D10
+    /* A8170 001A7FF0 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* A8174 001A7FF4 08000424 */   addiu     $a0, $zero, 0x8
     /* A8178 001A7FF8 440021C6 */  lwc1       $f1, 0x44($s1)
     /* A817C 001A7FFC 34080046 */  c.lt.s     $f1, $f0

@@ -54,7 +54,7 @@ glabel func_0028D770
     /* 18D988 0028D808 5C0040AE */  sw         $zero, 0x5C($s2)
     /* 18D98C 0028D80C 00000000 */  nop
   .L0028D810:
-    /* 18D990 0028D810 C42A0A0C */  jal        func_0028AB10
+    /* 18D990 0028D810 C42A0A0C */  jal        DeleteRwObject__15CClumpModelInfoFv
     /* 18D994 0028D814 2D204002 */   daddu     $a0, $s2, $zero
     /* 18D998 0028D818 5000BFDF */  ld         $ra, 0x50($sp)
     /* 18D99C 0028D81C 4000B47B */  lq         $s4, 0x40($sp)

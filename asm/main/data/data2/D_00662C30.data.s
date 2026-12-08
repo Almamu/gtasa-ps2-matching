@@ -19,7 +19,7 @@ dlabel D_00662C30
     /* 562DD4 00662C54 20CC3F00 */ .word func_003FCC20
     /* 562DD8 00662C58 808C4E00 */ .word func_004E8C80
     /* 562DDC 00662C5C 40A44E00 */ .word func_004EA440
-    /* 562DE0 00662C60 A0974E00 */ .word func_004E97A0
+    /* 562DE0 00662C60 A0974E00 */ .word ControlSubTask__19CTaskComplexPartnerFP4CPed
     /* 562DE4 00662C64 00A54E00 */ .word func_004EA500
     /* 562DE8 00662C68 909E4E00 */ .word RemoveStreamedAnims__19CTaskComplexPartnerFv
     /* 562DEC 00662C6C B0A54E00 */ .word func_004EA5B0

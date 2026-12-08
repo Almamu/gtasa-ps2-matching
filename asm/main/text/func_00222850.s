@@ -68,7 +68,7 @@ glabel func_00222850
     /* 122AA0 00222920 1805A0E7 */   swc1      $f0, 0x518($sp)
     /* 122AA4 00222924 1400458C */  lw         $a1, 0x14($v0)
     /* 122AA8 00222928 2D302002 */  daddu      $a2, $s1, $zero
-    /* 122AAC 0022292C 3440040C */  jal        func_001100D0
+    /* 122AAC 0022292C 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 122AB0 00222930 2005A427 */   addiu     $a0, $sp, 0x520
     /* 122AB4 00222934 2005A2C7 */  lwc1       $f2, 0x520($sp)
     /* 122AB8 00222938 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -358,7 +358,7 @@ glabel func_00222850
     /* 122EF4 00222D74 0F000624 */  addiu      $a2, $zero, 0xF
     /* 122EF8 00222D78 F488080C */  jal        func_002223D0
     /* 122EFC 00222D7C 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 122F00 00222D80 FC7D080C */  jal        func_0021F7F0
+    /* 122F00 00222D80 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 122F04 00222D84 00000000 */   nop
     /* 122F08 00222D88 03004010 */  beqz       $v0, .L00222D98
     /* 122F0C 00222D8C 00000000 */   nop
@@ -596,7 +596,7 @@ glabel func_00222850
     /* 123280 00223100 28898CC7 */  lwc1       $f12, %gp_rel(D_00663B18)($gp)
     /* 123284 00223104 0AF70C0C */  jal        RwCameraSetNearClipPlane
     /* 123288 00223108 0C12848F */   lw        $a0, %gp_rel(D_0066C3FC)($gp)
-    /* 12328C 0022310C FC7D080C */  jal        func_0021F7F0
+    /* 12328C 0022310C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 123290 00223110 00000000 */   nop
     /* 123294 00223114 03004010 */  beqz       $v0, .L00223124
     /* 123298 00223118 00000000 */   nop
@@ -706,7 +706,7 @@ glabel func_00222850
     /* 12342C 002232AC 0F000624 */  addiu      $a2, $zero, 0xF
     /* 123430 002232B0 F488080C */  jal        func_002223D0
     /* 123434 002232B4 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 123438 002232B8 FC7D080C */  jal        func_0021F7F0
+    /* 123438 002232B8 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12343C 002232BC 00000000 */   nop
     /* 123440 002232C0 03004010 */  beqz       $v0, .L002232D0
     /* 123444 002232C4 00000000 */   nop
@@ -852,7 +852,7 @@ glabel func_00222850
     /* 12365C 002234DC 0F000624 */  addiu      $a2, $zero, 0xF
     /* 123660 002234E0 F488080C */  jal        func_002223D0
     /* 123664 002234E4 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 123668 002234E8 FC7D080C */  jal        func_0021F7F0
+    /* 123668 002234E8 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12366C 002234EC 00000000 */   nop
     /* 123670 002234F0 03004010 */  beqz       $v0, .L00223500
     /* 123674 002234F4 00000000 */   nop
@@ -1056,7 +1056,7 @@ glabel func_00222850
     /* 12394C 002237CC 12000624 */  addiu      $a2, $zero, 0x12
     /* 123950 002237D0 F488080C */  jal        func_002223D0
     /* 123954 002237D4 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 123958 002237D8 FC7D080C */  jal        func_0021F7F0
+    /* 123958 002237D8 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12395C 002237DC 00000000 */   nop
     /* 123960 002237E0 03004014 */  bnez       $v0, .L002237F0
     /* 123964 002237E4 00000000 */   nop
@@ -1249,7 +1249,7 @@ glabel func_00222850
     /* 123C14 00223A94 F402A1E7 */  swc1       $f1, 0x2F4($sp)
     /* 123C18 00223A98 F802A0E7 */  swc1       $f0, 0x2F8($sp)
     /* 123C1C 00223A9C 1400458E */  lw         $a1, 0x14($s2)
-    /* 123C20 00223AA0 3440040C */  jal        func_001100D0
+    /* 123C20 00223AA0 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 123C24 00223AA4 0003A427 */   addiu     $a0, $sp, 0x300
     /* 123C28 00223AA8 0003A2C7 */  lwc1       $f2, 0x300($sp)
     /* 123C2C 00223AAC 0403A1C7 */  lwc1       $f1, 0x304($sp)
@@ -1308,7 +1308,7 @@ glabel func_00222850
     /* 123CF0 00223B70 0E000624 */  addiu      $a2, $zero, 0xE
     /* 123CF4 00223B74 F488080C */  jal        func_002223D0
     /* 123CF8 00223B78 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 123CFC 00223B7C FC7D080C */  jal        func_0021F7F0
+    /* 123CFC 00223B7C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 123D00 00223B80 00000000 */   nop
     /* 123D04 00223B84 03004014 */  bnez       $v0, .L00223B94
     /* 123D08 00223B88 00000000 */   nop
@@ -1516,7 +1516,7 @@ glabel func_00222850
     /* 12400C 00223E8C 0F000624 */  addiu      $a2, $zero, 0xF
     /* 124010 00223E90 F488080C */  jal        func_002223D0
     /* 124014 00223E94 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 124018 00223E98 FC7D080C */  jal        func_0021F7F0
+    /* 124018 00223E98 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12401C 00223E9C 00000000 */   nop
     /* 124020 00223EA0 03004010 */  beqz       $v0, .L00223EB0
     /* 124024 00223EA4 00000000 */   nop
@@ -1740,7 +1740,7 @@ glabel func_00222850
     /* 124368 002241E8 0F000624 */  addiu      $a2, $zero, 0xF
     /* 12436C 002241EC F488080C */  jal        func_002223D0
     /* 124370 002241F0 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 124374 002241F4 FC7D080C */  jal        func_0021F7F0
+    /* 124374 002241F4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124378 002241F8 00000000 */   nop
     /* 12437C 002241FC 03004010 */  beqz       $v0, .L0022420C
     /* 124380 00224200 00000000 */   nop
@@ -2011,7 +2011,7 @@ glabel func_00222850
     /* 12477C 002245FC 0F000624 */  addiu      $a2, $zero, 0xF
     /* 124780 00224600 F488080C */  jal        func_002223D0
     /* 124784 00224604 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 124788 00224608 FC7D080C */  jal        func_0021F7F0
+    /* 124788 00224608 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 12478C 0022460C 00000000 */   nop
     /* 124790 00224610 03004010 */  beqz       $v0, .L00224620
     /* 124794 00224614 00000000 */   nop
@@ -2253,7 +2253,7 @@ glabel func_00222850
     /* 124B18 00224998 0F000624 */  addiu      $a2, $zero, 0xF
     /* 124B1C 0022499C F488080C */  jal        func_002223D0
     /* 124B20 002249A0 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 124B24 002249A4 FC7D080C */  jal        func_0021F7F0
+    /* 124B24 002249A4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124B28 002249A8 00000000 */   nop
     /* 124B2C 002249AC 03004010 */  beqz       $v0, .L002249BC
     /* 124B30 002249B0 00000000 */   nop
@@ -2500,7 +2500,7 @@ glabel func_00222850
     /* 124EC8 00224D48 0F000624 */  addiu      $a2, $zero, 0xF
     /* 124ECC 00224D4C F488080C */  jal        func_002223D0
     /* 124ED0 00224D50 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 124ED4 00224D54 FC7D080C */  jal        func_0021F7F0
+    /* 124ED4 00224D54 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124ED8 00224D58 00000000 */   nop
     /* 124EDC 00224D5C 03004010 */  beqz       $v0, .L00224D6C
     /* 124EE0 00224D60 00000000 */   nop
@@ -2530,7 +2530,7 @@ glabel func_00222850
     /* 124F38 00224DB8 38000624 */  addiu      $a2, $zero, 0x38
     /* 124F3C 00224DBC F488080C */  jal        func_002223D0
     /* 124F40 00224DC0 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 124F44 00224DC4 FC7D080C */  jal        func_0021F7F0
+    /* 124F44 00224DC4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124F48 00224DC8 00000000 */   nop
     /* 124F4C 00224DCC 03004010 */  beqz       $v0, .L00224DDC
     /* 124F50 00224DD0 00000000 */   nop
@@ -2563,7 +2563,7 @@ glabel func_00222850
     /* 124FB0 00224E30 39000624 */  addiu      $a2, $zero, 0x39
     /* 124FB4 00224E34 F488080C */  jal        func_002223D0
     /* 124FB8 00224E38 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 124FBC 00224E3C FC7D080C */  jal        func_0021F7F0
+    /* 124FBC 00224E3C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 124FC0 00224E40 00000000 */   nop
     /* 124FC4 00224E44 03004010 */  beqz       $v0, .L00224E54
     /* 124FC8 00224E48 00000000 */   nop
@@ -2596,7 +2596,7 @@ glabel func_00222850
     /* 125028 00224EA8 3A000624 */  addiu      $a2, $zero, 0x3A
     /* 12502C 00224EAC F488080C */  jal        func_002223D0
     /* 125030 00224EB0 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 125034 00224EB4 FC7D080C */  jal        func_0021F7F0
+    /* 125034 00224EB4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 125038 00224EB8 00000000 */   nop
     /* 12503C 00224EBC 03004010 */  beqz       $v0, .L00224ECC
     /* 125040 00224EC0 00000000 */   nop
@@ -2629,7 +2629,7 @@ glabel func_00222850
     /* 1250A0 00224F20 3B000624 */  addiu      $a2, $zero, 0x3B
     /* 1250A4 00224F24 F488080C */  jal        func_002223D0
     /* 1250A8 00224F28 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 1250AC 00224F2C FC7D080C */  jal        func_0021F7F0
+    /* 1250AC 00224F2C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 1250B0 00224F30 00000000 */   nop
     /* 1250B4 00224F34 03004010 */  beqz       $v0, .L00224F44
     /* 1250B8 00224F38 00000000 */   nop
@@ -2662,7 +2662,7 @@ glabel func_00222850
     /* 125118 00224F98 3C000624 */  addiu      $a2, $zero, 0x3C
     /* 12511C 00224F9C F488080C */  jal        func_002223D0
     /* 125120 00224FA0 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 125124 00224FA4 FC7D080C */  jal        func_0021F7F0
+    /* 125124 00224FA4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 125128 00224FA8 00000000 */   nop
     /* 12512C 00224FAC 03004010 */  beqz       $v0, .L00224FBC
     /* 125130 00224FB0 00000000 */   nop
@@ -2721,7 +2721,7 @@ glabel func_00222850
     /* 1251F0 00225070 3E000624 */  addiu      $a2, $zero, 0x3E
     /* 1251F4 00225074 F488080C */  jal        func_002223D0
     /* 1251F8 00225078 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 1251FC 0022507C FC7D080C */  jal        func_0021F7F0
+    /* 1251FC 0022507C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 125200 00225080 00000000 */   nop
     /* 125204 00225084 03004010 */  beqz       $v0, .L00225094
     /* 125208 00225088 00000000 */   nop
@@ -2754,7 +2754,7 @@ glabel func_00222850
     /* 125268 002250E8 3F000624 */  addiu      $a2, $zero, 0x3F
     /* 12526C 002250EC F488080C */  jal        func_002223D0
     /* 125270 002250F0 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 125274 002250F4 FC7D080C */  jal        func_0021F7F0
+    /* 125274 002250F4 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 125278 002250F8 00000000 */   nop
     /* 12527C 002250FC 03004010 */  beqz       $v0, .L0022510C
     /* 125280 00225100 00000000 */   nop
@@ -2787,7 +2787,7 @@ glabel func_00222850
     /* 1252E0 00225160 40000624 */  addiu      $a2, $zero, 0x40
     /* 1252E4 00225164 F488080C */  jal        func_002223D0
     /* 1252E8 00225168 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 1252EC 0022516C FC7D080C */  jal        func_0021F7F0
+    /* 1252EC 0022516C FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 1252F0 00225170 00000000 */   nop
     /* 1252F4 00225174 03004010 */  beqz       $v0, .L00225184
     /* 1252F8 00225178 00000000 */   nop

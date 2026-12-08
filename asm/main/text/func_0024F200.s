@@ -73,11 +73,11 @@ glabel func_0024F200
     /* 14F46C 0024F2EC 1C004010 */  beqz       $v0, .L0024F360
     /* 14F470 0024F2F0 00000000 */   nop
     /* 14F474 0024F2F4 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 14F478 0024F2F8 1806120C */  jal        func_00481860
+    /* 14F478 0024F2F8 1806120C */  jal        GetTaskClimb__16CPedIntelligenceCFv
     /* 14F47C 0024F2FC B4041126 */   addiu     $s1, $s0, 0x4B4
     /* 14F480 0024F300 17004010 */  beqz       $v0, .L0024F360
     /* 14F484 0024F304 00000000 */   nop
-    /* 14F488 0024F308 1806120C */  jal        func_00481860
+    /* 14F488 0024F308 1806120C */  jal        GetTaskClimb__16CPedIntelligenceCFv
     /* 14F48C 0024F30C 0000248E */   lw        $a0, 0x0($s1)
     /* 14F490 0024F310 0E004280 */  lb         $v0, 0xE($v0)
     /* 14F494 0024F314 FFFF4224 */  addiu      $v0, $v0, -0x1

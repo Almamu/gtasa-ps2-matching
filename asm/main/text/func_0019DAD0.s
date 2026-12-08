@@ -42,7 +42,7 @@ glabel func_0019DAD0
     /* 9DCC4 0019DB44 00000000 */   nop
     /* 9DCC8 0019DB48 2D284000 */  daddu      $a1, $v0, $zero
     /* 9DCCC 0019DB4C 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 9DCD0 0019DB50 043B040C */  jal        func_0010EC10
+    /* 9DCD0 0019DB50 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 9DCD4 0019DB54 2D300000 */   daddu     $a2, $zero, $zero
     /* 9DCD8 0019DB58 AC0721C6 */  lwc1       $f1, 0x7AC($s1)
     /* 9DCDC 0019DB5C 7A44023C */  lui        $v0, (0x447A0000 >> 16)
@@ -60,14 +60,14 @@ glabel func_0019DAD0
     /* 9DD08 0019DB88 1400028E */  lw         $v0, 0x14($s0)
     /* 9DD0C 0019DB8C 06004014 */  bnez       $v0, .L0019DBA8
     /* 9DD10 0019DB90 2D200002 */   daddu     $a0, $s0, $zero
-    /* 9DD14 0019DB94 6080090C */  jal        func_00260180
+    /* 9DD14 0019DB94 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 9DD18 0019DB98 00000000 */   nop
     /* 9DD1C 0019DB9C 1400058E */  lw         $a1, 0x14($s0)
     /* 9DD20 0019DBA0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
     /* 9DD24 0019DBA4 04000426 */   addiu     $a0, $s0, 0x4
   .L0019DBA8:
     /* 9DD28 0019DBA8 1400058E */  lw         $a1, 0x14($s0)
-    /* 9DD2C 0019DBAC 7C3B040C */  jal        func_0010EDF0
+    /* 9DD2C 0019DBAC 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 9DD30 0019DBB0 8000A427 */   addiu     $a0, $sp, 0x80
     /* 9DD34 0019DBB4 AC0720C6 */  lwc1       $f0, 0x7AC($s1)
     /* 9DD38 0019DBB8 D000A0E7 */  swc1       $f0, 0xD0($sp)
@@ -79,7 +79,7 @@ glabel func_0019DAD0
     /* 9DD4C 0019DBCC C000A427 */  addiu      $a0, $sp, 0xC0
     /* 9DD50 0019DBD0 8000A527 */  addiu      $a1, $sp, 0x80
     /* 9DD54 0019DBD4 D000A627 */  addiu      $a2, $sp, 0xD0
-    /* 9DD58 0019DBD8 3440040C */  jal        func_001100D0
+    /* 9DD58 0019DBD8 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 9DD5C 0019DBDC B000B027 */   addiu     $s0, $sp, 0xB0
     /* 9DD60 0019DBE0 C000A1C7 */  lwc1       $f1, 0xC0($sp)
     /* 9DD64 0019DBE4 000000C6 */  lwc1       $f0, 0x0($s0)
@@ -175,7 +175,7 @@ glabel func_0019DAD0
   .L0019DD24:
     /* 9DEA4 0019DD24 980520C6 */  lwc1       $f0, 0x598($s1)
     /* 9DEA8 0019DD28 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 9DEAC 0019DD2C 603C040C */  jal        func_0010F180
+    /* 9DEAC 0019DD2C 603C040C */  jal        SetRotateZ__7CMatrixFf
     /* 9DEB0 0019DD30 01031446 */   sub.s     $f12, $f0, $f20
     /* 9DEB4 0019DD34 8000A427 */  addiu      $a0, $sp, 0x80
     /* 9DEB8 0019DD38 1C3F040C */  jal        func_0010FC70

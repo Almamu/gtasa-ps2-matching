@@ -32,7 +32,7 @@ glabel func_0044ACC0
     /* 34AE88 0044AD08 0F000010 */  b          .L0044AD48
     /* 34AE8C 0044AD0C 00000000 */   nop
   .L0044AD10:
-    /* 34AE90 0044AD10 A4F20F0C */  jal        func_003FCA90
+    /* 34AE90 0044AD10 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34AE94 0044AD14 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 34AE98 0044AD18 0B004010 */  beqz       $v0, .L0044AD48
     /* 34AE9C 0044AD1C 6500013C */   lui       $at, %hi(D_00651328)
@@ -44,7 +44,7 @@ glabel func_0044ACC0
     /* 34AEB4 0044AD34 2D380000 */  daddu      $a3, $zero, $zero
     /* 34AEB8 0044AD38 01000824 */  addiu      $t0, $zero, 0x1
     /* 34AEBC 0044AD3C 2D480000 */  daddu      $t1, $zero, $zero
-    /* 34AEC0 0044AD40 8447110C */  jal        func_00451E10
+    /* 34AEC0 0044AD40 8447110C */  jal        __ct__28CTaskComplexFollowPointRouteFiRC11CPointRouteiffbbb
     /* 34AEC4 0044AD44 2D500000 */   daddu     $t2, $zero, $zero
   .L0044AD48:
     /* 34AEC8 0044AD48 0D000010 */  b          .L0044AD80
@@ -53,7 +53,7 @@ glabel func_0044ACC0
     /* 34AED0 0044AD50 0B000010 */  b          .L0044AD80
     /* 34AED4 0044AD54 00000000 */   nop
   .L0044AD58:
-    /* 34AED8 0044AD58 A4F20F0C */  jal        func_003FCA90
+    /* 34AED8 0044AD58 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34AEDC 0044AD5C 20000424 */   addiu     $a0, $zero, 0x20
     /* 34AEE0 0044AD60 07004010 */  beqz       $v0, .L0044AD80
     /* 34AEE4 0044AD64 0041033C */   lui       $v1, (0x41000000 >> 16)

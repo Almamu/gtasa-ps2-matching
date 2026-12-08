@@ -52,7 +52,7 @@ glabel func_00488E90
     /* 3890AC 00488F2C 1400A0E4 */  swc1       $f0, 0x14($a1)
     /* 3890B0 00488F30 0800E0C4 */  lwc1       $f0, 0x8($a3)
     /* 3890B4 00488F34 1800A0E4 */  swc1       $f0, 0x18($a1)
-    /* 3890B8 00488F38 C2E30C0C */  jal        func_00338F08
+    /* 3890B8 00488F38 C2E30C0C */  jal        RwV3dNormalize
     /* 3890BC 00488F3C 2D288000 */   daddu     $a1, $a0, $zero
     /* 3890C0 00488F40 2400A3C7 */  lwc1       $f3, 0x24($sp)
     /* 3890C4 00488F44 180001C6 */  lwc1       $f1, 0x18($s0)

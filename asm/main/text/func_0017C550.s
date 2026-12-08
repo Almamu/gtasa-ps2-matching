@@ -58,7 +58,7 @@ glabel func_0017C550
     /* 7C780 0017C600 8002A427 */  addiu      $a0, $sp, 0x280
   .L0017C604:
     /* 7C784 0017C604 2D282002 */  daddu      $a1, $s1, $zero
-    /* 7C788 0017C608 C440040C */  jal        func_00110310
+    /* 7C788 0017C608 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 7C78C 0017C60C 9002A627 */   addiu     $a2, $sp, 0x290
     /* 7C790 0017C610 1A000016 */  bnez       $s0, .L0017C67C
     /* 7C794 0017C614 00000000 */   nop

@@ -51,7 +51,7 @@ glabel func_00164B30
     /* 64D40 00164BC0 7001A627 */  addiu      $a2, $sp, 0x170
     /* 64D44 00164BC4 0000D4E6 */  swc1       $f20, 0x0($s6)
     /* 64D48 00164BC8 01001324 */  addiu      $s3, $zero, 0x1
-    /* 64D4C 00164BCC 3440040C */  jal        func_001100D0
+    /* 64D4C 00164BCC 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 64D50 00164BD0 000020AE */   sw        $zero, 0x0($s1)
     /* 64D54 00164BD4 2001A1C7 */  lwc1       $f1, 0x120($sp)
     /* 64D58 00164BD8 2D202002 */  daddu      $a0, $s1, $zero

@@ -122,7 +122,7 @@ glabel func_001929E0
   .L00192B6C:
     /* 92CEC 00192B6C F0FF4014 */  bnez       $v0, .L00192B30
     /* 92CF0 00192B70 00000000 */   nop
-    /* 92CF4 00192B74 544C060C */  jal        func_00193150
+    /* 92CF4 00192B74 544C060C */  jal        ClearAimFlag__4CPedFv
     /* 92CF8 00192B78 2D204002 */   daddu     $a0, $s2, $zero
     /* 92CFC 00192B7C 104C060C */  jal        func_00193040
     /* 92D00 00192B80 2D204002 */   daddu     $a0, $s2, $zero

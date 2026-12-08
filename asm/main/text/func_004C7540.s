@@ -35,14 +35,14 @@ glabel func_004C7540
     /* 3C7718 004C7598 74000010 */  b          .L004C776C
     /* 3C771C 004C759C 2D100002 */   daddu     $v0, $s0, $zero
   .L004C75A0:
-    /* 3C7720 004C75A0 A4F20F0C */  jal        func_003FCA90
+    /* 3C7720 004C75A0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C7724 004C75A4 00000000 */   nop
     /* 3C7728 004C75A8 07004010 */  beqz       $v0, .L004C75C8
     /* 3C772C 004C75AC 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C7730 004C75B0 0C00638E */  lw         $v1, 0xC($s3)
     /* 3C7734 004C75B4 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C7738 004C75B8 01006238 */  xori       $v0, $v1, 0x1
-    /* 3C773C 004C75BC C418130C */  jal        func_004C6310
+    /* 3C773C 004C75BC C418130C */  jal        __ct__15CTaskSimpleJumpFb
     /* 3C7740 004C75C0 0100452C */   sltiu     $a1, $v0, 0x1
     /* 3C7744 004C75C4 2D804000 */  daddu      $s0, $v0, $zero
   .L004C75C8:
@@ -58,12 +58,12 @@ glabel func_004C7540
     /* 3C7768 004C75E8 5F000010 */  b          .L004C7768
     /* 3C776C 004C75EC 250002A2 */   sb        $v0, 0x25($s0)
   .L004C75F0:
-    /* 3C7770 004C75F0 A4F20F0C */  jal        func_003FCA90
+    /* 3C7770 004C75F0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C7774 004C75F4 00000000 */   nop
     /* 3C7778 004C75F8 04004010 */  beqz       $v0, .L004C760C
     /* 3C777C 004C75FC 2D204000 */   daddu     $a0, $v0, $zero
     /* 3C7780 004C7600 01000524 */  addiu      $a1, $zero, 0x1
-    /* 3C7784 004C7604 7C0F130C */  jal        func_004C3DF0
+    /* 3C7784 004C7604 7C0F130C */  jal        __ct__24CTaskComplexInAirAndLandFbb
     /* 3C7788 004C7608 2D300000 */   daddu     $a2, $zero, $zero
   .L004C760C:
     /* 3C778C 004C760C 0800648E */  lw         $a0, 0x8($s3)
@@ -83,7 +83,7 @@ glabel func_004C7540
     /* 3C77C4 004C7644 48000010 */  b          .L004C7768
     /* 3C77C8 004C7648 0E0002A2 */   sb        $v0, 0xE($s0)
   .L004C764C:
-    /* 3C77CC 004C764C A4F20F0C */  jal        func_003FCA90
+    /* 3C77CC 004C764C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C77D0 004C7650 00000000 */   nop
     /* 3C77D4 004C7654 04004010 */  beqz       $v0, .L004C7668
     /* 3C77D8 004C7658 2D804000 */   daddu     $s0, $v0, $zero
@@ -125,7 +125,7 @@ glabel func_004C7540
     /* 3C7854 004C76D4 0C00628E */  lw         $v0, 0xC($s3)
     /* 3C7858 004C76D8 30000424 */  addiu      $a0, $zero, 0x30
     /* 3C785C 004C76DC 01004238 */  xori       $v0, $v0, 0x1
-    /* 3C7860 004C76E0 A4F20F0C */  jal        func_003FCA90
+    /* 3C7860 004C76E0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C7864 004C76E4 0100522C */   sltiu     $s2, $v0, 0x1
     /* 3C7868 004C76E8 0A004010 */  beqz       $v0, .L004C7714
     /* 3C786C 004C76EC 00000000 */   nop
@@ -136,7 +136,7 @@ glabel func_004C7540
     /* 3C7880 004C7700 3F460800 */  dsra32     $t0, $t0, 24
     /* 3C7884 004C7704 2D484002 */  daddu      $t1, $s2, $zero
     /* 3C7888 004C7708 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3C788C 004C770C E41D130C */  jal        func_004C7790
+    /* 3C788C 004C770C E41D130C */  jal        __ct__16CTaskSimpleClimbFP7CEntityRC7CVectorfUcScb
     /* 3C7890 004C7710 08002626 */   addiu     $a2, $s1, 0x8
   .L004C7714:
     /* 3C7894 004C7714 14000010 */  b          .L004C7768
@@ -144,13 +144,13 @@ glabel func_004C7540
   .L004C771C:
     /* 3C789C 004C771C 10000424 */  addiu      $a0, $zero, 0x10
   .L004C7720:
-    /* 3C78A0 004C7720 A4F20F0C */  jal        func_003FCA90
+    /* 3C78A0 004C7720 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C78A4 004C7724 00000000 */   nop
     /* 3C78A8 004C7728 06004010 */  beqz       $v0, .L004C7744
     /* 3C78AC 004C772C 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C78B0 004C7730 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C78B4 004C7734 01000524 */  addiu      $a1, $zero, 0x1
-    /* 3C78B8 004C7738 7C0F130C */  jal        func_004C3DF0
+    /* 3C78B8 004C7738 7C0F130C */  jal        __ct__24CTaskComplexInAirAndLandFbb
     /* 3C78BC 004C773C 2D300000 */   daddu     $a2, $zero, $zero
     /* 3C78C0 004C7740 2D804000 */  daddu      $s0, $v0, $zero
   .L004C7744:

@@ -25,7 +25,7 @@ glabel func_0019D880
     /* 9DA30 0019D8B0 1400028E */  lw         $v0, 0x14($s0)
     /* 9DA34 0019D8B4 06004014 */  bnez       $v0, .L0019D8D0
     /* 9DA38 0019D8B8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 9DA3C 0019D8BC 6080090C */  jal        func_00260180
+    /* 9DA3C 0019D8BC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 9DA40 0019D8C0 00000000 */   nop
     /* 9DA44 0019D8C4 1400058E */  lw         $a1, 0x14($s0)
     /* 9DA48 0019D8C8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -107,7 +107,7 @@ glabel func_0019D880
     /* 9DB70 0019D9F0 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9DB74 0019D9F4 00000000 */   nop
     /* 9DB78 0019D9F8 0C00458C */  lw         $a1, 0xC($v0)
-    /* 9DB7C 0019D9FC 4462060C */  jal        func_00198910
+    /* 9DB7C 0019D9FC 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 9DB80 0019DA00 2D202002 */   daddu     $a0, $s1, $zero
   .L0019DA04:
     /* 9DB84 0019DA04 580730A2 */  sb         $s0, 0x758($s1)
@@ -156,7 +156,7 @@ glabel func_0019D880
   .L0019DAA4:
     /* 9DC24 0019DAA4 03006010 */  beqz       $v1, .L0019DAB4
     /* 9DC28 0019DAA8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 9DC2C 0019DAAC C08F060C */  jal        func_001A3F00
+    /* 9DC2C 0019DAAC C08F060C */  jal        ClearWeaponTarget__10CPlayerPedFv
     /* 9DC30 0019DAB0 00000000 */   nop
   .L0019DAB4:
     /* 9DC34 0019DAB4 2000BFDF */  ld         $ra, 0x20($sp)

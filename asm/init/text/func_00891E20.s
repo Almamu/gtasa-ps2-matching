@@ -33,16 +33,16 @@ glabel func_00891E20
     /* 44EC 00891E6C 1C0060AC */  sw         $zero, 0x1C($v1)
     /* 44F0 00891E70 F5FF4014 */  bnez       $v0, .L00891E48
     /* 44F4 00891E74 20006324 */   addiu     $v1, $v1, 0x20
-    /* 44F8 00891E78 2CCC080C */  jal        func_002330B0
+    /* 44F8 00891E78 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 44FC 00891E7C 74F08427 */   addiu     $a0, $gp, %gp_rel(D_0066A264)
     /* 4500 00891E80 8A00043C */  lui        $a0, %hi(D_008A21E8)
-    /* 4504 00891E84 2CCC080C */  jal        func_002330B0
+    /* 4504 00891E84 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 4508 00891E88 E8218424 */   addiu     $a0, $a0, %lo(D_008A21E8)
     /* 450C 00891E8C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 4510 00891E90 84CC080C */  jal        func_00233210
+    /* 4510 00891E90 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 4514 00891E94 78F08527 */   addiu     $a1, $gp, %gp_rel(D_0066A268)
     /* 4518 00891E98 2D884000 */  daddu      $s1, $v0, $zero
-    /* 451C 00891E9C 2CCC080C */  jal        func_002330B0
+    /* 451C 00891E9C 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 4520 00891EA0 7CF08427 */   addiu     $a0, $gp, %gp_rel(D_0066A26C)
     /* 4524 00891EA4 2D202002 */  daddu      $a0, $s1, $zero
     /* 4528 00891EA8 4001A527 */  addiu      $a1, $sp, 0x140
@@ -74,7 +74,7 @@ glabel func_00891E20
     /* 4588 00891F08 EDFF4014 */  bnez       $v0, .L00891EC0
     /* 458C 00891F0C 00000000 */   nop
   .L00891F10:
-    /* 4590 00891F10 DCCC080C */  jal        func_00233370
+    /* 4590 00891F10 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 4594 00891F14 2D202002 */   daddu     $a0, $s1, $zero
     /* 4598 00891F18 3000BFDF */  ld         $ra, 0x30($sp)
     /* 459C 00891F1C 2000B27B */  lq         $s2, 0x20($sp)

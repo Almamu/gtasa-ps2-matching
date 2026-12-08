@@ -189,14 +189,14 @@ glabel func_00318A00
     /* 218E28 00318CA8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 218E2C 00318CAC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 218E30 00318CB0 ECFE070C */  jal        func_001FFBB0
-    /* 218E34 00318CB4 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 218E34 00318CB4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 218E38 00318CB8 7000013C */  lui        $at, %hi(D_006FE0B8)
     /* 218E3C 00318CBC 2D804000 */  daddu      $s0, $v0, $zero
     /* 218E40 00318CC0 B8E0268C */  lw         $a2, %lo(D_006FE0B8)($at)
     /* 218E44 00318CC4 2D200002 */  daddu      $a0, $s0, $zero
     /* 218E48 00318CC8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 218E4C 00318CCC B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
-    /* 218E50 00318CD0 1464060C */  jal        func_00199050
+    /* 218E50 00318CD0 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 218E54 00318CD4 01000724 */   addiu     $a3, $zero, 0x1
     /* 218E58 00318CD8 2D884000 */  daddu      $s1, $v0, $zero
     /* 218E5C 00318CDC 1073060C */  jal        IsPlayer__4CPedCFv
@@ -208,7 +208,7 @@ glabel func_00318A00
     /* 218E74 00318CF4 200051A0 */   sb        $s1, 0x20($v0)
   .L00318CF8:
     /* 218E78 00318CF8 2D282002 */  daddu      $a1, $s1, $zero
-    /* 218E7C 00318CFC B864060C */  jal        func_001992E0
+    /* 218E7C 00318CFC B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 218E80 00318D00 2D200002 */   daddu     $a0, $s0, $zero
     /* 218E84 00318D04 A5040292 */  lbu        $v0, 0x4A5($s0)
     /* 218E88 00318D08 01004230 */  andi       $v0, $v0, 0x1
@@ -226,7 +226,7 @@ glabel func_00318A00
     /* 218EB8 00318D38 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 218EBC 00318D3C 01000524 */   addiu     $a1, $zero, 0x1
     /* 218EC0 00318D40 0C00458C */  lw         $a1, 0xC($v0)
-    /* 218EC4 00318D44 4462060C */  jal        func_00198910
+    /* 218EC4 00318D44 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 218EC8 00318D48 2D200002 */   daddu     $a0, $s0, $zero
     /* 218ECC 00318D4C 00000000 */  nop
   .L00318D50:
@@ -292,7 +292,7 @@ glabel func_00318A00
     /* 218FA0 00318E20 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 218FA4 00318E24 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 218FA8 00318E28 ECFE070C */  jal        func_001FFBB0
-    /* 218FAC 00318E2C 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 218FAC 00318E2C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 218FB0 00318E30 2D804000 */  daddu      $s0, $v0, $zero
     /* 218FB4 00318E34 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 218FB8 00318E38 B4E0228C */  lw         $v0, %lo(D_006FE0B4)($at)
@@ -307,7 +307,7 @@ glabel func_00318A00
     /* 218FDC 00318E5C 200040A0 */   sb        $zero, 0x20($v0)
   .L00318E60:
     /* 218FE0 00318E60 2D200002 */  daddu      $a0, $s0, $zero
-    /* 218FE4 00318E64 B864060C */  jal        func_001992E0
+    /* 218FE4 00318E64 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 218FE8 00318E68 2D280000 */   daddu     $a1, $zero, $zero
     /* 218FEC 00318E6C 1A000010 */  b          .L00318ED8
     /* 218FF0 00318E70 00000000 */   nop
@@ -332,7 +332,7 @@ glabel func_00318A00
     /* 219034 00318EB4 200053A0 */   sb        $s3, 0x20($v0)
   .L00318EB8:
     /* 219038 00318EB8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 21903C 00318EBC B864060C */  jal        func_001992E0
+    /* 21903C 00318EBC B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 219040 00318EC0 2D286002 */   daddu     $a1, $s3, $zero
     /* 219044 00318EC4 00000000 */  nop
   .L00318EC8:
@@ -417,7 +417,7 @@ glabel func_00318A00
     /* 219168 00318FE8 9000A427 */  addiu      $a0, $sp, 0x90
     /* 21916C 00318FEC 9000B6E7 */  swc1       $f22, 0x90($sp)
     /* 219170 00318FF0 9400B5E7 */  swc1       $f21, 0x94($sp)
-    /* 219174 00318FF4 C02A0C0C */  jal        func_0030AB00
+    /* 219174 00318FF4 C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* 219178 00318FF8 9800B4E7 */   swc1      $f20, 0x98($sp)
     /* 21917C 00318FFC 40020010 */  b          .L00319900
     /* 219180 00319000 2D100000 */   daddu     $v0, $zero, $zero
@@ -490,7 +490,7 @@ glabel func_00318A00
     /* 219270 003190F0 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 219274 003190F4 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 219278 003190F8 ECFE070C */  jal        func_001FFBB0
-    /* 21927C 003190FC 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 21927C 003190FC 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 219280 00319100 0C2D0C0C */  jal        func_0030B430
     /* 219284 00319104 2D204000 */   daddu     $a0, $v0, $zero
     /* 219288 00319108 C6004292 */  lbu        $v0, 0xC6($s2)
@@ -531,7 +531,7 @@ glabel func_00318A00
     /* 219304 00319184 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 219308 00319188 CCFE070C */  jal        func_001FFB30
     /* 21930C 0031918C 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
-    /* 219310 00319190 402E0C0C */  jal        func_0030B900
+    /* 219310 00319190 402E0C0C */  jal        CleanUpThisObject__11CTheScriptsFP7CObject
     /* 219314 00319194 2D204000 */   daddu     $a0, $v0, $zero
     /* 219318 00319198 C6004292 */  lbu        $v0, 0xC6($s2)
     /* 21931C 0031919C 06004010 */  beqz       $v0, .L003191B8
@@ -550,7 +550,7 @@ glabel func_00318A00
     /* 219348 003191C8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 21934C 003191CC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 219350 003191D0 ECFE070C */  jal        func_001FFBB0
-    /* 219354 003191D4 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 219354 003191D4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 219358 003191D8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 21935C 003191DC 6F00043C */  lui        $a0, %hi(D_006F4BC0)
     /* 219360 003191E0 B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
@@ -641,7 +641,7 @@ glabel func_00318A00
     /* 219494 00319314 00000000 */  nop
   .L00319318:
     /* 219498 00319318 2D200002 */  daddu      $a0, $s0, $zero
-    /* 21949C 0031931C 6843060C */  jal        func_00190DA0
+    /* 21949C 0031931C 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* 2194A0 00319320 02000524 */   addiu     $a1, $zero, 0x2
     /* 2194A4 00319324 A7040592 */  lbu        $a1, 0x4A7($s0)
     /* 2194A8 00319328 01000430 */  andi       $a0, $zero, 0x1
@@ -695,9 +695,9 @@ glabel func_00318A00
     /* 21955C 003193DC C400A0E7 */  swc1       $f0, 0xC4($sp)
     /* 219560 003193E0 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 219564 003193E4 C800A0E7 */  swc1       $f0, 0xC8($sp)
-    /* 219568 003193E8 E4F7090C */  jal        func_0027DF90
+    /* 219568 003193E8 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 21956C 003193EC 340382AF */   sw        $v0, %gp_rel(ms_nTotalMissionPeds__11CPopulation)($gp)
-    /* 219570 003193F0 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* 219570 003193F0 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 219574 003193F4 887E060C */  jal        func_0019FA20
     /* 219578 003193F8 2D280002 */   daddu     $a1, $s0, $zero
     /* 21957C 003193FC 7000013C */  lui        $at, %hi(D_006FE0B0)

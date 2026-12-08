@@ -178,7 +178,7 @@ glabel UnloadDecisionMaker__29CDecisionMakerTypesFileLoaderFi
     /* 37EB24 0047E9A4 00000000 */  nop
   .L0047E9A8:
     /* 37EB28 0047E9A8 1813848F */  lw         $a0, %gp_rel(D_0066C508)($gp)
-    /* 37EB2C 0047E9AC C0F6110C */  jal        func_0047DB00
+    /* 37EB2C 0047E9AC C0F6110C */  jal        RemoveDecisionMaker__19CDecisionMakerTypesFi
     /* 37EB30 0047E9B0 2D282002 */   daddu     $a1, $s1, $zero
     /* 37EB34 0047E9B4 4000BFDF */  ld         $ra, 0x40($sp)
     /* 37EB38 0047E9B8 3000B37B */  lq         $s3, 0x30($sp)

@@ -61,7 +61,7 @@ glabel func_001A06E0
     /* A090C 001A078C 86630046 */  mov.s      $f14, $f12
     /* A0910 001A0790 000042E4 */  swc1       $f2, 0x0($v0)
     /* A0914 001A0794 040041E4 */  swc1       $f1, 0x4($v0)
-    /* A0918 001A0798 803C040C */  jal        func_0010F200
+    /* A0918 001A0798 803C040C */  jal        SetRotate__7CMatrixFfff
     /* A091C 001A079C 080040E4 */   swc1      $f0, 0x8($v0)
     /* A0920 001A07A0 1400228E */  lw         $v0, 0x14($s1)
     /* A0924 001A07A4 3000A0C7 */  lwc1       $f0, 0x30($sp)
@@ -83,7 +83,7 @@ glabel func_001A06E0
     /* A095C 001A07DC 7100023C */  lui        $v0, %hi(D_007096D0)
     /* A0960 001A07E0 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* A0964 001A07E4 21885000 */  addu       $s1, $v0, $s0
-    /* A0968 001A07E8 E4F7090C */  jal        func_0027DF90
+    /* A0968 001A07E8 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* A096C 001A07EC 0000248E */   lw        $a0, 0x0($s1)
     /* A0970 001A07F0 0000248E */  lw         $a0, 0x0($s1)
     /* A0974 001A07F4 7100033C */  lui        $v1, %hi(D_007097D8)

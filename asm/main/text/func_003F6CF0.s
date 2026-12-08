@@ -47,7 +47,7 @@ glabel func_003F6CF0
     /* 2F6EF4 003F6D74 D40D120C */  jal        func_00483750
     /* 2F6EF8 003F6D78 B404448C */   lw        $a0, 0x4B4($v0)
     /* 2F6EFC 003F6D7C FF005330 */  andi       $s3, $v0, 0xFF
-    /* 2F6F00 003F6D80 A4F20F0C */  jal        func_003FCA90
+    /* 2F6F00 003F6D80 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F6F04 003F6D84 58000424 */   addiu     $a0, $zero, 0x58
     /* 2F6F08 003F6D88 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F6F0C 003F6D8C 07008010 */  beqz       $a0, .L003F6DAC
@@ -55,7 +55,7 @@ glabel func_003F6CF0
     /* 2F6F14 003F6D94 2D304002 */  daddu      $a2, $s2, $zero
     /* 2F6F18 003F6D98 2D380002 */  daddu      $a3, $s0, $zero
     /* 2F6F1C 003F6D9C 2D406002 */  daddu      $t0, $s3, $zero
-    /* 2F6F20 003F6DA0 E01D110C */  jal        func_00447780
+    /* 2F6F20 003F6DA0 E01D110C */  jal        __ct__24CTaskComplexWalkRoundCarFiRC7CVectorPC8CVehiclebi
     /* 2F6F24 003F6DA4 2D480000 */   daddu     $t1, $zero, $zero
     /* 2F6F28 003F6DA8 2D204000 */  daddu      $a0, $v0, $zero
   .L003F6DAC:

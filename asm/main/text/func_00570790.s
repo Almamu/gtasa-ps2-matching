@@ -41,7 +41,7 @@ glabel func_00570790
     /* 470978 005707F8 220020A6 */   sh        $zero, 0x22($s1)
     /* 47097C 005707FC 00000000 */  nop
   .L00570800:
-    /* 470980 00570800 E082060C */  jal        func_001A0B80
+    /* 470980 00570800 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 470984 00570804 C018848F */   lw        $a0, %gp_rel(D_0066CAB0)($gp)
     /* 470988 00570808 2D804000 */  daddu      $s0, $v0, $zero
     /* 47098C 0057080C 3828090C */  jal        func_0024A0E0

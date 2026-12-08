@@ -36,7 +36,7 @@ glabel func_001D9330
     /* D950C 001D938C 1400428C */  lw         $v0, 0x14($v0)
     /* D9510 001D9390 07004014 */  bnez       $v0, .L001D93B0
     /* D9514 001D9394 2D208002 */   daddu     $a0, $s4, $zero
-    /* D9518 001D9398 6080090C */  jal        func_00260180
+    /* D9518 001D9398 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* D951C 001D939C 00000000 */   nop
     /* D9520 001D93A0 1400858E */  lw         $a1, 0x14($s4)
     /* D9524 001D93A4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

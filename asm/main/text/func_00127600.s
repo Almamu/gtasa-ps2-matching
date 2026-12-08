@@ -89,7 +89,7 @@ glabel CheckCameraCollisionBuildings__10CCollisionFiiP7CColBoxP10CColSphereP10CC
     /* 27888 00127708 00000000 */   nop
     /* 2788C 0012770C 0600C012 */  beqz       $s6, .L00127728
     /* 27890 00127710 2C0003A6 */   sh        $v1, 0x2C($s0)
-    /* 27894 00127714 4CBE080C */  jal        func_0022F930
+    /* 27894 00127714 4CBE080C */  jal        DoesNotCollideWithFlyers__7CEntityFv
     /* 27898 00127718 2D200002 */   daddu     $a0, $s0, $zero
     /* 2789C 0012771C 38004014 */  bnez       $v0, .L00127800
     /* 278A0 00127720 00000000 */   nop
@@ -107,7 +107,7 @@ glabel CheckCameraCollisionBuildings__10CCollisionFiiP7CColBoxP10CColSphereP10CC
     /* 278CC 0012774C 0000428C */  lw         $v0, 0x0($v0)
     /* 278D0 00127750 1400428C */  lw         $v0, 0x14($v0)
     /* 278D4 00127754 240054C4 */  lwc1       $f20, 0x24($v0)
-    /* 278D8 00127758 ECBC080C */  jal        func_0022F3B0
+    /* 278D8 00127758 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 278DC 0012775C 2D280002 */   daddu     $a1, $s0, $zero
     /* 278E0 00127760 06A30046 */  mov.s      $f12, $f20
     /* 278E4 00127764 9000A427 */  addiu      $a0, $sp, 0x90

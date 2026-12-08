@@ -16,7 +16,7 @@ glabel func_004B24A0
     /* 3B262C 004B24AC 0F004010 */  beqz       $v0, .L004B24EC
     /* 3B2630 004B24B0 00000000 */   nop
     /* 3B2634 004B24B4 0C0080A0 */  sb         $zero, 0xC($a0)
-    /* 3B2638 004B24B8 A4F20F0C */  jal        func_003FCA90
+    /* 3B2638 004B24B8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B263C 004B24BC 20000424 */   addiu     $a0, $zero, 0x20
     /* 3B2640 004B24C0 0B004010 */  beqz       $v0, .L004B24F0
     /* 3B2644 004B24C4 00000000 */   nop

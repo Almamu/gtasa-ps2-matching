@@ -51,7 +51,7 @@ glabel func_0016AFB0
     /* 6B1C8 0016B048 02180046 */  mul.s      $f0, $f3, $f0
     /* 6B1CC 0016B04C 9800A2E7 */  swc1       $f2, 0x98($sp)
     /* 6B1D0 0016B050 9400A1E7 */  swc1       $f1, 0x94($sp)
-    /* 6B1D4 0016B054 D031090C */  jal        func_0024C740
+    /* 6B1D4 0016B054 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6B1D8 0016B058 9000A0E7 */   swc1      $f0, 0x90($sp)
     /* 6B1DC 0016B05C 16000010 */  b          .L0016B0B8
     /* 6B1E0 0016B060 90044492 */   lbu       $a0, 0x490($s2)
@@ -74,7 +74,7 @@ glabel func_0016AFB0
     /* 6B220 0016B0A0 5400A0AF */  sw         $zero, 0x54($sp)
     /* 6B224 0016B0A4 5800A5E7 */  swc1       $f5, 0x58($sp)
     /* 6B228 0016B0A8 4400A2E7 */  swc1       $f2, 0x44($sp)
-    /* 6B22C 0016B0AC D031090C */  jal        func_0024C740
+    /* 6B22C 0016B0AC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6B230 0016B0B0 4000A0E7 */   swc1      $f0, 0x40($sp)
     /* 6B234 0016B0B4 90044492 */  lbu        $a0, 0x490($s2)
   .L0016B0B8:
@@ -134,7 +134,7 @@ glabel func_0016AFB0
     /* 6B2F8 0016B178 02180046 */  mul.s      $f0, $f3, $f0
     /* 6B2FC 0016B17C B800A2E7 */  swc1       $f2, 0xB8($sp)
     /* 6B300 0016B180 B400A1E7 */  swc1       $f1, 0xB4($sp)
-    /* 6B304 0016B184 D031090C */  jal        func_0024C740
+    /* 6B304 0016B184 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6B308 0016B188 B000A0E7 */   swc1      $f0, 0xB0($sp)
     /* 6B30C 0016B18C 16000010 */  b          .L0016B1E8
     /* 6B310 0016B190 90044292 */   lbu       $v0, 0x490($s2)
@@ -157,7 +157,7 @@ glabel func_0016AFB0
     /* 6B350 0016B1D0 7400A0AF */  sw         $zero, 0x74($sp)
     /* 6B354 0016B1D4 7800A5E7 */  swc1       $f5, 0x78($sp)
     /* 6B358 0016B1D8 6400A2E7 */  swc1       $f2, 0x64($sp)
-    /* 6B35C 0016B1DC D031090C */  jal        func_0024C740
+    /* 6B35C 0016B1DC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6B360 0016B1E0 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 6B364 0016B1E4 90044292 */  lbu        $v0, 0x490($s2)
   .L0016B1E8:

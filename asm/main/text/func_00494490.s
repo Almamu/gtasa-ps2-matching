@@ -29,7 +29,7 @@ glabel func_00494490
   .L004944D0:
     /* 394650 004944D0 B404828E */  lw         $v0, 0x4B4($s4)
     /* 394654 004944D4 90030524 */  addiu      $a1, $zero, 0x390
-    /* 394658 004944D8 0C7F110C */  jal        func_0045FC30
+    /* 394658 004944D8 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 39465C 004944DC 04004424 */   addiu     $a0, $v0, 0x4
     /* 394660 004944E0 03004014 */  bnez       $v0, .L004944F0
     /* 394664 004944E4 00000000 */   nop
@@ -172,11 +172,11 @@ glabel func_00494490
     /* 39484C 004946CC BCA8130C */  jal        func_004EA2F0
     /* 394850 004946D0 2D400002 */   daddu     $t0, $s0, $zero
     /* 394854 004946D4 4801B627 */  addiu      $s6, $sp, 0x148
-    /* 394858 004946D8 ACF20F0C */  jal        func_003FCAB0
+    /* 394858 004946D8 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 39485C 004946DC 2D20C002 */   daddu     $a0, $s6, $zero
-    /* 394860 004946E0 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 394860 004946E0 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 394864 004946E4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 394868 004946E8 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 394868 004946E8 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 39486C 004946EC 0C004726 */  addiu      $a3, $s2, 0xC
     /* 394870 004946F0 0000C2AE */  sw         $v0, 0x0($s6)
     /* 394874 004946F4 2D282002 */  daddu      $a1, $s1, $zero
@@ -184,11 +184,11 @@ glabel func_00494490
     /* 39487C 004946FC FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 394880 00494700 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 394884 00494704 2D480000 */   daddu     $t1, $zero, $zero
-    /* 394888 00494708 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 394888 00494708 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 39488C 0049470C 2D20C002 */  daddu      $a0, $s6, $zero
-    /* 394890 00494710 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 394890 00494710 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 394894 00494714 2D280000 */  daddu      $a1, $zero, $zero
-    /* 394898 00494718 B8F20F0C */  jal        func_003FCAE0
+    /* 394898 00494718 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 39489C 0049471C 4801A2AF */   sw        $v0, 0x148($sp)
     /* 3948A0 00494720 B000B227 */  addiu      $s2, $sp, 0xB0
     /* 3948A4 00494724 94780F0C */  jal        __ct__6CEventFv
@@ -210,7 +210,7 @@ glabel func_00494490
     /* 3948E0 00494760 B404828E */  lw         $v0, 0x4B4($s4)
     /* 3948E4 00494764 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 3948E8 00494768 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3948EC 0049476C 2CB60F0C */  jal        func_003ED8B0
+    /* 3948EC 0049476C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3948F0 00494770 68004424 */   addiu     $a0, $v0, 0x68
     /* 3948F4 00494774 2C000010 */  b          .L00494828
     /* 3948F8 00494778 2D800000 */   daddu     $s0, $zero, $zero

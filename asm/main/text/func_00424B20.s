@@ -12,11 +12,11 @@ nonmatching func_00424B20, 0x2C
 glabel func_00424B20
     /* 324CA0 00424B20 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 324CA4 00424B24 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 324CA8 00424B28 A4F20F0C */  jal        func_003FCA90
+    /* 324CA8 00424B28 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 324CAC 00424B2C 18000424 */   addiu     $a0, $zero, 0x18
     /* 324CB0 00424B30 03004010 */  beqz       $v0, .L00424B40
     /* 324CB4 00424B34 2D204000 */   daddu     $a0, $v0, $zero
-    /* 324CB8 00424B38 2083100C */  jal        func_00420C80
+    /* 324CB8 00424B38 2083100C */  jal        __ct__23CTaskSimplePlayerOnFireFv
     /* 324CBC 00424B3C 00000000 */   nop
   .L00424B40:
     /* 324CC0 00424B40 0000BFDF */  ld         $ra, 0x0($sp)

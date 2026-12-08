@@ -56,7 +56,7 @@ glabel func_004C9570
     /* 3C979C 004C961C 2D400000 */  daddu      $t0, $zero, $zero
     /* 3C97A0 004C9620 2D480000 */  daddu      $t1, $zero, $zero
     /* 3C97A4 004C9624 01000A24 */  addiu      $t2, $zero, 0x1
-    /* 3C97A8 004C9628 C825130C */  jal        func_004C9720
+    /* 3C97A8 004C9628 C825130C */  jal        ScanToGrab__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcbbbP7CVector
     /* 3C97AC 004C962C 4800AB27 */   addiu     $t3, $sp, 0x48
     /* 3C97B0 004C9630 03004014 */  bnez       $v0, .L004C9640
     /* 3C97B4 004C9634 00000000 */   nop

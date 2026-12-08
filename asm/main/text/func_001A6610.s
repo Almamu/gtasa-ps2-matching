@@ -93,7 +93,7 @@ glabel func_001A6610
   .L001A673C:
     /* A68BC 001A673C 2D202002 */  daddu      $a0, $s1, $zero
     /* A68C0 001A6740 2D30A000 */  daddu      $a2, $a1, $zero
-    /* A68C4 001A6744 DC9C060C */  jal        func_001A7370
+    /* A68C4 001A6744 DC9C060C */  jal        TellGroupToStartFollowingPlayer__10CPlayerPedFbbb
     /* A68C8 001A6748 2D380000 */   daddu     $a3, $zero, $zero
   .L001A674C:
     /* A68CC 001A674C B804238E */  lw         $v1, 0x4B8($s1)
@@ -156,7 +156,7 @@ glabel func_001A6610
     /* A699C 001A681C 2D202002 */  daddu      $a0, $s1, $zero
     /* A69A0 001A6820 2D280000 */  daddu      $a1, $zero, $zero
     /* A69A4 001A6824 01000624 */  addiu      $a2, $zero, 0x1
-    /* A69A8 001A6828 DC9C060C */  jal        func_001A7370
+    /* A69A8 001A6828 DC9C060C */  jal        TellGroupToStartFollowingPlayer__10CPlayerPedFbbb
     /* A69AC 001A682C 2D380000 */   daddu     $a3, $zero, $zero
   .L001A6830:
     /* A69B0 001A6830 B804238E */  lw         $v1, 0x4B8($s1)
@@ -169,7 +169,7 @@ glabel func_001A6610
     /* A69C0 001A6840 1F008430 */  andi       $a0, $a0, 0x1F
     /* A69C4 001A6844 33008314 */  bne        $a0, $v1, .L001A6914
     /* A69C8 001A6848 00000000 */   nop
-    /* A69CC 001A684C 2808928F */  lw         $s2, %gp_rel(D_0066BA18)($gp)
+    /* A69CC 001A684C 2808928F */  lw         $s2, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* A69D0 001A6850 2D000010 */  b          .L001A6908
     /* A69D4 001A6854 0800518E */   lw        $s1, 0x8($s2)
   .L001A6858:

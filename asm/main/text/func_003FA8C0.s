@@ -14,12 +14,12 @@ glabel func_003FA8C0
     /* 2FAA44 003FA8C4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2FAA48 003FA8C8 0000B07F */  sq         $s0, 0x0($sp)
     /* 2FAA4C 003FA8CC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 2FAA50 003FA8D0 A4F20F0C */  jal        func_003FCA90
+    /* 2FAA50 003FA8D0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FAA54 003FA8D4 18000424 */   addiu     $a0, $zero, 0x18
     /* 2FAA58 003FA8D8 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FAA5C 003FA8DC 04008010 */  beqz       $a0, .L003FA8F0
     /* 2FAA60 003FA8E0 00000000 */   nop
-    /* 2FAA64 003FA8E4 ECB1110C */  jal        func_0046C7B0
+    /* 2FAA64 003FA8E4 ECB1110C */  jal        __ct__25CTaskComplexPolicePursuitFv
     /* 2FAA68 003FA8E8 00000000 */   nop
     /* 2FAA6C 003FA8EC 2D204000 */  daddu      $a0, $v0, $zero
   .L003FA8F0:

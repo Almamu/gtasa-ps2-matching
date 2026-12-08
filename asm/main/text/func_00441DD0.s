@@ -24,7 +24,7 @@ glabel func_00441DD0
     /* 341F7C 00441DFC 1000B07F */  sq         $s0, 0x10($sp)
     /* 341F80 00441E00 2D88E000 */  daddu      $s1, $a3, $zero
     /* 341F84 00441E04 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 341F88 00441E08 E082060C */  jal        func_001A0B80
+    /* 341F88 00441E08 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 341F8C 00441E0C 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 341F90 00441E10 980574C6 */  lwc1       $f20, 0x598($s3)
     /* 341F94 00441E14 2D804000 */  daddu      $s0, $v0, $zero
@@ -234,11 +234,11 @@ glabel func_00441DD0
     /* 342274 004420F4 00000000 */   nop
     /* 342278 004420F8 2D200002 */  daddu      $a0, $s0, $zero
   .L004420FC:
-    /* 34227C 004420FC BC24090C */  jal        func_002492F0
+    /* 34227C 004420FC BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* 342280 00442100 00000000 */   nop
     /* 342284 00442104 00008244 */  mtc1       $v0, $f0
     /* 342288 00442108 2D200002 */  daddu      $a0, $s0, $zero
-    /* 34228C 0044210C 7024090C */  jal        func_002491C0
+    /* 34228C 0044210C 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* 342290 00442110 60058046 */   cvt.s.w   $f21, $f0
     /* 342294 00442114 00008244 */  mtc1       $v0, $f0
     /* 342298 00442118 AC00B5E7 */  swc1       $f21, 0xAC($sp)

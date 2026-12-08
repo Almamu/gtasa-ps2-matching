@@ -177,7 +177,7 @@ glabel func_00227CD0
     /* 1280C0 00227F40 0000428C */  lw         $v0, 0x0($v0)
     /* 1280C4 00227F44 1400428C */  lw         $v0, 0x14($v0)
     /* 1280C8 00227F48 240054C4 */  lwc1       $f20, 0x24($v0)
-    /* 1280CC 00227F4C ECBC080C */  jal        func_0022F3B0
+    /* 1280CC 00227F4C ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 1280D0 00227F50 8000A427 */   addiu     $a0, $sp, 0x80
     /* 1280D4 00227F54 E000A48F */  lw         $a0, 0xE0($sp)
     /* 1280D8 00227F58 06A30046 */  mov.s      $f12, $f20

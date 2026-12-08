@@ -17,16 +17,16 @@ glabel func_0045A4A0
     /* 35A630 0045A4B0 2D888000 */  daddu      $s1, $a0, $zero
     /* 35A634 0045A4B4 0C002012 */  beqz       $s1, .L0045A4E8
     /* 35A638 0045A4B8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 35A63C 0045A4BC 6600023C */  lui        $v0, %hi(D_00661130)
+    /* 35A63C 0045A4BC 6600023C */  lui        $v0, %hi(__vt__25CTaskComplexGoToAttractor)
     /* 35A640 0045A4C0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 35A644 0045A4C4 30114224 */  addiu      $v0, $v0, %lo(D_00661130)
-    /* 35A648 0045A4C8 E0F20F0C */  jal        func_003FCB80
+    /* 35A644 0045A4C4 30114224 */  addiu      $v0, $v0, %lo(__vt__25CTaskComplexGoToAttractor)
+    /* 35A648 0045A4C8 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 35A64C 0045A4CC 000022AE */   sw        $v0, 0x0($s1)
     /* 35A650 0045A4D0 3C141000 */  dsll32     $v0, $s0, 16
     /* 35A654 0045A4D4 3F140200 */  dsra32     $v0, $v0, 16
     /* 35A658 0045A4D8 04004018 */  blez       $v0, .L0045A4EC
     /* 35A65C 0045A4DC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 35A660 0045A4E0 A8F20F0C */  jal        func_003FCAA0
+    /* 35A660 0045A4E0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 35A664 0045A4E4 2D202002 */   daddu     $a0, $s1, $zero
   .L0045A4E8:
     /* 35A668 0045A4E8 2D102002 */  daddu      $v0, $s1, $zero

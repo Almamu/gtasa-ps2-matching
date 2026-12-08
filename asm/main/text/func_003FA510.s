@@ -30,7 +30,7 @@ glabel func_003FA510
     /* 2FA6D4 003FA554 7813160C */  jal        ComputePedHitSide__20CPedGeometryAnalyserFRC4CPedRC7CVector
     /* 2FA6D8 003FA558 2D280002 */   daddu     $a1, $s0, $zero
     /* 2FA6DC 003FA55C 2D904000 */  daddu      $s2, $v0, $zero
-    /* 2FA6E0 003FA560 A4F20F0C */  jal        func_003FCA90
+    /* 2FA6E0 003FA560 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA6E4 003FA564 18000424 */   addiu     $a0, $zero, 0x18
     /* 2FA6E8 003FA568 04004010 */  beqz       $v0, .L003FA57C
     /* 2FA6EC 003FA56C 2D284002 */   daddu     $a1, $s2, $zero

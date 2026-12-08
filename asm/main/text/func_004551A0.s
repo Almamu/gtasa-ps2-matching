@@ -325,10 +325,10 @@ glabel ComputePathNodes__27CTaskComplexFollowNodeRouteFPC4CPed
     /* 3557D8 00455658 2C00228E */  lw         $v0, 0x2C($s1)
     /* 3557DC 0045565C 000040AC */  sw         $zero, 0x0($v0)
   .L00455660:
-    /* 3557E0 00455660 8500043C */  lui        $a0, %hi(D_00851600)
+    /* 3557E0 00455660 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 3557E4 00455664 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3557E8 00455668 A8A9120C */  jal        func_004AA6A0
-    /* 3557EC 0045566C 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
+    /* 3557E8 00455668 A8A9120C */  jal        GetPedsInteriorGroup__17InteriorManager_cFP4CPed
+    /* 3557EC 0045566C 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3557F0 00455670 59004014 */  bnez       $v0, .L004557D8
     /* 3557F4 00455674 2D900000 */   daddu     $s2, $zero, $zero
     /* 3557F8 00455678 51000010 */  b          .L004557C0
@@ -444,10 +444,10 @@ glabel ComputePathNodes__27CTaskComplexFollowNodeRouteFPC4CPed
     /* 35599C 0045581C 21186400 */  addu       $v1, $v1, $a0
     /* 3559A0 00455820 0000638C */  lw         $v1, 0x0($v1)
     /* 3559A4 00455824 83006010 */  beqz       $v1, .L00455A34
-    /* 3559A8 00455828 8500043C */   lui       $a0, %hi(D_00851600)
+    /* 3559A8 00455828 8500043C */   lui       $a0, %hi(g_interiorMan)
     /* 3559AC 0045582C 2D280002 */  daddu      $a1, $s0, $zero
     /* 3559B0 00455830 40AA120C */  jal        func_004AA900
-    /* 3559B4 00455834 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
+    /* 3559B4 00455834 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3559B8 00455838 00008786 */  lh         $a3, 0x0($s4)
     /* 3559BC 0045583C 2D984000 */  daddu      $s3, $v0, $zero
     /* 3559C0 00455840 02008686 */  lh         $a2, 0x2($s4)
@@ -455,9 +455,9 @@ glabel ComputePathNodes__27CTaskComplexFollowNodeRouteFPC4CPed
     /* 3559C8 00455848 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* 3559CC 0045584C 6A00033C */  lui        $v1, %hi(D_006A6A84)
     /* 3559D0 00455850 00188244 */  mtc1       $v0, $f3
-    /* 3559D4 00455854 8500043C */  lui        $a0, %hi(D_00851600)
+    /* 3559D4 00455854 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 3559D8 00455858 846A6324 */  addiu      $v1, $v1, %lo(D_006A6A84)
-    /* 3559DC 0045585C 00168424 */  addiu      $a0, $a0, %lo(D_00851600)
+    /* 3559DC 0045585C 00168424 */  addiu      $a0, $a0, %lo(g_interiorMan)
     /* 3559E0 00455860 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 3559E4 00455864 A800A527 */  addiu      $a1, $sp, 0xA8
     /* 3559E8 00455868 00008244 */  mtc1       $v0, $f0
@@ -494,7 +494,7 @@ glabel ComputePathNodes__27CTaskComplexFollowNodeRouteFPC4CPed
     /* 355A64 004558E4 06000046 */  mov.s      $f0, $f0
     /* 355A68 004558E8 6C00A2E7 */  swc1       $f2, 0x6C($sp)
     /* 355A6C 004558EC AC00A1E7 */  swc1       $f1, 0xAC($sp)
-    /* 355A70 004558F0 84AA120C */  jal        func_004AAA10
+    /* 355A70 004558F0 84AA120C */  jal        GetVectorsInterior__17InteriorManager_cFP7CVector
     /* 355A74 004558F4 A800A0E7 */   swc1      $f0, 0xA8($sp)
     /* 355A78 004558F8 1B006012 */  beqz       $s3, .L00455968
     /* 355A7C 004558FC 2D904000 */   daddu     $s2, $v0, $zero

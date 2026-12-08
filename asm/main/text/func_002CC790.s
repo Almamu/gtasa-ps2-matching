@@ -87,7 +87,7 @@ glabel func_002CC790
     /* 1CCA20 002CC8A0 08004284 */  lh         $v0, 0x8($v0)
     /* 1CCA24 002CC8A4 06004014 */  bnez       $v0, .L002CC8C0
     /* 1CCA28 002CC8A8 00000000 */   nop
-    /* 1CCA2C 002CC8AC 4C060B0C */  jal        func_002C1930
+    /* 1CCA2C 002CC8AC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CCA30 002CC8B0 00000000 */   nop
     /* 1CCA34 002CC8B4 08000010 */  b          .L002CC8D8
     /* 1CCA38 002CC8B8 01000224 */   addiu     $v0, $zero, 0x1

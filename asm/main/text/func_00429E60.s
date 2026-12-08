@@ -17,16 +17,16 @@ glabel func_00429E60
     /* 329FF0 00429E70 2D888000 */  daddu      $s1, $a0, $zero
     /* 329FF4 00429E74 0C002012 */  beqz       $s1, .L00429EA8
     /* 329FF8 00429E78 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 329FFC 00429E7C 6600023C */  lui        $v0, %hi(D_00660350)
+    /* 329FFC 00429E7C 6600023C */  lui        $v0, %hi(__vt__28CTaskComplexEnterCarAsDriver)
     /* 32A000 00429E80 2D280000 */  daddu      $a1, $zero, $zero
-    /* 32A004 00429E84 50034224 */  addiu      $v0, $v0, %lo(D_00660350)
+    /* 32A004 00429E84 50034224 */  addiu      $v0, $v0, %lo(__vt__28CTaskComplexEnterCarAsDriver)
     /* 32A008 00429E88 E097100C */  jal        func_00425F80
     /* 32A00C 00429E8C 000022AE */   sw        $v0, 0x0($s1)
     /* 32A010 00429E90 3C141000 */  dsll32     $v0, $s0, 16
     /* 32A014 00429E94 3F140200 */  dsra32     $v0, $v0, 16
     /* 32A018 00429E98 04004018 */  blez       $v0, .L00429EAC
     /* 32A01C 00429E9C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 32A020 00429EA0 A8F20F0C */  jal        func_003FCAA0
+    /* 32A020 00429EA0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 32A024 00429EA4 2D202002 */   daddu     $a0, $s1, $zero
   .L00429EA8:
     /* 32A028 00429EA8 2D102002 */  daddu      $v0, $s1, $zero

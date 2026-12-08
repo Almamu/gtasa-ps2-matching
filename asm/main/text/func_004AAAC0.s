@@ -46,7 +46,7 @@ glabel func_004AAAC0
     /* 3AACBC 004AAB3C C000A827 */  addiu      $t0, $sp, 0xC0
     /* 3AACC0 004AAB40 01000924 */  addiu      $t1, $zero, 0x1
     /* 3AACC4 004AAB44 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3AACC8 004AAB48 E0110A0C */  jal        func_00284780
+    /* 3AACC8 004AAB48 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 3AACCC 004AAB4C 2D580000 */   daddu     $t3, $zero, $zero
     /* 3AACD0 004AAB50 CE20A287 */  lh         $v0, 0x20CE($sp)
     /* 3AACD4 004AAB54 2A080200 */  slt        $at, $zero, $v0
@@ -86,7 +86,7 @@ glabel func_004AAAC0
     /* 3AAD4C 004AABCC 2D980000 */   daddu     $s3, $zero, $zero
   .L004AABD0:
     /* 3AAD50 004AABD0 2D20C002 */  daddu      $a0, $s6, $zero
-    /* 3AAD54 004AABD4 88410A0C */  jal        func_00290620
+    /* 3AAD54 004AABD4 88410A0C */  jal        Get2dEffect__14CBaseModelInfoFi
     /* 3AAD58 004AABD8 2D286002 */   daddu     $a1, $s3, $zero
     /* 3AAD5C 004AABDC 0C004390 */  lbu        $v1, 0xC($v0)
     /* 3AAD60 004AABE0 2D904000 */  daddu      $s2, $v0, $zero
@@ -95,7 +95,7 @@ glabel func_004AAAC0
     /* 3AAD6C 004AABEC 00000000 */   nop
     /* 3AAD70 004AABF0 0000268E */  lw         $a2, 0x0($s1)
     /* 3AAD74 004AABF4 2D20C003 */  daddu      $a0, $fp, $zero
-    /* 3AAD78 004AABF8 4CAB120C */  jal        func_004AAD30
+    /* 3AAD78 004AABF8 4CAB120C */  jal        IsInteriorEffectVisible__17InteriorManager_cFP9C2dEffectP7CEntity
     /* 3AAD7C 004AABFC 2D284002 */   daddu     $a1, $s2, $zero
     /* 3AAD80 004AAC00 25004010 */  beqz       $v0, .L004AAC98
     /* 3AAD84 004AAC04 2A081400 */   slt       $at, $zero, $s4
@@ -160,7 +160,7 @@ glabel func_004AAAC0
   .L004AACD8:
     /* 3AAE58 004AACD8 BC00A68F */  lw         $a2, 0xBC($sp)
     /* 3AAE5C 004AACDC 2D20C003 */  daddu      $a0, $fp, $zero
-    /* 3AAE60 004AACE0 8CAC120C */  jal        func_004AB230
+    /* 3AAE60 004AACE0 8CAC120C */  jal        AddSameGroupEffectInfos__17InteriorManager_cFP20InteriorEffectInfo_ti
     /* 3AAE64 004AACE4 2D28E002 */   daddu     $a1, $s7, $zero
     /* 3AAE68 004AACE8 01001026 */  addiu      $s0, $s0, 0x1
     /* 3AAE6C 004AACEC 2A101402 */  slt        $v0, $s0, $s4

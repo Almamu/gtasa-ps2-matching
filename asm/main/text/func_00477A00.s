@@ -52,7 +52,7 @@ glabel func_00477A00
     /* 377C18 00477A98 2A000224 */  addiu      $v0, $zero, 0x2A
     /* 377C1C 00477A9C 0E006214 */  bne        $v1, $v0, .L00477AD8
     /* 377C20 00477AA0 3C000424 */   addiu     $a0, $zero, 0x3C
-    /* 377C24 00477AA4 A4F20F0C */  jal        func_003FCA90
+    /* 377C24 00477AA4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 377C28 00477AA8 00000000 */   nop
     /* 377C2C 00477AAC 08004010 */  beqz       $v0, .L00477AD0
     /* 377C30 00477AB0 04000626 */   addiu     $a2, $s0, 0x4
@@ -61,13 +61,13 @@ glabel func_00477A00
     /* 377C3C 00477ABC 2D380000 */  daddu      $a3, $zero, $zero
     /* 377C40 00477AC0 05000824 */  addiu      $t0, $zero, 0x5
     /* 377C44 00477AC4 01000924 */  addiu      $t1, $zero, 0x1
-    /* 377C48 00477AC8 141F100C */  jal        func_00407C50
+    /* 377C48 00477AC8 141F100C */  jal        __ct__21CTaskSimpleGunControlFP7CEntityPC7CVectorPC7CVectorScsi
     /* 377C4C 00477ACC FFFF0A24 */   addiu     $t2, $zero, -0x1
   .L00477AD0:
     /* 377C50 00477AD0 25000010 */  b          .L00477B68
     /* 377C54 00477AD4 2D804000 */   daddu     $s0, $v0, $zero
   .L00477AD8:
-    /* 377C58 00477AD8 A4F20F0C */  jal        func_003FCA90
+    /* 377C58 00477AD8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 377C5C 00477ADC 20000424 */   addiu     $a0, $zero, 0x20
     /* 377C60 00477AE0 07004010 */  beqz       $v0, .L00477B00
     /* 377C64 00477AE4 0041033C */   lui       $v1, (0x41000000 >> 16)

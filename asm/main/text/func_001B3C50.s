@@ -62,14 +62,14 @@ glabel func_001B3C50
     /* B3E84 001B3D04 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* B3E88 001B3D08 B48F090C */  jal        FindPlayerVehicle__Fib
     /* B3E8C 001B3D0C 2D280000 */   daddu     $a1, $zero, $zero
-    /* B3E90 001B3D10 E8A2050C */  jal        func_00168BA0
+    /* B3E90 001B3D10 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* B3E94 001B3D14 2D204000 */   daddu     $a0, $v0, $zero
     /* B3E98 001B3D18 02000324 */  addiu      $v1, $zero, 0x2
     /* B3E9C 001B3D1C 0C004310 */  beq        $v0, $v1, .L001B3D50
     /* B3EA0 001B3D20 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* B3EA4 001B3D24 B48F090C */  jal        FindPlayerVehicle__Fib
     /* B3EA8 001B3D28 2D280000 */   daddu     $a1, $zero, $zero
-    /* B3EAC 001B3D2C E8A2050C */  jal        func_00168BA0
+    /* B3EAC 001B3D2C E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* B3EB0 001B3D30 2D204000 */   daddu     $a0, $v0, $zero
     /* B3EB4 001B3D34 01000324 */  addiu      $v1, $zero, 0x1
     /* B3EB8 001B3D38 05004310 */  beq        $v0, $v1, .L001B3D50
@@ -81,7 +81,7 @@ glabel func_001B3C50
   .L001B3D50:
     /* B3ED0 001B3D50 4C90090C */  jal        FindPlayerPed__Fi
     /* B3ED4 001B3D54 FFFF0424 */   addiu     $a0, $zero, -0x1
-    /* B3ED8 001B3D58 E405120C */  jal        func_00481790
+    /* B3ED8 001B3D58 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* B3EDC 001B3D5C B404448C */   lw        $a0, 0x4B4($v0)
     /* B3EE0 001B3D60 05004010 */  beqz       $v0, .L001B3D78
     /* B3EE4 001B3D64 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -285,7 +285,7 @@ glabel func_001B3C50
     /* B4190 001B4010 1400248E */  lw         $a0, 0x14($s1)
     /* B4194 001B4014 06008010 */  beqz       $a0, .L001B4030
     /* B4198 001B4018 10004524 */   addiu     $a1, $v0, 0x10
-    /* B419C 001B401C 603B040C */  jal        func_0010ED80
+    /* B419C 001B401C 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* B41A0 001B4020 00000000 */   nop
     /* B41A4 001B4024 04000010 */  b          .L001B4038
     /* B41A8 001B4028 00000000 */   nop
@@ -392,7 +392,7 @@ glabel func_001B3C50
     /* B4320 001B41A0 7400A2E7 */  swc1       $f2, 0x74($sp)
     /* B4324 001B41A4 7000A0E7 */  swc1       $f0, 0x70($sp)
     /* B4328 001B41A8 1400258E */  lw         $a1, 0x14($s1)
-    /* B432C 001B41AC C440040C */  jal        func_00110310
+    /* B432C 001B41AC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* B4330 001B41B0 5000A427 */   addiu     $a0, $sp, 0x50
     /* B4334 001B41B4 00608044 */  mtc1       $zero, $f12
     /* B4338 001B41B8 2D202002 */  daddu      $a0, $s1, $zero

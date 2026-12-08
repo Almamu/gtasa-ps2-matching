@@ -110,7 +110,7 @@ glabel func_00138EB0
     /* 3918C 0013900C 00000000 */   nop
     /* 39190 00139010 2D202002 */  daddu      $a0, $s1, $zero
     /* 39194 00139014 B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 39198 00139018 AC77060C */  jal        func_0019DEB0
+    /* 39198 00139018 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 3919C 0013901C 2D380000 */   daddu     $a3, $zero, $zero
     /* 391A0 00139020 0E000010 */  b          .L0013905C
     /* 391A4 00139024 B000A5C7 */   lwc1      $f5, 0xB0($sp)
@@ -157,8 +157,8 @@ glabel func_00138EB0
     /* 39230 001390B0 24006214 */  bne        $v1, $v0, .L00139144
     /* 39234 001390B4 00000000 */   nop
     /* 39238 001390B8 0800ACC6 */  lwc1       $f12, 0x8($s5)
-    /* 3923C 001390BC 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 39240 001390C0 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 3923C 001390BC 7000043C */  lui        $a0, %hi(TheCamera)
+    /* 39240 001390C0 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 39244 001390C4 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 39248 001390C8 9000A627 */  addiu      $a2, $sp, 0x90
     /* 3924C 001390CC A46A080C */  jal        func_0021AA90

@@ -36,13 +36,13 @@ glabel func_00411720
     /* 3118FC 0041177C 00000000 */   nop
     /* 311900 00411780 01000224 */  addiu      $v0, $zero, 0x1
   .L00411784:
-    /* 311904 00411784 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 311904 00411784 7000043C */  lui        $a0, %hi(TheCamera)
     /* 311908 00411788 0B0022A2 */  sb         $v0, 0xB($s1)
     /* 31190C 0041178C 7000033C */  lui        $v1, %hi(D_006FE7B0)
     /* 311910 00411790 0C0022A2 */  sb         $v0, 0xC($s1)
     /* 311914 00411794 7000013C */  lui        $at, %hi(D_006FE689)
     /* 311918 00411798 89E62790 */  lbu        $a3, %lo(D_006FE689)($at)
-    /* 31191C 0041179C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 31191C 0041179C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 311920 004117A0 4000A527 */  addiu      $a1, $sp, 0x40
     /* 311924 004117A4 B0E76324 */  addiu      $v1, $v1, %lo(D_006FE7B0)
     /* 311928 004117A8 31000224 */  addiu      $v0, $zero, 0x31
@@ -172,12 +172,12 @@ glabel func_00411720
     /* 311ADC 0041195C 01000224 */  addiu      $v0, $zero, 0x1
     /* 311AE0 00411960 0C0022A2 */  sb         $v0, 0xC($s1)
   .L00411964:
-    /* 311AE4 00411964 58870A0C */  jal        func_002A1D60
+    /* 311AE4 00411964 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 311AE8 00411968 00000000 */   nop
     /* 311AEC 0041196C 06004014 */  bnez       $v0, .L00411988
-    /* 311AF0 00411970 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 311AF0 00411970 7000043C */   lui       $a0, %hi(TheCamera)
     /* 311AF4 00411974 37000524 */  addiu      $a1, $zero, 0x37
-    /* 311AF8 00411978 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 311AF8 00411978 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 311AFC 0041197C 2D300000 */  daddu      $a2, $zero, $zero
     /* 311B00 00411980 AC81080C */  jal        SetNewPlayerWeaponMode__7CCameraFsss
     /* 311B04 00411984 2D380000 */   daddu     $a3, $zero, $zero

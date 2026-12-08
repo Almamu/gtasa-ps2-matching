@@ -12,7 +12,7 @@ nonmatching func_00379F48, 0x1C
 glabel func_00379F48
     /* 27A0C8 00379F48 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 27A0CC 00379F4C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 27A0D0 00379F50 24DF0D0C */  jal        func_00377C90
+    /* 27A0D0 00379F50 24DF0D0C */  jal        RpClumpDestroy
     /* 27A0D4 00379F54 00000000 */   nop
     /* 27A0D8 00379F58 0000BFDF */  ld         $ra, 0x0($sp)
     /* 27A0DC 00379F5C 0800E003 */  jr         $ra

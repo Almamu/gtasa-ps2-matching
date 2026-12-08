@@ -30,7 +30,7 @@ glabel func_004F2A20
     /* 3F2BE4 004F2A64 80100600 */  sll        $v0, $a2, 2
     /* 3F2BE8 004F2A68 21106200 */  addu       $v0, $v1, $v0
     /* 3F2BEC 004F2A6C 0000528C */  lw         $s2, 0x0($v0)
-    /* 3F2BF0 004F2A70 90DB050C */  jal        func_00176E40
+    /* 3F2BF0 004F2A70 90DB050C */  jal        AddVehicleUpgrade__8CVehicleFi
     /* 3F2BF4 004F2A74 2D200002 */   daddu     $a0, $s0, $zero
     /* 3F2BF8 004F2A78 CC05038E */  lw         $v1, 0x5CC($s0)
     /* 3F2BFC 004F2A7C 3F006014 */  bnez       $v1, .L004F2B7C

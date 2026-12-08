@@ -11,7 +11,7 @@ nonmatching func_004AEA80, 0xC
 
 glabel func_004AEA80
     /* 3AEC00 004AEA80 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 3AEC04 004AEA84 CCBA1208 */  j          func_004AEB30
+    /* 3AEC04 004AEA84 CCBA1208 */  j          CreateSubTask__32CTaskComplexFollowLeaderAnyMeansCFiPC4CPed
     /* 3AEC08 004AEA88 91030524 */   addiu     $a1, $zero, 0x391
 endlabel func_004AEA80
     /* 3AEC0C 004AEA8C 00000000 */  nop

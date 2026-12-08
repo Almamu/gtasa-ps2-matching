@@ -87,7 +87,7 @@ glabel func_002C4290
     /* 1C4520 002C43A0 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1C4524 002C43A4 04004014 */  bnez       $v0, .L002C43B8
     /* 1C4528 002C43A8 00000000 */   nop
-    /* 1C452C 002C43AC 4C060B0C */  jal        func_002C1930
+    /* 1C452C 002C43AC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C4530 002C43B0 00000000 */   nop
     /* 1C4534 002C43B4 00000000 */  nop
   .L002C43B8:
@@ -97,8 +97,8 @@ glabel func_002C4290
     /* 1C4544 002C43C4 00000000 */  nop
   .L002C43C8:
     /* 1C4548 002C43C8 84110B0C */  jal        func_002C4610
-    /* 1C454C 002C43CC C00880A3 */   sb        $zero, %gp_rel(D_0066BAB0)($gp)
-    /* 1C4550 002C43D0 48130B0C */  jal        func_002C4D20
+    /* 1C454C 002C43CC C00880A3 */   sb        $zero, %gp_rel(m_loadingPriority__9CRenderer)($gp)
+    /* 1C4550 002C43D0 48130B0C */  jal        RequestBigBuildings__10CStreamingFRC7CVector
     /* 1C4554 002C43D4 2D206002 */   daddu     $a0, $s3, $zero
     /* 1C4558 002C43D8 2D206002 */  daddu      $a0, $s3, $zero
     /* 1C455C 002C43DC 5072130C */  jal        LoadIpls__9CIplStoreF7CVectorb

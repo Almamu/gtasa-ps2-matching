@@ -386,7 +386,7 @@ glabel func_00479780
     /* 379E38 00479CB8 2118A300 */  addu       $v1, $a1, $v1
     /* 379E3C 00479CBC 2D300002 */  daddu      $a2, $s0, $zero
     /* 379E40 00479CC0 C0180300 */  sll        $v1, $v1, 3
-    /* 379E44 00479CC4 04E8110C */  jal        func_0047A010
+    /* 379E44 00479CC4 04E8110C */  jal        ScanForAttractorsInPtrList__17CAttractorScannerFR8CPtrListRC4CPed
     /* 379E48 00479CC8 21284300 */   addu      $a1, $v0, $v1
     /* 379E4C 00479CCC 0F006332 */  andi       $v1, $s3, 0xF
     /* 379E50 00479CD0 7200023C */  lui        $v0, %hi(ms_aRepeatSectors__6CWorld)
@@ -398,7 +398,7 @@ glabel func_00479780
     /* 379E68 00479CE8 2D300002 */  daddu      $a2, $s0, $zero
     /* 379E6C 00479CEC 80180300 */  sll        $v1, $v1, 2
     /* 379E70 00479CF0 21104300 */  addu       $v0, $v0, $v1
-    /* 379E74 00479CF4 04E8110C */  jal        func_0047A010
+    /* 379E74 00479CF4 04E8110C */  jal        ScanForAttractorsInPtrList__17CAttractorScannerFR8CPtrListRC4CPed
     /* 379E78 00479CF8 08004524 */   addiu     $a1, $v0, 0x8
     /* 379E7C 00479CFC 01007326 */  addiu      $s3, $s3, 0x1
   .L00479D00:
@@ -485,7 +485,7 @@ glabel func_00479780
     /* 379F88 00479E08 2D202002 */  daddu      $a0, $s1, $zero
     /* 379F8C 00479E0C 2D284002 */  daddu      $a1, $s2, $zero
     /* 379F90 00479E10 2D300000 */  daddu      $a2, $zero, $zero
-    /* 379F94 00479E14 5CE8110C */  jal        func_0047A170
+    /* 379F94 00479E14 5CE8110C */  jal        AddEffect__17CAttractorScannerFP9C2dEffectP7CEntityRC4CPed
     /* 379F98 00479E18 2D380002 */   daddu     $a3, $s0, $zero
     /* 379F9C 00479E1C 00000000 */  nop
   .L00479E20:
@@ -531,7 +531,7 @@ glabel func_00479780
     /* 37A038 00479EB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 37A03C 00479EBC B000A2AF */  sw         $v0, 0xB0($sp)
     /* 37A040 00479EC0 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 37A044 00479EC4 2CB60F0C */  jal        func_003ED8B0
+    /* 37A044 00479EC4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 37A048 00479EC8 68004424 */   addiu     $a0, $v0, 0x68
     /* 37A04C 00479ECC 06004010 */  beqz       $v0, .L00479EE8
     /* 37A050 00479ED0 00000000 */   nop
@@ -557,7 +557,7 @@ glabel func_00479780
     /* 37A098 00479F18 B404028E */  lw         $v0, 0x4B4($s0)
     /* 37A09C 00479F1C 9000A527 */  addiu      $a1, $sp, 0x90
     /* 37A0A0 00479F20 2D300000 */  daddu      $a2, $zero, $zero
-    /* 37A0A4 00479F24 2CB60F0C */  jal        func_003ED8B0
+    /* 37A0A4 00479F24 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 37A0A8 00479F28 68004424 */   addiu     $a0, $v0, 0x68
     /* 37A0AC 00479F2C 06004010 */  beqz       $v0, .L00479F48
     /* 37A0B0 00479F30 00000000 */   nop

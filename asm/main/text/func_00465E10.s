@@ -19,7 +19,7 @@ glabel func_00465E10
     /* 365FA8 00465E28 0000B07F */  sq         $s0, 0x0($sp)
     /* 365FAC 00465E2C 2D888000 */  daddu      $s1, $a0, $zero
     /* 365FB0 00465E30 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 365FB4 00465E34 E082060C */  jal        func_001A0B80
+    /* 365FB4 00465E34 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 365FB8 00465E38 2D200002 */   daddu     $a0, $s0, $zero
     /* 365FBC 00465E3C 7100013C */  lui        $at, %hi(D_007096D0)
     /* 365FC0 00465E40 D096238C */  lw         $v1, %lo(D_007096D0)($at)
@@ -45,7 +45,7 @@ glabel func_00465E10
     /* 36600C 00465E8C 17004014 */  bnez       $v0, .L00465EEC
     /* 366010 00465E90 00000000 */   nop
     /* 366014 00465E94 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 366018 00465E98 6405120C */  jal        func_00481590
+    /* 366018 00465E98 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* 36601C 00465E9C 2D280000 */   daddu     $a1, $zero, $zero
     /* 366020 00465EA0 12004014 */  bnez       $v0, .L00465EEC
     /* 366024 00465EA4 00000000 */   nop
@@ -98,7 +98,7 @@ glabel func_00465E10
     /* 3660D4 00465F54 10008392 */  lbu        $v1, 0x10($s4)
     /* 3660D8 00465F58 78006010 */  beqz       $v1, .L0046613C
     /* 3660DC 00465F5C 00000000 */   nop
-    /* 3660E0 00465F60 D016040C */  jal        func_00105B40
+    /* 3660E0 00465F60 D016040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClump
     /* 3660E4 00465F64 1800048E */   lw        $a0, 0x18($s0)
     /* 3660E8 00465F68 18000010 */  b          .L00465FCC
     /* 3660EC 00465F6C 2D204000 */   daddu     $a0, $v0, $zero
@@ -208,7 +208,7 @@ glabel func_00465E10
     /* 366274 004660F4 0800228E */  lw         $v0, 0x8($s1)
     /* 366278 004660F8 5C1D0B0C */  jal        SetModelIsDeletable__10CStreamingFi
     /* 36627C 004660FC 414B4424 */   addiu     $a0, $v0, 0x4B41
-    /* 366280 00466100 D016040C */  jal        func_00105B40
+    /* 366280 00466100 D016040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClump
     /* 366284 00466104 1800048E */   lw        $a0, 0x18($s0)
     /* 366288 00466108 09000010 */  b          .L00466130
     /* 36628C 0046610C 2D204000 */   daddu     $a0, $v0, $zero

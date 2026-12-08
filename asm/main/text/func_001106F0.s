@@ -11,7 +11,7 @@ nonmatching func_001106F0, 0x48
 
 glabel func_001106F0
     /* 10870 001106F0 1800838C */  lw         $v1, 0x18($a0)
-    /* 10874 001106F4 AC13828F */  lw         $v0, %gp_rel(D_0066C59C)($gp)
+    /* 10874 001106F4 AC13828F */  lw         $v0, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 10878 001106F8 21106200 */  addu       $v0, $v1, $v0
     /* 1087C 001106FC 0000428C */  lw         $v0, 0x0($v0)
     /* 10880 00110700 03004010 */  beqz       $v0, .L00110710

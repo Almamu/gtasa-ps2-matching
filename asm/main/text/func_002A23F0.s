@@ -27,7 +27,7 @@ glabel func_002A23F0
     /* 1A25A8 002A2428 000042E4 */  swc1       $f2, 0x0($v0)
     /* 1A25AC 002A242C 2D200000 */  daddu      $a0, $zero, $zero
     /* 1A25B0 002A2430 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 1A25B4 002A2434 30890A0C */  jal        func_002A24C0
+    /* 1A25B4 002A2434 30890A0C */  jal        ClearSkip__10CGameLogicFb
     /* 1A25B8 002A2438 080040E4 */   swc1      $f0, 0x8($v0)
     /* 1A25BC 002A243C 04004012 */  beqz       $s2, .L002A2450
     /* 1A25C0 002A2440 04000324 */   addiu     $v1, $zero, 0x4

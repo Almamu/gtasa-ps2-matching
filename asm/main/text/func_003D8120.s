@@ -71,21 +71,21 @@ glabel func_003D8120
     /* 2D8380 003D8200 6804228E */  lw         $v0, 0x468($s1)
     /* 2D8384 003D8204 29030524 */  addiu      $a1, $zero, 0x329
     /* 2D8388 003D8208 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2D838C 003D820C 0C7F110C */  jal        func_0045FC30
+    /* 2D838C 003D820C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2D8390 003D8210 04004424 */   addiu     $a0, $v0, 0x4
     /* 2D8394 003D8214 14004014 */  bnez       $v0, .L003D8268
     /* 2D8398 003D8218 00000000 */   nop
     /* 2D839C 003D821C 6804228E */  lw         $v0, 0x468($s1)
     /* 2D83A0 003D8220 37030524 */  addiu      $a1, $zero, 0x337
     /* 2D83A4 003D8224 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2D83A8 003D8228 0C7F110C */  jal        func_0045FC30
+    /* 2D83A8 003D8228 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2D83AC 003D822C 04004424 */   addiu     $a0, $v0, 0x4
     /* 2D83B0 003D8230 0D004014 */  bnez       $v0, .L003D8268
     /* 2D83B4 003D8234 00000000 */   nop
     /* 2D83B8 003D8238 6804228E */  lw         $v0, 0x468($s1)
     /* 2D83BC 003D823C 39030524 */  addiu      $a1, $zero, 0x339
     /* 2D83C0 003D8240 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2D83C4 003D8244 0C7F110C */  jal        func_0045FC30
+    /* 2D83C4 003D8244 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2D83C8 003D8248 04004424 */   addiu     $a0, $v0, 0x4
     /* 2D83CC 003D824C 06004014 */  bnez       $v0, .L003D8268
     /* 2D83D0 003D8250 00000000 */   nop
@@ -118,7 +118,7 @@ glabel func_003D8120
     /* 2D8434 003D82B4 6800398F */  lw         $t9, 0x68($t9)
     /* 2D8438 003D82B8 09F82003 */  jalr       $t9
     /* 2D843C 003D82BC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2D8440 003D82C0 E082060C */  jal        func_001A0B80
+    /* 2D8440 003D82C0 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 2D8444 003D82C4 6804248E */   lw        $a0, 0x468($s1)
     /* 2D8448 003D82C8 2D804000 */  daddu      $s0, $v0, $zero
     /* 2D844C 003D82CC 00000000 */  nop
@@ -225,7 +225,7 @@ glabel func_003D8120
     /* 2D85CC 003D844C 02380046 */  mul.s      $f0, $f7, $f0
     /* 2D85D0 003D8450 C800A2E7 */  swc1       $f2, 0xC8($sp)
     /* 2D85D4 003D8454 C400A1E7 */  swc1       $f1, 0xC4($sp)
-    /* 2D85D8 003D8458 D031090C */  jal        func_0024C740
+    /* 2D85D8 003D8458 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2D85DC 003D845C C000A0E7 */   swc1      $f0, 0xC0($sp)
     /* 2D85E0 003D8460 57000010 */  b          .L003D85C0
     /* 2D85E4 003D8464 00000000 */   nop
@@ -318,7 +318,7 @@ glabel func_003D8120
     /* 2D872C 003D85AC 02380046 */  mul.s      $f0, $f7, $f0
     /* 2D8730 003D85B0 A800A2E7 */  swc1       $f2, 0xA8($sp)
     /* 2D8734 003D85B4 A400A1E7 */  swc1       $f1, 0xA4($sp)
-    /* 2D8738 003D85B8 D031090C */  jal        func_0024C740
+    /* 2D8738 003D85B8 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2D873C 003D85BC A000A0E7 */   swc1      $f0, 0xA0($sp)
   .L003D85C0:
     /* 2D8740 003D85C0 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -426,7 +426,7 @@ glabel func_003D8120
     /* 2D88D0 003D8750 02180046 */  mul.s      $f0, $f3, $f0
     /* 2D88D4 003D8754 8800A2E7 */  swc1       $f2, 0x88($sp)
     /* 2D88D8 003D8758 8400A1E7 */  swc1       $f1, 0x84($sp)
-    /* 2D88DC 003D875C D031090C */  jal        func_0024C740
+    /* 2D88DC 003D875C D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2D88E0 003D8760 8000A0E7 */   swc1      $f0, 0x80($sp)
     /* 2D88E4 003D8764 52000010 */  b          .L003D88B0
     /* 2D88E8 003D8768 00000000 */   nop
@@ -511,7 +511,7 @@ glabel func_003D8120
     /* 2D8A18 003D8898 02180046 */  mul.s      $f0, $f3, $f0
     /* 2D8A1C 003D889C 6800A2E7 */  swc1       $f2, 0x68($sp)
     /* 2D8A20 003D88A0 6400A1E7 */  swc1       $f1, 0x64($sp)
-    /* 2D8A24 003D88A4 D031090C */  jal        func_0024C740
+    /* 2D8A24 003D88A4 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2D8A28 003D88A8 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 2D8A2C 003D88AC 00000000 */  nop
   .L003D88B0:

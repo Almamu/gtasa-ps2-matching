@@ -261,7 +261,7 @@ glabel func_00157DB0
   .L00158128:
     /* 582A8 00158128 1400258E */  lw         $a1, 0x14($s1)
     /* 582AC 0015812C 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 582B0 00158130 C440040C */  jal        func_00110310
+    /* 582B0 00158130 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 582B4 00158134 3001A627 */   addiu     $a2, $sp, 0x130
     /* 582B8 00158138 2401A327 */  addiu      $v1, $sp, 0x124
     /* 582BC 0015813C 1400448E */  lw         $a0, 0x14($s2)
@@ -432,7 +432,7 @@ glabel func_00157DB0
     /* 58508 00158388 F400A227 */  addiu      $v0, $sp, 0xF4
     /* 5850C 0015838C 000040AC */  sw         $zero, 0x0($v0)
     /* 58510 00158390 F800A227 */  addiu      $v0, $sp, 0xF8
-    /* 58514 00158394 D031090C */  jal        func_0024C740
+    /* 58514 00158394 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 58518 00158398 000040E4 */   swc1      $f0, 0x0($v0)
     /* 5851C 0015839C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 58520 001583A0 B48F090C */  jal        FindPlayerVehicle__Fib
@@ -517,7 +517,7 @@ glabel func_00157DB0
   .L001584C8:
     /* 58648 001584C8 1400058E */  lw         $a1, 0x14($s0)
     /* 5864C 001584CC 1001A427 */  addiu      $a0, $sp, 0x110
-    /* 58650 001584D0 C440040C */  jal        func_00110310
+    /* 58650 001584D0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 58654 001584D4 3001A627 */   addiu     $a2, $sp, 0x130
     /* 58658 001584D8 1401A327 */  addiu      $v1, $sp, 0x114
     /* 5865C 001584DC 1400448E */  lw         $a0, 0x14($s2)
@@ -656,7 +656,7 @@ glabel func_00157DB0
     /* 58830 001586B0 C400A227 */  addiu      $v0, $sp, 0xC4
     /* 58834 001586B4 000040AC */  sw         $zero, 0x0($v0)
     /* 58838 001586B8 C800A227 */  addiu      $v0, $sp, 0xC8
-    /* 5883C 001586BC D031090C */  jal        func_0024C740
+    /* 5883C 001586BC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 58840 001586C0 000043AC */   sw        $v1, 0x0($v0)
     /* 58844 001586C4 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 58848 001586C8 B48F090C */  jal        FindPlayerVehicle__Fib

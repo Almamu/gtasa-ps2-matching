@@ -21,7 +21,7 @@ glabel SetupPaths__15InteriorGroup_cFv
     /* 409B90 00509A10 3000B27F */  sq         $s2, 0x30($sp)
     /* 409B94 00509A14 2000B17F */  sq         $s1, 0x20($sp)
     /* 409B98 00509A18 2D888000 */  daddu      $s1, $a0, $zero
-    /* 409B9C 00509A1C DC25140C */  jal        func_00509770
+    /* 409B9C 00509A1C DC25140C */  jal        ArePathsLoaded__15InteriorGroup_cFv
     /* 409BA0 00509A20 1000B07F */   sq        $s0, 0x10($sp)
     /* 409BA4 00509A24 D8044010 */  beqz       $v0, .L0050AD88
     /* 409BA8 00509A28 00000000 */   nop

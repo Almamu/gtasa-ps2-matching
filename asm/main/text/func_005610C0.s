@@ -11,7 +11,7 @@ nonmatching func_005610C0, 0x8
 
 glabel func_005610C0
     /* 461240 005610C0 0800E003 */  jr         $ra
-    /* 461244 005610C4 B41780A3 */   sb        $zero, %gp_rel(D_0066C9A4)($gp)
+    /* 461244 005610C4 B41780A3 */   sb        $zero, %gp_rel(s_bAllSpeechDisabled__23CAEPedSpeechAudioEntity)($gp)
 endlabel func_005610C0
     /* 461248 005610C8 00000000 */  nop
     /* 46124C 005610CC 00000000 */  nop

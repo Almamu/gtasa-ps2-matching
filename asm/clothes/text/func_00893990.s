@@ -34,7 +34,7 @@ glabel func_00893990
     /* 6064 008939E4 0000828C */  lw         $v0, 0x0($a0)
     /* 6068 008939E8 0001A2AF */  sw         $v0, 0x100($sp)
     /* 606C 008939EC 0000028D */  lw         $v0, 0x0($t0)
-    /* 6070 008939F0 20EE090C */  jal        func_0027B880
+    /* 6070 008939F0 20EE090C */  jal        Suspend__6CTimerFv
     /* 6074 008939F4 F000A2AF */   sw        $v0, 0xF0($sp)
     /* 6078 008939F8 4803040C */  jal        func_00100D20
     /* 607C 008939FC 00000000 */   nop
@@ -798,7 +798,7 @@ glabel func_00893990
     /* 6BB0 00894530 00000000 */   nop
     /* 6BB4 00894534 4C03040C */  jal        func_00100D30
     /* 6BB8 00894538 00000000 */   nop
-    /* 6BBC 0089453C 34EE090C */  jal        func_0027B8D0
+    /* 6BBC 0089453C 34EE090C */  jal        Resume__6CTimerFv
     /* 6BC0 00894540 00000000 */   nop
     /* 6BC4 00894544 A000BFDF */  ld         $ra, 0xA0($sp)
     /* 6BC8 00894548 0800B6C7 */  lwc1       $f22, 0x8($sp)

@@ -26,7 +26,7 @@ glabel func_001C49B0
     /* C4B64 001C49E4 2D88C000 */  daddu      $s1, $a2, $zero
     /* C4B68 001C49E8 2D80E000 */  daddu      $s0, $a3, $zero
     /* C4B6C 001C49EC 2D300002 */  daddu      $a2, $s0, $zero
-    /* C4B70 001C49F0 F8AD050C */  jal        func_0016B7E0
+    /* C4B70 001C49F0 F8AD050C */  jal        SetUpDriver__8CVehicleFibb
     /* C4B74 001C49F4 2D38C002 */   daddu     $a3, $s6, $zero
     /* C4B78 001C49F8 0E00422A */  slti       $v0, $s2, 0xE
     /* C4B7C 001C49FC 10004014 */  bnez       $v0, .L001C4A40
@@ -90,7 +90,7 @@ glabel func_001C49B0
     /* C4C50 001C4AD0 2A083502 */  slt        $at, $s1, $s5
     /* C4C54 001C4AD4 0A88A102 */  movz       $s1, $s5, $at
     /* C4C58 001C4AD8 22007486 */  lh         $s4, 0x22($s3)
-    /* C4C5C 001C4ADC C82F0A0C */  jal        func_0028BF20
+    /* C4C5C 001C4ADC C82F0A0C */  jal        IsCarModel__10CModelInfoFi
     /* C4C60 001C4AE0 2D208002 */   daddu     $a0, $s4, $zero
     /* C4C64 001C4AE4 14004010 */  beqz       $v0, .L001C4B38
     /* C4C68 001C4AE8 00000000 */   nop
@@ -124,7 +124,7 @@ glabel func_001C49B0
     /* C4CCC 001C4B4C 2D28A002 */  daddu      $a1, $s5, $zero
     /* C4CD0 001C4B50 2D304002 */  daddu      $a2, $s2, $zero
     /* C4CD4 001C4B54 2D380002 */  daddu      $a3, $s0, $zero
-    /* C4CD8 001C4B58 10AE050C */  jal        func_0016B840
+    /* C4CD8 001C4B58 10AE050C */  jal        SetupPassenger__8CVehicleFiibb
     /* C4CDC 001C4B5C 2D40C002 */   daddu     $t0, $s6, $zero
     /* C4CE0 001C4B60 2DA04000 */  daddu      $s4, $v0, $zero
     /* C4CE4 001C4B64 14008012 */  beqz       $s4, .L001C4BB8

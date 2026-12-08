@@ -104,13 +104,13 @@ glabel func_003E40F0
     /* 2E43C4 003E4244 07006330 */  andi       $v1, $v1, 0x7
     /* 2E43C8 003E4248 1F006214 */  bne        $v1, $v0, .L003E42C8
     /* 2E43CC 003E424C 00000000 */   nop
-    /* 2E43D0 003E4250 1005120C */  jal        func_00481440
+    /* 2E43D0 003E4250 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 2E43D4 003E4254 B404848C */   lw        $a0, 0x4B4($a0)
     /* 2E43D8 003E4258 2D884000 */  daddu      $s1, $v0, $zero
     /* 2E43DC 003E425C 05002016 */  bnez       $s1, .L003E4274
     /* 2E43E0 003E4260 00000000 */   nop
     /* 2E43E4 003E4264 1400628E */  lw         $v0, 0x14($s3)
-    /* 2E43E8 003E4268 2C05120C */  jal        func_004814B0
+    /* 2E43E8 003E4268 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 2E43EC 003E426C B404448C */   lw        $a0, 0x4B4($v0)
     /* 2E43F0 003E4270 2D804000 */  daddu      $s0, $v0, $zero
   .L003E4274:
@@ -128,7 +128,7 @@ glabel func_003E40F0
     /* 2E4420 003E42A0 09000010 */  b          .L003E42C8
     /* 2E4424 003E42A4 00000000 */   nop
   .L003E42A8:
-    /* 2E4428 003E42A8 44630B0C */  jal        func_002D8D10
+    /* 2E4428 003E42A8 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 2E442C 003E42AC 00000000 */   nop
     /* 2E4430 003E42B0 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 2E4434 003E42B4 7041023C */  lui        $v0, (0x41700000 >> 16)
@@ -144,7 +144,7 @@ glabel func_003E40F0
     /* 2E4454 003E42D4 2D380000 */  daddu      $a3, $zero, $zero
     /* 2E4458 003E42D8 C000A0AF */  sw         $zero, 0xC0($sp)
     /* 2E445C 003E42DC C400A0AF */  sw         $zero, 0xC4($sp)
-    /* 2E4460 003E42E0 AC77060C */  jal        func_0019DEB0
+    /* 2E4460 003E42E0 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 2E4464 003E42E4 C800A0AF */   sw        $zero, 0xC8($sp)
     /* 2E4468 003E42E8 B404428E */  lw         $v0, 0x4B4($s2)
     /* 2E446C 003E42EC F47E110C */  jal        GetSimplestActiveTask__12CTaskManagerCFv
@@ -404,9 +404,9 @@ glabel func_003E40F0
     /* 2E4824 003E46A4 2D280000 */  daddu      $a1, $zero, $zero
   .L003E46A8:
     /* 2E4828 003E46A8 00190500 */  sll        $v1, $a1, 4
-    /* 2E482C 003E46AC 8400043C */  lui        $a0, %hi(D_0083E7F0)
+    /* 2E482C 003E46AC 8400043C */  lui        $a0, %hi(m_aComboData__16CTaskSimpleFight)
     /* 2E4830 003E46B0 21286500 */  addu       $a1, $v1, $a1
-    /* 2E4834 003E46B4 F0E78424 */  addiu      $a0, $a0, %lo(D_0083E7F0)
+    /* 2E4834 003E46B4 F0E78424 */  addiu      $a0, $a0, %lo(m_aComboData__16CTaskSimpleFight)
     /* 2E4838 003E46B8 C0280500 */  sll        $a1, $a1, 3
     /* 2E483C 003E46BC 8041033C */  lui        $v1, (0x41800000 >> 16)
     /* 2E4840 003E46C0 21208500 */  addu       $a0, $a0, $a1
@@ -452,9 +452,9 @@ glabel func_003E40F0
     /* 2E48D8 003E4758 10000482 */  lb         $a0, 0x10($s0)
     /* 2E48DC 003E475C 05000324 */  addiu      $v1, $zero, 0x5
     /* 2E48E0 003E4760 08008314 */  bne        $a0, $v1, .L003E4784
-    /* 2E48E4 003E4764 8400013C */   lui       $at, %hi(D_0083E7F0)
+    /* 2E48E4 003E4764 8400013C */   lui       $at, %hi(m_aComboData__16CTaskSimpleFight)
     /* 2E48E8 003E4768 DC000424 */  addiu      $a0, $zero, 0xDC
-    /* 2E48EC 003E476C F0E7258C */  lw         $a1, %lo(D_0083E7F0)($at)
+    /* 2E48EC 003E476C F0E7258C */  lw         $a1, %lo(m_aComboData__16CTaskSimpleFight)($at)
     /* 2E48F0 003E4770 8041033C */  lui        $v1, (0x41800000 >> 16)
     /* 2E48F4 003E4774 280065AE */  sw         $a1, 0x28($s3)
     /* 2E48F8 003E4778 2C0064AE */  sw         $a0, 0x2C($s3)

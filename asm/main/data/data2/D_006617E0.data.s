@@ -15,8 +15,8 @@ dlabel D_006617E0
     /* 561974 006617F4 A0FA1F00 */ .word func_001FFAA0
     /* 561978 006617F8 60194700 */ .word func_00471960
     /* 56197C 006617FC C0FA1F00 */ .word func_001FFAC0
-    /* 561980 00661800 40AE4600 */ .word func_0046AE40
-    /* 561984 00661804 90B04600 */ .word func_0046B090
+    /* 561980 00661800 40AE4600 */ .word MakeAbortable__20CTaskSimpleArrestPedFP4CPediPC6CEvent
+    /* 561984 00661804 90B04600 */ .word ProcessPed__20CTaskSimpleArrestPedFP4CPed
     /* 561988 00661808 B0FA1F00 */ .word func_001FFAB0
     /* 56198C 0066180C 00000000 */ .word 0x00000000
 enddlabel D_006617E0

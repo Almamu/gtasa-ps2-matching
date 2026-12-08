@@ -39,7 +39,7 @@ glabel func_003E52D0
     /* 2E54AC 003E532C 09004010 */  beqz       $v0, .L003E5354
     /* 2E54B0 003E5330 8600043C */   lui       $a0, %hi(g_ikChainMan)
     /* 2E54B4 003E5334 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2E54B8 003E5338 E0EB130C */  jal        func_004FAF80
+    /* 2E54B8 003E5338 E0EB130C */  jal        GetLookAtEntity__16IKChainManager_cFP4CPed
     /* 2E54BC 003E533C 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 2E54C0 003E5340 1400238E */  lw         $v1, 0x14($s1)
     /* 2E54C4 003E5344 03004314 */  bne        $v0, $v1, .L003E5354

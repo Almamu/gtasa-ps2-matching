@@ -26,7 +26,7 @@ glabel func_004CB750
     /* 3CB904 004CB784 2D200002 */   daddu     $a0, $s0, $zero
     /* 3CB908 004CB788 03004010 */  beqz       $v0, .L004CB798
     /* 3CB90C 004CB78C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3CB910 004CB790 1467060C */  jal        func_00199C50
+    /* 3CB910 004CB790 1467060C */  jal        ReplaceWeaponWhenExitingVehicle__4CPedFv
     /* 3CB914 004CB794 00000000 */   nop
   .L004CB798:
     /* 3CB918 004CB798 2D202002 */  daddu      $a0, $s1, $zero

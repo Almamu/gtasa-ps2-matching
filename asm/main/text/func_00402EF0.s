@@ -54,7 +54,7 @@ glabel func_00402EF0
     /* 303110 00402F90 07004230 */  andi       $v0, $v0, 0x7
     /* 303114 00402F94 A1004614 */  bne        $v0, $a2, .L0040321C
     /* 303118 00402F98 B000A527 */   addiu     $a1, $sp, 0xB0
-    /* 30311C 00402F9C AC77060C */  jal        func_0019DEB0
+    /* 30311C 00402F9C AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 303120 00402FA0 2D380000 */   daddu     $a3, $zero, $zero
     /* 303124 00402FA4 1800448E */  lw         $a0, 0x18($s2)
     /* 303128 00402FA8 9877060C */  jal        IsAlive__4CPedCFv
@@ -124,7 +124,7 @@ glabel func_00402EF0
     /* 303210 00403090 1400228E */  lw         $v0, 0x14($s1)
     /* 303214 00403094 06004014 */  bnez       $v0, .L004030B0
     /* 303218 00403098 2D202002 */   daddu     $a0, $s1, $zero
-    /* 30321C 0040309C 6080090C */  jal        func_00260180
+    /* 30321C 0040309C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 303220 004030A0 00000000 */   nop
     /* 303224 004030A4 1400258E */  lw         $a1, 0x14($s1)
     /* 303228 004030A8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -178,7 +178,7 @@ glabel func_00402EF0
     /* 3032D4 00403154 1400228E */  lw         $v0, 0x14($s1)
     /* 3032D8 00403158 06004014 */  bnez       $v0, .L00403174
     /* 3032DC 0040315C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3032E0 00403160 6080090C */  jal        func_00260180
+    /* 3032E0 00403160 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3032E4 00403164 00000000 */   nop
     /* 3032E8 00403168 1400258E */  lw         $a1, 0x14($s1)
     /* 3032EC 0040316C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -259,7 +259,7 @@ glabel func_00402EF0
     /* 3033F8 00403278 2D208002 */   daddu     $a0, $s4, $zero
     /* 3033FC 0040327C B000A527 */  addiu      $a1, $sp, 0xB0
     /* 303400 00403280 03000624 */  addiu      $a2, $zero, 0x3
-    /* 303404 00403284 AC77060C */  jal        func_0019DEB0
+    /* 303404 00403284 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 303408 00403288 2D380000 */   daddu     $a3, $zero, $zero
     /* 30340C 0040328C 6805838E */  lw         $v1, 0x568($s4)
     /* 303410 00403290 37000224 */  addiu      $v0, $zero, 0x37

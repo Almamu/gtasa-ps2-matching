@@ -115,41 +115,41 @@ glabel func_001560C0
     /* 563C0 00156240 33006210 */  beq        $v1, $v0, .L00156310
     /* 563C4 00156244 2D200002 */   daddu     $a0, $s0, $zero
     /* 563C8 00156248 05000524 */  addiu      $a1, $zero, 0x5
-    /* 563CC 0015624C 881F050C */  jal        func_00147E20
+    /* 563CC 0015624C 881F050C */  jal        SetBumperDamage__11CAutomobileF7ePanelsb
     /* 563D0 00156250 2D306002 */   daddu     $a2, $s3, $zero
     /* 563D4 00156254 2D200002 */  daddu      $a0, $s0, $zero
     /* 563D8 00156258 06000524 */  addiu      $a1, $zero, 0x6
-    /* 563DC 0015625C 881F050C */  jal        func_00147E20
+    /* 563DC 0015625C 881F050C */  jal        SetBumperDamage__11CAutomobileF7ePanelsb
     /* 563E0 00156260 2D306002 */   daddu     $a2, $s3, $zero
     /* 563E4 00156264 2D200002 */  daddu      $a0, $s0, $zero
     /* 563E8 00156268 2D280000 */  daddu      $a1, $zero, $zero
-    /* 563EC 0015626C 8420050C */  jal        func_00148210
+    /* 563EC 0015626C 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 563F0 00156270 2D306002 */   daddu     $a2, $s3, $zero
     /* 563F4 00156274 2D200002 */  daddu      $a0, $s0, $zero
     /* 563F8 00156278 01000524 */  addiu      $a1, $zero, 0x1
-    /* 563FC 0015627C 8420050C */  jal        func_00148210
+    /* 563FC 0015627C 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 56400 00156280 2D306002 */   daddu     $a2, $s3, $zero
     /* 56404 00156284 2D200002 */  daddu      $a0, $s0, $zero
     /* 56408 00156288 02000524 */  addiu      $a1, $zero, 0x2
-    /* 5640C 0015628C 8420050C */  jal        func_00148210
+    /* 5640C 0015628C 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 56410 00156290 2D306002 */   daddu     $a2, $s3, $zero
     /* 56414 00156294 2D200002 */  daddu      $a0, $s0, $zero
     /* 56418 00156298 03000524 */  addiu      $a1, $zero, 0x3
-    /* 5641C 0015629C 8420050C */  jal        func_00148210
+    /* 5641C 0015629C 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 56420 001562A0 2D306002 */   daddu     $a2, $s3, $zero
     /* 56424 001562A4 2D200002 */  daddu      $a0, $s0, $zero
     /* 56428 001562A8 04000524 */  addiu      $a1, $zero, 0x4
-    /* 5642C 001562AC 8420050C */  jal        func_00148210
+    /* 5642C 001562AC 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 56430 001562B0 2D306002 */   daddu     $a2, $s3, $zero
     /* 56434 001562B4 2D200002 */  daddu      $a0, $s0, $zero
     /* 56438 001562B8 05000524 */  addiu      $a1, $zero, 0x5
-    /* 5643C 001562BC 8420050C */  jal        func_00148210
+    /* 5643C 001562BC 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 56440 001562C0 2D306002 */   daddu     $a2, $s3, $zero
     /* 56444 001562C4 FF006232 */  andi       $v0, $s3, 0xFF
     /* 56448 001562C8 05004014 */  bnez       $v0, .L001562E0
     /* 5644C 001562CC 2D200002 */   daddu     $a0, $s0, $zero
     /* 56450 001562D0 05000524 */  addiu      $a1, $zero, 0x5
-    /* 56454 001562D4 1C23050C */  jal        func_00148C70
+    /* 56454 001562D4 1C23050C */  jal        SpawnFlyingComponent__11CAutomobileFiUi
     /* 56458 001562D8 01000624 */   addiu     $a2, $zero, 0x1
     /* 5645C 001562DC 00000000 */  nop
   .L001562E0:
@@ -195,12 +195,12 @@ glabel func_001560C0
     /* 564EC 0015636C 00008DC4 */  lwc1       $f13, 0x0($a0)
     /* 564F0 00156370 0400AEC4 */  lwc1       $f14, 0x4($a1)
     /* 564F4 00156374 08004FC4 */  lwc1       $f15, 0x8($v0)
-    /* 564F8 00156378 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 564F8 00156378 7000043C */  lui        $a0, %hi(TheCamera)
     /* 564FC 0015637C 6469080C */  jal        func_0021A590
-    /* 56500 00156380 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 56500 00156380 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 56504 00156384 00000000 */  nop
   .L00156388:
-    /* 56508 00156388 A4AE050C */  jal        func_0016BA90
+    /* 56508 00156388 A4AE050C */  jal        KillPedsInVehicle__8CVehicleFv
     /* 5650C 0015638C 2D200002 */   daddu     $a0, $s0, $zero
     /* 56510 00156390 30040C92 */  lbu        $t4, 0x430($s0)
     /* 56514 00156394 01000230 */  andi       $v0, $zero, 0x1
@@ -263,7 +263,7 @@ glabel func_001560C0
     /* 565F4 00156474 00000000 */  nop
   .L00156478:
     /* 565F8 00156478 2D200002 */  daddu      $a0, $s0, $zero
-    /* 565FC 0015647C 64B1050C */  jal        func_0016C590
+    /* 565FC 0015647C 64B1050C */  jal        ChangeLawEnforcerState__8CVehicleFUc
     /* 56600 00156480 2D280000 */   daddu     $a1, $zero, $zero
     /* 56604 00156484 1C004016 */  bnez       $s2, .L001564F8
     /* 56608 00156488 2D200002 */   daddu     $a0, $s0, $zero
@@ -278,7 +278,7 @@ glabel func_001560C0
     /* 5662C 001564AC 2D300000 */  daddu      $a2, $zero, $zero
     /* 56630 001564B0 01000724 */  addiu      $a3, $zero, 0x1
     /* 56634 001564B4 581B0824 */  addiu      $t0, $zero, 0x1B58
-    /* 56638 001564B8 00750A0C */  jal        func_0029D400
+    /* 56638 001564B8 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 5663C 001564BC 2D480000 */   daddu     $t1, $zero, $zero
     /* 56640 001564C0 1400028E */  lw         $v0, 0x14($s0)
     /* 56644 001564C4 02004010 */  beqz       $v0, .L001564D0

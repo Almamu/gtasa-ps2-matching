@@ -29,7 +29,7 @@ glabel func_0011D0E0
     /* 1D2A0 0011D120 2D802001 */  daddu      $s0, $t1, $zero
     /* 1D2A4 0011D124 F40094C7 */  lwc1       $f20, %gp_rel(D_0066B2E4)($gp)
     /* 1D2A8 0011D128 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 1D2AC 0011D12C C440040C */  jal        func_00110310
+    /* 1D2AC 0011D12C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 1D2B0 0011D130 30F0A524 */   addiu     $a1, $a1, %lo(D_006FF030)
     /* 1D2B4 0011D134 7000A327 */  addiu      $v1, $sp, 0x70
     /* 1D2B8 0011D138 803F023C */  lui        $v0, (0x3F800000 >> 16)

@@ -156,39 +156,39 @@ glabel func_0031F000
     /* 21F39C 0031F21C 31006210 */  beq        $v1, $v0, .L0031F2E4
     /* 21F3A0 0031F220 2D202002 */   daddu     $a0, $s1, $zero
     /* 21F3A4 0031F224 05000524 */  addiu      $a1, $zero, 0x5
-    /* 21F3A8 0031F228 881F050C */  jal        func_00147E20
+    /* 21F3A8 0031F228 881F050C */  jal        SetBumperDamage__11CAutomobileF7ePanelsb
     /* 21F3AC 0031F22C 2D300000 */   daddu     $a2, $zero, $zero
     /* 21F3B0 0031F230 2D202002 */  daddu      $a0, $s1, $zero
     /* 21F3B4 0031F234 06000524 */  addiu      $a1, $zero, 0x6
-    /* 21F3B8 0031F238 881F050C */  jal        func_00147E20
+    /* 21F3B8 0031F238 881F050C */  jal        SetBumperDamage__11CAutomobileF7ePanelsb
     /* 21F3BC 0031F23C 2D300000 */   daddu     $a2, $zero, $zero
     /* 21F3C0 0031F240 2D202002 */  daddu      $a0, $s1, $zero
     /* 21F3C4 0031F244 2D280000 */  daddu      $a1, $zero, $zero
-    /* 21F3C8 0031F248 8420050C */  jal        func_00148210
+    /* 21F3C8 0031F248 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 21F3CC 0031F24C 2D300000 */   daddu     $a2, $zero, $zero
     /* 21F3D0 0031F250 2D202002 */  daddu      $a0, $s1, $zero
     /* 21F3D4 0031F254 01000524 */  addiu      $a1, $zero, 0x1
-    /* 21F3D8 0031F258 8420050C */  jal        func_00148210
+    /* 21F3D8 0031F258 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 21F3DC 0031F25C 2D300000 */   daddu     $a2, $zero, $zero
     /* 21F3E0 0031F260 2D202002 */  daddu      $a0, $s1, $zero
     /* 21F3E4 0031F264 02000524 */  addiu      $a1, $zero, 0x2
-    /* 21F3E8 0031F268 8420050C */  jal        func_00148210
+    /* 21F3E8 0031F268 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 21F3EC 0031F26C 2D300000 */   daddu     $a2, $zero, $zero
     /* 21F3F0 0031F270 2D202002 */  daddu      $a0, $s1, $zero
     /* 21F3F4 0031F274 03000524 */  addiu      $a1, $zero, 0x3
-    /* 21F3F8 0031F278 8420050C */  jal        func_00148210
+    /* 21F3F8 0031F278 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 21F3FC 0031F27C 2D300000 */   daddu     $a2, $zero, $zero
     /* 21F400 0031F280 2D202002 */  daddu      $a0, $s1, $zero
     /* 21F404 0031F284 04000524 */  addiu      $a1, $zero, 0x4
-    /* 21F408 0031F288 8420050C */  jal        func_00148210
+    /* 21F408 0031F288 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 21F40C 0031F28C 2D300000 */   daddu     $a2, $zero, $zero
     /* 21F410 0031F290 2D202002 */  daddu      $a0, $s1, $zero
     /* 21F414 0031F294 05000524 */  addiu      $a1, $zero, 0x5
-    /* 21F418 0031F298 8420050C */  jal        func_00148210
+    /* 21F418 0031F298 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 21F41C 0031F29C 2D300000 */   daddu     $a2, $zero, $zero
     /* 21F420 0031F2A0 2D202002 */  daddu      $a0, $s1, $zero
     /* 21F424 0031F2A4 05000524 */  addiu      $a1, $zero, 0x5
-    /* 21F428 0031F2A8 1C23050C */  jal        func_00148C70
+    /* 21F428 0031F2A8 1C23050C */  jal        SpawnFlyingComponent__11CAutomobileFiUi
     /* 21F42C 0031F2AC 01000624 */   addiu     $a2, $zero, 0x1
     /* 21F430 0031F2B0 9C06228E */  lw         $v0, 0x69C($s1)
     /* 21F434 0031F2B4 0B004010 */  beqz       $v0, .L0031F2E4
@@ -232,10 +232,10 @@ glabel func_0031F000
     /* 21F4B8 0031F338 04006EC4 */  lwc1       $f14, 0x4($v1)
     /* 21F4BC 0031F33C 08004FC4 */  lwc1       $f15, 0x8($v0)
     /* 21F4C0 0031F340 C0878CC7 */  lwc1       $f12, %gp_rel(D_006639B0)($gp)
-    /* 21F4C4 0031F344 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 21F4C4 0031F344 7000043C */  lui        $a0, %hi(TheCamera)
     /* 21F4C8 0031F348 6469080C */  jal        func_0021A590
-    /* 21F4CC 0031F34C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 21F4D0 0031F350 A4AE050C */  jal        func_0016BA90
+    /* 21F4CC 0031F34C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 21F4D0 0031F350 A4AE050C */  jal        KillPedsInVehicle__8CVehicleFv
     /* 21F4D4 0031F354 2D202002 */   daddu     $a0, $s1, $zero
     /* 21F4D8 0031F358 30042C92 */  lbu        $t4, 0x430($s1)
     /* 21F4DC 0031F35C 01000230 */  andi       $v0, $zero, 0x1
@@ -297,7 +297,7 @@ glabel func_0031F000
     /* 21F5B8 0031F438 800382AF */  sw         $v0, %gp_rel(D_0066B570)($gp)
   .L0031F43C:
     /* 21F5BC 0031F43C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 21F5C0 0031F440 64B1050C */  jal        func_0016C590
+    /* 21F5C0 0031F440 64B1050C */  jal        ChangeLawEnforcerState__8CVehicleFUc
     /* 21F5C4 0031F444 2D280000 */   daddu     $a1, $zero, $zero
     /* 21F5C8 0031F448 18818CC7 */  lwc1       $f12, %gp_rel(D_00663308)($gp)
     /* 21F5CC 0031F44C 7C00043C */  lui        $a0, %hi(gFireManager)
@@ -306,7 +306,7 @@ glabel func_0031F000
     /* 21F5D8 0031F458 2D300002 */  daddu      $a2, $s0, $zero
     /* 21F5DC 0031F45C 01000724 */  addiu      $a3, $zero, 0x1
     /* 21F5E0 0031F460 581B0824 */  addiu      $t0, $zero, 0x1B58
-    /* 21F5E4 0031F464 00750A0C */  jal        func_0029D400
+    /* 21F5E4 0031F464 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 21F5E8 0031F468 2D480000 */   daddu     $t1, $zero, $zero
     /* 21F5EC 0031F46C 2D202002 */  daddu      $a0, $s1, $zero
     /* 21F5F0 0031F470 8C470B0C */  jal        func_002D1E30

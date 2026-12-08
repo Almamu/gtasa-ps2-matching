@@ -67,7 +67,7 @@ glabel func_0018F600
     /* 8F850 0018F6D0 E1070392 */  lbu        $v1, 0x7E1($s0)
     /* 8F854 0018F6D4 3E006010 */  beqz       $v1, .L0018F7D0
     /* 8F858 0018F6D8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 8F85C 0018F6DC 40C5080C */  jal        func_00231500
+    /* 8F85C 0018F6DC 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 8F860 0018F6E0 00000000 */   nop
     /* 8F864 0018F6E4 08004014 */  bnez       $v0, .L0018F708
     /* 8F868 0018F6E8 00000000 */   nop
@@ -97,9 +97,9 @@ glabel func_0018F600
     /* 8F8C0 0018F740 040062C4 */  lwc1       $f2, 0x4($v1)
     /* 8F8C4 0018F744 33334234 */  ori        $v0, $v0, (0x3F333333 & 0xFFFF)
     /* 8F8C8 0018F748 000060C4 */  lwc1       $f0, 0x0($v1)
-    /* 8F8CC 0018F74C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 8F8CC 0018F74C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 8F8D0 0018F750 00088044 */  mtc1       $zero, $f1
-    /* 8F8D4 0018F754 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 8F8D4 0018F754 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 8F8D8 0018F758 00188244 */  mtc1       $v0, $f3
     /* 8F8DC 0018F75C 00000000 */  nop
     /* 8F8E0 0018F760 C0200346 */  add.s      $f3, $f4, $f3

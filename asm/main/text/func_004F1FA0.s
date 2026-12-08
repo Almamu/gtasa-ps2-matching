@@ -23,7 +23,7 @@ glabel func_004F1FA0
     /* 3F2148 004F1FC8 2D280002 */  daddu      $a1, $s0, $zero
     /* 3F214C 004F1FCC E845150C */  jal        strcpy
     /* 3F2150 004F1FD0 20B68424 */   addiu     $a0, $a0, %lo(D_0085B620)
-    /* 3F2154 004F1FD4 20EE090C */  jal        func_0027B880
+    /* 3F2154 004F1FD4 20EE090C */  jal        Suspend__6CTimerFv
     /* 3F2158 004F1FD8 00000000 */   nop
     /* 3F215C 004F1FDC 10D38427 */  addiu      $a0, $gp, %gp_rel(D_00668500)
     /* 3F2160 004F1FE0 2D280002 */  daddu      $a1, $s0, $zero
@@ -68,7 +68,7 @@ glabel func_004F1FA0
     /* 3F21F0 004F2070 2000BFDF */   ld        $ra, 0x20($sp)
   .L004F2074:
     /* 3F21F4 004F2074 18D38527 */  addiu      $a1, $gp, %gp_rel(D_00668508)
-    /* 3F21F8 004F2078 84CC080C */  jal        func_00233210
+    /* 3F21F8 004F2078 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 3F21FC 004F207C 006C8424 */   addiu     $a0, $a0, %lo(D_00626C00)
     /* 3F2200 004F2080 2D884000 */  daddu      $s1, $v0, $zero
     /* 3F2204 004F2084 2D300002 */  daddu      $a2, $s0, $zero
@@ -97,7 +97,7 @@ glabel func_004F1FA0
   .L004F20DC:
     /* 3F225C 004F20DC 28D38527 */  addiu      $a1, $gp, %gp_rel(D_00668518)
   .L004F20E0:
-    /* 3F2260 004F20E0 204C150C */  jal        func_00553080
+    /* 3F2260 004F20E0 204C150C */  jal        strtok
     /* 3F2264 004F20E4 00000000 */   nop
     /* 3F2268 004F20E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3F226C 004F20EC 30D38427 */  addiu      $a0, $gp, %gp_rel(D_00668520)
@@ -106,7 +106,7 @@ glabel func_004F1FA0
     /* 3F2278 004F20F8 0B004014 */  bnez       $v0, .L004F2128
     /* 3F227C 004F20FC 2D280002 */   daddu     $a1, $s0, $zero
     /* 3F2280 004F2100 2D200000 */  daddu      $a0, $zero, $zero
-    /* 3F2284 004F2104 204C150C */  jal        func_00553080
+    /* 3F2284 004F2104 204C150C */  jal        strtok
     /* 3F2288 004F2108 38D38527 */   addiu     $a1, $gp, %gp_rel(D_00668528)
     /* 3F228C 004F210C 2D284000 */  daddu      $a1, $v0, $zero
     /* 3F2290 004F2110 E845150C */  jal        strcpy
@@ -120,12 +120,12 @@ glabel func_004F1FA0
     /* 3F22AC 004F212C 40D38427 */   addiu     $a0, $gp, %gp_rel(D_00668530)
     /* 3F22B0 004F2130 1B004014 */  bnez       $v0, .L004F21A0
     /* 3F22B4 004F2134 2D200000 */   daddu     $a0, $zero, $zero
-    /* 3F22B8 004F2138 204C150C */  jal        func_00553080
+    /* 3F22B8 004F2138 204C150C */  jal        strtok
     /* 3F22BC 004F213C 48D38527 */   addiu     $a1, $gp, %gp_rel(D_00668538)
-    /* 3F22C0 004F2140 C814858F */  lw         $a1, %gp_rel(D_0066C6B8)($gp)
+    /* 3F22C0 004F2140 C814858F */  lw         $a1, %gp_rel(ms_priceSectionLoaded__9CShopping)($gp)
     /* 3F22C4 004F2144 F8C5130C */  jal        GetKey__9CShoppingFPCci
     /* 3F22C8 004F2148 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3F22CC 004F214C C814838F */  lw         $v1, %gp_rel(D_0066C6B8)($gp)
+    /* 3F22CC 004F214C C814838F */  lw         $v1, %gp_rel(ms_priceSectionLoaded__9CShopping)($gp)
     /* 3F22D0 004F2150 2D804000 */  daddu      $s0, $v0, $zero
     /* 3F22D4 004F2154 01000224 */  addiu      $v0, $zero, 0x1
     /* 3F22D8 004F2158 08006214 */  bne        $v1, $v0, .L004F217C
@@ -150,14 +150,14 @@ glabel func_004F1FA0
   .L004F21A0:
     /* 3F2320 004F21A0 2D202002 */  daddu      $a0, $s1, $zero
   .L004F21A4:
-    /* 3F2324 004F21A4 641C0F0C */  jal        func_003C7190
+    /* 3F2324 004F21A4 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 3F2328 004F21A8 00000000 */   nop
     /* 3F232C 004F21AC BBFF4014 */  bnez       $v0, .L004F209C
     /* 3F2330 004F21B0 2D204000 */   daddu     $a0, $v0, $zero
   .L004F21B4:
-    /* 3F2334 004F21B4 DCCC080C */  jal        func_00233370
+    /* 3F2334 004F21B4 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 3F2338 004F21B8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3F233C 004F21BC 34EE090C */  jal        func_0027B8D0
+    /* 3F233C 004F21BC 34EE090C */  jal        Resume__6CTimerFv
     /* 3F2340 004F21C0 00000000 */   nop
   .L004F21C4:
     /* 3F2344 004F21C4 2000BFDF */  ld         $ra, 0x20($sp)

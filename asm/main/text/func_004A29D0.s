@@ -72,7 +72,7 @@ glabel func_004A29D0
     /* 3A2C2C 004A2AAC 2D38C002 */  daddu      $a3, $s6, $zero
     /* 3A2C30 004A2AB0 21102202 */  addu       $v0, $s1, $v0
     /* 3A2C34 004A2AB4 5000428C */  lw         $v0, 0x50($v0)
-    /* 3A2C38 004A2AB8 44E40C0C */  jal        func_00339110
+    /* 3A2C38 004A2AB8 44E40C0C */  jal        RwV3dTransformPoints
     /* 3A2C3C 004A2ABC 21285000 */   addu      $a1, $v0, $s0
     /* 3A2C40 004A2AC0 0000A292 */  lbu        $v0, 0x0($s5)
     /* 3A2C44 004A2AC4 0C004010 */  beqz       $v0, .L004A2AF8

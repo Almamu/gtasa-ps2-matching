@@ -30,7 +30,7 @@ glabel func_00405C30
     /* 305DF4 00405C74 2D90A000 */  daddu      $s2, $a1, $zero
     /* 305DF8 00405C78 0F001024 */  addiu      $s0, $zero, 0xF
   .L00405C7C:
-    /* 305DFC 00405C7C 2C05120C */  jal        func_004814B0
+    /* 305DFC 00405C7C 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 305E00 00405C80 B404648E */   lw        $a0, 0x4B4($s3)
     /* 305E04 00405C84 B0004010 */  beqz       $v0, .L00405F48
     /* 305E08 00405C88 00000000 */   nop
@@ -53,7 +53,7 @@ glabel func_00405C30
     /* 305E44 00405CC4 2D204002 */   daddu     $a0, $s2, $zero
     /* 305E48 00405CC8 8000A527 */  addiu      $a1, $sp, 0x80
     /* 305E4C 00405CCC 05000624 */  addiu      $a2, $zero, 0x5
-    /* 305E50 00405CD0 AC77060C */  jal        func_0019DEB0
+    /* 305E50 00405CD0 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 305E54 00405CD4 2D380000 */   daddu     $a3, $zero, $zero
     /* 305E58 00405CD8 9877060C */  jal        IsAlive__4CPedCFv
     /* 305E5C 00405CDC 2D204002 */   daddu     $a0, $s2, $zero

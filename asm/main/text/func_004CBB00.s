@@ -19,7 +19,7 @@ glabel func_004CBB00
     /* 3CBC98 004CBB18 2D88A000 */  daddu      $s1, $a1, $zero
     /* 3CBC9C 004CBB1C 1000B07F */  sq         $s0, 0x10($sp)
     /* 3CBCA0 004CBB20 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3CBCA4 004CBB24 E082060C */  jal        func_001A0B80
+    /* 3CBCA4 004CBB24 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 3CBCA8 004CBB28 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 3CBCAC 004CBB2C 58072382 */  lb         $v1, 0x758($s1)
     /* 3CBCB0 004CBB30 2D804000 */  daddu      $s0, $v0, $zero
@@ -28,7 +28,7 @@ glabel func_004CBB00
     /* 3CBCBC 004CBB3C 80100200 */  sll        $v0, $v0, 2
     /* 3CBCC0 004CBB40 21102202 */  addu       $v0, $s1, $v0
     /* 3CBCC4 004CBB44 E005538C */  lw         $s3, 0x5E0($v0)
-    /* 3CBCC8 004CBB48 6868060C */  jal        func_0019A1A0
+    /* 3CBCC8 004CBB48 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 3CBCCC 004CBB4C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3CBCD0 004CBB50 2D206002 */  daddu      $a0, $s3, $zero
     /* 3CBCD4 004CBB54 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -68,18 +68,18 @@ glabel func_004CBB00
     /* 3CBD58 004CBBD8 00000000 */   nop
     /* 3CBD5C 004CBBDC 05004010 */  beqz       $v0, .L004CBBF4
     /* 3CBD60 004CBBE0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3CBD64 004CBBE4 7C30130C */  jal        func_004CC1F0
+    /* 3CBD64 004CBBE4 7C30130C */  jal        DropJetPack__18CTaskSimpleJetPackFP4CPed
     /* 3CBD68 004CBBE8 2D282002 */   daddu     $a1, $s1, $zero
     /* 3CBD6C 004CBBEC 76010010 */  b          .L004CC1C8
     /* 3CBD70 004CBBF0 5000BFDF */   ld        $ra, 0x50($sp)
   .L004CBBF4:
     /* 3CBD74 004CBBF4 2D200002 */  daddu      $a0, $s0, $zero
   .L004CBBF8:
-    /* 3CBD78 004CBBF8 BC24090C */  jal        func_002492F0
+    /* 3CBD78 004CBBF8 BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* 3CBD7C 004CBBFC 00000000 */   nop
     /* 3CBD80 004CBC00 00008244 */  mtc1       $v0, $f0
     /* 3CBD84 004CBC04 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3CBD88 004CBC08 7024090C */  jal        func_002491C0
+    /* 3CBD88 004CBC08 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* 3CBD8C 004CBC0C 20058046 */   cvt.s.w   $f20, $f0
     /* 3CBD90 004CBC10 00088244 */  mtc1       $v0, $f1
     /* 3CBD94 004CBC14 BC00B4E7 */  swc1       $f20, 0xBC($sp)

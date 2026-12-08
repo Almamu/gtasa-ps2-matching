@@ -50,9 +50,9 @@ glabel func_0022EC70
     /* 12EE84 0022ED04 07006330 */  andi       $v1, $v1, 0x7
     /* 12EE88 0022ED08 21006210 */  beq        $v1, $v0, .L0022ED90
     /* 12EE8C 0022ED0C 00000000 */   nop
-    /* 12EE90 0022ED10 B409848F */  lw         $a0, %gp_rel(D_0066BBA4)($gp)
+    /* 12EE90 0022ED10 B409848F */  lw         $a0, %gp_rel(ms_listMovingEntityPtrs__6CWorld)($gp)
     /* 12EE94 0022ED14 1E008010 */  beqz       $a0, .L0022ED90
-    /* 12EE98 0022ED18 B4098527 */   addiu     $a1, $gp, %gp_rel(D_0066BBA4)
+    /* 12EE98 0022ED18 B4098527 */   addiu     $a1, $gp, %gp_rel(ms_listMovingEntityPtrs__6CWorld)
     /* 12EE9C 0022ED1C 00000000 */  nop
   .L0022ED20:
     /* 12EEA0 0022ED20 0000828C */  lw         $v0, 0x0($a0)
@@ -78,7 +78,7 @@ glabel func_0022EC70
     /* 12EEE8 0022ED68 080062AC */  sw         $v0, 0x8($v1)
     /* 12EEEC 0022ED6C 00000000 */  nop
   .L0022ED70:
-    /* 12EEF0 0022ED70 E89D090C */  jal        func_002677A0
+    /* 12EEF0 0022ED70 E89D090C */  jal        __dl__18CPtrNodeDoubleLinkFPv
     /* 12EEF4 0022ED74 00000000 */   nop
     /* 12EEF8 0022ED78 05000010 */  b          .L0022ED90
     /* 12EEFC 0022ED7C 00000000 */   nop

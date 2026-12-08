@@ -217,12 +217,12 @@ glabel func_00468AB0
     /* 368F28 00468DA8 2D004314 */  bne        $v0, $v1, .L00468E60
     /* 368F2C 00468DAC 00000000 */   nop
     /* 368F30 00468DB0 B404648C */  lw         $a0, 0x4B4($v1)
-    /* 368F34 00468DB4 9C05120C */  jal        func_00481670
+    /* 368F34 00468DB4 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 368F38 00468DB8 01001064 */   daddiu    $s0, $zero, 0x1
     /* 368F3C 00468DBC 4E004010 */  beqz       $v0, .L00468EF8
     /* 368F40 00468DC0 00000000 */   nop
     /* 368F44 00468DC4 2000428E */  lw         $v0, 0x20($s2)
-    /* 368F48 00468DC8 9C05120C */  jal        func_00481670
+    /* 368F48 00468DC8 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 368F4C 00468DCC B404448C */   lw        $a0, 0x4B4($v0)
     /* 368F50 00468DD0 0A004484 */  lh         $a0, 0xA($v0)
     /* 368F54 00468DD4 02000324 */  addiu      $v1, $zero, 0x2

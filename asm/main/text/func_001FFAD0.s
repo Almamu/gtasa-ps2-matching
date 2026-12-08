@@ -13,14 +13,14 @@ glabel func_001FFAD0
     /* FFC50 001FFAD0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* FFC54 001FFAD4 08000424 */  addiu      $a0, $zero, 0x8
     /* FFC58 001FFAD8 1000BFFF */  sd         $ra, 0x10($sp)
-    /* FFC5C 001FFADC A4F20F0C */  jal        func_003FCA90
+    /* FFC5C 001FFADC A4F20F0C */  jal        __nw__5CTaskFUi
     /* FFC60 001FFAE0 0000B07F */   sq        $s0, 0x0($sp)
     /* FFC64 001FFAE4 06004010 */  beqz       $v0, .L001FFB00
     /* FFC68 001FFAE8 2D804000 */   daddu     $s0, $v0, $zero
-    /* FFC6C 001FFAEC ACF20F0C */  jal        func_003FCAB0
+    /* FFC6C 001FFAEC ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* FFC70 001FFAF0 2D200002 */   daddu     $a0, $s0, $zero
-    /* FFC74 001FFAF4 6600023C */  lui        $v0, %hi(D_0065C090)
-    /* FFC78 001FFAF8 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* FFC74 001FFAF4 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
+    /* FFC78 001FFAF8 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* FFC7C 001FFAFC 000002AE */  sw         $v0, 0x0($s0)
   .L001FFB00:
     /* FFC80 001FFB00 2D100002 */  daddu      $v0, $s0, $zero

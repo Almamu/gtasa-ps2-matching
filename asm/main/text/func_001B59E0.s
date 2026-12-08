@@ -103,7 +103,7 @@ glabel func_001B59E0
     /* B5CA0 001B5B20 34001646 */  c.lt.s     $f0, $f22
     /* B5CA4 001B5B24 0A000045 */  bc1f       .L001B5B50
     /* B5CA8 001B5B28 00000000 */   nop
-    /* B5CAC 001B5B2C 14F8090C */  jal        func_0027E050
+    /* B5CAC 001B5B2C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* B5CB0 001B5B30 2D202002 */   daddu     $a0, $s1, $zero
     /* B5CB4 001B5B34 06002012 */  beqz       $s1, .L001B5B50
     /* B5CB8 001B5B38 00000000 */   nop

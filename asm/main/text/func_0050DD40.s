@@ -55,7 +55,7 @@ glabel func_0050DD40
     /* 40DF64 0050DDE4 00000000 */   nop
     /* 40DF68 0050DDE8 42014012 */  beqz       $s2, .L0050E2F4
     /* 40DF6C 0050DDEC 2D204002 */   daddu     $a0, $s2, $zero
-    /* 40DF70 0050DDF0 E8A2050C */  jal        func_00168BA0
+    /* 40DF70 0050DDF0 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 40DF74 0050DDF4 00000000 */   nop
     /* 40DF78 0050DDF8 04000324 */  addiu      $v1, $zero, 0x4
     /* 40DF7C 0050DDFC 3D014310 */  beq        $v0, $v1, .L0050E2F4
@@ -63,12 +63,12 @@ glabel func_0050DD40
     /* 40DF84 0050DE04 6804438E */  lw         $v1, 0x468($s2)
     /* 40DF88 0050DE08 3A017314 */  bne        $v1, $s3, .L0050E2F4
     /* 40DF8C 0050DE0C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 40DF90 0050DE10 E8A2050C */  jal        func_00168BA0
+    /* 40DF90 0050DE10 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 40DF94 0050DE14 00000000 */   nop
     /* 40DF98 0050DE18 05000324 */  addiu      $v1, $zero, 0x5
     /* 40DF9C 0050DE1C 35014310 */  beq        $v0, $v1, .L0050E2F4
     /* 40DFA0 0050DE20 2D204002 */   daddu     $a0, $s2, $zero
-    /* 40DFA4 0050DE24 E8A2050C */  jal        func_00168BA0
+    /* 40DFA4 0050DE24 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 40DFA8 0050DE28 00000000 */   nop
     /* 40DFAC 0050DE2C 03000324 */  addiu      $v1, $zero, 0x3
     /* 40DFB0 0050DE30 30014310 */  beq        $v0, $v1, .L0050E2F4
@@ -138,18 +138,18 @@ glabel func_0050DD40
   .L0050DF20:
     /* 40E0A0 0050DF20 588680C7 */  lwc1       $f0, %gp_rel(D_00663848)($gp)
     /* 40E0A4 0050DF24 E415828F */  lw         $v0, %gp_rel(D_0066C7D4)($gp)
-    /* 40E0A8 0050DF28 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 40E0A8 0050DF28 7000043C */  lui        $a0, %hi(TheCamera)
     /* 40E0AC 0050DF2C 6000A627 */  addiu      $a2, $sp, 0x60
-    /* 40E0B0 0050DF30 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 40E0B0 0050DF30 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 40E0B4 0050DF34 6000A0AF */  sw         $zero, 0x60($sp)
     /* 40E0B8 0050DF38 6400A0AF */  sw         $zero, 0x64($sp)
     /* 40E0BC 0050DF3C 6800A0AF */  sw         $zero, 0x68($sp)
     /* 40E0C0 0050DF40 380980E7 */  swc1       $f0, %gp_rel(ms_fTimeScale__6CTimer)($gp)
     /* 40E0C4 0050DF44 7C81080C */  jal        SetCamPositionForFixedMode__7CCameraFRC7CVectorRC7CVector
     /* 40E0C8 0050DF48 30004524 */   addiu     $a1, $v0, 0x30
-    /* 40E0CC 0050DF4C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 40E0CC 0050DF4C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 40E0D0 0050DF50 2D284002 */  daddu      $a1, $s2, $zero
-    /* 40E0D4 0050DF54 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 40E0D4 0050DF54 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 40E0D8 0050DF58 0F000624 */  addiu      $a2, $zero, 0xF
     /* 40E0DC 0050DF5C 02000724 */  addiu      $a3, $zero, 0x2
     /* 40E0E0 0050DF60 F488080C */  jal        func_002223D0
@@ -319,8 +319,8 @@ glabel func_0050DD40
     /* 40E324 0050E1A4 53006014 */  bnez       $v1, .L0050E2F4
     /* 40E328 0050E1A8 00000000 */   nop
     /* 40E32C 0050E1AC 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 40E330 0050E1B0 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 40E334 0050E1B4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 40E330 0050E1B0 7000043C */  lui        $a0, %hi(TheCamera)
+    /* 40E334 0050E1B4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 40E338 0050E1B8 4C80080C */  jal        func_00220130
     /* 40E33C 0050E1BC 380982AF */   sw        $v0, %gp_rel(ms_fTimeScale__6CTimer)($gp)
     /* 40E340 0050E1C0 EC158393 */  lbu        $v1, %gp_rel(D_0066C7DC)($gp)

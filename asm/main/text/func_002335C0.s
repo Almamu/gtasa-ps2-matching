@@ -114,7 +114,7 @@ glabel func_002335C0
     /* 1338BC 0023373C 5B0002A2 */  sb         $v0, 0x5B($s0)
     /* 1338C0 00233740 94A58427 */  addiu      $a0, $gp, %gp_rel(D_00665784)
     /* 1338C4 00233744 9DFF0224 */  addiu      $v0, $zero, -0x63
-    /* 1338C8 00233748 2CCC080C */  jal        func_002330B0
+    /* 1338C8 00233748 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 1338CC 0023374C 340002A2 */   sb        $v0, 0x34($s0)
     /* 1338D0 00233750 8400043C */  lui        $a0, %hi(D_0083D780)
     /* 1338D4 00233754 2D280000 */  daddu      $a1, $zero, $zero

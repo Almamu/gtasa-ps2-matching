@@ -101,15 +101,15 @@ glabel func_00246700
     /* 1469CC 0024684C 7000013C */  lui        $at, %hi(D_006FFAA8)
     /* 1469D0 00246850 A8FA2290 */  lbu        $v0, %lo(D_006FFAA8)($at)
     /* 1469D4 00246854 A4004014 */  bnez       $v0, .L00246AE8
-    /* 1469D8 00246858 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 1469D8 00246858 7000043C */   lui       $a0, %hi(TheCamera)
     /* 1469DC 0024685C C86B080C */  jal        func_0021AF20
-    /* 1469E0 00246860 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1469E0 00246860 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1469E4 00246864 02000324 */  addiu      $v1, $zero, 0x2
     /* 1469E8 00246868 9F004310 */  beq        $v0, $v1, .L00246AE8
     /* 1469EC 0024686C 00000000 */   nop
     /* 1469F0 00246870 1CBE090C */  jal        func_0026F870
     /* 1469F4 00246874 00000000 */   nop
-    /* 1469F8 00246878 DC100A0C */  jal        func_00284370
+    /* 1469F8 00246878 DC100A0C */  jal        ProcessPedsAfterPreRender__6CWorldFv
     /* 1469FC 0024687C 00000000 */   nop
     /* 146A00 00246880 A4AB0E0C */  jal        func_003AAE90
     /* 146A04 00246884 00000000 */   nop
@@ -199,7 +199,7 @@ glabel func_00246700
     /* 146B44 002469C4 2C41040C */  jal        func_001104B0
     /* 146B48 002469C8 00000000 */   nop
     /* 146B4C 002469CC 7000043C */  lui        $a0, %hi(D_006FF030)
-    /* 146B50 002469D0 343B040C */  jal        func_0010ECD0
+    /* 146B50 002469D0 343B040C */  jal        Update__7CMatrixFv
     /* 146B54 002469D4 30F08424 */   addiu     $a0, $a0, %lo(D_006FF030)
     /* 146B58 002469D8 4CB70B0C */  jal        func_002EDD30
     /* 146B5C 002469DC 00000000 */   nop
@@ -232,7 +232,7 @@ glabel func_00246700
     /* 146BC4 00246A44 2C41040C */  jal        func_001104B0
     /* 146BC8 00246A48 00000000 */   nop
     /* 146BCC 00246A4C 7000043C */  lui        $a0, %hi(D_006FF030)
-    /* 146BD0 00246A50 343B040C */  jal        func_0010ECD0
+    /* 146BD0 00246A50 343B040C */  jal        Update__7CMatrixFv
     /* 146BD4 00246A54 30F08424 */   addiu     $a0, $a0, %lo(D_006FF030)
     /* 146BD8 00246A58 4CB70B0C */  jal        func_002EDD30
     /* 146BDC 00246A5C 00000000 */   nop
@@ -260,14 +260,14 @@ glabel func_00246700
     /* 146C2C 00246AAC 00000000 */  nop
     /* 146C30 00246AB0 36080046 */  c.le.s     $f1, $f0
     /* 146C34 00246AB4 04000145 */  bc1t       .L00246AC8
-    /* 146C38 00246AB8 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 146C38 00246AB8 7000043C */   lui       $a0, %hi(TheCamera)
     /* 146C3C 00246ABC 96000524 */  addiu      $a1, $zero, 0x96
     /* 146C40 00246AC0 A481080C */  jal        func_00220690
-    /* 146C44 00246AC4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 146C44 00246AC4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L00246AC8:
-    /* 146C48 00246AC8 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 146C48 00246AC8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 146C4C 00246ACC BC7F080C */  jal        RenderMotionBlur__7CCameraFv
-    /* 146C50 00246AD0 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 146C50 00246AD0 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 146C54 00246AD4 141C090C */  jal        func_00247050
     /* 146C58 00246AD8 00000000 */   nop
     /* 146C5C 00246ADC 18000010 */  b          .L00246B40

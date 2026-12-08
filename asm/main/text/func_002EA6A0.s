@@ -95,11 +95,11 @@ glabel func_002EA6A0
     /* 1EA950 002EA7D0 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1EA954 002EA7D4 10006014 */  bnez       $v1, .L002EA818
     /* 1EA958 002EA7D8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1EA95C 002EA7DC 90A3050C */  jal        func_00168E40
+    /* 1EA95C 002EA7DC 90A3050C */  jal        CanBeDeleted__8CVehicleCFv
     /* 1EA960 002EA7E0 00000000 */   nop
     /* 1EA964 002EA7E4 0C004010 */  beqz       $v0, .L002EA818
     /* 1EA968 002EA7E8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1EA96C 002EA7EC 14F8090C */  jal        func_0027E050
+    /* 1EA96C 002EA7EC 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1EA970 002EA7F0 00000000 */   nop
     /* 1EA974 002EA7F4 0C004012 */  beqz       $s2, .L002EA828
     /* 1EA978 002EA7F8 00000000 */   nop

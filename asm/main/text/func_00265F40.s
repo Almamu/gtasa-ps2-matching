@@ -30,10 +30,10 @@ glabel func_00265F40
     /* 166100 00265F80 00000000 */  nop
     /* 166104 00265F84 FAFF8314 */  bne        $a0, $v1, .L00265F70
     /* 166108 00265F88 00000000 */   nop
-    /* 16610C 00265F8C 6600043C */  lui        $a0, %hi(D_00663050)
-    /* 166110 00265F90 6600033C */  lui        $v1, %hi(D_006630E0)
-    /* 166114 00265F94 50308424 */  addiu      $a0, $a0, %lo(D_00663050)
-    /* 166118 00265F98 E0306324 */  addiu      $v1, $v1, %lo(D_006630E0)
+    /* 16610C 00265F8C 6600043C */  lui        $a0, %hi(__vt__14CAEAudioEntity)
+    /* 166110 00265F90 6600033C */  lui        $v1, %hi(__vt__27CAEPoliceScannerAudioEntity)
+    /* 166114 00265F94 50308424 */  addiu      $a0, $a0, %lo(__vt__14CAEAudioEntity)
+    /* 166118 00265F98 E0306324 */  addiu      $v1, $v1, %lo(__vt__27CAEPoliceScannerAudioEntity)
     /* 16611C 00265F9C 1C0244AC */  sw         $a0, 0x21C($v0)
     /* 166120 00265FA0 2C0240AC */  sw         $zero, 0x22C($v0)
     /* 166124 00265FA4 1C0243AC */  sw         $v1, 0x21C($v0)

@@ -22,7 +22,7 @@ glabel func_004C93B0
     /* 3C9554 004C93D4 2D90A000 */  daddu      $s2, $a1, $zero
     /* 3C9558 004C93D8 1000B07F */  sq         $s0, 0x10($sp)
     /* 3C955C 004C93DC 2D88C000 */  daddu      $s1, $a2, $zero
-    /* 3C9560 004C93E0 C825130C */  jal        func_004C9720
+    /* 3C9560 004C93E0 C825130C */  jal        ScanToGrab__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcbbbP7CVector
     /* 3C9564 004C93E4 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 3C9568 004C93E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3C956C 004C93EC 54000012 */  beqz       $s0, .L004C9540
@@ -50,7 +50,7 @@ glabel func_004C93B0
     /* 3C95C0 004C9440 1400028E */  lw         $v0, 0x14($s0)
     /* 3C95C4 004C9444 06004014 */  bnez       $v0, .L004C9460
     /* 3C95C8 004C9448 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C95CC 004C944C 6080090C */  jal        func_00260180
+    /* 3C95CC 004C944C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3C95D0 004C9450 00000000 */   nop
     /* 3C95D4 004C9454 1400058E */  lw         $a1, 0x14($s0)
     /* 3C95D8 004C9458 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -58,7 +58,7 @@ glabel func_004C93B0
   .L004C9460:
     /* 3C95E0 004C9460 1400058E */  lw         $a1, 0x14($s0)
     /* 3C95E4 004C9464 6800A427 */  addiu      $a0, $sp, 0x68
-    /* 3C95E8 004C9468 C440040C */  jal        func_00110310
+    /* 3C95E8 004C9468 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3C95EC 004C946C 7800A627 */   addiu     $a2, $sp, 0x78
     /* 3C95F0 004C9470 6800A2C7 */  lwc1       $f2, 0x68($sp)
     /* 3C95F4 004C9474 6C00A1C7 */  lwc1       $f1, 0x6C($sp)
@@ -107,7 +107,7 @@ glabel func_004C93B0
     /* 3C9694 004C9514 C0200046 */  add.s      $f3, $f4, $f0
     /* 3C9698 004C9518 00100146 */  add.s      $f0, $f2, $f1
     /* 3C969C 004C951C 7C00A3E7 */  swc1       $f3, 0x7C($sp)
-    /* 3C96A0 004C9520 C825130C */  jal        func_004C9720
+    /* 3C96A0 004C9520 C825130C */  jal        ScanToGrab__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcbbbP7CVector
     /* 3C96A4 004C9524 8000A0E7 */   swc1      $f0, 0x80($sp)
     /* 3C96A8 004C9528 03004014 */  bnez       $v0, .L004C9538
     /* 3C96AC 004C952C 00000000 */   nop

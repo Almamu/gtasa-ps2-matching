@@ -40,7 +40,7 @@ glabel func_0013D810
     /* 3D9FC 0013D87C 9000BFDF */   ld        $ra, 0x90($sp)
     /* 3DA00 0013D880 2D206002 */  daddu      $a0, $s3, $zero
   .L0013D884:
-    /* 3DA04 0013D884 E082060C */  jal        func_001A0B80
+    /* 3DA04 0013D884 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 3DA08 0013D888 00000000 */   nop
     /* 3DA0C 0013D88C BC00A2AF */  sw         $v0, 0xBC($sp)
     /* 3DA10 0013D890 BC00A38F */  lw         $v1, 0xBC($sp)
@@ -63,7 +63,7 @@ glabel func_0013D810
     /* 3DA54 0013D8D4 0A000224 */  addiu      $v0, $zero, 0xA
     /* 3DA58 0013D8D8 0A006214 */  bne        $v1, $v0, .L0013D904
     /* 3DA5C 0013D8DC 00000000 */   nop
-    /* 3DA60 0013D8E0 FC25090C */  jal        func_002497F0
+    /* 3DA60 0013D8E0 FC25090C */  jal        GetCarGunFired__4CPadFv
     /* 3DA64 0013D8E4 BC00A48F */   lw        $a0, 0xBC($sp)
     /* 3DA68 0013D8E8 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 3DA6C 0013D8EC 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -73,7 +73,7 @@ glabel func_0013D810
     /* 3DA7C 0013D8FC 07000010 */  b          .L0013D91C
     /* 3DA80 0013D900 C000A2A3 */   sb        $v0, 0xC0($sp)
   .L0013D904:
-    /* 3DA84 0013D904 FC25090C */  jal        func_002497F0
+    /* 3DA84 0013D904 FC25090C */  jal        GetCarGunFired__4CPadFv
     /* 3DA88 0013D908 BC00A48F */   lw        $a0, 0xBC($sp)
     /* 3DA8C 0013D90C 03004010 */  beqz       $v0, .L0013D91C
     /* 3DA90 0013D910 00000000 */   nop

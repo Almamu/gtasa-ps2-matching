@@ -88,7 +88,7 @@ glabel CallOffChaseForAreaSectorListPeds__6CWorldFR8CPtrListffffffff
     /* 18A200 0028A080 00000000 */   nop
     /* 18A204 0028A084 B404028E */  lw         $v0, 0x4B4($s0)
     /* 18A208 0028A088 E8030524 */  addiu      $a1, $zero, 0x3E8
-    /* 18A20C 0028A08C 0C7F110C */  jal        func_0045FC30
+    /* 18A20C 0028A08C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 18A210 0028A090 04004424 */   addiu     $a0, $v0, 0x4
     /* 18A214 0028A094 02004010 */  beqz       $v0, .L0028A0A0
     /* 18A218 0028A098 2D980000 */   daddu     $s3, $zero, $zero
@@ -96,7 +96,7 @@ glabel CallOffChaseForAreaSectorListPeds__6CWorldFR8CPtrListffffffff
   .L0028A0A0:
     /* 18A220 0028A0A0 B404028E */  lw         $v0, 0x4B4($s0)
     /* 18A224 0028A0A4 EB030524 */  addiu      $a1, $zero, 0x3EB
-    /* 18A228 0028A0A8 0C7F110C */  jal        func_0045FC30
+    /* 18A228 0028A0A8 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 18A22C 0028A0AC 04004424 */   addiu     $a0, $v0, 0x4
     /* 18A230 0028A0B0 02004010 */  beqz       $v0, .L0028A0BC
     /* 18A234 0028A0B4 2D900000 */   daddu     $s2, $zero, $zero
@@ -129,7 +129,7 @@ glabel CallOffChaseForAreaSectorListPeds__6CWorldFR8CPtrListffffffff
     /* 18A298 0028A118 2D280002 */   daddu     $a1, $s0, $zero
     /* 18A29C 0028A11C 00000000 */  nop
   .L0028A120:
-    /* 18A2A0 0028A120 A4F20F0C */  jal        func_003FCA90
+    /* 18A2A0 0028A120 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 18A2A4 0028A124 20000424 */   addiu     $a0, $zero, 0x20
     /* 18A2A8 0028A128 07004010 */  beqz       $v0, .L0028A148
     /* 18A2AC 0028A12C 0041033C */   lui       $v1, (0x41000000 >> 16)
@@ -143,15 +143,15 @@ glabel CallOffChaseForAreaSectorListPeds__6CWorldFR8CPtrListffffffff
     /* 18A2C8 0028A148 2D304000 */  daddu      $a2, $v0, $zero
     /* 18A2CC 0028A14C 6000A427 */  addiu      $a0, $sp, 0x60
     /* 18A2D0 0028A150 03000524 */  addiu      $a1, $zero, 0x3
-    /* 18A2D4 0028A154 34A40F0C */  jal        func_003E90D0
+    /* 18A2D4 0028A154 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 18A2D8 0028A158 2D380000 */   daddu     $a3, $zero, $zero
     /* 18A2DC 0028A15C B404028E */  lw         $v0, 0x4B4($s0)
     /* 18A2E0 0028A160 6000A527 */  addiu      $a1, $sp, 0x60
     /* 18A2E4 0028A164 2D300000 */  daddu      $a2, $zero, $zero
-    /* 18A2E8 0028A168 2CB60F0C */  jal        func_003ED8B0
+    /* 18A2E8 0028A168 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 18A2EC 0028A16C 68004424 */   addiu     $a0, $v0, 0x68
     /* 18A2F0 0028A170 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 18A2F4 0028A174 50A40F0C */  jal        func_003E9140
+    /* 18A2F4 0028A174 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 18A2F8 0028A178 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 18A2FC 0028A17C 00000000 */  nop
   .L0028A180:

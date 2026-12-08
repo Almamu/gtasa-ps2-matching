@@ -11,9 +11,9 @@ nonmatching func_00242C80, 0x2AC
 
 glabel func_00242C80
     /* 142E00 00242C80 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 142E04 00242C84 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 142E04 00242C84 7000043C */  lui        $a0, %hi(TheCamera)
     /* 142E08 00242C88 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 142E0C 00242C8C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 142E0C 00242C8C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 142E10 00242C90 1000B17F */  sq         $s1, 0x10($sp)
     /* 142E14 00242C94 E851220C */  jal        func_8947A0
     /* 142E18 00242C98 0000B07F */   sq        $s0, 0x0($sp)
@@ -26,13 +26,13 @@ glabel func_00242C80
     /* 142E34 00242CB4 7000013C */  lui        $at, %hi(D_006FFAAC)
     /* 142E38 00242CB8 ACFA2290 */  lbu        $v0, %lo(D_006FFAAC)($at)
     /* 142E3C 00242CBC 08004014 */  bnez       $v0, .L00242CE0
-    /* 142E40 00242CC0 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 142E40 00242CC0 7000043C */   lui       $a0, %hi(TheCamera)
     /* 142E44 00242CC4 E851220C */  jal        func_8947A0
-    /* 142E48 00242CC8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 142E48 00242CC8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 142E4C 00242CCC 0C12858F */  lw         $a1, %gp_rel(D_0066C3FC)($gp)
-    /* 142E50 00242CD0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 142E50 00242CD0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 142E54 00242CD4 2C82080C */  jal        func_002208B0
-    /* 142E58 00242CD8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 142E58 00242CD8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 142E5C 00242CDC 00000000 */  nop
   .L00242CE0:
     /* 142E60 00242CE0 F83F0B0C */  jal        Clear__10CSkidmarksFv
@@ -137,9 +137,9 @@ glabel func_00242C80
     /* 142FE8 00242E68 7C00043C */  lui        $a0, %hi(gFireManager)
     /* 142FEC 00242E6C BC6E0A0C */  jal        func_0029BAF0
     /* 142FF0 00242E70 B00A8424 */   addiu     $a0, $a0, %lo(gFireManager)
-    /* 142FF4 00242E74 8500043C */  lui        $a0, %hi(D_00851600)
+    /* 142FF4 00242E74 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 142FF8 00242E78 347D220C */  jal        func_89F4D0
-    /* 142FFC 00242E7C 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
+    /* 142FFC 00242E7C 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 143000 00242E80 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 143004 00242E84 9445140C */  jal        Init__15ProcObjectMan_cFv
     /* 143008 00242E88 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
@@ -161,9 +161,9 @@ glabel func_00242C80
     /* 143048 00242EC8 00000000 */   nop
     /* 14304C 00242ECC 74E7070C */  jal        func_001F9DD0
     /* 143050 00242ED0 00000000 */   nop
-    /* 143054 00242ED4 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 143054 00242ED4 7000043C */  lui        $a0, %hi(TheCamera)
     /* 143058 00242ED8 E071080C */  jal        func_0021C780
-    /* 14305C 00242EDC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 14305C 00242EDC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 143060 00242EE0 10D40A0C */  jal        func_002B5040
     /* 143064 00242EE4 00000000 */   nop
   .L00242EE8:

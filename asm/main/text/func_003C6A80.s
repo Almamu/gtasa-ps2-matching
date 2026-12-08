@@ -40,7 +40,7 @@ glabel func_003C6A80
     /* 2C6C64 003C6AE4 2D288002 */   daddu     $a1, $s4, $zero
     /* 2C6C68 003C6AE8 C8EE140C */  jal        func_0053BB20
     /* 2C6C6C 003C6AEC 02000424 */   addiu     $a0, $zero, 0x2
-    /* 2C6C70 003C6AF0 20EE090C */  jal        func_0027B880
+    /* 2C6C70 003C6AF0 20EE090C */  jal        Suspend__6CTimerFv
     /* 2C6C74 003C6AF4 00000000 */   nop
     /* 2C6C78 003C6AF8 2D208002 */  daddu      $a0, $s4, $zero
     /* 2C6C7C 003C6AFC 3C1A0F0C */  jal        func_003C68F0
@@ -68,7 +68,7 @@ glabel func_003C6A80
     /* 2C6CD0 003C6B50 2D288002 */  daddu      $a1, $s4, $zero
     /* 2C6CD4 003C6B54 E845150C */  jal        strcpy
     /* 2C6CD8 003C6B58 10D48424 */   addiu     $a0, $a0, %lo(D_0083D410)
-    /* 2C6CDC 003C6B5C 34EE090C */  jal        func_0027B8D0
+    /* 2C6CDC 003C6B5C 34EE090C */  jal        Resume__6CTimerFv
     /* 2C6CE0 003C6B60 00000000 */   nop
     /* 2C6CE4 003C6B64 01000224 */  addiu      $v0, $zero, 0x1
   .L003C6B68:

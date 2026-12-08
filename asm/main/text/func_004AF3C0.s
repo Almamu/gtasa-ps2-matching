@@ -41,7 +41,7 @@ glabel func_004AF3C0
     /* 3AF5A8 004AF428 00000000 */   nop
     /* 3AF5AC 004AF42C 00000000 */  nop
   .L004AF430:
-    /* 3AF5B0 004AF430 A4F20F0C */  jal        func_003FCA90
+    /* 3AF5B0 004AF430 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3AF5B4 004AF434 20000424 */   addiu     $a0, $zero, 0x20
     /* 3AF5B8 004AF438 07004010 */  beqz       $v0, .L004AF458
     /* 3AF5BC 004AF43C 0041033C */   lui       $v1, (0x41000000 >> 16)
@@ -68,7 +68,7 @@ glabel func_004AF3C0
   .L004AF488:
     /* 3AF608 004AF488 701034C4 */  lwc1       $f20, %lo(D_00651070)($at)
   .L004AF48C:
-    /* 3AF60C 004AF48C A4F20F0C */  jal        func_003FCA90
+    /* 3AF60C 004AF48C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3AF610 004AF490 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 3AF614 004AF494 0E004010 */  beqz       $v0, .L004AF4D0
     /* 3AF618 004AF498 6500013C */   lui       $at, %hi(D_00650A58)
@@ -83,7 +83,7 @@ glabel func_004AF3C0
     /* 3AF63C 004AF4BC 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
     /* 3AF640 004AF4C0 6500013C */  lui        $at, %hi(D_00650A70)
     /* 3AF644 004AF4C4 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
-    /* 3AF648 004AF4C8 14F90E0C */  jal        func_003BE450
+    /* 3AF648 004AF4C8 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 3AF64C 004AF4CC 2D480001 */   daddu     $t1, $t0, $zero
   .L004AF4D0:
     /* 3AF650 004AF4D0 3B000010 */  b          .L004AF5C0
@@ -126,7 +126,7 @@ glabel func_004AF3C0
     /* 3AF6D8 004AF558 0000C28C */  lw         $v0, 0x0($a2)
     /* 3AF6DC 004AF55C 30000424 */  addiu      $a0, $zero, 0x30
     /* 3AF6E0 004AF560 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 3AF6E4 004AF564 A4F20F0C */  jal        func_003FCA90
+    /* 3AF6E4 004AF564 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3AF6E8 004AF568 0000C2AC */   sw        $v0, 0x0($a2)
     /* 3AF6EC 004AF56C 0A004010 */  beqz       $v0, .L004AF598
     /* 3AF6F0 004AF570 00000000 */   nop
@@ -137,13 +137,13 @@ glabel func_004AF3C0
     /* 3AF704 004AF584 00608344 */  mtc1       $v1, $f12
     /* 3AF708 004AF588 3000A627 */  addiu      $a2, $sp, 0x30
     /* 3AF70C 004AF58C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 3AF710 004AF590 8C3E110C */  jal        func_0044FA30
+    /* 3AF710 004AF590 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 3AF714 004AF594 2D400000 */   daddu     $t0, $zero, $zero
   .L004AF598:
     /* 3AF718 004AF598 09000010 */  b          .L004AF5C0
     /* 3AF71C 004AF59C 00000000 */   nop
   .L004AF5A0:
-    /* 3AF720 004AF5A0 A4F20F0C */  jal        func_003FCA90
+    /* 3AF720 004AF5A0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3AF724 004AF5A4 10000424 */   addiu     $a0, $zero, 0x10
     /* 3AF728 004AF5A8 03004010 */  beqz       $v0, .L004AF5B8
     /* 3AF72C 004AF5AC 2D204000 */   daddu     $a0, $v0, $zero

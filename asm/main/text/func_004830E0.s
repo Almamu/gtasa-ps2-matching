@@ -31,7 +31,7 @@ glabel func_004830E0
     /* 3832A4 00483124 2D380000 */  daddu      $a3, $zero, $zero
     /* 3832A8 00483128 5000A0AF */  sw         $zero, 0x50($sp)
     /* 3832AC 0048312C 5400A0AF */  sw         $zero, 0x54($sp)
-    /* 3832B0 00483130 AC77060C */  jal        func_0019DEB0
+    /* 3832B0 00483130 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 3832B4 00483134 5800A0AF */   sw        $zero, 0x58($sp)
     /* 3832B8 00483138 A7042292 */  lbu        $v0, 0x4A7($s1)
     /* 3832BC 0048313C 7C170200 */  dsll32     $v0, $v0, 29

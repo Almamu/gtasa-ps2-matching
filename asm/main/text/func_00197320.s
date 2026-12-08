@@ -17,7 +17,7 @@ glabel func_00197320
     /* 974B0 00197330 2D90A000 */  daddu      $s2, $a1, $zero
     /* 974B4 00197334 0000B07F */  sq         $s0, 0x0($sp)
     /* 974B8 00197338 2D88C000 */  daddu      $s1, $a2, $zero
-    /* 974BC 0019733C 40C5080C */  jal        func_00231500
+    /* 974BC 0019733C 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 974C0 00197340 2D808000 */   daddu     $s0, $a0, $zero
     /* 974C4 00197344 FF004330 */  andi       $v1, $v0, 0xFF
     /* 974C8 00197348 7A006010 */  beqz       $v1, .L00197534

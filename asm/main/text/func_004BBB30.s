@@ -149,7 +149,7 @@ glabel func_004BBB30
     /* 3BBEB4 004BBD34 0000D4E6 */  swc1       $f20, 0x0($s6)
     /* 3BBEB8 004BBD38 2401A0AF */  sw         $zero, 0x124($sp)
     /* 3BBEBC 004BBD3C DC00A0AF */  sw         $zero, 0xDC($sp)
-    /* 3BBEC0 004BBD40 603C040C */  jal        func_0010F180
+    /* 3BBEC0 004BBD40 603C040C */  jal        SetRotateZ__7CMatrixFf
     /* 3BBEC4 004BBD44 EC00A0AF */   sw        $zero, 0xEC($sp)
     /* 3BBEC8 004BBD48 2DA00000 */  daddu      $s4, $zero, $zero
     /* 3BBECC 004BBD4C 1001B327 */  addiu      $s3, $sp, 0x110
@@ -158,7 +158,7 @@ glabel func_004BBB30
   .L004BBD58:
     /* 3BBED8 004BBD58 3001A427 */  addiu      $a0, $sp, 0x130
     /* 3BBEDC 004BBD5C D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 3BBEE0 004BBD60 C440040C */  jal        func_00110310
+    /* 3BBEE0 004BBD60 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3BBEE4 004BBD64 2D306002 */   daddu     $a2, $s3, $zero
     /* 3BBEE8 004BBD68 3001A0C7 */  lwc1       $f0, 0x130($sp)
     /* 3BBEEC 004BBD6C 01009426 */  addiu      $s4, $s4, 0x1

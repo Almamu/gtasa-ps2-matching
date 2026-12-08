@@ -112,7 +112,7 @@ glabel func_00294ED0
     /* 1951C4 00295044 00000000 */  nop
   .L00295048:
     /* 1951C8 00295048 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1951CC 0029504C B4570A0C */  jal        func_00295ED0
+    /* 1951CC 0029504C B4570A0C */  jal        CheckForBlockage__13CCarGeneratorFi
     /* 1951D0 00295050 2D286002 */   daddu     $a1, $s3, $zero
     /* 1951D4 00295054 18004010 */  beqz       $v0, .L002950B8
     /* 1951D8 00295058 00000000 */   nop
@@ -122,7 +122,7 @@ glabel func_00294ED0
     /* 1951E8 00295068 140023AE */   sw        $v1, 0x14($s1)
     /* 1951EC 0029506C 00000000 */  nop
   .L00295070:
-    /* 1951F0 00295070 B4570A0C */  jal        func_00295ED0
+    /* 1951F0 00295070 B4570A0C */  jal        CheckForBlockage__13CCarGeneratorFi
     /* 1951F4 00295074 2D202002 */   daddu     $a0, $s1, $zero
     /* 1951F8 00295078 05004010 */  beqz       $v0, .L00295090
     /* 1951FC 0029507C 00000000 */   nop
@@ -163,7 +163,7 @@ glabel func_00294ED0
     /* 195280 00295100 C1026514 */  bne        $v1, $a1, .L00295C08
     /* 195284 00295104 00000000 */   nop
   .L00295108:
-    /* 195288 00295108 A42F0A0C */  jal        func_0028BE90
+    /* 195288 00295108 A42F0A0C */  jal        IsBoatModel__10CModelInfoFi
     /* 19528C 0029510C 2D206002 */   daddu     $a0, $s3, $zero
     /* 195290 00295110 09004014 */  bnez       $v0, .L00295138
     /* 195294 00295114 00000000 */   nop
@@ -359,7 +359,7 @@ glabel func_00294ED0
     /* 195550 002953D0 2B100200 */  sltu       $v0, $zero, $v0
     /* 195554 002953D4 04004010 */  beqz       $v0, .L002953E8
     /* 195558 002953D8 D000A527 */   addiu     $a1, $sp, 0xD0
-    /* 19555C 002953DC 183F0A0C */  jal        func_0028FC60
+    /* 19555C 002953DC 183F0A0C */  jal        SetCustomCarPlateText__17CVehicleModelInfoFPc
     /* 195560 002953E0 00000000 */   nop
     /* 195564 002953E4 00000000 */  nop
   .L002953E8:
@@ -517,7 +517,7 @@ glabel func_00294ED0
     /* 195778 002955F8 25104300 */  or         $v0, $v0, $v1
     /* 19577C 002955FC 300402A2 */  sb         $v0, 0x430($s0)
     /* 195780 00295600 A500A593 */  lbu        $a1, 0xA5($sp)
-    /* 195784 00295604 689F050C */  jal        func_00167DA0
+    /* 195784 00295604 689F050C */  jal        SetCollisionLighting__8CVehicleFUc
     /* 195788 00295608 2D200002 */   daddu     $a0, $s0, $zero
     /* 19578C 0029560C 04000010 */  b          .L00295620
     /* 195790 00295610 00000000 */   nop
@@ -603,7 +603,7 @@ glabel func_00294ED0
     /* 1958B4 00295734 46630046 */  mov.s      $f13, $f12
     /* 1958B8 00295738 000042E4 */  swc1       $f2, 0x0($v0)
     /* 1958BC 0029573C 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 1958C0 00295740 803C040C */  jal        func_0010F200
+    /* 1958C0 00295740 803C040C */  jal        SetRotate__7CMatrixFfff
     /* 1958C4 00295744 080040E4 */   swc1      $f0, 0x8($v0)
     /* 1958C8 00295748 1400028E */  lw         $v0, 0x14($s0)
     /* 1958CC 0029574C B000A0C7 */  lwc1       $f0, 0xB0($sp)
@@ -716,7 +716,7 @@ glabel func_00294ED0
     /* 195A64 002958E4 26004010 */  beqz       $v0, .L00295980
     /* 195A68 002958E8 00000000 */   nop
     /* 195A6C 002958EC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 195A70 002958F0 A4FB050C */  jal        func_0017EE90
+    /* 195A70 002958F0 A4FB050C */  jal        SetVehicleCreatedBy__8CVehicleFi
     /* 195A74 002958F4 01000524 */   addiu     $a1, $zero, 0x1
     /* 195A78 002958F8 07000224 */  addiu      $v0, $zero, 0x7
     /* 195A7C 002958FC 07FF0724 */  addiu      $a3, $zero, -0xF9
@@ -753,7 +753,7 @@ glabel func_00294ED0
     /* 195AF8 00295978 0D0022A2 */  sb         $v0, 0xD($s1)
     /* 195AFC 0029597C 00000000 */  nop
   .L00295980:
-    /* 195B00 00295980 E4F7090C */  jal        func_0027DF90
+    /* 195B00 00295980 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 195B04 00295984 2D200002 */   daddu     $a0, $s0, $zero
     /* 195B08 00295988 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 195B0C 0029598C 08004212 */  beq        $s2, $v0, .L002959B0
@@ -829,7 +829,7 @@ glabel func_00294ED0
     /* 195C14 00295A94 2D280002 */  daddu      $a1, $s0, $zero
     /* 195C18 00295A98 68FBC624 */  addiu      $a2, $a2, %lo(D_007BFB68)
     /* 195C1C 00295A9C 03000724 */  addiu      $a3, $zero, 0x3
-    /* 195C20 00295AA0 3075060C */  jal        func_0019D4C0
+    /* 195C20 00295AA0 3075060C */  jal        AttachPedToEntity__4CPedFP7CEntity7CVectorUsf11eWeaponType
     /* 195C24 00295AA4 2D400000 */   daddu     $t0, $zero, $zero
     /* 195C28 00295AA8 6F00043C */  lui        $a0, %hi(D_006F5090)
     /* 195C2C 00295AAC 2D284002 */  daddu      $a1, $s2, $zero

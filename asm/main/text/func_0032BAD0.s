@@ -82,7 +82,7 @@ glabel func_0032BAD0
     /* 22BD50 0032BBD0 1400228E */  lw         $v0, 0x14($s1)
     /* 22BD54 0032BBD4 06004014 */  bnez       $v0, .L0032BBF0
     /* 22BD58 0032BBD8 1400548E */   lw        $s4, 0x14($s2)
-    /* 22BD5C 0032BBDC 6080090C */  jal        func_00260180
+    /* 22BD5C 0032BBDC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 22BD60 0032BBE0 2D202002 */   daddu     $a0, $s1, $zero
     /* 22BD64 0032BBE4 1400258E */  lw         $a1, 0x14($s1)
     /* 22BD68 0032BBE8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -118,7 +118,7 @@ glabel func_0032BAD0
     /* 22BDD8 0032BC58 6D004014 */  bnez       $v0, .L0032BE10
     /* 22BDDC 0032BC5C 00000000 */   nop
     /* 22BDE0 0032BC60 1400458E */  lw         $a1, 0x14($s2)
-    /* 22BDE4 0032BC64 D03A040C */  jal        func_0010EB40
+    /* 22BDE4 0032BC64 D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* 22BDE8 0032BC68 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 22BDEC 0032BC6C 22004486 */  lh         $a0, 0x22($s2)
     /* 22BDF0 0032BC70 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)
@@ -144,7 +144,7 @@ glabel func_0032BAD0
     /* 22BE38 0032BCB8 0400C1E4 */  swc1       $f1, 0x4($a2)
     /* 22BE3C 0032BCBC 0800C0E4 */  swc1       $f0, 0x8($a2)
     /* 22BE40 0032BCC0 1400458E */  lw         $a1, 0x14($s2)
-    /* 22BE44 0032BCC4 3440040C */  jal        func_001100D0
+    /* 22BE44 0032BCC4 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 22BE48 0032BCC8 1001A427 */   addiu     $a0, $sp, 0x110
     /* 22BE4C 0032BCCC 1001A2C7 */  lwc1       $f2, 0x110($sp)
     /* 22BE50 0032BCD0 F000A227 */  addiu      $v0, $sp, 0xF0
@@ -168,7 +168,7 @@ glabel func_0032BAD0
     /* 22BE98 0032BD18 1400228E */  lw         $v0, 0x14($s1)
     /* 22BE9C 0032BD1C 06004014 */  bnez       $v0, .L0032BD38
     /* 22BEA0 0032BD20 2D202002 */   daddu     $a0, $s1, $zero
-    /* 22BEA4 0032BD24 6080090C */  jal        func_00260180
+    /* 22BEA4 0032BD24 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 22BEA8 0032BD28 00000000 */   nop
     /* 22BEAC 0032BD2C 1400258E */  lw         $a1, 0x14($s1)
     /* 22BEB0 0032BD30 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

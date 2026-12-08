@@ -15,11 +15,11 @@ glabel func_002D1E30
     /* 1D1FB8 002D1E38 1000B17F */  sq         $s1, 0x10($sp)
     /* 1D1FBC 002D1E3C 0000B07F */  sq         $s0, 0x0($sp)
     /* 1D1FC0 002D1E40 2D88A000 */  daddu      $s1, $a1, $zero
-    /* 1D1FC4 002D1E44 14480B0C */  jal        func_002D2050
+    /* 1D1FC4 002D1E44 14480B0C */  jal        ThisVehicleShouldBeKilledForFrenzy__7CDarkelFPC8CVehicle
     /* 1D1FC8 002D1E48 2D808000 */   daddu     $s0, $a0, $zero
     /* 1D1FCC 002D1E4C 0C004010 */  beqz       $v0, .L002D1E80
     /* 1D1FD0 002D1E50 00000000 */   nop
-    /* 1D1FD4 002D1E54 D00D838F */  lw         $v1, %gp_rel(D_0066BFC0)($gp)
+    /* 1D1FD4 002D1E54 D00D838F */  lw         $v1, %gp_rel(KillsNeeded__7CDarkel)($gp)
     /* 1D1FD8 002D1E58 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1D1FDC 002D1E5C 00688244 */  mtc1       $v0, $f13
     /* 1D1FE0 002D1E60 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -28,7 +28,7 @@ glabel func_002D1E30
     /* 1D1FEC 002D1E6C 2B000524 */  addiu      $a1, $zero, 0x2B
     /* 1D1FF0 002D1E70 FFFF6224 */  addiu      $v0, $v1, -0x1
     /* 1D1FF4 002D1E74 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
-    /* 1D1FF8 002D1E78 D00D82AF */   sw        $v0, %gp_rel(D_0066BFC0)($gp)
+    /* 1D1FF8 002D1E78 D00D82AF */   sw        $v0, %gp_rel(KillsNeeded__7CDarkel)($gp)
     /* 1D1FFC 002D1E7C 00000000 */  nop
   .L002D1E80:
     /* 1D2000 002D1E80 22000586 */  lh         $a1, 0x22($s0)
@@ -41,7 +41,7 @@ glabel func_002D1E30
     /* 1D201C 002D1E9C 21184300 */  addu       $v1, $v0, $v1
     /* 1D2020 002D1EA0 00006284 */  lh         $v0, 0x0($v1)
     /* 1D2024 002D1EA4 01004224 */  addiu      $v0, $v0, 0x1
-    /* 1D2028 002D1EA8 E8A2050C */  jal        func_00168BA0
+    /* 1D2028 002D1EA8 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 1D202C 002D1EAC 000062A4 */   sh        $v0, 0x0($v1)
     /* 1D2030 002D1EB0 05000324 */  addiu      $v1, $zero, 0x5
     /* 1D2034 002D1EB4 1A004310 */  beq        $v0, $v1, .L002D1F20

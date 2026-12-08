@@ -21,7 +21,7 @@ glabel func_0088EEF0
     /* 1590 0088EF10 800F838F */  lw         $v1, 0xF80($gp) /* Failed to symbolize address 0x0066C170 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1594 0088EF14 3E016010 */  beqz       $v1, .L0088F410
     /* 1598 0088EF18 00000000 */   nop
-    /* 159C 0088EF1C 20EE090C */  jal        func_0027B880
+    /* 159C 0088EF1C 20EE090C */  jal        Suspend__6CTimerFv
     /* 15A0 0088EF20 00000000 */   nop
     /* 15A4 0088EF24 F81A81C7 */  lwc1       $f1, 0x1AF8($gp) /* Failed to symbolize address 0x0066CCE8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 15A8 0088EF28 F41A8293 */  lbu        $v0, 0x1AF4($gp) /* Failed to symbolize address 0x0066CCE4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -111,7 +111,7 @@ glabel func_0088EEF0
     /* 16D0 0088F050 B03C4224 */  addiu      $v0, $v0, %lo(D_00893CB0)
     /* 16D4 0088F054 80180300 */  sll        $v1, $v1, 2
     /* 16D8 0088F058 21104300 */  addu       $v0, $v0, $v1
-    /* 16DC 0088F05C 14F8090C */  jal        func_0027E050
+    /* 16DC 0088F05C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 16E0 0088F060 0000448C */   lw        $a0, 0x0($v0)
     /* 16E4 0088F064 D01A838F */  lw         $v1, 0x1AD0($gp) /* Failed to symbolize address 0x0066CCC0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 16E8 0088F068 8900023C */  lui        $v0, %hi(D_00893CB0)
@@ -164,15 +164,15 @@ glabel func_0088EEF0
     /* 1798 0088F118 D04E20A0 */  sb         $zero, %lo(D_00894ED0)($at)
     /* 179C 0088F11C 0A004010 */  beqz       $v0, .L0088F148
     /* 17A0 0088F120 E01A80AF */   sw        $zero, 0x1AE0($gp) /* Failed to symbolize address 0x0066CCD0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 17A4 0088F124 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 17A4 0088F124 7000043C */  lui        $a0, %hi(TheCamera)
     /* 17A8 0088F128 4C80080C */  jal        func_00220130
-    /* 17AC 0088F12C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 17B0 0088F130 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 17AC 0088F12C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 17B0 0088F130 7000043C */  lui        $a0, %hi(TheCamera)
     /* 17B4 0088F134 4082080C */  jal        func_00220900
-    /* 17B8 0088F138 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 17BC 0088F13C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 17B8 0088F138 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 17BC 0088F13C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 17C0 0088F140 544D220C */  jal        func_00893550
-    /* 17C4 0088F144 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 17C4 0088F144 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L0088F148:
     /* 17C8 0088F148 1870130C */  jal        func_004DC060
     /* 17CC 0088F14C 00000000 */   nop
@@ -225,18 +225,18 @@ glabel func_0088EEF0
     /* 1884 0088F204 F40C80A3 */  sb         $zero, 0xCF4($gp) /* Failed to symbolize address 0x0066BEE4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1888 0088F208 0D004010 */  beqz       $v0, .L0088F240
     /* 188C 0088F20C A00980A3 */   sb        $zero, 0x9A0($gp) /* Failed to symbolize address 0x0066BB90 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1890 0088F210 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1890 0088F210 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1894 0088F214 C86B080C */  jal        func_0021AF20
-    /* 1898 0088F218 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1898 0088F218 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 189C 0088F21C 02000324 */  addiu      $v1, $zero, 0x2
     /* 18A0 0088F220 05004314 */  bne        $v0, $v1, .L0088F238
     /* 18A4 0088F224 01000424 */   addiu     $a0, $zero, 0x1
-    /* 18A8 0088F228 0411090C */  jal        func_00244410
+    /* 18A8 0088F228 0411090C */  jal        DrasticTidyUpMemory__5CGameFb
     /* 18AC 0088F22C 00000000 */   nop
     /* 18B0 0088F230 03000010 */  b          .L0088F240
     /* 18B4 0088F234 00000000 */   nop
   .L0088F238:
-    /* 18B8 0088F238 0411090C */  jal        func_00244410
+    /* 18B8 0088F238 0411090C */  jal        DrasticTidyUpMemory__5CGameFb
     /* 18BC 0088F23C 2D200000 */   daddu     $a0, $zero, $zero
   .L0088F240:
     /* 18C0 0088F240 D823090C */  jal        GetPad__4CPadFi
@@ -313,7 +313,7 @@ glabel func_0088EEF0
     /* 19D0 0088F350 0000068E */  lw         $a2, 0x0($s0)
     /* 19D4 0088F354 0000258E */  lw         $a1, 0x0($s1)
     /* 19D8 0088F358 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 19DC 0088F35C 1464060C */  jal        func_00199050
+    /* 19DC 0088F35C 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 19E0 0088F360 01000724 */   addiu     $a3, $zero, 0x1
     /* 19E4 0088F364 081B828F */  lw         $v0, 0x1B08($gp) /* Failed to symbolize address 0x0066CCF8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 19E8 0088F368 01009426 */  addiu      $s4, $s4, 0x1
@@ -340,7 +340,7 @@ glabel func_0088EEF0
     /* 1A30 0088F3B0 10568424 */   addiu     $a0, $a0, %lo(D_006F5610)
     /* 1A34 0088F3B4 04004014 */  bnez       $v0, .L0088F3C8
     /* 1A38 0088F3B8 00000000 */   nop
-    /* 1A3C 0088F3BC EC1D0B0C */  jal        func_002C77B0
+    /* 1A3C 0088F3BC EC1D0B0C */  jal        SetMissionDoesntRequireModel__10CStreamingFi
     /* 1A40 0088F3C0 0000048E */   lw        $a0, 0x0($s0)
     /* 1A44 0088F3C4 00000000 */  nop
   .L0088F3C8:
@@ -351,14 +351,14 @@ glabel func_0088EEF0
     /* 1A58 0088F3D8 04001026 */   addiu     $s0, $s0, 0x4
     /* 1A5C 0088F3DC 00000000 */  nop
   .L0088F3E0:
-    /* 1A60 0088F3E0 EC1D0B0C */  jal        func_002C77B0
+    /* 1A60 0088F3E0 EC1D0B0C */  jal        SetMissionDoesntRequireModel__10CStreamingFi
     /* 1A64 0088F3E4 01000424 */   addiu     $a0, $zero, 0x1
     /* 1A68 0088F3E8 7000A427 */  addiu      $a0, $sp, 0x70
     /* 1A6C 0088F3EC 608F090C */  jal        FindPlayerCoors__Fi
     /* 1A70 0088F3F0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1A74 0088F3F4 702A0B0C */  jal        func_002CA9C0
     /* 1A78 0088F3F8 7000A427 */   addiu     $a0, $sp, 0x70
-    /* 1A7C 0088F3FC 34EE090C */  jal        func_0027B8D0
+    /* 1A7C 0088F3FC 34EE090C */  jal        Resume__6CTimerFv
     /* 1A80 0088F400 00000000 */   nop
     /* 1A84 0088F404 500D0B0C */  jal        ForceLayerToRead__10CStreamingFi
     /* 1A88 0088F408 01000424 */   addiu     $a0, $zero, 0x1

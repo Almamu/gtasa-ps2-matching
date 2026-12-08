@@ -37,13 +37,13 @@ glabel ComputeHandSignalResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
     /* 394A88 00494908 6000A427 */   addiu     $a0, $sp, 0x60
     /* 394A8C 0049490C 2D286002 */  daddu      $a1, $s3, $zero
     /* 394A90 00494910 FFFF0624 */  addiu      $a2, $zero, -0x1
-    /* 394A94 00494914 D092130C */  jal        func_004E4B40
+    /* 394A94 00494914 D092130C */  jal        __ct__23CTaskComplexSignalAtPedFP4CPediUc
     /* 394A98 00494918 2D380000 */   daddu     $a3, $zero, $zero
-    /* 394A9C 0049491C ACF20F0C */  jal        func_003FCAB0
+    /* 394A9C 0049491C ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 394AA0 00494920 7800A427 */   addiu     $a0, $sp, 0x78
-    /* 394AA4 00494924 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 394AA4 00494924 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 394AA8 00494928 2D288002 */  daddu      $a1, $s4, $zero
-    /* 394AAC 0049492C 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 394AAC 0049492C 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 394AB0 00494930 2D202002 */  daddu      $a0, $s1, $zero
     /* 394AB4 00494934 7800A2AF */  sw         $v0, 0x78($sp)
     /* 394AB8 00494938 6000A627 */  addiu      $a2, $sp, 0x60
@@ -51,11 +51,11 @@ glabel ComputeHandSignalResponse__18CGroupEventHandlerFP9CPedGroupP4CPedP4CPed
     /* 394AC0 00494940 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 394AC4 00494944 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 394AC8 00494948 2D480000 */   daddu     $t1, $zero, $zero
-    /* 394ACC 0049494C 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 394ACC 0049494C 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 394AD0 00494950 7800A427 */  addiu      $a0, $sp, 0x78
-    /* 394AD4 00494954 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 394AD4 00494954 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 394AD8 00494958 2D280000 */  daddu      $a1, $zero, $zero
-    /* 394ADC 0049495C B8F20F0C */  jal        func_003FCAE0
+    /* 394ADC 0049495C B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 394AE0 00494960 7800A2AF */   sw        $v0, 0x78($sp)
     /* 394AE4 00494964 6000A427 */  addiu      $a0, $sp, 0x60
     /* 394AE8 00494968 EC92130C */  jal        func_004E4BB0

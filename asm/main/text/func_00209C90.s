@@ -63,9 +63,9 @@ glabel func_00209C90
     /* 109ED8 00209D58 00000000 */   nop
     /* 109EDC 00209D5C 2D884000 */  daddu      $s1, $v0, $zero
   .L00209D60:
-    /* 109EE0 00209D60 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 109EE0 00209D60 7000043C */  lui        $a0, %hi(TheCamera)
     /* 109EE4 00209D64 2D284002 */  daddu      $a1, $s2, $zero
-    /* 109EE8 00209D68 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 109EE8 00209D68 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 109EEC 00209D6C F826080C */  jal        func_00209BE0
     /* 109EF0 00209D70 2D800000 */   daddu     $s0, $zero, $zero
     /* 109EF4 00209D74 22004586 */  lh         $a1, 0x22($s2)
@@ -148,11 +148,11 @@ glabel func_00209C90
     /* 109FF8 00209E78 000041C4 */  lwc1       $f1, 0x0($v0)
     /* 109FFC 00209E7C F0E620C4 */  lwc1       $f0, %lo(D_006FE6F0)($at)
     /* 10A000 00209E80 7C02A0AF */  sw         $zero, 0x27C($sp)
-    /* 10A004 00209E84 E8A2050C */  jal        func_00168BA0
+    /* 10A004 00209E84 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 10A008 00209E88 40070146 */   add.s     $f29, $f0, $f1
-    /* 10A00C 00209E8C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10A00C 00209E8C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10A010 00209E90 2D284000 */  daddu      $a1, $v0, $zero
-    /* 10A014 00209E94 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10A014 00209E94 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10A018 00209E98 286C080C */  jal        func_0021B0A0
     /* 10A01C 00209E9C 7C02A627 */   addiu     $a2, $sp, 0x27C
     /* 10A020 00209EA0 36004392 */  lbu        $v1, 0x36($s2)
@@ -395,7 +395,7 @@ glabel func_00209C90
     /* 10A39C 0020A21C 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 10A3A0 0020A220 02A50146 */  mul.s      $f20, $f20, $f1
     /* 10A3A4 0020A224 82A70046 */  mul.s      $f30, $f20, $f0
-    /* 10A3A8 0020A228 E8A2050C */  jal        func_00168BA0
+    /* 10A3A8 0020A228 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 10A3AC 0020A22C 40EF1446 */   add.s     $f29, $f29, $f20
     /* 10A3B0 0020A230 03000324 */  addiu      $v1, $zero, 0x3
     /* 10A3B4 0020A234 27004314 */  bne        $v0, $v1, .L0020A2D4
@@ -1858,15 +1858,15 @@ glabel func_00209C90
     /* 10B910 0020B790 03000224 */  addiu      $v0, $zero, 0x3
     /* 10B914 0020B794 33006214 */  bne        $v1, $v0, .L0020B864
     /* 10B918 0020B798 00000000 */   nop
-    /* 10B91C 0020B79C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10B91C 0020B79C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10B920 0020B7A0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 10B924 0020B7A4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10B924 0020B7A4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10B928 0020B7A8 1499080C */  jal        func_00226450
     /* 10B92C 0020B7AC A80992AF */   sw        $s2, %gp_rel(pIgnoreEntity__6CWorld)($gp)
-    /* 10B930 0020B7B0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10B930 0020B7B0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10B934 0020B7B4 2D284002 */  daddu      $a1, $s2, $zero
     /* 10B938 0020B7B8 4899080C */  jal        func_00226520
-    /* 10B93C 0020B7BC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 10B93C 0020B7BC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 10B940 0020B7C0 31044292 */  lbu        $v0, 0x431($s2)
     /* 10B944 0020B7C4 7C170200 */  dsll32     $v0, $v0, 29
     /* 10B948 0020B7C8 FE170200 */  dsrl32     $v0, $v0, 31
@@ -1875,14 +1875,14 @@ glabel func_00209C90
     /* 10B954 0020B7D4 01000224 */  addiu      $v0, $zero, 0x1
     /* 10B958 0020B7D8 A00182A3 */  sb         $v0, %gp_rel(D_0066B390)($gp)
   .L0020B7DC:
-    /* 10B95C 0020B7DC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10B95C 0020B7DC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10B960 0020B7E0 9C018526 */  addiu      $a1, $s4, 0x19C
-    /* 10B964 0020B7E4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10B964 0020B7E4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10B968 0020B7E8 B496080C */  jal        func_00225AD0
     /* 10B96C 0020B7EC 7002A627 */   addiu     $a2, $sp, 0x270
-    /* 10B970 0020B7F0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10B970 0020B7F0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10B974 0020B7F4 2D284002 */  daddu      $a1, $s2, $zero
-    /* 10B978 0020B7F8 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10B978 0020B7F8 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10B97C 0020B7FC 2D300000 */  daddu      $a2, $zero, $zero
     /* 10B980 0020B800 9C018726 */  addiu      $a3, $s4, 0x19C
     /* 10B984 0020B804 C89D080C */  jal        func_00227720

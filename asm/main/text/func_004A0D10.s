@@ -245,7 +245,7 @@ glabel func_004A0D10
     /* 3A1224 004A10A4 0800828E */  lw         $v0, 0x8($s4)
     /* 3A1228 004A10A8 21105000 */  addu       $v0, $v0, $s0
     /* 3A122C 004A10AC 64004424 */  addiu      $a0, $v0, 0x64
-    /* 3A1230 004A10B0 C2E30C0C */  jal        func_00338F08
+    /* 3A1230 004A10B0 C2E30C0C */  jal        RwV3dNormalize
     /* 3A1234 004A10B4 2D288000 */   daddu     $a1, $a0, $zero
     /* 3A1238 004A10B8 0800838E */  lw         $v1, 0x8($s4)
     /* 3A123C 004A10BC 01003126 */  addiu      $s1, $s1, 0x1

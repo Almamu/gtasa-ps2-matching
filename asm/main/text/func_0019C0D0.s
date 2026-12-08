@@ -298,7 +298,7 @@ glabel func_0019C0D0
     /* 9C65C 0019C4DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 9C660 0019C4E0 0B004010 */  beqz       $v0, .L0019C510
     /* 9C664 0019C4E4 00000000 */   nop
-    /* 9C668 0019C4E8 1806120C */  jal        func_00481860
+    /* 9C668 0019C4E8 1806120C */  jal        GetTaskClimb__16CPedIntelligenceCFv
     /* 9C66C 0019C4EC B404048E */   lw        $a0, 0x4B4($s0)
     /* 9C670 0019C4F0 07004010 */  beqz       $v0, .L0019C510
     /* 9C674 0019C4F4 00000000 */   nop

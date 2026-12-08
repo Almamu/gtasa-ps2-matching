@@ -145,7 +145,7 @@ glabel func_00422680
     /* 3229D4 00422854 6C00A0AF */  sw         $zero, 0x6C($sp)
     /* 3229D8 00422858 D03B040C */  jal        SetScale__7CMatrixFf
     /* 3229DC 0042285C 7C00A0AF */   sw        $zero, 0x7C($sp)
-    /* 3229E0 00422860 C0870E0C */  jal        func_003A1F00
+    /* 3229E0 00422860 C0870E0C */  jal        GetPedAttractorManager__Fv
     /* 3229E4 00422864 00000000 */   nop
     /* 3229E8 00422868 2D204000 */  daddu      $a0, $v0, $zero
     /* 3229EC 0042286C 2D280002 */  daddu      $a1, $s0, $zero

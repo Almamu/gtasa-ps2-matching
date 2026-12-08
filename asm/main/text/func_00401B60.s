@@ -29,7 +29,7 @@ glabel func_00401B60
     /* 301D20 00401BA0 080000C5 */  lwc1       $f0, 0x8($t0)
     /* 301D24 00401BA4 000042E4 */  swc1       $f2, 0x0($v0)
     /* 301D28 00401BA8 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 301D2C 00401BAC B800100C */  jal        func_004002E0
+    /* 301D2C 00401BAC B800100C */  jal        GetStrikeDamage__16CTaskSimpleFightFP4CPed
     /* 301D30 00401BB0 080040E4 */   swc1      $f0, 0x8($v0)
     /* 301D34 00401BB4 40014292 */  lbu        $v0, 0x140($s2)
     /* 301D38 00401BB8 C8004228 */  slti       $v0, $v0, 0xC8
@@ -87,7 +87,7 @@ glabel func_00401B60
     /* 301E00 00401C80 1800398F */  lw         $t9, 0x18($t9)
     /* 301E04 00401C84 09F82003 */  jalr       $t9
     /* 301E08 00401C88 2D280000 */   daddu     $a1, $zero, $zero
-    /* 301E0C 00401C8C F030090C */  jal        func_0024C3C0
+    /* 301E0C 00401C8C F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 301E10 00401C90 2D204002 */   daddu     $a0, $s2, $zero
   .L00401C94:
     /* 301E14 00401C94 1C004292 */  lbu        $v0, 0x1C($s2)
@@ -190,16 +190,16 @@ glabel func_00401B60
     /* 301F7C 00401DFC E005638C */  lw         $v1, 0x5E0($v1)
     /* 301F80 00401E00 03006214 */  bne        $v1, $v0, .L00401E10
     /* 301F84 00401E04 B0036426 */   addiu     $a0, $s3, 0x3B0
-    /* 301F88 00401E08 D091150C */  jal        func_00564740
+    /* 301F88 00401E08 D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 301F8C 00401E0C 9B000524 */   addiu     $a1, $zero, 0x9B
   .L00401E10:
     /* 301F90 00401E10 24008A82 */  lb         $t2, 0x24($s4)
     /* 301F94 00401E14 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 301F98 00401E18 25008382 */  lb         $v1, 0x25($s4)
     /* 301F9C 00401E1C 00688244 */  mtc1       $v0, $f13
-    /* 301FA0 00401E20 8400053C */  lui        $a1, %hi(D_0083E7F0)
+    /* 301FA0 00401E20 8400053C */  lui        $a1, %hi(m_aComboData__16CTaskSimpleFight)
     /* 301FA4 00401E24 34016426 */  addiu      $a0, $s3, 0x134
-    /* 301FA8 00401E28 F0E7A524 */  addiu      $a1, $a1, %lo(D_0083E7F0)
+    /* 301FA8 00401E28 F0E7A524 */  addiu      $a1, $a1, %lo(m_aComboData__16CTaskSimpleFight)
     /* 301FAC 00401E2C 2D304002 */  daddu      $a2, $s2, $zero
     /* 301FB0 00401E30 00608044 */  mtc1       $zero, $f12
     /* 301FB4 00401E34 2D380002 */  daddu      $a3, $s0, $zero

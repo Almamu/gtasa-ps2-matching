@@ -139,7 +139,7 @@ glabel func_0015CCC0
     /* 5D028 0015CEA8 02180046 */  mul.s      $f0, $f3, $f0
     /* 5D02C 0015CEAC D801A2E7 */  swc1       $f2, 0x1D8($sp)
     /* 5D030 0015CEB0 D401A1E7 */  swc1       $f1, 0x1D4($sp)
-    /* 5D034 0015CEB4 D031090C */  jal        func_0024C740
+    /* 5D034 0015CEB4 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 5D038 0015CEB8 D001A0E7 */   swc1      $f0, 0x1D0($sp)
     /* 5D03C 0015CEBC 16000010 */  b          .L0015CF18
     /* 5D040 0015CEC0 00000000 */   nop
@@ -534,7 +534,7 @@ glabel func_0015CCC0
     /* 5D5F8 0015D478 E0058426 */  addiu      $a0, $s4, 0x5E0
     /* 5D5FC 0015D47C C409428C */  lw         $v0, 0x9C4($v0)
     /* 5D600 0015D480 2D286002 */  daddu      $a1, $s3, $zero
-    /* 5D604 0015D484 6489050C */  jal        func_00162590
+    /* 5D604 0015D484 6489050C */  jal        GetWheelStatus__14CDamageManagerCFi
     /* 5D608 0015D488 0C02A2AF */   sw        $v0, 0x20C($sp)
     /* 5D60C 0015D48C 01000324 */  addiu      $v1, $zero, 0x1
     /* 5D610 0015D490 19004314 */  bne        $v0, $v1, .L0015D4F8
@@ -860,7 +860,7 @@ glabel func_0015CCC0
     /* 5DAE0 0015D960 E0058426 */  addiu      $a0, $s4, 0x5E0
     /* 5DAE4 0015D964 C409428C */  lw         $v0, 0x9C4($v0)
     /* 5DAE8 0015D968 2D284002 */  daddu      $a1, $s2, $zero
-    /* 5DAEC 0015D96C 6489050C */  jal        func_00162590
+    /* 5DAEC 0015D96C 6489050C */  jal        GetWheelStatus__14CDamageManagerCFi
     /* 5DAF0 0015D970 0C02A2AF */   sw        $v0, 0x20C($sp)
     /* 5DAF4 0015D974 01000424 */  addiu      $a0, $zero, 0x1
     /* 5DAF8 0015D978 19004414 */  bne        $v0, $a0, .L0015D9E0

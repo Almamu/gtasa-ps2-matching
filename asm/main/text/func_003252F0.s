@@ -62,9 +62,9 @@ glabel func_003252F0
     /* 225534 003253B4 25104300 */  or         $v0, $v0, $v1
     /* 225538 003253B8 74B0050C */  jal        func_0016C1D0
     /* 22553C 003253BC 340482A2 */   sb        $v0, 0x434($s4)
-    /* 225540 003253C0 08B2050C */  jal        func_0016C820
+    /* 225540 003253C0 08B2050C */  jal        ActivateBombWhenEntered__8CVehicleFv
     /* 225544 003253C4 2D208002 */   daddu     $a0, $s4, $zero
-    /* 225548 003253C8 B0CF050C */  jal        func_00173EC0
+    /* 225548 003253C8 B0CF050C */  jal        UpdateClumpAlpha__8CVehicleFv
     /* 22554C 003253CC 2D208002 */   daddu     $a0, $s4, $zero
     /* 225550 003253D0 6804848E */  lw         $a0, 0x468($s4)
     /* 225554 003253D4 18008010 */  beqz       $a0, .L00325438
@@ -192,7 +192,7 @@ glabel func_003252F0
     /* 225720 003255A0 CDCC4234 */  ori        $v0, $v0, (0x3D4CCCCD & 0xFFFF)
     /* 225724 003255A4 00A88344 */  mtc1       $v1, $f21
     /* 225728 003255A8 00A08244 */  mtc1       $v0, $f20
-    /* 22572C 003255AC 44630B0C */  jal        func_002D8D10
+    /* 22572C 003255AC 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 225730 003255B0 0D000424 */   addiu     $a0, $zero, 0xD
     /* 225734 003255B4 4C3E023C */  lui        $v0, (0x3E4CCCCD >> 16)
     /* 225738 003255B8 CDCC4334 */  ori        $v1, $v0, (0x3E4CCCCD & 0xFFFF)
@@ -261,13 +261,13 @@ glabel func_003252F0
     /* 225820 003256A0 31000045 */  bc1f       .L00325768
     /* 225824 003256A4 C842023C */   lui       $v0, (0x42C80000 >> 16)
     /* 225828 003256A8 00A88244 */  mtc1       $v0, $f21
-    /* 22582C 003256AC 44630B0C */  jal        func_002D8D10
+    /* 22582C 003256AC 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 225830 003256B0 0D000424 */   addiu     $a0, $zero, 0xD
     /* 225834 003256B4 993D023C */  lui        $v0, (0x3D99999A >> 16)
     /* 225838 003256B8 0D000424 */  addiu      $a0, $zero, 0xD
     /* 22583C 003256BC 9A994234 */  ori        $v0, $v0, (0x3D99999A & 0xFFFF)
     /* 225840 003256C0 00088244 */  mtc1       $v0, $f1
-    /* 225844 003256C4 44630B0C */  jal        func_002D8D10
+    /* 225844 003256C4 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 225848 003256C8 020D0046 */   mul.s     $f20, $f1, $f0
     /* 22584C 003256CC 803E023C */  lui        $v0, (0x3E800000 >> 16)
     /* 225850 003256D0 1400838E */  lw         $v1, 0x14($s4)
@@ -385,7 +385,7 @@ glabel func_003252F0
     /* 225A04 00325884 BC07A1E7 */  swc1       $f1, 0x7BC($sp)
     /* 225A08 00325888 B807A0E7 */  swc1       $f0, 0x7B8($sp)
     /* 225A0C 0032588C 1400858E */  lw         $a1, 0x14($s4)
-    /* 225A10 00325890 3440040C */  jal        func_001100D0
+    /* 225A10 00325890 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 225A14 00325894 A4008626 */   addiu     $a2, $s4, 0xA4
     /* 225A18 00325898 1400828E */  lw         $v0, 0x14($s4)
     /* 225A1C 0032589C 8006A4C7 */  lwc1       $f4, 0x680($sp)
@@ -402,7 +402,7 @@ glabel func_003252F0
     /* 225A48 003258C8 00080046 */  add.s      $f0, $f1, $f0
     /* 225A4C 003258CC A007A4E7 */  swc1       $f4, 0x7A0($sp)
     /* 225A50 003258D0 9C07A2E7 */  swc1       $f2, 0x79C($sp)
-    /* 225A54 003258D4 D031090C */  jal        func_0024C740
+    /* 225A54 003258D4 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 225A58 003258D8 9807A0E7 */   swc1      $f0, 0x798($sp)
     /* 225A5C 003258DC 1400828E */  lw         $v0, 0x14($s4)
     /* 225A60 003258E0 900084C6 */  lwc1       $f4, 0x90($s4)
@@ -431,7 +431,7 @@ glabel func_003252F0
     /* 225ABC 0032593C BC07A1E7 */  swc1       $f1, 0x7BC($sp)
     /* 225AC0 00325940 B807A0E7 */  swc1       $f0, 0x7B8($sp)
     /* 225AC4 00325944 1400858E */  lw         $a1, 0x14($s4)
-    /* 225AC8 00325948 3440040C */  jal        func_001100D0
+    /* 225AC8 00325948 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 225ACC 0032594C A4008626 */   addiu     $a2, $s4, 0xA4
     /* 225AD0 00325950 1400828E */  lw         $v0, 0x14($s4)
     /* 225AD4 00325954 4006A4C7 */  lwc1       $f4, 0x640($sp)
@@ -454,7 +454,7 @@ glabel func_003252F0
     /* 225B18 00325998 4C06A3E7 */  swc1       $f3, 0x64C($sp)
     /* 225B1C 0032599C 4806A2E7 */  swc1       $f2, 0x648($sp)
     /* 225B20 003259A0 9C07A1E7 */  swc1       $f1, 0x79C($sp)
-    /* 225B24 003259A4 D031090C */  jal        func_0024C740
+    /* 225B24 003259A4 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 225B28 003259A8 9807A0E7 */   swc1      $f0, 0x798($sp)
     /* 225B2C 003259AC 36008392 */  lbu        $v1, 0x36($s4)
     /* 225B30 003259B0 3C1E0300 */  dsll32     $v1, $v1, 24
@@ -1142,7 +1142,7 @@ glabel func_003252F0
     /* 226544 003263C4 00000000 */   nop
     /* 226548 003263C8 05004010 */  beqz       $v0, .L003263E0
     /* 22654C 003263CC 00000000 */   nop
-    /* 226550 003263D0 B89F060C */  jal        func_001A7EE0
+    /* 226550 003263D0 B89F060C */  jal        ResetPlayerBreath__10CPlayerPedFv
     /* 226554 003263D4 6804848E */   lw        $a0, 0x468($s4)
     /* 226558 003263D8 17000010 */  b          .L00326438
     /* 22655C 003263DC 00000000 */   nop
@@ -1161,7 +1161,7 @@ glabel func_003252F0
     /* 226588 00326408 00000000 */   nop
     /* 22658C 0032640C 80101000 */  sll        $v0, $s0, 2
     /* 226590 00326410 21105400 */  addu       $v0, $v0, $s4
-    /* 226594 00326414 B89F060C */  jal        func_001A7EE0
+    /* 226594 00326414 B89F060C */  jal        ResetPlayerBreath__10CPlayerPedFv
     /* 226598 00326418 6C04448C */   lw        $a0, 0x46C($v0)
     /* 22659C 0032641C 00000000 */  nop
   .L00326420:
@@ -1271,7 +1271,7 @@ glabel func_003252F0
     /* 226720 003265A0 9C05A2E7 */  swc1       $f2, 0x59C($sp)
     /* 226724 003265A4 9805A0E7 */  swc1       $f0, 0x598($sp)
     /* 226728 003265A8 1400858E */  lw         $a1, 0x14($s4)
-    /* 22672C 003265AC 3440040C */  jal        func_001100D0
+    /* 22672C 003265AC 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 226730 003265B0 A805A427 */   addiu     $a0, $sp, 0x5A8
     /* 226734 003265B4 A805A0C7 */  lwc1       $f0, 0x5A8($sp)
     /* 226738 003265B8 40101000 */  sll        $v0, $s0, 1
@@ -1403,7 +1403,7 @@ glabel func_003252F0
     /* 226908 00326788 1400858E */  lw         $a1, 0x14($s4)
     /* 22690C 0032678C 8805A427 */  addiu      $a0, $sp, 0x588
     /* 226910 00326790 21104300 */  addu       $v0, $v0, $v1
-    /* 226914 00326794 3440040C */  jal        func_001100D0
+    /* 226914 00326794 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 226918 00326798 10004624 */   addiu     $a2, $v0, 0x10
     /* 22691C 0032679C 8805A0C7 */  lwc1       $f0, 0x588($sp)
     /* 226920 003267A0 40101000 */  sll        $v0, $s0, 1
@@ -2133,7 +2133,7 @@ glabel func_003252F0
     /* 22739C 0032721C 1D000446 */  msub.s     $f0, $f0, $f4
     /* 2273A0 00327220 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* 2273A4 00327224 1400858E */  lw         $a1, 0x14($s4)
-    /* 2273A8 00327228 3440040C */  jal        func_001100D0
+    /* 2273A8 00327228 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 2273AC 0032722C 2001A627 */   addiu     $a2, $sp, 0x120
     /* 2273B0 00327230 D804A2C7 */  lwc1       $f2, 0x4D8($sp)
     /* 2273B4 00327234 DC04A1C7 */  lwc1       $f1, 0x4DC($sp)
@@ -2173,7 +2173,7 @@ glabel func_003252F0
     /* 227434 003272B4 1D000446 */  msub.s     $f0, $f0, $f4
     /* 227438 003272B8 3401A0E7 */  swc1       $f0, 0x134($sp)
     /* 22743C 003272BC 1400858E */  lw         $a1, 0x14($s4)
-    /* 227440 003272C0 3440040C */  jal        func_001100D0
+    /* 227440 003272C0 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 227444 003272C4 2C01A627 */   addiu     $a2, $sp, 0x12C
     /* 227448 003272C8 C804A4C7 */  lwc1       $f4, 0x4C8($sp)
     /* 22744C 003272CC 833B023C */  lui        $v0, (0x3B83126E >> 16)
@@ -2451,7 +2451,7 @@ glabel func_003252F0
     /* 22784C 003276CC A804A627 */  addiu      $a2, $sp, 0x4A8
     /* 227850 003276D0 A804A0E7 */  swc1       $f0, 0x4A8($sp)
     /* 227854 003276D4 1400858E */  lw         $a1, 0x14($s4)
-    /* 227858 003276D8 3440040C */  jal        func_001100D0
+    /* 227858 003276D8 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 22785C 003276DC B804A427 */   addiu     $a0, $sp, 0x4B8
     /* 227860 003276E0 B804A2C7 */  lwc1       $f2, 0x4B8($sp)
     /* 227864 003276E4 FF002332 */  andi       $v1, $s1, 0xFF
@@ -2820,7 +2820,7 @@ glabel func_003252F0
     /* 227DD4 00327C54 3C04A1E7 */  swc1       $f1, 0x43C($sp)
     /* 227DD8 00327C58 06AD0046 */  mov.s      $f20, $f21
     /* 227DDC 00327C5C 02300046 */  mul.s      $f0, $f6, $f0
-    /* 227DE0 00327C60 D031090C */  jal        func_0024C740
+    /* 227DE0 00327C60 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 227DE4 00327C64 3804A0E7 */   swc1      $f0, 0x438($sp)
     /* 227DE8 00327C68 31000010 */  b          .L00327D30
     /* 227DEC 00327C6C 00000000 */   nop
@@ -2871,7 +2871,7 @@ glabel func_003252F0
     /* 227E9C 00327D1C 02300046 */  mul.s      $f0, $f6, $f0
     /* 227EA0 00327D20 2004A2E7 */  swc1       $f2, 0x420($sp)
     /* 227EA4 00327D24 1C04A1E7 */  swc1       $f1, 0x41C($sp)
-    /* 227EA8 00327D28 D031090C */  jal        func_0024C740
+    /* 227EA8 00327D28 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 227EAC 00327D2C 1804A0E7 */   swc1      $f0, 0x418($sp)
   .L00327D30:
     /* 227EB0 00327D30 001081C7 */  lwc1       $f1, %gp_rel(D_0066C1F0)($gp)
@@ -3160,7 +3160,7 @@ glabel func_003252F0
     /* 2282D4 00328154 C803A627 */  addiu      $a2, $sp, 0x3C8
     /* 2282D8 00328158 C803A0E7 */  swc1       $f0, 0x3C8($sp)
     /* 2282DC 0032815C 1400858E */  lw         $a1, 0x14($s4)
-    /* 2282E0 00328160 3440040C */  jal        func_001100D0
+    /* 2282E0 00328160 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 2282E4 00328164 D803A427 */   addiu     $a0, $sp, 0x3D8
     /* 2282E8 00328168 D803A2C7 */  lwc1       $f2, 0x3D8($sp)
     /* 2282EC 0032816C FF002332 */  andi       $v1, $s1, 0xFF
@@ -3819,7 +3819,7 @@ glabel func_003252F0
     /* 228C8C 00328B0C 00000000 */   nop
     /* 228C90 00328B10 2D204000 */  daddu      $a0, $v0, $zero
     /* 228C94 00328B14 D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 228C98 00328B18 2CB60F0C */  jal        func_003ED8B0
+    /* 228C98 00328B18 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 228C9C 00328B1C 2D300000 */   daddu     $a2, $zero, $zero
     /* 228CA0 00328B20 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 228CA4 00328B24 ECA60F0C */  jal        func_003E9BB0
@@ -3892,7 +3892,7 @@ glabel func_003252F0
     /* 228D98 00328C18 B80580AE */  sw         $zero, 0x5B8($s4)
     /* 228D9C 00328C1C 00000000 */  nop
   .L00328C20:
-    /* 228DA0 00328C20 68AB050C */  jal        func_0016ADA0
+    /* 228DA0 00328C20 68AB050C */  jal        ProcessDelayedExplosion__8CVehicleFv
     /* 228DA4 00328C24 2D208002 */   daddu     $a0, $s4, $zero
     /* 228DA8 00328C28 44008326 */  addiu      $v1, $s4, 0x44
     /* 228DAC 00328C2C 00B08044 */  mtc1       $zero, $f22
@@ -4403,7 +4403,7 @@ glabel func_003252F0
   .L00329388:
     /* 229508 00329388 1400858E */  lw         $a1, 0x14($s4)
     /* 22950C 0032938C C806A427 */  addiu      $a0, $sp, 0x6C8
-    /* 229510 00329390 3440040C */  jal        func_001100D0
+    /* 229510 00329390 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 229514 00329394 A4008626 */   addiu     $a2, $s4, 0xA4
     /* 229518 00329398 CC07A28F */  lw         $v0, 0x7CC($sp)
     /* 22951C 0032939C 02004230 */  andi       $v0, $v0, 0x2
@@ -4448,7 +4448,7 @@ glabel func_003252F0
     /* 2295B8 00329438 02380046 */  mul.s      $f0, $f7, $f0
     /* 2295BC 0032943C F002A2E7 */  swc1       $f2, 0x2F0($sp)
     /* 2295C0 00329440 EC02A1E7 */  swc1       $f1, 0x2EC($sp)
-    /* 2295C4 00329444 D031090C */  jal        func_0024C740
+    /* 2295C4 00329444 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2295C8 00329448 E802A0E7 */   swc1      $f0, 0x2E8($sp)
     /* 2295CC 0032944C 50068592 */  lbu        $a1, 0x650($s4)
     /* 2295D0 00329450 01000330 */  andi       $v1, $zero, 0x1
@@ -4500,7 +4500,7 @@ glabel func_003252F0
     /* 229684 00329504 02380046 */  mul.s      $f0, $f7, $f0
     /* 229688 00329508 C002A2E7 */  swc1       $f2, 0x2C0($sp)
     /* 22968C 0032950C BC02A1E7 */  swc1       $f1, 0x2BC($sp)
-    /* 229690 00329510 D031090C */  jal        func_0024C740
+    /* 229690 00329510 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 229694 00329514 B802A0E7 */   swc1      $f0, 0x2B8($sp)
   .L00329518:
     /* 229698 00329518 36008392 */  lbu        $v1, 0x36($s4)
@@ -4611,7 +4611,7 @@ glabel func_003252F0
     /* 22981C 0032969C 0C000424 */  addiu      $a0, $zero, 0xC
     /* 229820 003296A0 380040C4 */  lwc1       $f0, 0x38($v0)
     /* 229824 003296A4 02000146 */  mul.s      $f0, $f0, $f1
-    /* 229828 003296A8 44630B0C */  jal        func_002D8D10
+    /* 229828 003296A8 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 22982C 003296AC 02A50046 */   mul.s     $f20, $f20, $f0
     /* 229830 003296B0 1400838E */  lw         $v1, 0x14($s4)
     /* 229834 003296B4 02A50046 */  mul.s      $f20, $f20, $f0
@@ -4646,7 +4646,7 @@ glabel func_003252F0
     /* 2298A8 00329728 02180046 */  mul.s      $f0, $f3, $f0
     /* 2298AC 0032972C 9002A2E7 */  swc1       $f2, 0x290($sp)
     /* 2298B0 00329730 8C02A1E7 */  swc1       $f1, 0x28C($sp)
-    /* 2298B4 00329734 D031090C */  jal        func_0024C740
+    /* 2298B4 00329734 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2298B8 00329738 8802A0E7 */   swc1      $f0, 0x288($sp)
     /* 2298BC 0032973C 1400838E */  lw         $v1, 0x14($s4)
     /* 2298C0 00329740 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -4684,7 +4684,7 @@ glabel func_003252F0
     /* 229940 003297C0 02180046 */  mul.s      $f0, $f3, $f0
     /* 229944 003297C4 7002A2E7 */  swc1       $f2, 0x270($sp)
     /* 229948 003297C8 6C02A1E7 */  swc1       $f1, 0x26C($sp)
-    /* 22994C 003297CC D031090C */  jal        func_0024C740
+    /* 22994C 003297CC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 229950 003297D0 6802A0E7 */   swc1      $f0, 0x268($sp)
     /* 229954 003297D4 44008226 */  addiu      $v0, $s4, 0x44
     /* 229958 003297D8 000042C4 */  lwc1       $f2, 0x0($v0)
@@ -4841,7 +4841,7 @@ glabel func_003252F0
     /* 229B94 00329A14 0C000424 */  addiu      $a0, $zero, 0xC
     /* 229B98 00329A18 3C0040C4 */  lwc1       $f0, 0x3C($v0)
     /* 229B9C 00329A1C 02000146 */  mul.s      $f0, $f0, $f1
-    /* 229BA0 00329A20 44630B0C */  jal        func_002D8D10
+    /* 229BA0 00329A20 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 229BA4 00329A24 02A50046 */   mul.s     $f20, $f20, $f0
     /* 229BA8 00329A28 1400838E */  lw         $v1, 0x14($s4)
     /* 229BAC 00329A2C 02A50046 */  mul.s      $f20, $f20, $f0
@@ -4876,7 +4876,7 @@ glabel func_003252F0
     /* 229C20 00329AA0 02180046 */  mul.s      $f0, $f3, $f0
     /* 229C24 00329AA4 3002A2E7 */  swc1       $f2, 0x230($sp)
     /* 229C28 00329AA8 2C02A1E7 */  swc1       $f1, 0x22C($sp)
-    /* 229C2C 00329AAC D031090C */  jal        func_0024C740
+    /* 229C2C 00329AAC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 229C30 00329AB0 2802A0E7 */   swc1      $f0, 0x228($sp)
     /* 229C34 00329AB4 1400868E */  lw         $a2, 0x14($s4)
     /* 229C38 00329AB8 E4C681C7 */  lwc1       $f1, %gp_rel(D_006678D4)($gp)
@@ -4926,7 +4926,7 @@ glabel func_003252F0
     /* 229CE8 00329B68 02180046 */  mul.s      $f0, $f3, $f0
     /* 229CEC 00329B6C 0002A2E7 */  swc1       $f2, 0x200($sp)
     /* 229CF0 00329B70 FC01A1E7 */  swc1       $f1, 0x1FC($sp)
-    /* 229CF4 00329B74 D031090C */  jal        func_0024C740
+    /* 229CF4 00329B74 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 229CF8 00329B78 F801A0E7 */   swc1      $f0, 0x1F8($sp)
     /* 229CFC 00329B7C 00000000 */  nop
   .L00329B80:

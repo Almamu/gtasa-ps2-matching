@@ -111,7 +111,7 @@ glabel func_003B69C0
     /* 2B6CB4 003B6B34 8000A38F */  lw         $v1, 0x80($sp)
     /* 2B6CB8 003B6B38 2D204000 */  daddu      $a0, $v0, $zero
     /* 2B6CBC 003B6B3C 00006594 */  lhu        $a1, 0x0($v1)
-    /* 2B6CC0 003B6B40 D0C2060C */  jal        func_001B0B40
+    /* 2B6CC0 003B6B40 D0C2060C */  jal        __ct__7CObjectFib
     /* 2B6CC4 003B6B44 2D300000 */   daddu     $a2, $zero, $zero
   .L003B6B48:
     /* 2B6CC8 003B6B48 080082AE */  sw         $v0, 0x8($s4)
@@ -350,7 +350,7 @@ glabel func_003B69C0
     /* 2B703C 003B6EBC 1400648C */  lw         $a0, 0x14($v1)
     /* 2B7040 003B6EC0 05008010 */  beqz       $a0, .L003B6ED8
     /* 2B7044 003B6EC4 10004524 */   addiu     $a1, $v0, 0x10
-    /* 2B7048 003B6EC8 603B040C */  jal        func_0010ED80
+    /* 2B7048 003B6EC8 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 2B704C 003B6ECC 00000000 */   nop
     /* 2B7050 003B6ED0 03000010 */  b          .L003B6EE0
     /* 2B7054 003B6ED4 00000000 */   nop
@@ -360,7 +360,7 @@ glabel func_003B69C0
   .L003B6EE0:
     /* 2B7060 003B6EE0 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 2B7064 003B6EE4 0800848E */   lw        $a0, 0x8($s4)
-    /* 2B7068 003B6EE8 E4F7090C */  jal        func_0027DF90
+    /* 2B7068 003B6EE8 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2B706C 003B6EEC 0800848E */   lw        $a0, 0x8($s4)
     /* 2B7070 003B6EF0 60038397 */  lhu        $v1, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 2B7074 003B6EF4 01000224 */  addiu      $v0, $zero, 0x1

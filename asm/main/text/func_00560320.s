@@ -13,7 +13,7 @@ glabel func_00560320
     /* 4604A0 00560320 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 4604A4 00560324 1000BFFF */  sd         $ra, 0x10($sp)
     /* 4604A8 00560328 0000B07F */  sq         $s0, 0x0($sp)
-    /* 4604AC 0056032C B4178293 */  lbu        $v0, %gp_rel(D_0066C9A4)($gp)
+    /* 4604AC 0056032C B4178293 */  lbu        $v0, %gp_rel(s_bAllSpeechDisabled__23CAEPedSpeechAudioEntity)($gp)
     /* 4604B0 00560330 03004010 */  beqz       $v0, .L00560340
     /* 4604B4 00560334 2D808000 */   daddu     $s0, $a0, $zero
     /* 4604B8 00560338 63000010 */  b          .L005604C8

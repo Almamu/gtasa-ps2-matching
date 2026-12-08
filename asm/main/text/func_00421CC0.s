@@ -30,11 +30,11 @@ glabel func_00421CC0
     /* 321E84 00421D04 06650046 */  mov.s      $f20, $f12
     /* 321E88 00421D08 000042E4 */  swc1       $f2, 0x0($v0)
     /* 321E8C 00421D0C 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 321E90 00421D10 ACF20F0C */  jal        func_003FCAB0
+    /* 321E90 00421D10 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 321E94 00421D14 080040E4 */   swc1      $f0, 0x8($v0)
-    /* 321E98 00421D18 6600033C */  lui        $v1, %hi(D_0065F360)
+    /* 321E98 00421D18 6600033C */  lui        $v1, %hi(__vt__18CTaskSimpleIKChain)
     /* 321E9C 00421D1C 6600023C */  lui        $v0, %hi(D_0065F300)
-    /* 321EA0 00421D20 60F36324 */  addiu      $v1, $v1, %lo(D_0065F360)
+    /* 321EA0 00421D20 60F36324 */  addiu      $v1, $v1, %lo(__vt__18CTaskSimpleIKChain)
     /* 321EA4 00421D24 6200043C */  lui        $a0, %hi(D_00625470)
     /* 321EA8 00421D28 000083AE */  sw         $v1, 0x0($s4)
     /* 321EAC 00421D2C 00F34224 */  addiu      $v0, $v0, %lo(D_0065F300)

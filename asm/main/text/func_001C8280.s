@@ -56,7 +56,7 @@ glabel func_001C8280
     /* C84A8 001C8328 00000000 */   nop
     /* C84AC 001C832C 2C0024A6 */  sh         $a0, 0x2C($s1)
     /* C84B0 001C8330 2D282002 */  daddu      $a1, $s1, $zero
-    /* C84B4 001C8334 ECBC080C */  jal        func_0022F3B0
+    /* C84B4 001C8334 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* C84B8 001C8338 D000A427 */   addiu     $a0, $sp, 0xD0
     /* C84BC 001C833C D000B0C7 */  lwc1       $f16, 0xD0($sp)
     /* C84C0 001C8340 36801946 */  c.le.s     $f16, $f25

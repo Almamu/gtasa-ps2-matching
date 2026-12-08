@@ -372,7 +372,7 @@ glabel func_003220C0
     /* 22279C 0032261C 2401A0E7 */  swc1       $f0, 0x124($sp)
     /* 2227A0 00322620 2001A1E7 */  swc1       $f1, 0x120($sp)
     /* 2227A4 00322624 1400658E */  lw         $a1, 0x14($s3)
-    /* 2227A8 00322628 C440040C */  jal        func_00110310
+    /* 2227A8 00322628 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 2227AC 0032262C 7001A427 */   addiu     $a0, $sp, 0x170
     /* 2227B0 00322630 40101000 */  sll        $v0, $s0, 1
     /* 2227B4 00322634 1001A627 */  addiu      $a2, $sp, 0x110
@@ -385,7 +385,7 @@ glabel func_003220C0
     /* 2227D0 00322650 1401A0E7 */  swc1       $f0, 0x114($sp)
     /* 2227D4 00322654 1801B5E7 */  swc1       $f21, 0x118($sp)
     /* 2227D8 00322658 1400658E */  lw         $a1, 0x14($s3)
-    /* 2227DC 0032265C C440040C */  jal        func_00110310
+    /* 2227DC 0032265C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 2227E0 00322660 6001A427 */   addiu     $a0, $sp, 0x160
     /* 2227E4 00322664 1400628E */  lw         $v0, 0x14($s3)
     /* 2227E8 00322668 04004010 */  beqz       $v0, .L0032267C
@@ -396,7 +396,7 @@ glabel func_003220C0
   .L0032267C:
     /* 2227FC 0032267C 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 222800 00322680 7E000524 */  addiu      $a1, $zero, 0x7E
-    /* 222804 00322684 B403160C */  jal        func_00580ED0
+    /* 222804 00322684 B403160C */  jal        ReportGlassCollisionEvent__12CAudioEngineFiR7CVector
     /* 222808 00322688 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 22280C 0032268C 01A01546 */  sub.s      $f0, $f20, $f21
     /* 222810 00322690 E000A0AF */  sw         $zero, 0xE0($sp)
@@ -461,7 +461,7 @@ glabel func_003220C0
   .L00322778:
     /* 2228F8 00322778 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 2228FC 0032277C 7B000524 */  addiu      $a1, $zero, 0x7B
-    /* 222900 00322780 B403160C */  jal        func_00580ED0
+    /* 222900 00322780 B403160C */  jal        ReportGlassCollisionEvent__12CAudioEngineFiR7CVector
     /* 222904 00322784 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 222908 00322788 3C016592 */  lbu        $a1, 0x13C($s3)
     /* 22290C 0032278C EFFF0324 */  addiu      $v1, $zero, -0x11

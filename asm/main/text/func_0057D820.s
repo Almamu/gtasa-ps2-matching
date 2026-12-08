@@ -25,7 +25,7 @@ glabel func_0057D820
     /* 47D9D0 0057D850 00000000 */   nop
     /* 47D9D4 0057D854 E4007124 */  addiu      $s1, $v1, 0xE4
     /* 47D9D8 0057D858 04000524 */  addiu      $a1, $zero, 0x4
-    /* 47D9DC 0057D85C 5CA9150C */  jal        func_0056A570
+    /* 47D9DC 0057D85C 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 47D9E0 0057D860 2D300000 */   daddu     $a2, $zero, $zero
     /* 47D9E4 0057D864 88A8150C */  jal        func_0056A220
     /* 47D9E8 0057D868 0000248E */   lw        $a0, 0x0($s1)

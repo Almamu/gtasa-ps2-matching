@@ -45,7 +45,7 @@ glabel func_00894610
     /* 6D08 00894688 8101A282 */  lb         $v0, 0x181($s5)
     /* 6D0C 0089468C 580782A2 */  sb         $v0, 0x758($s4)
     /* 6D10 00894690 8001A592 */  lbu        $a1, 0x180($s5)
-    /* 6D14 00894694 6843060C */  jal        func_00190DA0
+    /* 6D14 00894694 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* 6D18 00894698 2D208002 */   daddu     $a0, $s4, $zero
     /* 6D1C 0089469C 8801A292 */  lbu        $v0, 0x188($s5)
     /* 6D20 008946A0 2D980000 */  daddu      $s3, $zero, $zero
@@ -86,7 +86,7 @@ glabel func_00894610
     /* 6DA0 00894720 0C00468E */  lw         $a2, 0xC($s2)
     /* 6DA4 00894724 0000458E */  lw         $a1, 0x0($s2)
     /* 6DA8 00894728 2D208002 */  daddu      $a0, $s4, $zero
-    /* 6DAC 0089472C 1464060C */  jal        func_00199050
+    /* 6DAC 0089472C 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 6DB0 00894730 2D380000 */   daddu     $a3, $zero, $zero
     /* 6DB4 00894734 0800428E */  lw         $v0, 0x8($s2)
     /* 6DB8 00894738 E80502AE */  sw         $v0, 0x5E8($s0)
@@ -98,7 +98,7 @@ glabel func_00894610
     /* 6DCC 0089474C DAFF4014 */  bnez       $v0, .L008946B8
     /* 6DD0 00894750 1C001026 */   addiu     $s0, $s0, 0x1C
     /* 6DD4 00894754 8101A582 */  lb         $a1, 0x181($s5)
-    /* 6DD8 00894758 B864060C */  jal        func_001992E0
+    /* 6DD8 00894758 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 6DDC 0089475C 2D208002 */   daddu     $a0, $s4, $zero
     /* 6DE0 00894760 8201A492 */  lbu        $a0, 0x182($s5)
     /* 6DE4 00894764 FFFF0324 */  addiu      $v1, $zero, -0x1

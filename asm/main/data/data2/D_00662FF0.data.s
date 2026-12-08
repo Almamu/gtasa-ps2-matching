@@ -11,12 +11,12 @@ dlabel D_00662FF0
     /* 563174 00662FF4 00000000 */ .word 0x00000000
     /* 563178 00662FF8 60FD5500 */ .word func_0055FD60
     /* 56317C 00662FFC D0FF5500 */ .word func_0055FFD0
-    /* 563180 00663000 80FB5500 */ .word func_0055FB80
+    /* 563180 00663000 80FB5500 */ .word AddScriptSayEvent__23CAEPedSpeechAudioEntityFiiUcUcUc
     /* 563184 00663004 80165600 */ .word func_00561680
     /* 563188 00663008 60305600 */ .word func_00563060
     /* 56318C 0066300C 101A5600 */ .word func_00561A10
     /* 563190 00663010 D01B5600 */ .word WillPedChatAboutTopic__23CAEPedSpeechAudioEntityFs
-    /* 563194 00663014 701C5600 */ .word func_00561C70
-    /* 563198 00663018 901C5600 */ .word func_00561C90
+    /* 563194 00663014 701C5600 */ .word GetPedType__23CAEPedSpeechAudioEntityFv
+    /* 563198 00663018 901C5600 */ .word IsPedFemaleForAudio__23CAEPedSpeechAudioEntityFv
     /* 56319C 0066301C 00000000 */ .word 0x00000000
 enddlabel D_00662FF0

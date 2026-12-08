@@ -55,7 +55,7 @@ glabel func_00416250
     /* 316474 004162F4 2D380000 */   daddu     $a3, $zero, $zero
     /* 316478 004162F8 69004010 */  beqz       $v0, .L004164A0
     /* 31647C 004162FC 38000424 */   addiu     $a0, $zero, 0x38
-    /* 316480 00416300 A4F20F0C */  jal        func_003FCA90
+    /* 316480 00416300 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316484 00416304 00000000 */   nop
     /* 316488 00416308 0A004010 */  beqz       $v0, .L00416334
     /* 31648C 0041630C 2D804000 */   daddu     $s0, $v0, $zero
@@ -65,7 +65,7 @@ glabel func_00416250
     /* 31649C 0041631C 2D380000 */  daddu      $a3, $zero, $zero
     /* 3164A0 00416320 2D400000 */  daddu      $t0, $zero, $zero
     /* 3164A4 00416324 2D480000 */  daddu      $t1, $zero, $zero
-    /* 3164A8 00416328 4429100C */  jal        func_0040A510
+    /* 3164A8 00416328 4429100C */  jal        __ct__25CTaskComplexKillPedOnFootFP4CPediUiUiUii
     /* 3164AC 0041632C 01000A24 */   addiu     $t2, $zero, 0x1
     /* 3164B0 00416330 2D804000 */  daddu      $s0, $v0, $zero
   .L00416334:
@@ -152,7 +152,7 @@ glabel func_00416250
     /* 3165E4 00416464 2D380000 */   daddu     $a3, $zero, $zero
     /* 3165E8 00416468 0D004010 */  beqz       $v0, .L004164A0
     /* 3165EC 0041646C 20000424 */   addiu     $a0, $zero, 0x20
-    /* 3165F0 00416470 A4F20F0C */  jal        func_003FCA90
+    /* 3165F0 00416470 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3165F4 00416474 00000000 */   nop
     /* 3165F8 00416478 09004010 */  beqz       $v0, .L004164A0
     /* 3165FC 0041647C 2D804000 */   daddu     $s0, $v0, $zero

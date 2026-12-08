@@ -13,11 +13,11 @@ glabel func_00445120
     /* 3452A0 00445120 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 3452A4 00445124 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3452A8 00445128 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3452AC 0044512C ACF20F0C */  jal        func_003FCAB0
+    /* 3452AC 0044512C ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 3452B0 00445130 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3452B4 00445134 6600033C */  lui        $v1, %hi(D_00660DA0)
+    /* 3452B4 00445134 6600033C */  lui        $v1, %hi(__vt__18CTaskSimpleHitHead)
     /* 3452B8 00445138 2D100002 */  daddu      $v0, $s0, $zero
-    /* 3452BC 0044513C A00D6324 */  addiu      $v1, $v1, %lo(D_00660DA0)
+    /* 3452BC 0044513C A00D6324 */  addiu      $v1, $v1, %lo(__vt__18CTaskSimpleHitHead)
     /* 3452C0 00445140 000003AE */  sw         $v1, 0x0($s0)
     /* 3452C4 00445144 080000A2 */  sb         $zero, 0x8($s0)
     /* 3452C8 00445148 0C0000AE */  sw         $zero, 0xC($s0)

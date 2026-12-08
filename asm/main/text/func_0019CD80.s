@@ -24,7 +24,7 @@ glabel SetPedPositionInCar__4CPedFv
     /* 9CF2C 0019CDAC 1400A58C */  lw         $a1, 0x14($a1)
     /* 9CF30 0019CDB0 21104300 */  addu       $v0, $v0, $v1
     /* 9CF34 0019CDB4 0000508C */  lw         $s0, 0x0($v0)
-    /* 9CF38 0019CDB8 D03A040C */  jal        func_0010EB40
+    /* 9CF38 0019CDB8 D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* 9CF3C 0019CDBC 8000A427 */   addiu     $a0, $sp, 0x80
     /* 9CF40 0019CDC0 4C00A0AF */  sw         $zero, 0x4C($sp)
     /* 9CF44 0019CDC4 5C00A0AF */  sw         $zero, 0x5C($sp)
@@ -166,7 +166,7 @@ glabel SetPedPositionInCar__4CPedFv
     /* 9D12C 0019CFAC 00000000 */   nop
     /* 9D130 0019CFB0 CC05228E */  lw         $v0, 0x5CC($s1)
     /* 9D134 0019CFB4 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 9D138 0019CFB8 7C3B040C */  jal        func_0010EDF0
+    /* 9D138 0019CFB8 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 9D13C 0019CFBC 10064524 */   addiu     $a1, $v0, 0x610
     /* 9D140 0019CFC0 27000010 */  b          .L0019D060
     /* 9D144 0019CFC4 C000A427 */   addiu     $a0, $sp, 0xC0
@@ -181,10 +181,10 @@ glabel SetPedPositionInCar__4CPedFv
     /* 9D164 0019CFE4 00000000 */   nop
     /* 9D168 0019CFE8 10004524 */  addiu      $a1, $v0, 0x10
     /* 9D16C 0019CFEC 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 9D170 0019CFF0 043B040C */  jal        func_0010EC10
+    /* 9D170 0019CFF0 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 9D174 0019CFF4 2D300000 */   daddu     $a2, $zero, $zero
     /* 9D178 0019CFF8 7800B4C7 */  lwc1       $f20, 0x78($sp)
-    /* 9D17C 0019CFFC 203B040C */  jal        func_0010EC80
+    /* 9D17C 0019CFFC 203B040C */  jal        Detach__7CMatrixFv
     /* 9D180 0019D000 4000A427 */   addiu     $a0, $sp, 0x40
   .L0019D004:
     /* 9D184 0019D004 00608044 */  mtc1       $zero, $f12
@@ -213,7 +213,7 @@ glabel SetPedPositionInCar__4CPedFv
     /* 9D1DC 0019D05C C000A427 */  addiu      $a0, $sp, 0xC0
   .L0019D060:
     /* 9D1E0 0019D060 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 9D1E4 0019D064 3440040C */  jal        func_001100D0
+    /* 9D1E4 0019D064 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 9D1E8 0019D068 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 9D1EC 0019D06C C000A4C7 */  lwc1       $f4, 0xC0($sp)
     /* 9D1F0 0019D070 4000A427 */  addiu      $a0, $sp, 0x40

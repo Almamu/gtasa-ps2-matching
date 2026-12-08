@@ -62,7 +62,7 @@ glabel func_0019D2C0
     /* 9D4FC 0019D37C 3600A2A0 */   sb        $v0, 0x36($a1)
   .L0019D380:
     /* 9D500 0019D380 2D206000 */  daddu      $a0, $v1, $zero
-    /* 9D504 0019D384 94AC050C */  jal        func_0016B250
+    /* 9D504 0019D384 94AC050C */  jal        RemovePassenger__8CVehicleFP4CPed
     /* 9D508 0019D388 2D280002 */   daddu     $a1, $s0, $zero
   .L0019D38C:
     /* 9D50C 0019D38C A5040492 */  lbu        $a0, 0x4A5($s0)
@@ -71,7 +71,7 @@ glabel func_0019D2C0
     /* 9D518 0019D398 24108200 */  and        $v0, $a0, $v0
     /* 9D51C 0019D39C 25104300 */  or         $v0, $v0, $v1
     /* 9D520 0019D3A0 A50402A2 */  sb         $v0, 0x4A5($s0)
-    /* 9D524 0019D3A4 48B1050C */  jal        func_0016C520
+    /* 9D524 0019D3A4 48B1050C */  jal        IsVehiclePointerValid__FP8CVehicle
     /* 9D528 0019D3A8 CC05048E */   lw        $a0, 0x5CC($s0)
     /* 9D52C 0019D3AC 06004010 */  beqz       $v0, .L0019D3C8
     /* 9D530 0019D3B0 00000000 */   nop
@@ -87,12 +87,12 @@ glabel func_0019D2C0
     /* 9D554 0019D3D4 06006214 */  bne        $v1, $v0, .L0019D3F0
     /* 9D558 0019D3D8 2D200002 */   daddu     $a0, $s0, $zero
     /* 9D55C 0019D3DC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 9D560 0019D3E0 F87D060C */  jal        func_0019F7E0
+    /* 9D560 0019D3E0 F87D060C */  jal        SetPedState__4CPedF9ePedState
     /* 9D564 0019D3E4 37000524 */   addiu     $a1, $zero, 0x37
     /* 9D568 0019D3E8 04000010 */  b          .L0019D3FC
     /* 9D56C 0019D3EC 1000BFDF */   ld        $ra, 0x10($sp)
   .L0019D3F0:
-    /* 9D570 0019D3F0 F87D060C */  jal        func_0019F7E0
+    /* 9D570 0019D3F0 F87D060C */  jal        SetPedState__4CPedF9ePedState
     /* 9D574 0019D3F4 2D280000 */   daddu     $a1, $zero, $zero
   .L0019D3F8:
     /* 9D578 0019D3F8 1000BFDF */  ld         $ra, 0x10($sp)

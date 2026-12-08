@@ -15,12 +15,12 @@ glabel func_008A14D0
     /* 13B58 008A14D8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 13B5C 008A14DC 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 13B60 008A14E0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13B64 008A14E4 905F150C */  jal        func_00557E40
+    /* 13B64 008A14E4 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 13B68 008A14E8 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 13B6C 008A14EC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 13B70 008A14F0 80000524 */  addiu      $a1, $zero, 0x80
     /* 13B74 008A14F4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 13B78 008A14F8 905F150C */  jal        func_00557E40
+    /* 13B78 008A14F8 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 13B7C 008A14FC 21000624 */   addiu     $a2, $zero, 0x21
     /* 13B80 008A1500 0000BFDF */  ld         $ra, 0x0($sp)
     /* 13B84 008A1504 0800E003 */  jr         $ra

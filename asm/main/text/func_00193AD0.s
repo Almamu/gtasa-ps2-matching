@@ -18,11 +18,11 @@ glabel func_00193AD0
     /* 93C64 00193AE4 01006330 */  andi       $v1, $v1, 0x1
     /* 93C68 00193AE8 1E006014 */  bnez       $v1, .L00193B64
     /* 93C6C 00193AEC 2D808000 */   daddu     $s0, $a0, $zero
-    /* 93C70 00193AF0 9C05120C */  jal        func_00481670
+    /* 93C70 00193AF0 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 93C74 00193AF4 B404048E */   lw        $a0, 0x4B4($s0)
     /* 93C78 00193AF8 10004014 */  bnez       $v0, .L00193B3C
     /* 93C7C 00193AFC 00000000 */   nop
-    /* 93C80 00193B00 E405120C */  jal        func_00481790
+    /* 93C80 00193B00 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 93C84 00193B04 B404048E */   lw        $a0, 0x4B4($s0)
     /* 93C88 00193B08 0C004014 */  bnez       $v0, .L00193B3C
     /* 93C8C 00193B0C 00000000 */   nop

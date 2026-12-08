@@ -13,14 +13,14 @@ glabel func_00425B10
     /* 325C90 00425B10 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 325C94 00425B14 0C000424 */  addiu      $a0, $zero, 0xC
     /* 325C98 00425B18 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 325C9C 00425B1C A4F20F0C */  jal        func_003FCA90
+    /* 325C9C 00425B1C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 325CA0 00425B20 0000B07F */   sq        $s0, 0x0($sp)
     /* 325CA4 00425B24 06004010 */  beqz       $v0, .L00425B40
     /* 325CA8 00425B28 2D804000 */   daddu     $s0, $v0, $zero
-    /* 325CAC 00425B2C D4F20F0C */  jal        func_003FCB50
+    /* 325CAC 00425B2C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 325CB0 00425B30 2D200002 */   daddu     $a0, $s0, $zero
-    /* 325CB4 00425B34 6600023C */  lui        $v0, %hi(D_0065FBC0)
-    /* 325CB8 00425B38 C0FB4224 */  addiu      $v0, $v0, %lo(D_0065FBC0)
+    /* 325CB4 00425B34 6600023C */  lui        $v0, %hi(__vt__19CTaskComplexBeStill)
+    /* 325CB8 00425B38 C0FB4224 */  addiu      $v0, $v0, %lo(__vt__19CTaskComplexBeStill)
     /* 325CBC 00425B3C 000002AE */  sw         $v0, 0x0($s0)
   .L00425B40:
     /* 325CC0 00425B40 2D100002 */  daddu      $v0, $s0, $zero

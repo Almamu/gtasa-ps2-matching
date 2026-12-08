@@ -55,7 +55,7 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 3387C0 00438640 B804428E */  lw         $v0, 0x4B8($s2)
     /* 3387C4 00438644 01000324 */  addiu      $v1, $zero, 0x1
     /* 3387C8 00438648 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3387CC 0043864C 8C98060C */  jal        func_001A6230
+    /* 3387CC 0043864C 8C98060C */  jal        ClearAdrenaline__10CPlayerPedFv
     /* 3387D0 00438650 8A0043A0 */   sb        $v1, 0x8A($v0)
     /* 3387D4 00438654 2D204002 */  daddu      $a0, $s2, $zero
   .L00438658:
@@ -90,7 +90,7 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 338844 004386C4 44000010 */  b          .L004387D8
     /* 338848 004386C8 1C006292 */   lbu       $v0, 0x1C($s3)
   .L004386CC:
-    /* 33884C 004386CC 4C07110C */  jal        func_00441D30
+    /* 33884C 004386CC 4C07110C */  jal        ComputePassengerIndexFromCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 338850 004386D0 1400658E */   lw        $a1, 0x14($s3)
     /* 338854 004386D4 2D884000 */  daddu      $s1, $v0, $zero
     /* 338858 004386D8 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -106,7 +106,7 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 338880 00438700 00000000 */   nop
     /* 338884 00438704 B404428C */  lw         $v0, 0x4B4($v0)
     /* 338888 00438708 C0020524 */  addiu      $a1, $zero, 0x2C0
-    /* 33888C 0043870C 0C7F110C */  jal        func_0045FC30
+    /* 33888C 0043870C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 338890 00438710 04004424 */   addiu     $a0, $v0, 0x4
     /* 338894 00438714 2F004014 */  bnez       $v0, .L004387D4
     /* 338898 00438718 00000000 */   nop
@@ -115,7 +115,7 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 3388A4 00438724 21100202 */  addu       $v0, $s0, $v0
     /* 3388A8 00438728 6C04428C */  lw         $v0, 0x46C($v0)
     /* 3388AC 0043872C B404428C */  lw         $v0, 0x4B4($v0)
-    /* 3388B0 00438730 0C7F110C */  jal        func_0045FC30
+    /* 3388B0 00438730 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3388B4 00438734 04004424 */   addiu     $a0, $v0, 0x4
     /* 3388B8 00438738 26004014 */  bnez       $v0, .L004387D4
     /* 3388BC 0043873C 00000000 */   nop
@@ -124,7 +124,7 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 3388C8 00438748 21100202 */  addu       $v0, $s0, $v0
     /* 3388CC 0043874C 6C04428C */  lw         $v0, 0x46C($v0)
     /* 3388D0 00438750 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 3388D4 00438754 0C7F110C */  jal        func_0045FC30
+    /* 3388D4 00438754 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3388D8 00438758 04004424 */   addiu     $a0, $v0, 0x4
     /* 3388DC 0043875C 1D004014 */  bnez       $v0, .L004387D4
     /* 3388E0 00438760 00000000 */   nop
@@ -133,7 +133,7 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 3388EC 0043876C 21100202 */  addu       $v0, $s0, $v0
     /* 3388F0 00438770 6C04428C */  lw         $v0, 0x46C($v0)
     /* 3388F4 00438774 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 3388F8 00438778 0C7F110C */  jal        func_0045FC30
+    /* 3388F8 00438778 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3388FC 0043877C 04004424 */   addiu     $a0, $v0, 0x4
     /* 338900 00438780 14004014 */  bnez       $v0, .L004387D4
     /* 338904 00438784 00000000 */   nop
@@ -199,14 +199,14 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 3389D8 00438858 2D204002 */   daddu     $a0, $s2, $zero
   .L0043885C:
     /* 3389DC 0043885C 1000648E */  lw         $a0, 0x10($s3)
-    /* 3389E0 00438860 98AB050C */  jal        func_0016AE60
+    /* 3389E0 00438860 98AB050C */  jal        AddPassenger__8CVehicleFP4CPed
     /* 3389E4 00438864 2D284002 */   daddu     $a1, $s2, $zero
     /* 3389E8 00438868 2D204002 */  daddu      $a0, $s2, $zero
   .L0043886C:
     /* 3389EC 0043886C A477060C */  jal        func_0019DE90
     /* 3389F0 00438870 00000000 */   nop
     /* 3389F4 00438874 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3389F8 00438878 744A060C */  jal        func_001929D0
+    /* 3389F8 00438878 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 3389FC 0043887C 2D280000 */   daddu     $a1, $zero, $zero
     /* 338A00 00438880 0000598E */  lw         $t9, 0x0($s2)
     /* 338A04 00438884 6400398F */  lw         $t9, 0x64($t9)
@@ -227,12 +227,12 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 338A40 004388C0 000082A4 */  sh         $v0, 0x0($a0)
   .L004388C4:
     /* 338A44 004388C4 2D204002 */  daddu      $a0, $s2, $zero
-    /* 338A48 004388C8 F87D060C */  jal        func_0019F7E0
+    /* 338A48 004388C8 F87D060C */  jal        SetPedState__4CPedF9ePedState
     /* 338A4C 004388CC 32000524 */   addiu     $a1, $zero, 0x32
     /* 338A50 004388D0 1D006592 */  lbu        $a1, 0x1D($s3)
     /* 338A54 004388D4 0300A010 */  beqz       $a1, .L004388E4
     /* 338A58 004388D8 00000000 */   nop
-    /* 338A5C 004388DC 60DB050C */  jal        func_00176D80
+    /* 338A5C 004388DC 60DB050C */  jal        ClearGettingInFlags__8CVehicleFUc
     /* 338A60 004388E0 1000648E */   lw        $a0, 0x10($s3)
   .L004388E4:
     /* 338A64 004388E4 1E006492 */  lbu        $a0, 0x1E($s3)
@@ -272,7 +272,7 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 338AE0 00438960 2D204002 */   daddu     $a0, $s2, $zero
     /* 338AE4 00438964 1000648E */  lw         $a0, 0x10($s3)
     /* 338AE8 00438968 2D284002 */  daddu      $a1, $s2, $zero
-    /* 338AEC 0043896C 5009110C */  jal        func_00442540
+    /* 338AEC 0043896C 5009110C */  jal        AddInCarAnim__13CCarEnterExitFRC8CVehicleP4CPedb
     /* 338AF0 00438970 2D300000 */   daddu     $a2, $zero, $zero
     /* 338AF4 00438974 1C006292 */  lbu        $v0, 0x1C($s3)
     /* 338AF8 00438978 07004014 */  bnez       $v0, .L00438998
@@ -284,14 +284,14 @@ glabel ProcessPed__33CTaskSimpleCarSetPedInAsPassengerFP4CPed
     /* 338B10 00438990 2D380000 */   daddu     $a3, $zero, $zero
     /* 338B14 00438994 60000424 */  addiu      $a0, $zero, 0x60
   .L00438998:
-    /* 338B18 00438998 A4F20F0C */  jal        func_003FCA90
+    /* 338B18 00438998 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 338B1C 0043899C 00000000 */   nop
     /* 338B20 004389A0 06004010 */  beqz       $v0, .L004389BC
     /* 338B24 004389A4 00000000 */   nop
     /* 338B28 004389A8 1000658E */  lw         $a1, 0x10($s3)
     /* 338B2C 004389AC 2D204000 */  daddu      $a0, $v0, $zero
     /* 338B30 004389B0 1800668E */  lw         $a2, 0x18($s3)
-    /* 338B34 004389B4 98BB100C */  jal        func_0042EE60
+    /* 338B34 004389B4 98BB100C */  jal        __ct__19CTaskSimpleCarDriveFP8CVehicleP28CTaskUtilityLineUpPedWithCarb
     /* 338B38 004389B8 2D380000 */   daddu     $a3, $zero, $zero
   .L004389BC:
     /* 338B3C 004389BC B404438E */  lw         $v1, 0x4B4($s2)

@@ -127,7 +127,7 @@ glabel func_00430990
     /* 330CB8 00430B38 2D984000 */  daddu      $s3, $v0, $zero
     /* 330CBC 00430B3C 0800428E */  lw         $v0, 0x8($s2)
     /* 330CC0 00430B40 2D286002 */  daddu      $a1, $s3, $zero
-    /* 330CC4 00430B44 9489050C */  jal        func_00162650
+    /* 330CC4 00430B44 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 330CC8 00430B48 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 330CCC 00430B4C 03004010 */  beqz       $v0, .L00430B5C
     /* 330CD0 00430B50 00000000 */   nop
@@ -143,7 +143,7 @@ glabel func_00430990
     /* 330CF4 00430B74 2DA00000 */   daddu     $s4, $zero, $zero
   .L00430B78:
     /* 330CF8 00430B78 0800448E */  lw         $a0, 0x8($s2)
-    /* 330CFC 00430B7C 78FB050C */  jal        func_0017EDE0
+    /* 330CFC 00430B7C 78FB050C */  jal        CanPedLeanOut__8CVehicleCFP4CPed
     /* 330D00 00430B80 2D282002 */   daddu     $a1, $s1, $zero
     /* 330D04 00430B84 02004014 */  bnez       $v0, .L00430B90
     /* 330D08 00430B88 00000000 */   nop
@@ -296,7 +296,7 @@ glabel func_00430990
     /* 330F20 00430DA0 6500053C */  lui        $a1, %hi(D_00651248)
     /* 330F24 00430DA4 07130046 */  neg.s      $f12, $f2
     /* 330F28 00430DA8 4812A524 */  addiu      $a1, $a1, %lo(D_00651248)
-    /* 330F2C 00430DAC 2C5D0E0C */  jal        func_003974B0
+    /* 330F2C 00430DAC 2C5D0E0C */  jal        RtQuatRotate
     /* 330F30 00430DB0 01000624 */   addiu     $a2, $zero, 0x1
     /* 330F34 00430DB4 A9042592 */  lbu        $a1, 0x4A9($s1)
     /* 330F38 00430DB8 BFFF0324 */  addiu      $v1, $zero, -0x41

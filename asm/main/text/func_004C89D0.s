@@ -160,7 +160,7 @@ glabel func_004C89D0
     /* 3C8D60 004C8BE0 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3C8D64 004C8BE4 03000624 */   addiu     $a2, $zero, 0x3
     /* 3C8D68 004C8BE8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3C8D6C 004C8BEC 744A060C */  jal        func_001929D0
+    /* 3C8D6C 004C8BEC 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 3C8D70 004C8BF0 01000524 */   addiu     $a1, $zero, 0x1
     /* 3C8D74 004C8BF4 0000198E */  lw         $t9, 0x0($s0)
     /* 3C8D78 004C8BF8 6400398F */  lw         $t9, 0x64($t9)
@@ -225,7 +225,7 @@ glabel func_004C89D0
     /* 3C8E50 004C8CD0 05008314 */  bne        $a0, $v1, .L004C8CE8
     /* 3C8E54 004C8CD4 00000000 */   nop
   .L004C8CD8:
-    /* 3C8E58 004C8CD8 44630B0C */  jal        func_002D8D10
+    /* 3C8E58 004C8CD8 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 3C8E5C 004C8CDC 01000424 */   addiu     $a0, $zero, 0x1
     /* 3C8E60 004C8CE0 2C00238E */  lw         $v1, 0x2C($s1)
     /* 3C8E64 004C8CE4 200060E4 */  swc1       $f0, 0x20($v1)

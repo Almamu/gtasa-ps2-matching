@@ -21,9 +21,9 @@ glabel func_003EE270
     /* 2EE410 003EE290 B8E74224 */  addiu      $v0, $v0, %lo(D_0065E7B8)
     /* 2EE414 003EE294 06002012 */  beqz       $s1, .L003EE2B0
     /* 2EE418 003EE298 000022AE */   sw        $v0, 0x0($s1)
-    /* 2EE41C 003EE29C 6600023C */  lui        $v0, %hi(D_0065E7C8)
+    /* 2EE41C 003EE29C 6600023C */  lui        $v0, %hi(__vt__11CEventGroup)
     /* 2EE420 003EE2A0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2EE424 003EE2A4 C8E74224 */  addiu      $v0, $v0, %lo(D_0065E7C8)
+    /* 2EE424 003EE2A4 C8E74224 */  addiu      $v0, $v0, %lo(__vt__11CEventGroup)
     /* 2EE428 003EE2A8 D4B50F0C */  jal        func_003ED750
     /* 2EE42C 003EE2AC 000022AE */   sw        $v0, 0x0($s1)
   .L003EE2B0:

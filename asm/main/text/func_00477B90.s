@@ -19,7 +19,7 @@ glabel func_00477B90
     /* 377D28 00477BA8 2D804000 */  daddu      $s0, $v0, $zero
     /* 377D2C 00477BAC 10000012 */  beqz       $s0, .L00477BF0
     /* 377D30 00477BB0 28000424 */   addiu     $a0, $zero, 0x28
-    /* 377D34 00477BB4 A4F20F0C */  jal        func_003FCA90
+    /* 377D34 00477BB4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 377D38 00477BB8 0C0030AE */   sw        $s0, 0xC($s1)
     /* 377D3C 00477BBC 0A004010 */  beqz       $v0, .L00477BE8
     /* 377D40 00477BC0 6500013C */   lui       $at, %hi(D_00651310)
@@ -30,7 +30,7 @@ glabel func_00477B90
     /* 377D54 00477BD4 2D204000 */  daddu      $a0, $v0, $zero
     /* 377D58 00477BD8 06000524 */  addiu      $a1, $zero, 0x6
     /* 377D5C 00477BDC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 377D60 00477BE0 EC41110C */  jal        func_004507B0
+    /* 377D60 00477BE0 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 377D64 00477BE4 2D400000 */   daddu     $t0, $zero, $zero
   .L00477BE8:
     /* 377D68 00477BE8 03000010 */  b          .L00477BF8

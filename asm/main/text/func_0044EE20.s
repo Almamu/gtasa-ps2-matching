@@ -15,12 +15,12 @@ glabel func_0044EE20
     /* 34EFA8 0044EE28 1000B17F */  sq         $s1, 0x10($sp)
     /* 34EFAC 0044EE2C 0000B07F */  sq         $s0, 0x0($sp)
     /* 34EFB0 0044EE30 2D808000 */  daddu      $s0, $a0, $zero
-    /* 34EFB4 0044EE34 A4F20F0C */  jal        func_003FCA90
+    /* 34EFB4 0044EE34 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34EFB8 0044EE38 10000424 */   addiu     $a0, $zero, 0x10
     /* 34EFBC 0044EE3C 08004010 */  beqz       $v0, .L0044EE60
     /* 34EFC0 0044EE40 2D884000 */   daddu     $s1, $v0, $zero
     /* 34EFC4 0044EE44 0C00108E */  lw         $s0, 0xC($s0)
-    /* 34EFC8 0044EE48 D4F20F0C */  jal        func_003FCB50
+    /* 34EFC8 0044EE48 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 34EFCC 0044EE4C 2D202002 */   daddu     $a0, $s1, $zero
     /* 34EFD0 0044EE50 6600023C */  lui        $v0, %hi(D_00660DD0)
     /* 34EFD4 0044EE54 D00D4224 */  addiu      $v0, $v0, %lo(D_00660DD0)

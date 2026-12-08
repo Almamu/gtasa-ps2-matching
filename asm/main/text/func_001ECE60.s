@@ -1027,7 +1027,7 @@ glabel func_001ECE60
     /* EDD50 001EDBD0 0408638C */  lw         $v1, 0x804($v1)
     /* EDD54 001EDBD4 04006010 */  beqz       $v1, .L001EDBE8
     /* EDD58 001EDBD8 014B6426 */   addiu     $a0, $s3, 0x4B01
-    /* EDD5C 001EDBDC 4C060B0C */  jal        func_002C1930
+    /* EDD5C 001EDBDC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* EDD60 001EDBE0 00000000 */   nop
     /* EDD64 001EDBE4 00000000 */  nop
   .L001EDBE8:

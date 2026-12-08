@@ -29,7 +29,7 @@ glabel func_008923A0
     /* 4A5C 008923DC FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 4A60 008923E0 0F00A310 */  beq        $a1, $v1, .L00892420
     /* 4A64 008923E4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 4A68 008923E8 86790E0C */  jal        func_0039E618
+    /* 4A68 008923E8 86790E0C */  jal        RpHAnimIDGetIndex
     /* 4A6C 008923EC 00000000 */   nop
     /* 4A70 008923F0 FF004430 */  andi       $a0, $v0, 0xFF
     /* 4A74 008923F4 FF000324 */  addiu      $v1, $zero, 0xFF

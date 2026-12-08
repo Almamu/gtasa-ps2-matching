@@ -22,14 +22,14 @@ glabel func_004506D0
     /* 350874 004506F4 27000010 */  b          .L00450794
     /* 350878 004506F8 01000224 */   addiu     $v0, $zero, 0x1
   .L004506FC:
-    /* 35087C 004506FC A874060C */  jal        func_0019D2A0
+    /* 35087C 004506FC A874060C */  jal        RestoreHeadingRate__4CPedFv
     /* 350880 00450700 2D200002 */   daddu     $a0, $s0, $zero
     /* 350884 00450704 A00501C6 */  lwc1       $f1, 0x5A0($s0)
     /* 350888 00450708 2D200002 */  daddu      $a0, $s0, $zero
     /* 35088C 0045070C 0C0020C6 */  lwc1       $f0, 0xC($s1)
     /* 350890 00450710 01000524 */  addiu      $a1, $zero, 0x1
     /* 350894 00450714 02000146 */  mul.s      $f0, $f0, $f1
-    /* 350898 00450718 744A060C */  jal        func_001929D0
+    /* 350898 00450718 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 35089C 0045071C A00500E6 */   swc1      $f0, 0x5A0($s0)
     /* 3508A0 00450720 0000198E */  lw         $t9, 0x0($s0)
     /* 3508A4 00450724 6400398F */  lw         $t9, 0x64($t9)
@@ -50,7 +50,7 @@ glabel func_004506D0
     /* 3508E0 00450760 2D202002 */   daddu     $a0, $s1, $zero
     /* 3508E4 00450764 980500C6 */  lwc1       $f0, 0x598($s0)
     /* 3508E8 00450768 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3508EC 0045076C A874060C */  jal        func_0019D2A0
+    /* 3508EC 0045076C A874060C */  jal        RestoreHeadingRate__4CPedFv
     /* 3508F0 00450770 9C0500E6 */   swc1      $f0, 0x59C($s0)
     /* 3508F4 00450774 2D202002 */  daddu      $a0, $s1, $zero
     /* 3508F8 00450778 F840110C */  jal        QuitIK__25CTaskSimpleAchieveHeadingFP4CPed

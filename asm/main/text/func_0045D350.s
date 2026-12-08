@@ -40,7 +40,7 @@ glabel func_0045D350
   .L0045D3BC:
     /* 35D53C 0045D3BC 20000424 */  addiu      $a0, $zero, 0x20
   .L0045D3C0:
-    /* 35D540 0045D3C0 A4F20F0C */  jal        func_003FCA90
+    /* 35D540 0045D3C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35D544 0045D3C4 00000000 */   nop
     /* 35D548 0045D3C8 62004010 */  beqz       $v0, .L0045D554
     /* 35D54C 0045D3CC 00000000 */   nop
@@ -63,7 +63,7 @@ glabel func_0045D350
     /* 35D58C 0045D40C 2D400000 */  daddu      $t0, $zero, $zero
     /* 35D590 0045D410 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 35D594 0045D414 2D480000 */   daddu     $t1, $zero, $zero
-    /* 35D598 0045D418 A4F20F0C */  jal        func_003FCA90
+    /* 35D598 0045D418 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35D59C 0045D41C 20000424 */   addiu     $a0, $zero, 0x20
     /* 35D5A0 0045D420 0E004010 */  beqz       $v0, .L0045D45C
     /* 35D5A4 0045D424 2D804000 */   daddu     $s0, $v0, $zero
@@ -75,10 +75,10 @@ glabel func_0045D350
     /* 35D5BC 0045D43C 87000624 */  addiu      $a2, $zero, 0x87
     /* 35D5C0 0045D440 A5010724 */  addiu      $a3, $zero, 0x1A5
     /* 35D5C4 0045D444 980A0825 */  addiu      $t0, $t0, %lo(D_00650A98)
-    /* 35D5C8 0045D448 84F40F0C */  jal        func_003FD210
+    /* 35D5C8 0045D448 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 35D5CC 0045D44C 2D480000 */   daddu     $t1, $zero, $zero
-    /* 35D5D0 0045D450 6600023C */  lui        $v0, %hi(D_0065CC50)
-    /* 35D5D4 0045D454 50CC4224 */  addiu      $v0, $v0, %lo(D_0065CC50)
+    /* 35D5D0 0045D450 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleScratchHead)
+    /* 35D5D4 0045D454 50CC4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleScratchHead)
     /* 35D5D8 0045D458 000002AE */  sw         $v0, 0x0($s0)
   .L0045D45C:
     /* 35D5DC 0045D45C 3D000010 */  b          .L0045D554
@@ -87,7 +87,7 @@ glabel func_0045D350
     /* 35D5E4 0045D464 1800228E */  lw         $v0, 0x18($s1)
     /* 35D5E8 0045D468 27004010 */  beqz       $v0, .L0045D508
     /* 35D5EC 0045D46C 28000424 */   addiu     $a0, $zero, 0x28
-    /* 35D5F0 0045D470 A4F20F0C */  jal        func_003FCA90
+    /* 35D5F0 0045D470 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35D5F4 0045D474 58000424 */   addiu     $a0, $zero, 0x58
     /* 35D5F8 0045D478 0E004010 */  beqz       $v0, .L0045D4B4
     /* 35D5FC 0045D47C 00000000 */   nop
@@ -106,9 +106,9 @@ glabel func_0045D350
     /* 35D630 0045D4B0 2D480001 */   daddu     $t1, $t0, $zero
   .L0045D4B4:
     /* 35D634 0045D4B4 6600033C */  lui        $v1, %hi(D_00662028)
-    /* 35D638 0045D4B8 6600043C */  lui        $a0, %hi(D_0065C4A8)
+    /* 35D638 0045D4B8 6600043C */  lui        $a0, %hi(__vt__24CEntitySeekPosCalculator)
     /* 35D63C 0045D4BC 28206324 */  addiu      $v1, $v1, %lo(D_00662028)
-    /* 35D640 0045D4C0 A8C48424 */  addiu      $a0, $a0, %lo(D_0065C4A8)
+    /* 35D640 0045D4C0 A8C48424 */  addiu      $a0, $a0, %lo(__vt__24CEntitySeekPosCalculator)
     /* 35D644 0045D4C4 3000A3AF */  sw         $v1, 0x30($sp)
     /* 35D648 0045D4C8 0C0022C6 */  lwc1       $f2, 0xC($s1)
     /* 35D64C 0045D4CC 3400A327 */  addiu      $v1, $sp, 0x34
@@ -127,7 +127,7 @@ glabel func_0045D350
     /* 35D680 0045D500 3000A4AF */   sw        $a0, 0x30($sp)
     /* 35D684 0045D504 28000424 */  addiu      $a0, $zero, 0x28
   .L0045D508:
-    /* 35D688 0045D508 A4F20F0C */  jal        func_003FCA90
+    /* 35D688 0045D508 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35D68C 0045D50C 00000000 */   nop
     /* 35D690 0045D510 10004010 */  beqz       $v0, .L0045D554
     /* 35D694 0045D514 00000000 */   nop
@@ -139,7 +139,7 @@ glabel func_0045D350
     /* 35D6AC 0045D52C 2D380000 */  daddu      $a3, $zero, $zero
     /* 35D6B0 0045D530 6500013C */  lui        $at, %hi(D_00651310)
     /* 35D6B4 0045D534 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
-    /* 35D6B8 0045D538 EC41110C */  jal        func_004507B0
+    /* 35D6B8 0045D538 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 35D6BC 0045D53C 2D400000 */   daddu     $t0, $zero, $zero
     /* 35D6C0 0045D540 04000010 */  b          .L0045D554
     /* 35D6C4 0045D544 00000000 */   nop

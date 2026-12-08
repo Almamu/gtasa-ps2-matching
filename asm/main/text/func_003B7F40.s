@@ -468,7 +468,7 @@ glabel func_003B7F40
     /* 2B8768 003B85E8 2D282002 */  daddu      $a1, $s1, $zero
     /* 2B876C 003B85EC DC4F0F0C */  jal        AddItem__6List_cFP10ListItem_c
     /* 2B8770 003B85F0 E05E8424 */   addiu     $a0, $a0, %lo(D_00835EE0)
-    /* 2B8774 003B85F4 14F8090C */  jal        func_0027E050
+    /* 2B8774 003B85F4 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 2B8778 003B85F8 0800248E */   lw        $a0, 0x8($s1)
     /* 2B877C 003B85FC 0800248E */  lw         $a0, 0x8($s1)
     /* 2B8780 003B8600 05008010 */  beqz       $a0, .L003B8618

@@ -64,7 +64,7 @@ glabel func_004AA900
     /* 3AAB2C 004AA9AC 00608044 */  mtc1       $zero, $f12
     /* 3AAB30 004AA9B0 00000000 */  nop
     /* 3AAB34 004AA9B4 46630046 */  mov.s      $f13, $f12
-    /* 3AAB38 004AA9B8 AC96120C */  jal        func_004A5AB0
+    /* 3AAB38 004AA9B8 AC96120C */  jal        IsPtInside__10Interior_cFP5RwV3dfff
     /* 3AAB3C 004AA9BC 86630046 */   mov.s     $f14, $f12
     /* 3AAB40 004AA9C0 05004010 */  beqz       $v0, .L004AA9D8
     /* 3AAB44 004AA9C4 00000000 */   nop

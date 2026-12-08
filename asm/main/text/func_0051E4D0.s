@@ -45,7 +45,7 @@ glabel func_0051E4D0
     /* 41E6C8 0051E548 B4168393 */  lbu        $v1, %gp_rel(bGangWarsActive__9CGangWars)($gp)
     /* 41E6CC 0051E54C 02046010 */  beqz       $v1, .L0051F558
     /* 41E6D0 0051E550 00000000 */   nop
-    /* 41E6D4 0051E554 58870A0C */  jal        func_002A1D60
+    /* 41E6D4 0051E554 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 41E6D8 0051E558 00000000 */   nop
     /* 41E6DC 0051E55C FE034014 */  bnez       $v0, .L0051F558
     /* 41E6E0 0051E560 00000000 */   nop

@@ -134,9 +134,9 @@ glabel func_004639B0
     /* 363CF0 00463B70 3C170200 */  dsll32     $v0, $v0, 28
     /* 363CF4 00463B74 FE170200 */  dsrl32     $v0, $v0, 31
     /* 363CF8 00463B78 05004014 */  bnez       $v0, .L00463B90
-    /* 363CFC 00463B7C 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 363CFC 00463B7C 7000043C */   lui       $a0, %hi(TheCamera)
     /* 363D00 00463B80 B481080C */  jal        Using1stPersonWeaponMode__7CCameraFv
-    /* 363D04 00463B84 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 363D04 00463B84 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 363D08 00463B88 3D004010 */  beqz       $v0, .L00463C80
     /* 363D0C 00463B8C 00000000 */   nop
   .L00463B90:
@@ -193,9 +193,9 @@ glabel func_004639B0
     /* 363DCC 00463C4C 0C006210 */  beq        $v1, $v0, .L00463C80
     /* 363DD0 00463C50 00000000 */   nop
   .L00463C54:
-    /* 363DD4 00463C54 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 363DD4 00463C54 7000043C */  lui        $a0, %hi(TheCamera)
     /* 363DD8 00463C58 D069080C */  jal        ClearPlayerWeaponMode__7CCameraFv
-    /* 363DDC 00463C5C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 363DDC 00463C5C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 363DE0 00463C60 BCFD040C */  jal        ClearCrossHair__14CWeaponEffectsFi
     /* 363DE4 00463C64 D805648E */   lw        $a0, 0x5D8($s3)
     /* 363DE8 00463C68 5C07648E */  lw         $a0, 0x75C($s3)

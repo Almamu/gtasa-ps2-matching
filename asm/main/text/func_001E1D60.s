@@ -403,9 +403,9 @@ glabel func_001E1D60
     /* E24B4 001E2334 E400A0C7 */  lwc1       $f0, 0xE4($sp)
     /* E24B8 001E2338 480020E6 */  swc1       $f0, 0x48($s1)
     /* E24BC 001E233C E800A0C7 */  lwc1       $f0, 0xE8($sp)
-    /* E24C0 001E2340 806A050C */  jal        func_0015AA00
+    /* E24C0 001E2340 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* E24C4 001E2344 4C0020E6 */   swc1      $f0, 0x4C($s1)
-    /* E24C8 001E2348 E4F7090C */  jal        func_0027DF90
+    /* E24C8 001E2348 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* E24CC 001E234C 2D202002 */   daddu     $a0, $s1, $zero
     /* E24D0 001E2350 0B020224 */  addiu      $v0, $zero, 0x20B
     /* E24D4 001E2354 38000212 */  beq        $s0, $v0, .L001E2438

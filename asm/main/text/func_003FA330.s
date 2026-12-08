@@ -32,7 +32,7 @@ glabel func_003FA330
     /* 2FA4F8 003FA378 33000010 */  b          .L003FA448
     /* 2FA4FC 003FA37C 240000AE */   sw        $zero, 0x24($s0)
   .L003FA380:
-    /* 2FA500 003FA380 A4F20F0C */  jal        func_003FCA90
+    /* 2FA500 003FA380 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA504 003FA384 40000424 */   addiu     $a0, $zero, 0x40
     /* 2FA508 003FA388 2D884000 */  daddu      $s1, $v0, $zero
     /* 2FA50C 003FA38C 10002012 */  beqz       $s1, .L003FA3D0
@@ -49,14 +49,14 @@ glabel func_003FA330
     /* 2FA538 003FA3B8 A01E288C */  lw         $t0, %lo(D_00651EA0)($at)
     /* 2FA53C 003FA3BC 6500013C */  lui        $at, %hi(D_00651EA8)
     /* 2FA540 003FA3C0 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* 2FA544 003FA3C4 38BD130C */  jal        func_004EF4E0
+    /* 2FA544 003FA3C4 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 2FA548 003FA3C8 2D300000 */   daddu     $a2, $zero, $zero
     /* 2FA54C 003FA3CC 2D884000 */  daddu      $s1, $v0, $zero
   .L003FA3D0:
     /* 2FA550 003FA3D0 1D000010 */  b          .L003FA448
     /* 2FA554 003FA3D4 240011AE */   sw        $s1, 0x24($s0)
   .L003FA3D8:
-    /* 2FA558 003FA3D8 A4F20F0C */  jal        func_003FCA90
+    /* 2FA558 003FA3D8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA55C 003FA3DC 38000424 */   addiu     $a0, $zero, 0x38
     /* 2FA560 003FA3E0 2D884000 */  daddu      $s1, $v0, $zero
     /* 2FA564 003FA3E4 0C002012 */  beqz       $s1, .L003FA418
@@ -69,20 +69,20 @@ glabel func_003FA330
     /* 2FA580 003FA400 2D380000 */  daddu      $a3, $zero, $zero
     /* 2FA584 003FA404 2D400000 */  daddu      $t0, $zero, $zero
     /* 2FA588 003FA408 2D480000 */  daddu      $t1, $zero, $zero
-    /* 2FA58C 003FA40C 4429100C */  jal        func_0040A510
+    /* 2FA58C 003FA40C 4429100C */  jal        __ct__25CTaskComplexKillPedOnFootFP4CPediUiUiUii
     /* 2FA590 003FA410 01000A24 */   addiu     $t2, $zero, 0x1
     /* 2FA594 003FA414 2D884000 */  daddu      $s1, $v0, $zero
   .L003FA418:
     /* 2FA598 003FA418 0B000010 */  b          .L003FA448
     /* 2FA59C 003FA41C 240011AE */   sw        $s1, 0x24($s0)
   .L003FA420:
-    /* 2FA5A0 003FA420 A4F20F0C */  jal        func_003FCA90
+    /* 2FA5A0 003FA420 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA5A4 003FA424 28000424 */   addiu     $a0, $zero, 0x28
     /* 2FA5A8 003FA428 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA5AC 003FA42C 05008010 */  beqz       $a0, .L003FA444
     /* 2FA5B0 003FA430 2D280000 */   daddu     $a1, $zero, $zero
     /* 2FA5B4 003FA434 FFE00634 */  ori        $a2, $zero, 0xE0FF
-    /* 2FA5B8 003FA438 CCD3110C */  jal        func_00474F30
+    /* 2FA5B8 003FA438 CCD3110C */  jal        __ct__15CTaskSimpleDuckFUcUss
     /* 2FA5BC 003FA43C FFFF0724 */   addiu     $a3, $zero, -0x1
     /* 2FA5C0 003FA440 2D204000 */  daddu      $a0, $v0, $zero
   .L003FA444:

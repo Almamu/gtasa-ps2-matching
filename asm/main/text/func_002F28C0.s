@@ -102,9 +102,9 @@ glabel func_002F28C0
     /* 1F2B9C 002F2A1C 000040E4 */  swc1       $f0, 0x0($v0)
     /* 1F2BA0 002F2A20 1C0040C6 */  lwc1       $f0, 0x1C($s2)
     /* 1F2BA4 002F2A24 F801A227 */  addiu      $v0, $sp, 0x1F8
-    /* 1F2BA8 002F2A28 DC3A040C */  jal        func_0010EB70
+    /* 1F2BA8 002F2A28 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 1F2BAC 002F2A2C 000040E4 */   swc1      $f0, 0x0($v0)
-    /* 1F2BB0 002F2A30 543B040C */  jal        func_0010ED50
+    /* 1F2BB0 002F2A30 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 1F2BB4 002F2A34 6001A427 */   addiu     $a0, $sp, 0x160
     /* 1F2BB8 002F2A38 2C01A227 */  addiu      $v0, $sp, 0x12C
     /* 1F2BBC 002F2A3C 2001A427 */  addiu      $a0, $sp, 0x120
@@ -113,7 +113,7 @@ glabel func_002F28C0
     /* 1F2BC8 002F2A48 000040AC */  sw         $zero, 0x0($v0)
     /* 1F2BCC 002F2A4C 6C01A227 */  addiu      $v0, $sp, 0x16C
     /* 1F2BD0 002F2A50 0000458C */  lw         $a1, 0x0($v0)
-    /* 1F2BD4 002F2A54 043B040C */  jal        func_0010EC10
+    /* 1F2BD4 002F2A54 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 1F2BD8 002F2A58 2D300000 */   daddu     $a2, $zero, $zero
     /* 1F2BDC 002F2A5C EC00A227 */  addiu      $v0, $sp, 0xEC
     /* 1F2BE0 002F2A60 E000A427 */  addiu      $a0, $sp, 0xE0
@@ -254,7 +254,7 @@ glabel func_002F28C0
     /* 1F2DF4 002F2C74 200000E6 */  swc1       $f0, 0x20($s0)
     /* 1F2DF8 002F2C78 2000A0C6 */  lwc1       $f0, 0x20($s5)
     /* 1F2DFC 002F2C7C 02000146 */  mul.s      $f0, $f0, $f1
-    /* 1F2E00 002F2C80 543B040C */  jal        func_0010ED50
+    /* 1F2E00 002F2C80 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 1F2E04 002F2C84 2000A0E6 */   swc1      $f0, 0x20($s5)
     /* 1F2E08 002F2C88 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 1F2E0C 002F2C8C 2D206002 */   daddu     $a0, $s3, $zero
@@ -305,7 +305,7 @@ glabel func_002F28C0
     /* 1F2EC0 002F2D40 A000A28F */  lw         $v0, 0xA0($sp)
     /* 1F2EC4 002F2D44 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1F2EC8 002F2D48 02000146 */  mul.s      $f0, $f0, $f1
-    /* 1F2ECC 002F2D4C 543B040C */  jal        func_0010ED50
+    /* 1F2ECC 002F2D4C 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 1F2ED0 002F2D50 000040E4 */   swc1      $f0, 0x0($v0)
     /* 1F2ED4 002F2D54 5CFE0C0C */  jal        RwFrameUpdateObjects
     /* 1F2ED8 002F2D58 2D206002 */   daddu     $a0, $s3, $zero

@@ -151,7 +151,7 @@ glabel func_0018AB80
     /* 8AECC 0018AD4C 06000012 */  beqz       $s0, .L0018AD68
     /* 8AED0 0018AD50 FFFF4532 */   andi      $a1, $s2, 0xFFFF
     /* 8AED4 0018AD54 2D200002 */  daddu      $a0, $s0, $zero
-    /* 8AED8 0018AD58 D0C2060C */  jal        func_001B0B40
+    /* 8AED8 0018AD58 D0C2060C */  jal        __ct__7CObjectFib
     /* 8AEDC 0018AD5C 01000624 */   addiu     $a2, $zero, 0x1
     /* 8AEE0 0018AD60 2D804000 */  daddu      $s0, $v0, $zero
     /* 8AEE4 0018AD64 00000000 */  nop
@@ -186,7 +186,7 @@ glabel func_0018AB80
     /* 8AF48 0018ADC8 1400048E */  lw         $a0, 0x14($s0)
     /* 8AF4C 0018ADCC 06008010 */  beqz       $a0, .L0018ADE8
     /* 8AF50 0018ADD0 10004524 */   addiu     $a1, $v0, 0x10
-    /* 8AF54 0018ADD4 603B040C */  jal        func_0010ED80
+    /* 8AF54 0018ADD4 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 8AF58 0018ADD8 00000000 */   nop
     /* 8AF5C 0018ADDC 04000010 */  b          .L0018ADF0
     /* 8AF60 0018ADE0 00000000 */   nop
@@ -216,7 +216,7 @@ glabel func_0018AB80
     /* 8AFB8 0018AE38 0100A524 */  addiu      $a1, $a1, 0x1
     /* 8AFBC 0018AE3C 21106200 */  addu       $v0, $v1, $v0
     /* 8AFC0 0018AE40 600385A7 */  sh         $a1, %gp_rel(nNoTempObjects__7CObject)($gp)
-    /* 8AFC4 0018AE44 E4F7090C */  jal        func_0027DF90
+    /* 8AFC4 0018AE44 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 8AFC8 0018AE48 4C0102AE */   sw        $v0, 0x14C($s0)
     /* 8AFCC 0018AE4C 2D100002 */  daddu      $v0, $s0, $zero
   .L0018AE50:

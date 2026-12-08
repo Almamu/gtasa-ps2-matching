@@ -29,7 +29,7 @@ glabel func_003FAD20
     /* 2FAEE0 003FAD60 01006330 */  andi       $v1, $v1, 0x1
     /* 2FAEE4 003FAD64 16006010 */  beqz       $v1, .L003FADC0
     /* 2FAEE8 003FAD68 00000000 */   nop
-    /* 2FAEEC 003FAD6C A4F20F0C */  jal        func_003FCA90
+    /* 2FAEEC 003FAD6C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FAEF0 003FAD70 34000424 */   addiu     $a0, $zero, 0x34
     /* 2FAEF4 003FAD74 07004010 */  beqz       $v0, .L003FAD94
     /* 2FAEF8 003FAD78 2D280002 */   daddu     $a1, $s0, $zero
@@ -37,7 +37,7 @@ glabel func_003FAD20
     /* 2FAF00 003FAD80 2D300000 */  daddu      $a2, $zero, $zero
     /* 2FAF04 003FAD84 2D380000 */  daddu      $a3, $zero, $zero
     /* 2FAF08 003FAD88 01000824 */  addiu      $t0, $zero, 0x1
-    /* 2FAF0C 003FAD8C 98B1100C */  jal        func_0042C660
+    /* 2FAF0C 003FAD8C 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 2FAF10 003FAD90 2D480000 */   daddu     $t1, $zero, $zero
   .L003FAD94:
     /* 2FAF14 003FAD94 240042AE */  sw         $v0, 0x24($s2)

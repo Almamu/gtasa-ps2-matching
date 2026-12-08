@@ -30,7 +30,7 @@ glabel func_004268C0
     /* 326A84 00426904 00000000 */   nop
     /* 326A88 00426908 06004010 */  beqz       $v0, .L00426924
     /* 326A8C 0042690C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 326A90 00426910 8405110C */  jal        func_00441610
+    /* 326A90 00426910 8405110C */  jal        IsPedHealthy__13CCarEnterExitFRC4CPed
     /* 326A94 00426914 2D202002 */   daddu     $a0, $s1, $zero
     /* 326A98 00426918 07004014 */  bnez       $v0, .L00426938
     /* 326A9C 0042691C 00000000 */   nop
@@ -38,7 +38,7 @@ glabel func_004268C0
     /* 326AA0 00426920 2D204002 */  daddu      $a0, $s2, $zero
   .L00426924:
     /* 326AA4 00426924 2D302002 */  daddu      $a2, $s1, $zero
-    /* 326AA8 00426928 EC9A100C */  jal        func_00426BB0
+    /* 326AA8 00426928 EC9A100C */  jal        CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 326AAC 0042692C 16050524 */   addiu     $a1, $zero, 0x516
     /* 326AB0 00426930 96000010 */  b          .L00426B8C
     /* 326AB4 00426934 5000BFDF */   ld        $ra, 0x50($sp)
@@ -52,7 +52,7 @@ glabel func_004268C0
     /* 326AD0 00426950 06004014 */  bnez       $v0, .L0042696C
     /* 326AD4 00426954 2D204002 */   daddu     $a0, $s2, $zero
     /* 326AD8 00426958 2D302002 */  daddu      $a2, $s1, $zero
-    /* 326ADC 0042695C EC9A100C */  jal        func_00426BB0
+    /* 326ADC 0042695C EC9A100C */  jal        CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 326AE0 00426960 16050524 */   addiu     $a1, $zero, 0x516
     /* 326AE4 00426964 88000010 */  b          .L00426B88
     /* 326AE8 00426968 00000000 */   nop
@@ -68,7 +68,7 @@ glabel func_004268C0
     /* 326B0C 0042698C 00000000 */   nop
     /* 326B10 00426990 2D204002 */  daddu      $a0, $s2, $zero
     /* 326B14 00426994 2D302002 */  daddu      $a2, $s1, $zero
-    /* 326B18 00426998 EC9A100C */  jal        func_00426BB0
+    /* 326B18 00426998 EC9A100C */  jal        CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 326B1C 0042699C 16050524 */   addiu     $a1, $zero, 0x516
     /* 326B20 004269A0 79000010 */  b          .L00426B88
     /* 326B24 004269A4 00000000 */   nop
@@ -112,13 +112,13 @@ glabel func_004268C0
   .L00426A38:
     /* 326BB8 00426A38 2D308002 */  daddu      $a2, $s4, $zero
     /* 326BBC 00426A3C 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 326BC0 00426A40 24950F0C */  jal        func_003E5490
+    /* 326BC0 00426A40 24950F0C */  jal        __ct__16CEventGroupEventFP4CPedP6CEvent
     /* 326BC4 00426A44 2D282002 */   daddu     $a1, $s1, $zero
     /* 326BC8 00426A48 30000426 */  addiu      $a0, $s0, 0x30
-    /* 326BCC 00426A4C BC3F120C */  jal        func_0048FEF0
+    /* 326BCC 00426A4C BC3F120C */  jal        AddEvent__21CPedGroupIntelligenceFR6CEvent
     /* 326BD0 00426A50 6000A527 */   addiu     $a1, $sp, 0x60
     /* 326BD4 00426A54 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 326BD8 00426A58 40950F0C */  jal        func_003E5500
+    /* 326BD8 00426A58 40950F0C */  jal        __dt__16CEventGroupEventFv
     /* 326BDC 00426A5C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00426A60:
     /* 326BE0 00426A60 A5042292 */  lbu        $v0, 0x4A5($s1)
@@ -131,13 +131,13 @@ glabel func_004268C0
     /* 326BFC 00426A7C 2D204002 */   daddu     $a0, $s2, $zero
     /* 326C00 00426A80 2D204002 */  daddu      $a0, $s2, $zero
     /* 326C04 00426A84 2D302002 */  daddu      $a2, $s1, $zero
-    /* 326C08 00426A88 EC9A100C */  jal        func_00426BB0
+    /* 326C08 00426A88 EC9A100C */  jal        CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 326C0C 00426A8C CF020524 */   addiu     $a1, $zero, 0x2CF
     /* 326C10 00426A90 04000010 */  b          .L00426AA4
     /* 326C14 00426A94 00000000 */   nop
   .L00426A98:
     /* 326C18 00426A98 2D302002 */  daddu      $a2, $s1, $zero
-    /* 326C1C 00426A9C EC9A100C */  jal        func_00426BB0
+    /* 326C1C 00426A9C EC9A100C */  jal        CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 326C20 00426AA0 C0020524 */   addiu     $a1, $zero, 0x2C0
   .L00426AA4:
     /* 326C24 00426AA4 38000010 */  b          .L00426B88
@@ -150,13 +150,13 @@ glabel func_004268C0
     /* 326C3C 00426ABC 2D204002 */   daddu     $a0, $s2, $zero
     /* 326C40 00426AC0 2D204002 */  daddu      $a0, $s2, $zero
     /* 326C44 00426AC4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 326C48 00426AC8 EC9A100C */  jal        func_00426BB0
+    /* 326C48 00426AC8 EC9A100C */  jal        CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 326C4C 00426ACC CB020524 */   addiu     $a1, $zero, 0x2CB
     /* 326C50 00426AD0 2D000010 */  b          .L00426B88
     /* 326C54 00426AD4 00000000 */   nop
   .L00426AD8:
     /* 326C58 00426AD8 20030524 */  addiu      $a1, $zero, 0x320
-    /* 326C5C 00426ADC EC9A100C */  jal        func_00426BB0
+    /* 326C5C 00426ADC EC9A100C */  jal        CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 326C60 00426AE0 2D302002 */   daddu     $a2, $s1, $zero
     /* 326C64 00426AE4 2D804000 */  daddu      $s0, $v0, $zero
     /* 326C68 00426AE8 26000012 */  beqz       $s0, .L00426B84

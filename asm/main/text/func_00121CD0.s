@@ -248,9 +248,9 @@ glabel func_00121CD0
   .L00122058:
     /* 221D8 00122058 05008010 */  beqz       $a0, .L00122070
     /* 221DC 0012205C 00000000 */   nop
-    /* 221E0 00122060 7001838F */  lw         $v1, %gp_rel(D_0066B360)($gp)
+    /* 221E0 00122060 7001838F */  lw         $v1, %gp_rel(ms_iProcessLineNumCrossings__10CCollision)($gp)
     /* 221E4 00122064 01006324 */  addiu      $v1, $v1, 0x1
-    /* 221E8 00122068 700183AF */  sw         $v1, %gp_rel(D_0066B360)($gp)
+    /* 221E8 00122068 700183AF */  sw         $v1, %gp_rel(ms_iProcessLineNumCrossings__10CCollision)($gp)
     /* 221EC 0012206C 00000000 */  nop
   .L00122070:
     /* 221F0 00122070 1000A426 */  addiu      $a0, $s5, 0x10
@@ -327,9 +327,9 @@ glabel func_00121CD0
   .L00122180:
     /* 22300 00122180 05008010 */  beqz       $a0, .L00122198
     /* 22304 00122184 00000000 */   nop
-    /* 22308 00122188 7001838F */  lw         $v1, %gp_rel(D_0066B360)($gp)
+    /* 22308 00122188 7001838F */  lw         $v1, %gp_rel(ms_iProcessLineNumCrossings__10CCollision)($gp)
     /* 2230C 0012218C 01006324 */  addiu      $v1, $v1, 0x1
-    /* 22310 00122190 700183AF */  sw         $v1, %gp_rel(D_0066B360)($gp)
+    /* 22310 00122190 700183AF */  sw         $v1, %gp_rel(ms_iProcessLineNumCrossings__10CCollision)($gp)
     /* 22314 00122194 00000000 */  nop
   .L00122198:
     /* 22318 00122198 9000BFDF */  ld         $ra, 0x90($sp)

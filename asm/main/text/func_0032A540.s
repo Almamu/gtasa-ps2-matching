@@ -17,7 +17,7 @@ glabel func_0032A540
     /* 22A6D0 0032A550 2D888000 */  daddu      $s1, $a0, $zero
     /* 22A6D4 0032A554 2D80A000 */  daddu      $s0, $a1, $zero
     /* 22A6D8 0032A558 1400258E */  lw         $a1, 0x14($s1)
-    /* 22A6DC 0032A55C D03A040C */  jal        func_0010EB40
+    /* 22A6DC 0032A55C D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* 22A6E0 0032A560 3000A427 */   addiu     $a0, $sp, 0x30
     /* 22A6E4 0032A564 1C002592 */  lbu        $a1, 0x1C($s1)
     /* 22A6E8 0032A568 01000230 */  andi       $v0, $zero, 0x1
@@ -56,7 +56,7 @@ glabel func_0032A540
     /* 22A76C 0032A5EC 2D800000 */   daddu     $s0, $zero, $zero
   .L0032A5F0:
     /* 22A770 0032A5F0 1400248E */  lw         $a0, 0x14($s1)
-    /* 22A774 0032A5F4 7C3B040C */  jal        func_0010EDF0
+    /* 22A774 0032A5F4 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 22A778 0032A5F8 3000A527 */   addiu     $a1, $sp, 0x30
     /* 22A77C 0032A5FC 0C33090C */  jal        func_0024CC30
     /* 22A780 0032A600 2D202002 */   daddu     $a0, $s1, $zero

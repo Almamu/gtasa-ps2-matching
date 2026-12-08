@@ -24,11 +24,11 @@ glabel func_00226750
     /* 1268FC 0022677C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 126900 00226780 2D800001 */  daddu      $s0, $t0, $zero
     /* 126904 00226784 B404A48C */  lw         $a0, 0x4B4($a1)
-    /* 126908 00226788 B405120C */  jal        func_004816D0
+    /* 126908 00226788 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 12690C 0022678C 01000524 */   addiu     $a1, $zero, 0x1
     /* 126910 00226790 00A08044 */  mtc1       $zero, $f20
     /* 126914 00226794 2D206002 */  daddu      $a0, $s3, $zero
-    /* 126918 00226798 8099080C */  jal        func_00226600
+    /* 126918 00226798 8099080C */  jal        ConsiderPedAsDucking__7CCameraFP4CPed
     /* 12691C 0022679C 2D288002 */   daddu     $a1, $s4, $zero
     /* 126920 002267A0 19004010 */  beqz       $v0, .L00226808
     /* 126924 002267A4 44008326 */   addiu     $v1, $s4, 0x44

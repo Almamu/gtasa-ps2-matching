@@ -121,7 +121,7 @@ glabel func_0045A190
     /* 35A4B0 0045A330 000003AE */  sw         $v1, 0x0($s0)
     /* 35A4B4 0045A334 2D280002 */  daddu      $a1, $s0, $zero
     /* 35A4B8 0045A338 5E00A2A7 */  sh         $v0, 0x5E($sp)
-    /* 35A4BC 0045A33C 2CB60F0C */  jal        func_003ED8B0
+    /* 35A4BC 0045A33C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 35A4C0 0045A340 2D300000 */   daddu     $a2, $zero, $zero
     /* 35A4C4 0045A344 6600023C */  lui        $v0, %hi(D_00661170)
     /* 35A4C8 0045A348 2D200002 */  daddu      $a0, $s0, $zero

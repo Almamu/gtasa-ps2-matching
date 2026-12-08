@@ -56,7 +56,7 @@ glabel func_003BFF48
     /* 2C0168 003BFFE8 040020E6 */  swc1       $f0, 0x4($s1)
   .L003BFFEC:
     /* 2C016C 003BFFEC 040034C6 */  lwc1       $f20, 0x4($s1)
-    /* 2C0170 003BFFF0 5EFF0E0C */  jal        func_003BFD78
+    /* 2C0170 003BFFF0 5EFF0E0C */  jal        RtAnimInterpolatorSetCurrentAnim
     /* 2C0174 003BFFF4 2D202002 */   daddu     $a0, $s1, $zero
     /* 2C0178 003BFFF8 06A30046 */  mov.s      $f12, $f20
     /* 2C017C 003BFFFC 4E000F0C */  jal        func_003C0138

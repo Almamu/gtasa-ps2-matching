@@ -10,7 +10,7 @@
 nonmatching func_003E7880, 0x8
 
 glabel func_003E7880
-    /* 2E7A00 003E7880 A89D0F08 */  j          func_003E76A0
+    /* 2E7A00 003E7880 A89D0F08 */  j          AffectsPed__21CEventAcquaintancePedCFP4CPed
     /* 2E7A04 003E7884 00000000 */   nop
 endlabel func_003E7880
     /* 2E7A08 003E7888 00000000 */  nop

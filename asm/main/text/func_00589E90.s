@@ -91,7 +91,7 @@ glabel func_00589E90
   .L00589FB4:
     /* 48A134 00589FB4 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 48A138 00589FB8 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 48A13C 00589FBC 4C18160C */  jal        func_00586130
+    /* 48A13C 00589FBC 4C18160C */  jal        ComputeEntityBoundingBoxPlanes__20CPedGeometryAnalyserFfR7CEntityP7CVectorPf
     /* 48A140 00589FC0 3000A627 */   addiu     $a2, $sp, 0x30
     /* 48A144 00589FC4 00008044 */  mtc1       $zero, $f0
     /* 48A148 00589FC8 19000010 */  b          .L0058A030

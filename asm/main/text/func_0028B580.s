@@ -48,9 +48,9 @@ glabel func_0028B580
     /* 18B788 0028B608 208D20AC */  sw         $zero, %lo(D_00798D20)($at)
     /* 18B78C 0028B60C 7A00013C */  lui        $at, %hi(D_007A2590)
     /* 18B790 0028B610 902520AC */  sw         $zero, %lo(D_007A2590)($at)
-    /* 18B794 0028B614 7A00013C */  lui        $at, %hi(D_007A6F70)
+    /* 18B794 0028B614 7A00013C */  lui        $at, %hi(ms_2dEffectStore)
     /* 18B798 0028B618 AC2E0A0C */  jal        func_0028BAB0
-    /* 18B79C 0028B61C 706F20AC */   sw        $zero, %lo(D_007A6F70)($at)
+    /* 18B79C 0028B61C 706F20AC */   sw        $zero, %lo(ms_2dEffectStore)($at)
     /* 18B7A0 0028B620 2D804000 */  daddu      $s0, $v0, $zero
     /* 18B7A4 0028B624 6800053C */  lui        $a1, %hi(D_00686130)
     /* 18B7A8 0028B628 3061A524 */  addiu      $a1, $a1, %lo(D_00686130)
@@ -58,7 +58,7 @@ glabel func_0028B580
     /* 18B7B0 0028B630 44410A0C */  jal        func_00290510
     /* 18B7B4 0028B634 2D300000 */   daddu     $a2, $zero, $zero
     /* 18B7B8 0028B638 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18B7BC 0028B63C 10410A0C */  jal        func_00290440
+    /* 18B7BC 0028B63C 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 18B7C0 0028B640 48B68527 */   addiu     $a1, $gp, %gp_rel(D_00666838)
     /* 18B7C4 0028B644 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B7C8 0028B648 77010424 */  addiu      $a0, $zero, 0x177
@@ -71,7 +71,7 @@ glabel func_0028B580
     /* 18B7E4 0028B664 44410A0C */  jal        func_00290510
     /* 18B7E8 0028B668 2D300000 */   daddu     $a2, $zero, $zero
     /* 18B7EC 0028B66C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18B7F0 0028B670 10410A0C */  jal        func_00290440
+    /* 18B7F0 0028B670 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 18B7F4 0028B674 50B68527 */   addiu     $a1, $gp, %gp_rel(D_00666840)
     /* 18B7F8 0028B678 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B7FC 0028B67C 78010424 */  addiu      $a0, $zero, 0x178
@@ -84,7 +84,7 @@ glabel func_0028B580
     /* 18B818 0028B698 44410A0C */  jal        func_00290510
     /* 18B81C 0028B69C 2D300000 */   daddu     $a2, $zero, $zero
     /* 18B820 0028B6A0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18B824 0028B6A4 10410A0C */  jal        func_00290440
+    /* 18B824 0028B6A4 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 18B828 0028B6A8 58B68527 */   addiu     $a1, $gp, %gp_rel(D_00666848)
     /* 18B82C 0028B6AC A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B830 0028B6B0 79010424 */  addiu      $a0, $zero, 0x179
@@ -97,7 +97,7 @@ glabel func_0028B580
     /* 18B84C 0028B6CC 44410A0C */  jal        func_00290510
     /* 18B850 0028B6D0 2D300000 */   daddu     $a2, $zero, $zero
     /* 18B854 0028B6D4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18B858 0028B6D8 10410A0C */  jal        func_00290440
+    /* 18B858 0028B6D8 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 18B85C 0028B6DC 60B68527 */   addiu     $a1, $gp, %gp_rel(D_00666850)
     /* 18B860 0028B6E0 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B864 0028B6E4 7A010424 */  addiu      $a0, $zero, 0x17A
@@ -110,7 +110,7 @@ glabel func_0028B580
     /* 18B880 0028B700 44410A0C */  jal        func_00290510
     /* 18B884 0028B704 2D300000 */   daddu     $a2, $zero, $zero
     /* 18B888 0028B708 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18B88C 0028B70C 10410A0C */  jal        func_00290440
+    /* 18B88C 0028B70C 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 18B890 0028B710 68B68527 */   addiu     $a1, $gp, %gp_rel(D_00666858)
     /* 18B894 0028B714 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B898 0028B718 7B010424 */  addiu      $a0, $zero, 0x17B
@@ -123,7 +123,7 @@ glabel func_0028B580
     /* 18B8B4 0028B734 44410A0C */  jal        func_00290510
     /* 18B8B8 0028B738 2D300000 */   daddu     $a2, $zero, $zero
     /* 18B8BC 0028B73C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18B8C0 0028B740 10410A0C */  jal        func_00290440
+    /* 18B8C0 0028B740 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 18B8C4 0028B744 70B68527 */   addiu     $a1, $gp, %gp_rel(D_00666860)
     /* 18B8C8 0028B748 A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B8CC 0028B74C 7C010424 */  addiu      $a0, $zero, 0x17C
@@ -136,7 +136,7 @@ glabel func_0028B580
     /* 18B8E8 0028B768 44410A0C */  jal        func_00290510
     /* 18B8EC 0028B76C 2D300000 */   daddu     $a2, $zero, $zero
     /* 18B8F0 0028B770 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18B8F4 0028B774 10410A0C */  jal        func_00290440
+    /* 18B8F4 0028B774 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 18B8F8 0028B778 78B68527 */   addiu     $a1, $gp, %gp_rel(D_00666868)
     /* 18B8FC 0028B77C A042023C */  lui        $v0, (0x42A00000 >> 16)
     /* 18B900 0028B780 7D010424 */  addiu      $a0, $zero, 0x17D
@@ -149,7 +149,7 @@ glabel func_0028B580
     /* 18B91C 0028B79C 44410A0C */  jal        func_00290510
     /* 18B920 0028B7A0 2D300000 */   daddu     $a2, $zero, $zero
     /* 18B924 0028B7A4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 18B928 0028B7A8 10410A0C */  jal        func_00290440
+    /* 18B928 0028B7A8 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 18B92C 0028B7AC 80B68527 */   addiu     $a1, $gp, %gp_rel(D_00666870)
     /* 18B930 0028B7B0 A042033C */  lui        $v1, (0x42A00000 >> 16)
     /* 18B934 0028B7B4 180003AE */  sw         $v1, 0x18($s0)

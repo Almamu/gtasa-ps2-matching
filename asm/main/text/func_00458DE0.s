@@ -124,10 +124,10 @@ glabel LookForGangMembers__26CTaskComplexWanderStandardFP4CPed
     /* 359108 00458F88 2D300000 */  daddu      $a2, $zero, $zero
     /* 35910C 00458F8C 8E00A2A7 */  sh         $v0, 0x8E($sp)
     /* 359110 00458F90 B404828E */  lw         $v0, 0x4B4($s4)
-    /* 359114 00458F94 2CB60F0C */  jal        func_003ED8B0
+    /* 359114 00458F94 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 359118 00458F98 68004424 */   addiu     $a0, $v0, 0x68
     /* 35911C 00458F9C 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 359120 00458FA0 5464110C */  jal        func_00459150
+    /* 359120 00458FA0 5464110C */  jal        SetNextMinScanTime__26CTaskComplexWanderStandardFP4CPed
     /* 359124 00458FA4 2D288002 */   daddu     $a1, $s4, $zero
     /* 359128 00458FA8 6600023C */  lui        $v0, %hi(D_006612B0)
     /* 35912C 00458FAC 8000A427 */  addiu      $a0, $sp, 0x80

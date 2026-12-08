@@ -15,7 +15,7 @@ dlabel __vt__30CEventLeaderEnteredCarAsDriver
     /* 55CD64 0065CBE4 80DB3B00 */ .word func_003BDB80
     /* 55CD68 0065CBE8 40F31300 */ .word Clone__22CEventEditableResponseCFv
     /* 55CD6C 0065CBEC 00DC3B00 */ .word func_003BDC00
-    /* 55CD70 0065CBF0 70983E00 */ .word func_003E9870
+    /* 55CD70 0065CBF0 70983E00 */ .word AffectsPedGroup__30CEventLeaderEnteredCarAsDriverCFP9CPedGroup
     /* 55CD74 0065CBF4 B0F31300 */ .word func_0013F3B0
     /* 55CD78 0065CBF8 C0F31300 */ .word func_0013F3C0
     /* 55CD7C 0065CBFC 90F31300 */ .word func_0013F390

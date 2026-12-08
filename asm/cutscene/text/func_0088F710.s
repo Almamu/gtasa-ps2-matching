@@ -40,7 +40,7 @@ glabel func_0088F710
     /* 1DF8 0088F778 441D0B0C */  jal        func_002C7510
     /* 1DFC 0088F77C 2D804000 */   daddu     $s0, $v0, $zero
     /* 1E00 0088F780 00608044 */  mtc1       $zero, $f12
-    /* 1E04 0088F784 5C2A040C */  jal        func_0010A970
+    /* 1E04 0088F784 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 1E08 0088F788 2D200002 */   daddu     $a0, $s0, $zero
     /* 1E0C 0088F78C 2A000396 */  lhu        $v1, 0x2A($s0)
     /* 1E10 0088F790 40006334 */  ori        $v1, $v1, 0x40

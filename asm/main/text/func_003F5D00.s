@@ -57,7 +57,7 @@ glabel func_003F5D00
     /* 2F5F30 003F5DB0 00080046 */  add.s      $f0, $f1, $f0
     /* 2F5F34 003F5DB4 000040E4 */  swc1       $f0, 0x0($v0)
     /* 2F5F38 003F5DB8 D805478E */  lw         $a3, 0x5D8($s2)
-    /* 2F5F3C 003F5DBC 64460B0C */  jal        func_002D1990
+    /* 2F5F3C 003F5DBC 64460B0C */  jal        RegisterKillByPlayer__7CDarkelFPC4CPed11eWeaponTypebi
     /* 2F5F40 003F5DC0 2D300002 */   daddu     $a2, $s0, $zero
     /* 2F5F44 003F5DC4 B057120C */  jal        RegisterKillByPlayer__10CPedGroupsFv
     /* 2F5F48 003F5DC8 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_003F5D00
   .L003F5E18:
     /* 2F5F98 003F5E18 2D206002 */  daddu      $a0, $s3, $zero
   .L003F5E1C:
-    /* 2F5F9C 003F5E1C 48470B0C */  jal        func_002D1D20
+    /* 2F5F9C 003F5E1C 48470B0C */  jal        RegisterKillNotByPlayer__7CDarkelFPC4CPed11eWeaponType
     /* 2F5FA0 003F5E20 2D282002 */   daddu     $a1, $s1, $zero
   .L003F5E24:
     /* 2F5FA4 003F5E24 4000BFDF */  ld         $ra, 0x40($sp)

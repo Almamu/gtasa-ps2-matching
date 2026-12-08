@@ -23,18 +23,18 @@ glabel func_001B0F70
     /* B1118 001B0F98 2D804000 */  daddu      $s0, $v0, $zero
     /* B111C 001B0F9C 0E000012 */  beqz       $s0, .L001B0FD8
     /* B1120 001B0FA0 2D200002 */   daddu     $a0, $s0, $zero
-    /* B1124 001B0FA4 CC2D090C */  jal        func_0024B730
+    /* B1124 001B0FA4 CC2D090C */  jal        __ct__9CPhysicalFv
     /* B1128 001B0FA8 00000000 */   nop
-    /* B112C 001B0FAC 6600023C */  lui        $v0, %hi(D_0065BF80)
+    /* B112C 001B0FAC 6600023C */  lui        $v0, %hi(__vt__7CObject)
     /* B1130 001B0FB0 2D200002 */  daddu      $a0, $s0, $zero
-    /* B1134 001B0FB4 80BF4224 */  addiu      $v0, $v0, %lo(D_0065BF80)
+    /* B1134 001B0FB4 80BF4224 */  addiu      $v0, $v0, %lo(__vt__7CObject)
     /* B1138 001B0FB8 000002AE */  sw         $v0, 0x0($s0)
     /* B113C 001B0FBC 6C0100AE */  sw         $zero, 0x16C($s0)
     /* B1140 001B0FC0 0000198E */  lw         $t9, 0x0($s0)
     /* B1144 001B0FC4 2000398F */  lw         $t9, 0x20($t9)
     /* B1148 001B0FC8 09F82003 */  jalr       $t9
     /* B114C 001B0FCC 2D282002 */   daddu     $a1, $s1, $zero
-    /* B1150 001B0FD0 3CC4060C */  jal        func_001B10F0
+    /* B1150 001B0FD0 3CC4060C */  jal        Init__7CObjectFv
     /* B1154 001B0FD4 2D200002 */   daddu     $a0, $s0, $zero
   .L001B0FD8:
     /* B1158 001B0FD8 3408828F */  lw         $v0, %gp_rel(D_0066BA24)($gp)
@@ -51,18 +51,18 @@ glabel func_001B0F70
     /* B1184 001B1004 2D804000 */  daddu      $s0, $v0, $zero
     /* B1188 001B1008 0F000012 */  beqz       $s0, .L001B1048
     /* B118C 001B100C 2D200002 */   daddu     $a0, $s0, $zero
-    /* B1190 001B1010 CC2D090C */  jal        func_0024B730
+    /* B1190 001B1010 CC2D090C */  jal        __ct__9CPhysicalFv
     /* B1194 001B1014 00000000 */   nop
-    /* B1198 001B1018 6600023C */  lui        $v0, %hi(D_0065BF80)
+    /* B1198 001B1018 6600023C */  lui        $v0, %hi(__vt__7CObject)
     /* B119C 001B101C 2D282002 */  daddu      $a1, $s1, $zero
-    /* B11A0 001B1020 80BF4224 */  addiu      $v0, $v0, %lo(D_0065BF80)
+    /* B11A0 001B1020 80BF4224 */  addiu      $v0, $v0, %lo(__vt__7CObject)
     /* B11A4 001B1024 000002AE */  sw         $v0, 0x0($s0)
     /* B11A8 001B1028 6C0100AE */  sw         $zero, 0x16C($s0)
     /* B11AC 001B102C 0000198E */  lw         $t9, 0x0($s0)
     /* B11B0 001B1030 2000398F */  lw         $t9, 0x20($t9)
     /* B11B4 001B1034 09F82003 */  jalr       $t9
     /* B11B8 001B1038 2D200002 */   daddu     $a0, $s0, $zero
-    /* B11BC 001B103C 3CC4060C */  jal        func_001B10F0
+    /* B11BC 001B103C 3CC4060C */  jal        Init__7CObjectFv
     /* B11C0 001B1040 2D200002 */   daddu     $a0, $s0, $zero
     /* B11C4 001B1044 00000000 */  nop
   .L001B1048:

@@ -43,9 +43,9 @@ glabel func_004E96E0
     /* 3E98D0 004E9750 01000224 */  addiu      $v0, $zero, 0x1
     /* 3E98D4 004E9754 760022A2 */  sb         $v0, 0x76($s1)
   .L004E9758:
-    /* 3E98D8 004E9758 D87D060C */  jal        func_0019F760
+    /* 3E98D8 004E9758 D87D060C */  jal        StopPlayingHandSignal__4CPedFv
     /* 3E98DC 004E975C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3E98E0 004E9760 A4F20F0C */  jal        func_003FCA90
+    /* 3E98E0 004E9760 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E98E4 004E9764 20000424 */   addiu     $a0, $zero, 0x20
     /* 3E98E8 004E9768 07004010 */  beqz       $v0, .L004E9788
     /* 3E98EC 004E976C 0041033C */   lui       $v1, (0x41000000 >> 16)

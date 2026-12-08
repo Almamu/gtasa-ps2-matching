@@ -56,7 +56,7 @@ glabel func_001A30B0
     /* A32C8 001A3148 29000010 */  b          .L001A31F0
     /* A32CC 001A314C 5000BFDF */   ld        $ra, 0x50($sp)
   .L001A3150:
-    /* A32D0 001A3150 E405120C */  jal        func_00481790
+    /* A32D0 001A3150 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* A32D4 001A3154 B404848E */   lw        $a0, 0x4B4($s4)
     /* A32D8 001A3158 18004010 */  beqz       $v0, .L001A31BC
     /* A32DC 001A315C 00000000 */   nop

@@ -25,7 +25,7 @@ glabel func_0055FD60
     /* 45FF10 0055FD90 9E000386 */  lh         $v1, 0x9E($s0)
     /* 45FF14 0055FD94 02006214 */  bne        $v1, $v0, .L0055FDA0
     /* 45FF18 0055FD98 00000000 */   nop
-    /* 45FF1C 0055FD9C B81780A3 */  sb         $zero, %gp_rel(D_0066C9A8)($gp)
+    /* 45FF1C 0055FD9C B81780A3 */  sb         $zero, %gp_rel(s_bAPlayerSpeaking__23CAEPedSpeechAudioEntity)($gp)
   .L0055FDA0:
     /* 45FF20 0055FDA0 B4000386 */  lh         $v1, 0xB4($s0)
     /* 45FF24 0055FDA4 8800043C */  lui        $a0, %hi(D_00880B90)
@@ -111,7 +111,7 @@ glabel func_0055FD60
     /* 460054 0055FED4 B404428C */  lw         $v0, 0x4B4($v0)
     /* 460058 0055FED8 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 46005C 0055FEDC 04004424 */   addiu     $a0, $v0, 0x4
-    /* 460060 0055FEE0 54C9110C */  jal        func_00472550
+    /* 460060 0055FEE0 54C9110C */  jal        StopAll__18CTaskComplexFacialFv
     /* 460064 0055FEE4 2D204000 */   daddu     $a0, $v0, $zero
     /* 460068 0055FEE8 2F000010 */  b          .L0055FFA8
     /* 46006C 0055FEEC 00000000 */   nop

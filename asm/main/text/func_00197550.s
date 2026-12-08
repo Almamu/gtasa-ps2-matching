@@ -34,14 +34,14 @@ glabel func_00197550
     /* 97720 001975A0 00000000 */   nop
     /* 97724 001975A4 F000A527 */  addiu      $a1, $sp, 0xF0
     /* 97728 001975A8 2B000624 */  addiu      $a2, $zero, 0x2B
-    /* 9772C 001975AC AC77060C */  jal        func_0019DEB0
+    /* 9772C 001975AC AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 97730 001975B0 2D380000 */   daddu     $a3, $zero, $zero
     /* 97734 001975B4 06000010 */  b          .L001975D0
     /* 97738 001975B8 1400248E */   lw        $a0, 0x14($s1)
   .L001975BC:
     /* 9773C 001975BC F000A527 */  addiu      $a1, $sp, 0xF0
     /* 97740 001975C0 35000624 */  addiu      $a2, $zero, 0x35
-    /* 97744 001975C4 AC77060C */  jal        func_0019DEB0
+    /* 97744 001975C4 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 97748 001975C8 2D380000 */   daddu     $a3, $zero, $zero
     /* 9774C 001975CC 1400248E */  lw         $a0, 0x14($s1)
   .L001975D0:

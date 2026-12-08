@@ -14,7 +14,7 @@ glabel func_00418B10
     /* 318C94 00418B14 1000BFFF */  sd         $ra, 0x10($sp)
     /* 318C98 00418B18 0000B07F */  sq         $s0, 0x0($sp)
     /* 318C9C 00418B1C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 318CA0 00418B20 A4F20F0C */  jal        func_003FCA90
+    /* 318CA0 00418B20 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 318CA4 00418B24 54000424 */   addiu     $a0, $zero, 0x54
     /* 318CA8 00418B28 0B004010 */  beqz       $v0, .L00418B58
     /* 318CAC 00418B2C 2D204000 */   daddu     $a0, $v0, $zero
@@ -26,7 +26,7 @@ glabel func_00418B10
     /* 318CC4 00418B44 1400078E */  lw         $a3, 0x14($s0)
     /* 318CC8 00418B48 24000EC6 */  lwc1       $f14, 0x24($s0)
     /* 318CCC 00418B4C 01000924 */  addiu      $t1, $zero, 0x1
-    /* 318CD0 00418B50 B85D100C */  jal        func_004176E0
+    /* 318CD0 00418B50 B85D100C */  jal        __ct__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP7CEntityiifffUcUc
     /* 318CD4 00418B54 01004830 */   andi      $t0, $v0, 0x1
   .L00418B58:
     /* 318CD8 00418B58 440000C6 */  lwc1       $f0, 0x44($s0)

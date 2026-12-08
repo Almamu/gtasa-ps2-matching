@@ -37,7 +37,7 @@ glabel func_004C0F90
     /* 3C116C 004C0FEC 2800398F */  lw         $t9, 0x28($t9)
     /* 3C1170 004C0FF0 09F82003 */  jalr       $t9
     /* 3C1174 004C0FF4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3C1178 004C0FF8 14F8090C */  jal        func_0027E050
+    /* 3C1178 004C0FF8 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 3C117C 004C0FFC 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C1180 004C1000 6200043C */  lui        $a0, %hi(D_00626258)
     /* 3C1184 004C1004 8900053C */  lui        $a1, %hi(_overlay_load)
@@ -61,7 +61,7 @@ glabel func_004C0F90
     /* 3C11CC 004C104C B804228E */  lw         $v0, 0x4B8($s1)
     /* 3C11D0 004C1050 22002486 */  lh         $a0, 0x22($s1)
     /* 3C11D4 004C1054 0400458C */  lw         $a1, 0x4($v0)
-    /* 3C11D8 004C1058 7404130C */  jal        func_004C11D0
+    /* 3C11D8 004C1058 7404130C */  jal        ConstructPedModel__8CClothesFUiR15CPedClothesDescPC15CPedClothesDescb
     /* 3C11DC 004C105C 2D380000 */   daddu     $a3, $zero, $zero
     /* 3C11E0 004C1060 E41A0F0C */  jal        func_003C6B90
     /* 3C11E4 004C1064 00000000 */   nop

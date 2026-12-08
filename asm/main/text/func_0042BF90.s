@@ -30,30 +30,30 @@ glabel func_0042BF90
     /* 32C154 0042BFD4 1000BFDF */   ld        $ra, 0x10($sp)
     /* 32C158 0042BFD8 1C000424 */  addiu      $a0, $zero, 0x1C
   .L0042BFDC:
-    /* 32C15C 0042BFDC A4F20F0C */  jal        func_003FCA90
+    /* 32C15C 0042BFDC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32C160 0042BFE0 00000000 */   nop
     /* 32C164 0042BFE4 19004010 */  beqz       $v0, .L0042C04C
     /* 32C168 0042BFE8 00000000 */   nop
     /* 32C16C 0042BFEC 0C00058E */  lw         $a1, 0xC($s0)
     /* 32C170 0042BFF0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 32C174 0042BFF4 80E2100C */  jal        func_00438A00
+    /* 32C174 0042BFF4 80E2100C */  jal        __ct__30CTaskSimpleCarSetPedInAsDriverFP8CVehicleP28CTaskUtilityLineUpPedWithCar
     /* 32C178 0042BFF8 2D300000 */   daddu     $a2, $zero, $zero
     /* 32C17C 0042BFFC 13000010 */  b          .L0042C04C
     /* 32C180 0042C000 00000000 */   nop
     /* 32C184 0042C004 24000424 */  addiu      $a0, $zero, 0x24
   .L0042C008:
-    /* 32C188 0042C008 A4F20F0C */  jal        func_003FCA90
+    /* 32C188 0042C008 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32C18C 0042C00C 00000000 */   nop
     /* 32C190 0042C010 0E004010 */  beqz       $v0, .L0042C04C
     /* 32C194 0042C014 00000000 */   nop
     /* 32C198 0042C018 0C00058E */  lw         $a1, 0xC($s0)
-    /* 32C19C 0042C01C C4F4100C */  jal        func_0043D310
+    /* 32C19C 0042C01C C4F4100C */  jal        __ct__33CTaskComplexGoToBoatSteeringWheelFP8CVehicle
     /* 32C1A0 0042C020 2D204000 */   daddu     $a0, $v0, $zero
     /* 32C1A4 0042C024 09000010 */  b          .L0042C04C
     /* 32C1A8 0042C028 00000000 */   nop
     /* 32C1AC 0042C02C 10000424 */  addiu      $a0, $zero, 0x10
   .L0042C030:
-    /* 32C1B0 0042C030 A4F20F0C */  jal        func_003FCA90
+    /* 32C1B0 0042C030 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32C1B4 0042C034 00000000 */   nop
     /* 32C1B8 0042C038 04004010 */  beqz       $v0, .L0042C04C
     /* 32C1BC 0042C03C 00000000 */   nop

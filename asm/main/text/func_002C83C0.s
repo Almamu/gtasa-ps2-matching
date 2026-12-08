@@ -65,7 +65,7 @@ glabel func_002C83C0
     /* 1C8608 002C8488 0F000010 */  b          .L002C84C8
     /* 1C860C 002C848C 00000000 */   nop
   .L002C8490:
-    /* 1C8610 002C8490 4C060B0C */  jal        func_002C1930
+    /* 1C8610 002C8490 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C8614 002C8494 2D20C002 */   daddu     $a0, $s6, $zero
     /* 1C8618 002C8498 3C1A1500 */  dsll32     $v1, $s5, 8
     /* 1C861C 002C849C 00151400 */  sll        $v0, $s4, 20

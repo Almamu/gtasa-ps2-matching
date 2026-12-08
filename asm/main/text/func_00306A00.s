@@ -25,9 +25,9 @@ glabel func_00306A00
     /* 206BB0 00306A30 2D000010 */  b          .L00306AE8
     /* 206BB4 00306A34 00000000 */   nop
   .L00306A38:
-    /* 206BB8 00306A38 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 206BB8 00306A38 7000043C */  lui        $a0, %hi(TheCamera)
     /* 206BBC 00306A3C DC6B080C */  jal        func_0021AF70
-    /* 206BC0 00306A40 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 206BC0 00306A40 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 206BC4 00306A44 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 206BC8 00306A48 2000A427 */  addiu      $a0, $sp, 0x20
     /* 206BCC 00306A4C 2000A0E7 */  swc1       $f0, 0x20($sp)
@@ -67,7 +67,7 @@ glabel func_00306A00
     /* 206C50 00306AD0 4C90090C */  jal        FindPlayerPed__Fi
     /* 206C54 00306AD4 00000000 */   nop
     /* 206C58 00306AD8 2D204000 */  daddu      $a0, $v0, $zero
-    /* 206C5C 00306ADC 8896060C */  jal        func_001A5A20
+    /* 206C5C 00306ADC 8896060C */  jal        SetWantedLevelNoDrop__10CPlayerPedFi
     /* 206C60 00306AE0 05000524 */   addiu     $a1, $zero, 0x5
     /* 206C64 00306AE4 00000000 */  nop
   .L00306AE8:

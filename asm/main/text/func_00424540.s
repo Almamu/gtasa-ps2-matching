@@ -14,12 +14,12 @@ glabel func_00424540
     /* 3246C4 00424544 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3246C8 00424548 0000B07F */  sq         $s0, 0x0($sp)
     /* 3246CC 0042454C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3246D0 00424550 A4F20F0C */  jal        func_003FCA90
+    /* 3246D0 00424550 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3246D4 00424554 24000424 */   addiu     $a0, $zero, 0x24
     /* 3246D8 00424558 05004010 */  beqz       $v0, .L00424570
     /* 3246DC 0042455C 00000000 */   nop
     /* 3246E0 00424560 2000058E */  lw         $a1, 0x20($s0)
-    /* 3246E4 00424564 B88E100C */  jal        func_00423AE0
+    /* 3246E4 00424564 B88E100C */  jal        __ct__34CTaskSimpleWaitUntilAreaCodesMatchFP4CPed
     /* 3246E8 00424568 2D204000 */   daddu     $a0, $v0, $zero
     /* 3246EC 0042456C 00000000 */  nop
   .L00424570:

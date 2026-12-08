@@ -43,7 +43,7 @@ glabel func_0030B860
     /* 20BA58 0030B8D8 40C1070C */  jal        func_001F0500
     /* 20BA5C 0030B8DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 20BA60 0030B8E0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 20BA64 0030B8E4 A4FB050C */  jal        func_0017EE90
+    /* 20BA64 0030B8E4 A4FB050C */  jal        SetVehicleCreatedBy__8CVehicleFi
     /* 20BA68 0030B8E8 01000524 */   addiu     $a1, $zero, 0x1
     /* 20BA6C 0030B8EC 00000000 */  nop
   .L0030B8F0:

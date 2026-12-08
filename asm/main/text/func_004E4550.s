@@ -88,7 +88,7 @@ glabel func_004E4550
     /* 3E47DC 004E465C 00000000 */   nop
     /* 3E47E0 004E4660 9A000016 */  bnez       $s0, .L004E48CC
     /* 3E47E4 004E4664 00000000 */   nop
-    /* 3E47E8 004E4668 B87B130C */  jal        func_004DEEE0
+    /* 3E47E8 004E4668 B87B130C */  jal        DoGangAbuseSpeech__22CTaskComplexGangLeaderFP4CPedP4CPed
     /* 3E47EC 004E466C 2D202002 */   daddu     $a0, $s1, $zero
     /* 3E47F0 004E4670 24004292 */  lbu        $v0, 0x24($s2)
     /* 3E47F4 004E4674 16004014 */  bnez       $v0, .L004E46D0
@@ -117,7 +117,7 @@ glabel func_004E4550
   .L004E46D0:
     /* 3E4850 004E46D0 2D282002 */  daddu      $a1, $s1, $zero
     /* 3E4854 004E46D4 203B8424 */  addiu      $a0, $a0, %lo(g_ikChainMan)
-    /* 3E4858 004E46D8 E0EB130C */  jal        func_004FAF80
+    /* 3E4858 004E46D8 E0EB130C */  jal        GetLookAtEntity__16IKChainManager_cFP4CPed
     /* 3E485C 004E46DC 01001064 */   daddiu    $s0, $zero, 0x1
     /* 3E4860 004E46E0 1000438E */  lw         $v1, 0x10($s2)
     /* 3E4864 004E46E4 02004314 */  bne        $v0, $v1, .L004E46F0
@@ -225,7 +225,7 @@ glabel func_004E4550
     /* 3E49E8 004E4868 32000146 */  c.eq.s     $f0, $f1
     /* 3E49EC 004E486C 15000045 */  bc1f       .L004E48C4
     /* 3E49F0 004E4870 20000424 */   addiu     $a0, $zero, 0x20
-    /* 3E49F4 004E4874 A4F20F0C */  jal        func_003FCA90
+    /* 3E49F4 004E4874 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E49F8 004E4878 00000000 */   nop
     /* 3E49FC 004E487C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3E4A00 004E4880 0B000012 */  beqz       $s0, .L004E48B0
@@ -244,7 +244,7 @@ glabel func_004E4550
     /* 3E4A30 004E48B0 B404228E */  lw         $v0, 0x4B4($s1)
     /* 3E4A34 004E48B4 2D280002 */  daddu      $a1, $s0, $zero
     /* 3E4A38 004E48B8 04000624 */  addiu      $a2, $zero, 0x4
-    /* 3E4A3C 004E48BC 8C7F110C */  jal        func_0045FE30
+    /* 3E4A3C 004E48BC 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3E4A40 004E48C0 04004424 */   addiu     $a0, $v0, 0x4
   .L004E48C4:
     /* 3E4A44 004E48C4 0C000010 */  b          .L004E48F8

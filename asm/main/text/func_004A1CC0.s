@@ -146,7 +146,7 @@ glabel Init__13BreakObject_cFP7CObjectP5RwV3dfi
     /* 3A2048 004A1EC8 0401A3E7 */  swc1       $f3, 0x104($sp)
     /* 3A204C 004A1ECC 0801A0E7 */  swc1       $f0, 0x108($sp)
     /* 3A2050 004A1ED0 1400658E */  lw         $a1, 0x14($s3)
-    /* 3A2054 004A1ED4 C440040C */  jal        func_00110310
+    /* 3A2054 004A1ED4 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3A2058 004A1ED8 0001A627 */   addiu     $a2, $sp, 0x100
     /* 3A205C 004A1EDC C000A2C7 */  lwc1       $f2, 0xC0($sp)
     /* 3A2060 004A1EE0 C400A1C7 */  lwc1       $f1, 0xC4($sp)

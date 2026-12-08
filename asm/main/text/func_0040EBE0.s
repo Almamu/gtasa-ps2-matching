@@ -28,7 +28,7 @@ glabel func_0040EBE0
     /* 30ED9C 0040EC1C 80100200 */  sll        $v0, $v0, 2
     /* 30EDA0 0040EC20 2110A200 */  addu       $v0, $a1, $v0
     /* 30EDA4 0040EC24 E005508C */  lw         $s0, 0x5E0($v0)
-    /* 30EDA8 0040EC28 6868060C */  jal        func_0019A1A0
+    /* 30EDA8 0040EC28 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 30EDAC 0040EC2C 2D206002 */   daddu     $a0, $s3, $zero
     /* 30EDB0 0040EC30 2D200002 */  daddu      $a0, $s0, $zero
     /* 30EDB4 0040EC34 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -170,12 +170,12 @@ glabel func_0040EBE0
     /* 30EFB4 0040EE34 11002010 */  beqz       $at, .L0040EE7C
     /* 30EFB8 0040EE38 00000000 */   nop
     /* 30EFBC 0040EE3C B404648E */  lw         $a0, 0x4B4($s3)
-    /* 30EFC0 0040EE40 B405120C */  jal        func_004816D0
+    /* 30EFC0 0040EE40 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 30EFC4 0040EE44 01000524 */   addiu     $a1, $zero, 0x1
     /* 30EFC8 0040EE48 09004010 */  beqz       $v0, .L0040EE70
     /* 30EFCC 0040EE4C 00000000 */   nop
     /* 30EFD0 0040EE50 B404648E */  lw         $a0, 0x4B4($s3)
-    /* 30EFD4 0040EE54 B405120C */  jal        func_004816D0
+    /* 30EFD4 0040EE54 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 30EFD8 0040EE58 01000524 */   addiu     $a1, $zero, 0x1
     /* 30EFDC 0040EE5C 20008596 */  lhu        $a1, 0x20($s4)
     /* 30EFE0 0040EE60 60D7110C */  jal        SetDuckTimer__15CTaskSimpleDuckFUs
@@ -189,7 +189,7 @@ glabel func_0040EBE0
   .L0040EE7C:
     /* 30EFFC 0040EE7C B404648E */  lw         $a0, 0x4B4($s3)
   .L0040EE80:
-    /* 30F000 0040EE80 B405120C */  jal        func_004816D0
+    /* 30F000 0040EE80 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 30F004 0040EE84 01000524 */   addiu     $a1, $zero, 0x1
     /* 30F008 0040EE88 2D804000 */  daddu      $s0, $v0, $zero
     /* 30F00C 0040EE8C 03000012 */  beqz       $s0, .L0040EE9C
@@ -476,7 +476,7 @@ glabel func_0040EBE0
   .L0040F294:
     /* 30F414 0040F294 B404648E */  lw         $a0, 0x4B4($s3)
   .L0040F298:
-    /* 30F418 0040F298 2C05120C */  jal        func_004814B0
+    /* 30F418 0040F298 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 30F41C 0040F29C 00000000 */   nop
     /* 30F420 0040F2A0 2D884000 */  daddu      $s1, $v0, $zero
     /* 30F424 0040F2A4 8D002012 */  beqz       $s1, .L0040F4DC

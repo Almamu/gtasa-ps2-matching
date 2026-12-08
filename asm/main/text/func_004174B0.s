@@ -14,13 +14,13 @@ glabel func_004174B0
     /* 317634 004174B4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 317638 004174B8 0000B07F */  sq         $s0, 0x0($sp)
     /* 31763C 004174BC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 317640 004174C0 A4F20F0C */  jal        func_003FCA90
+    /* 317640 004174C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 317644 004174C4 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 317648 004174C8 05004010 */  beqz       $v0, .L004174E0
     /* 31764C 004174CC 00000000 */   nop
     /* 317650 004174D0 0C00058E */  lw         $a1, 0xC($s0)
     /* 317654 004174D4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 317658 004174D8 0425100C */  jal        func_00409410
+    /* 317658 004174D8 0425100C */  jal        __ct__23CTaskSimpleThrowControlFP7CEntityPC7CVector
     /* 31765C 004174DC 10000626 */   addiu     $a2, $s0, 0x10
   .L004174E0:
     /* 317660 004174E0 1000BFDF */  ld         $ra, 0x10($sp)

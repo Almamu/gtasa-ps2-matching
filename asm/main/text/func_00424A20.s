@@ -17,16 +17,16 @@ glabel func_00424A20
     /* 324BB0 00424A30 2D888000 */  daddu      $s1, $a0, $zero
     /* 324BB4 00424A34 0C002012 */  beqz       $s1, .L00424A68
     /* 324BB8 00424A38 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 324BBC 00424A3C 6600023C */  lui        $v0, %hi(D_0065F3C0)
+    /* 324BBC 00424A3C 6600023C */  lui        $v0, %hi(__vt__33CTaskSimpleTogglePedThreatScanner)
     /* 324BC0 00424A40 2D280000 */  daddu      $a1, $zero, $zero
-    /* 324BC4 00424A44 C0F34224 */  addiu      $v0, $v0, %lo(D_0065F3C0)
-    /* 324BC8 00424A48 B8F20F0C */  jal        func_003FCAE0
+    /* 324BC4 00424A44 C0F34224 */  addiu      $v0, $v0, %lo(__vt__33CTaskSimpleTogglePedThreatScanner)
+    /* 324BC8 00424A48 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 324BCC 00424A4C 000022AE */   sw        $v0, 0x0($s1)
     /* 324BD0 00424A50 3C141000 */  dsll32     $v0, $s0, 16
     /* 324BD4 00424A54 3F140200 */  dsra32     $v0, $v0, 16
     /* 324BD8 00424A58 03004018 */  blez       $v0, .L00424A68
     /* 324BDC 00424A5C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 324BE0 00424A60 A8F20F0C */  jal        func_003FCAA0
+    /* 324BE0 00424A60 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 324BE4 00424A64 00000000 */   nop
   .L00424A68:
     /* 324BE8 00424A68 2D102002 */  daddu      $v0, $s1, $zero

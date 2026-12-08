@@ -72,7 +72,7 @@ glabel func_00198DD0
     /* 9902C 00198EAC 5007458E */  lw         $a1, 0x750($s2)
     /* 99030 00198EB0 2D204002 */  daddu      $a0, $s2, $zero
     /* 99034 00198EB4 5407468E */  lw         $a2, 0x754($s2)
-    /* 99038 00198EB8 1464060C */  jal        func_00199050
+    /* 99038 00198EB8 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 9903C 00198EBC 01000724 */   addiu     $a3, $zero, 0x1
     /* 99040 00198EC0 37000324 */  addiu      $v1, $zero, 0x37
     /* 99044 00198EC4 500743AE */  sw         $v1, 0x750($s2)

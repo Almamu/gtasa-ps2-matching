@@ -70,7 +70,7 @@ glabel func_0022B960
     /* 12BBB8 0022BA38 FFFF4224 */  addiu      $v0, $v0, -0x1
     /* 12BBBC 0022BA3C 2B086200 */  sltu       $at, $v1, $v0
     /* 12BBC0 0022BA40 39002010 */  beqz       $at, .L0022BB28
-    /* 12BBC4 0022BA44 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 12BBC4 0022BA44 7000043C */   lui       $a0, %hi(TheCamera)
   .L0022BA48:
     /* 12BBC8 0022BA48 7000013C */  lui        $at, %hi(D_006FF606)
     /* 12BBCC 0022BA4C 3E000224 */  addiu      $v0, $zero, 0x3E
@@ -132,7 +132,7 @@ glabel func_0022B960
     /* 12BCA4 0022BB24 6CA482AF */   sw        $v0, %gp_rel(D_0066565C)($gp)
   .L0022BB28:
     /* 12BCA8 0022BB28 689D080C */  jal        GetRoughDistanceToGround__7CCameraFv
-    /* 12BCAC 0022BB2C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 12BCAC 0022BB2C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 12BCB0 0022BB30 74A481C7 */  lwc1       $f1, %gp_rel(D_00665664)($gp)
     /* 12BCB4 0022BB34 34000146 */  c.lt.s     $f0, $f1
     /* 12BCB8 0022BB38 05000045 */  bc1f       .L0022BB50

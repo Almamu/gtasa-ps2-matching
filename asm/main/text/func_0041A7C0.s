@@ -51,7 +51,7 @@ glabel func_0041A7C0
     /* 31A9D0 0041A850 01004230 */  andi       $v0, $v0, 0x1
     /* 31A9D4 0041A854 0A004010 */  beqz       $v0, .L0041A880
     /* 31A9D8 0041A858 08000424 */   addiu     $a0, $zero, 0x8
-    /* 31A9DC 0041A85C A4F20F0C */  jal        func_003FCA90
+    /* 31A9DC 0041A85C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31A9E0 0041A860 00000000 */   nop
     /* 31A9E4 0041A864 04004010 */  beqz       $v0, .L0041A878
     /* 31A9E8 0041A868 2D804000 */   daddu     $s0, $v0, $zero

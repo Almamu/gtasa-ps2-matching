@@ -274,7 +274,7 @@ glabel func_0047AA90
     /* 37AFF4 0047AE74 B404A28E */  lw         $v0, 0x4B4($s5)
     /* 37AFF8 0047AE78 9000A527 */  addiu      $a1, $sp, 0x90
     /* 37AFFC 0047AE7C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 37B000 0047AE80 2CB60F0C */  jal        func_003ED8B0
+    /* 37B000 0047AE80 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 37B004 0047AE84 68004424 */   addiu     $a0, $v0, 0x68
     /* 37B008 0047AE88 9000A427 */  addiu      $a0, $sp, 0x90
     /* 37B00C 0047AE8C D0970F0C */  jal        __dt__26CEventPotentialWalkIntoPedFv

@@ -61,9 +61,9 @@ glabel func_0031F9F0
     /* 21FC30 0031FAB0 2D880000 */  daddu      $s1, $zero, $zero
     /* 21FC34 0031FAB4 C0181100 */  sll        $v1, $s1, 3
   .L0031FAB8:
-    /* 21FC38 0031FAB8 8200023C */  lui        $v0, %hi(D_00823160)
+    /* 21FC38 0031FAB8 8200023C */  lui        $v0, %hi(aGlassPanes__6CGlass)
     /* 21FC3C 0031FABC 23187100 */  subu       $v1, $v1, $s1
-    /* 21FC40 0031FAC0 60314224 */  addiu      $v0, $v0, %lo(D_00823160)
+    /* 21FC40 0031FAC0 60314224 */  addiu      $v0, $v0, %lo(aGlassPanes__6CGlass)
     /* 21FC44 0031FAC4 00190300 */  sll        $v1, $v1, 4
     /* 21FC48 0031FAC8 21204300 */  addu       $a0, $v0, $v1
     /* 21FC4C 0031FACC 65008290 */  lbu        $v0, 0x65($a0)
@@ -83,9 +83,9 @@ glabel func_0031F9F0
     /* 21FC80 0031FB00 2D880000 */  daddu      $s1, $zero, $zero
     /* 21FC84 0031FB04 C0181100 */  sll        $v1, $s1, 3
   .L0031FB08:
-    /* 21FC88 0031FB08 8200023C */  lui        $v0, %hi(D_00823160)
+    /* 21FC88 0031FB08 8200023C */  lui        $v0, %hi(aGlassPanes__6CGlass)
     /* 21FC8C 0031FB0C 23187100 */  subu       $v1, $v1, $s1
-    /* 21FC90 0031FB10 60314224 */  addiu      $v0, $v0, %lo(D_00823160)
+    /* 21FC90 0031FB10 60314224 */  addiu      $v0, $v0, %lo(aGlassPanes__6CGlass)
     /* 21FC94 0031FB14 00190300 */  sll        $v1, $v1, 4
     /* 21FC98 0031FB18 21204300 */  addu       $a0, $v0, $v1
     /* 21FC9C 0031FB1C 65008290 */  lbu        $v0, 0x65($a0)

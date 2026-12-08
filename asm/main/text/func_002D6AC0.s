@@ -42,9 +42,9 @@ glabel CheckForStatsMessage__6CStatsFv
     /* 1D6CB0 002D6B30 50000010 */  b          .L002D6C74
     /* 1D6CB4 002D6B34 8000012E */   sltiu     $at, $s0, 0x80
   .L002D6B38:
-    /* 1D6CB8 002D6B38 8000033C */  lui        $v1, %hi(D_00802A70)
+    /* 1D6CB8 002D6B38 8000033C */  lui        $v1, %hi(StatMessage__6CStats)
     /* 1D6CBC 002D6B3C 00211000 */  sll        $a0, $s0, 4
-    /* 1D6CC0 002D6B40 702A6324 */  addiu      $v1, $v1, %lo(D_00802A70)
+    /* 1D6CC0 002D6B40 702A6324 */  addiu      $v1, $v1, %lo(StatMessage__6CStats)
     /* 1D6CC4 002D6B44 21286400 */  addu       $a1, $v1, $a0
     /* 1D6CC8 002D6B48 0200A390 */  lbu        $v1, 0x2($a1)
     /* 1D6CCC 002D6B4C 47006014 */  bnez       $v1, .L002D6C6C
@@ -130,7 +130,7 @@ glabel CheckForStatsMessage__6CStatsFv
   .L002D6C74:
     /* 1D6DF4 002D6C74 05002010 */  beqz       $at, .L002D6C8C
     /* 1D6DF8 002D6C78 00000000 */   nop
-    /* 1D6DFC 002D6C7C 080E838F */  lw         $v1, %gp_rel(D_0066BFF8)($gp)
+    /* 1D6DFC 002D6C7C 080E838F */  lw         $v1, %gp_rel(TotalNumStatMessages__6CStats)($gp)
     /* 1D6E00 002D6C80 2B180302 */  sltu       $v1, $s0, $v1
     /* 1D6E04 002D6C84 ACFF6014 */  bnez       $v1, .L002D6B38
     /* 1D6E08 002D6C88 00000000 */   nop

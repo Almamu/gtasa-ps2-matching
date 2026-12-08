@@ -17,9 +17,9 @@ dlabel __vt__12CEventDamage
     /* 55E68C 0065E50C 602D3E00 */ .word func_003E2D60
     /* 55E690 0065E510 90323E00 */ .word func_003E3290
     /* 55E694 0065E514 202A3E00 */ .word func_003E2A20
-    /* 55E698 0065E518 B02A3E00 */ .word func_003E2AB0
+    /* 55E698 0065E518 B02A3E00 */ .word ReportCriminalEvent__12CEventDamageCFP4CPed
     /* 55E69C 0065E51C 90F31300 */ .word func_0013F390
-    /* 55E6A0 0065E520 E0293E00 */ .word func_003E29E0
+    /* 55E6A0 0065E520 E0293E00 */ .word GetSourceEntity__12CEventDamageCFv
     /* 55E6A4 0065E524 70343E00 */ .word func_003E3470
     /* 55E6A8 0065E528 20D23E00 */ .word func_003ED220
     /* 55E6AC 0065E52C 102D3E00 */ .word DoInformVehicleOccupants__12CEventDamageCFP4CPed

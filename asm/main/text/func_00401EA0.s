@@ -37,8 +37,8 @@ glabel func_00401EA0
     /* 302080 00401F00 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 302084 00401F04 2D28C000 */   daddu     $a1, $a2, $zero
     /* 302088 00401F08 24008382 */  lb         $v1, 0x24($s4)
-    /* 30208C 00401F0C 8400023C */  lui        $v0, %hi(D_0083E7F0)
-    /* 302090 00401F10 F0E74224 */  addiu      $v0, $v0, %lo(D_0083E7F0)
+    /* 30208C 00401F0C 8400023C */  lui        $v0, %hi(m_aComboData__16CTaskSimpleFight)
+    /* 302090 00401F10 F0E74224 */  addiu      $v0, $v0, %lo(m_aComboData__16CTaskSimpleFight)
     /* 302094 00401F14 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 302098 00401F18 FCFF6524 */  addiu      $a1, $v1, -0x4
     /* 30209C 00401F1C CC01A0AF */  sw         $zero, 0x1CC($sp)
@@ -87,7 +87,7 @@ glabel func_00401EA0
     /* 302144 00401FC4 2D480000 */  daddu      $t1, $zero, $zero
     /* 302148 00401FC8 2D500000 */  daddu      $t2, $zero, $zero
     /* 30214C 00401FCC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 302150 00401FD0 E0110A0C */  jal        func_00284780
+    /* 302150 00401FD0 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 302154 00401FD4 0800A0FF */   sd        $zero, 0x8($sp)
   .L00401FD8:
     /* 302158 00401FD8 25008282 */  lb         $v0, 0x25($s4)
@@ -97,7 +97,7 @@ glabel func_00401EA0
     /* 302168 00401FE8 C409100C */  jal        FightSetUpCol__16CTaskSimpleFightFf
     /* 30216C 00401FEC 2D208002 */   daddu     $a0, $s4, $zero
     /* 302170 00401FF0 1400658E */  lw         $a1, 0x14($s3)
-    /* 302174 00401FF4 D03A040C */  jal        func_0010EB40
+    /* 302174 00401FF4 D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* 302178 00401FF8 4001A427 */   addiu     $a0, $sp, 0x140
     /* 30217C 00401FFC 00004CC6 */  lwc1       $f12, 0x0($s2)
     /* 302180 00402000 04004DC6 */  lwc1       $f13, 0x4($s2)
@@ -197,7 +197,7 @@ glabel func_00401EA0
     /* 3022D8 00402158 16000012 */  beqz       $s0, .L004021B4
     /* 3022DC 0040215C 4002A427 */   addiu     $a0, $sp, 0x240
     /* 3022E0 00402160 6002A427 */  addiu      $a0, $sp, 0x260
-    /* 3022E4 00402164 ECBC080C */  jal        func_0022F3B0
+    /* 3022E4 00402164 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 3022E8 00402168 2D282002 */   daddu     $a1, $s1, $zero
     /* 3022EC 0040216C 080045C6 */  lwc1       $f5, 0x8($s2)
     /* 3022F0 00402170 7002A227 */  addiu      $v0, $sp, 0x270
@@ -218,7 +218,7 @@ glabel func_00401EA0
     /* 30232C 004021AC 16000010 */  b          .L00402208
     /* 302330 004021B0 5C000046 */   madd.s    $f1, $f0, $f0
   .L004021B4:
-    /* 302334 004021B4 ECBC080C */  jal        func_0022F3B0
+    /* 302334 004021B4 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 302338 004021B8 2D282002 */   daddu     $a1, $s1, $zero
     /* 30233C 004021BC 080045C6 */  lwc1       $f5, 0x8($s2)
     /* 302340 004021C0 5002A227 */  addiu      $v0, $sp, 0x250
@@ -386,7 +386,7 @@ glabel func_00401EA0
     /* 3025A0 00402420 1400228E */  lw         $v0, 0x14($s1)
     /* 3025A4 00402424 06004014 */  bnez       $v0, .L00402440
     /* 3025A8 00402428 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3025AC 0040242C 6080090C */  jal        func_00260180
+    /* 3025AC 0040242C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3025B0 00402430 00000000 */   nop
     /* 3025B4 00402434 1400258E */  lw         $a1, 0x14($s1)
     /* 3025B8 00402438 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -504,7 +504,7 @@ glabel func_00401EA0
     /* 302758 004025D8 00000000 */   nop
     /* 30275C 004025DC 2D204000 */  daddu      $a0, $v0, $zero
     /* 302760 004025E0 1001A527 */  addiu      $a1, $sp, 0x110
-    /* 302764 004025E4 2CB60F0C */  jal        func_003ED8B0
+    /* 302764 004025E4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 302768 004025E8 2D300000 */   daddu     $a2, $zero, $zero
     /* 30276C 004025EC 2401A48F */  lw         $a0, 0x124($sp)
     /* 302770 004025F0 6600023C */  lui        $v0, %hi(D_0065B8E0)

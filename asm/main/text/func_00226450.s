@@ -17,7 +17,7 @@ glabel func_00226450
     /* 1265E0 00226460 0F00A010 */  beqz       $a1, .L002264A0
     /* 1265E4 00226464 2D808000 */   daddu     $s0, $a0, $zero
     /* 1265E8 00226468 B404A48C */  lw         $a0, 0x4B4($a1)
-    /* 1265EC 0022646C 6405120C */  jal        func_00481590
+    /* 1265EC 0022646C 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* 1265F0 00226470 2D280000 */   daddu     $a1, $zero, $zero
     /* 1265F4 00226474 0A004010 */  beqz       $v0, .L002264A0
     /* 1265F8 00226478 00000000 */   nop

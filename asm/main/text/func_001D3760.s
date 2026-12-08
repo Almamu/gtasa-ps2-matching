@@ -1427,7 +1427,7 @@ glabel func_001D3760
     /* D4DD8 001D4C58 00000000 */   nop
     /* D4DDC 001D4C5C 00A88044 */  mtc1       $zero, $f21
   .L001D4C60:
-    /* D4DE0 001D4C60 E404080C */  jal        func_00201390
+    /* D4DE0 001D4C60 E404080C */  jal        ShouldCarStopForBridge__14CTrafficLightsFP8CVehicle
     /* D4DE4 001D4C64 2D208002 */   daddu     $a0, $s4, $zero
     /* D4DE8 001D4C68 05004010 */  beqz       $v0, .L001D4C80
     /* D4DEC 001D4C6C 2D208002 */   daddu     $a0, $s4, $zero

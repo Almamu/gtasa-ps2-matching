@@ -354,7 +354,7 @@ glabel func_003CE9C0
     /* 2CF000 003CEE80 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF004 003CEE84 04004010 */  beqz       $v0, .L003CEE98
     /* 2CF008 003CEE88 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF00C 003CEE8C E0430F0C */  jal        func_003D0F80
+    /* 2CF00C 003CEE8C E0430F0C */  jal        __ct__13FxInfoFloat_cFv
     /* 2CF010 003CEE90 00000000 */   nop
     /* 2CF014 003CEE94 00000000 */  nop
   .L003CEE98:
@@ -368,7 +368,7 @@ glabel func_003CE9C0
     /* 2CF030 003CEEB0 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF034 003CEEB4 04004010 */  beqz       $v0, .L003CEEC8
     /* 2CF038 003CEEB8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF03C 003CEEBC 00440F0C */  jal        func_003D1000
+    /* 2CF03C 003CEEBC 00440F0C */  jal        __ct__18FxInfoUnderwater_cFv
     /* 2CF040 003CEEC0 00000000 */   nop
     /* 2CF044 003CEEC4 00000000 */  nop
   .L003CEEC8:
@@ -424,7 +424,7 @@ glabel func_003CE9C0
     /* 2CF0F0 003CEF70 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF0F4 003CEF74 04004010 */  beqz       $v0, .L003CEF88
     /* 2CF0F8 003CEF78 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF0FC 003CEF7C FC440F0C */  jal        func_003D13F0
+    /* 2CF0FC 003CEF7C FC440F0C */  jal        __ct__16FxInfoHeatHaze_cFv
     /* 2CF100 003CEF80 00000000 */   nop
     /* 2CF104 003CEF84 00000000 */  nop
   .L003CEF88:
@@ -508,7 +508,7 @@ glabel func_003CE9C0
     /* 2CF210 003CF090 04000624 */   addiu     $a2, $zero, 0x4
     /* 2CF214 003CF094 04004010 */  beqz       $v0, .L003CF0A8
     /* 2CF218 003CF098 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2CF21C 003CF09C F4460F0C */  jal        func_003D1BD0
+    /* 2CF21C 003CF09C F4460F0C */  jal        __ct__15FxInfoSelfLit_cFv
     /* 2CF220 003CF0A0 00000000 */   nop
     /* 2CF224 003CF0A4 00000000 */  nop
   .L003CF0A8:

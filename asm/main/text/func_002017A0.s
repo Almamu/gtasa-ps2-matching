@@ -18,7 +18,7 @@ glabel func_002017A0
     /* 101934 002017B4 2D100000 */   daddu     $v0, $zero, $zero
   .L002017B8:
     /* 101938 002017B8 4C06080C */  jal        func_00201930
-    /* 10193C 002017BC 3008848F */   lw        $a0, %gp_rel(D_0066BA20)($gp)
+    /* 10193C 002017BC 3008848F */   lw        $a0, %gp_rel(ms_pBuildingPool__6CPools)($gp)
   .L002017C0:
     /* 101940 002017C0 0000BFDF */  ld         $ra, 0x0($sp)
     /* 101944 002017C4 0800E003 */  jr         $ra

@@ -25,13 +25,13 @@ glabel func_0032E140
     /* 22E2F0 0032E170 45000046 */  abs.s      $f1, $f0
     /* 22E2F4 0032E174 CDCC4234 */  ori        $v0, $v0, (0xBD4CCCCD & 0xFFFF)
     /* 22E2F8 0032E178 00008244 */  mtc1       $v0, $f0
-    /* 22E2FC 0032E17C 203C040C */  jal        func_0010F080
+    /* 22E2FC 0032E17C 203C040C */  jal        SetRotateX__7CMatrixFf
     /* 22E300 0032E180 02030146 */   mul.s     $f12, $f0, $f1
     /* 22E304 0032E184 84060CC6 */  lwc1       $f12, 0x684($s0)
     /* 22E308 0032E188 203D040C */  jal        RotateY__7CMatrixFf
     /* 22E30C 0032E18C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 22E310 0032E190 1400058E */  lw         $a1, 0x14($s0)
-    /* 22E314 0032E194 7C3B040C */  jal        func_0010EDF0
+    /* 22E314 0032E194 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 22E318 0032E198 10060426 */   addiu     $a0, $s0, 0x610
     /* 22E31C 0032E19C 10060426 */  addiu      $a0, $s0, 0x610
     /* 22E320 0032E1A0 1C3F040C */  jal        func_0010FC70

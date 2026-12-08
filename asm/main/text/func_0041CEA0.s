@@ -11,7 +11,7 @@ nonmatching func_0041CEA0, 0xC
 
 glabel func_0041CEA0
     /* 31D020 0041CEA0 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 31D024 0041CEA4 54731008 */  j          func_0041CD50
+    /* 31D024 0041CEA4 54731008 */  j          CreateSubTask__42CTaskComplexCrossRoadLookAndAchieveHeadingCFiP4CPed
     /* 31D028 0041CEA8 86030524 */   addiu     $a1, $zero, 0x386
 endlabel func_0041CEA0
     /* 31D02C 0041CEAC 00000000 */  nop

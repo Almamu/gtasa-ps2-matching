@@ -64,11 +64,11 @@ glabel func_00459740
     /* 359978 004597F8 2D380000 */   daddu     $a3, $zero, $zero
     /* 35997C 004597FC 1A004010 */  beqz       $v0, .L00459868
     /* 359980 00459800 18000424 */   addiu     $a0, $zero, 0x18
-    /* 359984 00459804 A4F20F0C */  jal        func_003FCA90
+    /* 359984 00459804 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 359988 00459808 00000000 */   nop
     /* 35998C 0045980C 04004010 */  beqz       $v0, .L00459820
     /* 359990 00459810 2D804000 */   daddu     $s0, $v0, $zero
-    /* 359994 00459814 ECB1110C */  jal        func_0046C7B0
+    /* 359994 00459814 ECB1110C */  jal        __ct__25CTaskComplexPolicePursuitFv
     /* 359998 00459818 2D204000 */   daddu     $a0, $v0, $zero
     /* 35999C 0045981C 2D804000 */  daddu      $s0, $v0, $zero
   .L00459820:

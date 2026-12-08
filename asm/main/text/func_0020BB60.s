@@ -178,7 +178,7 @@ glabel func_0020BB60
     /* 10BF48 0020BDC8 1400028E */  lw         $v0, 0x14($s0)
     /* 10BF4C 0020BDCC 06004014 */  bnez       $v0, .L0020BDE8
     /* 10BF50 0020BDD0 108994C7 */   lwc1      $f20, %gp_rel(D_00663B00)($gp)
-    /* 10BF54 0020BDD4 6080090C */  jal        func_00260180
+    /* 10BF54 0020BDD4 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 10BF58 0020BDD8 2D200002 */   daddu     $a0, $s0, $zero
     /* 10BF5C 0020BDDC 1400058E */  lw         $a1, 0x14($s0)
     /* 10BF60 0020BDE0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -228,7 +228,7 @@ glabel func_0020BB60
     /* 10C000 0020BE80 D400A1E7 */  swc1       $f1, 0xD4($sp)
     /* 10C004 0020BE84 00001446 */  add.s      $f0, $f0, $f20
     /* 10C008 0020BE88 D800A0E7 */  swc1       $f0, 0xD8($sp)
-    /* 10C00C 0020BE8C 3440040C */  jal        func_001100D0
+    /* 10C00C 0020BE8C 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 10C010 0020BE90 B40022AE */   sw        $v0, 0xB4($s1)
     /* 10C014 0020BE94 8000A0C7 */  lwc1       $f0, 0x80($sp)
     /* 10C018 0020BE98 9C0120E6 */  swc1       $f0, 0x19C($s1)
@@ -282,7 +282,7 @@ glabel func_0020BB60
     /* 10C0CC 0020BF4C C800A0AF */  sw         $zero, 0xC8($sp)
     /* 10C0D0 0020BF50 1C02228E */  lw         $v0, 0x21C($s1)
     /* 10C0D4 0020BF54 6804448C */  lw         $a0, 0x468($v0)
-    /* 10C0D8 0020BF58 AC77060C */  jal        func_0019DEB0
+    /* 10C0D8 0020BF58 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 10C0DC 0020BF5C 01000724 */   addiu     $a3, $zero, 0x1
     /* 10C0E0 0020BF60 1C02228E */  lw         $v0, 0x21C($s1)
     /* 10C0E4 0020BF64 400987C7 */  lwc1       $f7, %gp_rel(ms_fTimeStep__6CTimer)($gp)
@@ -378,7 +378,7 @@ glabel func_0020BB60
     /* 10C244 0020C0C4 00080046 */  add.s      $f0, $f1, $f0
     /* 10C248 0020C0C8 A40120E6 */  swc1       $f0, 0x1A4($s1)
   .L0020C0CC:
-    /* 10C24C 0020C0CC 04AF050C */  jal        func_0016BC10
+    /* 10C24C 0020C0CC 04AF050C */  jal        IsUpsideDown__8CVehicleCFv
     /* 10C250 0020C0D0 1C02248E */   lw        $a0, 0x21C($s1)
     /* 10C254 0020C0D4 0E004010 */  beqz       $v0, .L0020C110
     /* 10C258 0020C0D8 00000000 */   nop
@@ -488,9 +488,9 @@ glabel func_0020BB60
     /* 10C3E8 0020C268 00000000 */  nop
     /* 10C3EC 0020C26C 00000000 */  nop
     /* 10C3F0 0020C270 43010546 */  div.s      $f5, $f0, $f5
-    /* 10C3F4 0020C274 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10C3F4 0020C274 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10C3F8 0020C278 F8A1888F */  lw         $t0, %gp_rel(D_006653E8)($gp)
-    /* 10C3FC 0020C27C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10C3FC 0020C27C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10C400 0020C280 02280346 */  mul.s      $f0, $f5, $f3
     /* 10C404 0020C284 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10C408 0020C288 00000544 */  mfc1       $a1, $f0
@@ -506,9 +506,9 @@ glabel func_0020BB60
     /* 10C430 0020C2B0 0A0020A2 */   sb        $zero, 0xA($s1)
   .L0020C2B4:
     /* 10C434 0020C2B4 24180046 */  .word      0x46001824                    # cvt.w.s    $f0, $f3 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 10C438 0020C2B8 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10C438 0020C2B8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10C43C 0020C2BC F8A1888F */  lw         $t0, %gp_rel(D_006653E8)($gp)
-    /* 10C440 0020C2C0 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10C440 0020C2C0 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10C444 0020C2C4 00000544 */  mfc1       $a1, $f0
     /* 10C448 0020C2C8 24100046 */  .word      0x46001024                    # cvt.w.s    $f0, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10C44C 0020C2CC 00000644 */  mfc1       $a2, $f0

@@ -155,7 +155,7 @@ glabel func_0023EAD0
   .L0023ECFC:
     /* 13EE7C 0023ECFC 6A00043C */  lui        $a0, %hi(D_0069F3BC)
     /* 13EE80 0023ED00 2D282002 */  daddu      $a1, $s1, $zero
-    /* 13EE84 0023ED04 34950A0C */  jal        func_002A54D0
+    /* 13EE84 0023ED04 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 13EE88 0023ED08 BCF38424 */   addiu     $a0, $a0, %lo(D_0069F3BC)
   .L0023ED0C:
     /* 13EE8C 0023ED0C 00009244 */  mtc1       $s2, $f0

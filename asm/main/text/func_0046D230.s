@@ -38,15 +38,15 @@ glabel CreateSubTask__25CTaskComplexPolicePursuitCFiP4CPed
     /* 36D410 0046D290 1400228E */  lw         $v0, 0x14($s1)
     /* 36D414 0046D294 54004010 */  beqz       $v0, .L0046D3E8
     /* 36D418 0046D298 00000000 */   nop
-    /* 36D41C 0046D29C A4F20F0C */  jal        func_003FCA90
+    /* 36D41C 0046D29C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 36D420 0046D2A0 24000424 */   addiu     $a0, $zero, 0x24
     /* 36D424 0046D2A4 50004010 */  beqz       $v0, .L0046D3E8
     /* 36D428 0046D2A8 2D804000 */   daddu     $s0, $v0, $zero
     /* 36D42C 0046D2AC 1400318E */  lw         $s1, 0x14($s1)
-    /* 36D430 0046D2B0 D4F20F0C */  jal        func_003FCB50
+    /* 36D430 0046D2B0 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 36D434 0046D2B4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 36D438 0046D2B8 6600023C */  lui        $v0, %hi(D_006617A0)
-    /* 36D43C 0046D2BC A0174224 */  addiu      $v0, $v0, %lo(D_006617A0)
+    /* 36D438 0046D2B8 6600023C */  lui        $v0, %hi(__vt__21CTaskComplexArrestPed)
+    /* 36D43C 0046D2BC A0174224 */  addiu      $v0, $v0, %lo(__vt__21CTaskComplexArrestPed)
     /* 36D440 0046D2C0 000002AE */  sw         $v0, 0x0($s0)
     /* 36D444 0046D2C4 100011AE */  sw         $s1, 0x10($s0)
     /* 36D448 0046D2C8 200000AE */  sw         $zero, 0x20($s0)
@@ -60,7 +60,7 @@ glabel CreateSubTask__25CTaskComplexPolicePursuitCFiP4CPed
     /* 36D464 0046D2E4 00000000 */   nop
     /* 36D468 0046D2E8 20000424 */  addiu      $a0, $zero, 0x20
   .L0046D2EC:
-    /* 36D46C 0046D2EC A4F20F0C */  jal        func_003FCA90
+    /* 36D46C 0046D2EC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 36D470 0046D2F0 00000000 */   nop
     /* 36D474 0046D2F4 3C004010 */  beqz       $v0, .L0046D3E8
     /* 36D478 0046D2F8 2D804000 */   daddu     $s0, $v0, $zero
@@ -72,16 +72,16 @@ glabel CreateSubTask__25CTaskComplexPolicePursuitCFiP4CPed
     /* 36D490 0046D310 87000624 */  addiu      $a2, $zero, 0x87
     /* 36D494 0046D314 A5010724 */  addiu      $a3, $zero, 0x1A5
     /* 36D498 0046D318 980A0825 */  addiu      $t0, $t0, %lo(D_00650A98)
-    /* 36D49C 0046D31C 84F40F0C */  jal        func_003FD210
+    /* 36D49C 0046D31C 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 36D4A0 0046D320 2D480000 */   daddu     $t1, $zero, $zero
-    /* 36D4A4 0046D324 6600023C */  lui        $v0, %hi(D_0065CC50)
-    /* 36D4A8 0046D328 50CC4224 */  addiu      $v0, $v0, %lo(D_0065CC50)
+    /* 36D4A4 0046D324 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleScratchHead)
+    /* 36D4A8 0046D328 50CC4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleScratchHead)
     /* 36D4AC 0046D32C 000002AE */  sw         $v0, 0x0($s0)
     /* 36D4B0 0046D330 2D000010 */  b          .L0046D3E8
     /* 36D4B4 0046D334 00000000 */   nop
     /* 36D4B8 0046D338 4C000424 */  addiu      $a0, $zero, 0x4C
   .L0046D33C:
-    /* 36D4BC 0046D33C A4F20F0C */  jal        func_003FCA90
+    /* 36D4BC 0046D33C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 36D4C0 0046D340 00000000 */   nop
     /* 36D4C4 0046D344 1A004010 */  beqz       $v0, .L0046D3B0
     /* 36D4C8 0046D348 2D804000 */   daddu     $s0, $v0, $zero
@@ -107,14 +107,14 @@ glabel CreateSubTask__25CTaskComplexPolicePursuitCFiP4CPed
     /* 36D518 0046D398 6500013C */  lui        $at, %hi(D_00650A70)
     /* 36D51C 0046D39C 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
     /* 36D520 0046D3A0 240041C4 */  lwc1       $f1, 0x24($v0)
-    /* 36D524 0046D3A4 14F90E0C */  jal        func_003BE450
+    /* 36D524 0046D3A4 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 36D528 0046D3A8 00030146 */   add.s     $f12, $f0, $f1
     /* 36D52C 0046D3AC 2D804000 */  daddu      $s0, $v0, $zero
   .L0046D3B0:
     /* 36D530 0046D3B0 0D000010 */  b          .L0046D3E8
     /* 36D534 0046D3B4 00000000 */   nop
   .L0046D3B8:
-    /* 36D538 0046D3B8 A4F20F0C */  jal        func_003FCA90
+    /* 36D538 0046D3B8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 36D53C 0046D3BC 20000424 */   addiu     $a0, $zero, 0x20
     /* 36D540 0046D3C0 09004010 */  beqz       $v0, .L0046D3E8
     /* 36D544 0046D3C4 2D804000 */   daddu     $s0, $v0, $zero

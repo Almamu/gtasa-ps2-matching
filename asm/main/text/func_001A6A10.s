@@ -57,7 +57,7 @@ glabel func_001A6A10
     /* A6C34 001A6AB4 3800848C */  lw         $a0, 0x38($a0)
     /* A6C38 001A6AB8 18188300 */  mult       $v1, $a0, $v1
     /* A6C3C 001A6ABC 21104300 */  addu       $v0, $v0, $v1
-    /* A6C40 001A6AC0 3439120C */  jal        func_0048E4D0
+    /* A6C40 001A6AC0 3439120C */  jal        RemoveAllFollowers__19CPedGroupMembershipFb
     /* A6C44 001A6AC4 08004424 */   addiu     $a0, $v0, 0x8
     /* A6C48 001A6AC8 1000BFDF */  ld         $ra, 0x10($sp)
     /* A6C4C 001A6ACC 0000B07B */  lq         $s0, 0x0($sp)

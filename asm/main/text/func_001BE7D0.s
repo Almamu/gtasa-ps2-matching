@@ -23,7 +23,7 @@ glabel func_001BE7D0
     /* BE978 001BE7F8 4CA082A3 */  sb         $v0, %gp_rel(D_0066523C)($gp)
     /* BE97C 001BE7FC E0271026 */  addiu      $s0, $s0, %lo(m_LoadedGangCars__11CPopulation)
     /* BE980 001BE800 02000224 */  addiu      $v0, $zero, 0x2
-    /* BE984 001BE804 6C0380AF */  sw         $zero, %gp_rel(D_0066B55C)($gp)
+    /* BE984 001BE804 6C0380AF */  sw         $zero, %gp_rel(NumLawEnforcerCars__8CCarCtrl)($gp)
     /* BE988 001BE808 940382A3 */  sb         $v0, %gp_rel(D_0066B584)($gp)
     /* BE98C 001BE80C 700380AF */  sw         $zero, %gp_rel(D_0066B560)($gp)
     /* BE990 001BE810 740380AF */  sw         $zero, %gp_rel(D_0066B564)($gp)

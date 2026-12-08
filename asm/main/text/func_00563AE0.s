@@ -40,7 +40,7 @@ glabel func_00563AE0
     /* 463CC8 00563B48 87010010 */  b          .L00564168
     /* 463CCC 00563B4C 00000000 */   nop
   .L00563B50:
-    /* 463CD0 00563B50 B4178293 */  lbu        $v0, %gp_rel(D_0066C9A4)($gp)
+    /* 463CD0 00563B50 B4178293 */  lbu        $v0, %gp_rel(s_bAllSpeechDisabled__23CAEPedSpeechAudioEntity)($gp)
     /* 463CD4 00563B54 04004010 */  beqz       $v0, .L00563B68
     /* 463CD8 00563B58 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 463CDC 00563B5C 82010010 */  b          .L00564168
@@ -103,7 +103,7 @@ glabel func_00563AE0
     /* 463DA0 00563C20 51010010 */  b          .L00564168
     /* 463DA4 00563C24 00000000 */   nop
   .L00563C28:
-    /* 463DA8 00563C28 6065150C */  jal        func_00559580
+    /* 463DA8 00563C28 6065150C */  jal        ResolveProbability__15CAEAudioUtilityFf
     /* 463DAC 00563C2C 00000000 */   nop
     /* 463DB0 00563C30 03004014 */  bnez       $v0, .L00563C40
     /* 463DB4 00563C34 00000000 */   nop
@@ -272,7 +272,7 @@ glabel func_00563AE0
     /* 464010 00563E90 0B00E012 */  beqz       $s7, .L00563EC0
     /* 464014 00563E94 00000000 */   nop
   .L00563E98:
-    /* 464018 00563E98 180D828F */  lw         $v0, %gp_rel(D_0066BF08)($gp)
+    /* 464018 00563E98 180D828F */  lw         $v0, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
     /* 46401C 00563E9C 10004128 */  slti       $at, $v0, 0x10
     /* 464020 00563EA0 0D002014 */  bnez       $at, .L00563ED8
     /* 464024 00563EA4 00000000 */   nop
@@ -283,7 +283,7 @@ glabel func_00563AE0
     /* 464038 00563EB8 00000000 */   nop
     /* 46403C 00563EBC 00000000 */  nop
   .L00563EC0:
-    /* 464040 00563EC0 7C000B0C */  jal        func_002C01F0
+    /* 464040 00563EC0 7C000B0C */  jal        IsVeryBusy__10CStreamingFv
     /* 464044 00563EC4 00000000 */   nop
     /* 464048 00563EC8 03004010 */  beqz       $v0, .L00563ED8
     /* 46404C 00563ECC 00000000 */   nop
@@ -387,7 +387,7 @@ glabel func_00563AE0
     /* 4641A8 00564028 2D208002 */  daddu      $a0, $s4, $zero
     /* 4641AC 0056402C 9C8D150C */  jal        func_00563670
     /* 4641B0 00564030 2D284002 */   daddu     $a1, $s2, $zero
-    /* 4641B4 00564034 8C1A848F */  lw         $a0, %gp_rel(D_0066CC7C)($gp)
+    /* 4641B4 00564034 8C1A848F */  lw         $a0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 4641B8 00564038 8800023C */  lui        $v0, %hi(D_00880B90)
     /* 4641BC 0056403C 01000324 */  addiu      $v1, $zero, 0x1
     /* 4641C0 00564040 900B4224 */  addiu      $v0, $v0, %lo(D_00880B90)
@@ -418,7 +418,7 @@ glabel func_00563AE0
     /* 464220 005640A0 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 464224 005640A4 15004224 */  addiu      $v0, $v0, 0x15
     /* 464228 005640A8 3C3C0200 */  dsll32     $a3, $v0, 16
-    /* 46422C 005640AC 0460150C */  jal        func_00558010
+    /* 46422C 005640AC 0460150C */  jal        LoadSound__16CAEAudioHardwareFUsUss
     /* 464230 005640B0 3F3C0700 */   dsra32    $a3, $a3, 16
     /* 464234 005640B4 B4008486 */  lh         $a0, 0xB4($s4)
     /* 464238 005640B8 8800023C */  lui        $v0, %hi(D_00880B90)

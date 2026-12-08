@@ -28,7 +28,7 @@ glabel func_002AA040
     /* 1AA1FC 002AA07C 21108200 */  addu       $v0, $a0, $v0
     /* 1AA200 002AA080 EC05508C */  lw         $s0, 0x5EC($v0)
     /* 1AA204 002AA084 E005548C */  lw         $s4, 0x5E0($v0)
-    /* 1AA208 002AA088 6868060C */  jal        func_0019A1A0
+    /* 1AA208 002AA088 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 1AA20C 002AA08C 06650046 */   mov.s     $f20, $f12
     /* 1AA210 002AA090 2D208002 */  daddu      $a0, $s4, $zero
     /* 1AA214 002AA094 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -96,7 +96,7 @@ glabel func_002AA040
     /* 1AA2F4 002AA174 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1AA2F8 002AA178 6A00053C */  lui        $a1, %hi(D_0069FE20)
     /* 1AA2FC 002AA17C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 1AA300 002AA180 34950A0C */  jal        func_002A54D0
+    /* 1AA300 002AA180 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1AA304 002AA184 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 1AA308 002AA188 2D200000 */  daddu      $a0, $zero, $zero
     /* 1AA30C 002AA18C 34A30A0C */  jal        SetBackground__5CFontFUcUc

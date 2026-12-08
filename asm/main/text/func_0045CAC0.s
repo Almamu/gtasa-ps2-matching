@@ -49,7 +49,7 @@ glabel func_0045CAC0
     /* 35CCC8 0045CB48 04004424 */   addiu     $a0, $v0, 0x4
     /* 35CCCC 0045CB4C 11004014 */  bnez       $v0, .L0045CB94
     /* 35CCD0 0045CB50 30000424 */   addiu     $a0, $zero, 0x30
-    /* 35CCD4 0045CB54 A4F20F0C */  jal        func_003FCA90
+    /* 35CCD4 0045CB54 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35CCD8 0045CB58 20000424 */   addiu     $a0, $zero, 0x20
     /* 35CCDC 0045CB5C 07004010 */  beqz       $v0, .L0045CB7C
     /* 35CCE0 0045CB60 0041033C */   lui       $v1, (0x41000000 >> 16)
@@ -63,11 +63,11 @@ glabel func_0045CAC0
     /* 35CCFC 0045CB7C B404238E */  lw         $v1, 0x4B4($s1)
     /* 35CD00 0045CB80 2D284000 */  daddu      $a1, $v0, $zero
     /* 35CD04 0045CB84 04000624 */  addiu      $a2, $zero, 0x4
-    /* 35CD08 0045CB88 8C7F110C */  jal        func_0045FE30
+    /* 35CD08 0045CB88 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 35CD0C 0045CB8C 04006424 */   addiu     $a0, $v1, 0x4
     /* 35CD10 0045CB90 30000424 */  addiu      $a0, $zero, 0x30
   .L0045CB94:
-    /* 35CD14 0045CB94 A4F20F0C */  jal        func_003FCA90
+    /* 35CD14 0045CB94 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35CD18 0045CB98 00000000 */   nop
     /* 35CD1C 0045CB9C 08004010 */  beqz       $v0, .L0045CBC0
     /* 35CD20 0045CBA0 00000000 */   nop
@@ -76,7 +76,7 @@ glabel func_0045CAC0
     /* 35CD2C 0045CBAC 04000524 */  addiu      $a1, $zero, 0x4
     /* 35CD30 0045CBB0 1C004626 */  addiu      $a2, $s2, 0x1C
     /* 35CD34 0045CBB4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 35CD38 0045CBB8 8C3E110C */  jal        func_0044FA30
+    /* 35CD38 0045CBB8 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 35CD3C 0045CBBC 2D400000 */   daddu     $t0, $zero, $zero
   .L0045CBC0:
     /* 35CD40 0045CBC0 34004492 */  lbu        $a0, 0x34($s2)

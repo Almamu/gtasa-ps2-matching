@@ -64,7 +64,7 @@ glabel func_001D07F0
   .L001D08B0:
     /* D0A30 001D08B0 2D200002 */  daddu      $a0, $s0, $zero
     /* D0A34 001D08B4 2D282002 */  daddu      $a1, $s1, $zero
-    /* D0A38 001D08B8 6089050C */  jal        func_00162580
+    /* D0A38 001D08B8 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* D0A3C 001D08BC 2D300000 */   daddu     $a2, $zero, $zero
     /* D0A40 001D08C0 01003126 */  addiu      $s1, $s1, 0x1
     /* D0A44 001D08C4 0400212A */  slti       $at, $s1, 0x4
@@ -99,12 +99,12 @@ glabel func_001D07F0
     /* D0AB0 001D0930 07000010 */  b          .L001D0950
     /* D0AB4 001D0934 00000000 */   nop
   .L001D0938:
-    /* D0AB8 001D0938 28B70C0C */  jal        func_0032DCA0
+    /* D0AB8 001D0938 28B70C0C */  jal        PlaceOnRoadProperly__5CBikeFv
     /* D0ABC 001D093C 2D200002 */   daddu     $a0, $s0, $zero
     /* D0AC0 001D0940 03000010 */  b          .L001D0950
     /* D0AC4 001D0944 00000000 */   nop
   .L001D0948:
-    /* D0AC8 001D0948 806A050C */  jal        func_0015AA00
+    /* D0AC8 001D0948 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* D0ACC 001D094C 2D200002 */   daddu     $a0, $s0, $zero
   .L001D0950:
     /* D0AD0 001D0950 2000BFDF */  ld         $ra, 0x20($sp)

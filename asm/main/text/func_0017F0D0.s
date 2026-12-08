@@ -68,7 +68,7 @@ glabel func_0017F0D0
     /* 7F31C 0017F19C 008BA524 */   addiu     $a1, $a1, %lo(D_005F8B00)
   .L0017F1A0:
     /* 7F320 0017F1A0 D001A427 */  addiu      $a0, $sp, 0x1D0
-    /* 7F324 0017F1A4 84CC080C */  jal        func_00233210
+    /* 7F324 0017F1A4 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 7F328 0017F1A8 A89D8527 */   addiu     $a1, $gp, %gp_rel(D_00664F98)
     /* 7F32C 0017F1AC 2DA04000 */  daddu      $s4, $v0, $zero
     /* 7F330 0017F1B0 00000000 */  nop
@@ -77,7 +77,7 @@ glabel func_0017F0D0
     /* 7F33C 0017F1BC 2D208002 */  daddu      $a0, $s4, $zero
     /* 7F340 0017F1C0 540280AF */  sw         $zero, %gp_rel(m_nNumOfWaterTriangles__11CWaterLevel)($gp)
     /* 7F344 0017F1C4 580280AF */  sw         $zero, %gp_rel(m_nNumOfWaterQuads__11CWaterLevel)($gp)
-    /* 7F348 0017F1C8 641C0F0C */  jal        func_003C7190
+    /* 7F348 0017F1C8 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 7F34C 0017F1CC 5C0280AF */   sw        $zero, %gp_rel(m_nNumOfWaterVertices__11CWaterLevel)($gp)
     /* 7F350 0017F1D0 8D014010 */  beqz       $v0, .L0017F808
     /* 7F354 0017F1D4 2D984000 */   daddu     $s3, $v0, $zero
@@ -477,12 +477,12 @@ glabel func_0017F0D0
     /* 7F970 0017F7F0 0800A2FF */   sd        $v0, 0x8($sp)
     /* 7F974 0017F7F4 00000000 */  nop
   .L0017F7F8:
-    /* 7F978 0017F7F8 641C0F0C */  jal        func_003C7190
+    /* 7F978 0017F7F8 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 7F97C 0017F7FC 2D208002 */   daddu     $a0, $s4, $zero
     /* 7F980 0017F800 7DFE4014 */  bnez       $v0, .L0017F1F8
     /* 7F984 0017F804 2D984000 */   daddu     $s3, $v0, $zero
   .L0017F808:
-    /* 7F988 0017F808 DCCC080C */  jal        func_00233370
+    /* 7F988 0017F808 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 7F98C 0017F80C 2D208002 */   daddu     $a0, $s4, $zero
     /* 7F990 0017F810 38FE050C */  jal        func_0017F8E0
     /* 7F994 0017F814 00000000 */   nop

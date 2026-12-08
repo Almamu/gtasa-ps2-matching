@@ -50,17 +50,17 @@ glabel func_003E2260
     /* 2E246C 003E22EC 81004010 */  beqz       $v0, .L003E24F4
     /* 2E2470 003E22F0 00000000 */   nop
     /* 2E2474 003E22F4 0000708E */  lw         $s0, 0x0($s3)
-    /* 2E2478 003E22F8 1005120C */  jal        func_00481440
+    /* 2E2478 003E22F8 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 2E247C 003E22FC B404048E */   lw        $a0, 0x4B4($s0)
     /* 2E2480 003E2300 7C004010 */  beqz       $v0, .L003E24F4
     /* 2E2484 003E2304 00000000 */   nop
-    /* 2E2488 003E2308 1005120C */  jal        func_00481440
+    /* 2E2488 003E2308 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 2E248C 003E230C B404048E */   lw        $a0, 0x4B4($s0)
     /* 2E2490 003E2310 24004380 */  lb         $v1, 0x24($v0)
     /* 2E2494 003E2314 0B000224 */  addiu      $v0, $zero, 0xB
     /* 2E2498 003E2318 76006214 */  bne        $v1, $v0, .L003E24F4
     /* 2E249C 003E231C 00000000 */   nop
-    /* 2E24A0 003E2320 1005120C */  jal        func_00481440
+    /* 2E24A0 003E2320 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 2E24A4 003E2324 B404048E */   lw        $a0, 0x4B4($s0)
     /* 2E24A8 003E2328 25004380 */  lb         $v1, 0x25($v0)
     /* 2E24AC 003E232C 02000224 */  addiu      $v0, $zero, 0x2

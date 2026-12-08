@@ -18,7 +18,7 @@ glabel func_001970E0
     /* 97274 001970F4 1000B17F */  sq         $s1, 0x10($sp)
     /* 97278 001970F8 2D90A000 */  daddu      $s2, $a1, $zero
     /* 9727C 001970FC 2D88C000 */  daddu      $s1, $a2, $zero
-    /* 97280 00197100 40C5080C */  jal        func_00231500
+    /* 97280 00197100 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 97284 00197104 0000B07F */   sq        $s0, 0x0($sp)
     /* 97288 00197108 FF004330 */  andi       $v1, $v0, 0xFF
     /* 9728C 0019710C 7D006010 */  beqz       $v1, .L00197304

@@ -23,7 +23,7 @@ glabel func_001C4C00
     /* C4DA8 001C4C28 0800A0C4 */  lwc1       $f0, 0x8($a1)
     /* C4DAC 001C4C2C 000042E4 */  swc1       $f2, 0x0($v0)
     /* C4DB0 001C4C30 040041E4 */  swc1       $f1, 0x4($v0)
-    /* C4DB4 001C4C34 A42F0A0C */  jal        func_0028BE90
+    /* C4DB4 001C4C34 A42F0A0C */  jal        IsBoatModel__10CModelInfoFi
     /* C4DB8 001C4C38 080040E4 */   swc1      $f0, 0x8($v0)
     /* C4DBC 001C4C3C 74004010 */  beqz       $v0, .L001C4E10
     /* C4DC0 001C4C40 30080424 */   addiu     $a0, $zero, 0x830
@@ -73,7 +73,7 @@ glabel func_001C4C00
     /* C4E64 001C4CE4 00000000 */  nop
   .L001C4CE8:
     /* C4E68 001C4CE8 4000A427 */  addiu      $a0, $sp, 0x40
-    /* C4E6C 001C4CEC C02A0C0C */  jal        func_0030AB00
+    /* C4E6C 001C4CEC C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* C4E70 001C4CF0 2D280002 */   daddu     $a1, $s0, $zero
     /* C4E74 001C4CF4 36000992 */  lbu        $t1, 0x36($s0)
     /* C4E78 001C4CF8 07FF0724 */  addiu      $a3, $zero, -0xF9
@@ -94,7 +94,7 @@ glabel func_001C4C00
     /* C4EB4 001C4D34 30040592 */  lbu        $a1, 0x430($s0)
     /* C4EB8 001C4D38 2410A200 */  and        $v0, $a1, $v0
     /* C4EBC 001C4D3C 25104300 */  or         $v0, $v0, $v1
-    /* C4EC0 001C4D40 8082070C */  jal        func_001E0A00
+    /* C4EC0 001C4D40 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* C4EC4 001C4D44 300402A2 */   sb        $v0, 0x430($s0)
     /* C4EC8 001C4D48 C20300A2 */  sb         $zero, 0x3C2($s0)
     /* C4ECC 001C4D4C A041023C */  lui        $v0, (0x41A00000 >> 16)
@@ -135,7 +135,7 @@ glabel func_001C4C00
     /* C4F4C 001C4DCC 2D200002 */  daddu      $a0, $s0, $zero
     /* C4F50 001C4DD0 2410A200 */  and        $v0, $a1, $v0
     /* C4F54 001C4DD4 25104300 */  or         $v0, $v0, $v1
-    /* C4F58 001C4DD8 E4F7090C */  jal        func_0027DF90
+    /* C4F58 001C4DD8 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* C4F5C 001C4DDC E40302A2 */   sb        $v0, 0x3E4($s0)
     /* C4F60 001C4DE0 09002012 */  beqz       $s1, .L001C4E08
     /* C4F64 001C4DE4 00000000 */   nop
@@ -203,12 +203,12 @@ glabel func_001C4C00
     /* C5048 001C4EC8 00000000 */   nop
     /* C504C 001C4ECC 00000000 */  nop
   .L001C4ED0:
-    /* C5050 001C4ED0 806A050C */  jal        func_0015AA00
+    /* C5050 001C4ED0 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* C5054 001C4ED4 2D200002 */   daddu     $a0, $s0, $zero
     /* C5058 001C4ED8 03000010 */  b          .L001C4EE8
     /* C505C 001C4EDC 00000000 */   nop
   .L001C4EE0:
-    /* C5060 001C4EE0 28B70C0C */  jal        func_0032DCA0
+    /* C5060 001C4EE0 28B70C0C */  jal        PlaceOnRoadProperly__5CBikeFv
     /* C5064 001C4EE4 2D200002 */   daddu     $a0, $s0, $zero
   .L001C4EE8:
     /* C5068 001C4EE8 CC05038E */  lw         $v1, 0x5CC($s0)
@@ -223,7 +223,7 @@ glabel func_001C4C00
     /* C508C 001C4F0C F90502A2 */  sb         $v0, 0x5F9($s0)
   .L001C4F10:
     /* C5090 001C4F10 4000A427 */  addiu      $a0, $sp, 0x40
-    /* C5094 001C4F14 C02A0C0C */  jal        func_0030AB00
+    /* C5094 001C4F14 C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* C5098 001C4F18 2D280002 */   daddu     $a1, $s0, $zero
     /* C509C 001C4F1C 36000792 */  lbu        $a3, 0x36($s0)
     /* C50A0 001C4F20 07FF0524 */  addiu      $a1, $zero, -0xF9
@@ -237,7 +237,7 @@ glabel func_001C4C00
     /* C50C0 001C4F40 30040592 */  lbu        $a1, 0x430($s0)
     /* C50C4 001C4F44 2410A200 */  and        $v0, $a1, $v0
     /* C50C8 001C4F48 25104300 */  or         $v0, $v0, $v1
-    /* C50CC 001C4F4C 8082070C */  jal        func_001E0A00
+    /* C50CC 001C4F4C 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* C50D0 001C4F50 300402A2 */   sb        $v0, 0x430($s0)
     /* C50D4 001C4F54 5041033C */  lui        $v1, (0x41500000 >> 16)
     /* C50D8 001C4F58 004F023C */  lui        $v0, (0x4F000000 >> 16)
@@ -287,7 +287,7 @@ glabel func_001C4C00
     /* C5180 001C5000 1E0002A2 */  sb         $v0, 0x1E($s0)
     /* C5184 001C5004 00000000 */  nop
   .L001C5008:
-    /* C5188 001C5008 E4F7090C */  jal        func_0027DF90
+    /* C5188 001C5008 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* C518C 001C500C 2D200002 */   daddu     $a0, $s0, $zero
     /* C5190 001C5010 09002012 */  beqz       $s1, .L001C5038
     /* C5194 001C5014 00000000 */   nop

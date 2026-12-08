@@ -51,7 +51,7 @@ glabel func_002430F0
     /* 143300 00243180 80D9A524 */   addiu     $a1, $a1, %lo(_overlay_load)
     /* 143304 00243184 3C1C0F0C */  jal        func_003C70F0
     /* 143308 00243188 00000000 */   nop
-    /* 14330C 0024318C 08130B0C */  jal        func_002C4C20
+    /* 14330C 0024318C 08130B0C */  jal        RemoveBigBuildings__10CStreamingFv
     /* 143310 00243190 00000000 */   nop
     /* 143314 00243194 00000000 */  nop
   .L00243198:
@@ -103,9 +103,9 @@ glabel func_002430F0
     /* 1433C4 00243244 7000043C */  lui        $a0, %hi(D_006FFA40)
     /* 1433C8 00243248 2C02090C */  jal        func_002408B0
     /* 1433CC 0024324C 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
-    /* 1433D0 00243250 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1433D0 00243250 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1433D4 00243254 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1433D8 00243258 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1433D8 00243258 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1433DC 0024325C 2D300000 */  daddu      $a2, $zero, $zero
     /* 1433E0 00243260 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1433E4 00243264 2D380000 */   daddu     $a3, $zero, $zero

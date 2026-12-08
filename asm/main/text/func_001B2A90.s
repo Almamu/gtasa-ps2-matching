@@ -147,7 +147,7 @@ glabel func_001B2A90
     /* B2E00 001B2C80 1400048E */  lw         $a0, 0x14($s0)
     /* B2E04 001B2C84 06008010 */  beqz       $a0, .L001B2CA0
     /* B2E08 001B2C88 2D282002 */   daddu     $a1, $s1, $zero
-    /* B2E0C 001B2C8C 603B040C */  jal        func_0010ED80
+    /* B2E0C 001B2C8C 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* B2E10 001B2C90 00000000 */   nop
     /* B2E14 001B2C94 04000010 */  b          .L001B2CA8
     /* B2E18 001B2C98 00000000 */   nop

@@ -17,16 +17,16 @@ glabel func_00431A30
     /* 331BC0 00431A40 2D888000 */  daddu      $s1, $a0, $zero
     /* 331BC4 00431A44 0C002012 */  beqz       $s1, .L00431A78
     /* 331BC8 00431A48 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 331BCC 00431A4C 6600023C */  lui        $v0, %hi(D_0065FE60)
+    /* 331BCC 00431A4C 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexCarDriveWander)
     /* 331BD0 00431A50 2D280000 */  daddu      $a1, $zero, $zero
-    /* 331BD4 00431A54 60FE4224 */  addiu      $v0, $v0, %lo(D_0065FE60)
-    /* 331BD8 00431A58 68C4100C */  jal        func_004311A0
+    /* 331BD4 00431A54 60FE4224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexCarDriveWander)
+    /* 331BD8 00431A58 68C4100C */  jal        __dt__20CTaskComplexCarDriveFv
     /* 331BDC 00431A5C 000022AE */   sw        $v0, 0x0($s1)
     /* 331BE0 00431A60 3C141000 */  dsll32     $v0, $s0, 16
     /* 331BE4 00431A64 3F140200 */  dsra32     $v0, $v0, 16
     /* 331BE8 00431A68 04004018 */  blez       $v0, .L00431A7C
     /* 331BEC 00431A6C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 331BF0 00431A70 A8F20F0C */  jal        func_003FCAA0
+    /* 331BF0 00431A70 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 331BF4 00431A74 2D202002 */   daddu     $a0, $s1, $zero
   .L00431A78:
     /* 331BF8 00431A78 2D102002 */  daddu      $v0, $s1, $zero

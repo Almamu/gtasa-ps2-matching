@@ -11,11 +11,11 @@ nonmatching func_00659C60, 0x24
 
 glabel func_00659C60
     /* 559DE0 00659C60 8100043C */  lui        $a0, %hi(aGarages__8CGarages)
-    /* 559DE4 00659C64 2F00053C */  lui        $a1, %hi(func_002EB810)
-    /* 559DE8 00659C68 2F00063C */  lui        $a2, %hi(func_002EB790)
+    /* 559DE4 00659C64 2F00053C */  lui        $a1, %hi(__ct__7CGarageFv)
+    /* 559DE8 00659C68 2F00063C */  lui        $a2, %hi(__dt__7CGarageFv)
     /* 559DEC 00659C6C 90AF8424 */  addiu      $a0, $a0, %lo(aGarages__8CGarages)
-    /* 559DF0 00659C70 10B8A524 */  addiu      $a1, $a1, %lo(func_002EB810)
-    /* 559DF4 00659C74 90B7C624 */  addiu      $a2, $a2, %lo(func_002EB790)
+    /* 559DF0 00659C70 10B8A524 */  addiu      $a1, $a1, %lo(__ct__7CGarageFv)
+    /* 559DF4 00659C74 90B7C624 */  addiu      $a2, $a2, %lo(__dt__7CGarageFv)
     /* 559DF8 00659C78 D8000724 */  addiu      $a3, $zero, 0xD8
     /* 559DFC 00659C7C 18591508 */  j          __construct_array
     /* 559E00 00659C80 32000824 */   addiu     $t0, $zero, 0x32

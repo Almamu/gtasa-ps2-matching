@@ -32,12 +32,12 @@ glabel func_00432880
     /* 332A4C 004328CC 2D282002 */   daddu     $a1, $s1, $zero
     /* 332A50 004328D0 0A004010 */  beqz       $v0, .L004328FC
     /* 332A54 004328D4 00000000 */   nop
-    /* 332A58 004328D8 A4F20F0C */  jal        func_003FCA90
+    /* 332A58 004328D8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 332A5C 004328DC 50000424 */   addiu     $a0, $zero, 0x50
     /* 332A60 004328E0 56004010 */  beqz       $v0, .L00432A3C
     /* 332A64 004328E4 00000000 */   nop
     /* 332A68 004328E8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 332A6C 004328EC 84A7100C */  jal        func_00429E10
+    /* 332A6C 004328EC 84A7100C */  jal        __ct__28CTaskComplexEnterCarAsDriverFP8CVehicle
     /* 332A70 004328F0 2D204000 */   daddu     $a0, $v0, $zero
     /* 332A74 004328F4 52000010 */  b          .L00432A40
     /* 332A78 004328F8 7000BFDF */   ld        $ra, 0x70($sp)
@@ -106,27 +106,27 @@ glabel func_00432880
     /* 332B5C 004329DC 80101400 */   sll       $v0, $s4, 2
     /* 332B60 004329E0 0B000012 */  beqz       $s0, .L00432A10
     /* 332B64 004329E4 08000424 */   addiu     $a0, $zero, 0x8
-    /* 332B68 004329E8 A4F20F0C */  jal        func_003FCA90
+    /* 332B68 004329E8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 332B6C 004329EC 50000424 */   addiu     $a0, $zero, 0x50
     /* 332B70 004329F0 12004010 */  beqz       $v0, .L00432A3C
     /* 332B74 004329F4 00000000 */   nop
     /* 332B78 004329F8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 332B7C 004329FC 84A7100C */  jal        func_00429E10
+    /* 332B7C 004329FC 84A7100C */  jal        __ct__28CTaskComplexEnterCarAsDriverFP8CVehicle
     /* 332B80 00432A00 2D204000 */   daddu     $a0, $v0, $zero
     /* 332B84 00432A04 0D000010 */  b          .L00432A3C
     /* 332B88 00432A08 00000000 */   nop
     /* 332B8C 00432A0C 08000424 */  addiu      $a0, $zero, 0x8
   .L00432A10:
-    /* 332B90 00432A10 A4F20F0C */  jal        func_003FCA90
+    /* 332B90 00432A10 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 332B94 00432A14 00000000 */   nop
     /* 332B98 00432A18 08004010 */  beqz       $v0, .L00432A3C
     /* 332B9C 00432A1C 00000000 */   nop
     /* 332BA0 00432A20 2D804000 */  daddu      $s0, $v0, $zero
-    /* 332BA4 00432A24 ACF20F0C */  jal        func_003FCAB0
+    /* 332BA4 00432A24 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 332BA8 00432A28 2D200002 */   daddu     $a0, $s0, $zero
-    /* 332BAC 00432A2C 6600033C */  lui        $v1, %hi(D_0065C090)
+    /* 332BAC 00432A2C 6600033C */  lui        $v1, %hi(__vt__15CTaskSimpleNone)
     /* 332BB0 00432A30 2D100002 */  daddu      $v0, $s0, $zero
-    /* 332BB4 00432A34 90C06324 */  addiu      $v1, $v1, %lo(D_0065C090)
+    /* 332BB4 00432A34 90C06324 */  addiu      $v1, $v1, %lo(__vt__15CTaskSimpleNone)
     /* 332BB8 00432A38 000003AE */  sw         $v1, 0x0($s0)
   .L00432A3C:
     /* 332BBC 00432A3C 7000BFDF */  ld         $ra, 0x70($sp)

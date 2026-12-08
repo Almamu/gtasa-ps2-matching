@@ -419,7 +419,7 @@ glabel func_001497B0
     /* 49F30 00149DB0 430002A2 */   sb        $v0, 0x43($s0)
     /* 49F34 00149DB4 2D200002 */  daddu      $a0, $s0, $zero
     /* 49F38 00149DB8 D002A527 */  addiu      $a1, $sp, 0x2D0
-    /* 49F3C 00149DBC D031090C */  jal        func_0024C740
+    /* 49F3C 00149DBC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 49F40 00149DC0 E002A627 */   addiu     $a2, $sp, 0x2E0
     /* 49F44 00149DC4 440002C6 */  lwc1       $f2, 0x44($s0)
     /* 49F48 00149DC8 C002A427 */  addiu      $a0, $sp, 0x2C0
@@ -688,7 +688,7 @@ glabel func_001497B0
     /* 4A33C 0014A1BC A001A527 */  addiu      $a1, $sp, 0x1A0
     /* 4A340 0014A1C0 2D300000 */  daddu      $a2, $zero, $zero
     /* 4A344 0014A1C4 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 4A348 0014A1C8 2CB60F0C */  jal        func_003ED8B0
+    /* 4A348 0014A1C8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 4A34C 0014A1CC 68004424 */   addiu     $a0, $v0, 0x68
     /* 4A350 0014A1D0 1073060C */  jal        IsPlayer__4CPedCFv
     /* 4A354 0014A1D4 6804048E */   lw        $a0, 0x468($s0)
@@ -765,7 +765,7 @@ glabel func_001497B0
     /* 4A45C 0014A2DC 3001A527 */  addiu      $a1, $sp, 0x130
     /* 4A460 0014A2E0 2D300000 */  daddu      $a2, $zero, $zero
     /* 4A464 0014A2E4 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 4A468 0014A2E8 2CB60F0C */  jal        func_003ED8B0
+    /* 4A468 0014A2E8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 4A46C 0014A2EC 68004424 */   addiu     $a0, $v0, 0x68
     /* 4A470 0014A2F0 3001A427 */  addiu      $a0, $sp, 0x130
     /* 4A474 0014A2F4 C4890F0C */  jal        func_003E2710
@@ -860,7 +860,7 @@ glabel func_001497B0
     /* 4A5CC 0014A44C 2D300000 */  daddu      $a2, $zero, $zero
     /* 4A5D0 0014A450 6C04428C */  lw         $v0, 0x46C($v0)
     /* 4A5D4 0014A454 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 4A5D8 0014A458 2CB60F0C */  jal        func_003ED8B0
+    /* 4A5D8 0014A458 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 4A5DC 0014A45C 68004424 */   addiu     $a0, $v0, 0x68
     /* 4A5E0 0014A460 80101100 */  sll        $v0, $s1, 2
     /* 4A5E4 0014A464 21105000 */  addu       $v0, $v0, $s0
@@ -941,7 +941,7 @@ glabel func_001497B0
     /* 4A6FC 0014A57C 6C04428C */  lw         $v0, 0x46C($v0)
     /* 4A700 0014A580 2D300000 */  daddu      $a2, $zero, $zero
     /* 4A704 0014A584 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 4A708 0014A588 2CB60F0C */  jal        func_003ED8B0
+    /* 4A708 0014A588 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 4A70C 0014A58C 68004424 */   addiu     $a0, $v0, 0x68
     /* 4A710 0014A590 8000A427 */  addiu      $a0, $sp, 0x80
     /* 4A714 0014A594 C4890F0C */  jal        func_003E2710

@@ -19,7 +19,7 @@ glabel func_004F1680
     /* 3F1818 004F1698 2D800000 */   daddu     $s0, $zero, $zero
   .L004F169C:
     /* 3F181C 004F169C 80181000 */  sll        $v1, $s0, 2
-    /* 3F1820 004F16A0 506B4224 */  addiu      $v0, $v0, %lo(D_00626B50)
+    /* 3F1820 004F16A0 506B4224 */  addiu      $v0, $v0, %lo(ms_sectionNames__9CShopping)
     /* 3F1824 004F16A4 21104300 */  addu       $v0, $v0, $v1
     /* 3F1828 004F16A8 0000458C */  lw         $a1, 0x0($v0)
     /* 3F182C 004F16AC B044150C */  jal        strcasecmp
@@ -33,7 +33,7 @@ glabel func_004F1680
   .L004F16C8:
     /* 3F1848 004F16C8 0B00022A */  slti       $v0, $s0, 0xB
     /* 3F184C 004F16CC F3FF4014 */  bnez       $v0, .L004F169C
-    /* 3F1850 004F16D0 6200023C */   lui       $v0, %hi(D_00626B50)
+    /* 3F1850 004F16D0 6200023C */   lui       $v0, %hi(ms_sectionNames__9CShopping)
     /* 3F1854 004F16D4 FFFF0224 */  addiu      $v0, $zero, -0x1
   .L004F16D8:
     /* 3F1858 004F16D8 2000BFDF */  ld         $ra, 0x20($sp)

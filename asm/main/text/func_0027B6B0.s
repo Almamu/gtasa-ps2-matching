@@ -74,7 +74,7 @@ glabel func_0027B6B0
     /* 17B90C 0027B78C 00000000 */  nop
     /* 17B910 0027B790 36000246 */  c.le.s     $f0, $f2
     /* 17B914 0027B794 05000145 */  bc1t       .L0027B7AC
-    /* 17B918 0027B798 440981E7 */   swc1      $f1, %gp_rel(D_0066BB34)($gp)
+    /* 17B918 0027B798 440981E7 */   swc1      $f1, %gp_rel(ms_fTimeStepNonClipped__6CTimer)($gp)
     /* 17B91C 0027B79C 24100046 */  .word      0x46001024                    # cvt.w.s    $f0, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 17B920 0027B7A0 00000444 */  mfc1       $a0, $f0
     /* 17B924 0027B7A4 08000010 */  b          .L0027B7C8
@@ -112,7 +112,7 @@ glabel func_0027B6B0
     /* 17B994 0027B814 2528A300 */  or         $a1, $a1, $v1
   .L0027B818:
     /* 17B998 0027B818 003F033C */  lui        $v1, (0x3F000000 >> 16)
-    /* 17B99C 0027B81C 440981C7 */  lwc1       $f1, %gp_rel(D_0066BB34)($gp)
+    /* 17B99C 0027B81C 440981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStepNonClipped__6CTimer)($gp)
     /* 17B9A0 0027B820 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 17B9A4 0027B824 00008344 */  mtc1       $v1, $f0
     /* 17B9A8 0027B828 21188500 */  addu       $v1, $a0, $a1
@@ -128,10 +128,10 @@ glabel func_0027B6B0
     /* 17B9D0 0027B850 240F8393 */  lbu        $v1, %gp_rel(D_0066C114)($gp)
     /* 17B9D4 0027B854 02006014 */  bnez       $v1, .L0027B860
     /* 17B9D8 0027B858 00000000 */   nop
-    /* 17B9DC 0027B85C 440980E7 */  swc1       $f0, %gp_rel(D_0066BB34)($gp)
+    /* 17B9DC 0027B85C 440980E7 */  swc1       $f0, %gp_rel(ms_fTimeStepNonClipped__6CTimer)($gp)
   .L0027B860:
     /* 17B9E0 0027B860 4040033C */  lui        $v1, (0x40400000 >> 16)
-    /* 17B9E4 0027B864 440981C7 */  lwc1       $f1, %gp_rel(D_0066BB34)($gp)
+    /* 17B9E4 0027B864 440981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStepNonClipped__6CTimer)($gp)
     /* 17B9E8 0027B868 00008344 */  mtc1       $v1, $f0
     /* 17B9EC 0027B86C 00000000 */  nop
     /* 17B9F0 0027B870 29080046 */  min.s      $f0, $f1, $f0

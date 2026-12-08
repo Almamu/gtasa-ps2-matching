@@ -23,10 +23,10 @@ glabel func_004D9AF0
     /* 3D9C98 004D9B18 2000A427 */  addiu      $a0, $sp, 0x20
     /* 3D9C9C 004D9B1C 2D300000 */  daddu      $a2, $zero, $zero
     /* 3D9CA0 004D9B20 80190300 */  sll        $v1, $v1, 6
-    /* 3D9CA4 004D9B24 DC3A040C */  jal        func_0010EB70
+    /* 3D9CA4 004D9B24 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 3D9CA8 004D9B28 21284300 */   addu      $a1, $v0, $v1
     /* 3D9CAC 004D9B2C 1400048E */  lw         $a0, 0x14($s0)
-    /* 3D9CB0 004D9B30 7C3B040C */  jal        func_0010EDF0
+    /* 3D9CB0 004D9B30 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 3D9CB4 004D9B34 2000A527 */   addiu     $a1, $sp, 0x20
     /* 3D9CB8 004D9B38 2000A427 */  addiu      $a0, $sp, 0x20
     /* 3D9CBC 004D9B3C E83A040C */  jal        __dt__7CMatrixFv

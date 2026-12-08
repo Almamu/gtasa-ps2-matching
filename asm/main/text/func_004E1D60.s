@@ -35,7 +35,7 @@ glabel func_004E1D60
     /* 3E1F34 004E1DB4 34080046 */  c.lt.s     $f1, $f0
     /* 3E1F38 004E1DB8 0F000045 */  bc1f       .L004E1DF8
     /* 3E1F3C 004E1DBC 60000424 */   addiu     $a0, $zero, 0x60
-    /* 3E1F40 004E1DC0 A4F20F0C */  jal        func_003FCA90
+    /* 3E1F40 004E1DC0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E1F44 004E1DC4 24000424 */   addiu     $a0, $zero, 0x24
     /* 3E1F48 004E1DC8 2F004010 */  beqz       $v0, .L004E1E88
     /* 3E1F4C 004E1DCC 00000000 */   nop
@@ -44,13 +44,13 @@ glabel func_004E1D60
     /* 3E1F58 004E1DD8 00688344 */  mtc1       $v1, $f13
     /* 3E1F5C 004E1DDC 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E1F60 004E1DE0 44000526 */  addiu      $a1, $s0, 0x44
-    /* 3E1F64 004E1DE4 5C84130C */  jal        func_004E1170
+    /* 3E1F64 004E1DE4 5C84130C */  jal        __ct__24CTaskSimpleGoToPointFineFf7CVectorfP7CEntity
     /* 3E1F68 004E1DE8 2D300000 */   daddu     $a2, $zero, $zero
     /* 3E1F6C 004E1DEC 27000010 */  b          .L004E1E8C
     /* 3E1F70 004E1DF0 1000BFDF */   ld        $ra, 0x10($sp)
     /* 3E1F74 004E1DF4 60000424 */  addiu      $a0, $zero, 0x60
   .L004E1DF8:
-    /* 3E1F78 004E1DF8 A4F20F0C */  jal        func_003FCA90
+    /* 3E1F78 004E1DF8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E1F7C 004E1DFC 00000000 */   nop
     /* 3E1F80 004E1E00 21004010 */  beqz       $v0, .L004E1E88
     /* 3E1F84 004E1E04 00000000 */   nop
@@ -71,14 +71,14 @@ glabel func_004E1D60
     /* 3E1FBC 004E1E3C 00608344 */  mtc1       $v1, $f12
     /* 3E1FC0 004E1E40 2D380000 */  daddu      $a3, $zero, $zero
     /* 3E1FC4 004E1E44 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 3E1FC8 004E1E48 844E110C */  jal        func_00453A10
+    /* 3E1FC8 004E1E48 844E110C */  jal        __ct__27CTaskComplexFollowNodeRouteFiRC7CVectorfffbib
     /* 3E1FCC 004E1E4C 01000924 */   addiu     $t1, $zero, 0x1
     /* 3E1FD0 004E1E50 0D000010 */  b          .L004E1E88
     /* 3E1FD4 004E1E54 00000000 */   nop
   .L004E1E58:
     /* 3E1FD8 004E1E58 20000424 */  addiu      $a0, $zero, 0x20
   .L004E1E5C:
-    /* 3E1FDC 004E1E5C A4F20F0C */  jal        func_003FCA90
+    /* 3E1FDC 004E1E5C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E1FE0 004E1E60 00000000 */   nop
     /* 3E1FE4 004E1E64 08004010 */  beqz       $v0, .L004E1E88
     /* 3E1FE8 004E1E68 00000000 */   nop

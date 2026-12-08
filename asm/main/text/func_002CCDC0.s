@@ -81,7 +81,7 @@ glabel func_002CCDC0
     /* 1CD04C 002CCECC FF006330 */  andi       $v1, $v1, 0xFF
     /* 1CD050 002CCED0 03006014 */  bnez       $v1, .L002CCEE0
     /* 1CD054 002CCED4 22010426 */   addiu     $a0, $s0, 0x122
-    /* 1CD058 002CCED8 4C060B0C */  jal        func_002C1930
+    /* 1CD058 002CCED8 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CD05C 002CCEDC 00000000 */   nop
   .L002CCEE0:
     /* 1CD060 002CCEE0 22010326 */  addiu      $v1, $s0, 0x122
@@ -155,7 +155,7 @@ glabel func_002CCDC0
     /* 1CD16C 002CCFEC FF006330 */  andi       $v1, $v1, 0xFF
     /* 1CD170 002CCFF0 03006014 */  bnez       $v1, .L002CD000
     /* 1CD174 002CCFF4 00000000 */   nop
-    /* 1CD178 002CCFF8 4C060B0C */  jal        func_002C1930
+    /* 1CD178 002CCFF8 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CD17C 002CCFFC 00000000 */   nop
   .L002CD000:
     /* 1CD180 002CD000 E83A0326 */  addiu      $v1, $s0, 0x3AE8
@@ -229,7 +229,7 @@ glabel func_002CCDC0
     /* 1CD28C 002CD10C FF006330 */  andi       $v1, $v1, 0xFF
     /* 1CD290 002CD110 03006014 */  bnez       $v1, .L002CD120
     /* 1CD294 002CD114 00000000 */   nop
-    /* 1CD298 002CD118 4C060B0C */  jal        func_002C1930
+    /* 1CD298 002CD118 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CD29C 002CD11C 00000000 */   nop
   .L002CD120:
     /* 1CD2A0 002CD120 E83A0326 */  addiu      $v1, $s0, 0x3AE8
@@ -303,7 +303,7 @@ glabel func_002CCDC0
     /* 1CD3AC 002CD22C FF006330 */  andi       $v1, $v1, 0xFF
     /* 1CD3B0 002CD230 03006014 */  bnez       $v1, .L002CD240
     /* 1CD3B4 002CD234 00000000 */   nop
-    /* 1CD3B8 002CD238 4C060B0C */  jal        func_002C1930
+    /* 1CD3B8 002CD238 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CD3BC 002CD23C 00000000 */   nop
   .L002CD240:
     /* 1CD3C0 002CD240 E83A0326 */  addiu      $v1, $s0, 0x3AE8
@@ -377,7 +377,7 @@ glabel func_002CCDC0
     /* 1CD4CC 002CD34C FF006330 */  andi       $v1, $v1, 0xFF
     /* 1CD4D0 002CD350 03006014 */  bnez       $v1, .L002CD360
     /* 1CD4D4 002CD354 00000000 */   nop
-    /* 1CD4D8 002CD358 4C060B0C */  jal        func_002C1930
+    /* 1CD4D8 002CD358 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CD4DC 002CD35C 00000000 */   nop
   .L002CD360:
     /* 1CD4E0 002CD360 E83A0326 */  addiu      $v1, $s0, 0x3AE8
@@ -426,7 +426,7 @@ glabel func_002CCDC0
     /* 1CD588 002CD408 20000524 */   addiu     $a1, $zero, 0x20
     /* 1CD58C 002CD40C 04004014 */  bnez       $v0, .L002CD420
     /* 1CD590 002CD410 E83A0426 */   addiu     $a0, $s0, 0x3AE8
-    /* 1CD594 002CD414 4C060B0C */  jal        func_002C1930
+    /* 1CD594 002CD414 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CD598 002CD418 00000000 */   nop
     /* 1CD59C 002CD41C 00000000 */  nop
   .L002CD420:
@@ -438,7 +438,7 @@ glabel func_002CCDC0
     /* 1CD5B4 002CD434 00000000 */   nop
     /* 1CD5B8 002CD438 D41F0B0C */  jal        func_002C7F50
     /* 1CD5BC 002CD43C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 1CD5C0 002CD440 EC1D0B0C */  jal        func_002C77B0
+    /* 1CD5C0 002CD440 EC1D0B0C */  jal        SetMissionDoesntRequireModel__10CStreamingFi
     /* 1CD5C4 002CD444 E83A4424 */   addiu     $a0, $v0, 0x3AE8
   .L002CD448:
     /* 1CD5C8 002CD448 2000BFDF */  ld         $ra, 0x20($sp)

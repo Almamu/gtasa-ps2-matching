@@ -62,7 +62,7 @@ glabel func_002ABBF0
     /* 1ABE30 002ABCB0 80180300 */  sll        $v1, $v1, 2
     /* 1ABE34 002ABCB4 21104300 */  addu       $v0, $v0, $v1
     /* 1ABE38 002ABCB8 0000428C */  lw         $v0, 0x0($v0)
-    /* 1ABE3C 002ABCBC 9C05120C */  jal        func_00481670
+    /* 1ABE3C 002ABCBC 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 1ABE40 002ABCC0 B404448C */   lw        $a0, 0x4B4($v0)
     /* 1ABE44 002ABCC4 08004014 */  bnez       $v0, .L002ABCE8
     /* 1ABE48 002ABCC8 A800A427 */   addiu     $a0, $sp, 0xA8
@@ -209,7 +209,7 @@ glabel func_002ABBF0
     /* 1AC06C 002ABEEC 00000344 */  mfc1       $v1, $f0
     /* 1AC070 002ABEF0 00000000 */  nop
     /* 1AC074 002ABEF4 3C8C0300 */  dsll32     $s1, $v1, 16
-    /* 1AC078 002ABEF8 9C05120C */  jal        func_00481670
+    /* 1AC078 002ABEF8 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 1AC07C 002ABEFC 3F8C1100 */   dsra32    $s1, $s1, 16
     /* 1AC080 002ABF00 3C004010 */  beqz       $v0, .L002ABFF4
     /* 1AC084 002ABF04 00000000 */   nop
@@ -289,7 +289,7 @@ glabel func_002ABBF0
     /* 1AC1A8 002AC028 00608244 */  mtc1       $v0, $f12
     /* 1AC1AC 002AC02C C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 1AC1B0 002AC030 46A30046 */   mov.s     $f13, $f20
-    /* 1AC1B4 002AC034 5004050C */  jal        func_00141140
+    /* 1AC1B4 002AC034 5004050C */  jal        GetSkillStatIndex__11CWeaponInfoF11eWeaponType
     /* 1AC1B8 002AC038 2D200002 */   daddu     $a0, $s0, $zero
     /* 1AC1BC 002AC03C BBFF4224 */  addiu      $v0, $v0, -0x45
     /* 1AC1C0 002AC040 8000033C */  lui        $v1, %hi(D_00802760)

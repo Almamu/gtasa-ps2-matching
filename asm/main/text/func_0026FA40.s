@@ -55,7 +55,7 @@ glabel func_0026FA40
     /* 16FC64 0026FAE4 00016330 */  andi       $v1, $v1, 0x100
     /* 16FC68 0026FAE8 03006010 */  beqz       $v1, .L0026FAF8
     /* 16FC6C 0026FAEC 00000000 */   nop
-    /* 16FC70 0026FAF0 1CC0090C */  jal        func_00270070
+    /* 16FC70 0026FAF0 1CC0090C */  jal        RenderOneRoad__9CRendererFP7CEntity
     /* 16FC74 0026FAF4 00000000 */   nop
   .L0026FAF8:
     /* 16FC78 0026FAF8 B008838F */  lw         $v1, %gp_rel(D_0066BAA0)($gp)

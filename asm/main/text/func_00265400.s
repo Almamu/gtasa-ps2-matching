@@ -118,19 +118,19 @@ glabel func_00265400
     /* 165710 00265590 080040E6 */  swc1       $f0, 0x8($s2)
     /* 165714 00265594 00000000 */  nop
   .L00265598:
-    /* 165718 00265598 FC25090C */  jal        func_002497F0
+    /* 165718 00265598 FC25090C */  jal        GetCarGunFired__4CPadFv
     /* 16571C 0026559C 2D200002 */   daddu     $a0, $s0, $zero
     /* 165720 002655A0 9D004010 */  beqz       $v0, .L00265818
     /* 165724 002655A4 00000000 */   nop
     /* 165728 002655A8 4C3E023C */  lui        $v0, (0x3E4CCCCD >> 16)
-    /* 16572C 002655AC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 16572C 002655AC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 165730 002655B0 CDCC4234 */  ori        $v0, $v0, (0x3E4CCCCD & 0xFFFF)
     /* 165734 002655B4 00608244 */  mtc1       $v0, $f12
     /* 165738 002655B8 3869080C */  jal        CamShakeNoPos__FP7CCameraf
-    /* 16573C 002655BC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 165740 002655C0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 16573C 002655BC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 165740 002655C0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 165744 002655C4 986A080C */  jal        FindCamFOV__7CCameraFv
-    /* 165748 002655C8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 165748 002655C8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 16574C 002655CC 8E3C033C */  lui        $v1, (0x3C8EFA35 >> 16)
     /* 165750 002655D0 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 165754 002655D4 35FA6334 */  ori        $v1, $v1, (0x3C8EFA35 & 0xFFFF)

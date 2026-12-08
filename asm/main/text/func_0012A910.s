@@ -136,7 +136,7 @@ glabel SphereCastVsCaches__10CCollisionFP10CColSphereP7CVectoriP14CColCacheEntry
     /* 2AC78 0012AAF8 1400A28E */  lw         $v0, 0x14($s5)
     /* 2AC7C 0012AAFC 06004014 */  bnez       $v0, .L0012AB18
     /* 2AC80 0012AB00 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 2AC84 0012AB04 6080090C */  jal        func_00260180
+    /* 2AC84 0012AB04 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2AC88 0012AB08 00000000 */   nop
     /* 2AC8C 0012AB0C 1400A58E */  lw         $a1, 0x14($s5)
     /* 2AC90 0012AB10 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -155,7 +155,7 @@ glabel SphereCastVsCaches__10CCollisionFP10CColSphereP7CVectoriP14CColCacheEntry
     /* 2ACC0 0012AB40 1C00378E */  lw         $s7, 0x1C($s1)
     /* 2ACC4 0012AB44 18003E8E */  lw         $fp, 0x18($s1)
     /* 2ACC8 0012AB48 8C01A0AF */  sw         $zero, 0x18C($sp)
-    /* 2ACCC 0012AB4C FC3E040C */  jal        func_0010FBF0
+    /* 2ACCC 0012AB4C FC3E040C */  jal        Invert__FRC7CMatrixR7CMatrix
     /* 2ACD0 0012AB50 9C01A0AF */   sw        $zero, 0x19C($sp)
     /* 2ACD4 0012AB54 6001A427 */  addiu      $a0, $sp, 0x160
     /* 2ACD8 0012AB58 2002A527 */  addiu      $a1, $sp, 0x220

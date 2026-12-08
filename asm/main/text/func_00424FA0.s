@@ -14,13 +14,13 @@ glabel func_00424FA0
     /* 325124 00424FA4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 325128 00424FA8 0000B07F */  sq         $s0, 0x0($sp)
     /* 32512C 00424FAC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 325130 00424FB0 A4F20F0C */  jal        func_003FCA90
+    /* 325130 00424FB0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 325134 00424FB4 24000424 */   addiu     $a0, $zero, 0x24
     /* 325138 00424FB8 05004010 */  beqz       $v0, .L00424FD0
     /* 32513C 00424FBC 00000000 */   nop
     /* 325140 00424FC0 0C00058E */  lw         $a1, 0xC($s0)
     /* 325144 00424FC4 1000068E */  lw         $a2, 0x10($s0)
-    /* 325148 00424FC8 F877100C */  jal        func_0041DFE0
+    /* 325148 00424FC8 F877100C */  jal        __ct__21CTaskComplexUseEffectFP9C2dEffectP7CEntity
     /* 32514C 00424FCC 2D204000 */   daddu     $a0, $v0, $zero
   .L00424FD0:
     /* 325150 00424FD0 1000BFDF */  ld         $ra, 0x10($sp)

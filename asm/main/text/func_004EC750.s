@@ -26,7 +26,7 @@ glabel func_004EC750
     /* 3EC900 004EC780 200085AC */  sw         $a1, 0x20($a0)
     /* 3EC904 004EC784 240082A0 */  sb         $v0, 0x24($a0)
     /* 3EC908 004EC788 280080AC */  sw         $zero, 0x28($a0)
-    /* 3EC90C 004EC78C A4F20F0C */  jal        func_003FCA90
+    /* 3EC90C 004EC78C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EC910 004EC790 20000424 */   addiu     $a0, $zero, 0x20
     /* 3EC914 004EC794 08004010 */  beqz       $v0, .L004EC7B8
     /* 3EC918 004EC798 0041033C */   lui       $v1, (0x41000000 >> 16)

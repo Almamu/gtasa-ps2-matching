@@ -50,7 +50,7 @@ glabel func_00477250
     /* 377460 004772E0 01004230 */  andi       $v0, $v0, 0x1
     /* 377464 004772E4 06004010 */  beqz       $v0, .L00477300
     /* 377468 004772E8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 37746C 004772EC 54DD110C */  jal        func_00477550
+    /* 37746C 004772EC 54DD110C */  jal        CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 377470 004772F0 2D300002 */   daddu     $a2, $s0, $zero
     /* 377474 004772F4 4A000010 */  b          .L00477420
     /* 377478 004772F8 2D904000 */   daddu     $s2, $v0, $zero
@@ -58,14 +58,14 @@ glabel func_00477250
   .L00477300:
     /* 377480 00477300 2D202002 */  daddu      $a0, $s1, $zero
     /* 377484 00477304 2D300002 */  daddu      $a2, $s0, $zero
-    /* 377488 00477308 54DD110C */  jal        func_00477550
+    /* 377488 00477308 54DD110C */  jal        CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 37748C 0047730C 86030524 */   addiu     $a1, $zero, 0x386
     /* 377490 00477310 43000010 */  b          .L00477420
     /* 377494 00477314 2D904000 */   daddu     $s2, $v0, $zero
   .L00477318:
     /* 377498 00477318 2D202002 */  daddu      $a0, $s1, $zero
     /* 37749C 0047731C 2D286000 */  daddu      $a1, $v1, $zero
-    /* 3774A0 00477320 54DD110C */  jal        func_00477550
+    /* 3774A0 00477320 54DD110C */  jal        CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 3774A4 00477324 2D300002 */   daddu     $a2, $s0, $zero
     /* 3774A8 00477328 3D000010 */  b          .L00477420
     /* 3774AC 0047732C 2D904000 */   daddu     $s2, $v0, $zero
@@ -75,7 +75,7 @@ glabel func_00477250
     /* 3774B8 00477338 80004230 */  andi       $v0, $v0, 0x80
     /* 3774BC 0047733C 06004010 */  beqz       $v0, .L00477358
     /* 3774C0 00477340 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3774C4 00477344 54DD110C */  jal        func_00477550
+    /* 3774C4 00477344 54DD110C */  jal        CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 3774C8 00477348 2D300002 */   daddu     $a2, $s0, $zero
     /* 3774CC 0047734C 34000010 */  b          .L00477420
     /* 3774D0 00477350 2D904000 */   daddu     $s2, $v0, $zero
@@ -92,7 +92,7 @@ glabel func_00477250
     /* 3774F8 00477378 2D480000 */   daddu     $t1, $zero, $zero
     /* 3774FC 0047737C 2D202002 */  daddu      $a0, $s1, $zero
     /* 377500 00477380 2D300002 */  daddu      $a2, $s0, $zero
-    /* 377504 00477384 54DD110C */  jal        func_00477550
+    /* 377504 00477384 54DD110C */  jal        CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 377508 00477388 9D010524 */   addiu     $a1, $zero, 0x19D
     /* 37750C 0047738C 24000010 */  b          .L00477420
     /* 377510 00477390 2D904000 */   daddu     $s2, $v0, $zero
@@ -109,14 +109,14 @@ glabel func_00477250
     /* 377538 004773B8 2D480000 */   daddu     $t1, $zero, $zero
     /* 37753C 004773BC 2D202002 */  daddu      $a0, $s1, $zero
     /* 377540 004773C0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 377544 004773C4 54DD110C */  jal        func_00477550
+    /* 377544 004773C4 54DD110C */  jal        CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 377548 004773C8 8F030524 */   addiu     $a1, $zero, 0x38F
     /* 37754C 004773CC 14000010 */  b          .L00477420
     /* 377550 004773D0 2D904000 */   daddu     $s2, $v0, $zero
     /* 377554 004773D4 00000000 */  nop
   .L004773D8:
     /* 377558 004773D8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 37755C 004773DC 54DD110C */  jal        func_00477550
+    /* 37755C 004773DC 54DD110C */  jal        CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 377560 004773E0 2D300002 */   daddu     $a2, $s0, $zero
     /* 377564 004773E4 0E000010 */  b          .L00477420
     /* 377568 004773E8 2D904000 */   daddu     $s2, $v0, $zero
@@ -124,14 +124,14 @@ glabel func_00477250
   .L004773F0:
     /* 377570 004773F0 2D202002 */  daddu      $a0, $s1, $zero
     /* 377574 004773F4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 377578 004773F8 54DD110C */  jal        func_00477550
+    /* 377578 004773F8 54DD110C */  jal        CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 37757C 004773FC 16050524 */   addiu     $a1, $zero, 0x516
     /* 377580 00477400 07000010 */  b          .L00477420
     /* 377584 00477404 2D904000 */   daddu     $s2, $v0, $zero
   .L00477408:
     /* 377588 00477408 2D202002 */  daddu      $a0, $s1, $zero
     /* 37758C 0047740C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 377590 00477410 54DD110C */  jal        func_00477550
+    /* 377590 00477410 54DD110C */  jal        CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 377594 00477414 16050524 */   addiu     $a1, $zero, 0x516
     /* 377598 00477418 2D904000 */  daddu      $s2, $v0, $zero
     /* 37759C 0047741C 00000000 */  nop

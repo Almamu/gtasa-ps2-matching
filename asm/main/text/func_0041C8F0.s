@@ -26,7 +26,7 @@ glabel func_0041C8F0
     /* 31CAA4 0041C924 0E004314 */  bne        $v0, $v1, .L0041C960
     /* 31CAA8 0041C928 00000000 */   nop
   .L0041C92C:
-    /* 31CAAC 0041C92C A4F20F0C */  jal        func_003FCA90
+    /* 31CAAC 0041C92C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31CAB0 0041C930 20000424 */   addiu     $a0, $zero, 0x20
     /* 31CAB4 0041C934 30004010 */  beqz       $v0, .L0041C9F8
     /* 31CAB8 0041C938 00000000 */   nop
@@ -64,7 +64,7 @@ glabel func_0041C8F0
     /* 31CB34 0041C9B4 02080046 */  mul.s      $f0, $f1, $f0
     /* 31CB38 0041C9B8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 31CB3C 0041C9BC 00000244 */  mfc1       $v0, $f0
-    /* 31CB40 0041C9C0 A4F20F0C */  jal        func_003FCA90
+    /* 31CB40 0041C9C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31CB44 0041C9C4 B80B5024 */   addiu     $s0, $v0, 0xBB8
     /* 31CB48 0041C9C8 0B004010 */  beqz       $v0, .L0041C9F8
     /* 31CB4C 0041C9CC 00000000 */   nop

@@ -968,7 +968,7 @@ glabel func_003B6F40
     /* 2B7EA4 003B7D24 1400648C */  lw         $a0, 0x14($v1)
     /* 2B7EA8 003B7D28 05008010 */  beqz       $a0, .L003B7D40
     /* 2B7EAC 003B7D2C 10004524 */   addiu     $a1, $v0, 0x10
-    /* 2B7EB0 003B7D30 603B040C */  jal        func_0010ED80
+    /* 2B7EB0 003B7D30 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 2B7EB4 003B7D34 00000000 */   nop
     /* 2B7EB8 003B7D38 03000010 */  b          .L003B7D48
     /* 2B7EBC 003B7D3C 00000000 */   nop
@@ -978,9 +978,9 @@ glabel func_003B6F40
   .L003B7D48:
     /* 2B7EC8 003B7D48 1CBD080C */  jal        UpdateRwFrame__7CEntityFv
     /* 2B7ECC 003B7D4C 0800248E */   lw        $a0, 0x8($s1)
-    /* 2B7ED0 003B7D50 14F8090C */  jal        func_0027E050
+    /* 2B7ED0 003B7D50 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 2B7ED4 003B7D54 0800248E */   lw        $a0, 0x8($s1)
-    /* 2B7ED8 003B7D58 E4F7090C */  jal        func_0027DF90
+    /* 2B7ED8 003B7D58 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2B7EDC 003B7D5C 0800248E */   lw        $a0, 0x8($s1)
     /* 2B7EE0 003B7D60 7000013C */  lui        $at, %hi(D_006FE644)
     /* 2B7EE4 003B7D64 44E6238C */  lw         $v1, %lo(D_006FE644)($at)

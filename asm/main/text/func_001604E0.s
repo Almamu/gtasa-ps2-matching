@@ -20,9 +20,9 @@ glabel func_001604E0
     /* 6067C 001604FC 34012426 */  addiu      $a0, $s1, 0x134
     /* 60680 00160500 58BF150C */  jal        func_0056FD60
     /* 60684 00160504 0000B4E7 */   swc1      $f20, 0x0($sp)
-    /* 60688 00160508 E886050C */  jal        func_00161BA0
+    /* 60688 00160508 E886050C */  jal        PruneWakeTrail__5CBoatFv
     /* 6068C 0016050C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 60690 00160510 68AB050C */  jal        func_0016ADA0
+    /* 60690 00160510 68AB050C */  jal        ProcessDelayedExplosion__8CVehicleFv
     /* 60694 00160514 2D202002 */   daddu     $a0, $s1, $zero
     /* 60698 00160518 43002292 */  lbu        $v0, 0x43($s1)
     /* 6069C 0016051C BC160200 */  dsll32     $v0, $v0, 26
@@ -78,7 +78,7 @@ glabel func_001604E0
     /* 60758 001605D8 2D280000 */   daddu     $a1, $zero, $zero
     /* 6075C 001605DC 22004010 */  beqz       $v0, .L00160668
     /* 60760 001605E0 2D204000 */   daddu     $a0, $v0, $zero
-    /* 60764 001605E4 E8A2050C */  jal        func_00168BA0
+    /* 60764 001605E4 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 60768 001605E8 00000000 */   nop
     /* 6076C 001605EC 04000424 */  addiu      $a0, $zero, 0x4
     /* 60770 001605F0 1D004414 */  bne        $v0, $a0, .L00160668
@@ -113,7 +113,7 @@ glabel func_001604E0
     /* 607E0 00160660 400622AE */  sw         $v0, 0x640($s1)
     /* 607E4 00160664 00000000 */  nop
   .L00160668:
-    /* 607E8 00160668 B0CF050C */  jal        func_00173EC0
+    /* 607E8 00160668 B0CF050C */  jal        UpdateClumpAlpha__8CVehicleFv
     /* 607EC 0016066C 2D202002 */   daddu     $a0, $s1, $zero
     /* 607F0 00160670 74B0050C */  jal        func_0016C1D0
     /* 607F4 00160674 2D202002 */   daddu     $a0, $s1, $zero
@@ -159,7 +159,7 @@ glabel func_001604E0
     /* 6088C 0016070C AE010224 */  addiu      $v0, $zero, 0x1AE
     /* 60890 00160710 03006214 */  bne        $v1, $v0, .L00160720
     /* 60894 00160714 2D202002 */   daddu     $a0, $s1, $zero
-    /* 60898 00160718 4CF7040C */  jal        func_0013DD30
+    /* 60898 00160718 4CF7040C */  jal        DoFixedMachineGuns__8CVehicleFv
     /* 6089C 0016071C 00000000 */   nop
   .L00160720:
     /* 608A0 00160720 04F6040C */  jal        func_0013D810
@@ -900,7 +900,7 @@ glabel func_001604E0
     /* 61344 001611C4 00000000 */   nop
     /* 61348 001611C8 2D204000 */  daddu      $a0, $v0, $zero
     /* 6134C 001611CC 5000A527 */  addiu      $a1, $sp, 0x50
-    /* 61350 001611D0 2CB60F0C */  jal        func_003ED8B0
+    /* 61350 001611D0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 61354 001611D4 2D300000 */   daddu     $a2, $zero, $zero
     /* 61358 001611D8 5000A427 */  addiu      $a0, $sp, 0x50
     /* 6135C 001611DC ECA60F0C */  jal        func_003E9BB0

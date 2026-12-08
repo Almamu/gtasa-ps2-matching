@@ -64,7 +64,7 @@ glabel func_0041E6E0
   .L0041E7A4:
     /* 31E924 0041E7A4 960700A6 */  sh         $zero, 0x796($s0)
   .L0041E7A8:
-    /* 31E928 0041E7A8 C0870E0C */  jal        func_003A1F00
+    /* 31E928 0041E7A8 C0870E0C */  jal        GetPedAttractorManager__Fv
     /* 31E92C 0041E7AC 00000000 */   nop
     /* 31E930 0041E7B0 0C00268E */  lw         $a2, 0xC($s1)
     /* 31E934 0041E7B4 2D204000 */  daddu      $a0, $v0, $zero

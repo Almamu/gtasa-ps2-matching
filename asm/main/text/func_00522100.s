@@ -110,7 +110,7 @@ glabel func_00522100
     /* 4223E4 00522264 C0180300 */  sll        $v1, $v1, 3
     /* 4223E8 00522268 25104300 */  or         $v0, $v0, $v1
     /* 4223EC 0052226C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 4223F0 00522270 A4FB050C */  jal        func_0017EE90
+    /* 4223F0 00522270 A4FB050C */  jal        SetVehicleCreatedBy__8CVehicleFi
     /* 4223F4 00522274 350482A0 */   sb        $v0, 0x435($a0)
   .L00522278:
     /* 4223F8 00522278 2D182002 */  daddu      $v1, $s1, $zero

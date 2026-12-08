@@ -97,7 +97,7 @@ glabel func_00289330
     /* 1895E8 00289468 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1895EC 0028946C 50006014 */  bnez       $v1, .L002895B0
     /* 1895F0 00289470 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 1895F4 00289474 90A3050C */  jal        func_00168E40
+    /* 1895F4 00289474 90A3050C */  jal        CanBeDeleted__8CVehicleCFv
     /* 1895F8 00289478 00000000 */   nop
     /* 1895FC 0028947C 4C004010 */  beqz       $v0, .L002895B0
     /* 189600 00289480 00000000 */   nop
@@ -126,7 +126,7 @@ glabel func_00289330
     /* 189650 002894D0 6C04308E */  lw         $s0, 0x46C($s1)
     /* 189654 002894D4 06000012 */  beqz       $s0, .L002894F0
     /* 189658 002894D8 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 18965C 002894DC 94AC050C */  jal        func_0016B250
+    /* 18965C 002894DC 94AC050C */  jal        RemovePassenger__8CVehicleFP4CPed
     /* 189660 002894E0 2D280002 */   daddu     $a1, $s0, $zero
     /* 189664 002894E4 64B1060C */  jal        RemovePed__11CPopulationFP4CPed
     /* 189668 002894E8 2D200002 */   daddu     $a0, $s0, $zero

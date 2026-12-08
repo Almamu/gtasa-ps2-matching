@@ -29,7 +29,7 @@ glabel func_001A4E30
     /* A4FF0 001A4E70 80100200 */  sll        $v0, $v0, 2
     /* A4FF4 001A4E74 21108200 */  addu       $v0, $a0, $v0
     /* A4FF8 001A4E78 E005528C */  lw         $s2, 0x5E0($v0)
-    /* A4FFC 001A4E7C 6868060C */  jal        func_0019A1A0
+    /* A4FFC 001A4E7C 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* A5000 001A4E80 2D888000 */   daddu     $s1, $a0, $zero
     /* A5004 001A4E84 2D204002 */  daddu      $a0, $s2, $zero
     /* A5008 001A4E88 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -91,7 +91,7 @@ glabel func_001A4E30
     /* A50C8 001A4F48 00004CC4 */   lwc1      $f12, 0x0($v0)
     /* A50CC 001A4F4C 06050046 */  mov.s      $f20, $f0
   .L001A4F50:
-    /* A50D0 001A4F50 2808938F */  lw         $s3, %gp_rel(D_0066BA18)($gp)
+    /* A50D0 001A4F50 2808938F */  lw         $s3, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* A50D4 001A4F54 63000010 */  b          .L001A50E4
     /* A50D8 001A4F58 0800728E */   lw        $s2, 0x8($s3)
   .L001A4F5C:
@@ -156,7 +156,7 @@ glabel func_001A4E30
     /* A51AC 001A502C FE170200 */  dsrl32     $v0, $v0, 31
     /* A51B0 001A5030 2C004014 */  bnez       $v0, .L001A50E4
     /* A51B4 001A5034 2D200002 */   daddu     $a0, $s0, $zero
-    /* A51B8 001A5038 4858120C */  jal        func_00496120
+    /* A51B8 001A5038 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* A51BC 001A503C 2D282002 */   daddu     $a1, $s1, $zero
     /* A51C0 001A5040 28004014 */  bnez       $v0, .L001A50E4
     /* A51C4 001A5044 00000000 */   nop
@@ -171,7 +171,7 @@ glabel func_001A4E30
     /* A51E4 001A5064 00000000 */   nop
     /* A51E8 001A5068 2D202002 */  daddu      $a0, $s1, $zero
   .L001A506C:
-    /* A51EC 001A506C 4090060C */  jal        func_001A4100
+    /* A51EC 001A506C 4090060C */  jal        LOSBlockedBetweenPeds__FP7CEntityP7CEntity
     /* A51F0 001A5070 2D280002 */   daddu     $a1, $s0, $zero
     /* A51F4 001A5074 1B004014 */  bnez       $v0, .L001A50E4
     /* A51F8 001A5078 00000000 */   nop
@@ -228,7 +228,7 @@ glabel func_001A4E30
   .L001A512C:
     /* A52AC 001A512C 28004012 */  beqz       $s2, .L001A51D0
     /* A52B0 001A5130 2D106002 */   daddu     $v0, $s3, $zero
-    /* A52B4 001A5134 7CD5060C */  jal        func_001B55F0
+    /* A52B4 001A5134 7CD5060C */  jal        CanBeTargetted__7CObjectFv
     /* A52B8 001A5138 2D204002 */   daddu     $a0, $s2, $zero
     /* A52BC 001A513C 23004010 */  beqz       $v0, .L001A51CC
     /* A52C0 001A5140 00000000 */   nop
@@ -273,7 +273,7 @@ glabel func_001A4E30
   .L001A51D0:
     /* A5350 001A51D0 CAFF4014 */  bnez       $v0, .L001A50FC
     /* A5354 001A51D4 FFFF7326 */   addiu     $s3, $s3, -0x1
-    /* A5358 001A51D8 58870A0C */  jal        func_002A1D60
+    /* A5358 001A51D8 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* A535C 001A51DC 00000000 */   nop
     /* A5360 001A51E0 3B004010 */  beqz       $v0, .L001A52D0
     /* A5364 001A51E4 00000000 */   nop
@@ -368,7 +368,7 @@ glabel func_001A4E30
     /* A54A8 001A5328 19004012 */  beqz       $s2, .L001A5390
     /* A54AC 001A532C 8000A427 */   addiu     $a0, $sp, 0x80
     /* A54B0 001A5330 2D200002 */  daddu      $a0, $s0, $zero
-    /* A54B4 001A5334 4858120C */  jal        func_00496120
+    /* A54B4 001A5334 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* A54B8 001A5338 2D282002 */   daddu     $a1, $s1, $zero
     /* A54BC 001A533C 1E004014 */  bnez       $v0, .L001A53B8
     /* A54C0 001A5340 18000424 */   addiu     $a0, $zero, 0x18
@@ -382,13 +382,13 @@ glabel func_001A4E30
     /* A54E0 001A5360 2D280002 */  daddu      $a1, $s0, $zero
   .L001A5364:
     /* A54E4 001A5364 2D304000 */  daddu      $a2, $v0, $zero
-    /* A54E8 001A5368 24950F0C */  jal        func_003E5490
+    /* A54E8 001A5368 24950F0C */  jal        __ct__16CEventGroupEventFP4CPedP6CEvent
     /* A54EC 001A536C A000A427 */   addiu     $a0, $sp, 0xA0
     /* A54F0 001A5370 30004426 */  addiu      $a0, $s2, 0x30
-    /* A54F4 001A5374 BC3F120C */  jal        func_0048FEF0
+    /* A54F4 001A5374 BC3F120C */  jal        AddEvent__21CPedGroupIntelligenceFR6CEvent
     /* A54F8 001A5378 A000A527 */   addiu     $a1, $sp, 0xA0
     /* A54FC 001A537C A000A427 */  addiu      $a0, $sp, 0xA0
-    /* A5500 001A5380 40950F0C */  jal        func_003E5500
+    /* A5500 001A5380 40950F0C */  jal        __dt__16CEventGroupEventFv
     /* A5504 001A5384 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* A5508 001A5388 0C000010 */  b          .L001A53BC
     /* A550C 001A538C 5C07248E */   lw        $a0, 0x75C($s1)
@@ -398,7 +398,7 @@ glabel func_001A4E30
     /* A5518 001A5398 B404028E */  lw         $v0, 0x4B4($s0)
     /* A551C 001A539C 8000A527 */  addiu      $a1, $sp, 0x80
     /* A5520 001A53A0 2D300000 */  daddu      $a2, $zero, $zero
-    /* A5524 001A53A4 2CB60F0C */  jal        func_003ED8B0
+    /* A5524 001A53A4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* A5528 001A53A8 68004424 */   addiu     $a0, $v0, 0x68
     /* A552C 001A53AC 8000A427 */  addiu      $a0, $sp, 0x80
     /* A5530 001A53B0 50A30F0C */  jal        func_003E8D40

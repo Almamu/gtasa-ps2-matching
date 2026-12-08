@@ -14,11 +14,11 @@ glabel func_00424430
     /* 3245B4 00424434 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3245B8 00424438 0000B07F */  sq         $s0, 0x0($sp)
     /* 3245BC 0042443C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3245C0 00424440 A4F20F0C */  jal        func_003FCA90
+    /* 3245C0 00424440 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3245C4 00424444 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 3245C8 00424448 03004010 */  beqz       $v0, .L00424458
     /* 3245CC 0042444C 0D000526 */   addiu     $a1, $s0, 0xD
-    /* 3245D0 00424450 2090100C */  jal        func_00424080
+    /* 3245D0 00424450 2090100C */  jal        __ct__28CTaskComplexUseScriptedBrainFPCc
     /* 3245D4 00424454 2D204000 */   daddu     $a0, $v0, $zero
   .L00424458:
     /* 3245D8 00424458 1000BFDF */  ld         $ra, 0x10($sp)

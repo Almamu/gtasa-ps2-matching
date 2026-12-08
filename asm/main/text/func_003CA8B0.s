@@ -29,7 +29,7 @@ glabel func_003CA8B0
     /* 2CAA70 003CA8F0 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 2CAA74 003CA8F4 08400524 */  addiu      $a1, $zero, 0x4008
     /* 2CAA78 003CA8F8 46650046 */  mov.s      $f21, $f12
-    /* 2CAA7C 003CA8FC BC340F0C */  jal        func_003CD2F0
+    /* 2CAA7C 003CA8FC BC340F0C */  jal        IsFxInfoPresent__13FxEmitterBP_cFi
     /* 2CAA80 003CA900 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 2CAA84 003CA904 0A000012 */  beqz       $s0, .L003CA930
     /* 2CAA88 003CA908 FF004330 */   andi      $v1, $v0, 0xFF
@@ -144,7 +144,7 @@ glabel func_003CA8B0
     /* 2CAC20 003CAAA0 5003A427 */  addiu      $a0, $sp, 0x350
     /* 2CAC24 003CAAA4 10004526 */  addiu      $a1, $s2, 0x10
     /* 2CAC28 003CAAA8 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2CAC2C 003CAAAC 44E40C0C */  jal        func_00339110
+    /* 2CAC2C 003CAAAC 44E40C0C */  jal        RwV3dTransformPoints
     /* 2CAC30 003CAAB0 F001A727 */   addiu     $a3, $sp, 0x1F0
     /* 2CAC34 003CAAB4 0A000010 */  b          .L003CAAE0
     /* 2CAC38 003CAAB8 00000000 */   nop
@@ -498,7 +498,7 @@ glabel func_003CA8B0
     /* 2CB17C 003CAFFC 000002AE */   sw        $v0, 0x0($s0)
   .L003CB000:
     /* 2CB180 003CB000 7003A427 */  addiu      $a0, $sp, 0x370
-    /* 2CB184 003CB004 C2E30C0C */  jal        func_00338F08
+    /* 2CB184 003CB004 C2E30C0C */  jal        RwV3dNormalize
     /* 2CB188 003CB008 2D288000 */   daddu     $a1, $a0, $zero
     /* 2CB18C 003CB00C 00000000 */  nop
   .L003CB010:
@@ -517,7 +517,7 @@ glabel func_003CA8B0
     /* 2CB1C0 003CB040 0803A227 */  addiu      $v0, $sp, 0x308
     /* 2CB1C4 003CB044 380060C6 */  lwc1       $f0, 0x38($s3)
     /* 2CB1C8 003CB048 01080046 */  sub.s      $f0, $f1, $f0
-    /* 2CB1CC 003CB04C C2E30C0C */  jal        func_00338F08
+    /* 2CB1CC 003CB04C C2E30C0C */  jal        RwV3dNormalize
     /* 2CB1D0 003CB050 000040E4 */   swc1      $f0, 0x0($v0)
     /* 2CB1D4 003CB054 0803A227 */  addiu      $v0, $sp, 0x308
     /* 2CB1D8 003CB058 000044C4 */  lwc1       $f4, 0x0($v0)
@@ -640,7 +640,7 @@ glabel func_003CA8B0
     /* 2CB3A4 003CB224 00000000 */  nop
   .L003CB228:
     /* 2CB3A8 003CB228 7003A427 */  addiu      $a0, $sp, 0x370
-    /* 2CB3AC 003CB22C C2E30C0C */  jal        func_00338F08
+    /* 2CB3AC 003CB22C C2E30C0C */  jal        RwV3dNormalize
     /* 2CB3B0 003CB230 2D288000 */   daddu     $a1, $a0, $zero
     /* 2CB3B4 003CB234 300061C6 */  lwc1       $f1, 0x30($s3)
     /* 2CB3B8 003CB238 F002A427 */  addiu      $a0, $sp, 0x2F0
@@ -659,7 +659,7 @@ glabel func_003CA8B0
     /* 2CB3EC 003CB26C 380060C6 */  lwc1       $f0, 0x38($s3)
     /* 2CB3F0 003CB270 F802A227 */  addiu      $v0, $sp, 0x2F8
     /* 2CB3F4 003CB274 01080046 */  sub.s      $f0, $f1, $f0
-    /* 2CB3F8 003CB278 C2E30C0C */  jal        func_00338F08
+    /* 2CB3F8 003CB278 C2E30C0C */  jal        RwV3dNormalize
     /* 2CB3FC 003CB27C 000040E4 */   swc1      $f0, 0x0($v0)
     /* 2CB400 003CB280 F802A227 */  addiu      $v0, $sp, 0x2F8
     /* 2CB404 003CB284 000044C4 */  lwc1       $f4, 0x0($v0)
@@ -1677,7 +1677,7 @@ glabel func_003CA8B0
     /* 2CC264 003CC0E4 0000428C */  lw         $v0, 0x0($v0)
     /* 2CC268 003CC0E8 07004018 */  blez       $v0, .L003CC108
     /* 2CC26C 003CC0EC 2003A427 */   addiu     $a0, $sp, 0x320
-    /* 2CC270 003CC0F0 F4E30C0C */  jal        func_00338FD0
+    /* 2CC270 003CC0F0 F4E30C0C */  jal        RwV3dLength
     /* 2CC274 003CC0F4 00000000 */   nop
     /* 2CC278 003CC0F8 6001A227 */  addiu      $v0, $sp, 0x160
     /* 2CC27C 003CC0FC 000040E4 */  swc1       $f0, 0x0($v0)

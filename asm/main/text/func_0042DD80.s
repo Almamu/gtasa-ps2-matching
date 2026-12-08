@@ -22,7 +22,7 @@ glabel func_0042DD80
     /* 32DF24 0042DDA4 01000624 */   addiu     $a2, $zero, 0x1
     /* 32DF28 0042DDA8 200022A2 */  sb         $v0, 0x20($s1)
     /* 32DF2C 0042DDAC 0C00248E */  lw         $a0, 0xC($s1)
-    /* 32DF30 0042DDB0 5CDB050C */  jal        func_00176D70
+    /* 32DF30 0042DDB0 5CDB050C */  jal        SetGettingOutFlags__8CVehicleFUc
     /* 32DF34 0042DDB4 FF004530 */   andi      $a1, $v0, 0xFF
     /* 32DF38 0042DDB8 01000224 */  addiu      $v0, $zero, 0x1
     /* 32DF3C 0042DDBC 210022A2 */  sb         $v0, 0x21($s1)

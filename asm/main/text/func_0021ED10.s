@@ -27,7 +27,7 @@ glabel func_0021ED10
     /* 11EEC8 0021ED48 0600E010 */  beqz       $a3, .L0021ED64
     /* 11EECC 0021ED4C 2D280001 */   daddu     $a1, $t0, $zero
     /* 11EED0 0021ED50 2D28E000 */  daddu      $a1, $a3, $zero
-    /* 11EED4 0021ED54 7C3B040C */  jal        func_0010EDF0
+    /* 11EED4 0021ED54 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 11EED8 0021ED58 C00A0426 */   addiu     $a0, $s0, 0xAC0
     /* 11EEDC 0021ED5C 05000010 */  b          .L0021ED74
     /* 11EEE0 0021ED60 2000A427 */   addiu     $a0, $sp, 0x20
@@ -37,10 +37,10 @@ glabel func_0021ED10
     /* 11EEEC 0021ED6C C00A0726 */   addiu     $a3, $s0, 0xAC0
     /* 11EEF0 0021ED70 2000A427 */  addiu      $a0, $sp, 0x20
   .L0021ED74:
-    /* 11EEF4 0021ED74 B83E040C */  jal        func_0010FAE0
+    /* 11EEF4 0021ED74 B83E040C */  jal        Invert__FRC7CMatrix
     /* 11EEF8 0021ED78 C00A0526 */   addiu     $a1, $s0, 0xAC0
     /* 11EEFC 0021ED7C 800A0426 */  addiu      $a0, $s0, 0xA80
-    /* 11EF00 0021ED80 7C3B040C */  jal        func_0010EDF0
+    /* 11EF00 0021ED80 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 11EF04 0021ED84 2000A527 */   addiu     $a1, $sp, 0x20
     /* 11EF08 0021ED88 2000A427 */  addiu      $a0, $sp, 0x20
     /* 11EF0C 0021ED8C E83A040C */  jal        __dt__7CMatrixFv

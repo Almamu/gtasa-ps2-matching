@@ -21,7 +21,7 @@ glabel func_003D8AA0
     /* 2D8C40 003D8AC0 F409E624 */  addiu      $a2, $a3, 0x9F4
     /* 2D8C44 003D8AC4 2D28E000 */  daddu      $a1, $a3, $zero
     /* 2D8C48 003D8AC8 F009E78C */  lw         $a3, 0x9F0($a3)
-    /* 2D8C4C 003D8ACC 4CB90C0C */  jal        func_0032E530
+    /* 2D8C4C 003D8ACC 4CB90C0C */  jal        ProcessRiderAnims__5CBikeFP4CPedP8CVehicleP13CRideAnimDataP17tBikeHandlingDatas
     /* 2D8C50 003D8AD0 2D400000 */   daddu     $t0, $zero, $zero
     /* 2D8C54 003D8AD4 00000000 */  nop
   .L003D8AD8:

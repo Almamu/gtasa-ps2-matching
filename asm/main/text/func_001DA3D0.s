@@ -360,15 +360,15 @@ glabel func_001DA3D0
     /* DAA88 001DA908 6804A38E */  lw         $v1, 0x468($s5)
     /* DAA8C 001DA90C 18006010 */  beqz       $v1, .L001DA970
     /* DAA90 001DA910 14000424 */   addiu     $a0, $zero, 0x14
-    /* DAA94 001DA914 A4F20F0C */  jal        func_003FCA90
+    /* DAA94 001DA914 A4F20F0C */  jal        __nw__5CTaskFUi
     /* DAA98 001DA918 00000000 */   nop
     /* DAA9C 001DA91C 0C004010 */  beqz       $v0, .L001DA950
     /* DAAA0 001DA920 2D804000 */   daddu     $s0, $v0, $zero
-    /* DAAA4 001DA924 D4F20F0C */  jal        func_003FCB50
+    /* DAAA4 001DA924 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* DAAA8 001DA928 2D200002 */   daddu     $a0, $s0, $zero
-    /* DAAAC 001DA92C 6600023C */  lui        $v0, %hi(D_0065FFD0)
+    /* DAAAC 001DA92C 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexLeaveAnyCar)
     /* DAAB0 001DA930 01000324 */  addiu      $v1, $zero, 0x1
-    /* DAAB4 001DA934 D0FF4224 */  addiu      $v0, $v0, %lo(D_0065FFD0)
+    /* DAAB4 001DA934 D0FF4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexLeaveAnyCar)
     /* DAAB8 001DA938 000002AE */  sw         $v0, 0x0($s0)
     /* DAABC 001DA93C 0C0000AE */  sw         $zero, 0xC($s0)
     /* DAAC0 001DA940 2D100002 */  daddu      $v0, $s0, $zero
@@ -393,15 +393,15 @@ glabel func_001DA3D0
     /* DAB00 001DA980 6C04638C */  lw         $v1, 0x46C($v1)
     /* DAB04 001DA984 1A006010 */  beqz       $v1, .L001DA9F0
     /* DAB08 001DA988 14000424 */   addiu     $a0, $zero, 0x14
-    /* DAB0C 001DA98C A4F20F0C */  jal        func_003FCA90
+    /* DAB0C 001DA98C A4F20F0C */  jal        __nw__5CTaskFUi
     /* DAB10 001DA990 00000000 */   nop
     /* DAB14 001DA994 0C004010 */  beqz       $v0, .L001DA9C8
     /* DAB18 001DA998 2D884000 */   daddu     $s1, $v0, $zero
-    /* DAB1C 001DA99C D4F20F0C */  jal        func_003FCB50
+    /* DAB1C 001DA99C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* DAB20 001DA9A0 2D202002 */   daddu     $a0, $s1, $zero
-    /* DAB24 001DA9A4 6600023C */  lui        $v0, %hi(D_0065FFD0)
+    /* DAB24 001DA9A4 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexLeaveAnyCar)
     /* DAB28 001DA9A8 01000324 */  addiu      $v1, $zero, 0x1
-    /* DAB2C 001DA9AC D0FF4224 */  addiu      $v0, $v0, %lo(D_0065FFD0)
+    /* DAB2C 001DA9AC D0FF4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexLeaveAnyCar)
     /* DAB30 001DA9B0 000022AE */  sw         $v0, 0x0($s1)
     /* DAB34 001DA9B4 0C0020AE */  sw         $zero, 0xC($s1)
     /* DAB38 001DA9B8 2D102002 */  daddu      $v0, $s1, $zero

@@ -15,15 +15,15 @@ glabel func_00471860
     /* 3719E8 00471868 1000B17F */  sq         $s1, 0x10($sp)
     /* 3719EC 0047186C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3719F0 00471870 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3719F4 00471874 A4F20F0C */  jal        func_003FCA90
+    /* 3719F4 00471874 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3719F8 00471878 24000424 */   addiu     $a0, $zero, 0x24
     /* 3719FC 0047187C 0E004010 */  beqz       $v0, .L004718B8
     /* 371A00 00471880 2D884000 */   daddu     $s1, $v0, $zero
     /* 371A04 00471884 1000108E */  lw         $s0, 0x10($s0)
-    /* 371A08 00471888 D4F20F0C */  jal        func_003FCB50
+    /* 371A08 00471888 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 371A0C 0047188C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 371A10 00471890 6600023C */  lui        $v0, %hi(D_006617A0)
-    /* 371A14 00471894 A0174224 */  addiu      $v0, $v0, %lo(D_006617A0)
+    /* 371A10 00471890 6600023C */  lui        $v0, %hi(__vt__21CTaskComplexArrestPed)
+    /* 371A14 00471894 A0174224 */  addiu      $v0, $v0, %lo(__vt__21CTaskComplexArrestPed)
     /* 371A18 00471898 000022AE */  sw         $v0, 0x0($s1)
     /* 371A1C 0047189C 100030AE */  sw         $s0, 0x10($s1)
     /* 371A20 004718A0 200020AE */  sw         $zero, 0x20($s1)

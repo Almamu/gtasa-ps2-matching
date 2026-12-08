@@ -30,7 +30,7 @@ glabel func_0059E9A0
     /* 49EB64 0059E9E4 1400048E */  lw         $a0, 0x14($s0)
     /* 49EB68 0059E9E8 06B30046 */  mov.s      $f12, $f22
     /* 49EB6C 0059E9EC 46AB0046 */  mov.s      $f13, $f21
-    /* 49EB70 0059E9F0 803C040C */  jal        func_0010F200
+    /* 49EB70 0059E9F0 803C040C */  jal        SetRotate__7CMatrixFfff
     /* 49EB74 0059E9F4 86A30046 */   mov.s     $f14, $f20
     /* 49EB78 0059E9F8 3000ACC7 */  lwc1       $f12, 0x30($sp)
     /* 49EB7C 0059E9FC 3400ADC7 */  lwc1       $f13, 0x34($sp)

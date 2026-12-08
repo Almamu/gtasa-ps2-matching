@@ -134,7 +134,7 @@ glabel IsEntityTouching3D__7CGarageFP7CEntity
     /* 1E79FC 002E787C 1400828E */  lw         $v0, 0x14($s4)
     /* 1E7A00 002E7880 07004014 */  bnez       $v0, .L002E78A0
     /* 1E7A04 002E7884 21987100 */   addu      $s3, $v1, $s1
-    /* 1E7A08 002E7888 6080090C */  jal        func_00260180
+    /* 1E7A08 002E7888 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 1E7A0C 002E788C 2D208002 */   daddu     $a0, $s4, $zero
     /* 1E7A10 002E7890 1400858E */  lw         $a1, 0x14($s4)
     /* 1E7A14 002E7894 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -143,7 +143,7 @@ glabel IsEntityTouching3D__7CGarageFP7CEntity
   .L002E78A0:
     /* 1E7A20 002E78A0 1400858E */  lw         $a1, 0x14($s4)
     /* 1E7A24 002E78A4 2D306002 */  daddu      $a2, $s3, $zero
-    /* 1E7A28 002E78A8 C440040C */  jal        func_00110310
+    /* 1E7A28 002E78A8 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 1E7A2C 002E78AC B000A427 */   addiu     $a0, $sp, 0xB0
     /* 1E7A30 002E78B0 B000A0C7 */  lwc1       $f0, 0xB0($sp)
     /* 1E7A34 002E78B4 2D20A002 */  daddu      $a0, $s5, $zero

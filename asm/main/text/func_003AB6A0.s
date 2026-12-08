@@ -55,7 +55,7 @@ glabel func_003AB6A0
     /* 2AB8A8 003AB728 05004010 */  beqz       $v0, .L003AB740
     /* 2AB8AC 003AB72C 2D282002 */   daddu     $a1, $s1, $zero
     /* 2AB8B0 003AB730 2D204000 */  daddu      $a0, $v0, $zero
-    /* 2AB8B4 003AB734 D0C2060C */  jal        func_001B0B40
+    /* 2AB8B4 003AB734 D0C2060C */  jal        __ct__7CObjectFib
     /* 2AB8B8 003AB738 01000624 */   addiu     $a2, $zero, 0x1
     /* 2AB8BC 003AB73C 00000000 */  nop
   .L003AB740:
@@ -96,7 +96,7 @@ glabel func_003AB6A0
     /* 2AB940 003AB7C0 24108200 */  and        $v0, $a0, $v0
     /* 2AB944 003AB7C4 25104300 */  or         $v0, $v0, $v1
     /* 2AB948 003AB7C8 4300A2A0 */  sb         $v0, 0x43($a1)
-    /* 2AB94C 003AB7CC E4F7090C */  jal        func_0027DF90
+    /* 2AB94C 003AB7CC E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2AB950 003AB7D0 1403048E */   lw        $a0, 0x314($s0)
     /* 2AB954 003AB7D4 180300AE */  sw         $zero, 0x318($s0)
     /* 2AB958 003AB7D8 260300A2 */  sb         $zero, 0x326($s0)

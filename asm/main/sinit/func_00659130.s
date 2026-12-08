@@ -78,9 +78,9 @@ glabel func_00659130
     /* 5593B4 00659234 2D300000 */  daddu      $a2, $zero, $zero
     /* 5593B8 00659238 30000724 */  addiu      $a3, $zero, 0x30
     /* 5593BC 0065923C 20000824 */  addiu      $t0, $zero, 0x20
-    /* 5593C0 00659240 B40980AF */  sw         $zero, %gp_rel(D_0066BBA4)($gp)
+    /* 5593C0 00659240 B40980AF */  sw         $zero, %gp_rel(ms_listMovingEntityPtrs__6CWorld)($gp)
     /* 5593C4 00659244 1859150C */  jal        __construct_array
-    /* 5593C8 00659248 B80980AF */   sw        $zero, %gp_rel(D_0066BBA8)($gp)
+    /* 5593C8 00659248 B80980AF */   sw        $zero, %gp_rel(ms_listObjectsWithControlCode__6CWorld)($gp)
     /* 5593CC 0065924C 7200043C */  lui        $a0, %hi(D_00727C80)
     /* 5593D0 00659250 1600053C */  lui        $a1, %hi(func_0015ECC0)
     /* 5593D4 00659254 807C8424 */  addiu      $a0, $a0, %lo(D_00727C80)

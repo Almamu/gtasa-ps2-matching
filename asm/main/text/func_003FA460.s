@@ -25,19 +25,19 @@ glabel func_003FA460
     /* 2FA610 003FA490 04004424 */   addiu     $a0, $v0, 0x4
     /* 2FA614 003FA494 14004014 */  bnez       $v0, .L003FA4E8
     /* 2FA618 003FA498 18000424 */   addiu     $a0, $zero, 0x18
-    /* 2FA61C 003FA49C A4F20F0C */  jal        func_003FCA90
+    /* 2FA61C 003FA49C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA620 003FA4A0 00000000 */   nop
     /* 2FA624 003FA4A4 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA628 003FA4A8 04008010 */  beqz       $a0, .L003FA4BC
     /* 2FA62C 003FA4AC 00000000 */   nop
-    /* 2FA630 003FA4B0 2083100C */  jal        func_00420C80
+    /* 2FA630 003FA4B0 2083100C */  jal        __ct__23CTaskSimplePlayerOnFireFv
     /* 2FA634 003FA4B4 00000000 */   nop
     /* 2FA638 003FA4B8 2D204000 */  daddu      $a0, $v0, $zero
   .L003FA4BC:
     /* 2FA63C 003FA4BC 0A000010 */  b          .L003FA4E8
     /* 2FA640 003FA4C0 300004AE */   sw        $a0, 0x30($s0)
   .L003FA4C4:
-    /* 2FA644 003FA4C4 A4F20F0C */  jal        func_003FCA90
+    /* 2FA644 003FA4C4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA648 003FA4C8 00000000 */   nop
     /* 2FA64C 003FA4CC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA650 003FA4D0 04008010 */  beqz       $a0, .L003FA4E4

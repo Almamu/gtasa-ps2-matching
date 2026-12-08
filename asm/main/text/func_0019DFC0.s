@@ -46,7 +46,7 @@ glabel func_0019DFC0
     /* 9E1C0 0019E040 6A00023C */  lui        $v0, %hi(D_006A0920)
     /* 9E1C4 0019E044 80180300 */  sll        $v1, $v1, 2
     /* 9E1C8 0019E048 20094224 */  addiu      $v0, $v0, %lo(D_006A0920)
-    /* 9E1CC 0019E04C C440040C */  jal        func_00110310
+    /* 9E1CC 0019E04C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 9E1D0 0019E050 21304300 */   addu      $a2, $v0, $v1
     /* 9E1D4 0019E054 4000A327 */  addiu      $v1, $sp, 0x40
     /* 9E1D8 0019E058 000060C4 */  lwc1       $f0, 0x0($v1)
@@ -61,7 +61,7 @@ glabel func_0019DFC0
     /* 9E1F8 0019E078 1800448E */   lw        $a0, 0x18($s2)
     /* 9E1FC 0019E07C 2D280002 */  daddu      $a1, $s0, $zero
     /* 9E200 0019E080 2D804000 */  daddu      $s0, $v0, $zero
-    /* 9E204 0019E084 86790E0C */  jal        func_0039E618
+    /* 9E204 0019E084 86790E0C */  jal        RpHAnimIDGetIndex
     /* 9E208 0019E088 2D200002 */   daddu     $a0, $s0, $zero
     /* 9E20C 0019E08C 2D200002 */  daddu      $a0, $s0, $zero
     /* 9E210 0019E090 84790E0C */  jal        func_0039E610
@@ -70,7 +70,7 @@ glabel func_0019DFC0
     /* 9E21C 0019E09C 2D202002 */  daddu      $a0, $s1, $zero
     /* 9E220 0019E0A0 21384300 */  addu       $a3, $v0, $v1
     /* 9E224 0019E0A4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 9E228 0019E0A8 44E40C0C */  jal        func_00339110
+    /* 9E228 0019E0A8 44E40C0C */  jal        RwV3dTransformPoints
     /* 9E22C 0019E0AC 01000624 */   addiu     $a2, $zero, 0x1
   .L0019E0B0:
     /* 9E230 0019E0B0 3000BFDF */  ld         $ra, 0x30($sp)

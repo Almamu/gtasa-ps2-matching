@@ -26,7 +26,7 @@ glabel func_0040C320
     /* 30C4D4 0040C354 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 30C4D8 0040C358 2D480000 */   daddu     $t1, $zero, $zero
     /* 30C4DC 0040C35C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 30C4E0 0040C360 0C2B100C */  jal        func_0040AC30
+    /* 30C4E0 0040C360 0C2B100C */  jal        CreateFirstSubTask__25CTaskComplexKillPedOnFootFP4CPed
     /* 30C4E4 0040C364 2D280002 */   daddu     $a1, $s0, $zero
     /* 30C4E8 0040C368 2000BFDF */  ld         $ra, 0x20($sp)
     /* 30C4EC 0040C36C 1000B17B */  lq         $s1, 0x10($sp)

@@ -34,7 +34,7 @@ glabel func_0088F280
     /* 1950 0088F2D0 4000A427 */   addiu     $a0, $sp, 0x40
     /* 1954 0088F2D4 040002AE */  sw         $v0, 0x4($s0)
     /* 1958 0088F2D8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 195C 0088F2DC 10410A0C */  jal        func_00290440
+    /* 195C 0088F2DC 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 1960 0088F2E0 2000A527 */   addiu     $a1, $sp, 0x20
     /* 1964 0088F2E4 6800053C */  lui        $a1, %hi(D_00685CE0)
     /* 1968 0088F2E8 2D200002 */  daddu      $a0, $s0, $zero

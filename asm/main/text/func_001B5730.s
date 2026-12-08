@@ -47,7 +47,7 @@ glabel func_001B5730
     /* B592C 001B57AC 00000000 */   nop
     /* B5930 001B57B0 0D004014 */  bnez       $v0, .L001B57E8
     /* B5934 001B57B4 2D208002 */   daddu     $a0, $s4, $zero
-    /* B5938 001B57B8 14F8090C */  jal        func_0027E050
+    /* B5938 001B57B8 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* B593C 001B57BC 00000000 */   nop
     /* B5940 001B57C0 07008012 */  beqz       $s4, .L001B57E0
     /* B5944 001B57C4 00000000 */   nop

@@ -54,36 +54,36 @@ glabel CreateSubTask__20CTaskComplexStealCarFiP4CPed
   .L0042C53C:
     /* 32C6BC 0042C53C 50000424 */  addiu      $a0, $zero, 0x50
   .L0042C540:
-    /* 32C6C0 0042C540 A4F20F0C */  jal        func_003FCA90
+    /* 32C6C0 0042C540 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32C6C4 0042C544 00000000 */   nop
     /* 32C6C8 0042C548 3F004010 */  beqz       $v0, .L0042C648
     /* 32C6CC 0042C54C 00000000 */   nop
     /* 32C6D0 0042C550 0C00058E */  lw         $a1, 0xC($s0)
-    /* 32C6D4 0042C554 84A7100C */  jal        func_00429E10
+    /* 32C6D4 0042C554 84A7100C */  jal        __ct__28CTaskComplexEnterCarAsDriverFP8CVehicle
     /* 32C6D8 0042C558 2D204000 */   daddu     $a0, $v0, $zero
     /* 32C6DC 0042C55C 3A000010 */  b          .L0042C648
     /* 32C6E0 0042C560 00000000 */   nop
     /* 32C6E4 0042C564 0C000424 */  addiu      $a0, $zero, 0xC
   .L0042C568:
-    /* 32C6E8 0042C568 A4F20F0C */  jal        func_003FCA90
+    /* 32C6E8 0042C568 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32C6EC 0042C56C 00000000 */   nop
     /* 32C6F0 0042C570 35004010 */  beqz       $v0, .L0042C648
     /* 32C6F4 0042C574 00000000 */   nop
     /* 32C6F8 0042C578 0C00058E */  lw         $a1, 0xC($s0)
-    /* 32C6FC 0042C57C 60F4100C */  jal        func_0043D180
+    /* 32C6FC 0042C57C 60F4100C */  jal        __ct__29CTaskSimpleSetPedAsAutoDriverFP8CVehicle
     /* 32C700 0042C580 2D204000 */   daddu     $a0, $v0, $zero
     /* 32C704 0042C584 30000010 */  b          .L0042C648
     /* 32C708 0042C588 00000000 */   nop
     /* 32C70C 0042C58C 18000424 */  addiu      $a0, $zero, 0x18
   .L0042C590:
-    /* 32C710 0042C590 A4F20F0C */  jal        func_003FCA90
+    /* 32C710 0042C590 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32C714 0042C594 00000000 */   nop
     /* 32C718 0042C598 0B004010 */  beqz       $v0, .L0042C5C8
     /* 32C71C 0042C59C 2D804000 */   daddu     $s0, $v0, $zero
-    /* 32C720 0042C5A0 ACF20F0C */  jal        func_003FCAB0
+    /* 32C720 0042C5A0 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 32C724 0042C5A4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 32C728 0042C5A8 6600023C */  lui        $v0, %hi(D_0065CD40)
-    /* 32C72C 0042C5AC 40CD4224 */  addiu      $v0, $v0, %lo(D_0065CD40)
+    /* 32C728 0042C5A8 6600023C */  lui        $v0, %hi(__vt__16CTaskSimplePause)
+    /* 32C72C 0042C5AC 40CD4224 */  addiu      $v0, $v0, %lo(__vt__16CTaskSimplePause)
     /* 32C730 0042C5B0 000002AE */  sw         $v0, 0x0($s0)
     /* 32C734 0042C5B4 080000AE */  sw         $zero, 0x8($s0)
     /* 32C738 0042C5B8 0C0000AE */  sw         $zero, 0xC($s0)
@@ -95,7 +95,7 @@ glabel CreateSubTask__20CTaskComplexStealCarFiP4CPed
     /* 32C74C 0042C5CC 2D100002 */   daddu     $v0, $s0, $zero
     /* 32C750 0042C5D0 2C000424 */  addiu      $a0, $zero, 0x2C
   .L0042C5D4:
-    /* 32C754 0042C5D4 A4F20F0C */  jal        func_003FCA90
+    /* 32C754 0042C5D4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32C758 0042C5D8 00000000 */   nop
     /* 32C75C 0042C5DC 0C004010 */  beqz       $v0, .L0042C610
     /* 32C760 0042C5E0 2D884000 */   daddu     $s1, $v0, $zero
@@ -105,10 +105,10 @@ glabel CreateSubTask__20CTaskComplexStealCarFiP4CPed
     /* 32C770 0042C5F0 2D202002 */  daddu      $a0, $s1, $zero
     /* 32C774 0042C5F4 2D300000 */  daddu      $a2, $zero, $zero
     /* 32C778 0042C5F8 01000724 */  addiu      $a3, $zero, 0x1
-    /* 32C77C 0042C5FC FCC6100C */  jal        func_00431BF0
+    /* 32C77C 0042C5FC FCC6100C */  jal        __ct__27CTaskComplexCarDriveMissionFP8CVehicleP7CEntityiif
     /* 32C780 0042C600 02000824 */   addiu     $t0, $zero, 0x2
-    /* 32C784 0042C604 6600023C */  lui        $v0, %hi(D_0065E8F0)
-    /* 32C788 0042C608 F0E84224 */  addiu      $v0, $v0, %lo(D_0065E8F0)
+    /* 32C784 0042C604 6600023C */  lui        $v0, %hi(__vt__36CTaskComplexCarDriveMissionFleeScene)
+    /* 32C788 0042C608 F0E84224 */  addiu      $v0, $v0, %lo(__vt__36CTaskComplexCarDriveMissionFleeScene)
     /* 32C78C 0042C60C 000022AE */  sw         $v0, 0x0($s1)
   .L0042C610:
     /* 32C790 0042C610 0D000010 */  b          .L0042C648

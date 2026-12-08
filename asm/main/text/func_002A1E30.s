@@ -45,7 +45,7 @@ glabel func_002A1E30
     /* 1A202C 002A1EAC 2D202002 */   daddu     $a0, $s1, $zero
     /* 1A2030 002A1EB0 60140B0C */  jal        func_002C5180
     /* 1A2034 002A1EB4 00000000 */   nop
-    /* 1A2038 002A1EB8 0411090C */  jal        func_00244410
+    /* 1A2038 002A1EB8 0411090C */  jal        DrasticTidyUpMemory__5CGameFb
     /* 1A203C 002A1EBC 01000424 */   addiu     $a0, $zero, 0x1
     /* 1A2040 002A1EC0 74110B0C */  jal        LoadSceneCollision__10CStreamingFRC7CVector
     /* 1A2044 002A1EC4 2D202002 */   daddu     $a0, $s1, $zero

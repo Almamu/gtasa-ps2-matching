@@ -110,7 +110,7 @@ glabel func_00305040
   .L003051A8:
     /* 205328 003051A8 B404828E */  lw         $v0, 0x4B4($s4)
     /* 20532C 003051AC EC030524 */  addiu      $a1, $zero, 0x3EC
-    /* 205330 003051B0 0C7F110C */  jal        func_0045FC30
+    /* 205330 003051B0 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 205334 003051B4 04004424 */   addiu     $a0, $v0, 0x4
     /* 205338 003051B8 19004010 */  beqz       $v0, .L00305220
     /* 20533C 003051BC 00000000 */   nop
@@ -293,7 +293,7 @@ glabel func_00305040
     /* 2055D8 00305458 47080046 */  neg.s      $f1, $f1
     /* 2055DC 0030545C 07000046 */  neg.s      $f0, $f0
     /* 2055E0 00305460 AC03A1E7 */  swc1       $f1, 0x3AC($sp)
-    /* 2055E4 00305464 1861060C */  jal        func_00198460
+    /* 2055E4 00305464 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 2055E8 00305468 A803A0E7 */   swc1      $f0, 0x3A8($sp)
     /* 2055EC 0030546C 2D884000 */  daddu      $s1, $v0, $zero
     /* 2055F0 00305470 D4CA080C */  jal        GetColModel__7CEntityFv
@@ -805,7 +805,7 @@ glabel func_00305040
     /* 205D60 00305BE0 CC05628E */  lw         $v0, 0x5CC($s3)
     /* 205D64 00305BE4 88004014 */  bnez       $v0, .L00305E08
     /* 205D68 00305BE8 2D206002 */   daddu     $a0, $s3, $zero
-    /* 205D6C 00305BEC 0440050C */  jal        func_00150010
+    /* 205D6C 00305BEC 0440050C */  jal        RemoveBonnetInPedCollision__11CAutomobileFv
     /* 205D70 00305BF0 00000000 */   nop
     /* 205D74 00305BF4 2D804000 */  daddu      $s0, $v0, $zero
     /* 205D78 00305BF8 83000012 */  beqz       $s0, .L00305E08
@@ -940,7 +940,7 @@ glabel func_00305040
     /* 205F74 00305DF4 02180046 */  mul.s      $f0, $f3, $f0
     /* 205F78 00305DF8 2802A2E7 */  swc1       $f2, 0x228($sp)
     /* 205F7C 00305DFC 2402A1E7 */  swc1       $f1, 0x224($sp)
-    /* 205F80 00305E00 D031090C */  jal        func_0024C740
+    /* 205F80 00305E00 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 205F84 00305E04 2002A0E7 */   swc1      $f0, 0x220($sp)
   .L00305E08:
     /* 205F88 00305E08 1400628E */  lw         $v0, 0x14($s3)
@@ -1222,7 +1222,7 @@ glabel func_00305040
     /* 206380 00306200 B404828E */  lw         $v0, 0x4B4($s4)
     /* 206384 00306204 2001A527 */  addiu      $a1, $sp, 0x120
     /* 206388 00306208 2D300000 */  daddu      $a2, $zero, $zero
-    /* 20638C 0030620C 2CB60F0C */  jal        func_003ED8B0
+    /* 20638C 0030620C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 206390 00306210 68004424 */   addiu     $a0, $v0, 0x68
     /* 206394 00306214 2801828E */  lw         $v0, 0x128($s4)
     /* 206398 00306218 03004014 */  bnez       $v0, .L00306228
@@ -1330,7 +1330,7 @@ glabel func_00305040
     /* 206510 00306390 47080046 */  neg.s      $f1, $f1
     /* 206514 00306394 07000046 */  neg.s      $f0, $f0
     /* 206518 00306398 A403A1E7 */  swc1       $f1, 0x3A4($sp)
-    /* 20651C 0030639C 1861060C */  jal        func_00198460
+    /* 20651C 0030639C 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 206520 003063A0 A003A0E7 */   swc1      $f0, 0x3A0($sp)
     /* 206524 003063A4 2D804000 */  daddu      $s0, $v0, $zero
     /* 206528 003063A8 F041023C */  lui        $v0, (0x41F00000 >> 16)
@@ -1396,7 +1396,7 @@ glabel func_00305040
     /* 206610 00306490 B404828E */  lw         $v0, 0x4B4($s4)
     /* 206614 00306494 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 206618 00306498 2D300000 */  daddu      $a2, $zero, $zero
-    /* 20661C 0030649C 2CB60F0C */  jal        func_003ED8B0
+    /* 20661C 0030649C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 206620 003064A0 68004424 */   addiu     $a0, $v0, 0x68
     /* 206624 003064A4 18000012 */  beqz       $s0, .L00306508
     /* 206628 003064A8 2D208002 */   daddu     $a0, $s4, $zero

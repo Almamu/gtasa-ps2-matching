@@ -194,20 +194,20 @@ glabel func_001576F0
     /* 57AF0 00157970 2D380000 */   daddu     $a3, $zero, $zero
     /* 57AF4 00157974 1400848E */  lw         $a0, 0x14($s4)
     /* 57AF8 00157978 6900053C */  lui        $a1, %hi(D_0068AB10)
-    /* 57AFC 0015797C FC3E040C */  jal        func_0010FBF0
+    /* 57AFC 0015797C FC3E040C */  jal        Invert__FRC7CMatrixR7CMatrix
     /* 57B00 00157980 10ABA524 */   addiu     $a1, $a1, %lo(D_0068AB10)
     /* 57B04 00157984 6900043C */  lui        $a0, %hi(D_0068AB10)
     /* 57B08 00157988 2D284000 */  daddu      $a1, $v0, $zero
-    /* 57B0C 0015798C 7C3B040C */  jal        func_0010EDF0
+    /* 57B0C 0015798C 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 57B10 00157990 10AB8424 */   addiu     $a0, $a0, %lo(D_0068AB10)
     /* 57B14 00157994 1400458E */  lw         $a1, 0x14($s2)
     /* 57B18 00157998 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 57B1C 0015799C C440040C */  jal        func_00110310
+    /* 57B1C 0015799C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 57B20 001579A0 F000A627 */   addiu     $a2, $sp, 0xF0
     /* 57B24 001579A4 6900053C */  lui        $a1, %hi(D_0068AB10)
     /* 57B28 001579A8 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 57B2C 001579AC 10ABA524 */  addiu      $a1, $a1, %lo(D_0068AB10)
-    /* 57B30 001579B0 C440040C */  jal        func_00110310
+    /* 57B30 001579B0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 57B34 001579B4 D000A627 */   addiu     $a2, $sp, 0xD0
     /* 57B38 001579B8 E000A0C7 */  lwc1       $f0, 0xE0($sp)
     /* 57B3C 001579BC 803E023C */  lui        $v0, (0x3E800000 >> 16)
@@ -223,7 +223,7 @@ glabel func_001576F0
     /* 57B64 001579E4 400020C6 */  lwc1       $f0, 0x40($s1)
     /* 57B68 001579E8 BC00A227 */  addiu      $v0, $sp, 0xBC
     /* 57B6C 001579EC 02080046 */  mul.s      $f0, $f1, $f0
-    /* 57B70 001579F0 007D040C */  jal        func_0011F400
+    /* 57B70 001579F0 007D040C */  jal        TestSphereBox__10CCollisionFRC7CSphereRC4CBox
     /* 57B74 001579F4 000040E4 */   swc1      $f0, 0x0($v0)
     /* 57B78 001579F8 03004010 */  beqz       $v0, .L00157A08
     /* 57B7C 001579FC 00000000 */   nop

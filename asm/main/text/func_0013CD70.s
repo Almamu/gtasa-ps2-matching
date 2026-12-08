@@ -102,7 +102,7 @@ glabel func_0013CD70
     /* 3D038 0013CEB8 04006014 */  bnez       $v1, .L0013CECC
     /* 3D03C 0013CEBC 00000000 */   nop
     /* 3D040 0013CEC0 B0036426 */  addiu      $a0, $s3, 0x3B0
-    /* 3D044 0013CEC4 D091150C */  jal        func_00564740
+    /* 3D044 0013CEC4 D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 3D048 0013CEC8 92000524 */   addiu     $a1, $zero, 0x92
   .L0013CECC:
     /* 3D04C 0013CECC A7046392 */  lbu        $v1, 0x4A7($s3)
@@ -143,7 +143,7 @@ glabel func_0013CD70
     /* 3D0D0 0013CF50 04006014 */  bnez       $v1, .L0013CF64
     /* 3D0D4 0013CF54 00000000 */   nop
     /* 3D0D8 0013CF58 B0036426 */  addiu      $a0, $s3, 0x3B0
-    /* 3D0DC 0013CF5C D091150C */  jal        func_00564740
+    /* 3D0DC 0013CF5C D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 3D0E0 0013CF60 93000524 */   addiu     $a1, $zero, 0x93
   .L0013CF64:
     /* 3D0E4 0013CF64 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -222,7 +222,7 @@ glabel func_0013CD70
     /* 3D1F0 0013D070 1800648E */   lw        $a0, 0x18($s3)
     /* 3D1F4 0013D074 2D804000 */  daddu      $s0, $v0, $zero
   .L0013D078:
-    /* 3D1F8 0013D078 2C05120C */  jal        func_004814B0
+    /* 3D1F8 0013D078 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 3D1FC 0013D07C B404648E */   lw        $a0, 0x4B4($s3)
     /* 3D200 0013D080 02004010 */  beqz       $v0, .L0013D08C
     /* 3D204 0013D084 00000000 */   nop
@@ -278,7 +278,7 @@ glabel func_0013CD70
     /* 3D2B8 0013D138 34000146 */  c.lt.s     $f0, $f1
     /* 3D2BC 0013D13C 03000045 */  bc1f       .L0013D14C
     /* 3D2C0 0013D140 B0036426 */   addiu     $a0, $s3, 0x3B0
-    /* 3D2C4 0013D144 D091150C */  jal        func_00564740
+    /* 3D2C4 0013D144 D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 3D2C8 0013D148 92000524 */   addiu     $a1, $zero, 0x92
   .L0013D14C:
     /* 3D2CC 0013D14C A7046292 */  lbu        $v0, 0x4A7($s3)
@@ -329,7 +329,7 @@ glabel func_0013CD70
     /* 3D370 0013D1F0 34000146 */  c.lt.s     $f0, $f1
     /* 3D374 0013D1F4 03000045 */  bc1f       .L0013D204
     /* 3D378 0013D1F8 B0036426 */   addiu     $a0, $s3, 0x3B0
-    /* 3D37C 0013D1FC D091150C */  jal        func_00564740
+    /* 3D37C 0013D1FC D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 3D380 0013D200 93000524 */   addiu     $a1, $zero, 0x93
   .L0013D204:
     /* 3D384 0013D204 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -399,7 +399,7 @@ glabel func_0013CD70
     /* 3D474 0013D2F4 2B104300 */  sltu       $v0, $v0, $v1
     /* 3D478 0013D2F8 03004014 */  bnez       $v0, .L0013D308
     /* 3D47C 0013D2FC B0036426 */   addiu     $a0, $s3, 0x3B0
-    /* 3D480 0013D300 D091150C */  jal        func_00564740
+    /* 3D480 0013D300 D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 3D484 0013D304 92000524 */   addiu     $a1, $zero, 0x92
   .L0013D308:
     /* 3D488 0013D308 A7046292 */  lbu        $v0, 0x4A7($s3)
@@ -437,7 +437,7 @@ glabel func_0013CD70
     /* 3D500 0013D380 2B104300 */  sltu       $v0, $v0, $v1
     /* 3D504 0013D384 03004014 */  bnez       $v0, .L0013D394
     /* 3D508 0013D388 B0036426 */   addiu     $a0, $s3, 0x3B0
-    /* 3D50C 0013D38C D091150C */  jal        func_00564740
+    /* 3D50C 0013D38C D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 3D510 0013D390 93000524 */   addiu     $a1, $zero, 0x93
   .L0013D394:
     /* 3D514 0013D394 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

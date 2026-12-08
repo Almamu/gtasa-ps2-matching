@@ -10,9 +10,9 @@
 nonmatching func_0055F530, 0x60
 
 glabel func_0055F530
-    /* 45F6B0 0055F530 6600023C */  lui        $v0, %hi(D_00663050)
+    /* 45F6B0 0055F530 6600023C */  lui        $v0, %hi(__vt__14CAEAudioEntity)
     /* 45F6B4 0055F534 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 45F6B8 0055F538 50304224 */  addiu      $v0, $v0, %lo(D_00663050)
+    /* 45F6B8 0055F538 50304224 */  addiu      $v0, $v0, %lo(__vt__14CAEAudioEntity)
     /* 45F6BC 0055F53C CEC2033C */  lui        $v1, (0xC2CE0000 >> 16)
     /* 45F6C0 0055F540 000082AC */  sw         $v0, 0x0($a0)
     /* 45F6C4 0055F544 6600023C */  lui        $v0, %hi(D_00662FF0)

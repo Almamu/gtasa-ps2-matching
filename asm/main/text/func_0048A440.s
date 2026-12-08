@@ -78,7 +78,7 @@ glabel _ProcessEntryCollisionDataSections__9CPlantMgrFP17CPlantColEntEntryRC7CVe
     /* 38A6B8 0048A538 1400628E */  lw         $v0, 0x14($s3)
     /* 38A6BC 0048A53C 06004014 */  bnez       $v0, .L0048A558
     /* 38A6C0 0048A540 2D206002 */   daddu     $a0, $s3, $zero
-    /* 38A6C4 0048A544 6080090C */  jal        func_00260180
+    /* 38A6C4 0048A544 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 38A6C8 0048A548 00000000 */   nop
     /* 38A6CC 0048A54C 1400658E */  lw         $a1, 0x14($s3)
     /* 38A6D0 0048A550 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -123,7 +123,7 @@ glabel _ProcessEntryCollisionDataSections__9CPlantMgrFP17CPlantColEntEntryRC7CVe
     /* 38A768 0048A5E8 30B1040C */  jal        Set__7CSphereFfRC7CVector
     /* 38A76C 0048A5EC 2D288002 */   daddu     $a1, $s4, $zero
     /* 38A770 0048A5F0 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 38A774 0048A5F4 007D040C */  jal        func_0011F400
+    /* 38A774 0048A5F4 007D040C */  jal        TestSphereBox__10CCollisionFRC7CSphereRC4CBox
     /* 38A778 0048A5F8 A000A527 */   addiu     $a1, $sp, 0xA0
     /* 38A77C 0048A5FC 08004010 */  beqz       $v0, .L0048A620
     /* 38A780 0048A600 00000000 */   nop

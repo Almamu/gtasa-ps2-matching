@@ -68,14 +68,14 @@ glabel func_001F5580
   .L001F5654:
     /* F57D4 001F5654 44006014 */  bnez       $v1, .L001F5768
     /* F57D8 001F5658 00000000 */   nop
-    /* F57DC 001F565C F030090C */  jal        func_0024C3C0
+    /* F57DC 001F565C F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* F57E0 001F5660 00000000 */   nop
     /* F57E4 001F5664 40000010 */  b          .L001F5768
     /* F57E8 001F5668 00000000 */   nop
     /* F57EC 001F566C 00000000 */  nop
   jlabel .L001F5670
     /* F57F0 001F5670 ECFE070C */  jal        func_001FFBB0
-    /* F57F4 001F5674 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* F57F4 001F5674 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* F57F8 001F5678 2D204000 */  daddu      $a0, $v0, $zero
     /* F57FC 001F567C 3A008010 */  beqz       $a0, .L001F5768
     /* F5800 001F5680 00000000 */   nop
@@ -102,7 +102,7 @@ glabel func_001F5580
   .L001F56D4:
     /* F5854 001F56D4 24006014 */  bnez       $v1, .L001F5768
     /* F5858 001F56D8 00000000 */   nop
-    /* F585C 001F56DC F030090C */  jal        func_0024C3C0
+    /* F585C 001F56DC F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* F5860 001F56E0 00000000 */   nop
     /* F5864 001F56E4 20000010 */  b          .L001F5768
     /* F5868 001F56E8 00000000 */   nop
@@ -136,7 +136,7 @@ glabel func_001F5580
   .L001F5754:
     /* F58D4 001F5754 04006014 */  bnez       $v1, .L001F5768
     /* F58D8 001F5758 00000000 */   nop
-    /* F58DC 001F575C F030090C */  jal        func_0024C3C0
+    /* F58DC 001F575C F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* F58E0 001F5760 00000000 */   nop
     /* F58E4 001F5764 00000000 */  nop
   jlabel .L001F5768

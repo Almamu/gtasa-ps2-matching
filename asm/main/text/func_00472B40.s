@@ -17,8 +17,8 @@ glabel func_00472B40
     /* 372CD0 00472B50 2D888000 */  daddu      $s1, $a0, $zero
     /* 372CD4 00472B54 39002012 */  beqz       $s1, .L00472C3C
     /* 372CD8 00472B58 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 372CDC 00472B5C 6600023C */  lui        $v0, %hi(D_006618E0)
-    /* 372CE0 00472B60 E0184224 */  addiu      $v0, $v0, %lo(D_006618E0)
+    /* 372CDC 00472B5C 6600023C */  lui        $v0, %hi(__vt__21CTaskSimpleHoldEntity)
+    /* 372CE0 00472B60 E0184224 */  addiu      $v0, $v0, %lo(__vt__21CTaskSimpleHoldEntity)
     /* 372CE4 00472B64 000022AE */  sw         $v0, 0x0($s1)
     /* 372CE8 00472B68 35002292 */  lbu        $v0, 0x35($s1)
     /* 372CEC 00472B6C 18004014 */  bnez       $v0, .L00472BD0
@@ -36,7 +36,7 @@ glabel func_00472B40
     /* 372D1C 00472B9C 0800248E */  lw         $a0, 0x8($s1)
     /* 372D20 00472BA0 10AF0B0C */  jal        CleanUpOldReference__7CEntityFPP7CEntity
     /* 372D24 00472BA4 08002526 */   addiu     $a1, $s1, 0x8
-    /* 372D28 00472BA8 14F8090C */  jal        func_0027E050
+    /* 372D28 00472BA8 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 372D2C 00472BAC 0800248E */   lw        $a0, 0x8($s1)
     /* 372D30 00472BB0 0800248E */  lw         $a0, 0x8($s1)
     /* 372D34 00472BB4 05008010 */  beqz       $a0, .L00472BCC
@@ -70,13 +70,13 @@ glabel func_00472B40
     /* 372D94 00472C14 00000000 */   nop
     /* 372D98 00472C18 2D202002 */  daddu      $a0, $s1, $zero
   .L00472C1C:
-    /* 372D9C 00472C1C B8F20F0C */  jal        func_003FCAE0
+    /* 372D9C 00472C1C B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 372DA0 00472C20 2D280000 */   daddu     $a1, $zero, $zero
     /* 372DA4 00472C24 3C141000 */  dsll32     $v0, $s0, 16
     /* 372DA8 00472C28 3F140200 */  dsra32     $v0, $v0, 16
     /* 372DAC 00472C2C 04004018 */  blez       $v0, .L00472C40
     /* 372DB0 00472C30 2D102002 */   daddu     $v0, $s1, $zero
-    /* 372DB4 00472C34 A8F20F0C */  jal        func_003FCAA0
+    /* 372DB4 00472C34 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 372DB8 00472C38 2D202002 */   daddu     $a0, $s1, $zero
   .L00472C3C:
     /* 372DBC 00472C3C 2D102002 */  daddu      $v0, $s1, $zero

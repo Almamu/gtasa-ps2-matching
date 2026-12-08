@@ -15,8 +15,8 @@ dlabel D_00660940
     /* 560AD4 00660954 A0FA1F00 */ .word func_001FFAA0
     /* 560AD8 00660958 10F34300 */ .word func_0043F310
     /* 560ADC 0066095C C0FA1F00 */ .word func_001FFAC0
-    /* 560AE0 00660960 90654300 */ .word func_00436590
-    /* 560AE4 00660964 E0654300 */ .word func_004365E0
+    /* 560AE0 00660960 90654300 */ .word MakeAbortable__21CTaskSimplePickUpBikeFP4CPediPC6CEvent
+    /* 560AE4 00660964 E0654300 */ .word ProcessPed__21CTaskSimplePickUpBikeFP4CPed
     /* 560AE8 00660968 F0664300 */ .word func_004366F0
     /* 560AEC 0066096C 00000000 */ .word 0x00000000
 enddlabel D_00660940

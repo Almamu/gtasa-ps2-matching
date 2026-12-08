@@ -31,7 +31,7 @@ glabel func_004FFD30
     /* 3FFEF4 004FFD74 00000000 */  nop
   .L004FFD78:
     /* 3FFEF8 004FFD78 4400028E */  lw         $v0, 0x44($s0)
-    /* 3FFEFC 004FFD7C E809848F */  lw         $a0, %gp_rel(D_0066BBD8)($gp)
+    /* 3FFEFC 004FFD7C E809848F */  lw         $a0, %gp_rel(ms_pRemapTexture__17CVehicleModelInfo)($gp)
     /* 3FFF00 004FFD80 3C2A0200 */  dsll32     $a1, $v0, 8
     /* 3FFF04 004FFD84 0A008010 */  beqz       $a0, .L004FFDB0
     /* 3FFF08 004FFD88 3E2A0500 */   dsrl32    $a1, $a1, 8

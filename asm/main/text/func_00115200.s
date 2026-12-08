@@ -29,7 +29,7 @@ glabel func_00115200
     /* 153C0 00115240 C67D0046 */  mov.s      $f23, $f15
     /* 153C4 00115244 86850046 */  mov.s      $f22, $f16
     /* 153C8 00115248 468D0046 */  mov.s      $f21, $f17
-    /* 153CC 0011524C AC77060C */  jal        func_0019DEB0
+    /* 153CC 0011524C AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 153D0 00115250 1000B4E7 */   swc1      $f20, 0x10($sp)
     /* 153D4 00115254 7000013C */  lui        $at, %hi(D_006FE644)
     /* 153D8 00115258 44E6238C */  lw         $v1, %lo(D_006FE644)($at)

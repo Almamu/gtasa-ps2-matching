@@ -19,7 +19,7 @@ glabel func_00264BC0
     /* 164D58 00264BD8 2D888000 */  daddu      $s1, $a0, $zero
     /* 164D5C 00264BDC 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 164D60 00264BE0 0000848C */  lw         $a0, 0x0($a0)
-    /* 164D64 00264BE4 E082060C */  jal        func_001A0B80
+    /* 164D64 00264BE4 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 164D68 00264BE8 06650046 */   mov.s     $f20, $f12
     /* 164D6C 00264BEC CC004012 */  beqz       $s2, .L00264F20
     /* 164D70 00264BF0 2D804000 */   daddu     $s0, $v0, $zero
@@ -85,7 +85,7 @@ glabel func_00264BC0
     /* 164E60 00264CE0 24104700 */  and        $v0, $v0, $a3
     /* 164E64 00264CE4 25104300 */  or         $v0, $v0, $v1
     /* 164E68 00264CE8 340082A0 */  sb         $v0, 0x34($a0)
-    /* 164E6C 00264CEC 8C98060C */  jal        func_001A6230
+    /* 164E6C 00264CEC 8C98060C */  jal        ClearAdrenaline__10CPlayerPedFv
     /* 164E70 00264CF0 0000248E */   lw        $a0, 0x0($s1)
     /* 164E74 00264CF4 1C0021C6 */  lwc1       $f1, 0x1C($s1)
     /* 164E78 00264CF8 00008044 */  mtc1       $zero, $f0
@@ -193,7 +193,7 @@ glabel func_00264BC0
     /* 164FDC 00264E5C 00608244 */  mtc1       $v0, $f12
     /* 164FE0 00264E60 44C0040C */  jal        func_00130110
     /* 164FE4 00264E64 00000000 */   nop
-    /* 164FE8 00264E68 BCCA040C */  jal        func_00132AF0
+    /* 164FE8 00264E68 BCCA040C */  jal        RemoveAllProjectiles__15CProjectileInfoFv
     /* 164FEC 00264E6C 00000000 */   nop
     /* 164FF0 00264E70 E4250A0C */  jal        func_00289790
     /* 164FF4 00264E74 2D200000 */   daddu     $a0, $zero, $zero
@@ -241,7 +241,7 @@ glabel func_00264BC0
   .L00264F08:
     /* 165088 00264F08 04260A0C */  jal        func_00289810
     /* 16508C 00264F0C 06A30046 */   mov.s     $f12, $f20
-    /* 165090 00264F10 C08F060C */  jal        func_001A3F00
+    /* 165090 00264F10 C08F060C */  jal        ClearWeaponTarget__10CPlayerPedFv
     /* 165094 00264F14 0000248E */   lw        $a0, 0x0($s1)
     /* 165098 00264F18 3D000010 */  b          .L00265010
     /* 16509C 00264F1C 00000000 */   nop

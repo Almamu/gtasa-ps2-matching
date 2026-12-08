@@ -20,7 +20,7 @@ glabel func_00145630
     /* 457CC 0014564C 2D88C000 */  daddu      $s1, $a2, $zero
     /* 457D0 00145650 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 457D4 00145654 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 457D8 00145658 40C5080C */  jal        func_00231500
+    /* 457D8 00145658 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 457DC 0014565C 06650046 */   mov.s     $f20, $f12
     /* 457E0 00145660 4B014010 */  beqz       $v0, .L00145B90
     /* 457E4 00145664 24A00046 */   .word     0x4600A024                     # cvt.w.s   $f0, $f20 # 00000000 <InstrIdType: CPU_COP1_FPUS>

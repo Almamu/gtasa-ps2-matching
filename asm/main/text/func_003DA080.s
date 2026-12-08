@@ -54,7 +54,7 @@ glabel func_003DA080
   .L003DA120:
     /* 2DA2A0 003DA120 1400058D */  lw         $a1, 0x14($t0)
     /* 2DA2A4 003DA124 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 2DA2A8 003DA128 C440040C */  jal        func_00110310
+    /* 2DA2A8 003DA128 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 2DA2AC 003DA12C 2D300002 */   daddu     $a2, $s0, $zero
     /* 2DA2B0 003DA130 3000A0C7 */  lwc1       $f0, 0x30($sp)
     /* 2DA2B4 003DA134 01000224 */  addiu      $v0, $zero, 0x1
@@ -81,7 +81,7 @@ glabel func_003DA080
     /* 2DA304 003DA184 01000146 */  sub.s      $f0, $f0, $f1
     /* 2DA308 003DA188 080000E6 */  swc1       $f0, 0x8($s0)
     /* 2DA30C 003DA18C 1400058D */  lw         $a1, 0x14($t0)
-    /* 2DA310 003DA190 C440040C */  jal        func_00110310
+    /* 2DA310 003DA190 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 2DA314 003DA194 2000A427 */   addiu     $a0, $sp, 0x20
     /* 2DA318 003DA198 2000A0C7 */  lwc1       $f0, 0x20($sp)
     /* 2DA31C 003DA19C 01000224 */  addiu      $v0, $zero, 0x1

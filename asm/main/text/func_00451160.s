@@ -17,16 +17,16 @@ glabel func_00451160
     /* 3512F0 00451170 2D888000 */  daddu      $s1, $a0, $zero
     /* 3512F4 00451174 0C002012 */  beqz       $s1, .L004511A8
     /* 3512F8 00451178 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3512FC 0045117C 6600023C */  lui        $v0, %hi(D_00661530)
+    /* 3512FC 0045117C 6600023C */  lui        $v0, %hi(__vt__39CTaskComplexGoToPointAndStandStillTimed)
     /* 351300 00451180 2D280000 */  daddu      $a1, $zero, $zero
-    /* 351304 00451184 30154224 */  addiu      $v0, $v0, %lo(D_00661530)
+    /* 351304 00451184 30154224 */  addiu      $v0, $v0, %lo(__vt__39CTaskComplexGoToPointAndStandStillTimed)
     /* 351308 00451188 7842110C */  jal        func_004509E0
     /* 35130C 0045118C 000022AE */   sw        $v0, 0x0($s1)
     /* 351310 00451190 3C141000 */  dsll32     $v0, $s0, 16
     /* 351314 00451194 3F140200 */  dsra32     $v0, $v0, 16
     /* 351318 00451198 04004018 */  blez       $v0, .L004511AC
     /* 35131C 0045119C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 351320 004511A0 A8F20F0C */  jal        func_003FCAA0
+    /* 351320 004511A0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 351324 004511A4 2D202002 */   daddu     $a0, $s1, $zero
   .L004511A8:
     /* 351328 004511A8 2D102002 */  daddu      $v0, $s1, $zero

@@ -95,11 +95,11 @@ glabel func_004BC3D0
     /* 3BC688 004BC508 9400A2E7 */  swc1       $f2, 0x94($sp)
     /* 3BC68C 004BC50C 9000A0E7 */  swc1       $f0, 0x90($sp)
     /* 3BC690 004BC510 1C002CC6 */  lwc1       $f12, 0x1C($s1)
-    /* 3BC694 004BC514 603C040C */  jal        func_0010F180
+    /* 3BC694 004BC514 603C040C */  jal        SetRotateZ__7CMatrixFf
     /* 3BC698 004BC518 3000A427 */   addiu     $a0, $sp, 0x30
     /* 3BC69C 004BC51C 7800A427 */  addiu      $a0, $sp, 0x78
     /* 3BC6A0 004BC520 3000A527 */  addiu      $a1, $sp, 0x30
-    /* 3BC6A4 004BC524 C440040C */  jal        func_00110310
+    /* 3BC6A4 004BC524 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3BC6A8 004BC528 9000A627 */   addiu     $a2, $sp, 0x90
     /* 3BC6AC 004BC52C 7800A5C7 */  lwc1       $f5, 0x78($sp)
     /* 3BC6B0 004BC530 7C00A3C7 */  lwc1       $f3, 0x7C($sp)

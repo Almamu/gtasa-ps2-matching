@@ -45,7 +45,7 @@ glabel func_005570A0
   .L00557120:
     /* 4572A0 00557120 7000053C */  lui        $a1, %hi(D_006FEFB0)
     /* 4572A4 00557124 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 4572A8 00557128 7C3B040C */  jal        func_0010EDF0
+    /* 4572A8 00557128 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 4572AC 0055712C B0EFA524 */   addiu     $a1, $a1, %lo(D_006FEFB0)
     /* 4572B0 00557130 5000A227 */  addiu      $v0, $sp, 0x50
     /* 4572B4 00557134 7000013C */  lui        $at, %hi(D_006FE644)
@@ -229,7 +229,7 @@ glabel func_005570A0
   .L005573C8:
     /* 457548 005573C8 7000053C */  lui        $a1, %hi(D_006FEFB0)
     /* 45754C 005573CC 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 457550 005573D0 7C3B040C */  jal        func_0010EDF0
+    /* 457550 005573D0 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 457554 005573D4 B0EFA524 */   addiu     $a1, $a1, %lo(D_006FEFB0)
     /* 457558 005573D8 5000A327 */  addiu      $v1, $sp, 0x50
     /* 45755C 005573DC 7000013C */  lui        $at, %hi(D_006FE644)

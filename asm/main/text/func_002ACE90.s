@@ -98,13 +98,13 @@ glabel func_002ACE90
     /* 1AD13C 002ACFBC C3000010 */  b          .L002AD2CC
     /* 1AD140 002ACFC0 00000000 */   nop
   .L002ACFC4:
-    /* 1AD144 002ACFC4 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1AD144 002ACFC4 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1AD148 002ACFC8 C06B080C */  jal        func_0021AF00
-    /* 1AD14C 002ACFCC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1AD14C 002ACFCC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD150 002ACFD0 20004014 */  bnez       $v0, .L002AD054
-    /* 1AD154 002ACFD4 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 1AD154 002ACFD4 7000043C */   lui       $a0, %hi(TheCamera)
     /* 1AD158 002ACFD8 C86B080C */  jal        func_0021AF20
-    /* 1AD15C 002ACFDC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1AD15C 002ACFDC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD160 002ACFE0 02000324 */  addiu      $v1, $zero, 0x2
     /* 1AD164 002ACFE4 1B004310 */  beq        $v0, $v1, .L002AD054
     /* 1AD168 002ACFE8 00000000 */   nop
@@ -144,14 +144,14 @@ glabel func_002ACE90
     /* 1AD1E4 002AD064 60088046 */  cvt.s.w    $f1, $f1
     /* 1AD1E8 002AD068 36080046 */  c.le.s     $f1, $f0
     /* 1AD1EC 002AD06C 05000145 */  bc1t       .L002AD084
-    /* 1AD1F0 002AD070 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 1AD1F0 002AD070 7000043C */   lui       $a0, %hi(TheCamera)
     /* 1AD1F4 002AD074 E8030324 */  addiu      $v1, $zero, 0x3E8
     /* 1AD1F8 002AD078 01000224 */  addiu      $v0, $zero, 0x1
     /* 1AD1FC 002AD07C 200B83AF */  sw         $v1, %gp_rel(D_0066BD10)($gp)
     /* 1AD200 002AD080 240B82AF */  sw         $v0, %gp_rel(m_ZoneState__4CHud)($gp)
   .L002AD084:
     /* 1AD204 002AD084 C86B080C */  jal        func_0021AF20
-    /* 1AD208 002AD088 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1AD208 002AD088 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD20C 002AD08C 02000324 */  addiu      $v1, $zero, 0x2
     /* 1AD210 002AD090 07004314 */  bne        $v0, $v1, .L002AD0B0
     /* 1AD214 002AD094 03000324 */   addiu     $v1, $zero, 0x3
@@ -174,13 +174,13 @@ glabel func_002ACE90
     /* 1AD254 002AD0D4 7D000010 */  b          .L002AD2CC
     /* 1AD258 002AD0D8 02050146 */   mul.s     $f20, $f0, $f1
   .L002AD0DC:
-    /* 1AD25C 002AD0DC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1AD25C 002AD0DC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1AD260 002AD0E0 C06B080C */  jal        func_0021AF00
-    /* 1AD264 002AD0E4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1AD264 002AD0E4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD268 002AD0E8 20004014 */  bnez       $v0, .L002AD16C
-    /* 1AD26C 002AD0EC 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 1AD26C 002AD0EC 7000043C */   lui       $a0, %hi(TheCamera)
     /* 1AD270 002AD0F0 C86B080C */  jal        func_0021AF20
-    /* 1AD274 002AD0F4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1AD274 002AD0F4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD278 002AD0F8 02000324 */  addiu      $v1, $zero, 0x2
     /* 1AD27C 002AD0FC 1B004310 */  beq        $v0, $v1, .L002AD16C
     /* 1AD280 002AD100 00000000 */   nop
@@ -219,12 +219,12 @@ glabel func_002ACE90
     /* 1AD2F8 002AD178 60088046 */  cvt.s.w    $f1, $f1
     /* 1AD2FC 002AD17C 34080046 */  c.lt.s     $f1, $f0
     /* 1AD300 002AD180 03000045 */  bc1f       .L002AD190
-    /* 1AD304 002AD184 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 1AD304 002AD184 7000043C */   lui       $a0, %hi(TheCamera)
     /* 1AD308 002AD188 200B80AF */  sw         $zero, %gp_rel(D_0066BD10)($gp)
     /* 1AD30C 002AD18C 240B80AF */  sw         $zero, %gp_rel(m_ZoneState__4CHud)($gp)
   .L002AD190:
     /* 1AD310 002AD190 C86B080C */  jal        func_0021AF20
-    /* 1AD314 002AD194 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1AD314 002AD194 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1AD318 002AD198 02000324 */  addiu      $v1, $zero, 0x2
     /* 1AD31C 002AD19C 05004314 */  bne        $v0, $v1, .L002AD1B4
     /* 1AD320 002AD1A0 7F43033C */   lui       $v1, (0x437F0000 >> 16)

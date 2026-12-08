@@ -33,7 +33,7 @@ glabel func_002256D0
     /* 1258A0 00225720 0800A5FF */  sd         $a1, 0x8($sp)
     /* 1258A4 00225724 2D500000 */  daddu      $t2, $zero, $zero
     /* 1258A8 00225728 2D580000 */  daddu      $t3, $zero, $zero
-    /* 1258AC 0022572C E0110A0C */  jal        func_00284780
+    /* 1258AC 0022572C E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 1258B0 00225730 2D880000 */   daddu     $s1, $zero, $zero
     /* 1258B4 00225734 10270224 */  addiu      $v0, $zero, 0x2710
     /* 1258B8 00225738 2D800000 */  daddu      $s0, $zero, $zero
@@ -67,7 +67,7 @@ glabel func_002256D0
     /* 125920 002257A0 1400828E */  lw         $v0, 0x14($s4)
     /* 125924 002257A4 06004014 */  bnez       $v0, .L002257C0
     /* 125928 002257A8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 12592C 002257AC 6080090C */  jal        func_00260180
+    /* 12592C 002257AC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 125930 002257B0 00000000 */   nop
     /* 125934 002257B4 1400858E */  lw         $a1, 0x14($s4)
     /* 125938 002257B8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -149,7 +149,7 @@ glabel func_002256D0
     /* 125A5C 002258DC 1400828E */  lw         $v0, 0x14($s4)
     /* 125A60 002258E0 06004014 */  bnez       $v0, .L002258FC
     /* 125A64 002258E4 2D208002 */   daddu     $a0, $s4, $zero
-    /* 125A68 002258E8 6080090C */  jal        func_00260180
+    /* 125A68 002258E8 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 125A6C 002258EC 00000000 */   nop
     /* 125A70 002258F0 1400858E */  lw         $a1, 0x14($s4)
     /* 125A74 002258F4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -157,7 +157,7 @@ glabel func_002256D0
   .L002258FC:
     /* 125A7C 002258FC 1400858E */  lw         $a1, 0x14($s4)
     /* 125A80 00225900 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 125A84 00225904 C440040C */  jal        func_00110310
+    /* 125A84 00225904 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 125A88 00225908 F000A627 */   addiu     $a2, $sp, 0xF0
     /* 125A8C 0022590C D000A2C7 */  lwc1       $f2, 0xD0($sp)
     /* 125A90 00225910 0001A427 */  addiu      $a0, $sp, 0x100

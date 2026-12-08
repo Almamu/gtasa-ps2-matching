@@ -64,7 +64,7 @@ glabel func_003E8EF0
     /* 2E9128 003E8FA8 2000BFDF */   ld        $ra, 0x20($sp)
   .L003E8FAC:
     /* 2E912C 003E8FAC 1400258E */  lw         $a1, 0x14($s1)
-    /* 2E9130 003E8FB0 4858120C */  jal        func_00496120
+    /* 2E9130 003E8FB0 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 2E9134 003E8FB4 2D200002 */   daddu     $a0, $s0, $zero
     /* 2E9138 003E8FB8 03004010 */  beqz       $v0, .L003E8FC8
     /* 2E913C 003E8FBC 00000000 */   nop
@@ -78,7 +78,7 @@ glabel func_003E8EF0
     /* 2E9158 003E8FD8 CC05048E */  lw         $a0, 0x5CC($s0)
     /* 2E915C 003E8FDC 0B008010 */  beqz       $a0, .L003E900C
     /* 2E9160 003E8FE0 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2E9164 003E8FE4 84AE050C */  jal        func_0016BA10
+    /* 2E9164 003E8FE4 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 2E9168 003E8FE8 00000000 */   nop
     /* 2E916C 003E8FEC 07004010 */  beqz       $v0, .L003E900C
     /* 2E9170 003E8FF0 00000000 */   nop

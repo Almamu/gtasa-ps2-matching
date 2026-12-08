@@ -37,39 +37,39 @@ glabel CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 346330 004461B0 6F000010 */  b          .L00446370
     /* 346334 004461B4 00000000 */   nop
   .L004461B8:
-    /* 346338 004461B8 A4F20F0C */  jal        func_003FCA90
+    /* 346338 004461B8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34633C 004461BC 10000424 */   addiu     $a0, $zero, 0x10
     /* 346340 004461C0 05004010 */  beqz       $v0, .L004461D8
     /* 346344 004461C4 00000000 */   nop
     /* 346348 004461C8 0C00258E */  lw         $a1, 0xC($s1)
     /* 34634C 004461CC 10002CC6 */  lwc1       $f12, 0x10($s1)
-    /* 346350 004461D0 C019110C */  jal        func_00446700
+    /* 346350 004461D0 C019110C */  jal        __ct__25CTaskSimpleKillPedWithCarFP8CVehiclef
     /* 346354 004461D4 2D204000 */   daddu     $a0, $v0, $zero
   .L004461D8:
     /* 346358 004461D8 65000010 */  b          .L00446370
     /* 34635C 004461DC 00000000 */   nop
   .L004461E0:
-    /* 346360 004461E0 A4F20F0C */  jal        func_003FCA90
+    /* 346360 004461E0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 346364 004461E4 14000424 */   addiu     $a0, $zero, 0x14
     /* 346368 004461E8 05004010 */  beqz       $v0, .L00446200
     /* 34636C 004461EC 00000000 */   nop
     /* 346370 004461F0 0C00258E */  lw         $a1, 0xC($s1)
     /* 346374 004461F4 10002CC6 */  lwc1       $f12, 0x10($s1)
-    /* 346378 004461F8 0C1D110C */  jal        func_00447430
+    /* 346378 004461F8 0C1D110C */  jal        __ct__25CTaskSimpleHurtPedWithCarFP8CVehiclef
     /* 34637C 004461FC 2D204000 */   daddu     $a0, $v0, $zero
   .L00446200:
     /* 346380 00446200 5B000010 */  b          .L00446370
     /* 346384 00446204 00000000 */   nop
   .L00446208:
-    /* 346388 00446208 A4F20F0C */  jal        func_003FCA90
+    /* 346388 00446208 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34638C 0044620C 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 346390 00446210 13004010 */  beqz       $v0, .L00446260
     /* 346394 00446214 2D904000 */   daddu     $s2, $v0, $zero
     /* 346398 00446218 0C00308E */  lw         $s0, 0xC($s1)
-    /* 34639C 0044621C D4F20F0C */  jal        func_003FCB50
+    /* 34639C 0044621C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3463A0 00446220 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3463A4 00446224 6600023C */  lui        $v0, %hi(D_00660D30)
-    /* 3463A8 00446228 300D4224 */  addiu      $v0, $v0, %lo(D_00660D30)
+    /* 3463A4 00446224 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexEvasiveStep)
+    /* 3463A8 00446228 300D4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexEvasiveStep)
     /* 3463AC 0044622C 000042AE */  sw         $v0, 0x0($s2)
     /* 3463B0 00446230 1C0022C6 */  lwc1       $f2, 0x1C($s1)
     /* 3463B4 00446234 200021C6 */  lwc1       $f1, 0x20($s1)
@@ -87,7 +87,7 @@ glabel CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 3463E0 00446260 43000010 */  b          .L00446370
     /* 3463E4 00446264 2D104002 */   daddu     $v0, $s2, $zero
   .L00446268:
-    /* 3463E8 00446268 A4F20F0C */  jal        func_003FCA90
+    /* 3463E8 00446268 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3463EC 0044626C 20000424 */   addiu     $a0, $zero, 0x20
     /* 3463F0 00446270 0F004010 */  beqz       $v0, .L004462B0
     /* 3463F4 00446274 2D804000 */   daddu     $s0, $v0, $zero
@@ -99,10 +99,10 @@ glabel CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 34640C 0044628C 28000624 */  addiu      $a2, $zero, 0x28
     /* 346410 00446290 9E010724 */  addiu      $a3, $zero, 0x19E
     /* 346414 00446294 D0120825 */  addiu      $t0, $t0, %lo(D_006512D0)
-    /* 346418 00446298 84F40F0C */  jal        func_003FD210
+    /* 346418 00446298 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 34641C 0044629C 2D480000 */   daddu     $t1, $zero, $zero
-    /* 346420 004462A0 6600023C */  lui        $v0, %hi(D_00660C50)
-    /* 346424 004462A4 500C4224 */  addiu      $v0, $v0, %lo(D_00660C50)
+    /* 346420 004462A0 6600023C */  lui        $v0, %hi(__vt__24CTaskSimpleHitFromBehind)
+    /* 346424 004462A4 500C4224 */  addiu      $v0, $v0, %lo(__vt__24CTaskSimpleHitFromBehind)
     /* 346428 004462A8 000002AE */  sw         $v0, 0x0($s0)
     /* 34642C 004462AC 00000000 */  nop
   .L004462B0:
@@ -136,28 +136,28 @@ glabel CreateSubTask__25CTaskComplexHitPedWithCarFi
     /* 346488 00446308 1B001024 */  addiu      $s0, $zero, 0x1B
     /* 34648C 0044630C 00000000 */  nop
   .L00446310:
-    /* 346490 00446310 A4F20F0C */  jal        func_003FCA90
+    /* 346490 00446310 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 346494 00446314 18000424 */   addiu     $a0, $zero, 0x18
     /* 346498 00446318 07004010 */  beqz       $v0, .L00446338
     /* 34649C 0044631C 00000000 */   nop
     /* 3464A0 00446320 1800278E */  lw         $a3, 0x18($s1)
     /* 3464A4 00446324 2D280002 */  daddu      $a1, $s0, $zero
     /* 3464A8 00446328 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3464AC 0044632C 500E130C */  jal        func_004C3940
+    /* 3464AC 0044632C 500E130C */  jal        __ct__26CTaskComplexKillAllThreatsFUiUiUi
     /* 3464B0 00446330 2D300000 */   daddu     $a2, $zero, $zero
     /* 3464B4 00446334 00000000 */  nop
   .L00446338:
     /* 3464B8 00446338 0D000010 */  b          .L00446370
     /* 3464BC 0044633C 00000000 */   nop
   .L00446340:
-    /* 3464C0 00446340 A4F20F0C */  jal        func_003FCA90
+    /* 3464C0 00446340 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3464C4 00446344 08000424 */   addiu     $a0, $zero, 0x8
     /* 3464C8 00446348 07004010 */  beqz       $v0, .L00446368
     /* 3464CC 0044634C 2D804000 */   daddu     $s0, $v0, $zero
-    /* 3464D0 00446350 ACF20F0C */  jal        func_003FCAB0
+    /* 3464D0 00446350 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 3464D4 00446354 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3464D8 00446358 6600023C */  lui        $v0, %hi(D_0065C090)
-    /* 3464DC 0044635C 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 3464D8 00446358 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
+    /* 3464DC 0044635C 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 3464E0 00446360 000002AE */  sw         $v0, 0x0($s0)
     /* 3464E4 00446364 00000000 */  nop
   .L00446368:

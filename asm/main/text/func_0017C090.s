@@ -80,7 +80,7 @@ glabel func_0017C090
   .L0017C194:
     /* 7C314 0017C194 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 7C318 0017C198 2D280002 */  daddu      $a1, $s0, $zero
-    /* 7C31C 0017C19C C440040C */  jal        func_00110310
+    /* 7C31C 0017C19C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 7C320 0017C1A0 D000A627 */   addiu     $a2, $sp, 0xD0
     /* 7C324 0017C1A4 7000013C */  lui        $at, %hi(D_006FE644)
     /* 7C328 0017C1A8 44E6228C */  lw         $v0, %lo(D_006FE644)($at)

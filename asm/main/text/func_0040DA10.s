@@ -45,7 +45,7 @@ glabel func_0040DA10
     /* 30DC0C 0040DA8C 80100200 */  sll        $v0, $v0, 2
     /* 30DC10 0040DA90 21104202 */  addu       $v0, $s2, $v0
     /* 30DC14 0040DA94 E005548C */  lw         $s4, 0x5E0($v0)
-    /* 30DC18 0040DA98 6868060C */  jal        func_0019A1A0
+    /* 30DC18 0040DA98 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 30DC1C 0040DA9C 2D204002 */   daddu     $a0, $s2, $zero
     /* 30DC20 0040DAA0 2D208002 */  daddu      $a0, $s4, $zero
     /* 30DC24 0040DAA4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -177,7 +177,7 @@ glabel func_0040DA10
     /* 30DDFC 0040DC7C 46050046 */  mov.s      $f21, $f0
     /* 30DE00 0040DC80 4C000424 */  addiu      $a0, $zero, 0x4C
   .L0040DC84:
-    /* 30DE04 0040DC84 A4F20F0C */  jal        func_003FCA90
+    /* 30DE04 0040DC84 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30DE08 0040DC88 00000000 */   nop
     /* 30DE0C 0040DC8C 0E004010 */  beqz       $v0, .L0040DCC8
     /* 30DE10 0040DC90 2D884000 */   daddu     $s1, $v0, $zero
@@ -191,7 +191,7 @@ glabel func_0040DA10
     /* 30DE30 0040DCB0 E8030724 */  addiu      $a3, $zero, 0x3E8
     /* 30DE34 0040DCB4 6500013C */  lui        $at, %hi(D_00650A70)
     /* 30DE38 0040DCB8 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
-    /* 30DE3C 0040DCBC 14F90E0C */  jal        func_003BE450
+    /* 30DE3C 0040DCBC 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 30DE40 0040DCC0 2D480001 */   daddu     $t1, $t0, $zero
     /* 30DE44 0040DCC4 2D884000 */  daddu      $s1, $v0, $zero
   .L0040DCC8:
@@ -227,7 +227,7 @@ glabel func_0040DA10
     /* 30DEB8 0040DD38 2D400000 */  daddu      $t0, $zero, $zero
     /* 30DEBC 0040DD3C 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 30DEC0 0040DD40 2D480000 */   daddu     $t1, $zero, $zero
-    /* 30DEC4 0040DD44 A4F20F0C */  jal        func_003FCA90
+    /* 30DEC4 0040DD44 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30DEC8 0040DD48 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 30DECC 0040DD4C 0F004010 */  beqz       $v0, .L0040DD8C
     /* 30DED0 0040DD50 2D884000 */   daddu     $s1, $v0, $zero
@@ -242,7 +242,7 @@ glabel func_0040DA10
     /* 30DEF4 0040DD74 E8030724 */  addiu      $a3, $zero, 0x3E8
     /* 30DEF8 0040DD78 6500013C */  lui        $at, %hi(D_00650A70)
     /* 30DEFC 0040DD7C 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
-    /* 30DF00 0040DD80 14F90E0C */  jal        func_003BE450
+    /* 30DF00 0040DD80 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 30DF04 0040DD84 2D480001 */   daddu     $t1, $t0, $zero
     /* 30DF08 0040DD88 2D884000 */  daddu      $s1, $v0, $zero
   .L0040DD8C:
@@ -340,14 +340,14 @@ glabel func_0040DA10
     /* 30E068 0040DEE8 2D400000 */  daddu      $t0, $zero, $zero
     /* 30E06C 0040DEEC 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 30E070 0040DEF0 2D480000 */   daddu     $t1, $zero, $zero
-    /* 30E074 0040DEF4 A4F20F0C */  jal        func_003FCA90
+    /* 30E074 0040DEF4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30E078 0040DEF8 28000424 */   addiu     $a0, $zero, 0x28
     /* 30E07C 0040DEFC 07004010 */  beqz       $v0, .L0040DF1C
     /* 30E080 0040DF00 2D884000 */   daddu     $s1, $v0, $zero
     /* 30E084 0040DF04 2D204000 */  daddu      $a0, $v0, $zero
     /* 30E088 0040DF08 2D280000 */  daddu      $a1, $zero, $zero
     /* 30E08C 0040DF0C C4090624 */  addiu      $a2, $zero, 0x9C4
-    /* 30E090 0040DF10 CCD3110C */  jal        func_00474F30
+    /* 30E090 0040DF10 CCD3110C */  jal        __ct__15CTaskSimpleDuckFUcUss
     /* 30E094 0040DF14 FFFF0724 */   addiu     $a3, $zero, -0x1
     /* 30E098 0040DF18 2D884000 */  daddu      $s1, $v0, $zero
   .L0040DF1C:
@@ -363,7 +363,7 @@ glabel func_0040DA10
     /* 30E0BC 0040DF3C 00014230 */  andi       $v0, $v0, 0x100
     /* 30E0C0 0040DF40 24004014 */  bnez       $v0, .L0040DFD4
     /* 30E0C4 0040DF44 3C000424 */   addiu     $a0, $zero, 0x3C
-    /* 30E0C8 0040DF48 A4F20F0C */  jal        func_003FCA90
+    /* 30E0C8 0040DF48 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30E0CC 0040DF4C 00000000 */   nop
     /* 30E0D0 0040DF50 09004010 */  beqz       $v0, .L0040DF78
     /* 30E0D4 0040DF54 00000000 */   nop
@@ -373,7 +373,7 @@ glabel func_0040DA10
     /* 30E0E4 0040DF64 2D380000 */  daddu      $a3, $zero, $zero
     /* 30E0E8 0040DF68 03000824 */  addiu      $t0, $zero, 0x3
     /* 30E0EC 0040DF6C 05000924 */  addiu      $t1, $zero, 0x5
-    /* 30E0F0 0040DF70 141F100C */  jal        func_00407C50
+    /* 30E0F0 0040DF70 141F100C */  jal        __ct__21CTaskSimpleGunControlFP7CEntityPC7CVectorPC7CVectorScsi
     /* 30E0F4 0040DF74 FFFF0A24 */   addiu     $t2, $zero, -0x1
   .L0040DF78:
     /* 30E0F8 0040DF78 35006492 */  lbu        $a0, 0x35($s3)
@@ -403,7 +403,7 @@ glabel func_0040DA10
   .L0040DFD4:
     /* 30E154 0040DFD4 03002016 */  bnez       $s1, .L0040DFE4
     /* 30E158 0040DFD8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 30E15C 0040DFDC 3478060C */  jal        func_0019E0D0
+    /* 30E15C 0040DFDC 3478060C */  jal        ReleaseCoverPoint__4CPedFv
     /* 30E160 0040DFE0 00000000 */   nop
   .L0040DFE4:
     /* 30E164 0040DFE4 7E002016 */  bnez       $s1, .L0040E1E0
@@ -423,7 +423,7 @@ glabel func_0040DA10
     /* 30E19C 0040E01C 01004230 */  andi       $v0, $v0, 0x1
     /* 30E1A0 0040E020 6F004010 */  beqz       $v0, .L0040E1E0
     /* 30E1A4 0040E024 2D204002 */   daddu     $a0, $s2, $zero
-    /* 30E1A8 0040E028 3478060C */  jal        func_0019E0D0
+    /* 30E1A8 0040E028 3478060C */  jal        ReleaseCoverPoint__4CPedFv
     /* 30E1AC 0040E02C 00000000 */   nop
     /* 30E1B0 0040E030 0C00638E */  lw         $v1, 0xC($s3)
     /* 30E1B4 0040E034 1400628C */  lw         $v0, 0x14($v1)
@@ -520,7 +520,7 @@ glabel func_0040DA10
     /* 30E30C 0040E18C B404448E */  lw         $a0, 0x4B4($s2)
     /* 30E310 0040E190 6806120C */  jal        func_004819A0
     /* 30E314 0040E194 70170524 */   addiu     $a1, $zero, 0x1770
-    /* 30E318 0040E198 A4F20F0C */  jal        func_003FCA90
+    /* 30E318 0040E198 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30E31C 0040E19C 30000424 */   addiu     $a0, $zero, 0x30
     /* 30E320 0040E1A0 0A004010 */  beqz       $v0, .L0040E1CC
     /* 30E324 0040E1A4 2D884000 */   daddu     $s1, $v0, $zero
@@ -530,7 +530,7 @@ glabel func_0040DA10
     /* 30E334 0040E1B4 06000524 */  addiu      $a1, $zero, 0x6
     /* 30E338 0040E1B8 2001A627 */  addiu      $a2, $sp, 0x120
     /* 30E33C 0040E1BC 01000724 */  addiu      $a3, $zero, 0x1
-    /* 30E340 0040E1C0 8C3E110C */  jal        func_0044FA30
+    /* 30E340 0040E1C0 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 30E344 0040E1C4 2D400000 */   daddu     $t0, $zero, $zero
     /* 30E348 0040E1C8 2D884000 */  daddu      $s1, $v0, $zero
   .L0040E1CC:
@@ -539,7 +539,7 @@ glabel func_0040DA10
   .L0040E1D4:
     /* 30E354 0040E1D4 2D204002 */  daddu      $a0, $s2, $zero
   .L0040E1D8:
-    /* 30E358 0040E1D8 3478060C */  jal        func_0019E0D0
+    /* 30E358 0040E1D8 3478060C */  jal        ReleaseCoverPoint__4CPedFv
     /* 30E35C 0040E1DC 00000000 */   nop
   .L0040E1E0:
     /* 30E360 0040E1E0 AB002016 */  bnez       $s1, .L0040E490
@@ -576,7 +576,7 @@ glabel func_0040DA10
     /* 30E3D8 0040E258 2D400000 */  daddu      $t0, $zero, $zero
     /* 30E3DC 0040E25C 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 30E3E0 0040E260 2D480000 */   daddu     $t1, $zero, $zero
-    /* 30E3E4 0040E264 A4F20F0C */  jal        func_003FCA90
+    /* 30E3E4 0040E264 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30E3E8 0040E268 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 30E3EC 0040E26C 0E004010 */  beqz       $v0, .L0040E2A8
     /* 30E3F0 0040E270 2D884000 */   daddu     $s1, $v0, $zero
@@ -590,7 +590,7 @@ glabel func_0040DA10
     /* 30E410 0040E290 E8030724 */  addiu      $a3, $zero, 0x3E8
     /* 30E414 0040E294 6500013C */  lui        $at, %hi(D_00650A70)
     /* 30E418 0040E298 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
-    /* 30E41C 0040E29C 14F90E0C */  jal        func_003BE450
+    /* 30E41C 0040E29C 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 30E420 0040E2A0 2D480001 */   daddu     $t1, $t0, $zero
     /* 30E424 0040E2A4 2D884000 */  daddu      $s1, $v0, $zero
   .L0040E2A8:
@@ -835,7 +835,7 @@ glabel func_0040DA10
     /* 30E798 0040E618 80100200 */  sll        $v0, $v0, 2
     /* 30E79C 0040E61C 21104202 */  addu       $v0, $s2, $v0
     /* 30E7A0 0040E620 E005508C */  lw         $s0, 0x5E0($v0)
-    /* 30E7A4 0040E624 6868060C */  jal        func_0019A1A0
+    /* 30E7A4 0040E624 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 30E7A8 0040E628 2D204002 */   daddu     $a0, $s2, $zero
     /* 30E7AC 0040E62C 2D200002 */  daddu      $a0, $s0, $zero
     /* 30E7B0 0040E630 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc

@@ -39,12 +39,12 @@ glabel func_00156B90
     /* 56D78 00156BF8 1500A010 */  beqz       $a1, .L00156C50
     /* 56D7C 00156BFC 88067024 */   addiu     $s0, $v1, 0x688
     /* 56D80 00156C00 2D204002 */  daddu      $a0, $s2, $zero
-    /* 56D84 00156C04 38C5050C */  jal        func_001714E0
+    /* 56D84 00156C04 38C5050C */  jal        SetComponentVisibility__8CVehicleFP7RwFrameUi
     /* 56D88 00156C08 01000624 */   addiu     $a2, $zero, 0x1
     /* 56D8C 00156C0C 0000028E */  lw         $v0, 0x0($s0)
     /* 56D90 00156C10 4000A427 */  addiu      $a0, $sp, 0x40
     /* 56D94 00156C14 2D300000 */  daddu      $a2, $zero, $zero
-    /* 56D98 00156C18 DC3A040C */  jal        func_0010EB70
+    /* 56D98 00156C18 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 56D9C 00156C1C 10004524 */   addiu     $a1, $v0, 0x10
     /* 56DA0 00156C20 7000A227 */  addiu      $v0, $sp, 0x70
     /* 56DA4 00156C24 00004CC4 */  lwc1       $f12, 0x0($v0)
@@ -52,7 +52,7 @@ glabel func_00156B90
     /* 56DAC 00156C2C 08004EC4 */  lwc1       $f14, 0x8($v0)
     /* 56DB0 00156C30 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 56DB4 00156C34 4000A427 */   addiu     $a0, $sp, 0x40
-    /* 56DB8 00156C38 543B040C */  jal        func_0010ED50
+    /* 56DB8 00156C38 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 56DBC 00156C3C 4000A427 */   addiu     $a0, $sp, 0x40
     /* 56DC0 00156C40 4000A427 */  addiu      $a0, $sp, 0x40
     /* 56DC4 00156C44 E83A040C */  jal        __dt__7CMatrixFv

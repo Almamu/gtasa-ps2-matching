@@ -11,7 +11,7 @@ nonmatching func_0042E0A0, 0xC
 
 glabel func_0042E0A0
     /* 32E220 0042E0A0 36000224 */  addiu      $v0, $zero, 0x36
-    /* 32E224 0042E0A4 A8B61008 */  j          func_0042DAA0
+    /* 32E224 0042E0A4 A8B61008 */  j          CreateFirstSubTask__20CTaskComplexLeaveCarFP4CPed
     /* 32E228 0042E0A8 6805A2AC */   sw        $v0, 0x568($a1)
 endlabel func_0042E0A0
     /* 32E22C 0042E0AC 00000000 */  nop

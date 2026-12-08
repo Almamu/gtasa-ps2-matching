@@ -76,7 +76,7 @@ glabel func_002C5350
     /* 1C55B4 002C5434 08004284 */  lh         $v0, 0x8($v0)
     /* 1C55B8 002C5438 37004014 */  bnez       $v0, .L002C5518
     /* 1C55BC 002C543C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1C55C0 002C5440 4C060B0C */  jal        func_002C1930
+    /* 1C55C0 002C5440 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C55C4 002C5444 00000000 */   nop
     /* 1C55C8 002C5448 BD000010 */  b          .L002C5740
     /* 1C55CC 002C544C 01000224 */   addiu     $v0, $zero, 0x1
@@ -94,7 +94,7 @@ glabel func_002C5350
     /* 1C55F8 002C5478 00000000 */   nop
     /* 1C55FC 002C547C 26004014 */  bnez       $v0, .L002C5518
     /* 1C5600 002C5480 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1C5604 002C5484 4C060B0C */  jal        func_002C1930
+    /* 1C5604 002C5484 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C5608 002C5488 00000000 */   nop
     /* 1C560C 002C548C AC000010 */  b          .L002C5740
     /* 1C5610 002C5490 01000224 */   addiu     $v0, $zero, 0x1
@@ -113,7 +113,7 @@ glabel func_002C5350
     /* 1C5640 002C54C0 00000000 */   nop
     /* 1C5644 002C54C4 14004014 */  bnez       $v0, .L002C5518
     /* 1C5648 002C54C8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1C564C 002C54CC 4C060B0C */  jal        func_002C1930
+    /* 1C564C 002C54CC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C5650 002C54D0 00000000 */   nop
     /* 1C5654 002C54D4 9A000010 */  b          .L002C5740
     /* 1C5658 002C54D8 01000224 */   addiu     $v0, $zero, 0x1
@@ -129,7 +129,7 @@ glabel func_002C5350
     /* 1C567C 002C54FC 04004290 */  lbu        $v0, 0x4($v0)
     /* 1C5680 002C5500 05004014 */  bnez       $v0, .L002C5518
     /* 1C5684 002C5504 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1C5688 002C5508 4C060B0C */  jal        func_002C1930
+    /* 1C5688 002C5508 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C568C 002C550C 00000000 */   nop
     /* 1C5690 002C5510 8B000010 */  b          .L002C5740
     /* 1C5694 002C5514 01000224 */   addiu     $v0, $zero, 0x1
@@ -163,10 +163,10 @@ glabel func_002C5350
   .L002C5570:
     /* 1C56F0 002C5570 34E61026 */  addiu      $s0, $s0, %lo(D_006FE634)
   .L002C5574:
-    /* 1C56F4 002C5574 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1C56F4 002C5574 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1C56F8 002C5578 2D280000 */  daddu      $a1, $zero, $zero
     /* 1C56FC 002C557C 2C71080C */  jal        CalculateGroundHeight__7CCameraFUi
-    /* 1C5700 002C5580 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1C5700 002C5580 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1C5704 002C5584 080002C6 */  lwc1       $f2, 0x8($s0)
     /* 1C5708 002C5588 4842023C */  lui        $v0, (0x42480000 >> 16)
     /* 1C570C 002C558C 00088244 */  mtc1       $v0, $f1
@@ -193,7 +193,7 @@ glabel func_002C5350
     /* 1C575C 002C55DC 05004128 */  slti       $at, $v0, 0x5
     /* 1C5760 002C55E0 07002014 */  bnez       $at, .L002C5600
     /* 1C5764 002C55E4 00000000 */   nop
-    /* 1C5768 002C55E8 A03E0B0C */  jal        func_002CFA80
+    /* 1C5768 002C55E8 A03E0B0C */  jal        RemoveLoadedVehicle__10CStreamingFv
     /* 1C576C 002C55EC 00000000 */   nop
     /* 1C5770 002C55F0 03004010 */  beqz       $v0, .L002C5600
     /* 1C5774 002C55F4 00000000 */   nop
@@ -237,7 +237,7 @@ glabel func_002C5350
     /* 1C5800 002C5680 07002014 */  bnez       $at, .L002C56A0
     /* 1C5804 002C5684 00000000 */   nop
   .L002C5688:
-    /* 1C5808 002C5688 A03E0B0C */  jal        func_002CFA80
+    /* 1C5808 002C5688 A03E0B0C */  jal        RemoveLoadedVehicle__10CStreamingFv
     /* 1C580C 002C568C 00000000 */   nop
     /* 1C5810 002C5690 03004010 */  beqz       $v0, .L002C56A0
     /* 1C5814 002C5694 00000000 */   nop
@@ -268,7 +268,7 @@ glabel func_002C5350
     /* 1C5870 002C56F0 07002014 */  bnez       $at, .L002C5710
     /* 1C5874 002C56F4 00000000 */   nop
   .L002C56F8:
-    /* 1C5878 002C56F8 A03E0B0C */  jal        func_002CFA80
+    /* 1C5878 002C56F8 A03E0B0C */  jal        RemoveLoadedVehicle__10CStreamingFv
     /* 1C587C 002C56FC 00000000 */   nop
     /* 1C5880 002C5700 03004010 */  beqz       $v0, .L002C5710
     /* 1C5884 002C5704 00000000 */   nop

@@ -23,7 +23,7 @@ glabel func_001FA460
     /* FA608 001FA488 8700A210 */  beq        $a1, $v0, .L001FA6A8
     /* FA60C 001FA48C 0000B07F */   sq        $s0, 0x0($sp)
     /* FA610 001FA490 ECFE070C */  jal        func_001FFBB0
-    /* FA614 001FA494 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* FA614 001FA494 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* FA618 001FA498 2D884000 */  daddu      $s1, $v0, $zero
     /* FA61C 001FA49C D057120C */  jal        GetPedsGroup__10CPedGroupsFPC4CPed
     /* FA620 001FA4A0 2D202002 */   daddu     $a0, $s1, $zero
@@ -47,7 +47,7 @@ glabel func_001FA460
     /* FA664 001FA4E4 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
     /* FA668 001FA4E8 C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
   .L001FA4EC:
-    /* FA66C 001FA4EC 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* FA66C 001FA4EC 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* FA670 001FA4F0 ECFE070C */  jal        func_001FFBB0
     /* FA674 001FA4F4 0000458C */   lw        $a1, 0x0($v0)
     /* FA678 001FA4F8 2D284000 */  daddu      $a1, $v0, $zero
@@ -103,7 +103,7 @@ glabel func_001FA460
     /* FA730 001FA5B0 1D004014 */  bnez       $v0, .L001FA628
     /* FA734 001FA5B4 30000426 */   addiu     $a0, $s0, 0x30
     /* FA738 001FA5B8 2D282002 */  daddu      $a1, $s1, $zero
-    /* FA73C 001FA5BC 6C40120C */  jal        func_004901B0
+    /* FA73C 001FA5BC 6C40120C */  jal        SetScriptCommandTask__21CPedGroupIntelligenceFP4CPedRC5CTask
     /* FA740 001FA5C0 2D306002 */   daddu     $a2, $s3, $zero
     /* FA744 001FA5C4 30000426 */  addiu      $a0, $s0, 0x30
     /* FA748 001FA5C8 E840120C */  jal        func_004903A0
@@ -134,12 +134,12 @@ glabel func_001FA460
     /* FA7A8 001FA628 2D306002 */  daddu      $a2, $s3, $zero
     /* FA7AC 001FA62C 6000A427 */  addiu      $a0, $sp, 0x60
     /* FA7B0 001FA630 03000524 */  addiu      $a1, $zero, 0x3
-    /* FA7B4 001FA634 34A40F0C */  jal        func_003E90D0
+    /* FA7B4 001FA634 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* FA7B8 001FA638 2D380000 */   daddu     $a3, $zero, $zero
     /* FA7BC 001FA63C B404228E */  lw         $v0, 0x4B4($s1)
     /* FA7C0 001FA640 6000A527 */  addiu      $a1, $sp, 0x60
     /* FA7C4 001FA644 2D300000 */  daddu      $a2, $zero, $zero
-    /* FA7C8 001FA648 2CB60F0C */  jal        func_003ED8B0
+    /* FA7C8 001FA648 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* FA7CC 001FA64C 68004424 */   addiu     $a0, $v0, 0x68
     /* FA7D0 001FA650 2D804000 */  daddu      $s0, $v0, $zero
     /* FA7D4 001FA654 0E000012 */  beqz       $s0, .L001FA690
@@ -159,7 +159,7 @@ glabel func_001FA460
     /* FA80C 001FA68C 00000000 */  nop
   .L001FA690:
     /* FA810 001FA690 6000A427 */  addiu      $a0, $sp, 0x60
-    /* FA814 001FA694 50A40F0C */  jal        func_003E9140
+    /* FA814 001FA694 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* FA818 001FA698 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* FA81C 001FA69C 0A000010 */  b          .L001FA6C8
     /* FA820 001FA6A0 00000000 */   nop

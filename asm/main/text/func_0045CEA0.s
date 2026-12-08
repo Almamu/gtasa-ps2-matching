@@ -17,21 +17,21 @@ glabel func_0045CEA0
     /* 35D030 0045CEB0 2D888000 */  daddu      $s1, $a0, $zero
     /* 35D034 0045CEB4 10002012 */  beqz       $s1, .L0045CEF8
     /* 35D038 0045CEB8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 35D03C 0045CEBC 6600023C */  lui        $v0, %hi(D_00661000)
-    /* 35D040 0045CEC0 00104224 */  addiu      $v0, $v0, %lo(D_00661000)
+    /* 35D03C 0045CEBC 6600023C */  lui        $v0, %hi(__vt__23CTaskSimpleSlideToCoord)
+    /* 35D040 0045CEC0 00104224 */  addiu      $v0, $v0, %lo(__vt__23CTaskSimpleSlideToCoord)
     /* 35D044 0045CEC4 06002012 */  beqz       $s1, .L0045CEE0
     /* 35D048 0045CEC8 000022AE */   sw        $v0, 0x0($s1)
-    /* 35D04C 0045CECC 6600023C */  lui        $v0, %hi(D_0065EA70)
+    /* 35D04C 0045CECC 6600023C */  lui        $v0, %hi(__vt__23CTaskSimpleRunNamedAnim)
     /* 35D050 0045CED0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 35D054 0045CED4 70EA4224 */  addiu      $v0, $v0, %lo(D_0065EA70)
-    /* 35D058 0045CED8 8CF30F0C */  jal        func_003FCE30
+    /* 35D054 0045CED4 70EA4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskSimpleRunNamedAnim)
+    /* 35D058 0045CED8 8CF30F0C */  jal        __dt__15CTaskSimpleAnimFv
     /* 35D05C 0045CEDC 000022AE */   sw        $v0, 0x0($s1)
   .L0045CEE0:
     /* 35D060 0045CEE0 3C141000 */  dsll32     $v0, $s0, 16
     /* 35D064 0045CEE4 3F140200 */  dsra32     $v0, $v0, 16
     /* 35D068 0045CEE8 04004018 */  blez       $v0, .L0045CEFC
     /* 35D06C 0045CEEC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 35D070 0045CEF0 A8F20F0C */  jal        func_003FCAA0
+    /* 35D070 0045CEF0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 35D074 0045CEF4 2D202002 */   daddu     $a0, $s1, $zero
   .L0045CEF8:
     /* 35D078 0045CEF8 2D102002 */  daddu      $v0, $s1, $zero

@@ -13,7 +13,7 @@ glabel func_0015F100
     /* 5F280 0015F100 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 5F284 0015F104 1000BFFF */  sd         $ra, 0x10($sp)
     /* 5F288 0015F108 0000B07F */  sq         $s0, 0x0($sp)
-    /* 5F28C 0015F10C 08A3050C */  jal        func_00168C20
+    /* 5F28C 0015F10C 08A3050C */  jal        SetModelIndex__8CVehicleFUi
     /* 5F290 0015F110 2D808000 */   daddu     $s0, $a0, $zero
     /* 5F294 0015F114 4C7C050C */  jal        func_0015F130
     /* 5F298 0015F118 2D200002 */   daddu     $a0, $s0, $zero

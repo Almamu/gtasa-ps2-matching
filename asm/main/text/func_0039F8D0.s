@@ -179,7 +179,7 @@ glabel LoadCollision__9CColStoreF7CVectorb
     /* 29FCB8 0039FB38 00000000 */   nop
     /* 29FCBC 0039FB3C 0400658E */  lw         $a1, 0x4($s3)
     /* 29FCC0 0039FB40 ECFE070C */  jal        func_001FFBB0
-    /* 29FCC4 0039FB44 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 29FCC4 0039FB44 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 29FCC8 0039FB48 07004010 */  beqz       $v0, .L0039FB68
     /* 29FCCC 0039FB4C 00000000 */   nop
     /* 29FCD0 0039FB50 6805438C */  lw         $v1, 0x568($v0)
@@ -273,7 +273,7 @@ glabel LoadCollision__9CColStoreF7CVectorb
     /* 29FE00 0039FC80 28004392 */  lbu        $v1, 0x28($s2)
     /* 29FE04 0039FC84 04006010 */  beqz       $v1, .L0039FC98
     /* 29FE08 0039FC88 02496426 */   addiu     $a0, $s3, 0x4902
-    /* 29FE0C 0039FC8C 4C060B0C */  jal        func_002C1930
+    /* 29FE0C 0039FC8C 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 29FE10 0039FC90 00000000 */   nop
     /* 29FE14 0039FC94 00000000 */  nop
   .L0039FC98:

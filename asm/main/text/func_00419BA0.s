@@ -10,7 +10,7 @@
 nonmatching func_00419BA0, 0x8
 
 glabel func_00419BA0
-    /* 319D20 00419BA0 24661008 */  j          func_00419890
+    /* 319D20 00419BA0 24661008 */  j          ProcessPed__14CTaskSimpleDieFP4CPed
     /* 319D24 00419BA4 00000000 */   nop
 endlabel func_00419BA0
     /* 319D28 00419BA8 00000000 */  nop

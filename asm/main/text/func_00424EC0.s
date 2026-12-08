@@ -12,7 +12,7 @@ nonmatching func_00424EC0, 0x2C
 glabel func_00424EC0
     /* 325040 00424EC0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 325044 00424EC4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 325048 00424EC8 A4F20F0C */  jal        func_003FCA90
+    /* 325048 00424EC8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32504C 00424ECC 0C000424 */   addiu     $a0, $zero, 0xC
     /* 325050 00424ED0 03004010 */  beqz       $v0, .L00424EE0
     /* 325054 00424ED4 2D204000 */   daddu     $a0, $v0, $zero

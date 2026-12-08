@@ -34,7 +34,7 @@ glabel RemoveMember__19CPedGroupMembershipFi
     /* 38EEF0 0048ED70 0F004010 */  beqz       $v0, .L0048EDB0
     /* 38EEF4 0048ED74 00000000 */   nop
     /* 38EEF8 0048ED78 887E060C */  jal        func_0019FA20
-    /* 38EEFC 0048ED7C 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 38EEFC 0048ED7C 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 38EF00 0048ED80 2D284000 */  daddu      $a1, $v0, $zero
     /* 38EF04 0048ED84 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 38EF08 0048ED88 02000424 */   addiu     $a0, $zero, 0x2

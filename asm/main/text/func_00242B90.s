@@ -53,9 +53,9 @@ glabel func_00242B90
     /* 142DB0 00242C30 00000000 */   nop
     /* 142DB4 00242C34 74E7070C */  jal        func_001F9DD0
     /* 142DB8 00242C38 00000000 */   nop
-    /* 142DBC 00242C3C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 142DBC 00242C3C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 142DC0 00242C40 E071080C */  jal        func_0021C780
-    /* 142DC4 00242C44 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 142DC4 00242C44 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L00242C48:
     /* 142DC8 00242C48 8900053C */  lui        $a1, %hi(_overlay_load)
     /* 142DCC 00242C4C E0AF8427 */  addiu      $a0, $gp, %gp_rel(D_006661D0)

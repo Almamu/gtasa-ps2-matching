@@ -18,7 +18,7 @@ glabel func_004BD790
     /* 3BD924 004BD7A4 7807828F */  lw         $v0, %gp_rel(currArea__5CGame)($gp)
     /* 3BD928 004BD7A8 13004014 */  bnez       $v0, .L004BD7F8
     /* 3BD92C 004BD7AC 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3BD930 004BD7B0 0814838F */  lw         $v1, %gp_rel(D_0066C5F8)($gp)
+    /* 3BD930 004BD7B0 0814838F */  lw         $v1, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
     /* 3BD934 004BD7B4 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 3BD938 004BD7B8 DB0F4234 */  ori        $v0, $v0, (0x40490FDB & 0xFFFF)
     /* 3BD93C 004BD7BC C89F80AF */  sw         $zero, %gp_rel(NumberOfPedsInUseInterior__11CPopulation)($gp)

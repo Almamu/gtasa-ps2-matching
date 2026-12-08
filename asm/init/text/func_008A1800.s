@@ -13,7 +13,7 @@ glabel func_008A1800
     /* 13E80 008A1800 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 13E84 008A1804 69000524 */  addiu      $a1, $zero, 0x69
     /* 13E88 008A1808 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 13E8C 008A180C 905F1508 */  j          func_00557E40
+    /* 13E8C 008A180C 905F1508 */  j          LoadSoundBank__16CAEAudioHardwareFUss
     /* 13E90 008A1810 07000624 */   addiu     $a2, $zero, 0x7
 endlabel func_008A1800
     /* 13E94 008A1814 00000000 */  nop

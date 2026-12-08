@@ -17,7 +17,7 @@ glabel func_002C4E10
     /* 1C4FA0 002C4E20 2000B27F */  sq         $s2, 0x20($sp)
     /* 1C4FA4 002C4E24 1000B17F */  sq         $s1, 0x10($sp)
     /* 1C4FA8 002C4E28 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1C4FAC 002C4E2C 3008938F */  lw         $s3, %gp_rel(D_0066BA20)($gp)
+    /* 1C4FAC 002C4E2C 3008938F */  lw         $s3, %gp_rel(ms_pBuildingPool__6CPools)($gp)
     /* 1C4FB0 002C4E30 2D808000 */  daddu      $s0, $a0, $zero
     /* 1C4FB4 002C4E34 0800748E */  lw         $s4, 0x8($s3)
     /* 1C4FB8 002C4E38 2D188002 */  daddu      $v1, $s4, $zero

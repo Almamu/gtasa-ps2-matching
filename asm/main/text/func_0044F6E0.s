@@ -20,7 +20,7 @@ glabel func_0044F6E0
     /* 34F87C 0044F6FC D823090C */  jal        GetPad__4CPadFi
     /* 34F880 0044F700 2000B07F */   sq        $s0, 0x20($sp)
     /* 34F884 0044F704 2D804000 */  daddu      $s0, $v0, $zero
-    /* 34F888 0044F708 40C5080C */  jal        func_00231500
+    /* 34F888 0044F708 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 34F88C 0044F70C 2D202002 */   daddu     $a0, $s1, $zero
     /* 34F890 0044F710 A7004010 */  beqz       $v0, .L0044F9B0
     /* 34F894 0044F714 00000000 */   nop
@@ -31,7 +31,7 @@ glabel func_0044F6E0
     /* 34F8A8 0044F728 00000000 */   nop
     /* 34F8AC 0044F72C 8600043C */  lui        $a0, %hi(g_ikChainMan)
     /* 34F8B0 0044F730 2D282002 */  daddu      $a1, $s1, $zero
-    /* 34F8B4 0044F734 E0EB130C */  jal        func_004FAF80
+    /* 34F8B4 0044F734 E0EB130C */  jal        GetLookAtEntity__16IKChainManager_cFP4CPed
     /* 34F8B8 0044F738 203B8424 */   addiu     $a0, $a0, %lo(g_ikChainMan)
     /* 34F8BC 0044F73C 9C004014 */  bnez       $v0, .L0044F9B0
     /* 34F8C0 0044F740 00000000 */   nop

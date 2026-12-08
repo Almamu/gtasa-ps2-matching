@@ -13,7 +13,7 @@ glabel func_00431F90
     /* 332110 00431F90 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 332114 00431F94 1000BFFF */  sd         $ra, 0x10($sp)
     /* 332118 00431F98 0000B07F */  sq         $s0, 0x0($sp)
-    /* 33211C 00431F9C 70C6100C */  jal        func_004319C0
+    /* 33211C 00431F9C 70C6100C */  jal        SetUpCar__20CTaskComplexCarDriveCFv
     /* 332120 00431FA0 2D808000 */   daddu     $s0, $a0, $zero
     /* 332124 00431FA4 100001C6 */  lwc1       $f1, 0x10($s0)
     /* 332128 00431FA8 00008044 */  mtc1       $zero, $f0

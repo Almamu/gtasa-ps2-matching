@@ -63,7 +63,7 @@ glabel func_00422FA0
     /* 3231E0 00423060 34000146 */  c.lt.s     $f0, $f1
     /* 3231E4 00423064 25000045 */  bc1f       .L004230FC
     /* 3231E8 00423068 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3231EC 0042306C 688A100C */  jal        func_004229A0
+    /* 3231EC 0042306C 688A100C */  jal        RemovePhoneModel__26CTaskComplexUseMobilePhoneFP4CPed
     /* 3231F0 00423070 2D282002 */   daddu     $a1, $s1, $zero
     /* 3231F4 00423074 21000010 */  b          .L004230FC
     /* 3231F8 00423078 00000000 */   nop
@@ -87,7 +87,7 @@ glabel func_00422FA0
   .L004230B8:
     /* 323238 004230B8 10004010 */  beqz       $v0, .L004230FC
     /* 32323C 004230BC 20000424 */   addiu     $a0, $zero, 0x20
-    /* 323240 004230C0 A4F20F0C */  jal        func_003FCA90
+    /* 323240 004230C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 323244 004230C4 00000000 */   nop
     /* 323248 004230C8 0C004010 */  beqz       $v0, .L004230FC
     /* 32324C 004230CC 2D804000 */   daddu     $s0, $v0, $zero
@@ -99,7 +99,7 @@ glabel func_00422FA0
     /* 323264 004230E4 92000624 */  addiu      $a2, $zero, 0x92
     /* 323268 004230E8 43060724 */  addiu      $a3, $zero, 0x643
     /* 32326C 004230EC B8540825 */  addiu      $t0, $t0, %lo(D_006254B8)
-    /* 323270 004230F0 84F40F0C */  jal        func_003FD210
+    /* 323270 004230F0 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 323274 004230F4 2D480000 */   daddu     $t1, $zero, $zero
     /* 323278 004230F8 2D804000 */  daddu      $s0, $v0, $zero
   .L004230FC:
@@ -123,7 +123,7 @@ glabel func_00422FA0
     /* 3232B8 00423138 04004010 */  beqz       $v0, .L0042314C
     /* 3232BC 0042313C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3232C0 00423140 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3232C4 00423144 749C110C */  jal        func_004671D0
+    /* 3232C4 00423144 749C110C */  jal        PlayerControlZelda__23CTaskSimplePlayerOnFootFP10CPlayerPedb
     /* 3232C8 00423148 01000624 */   addiu     $a2, $zero, 0x1
   .L0042314C:
     /* 3232CC 0042314C B804228E */  lw         $v0, 0x4B8($s1)

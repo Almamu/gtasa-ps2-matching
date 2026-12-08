@@ -18,23 +18,23 @@ glabel func_001BD4B0
     /* BD644 001BD4C4 2D380000 */  daddu      $a3, $zero, $zero
     /* BD648 001BD4C8 1000B17F */  sq         $s1, 0x10($sp)
     /* BD64C 001BD4CC 2D908000 */  daddu      $s2, $a0, $zero
-    /* BD650 001BD4D0 F8AD050C */  jal        func_0016B7E0
+    /* BD650 001BD4D0 F8AD050C */  jal        SetUpDriver__8CVehicleFibb
     /* BD654 001BD4D4 0000B07F */   sq        $s0, 0x0($sp)
     /* BD658 001BD4D8 2D884000 */  daddu      $s1, $v0, $zero
     /* BD65C 001BD4DC 2D204002 */  daddu      $a0, $s2, $zero
     /* BD660 001BD4E0 01000524 */  addiu      $a1, $zero, 0x1
     /* BD664 001BD4E4 FFFF0624 */  addiu      $a2, $zero, -0x1
     /* BD668 001BD4E8 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD66C 001BD4EC 10AE050C */  jal        func_0016B840
+    /* BD66C 001BD4EC 10AE050C */  jal        SetupPassenger__8CVehicleFiibb
     /* BD670 001BD4F0 2D400000 */   daddu     $t0, $zero, $zero
     /* BD674 001BD4F4 2D804000 */  daddu      $s0, $v0, $zero
-    /* BD678 001BD4F8 A4F20F0C */  jal        func_003FCA90
+    /* BD678 001BD4F8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* BD67C 001BD4FC 60000424 */   addiu     $a0, $zero, 0x60
     /* BD680 001BD500 05004010 */  beqz       $v0, .L001BD518
     /* BD684 001BD504 2D204000 */   daddu     $a0, $v0, $zero
     /* BD688 001BD508 2D284002 */  daddu      $a1, $s2, $zero
     /* BD68C 001BD50C 2D300000 */  daddu      $a2, $zero, $zero
-    /* BD690 001BD510 98BB100C */  jal        func_0042EE60
+    /* BD690 001BD510 98BB100C */  jal        __ct__19CTaskSimpleCarDriveFP8CVehicleP28CTaskUtilityLineUpPedWithCarb
     /* BD694 001BD514 2D380000 */   daddu     $a3, $zero, $zero
   .L001BD518:
     /* BD698 001BD518 2D284000 */  daddu      $a1, $v0, $zero
@@ -43,13 +43,13 @@ glabel func_001BD4B0
     /* BD6A4 001BD524 2D380000 */  daddu      $a3, $zero, $zero
     /* BD6A8 001BD528 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* BD6AC 001BD52C 04004424 */   addiu     $a0, $v0, 0x4
-    /* BD6B0 001BD530 A4F20F0C */  jal        func_003FCA90
+    /* BD6B0 001BD530 A4F20F0C */  jal        __nw__5CTaskFUi
     /* BD6B4 001BD534 2C000424 */   addiu     $a0, $zero, 0x2C
     /* BD6B8 001BD538 05004010 */  beqz       $v0, .L001BD550
     /* BD6BC 001BD53C 2D204000 */   daddu     $a0, $v0, $zero
     /* BD6C0 001BD540 2D284002 */  daddu      $a1, $s2, $zero
     /* BD6C4 001BD544 2D300002 */  daddu      $a2, $s0, $zero
-    /* BD6C8 001BD548 A032110C */  jal        func_0044CA80
+    /* BD6C8 001BD548 A032110C */  jal        __ct__32CTaskComplexMedicTreatInjuredPedFP8CVehicleP4CPedb
     /* BD6CC 001BD54C 01000724 */   addiu     $a3, $zero, 0x1
   .L001BD550:
     /* BD6D0 001BD550 2D284000 */  daddu      $a1, $v0, $zero
@@ -58,13 +58,13 @@ glabel func_001BD4B0
     /* BD6DC 001BD55C 2D380000 */  daddu      $a3, $zero, $zero
     /* BD6E0 001BD560 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* BD6E4 001BD564 04004424 */   addiu     $a0, $v0, 0x4
-    /* BD6E8 001BD568 A4F20F0C */  jal        func_003FCA90
+    /* BD6E8 001BD568 A4F20F0C */  jal        __nw__5CTaskFUi
     /* BD6EC 001BD56C 60000424 */   addiu     $a0, $zero, 0x60
     /* BD6F0 001BD570 05004010 */  beqz       $v0, .L001BD588
     /* BD6F4 001BD574 2D204000 */   daddu     $a0, $v0, $zero
     /* BD6F8 001BD578 2D284002 */  daddu      $a1, $s2, $zero
     /* BD6FC 001BD57C 2D300000 */  daddu      $a2, $zero, $zero
-    /* BD700 001BD580 98BB100C */  jal        func_0042EE60
+    /* BD700 001BD580 98BB100C */  jal        __ct__19CTaskSimpleCarDriveFP8CVehicleP28CTaskUtilityLineUpPedWithCarb
     /* BD704 001BD584 2D380000 */   daddu     $a3, $zero, $zero
   .L001BD588:
     /* BD708 001BD588 2D284000 */  daddu      $a1, $v0, $zero
@@ -73,13 +73,13 @@ glabel func_001BD4B0
     /* BD714 001BD594 2D380000 */  daddu      $a3, $zero, $zero
     /* BD718 001BD598 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* BD71C 001BD59C 04004424 */   addiu     $a0, $v0, 0x4
-    /* BD720 001BD5A0 A4F20F0C */  jal        func_003FCA90
+    /* BD720 001BD5A0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* BD724 001BD5A4 2C000424 */   addiu     $a0, $zero, 0x2C
     /* BD728 001BD5A8 05004010 */  beqz       $v0, .L001BD5C0
     /* BD72C 001BD5AC 2D284002 */   daddu     $a1, $s2, $zero
     /* BD730 001BD5B0 2D302002 */  daddu      $a2, $s1, $zero
     /* BD734 001BD5B4 2D204000 */  daddu      $a0, $v0, $zero
-    /* BD738 001BD5B8 A032110C */  jal        func_0044CA80
+    /* BD738 001BD5B8 A032110C */  jal        __ct__32CTaskComplexMedicTreatInjuredPedFP8CVehicleP4CPedb
     /* BD73C 001BD5BC 2D380000 */   daddu     $a3, $zero, $zero
   .L001BD5C0:
     /* BD740 001BD5C0 B404038E */  lw         $v1, 0x4B4($s0)

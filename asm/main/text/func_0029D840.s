@@ -186,7 +186,7 @@ glabel func_0029D840
     /* 19DC44 0029DAC4 1400228E */  lw         $v0, 0x14($s1)
     /* 19DC48 0029DAC8 07004014 */  bnez       $v0, .L0029DAE8
     /* 19DC4C 0029DACC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 19DC50 0029DAD0 6080090C */  jal        func_00260180
+    /* 19DC50 0029DAD0 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 19DC54 0029DAD4 00000000 */   nop
     /* 19DC58 0029DAD8 1400258E */  lw         $a1, 0x14($s1)
     /* 19DC5C 0029DADC EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -195,7 +195,7 @@ glabel func_0029D840
   .L0029DAE8:
     /* 19DC68 0029DAE8 1400258E */  lw         $a1, 0x14($s1)
     /* 19DC6C 0029DAEC 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 19DC70 0029DAF0 C440040C */  jal        func_00110310
+    /* 19DC70 0029DAF0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 19DC74 0029DAF4 5001A627 */   addiu     $a2, $sp, 0x150
     /* 19DC78 0029DAF8 0001A0C7 */  lwc1       $f0, 0x100($sp)
     /* 19DC7C 0029DAFC 040000E6 */  swc1       $f0, 0x4($s0)
@@ -314,7 +314,7 @@ glabel func_0029D840
     /* 19DE2C 0029DCAC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 19DE30 0029DCB0 4C90090C */  jal        FindPlayerPed__Fi
     /* 19DE34 0029DCB4 00000000 */   nop
-    /* 19DE38 0029DCB8 6898060C */  jal        func_001A61A0
+    /* 19DE38 0029DCB8 6898060C */  jal        DoStuffToGoOnFire__10CPlayerPedFv
     /* 19DE3C 0029DCBC 2D204000 */   daddu     $a0, $v0, $zero
     /* 19DE40 0029DCC0 4C90090C */  jal        FindPlayerPed__Fi
     /* 19DE44 0029DCC4 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -327,7 +327,7 @@ glabel func_0029D840
     /* 19DE60 0029DCE0 00608244 */  mtc1       $v0, $f12
     /* 19DE64 0029DCE4 01000724 */  addiu      $a3, $zero, 0x1
     /* 19DE68 0029DCE8 581B0824 */  addiu      $t0, $zero, 0x1B58
-    /* 19DE6C 0029DCEC 00750A0C */  jal        func_0029D400
+    /* 19DE6C 0029DCEC 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 19DE70 0029DCF0 64000924 */   addiu     $t1, $zero, 0x64
     /* 19DE74 0029DCF4 00000000 */  nop
   .L0029DCF8:
@@ -408,7 +408,7 @@ glabel func_0029D840
     /* 19DF8C 0029DE0C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 19DF90 0029DE10 4C90090C */  jal        FindPlayerPed__Fi
     /* 19DF94 0029DE14 00000000 */   nop
-    /* 19DF98 0029DE18 6898060C */  jal        func_001A61A0
+    /* 19DF98 0029DE18 6898060C */  jal        DoStuffToGoOnFire__10CPlayerPedFv
     /* 19DF9C 0029DE1C 2D204000 */   daddu     $a0, $v0, $zero
     /* 19DFA0 0029DE20 4C90090C */  jal        FindPlayerPed__Fi
     /* 19DFA4 0029DE24 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -421,11 +421,11 @@ glabel func_0029D840
     /* 19DFC0 0029DE40 00608244 */  mtc1       $v0, $f12
     /* 19DFC4 0029DE44 01000724 */  addiu      $a3, $zero, 0x1
     /* 19DFC8 0029DE48 581B0824 */  addiu      $t0, $zero, 0x1B58
-    /* 19DFCC 0029DE4C 00750A0C */  jal        func_0029D400
+    /* 19DFCC 0029DE4C 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 19DFD0 0029DE50 64000924 */   addiu     $t1, $zero, 0x64
     /* 19DFD4 0029DE54 04000CC6 */  lwc1       $f12, 0x4($s0)
     /* 19DFD8 0029DE58 08000DC6 */  lwc1       $f13, 0x8($s0)
-    /* 19DFDC 0029DE5C 94A8050C */  jal        func_0016A250
+    /* 19DFDC 0029DE5C 94A8050C */  jal        FindTyreNearestPoint__8CVehicleFff
     /* 19DFE0 0029DE60 2D204002 */   daddu     $a0, $s2, $zero
     /* 19DFE4 0029DE64 0000598E */  lw         $t9, 0x0($s2)
     /* 19DFE8 0029DE68 0D004224 */  addiu      $v0, $v0, 0xD
@@ -446,7 +446,7 @@ glabel func_0029D840
     /* 19E020 0029DEA0 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 19E024 0029DEA4 01000724 */  addiu      $a3, $zero, 0x1
     /* 19E028 0029DEA8 581B0824 */  addiu      $t0, $zero, 0x1B58
-    /* 19E02C 0029DEAC 00750A0C */  jal        func_0029D400
+    /* 19E02C 0029DEAC 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 19E030 0029DEB0 2D480000 */   daddu     $t1, $zero, $zero
     /* 19E034 0029DEB4 00000000 */  nop
   .L0029DEB8:

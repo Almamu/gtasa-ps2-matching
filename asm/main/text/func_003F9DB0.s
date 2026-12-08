@@ -44,7 +44,7 @@ glabel func_003F9DB0
     /* 2F9FAC 003F9E2C 2D280002 */  daddu      $a1, $s0, $zero
     /* 2F9FB0 003F9E30 2D300000 */  daddu      $a2, $zero, $zero
     /* 2F9FB4 003F9E34 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2F9FB8 003F9E38 2CB60F0C */  jal        func_003ED8B0
+    /* 2F9FB8 003F9E38 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 2F9FBC 003F9E3C 68004424 */   addiu     $a0, $v0, 0x68
     /* 2F9FC0 003F9E40 2D200002 */  daddu      $a0, $s0, $zero
     /* 2F9FC4 003F9E44 3038120C */  jal        GetRecordAssociatedWithEvent__22CPedScriptedTaskRecordFP19CEventScriptCommand
@@ -107,7 +107,7 @@ glabel func_003F9DB0
     /* 2FA0A0 003F9F20 2D280002 */  daddu      $a1, $s0, $zero
     /* 2FA0A4 003F9F24 2D300000 */  daddu      $a2, $zero, $zero
     /* 2FA0A8 003F9F28 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2FA0AC 003F9F2C 2CB60F0C */  jal        func_003ED8B0
+    /* 2FA0AC 003F9F2C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 2FA0B0 003F9F30 68004424 */   addiu     $a0, $v0, 0x68
     /* 2FA0B4 003F9F34 2D200002 */  daddu      $a0, $s0, $zero
     /* 2FA0B8 003F9F38 3038120C */  jal        GetRecordAssociatedWithEvent__22CPedScriptedTaskRecordFP19CEventScriptCommand

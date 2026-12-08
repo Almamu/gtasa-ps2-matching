@@ -13,15 +13,15 @@ glabel func_0046ACD0
     /* 36AE50 0046ACD0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 36AE54 0046ACD4 1C000424 */  addiu      $a0, $zero, 0x1C
     /* 36AE58 0046ACD8 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 36AE5C 0046ACDC A4F20F0C */  jal        func_003FCA90
+    /* 36AE5C 0046ACDC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 36AE60 0046ACE0 0000B07F */   sq        $s0, 0x0($sp)
     /* 36AE64 0046ACE4 10004010 */  beqz       $v0, .L0046AD28
     /* 36AE68 0046ACE8 2D804000 */   daddu     $s0, $v0, $zero
-    /* 36AE6C 0046ACEC ACF20F0C */  jal        func_003FCAB0
+    /* 36AE6C 0046ACEC ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 36AE70 0046ACF0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 36AE74 0046ACF4 6600023C */  lui        $v0, %hi(D_006616B0)
+    /* 36AE74 0046ACF4 6600023C */  lui        $v0, %hi(__vt__23CTaskSimplePlayerOnFoot)
     /* 36AE78 0046ACF8 6200043C */  lui        $a0, %hi(D_006256B0)
-    /* 36AE7C 0046ACFC B0164224 */  addiu      $v0, $v0, %lo(D_006616B0)
+    /* 36AE7C 0046ACFC B0164224 */  addiu      $v0, $v0, %lo(__vt__23CTaskSimplePlayerOnFoot)
     /* 36AE80 0046AD00 B0568424 */  addiu      $a0, $a0, %lo(D_006256B0)
     /* 36AE84 0046AD04 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 36AE88 0046AD08 000002AE */   sw        $v0, 0x0($s0)

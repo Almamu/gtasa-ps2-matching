@@ -15,15 +15,15 @@ glabel func_00477F40
     /* 3780C8 00477F48 1000B17F */  sq         $s1, 0x10($sp)
     /* 3780CC 00477F4C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3780D0 00477F50 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3780D4 00477F54 A4F20F0C */  jal        func_003FCA90
+    /* 3780D4 00477F54 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3780D8 00477F58 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 3780DC 00477F5C 12004010 */  beqz       $v0, .L00477FA8
     /* 3780E0 00477F60 2D884000 */   daddu     $s1, $v0, $zero
     /* 3780E4 00477F64 0C00108E */  lw         $s0, 0xC($s0)
-    /* 3780E8 00477F68 D4F20F0C */  jal        func_003FCB50
+    /* 3780E8 00477F68 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3780EC 00477F6C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3780F0 00477F70 6600023C */  lui        $v0, %hi(D_00661A20)
-    /* 3780F4 00477F74 201A4224 */  addiu      $v0, $v0, %lo(D_00661A20)
+    /* 3780F0 00477F70 6600023C */  lui        $v0, %hi(__vt__29CTaskComplexReactToGunAimedAt)
+    /* 3780F4 00477F74 201A4224 */  addiu      $v0, $v0, %lo(__vt__29CTaskComplexReactToGunAimedAt)
     /* 3780F8 00477F78 000022AE */  sw         $v0, 0x0($s1)
     /* 3780FC 00477F7C 0C0030AE */  sw         $s0, 0xC($s1)
     /* 378100 00477F80 100020AE */  sw         $zero, 0x10($s1)

@@ -101,7 +101,7 @@ glabel func_0010B2F0
     /* B5B8 0010B438 00000000 */   nop
     /* B5BC 0010B43C 18107002 */  mult       $v0, $s3, $s0
     /* B5C0 0010B440 2D280000 */  daddu      $a1, $zero, $zero
-    /* B5C4 0010B444 C00980AF */  sw         $zero, %gp_rel(D_0066BBB0)($gp)
+    /* B5C4 0010B444 C00980AF */  sw         $zero, %gp_rel(ms_lastPositionSearched__10CModelInfo)($gp)
     /* B5C8 0010B448 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
     /* B5CC 0010B44C 2120C203 */   addu      $a0, $fp, $v0
     /* B5D0 0010B450 2D204000 */  daddu      $a0, $v0, $zero
@@ -112,7 +112,7 @@ glabel func_0010B2F0
     /* B5E4 0010B464 09F82003 */  jalr       $t9
     /* B5E8 0010B468 00000000 */   nop
     /* B5EC 0010B46C 2D804000 */  daddu      $s0, $v0, $zero
-    /* B5F0 0010B470 9808040C */  jal        func_00102260
+    /* B5F0 0010B470 9808040C */  jal        RpAnimBlendClumpInit__FP7RpClump
     /* B5F4 0010B474 2D200002 */   daddu     $a0, $s0, $zero
     /* B5F8 0010B478 0800848E */  lw         $a0, 0x8($s4)
     /* B5FC 0010B47C 2D30E002 */  daddu      $a2, $s7, $zero
@@ -137,13 +137,13 @@ glabel func_0010B2F0
     /* B644 0010B4C4 00000000 */  nop
   .L0010B4C8:
     /* B648 0010B4C8 05004010 */  beqz       $v0, .L0010B4E0
-    /* B64C 0010B4CC 1100053C */   lui       $a1, %hi(func_00111100)
+    /* B64C 0010B4CC 1100053C */   lui       $a1, %hi(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
     /* B650 0010B4D0 2D200002 */  daddu      $a0, $s0, $zero
-    /* B654 0010B4D4 0011A524 */  addiu      $a1, $a1, %lo(func_00111100)
+    /* B654 0010B4D4 0011A524 */  addiu      $a1, $a1, %lo(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
     /* B658 0010B4D8 72E40D0C */  jal        RpClumpForAllAtomics
     /* B65C 0010B4DC 2D300000 */   daddu     $a2, $zero, $zero
   .L0010B4E0:
-    /* B660 0010B4E0 24DF0D0C */  jal        func_00377C90
+    /* B660 0010B4E0 24DF0D0C */  jal        RpClumpDestroy
     /* B664 0010B4E4 2D200002 */   daddu     $a0, $s0, $zero
     /* B668 0010B4E8 0C00848E */  lw         $a0, 0xC($s4)
     /* B66C 0010B4EC 0800858E */  lw         $a1, 0x8($s4)

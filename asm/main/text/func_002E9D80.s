@@ -74,7 +74,7 @@ glabel func_002E9D80
     /* 1E9FE0 002E9E60 00000000 */   nop
     /* 1E9FE4 002E9E64 00000000 */  nop
   .L002E9E68:
-    /* 1E9FE8 002E9E68 14F8090C */  jal        func_0027E050
+    /* 1E9FE8 002E9E68 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1E9FEC 002E9E6C 2D202002 */   daddu     $a0, $s1, $zero
     /* 1E9FF0 002E9E70 07002012 */  beqz       $s1, .L002E9E90
     /* 1E9FF4 002E9E74 00000000 */   nop

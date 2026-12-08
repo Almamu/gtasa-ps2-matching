@@ -16,7 +16,7 @@ glabel func_004AEF50
     /* 3AF0DC 004AEF5C 0C00828C */  lw         $v0, 0xC($a0)
     /* 3AF0E0 004AEF60 15004010 */  beqz       $v0, .L004AEFB8
     /* 3AF0E4 004AEF64 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3AF0E8 004AEF68 A4F20F0C */  jal        func_003FCA90
+    /* 3AF0E8 004AEF68 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3AF0EC 004AEF6C 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 3AF0F0 004AEF70 0F004010 */  beqz       $v0, .L004AEFB0
     /* 3AF0F4 004AEF74 6500013C */   lui       $at, %hi(D_00650A58)
@@ -31,7 +31,7 @@ glabel func_004AEF50
     /* 3AF118 004AEF98 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
     /* 3AF11C 004AEF9C 6500013C */  lui        $at, %hi(D_00650A70)
     /* 3AF120 004AEFA0 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
-    /* 3AF124 004AEFA4 14F90E0C */  jal        func_003BE450
+    /* 3AF124 004AEFA4 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 3AF128 004AEFA8 2D480001 */   daddu     $t1, $t0, $zero
     /* 3AF12C 004AEFAC 00000000 */  nop
   .L004AEFB0:

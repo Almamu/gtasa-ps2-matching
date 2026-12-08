@@ -238,7 +238,7 @@ glabel func_00165790
     /* 65C84 00165B04 1401A2E7 */  swc1       $f2, 0x114($sp)
     /* 65C88 00165B08 1001A0E7 */  swc1       $f0, 0x110($sp)
     /* 65C8C 00165B0C 1400458E */  lw         $a1, 0x14($s2)
-    /* 65C90 00165B10 C440040C */  jal        func_00110310
+    /* 65C90 00165B10 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 65C94 00165B14 C001A427 */   addiu     $a0, $sp, 0x1C0
     /* 65C98 00165B18 36004392 */  lbu        $v1, 0x36($s2)
     /* 65C9C 00165B1C 03000224 */  addiu      $v0, $zero, 0x3
@@ -476,7 +476,7 @@ glabel func_00165790
     /* 6601C 00165E9C 8801A4E7 */  swc1       $f4, 0x188($sp)
     /* 66020 00165EA0 8401A2E7 */  swc1       $f2, 0x184($sp)
     /* 66024 00165EA4 8001A0E7 */  swc1       $f0, 0x180($sp)
-    /* 66028 00165EA8 9C05120C */  jal        func_00481670
+    /* 66028 00165EA8 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 6602C 00165EAC B404448E */   lw        $a0, 0x4B4($s2)
     /* 66030 00165EB0 27004014 */  bnez       $v0, .L00165F50
     /* 66034 00165EB4 00000000 */   nop

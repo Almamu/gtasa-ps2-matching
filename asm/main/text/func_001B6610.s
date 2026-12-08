@@ -15,7 +15,7 @@ glabel func_001B6610
     /* B6798 001B6618 1000B17F */  sq         $s1, 0x10($sp)
     /* B679C 001B661C 0000B07F */  sq         $s0, 0x0($sp)
     /* B67A0 001B6620 2D888000 */  daddu      $s1, $a0, $zero
-    /* B67A4 001B6624 BCC2060C */  jal        func_001B0AF0
+    /* B67A4 001B6624 BCC2060C */  jal        __ct__7CObjectFv
     /* B67A8 001B6628 2D80A000 */   daddu     $s0, $a1, $zero
     /* B67AC 001B662C 6600023C */  lui        $v0, %hi(D_0065BFF0)
     /* B67B0 001B6630 803F033C */  lui        $v1, (0x3F800000 >> 16)

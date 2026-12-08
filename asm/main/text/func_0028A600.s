@@ -34,7 +34,7 @@ glabel func_0028A600
     /* 18A7D4 0028A654 000062E4 */  swc1       $f2, 0x0($v1)
     /* 18A7D8 0028A658 040061E4 */  swc1       $f1, 0x4($v1)
     /* 18A7DC 0028A65C 080060E4 */  swc1       $f0, 0x8($v1)
-    /* 18A7E0 0028A660 2808928F */  lw         $s2, %gp_rel(D_0066BA18)($gp)
+    /* 18A7E0 0028A660 2808928F */  lw         $s2, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 18A7E4 0028A664 0800508E */  lw         $s0, 0x8($s2)
     /* 18A7E8 0028A668 71000010 */  b          .L0028A830
     /* 18A7EC 0028A66C 2D980000 */   daddu     $s3, $zero, $zero

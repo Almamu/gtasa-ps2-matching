@@ -48,25 +48,25 @@ glabel func_0023B290
   .L0023B314:
     /* 13B494 0023B314 D05B0B0C */  jal        func_002D6F40
     /* 13B498 0023B318 01000424 */   addiu     $a0, $zero, 0x1
-    /* 13B49C 0023B31C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 13B49C 0023B31C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B4A0 0023B320 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13B4A4 0023B324 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 13B4A4 0023B324 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 13B4A8 0023B328 2D300000 */  daddu      $a2, $zero, $zero
     /* 13B4AC 0023B32C 2D380000 */  daddu      $a3, $zero, $zero
     /* 13B4B0 0023B330 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 13B4B4 0023B334 181A80A3 */   sb        $zero, %gp_rel(D_0066CC08)($gp)
-    /* 13B4B8 0023B338 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 13B4B8 0023B338 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B4BC 0023B33C 2D280000 */  daddu      $a1, $zero, $zero
     /* 13B4C0 0023B340 00608044 */  mtc1       $zero, $f12
     /* 13B4C4 0023B344 486A080C */  jal        func_0021A920
-    /* 13B4C8 0023B348 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 13B4CC 0023B34C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 13B4C8 0023B348 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 13B4CC 0023B34C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B4D0 0023B350 5C7C080C */  jal        func_0021F170
-    /* 13B4D4 0023B354 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 13B4D4 0023B354 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 13B4D8 0023B358 0040023C */  lui        $v0, (0x40000000 >> 16)
-    /* 13B4DC 0023B35C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 13B4DC 0023B35C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B4E0 0023B360 00608244 */  mtc1       $v0, $f12
-    /* 13B4E4 0023B364 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 13B4E4 0023B364 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 13B4E8 0023B368 486A080C */  jal        func_0021A920
     /* 13B4EC 0023B36C 01000524 */   addiu     $a1, $zero, 0x1
     /* 13B4F0 0023B370 1000BFDF */  ld         $ra, 0x10($sp)

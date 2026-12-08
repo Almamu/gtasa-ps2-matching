@@ -20,12 +20,12 @@ glabel func_0089F630
     /* 11CCC 0089F64C 8A00043C */  lui        $a0, %hi(D_008A3390)
     /* 11CD0 0089F650 3000B17F */  sq         $s1, 0x30($sp)
     /* 11CD4 0089F654 90338424 */  addiu      $a0, $a0, %lo(D_008A3390)
-    /* 11CD8 0089F658 84CC080C */  jal        func_00233210
+    /* 11CD8 0089F658 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 11CDC 0089F65C 2000B07F */   sq        $s0, 0x20($sp)
     /* 11CE0 0089F660 2D984000 */  daddu      $s3, $v0, $zero
     /* 11CE4 0089F664 FFFF1124 */  addiu      $s1, $zero, -0x1
     /* 11CE8 0089F668 2D206002 */  daddu      $a0, $s3, $zero
-    /* 11CEC 0089F66C 641C0F0C */  jal        func_003C7190
+    /* 11CEC 0089F66C 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 11CF0 0089F670 2D802002 */   daddu     $s0, $s1, $zero
     /* 11CF4 0089F674 6E004010 */  beqz       $v0, .L0089F830
     /* 11CF8 0089F678 2D904000 */   daddu     $s2, $v0, $zero
@@ -139,12 +139,12 @@ glabel func_0089F630
     /* 11E98 0089F818 0001A627 */   addiu     $a2, $sp, 0x100
     /* 11E9C 0089F81C 00000000 */  nop
   .L0089F820:
-    /* 11EA0 0089F820 641C0F0C */  jal        func_003C7190
+    /* 11EA0 0089F820 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 11EA4 0089F824 2D206002 */   daddu     $a0, $s3, $zero
     /* 11EA8 0089F828 95FF4014 */  bnez       $v0, .L0089F680
     /* 11EAC 0089F82C 2D904000 */   daddu     $s2, $v0, $zero
   .L0089F830:
-    /* 11EB0 0089F830 DCCC080C */  jal        func_00233370
+    /* 11EB0 0089F830 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 11EB4 0089F834 2D206002 */   daddu     $a0, $s3, $zero
     /* 11EB8 0089F838 7000BFDF */  ld         $ra, 0x70($sp)
     /* 11EBC 0089F83C 6000B47B */  lq         $s4, 0x60($sp)

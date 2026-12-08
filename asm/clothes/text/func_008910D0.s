@@ -193,7 +193,7 @@ glabel func_008910D0
     /* 3A18 00891398 1C001446 */  madd.s     $f0, $f0, $f20
     /* 3A1C 0089139C 080080E4 */  swc1       $f0, 0x8($a0)
     /* 3A20 008913A0 4001A48F */  lw         $a0, 0x140($sp)
-    /* 3A24 008913A4 C2E30C0C */  jal        func_00338F08
+    /* 3A24 008913A4 C2E30C0C */  jal        RwV3dNormalize
     /* 3A28 008913A8 2D288000 */   daddu     $a1, $a0, $zero
     /* 3A2C 008913AC 3001A48F */  lw         $a0, 0x130($sp)
     /* 3A30 008913B0 00088044 */  mtc1       $zero, $f1

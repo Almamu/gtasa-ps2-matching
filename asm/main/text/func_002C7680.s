@@ -79,7 +79,7 @@ glabel SetModelTxdIsDeletable__10CStreamingFi
     /* 1C7904 002C7784 FF006330 */  andi       $v1, $v1, 0xFF
     /* 1C7908 002C7788 03006014 */  bnez       $v1, .L002C7798
     /* 1C790C 002C778C 00000000 */   nop
-    /* 1C7910 002C7790 4C060B0C */  jal        func_002C1930
+    /* 1C7910 002C7790 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C7914 002C7794 00000000 */   nop
   .L002C7798:
     /* 1C7918 002C7798 0000BFDF */  ld         $ra, 0x0($sp)

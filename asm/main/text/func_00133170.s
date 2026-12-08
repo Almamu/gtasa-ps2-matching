@@ -39,7 +39,7 @@ glabel func_00133170
     /* 33354 001331D4 0700A530 */  andi       $a1, $a1, 0x7
     /* 33358 001331D8 0D00A314 */  bne        $a1, $v1, .L00133210
     /* 3335C 001331DC 00000000 */   nop
-    /* 33360 001331E0 4073060C */  jal        func_0019CD00
+    /* 33360 001331E0 4073060C */  jal        IsPointerValid__4CPedFv
     /* 33364 001331E4 00000000 */   nop
     /* 33368 001331E8 09004014 */  bnez       $v0, .L00133210
     /* 3336C 001331EC 80201200 */   sll       $a0, $s2, 2
@@ -170,7 +170,7 @@ glabel func_00133170
     /* 33540 001333C0 0000708C */  lw         $s0, 0x0($v1)
     /* 33544 001333C4 76000012 */  beqz       $s0, .L001335A0
     /* 33548 001333C8 FFFF3126 */   addiu     $s1, $s1, -0x1
-    /* 3354C 001333CC 4073060C */  jal        func_0019CD00
+    /* 3354C 001333CC 4073060C */  jal        IsPointerValid__4CPedFv
     /* 33550 001333D0 2D200002 */   daddu     $a0, $s0, $zero
     /* 33554 001333D4 72004010 */  beqz       $v0, .L001335A0
     /* 33558 001333D8 00000000 */   nop
@@ -210,7 +210,7 @@ glabel func_00133170
     /* 335D8 00133458 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 335DC 0013345C 50006014 */  bnez       $v1, .L001335A0
     /* 335E0 00133460 2D200002 */   daddu     $a0, $s0, $zero
-    /* 335E4 00133464 4461060C */  jal        func_00198510
+    /* 335E4 00133464 4461060C */  jal        IsPedInControl__4CPedFv
     /* 335E8 00133468 00000000 */   nop
     /* 335EC 0013346C 4C004010 */  beqz       $v0, .L001335A0
     /* 335F0 00133470 E000A327 */   addiu     $v1, $sp, 0xE0
@@ -269,14 +269,14 @@ glabel func_00133170
     /* 336B0 00133530 A000A4E7 */  swc1       $f4, 0xA0($sp)
     /* 336B4 00133534 9C00A2E7 */  swc1       $f2, 0x9C($sp)
     /* 336B8 00133538 DC00A0E7 */  swc1       $f0, 0xDC($sp)
-    /* 336BC 0013353C 1861060C */  jal        func_00198460
+    /* 336BC 0013353C 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 336C0 00133540 D800A1E7 */   swc1      $f1, 0xD8($sp)
     /* 336C4 00133544 22008786 */  lh         $a3, 0x22($s4)
     /* 336C8 00133548 2D200002 */  daddu      $a0, $s0, $zero
     /* 336CC 0013354C 2000658E */  lw         $a1, 0x20($s3)
     /* 336D0 00133550 03000824 */  addiu      $t0, $zero, 0x3
     /* 336D4 00133554 0000668E */  lw         $a2, 0x0($s3)
-    /* 336D8 00133558 90D9040C */  jal        func_00136640
+    /* 336D8 00133558 90D9040C */  jal        GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTypesi
     /* 336DC 0013355C 2D484000 */   daddu     $t1, $v0, $zero
     /* 336E0 00133560 01000324 */  addiu      $v1, $zero, 0x1
     /* 336E4 00133564 0E000010 */  b          .L001335A0
@@ -292,7 +292,7 @@ glabel func_00133170
     /* 33708 00133588 B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 3370C 0013358C 01000724 */  addiu      $a3, $zero, 0x1
     /* 33710 00133590 581B0824 */  addiu      $t0, $zero, 0x1B58
-    /* 33714 00133594 00750A0C */  jal        func_0029D400
+    /* 33714 00133594 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 33718 00133598 64000924 */   addiu     $t1, $zero, 0x64
     /* 3371C 0013359C 00000000 */  nop
   .L001335A0:
@@ -309,7 +309,7 @@ glabel func_00133170
     /* 33744 001335C4 1C006CC6 */  lwc1       $f12, 0x1C($s3)
     /* 33748 001335C8 04006426 */  addiu      $a0, $s3, 0x4
     /* 3374C 001335CC C800A527 */  addiu      $a1, $sp, 0xC8
-    /* 33750 001335D0 F01E0A0C */  jal        func_00287BC0
+    /* 33750 001335D0 F01E0A0C */  jal        SprayPaintWorld__6CWorldFR7CVectorR7CVectorfb
     /* 33754 001335D4 01000624 */   addiu     $a2, $zero, 0x1
     /* 33758 001335D8 5F004010 */  beqz       $v0, .L00133758
     /* 3375C 001335DC 01000424 */   addiu     $a0, $zero, 0x1

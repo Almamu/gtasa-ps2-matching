@@ -11,7 +11,7 @@ nonmatching func_00156B80, 0xC
 
 glabel func_00156B80
     /* 56D00 00156B80 E0058424 */  addiu      $a0, $a0, 0x5E0
-    /* 56D04 00156B84 60890508 */  j          func_00162580
+    /* 56D04 00156B84 60890508 */  j          SetWheelStatus__14CDamageManagerFiUi
     /* 56D08 00156B88 2D300000 */   daddu     $a2, $zero, $zero
 endlabel func_00156B80
     /* 56D0C 00156B8C 00000000 */  nop

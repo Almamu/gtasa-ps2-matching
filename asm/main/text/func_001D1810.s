@@ -135,7 +135,7 @@ glabel func_001D1810
     /* D1B54 001D19D4 80628424 */  addiu      $a0, $a0, %lo(ThePaths)
     /* D1B58 001D19D8 8743023C */  lui        $v0, (0x43870000 >> 16)
     /* D1B5C 001D19DC 00008244 */  mtc1       $v0, $f0
-    /* D1B60 001D19E0 1CB7070C */  jal        func_001EDC70
+    /* D1B60 001D19E0 1CB7070C */  jal        AreNodesLoadedForArea__9CPathFindFffff
     /* D1B64 001D19E4 C0030146 */   add.s     $f15, $f0, $f1
     /* D1B68 001D19E8 ED014010 */  beqz       $v0, .L001D21A0
     /* D1B6C 001D19EC 00000000 */   nop
@@ -156,7 +156,7 @@ glabel func_001D1810
     /* D1BA8 001D1A28 08006000 */  jr         $v1
     /* D1BAC 001D1A2C 00000000 */   nop
   jlabel .L001D1A30
-    /* D1BB0 001D1A30 8082070C */  jal        func_001E0A00
+    /* D1BB0 001D1A30 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* D1BB4 001D1A34 2D200002 */   daddu     $a0, $s0, $zero
     /* D1BB8 001D1A38 D9010010 */  b          .L001D21A0
     /* D1BBC 001D1A3C 00000000 */   nop

@@ -37,14 +37,14 @@ glabel func_004DFB70
     /* 3DFD4C 004DFBCC CC05828C */  lw         $v0, 0x5CC($a0)
     /* 3DFD50 004DFBD0 0C004514 */  bne        $v0, $a1, .L004DFC04
     /* 3DFD54 004DFBD4 00000000 */   nop
-    /* 3DFD58 004DFBD8 A4F20F0C */  jal        func_003FCA90
+    /* 3DFD58 004DFBD8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DFD5C 004DFBDC 60000424 */   addiu     $a0, $zero, 0x60
     /* 3DFD60 004DFBE0 64004010 */  beqz       $v0, .L004DFD74
     /* 3DFD64 004DFBE4 00000000 */   nop
     /* 3DFD68 004DFBE8 CC05058E */  lw         $a1, 0x5CC($s0)
     /* 3DFD6C 004DFBEC 2D204000 */  daddu      $a0, $v0, $zero
     /* 3DFD70 004DFBF0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3DFD74 004DFBF4 98BB100C */  jal        func_0042EE60
+    /* 3DFD74 004DFBF4 98BB100C */  jal        __ct__19CTaskSimpleCarDriveFP8CVehicleP28CTaskUtilityLineUpPedWithCarb
     /* 3DFD78 004DFBF8 2D380000 */   daddu     $a3, $zero, $zero
     /* 3DFD7C 004DFBFC 5E000010 */  b          .L004DFD78
     /* 3DFD80 004DFC00 2000BFDF */   ld        $ra, 0x20($sp)
@@ -54,7 +54,7 @@ glabel func_004DFB70
     /* 3DFD8C 004DFC0C CC05028E */  lw         $v0, 0x5CC($s0)
     /* 3DFD90 004DFC10 0E004010 */  beqz       $v0, .L004DFC4C
     /* 3DFD94 004DFC14 00000000 */   nop
-    /* 3DFD98 004DFC18 A4F20F0C */  jal        func_003FCA90
+    /* 3DFD98 004DFC18 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DFD9C 004DFC1C 34000424 */   addiu     $a0, $zero, 0x34
     /* 3DFDA0 004DFC20 54004010 */  beqz       $v0, .L004DFD74
     /* 3DFDA4 004DFC24 00000000 */   nop
@@ -63,7 +63,7 @@ glabel func_004DFB70
     /* 3DFDB0 004DFC30 2D300000 */  daddu      $a2, $zero, $zero
     /* 3DFDB4 004DFC34 2D380000 */  daddu      $a3, $zero, $zero
     /* 3DFDB8 004DFC38 01000824 */  addiu      $t0, $zero, 0x1
-    /* 3DFDBC 004DFC3C 98B1100C */  jal        func_0042C660
+    /* 3DFDBC 004DFC3C 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 3DFDC0 004DFC40 2D480000 */   daddu     $t1, $zero, $zero
     /* 3DFDC4 004DFC44 4B000010 */  b          .L004DFD74
     /* 3DFDC8 004DFC48 00000000 */   nop
@@ -79,7 +79,7 @@ glabel func_004DFB70
     /* 3DFDEC 004DFC6C 2A186400 */   slt       $v1, $v1, $a0
     /* 3DFDF0 004DFC70 35006014 */  bnez       $v1, .L004DFD48
     /* 3DFDF4 004DFC74 20000424 */   addiu     $a0, $zero, 0x20
-    /* 3DFDF8 004DFC78 A4F20F0C */  jal        func_003FCA90
+    /* 3DFDF8 004DFC78 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DFDFC 004DFC7C 58000424 */   addiu     $a0, $zero, 0x58
     /* 3DFE00 004DFC80 14004010 */  beqz       $v0, .L004DFCD4
     /* 3DFE04 004DFC84 00000000 */   nop
@@ -104,7 +104,7 @@ glabel func_004DFB70
     /* 3DFE50 004DFCD0 20D62EC4 */   lwc1      $f14, %lo(D_0064D620)($at)
   .L004DFCD4:
     /* 3DFE54 004DFCD4 6600033C */  lui        $v1, %hi(D_00662048)
-    /* 3DFE58 004DFCD8 6600073C */  lui        $a3, %hi(D_0065C4A8)
+    /* 3DFE58 004DFCD8 6600073C */  lui        $a3, %hi(__vt__24CEntitySeekPosCalculator)
     /* 3DFE5C 004DFCDC 48206324 */  addiu      $v1, $v1, %lo(D_00662048)
     /* 3DFE60 004DFCE0 3400A627 */  addiu      $a2, $sp, 0x34
     /* 3DFE64 004DFCE4 3000A3AF */  sw         $v1, 0x30($sp)
@@ -114,7 +114,7 @@ glabel func_004DFB70
     /* 3DFE74 004DFCF4 240021C6 */  lwc1       $f1, 0x24($s1)
     /* 3DFE78 004DFCF8 07000324 */  addiu      $v1, $zero, 0x7
     /* 3DFE7C 004DFCFC 280020C6 */  lwc1       $f0, 0x28($s1)
-    /* 3DFE80 004DFD00 A8C4E724 */  addiu      $a3, $a3, %lo(D_0065C4A8)
+    /* 3DFE80 004DFD00 A8C4E724 */  addiu      $a3, $a3, %lo(__vt__24CEntitySeekPosCalculator)
     /* 3DFE84 004DFD04 0000C2E4 */  swc1       $f2, 0x0($a2)
     /* 3DFE88 004DFD08 0400C1E4 */  swc1       $f1, 0x4($a2)
     /* 3DFE8C 004DFD0C 0800C0E4 */  swc1       $f0, 0x8($a2)
@@ -134,7 +134,7 @@ glabel func_004DFB70
   .L004DFD44:
     /* 3DFEC4 004DFD44 20000424 */  addiu      $a0, $zero, 0x20
   .L004DFD48:
-    /* 3DFEC8 004DFD48 A4F20F0C */  jal        func_003FCA90
+    /* 3DFEC8 004DFD48 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DFECC 004DFD4C 00000000 */   nop
     /* 3DFED0 004DFD50 08004010 */  beqz       $v0, .L004DFD74
     /* 3DFED4 004DFD54 00000000 */   nop

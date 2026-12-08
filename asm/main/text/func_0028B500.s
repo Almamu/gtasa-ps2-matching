@@ -15,12 +15,12 @@ glabel func_0028B500
     /* 18B688 0028B508 0000B07F */  sq         $s0, 0x0($sp)
     /* 18B68C 0028B50C 2D808000 */  daddu      $s0, $a0, $zero
     /* 18B690 0028B510 0D000012 */  beqz       $s0, .L0028B548
-    /* 18B694 0028B514 6600023C */   lui       $v0, %hi(D_0065C2D0)
-    /* 18B698 0028B518 D0C24224 */  addiu      $v0, $v0, %lo(D_0065C2D0)
+    /* 18B694 0028B514 6600023C */   lui       $v0, %hi(__vt__15CClumpModelInfo)
+    /* 18B698 0028B518 D0C24224 */  addiu      $v0, $v0, %lo(__vt__15CClumpModelInfo)
     /* 18B69C 0028B51C 04000012 */  beqz       $s0, .L0028B530
     /* 18B6A0 0028B520 000002AE */   sw        $v0, 0x0($s0)
-    /* 18B6A4 0028B524 6600023C */  lui        $v0, %hi(D_0065C460)
-    /* 18B6A8 0028B528 60C44224 */  addiu      $v0, $v0, %lo(D_0065C460)
+    /* 18B6A4 0028B524 6600023C */  lui        $v0, %hi(__vt__14CBaseModelInfo)
+    /* 18B6A8 0028B528 60C44224 */  addiu      $v0, $v0, %lo(__vt__14CBaseModelInfo)
     /* 18B6AC 0028B52C 000002AE */  sw         $v0, 0x0($s0)
   .L0028B530:
     /* 18B6B0 0028B530 3C140500 */  dsll32     $v0, $a1, 16

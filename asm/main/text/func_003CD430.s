@@ -37,7 +37,7 @@ glabel func_003CD430
     /* 2CD610 003CD490 0800A28C */  lw         $v0, 0x8($a1)
     /* 2CD614 003CD494 5200A590 */  lbu        $a1, 0x52($a1)
     /* 2CD618 003CD498 0C004EC4 */  lwc1       $f14, 0xC($v0)
-    /* 2CD61C 003CD49C 4C3C0F0C */  jal        func_003CF130
+    /* 2CD61C 003CD49C 4C3C0F0C */  jal        ProcessEmissionInfo__15FxInfoManager_cFfffUcP14EmissionInfo_t
     /* 2CD620 003CD4A0 2C006424 */   addiu     $a0, $v1, 0x2C
     /* 2CD624 003CD4A4 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 2CD628 003CD4A8 C000A0AF */  sw         $zero, 0xC0($sp)
@@ -117,7 +117,7 @@ glabel func_003CD430
     /* 2CD74C 003CD5CC 00000000 */  nop
   .L003CD5D0:
     /* 2CD750 003CD5D0 0400848E */  lw         $a0, 0x4($s4)
-    /* 2CD754 003CD5D4 A8530F0C */  jal        func_003D4EA0
+    /* 2CD754 003CD5D4 A8530F0C */  jal        GetRWMatrix__10FxPrimBP_cFP11RwMatrixTag
     /* 2CD758 003CD5D8 7000A527 */   addiu     $a1, $sp, 0x70
     /* 2CD75C 003CD5DC 3001A427 */  addiu      $a0, $sp, 0x130
     /* 2CD760 003CD5E0 7000A527 */  addiu      $a1, $sp, 0x70

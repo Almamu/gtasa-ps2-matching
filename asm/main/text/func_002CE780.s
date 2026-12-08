@@ -166,7 +166,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEB54 002CE9D4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1CEB58 002CE9D8 03004014 */  bnez       $v0, .L002CE9E8
     /* 1CEB5C 002CE9DC 00000000 */   nop
-    /* 1CEB60 002CE9E0 4C060B0C */  jal        func_002C1930
+    /* 1CEB60 002CE9E0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CEB64 002CE9E4 00000000 */   nop
   .L002CE9E8:
     /* 1CEB68 002CE9E8 0000048E */  lw         $a0, 0x0($s0)
@@ -232,7 +232,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEC54 002CEAD4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1CEC58 002CEAD8 03004014 */  bnez       $v0, .L002CEAE8
     /* 1CEC5C 002CEADC 00000000 */   nop
-    /* 1CEC60 002CEAE0 4C060B0C */  jal        func_002C1930
+    /* 1CEC60 002CEAE0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CEC64 002CEAE4 00000000 */   nop
   .L002CEAE8:
     /* 1CEC68 002CEAE8 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -352,7 +352,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEE24 002CECA4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1CEE28 002CECA8 03004014 */  bnez       $v0, .L002CECB8
     /* 1CEE2C 002CECAC 00000000 */   nop
-    /* 1CEE30 002CECB0 4C060B0C */  jal        func_002C1930
+    /* 1CEE30 002CECB0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CEE34 002CECB4 00000000 */   nop
   .L002CECB8:
     /* 1CEE38 002CECB8 0000048E */  lw         $a0, 0x0($s0)
@@ -418,7 +418,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CEF24 002CEDA4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1CEF28 002CEDA8 03004014 */  bnez       $v0, .L002CEDB8
     /* 1CEF2C 002CEDAC 00000000 */   nop
-    /* 1CEF30 002CEDB0 4C060B0C */  jal        func_002C1930
+    /* 1CEF30 002CEDB0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CEF34 002CEDB4 00000000 */   nop
   .L002CEDB8:
     /* 1CEF38 002CEDB8 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -503,7 +503,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CF064 002CEEE4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1CF068 002CEEE8 03004014 */  bnez       $v0, .L002CEEF8
     /* 1CF06C 002CEEEC 00000000 */   nop
-    /* 1CF070 002CEEF0 4C060B0C */  jal        func_002C1930
+    /* 1CF070 002CEEF0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CF074 002CEEF4 00000000 */   nop
   .L002CEEF8:
     /* 1CF078 002CEEF8 0000048E */  lw         $a0, 0x0($s0)
@@ -569,7 +569,7 @@ glabel StreamPedsForInterior__10CStreamingFi
     /* 1CF164 002CEFE4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1CF168 002CEFE8 03004014 */  bnez       $v0, .L002CEFF8
     /* 1CF16C 002CEFEC 00000000 */   nop
-    /* 1CF170 002CEFF0 4C060B0C */  jal        func_002C1930
+    /* 1CF170 002CEFF0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CF174 002CEFF4 00000000 */   nop
   .L002CEFF8:
     /* 1CF178 002CEFF8 FFFF0224 */  addiu      $v0, $zero, -0x1

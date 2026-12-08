@@ -56,7 +56,7 @@ glabel func_004C37A0
     /* 3C39BC 004C383C 18008010 */  beqz       $a0, .L004C38A0
     /* 3C39C0 004C3840 00000000 */   nop
     /* 3C39C4 004C3844 00608044 */  mtc1       $zero, $f12
-    /* 3C39C8 004C3848 5C2A040C */  jal        func_0010A970
+    /* 3C39C8 004C3848 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 3C39CC 004C384C 00000000 */   nop
     /* 3C39D0 004C3850 1400028E */  lw         $v0, 0x14($s0)
     /* 3C39D4 004C3854 4C00053C */  lui        $a1, %hi(FinishAnimFallCB__15CTaskSimpleFallFP21CAnimBlendAssociationPv)
@@ -104,7 +104,7 @@ glabel func_004C37A0
     /* 3C3A78 004C38F8 04006214 */  bne        $v1, $v0, .L004C390C
     /* 3C3A7C 004C38FC 00000000 */   nop
     /* 3C3A80 004C3900 B0838CC7 */  lwc1       $f12, %gp_rel(D_006635A0)($gp)
-    /* 3C3A84 004C3904 5C2A040C */  jal        func_0010A970
+    /* 3C3A84 004C3904 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 3C3A88 004C3908 1400048E */   lw        $a0, 0x14($s0)
   .L004C390C:
     /* 3C3A8C 004C390C 01000224 */  addiu      $v0, $zero, 0x1

@@ -22,7 +22,7 @@ glabel func_003AB030
     /* 2AB1D0 003AB050 25030392 */  lbu        $v1, 0x325($s0)
     /* 2AB1D4 003AB054 04006010 */  beqz       $v1, .L003AB068
     /* 2AB1D8 003AB058 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2AB1DC 003AB05C F8B90E0C */  jal        func_003AE7E0
+    /* 2AB1DC 003AB05C F8B90E0C */  jal        Remove__5CRopeFv
     /* 2AB1E0 003AB060 00000000 */   nop
     /* 2AB1E4 003AB064 00000000 */  nop
   .L003AB068:

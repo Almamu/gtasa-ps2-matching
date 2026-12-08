@@ -14,7 +14,7 @@ glabel func_004B17D0
     /* 3B1954 004B17D4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3B1958 004B17D8 0000B07F */  sq         $s0, 0x0($sp)
     /* 3B195C 004B17DC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3B1960 004B17E0 A4F20F0C */  jal        func_003FCA90
+    /* 3B1960 004B17E0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B1964 004B17E4 18000424 */   addiu     $a0, $zero, 0x18
     /* 3B1968 004B17E8 04004010 */  beqz       $v0, .L004B17FC
     /* 3B196C 004B17EC 00000000 */   nop

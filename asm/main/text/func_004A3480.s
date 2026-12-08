@@ -505,7 +505,7 @@ glabel func_004A3480
     /* 3A3D5C 004A3BDC 00000000 */  nop
   .L004A3BE0:
     /* 3A3D60 004A3BE0 0000A3AE */  sw         $v1, 0x0($s5)
-    /* 3A3D64 004A3BE4 AC13828F */  lw         $v0, %gp_rel(D_0066C59C)($gp)
+    /* 3A3D64 004A3BE4 AC13828F */  lw         $v0, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 3A3D68 004A3BE8 2110C202 */  addu       $v0, $s6, $v0
     /* 3A3D6C 004A3BEC 000055AC */  sw         $s5, 0x0($v0)
   .L004A3BF0:

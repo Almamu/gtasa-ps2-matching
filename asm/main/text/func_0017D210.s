@@ -36,7 +36,7 @@ glabel func_0017D210
     /* 7D3EC 0017D26C 00000000 */   nop
   .L0017D270:
     /* 7D3F0 0017D270 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 7D3F4 0017D274 5889050C */  jal        func_00162560
+    /* 7D3F4 0017D274 5889050C */  jal        GetPanelStatus__14CDamageManagerCFi
     /* 7D3F8 0017D278 06000524 */   addiu     $a1, $zero, 0x6
     /* 7D3FC 0017D27C 03004010 */  beqz       $v0, .L0017D28C
     /* 7D400 0017D280 00000000 */   nop
@@ -100,7 +100,7 @@ glabel func_0017D210
   .L0017D35C:
     /* 7D4DC 0017D35C E000A427 */  addiu      $a0, $sp, 0xE0
     /* 7D4E0 0017D360 2D284002 */  daddu      $a1, $s2, $zero
-    /* 7D4E4 0017D364 C440040C */  jal        func_00110310
+    /* 7D4E4 0017D364 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 7D4E8 0017D368 0001A627 */   addiu     $a2, $sp, 0x100
     /* 7D4EC 0017D36C 7000013C */  lui        $at, %hi(D_006FE644)
     /* 7D4F0 0017D370 44E6228C */  lw         $v0, %lo(D_006FE644)($at)

@@ -10,14 +10,14 @@
 nonmatching func_0056D440, 0x58
 
 glabel func_0056D440
-    /* 46D5C0 0056D440 6600063C */  lui        $a2, %hi(D_00663050)
+    /* 46D5C0 0056D440 6600063C */  lui        $a2, %hi(__vt__14CAEAudioEntity)
     /* 46D5C4 0056D444 6600023C */  lui        $v0, %hi(D_00663030)
-    /* 46D5C8 0056D448 5030C624 */  addiu      $a2, $a2, %lo(D_00663050)
-    /* 46D5CC 0056D44C 6600053C */  lui        $a1, %hi(D_00663020)
+    /* 46D5C8 0056D448 5030C624 */  addiu      $a2, $a2, %lo(__vt__14CAEAudioEntity)
+    /* 46D5CC 0056D44C 6600053C */  lui        $a1, %hi(__vt__22CAETwinLoopSoundEntity)
     /* 46D5D0 0056D450 000086AC */  sw         $a2, 0x0($a0)
     /* 46D5D4 0056D454 30304224 */  addiu      $v0, $v0, %lo(D_00663030)
     /* 46D5D8 0056D458 100080AC */  sw         $zero, 0x10($a0)
-    /* 46D5DC 0056D45C 2030A524 */  addiu      $a1, $a1, %lo(D_00663020)
+    /* 46D5DC 0056D45C 2030A524 */  addiu      $a1, $a1, %lo(__vt__22CAETwinLoopSoundEntity)
     /* 46D5E0 0056D460 000082AC */  sw         $v0, 0x0($a0)
     /* 46D5E4 0056D464 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 46D5E8 0056D468 8C0186AC */  sw         $a2, 0x18C($a0)

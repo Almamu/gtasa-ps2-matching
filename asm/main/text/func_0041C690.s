@@ -30,7 +30,7 @@ glabel func_0041C690
     /* 31C854 0041C6D4 1000BFDF */   ld        $ra, 0x10($sp)
     /* 31C858 0041C6D8 10000424 */  addiu      $a0, $zero, 0x10
   .L0041C6DC:
-    /* 31C85C 0041C6DC A4F20F0C */  jal        func_003FCA90
+    /* 31C85C 0041C6DC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31C860 0041C6E0 00000000 */   nop
     /* 31C864 0041C6E4 19004010 */  beqz       $v0, .L0041C74C
     /* 31C868 0041C6E8 00000000 */   nop
@@ -41,19 +41,19 @@ glabel func_0041C690
     /* 31C87C 0041C6FC 00000000 */   nop
     /* 31C880 0041C700 20000424 */  addiu      $a0, $zero, 0x20
   .L0041C704:
-    /* 31C884 0041C704 A4F20F0C */  jal        func_003FCA90
+    /* 31C884 0041C704 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31C888 0041C708 00000000 */   nop
     /* 31C88C 0041C70C 0F004010 */  beqz       $v0, .L0041C74C
     /* 31C890 0041C710 00000000 */   nop
     /* 31C894 0041C714 0C00058E */  lw         $a1, 0xC($s0)
     /* 31C898 0041C718 10000692 */  lbu        $a2, 0x10($s0)
-    /* 31C89C 0041C71C 806E100C */  jal        func_0041BA00
+    /* 31C89C 0041C71C 806E100C */  jal        __ct__18CTaskSimpleSitIdleFiUc
     /* 31C8A0 0041C720 2D204000 */   daddu     $a0, $v0, $zero
     /* 31C8A4 0041C724 09000010 */  b          .L0041C74C
     /* 31C8A8 0041C728 00000000 */   nop
     /* 31C8AC 0041C72C 10000424 */  addiu      $a0, $zero, 0x10
   .L0041C730:
-    /* 31C8B0 0041C730 A4F20F0C */  jal        func_003FCA90
+    /* 31C8B0 0041C730 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31C8B4 0041C734 00000000 */   nop
     /* 31C8B8 0041C738 04004010 */  beqz       $v0, .L0041C74C
     /* 31C8BC 0041C73C 00000000 */   nop

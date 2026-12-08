@@ -40,7 +40,7 @@ glabel func_003ECD30
     /* 2ECF14 003ECD94 2D300002 */  daddu      $a2, $s0, $zero
     /* 2ECF18 003ECD98 2D204000 */  daddu      $a0, $v0, $zero
     /* 2ECF1C 003ECD9C 0B000524 */  addiu      $a1, $zero, 0xB
-    /* 2ECF20 003ECDA0 90F0090C */  jal        func_0027C240
+    /* 2ECF20 003ECDA0 90F0090C */  jal        RegisterCrime__7CWantedF10eCrimeTypeRC7CVectorib
     /* 2ECF24 003ECDA4 2D400000 */   daddu     $t0, $zero, $zero
     /* 2ECF28 003ECDA8 11000010 */  b          .L003ECDF0
     /* 2ECF2C 003ECDAC 00000000 */   nop
@@ -60,7 +60,7 @@ glabel func_003ECD30
     /* 2ECF58 003ECDD8 2D300002 */  daddu      $a2, $s0, $zero
     /* 2ECF5C 003ECDDC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2ECF60 003ECDE0 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 2ECF64 003ECDE4 90F0090C */  jal        func_0027C240
+    /* 2ECF64 003ECDE4 90F0090C */  jal        RegisterCrime__7CWantedF10eCrimeTypeRC7CVectorib
     /* 2ECF68 003ECDE8 2D400000 */   daddu     $t0, $zero, $zero
     /* 2ECF6C 003ECDEC 00000000 */  nop
   .L003ECDF0:

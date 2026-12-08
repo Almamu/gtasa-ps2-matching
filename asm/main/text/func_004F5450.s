@@ -33,7 +33,7 @@ glabel func_004F5450
     /* 3F5618 004F5498 F3FF4014 */  bnez       $v0, .L004F5468
     /* 3F561C 004F549C 04006324 */   addiu     $v1, $v1, 0x4
   .L004F54A0:
-    /* 3F5620 004F54A0 88D51308 */  j          func_004F5620
+    /* 3F5620 004F54A0 88D51308 */  j          FillUpHoles__8CPedListFv
     /* 3F5624 004F54A4 00000000 */   nop
 endlabel func_004F5450
     /* 3F5628 004F54A8 00000000 */  nop

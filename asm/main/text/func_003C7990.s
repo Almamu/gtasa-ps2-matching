@@ -105,7 +105,7 @@ glabel LoadCollisionFile__11CFileLoaderFPUcUiUc
     /* 2C7C64 003C7AE4 21105300 */  addu       $v0, $v0, $s3
   .L003C7AE8:
     /* 2C7C68 003C7AE8 24004684 */  lh         $a2, 0x24($v0)
-    /* 2C7C6C 003C7AEC 5C2E0A0C */  jal        func_0028B970
+    /* 2C7C6C 003C7AEC 5C2E0A0C */  jal        GetModelInfo__10CModelInfoFPCcii
     /* 2C7C70 003C7AF0 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 2C7C74 003C7AF4 2D804000 */  daddu      $s0, $v0, $zero
   .L003C7AF8:

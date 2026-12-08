@@ -75,7 +75,7 @@ glabel func_0088E990
     /* 1100 0088EA80 2D280000 */   daddu     $a1, $zero, $zero
     /* 1104 0088EA84 8900043C */  lui        $a0, %hi(D_00893B40)
     /* 1108 0088EA88 20008527 */  addiu      $a1, $gp, %gp_rel(D_0066B210)
-    /* 110C 0088EA8C 84CC080C */  jal        func_00233210
+    /* 110C 0088EA8C 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 1110 0088EA90 403B8424 */   addiu     $a0, $a0, %lo(D_00893B40)
     /* 1114 0088EA94 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1118 0088EA98 2D804000 */  daddu      $s0, $v0, $zero
@@ -98,10 +98,10 @@ glabel func_0088E990
     /* 115C 0088EADC 2D300000 */  daddu      $a2, $zero, $zero
     /* 1160 0088EAE0 ACCC080C */  jal        func_002332B0
     /* 1164 0088EAE4 C02A0200 */   sll       $a1, $v0, 11
-    /* 1168 0088EAE8 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1168 0088EAE8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 116C 0088EAEC 2D280002 */  daddu      $a1, $s0, $zero
     /* 1170 0088EAF0 B049220C */  jal        func_008926C0
-    /* 1174 0088EAF4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1174 0088EAF4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1178 0088EAF8 441D0B0C */  jal        func_002C7510
     /* 117C 0088EAFC 00000000 */   nop
     /* 1180 0088EB00 01000224 */  addiu      $v0, $zero, 0x1
@@ -112,7 +112,7 @@ glabel func_0088E990
     /* 1190 0088EB10 041B80A3 */  sb         $zero, 0x1B04($gp) /* Failed to symbolize address 0x0066CCF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1194 0088EB14 00000000 */  nop
   .L0088EB18:
-    /* 1198 0088EB18 DCCC080C */  jal        func_00233370
+    /* 1198 0088EB18 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 119C 0088EB1C 2D200002 */   daddu     $a0, $s0, $zero
     /* 11A0 0088EB20 02000224 */  addiu      $v0, $zero, 0x2
     /* 11A4 0088EB24 FFFF0424 */  addiu      $a0, $zero, -0x1

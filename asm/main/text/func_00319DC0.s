@@ -79,7 +79,7 @@ glabel func_00319DC0
     /* 21A030 00319EB0 E0050426 */  addiu      $a0, $s0, 0x5E0
   .L00319EB4:
     /* 21A034 00319EB4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 21A038 00319EB8 6089050C */  jal        func_00162580
+    /* 21A038 00319EB8 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 21A03C 00319EBC 02000624 */   addiu     $a2, $zero, 0x2
     /* 21A040 00319EC0 01003126 */  addiu      $s1, $s1, 0x1
     /* 21A044 00319EC4 0400222A */  slti       $v0, $s1, 0x4

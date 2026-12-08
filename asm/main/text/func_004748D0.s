@@ -64,7 +64,7 @@ glabel func_004748D0
     /* 374B08 00474988 000041C4 */  lwc1       $f1, 0x0($v0)
     /* 374B0C 0047498C 0000A0C4 */  lwc1       $f0, 0x0($a1)
     /* 374B10 00474990 011D0246 */  sub.s      $f20, $f3, $f2
-    /* 374B14 00474994 A4F20F0C */  jal        func_003FCA90
+    /* 374B14 00474994 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 374B18 00474998 410D0046 */   sub.s     $f21, $f1, $f0
     /* 374B1C 0047499C 2D804000 */  daddu      $s0, $v0, $zero
     /* 374B20 004749A0 71000012 */  beqz       $s0, .L00474B68
@@ -76,7 +76,7 @@ glabel func_004748D0
     /* 374B38 004749B8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 374B3C 004749BC 00688244 */  mtc1       $v0, $f13
     /* 374B40 004749C0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 374B44 004749C4 C040110C */  jal        func_00450300
+    /* 374B44 004749C4 C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 374B48 004749C8 06030046 */   mov.s     $f12, $f0
     /* 374B4C 004749CC 2D804000 */  daddu      $s0, $v0, $zero
     /* 374B50 004749D0 65000010 */  b          .L00474B68
@@ -134,7 +134,7 @@ glabel func_004748D0
   .L00474A84:
     /* 374C04 00474A84 4C000424 */  addiu      $a0, $zero, 0x4C
   .L00474A88:
-    /* 374C08 00474A88 A4F20F0C */  jal        func_003FCA90
+    /* 374C08 00474A88 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 374C0C 00474A8C 00000000 */   nop
     /* 374C10 00474A90 0A004010 */  beqz       $v0, .L00474ABC
     /* 374C14 00474A94 00000000 */   nop
@@ -145,7 +145,7 @@ glabel func_004748D0
     /* 374C28 00474AA8 10004626 */  addiu      $a2, $s2, 0x10
     /* 374C2C 00474AAC 06000724 */  addiu      $a3, $zero, 0x6
     /* 374C30 00474AB0 01000824 */  addiu      $t0, $zero, 0x1
-    /* 374C34 00474AB4 40D0110C */  jal        func_00474100
+    /* 374C34 00474AB4 40D0110C */  jal        __ct__23CTaskSimplePickUpEntityFP7CEntityPC7CVectorUcUc11AnimationId12AssocGroupIdf
     /* 374C38 00474AB8 3D010924 */   addiu     $t1, $zero, 0x13D
   .L00474ABC:
     /* 374C3C 00474ABC 1C0042C6 */  lwc1       $f2, 0x1C($s2)
@@ -172,7 +172,7 @@ glabel func_004748D0
     /* 374C8C 00474B0C 04004424 */   addiu     $a0, $v0, 0x4
     /* 374C90 00474B10 13004014 */  bnez       $v0, .L00474B60
     /* 374C94 00474B14 00000000 */   nop
-    /* 374C98 00474B18 A4F20F0C */  jal        func_003FCA90
+    /* 374C98 00474B18 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 374C9C 00474B1C 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 374CA0 00474B20 0A004010 */  beqz       $v0, .L00474B4C
     /* 374CA4 00474B24 00000000 */   nop
@@ -183,13 +183,13 @@ glabel func_004748D0
     /* 374CB8 00474B38 01000824 */  addiu      $t0, $zero, 0x1
     /* 374CBC 00474B3C 3E010924 */  addiu      $t1, $zero, 0x13E
     /* 374CC0 00474B40 51000A24 */  addiu      $t2, $zero, 0x51
-    /* 374CC4 00474B44 E0C9110C */  jal        func_00472780
+    /* 374CC4 00474B44 E0C9110C */  jal        __ct__21CTaskSimpleHoldEntityFP7CEntityPC7CVectorUcUc11AnimationId12AssocGroupIdb
     /* 374CC8 00474B48 2D580000 */   daddu     $t3, $zero, $zero
   .L00474B4C:
     /* 374CCC 00474B4C B404238E */  lw         $v1, 0x4B4($s1)
     /* 374CD0 00474B50 2D284000 */  daddu      $a1, $v0, $zero
     /* 374CD4 00474B54 04000624 */  addiu      $a2, $zero, 0x4
-    /* 374CD8 00474B58 8C7F110C */  jal        func_0045FE30
+    /* 374CD8 00474B58 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 374CDC 00474B5C 04006424 */   addiu     $a0, $v1, 0x4
   .L00474B60:
     /* 374CE0 00474B60 02000010 */  b          .L00474B6C

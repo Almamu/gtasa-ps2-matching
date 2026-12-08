@@ -48,7 +48,7 @@ glabel SetRadarMarkerState__6CRadarFiUc
     /* 16D234 0026D0B4 21104500 */  addu       $v0, $v0, $a1
     /* 16D238 0026D0B8 0000458C */  lw         $a1, 0x0($v0)
     /* 16D23C 0026D0BC ECFE070C */  jal        func_001FFBB0
-    /* 16D240 0026D0C0 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 16D240 0026D0C0 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 16D244 0026D0C4 07000010 */  b          .L0026D0E4
     /* 16D248 0026D0C8 00000000 */   nop
   .L0026D0CC:

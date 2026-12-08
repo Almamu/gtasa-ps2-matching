@@ -42,7 +42,7 @@ glabel func_00890280
     /* 2974 008902F4 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* 2978 008902F8 80180300 */  sll        $v1, $v1, 2
     /* 297C 008902FC 21104300 */  addu       $v0, $v0, $v1
-    /* 2980 00890300 A02F0A0C */  jal        func_0028BE80
+    /* 2980 00890300 A02F0A0C */  jal        Get2dEffectStore__10CModelInfoFv
     /* 2984 00890304 0000508C */   lw        $s0, 0x0($v0)
     /* 2988 00890308 0000438C */  lw         $v1, 0x0($v0)
     /* 298C 0089030C 2D200002 */  daddu      $a0, $s0, $zero
@@ -51,7 +51,7 @@ glabel func_00890280
     /* 2998 00890318 000045AC */  sw         $a1, 0x0($v0)
     /* 299C 0089031C 21104300 */  addu       $v0, $v0, $v1
     /* 29A0 00890320 04005024 */  addiu      $s0, $v0, 0x4
-    /* 29A4 00890324 DC410A0C */  jal        func_00290770
+    /* 29A4 00890324 DC410A0C */  jal        Add2dEffect__14CBaseModelInfoFP9C2dEffect
     /* 29A8 00890328 2D280002 */   daddu     $a1, $s0, $zero
     /* 29AC 0089032C 5404A0C7 */  lwc1       $f0, 0x454($sp)
     /* 29B0 00890330 000000E6 */  swc1       $f0, 0x0($s0)

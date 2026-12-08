@@ -16,7 +16,7 @@ glabel func_003E7740
     /* 2E78CC 003E774C 1000B17F */  sq         $s1, 0x10($sp)
     /* 2E78D0 003E7750 0000B07F */  sq         $s0, 0x0($sp)
     /* 2E78D4 003E7754 2D888000 */  daddu      $s1, $a0, $zero
-    /* 2E78D8 003E7758 A89D0F0C */  jal        func_003E76A0
+    /* 2E78D8 003E7758 A89D0F0C */  jal        AffectsPed__21CEventAcquaintancePedCFP4CPed
     /* 2E78DC 003E775C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 2E78E0 003E7760 FF004230 */  andi       $v0, $v0, 0xFF
     /* 2E78E4 003E7764 03004014 */  bnez       $v0, .L003E7774

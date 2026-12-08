@@ -42,11 +42,11 @@ glabel func_001A5CD0
     /* A5EC0 001A5D40 54004010 */  beqz       $v0, .L001A5E94
     /* A5EC4 001A5D44 8500043C */   lui       $a0, %hi(D_0084A938)
     /* A5EC8 001A5D48 2D282002 */  daddu      $a1, $s1, $zero
-    /* A5ECC 001A5D4C 743A120C */  jal        func_0048E9D0
+    /* A5ECC 001A5D4C 743A120C */  jal        IsMember__19CPedGroupMembershipCFPC4CPed
     /* A5ED0 001A5D50 38A98424 */   addiu     $a0, $a0, %lo(D_0084A938)
     /* A5ED4 001A5D54 4F004014 */  bnez       $v0, .L001A5E94
     /* A5ED8 001A5D58 2D202002 */   daddu     $a0, $s1, $zero
-    /* A5EDC 001A5D5C 40C5080C */  jal        func_00231500
+    /* A5EDC 001A5D5C 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* A5EE0 001A5D60 00000000 */   nop
     /* A5EE4 001A5D64 47004010 */  beqz       $v0, .L001A5E84
     /* A5EE8 001A5D68 00000000 */   nop
@@ -71,7 +71,7 @@ glabel func_001A5CD0
     /* A5F30 001A5DB0 00000000 */   nop
     /* A5F34 001A5DB4 B404228E */  lw         $v0, 0x4B4($s1)
     /* A5F38 001A5DB8 20000524 */  addiu      $a1, $zero, 0x20
-    /* A5F3C 001A5DBC 2CB70F0C */  jal        func_003EDCB0
+    /* A5F3C 001A5DBC 2CB70F0C */  jal        GetEventOfType__11CEventGroupCFi
     /* A5F40 001A5DC0 68004424 */   addiu     $a0, $v0, 0x68
     /* A5F44 001A5DC4 0C004010 */  beqz       $v0, .L001A5DF8
     /* A5F48 001A5DC8 00000000 */   nop
@@ -89,7 +89,7 @@ glabel func_001A5CD0
   .L001A5DF8:
     /* A5F78 001A5DF8 26000016 */  bnez       $s0, .L001A5E94
     /* A5F7C 001A5DFC 40000424 */   addiu     $a0, $zero, 0x40
-    /* A5F80 001A5E00 A4F20F0C */  jal        func_003FCA90
+    /* A5F80 001A5E00 A4F20F0C */  jal        __nw__5CTaskFUi
     /* A5F84 001A5E04 00000000 */   nop
     /* A5F88 001A5E08 0E004010 */  beqz       $v0, .L001A5E44
     /* A5F8C 001A5E0C 04000324 */   addiu     $v1, $zero, 0x4
@@ -103,7 +103,7 @@ glabel func_001A5CD0
     /* A5FAC 001A5E2C 2D300000 */  daddu      $a2, $zero, $zero
     /* A5FB0 001A5E30 6500013C */  lui        $at, %hi(D_00651EA8)
     /* A5FB4 001A5E34 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* A5FB8 001A5E38 38BD130C */  jal        func_004EF4E0
+    /* A5FB8 001A5E38 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* A5FBC 001A5E3C A0864734 */   ori       $a3, $v0, (0x186A0 & 0xFFFF)
     /* A5FC0 001A5E40 04000324 */  addiu      $v1, $zero, 0x4
   .L001A5E44:
@@ -111,15 +111,15 @@ glabel func_001A5CD0
     /* A5FC8 001A5E48 300043AC */  sw         $v1, 0x30($v0)
     /* A5FCC 001A5E4C 2D304000 */  daddu      $a2, $v0, $zero
     /* A5FD0 001A5E50 03000524 */  addiu      $a1, $zero, 0x3
-    /* A5FD4 001A5E54 34A40F0C */  jal        func_003E90D0
+    /* A5FD4 001A5E54 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* A5FD8 001A5E58 2D380000 */   daddu     $a3, $zero, $zero
     /* A5FDC 001A5E5C B404228E */  lw         $v0, 0x4B4($s1)
     /* A5FE0 001A5E60 A000A527 */  addiu      $a1, $sp, 0xA0
     /* A5FE4 001A5E64 2D300000 */  daddu      $a2, $zero, $zero
-    /* A5FE8 001A5E68 2CB60F0C */  jal        func_003ED8B0
+    /* A5FE8 001A5E68 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* A5FEC 001A5E6C 68004424 */   addiu     $a0, $v0, 0x68
     /* A5FF0 001A5E70 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* A5FF4 001A5E74 50A40F0C */  jal        func_003E9140
+    /* A5FF4 001A5E74 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* A5FF8 001A5E78 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* A5FFC 001A5E7C 06000010 */  b          .L001A5E98
     /* A6000 001A5E80 01005226 */   addiu     $s2, $s2, 0x1
@@ -194,7 +194,7 @@ glabel func_001A5CD0
     /* A60EC 001A5F6C 040081E4 */  swc1       $f1, 0x4($a0)
     /* A60F0 001A5F70 080080E4 */  swc1       $f0, 0x8($a0)
     /* A60F4 001A5F74 0000A0FF */  sd         $zero, 0x0($sp)
-    /* A60F8 001A5F78 E0110A0C */  jal        func_00284780
+    /* A60F8 001A5F78 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* A60FC 001A5F7C 0800A0FF */   sd        $zero, 0x8($sp)
     /* A6100 001A5F80 60000010 */  b          .L001A6104
     /* A6104 001A5F84 2D900000 */   daddu     $s2, $zero, $zero

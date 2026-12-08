@@ -93,11 +93,11 @@ glabel func_00265D60
     /* 166020 00265EA0 340082A0 */  sb         $v0, 0x34($a0)
     /* 166024 00265EA4 8A008AA0 */  sb         $t2, 0x8A($a0)
     /* 166028 00265EA8 890080A0 */  sb         $zero, 0x89($a0)
-    /* 16602C 00265EAC 44630B0C */  jal        func_002D8D10
+    /* 16602C 00265EAC 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 166030 00265EB0 07000424 */   addiu     $a0, $zero, 0x7
     /* 166034 00265EB4 180000E6 */  swc1       $f0, 0x18($s0)
     /* 166038 00265EB8 08000424 */  addiu      $a0, $zero, 0x8
-    /* 16603C 00265EBC 44630B0C */  jal        func_002D8D10
+    /* 16603C 00265EBC 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 166040 00265EC0 1C0000AE */   sw        $zero, 0x1C($s0)
     /* 166044 00265EC4 440000E6 */  swc1       $f0, 0x44($s0)
     /* 166048 00265EC8 01000330 */  andi       $v1, $zero, 0x1

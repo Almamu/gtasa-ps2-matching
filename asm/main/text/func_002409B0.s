@@ -110,7 +110,7 @@ glabel func_002409B0
     /* 140CB0 00240B30 2D480000 */  daddu      $t1, $zero, $zero
     /* 140CB4 00240B34 2D500000 */  daddu      $t2, $zero, $zero
     /* 140CB8 00240B38 2D580000 */  daddu      $t3, $zero, $zero
-    /* 140CBC 00240B3C D8BA140C */  jal        func_0052EB60
+    /* 140CBC 00240B3C D8BA140C */  jal        InsertMenu__11CMenuSystemFUcUcPcPcPcPcPcPcPcPcPcPcPcPcPc
     /* 140CC0 00240B40 3000A0FF */   sd        $zero, 0x30($sp)
     /* 140CC4 00240B44 7E000010 */  b          .L00240D40
     /* 140CC8 00240B48 FF003532 */   andi      $s5, $s1, 0xFF

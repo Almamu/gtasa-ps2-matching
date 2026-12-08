@@ -24,7 +24,7 @@ glabel func_0030B430
     /* 20B5DC 0030B45C 02000324 */  addiu      $v1, $zero, 0x2
     /* 20B5E0 0030B460 F500C314 */  bne        $a2, $v1, .L0030B838
     /* 20B5E4 0030B464 00000000 */   nop
-    /* 20B5E8 0030B468 6843060C */  jal        func_00190DA0
+    /* 20B5E8 0030B468 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* 20B5EC 0030B46C 00000000 */   nop
     /* 20B5F0 0030B470 B0042392 */  lbu        $v1, 0x4B0($s1)
     /* 20B5F4 0030B474 FC1E0300 */  dsll32     $v1, $v1, 27
@@ -99,7 +99,7 @@ glabel func_0030B430
     /* 20B6F8 0030B578 00000000 */   nop
     /* 20B6FC 0030B57C 00000000 */  nop
   .L0030B580:
-    /* 20B700 0030B580 8082070C */  jal        func_001E0A00
+    /* 20B700 0030B580 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* 20B704 0030B584 00000000 */   nop
     /* 20B708 0030B588 CC05238E */  lw         $v1, 0x5CC($s1)
     /* 20B70C 0030B58C 39000224 */  addiu      $v0, $zero, 0x39
@@ -143,7 +143,7 @@ glabel func_0030B430
     /* 20B79C 0030B61C B404228E */  lw         $v0, 0x4B4($s1)
     /* 20B7A0 0030B620 20000524 */  addiu      $a1, $zero, 0x20
     /* 20B7A4 0030B624 2D800000 */  daddu      $s0, $zero, $zero
-    /* 20B7A8 0030B628 2CB70F0C */  jal        func_003EDCB0
+    /* 20B7A8 0030B628 2CB70F0C */  jal        GetEventOfType__11CEventGroupCFi
     /* 20B7AC 0030B62C 68004424 */   addiu     $a0, $v0, 0x68
     /* 20B7B0 0030B630 0D004010 */  beqz       $v0, .L0030B668
     /* 20B7B4 0030B634 00000000 */   nop
@@ -177,31 +177,31 @@ glabel func_0030B430
   .L0030B6A0:
     /* 20B820 0030B6A0 61000016 */  bnez       $s0, .L0030B828
     /* 20B824 0030B6A4 40000424 */   addiu     $a0, $zero, 0x40
-    /* 20B828 0030B6A8 A4F20F0C */  jal        func_003FCA90
+    /* 20B828 0030B6A8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 20B82C 0030B6AC 00000000 */   nop
     /* 20B830 0030B6B0 2D804000 */  daddu      $s0, $v0, $zero
     /* 20B834 0030B6B4 04000012 */  beqz       $s0, .L0030B6C8
     /* 20B838 0030B6B8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 20B83C 0030B6BC 307C100C */  jal        func_0041F0C0
+    /* 20B83C 0030B6BC 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 20B840 0030B6C0 00000000 */   nop
     /* 20B844 0030B6C4 2D804000 */  daddu      $s0, $v0, $zero
   .L0030B6C8:
-    /* 20B848 0030B6C8 A4F20F0C */  jal        func_003FCA90
+    /* 20B848 0030B6C8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 20B84C 0030B6CC 14000424 */   addiu     $a0, $zero, 0x14
     /* 20B850 0030B6D0 0B004010 */  beqz       $v0, .L0030B700
     /* 20B854 0030B6D4 2D904000 */   daddu     $s2, $v0, $zero
-    /* 20B858 0030B6D8 D4F20F0C */  jal        func_003FCB50
+    /* 20B858 0030B6D8 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 20B85C 0030B6DC 2D204002 */   daddu     $a0, $s2, $zero
-    /* 20B860 0030B6E0 6600033C */  lui        $v1, %hi(D_0065FFD0)
+    /* 20B860 0030B6E0 6600033C */  lui        $v1, %hi(__vt__23CTaskComplexLeaveAnyCar)
     /* 20B864 0030B6E4 01000224 */  addiu      $v0, $zero, 0x1
-    /* 20B868 0030B6E8 D0FF6324 */  addiu      $v1, $v1, %lo(D_0065FFD0)
+    /* 20B868 0030B6E8 D0FF6324 */  addiu      $v1, $v1, %lo(__vt__23CTaskComplexLeaveAnyCar)
     /* 20B86C 0030B6EC 000043AE */  sw         $v1, 0x0($s2)
     /* 20B870 0030B6F0 0C0040AE */  sw         $zero, 0xC($s2)
     /* 20B874 0030B6F4 100042A2 */  sb         $v0, 0x10($s2)
     /* 20B878 0030B6F8 110040A2 */  sb         $zero, 0x11($s2)
     /* 20B87C 0030B6FC 00000000 */  nop
   .L0030B700:
-    /* 20B880 0030B700 2457110C */  jal        func_00455C90
+    /* 20B880 0030B700 2457110C */  jal        GetWanderTaskByPedType__18CTaskComplexWanderFRC4CPed
     /* 20B884 0030B704 2D202002 */   daddu     $a0, $s1, $zero
     /* 20B888 0030B708 2D984000 */  daddu      $s3, $v0, $zero
     /* 20B88C 0030B70C 2D284002 */  daddu      $a1, $s2, $zero
@@ -213,15 +213,15 @@ glabel func_0030B430
     /* 20B8A4 0030B724 2D300002 */  daddu      $a2, $s0, $zero
     /* 20B8A8 0030B728 7000A427 */  addiu      $a0, $sp, 0x70
     /* 20B8AC 0030B72C 03000524 */  addiu      $a1, $zero, 0x3
-    /* 20B8B0 0030B730 34A40F0C */  jal        func_003E90D0
+    /* 20B8B0 0030B730 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 20B8B4 0030B734 2D380000 */   daddu     $a3, $zero, $zero
     /* 20B8B8 0030B738 B404228E */  lw         $v0, 0x4B4($s1)
     /* 20B8BC 0030B73C 7000A527 */  addiu      $a1, $sp, 0x70
     /* 20B8C0 0030B740 2D300000 */  daddu      $a2, $zero, $zero
-    /* 20B8C4 0030B744 2CB60F0C */  jal        func_003ED8B0
+    /* 20B8C4 0030B744 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 20B8C8 0030B748 68004424 */   addiu     $a0, $v0, 0x68
     /* 20B8CC 0030B74C 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 20B8D0 0030B750 50A40F0C */  jal        func_003E9140
+    /* 20B8D0 0030B750 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 20B8D4 0030B754 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 20B8D8 0030B758 33000010 */  b          .L0030B828
     /* 20B8DC 0030B75C 00000000 */   nop
@@ -229,7 +229,7 @@ glabel func_0030B430
     /* 20B8E0 0030B760 B404228E */  lw         $v0, 0x4B4($s1)
     /* 20B8E4 0030B764 20000524 */  addiu      $a1, $zero, 0x20
     /* 20B8E8 0030B768 2D800000 */  daddu      $s0, $zero, $zero
-    /* 20B8EC 0030B76C 2CB70F0C */  jal        func_003EDCB0
+    /* 20B8EC 0030B76C 2CB70F0C */  jal        GetEventOfType__11CEventGroupCFi
     /* 20B8F0 0030B770 68004424 */   addiu     $a0, $v0, 0x68
     /* 20B8F4 0030B774 0C004010 */  beqz       $v0, .L0030B7A8
     /* 20B8F8 0030B778 00000000 */   nop
@@ -262,20 +262,20 @@ glabel func_0030B430
   .L0030B7E0:
     /* 20B960 0030B7E0 11000016 */  bnez       $s0, .L0030B828
     /* 20B964 0030B7E4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 20B968 0030B7E8 2457110C */  jal        func_00455C90
+    /* 20B968 0030B7E8 2457110C */  jal        GetWanderTaskByPedType__18CTaskComplexWanderFRC4CPed
     /* 20B96C 0030B7EC 00000000 */   nop
     /* 20B970 0030B7F0 2D304000 */  daddu      $a2, $v0, $zero
     /* 20B974 0030B7F4 5000A427 */  addiu      $a0, $sp, 0x50
     /* 20B978 0030B7F8 03000524 */  addiu      $a1, $zero, 0x3
-    /* 20B97C 0030B7FC 34A40F0C */  jal        func_003E90D0
+    /* 20B97C 0030B7FC 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 20B980 0030B800 2D380000 */   daddu     $a3, $zero, $zero
     /* 20B984 0030B804 B404228E */  lw         $v0, 0x4B4($s1)
     /* 20B988 0030B808 5000A527 */  addiu      $a1, $sp, 0x50
     /* 20B98C 0030B80C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 20B990 0030B810 2CB60F0C */  jal        func_003ED8B0
+    /* 20B990 0030B810 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 20B994 0030B814 68004424 */   addiu     $a0, $v0, 0x68
     /* 20B998 0030B818 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 20B99C 0030B81C 50A40F0C */  jal        func_003E9140
+    /* 20B99C 0030B81C 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 20B9A0 0030B820 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 20B9A4 0030B824 00000000 */  nop
   .L0030B828:

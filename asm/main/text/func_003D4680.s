@@ -83,7 +83,7 @@ glabel func_003D4680
     /* 2D4908 003D4788 2000458E */  lw         $a1, 0x20($s2)
     /* 2D490C 003D478C 6000A427 */  addiu      $a0, $sp, 0x60
     /* 2D4910 003D4790 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2D4914 003D4794 44E40C0C */  jal        func_00339110
+    /* 2D4914 003D4794 44E40C0C */  jal        RwV3dTransformPoints
     /* 2D4918 003D4798 8000A727 */   addiu     $a3, $sp, 0x80
     /* 2D491C 003D479C 2000428E */  lw         $v0, 0x20($s2)
     /* 2D4920 003D47A0 34006426 */  addiu      $a0, $s3, 0x34

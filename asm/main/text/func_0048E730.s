@@ -40,7 +40,7 @@ glabel func_0048E730
     /* 38E91C 0048E79C AA0402A2 */  sb         $v0, 0x4AA($s0)
   .L0048E7A0:
     /* 38E920 0048E7A0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 38E924 0048E7A4 743A120C */  jal        func_0048E9D0
+    /* 38E924 0048E7A4 743A120C */  jal        IsMember__19CPedGroupMembershipCFPC4CPed
     /* 38E928 0048E7A8 2D280002 */   daddu     $a1, $s0, $zero
     /* 38E92C 0048E7AC 42004014 */  bnez       $v0, .L0048E8B8
     /* 38E930 0048E7B0 FFFF0624 */   addiu     $a2, $zero, -0x1

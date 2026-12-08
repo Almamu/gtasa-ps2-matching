@@ -17,7 +17,7 @@ glabel StopSoundAndForget__8CAESoundFv
     /* 46A3F0 0056A270 0000B07F */  sq         $s0, 0x0($sp)
     /* 46A3F4 0056A274 2D300000 */  daddu      $a2, $zero, $zero
     /* 46A3F8 0056A278 2D808000 */  daddu      $s0, $a0, $zero
-    /* 46A3FC 0056A27C 5CA9150C */  jal        func_0056A570
+    /* 46A3FC 0056A27C 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 46A400 0056A280 680082A4 */   sh        $v0, 0x68($a0)
     /* 46A404 0056A284 040000AE */  sw         $zero, 0x4($s0)
     /* 46A408 0056A288 0800048E */  lw         $a0, 0x8($s0)

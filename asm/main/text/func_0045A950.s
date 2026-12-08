@@ -43,7 +43,7 @@ glabel func_0045A950
     /* 35AB48 0045A9C8 34000010 */  b          .L0045AA9C
     /* 35AB4C 0045A9CC 2D100002 */   daddu     $v0, $s0, $zero
   .L0045A9D0:
-    /* 35AB50 0045A9D0 606B110C */  jal        func_0045AD80
+    /* 35AB50 0045A9D0 606B110C */  jal        CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35AB54 0045A9D4 2D302002 */   daddu     $a2, $s1, $zero
     /* 35AB58 0045A9D8 2F000010 */  b          .L0045AA98
     /* 35AB5C 0045A9DC 2D804000 */   daddu     $s0, $v0, $zero
@@ -56,31 +56,31 @@ glabel func_0045A950
     /* 35AB74 0045A9F4 06004010 */  beqz       $v0, .L0045AA10
     /* 35AB78 0045A9F8 2D28C000 */   daddu     $a1, $a2, $zero
     /* 35AB7C 0045A9FC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 35AB80 0045AA00 606B110C */  jal        func_0045AD80
+    /* 35AB80 0045AA00 606B110C */  jal        CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35AB84 0045AA04 2D302002 */   daddu     $a2, $s1, $zero
     /* 35AB88 0045AA08 23000010 */  b          .L0045AA98
     /* 35AB8C 0045AA0C 2D804000 */   daddu     $s0, $v0, $zero
   .L0045AA10:
     /* 35AB90 0045AA10 2D302002 */  daddu      $a2, $s1, $zero
-    /* 35AB94 0045AA14 606B110C */  jal        func_0045AD80
+    /* 35AB94 0045AA14 606B110C */  jal        CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35AB98 0045AA18 8A030524 */   addiu     $a1, $zero, 0x38A
     /* 35AB9C 0045AA1C 1E000010 */  b          .L0045AA98
     /* 35ABA0 0045AA20 2D804000 */   daddu     $s0, $v0, $zero
   .L0045AA24:
     /* 35ABA4 0045AA24 2D286000 */  daddu      $a1, $v1, $zero
-    /* 35ABA8 0045AA28 606B110C */  jal        func_0045AD80
+    /* 35ABA8 0045AA28 606B110C */  jal        CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35ABAC 0045AA2C 2D302002 */   daddu     $a2, $s1, $zero
     /* 35ABB0 0045AA30 19000010 */  b          .L0045AA98
     /* 35ABB4 0045AA34 2D804000 */   daddu     $s0, $v0, $zero
   .L0045AA38:
     /* 35ABB8 0045AA38 2D28C000 */  daddu      $a1, $a2, $zero
     /* 35ABBC 0045AA3C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 35ABC0 0045AA40 606B110C */  jal        func_0045AD80
+    /* 35ABC0 0045AA40 606B110C */  jal        CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35ABC4 0045AA44 2D302002 */   daddu     $a2, $s1, $zero
     /* 35ABC8 0045AA48 13000010 */  b          .L0045AA98
     /* 35ABCC 0045AA4C 2D804000 */   daddu     $s0, $v0, $zero
   .L0045AA50:
-    /* 35ABD0 0045AA50 606B110C */  jal        func_0045AD80
+    /* 35ABD0 0045AA50 606B110C */  jal        CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35ABD4 0045AA54 2D302002 */   daddu     $a2, $s1, $zero
     /* 35ABD8 0045AA58 0F000010 */  b          .L0045AA98
     /* 35ABDC 0045AA5C 2D804000 */   daddu     $s0, $v0, $zero
@@ -91,13 +91,13 @@ glabel func_0045A950
     /* 35ABEC 0045AA6C 2D204002 */   daddu     $a0, $s2, $zero
     /* 35ABF0 0045AA70 2D204002 */  daddu      $a0, $s2, $zero
     /* 35ABF4 0045AA74 2D302002 */  daddu      $a2, $s1, $zero
-    /* 35ABF8 0045AA78 606B110C */  jal        func_0045AD80
+    /* 35ABF8 0045AA78 606B110C */  jal        CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35ABFC 0045AA7C C6020524 */   addiu     $a1, $zero, 0x2C6
     /* 35AC00 0045AA80 05000010 */  b          .L0045AA98
     /* 35AC04 0045AA84 2D804000 */   daddu     $s0, $v0, $zero
   .L0045AA88:
     /* 35AC08 0045AA88 2D302002 */  daddu      $a2, $s1, $zero
-    /* 35AC0C 0045AA8C 606B110C */  jal        func_0045AD80
+    /* 35AC0C 0045AA8C 606B110C */  jal        CreateSubTask__29CTaskComplexGoToPointAnyMeansCFiP4CPed
     /* 35AC10 0045AA90 8A030524 */   addiu     $a1, $zero, 0x38A
     /* 35AC14 0045AA94 2D804000 */  daddu      $s0, $v0, $zero
   .L0045AA98:

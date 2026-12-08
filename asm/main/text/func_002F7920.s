@@ -109,8 +109,8 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F7C14 002F7A94 0000428C */  lw         $v0, 0x0($v0)
     /* 1F7C18 002F7A98 05008216 */  bne        $s4, $v0, .L002F7AB0
     /* 1F7C1C 002F7A9C 00000000 */   nop
-    /* 1F7C20 002F7AA0 8200023C */  lui        $v0, %hi(D_00818920)
-    /* 1F7C24 002F7AA4 20894224 */  addiu      $v0, $v0, %lo(D_00818920)
+    /* 1F7C20 002F7AA0 8200023C */  lui        $v0, %hi(m_aMarkerArray__10C3dMarkers)
+    /* 1F7C24 002F7AA4 20894224 */  addiu      $v0, $v0, %lo(m_aMarkerArray__10C3dMarkers)
     /* 1F7C28 002F7AA8 07000010 */  b          .L002F7AC8
     /* 1F7C2C 002F7AAC 21804500 */   addu      $s0, $v0, $a1
   .L002F7AB0:
@@ -135,8 +135,8 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F7C6C 002F7AEC 21108500 */  addu       $v0, $a0, $a1
     /* 1F7C70 002F7AF0 00004294 */  lhu        $v0, 0x0($v0)
     /* 1F7C74 002F7AF4 04004314 */  bne        $v0, $v1, .L002F7B08
-    /* 1F7C78 002F7AF8 8200023C */   lui       $v0, %hi(D_00818920)
-    /* 1F7C7C 002F7AFC 20894224 */  addiu      $v0, $v0, %lo(D_00818920)
+    /* 1F7C78 002F7AF8 8200023C */   lui       $v0, %hi(m_aMarkerArray__10C3dMarkers)
+    /* 1F7C7C 002F7AFC 20894224 */  addiu      $v0, $v0, %lo(m_aMarkerArray__10C3dMarkers)
     /* 1F7C80 002F7B00 07000010 */  b          .L002F7B20
     /* 1F7C84 002F7B04 21804500 */   addu      $s0, $v0, $a1
   .L002F7B08:
@@ -162,13 +162,13 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F7CCC 002F7B4C 00000000 */  nop
   .L002F7B50:
     /* 1F7CD0 002F7B50 8200053C */  lui        $a1, %hi(D_00818968)
-    /* 1F7CD4 002F7B54 8200093C */  lui        $t1, %hi(D_00818920)
+    /* 1F7CD4 002F7B54 8200093C */  lui        $t1, %hi(m_aMarkerArray__10C3dMarkers)
     /* 1F7CD8 002F7B58 8200063C */  lui        $a2, %hi(D_0081898C)
     /* 1F7CDC 002F7B5C 2D380000 */  daddu      $a3, $zero, $zero
     /* 1F7CE0 002F7B60 05000324 */  addiu      $v1, $zero, 0x5
     /* 1F7CE4 002F7B64 03000424 */  addiu      $a0, $zero, 0x3
     /* 1F7CE8 002F7B68 6889A524 */  addiu      $a1, $a1, %lo(D_00818968)
-    /* 1F7CEC 002F7B6C 20892925 */  addiu      $t1, $t1, %lo(D_00818920)
+    /* 1F7CEC 002F7B6C 20892925 */  addiu      $t1, $t1, %lo(m_aMarkerArray__10C3dMarkers)
     /* 1F7CF0 002F7B70 8C89C624 */  addiu      $a2, $a2, %lo(D_0081898C)
     /* 1F7CF4 002F7B74 24000010 */  b          .L002F7C08
     /* 1F7CF8 002F7B78 06000224 */   addiu     $v0, $zero, 0x6
@@ -373,7 +373,7 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F7FDC 002F7E5C 34080046 */  c.lt.s     $f1, $f0
     /* 1F7FE0 002F7E60 17000045 */  bc1f       .L002F7EC0
     /* 1F7FE4 002F7E64 00000000 */   nop
-    /* 1F7FE8 002F7E68 0C0F81C7 */  lwc1       $f1, %gp_rel(D_0066C0FC)($gp)
+    /* 1F7FE8 002F7E68 0C0F81C7 */  lwc1       $f1, %gp_rel(m_angleDiamond__10C3dMarkers)($gp)
     /* 1F7FEC 002F7E6C 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 1F7FF0 002F7E70 DB0F4334 */  ori        $v1, $v0, (0x40490FDB & 0xFFFF)
     /* 1F7FF4 002F7E74 00108344 */  mtc1       $v1, $f2
@@ -397,7 +397,7 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F803C 002F7EBC 00000000 */  nop
   .L002F7EC0:
     /* 1F8040 002F7EC0 4940023C */  lui        $v0, (0x40490FDB >> 16)
-    /* 1F8044 002F7EC4 0C0F81C7 */  lwc1       $f1, %gp_rel(D_0066C0FC)($gp)
+    /* 1F8044 002F7EC4 0C0F81C7 */  lwc1       $f1, %gp_rel(m_angleDiamond__10C3dMarkers)($gp)
     /* 1F8048 002F7EC8 DB0F4234 */  ori        $v0, $v0, (0x40490FDB & 0xFFFF)
     /* 1F804C 002F7ECC 00108244 */  mtc1       $v0, $f2
     /* 1F8050 002F7ED0 3443023C */  lui        $v0, (0x43340000 >> 16)
@@ -955,7 +955,7 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F8854 002F86D4 00000000 */   nop
   .L002F86D8:
     /* 1F8858 002F86D8 4940023C */  lui        $v0, (0x40490FDB >> 16)
-    /* 1F885C 002F86DC 0C0F81C7 */  lwc1       $f1, %gp_rel(D_0066C0FC)($gp)
+    /* 1F885C 002F86DC 0C0F81C7 */  lwc1       $f1, %gp_rel(m_angleDiamond__10C3dMarkers)($gp)
     /* 1F8860 002F86E0 DB0F4234 */  ori        $v0, $v0, (0x40490FDB & 0xFFFF)
     /* 1F8864 002F86E4 00108244 */  mtc1       $v0, $f2
     /* 1F8868 002F86E8 3443023C */  lui        $v0, (0x43340000 >> 16)
@@ -1098,7 +1098,7 @@ glabel PlaceMarker__10C3dMarkersFUiUsR7CVectorfUcUcUcUcUsfsfffb
     /* 1F8A78 002F88F8 00000000 */  nop
     /* 1F8A7C 002F88FC 7E0002A6 */  sh         $v0, 0x7E($s0)
   .L002F8900:
-    /* 1F8A80 002F8900 543B040C */  jal        func_0010ED50
+    /* 1F8A80 002F8900 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 1F8A84 002F8904 2D200002 */   daddu     $a0, $s0, $zero
     /* 1F8A88 002F8908 FFFF6332 */  andi       $v1, $s3, 0xFFFF
     /* 1F8A8C 002F890C 08006010 */  beqz       $v1, .L002F8930

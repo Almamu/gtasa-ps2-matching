@@ -46,7 +46,7 @@ glabel func_0047A7C0
     /* 37A9C4 0047A844 0000A9FF */  sd         $t1, 0x0($sp)
     /* 37A9C8 0047A848 2D500000 */  daddu      $t2, $zero, $zero
     /* 37A9CC 0047A84C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 37A9D0 0047A850 E0110A0C */  jal        func_00284780
+    /* 37A9D0 0047A850 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 37A9D4 0047A854 0800A0FF */   sd        $zero, 0x8($sp)
     /* 37A9D8 0047A858 79000010 */  b          .L0047AA40
     /* 37A9DC 0047A85C 2D900000 */   daddu     $s2, $zero, $zero
@@ -70,7 +70,7 @@ glabel func_0047A7C0
     /* 37AA1C 0047A89C 00000000 */  nop
   .L0047A8A0:
     /* 37AA20 0047A8A0 2D20E002 */  daddu      $a0, $s7, $zero
-    /* 37AA24 0047A8A4 88410A0C */  jal        func_00290620
+    /* 37AA24 0047A8A4 88410A0C */  jal        Get2dEffect__14CBaseModelInfoFi
     /* 37AA28 0047A8A8 2D282002 */   daddu     $a1, $s1, $zero
     /* 37AA2C 0047A8AC 0400C012 */  beqz       $s6, .L0047A8C0
     /* 37AA30 0047A8B0 2D804000 */   daddu     $s0, $v0, $zero
@@ -96,7 +96,7 @@ glabel func_0047A7C0
     /* 37AA78 0047A8F8 CB00A293 */  lbu        $v0, 0xCB($sp)
     /* 37AA7C 0047A8FC 0C004010 */  beqz       $v0, .L0047A930
     /* 37AA80 0047A900 00000000 */   nop
-    /* 37AA84 0047A904 C0870E0C */  jal        func_003A1F00
+    /* 37AA84 0047A904 C0870E0C */  jal        GetPedAttractorManager__Fv
     /* 37AA88 0047A908 00000000 */   nop
     /* 37AA8C 0047A90C 80181200 */  sll        $v1, $s2, 2
     /* 37AA90 0047A910 2D204000 */  daddu      $a0, $v0, $zero
@@ -122,7 +122,7 @@ glabel func_0047A7C0
     /* 37AADC 0047A95C 080000C6 */  lwc1       $f0, 0x8($s0)
     /* 37AAE0 0047A960 D810A0E7 */  swc1       $f0, 0x10D8($sp)
     /* 37AAE4 0047A964 1400658C */  lw         $a1, 0x14($v1)
-    /* 37AAE8 0047A968 C440040C */  jal        func_00110310
+    /* 37AAE8 0047A968 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 37AAEC 0047A96C E010A427 */   addiu     $a0, $sp, 0x10E0
     /* 37AAF0 0047A970 E010A227 */  addiu      $v0, $sp, 0x10E0
     /* 37AAF4 0047A974 000040C4 */  lwc1       $f0, 0x0($v0)

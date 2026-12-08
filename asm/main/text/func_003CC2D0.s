@@ -78,7 +78,7 @@ glabel func_003CC2D0
     /* 2CC550 003CC3D0 6002A427 */  addiu      $a0, $sp, 0x260
     /* 2CC554 003CC3D4 10004526 */  addiu      $a1, $s2, 0x10
     /* 2CC558 003CC3D8 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2CC55C 003CC3DC 44E40C0C */  jal        func_00339110
+    /* 2CC55C 003CC3DC 44E40C0C */  jal        RwV3dTransformPoints
     /* 2CC560 003CC3E0 B001A727 */   addiu     $a3, $sp, 0x1B0
     /* 2CC564 003CC3E4 0A000010 */  b          .L003CC410
     /* 2CC568 003CC3E8 00000000 */   nop
@@ -132,7 +132,7 @@ glabel func_003CC2D0
     /* 2CC61C 003CC49C 00000000 */  nop
   .L003CC4A0:
     /* 2CC620 003CC4A0 8002A427 */  addiu      $a0, $sp, 0x280
-    /* 2CC624 003CC4A4 C2E30C0C */  jal        func_00338F08
+    /* 2CC624 003CC4A4 C2E30C0C */  jal        RwV3dNormalize
     /* 2CC628 003CC4A8 2D288000 */   daddu     $a1, $a0, $zero
     /* 2CC62C 003CC4AC 300061C6 */  lwc1       $f1, 0x30($s3)
     /* 2CC630 003CC4B0 5002A427 */  addiu      $a0, $sp, 0x250
@@ -151,7 +151,7 @@ glabel func_003CC2D0
     /* 2CC664 003CC4E4 380060C6 */  lwc1       $f0, 0x38($s3)
     /* 2CC668 003CC4E8 5802A227 */  addiu      $v0, $sp, 0x258
     /* 2CC66C 003CC4EC 01080046 */  sub.s      $f0, $f1, $f0
-    /* 2CC670 003CC4F0 C2E30C0C */  jal        func_00338F08
+    /* 2CC670 003CC4F0 C2E30C0C */  jal        RwV3dNormalize
     /* 2CC674 003CC4F4 000040E4 */   swc1      $f0, 0x0($v0)
     /* 2CC678 003CC4F8 5802A227 */  addiu      $v0, $sp, 0x258
     /* 2CC67C 003CC4FC 000044C4 */  lwc1       $f4, 0x0($v0)

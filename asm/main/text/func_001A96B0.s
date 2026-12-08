@@ -22,7 +22,7 @@ glabel func_001A96B0
     /* A9854 001A96D4 07008430 */  andi       $a0, $a0, 0x7
     /* A9858 001A96D8 59008314 */  bne        $a0, $v1, .L001A9840
     /* A985C 001A96DC 00000000 */   nop
-    /* A9860 001A96E0 2808938F */  lw         $s3, %gp_rel(D_0066BA18)($gp)
+    /* A9860 001A96E0 2808938F */  lw         $s3, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* A9864 001A96E4 ECC1060C */  jal        func_001B07B0
     /* A9868 001A96E8 2D206002 */   daddu     $a0, $s3, $zero
     /* A986C 001A96EC 08004128 */  slti       $at, $v0, 0x8
@@ -53,7 +53,7 @@ glabel func_001A96B0
   .L001A9748:
     /* A98C8 001A9748 2F002012 */  beqz       $s1, .L001A9808
     /* A98CC 001A974C 2D202002 */   daddu     $a0, $s1, $zero
-    /* A98D0 001A9750 9461060C */  jal        func_00198650
+    /* A98D0 001A9750 9461060C */  jal        CanBeDeleted__4CPedFv
     /* A98D4 001A9754 00000000 */   nop
     /* A98D8 001A9758 2B004010 */  beqz       $v0, .L001A9808
     /* A98DC 001A975C 00000000 */   nop
@@ -109,7 +109,7 @@ glabel func_001A96B0
     /* A9990 001A9810 FFFF5226 */   addiu     $s2, $s2, -0x1
     /* A9994 001A9814 0A000012 */  beqz       $s0, .L001A9840
     /* A9998 001A9818 2D200002 */   daddu     $a0, $s0, $zero
-    /* A999C 001A981C 14F8090C */  jal        func_0027E050
+    /* A999C 001A981C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* A99A0 001A9820 00000000 */   nop
     /* A99A4 001A9824 06000012 */  beqz       $s0, .L001A9840
     /* A99A8 001A9828 00000000 */   nop

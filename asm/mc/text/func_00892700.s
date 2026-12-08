@@ -243,7 +243,7 @@ glabel func_00892700
     /* 50EC 00892A6C 6F01A3A3 */  sb         $v1, 0x16F($sp)
     /* 50F0 00892A70 F400A227 */  addiu      $v0, $sp, 0xF4
     /* 50F4 00892A74 00004A84 */  lh         $t2, 0x0($v0)
-    /* 50F8 00892A78 701B0F0C */  jal        func_003C6DC0
+    /* 50F8 00892A78 701B0F0C */  jal        PopulateDateFields__5CDateFRCcRCcRCcRCcRCcs
     /* 50FC 00892A7C 6B01A927 */   addiu     $t1, $sp, 0x16B
     /* 5100 00892A80 0000C0A3 */  sb         $zero, 0x0($fp)
     /* 5104 00892A84 0101A227 */  addiu      $v0, $sp, 0x101

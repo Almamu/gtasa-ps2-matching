@@ -84,7 +84,7 @@ glabel func_0044AA20
     /* 34ACA4 0044AB24 1400628E */  lw         $v0, 0x14($s3)
     /* 34ACA8 0044AB28 07004014 */  bnez       $v0, .L0044AB48
     /* 34ACAC 0044AB2C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 34ACB0 0044AB30 6080090C */  jal        func_00260180
+    /* 34ACB0 0044AB30 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 34ACB4 0044AB34 00000000 */   nop
     /* 34ACB8 0044AB38 1400658E */  lw         $a1, 0x14($s3)
     /* 34ACBC 0044AB3C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

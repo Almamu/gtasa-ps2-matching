@@ -68,12 +68,12 @@ glabel func_0044D130
     /* 34D380 0044D200 1800428E */  lw         $v0, 0x18($s2)
     /* 34D384 0044D204 2D380000 */  daddu      $a3, $zero, $zero
     /* 34D388 0044D208 0000508C */  lw         $s0, 0x0($v0)
-    /* 34D38C 0044D20C AC77060C */  jal        func_0019DEB0
+    /* 34D38C 0044D20C AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 34D390 0044D210 2D200002 */   daddu     $a0, $s0, $zero
     /* 34D394 0044D214 2D200002 */  daddu      $a0, $s0, $zero
     /* 34D398 0044D218 C000A527 */  addiu      $a1, $sp, 0xC0
     /* 34D39C 0044D21C 33000624 */  addiu      $a2, $zero, 0x33
-    /* 34D3A0 0044D220 AC77060C */  jal        func_0019DEB0
+    /* 34D3A0 0044D220 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 34D3A4 0044D224 2D380000 */   daddu     $a3, $zero, $zero
     /* 34D3A8 0044D228 D800A6C7 */  lwc1       $f6, 0xD8($sp)
     /* 34D3AC 0044D22C 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -267,12 +267,12 @@ glabel func_0044D130
     /* 34D668 0044D4E8 29000624 */  addiu      $a2, $zero, 0x29
     /* 34D66C 0044D4EC 2D380000 */  daddu      $a3, $zero, $zero
     /* 34D670 0044D4F0 0000518C */  lw         $s1, 0x0($v0)
-    /* 34D674 0044D4F4 AC77060C */  jal        func_0019DEB0
+    /* 34D674 0044D4F4 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 34D678 0044D4F8 2D202002 */   daddu     $a0, $s1, $zero
     /* 34D67C 0044D4FC 2D202002 */  daddu      $a0, $s1, $zero
     /* 34D680 0044D500 8000A527 */  addiu      $a1, $sp, 0x80
     /* 34D684 0044D504 33000624 */  addiu      $a2, $zero, 0x33
-    /* 34D688 0044D508 AC77060C */  jal        func_0019DEB0
+    /* 34D688 0044D508 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 34D68C 0044D50C 2D380000 */   daddu     $a3, $zero, $zero
     /* 34D690 0044D510 9800A6C7 */  lwc1       $f6, 0x98($sp)
     /* 34D694 0044D514 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -372,7 +372,7 @@ glabel func_0044D130
     /* 34D7FC 0044D67C 0A004010 */  beqz       $v0, .L0044D6A8
     /* 34D800 0044D680 00000000 */   nop
     /* 34D804 0044D684 1000458E */  lw         $a1, 0x10($s2)
-    /* 34D808 0044D688 84AE050C */  jal        func_0016BA10
+    /* 34D808 0044D688 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 34D80C 0044D68C 0C00448E */   lw        $a0, 0xC($s2)
     /* 34D810 0044D690 55004010 */  beqz       $v0, .L0044D7E8
     /* 34D814 0044D694 2D204002 */   daddu     $a0, $s2, $zero

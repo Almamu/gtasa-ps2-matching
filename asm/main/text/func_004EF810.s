@@ -28,7 +28,7 @@ glabel func_004EF810
     /* 3EF9C8 004EF848 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 3EF9CC 004EF84C 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 3EF9D0 004EF850 0D000524 */  addiu      $a1, $zero, 0xD
-    /* 3EF9D4 004EF854 4410120C */  jal        func_00484110
+    /* 3EF9D4 004EF854 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 3EF9D8 004EF858 2D302002 */   daddu     $a2, $s1, $zero
     /* 3EF9DC 004EF85C A5042292 */  lbu        $v0, 0x4A5($s1)
     /* 3EF9E0 004EF860 01004230 */  andi       $v0, $v0, 0x1
@@ -55,14 +55,14 @@ glabel func_004EF810
     /* 3EFA2C 004EF8AC 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 3EFA30 004EF8B0 140000E6 */  swc1       $f0, 0x14($s0)
     /* 3EFA34 004EF8B4 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 3EFA38 004EF8B8 A4F20F0C */  jal        func_003FCA90
+    /* 3EFA38 004EF8B8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EFA3C 004EF8BC 180000E6 */   swc1      $f0, 0x18($s0)
     /* 3EFA40 004EF8C0 23004010 */  beqz       $v0, .L004EF950
     /* 3EFA44 004EF8C4 2D984000 */   daddu     $s3, $v0, $zero
     /* 3EFA48 004EF8C8 1C00118E */  lw         $s1, 0x1C($s0)
     /* 3EFA4C 004EF8CC 200014C6 */  lwc1       $f20, 0x20($s0)
     /* 3EFA50 004EF8D0 24001292 */  lbu        $s2, 0x24($s0)
-    /* 3EFA54 004EF8D4 D4F20F0C */  jal        func_003FCB50
+    /* 3EFA54 004EF8D4 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3EFA58 004EF8D8 2D206002 */   daddu     $a0, $s3, $zero
     /* 3EFA5C 004EF8DC 6600023C */  lui        $v0, %hi(D_00662DB0)
     /* 3EFA60 004EF8E0 07000324 */  addiu      $v1, $zero, 0x7
@@ -166,14 +166,14 @@ glabel func_004EF810
     /* 3EFBD0 004EFA50 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 3EFBD4 004EFA54 140000E6 */  swc1       $f0, 0x14($s0)
     /* 3EFBD8 004EFA58 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 3EFBDC 004EFA5C A4F20F0C */  jal        func_003FCA90
+    /* 3EFBDC 004EFA5C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EFBE0 004EFA60 180000E6 */   swc1      $f0, 0x18($s0)
     /* 3EFBE4 004EFA64 24004010 */  beqz       $v0, .L004EFAF8
     /* 3EFBE8 004EFA68 2D984000 */   daddu     $s3, $v0, $zero
     /* 3EFBEC 004EFA6C 1C00118E */  lw         $s1, 0x1C($s0)
     /* 3EFBF0 004EFA70 200014C6 */  lwc1       $f20, 0x20($s0)
     /* 3EFBF4 004EFA74 24001292 */  lbu        $s2, 0x24($s0)
-    /* 3EFBF8 004EFA78 D4F20F0C */  jal        func_003FCB50
+    /* 3EFBF8 004EFA78 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3EFBFC 004EFA7C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3EFC00 004EFA80 6600023C */  lui        $v0, %hi(D_00662DB0)
     /* 3EFC04 004EFA84 07000324 */  addiu      $v1, $zero, 0x7

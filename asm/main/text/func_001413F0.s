@@ -22,9 +22,9 @@ glabel func_001413F0
     /* 41594 00141414 2D80E000 */  daddu      $s0, $a3, $zero
     /* 41598 00141418 CC9B050C */  jal        func_00166F30
     /* 4159C 0014141C 2D28C000 */   daddu     $a1, $a2, $zero
-    /* 415A0 00141420 6600023C */  lui        $v0, %hi(D_0065B760)
+    /* 415A0 00141420 6600023C */  lui        $v0, %hi(__vt__11CAutomobile)
     /* 415A4 00141424 E0054426 */  addiu      $a0, $s2, 0x5E0
-    /* 415A8 00141428 60B74224 */  addiu      $v0, $v0, %lo(D_0065B760)
+    /* 415A8 00141428 60B74224 */  addiu      $v0, $v0, %lo(__vt__11CAutomobile)
     /* 415AC 0014142C 3089050C */  jal        ResetDamageStatus__14CDamageManagerFv
     /* 415B0 00141430 000042AE */   sw        $v0, 0x0($s2)
     /* 415B4 00141434 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -150,8 +150,8 @@ glabel func_001413F0
     /* 41784 00141604 03004230 */  andi       $v0, $v0, 0x3
     /* 41788 00141608 05004014 */  bnez       $v0, .L00141620
     /* 4178C 0014160C 00000000 */   nop
-    /* 41790 00141610 F0C58597 */  lhu        $a1, %gp_rel(D_006677E0)($gp)
-    /* 41794 00141614 90DB050C */  jal        func_00176E40
+    /* 41790 00141610 F0C58597 */  lhu        $a1, %gp_rel(MI_HYDRAULICS)($gp)
+    /* 41794 00141614 90DB050C */  jal        AddVehicleUpgrade__8CVehicleFi
     /* 41798 00141618 2D204002 */   daddu     $a0, $s2, $zero
     /* 4179C 0014161C 00000000 */  nop
   .L00141620:
@@ -729,12 +729,12 @@ glabel func_001413F0
     /* 4201C 00141E9C BC00A0AF */  sw         $zero, 0xBC($sp)
     /* 42020 00141EA0 2D300000 */  daddu      $a2, $zero, $zero
     /* 42024 00141EA4 9006428E */  lw         $v0, 0x690($s2)
-    /* 42028 00141EA8 043B040C */  jal        func_0010EC10
+    /* 42028 00141EA8 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 4202C 00141EAC 10004524 */   addiu     $a1, $v0, 0x10
     /* 42030 00141EB0 9C06428E */  lw         $v0, 0x69C($s2)
     /* 42034 00141EB4 6000A427 */  addiu      $a0, $sp, 0x60
     /* 42038 00141EB8 2D300000 */  daddu      $a2, $zero, $zero
-    /* 4203C 00141EBC DC3A040C */  jal        func_0010EB70
+    /* 4203C 00141EBC DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 42040 00141EC0 10004524 */   addiu     $a1, $v0, 0x10
     /* 42044 00141EC4 9000A427 */  addiu      $a0, $sp, 0x90
     /* 42048 00141EC8 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
@@ -756,7 +756,7 @@ glabel func_001413F0
     /* 42088 00141F08 E000A0E7 */  swc1       $f0, 0xE0($sp)
     /* 4208C 00141F0C F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 42090 00141F10 06030046 */   mov.s     $f12, $f0
-    /* 42094 00141F14 543B040C */  jal        func_0010ED50
+    /* 42094 00141F14 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 42098 00141F18 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 4209C 00141F1C 6000A427 */  addiu      $a0, $sp, 0x60
     /* 420A0 00141F20 E83A040C */  jal        __dt__7CMatrixFv

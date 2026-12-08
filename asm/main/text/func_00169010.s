@@ -615,7 +615,7 @@ glabel func_00169010
     /* 69A60 001698E0 3001A0E7 */   swc1      $f0, 0x130($sp)
     /* 69A64 001698E4 2D208002 */  daddu      $a0, $s4, $zero
     /* 69A68 001698E8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 69A6C 001698EC D031090C */  jal        func_0024C740
+    /* 69A6C 001698EC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 69A70 001698F0 3001A527 */   addiu     $a1, $sp, 0x130
   .L001698F4:
     /* 69A74 001698F4 9000BFDF */  ld         $ra, 0x90($sp)

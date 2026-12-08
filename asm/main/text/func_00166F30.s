@@ -21,7 +21,7 @@ glabel func_00166F30
     /* 670D0 00166F50 1000B17F */  sq         $s1, 0x10($sp)
     /* 670D4 00166F54 0000B07F */  sq         $s0, 0x0($sp)
     /* 670D8 00166F58 2D888000 */  daddu      $s1, $a0, $zero
-    /* 670DC 00166F5C CC2D090C */  jal        func_0024B730
+    /* 670DC 00166F5C CC2D090C */  jal        __ct__9CPhysicalFv
     /* 670E0 00166F60 2D80A000 */   daddu     $s0, $a1, $zero
     /* 670E4 00166F64 6600023C */  lui        $v0, %hi(D_0065BA40)
     /* 670E8 00166F68 34012426 */  addiu      $a0, $s1, 0x134
@@ -455,7 +455,7 @@ glabel func_00166F30
     /* 67790 00167610 37042292 */  lbu        $v0, 0x437($s1)
     /* 67794 00167614 24104E00 */  and        $v0, $v0, $t6
     /* 67798 00167618 25104F00 */  or         $v0, $v0, $t7
-    /* 6779C 0016761C 5C89070C */  jal        func_001E2570
+    /* 6779C 0016761C 5C89070C */  jal        UpdateCarCount__8CCarCtrlFP8CVehicleUc
     /* 677A0 00167620 370422A2 */   sb        $v0, 0x437($s1)
     /* 677A4 00167624 AE0420A6 */  sh         $zero, 0x4AE($s1)
     /* 677A8 00167628 7A44023C */  lui        $v0, (0x447A0000 >> 16)
@@ -608,7 +608,7 @@ glabel func_00166F30
     /* 679E8 00167868 20008046 */  cvt.s.w    $f0, $f0
     /* 679EC 0016786C B80420E6 */  swc1       $f0, 0x4B8($s1)
     /* 679F0 00167870 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
-    /* 679F4 00167874 689F050C */  jal        func_00167DA0
+    /* 679F4 00167874 689F050C */  jal        SetCollisionLighting__8CVehicleFUc
     /* 679F8 00167878 380422AE */   sw        $v0, 0x438($s1)
     /* 679FC 0016787C 2D102002 */  daddu      $v0, $s1, $zero
     /* 67A00 00167880 8000BFDF */  ld         $ra, 0x80($sp)

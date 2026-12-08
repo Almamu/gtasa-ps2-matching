@@ -67,7 +67,7 @@ glabel func_0043C940
     /* 33CB90 0043CA10 25104300 */  or         $v0, $v0, $v1
     /* 33CB94 0043CA14 7500A2A3 */  sb         $v0, 0x75($sp)
     /* 33CB98 0043CA18 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 33CB9C 0043CA1C 2CB60F0C */  jal        func_003ED8B0
+    /* 33CB9C 0043CA1C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 33CBA0 0043CA20 68004424 */   addiu     $a0, $v0, 0x68
     /* 33CBA4 0043CA24 BF000224 */  addiu      $v0, $zero, 0xBF
     /* 33CBA8 0043CA28 4000A427 */  addiu      $a0, $sp, 0x40
@@ -85,11 +85,11 @@ glabel func_0043C940
     /* 33CBD0 0043CA50 09004014 */  bnez       $v0, .L0043CA78
     /* 33CBD4 0043CA54 2D200002 */   daddu     $a0, $s0, $zero
     /* 33CBD8 0043CA58 1400248E */  lw         $a0, 0x14($s1)
-    /* 33CBDC 0043CA5C 98AE050C */  jal        func_0016BA60
+    /* 33CBDC 0043CA5C 98AE050C */  jal        IsDriver__8CVehicleCFPC4CPed
     /* 33CBE0 0043CA60 2D280002 */   daddu     $a1, $s0, $zero
     /* 33CBE4 0043CA64 03004010 */  beqz       $v0, .L0043CA74
     /* 33CBE8 0043CA68 2D200002 */   daddu     $a0, $s0, $zero
-    /* 33CBEC 0043CA6C 0475060C */  jal        func_0019D410
+    /* 33CBEC 0043CA6C 0475060C */  jal        SetRadioStation__4CPedFv
     /* 33CBF0 0043CA70 00000000 */   nop
   .L0043CA74:
     /* 33CBF4 0043CA74 2D200002 */  daddu      $a0, $s0, $zero
@@ -101,7 +101,7 @@ glabel func_0043C940
     /* 33CC08 0043CA88 CC05028E */  lw         $v0, 0x5CC($s0)
     /* 33CC0C 0043CA8C 03004010 */  beqz       $v0, .L0043CA9C
     /* 33CC10 0043CA90 34014424 */   addiu     $a0, $v0, 0x134
-    /* 33CC14 0043CA94 6CD2150C */  jal        func_005749B0
+    /* 33CC14 0043CA94 6CD2150C */  jal        PlayerAboutToExitVehicleAsDriver__21CAEVehicleAudioEntityFv
     /* 33CC18 0043CA98 00000000 */   nop
   .L0043CA9C:
     /* 33CC1C 0043CA9C 0C00228E */  lw         $v0, 0xC($s1)

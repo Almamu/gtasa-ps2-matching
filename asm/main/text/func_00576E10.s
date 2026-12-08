@@ -19,7 +19,7 @@ glabel func_00576E10
     /* 476FA8 00576E28 2D80A000 */  daddu      $s0, $a1, $zero
     /* 476FAC 00576E2C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 476FB0 00576E30 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 476FB4 00576E34 E05F150C */  jal        func_00557F80
+    /* 476FB4 00576E34 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 476FB8 00576E38 8A000524 */   addiu     $a1, $zero, 0x8A
     /* 476FBC 00576E3C 82004010 */  beqz       $v0, .L00577048
     /* 476FC0 00576E40 00000000 */   nop

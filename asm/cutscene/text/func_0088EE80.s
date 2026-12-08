@@ -13,26 +13,26 @@ glabel func_0088EE80
     /* 1500 0088EE80 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1504 0088EE84 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1508 0088EE88 0000B07F */  sq         $s0, 0x0($sp)
-    /* 150C 0088EE8C 20EE090C */  jal        func_0027B880
+    /* 150C 0088EE8C 20EE090C */  jal        Suspend__6CTimerFv
     /* 1510 0088EE90 2D808000 */   daddu     $s0, $a0, $zero
     /* 1514 0088EE94 01000224 */  addiu      $v0, $zero, 0x1
     /* 1518 0088EE98 8C0F82A3 */  sb         $v0, 0xF8C($gp) /* Failed to symbolize address 0x0066C17C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 151C 0088EE9C 001B8293 */  lbu        $v0, 0x1B00($gp) /* Failed to symbolize address 0x0066CCF0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1520 0088EEA0 03004014 */  bnez       $v0, .L0088EEB0
     /* 1524 0088EEA4 980F80A3 */   sb        $zero, 0xF98($gp) /* Failed to symbolize address 0x0066C188 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 1528 0088EEA8 AC300B0C */  jal        func_002CC2B0
+    /* 1528 0088EEA8 AC300B0C */  jal        RemoveCurrentZonesModels__10CStreamingFv
     /* 152C 0088EEAC 00000000 */   nop
   .L0088EEB0:
     /* 1530 0088EEB0 60140B0C */  jal        func_002C5180
     /* 1534 0088EEB4 00000000 */   nop
-    /* 1538 0088EEB8 0411090C */  jal        func_00244410
+    /* 1538 0088EEB8 0411090C */  jal        DrasticTidyUpMemory__5CGameFb
     /* 153C 0088EEBC 01000424 */   addiu     $a0, $zero, 0x1
     /* 1540 0088EEC0 2D280002 */  daddu      $a1, $s0, $zero
     /* 1544 0088EEC4 E845150C */  jal        strcpy
     /* 1548 0088EEC8 C01A8427 */   addiu     $a0, $gp, %gp_rel(D_0066CCB0)
     /* 154C 0088EECC A436220C */  jal        func_0088DA90
     /* 1550 0088EED0 00000000 */   nop
-    /* 1554 0088EED4 34EE090C */  jal        func_0027B8D0
+    /* 1554 0088EED4 34EE090C */  jal        Resume__6CTimerFv
     /* 1558 0088EED8 00000000 */   nop
     /* 155C 0088EEDC 1000BFDF */  ld         $ra, 0x10($sp)
     /* 1560 0088EEE0 0000B07B */  lq         $s0, 0x0($sp)

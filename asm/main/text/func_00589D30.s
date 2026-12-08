@@ -65,7 +65,7 @@ glabel func_00589D30
     /* 489F70 00589DF0 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 489F74 00589DF4 2D20C000 */  daddu      $a0, $a2, $zero
     /* 489F78 00589DF8 3000A527 */  addiu      $a1, $sp, 0x30
-    /* 489F7C 00589DFC 4C18160C */  jal        func_00586130
+    /* 489F7C 00589DFC 4C18160C */  jal        ComputeEntityBoundingBoxPlanes__20CPedGeometryAnalyserFfR7CEntityP7CVectorPf
     /* 489F80 00589E00 2000A627 */   addiu     $a2, $sp, 0x20
     /* 489F84 00589E04 00008044 */  mtc1       $zero, $f0
     /* 489F88 00589E08 18000010 */  b          .L00589E6C

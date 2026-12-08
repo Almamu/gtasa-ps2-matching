@@ -31,7 +31,7 @@ glabel func_0088F1E0
     /* 18A8 0088F228 2D200002 */  daddu      $a0, $s0, $zero
     /* 18AC 0088F22C 7400A0C7 */  lwc1       $f0, 0x74($sp)
     /* 18B0 0088F230 3000A527 */  addiu      $a1, $sp, 0x30
-    /* 18B4 0088F234 10410A0C */  jal        func_00290440
+    /* 18B4 0088F234 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 18B8 0088F238 180000E6 */   swc1      $f0, 0x18($s0)
     /* 18BC 0088F23C 0000198E */  lw         $t9, 0x0($s0)
     /* 18C0 0088F240 2D200002 */  daddu      $a0, $s0, $zero

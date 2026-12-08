@@ -78,7 +78,7 @@ glabel func_008A02C0
     /* 12A30 008A03B0 8A00043C */  lui        $a0, %hi(D_008A4640)
     /* 12A34 008A03B4 8C1A82AF */  sw         $v0, 0x1A8C($gp) /* Failed to symbolize address 0x0066CC7C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 12A38 008A03B8 40468424 */  addiu      $a0, $a0, %lo(D_008A4640)
-    /* 12A3C 008A03BC 84CC080C */  jal        func_00233210
+    /* 12A3C 008A03BC 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 12A40 008A03C0 48F58527 */   addiu     $a1, $gp, %gp_rel(D_0066A738)
     /* 12A44 008A03C4 2D884000 */  daddu      $s1, $v0, $zero
     /* 12A48 008A03C8 03002016 */  bnez       $s1, .L008A03D8
@@ -93,13 +93,13 @@ glabel func_008A02C0
     /* 12A68 008A03E8 5AB10334 */  ori        $v1, $zero, 0xB15A
     /* 12A6C 008A03EC 06004310 */  beq        $v0, $v1, .L008A0408
     /* 12A70 008A03F0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 12A74 008A03F4 DCCC080C */  jal        func_00233370
+    /* 12A74 008A03F4 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 12A78 008A03F8 00000000 */   nop
     /* 12A7C 008A03FC 40000010 */  b          .L008A0500
     /* 12A80 008A0400 2D100000 */   daddu     $v0, $zero, $zero
     /* 12A84 008A0404 00000000 */  nop
   .L008A0408:
-    /* 12A88 008A0408 DCCC080C */  jal        func_00233370
+    /* 12A88 008A0408 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 12A8C 008A040C 2D202002 */   daddu     $a0, $s1, $zero
     /* 12A90 008A0410 1C86220C */  jal        func_008A1870
     /* 12A94 008A0414 B4000426 */   addiu     $a0, $s0, 0xB4

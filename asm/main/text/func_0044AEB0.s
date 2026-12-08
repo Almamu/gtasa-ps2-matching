@@ -10,7 +10,7 @@
 nonmatching func_0044AEB0, 0x8
 
 glabel func_0044AEB0
-    /* 34B030 0044AEB0 B42B1108 */  j          func_0044AED0
+    /* 34B030 0044AEB0 B42B1108 */  j          CreateSubTask__27CTaskComplexMoveBackAndJumpCFi
     /* 34B034 0044AEB4 9B010524 */   addiu     $a1, $zero, 0x19B
 endlabel func_0044AEB0
     /* 34B038 0044AEB8 00000000 */  nop

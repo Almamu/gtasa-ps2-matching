@@ -20,9 +20,9 @@ glabel func_00190E10
     /* 90FAC 00190E2C 1C008690 */  lbu        $a2, 0x1C($a0)
     /* 90FB0 00190E30 2410C200 */  and        $v0, $a2, $v0
     /* 90FB4 00190E34 25104300 */  or         $v0, $v0, $v1
-    /* 90FB8 00190E38 D8B6080C */  jal        func_0022DB60
+    /* 90FB8 00190E38 D8B6080C */  jal        SetModelIndex__7CEntityFUi
     /* 90FBC 00190E3C 1C0082A0 */   sb        $v0, 0x1C($a0)
-    /* 90FC0 00190E40 9808040C */  jal        func_00102260
+    /* 90FC0 00190E40 9808040C */  jal        RpAnimBlendClumpInit__FP7RpClump
     /* 90FC4 00190E44 1800248E */   lw        $a0, 0x18($s1)
     /* 90FC8 00190E48 1800248E */  lw         $a0, 0x18($s1)
     /* 90FCC 00190E4C D007040C */  jal        func_00101F40
@@ -34,12 +34,12 @@ glabel func_00190E10
     /* 90FE4 00190E64 21104300 */  addu       $v0, $v0, $v1
     /* 90FE8 00190E68 0000508C */  lw         $s0, 0x0($v0)
     /* 90FEC 00190E6C 2C00058E */  lw         $a1, 0x2C($s0)
-    /* 90FF0 00190E70 F843060C */  jal        func_00190FE0
+    /* 90FF0 00190E70 F843060C */  jal        SetPedStats__4CPedF9ePedStats
     /* 90FF4 00190E74 2D202002 */   daddu     $a0, $s1, $zero
     /* 90FF8 00190E78 DC05228E */  lw         $v0, 0x5DC($s1)
     /* 90FFC 00190E7C 2D202002 */  daddu      $a0, $s1, $zero
     /* 91000 00190E80 200040C4 */  lwc1       $f0, 0x20($v0)
-    /* 91004 00190E84 0444060C */  jal        func_00191010
+    /* 91004 00190E84 0444060C */  jal        SetPedDefaultDecisionMaker__4CPedFv
     /* 91008 00190E88 A00520E6 */   swc1      $f0, 0x5A0($s1)
     /* 9100C 00190E8C 22002486 */  lh         $a0, 0x22($s1)
     /* 91010 00190E90 48D2130C */  jal        IsPedInGroup__9CPopCycleFii
@@ -98,9 +98,9 @@ glabel func_00190E10
     /* 910D4 00190F54 0C0522AE */  sw         $v0, 0x50C($s1)
     /* 910D8 00190F58 1800248E */  lw         $a0, 0x18($s1)
     /* 910DC 00190F5C 0C05258E */  lw         $a1, 0x50C($s1)
-    /* 910E0 00190F60 E41E040C */  jal        func_00107B90
+    /* 910E0 00190F60 E41E040C */  jal        AddAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationId
     /* 910E4 00190F64 03000624 */   addiu     $a2, $zero, 0x3
-    /* 910E8 00190F68 C84B060C */  jal        func_00192F20
+    /* 910E8 00190F68 C84B060C */  jal        CanUseTorsoWhenLooking__4CPedFv
     /* 910EC 00190F6C 2D202002 */   daddu     $a0, $s1, $zero
     /* 910F0 00190F70 04004014 */  bnez       $v0, .L00190F84
     /* 910F4 00190F74 00000000 */   nop
@@ -118,7 +118,7 @@ glabel func_00190E10
     /* 91120 00190FA0 05004014 */  bnez       $v0, .L00190FB8
     /* 91124 00190FA4 2D202002 */   daddu     $a0, $s1, $zero
     /* 91128 00190FA8 1800258E */  lw         $a1, 0x18($s1)
-    /* 9112C 00190FAC 18320A0C */  jal        func_0028C860
+    /* 9112C 00190FAC 18320A0C */  jal        CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
     /* 91130 00190FB0 2D200002 */   daddu     $a0, $s0, $zero
     /* 91134 00190FB4 2D202002 */  daddu      $a0, $s1, $zero
   .L00190FB8:

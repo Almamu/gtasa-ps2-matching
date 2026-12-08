@@ -36,7 +36,7 @@ glabel FindObjectsKindaCollidingSectorList__6CWorldFR8CPtrListRC7CVectorfbPssPP7
     /* 1857D8 00285658 0400318E */   lw        $s1, 0x4($s1)
     /* 1857DC 0028565C 2C0004A6 */  sh         $a0, 0x2C($s0)
     /* 1857E0 00285660 2D280002 */  daddu      $a1, $s0, $zero
-    /* 1857E4 00285664 ECBC080C */  jal        func_0022F3B0
+    /* 1857E4 00285664 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 1857E8 00285668 9000A427 */   addiu     $a0, $sp, 0x90
     /* 1857EC 0028566C 080085C6 */  lwc1       $f5, 0x8($s4)
     /* 1857F0 00285670 9800A4C7 */  lwc1       $f4, 0x98($sp)

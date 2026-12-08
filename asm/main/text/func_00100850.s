@@ -86,7 +86,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* AE0 00100960 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* AE4 00100964 04004010 */  beqz       $v0, .L00100978
     /* AE8 00100968 00000000 */   nop
-    /* AEC 0010096C 94110C0C */  jal        func_00304650
+    /* AEC 0010096C 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
     /* AF0 00100970 00000000 */   nop
     /* AF4 00100974 00000000 */  nop
   .L00100978:
@@ -172,7 +172,7 @@ glabel Realloc__10CMemoryMgrFPvUiUi
     /* C18 00100A98 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* C1C 00100A9C 04004010 */  beqz       $v0, .L00100AB0
     /* C20 00100AA0 00000000 */   nop
-    /* C24 00100AA4 94110C0C */  jal        func_00304650
+    /* C24 00100AA4 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
     /* C28 00100AA8 00000000 */   nop
     /* C2C 00100AAC 00000000 */  nop
   .L00100AB0:

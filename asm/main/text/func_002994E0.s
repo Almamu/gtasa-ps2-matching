@@ -42,7 +42,7 @@ glabel RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcU
     /* 1996D4 00299554 1400628E */  lw         $v0, 0x14($s3)
     /* 1996D8 00299558 07004014 */  bnez       $v0, .L00299578
     /* 1996DC 0029955C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1996E0 00299560 6080090C */  jal        func_00260180
+    /* 1996E0 00299560 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 1996E4 00299564 00000000 */   nop
     /* 1996E8 00299568 1400658E */  lw         $a1, 0x14($s3)
     /* 1996EC 0029956C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -51,7 +51,7 @@ glabel RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcU
   .L00299578:
     /* 1996F8 00299578 1400658E */  lw         $a1, 0x14($s3)
     /* 1996FC 0029957C C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 199700 00299580 C440040C */  jal        func_00110310
+    /* 199700 00299580 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 199704 00299584 2D300002 */   daddu     $a2, $s0, $zero
     /* 199708 00299588 C000A2C7 */  lwc1       $f2, 0xC0($sp)
     /* 19970C 0029958C C400A1C7 */  lwc1       $f1, 0xC4($sp)
@@ -279,9 +279,9 @@ glabel RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcU
   .L002998A8:
     /* 199A28 002998A8 FFFFE830 */  andi       $t0, $a3, 0xFFFF
     /* 199A2C 002998AC 00290800 */  sll        $a1, $t0, 4
-    /* 199A30 002998B0 7C00043C */  lui        $a0, %hi(D_007BFBB0)
+    /* 199A30 002998B0 7C00043C */  lui        $a0, %hi(aCoronas__8CCoronas)
     /* 199A34 002998B4 2328A800 */  subu       $a1, $a1, $t0
-    /* 199A38 002998B8 B0FB8424 */  addiu      $a0, $a0, %lo(D_007BFBB0)
+    /* 199A38 002998B8 B0FB8424 */  addiu      $a0, $a0, %lo(aCoronas__8CCoronas)
     /* 199A3C 002998BC 80280500 */  sll        $a1, $a1, 2
     /* 199A40 002998C0 7C00083C */  lui        $t0, %hi(D_007BFBE5)
     /* 199A44 002998C4 E5FB0825 */  addiu      $t0, $t0, %lo(D_007BFBE5)
@@ -306,10 +306,10 @@ glabel RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcU
     /* 199A90 00299910 25186A00 */  or         $v1, $v1, $t2
     /* 199A94 00299914 360083A0 */  sb         $v1, 0x36($a0)
     /* 199A98 00299918 0000B4AC */  sw         $s4, 0x0($a1)
-    /* 199A9C 0029991C 7C0A838F */  lw         $v1, %gp_rel(D_0066BC6C)($gp)
+    /* 199A9C 0029991C 7C0A838F */  lw         $v1, %gp_rel(NumCoronas__8CCoronas)($gp)
     /* 199AA0 00299920 01006324 */  addiu      $v1, $v1, 0x1
     /* 199AA4 00299924 16000010 */  b          .L00299980
-    /* 199AA8 00299928 7C0A83AF */   sw        $v1, %gp_rel(D_0066BC6C)($gp)
+    /* 199AA8 00299928 7C0A83AF */   sw        $v1, %gp_rel(NumCoronas__8CCoronas)($gp)
     /* 199AAC 0029992C 00000000 */  nop
   .L00299930:
     /* 199AB0 00299930 00190400 */  sll        $v1, $a0, 4
@@ -327,10 +327,10 @@ glabel RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcU
     /* 199AE0 00299960 BCFB6324 */  addiu      $v1, $v1, %lo(D_007BFBBC)
     /* 199AE4 00299964 21186400 */  addu       $v1, $v1, $a0
     /* 199AE8 00299968 000060AC */  sw         $zero, 0x0($v1)
-    /* 199AEC 0029996C 7C0A838F */  lw         $v1, %gp_rel(D_0066BC6C)($gp)
+    /* 199AEC 0029996C 7C0A838F */  lw         $v1, %gp_rel(NumCoronas__8CCoronas)($gp)
     /* 199AF0 00299970 FFFF6324 */  addiu      $v1, $v1, -0x1
     /* 199AF4 00299974 86000010 */  b          .L00299B90
-    /* 199AF8 00299978 7C0A83AF */   sw        $v1, %gp_rel(D_0066BC6C)($gp)
+    /* 199AF8 00299978 7C0A83AF */   sw        $v1, %gp_rel(NumCoronas__8CCoronas)($gp)
     /* 199AFC 0029997C 00000000 */  nop
   .L00299980:
     /* 199B00 00299980 FFFFE430 */  andi       $a0, $a3, 0xFFFF
@@ -357,8 +357,8 @@ glabel RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcU
     /* 199B54 002999D4 000071A0 */  sb         $s1, 0x0($v1)
     /* 199B58 002999D8 B4FB8424 */  addiu      $a0, $a0, %lo(D_007BFBB4)
     /* 199B5C 002999DC 000000C6 */  lwc1       $f0, 0x0($s0)
-    /* 199B60 002999E0 7C00033C */  lui        $v1, %hi(D_007BFBB0)
-    /* 199B64 002999E4 B0FB6324 */  addiu      $v1, $v1, %lo(D_007BFBB0)
+    /* 199B60 002999E0 7C00033C */  lui        $v1, %hi(aCoronas__8CCoronas)
+    /* 199B64 002999E4 B0FB6324 */  addiu      $v1, $v1, %lo(aCoronas__8CCoronas)
     /* 199B68 002999E8 21608E00 */  addu       $t4, $a0, $t6
     /* 199B6C 002999EC 21686E00 */  addu       $t5, $v1, $t6
     /* 199B70 002999F0 7C00043C */  lui        $a0, %hi(D_007BFBC4)

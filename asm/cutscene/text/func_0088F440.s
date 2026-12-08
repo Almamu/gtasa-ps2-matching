@@ -48,7 +48,7 @@ glabel func_0088F440
     /* 1B40 0088F4C0 5000A427 */  addiu      $a0, $sp, 0x50
     /* 1B44 0088F4C4 2D288000 */  daddu      $a1, $a0, $zero
     /* 1B48 0088F4C8 01000624 */  addiu      $a2, $zero, 0x1
-    /* 1B4C 0088F4CC 44E40C0C */  jal        func_00339110
+    /* 1B4C 0088F4CC 44E40C0C */  jal        RwV3dTransformPoints
     /* 1B50 0088F4D0 10004726 */   addiu     $a3, $s2, 0x10
     /* 1B54 0088F4D4 0400528E */  lw         $s2, 0x4($s2)
     /* 1B58 0088F4D8 0400428E */  lw         $v0, 0x4($s2)
@@ -56,7 +56,7 @@ glabel func_0088F440
     /* 1B60 0088F4E0 00000000 */   nop
     /* 1B64 0088F4E4 00000000 */  nop
   .L0088F4E8:
-    /* 1B68 0088F4E8 F4E30C0C */  jal        func_00338FD0
+    /* 1B68 0088F4E8 F4E30C0C */  jal        RwV3dLength
     /* 1B6C 0088F4EC 5000A427 */   addiu     $a0, $sp, 0x50
     /* 1B70 0088F4F0 00A50046 */  add.s      $f20, $f20, $f0
     /* 1B74 0088F4F4 000000C6 */  lwc1       $f0, 0x0($s0)

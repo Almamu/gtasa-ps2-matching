@@ -167,7 +167,7 @@ glabel func_00287890
     /* 187C30 00287AB0 2D306002 */  daddu      $a2, $s3, $zero
     /* 187C34 00287AB4 01000724 */  addiu      $a3, $zero, 0x1
     /* 187C38 00287AB8 581B0824 */  addiu      $t0, $zero, 0x1B58
-    /* 187C3C 00287ABC 00750A0C */  jal        func_0029D400
+    /* 187C3C 00287ABC 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 187C40 00287AC0 64000924 */   addiu     $t1, $zero, 0x64
     /* 187C44 00287AC4 00000000 */  nop
   .L00287AC8:

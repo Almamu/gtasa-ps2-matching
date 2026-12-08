@@ -19,7 +19,7 @@ glabel func_00895120
     /* 77B8 00895138 3C00A0AF */  sw         $zero, 0x3C($sp)
     /* 77BC 0089513C 8C00A2AF */  sw         $v0, 0x8C($sp)
     /* 77C0 00895140 1400058E */  lw         $a1, 0x14($s0)
-    /* 77C4 00895144 7C3B040C */  jal        func_0010EDF0
+    /* 77C4 00895144 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 77C8 00895148 2000A427 */   addiu     $a0, $sp, 0x20
     /* 77CC 0089514C 3C040292 */  lbu        $v0, 0x43C($s0)
     /* 77D0 00895150 8C00A427 */  addiu      $a0, $sp, 0x8C

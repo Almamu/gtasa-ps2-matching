@@ -11,7 +11,7 @@ nonmatching func_00190D40, 0x8
 
 glabel func_00190D40
     /* 90EC0 00190D40 E47E0608 */  j          func_0019FB90
-    /* 90EC4 00190D44 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 90EC4 00190D44 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
 endlabel func_00190D40
     /* 90EC8 00190D48 00000000 */  nop
     /* 90ECC 00190D4C 00000000 */  nop

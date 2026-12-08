@@ -25,7 +25,7 @@ glabel func_00451990
     /* 351B40 004519C0 80100200 */  sll        $v0, $v0, 2
     /* 351B44 004519C4 2110A200 */  addu       $v0, $a1, $v0
     /* 351B48 004519C8 E005508C */  lw         $s0, 0x5E0($v0)
-    /* 351B4C 004519CC 6868060C */  jal        func_0019A1A0
+    /* 351B4C 004519CC 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 351B50 004519D0 2D204002 */   daddu     $a0, $s2, $zero
     /* 351B54 004519D4 2D200002 */  daddu      $a0, $s0, $zero
     /* 351B58 004519D8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -124,7 +124,7 @@ glabel func_00451990
     /* 351CB0 00451B30 04004424 */   addiu     $a0, $v0, 0x4
     /* 351CB4 00451B34 13004014 */  bnez       $v0, .L00451B84
     /* 351CB8 00451B38 3C000424 */   addiu     $a0, $zero, 0x3C
-    /* 351CBC 00451B3C A4F20F0C */  jal        func_003FCA90
+    /* 351CBC 00451B3C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 351CC0 00451B40 00000000 */   nop
     /* 351CC4 00451B44 08004010 */  beqz       $v0, .L00451B68
     /* 351CC8 00451B48 00000000 */   nop
@@ -133,18 +133,18 @@ glabel func_00451990
     /* 351CD4 00451B54 2D204000 */  daddu      $a0, $v0, $zero
     /* 351CD8 00451B58 14006626 */  addiu      $a2, $s3, 0x14
     /* 351CDC 00451B5C 2D40E000 */  daddu      $t0, $a3, $zero
-    /* 351CE0 00451B60 F810100C */  jal        func_004043E0
+    /* 351CE0 00451B60 F810100C */  jal        __ct__17CTaskSimpleUseGunFP7CEntity7CVectorScsUc
     /* 351CE4 00451B64 2D480000 */   daddu     $t1, $zero, $zero
   .L00451B68:
     /* 351CE8 00451B68 B404438E */  lw         $v1, 0x4B4($s2)
     /* 351CEC 00451B6C 2D284000 */  daddu      $a1, $v0, $zero
     /* 351CF0 00451B70 2D300000 */  daddu      $a2, $zero, $zero
-    /* 351CF4 00451B74 8C7F110C */  jal        func_0045FE30
+    /* 351CF4 00451B74 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 351CF8 00451B78 04006424 */   addiu     $a0, $v1, 0x4
     /* 351CFC 00451B7C 81000010 */  b          .L00451D84
     /* 351D00 00451B80 00000000 */   nop
   .L00451B84:
-    /* 351D04 00451B84 2C05120C */  jal        func_004814B0
+    /* 351D04 00451B84 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 351D08 00451B88 B404448E */   lw        $a0, 0x4B4($s2)
     /* 351D0C 00451B8C 23004010 */  beqz       $v0, .L00451C1C
     /* 351D10 00451B90 00000000 */   nop
@@ -198,7 +198,7 @@ glabel func_00451990
     /* 351DC8 00451C48 4E000010 */  b          .L00451D84
     /* 351DCC 00451C4C 00000000 */   nop
   .L00451C50:
-    /* 351DD0 00451C50 2C05120C */  jal        func_004814B0
+    /* 351DD0 00451C50 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 351DD4 00451C54 B404448E */   lw        $a0, 0x4B4($s2)
     /* 351DD8 00451C58 4A004010 */  beqz       $v0, .L00451D84
     /* 351DDC 00451C5C 00000000 */   nop

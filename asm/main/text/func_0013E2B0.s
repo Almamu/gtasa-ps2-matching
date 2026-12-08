@@ -77,7 +77,7 @@ glabel func_0013E2B0
     /* 3E530 0013E3B0 6804228E */  lw         $v0, 0x468($s1)
     /* 3E534 0013E3B4 C804428C */  lw         $v0, 0x4C8($v0)
     /* 3E538 0013E3B8 1400458C */  lw         $a1, 0x14($v0)
-    /* 3E53C 0013E3BC 86790E0C */  jal        func_0039E618
+    /* 3E53C 0013E3BC 86790E0C */  jal        RpHAnimIDGetIndex
     /* 3E540 0013E3C0 2D200002 */   daddu     $a0, $s0, $zero
     /* 3E544 0013E3C4 2D200002 */  daddu      $a0, $s0, $zero
     /* 3E548 0013E3C8 84790E0C */  jal        func_0039E610
@@ -86,7 +86,7 @@ glabel func_0013E2B0
     /* 3E554 0013E3D4 6001A427 */  addiu      $a0, $sp, 0x160
     /* 3E558 0013E3D8 21384300 */  addu       $a3, $v0, $v1
     /* 3E55C 0013E3DC 2D288000 */  daddu      $a1, $a0, $zero
-    /* 3E560 0013E3E0 44E40C0C */  jal        func_00339110
+    /* 3E560 0013E3E0 44E40C0C */  jal        RwV3dTransformPoints
     /* 3E564 0013E3E4 01000624 */   addiu     $a2, $zero, 0x1
     /* 3E568 0013E3E8 6001A0C7 */  lwc1       $f0, 0x160($sp)
     /* 3E56C 0013E3EC C000A427 */  addiu      $a0, $sp, 0xC0
@@ -141,7 +141,7 @@ glabel func_0013E2B0
     /* 3E624 0013E4A4 0000E28E */  lw         $v0, 0x0($s7)
     /* 3E628 0013E4A8 C804428C */  lw         $v0, 0x4C8($v0)
     /* 3E62C 0013E4AC 1400458C */  lw         $a1, 0x14($v0)
-    /* 3E630 0013E4B0 86790E0C */  jal        func_0039E618
+    /* 3E630 0013E4B0 86790E0C */  jal        RpHAnimIDGetIndex
     /* 3E634 0013E4B4 2D20C003 */   daddu     $a0, $fp, $zero
     /* 3E638 0013E4B8 2D20C003 */  daddu      $a0, $fp, $zero
     /* 3E63C 0013E4BC 84790E0C */  jal        func_0039E610
@@ -150,7 +150,7 @@ glabel func_0013E2B0
     /* 3E648 0013E4C8 5001A427 */  addiu      $a0, $sp, 0x150
     /* 3E64C 0013E4CC 21384300 */  addu       $a3, $v0, $v1
     /* 3E650 0013E4D0 2D288000 */  daddu      $a1, $a0, $zero
-    /* 3E654 0013E4D4 44E40C0C */  jal        func_00339110
+    /* 3E654 0013E4D4 44E40C0C */  jal        RwV3dTransformPoints
     /* 3E658 0013E4D8 01000624 */   addiu     $a2, $zero, 0x1
     /* 3E65C 0013E4DC 5001A0C7 */  lwc1       $f0, 0x150($sp)
     /* 3E660 0013E4E0 5401A227 */  addiu      $v0, $sp, 0x154
@@ -247,7 +247,7 @@ glabel func_0013E2B0
     /* 3E7BC 0013E63C 04000524 */   addiu     $a1, $zero, 0x4
     /* 3E7C0 0013E640 0D004010 */  beqz       $v0, .L0013E678
     /* 3E7C4 0013E644 E0052426 */   addiu     $a0, $s1, 0x5E0
-    /* 3E7C8 0013E648 5889050C */  jal        func_00162560
+    /* 3E7C8 0013E648 5889050C */  jal        GetPanelStatus__14CDamageManagerCFi
     /* 3E7CC 0013E64C 04000524 */   addiu     $a1, $zero, 0x4
     /* 3E7D0 0013E650 02000324 */  addiu      $v1, $zero, 0x2
     /* 3E7D4 0013E654 05004314 */  bne        $v0, $v1, .L0013E66C
@@ -258,7 +258,7 @@ glabel func_0013E2B0
     /* 3E7E8 0013E668 2D202002 */  daddu      $a0, $s1, $zero
   .L0013E66C:
     /* 3E7EC 0013E66C 04000524 */  addiu      $a1, $zero, 0x4
-    /* 3E7F0 0013E670 F81F050C */  jal        func_00147FE0
+    /* 3E7F0 0013E670 F81F050C */  jal        SetPanelDamage__11CAutomobileF7ePanelsb
     /* 3E7F4 0013E674 01000624 */   addiu     $a2, $zero, 0x1
   .L0013E678:
     /* 3E7F8 0013E678 0400C016 */  bnez       $s6, .L0013E68C

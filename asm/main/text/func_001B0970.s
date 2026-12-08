@@ -29,7 +29,7 @@ glabel func_001B0970
     /* B0B30 001B09B0 25104800 */  or         $v0, $v0, $t0
     /* B0B34 001B09B4 1C0082A0 */  sb         $v0, 0x1C($a0)
     /* B0B38 001B09B8 1800A58C */  lw         $a1, 0x18($a1)
-    /* B0B3C 001B09BC BCBA080C */  jal        func_0022EAF0
+    /* B0B3C 001B09BC BCBA080C */  jal        AttachToRwObject__7CEntityFP8RwObjectb
     /* B0B40 001B09C0 2D300000 */   daddu     $a2, $zero, $zero
     /* B0B44 001B09C4 1800228E */  lw         $v0, 0x18($s1)
     /* B0B48 001B09C8 0B004010 */  beqz       $v0, .L001B09F8
@@ -38,7 +38,7 @@ glabel func_001B0970
     /* B0B54 001B09D4 1400248E */  lw         $a0, 0x14($s1)
     /* B0B58 001B09D8 05008010 */  beqz       $a0, .L001B09F0
     /* B0B5C 001B09DC 10004524 */   addiu     $a1, $v0, 0x10
-    /* B0B60 001B09E0 603B040C */  jal        func_0010ED80
+    /* B0B60 001B09E0 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* B0B64 001B09E4 00000000 */   nop
     /* B0B68 001B09E8 03000010 */  b          .L001B09F8
     /* B0B6C 001B09EC 00000000 */   nop

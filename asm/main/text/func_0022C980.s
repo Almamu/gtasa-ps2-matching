@@ -50,12 +50,12 @@ glabel func_0022C980
     /* 12CB94 0022CA14 A00181C4 */  lwc1       $f1, 0x1A0($a0)
     /* 12CB98 0022CA18 A40180C4 */  lwc1       $f0, 0x1A4($a0)
     /* 12CB9C 0022CA1C 0000A2E4 */  swc1       $f2, 0x0($a1)
-    /* 12CBA0 0022CA20 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 12CBA0 0022CA20 7000043C */  lui        $a0, %hi(TheCamera)
     /* 12CBA4 0022CA24 0400A1E4 */  swc1       $f1, 0x4($a1)
     /* 12CBA8 0022CA28 0800A0E4 */  swc1       $f0, 0x8($a1)
     /* 12CBAC 0022CA2C B4000CC6 */  lwc1       $f12, 0xB4($s0)
     /* 12CBB0 0022CA30 0051080C */  jal        func_00214400
-    /* 12CBB4 0022CA34 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 12CBB4 0022CA34 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 12CBB8 0022CA38 380001C6 */  lwc1       $f1, 0x38($s0)
     /* 12CBBC 0022CA3C 2D200002 */  daddu      $a0, $s0, $zero
     /* 12CBC0 0022CA40 980100C6 */  lwc1       $f0, 0x198($s0)
@@ -113,7 +113,7 @@ glabel func_0022C980
     /* 12CC90 0022CB10 80100200 */  sll        $v0, $v0, 2
     /* 12CC94 0022CB14 21100202 */  addu       $v0, $s0, $v0
     /* 12CC98 0022CB18 E005518C */  lw         $s1, 0x5E0($v0)
-    /* 12CC9C 0022CB1C 6868060C */  jal        func_0019A1A0
+    /* 12CC9C 0022CB1C 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 12CCA0 0022CB20 2D200002 */   daddu     $a0, $s0, $zero
     /* 12CCA4 0022CB24 2D202002 */  daddu      $a0, $s1, $zero
     /* 12CCA8 0022CB28 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -174,7 +174,7 @@ glabel func_0022C980
     /* 12CD6C 0022CBEC 1400048E */  lw         $a0, 0x14($s0)
     /* 12CD70 0022CBF0 05008010 */  beqz       $a0, .L0022CC08
     /* 12CD74 0022CBF4 10004524 */   addiu     $a1, $v0, 0x10
-    /* 12CD78 0022CBF8 603B040C */  jal        func_0010ED80
+    /* 12CD78 0022CBF8 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 12CD7C 0022CBFC 00000000 */   nop
     /* 12CD80 0022CC00 04000010 */  b          .L0022CC14
     /* 12CD84 0022CC04 2000BFDF */   ld        $ra, 0x20($sp)

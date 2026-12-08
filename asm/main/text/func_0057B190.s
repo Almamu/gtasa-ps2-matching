@@ -41,7 +41,7 @@ glabel func_0057B190
     /* 47B380 0057B200 C6770046 */  mov.s      $f31, $f14
     /* 47B384 0057B204 067D0046 */  mov.s      $f20, $f15
     /* 47B388 0057B208 00C88044 */  mtc1       $zero, $f25
-    /* 47B38C 0057B20C E05F150C */  jal        func_00557F80
+    /* 47B38C 0057B20C E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 47B390 0057B210 7C00B0E7 */   swc1      $f16, 0x7C($sp)
     /* 47B394 0057B214 06004014 */  bnez       $v0, .L0057B230
     /* 47B398 0057B218 8000A427 */   addiu     $a0, $sp, 0x80
@@ -119,7 +119,7 @@ glabel func_0057B190
   .L0057B318:
     /* 47B498 0057B318 7000053C */  lui        $a1, %hi(D_006FEFB0)
     /* 47B49C 0057B31C 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 47B4A0 0057B320 7C3B040C */  jal        func_0010EDF0
+    /* 47B4A0 0057B320 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 47B4A4 0057B324 B0EFA524 */   addiu     $a1, $a1, %lo(D_006FEFB0)
     /* 47B4A8 0057B328 7000013C */  lui        $at, %hi(D_006FE644)
     /* 47B4AC 0057B32C 44E6228C */  lw         $v0, %lo(D_006FE644)($at)

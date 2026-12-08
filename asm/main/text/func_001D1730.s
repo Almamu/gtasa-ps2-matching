@@ -25,7 +25,7 @@ glabel func_001D1730
     /* D18E0 001D1760 08006000 */  jr         $v1
     /* D18E4 001D1764 00000000 */   nop
   jlabel .L001D1768
-    /* D18E8 001D1768 8082070C */  jal        func_001E0A00
+    /* D18E8 001D1768 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* D18EC 001D176C 00000000 */   nop
     /* D18F0 001D1770 23000010 */  b          .L001D1800
     /* D18F4 001D1774 00000000 */   nop

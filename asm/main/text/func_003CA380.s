@@ -49,7 +49,7 @@ glabel func_003CA380
     /* 2CA590 003CA410 B000A0C7 */  lwc1       $f0, 0xB0($sp)
     /* 2CA594 003CA414 1A100346 */  mula.s     $f2, $f3
     /* 2CA598 003CA418 1D080046 */  msub.s     $f0, $f1, $f0
-    /* 2CA59C 003CA41C C2E30C0C */  jal        func_00338F08
+    /* 2CA59C 003CA41C C2E30C0C */  jal        RwV3dNormalize
     /* 2CA5A0 003CA420 000000E6 */   swc1      $f0, 0x0($s0)
     /* 2CA5A4 003CA424 000006C6 */  lwc1       $f6, 0x0($s0)
     /* 2CA5A8 003CA428 2D208002 */  daddu      $a0, $s4, $zero

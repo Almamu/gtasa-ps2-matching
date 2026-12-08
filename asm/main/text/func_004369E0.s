@@ -44,7 +44,7 @@ glabel func_004369E0
     /* 336BD4 00436A54 10004014 */  bnez       $v0, .L00436A98
     /* 336BD8 00436A58 00000000 */   nop
     /* 336BDC 00436A5C 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 336BE0 00436A60 DCDA100C */  jal        func_00436B70
+    /* 336BE0 00436A60 DCDA100C */  jal        ComputeAnimID__33CTaskSimpleCarCloseDoorFromInsideCFRiRi
     /* 336BE4 00436A64 3800A627 */   addiu     $a2, $sp, 0x38
     /* 336BE8 00436A68 1000248E */  lw         $a0, 0x10($s1)
     /* 336BEC 00436A6C 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -73,9 +73,9 @@ glabel func_004369E0
     /* 336C40 00436AC0 00000000 */   nop
   .L00436AC4:
     /* 336C44 00436AC4 1000248E */  lw         $a0, 0x10($s1)
-    /* 336C48 00436AC8 8700033C */  lui        $v1, %hi(D_0086AC40)
+    /* 336C48 00436AC8 8700033C */  lui        $v1, %hi(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 336C4C 00436ACC 0C00228E */  lw         $v0, 0xC($s1)
-    /* 336C50 00436AD0 40AC6324 */  addiu      $v1, $v1, %lo(D_0086AC40)
+    /* 336C50 00436AD0 40AC6324 */  addiu      $v1, $v1, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 336C54 00436AD4 8C03848C */  lw         $a0, 0x38C($a0)
     /* 336C58 00436AD8 28004584 */  lh         $a1, 0x28($v0)
     /* 336C5C 00436ADC DE008490 */  lbu        $a0, 0xDE($a0)

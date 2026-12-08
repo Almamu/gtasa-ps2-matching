@@ -80,7 +80,7 @@ glabel func_00403B70
     /* 303DE0 00403C60 04004424 */   addiu     $a0, $v0, 0x4
     /* 303DE4 00403C64 21004014 */  bnez       $v0, .L00403CEC
     /* 303DE8 00403C68 28000424 */   addiu     $a0, $zero, 0x28
-    /* 303DEC 00403C6C A4F20F0C */  jal        func_003FCA90
+    /* 303DEC 00403C6C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 303DF0 00403C70 00000000 */   nop
     /* 303DF4 00403C74 17004010 */  beqz       $v0, .L00403CD4
     /* 303DF8 00403C78 2D284000 */   daddu     $a1, $v0, $zero
@@ -105,13 +105,13 @@ glabel func_00403B70
     /* 303E40 00403CC0 0C00658E */  lw         $a1, 0xC($s3)
   .L00403CC4:
     /* 303E44 00403CC4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 303E48 00403CC8 ECFC0F0C */  jal        func_003FF3B0
+    /* 303E48 00403CC8 ECFC0F0C */  jal        __ct__16CTaskSimpleFightFP7CEntityiUi
     /* 303E4C 00403CCC 2D300000 */   daddu     $a2, $zero, $zero
     /* 303E50 00403CD0 2D284000 */  daddu      $a1, $v0, $zero
   .L00403CD4:
     /* 303E54 00403CD4 2D300000 */  daddu      $a2, $zero, $zero
     /* 303E58 00403CD8 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 303E5C 00403CDC 8C7F110C */  jal        func_0045FE30
+    /* 303E5C 00403CDC 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 303E60 00403CE0 04004424 */   addiu     $a0, $v0, 0x4
     /* 303E64 00403CE4 84000010 */  b          .L00403EF8
     /* 303E68 00403CE8 1C0060AE */   sw        $zero, 0x1C($s3)
@@ -260,7 +260,7 @@ glabel func_00403B70
     /* 304080 00403F00 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi
     /* 304084 00403F04 04004424 */   addiu     $a0, $v0, 0x4
     /* 304088 00403F08 2D804000 */  daddu      $s0, $v0, $zero
-    /* 30408C 00403F0C 4000100C */  jal        func_00400100
+    /* 30408C 00403F0C 4000100C */  jal        GetRange__16CTaskSimpleFightCFv
     /* 304090 00403F10 2D200002 */   daddu     $a0, $s0, $zero
     /* 304094 00403F14 140060E6 */  swc1       $f0, 0x14($s3)
     /* 304098 00403F18 1C00628E */  lw         $v0, 0x1C($s3)

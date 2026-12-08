@@ -83,7 +83,7 @@ glabel func_0040B5F0
     /* 30B87C 0040B6FC 6A024010 */  beqz       $v0, .L0040C0A8
     /* 30B880 0040B700 2D206002 */   daddu     $a0, $s3, $zero
     /* 30B884 0040B704 2D304002 */  daddu      $a2, $s2, $zero
-    /* 30B888 0040B708 3C2C100C */  jal        func_0040B0F0
+    /* 30B888 0040B708 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30B88C 0040B70C CB000524 */   addiu     $a1, $zero, 0xCB
     /* 30B890 0040B710 94020010 */  b          .L0040C164
     /* 30B894 0040B714 4000BFDF */   ld        $ra, 0x40($sp)
@@ -170,13 +170,13 @@ glabel func_0040B5F0
     /* 30B9C8 0040B848 2D206002 */   daddu     $a0, $s3, $zero
     /* 30B9CC 0040B84C 2D206002 */  daddu      $a0, $s3, $zero
     /* 30B9D0 0040B850 2D304002 */  daddu      $a2, $s2, $zero
-    /* 30B9D4 0040B854 3C2C100C */  jal        func_0040B0F0
+    /* 30B9D4 0040B854 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30B9D8 0040B858 BA040524 */   addiu     $a1, $zero, 0x4BA
     /* 30B9DC 0040B85C 40020010 */  b          .L0040C160
     /* 30B9E0 0040B860 00000000 */   nop
   .L0040B864:
     /* 30B9E4 0040B864 2D304002 */  daddu      $a2, $s2, $zero
-    /* 30B9E8 0040B868 3C2C100C */  jal        func_0040B0F0
+    /* 30B9E8 0040B868 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30B9EC 0040B86C C8000524 */   addiu     $a1, $zero, 0xC8
     /* 30B9F0 0040B870 3B020010 */  b          .L0040C160
     /* 30B9F4 0040B874 00000000 */   nop
@@ -286,12 +286,12 @@ glabel func_0040B5F0
     /* 30BB70 0040B9F0 CC05A48C */  lw         $a0, 0x5CC($a1)
     /* 30BB74 0040B9F4 A6018010 */  beqz       $a0, .L0040C090
     /* 30BB78 0040B9F8 00000000 */   nop
-    /* 30BB7C 0040B9FC 98AE050C */  jal        func_0016BA60
+    /* 30BB7C 0040B9FC 98AE050C */  jal        IsDriver__8CVehicleCFPC4CPed
     /* 30BB80 0040BA00 00000000 */   nop
     /* 30BB84 0040BA04 06004014 */  bnez       $v0, .L0040BA20
     /* 30BB88 0040BA08 00000000 */   nop
     /* 30BB8C 0040BA0C 1000658E */  lw         $a1, 0x10($s3)
-    /* 30BB90 0040BA10 84AE050C */  jal        func_0016BA10
+    /* 30BB90 0040BA10 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 30BB94 0040BA14 CC05A48C */   lw        $a0, 0x5CC($a1)
     /* 30BB98 0040BA18 9D014010 */  beqz       $v0, .L0040C090
     /* 30BB9C 0040BA1C 00000000 */   nop
@@ -337,12 +337,12 @@ glabel func_0040B5F0
     /* 30BC2C 0040BAAC CC05A48C */  lw         $a0, 0x5CC($a1)
     /* 30BC30 0040BAB0 77018010 */  beqz       $a0, .L0040C090
     /* 30BC34 0040BAB4 00000000 */   nop
-    /* 30BC38 0040BAB8 84AE050C */  jal        func_0016BA10
+    /* 30BC38 0040BAB8 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 30BC3C 0040BABC 00000000 */   nop
     /* 30BC40 0040BAC0 06004014 */  bnez       $v0, .L0040BADC
     /* 30BC44 0040BAC4 00000000 */   nop
     /* 30BC48 0040BAC8 1000658E */  lw         $a1, 0x10($s3)
-    /* 30BC4C 0040BACC 98AE050C */  jal        func_0016BA60
+    /* 30BC4C 0040BACC 98AE050C */  jal        IsDriver__8CVehicleCFPC4CPed
     /* 30BC50 0040BAD0 CC05A48C */   lw        $a0, 0x5CC($a1)
     /* 30BC54 0040BAD4 6E014010 */  beqz       $v0, .L0040C090
     /* 30BC58 0040BAD8 00000000 */   nop
@@ -499,7 +499,7 @@ glabel func_0040B5F0
     /* 30BE8C 0040BD0C EC05428C */  lw         $v0, 0x5EC($v0)
     /* 30BE90 0040BD10 05004018 */  blez       $v0, .L0040BD28
     /* 30BE94 0040BD14 2D204002 */   daddu     $a0, $s2, $zero
-    /* 30BE98 0040BD18 B864060C */  jal        func_001992E0
+    /* 30BE98 0040BD18 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 30BE9C 0040BD1C 2D280002 */   daddu     $a1, $s0, $zero
     /* 30BEA0 0040BD20 06000010 */  b          .L0040BD3C
     /* 30BEA4 0040BD24 0D000224 */   addiu     $v0, $zero, 0xD
@@ -513,7 +513,7 @@ glabel func_0040B5F0
   .L0040BD3C:
     /* 30BEBC 0040BD3C 04000216 */  bne        $s0, $v0, .L0040BD50
     /* 30BEC0 0040BD40 2D204002 */   daddu     $a0, $s2, $zero
-    /* 30BEC4 0040BD44 EC64060C */  jal        func_001993B0
+    /* 30BEC4 0040BD44 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 30BEC8 0040BD48 2D280000 */   daddu     $a1, $zero, $zero
     /* 30BECC 0040BD4C E9031124 */  addiu      $s1, $zero, 0x3E9
   .L0040BD50:
@@ -525,12 +525,12 @@ glabel func_0040B5F0
     /* 30BEE4 0040BD64 CC05A48C */  lw         $a0, 0x5CC($a1)
     /* 30BEE8 0040BD68 C9008010 */  beqz       $a0, .L0040C090
     /* 30BEEC 0040BD6C 00000000 */   nop
-    /* 30BEF0 0040BD70 98AE050C */  jal        func_0016BA60
+    /* 30BEF0 0040BD70 98AE050C */  jal        IsDriver__8CVehicleCFPC4CPed
     /* 30BEF4 0040BD74 00000000 */   nop
     /* 30BEF8 0040BD78 06004014 */  bnez       $v0, .L0040BD94
     /* 30BEFC 0040BD7C 00000000 */   nop
     /* 30BF00 0040BD80 1000658E */  lw         $a1, 0x10($s3)
-    /* 30BF04 0040BD84 84AE050C */  jal        func_0016BA10
+    /* 30BF04 0040BD84 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 30BF08 0040BD88 CC05A48C */   lw        $a0, 0x5CC($a1)
     /* 30BF0C 0040BD8C C0004010 */  beqz       $v0, .L0040C090
     /* 30BF10 0040BD90 00000000 */   nop
@@ -764,7 +764,7 @@ glabel func_0040B5F0
     /* 30C264 0040C0E4 B404428E */  lw         $v0, 0x4B4($s2)
     /* 30C268 0040C0E8 5000A527 */  addiu      $a1, $sp, 0x50
     /* 30C26C 0040C0EC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 30C270 0040C0F0 2CB60F0C */  jal        func_003ED8B0
+    /* 30C270 0040C0F0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 30C274 0040C0F4 68004424 */   addiu     $a0, $v0, 0x68
     /* 30C278 0040C0F8 5000A427 */  addiu      $a0, $sp, 0x50
     /* 30C27C 0040C0FC 44AD0F0C */  jal        func_003EB510
@@ -784,7 +784,7 @@ glabel func_0040B5F0
     /* 30C2AC 0040C12C 06004010 */  beqz       $v0, .L0040C148
     /* 30C2B0 0040C130 2D206002 */   daddu     $a0, $s3, $zero
     /* 30C2B4 0040C134 2D282002 */  daddu      $a1, $s1, $zero
-    /* 30C2B8 0040C138 3C2C100C */  jal        func_0040B0F0
+    /* 30C2B8 0040C138 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30C2BC 0040C13C 2D304002 */   daddu     $a2, $s2, $zero
     /* 30C2C0 0040C140 07000010 */  b          .L0040C160
     /* 30C2C4 0040C144 00000000 */   nop
@@ -792,7 +792,7 @@ glabel func_0040B5F0
     /* 30C2C8 0040C148 1000658E */  lw         $a1, 0x10($s3)
     /* 30C2CC 0040C14C 0300A010 */  beqz       $a1, .L0040C15C
     /* 30C2D0 0040C150 2D204002 */   daddu     $a0, $s2, $zero
-    /* 30C2D4 0040C154 387C130C */  jal        func_004DF0E0
+    /* 30C2D4 0040C154 387C130C */  jal        DoGangAttackSpeech__22CTaskComplexGangLeaderFP4CPedP4CPed
     /* 30C2D8 0040C158 00000000 */   nop
   .L0040C15C:
     /* 30C2DC 0040C15C 0800628E */  lw         $v0, 0x8($s3)

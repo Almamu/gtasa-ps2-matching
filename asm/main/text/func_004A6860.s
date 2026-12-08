@@ -174,7 +174,7 @@ glabel PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
     /* 3A6C44 004A6AC4 3C3F040C */  jal        func_0010FCF0
     /* 3A6C48 004A6AC8 1003A627 */   addiu     $a2, $sp, 0x310
     /* 3A6C4C 004A6ACC 5003A427 */  addiu      $a0, $sp, 0x350
-    /* 3A6C50 004A6AD0 7C3B040C */  jal        func_0010EDF0
+    /* 3A6C50 004A6AD0 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 3A6C54 004A6AD4 5001A527 */   addiu     $a1, $sp, 0x150
     /* 3A6C58 004A6AD8 5001A427 */  addiu      $a0, $sp, 0x150
     /* 3A6C5C 004A6ADC E83A040C */  jal        __dt__7CMatrixFv
@@ -200,7 +200,7 @@ glabel PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
   .L004A6B28:
     /* 3A6CA8 004A6B28 5002A427 */  addiu      $a0, $sp, 0x250
     /* 3A6CAC 004A6B2C 20004526 */  addiu      $a1, $s2, 0x20
-    /* 3A6CB0 004A6B30 DC3A040C */  jal        func_0010EB70
+    /* 3A6CB0 004A6B30 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 3A6CB4 004A6B34 2D300000 */   daddu     $a2, $zero, $zero
     /* 3A6CB8 004A6B38 1002A427 */  addiu      $a0, $sp, 0x210
     /* 3A6CBC 004A6B3C 1C02A0AF */  sw         $zero, 0x21C($sp)
@@ -347,7 +347,7 @@ glabel PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
     /* 3A6ED8 004A6D58 3C3F040C */  jal        func_0010FCF0
     /* 3A6EDC 004A6D5C 5003A627 */   addiu     $a2, $sp, 0x350
     /* 3A6EE0 004A6D60 D001A427 */  addiu      $a0, $sp, 0x1D0
-    /* 3A6EE4 004A6D64 7C3B040C */  jal        func_0010EDF0
+    /* 3A6EE4 004A6D64 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 3A6EE8 004A6D68 D000A527 */   addiu     $a1, $sp, 0xD0
     /* 3A6EEC 004A6D6C D000A427 */  addiu      $a0, $sp, 0xD0
     /* 3A6EF0 004A6D70 E83A040C */  jal        __dt__7CMatrixFv
@@ -395,7 +395,7 @@ glabel PlaceFurniture__10Interior_cFP11Furniture_ciifiiPiPiUc
     /* 3A6F94 004A6E14 24108200 */  and        $v0, $a0, $v0
     /* 3A6F98 004A6E18 25104300 */  or         $v0, $v0, $v1
     /* 3A6F9C 004A6E1C 1E00A2A0 */  sb         $v0, 0x1E($a1)
-    /* 3A6FA0 004A6E20 E4F7090C */  jal        func_0027DF90
+    /* 3A6FA0 004A6E20 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 3A6FA4 004A6E24 0800648E */   lw        $a0, 0x8($s3)
     /* 3A6FA8 004A6E28 0C0070A6 */  sh         $s0, 0xC($s3)
     /* 3A6FAC 004A6E2C 64004426 */  addiu      $a0, $s2, 0x64

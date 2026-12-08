@@ -36,7 +36,7 @@ glabel func_003C76E0
     /* 2C78BC 003C773C 0100732C */   sltiu     $s3, $v1, 0x1
     /* 2C78C0 003C7740 8EE50D0C */  jal        func_00379638
     /* 2C78C4 003C7744 00000000 */   nop
-    /* 2C78C8 003C7748 78FE0C0C */  jal        func_0033F9E0
+    /* 2C78C8 003C7748 78FE0C0C */  jal        RwFrameCreate
     /* 2C78CC 003C774C 2D984000 */   daddu     $s3, $v0, $zero
     /* 2C78D0 003C7750 2D884000 */  daddu      $s1, $v0, $zero
     /* 2C78D4 003C7754 2D204002 */  daddu      $a0, $s2, $zero
@@ -49,7 +49,7 @@ glabel func_003C76E0
     /* 2C78F0 003C7770 00000000 */   nop
     /* 2C78F4 003C7774 00000000 */  nop
   .L003C7778:
-    /* 2C78F8 003C7778 C6E10D0C */  jal        func_00378718
+    /* 2C78F8 003C7778 C6E10D0C */  jal        RpClumpStreamRead
     /* 2C78FC 003C777C 2D204002 */   daddu     $a0, $s2, $zero
     /* 2C7900 003C7780 2DA04000 */  daddu      $s4, $v0, $zero
     /* 2C7904 003C7784 10008012 */  beqz       $s4, .L003C77C8
@@ -57,14 +57,14 @@ glabel func_003C76E0
     /* 2C790C 003C778C 5EFF0C0C */  jal        func_0033FD78
     /* 2C7910 003C7790 0400848E */   lw        $a0, 0x4($s4)
     /* 2C7914 003C7794 2D284000 */  daddu      $a1, $v0, $zero
-    /* 2C7918 003C7798 E4FD0C0C */  jal        func_0033F790
+    /* 2C7918 003C7798 E4FD0C0C */  jal        RwFrameAddChild
     /* 2C791C 003C779C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2C7920 003C77A0 3C00053C */  lui        $a1, %hi(func_003C7680)
     /* 2C7924 003C77A4 2D208002 */  daddu      $a0, $s4, $zero
     /* 2C7928 003C77A8 8076A524 */  addiu      $a1, $a1, %lo(func_003C7680)
     /* 2C792C 003C77AC 72E40D0C */  jal        RpClumpForAllAtomics
     /* 2C7930 003C77B0 2D306002 */   daddu     $a2, $s3, $zero
-    /* 2C7934 003C77B4 24DF0D0C */  jal        func_00377C90
+    /* 2C7934 003C77B4 24DF0D0C */  jal        RpClumpDestroy
     /* 2C7938 003C77B8 2D208002 */   daddu     $a0, $s4, $zero
     /* 2C793C 003C77BC 04000010 */  b          .L003C77D0
     /* 2C7940 003C77C0 00000000 */   nop
@@ -102,17 +102,17 @@ glabel func_003C76E0
     /* 2C79B0 003C7830 2D200002 */   daddu     $a0, $s0, $zero
     /* 2C79B4 003C7834 3459130C */  jal        func_004D64D0
     /* 2C79B8 003C7838 00000000 */   nop
-    /* 2C79BC 003C783C C0340A0C */  jal        func_0028D300
+    /* 2C79BC 003C783C C0340A0C */  jal        UseCommonVehicleTexDicationary__17CVehicleModelInfoFv
     /* 2C79C0 003C7840 00000000 */   nop
     /* 2C79C4 003C7844 00000000 */  nop
   .L003C7848:
-    /* 2C79C8 003C7848 C6E10D0C */  jal        func_00378718
+    /* 2C79C8 003C7848 C6E10D0C */  jal        RpClumpStreamRead
     /* 2C79CC 003C784C 2D204002 */   daddu     $a0, $s2, $zero
     /* 2C79D0 003C7850 05006012 */  beqz       $s3, .L003C7868
     /* 2C79D4 003C7854 2D904000 */   daddu     $s2, $v0, $zero
     /* 2C79D8 003C7858 3459130C */  jal        func_004D64D0
     /* 2C79DC 003C785C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 2C79E0 003C7860 CC340A0C */  jal        func_0028D330
+    /* 2C79E0 003C7860 CC340A0C */  jal        StopUsingCommonVehicleTexDicationary__17CVehicleModelInfoFv
     /* 2C79E4 003C7864 00000000 */   nop
   .L003C7868:
     /* 2C79E8 003C7868 0B004012 */  beqz       $s2, .L003C7898

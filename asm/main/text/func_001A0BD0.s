@@ -16,7 +16,7 @@ glabel func_001A0BD0
     /* A0D5C 001A0BDC B40A8293 */  lbu        $v0, %gp_rel(D_0066BCA4)($gp)
     /* A0D60 001A0BE0 05004014 */  bnez       $v0, .L001A0BF8
     /* A0D64 001A0BE4 2D808000 */   daddu     $s0, $a0, $zero
-    /* A0D68 001A0BE8 58870A0C */  jal        func_002A1D60
+    /* A0D68 001A0BE8 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* A0D6C 001A0BEC 00000000 */   nop
     /* A0D70 001A0BF0 03004010 */  beqz       $v0, .L001A0C00
     /* A0D74 001A0BF4 2D200002 */   daddu     $a0, $s0, $zero
@@ -24,7 +24,7 @@ glabel func_001A0BD0
     /* A0D78 001A0BF8 2F000010 */  b          .L001A0CB8
     /* A0D7C 001A0BFC 2D100000 */   daddu     $v0, $zero, $zero
   .L001A0C00:
-    /* A0D80 001A0C00 4461060C */  jal        func_00198510
+    /* A0D80 001A0C00 4461060C */  jal        IsPedInControl__4CPedFv
     /* A0D84 001A0C04 00000000 */   nop
     /* A0D88 001A0C08 FF004230 */  andi       $v0, $v0, 0xFF
     /* A0D8C 001A0C0C 07004014 */  bnez       $v0, .L001A0C2C
@@ -71,7 +71,7 @@ glabel func_001A0BD0
   .L001A0CA0:
     /* A0E20 001A0CA0 B404028E */  lw         $v0, 0x4B4($s0)
     /* A0E24 001A0CA4 20000524 */  addiu      $a1, $zero, 0x20
-    /* A0E28 001A0CA8 2CB70F0C */  jal        func_003EDCB0
+    /* A0E28 001A0CA8 2CB70F0C */  jal        GetEventOfType__11CEventGroupCFi
     /* A0E2C 001A0CAC 68004424 */   addiu     $a0, $v0, 0x68
     /* A0E30 001A0CB0 2B100200 */  sltu       $v0, $zero, $v0
     /* A0E34 001A0CB4 01004238 */  xori       $v0, $v0, 0x1

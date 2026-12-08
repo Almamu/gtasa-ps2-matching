@@ -434,10 +434,10 @@ glabel func_002F9DB0
     /* 1FA540 002FA3C0 3CEB0B0C */  jal        BuildCameraMatrixForScreens__8CMirrorsFP7CMatrix
     /* 1FA544 002FA3C4 CC00A0AF */   sw        $zero, 0xCC($sp)
     /* 1FA548 002FA3C8 380F8CC7 */  lwc1       $f12, %gp_rel(D_0066C128)($gp)
-    /* 1FA54C 002FA3CC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1FA54C 002FA3CC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1FA550 002FA3D0 8200063C */  lui        $a2, %hi(D_0081B070)
     /* 1FA554 002FA3D4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 1FA558 002FA3D8 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1FA558 002FA3D8 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1FA55C 002FA3DC 70B0C624 */  addiu      $a2, $a2, %lo(D_0081B070)
     /* 1FA560 002FA3E0 447B080C */  jal        func_0021ED10
     /* 1FA564 002FA3E4 B000A727 */   addiu     $a3, $sp, 0xB0
@@ -448,11 +448,11 @@ glabel func_002F9DB0
     /* 1FA578 002FA3F8 00000000 */   nop
     /* 1FA57C 002FA3FC 00000000 */  nop
   .L002FA400:
-    /* 1FA580 002FA400 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1FA580 002FA400 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1FA584 002FA404 380F8CC7 */  lwc1       $f12, %gp_rel(D_0066C128)($gp)
     /* 1FA588 002FA408 8200063C */  lui        $a2, %hi(D_0081B070)
     /* 1FA58C 002FA40C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 1FA590 002FA410 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1FA590 002FA410 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1FA594 002FA414 70B0C624 */  addiu      $a2, $a2, %lo(D_0081B070)
     /* 1FA598 002FA418 447B080C */  jal        func_0021ED10
     /* 1FA59C 002FA41C 2D380000 */   daddu     $a3, $zero, $zero

@@ -32,7 +32,7 @@ glabel func_0058E980
     /* 48EB4C 0058E9CC 80900200 */  sll        $s2, $v0, 2
     /* 48EB50 0058E9D0 21103202 */  addu       $v0, $s1, $s2
     /* 48EB54 0058E9D4 AC004524 */  addiu      $a1, $v0, 0xAC
-    /* 48EB58 0058E9D8 8465150C */  jal        func_00559610
+    /* 48EB58 0058E9D8 8465150C */  jal        GetBankAndSoundFromScriptSlotAudioEvent__15CAEAudioUtilityFPiPiPii
     /* 48EB5C 0058E9DC B0004624 */   addiu     $a2, $v0, 0xB0
     /* 48EB60 0058E9E0 1F004010 */  beqz       $v0, .L0058EA60
     /* 48EB64 0058E9E4 00000000 */   nop
@@ -46,7 +46,7 @@ glabel func_0058E980
     /* 48EB84 0058EA04 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 48EB88 0058EA08 1B000226 */  addiu      $v0, $s0, 0x1B
     /* 48EB8C 0058EA0C 3C3C0200 */  dsll32     $a3, $v0, 16
-    /* 48EB90 0058EA10 0460150C */  jal        func_00558010
+    /* 48EB90 0058EA10 0460150C */  jal        LoadSound__16CAEAudioHardwareFUsUss
     /* 48EB94 0058EA14 3F3C0700 */   dsra32    $a3, $a3, 16
     /* 48EB98 0058EA18 09000010 */  b          .L0058EA40
     /* 48EB9C 0058EA1C 00000000 */   nop
@@ -56,7 +56,7 @@ glabel func_0058E980
     /* 48EBA8 0058EA28 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 48EBAC 0058EA2C 1B000226 */  addiu      $v0, $s0, 0x1B
     /* 48EBB0 0058EA30 3C340200 */  dsll32     $a2, $v0, 16
-    /* 48EBB4 0058EA34 905F150C */  jal        func_00557E40
+    /* 48EBB4 0058EA34 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 48EBB8 0058EA38 3F340600 */   dsra32    $a2, $a2, 16
     /* 48EBBC 0058EA3C 00000000 */  nop
   .L0058EA40:

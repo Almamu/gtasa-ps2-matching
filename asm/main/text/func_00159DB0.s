@@ -29,7 +29,7 @@ glabel func_00159DB0
     /* 59F70 00159DF0 00000000 */   nop
     /* 59F74 00159DF4 06004010 */  beqz       $v0, .L00159E10
     /* 59F78 00159DF8 00000000 */   nop
-    /* 59F7C 00159DFC E082060C */  jal        func_001A0B80
+    /* 59F7C 00159DFC E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 59F80 00159E00 6804048E */   lw        $a0, 0x468($s0)
     /* 59F84 00159E04 04004014 */  bnez       $v0, .L00159E18
     /* 59F88 00159E08 2D984000 */   daddu     $s3, $v0, $zero
@@ -194,7 +194,7 @@ glabel func_00159DB0
     /* 5A1E0 0015A060 2D480000 */  daddu      $t1, $zero, $zero
     /* 5A1E4 0015A064 2D50A000 */  daddu      $t2, $a1, $zero
     /* 5A1E8 0015A068 2D580000 */  daddu      $t3, $zero, $zero
-    /* 5A1EC 0015A06C E0110A0C */  jal        func_00284780
+    /* 5A1EC 0015A06C E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 5A1F0 0015A070 0800A0FF */   sd        $zero, 0x8($sp)
     /* 5A1F4 0015A074 46000010 */  b          .L0015A190
     /* 5A1F8 0015A078 2D900000 */   daddu     $s2, $zero, $zero

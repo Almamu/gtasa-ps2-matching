@@ -134,7 +134,7 @@ glabel func_00227720
     /* 127A74 002278F4 3006120C */  jal        func_004818C0
     /* 127A78 002278F8 B404648E */   lw        $a0, 0x4B4($s3)
     /* 127A7C 002278FC B404648E */  lw         $a0, 0x4B4($s3)
-    /* 127A80 00227900 9C05120C */  jal        func_00481670
+    /* 127A80 00227900 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 127A84 00227904 FF005430 */   andi      $s4, $v0, 0xFF
     /* 127A88 00227908 2A004010 */  beqz       $v0, .L002279B4
     /* 127A8C 0022790C 00000000 */   nop
@@ -184,7 +184,7 @@ glabel func_00227720
   .L002279B4:
     /* 127B34 002279B4 06008016 */  bnez       $s4, .L002279D0
     /* 127B38 002279B8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 127B3C 002279BC E405120C */  jal        func_00481790
+    /* 127B3C 002279BC E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 127B40 002279C0 B404648E */   lw        $a0, 0x4B4($s3)
     /* 127B44 002279C4 A5004010 */  beqz       $v0, .L00227C5C
     /* 127B48 002279C8 00000000 */   nop
@@ -273,9 +273,9 @@ glabel func_00227720
     /* 127C8C 00227B0C 88330A0C */  jal        func_0028CE20
     /* 127C90 00227B10 2D202002 */   daddu     $a0, $s1, $zero
     /* 127C94 00227B14 3400248E */  lw         $a0, 0x34($s1)
-    /* 127C98 00227B18 7000023C */  lui        $v0, %hi(D_006FE630)
+    /* 127C98 00227B18 7000023C */  lui        $v0, %hi(TheCamera)
     /* 127C9C 00227B1C 59000592 */  lbu        $a1, 0x59($s0)
-    /* 127CA0 00227B20 30E64224 */  addiu      $v0, $v0, %lo(D_006FE630)
+    /* 127CA0 00227B20 30E64224 */  addiu      $v0, $v0, %lo(TheCamera)
     /* 127CA4 00227B24 DCA381C7 */  lwc1       $f1, %gp_rel(D_006655CC)($gp)
     /* 127CA8 00227B28 2D300000 */  daddu      $a2, $zero, $zero
     /* 127CAC 00227B2C 09000324 */  addiu      $v1, $zero, 0x9

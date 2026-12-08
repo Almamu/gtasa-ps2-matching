@@ -56,7 +56,7 @@ glabel StreamRadarSections__6CRadarFii
     /* 16DA20 0026D8A0 0000848C */  lw         $a0, 0x0($a0)
     /* 16DA24 0026D8A4 29008310 */  beq        $a0, $v1, .L0026D94C
     /* 16DA28 0026D8A8 00000000 */   nop
-    /* 16DA2C 0026D8AC 4C060B0C */  jal        func_002C1930
+    /* 16DA2C 0026D8AC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 16DA30 0026D8B0 E83A8424 */   addiu     $a0, $a0, 0x3AE8
     /* 16DA34 0026D8B4 26000010 */  b          .L0026D950
     /* 16DA38 0026D8B8 01001026 */   addiu     $s0, $s0, 0x1

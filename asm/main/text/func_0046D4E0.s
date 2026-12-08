@@ -17,8 +17,8 @@ glabel func_0046D4E0
     /* 36D670 0046D4F0 2D888000 */  daddu      $s1, $a0, $zero
     /* 36D674 0046D4F4 55002012 */  beqz       $s1, .L0046D64C
     /* 36D678 0046D4F8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 36D67C 0046D4FC 6600023C */  lui        $v0, %hi(D_00661720)
-    /* 36D680 0046D500 20174224 */  addiu      $v0, $v0, %lo(D_00661720)
+    /* 36D67C 0046D4FC 6600023C */  lui        $v0, %hi(__vt__24CTaskComplexKillCriminal)
+    /* 36D680 0046D500 20174224 */  addiu      $v0, $v0, %lo(__vt__24CTaskComplexKillCriminal)
     /* 36D684 0046D504 000022AE */  sw         $v0, 0x0($s1)
     /* 36D688 0046D508 0C00248E */  lw         $a0, 0xC($s1)
     /* 36D68C 0046D50C 05008010 */  beqz       $a0, .L0046D524
@@ -77,7 +77,7 @@ glabel func_0046D4E0
     /* 36D75C 0046D5DC FE160200 */  dsrl32     $v0, $v0, 27
     /* 36D760 0046D5E0 03004510 */  beq        $v0, $a1, .L0046D5F0
     /* 36D764 0046D5E4 00000000 */   nop
-    /* 36D768 0046D5E8 8082070C */  jal        func_001E0A00
+    /* 36D768 0046D5E8 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* 36D76C 0046D5EC 00000000 */   nop
   .L0046D5F0:
     /* 36D770 0046D5F0 1000248E */  lw         $a0, 0x10($s1)
@@ -98,13 +98,13 @@ glabel func_0046D4E0
   .L0046D628:
     /* 36D7A8 0046D628 2D202002 */  daddu      $a0, $s1, $zero
   .L0046D62C:
-    /* 36D7AC 0046D62C E0F20F0C */  jal        func_003FCB80
+    /* 36D7AC 0046D62C E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 36D7B0 0046D630 2D280000 */   daddu     $a1, $zero, $zero
     /* 36D7B4 0046D634 3C141000 */  dsll32     $v0, $s0, 16
     /* 36D7B8 0046D638 3F140200 */  dsra32     $v0, $v0, 16
     /* 36D7BC 0046D63C 04004018 */  blez       $v0, .L0046D650
     /* 36D7C0 0046D640 2D102002 */   daddu     $v0, $s1, $zero
-    /* 36D7C4 0046D644 A8F20F0C */  jal        func_003FCAA0
+    /* 36D7C4 0046D644 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 36D7C8 0046D648 2D202002 */   daddu     $a0, $s1, $zero
   .L0046D64C:
     /* 36D7CC 0046D64C 2D102002 */  daddu      $v0, $s1, $zero

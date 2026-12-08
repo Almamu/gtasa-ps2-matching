@@ -121,7 +121,7 @@ glabel func_004A2030
     /* 3A2358 004A21D8 00008244 */  mtc1       $v0, $f0
     /* 3A235C 004A21DC 00000000 */  nop
     /* 3A2360 004A21E0 00000146 */  add.s      $f0, $f0, $f1
-    /* 3A2364 004A21E4 C2E30C0C */  jal        func_00338F08
+    /* 3A2364 004A21E4 C2E30C0C */  jal        RwV3dNormalize
     /* 3A2368 004A21E8 0000A0E6 */   swc1      $f0, 0x0($s5)
     /* 3A236C 004A21EC 9CCE81C7 */  lwc1       $f1, %gp_rel(D_0066808C)($gp)
     /* 3A2370 004A21F0 1001A427 */  addiu      $a0, $sp, 0x110
@@ -134,7 +134,7 @@ glabel func_004A2030
     /* 3A238C 004A220C 000000E6 */  swc1       $f0, 0x0($s0)
     /* 3A2390 004A2210 0000A0C6 */  lwc1       $f0, 0x0($s5)
     /* 3A2394 004A2214 02000146 */  mul.s      $f0, $f0, $f1
-    /* 3A2398 004A2218 F4E30C0C */  jal        func_00338FD0
+    /* 3A2398 004A2218 F4E30C0C */  jal        RwV3dLength
     /* 3A239C 004A221C 0000A0E6 */   swc1      $f0, 0x0($s5)
     /* 3A23A0 004A2220 06050046 */  mov.s      $f20, $f0
     /* 3A23A4 004A2224 1001A427 */  addiu      $a0, $sp, 0x110
@@ -150,7 +150,7 @@ glabel func_004A2030
     /* 3A23CC 004A224C 0000A0C6 */  lwc1       $f0, 0x0($s5)
     /* 3A23D0 004A2250 000021C6 */  lwc1       $f1, 0x0($s1)
     /* 3A23D4 004A2254 00080046 */  add.s      $f0, $f1, $f0
-    /* 3A23D8 004A2258 C2E30C0C */  jal        func_00338F08
+    /* 3A23D8 004A2258 C2E30C0C */  jal        RwV3dNormalize
     /* 3A23DC 004A225C 000020E6 */   swc1      $f0, 0x0($s1)
     /* 3A23E0 004A2260 4C3D033C */  lui        $v1, (0x3D4CCCCD >> 16)
     /* 3A23E4 004A2264 CDCC6334 */  ori        $v1, $v1, (0x3D4CCCCD & 0xFFFF)
@@ -326,7 +326,7 @@ glabel func_004A2030
     /* 3A2684 004A2504 02008392 */  lbu        $v1, 0x2($s4)
     /* 3A2688 004A2508 23006010 */  beqz       $v1, .L004A2598
     /* 3A268C 004A250C 40006426 */   addiu     $a0, $s3, 0x40
-    /* 3A2690 004A2510 F4E30C0C */  jal        func_00338FD0
+    /* 3A2690 004A2510 F4E30C0C */  jal        RwV3dLength
     /* 3A2694 004A2514 00000000 */   nop
     /* 3A2698 004A2518 C842023C */  lui        $v0, (0x42C80000 >> 16)
     /* 3A269C 004A251C 803F033C */  lui        $v1, (0x3F800000 >> 16)

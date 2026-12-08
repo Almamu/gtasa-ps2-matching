@@ -385,14 +385,14 @@ glabel func_0055CA40
     /* 45D0F8 0055CF78 36600046 */  c.le.s     $f12, $f0
     /* 45D0FC 0055CF7C 06000045 */  bc1f       .L0055CF98
     /* 45D100 0055CF80 B4006426 */   addiu     $a0, $s3, 0xB4
-    /* 45D104 0055CF84 2CB4150C */  jal        func_0056D0B0
+    /* 45D104 0055CF84 2CB4150C */  jal        StopSoundAndForget__22CAETwinLoopSoundEntityFv
     /* 45D108 0055CF88 00000000 */   nop
     /* 45D10C 0055CF8C 06000010 */  b          .L0055CFA8
     /* 45D110 0055CF90 00000000 */   nop
     /* 45D114 0055CF94 00000000 */  nop
   .L0055CF98:
     /* 45D118 0055CF98 2D206002 */  daddu      $a0, $s3, $zero
-    /* 45D11C 0055CF9C 107D150C */  jal        func_0055F440
+    /* 45D11C 0055CF9C 107D150C */  jal        PlayShirtFlap__17CAEPedAudioEntityFff
     /* 45D120 0055CFA0 46B30046 */   mov.s     $f13, $f22
     /* 45D124 0055CFA4 00000000 */  nop
   .L0055CFA8:

@@ -13,7 +13,7 @@ glabel func_00142050
     /* 421D0 00142050 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 421D4 00142054 1000BFFF */  sd         $ra, 0x10($sp)
     /* 421D8 00142058 0000B07F */  sq         $s0, 0x0($sp)
-    /* 421DC 0014205C 08A3050C */  jal        func_00168C20
+    /* 421DC 0014205C 08A3050C */  jal        SetModelIndex__8CVehicleFUi
     /* 421E0 00142060 2D808000 */   daddu     $s0, $a0, $zero
     /* 421E4 00142064 2008050C */  jal        func_00142080
     /* 421E8 00142068 2D200002 */   daddu     $a0, $s0, $zero

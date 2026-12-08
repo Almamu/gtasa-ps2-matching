@@ -14,7 +14,7 @@ glabel func_004171C0
     /* 317344 004171C4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 317348 004171C8 0000B07F */  sq         $s0, 0x0($sp)
     /* 31734C 004171CC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 317350 004171D0 A4F20F0C */  jal        func_003FCA90
+    /* 317350 004171D0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 317354 004171D4 44000424 */   addiu     $a0, $zero, 0x44
     /* 317358 004171D8 09004010 */  beqz       $v0, .L00417200
     /* 31735C 004171DC 00000000 */   nop
@@ -24,7 +24,7 @@ glabel func_004171C0
     /* 31736C 004171EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 317370 004171F0 12000882 */  lb         $t0, 0x12($s0)
     /* 317374 004171F4 0A000992 */  lbu        $t1, 0xA($s0)
-    /* 317378 004171F8 5440100C */  jal        func_00410150
+    /* 317378 004171F8 5440100C */  jal        __ct__22CTaskSimpleGangDriveByFP7CEntityPC7CVectorfScScb
     /* 31737C 004171FC 38000626 */   addiu     $a2, $s0, 0x38
   .L00417200:
     /* 317380 00417200 0E000392 */  lbu        $v1, 0xE($s0)

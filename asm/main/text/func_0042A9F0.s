@@ -28,14 +28,14 @@ glabel func_0042A9F0
     /* 32ABA8 0042AA28 240004AE */  sw         $a0, 0x24($s0)
     /* 32ABAC 0042AA2C 280002A2 */  sb         $v0, 0x28($s0)
   .L0042AA30:
-    /* 32ABB0 0042AA30 A4F20F0C */  jal        func_003FCA90
+    /* 32ABB0 0042AA30 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32ABB4 0042AA34 50000424 */   addiu     $a0, $zero, 0x50
     /* 32ABB8 0042AA38 06004010 */  beqz       $v0, .L0042AA54
     /* 32ABBC 0042AA3C 00000000 */   nop
     /* 32ABC0 0042AA40 0C00058E */  lw         $a1, 0xC($s0)
     /* 32ABC4 0042AA44 1400068E */  lw         $a2, 0x14($s0)
     /* 32ABC8 0042AA48 18000792 */  lbu        $a3, 0x18($s0)
-    /* 32ABCC 0042AA4C B0A7100C */  jal        func_00429EC0
+    /* 32ABCC 0042AA4C B0A7100C */  jal        __ct__31CTaskComplexEnterCarAsPassengerFP8CVehicleib
     /* 32ABD0 0042AA50 2D204000 */   daddu     $a0, $v0, $zero
   .L0042AA54:
     /* 32ABD4 0042AA54 1C00038E */  lw         $v1, 0x1C($s0)

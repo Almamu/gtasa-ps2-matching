@@ -39,7 +39,7 @@ glabel func_004F0980
   .L004F09E8:
     /* 3F0B68 004F09E8 2D202002 */  daddu      $a0, $s1, $zero
     /* 3F0B6C 004F09EC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3F0B70 004F09F0 A8C1130C */  jal        func_004F06A0
+    /* 3F0B70 004F09F0 A8C1130C */  jal        CreateSubTask__24CTaskComplexFleeAnyMeansCFiP4CPed
     /* 3F0B74 004F09F4 16050524 */   addiu     $a1, $zero, 0x516
     /* 3F0B78 004F09F8 39000010 */  b          .L004F0AE0
     /* 3F0B7C 004F09FC 2D904000 */   daddu     $s2, $v0, $zero
@@ -51,7 +51,7 @@ glabel func_004F0980
     /* 3F0B90 004F0A10 CC05028E */  lw         $v0, 0x5CC($s0)
     /* 3F0B94 004F0A14 06004010 */  beqz       $v0, .L004F0A30
     /* 3F0B98 004F0A18 2D300002 */   daddu     $a2, $s0, $zero
-    /* 3F0B9C 004F0A1C A8C1130C */  jal        func_004F06A0
+    /* 3F0B9C 004F0A1C A8C1130C */  jal        CreateSubTask__24CTaskComplexFleeAnyMeansCFiP4CPed
     /* 3F0BA0 004F0A20 2D202002 */   daddu     $a0, $s1, $zero
     /* 3F0BA4 004F0A24 08000010 */  b          .L004F0A48
     /* 3F0BA8 004F0A28 2D904000 */   daddu     $s2, $v0, $zero
@@ -74,7 +74,7 @@ glabel func_004F0980
     /* 3F0BE0 004F0A60 CC05028E */  lw         $v0, 0x5CC($s0)
     /* 3F0BE4 004F0A64 06004010 */  beqz       $v0, .L004F0A80
     /* 3F0BE8 004F0A68 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3F0BEC 004F0A6C A8C1130C */  jal        func_004F06A0
+    /* 3F0BEC 004F0A6C A8C1130C */  jal        CreateSubTask__24CTaskComplexFleeAnyMeansCFiP4CPed
     /* 3F0BF0 004F0A70 2D300002 */   daddu     $a2, $s0, $zero
     /* 3F0BF4 004F0A74 1A000010 */  b          .L004F0AE0
     /* 3F0BF8 004F0A78 2D904000 */   daddu     $s2, $v0, $zero
@@ -93,7 +93,7 @@ glabel func_004F0980
     /* 3F0C24 004F0AA4 06004010 */  beqz       $v0, .L004F0AC0
     /* 3F0C28 004F0AA8 2D202002 */   daddu     $a0, $s1, $zero
     /* 3F0C2C 004F0AAC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3F0C30 004F0AB0 A8C1130C */  jal        func_004F06A0
+    /* 3F0C30 004F0AB0 A8C1130C */  jal        CreateSubTask__24CTaskComplexFleeAnyMeansCFiP4CPed
     /* 3F0C34 004F0AB4 BE020524 */   addiu     $a1, $zero, 0x2BE
     /* 3F0C38 004F0AB8 09000010 */  b          .L004F0AE0
     /* 3F0C3C 004F0ABC 2D904000 */   daddu     $s2, $v0, $zero

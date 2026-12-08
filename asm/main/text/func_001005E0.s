@@ -82,7 +82,7 @@ glabel Malloc__10CMemoryMgrFUiUi
     /* 860 001006E0 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* 864 001006E4 04004010 */  beqz       $v0, .L001006F8
     /* 868 001006E8 00000000 */   nop
-    /* 86C 001006EC 94110C0C */  jal        func_00304650
+    /* 86C 001006EC 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
     /* 870 001006F0 00000000 */   nop
     /* 874 001006F4 00000000 */  nop
   .L001006F8:

@@ -283,7 +283,7 @@ glabel Process__21CPedGroupIntelligenceFv
   .L00490F40:
     /* 3910C0 00490F40 0B000012 */  beqz       $s0, .L00490F70
     /* 3910C4 00490F44 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3910C8 00490F48 BC3F120C */  jal        func_0048FEF0
+    /* 3910C8 00490F48 BC3F120C */  jal        AddEvent__21CPedGroupIntelligenceFR6CEvent
     /* 3910CC 00490F4C 2D280002 */   daddu     $a1, $s0, $zero
     /* 3910D0 00490F50 07000012 */  beqz       $s0, .L00490F70
     /* 3910D4 00490F54 00000000 */   nop

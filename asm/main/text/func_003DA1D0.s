@@ -44,7 +44,7 @@ glabel func_003DA1D0
     /* 2DA3C8 003DA248 01000146 */  sub.s      $f0, $f0, $f1
     /* 2DA3CC 003DA24C 080000E6 */  swc1       $f0, 0x8($s0)
     /* 2DA3D0 003DA250 1400058D */  lw         $a1, 0x14($t0)
-    /* 2DA3D4 003DA254 C440040C */  jal        func_00110310
+    /* 2DA3D4 003DA254 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 2DA3D8 003DA258 2D300002 */   daddu     $a2, $s0, $zero
     /* 2DA3DC 003DA25C 2000A0C7 */  lwc1       $f0, 0x20($sp)
     /* 2DA3E0 003DA260 01000224 */  addiu      $v0, $zero, 0x1

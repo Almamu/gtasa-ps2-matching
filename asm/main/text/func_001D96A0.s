@@ -32,7 +32,7 @@ glabel func_001D96A0
     /* D986C 001D96EC B800A0AF */  sw         $zero, 0xB8($sp)
     /* D9870 001D96F0 B400ADE7 */  swc1       $f13, 0xB4($sp)
     /* D9874 001D96F4 1400A58C */  lw         $a1, 0x14($a1)
-    /* D9878 001D96F8 C440040C */  jal        func_00110310
+    /* D9878 001D96F8 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* D987C 001D96FC C000A427 */   addiu     $a0, $sp, 0xC0
     /* D9880 001D9700 C000A2C7 */  lwc1       $f2, 0xC0($sp)
     /* D9884 001D9704 803F023C */  lui        $v0, (0x3F800000 >> 16)

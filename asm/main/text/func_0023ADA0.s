@@ -220,23 +220,23 @@ glabel func_0023ADA0
     /* 13B218 0023B098 800040AC */  sw         $zero, 0x80($v0)
     /* 13B21C 0023B09C 10010292 */  lbu        $v0, 0x110($s0)
     /* 13B220 0023B0A0 13004010 */  beqz       $v0, .L0023B0F0
-    /* 13B224 0023B0A4 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 13B224 0023B0A4 7000043C */   lui       $a0, %hi(TheCamera)
     /* 13B228 0023B0A8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 13B22C 0023B0AC 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 13B22C 0023B0AC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 13B230 0023B0B0 2D300000 */  daddu      $a2, $zero, $zero
     /* 13B234 0023B0B4 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 13B238 0023B0B8 2D380000 */   daddu     $a3, $zero, $zero
-    /* 13B23C 0023B0BC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 13B23C 0023B0BC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B240 0023B0C0 2D280000 */  daddu      $a1, $zero, $zero
     /* 13B244 0023B0C4 00608044 */  mtc1       $zero, $f12
     /* 13B248 0023B0C8 486A080C */  jal        func_0021A920
-    /* 13B24C 0023B0CC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 13B250 0023B0D0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 13B24C 0023B0CC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 13B250 0023B0D0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 13B254 0023B0D4 5C7C080C */  jal        func_0021F170
-    /* 13B258 0023B0D8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 13B258 0023B0D8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 13B25C 0023B0DC 5C8A8CC7 */  lwc1       $f12, %gp_rel(D_00663C4C)($gp)
-    /* 13B260 0023B0E0 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 13B264 0023B0E4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 13B260 0023B0E0 7000043C */  lui        $a0, %hi(TheCamera)
+    /* 13B264 0023B0E4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 13B268 0023B0E8 486A080C */  jal        func_0021A920
     /* 13B26C 0023B0EC 01000524 */   addiu     $a1, $zero, 0x1
   .L0023B0F0:

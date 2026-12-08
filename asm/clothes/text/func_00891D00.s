@@ -131,7 +131,7 @@ glabel func_00891D00
     /* 4548 00891EC8 21100202 */  addu       $v0, $s0, $v0
     /* 454C 00891ECC 000043A4 */  sh         $v1, 0x0($v0)
   .L00891ED0:
-    /* 4550 00891ED0 4C060B0C */  jal        func_002C1930
+    /* 4550 00891ED0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 4554 00891ED4 80018426 */   addiu     $a0, $s4, 0x180
     /* 4558 00891ED8 03000010 */  b          .L00891EE8
     /* 455C 00891EDC 00000000 */   nop

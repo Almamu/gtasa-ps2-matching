@@ -89,7 +89,7 @@ glabel Add__22CInformGroupEventQueueFP4CPedP9CPedGroupP6CEvent
     /* 2DEE8C 003DED0C 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 2DEE90 003DED10 18188300 */  mult       $v1, $a0, $v1
     /* 2DEE94 003DED14 21104300 */  addu       $v0, $v0, $v1
-    /* 2DEE98 003DED18 743A120C */  jal        func_0048E9D0
+    /* 2DEE98 003DED18 743A120C */  jal        IsMember__19CPedGroupMembershipCFPC4CPed
     /* 2DEE9C 003DED1C 08004424 */   addiu     $a0, $v0, 0x8
     /* 2DEEA0 003DED20 03004010 */  beqz       $v0, .L003DED30
     /* 2DEEA4 003DED24 2D800000 */   daddu     $s0, $zero, $zero

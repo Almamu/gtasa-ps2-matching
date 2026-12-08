@@ -12,11 +12,11 @@ nonmatching func_00659C00, 0x58
 glabel func_00659C00
     /* 559D80 00659C00 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 559D84 00659C04 8100043C */  lui        $a0, %hi(aArray__11CEscalators)
-    /* 559D88 00659C08 2E00053C */  lui        $a1, %hi(func_002E2BB0)
+    /* 559D88 00659C08 2E00053C */  lui        $a1, %hi(__ct__10CEscalatorFv)
     /* 559D8C 00659C0C 2E00063C */  lui        $a2, %hi(__dt__10CEscalatorFv)
     /* 559D90 00659C10 0000BFFF */  sd         $ra, 0x0($sp)
     /* 559D94 00659C14 90828424 */  addiu      $a0, $a0, %lo(aArray__11CEscalators)
-    /* 559D98 00659C18 B02BA524 */  addiu      $a1, $a1, %lo(func_002E2BB0)
+    /* 559D98 00659C18 B02BA524 */  addiu      $a1, $a1, %lo(__ct__10CEscalatorFv)
     /* 559D9C 00659C1C 502BC624 */  addiu      $a2, $a2, %lo(__dt__10CEscalatorFv)
     /* 559DA0 00659C20 50010724 */  addiu      $a3, $zero, 0x150
     /* 559DA4 00659C24 1859150C */  jal        __construct_array

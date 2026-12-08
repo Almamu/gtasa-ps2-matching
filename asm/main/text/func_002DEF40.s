@@ -31,7 +31,7 @@ glabel func_002DEF40
     /* 1DF0F8 002DEF78 04006DC4 */  lwc1       $f13, 0x4($v1)
     /* 1DF0FC 002DEF7C 2D28C000 */  daddu      $a1, $a2, $zero
     /* 1DF100 002DEF80 08004EC4 */  lwc1       $f14, 0x8($v0)
-    /* 1DF104 002DEF84 E47B0B08 */  j          func_002DEF90
+    /* 1DF104 002DEF84 E47B0B08 */  j          CreatePickupCoorsCloseToCoors__8CPickupsFfffPfPfPf
     /* 1DF108 002DEF88 2D30E000 */   daddu     $a2, $a3, $zero
 endlabel func_002DEF40
     /* 1DF10C 002DEF8C 00000000 */  nop

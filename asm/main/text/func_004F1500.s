@@ -18,14 +18,14 @@ glabel func_004F1500
     /* 3F1694 004F1514 2000B17F */  sq         $s1, 0x20($sp)
     /* 3F1698 004F1518 3C000424 */  addiu      $a0, $zero, 0x3C
     /* 3F169C 004F151C 1000B07F */  sq         $s0, 0x10($sp)
-    /* 3F16A0 004F1520 A4F20F0C */  jal        func_003FCA90
+    /* 3F16A0 004F1520 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3F16A4 004F1524 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 3F16A8 004F1528 21004010 */  beqz       $v0, .L004F15B0
     /* 3F16AC 004F152C 2D804000 */   daddu     $s0, $v0, $zero
     /* 3F16B0 004F1530 2400718E */  lw         $s1, 0x24($s3)
     /* 3F16B4 004F1534 340074C6 */  lwc1       $f20, 0x34($s3)
     /* 3F16B8 004F1538 38007292 */  lbu        $s2, 0x38($s3)
-    /* 3F16BC 004F153C D4F20F0C */  jal        func_003FCB50
+    /* 3F16BC 004F153C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3F16C0 004F1540 2D200002 */   daddu     $a0, $s0, $zero
     /* 3F16C4 004F1544 6600033C */  lui        $v1, %hi(D_00662E30)
     /* 3F16C8 004F1548 FFFF0224 */  addiu      $v0, $zero, -0x1

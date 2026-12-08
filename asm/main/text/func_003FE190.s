@@ -32,7 +32,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE35C 003FE1DC 02080046 */  mul.s      $f0, $f1, $f0
     /* 2FE360 003FE1E0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 2FE364 003FE1E4 00000244 */  mfc1       $v0, $f0
-    /* 2FE368 003FE1E8 4478060C */  jal        func_0019E110
+    /* 2FE368 003FE1E8 4478060C */  jal        GetEntityThatThisPedIsHolding__4CPedFv
     /* 2FE36C 003FE1EC 40015024 */   addiu     $s0, $v0, 0x140
     /* 2FE370 003FE1F0 0F004014 */  bnez       $v0, .L003FE230
     /* 2FE374 003FE1F4 8600043C */   lui       $a0, %hi(g_ikChainMan)
@@ -75,7 +75,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE404 003FE284 06008010 */  beqz       $a0, .L003FE2A0
     /* 2FE408 003FE288 2D302002 */   daddu     $a2, $s1, $zero
     /* 2FE40C 003FE28C 8C010524 */  addiu      $a1, $zero, 0x18C
-    /* 2FE410 003FE290 4466130C */  jal        func_004D9910
+    /* 2FE410 003FE290 4466130C */  jal        __ct__11CHandObjectFiP4CPedb
     /* 2FE414 003FE294 01000724 */   addiu     $a3, $zero, 0x1
     /* 2FE418 003FE298 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE41C 003FE29C 00000000 */  nop
@@ -84,7 +84,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE424 003FE2A4 1C00448E */  lw         $a0, 0x1C($s2)
     /* 2FE428 003FE2A8 B3008010 */  beqz       $a0, .L003FE578
     /* 2FE42C 003FE2AC 00000000 */   nop
-    /* 2FE430 003FE2B0 E4F7090C */  jal        func_0027DF90
+    /* 2FE430 003FE2B0 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE434 003FE2B4 00000000 */   nop
     /* 2FE438 003FE2B8 1000458E */  lw         $a1, 0x10($s2)
     /* 2FE43C 003FE2BC DC1E040C */  jal        func_00107B70
@@ -105,7 +105,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE474 003FE2F4 06008010 */  beqz       $a0, .L003FE310
     /* 2FE478 003FE2F8 2D302002 */   daddu     $a2, $s1, $zero
     /* 2FE47C 003FE2FC 8A010524 */  addiu      $a1, $zero, 0x18A
-    /* 2FE480 003FE300 4466130C */  jal        func_004D9910
+    /* 2FE480 003FE300 4466130C */  jal        __ct__11CHandObjectFiP4CPedb
     /* 2FE484 003FE304 01000724 */   addiu     $a3, $zero, 0x1
     /* 2FE488 003FE308 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE48C 003FE30C 00000000 */  nop
@@ -114,7 +114,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE494 003FE314 1C00448E */  lw         $a0, 0x1C($s2)
     /* 2FE498 003FE318 97008010 */  beqz       $a0, .L003FE578
     /* 2FE49C 003FE31C 00000000 */   nop
-    /* 2FE4A0 003FE320 E4F7090C */  jal        func_0027DF90
+    /* 2FE4A0 003FE320 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE4A4 003FE324 00000000 */   nop
     /* 2FE4A8 003FE328 1000458E */  lw         $a1, 0x10($s2)
     /* 2FE4AC 003FE32C DC1E040C */  jal        func_00107B70
@@ -153,7 +153,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE52C 003FE3AC 06008010 */  beqz       $a0, .L003FE3C8
     /* 2FE530 003FE3B0 8C010524 */   addiu     $a1, $zero, 0x18C
     /* 2FE534 003FE3B4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2FE538 003FE3B8 4466130C */  jal        func_004D9910
+    /* 2FE538 003FE3B8 4466130C */  jal        __ct__11CHandObjectFiP4CPedb
     /* 2FE53C 003FE3BC 01000724 */   addiu     $a3, $zero, 0x1
     /* 2FE540 003FE3C0 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE544 003FE3C4 00000000 */  nop
@@ -162,7 +162,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE54C 003FE3CC 1C00448E */  lw         $a0, 0x1C($s2)
     /* 2FE550 003FE3D0 2B008010 */  beqz       $a0, .L003FE480
     /* 2FE554 003FE3D4 00000000 */   nop
-    /* 2FE558 003FE3D8 E4F7090C */  jal        func_0027DF90
+    /* 2FE558 003FE3D8 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE55C 003FE3DC 00000000 */   nop
     /* 2FE560 003FE3E0 1000458E */  lw         $a1, 0x10($s2)
     /* 2FE564 003FE3E4 DC1E040C */  jal        func_00107B70
@@ -183,7 +183,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE59C 003FE41C 06008010 */  beqz       $a0, .L003FE438
     /* 2FE5A0 003FE420 8A010524 */   addiu     $a1, $zero, 0x18A
     /* 2FE5A4 003FE424 2D302002 */  daddu      $a2, $s1, $zero
-    /* 2FE5A8 003FE428 4466130C */  jal        func_004D9910
+    /* 2FE5A8 003FE428 4466130C */  jal        __ct__11CHandObjectFiP4CPedb
     /* 2FE5AC 003FE42C 01000724 */   addiu     $a3, $zero, 0x1
     /* 2FE5B0 003FE430 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE5B4 003FE434 00000000 */  nop
@@ -192,7 +192,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE5BC 003FE43C 1C00448E */  lw         $a0, 0x1C($s2)
     /* 2FE5C0 003FE440 0F008010 */  beqz       $a0, .L003FE480
     /* 2FE5C4 003FE444 00000000 */   nop
-    /* 2FE5C8 003FE448 E4F7090C */  jal        func_0027DF90
+    /* 2FE5C8 003FE448 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE5CC 003FE44C 00000000 */   nop
     /* 2FE5D0 003FE450 1000458E */  lw         $a1, 0x10($s2)
     /* 2FE5D4 003FE454 DC1E040C */  jal        func_00107B70
@@ -220,7 +220,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE628 003FE4A8 05008010 */  beqz       $a0, .L003FE4C0
     /* 2FE62C 003FE4AC 2D302002 */   daddu     $a2, $s1, $zero
     /* 2FE630 003FE4B0 8D010524 */  addiu      $a1, $zero, 0x18D
-    /* 2FE634 003FE4B4 4466130C */  jal        func_004D9910
+    /* 2FE634 003FE4B4 4466130C */  jal        __ct__11CHandObjectFiP4CPedb
     /* 2FE638 003FE4B8 2D380000 */   daddu     $a3, $zero, $zero
     /* 2FE63C 003FE4BC 2D204000 */  daddu      $a0, $v0, $zero
   .L003FE4C0:
@@ -228,7 +228,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE644 003FE4C4 2000448E */  lw         $a0, 0x20($s2)
     /* 2FE648 003FE4C8 2B008010 */  beqz       $a0, .L003FE578
     /* 2FE64C 003FE4CC 00000000 */   nop
-    /* 2FE650 003FE4D0 E4F7090C */  jal        func_0027DF90
+    /* 2FE650 003FE4D0 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE654 003FE4D4 00000000 */   nop
     /* 2FE658 003FE4D8 1000458E */  lw         $a1, 0x10($s2)
     /* 2FE65C 003FE4DC DC1E040C */  jal        func_00107B70
@@ -249,7 +249,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE694 003FE514 06008010 */  beqz       $a0, .L003FE530
     /* 2FE698 003FE518 2D302002 */   daddu     $a2, $s1, $zero
     /* 2FE69C 003FE51C 8B010524 */  addiu      $a1, $zero, 0x18B
-    /* 2FE6A0 003FE520 4466130C */  jal        func_004D9910
+    /* 2FE6A0 003FE520 4466130C */  jal        __ct__11CHandObjectFiP4CPedb
     /* 2FE6A4 003FE524 2D380000 */   daddu     $a3, $zero, $zero
     /* 2FE6A8 003FE528 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FE6AC 003FE52C 00000000 */  nop
@@ -258,7 +258,7 @@ glabel StartAnim__29CTaskSimplePlayHandSignalAnimFP4CPed
     /* 2FE6B4 003FE534 2000448E */  lw         $a0, 0x20($s2)
     /* 2FE6B8 003FE538 0F008010 */  beqz       $a0, .L003FE578
     /* 2FE6BC 003FE53C 00000000 */   nop
-    /* 2FE6C0 003FE540 E4F7090C */  jal        func_0027DF90
+    /* 2FE6C0 003FE540 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2FE6C4 003FE544 00000000 */   nop
     /* 2FE6C8 003FE548 1000458E */  lw         $a1, 0x10($s2)
     /* 2FE6CC 003FE54C DC1E040C */  jal        func_00107B70

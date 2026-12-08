@@ -51,9 +51,9 @@ glabel func_00247050
     /* 147268 002470E8 7000013C */   lui       $at, %hi(D_006FFA8F)
     /* 14726C 002470EC 8FFA2290 */  lbu        $v0, %lo(D_006FFA8F)($at)
     /* 147270 002470F0 03004014 */  bnez       $v0, .L00247100
-    /* 147274 002470F4 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 147274 002470F4 7000043C */   lui       $a0, %hi(TheCamera)
     /* 147278 002470F8 006A080C */  jal        func_0021A800
-    /* 14727C 002470FC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 14727C 002470FC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L00247100:
     /* 147280 00247100 4C90090C */  jal        FindPlayerPed__Fi
     /* 147284 00247104 FFFF0424 */   addiu     $a0, $zero, -0x1

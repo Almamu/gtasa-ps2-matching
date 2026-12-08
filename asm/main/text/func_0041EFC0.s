@@ -17,16 +17,16 @@ glabel func_0041EFC0
     /* 31F150 0041EFD0 2D888000 */  daddu      $s1, $a0, $zero
     /* 31F154 0041EFD4 0C002012 */  beqz       $s1, .L0041F008
     /* 31F158 0041EFD8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 31F15C 0041EFDC 6600023C */  lui        $v0, %hi(D_0065F5E0)
+    /* 31F15C 0041EFDC 6600023C */  lui        $v0, %hi(__vt__21CTaskSimpleWaitForBus)
     /* 31F160 0041EFE0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 31F164 0041EFE4 E0F54224 */  addiu      $v0, $v0, %lo(D_0065F5E0)
-    /* 31F168 0041EFE8 B8F20F0C */  jal        func_003FCAE0
+    /* 31F164 0041EFE4 E0F54224 */  addiu      $v0, $v0, %lo(__vt__21CTaskSimpleWaitForBus)
+    /* 31F168 0041EFE8 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 31F16C 0041EFEC 000022AE */   sw        $v0, 0x0($s1)
     /* 31F170 0041EFF0 3C141000 */  dsll32     $v0, $s0, 16
     /* 31F174 0041EFF4 3F140200 */  dsra32     $v0, $v0, 16
     /* 31F178 0041EFF8 04004018 */  blez       $v0, .L0041F00C
     /* 31F17C 0041EFFC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 31F180 0041F000 A8F20F0C */  jal        func_003FCAA0
+    /* 31F180 0041F000 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 31F184 0041F004 2D202002 */   daddu     $a0, $s1, $zero
   .L0041F008:
     /* 31F188 0041F008 2D102002 */  daddu      $v0, $s1, $zero

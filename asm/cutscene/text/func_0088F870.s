@@ -16,18 +16,18 @@ glabel func_0088F870
     /* 1EFC 0088F87C C81A83AF */  sw         $v1, 0x1AC8($gp) /* Failed to symbolize address 0x0066CCB8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1F00 0088F880 041B8393 */  lbu        $v1, 0x1B04($gp) /* Failed to symbolize address 0x0066CCF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1F04 0088F884 1A006010 */  beqz       $v1, .L0088F8F0
-    /* 1F08 0088F888 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 1F08 0088F888 7000043C */   lui       $a0, %hi(TheCamera)
     /* 1F0C 0088F88C 8900053C */  lui        $a1, %hi(D_00893C98)
-    /* 1F10 0088F890 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1F10 0088F890 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1F14 0088F894 0881080C */  jal        SetCamCutSceneOffSet__7CCameraFRC7CVector
     /* 1F18 0088F898 983CA524 */   addiu     $a1, $a1, %lo(D_00893C98)
-    /* 1F1C 0088F89C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1F1C 0088F89C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1F20 0088F8A0 02000524 */  addiu      $a1, $zero, 0x2
     /* 1F24 0088F8A4 088A080C */  jal        func_00222820
-    /* 1F28 0088F8A8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 1F2C 0088F8AC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1F28 0088F8A8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 1F2C 0088F8AC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1F30 0088F8B0 3C82080C */  jal        SetWideScreenOn__7CCameraFv
-    /* 1F34 0088F8B4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1F34 0088F8B4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1F38 0088F8B8 2D200000 */  daddu      $a0, $zero, $zero
     /* 1F3C 0088F8BC 01000524 */  addiu      $a1, $zero, 0x1
     /* 1F40 0088F8C0 2D300000 */  daddu      $a2, $zero, $zero

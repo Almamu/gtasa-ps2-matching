@@ -23,7 +23,7 @@ glabel func_0088EDD0
     /* 1478 0088EDF8 2D804000 */  daddu      $s0, $v0, $zero
     /* 147C 0088EDFC 28000012 */  beqz       $s0, .L0088EEA0
     /* 1480 0088EE00 00000000 */   nop
-    /* 1484 0088EE04 78FE0C0C */  jal        func_0033F9E0
+    /* 1484 0088EE04 78FE0C0C */  jal        RwFrameCreate
     /* 1488 0088EE08 00000000 */   nop
     /* 148C 0088EE0C 2D284000 */  daddu      $a1, $v0, $zero
     /* 1490 0088EE10 E21A0D0C */  jal        func_00346B88

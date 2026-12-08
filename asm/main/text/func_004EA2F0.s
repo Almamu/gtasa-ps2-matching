@@ -24,7 +24,7 @@ glabel func_004EA2F0
     /* 3EA49C 004EA31C 000042E5 */  swc1       $f2, 0x0($t2)
     /* 3EA4A0 004EA320 2D480001 */  daddu      $t1, $t0, $zero
     /* 3EA4A4 004EA324 040041E5 */  swc1       $f1, 0x4($t2)
-    /* 3EA4A8 004EA328 BCA2130C */  jal        func_004E8AF0
+    /* 3EA4A8 004EA328 BCA2130C */  jal        __ct__19CTaskComplexPartnerFPcP4CPedUcfUci7CVector
     /* 3EA4AC 004EA32C 080040E5 */   swc1      $f0, 0x8($t2)
     /* 3EA4B0 004EA330 6600023C */  lui        $v0, %hi(D_00662C30)
     /* 3EA4B4 004EA334 302C4224 */  addiu      $v0, $v0, %lo(D_00662C30)

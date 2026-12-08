@@ -200,7 +200,7 @@ glabel func_00324600
     /* 224A54 003248D4 4C90090C */  jal        FindPlayerPed__Fi
     /* 224A58 003248D8 00000000 */   nop
     /* 224A5C 003248DC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 224A60 003248E0 8896060C */  jal        func_001A5A20
+    /* 224A60 003248E0 8896060C */  jal        SetWantedLevelNoDrop__10CPlayerPedFi
     /* 224A64 003248E4 01000524 */   addiu     $a1, $zero, 0x1
   .L003248E8:
     /* 224A68 003248E8 C841033C */  lui        $v1, (0x41C80000 >> 16)

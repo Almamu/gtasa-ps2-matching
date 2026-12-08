@@ -17,16 +17,16 @@ glabel func_00420CD0
     /* 320E60 00420CE0 2D888000 */  daddu      $s1, $a0, $zero
     /* 320E64 00420CE4 0C002012 */  beqz       $s1, .L00420D18
     /* 320E68 00420CE8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 320E6C 00420CEC 6600023C */  lui        $v0, %hi(D_0065F3F0)
+    /* 320E6C 00420CEC 6600023C */  lui        $v0, %hi(__vt__23CTaskSimplePlayerOnFire)
     /* 320E70 00420CF0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 320E74 00420CF4 F0F34224 */  addiu      $v0, $v0, %lo(D_0065F3F0)
-    /* 320E78 00420CF8 B8F20F0C */  jal        func_003FCAE0
+    /* 320E74 00420CF4 F0F34224 */  addiu      $v0, $v0, %lo(__vt__23CTaskSimplePlayerOnFire)
+    /* 320E78 00420CF8 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 320E7C 00420CFC 000022AE */   sw        $v0, 0x0($s1)
     /* 320E80 00420D00 3C141000 */  dsll32     $v0, $s0, 16
     /* 320E84 00420D04 3F140200 */  dsra32     $v0, $v0, 16
     /* 320E88 00420D08 04004018 */  blez       $v0, .L00420D1C
     /* 320E8C 00420D0C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 320E90 00420D10 A8F20F0C */  jal        func_003FCAA0
+    /* 320E90 00420D10 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 320E94 00420D14 2D202002 */   daddu     $a0, $s1, $zero
   .L00420D18:
     /* 320E98 00420D18 2D102002 */  daddu      $v0, $s1, $zero

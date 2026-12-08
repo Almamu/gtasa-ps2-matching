@@ -58,7 +58,7 @@ glabel func_00214300
     /* 114534 002143B4 FC58150C */  jal        __destroy_arr
     /* 114538 002143B8 03000724 */   addiu     $a3, $zero, 0x3
     /* 11453C 002143BC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 114540 002143C0 0C7F090C */  jal        func_0025FC30
+    /* 114540 002143C0 0C7F090C */  jal        __dt__10CPlaceableFv
     /* 114544 002143C4 2D280000 */   daddu     $a1, $zero, $zero
     /* 114548 002143C8 3C141000 */  dsll32     $v0, $s0, 16
     /* 11454C 002143CC 3F140200 */  dsra32     $v0, $v0, 16

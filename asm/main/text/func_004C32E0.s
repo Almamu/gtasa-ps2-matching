@@ -92,11 +92,11 @@ glabel func_004C32E0
     /* 3C3588 004C3408 3F000224 */  addiu      $v0, $zero, 0x3F
     /* 3C358C 004C340C 24006210 */  beq        $v1, $v0, .L004C34A0
     /* 3C3590 004C3410 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C3594 004C3414 E082060C */  jal        func_001A0B80
+    /* 3C3594 004C3414 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 3C3598 004C3418 00000000 */   nop
     /* 3C359C 004C341C 20004010 */  beqz       $v0, .L004C34A0
     /* 3C35A0 004C3420 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C35A4 004C3424 E082060C */  jal        func_001A0B80
+    /* 3C35A4 004C3424 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 3C35A8 004C3428 00000000 */   nop
     /* 3C35AC 004C342C 6E004294 */  lhu        $v0, 0x6E($v0)
     /* 3C35B0 004C3430 1B004014 */  bnez       $v0, .L004C34A0

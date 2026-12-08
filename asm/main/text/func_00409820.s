@@ -17,10 +17,10 @@ glabel func_00409820
     /* 3099B0 00409830 2D90A000 */  daddu      $s2, $a1, $zero
     /* 3099B4 00409834 0000B07F */  sq         $s0, 0x0($sp)
     /* 3099B8 00409838 2D88C000 */  daddu      $s1, $a2, $zero
-    /* 3099BC 0040983C ACF20F0C */  jal        func_003FCAB0
+    /* 3099BC 0040983C ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 3099C0 00409840 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3099C4 00409844 6600023C */  lui        $v0, %hi(D_0065EE80)
-    /* 3099C8 00409848 80EE4224 */  addiu      $v0, $v0, %lo(D_0065EE80)
+    /* 3099C4 00409844 6600023C */  lui        $v0, %hi(__vt__18CTaskSimpleChoking)
+    /* 3099C8 00409848 80EE4224 */  addiu      $v0, $v0, %lo(__vt__18CTaskSimpleChoking)
     /* 3099CC 0040984C 000002AE */  sw         $v0, 0x0($s0)
     /* 3099D0 00409850 080012AE */  sw         $s2, 0x8($s0)
     /* 3099D4 00409854 0C0000AE */  sw         $zero, 0xC($s0)

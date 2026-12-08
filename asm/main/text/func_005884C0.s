@@ -79,11 +79,11 @@ glabel func_005884C0
     /* 488734 005885B4 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 488738 005885B8 2D202002 */  daddu      $a0, $s1, $zero
     /* 48873C 005885BC 5000A527 */  addiu      $a1, $sp, 0x50
-    /* 488740 005885C0 4C18160C */  jal        func_00586130
+    /* 488740 005885C0 4C18160C */  jal        ComputeEntityBoundingBoxPlanes__20CPedGeometryAnalyserFfR7CEntityP7CVectorPf
     /* 488744 005885C4 4000A627 */   addiu     $a2, $sp, 0x40
     /* 488748 005885C8 000000AE */  sw         $zero, 0x0($s0)
     /* 48874C 005885CC 00088044 */  mtc1       $zero, $f1
-    /* 488750 005885D0 90DB82C7 */  lwc1       $f2, %gp_rel(D_00668D80)($gp)
+    /* 488750 005885D0 90DB82C7 */  lwc1       $f2, %gp_rel(ms_fPedNominalRadius__20CPedGeometryAnalyser)($gp)
     /* 488754 005885D4 01000364 */  daddiu     $v1, $zero, 0x1
     /* 488758 005885D8 2D100000 */  daddu      $v0, $zero, $zero
     /* 48875C 005885DC E000A727 */  addiu      $a3, $sp, 0xE0

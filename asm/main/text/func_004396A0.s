@@ -19,7 +19,7 @@ glabel func_004396A0
     /* 339838 004396B8 2D90A000 */  daddu      $s2, $a1, $zero
     /* 33983C 004396BC 0000B07F */  sq         $s0, 0x0($sp)
     /* 339840 004396C0 2D88C000 */  daddu      $s1, $a2, $zero
-    /* 339844 004396C4 ACF20F0C */  jal        func_003FCAB0
+    /* 339844 004396C4 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 339848 004396C8 2D80E000 */   daddu     $s0, $a3, $zero
     /* 33984C 004396CC 6600023C */  lui        $v0, %hi(D_00660730)
     /* 339850 004396D0 30074224 */  addiu      $v0, $v0, %lo(D_00660730)

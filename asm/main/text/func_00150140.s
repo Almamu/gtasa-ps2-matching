@@ -189,7 +189,7 @@ glabel func_00150140
     /* 50548 001503C8 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 5054C 001503CC 8806428C */  lw         $v0, 0x688($v0)
     /* 50550 001503D0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 50554 001503D4 043B040C */  jal        func_0010EC10
+    /* 50554 001503D4 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 50558 001503D8 10004524 */   addiu     $a1, $v0, 0x10
     /* 5055C 001503DC 0001A527 */  addiu      $a1, $sp, 0x100
     /* 50560 001503E0 80101100 */  sll        $v0, $s1, 2
@@ -407,7 +407,7 @@ glabel func_00150140
     /* 50864 001506E4 00000000 */  nop
   .L001506E8:
     /* 50868 001506E8 E0058426 */  addiu      $a0, $s4, 0x5E0
-    /* 5086C 001506EC 6489050C */  jal        func_00162590
+    /* 5086C 001506EC 6489050C */  jal        GetWheelStatus__14CDamageManagerCFi
     /* 50870 001506F0 2D282002 */   daddu     $a1, $s1, $zero
     /* 50874 001506F4 01000324 */  addiu      $v1, $zero, 0x1
     /* 50878 001506F8 15004314 */  bne        $v0, $v1, .L00150750
@@ -854,7 +854,7 @@ glabel func_00150140
     /* 50EE4 00150D64 40080446 */  add.s      $f1, $f1, $f4
     /* 50EE8 00150D68 0001A2E7 */  swc1       $f2, 0x100($sp)
     /* 50EEC 00150D6C 0401A1E7 */  swc1       $f1, 0x104($sp)
-    /* 50EF0 00150D70 543B040C */  jal        func_0010ED50
+    /* 50EF0 00150D70 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 50EF4 00150D74 0801A0E7 */   swc1      $f0, 0x108($sp)
     /* 50EF8 00150D78 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 50EFC 00150D7C E83A040C */  jal        __dt__7CMatrixFv

@@ -2466,7 +2466,7 @@ glabel func_00513C00
     /* 415FDC 00515E5C A8018293 */  lbu        $v0, %gp_rel(ms_bTakePhoto__7CWeapon)($gp)
     /* 415FE0 00515E60 2F004010 */  beqz       $v0, .L00515F20
     /* 415FE4 00515E64 00000000 */   nop
-    /* 415FE8 00515E68 20EE090C */  jal        func_0027B880
+    /* 415FE8 00515E68 20EE090C */  jal        Suspend__6CTimerFv
     /* 415FEC 00515E6C 901680A3 */   sb        $zero, %gp_rel(D_0066C880)($gp)
     /* 415FF0 00515E70 94168293 */  lbu        $v0, %gp_rel(D_0066C884)($gp)
     /* 415FF4 00515E74 1E004010 */  beqz       $v0, .L00515EF0
@@ -2501,7 +2501,7 @@ glabel func_00513C00
     /* 416068 00515EE8 77FA22A0 */  sb         $v0, %lo(D_006FFA77)($at)
     /* 41606C 00515EEC 00000000 */  nop
   .L00515EF0:
-    /* 416070 00515EF0 34EE090C */  jal        func_0027B8D0
+    /* 416070 00515EF0 34EE090C */  jal        Resume__6CTimerFv
     /* 416074 00515EF4 00000000 */   nop
     /* 416078 00515EF8 7000013C */  lui        $at, %hi(D_006FFA77)
     /* 41607C 00515EFC 77FA2290 */  lbu        $v0, %lo(D_006FFA77)($at)

@@ -199,7 +199,7 @@ glabel func_00890840
     /* 3174 00890AF4 86A30046 */   mov.s     $f14, $f20
   .L00890AF8:
     /* 3178 00890AF8 BC00A28F */  lw         $v0, 0xBC($sp)
-    /* 317C 00890AFC 4C060B0C */  jal        func_002C1930
+    /* 317C 00890AFC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 3180 00890B00 E83A4424 */   addiu     $a0, $v0, 0x3AE8
     /* 3184 00890B04 A858130C */  jal        GetUppercaseKey__7CKeyGenFPCc
     /* 3188 00890B08 A8F5848F */   lw        $a0, -0xA58($gp) /* Failed to symbolize address 0x0066A798 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
@@ -295,7 +295,7 @@ glabel func_00890840
     /* 32DC 00890C5C DC4B220C */  jal        func_00892F70
     /* 32E0 00890C60 86A30046 */   mov.s     $f14, $f20
     /* 32E4 00890C64 B000A28F */  lw         $v0, 0xB0($sp)
-    /* 32E8 00890C68 4C060B0C */  jal        func_002C1930
+    /* 32E8 00890C68 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 32EC 00890C6C E83A4424 */   addiu     $a0, $v0, 0x3AE8
     /* 32F0 00890C70 0400668E */  lw         $a2, 0x4($s3)
     /* 32F4 00890C74 0800C010 */  beqz       $a2, .L00890C98
@@ -453,7 +453,7 @@ glabel func_00890840
     /* 3528 00890EA8 00000000 */   nop
     /* 352C 00890EAC 00000000 */  nop
   .L00890EB0:
-    /* 3530 00890EB0 0042040C */  jal        func_00110800
+    /* 3530 00890EB0 0042040C */  jal        GetFirstTexture__FP15RwTexDictionary
     /* 3534 00890EB4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3538 00890EB8 1049220C */  jal        func_00892440
     /* 353C 00890EBC 2D204000 */   daddu     $a0, $v0, $zero
@@ -461,7 +461,7 @@ glabel func_00890840
     /* 3544 00890EC4 00000000 */  nop
   .L00890EC8:
     /* 3548 00890EC8 AC00A28F */  lw         $v0, 0xAC($sp)
-    /* 354C 00890ECC 4C060B0C */  jal        func_002C1930
+    /* 354C 00890ECC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 3550 00890ED0 E83A4424 */   addiu     $a0, $v0, 0x3AE8
     /* 3554 00890ED4 8900013C */  lui        $at, %hi(D_00894724)
     /* 3558 00890ED8 2447258C */  lw         $a1, %lo(D_00894724)($at)

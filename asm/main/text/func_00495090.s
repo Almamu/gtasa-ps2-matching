@@ -33,10 +33,10 @@ glabel func_00495090
   .L004950E0:
     /* 395260 004950E0 2D302002 */  daddu      $a2, $s1, $zero
     /* 395264 004950E4 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 395268 004950E8 24950F0C */  jal        func_003E5490
+    /* 395268 004950E8 24950F0C */  jal        __ct__16CEventGroupEventFP4CPedP6CEvent
     /* 39526C 004950EC 2D280002 */   daddu     $a1, $s0, $zero
     /* 395270 004950F0 30006426 */  addiu      $a0, $s3, 0x30
-    /* 395274 004950F4 BC3F120C */  jal        func_0048FEF0
+    /* 395274 004950F4 BC3F120C */  jal        AddEvent__21CPedGroupIntelligenceFR6CEvent
     /* 395278 004950F8 5000A527 */   addiu     $a1, $sp, 0x50
     /* 39527C 004950FC FF004230 */  andi       $v0, $v0, 0xFF
     /* 395280 00495100 1F004010 */  beqz       $v0, .L00495180
@@ -74,7 +74,7 @@ glabel func_00495090
     /* 3952FC 0049517C 00000000 */  nop
   .L00495180:
     /* 395300 00495180 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 395304 00495184 40950F0C */  jal        func_003E5500
+    /* 395304 00495184 40950F0C */  jal        __dt__16CEventGroupEventFv
     /* 395308 00495188 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 39530C 0049518C 4000BFDF */  ld         $ra, 0x40($sp)
     /* 395310 00495190 3000B37B */  lq         $s3, 0x30($sp)

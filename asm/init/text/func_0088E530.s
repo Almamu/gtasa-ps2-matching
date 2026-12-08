@@ -51,7 +51,7 @@ glabel func_0088E530
     /* C44 0088E5C4 101CA524 */  addiu      $a1, $a1, %lo(D_008A1C10)
     /* C48 0088E5C8 B419090C */  jal        func_002466D0
     /* C4C 0088E5CC 2D300000 */   daddu     $a2, $zero, $zero
-    /* C50 0088E5D0 90030C0C */  jal        func_00300E40
+    /* C50 0088E5D0 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* C54 0088E5D4 58EF8427 */   addiu     $a0, $gp, %gp_rel(D_0066A148)
     /* C58 0088E5D8 7C0782AF */  sw         $v0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C5C 0088E5DC 00050C0C */  jal        Create__9CTxdStoreFi
@@ -65,7 +65,7 @@ glabel func_0088E530
     /* C7C 0088E5FC B419090C */  jal        func_002466D0
     /* C80 0088E600 2D300000 */   daddu     $a2, $zero, $zero
     /* C84 0088E604 8A00043C */  lui        $a0, %hi(D_008A1C68)
-    /* C88 0088E608 90030C0C */  jal        func_00300E40
+    /* C88 0088E608 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* C8C 0088E60C 681C8424 */   addiu     $a0, $a0, %lo(D_008A1C68)
     /* C90 0088E610 2D804000 */  daddu      $s0, $v0, $zero
     /* C94 0088E614 8A00053C */  lui        $a1, %hi(D_008A1C80)

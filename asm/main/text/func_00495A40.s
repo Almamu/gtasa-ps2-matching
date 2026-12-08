@@ -20,7 +20,7 @@ glabel func_00495A40
     /* 395BDC 00495A5C 3000B37F */  sq         $s3, 0x30($sp)
     /* 395BE0 00495A60 D0BFD626 */  addiu      $s6, $s6, %lo(ScriptReferenceIndex__10CPedGroups)
     /* 395BE4 00495A64 2000B27F */  sq         $s2, 0x20($sp)
-    /* 395BE8 00495A68 98139327 */  addiu      $s3, $gp, %gp_rel(D_0066C588)
+    /* 395BE8 00495A68 98139327 */  addiu      $s3, $gp, %gp_rel(ms_activeGroups__10CPedGroups)
     /* 395BEC 00495A6C 1000B17F */  sq         $s1, 0x10($sp)
     /* 395BF0 00495A70 8500123C */  lui        $s2, %hi(ms_groups__10CPedGroups)
     /* 395BF4 00495A74 0000B07F */  sq         $s0, 0x0($sp)
@@ -56,7 +56,7 @@ glabel func_00495A40
     /* 395C60 00495AE0 0F004010 */  beqz       $v0, .L00495B20
     /* 395C64 00495AE4 00000000 */   nop
     /* 395C68 00495AE8 887E060C */  jal        func_0019FA20
-    /* 395C6C 00495AEC 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 395C6C 00495AEC 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 395C70 00495AF0 2D284000 */  daddu      $a1, $v0, $zero
     /* 395C74 00495AF4 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 395C78 00495AF8 02000424 */   addiu     $a0, $zero, 0x2

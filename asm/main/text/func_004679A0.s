@@ -41,7 +41,7 @@ glabel func_004679A0
   .L00467A10:
     /* 367B90 00467A10 2D200002 */  daddu      $a0, $s0, $zero
   .L00467A14:
-    /* 367B94 00467A14 A874060C */  jal        func_0019D2A0
+    /* 367B94 00467A14 A874060C */  jal        RestoreHeadingRate__4CPedFv
     /* 367B98 00467A18 00000000 */   nop
     /* 367B9C 00467A1C 34A9110C */  jal        DestroyFxSystem__15CTaskSimpleSwimFv
     /* 367BA0 00467A20 2D202002 */   daddu     $a0, $s1, $zero

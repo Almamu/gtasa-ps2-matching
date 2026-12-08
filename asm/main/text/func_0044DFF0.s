@@ -20,7 +20,7 @@ glabel func_0044DFF0
     /* 34E18C 0044E00C 06004014 */  bnez       $v0, .L0044E028
     /* 34E190 0044E010 2D80A000 */   daddu     $s0, $a1, $zero
     /* 34E194 0044E014 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34E198 0044E018 9038110C */  jal        func_0044E240
+    /* 34E198 0044E018 9038110C */  jal        CreateSubTask__26CTaskComplexDriveFireTruckCFiP4CPed
     /* 34E19C 0044E01C 16050524 */   addiu     $a1, $zero, 0x516
     /* 34E1A0 0044E020 21000010 */  b          .L0044E0A8
     /* 34E1A4 0044E024 00000000 */   nop
@@ -44,20 +44,20 @@ glabel func_0044DFF0
     /* 34E1E4 0044E064 06004010 */  beqz       $v0, .L0044E080
     /* 34E1E8 0044E068 2D202002 */   daddu     $a0, $s1, $zero
     /* 34E1EC 0044E06C 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34E1F0 0044E070 9038110C */  jal        func_0044E240
+    /* 34E1F0 0044E070 9038110C */  jal        CreateSubTask__26CTaskComplexDriveFireTruckCFiP4CPed
     /* 34E1F4 0044E074 C6020524 */   addiu     $a1, $zero, 0x2C6
     /* 34E1F8 0044E078 0B000010 */  b          .L0044E0A8
     /* 34E1FC 0044E07C 00000000 */   nop
   .L0044E080:
     /* 34E200 0044E080 2D202002 */  daddu      $a0, $s1, $zero
     /* 34E204 0044E084 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34E208 0044E088 9038110C */  jal        func_0044E240
+    /* 34E208 0044E088 9038110C */  jal        CreateSubTask__26CTaskComplexDriveFireTruckCFiP4CPed
     /* 34E20C 0044E08C C7020524 */   addiu     $a1, $zero, 0x2C7
     /* 34E210 0044E090 05000010 */  b          .L0044E0A8
     /* 34E214 0044E094 00000000 */   nop
   .L0044E098:
     /* 34E218 0044E098 2D300002 */  daddu      $a2, $s0, $zero
-    /* 34E21C 0044E09C 9038110C */  jal        func_0044E240
+    /* 34E21C 0044E09C 9038110C */  jal        CreateSubTask__26CTaskComplexDriveFireTruckCFiP4CPed
     /* 34E220 0044E0A0 C5020524 */   addiu     $a1, $zero, 0x2C5
     /* 34E224 0044E0A4 00000000 */  nop
   .L0044E0A8:

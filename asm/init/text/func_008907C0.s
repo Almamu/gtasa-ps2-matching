@@ -22,20 +22,20 @@ glabel func_008907C0
     /* 2E64 008907E4 58F08427 */  addiu      $a0, $gp, %gp_rel(D_0066A248)
     /* 2E68 008907E8 2000B27F */  sq         $s2, 0x20($sp)
     /* 2E6C 008907EC 1000B17F */  sq         $s1, 0x10($sp)
-    /* 2E70 008907F0 2CCC080C */  jal        func_002330B0
+    /* 2E70 008907F0 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 2E74 008907F4 0000B07F */   sq        $s0, 0x0($sp)
     /* 2E78 008907F8 8A00043C */  lui        $a0, %hi(D_008A2178)
     /* 2E7C 008907FC 60F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A250)
-    /* 2E80 00890800 84CC080C */  jal        func_00233210
+    /* 2E80 00890800 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 2E84 00890804 78218424 */   addiu     $a0, $a0, %lo(D_008A2178)
     /* 2E88 00890808 AC00A2AF */  sw         $v0, 0xAC($sp)
-    /* 2E8C 0089080C 2CCC080C */  jal        func_002330B0
+    /* 2E8C 0089080C 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 2E90 00890810 64F08427 */   addiu     $a0, $gp, %gp_rel(D_0066A254)
     /* 2E94 00890814 AC00A48F */  lw         $a0, 0xAC($sp)
     /* 2E98 00890818 2DA00000 */  daddu      $s4, $zero, $zero
     /* 2E9C 0089081C 2D980000 */  daddu      $s3, $zero, $zero
     /* 2EA0 00890820 2D900000 */  daddu      $s2, $zero, $zero
-    /* 2EA4 00890824 641C0F0C */  jal        func_003C7190
+    /* 2EA4 00890824 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 2EA8 00890828 2D880000 */   daddu     $s1, $zero, $zero
     /* 2EAC 0089082C C4044010 */  beqz       $v0, .L00891B40
     /* 2EB0 00890830 2D804000 */   daddu     $s0, $v0, $zero
@@ -59,7 +59,7 @@ glabel func_008907C0
     /* 2EF4 00890874 9C01A527 */  addiu      $a1, $sp, 0x19C
     /* 2EF8 00890878 2D800000 */  daddu      $s0, $zero, $zero
     /* 2EFC 0089087C 0000A3A4 */  sh         $v1, 0x0($a1)
-    /* 2F00 00890880 204C150C */  jal        func_00553080
+    /* 2F00 00890880 204C150C */  jal        strtok
     /* 2F04 00890884 0200A2A0 */   sb        $v0, 0x2($a1)
   .L00890888:
     /* 2F08 00890888 FF000332 */  andi       $v1, $s0, 0xFF
@@ -194,7 +194,7 @@ glabel func_008907C0
     /* 30CC 00890A4C 00000000 */  nop
   jlabel .L00890A50
     /* 30D0 00890A50 2D200000 */  daddu      $a0, $zero, $zero
-    /* 30D4 00890A54 204C150C */  jal        func_00553080
+    /* 30D4 00890A54 204C150C */  jal        strtok
     /* 30D8 00890A58 9C01A527 */   addiu     $a1, $sp, 0x19C
     /* 30DC 00890A5C 01000326 */  addiu      $v1, $s0, 0x1
     /* 30E0 00890A60 89FF4014 */  bnez       $v0, .L00890888
@@ -215,7 +215,7 @@ glabel func_008907C0
     /* 3118 00890A98 9801A527 */  addiu      $a1, $sp, 0x198
     /* 311C 00890A9C 2D800000 */  daddu      $s0, $zero, $zero
     /* 3120 00890AA0 0000A3A4 */  sh         $v1, 0x0($a1)
-    /* 3124 00890AA4 204C150C */  jal        func_00553080
+    /* 3124 00890AA4 204C150C */  jal        strtok
     /* 3128 00890AA8 0200A2A0 */   sb        $v0, 0x2($a1)
     /* 312C 00890AAC 00000000 */  nop
   .L00890AB0:
@@ -397,7 +397,7 @@ glabel func_008907C0
     /* 3394 00890D14 00000000 */  nop
   jlabel .L00890D18
     /* 3398 00890D18 2D200000 */  daddu      $a0, $zero, $zero
-    /* 339C 00890D1C 204C150C */  jal        func_00553080
+    /* 339C 00890D1C 204C150C */  jal        strtok
     /* 33A0 00890D20 9801A527 */   addiu     $a1, $sp, 0x198
     /* 33A4 00890D24 01000326 */  addiu      $v1, $s0, 0x1
     /* 33A8 00890D28 61FF4014 */  bnez       $v0, .L00890AB0
@@ -414,7 +414,7 @@ glabel func_008907C0
     /* 33D0 00890D50 9401A527 */  addiu      $a1, $sp, 0x194
     /* 33D4 00890D54 2D800000 */  daddu      $s0, $zero, $zero
     /* 33D8 00890D58 0000A3A4 */  sh         $v1, 0x0($a1)
-    /* 33DC 00890D5C 204C150C */  jal        func_00553080
+    /* 33DC 00890D5C 204C150C */  jal        strtok
     /* 33E0 00890D60 0200A2A0 */   sb        $v0, 0x2($a1)
     /* 33E4 00890D64 00000000 */  nop
   .L00890D68:
@@ -543,7 +543,7 @@ glabel func_008907C0
     /* 3594 00890F14 00000000 */  nop
   jlabel .L00890F18
     /* 3598 00890F18 2D200000 */  daddu      $a0, $zero, $zero
-    /* 359C 00890F1C 204C150C */  jal        func_00553080
+    /* 359C 00890F1C 204C150C */  jal        strtok
     /* 35A0 00890F20 9401A527 */   addiu     $a1, $sp, 0x194
     /* 35A4 00890F24 01000326 */  addiu      $v1, $s0, 0x1
     /* 35A8 00890F28 8FFF4014 */  bnez       $v0, .L00890D68
@@ -560,7 +560,7 @@ glabel func_008907C0
     /* 35D0 00890F50 2D200002 */  daddu      $a0, $s0, $zero
     /* 35D4 00890F54 2DB00000 */  daddu      $s6, $zero, $zero
     /* 35D8 00890F58 0000A3A4 */  sh         $v1, 0x0($a1)
-    /* 35DC 00890F5C 204C150C */  jal        func_00553080
+    /* 35DC 00890F5C 204C150C */  jal        strtok
     /* 35E0 00890F60 0200A2A0 */   sb        $v0, 0x2($a1)
     /* 35E4 00890F64 2D800000 */  daddu      $s0, $zero, $zero
     /* 35E8 00890F68 2DF00000 */  daddu      $fp, $zero, $zero
@@ -977,7 +977,7 @@ glabel func_008907C0
     /* 3BC4 00891544 00000000 */  nop
   jlabel .L00891548
     /* 3BC8 00891548 2D200000 */  daddu      $a0, $zero, $zero
-    /* 3BCC 0089154C 204C150C */  jal        func_00553080
+    /* 3BCC 0089154C 204C150C */  jal        strtok
     /* 3BD0 00891550 9001A527 */   addiu     $a1, $sp, 0x190
     /* 3BD4 00891554 0100C326 */  addiu      $v1, $s6, 0x1
     /* 3BD8 00891558 85FE4014 */  bnez       $v0, .L00890F70
@@ -1017,11 +1017,11 @@ glabel func_008907C0
     /* 3C60 008915E0 080080AC */  sw         $zero, 0x8($a0)
     /* 3C64 008915E4 21505701 */  addu       $t2, $t2, $s7
     /* 3C68 008915E8 0C0020AD */  sw         $zero, 0xC($t1)
-    /* 3C6C 008915EC 8700043C */  lui        $a0, %hi(D_0086AC40)
+    /* 3C6C 008915EC 8700043C */  lui        $a0, %hi(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 3C70 008915F0 0000A0AC */  sw         $zero, 0x0($a1)
     /* 3C74 008915F4 80500A00 */  sll        $t2, $t2, 2
     /* 3C78 008915F8 0400A0AC */  sw         $zero, 0x4($a1)
-    /* 3C7C 008915FC 40AC8424 */  addiu      $a0, $a0, %lo(D_0086AC40)
+    /* 3C7C 008915FC 40AC8424 */  addiu      $a0, $a0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 3C80 00891600 0800A0AC */  sw         $zero, 0x8($a1)
     /* 3C84 00891604 21208A00 */  addu       $a0, $a0, $t2
     /* 3C88 00891608 100020AD */  sw         $zero, 0x10($t1)
@@ -1115,7 +1115,7 @@ glabel func_008907C0
     /* 3DE4 00891764 2D200002 */  daddu      $a0, $s0, $zero
     /* 3DE8 00891768 2D800000 */  daddu      $s0, $zero, $zero
     /* 3DEC 0089176C 0000A3A4 */  sh         $v1, 0x0($a1)
-    /* 3DF0 00891770 204C150C */  jal        func_00553080
+    /* 3DF0 00891770 204C150C */  jal        strtok
     /* 3DF4 00891774 0200A2A0 */   sb        $v0, 0x2($a1)
   .L00891778:
     /* 3DF8 00891778 FF000332 */  andi       $v1, $s0, 0xFF
@@ -1384,7 +1384,7 @@ glabel func_008907C0
     /* 4184 00891B04 00000000 */  nop
   .L00891B08:
     /* 4188 00891B08 2D200000 */  daddu      $a0, $zero, $zero
-    /* 418C 00891B0C 204C150C */  jal        func_00553080
+    /* 418C 00891B0C 204C150C */  jal        strtok
     /* 4190 00891B10 8C01A527 */   addiu     $a1, $sp, 0x18C
     /* 4194 00891B14 01000326 */  addiu      $v1, $s0, 0x1
     /* 4198 00891B18 17FF4014 */  bnez       $v0, .L00891778
@@ -1394,12 +1394,12 @@ glabel func_008907C0
     /* 41A8 00891B28 2D288002 */   daddu     $a1, $s4, $zero
     /* 41AC 00891B2C 00000000 */  nop
   .L00891B30:
-    /* 41B0 00891B30 641C0F0C */  jal        func_003C7190
+    /* 41B0 00891B30 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 41B4 00891B34 AC00A48F */   lw        $a0, 0xAC($sp)
     /* 41B8 00891B38 3FFB4014 */  bnez       $v0, .L00890838
     /* 41BC 00891B3C 2D804000 */   daddu     $s0, $v0, $zero
   .L00891B40:
-    /* 41C0 00891B40 DCCC080C */  jal        func_00233370
+    /* 41C0 00891B40 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 41C4 00891B44 AC00A48F */   lw        $a0, 0xAC($sp)
     /* 41C8 00891B48 9000BFDF */  ld         $ra, 0x90($sp)
     /* 41CC 00891B4C 8000BE7B */  lq         $fp, 0x80($sp)

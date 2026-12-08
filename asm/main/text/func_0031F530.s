@@ -11,8 +11,8 @@ nonmatching func_0031F530, 0xB4
 
 glabel func_0031F530
     /* 21F6B0 0031F530 2D300000 */  daddu      $a2, $zero, $zero
-    /* 21F6B4 0031F534 8200053C */  lui        $a1, %hi(D_00823160)
-    /* 21F6B8 0031F538 6031A524 */  addiu      $a1, $a1, %lo(D_00823160)
+    /* 21F6B4 0031F534 8200053C */  lui        $a1, %hi(aGlassPanes__6CGlass)
+    /* 21F6B8 0031F538 6031A524 */  addiu      $a1, $a1, %lo(aGlassPanes__6CGlass)
   .L0031F53C:
     /* 21F6BC 0031F53C C0180600 */  sll        $v1, $a2, 3
     /* 21F6C0 0031F540 23186600 */  subu       $v1, $v1, $a2

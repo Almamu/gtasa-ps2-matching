@@ -17,16 +17,16 @@ glabel func_0042A090
     /* 32A220 0042A0A0 2D888000 */  daddu      $s1, $a0, $zero
     /* 32A224 0042A0A4 0C002012 */  beqz       $s1, .L0042A0D8
     /* 32A228 0042A0A8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 32A22C 0042A0AC 6600023C */  lui        $v0, %hi(D_00660290)
+    /* 32A22C 0042A0AC 6600023C */  lui        $v0, %hi(__vt__29CTaskComplexOpenPassengerDoor)
     /* 32A230 0042A0B0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 32A234 0042A0B4 90024224 */  addiu      $v0, $v0, %lo(D_00660290)
+    /* 32A234 0042A0B4 90024224 */  addiu      $v0, $v0, %lo(__vt__29CTaskComplexOpenPassengerDoor)
     /* 32A238 0042A0B8 E097100C */  jal        func_00425F80
     /* 32A23C 0042A0BC 000022AE */   sw        $v0, 0x0($s1)
     /* 32A240 0042A0C0 3C141000 */  dsll32     $v0, $s0, 16
     /* 32A244 0042A0C4 3F140200 */  dsra32     $v0, $v0, 16
     /* 32A248 0042A0C8 04004018 */  blez       $v0, .L0042A0DC
     /* 32A24C 0042A0CC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 32A250 0042A0D0 A8F20F0C */  jal        func_003FCAA0
+    /* 32A250 0042A0D0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 32A254 0042A0D4 2D202002 */   daddu     $a0, $s1, $zero
   .L0042A0D8:
     /* 32A258 0042A0D8 2D102002 */  daddu      $v0, $s1, $zero

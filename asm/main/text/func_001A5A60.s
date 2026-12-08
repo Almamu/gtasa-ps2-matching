@@ -88,11 +88,11 @@ glabel func_001A5A60
     /* A5CF8 001A5B78 07006330 */  andi       $v1, $v1, 0x7
     /* A5CFC 001A5B7C 0D006214 */  bne        $v1, $v0, .L001A5BB4
     /* A5D00 001A5B80 2D202002 */   daddu     $a0, $s1, $zero
-    /* A5D04 001A5B84 9C05130C */  jal        func_004C1670
+    /* A5D04 001A5B84 9C05130C */  jal        IsTag__11CTagManagerFPC7CEntity
     /* A5D08 001A5B88 00000000 */   nop
     /* A5D0C 001A5B8C 09004010 */  beqz       $v0, .L001A5BB4
     /* A5D10 001A5B90 2D202002 */   daddu     $a0, $s1, $zero
-    /* A5D14 001A5B94 1806130C */  jal        func_004C1860
+    /* A5D14 001A5B94 1806130C */  jal        GetAlpha__11CTagManagerFP7CEntity
     /* A5D18 001A5B98 00000000 */   nop
     /* A5D1C 001A5B9C FF004330 */  andi       $v1, $v0, 0xFF
     /* A5D20 001A5BA0 FF000224 */  addiu      $v0, $zero, 0xFF

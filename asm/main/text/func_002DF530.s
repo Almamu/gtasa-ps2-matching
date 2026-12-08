@@ -52,7 +52,7 @@ glabel func_002DF530
     /* 1DF744 002DF5C4 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1DF748 002DF5C8 B804028E */  lw         $v0, 0x4B8($s0)
     /* 1DF74C 002DF5CC 204E6324 */  addiu      $v1, $v1, 0x4E20
-    /* 1DF750 002DF5D0 609E060C */  jal        func_001A7980
+    /* 1DF750 002DF5D0 609E060C */  jal        ResetSprintEnergy__10CPlayerPedFv
     /* 1DF754 002DF5D4 3C0043AC */   sw        $v1, 0x3C($v0)
     /* 1DF758 002DF5D8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1DF75C 002DF5DC 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -270,7 +270,7 @@ glabel func_002DF530
     /* 1DFA58 002DF8D8 72010224 */  addiu      $v0, $zero, 0x172
     /* 1DFA5C 002DF8DC 22006214 */  bne        $v1, $v0, .L002DF968
     /* 1DFA60 002DF8E0 70000424 */   addiu     $a0, $zero, 0x70
-    /* 1DFA64 002DF8E4 A4F20F0C */  jal        func_003FCA90
+    /* 1DFA64 002DF8E4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 1DFA68 002DF8E8 00000000 */   nop
     /* 1DFA6C 002DF8EC 08004010 */  beqz       $v0, .L002DF910
     /* 1DFA70 002DF8F0 2041033C */   lui       $v1, (0x41200000 >> 16)
@@ -278,19 +278,19 @@ glabel func_002DF530
     /* 1DFA78 002DF8F8 00608344 */  mtc1       $v1, $f12
     /* 1DFA7C 002DF8FC 2D280000 */  daddu      $a1, $zero, $zero
     /* 1DFA80 002DF900 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DFA84 002DF904 042D130C */  jal        func_004CB410
+    /* 1DFA84 002DF904 042D130C */  jal        __ct__18CTaskSimpleJetPackFPC7CVectorfiP7CEntity
     /* 1DFA88 002DF908 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DFA8C 002DF90C 00000000 */  nop
   .L002DF910:
     /* 1DFA90 002DF910 2D304000 */  daddu      $a2, $v0, $zero
     /* 1DFA94 002DF914 3000A427 */  addiu      $a0, $sp, 0x30
     /* 1DFA98 002DF918 03000524 */  addiu      $a1, $zero, 0x3
-    /* 1DFA9C 002DF91C 34A40F0C */  jal        func_003E90D0
+    /* 1DFA9C 002DF91C 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 1DFAA0 002DF920 2D380000 */   daddu     $a3, $zero, $zero
     /* 1DFAA4 002DF924 B404028E */  lw         $v0, 0x4B4($s0)
     /* 1DFAA8 002DF928 3000A527 */  addiu      $a1, $sp, 0x30
     /* 1DFAAC 002DF92C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1DFAB0 002DF930 2CB60F0C */  jal        func_003ED8B0
+    /* 1DFAB0 002DF930 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 1DFAB4 002DF934 68004424 */   addiu     $a0, $v0, 0x68
     /* 1DFAB8 002DF938 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 1DFABC 002DF93C 8900043C */  lui        $a0, %hi(AudioEngine)
@@ -300,7 +300,7 @@ glabel func_002DF530
     /* 1DFACC 002DF94C 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1DFAD0 002DF950 0B000524 */   addiu     $a1, $zero, 0xB
     /* 1DFAD4 002DF954 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 1DFAD8 002DF958 50A40F0C */  jal        func_003E9140
+    /* 1DFAD8 002DF958 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 1DFADC 002DF95C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1DFAE0 002DF960 13000010 */  b          .L002DF9B0
     /* 1DFAE4 002DF964 01000224 */   addiu     $v0, $zero, 0x1

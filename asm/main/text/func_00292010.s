@@ -32,7 +32,7 @@ glabel func_00292010
     /* 1921DC 0029205C 1000A427 */  addiu      $a0, $sp, 0x10
     /* 1921E0 00292060 2D384000 */  daddu      $a3, $v0, $zero
     /* 1921E4 00292064 2D288000 */  daddu      $a1, $a0, $zero
-    /* 1921E8 00292068 44E40C0C */  jal        func_00339110
+    /* 1921E8 00292068 44E40C0C */  jal        RwV3dTransformPoints
     /* 1921EC 0029206C 01000624 */   addiu     $a2, $zero, 0x1
     /* 1921F0 00292070 000A848F */  lw         $a0, %gp_rel(D_0066BBF0)($gp)
     /* 1921F4 00292074 90F70C0C */  jal        func_0033DE40

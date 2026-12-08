@@ -20,13 +20,13 @@ glabel func_0041E680
     /* 31E81C 0041E69C 6600023C */  lui        $v0, %hi(D_0065F690)
     /* 31E820 0041E6A0 2D280000 */  daddu      $a1, $zero, $zero
     /* 31E824 0041E6A4 90F64224 */  addiu      $v0, $v0, %lo(D_0065F690)
-    /* 31E828 0041E6A8 E0F20F0C */  jal        func_003FCB80
+    /* 31E828 0041E6A8 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 31E82C 0041E6AC 000022AE */   sw        $v0, 0x0($s1)
     /* 31E830 0041E6B0 3C141000 */  dsll32     $v0, $s0, 16
     /* 31E834 0041E6B4 3F140200 */  dsra32     $v0, $v0, 16
     /* 31E838 0041E6B8 04004018 */  blez       $v0, .L0041E6CC
     /* 31E83C 0041E6BC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 31E840 0041E6C0 A8F20F0C */  jal        func_003FCAA0
+    /* 31E840 0041E6C0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 31E844 0041E6C4 2D202002 */   daddu     $a0, $s1, $zero
   .L0041E6C8:
     /* 31E848 0041E6C8 2D102002 */  daddu      $v0, $s1, $zero

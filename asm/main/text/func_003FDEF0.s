@@ -23,7 +23,7 @@ glabel func_003FDEF0
     /* 2FE098 003FDF18 1C00248E */  lw         $a0, 0x1C($s1)
     /* 2FE09C 003FDF1C 0E008010 */  beqz       $a0, .L003FDF58
     /* 2FE0A0 003FDF20 00000000 */   nop
-    /* 2FE0A4 003FDF24 14F8090C */  jal        func_0027E050
+    /* 2FE0A4 003FDF24 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 2FE0A8 003FDF28 00000000 */   nop
     /* 2FE0AC 003FDF2C 1C00248E */  lw         $a0, 0x1C($s1)
     /* 2FE0B0 003FDF30 05008010 */  beqz       $a0, .L003FDF48
@@ -41,7 +41,7 @@ glabel func_003FDEF0
     /* 2FE0D8 003FDF58 2000248E */  lw         $a0, 0x20($s1)
     /* 2FE0DC 003FDF5C 0E008010 */  beqz       $a0, .L003FDF98
     /* 2FE0E0 003FDF60 00000000 */   nop
-    /* 2FE0E4 003FDF64 14F8090C */  jal        func_0027E050
+    /* 2FE0E4 003FDF64 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 2FE0E8 003FDF68 00000000 */   nop
     /* 2FE0EC 003FDF6C 2000248E */  lw         $a0, 0x20($s1)
     /* 2FE0F0 003FDF70 05008010 */  beqz       $a0, .L003FDF88
@@ -57,8 +57,8 @@ glabel func_003FDEF0
     /* 2FE114 003FDF94 00000000 */  nop
   .L003FDF98:
     /* 2FE118 003FDF98 23002012 */  beqz       $s1, .L003FE028
-    /* 2FE11C 003FDF9C 6600023C */   lui       $v0, %hi(D_0065EAD0)
-    /* 2FE120 003FDFA0 D0EA4224 */  addiu      $v0, $v0, %lo(D_0065EAD0)
+    /* 2FE11C 003FDF9C 6600023C */   lui       $v0, %hi(__vt__15CTaskSimpleAnim)
+    /* 2FE120 003FDFA0 D0EA4224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleAnim)
     /* 2FE124 003FDFA4 000022AE */  sw         $v0, 0x0($s1)
     /* 2FE128 003FDFA8 0800248E */  lw         $a0, 0x8($s1)
     /* 2FE12C 003FDFAC 1A008010 */  beqz       $a0, .L003FE018
@@ -91,7 +91,7 @@ glabel func_003FDEF0
     /* 2FE194 003FE014 00000000 */  nop
   .L003FE018:
     /* 2FE198 003FE018 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2FE19C 003FE01C B8F20F0C */  jal        func_003FCAE0
+    /* 2FE19C 003FE01C B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 2FE1A0 003FE020 2D280000 */   daddu     $a1, $zero, $zero
     /* 2FE1A4 003FE024 00000000 */  nop
   .L003FE028:
@@ -99,7 +99,7 @@ glabel func_003FDEF0
     /* 2FE1AC 003FE02C 3F140200 */  dsra32     $v0, $v0, 16
     /* 2FE1B0 003FE030 03004018 */  blez       $v0, .L003FE040
     /* 2FE1B4 003FE034 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2FE1B8 003FE038 A8F20F0C */  jal        func_003FCAA0
+    /* 2FE1B8 003FE038 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 2FE1BC 003FE03C 00000000 */   nop
   .L003FE040:
     /* 2FE1C0 003FE040 2D102002 */  daddu      $v0, $s1, $zero

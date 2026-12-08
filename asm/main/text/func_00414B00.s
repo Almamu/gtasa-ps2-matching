@@ -48,10 +48,10 @@ glabel func_00414B00
     /* 314CFC 00414B7C 09002010 */  beqz       $at, .L00414BA4
     /* 314D00 00414B80 2D200002 */   daddu     $a0, $s0, $zero
     /* 314D04 00414B84 16000524 */  addiu      $a1, $zero, 0x16
-    /* 314D08 00414B88 B863060C */  jal        func_00198EE0
+    /* 314D08 00414B88 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* 314D0C 00414B8C D0070624 */   addiu     $a2, $zero, 0x7D0
     /* 314D10 00414B90 2D200002 */  daddu      $a0, $s0, $zero
-    /* 314D14 00414B94 EC64060C */  jal        func_001993B0
+    /* 314D14 00414B94 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 314D18 00414B98 16000524 */   addiu     $a1, $zero, 0x16
     /* 314D1C 00414B9C 33000010 */  b          .L00414C6C
     /* 314D20 00414BA0 00000000 */   nop
@@ -103,16 +103,16 @@ glabel func_00414B00
   .L00414C50:
     /* 314DD0 00414C50 2D200002 */  daddu      $a0, $s0, $zero
     /* 314DD4 00414C54 2D284002 */  daddu      $a1, $s2, $zero
-    /* 314DD8 00414C58 B863060C */  jal        func_00198EE0
+    /* 314DD8 00414C58 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* 314DDC 00414C5C 01000624 */   addiu     $a2, $zero, 0x1
     /* 314DE0 00414C60 2D284002 */  daddu      $a1, $s2, $zero
-    /* 314DE4 00414C64 EC64060C */  jal        func_001993B0
+    /* 314DE4 00414C64 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 314DE8 00414C68 2D200002 */   daddu     $a0, $s0, $zero
   .L00414C6C:
     /* 314DEC 00414C6C 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 314DF0 00414C70 12000524 */  addiu      $a1, $zero, 0x12
     /* 314DF4 00414C74 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
-    /* 314DF8 00414C78 4410120C */  jal        func_00484110
+    /* 314DF8 00414C78 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 314DFC 00414C7C 2D300002 */   daddu     $a2, $s0, $zero
     /* 314E00 00414C80 0C00228E */  lw         $v0, 0xC($s1)
     /* 314E04 00414C84 A5044290 */  lbu        $v0, 0x4A5($v0)

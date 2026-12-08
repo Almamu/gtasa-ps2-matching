@@ -35,10 +35,10 @@ glabel FindSection__9CShoppingFiPCc
     /* 3F26E4 004F2564 10004014 */  bnez       $v0, .L004F25A8
     /* 3F26E8 004F2568 2D200002 */   daddu     $a0, $s0, $zero
     /* 3F26EC 004F256C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3F26F0 004F2570 204C150C */  jal        func_00553080
+    /* 3F26F0 004F2570 204C150C */  jal        strtok
     /* 3F26F4 004F2574 01003126 */   addiu     $s1, $s1, 0x1
     /* 3F26F8 004F2578 2D200000 */  daddu      $a0, $zero, $zero
-    /* 3F26FC 004F257C 204C150C */  jal        func_00553080
+    /* 3F26FC 004F257C 204C150C */  jal        strtok
     /* 3F2700 004F2580 2D284002 */   daddu     $a1, $s2, $zero
     /* 3F2704 004F2584 01000324 */  addiu      $v1, $zero, 0x1
     /* 3F2708 004F2588 16002316 */  bne        $s1, $v1, .L004F25E4
@@ -68,7 +68,7 @@ glabel FindSection__9CShoppingFiPCc
   .L004F25E4:
     /* 3F2764 004F25E4 2D208002 */  daddu      $a0, $s4, $zero
   .L004F25E8:
-    /* 3F2768 004F25E8 641C0F0C */  jal        func_003C7190
+    /* 3F2768 004F25E8 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 3F276C 004F25EC 00000000 */   nop
     /* 3F2770 004F25F0 D3FF4014 */  bnez       $v0, .L004F2540
     /* 3F2774 004F25F4 2D804000 */   daddu     $s0, $v0, $zero

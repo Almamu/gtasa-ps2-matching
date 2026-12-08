@@ -13,7 +13,7 @@ glabel func_002A1CE0
     /* 1A1E60 002A1CE0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 1A1E64 002A1CE4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1A1E68 002A1CE8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1A1E6C 002A1CEC 58870A0C */  jal        func_002A1D60
+    /* 1A1E6C 002A1CEC 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 1A1E70 002A1CF0 2D808000 */   daddu     $s0, $a0, $zero
     /* 1A1E74 002A1CF4 14004010 */  beqz       $v0, .L002A1D48
     /* 1A1E78 002A1CF8 00000000 */   nop

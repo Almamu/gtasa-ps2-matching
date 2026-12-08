@@ -39,7 +39,7 @@ glabel func_001A5420
     /* A5600 001A5480 2D280002 */   daddu     $a1, $s0, $zero
     /* A5604 001A5484 4C8194C7 */  lwc1       $f20, %gp_rel(D_0066333C)($gp)
   .L001A5488:
-    /* A5608 001A5488 4858120C */  jal        func_00496120
+    /* A5608 001A5488 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* A560C 001A548C 00000000 */   nop
     /* A5610 001A5490 02004010 */  beqz       $v0, .L001A549C
     /* A5614 001A5494 00000000 */   nop
@@ -47,13 +47,13 @@ glabel func_001A5420
   .L001A549C:
     /* A561C 001A549C B404028E */  lw         $v0, 0x4B4($s0)
     /* A5620 001A54A0 E8030524 */  addiu      $a1, $zero, 0x3E8
-    /* A5624 001A54A4 0C7F110C */  jal        func_0045FC30
+    /* A5624 001A54A4 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* A5628 001A54A8 04004424 */   addiu     $a0, $v0, 0x4
     /* A562C 001A54AC 07004014 */  bnez       $v0, .L001A54CC
     /* A5630 001A54B0 00000000 */   nop
     /* A5634 001A54B4 B404028E */  lw         $v0, 0x4B4($s0)
     /* A5638 001A54B8 4D040524 */  addiu      $a1, $zero, 0x44D
-    /* A563C 001A54BC 0C7F110C */  jal        func_0045FC30
+    /* A563C 001A54BC 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* A5640 001A54C0 04004424 */   addiu     $a0, $v0, 0x4
     /* A5644 001A54C4 02004010 */  beqz       $v0, .L001A54D0
     /* A5648 001A54C8 00000000 */   nop

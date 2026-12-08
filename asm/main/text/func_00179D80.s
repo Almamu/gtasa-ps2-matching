@@ -50,7 +50,7 @@ glabel func_00179D80
     /* 79F94 00179E14 D5000010 */  b          .L0017A16C
     /* 79F98 00179E18 000000A2 */   sb        $zero, 0x0($s0)
   .L00179E1C:
-    /* 79F9C 00179E1C FC25090C */  jal        func_002497F0
+    /* 79F9C 00179E1C FC25090C */  jal        GetCarGunFired__4CPadFv
     /* 79FA0 00179E20 00000000 */   nop
     /* 79FA4 00179E24 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 79FA8 00179E28 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -63,7 +63,7 @@ glabel func_00179D80
     /* 79FC0 00179E40 CB000010 */  b          .L0017A170
     /* 79FC4 00179E44 000040AE */   sw        $zero, 0x0($s2)
   .L00179E48:
-    /* 79FC8 00179E48 FC25090C */  jal        func_002497F0
+    /* 79FC8 00179E48 FC25090C */  jal        GetCarGunFired__4CPadFv
     /* 79FCC 00179E4C 00000000 */   nop
     /* 79FD0 00179E50 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 79FD4 00179E54 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -272,7 +272,7 @@ glabel func_00179D80
   .L0017A13C:
     /* 7A2BC 0017A13C 2D202002 */  daddu      $a0, $s1, $zero
   .L0017A140:
-    /* 7A2C0 0017A140 FC25090C */  jal        func_002497F0
+    /* 7A2C0 0017A140 FC25090C */  jal        GetCarGunFired__4CPadFv
     /* 7A2C4 0017A144 00000000 */   nop
     /* 7A2C8 0017A148 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 7A2CC 0017A14C 3F1C0300 */  dsra32     $v1, $v1, 16

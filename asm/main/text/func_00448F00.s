@@ -38,7 +38,7 @@ glabel func_00448F00
     /* 3490E0 00448F60 1400028E */  lw         $v0, 0x14($s0)
     /* 3490E4 00448F64 06004014 */  bnez       $v0, .L00448F80
     /* 3490E8 00448F68 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3490EC 00448F6C 6080090C */  jal        func_00260180
+    /* 3490EC 00448F6C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3490F0 00448F70 00000000 */   nop
     /* 3490F4 00448F74 1400058E */  lw         $a1, 0x14($s0)
     /* 3490F8 00448F78 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -68,7 +68,7 @@ glabel func_00448F00
     /* 349150 00448FD0 00000000 */   nop
     /* 349154 00448FD4 00000000 */  nop
   jlabel .L00448FD8
-    /* 349158 00448FD8 A4F20F0C */  jal        func_003FCA90
+    /* 349158 00448FD8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34915C 00448FDC 20000424 */   addiu     $a0, $zero, 0x20
     /* 349160 00448FE0 0F004010 */  beqz       $v0, .L00449020
     /* 349164 00448FE4 2D804000 */   daddu     $s0, $v0, $zero
@@ -80,17 +80,17 @@ glabel func_00448F00
     /* 34917C 00448FFC 87000624 */  addiu      $a2, $zero, 0x87
     /* 349180 00449000 A5010724 */  addiu      $a3, $zero, 0x1A5
     /* 349184 00449004 980A0825 */  addiu      $t0, $t0, %lo(D_00650A98)
-    /* 349188 00449008 84F40F0C */  jal        func_003FD210
+    /* 349188 00449008 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 34918C 0044900C 2D480000 */   daddu     $t1, $zero, $zero
-    /* 349190 00449010 6600023C */  lui        $v0, %hi(D_0065CC50)
-    /* 349194 00449014 50CC4224 */  addiu      $v0, $v0, %lo(D_0065CC50)
+    /* 349190 00449010 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleScratchHead)
+    /* 349194 00449014 50CC4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleScratchHead)
     /* 349198 00449018 000002AE */  sw         $v0, 0x0($s0)
     /* 34919C 0044901C 00000000 */  nop
   .L00449020:
     /* 3491A0 00449020 31000010 */  b          .L004490E8
     /* 3491A4 00449024 00000000 */   nop
   jlabel .L00449028
-    /* 3491A8 00449028 A4F20F0C */  jal        func_003FCA90
+    /* 3491A8 00449028 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3491AC 0044902C 20000424 */   addiu     $a0, $zero, 0x20
     /* 3491B0 00449030 0F004010 */  beqz       $v0, .L00449070
     /* 3491B4 00449034 2D804000 */   daddu     $s0, $v0, $zero
@@ -102,17 +102,17 @@ glabel func_00448F00
     /* 3491CC 0044904C 26000624 */  addiu      $a2, $zero, 0x26
     /* 3491D0 00449050 9B010724 */  addiu      $a3, $zero, 0x19B
     /* 3491D4 00449054 C8120825 */  addiu      $t0, $t0, %lo(D_006512C8)
-    /* 3491D8 00449058 84F40F0C */  jal        func_003FD210
+    /* 3491D8 00449058 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 3491DC 0044905C 2D480000 */   daddu     $t1, $zero, $zero
-    /* 3491E0 00449060 6600023C */  lui        $v0, %hi(D_00660B40)
-    /* 3491E4 00449064 400B4224 */  addiu      $v0, $v0, %lo(D_00660B40)
+    /* 3491E0 00449060 6600023C */  lui        $v0, %hi(__vt__18CTaskSimpleHitWall)
+    /* 3491E4 00449064 400B4224 */  addiu      $v0, $v0, %lo(__vt__18CTaskSimpleHitWall)
     /* 3491E8 00449068 000002AE */  sw         $v0, 0x0($s0)
     /* 3491EC 0044906C 00000000 */  nop
   .L00449070:
     /* 3491F0 00449070 1D000010 */  b          .L004490E8
     /* 3491F4 00449074 00000000 */   nop
   jlabel .L00449078
-    /* 3491F8 00449078 A4F20F0C */  jal        func_003FCA90
+    /* 3491F8 00449078 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3491FC 0044907C 20000424 */   addiu     $a0, $zero, 0x20
     /* 349200 00449080 0F004010 */  beqz       $v0, .L004490C0
     /* 349204 00449084 2D804000 */   daddu     $s0, $v0, $zero
@@ -124,10 +124,10 @@ glabel func_00448F00
     /* 34921C 0044909C 87000624 */  addiu      $a2, $zero, 0x87
     /* 349220 004490A0 A5010724 */  addiu      $a3, $zero, 0x1A5
     /* 349224 004490A4 980A0825 */  addiu      $t0, $t0, %lo(D_00650A98)
-    /* 349228 004490A8 84F40F0C */  jal        func_003FD210
+    /* 349228 004490A8 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 34922C 004490AC 2D480000 */   daddu     $t1, $zero, $zero
-    /* 349230 004490B0 6600023C */  lui        $v0, %hi(D_0065CC50)
-    /* 349234 004490B4 50CC4224 */  addiu      $v0, $v0, %lo(D_0065CC50)
+    /* 349230 004490B0 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleScratchHead)
+    /* 349234 004490B4 50CC4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleScratchHead)
     /* 349238 004490B8 000002AE */  sw         $v0, 0x0($s0)
     /* 34923C 004490BC 00000000 */  nop
   .L004490C0:

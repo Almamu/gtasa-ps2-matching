@@ -148,7 +148,7 @@ glabel func_0088E880
     /* 1114 0088EA94 2D280000 */  daddu      $a1, $zero, $zero
     /* 1118 0088EA98 B419090C */  jal        func_002466D0
     /* 111C 0088EA9C 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1120 0088EAA0 D8640A0C */  jal        func_00299360
+    /* 1120 0088EAA0 D8640A0C */  jal        Init__8CCoronasFv
     /* 1124 0088EAA4 840980A3 */   sb        $zero, 0x984($gp) /* Failed to symbolize address 0x0066BB74 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 1128 0088EAA8 484C040C */  jal        func_00113120
     /* 112C 0088EAAC 00000000 */   nop
@@ -202,7 +202,7 @@ glabel func_0088E880
     /* 11EC 0088EB6C 2D280000 */  daddu      $a1, $zero, $zero
     /* 11F0 0088EB70 B419090C */  jal        func_002466D0
     /* 11F4 0088EB74 2D300000 */   daddu     $a2, $zero, $zero
-    /* 11F8 0088EB78 1465120C */  jal        func_00499450
+    /* 11F8 0088EB78 1465120C */  jal        Init__8CGridRefFv
     /* 11FC 0088EB7C 00000000 */   nop
     /* 1200 0088EB80 4C4A0B0C */  jal        func_002D2930
     /* 1204 0088EB84 00000000 */   nop

@@ -66,7 +66,7 @@ glabel func_002C6CE0
     /* 1C6F30 002C6DB0 08004284 */  lh         $v0, 0x8($v0)
     /* 1C6F34 002C6DB4 0A004014 */  bnez       $v0, .L002C6DE0
     /* 1C6F38 002C6DB8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1C6F3C 002C6DBC 4C060B0C */  jal        func_002C1930
+    /* 1C6F3C 002C6DBC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C6F40 002C6DC0 00000000 */   nop
     /* 1C6F44 002C6DC4 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
     /* 1C6F48 002C6DC8 2A085300 */  slt        $at, $v0, $s3

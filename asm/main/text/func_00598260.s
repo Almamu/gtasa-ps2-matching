@@ -19,7 +19,7 @@ glabel ProjectileFire__26CAEGlobalWeaponAudioEntityF11eWeaponTypeP9CPhysicali
     /* 4983F8 00598278 1000B07F */  sq         $s0, 0x10($sp)
     /* 4983FC 0059827C 2D88C000 */  daddu      $s1, $a2, $zero
     /* 498400 00598280 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 498404 00598284 8C1A848F */  lw         $a0, %gp_rel(D_0066CC7C)($gp)
+    /* 498404 00598284 8C1A848F */  lw         $a0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 498408 00598288 21208700 */  addu       $a0, $a0, $a3
     /* 49840C 0059828C 00008480 */  lb         $a0, 0x0($a0)
     /* 498410 00598290 00008444 */  mtc1       $a0, $f0
@@ -44,17 +44,17 @@ glabel ProjectileFire__26CAEGlobalWeaponAudioEntityF11eWeaponTypeP9CPhysicali
     /* 498458 005982D8 10100000 */  mfhi       $v0
     /* 49845C 005982DC 3C860200 */  dsll32     $s0, $v0, 24
     /* 498460 005982E0 A00042A2 */  sb         $v0, 0xA0($s2)
-    /* 498464 005982E4 E05F150C */  jal        func_00557F80
+    /* 498464 005982E4 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 498468 005982E8 3F861000 */   dsra32    $s0, $s0, 24
     /* 49846C 005982EC 0C004014 */  bnez       $v0, .L00598320
     /* 498470 005982F0 8900043C */   lui       $a0, %hi(AudioEngine)
-    /* 498474 005982F4 AC02160C */  jal        func_00580AB0
+    /* 498474 005982F4 AC02160C */  jal        IsLoadingTuneActive__12CAudioEngineFv
     /* 498478 005982F8 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 49847C 005982FC 06004014 */  bnez       $v0, .L00598318
     /* 498480 00598300 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 498484 00598304 8F000524 */  addiu      $a1, $zero, 0x8F
     /* 498488 00598308 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 49848C 0059830C 905F150C */  jal        func_00557E40
+    /* 49848C 0059830C 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 498490 00598310 06000624 */   addiu     $a2, $zero, 0x6
     /* 498494 00598314 00000000 */  nop
   .L00598318:
@@ -89,25 +89,25 @@ glabel ProjectileFire__26CAEGlobalWeaponAudioEntityF11eWeaponTypeP9CPhysicali
     /* 498500 00598380 00031446 */  add.s      $f12, $f0, $f20
     /* 498504 00598384 00788344 */  mtc1       $v1, $f15
     /* 498508 00598388 00808244 */  mtc1       $v0, $f16
-    /* 49850C 0059838C 18A8150C */  jal        func_0056A060
+    /* 49850C 0059838C 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 498510 00598390 2D580000 */   daddu     $t3, $zero, $zero
     /* 498514 00598394 08004426 */  addiu      $a0, $s2, 0x8
-    /* 498518 00598398 64A8150C */  jal        func_0056A190
+    /* 498518 00598398 64A8150C */  jal        RegisterWithPhysicalEntity__8CAESoundFP7CEntity
     /* 49851C 0059839C 2D282002 */   daddu     $a1, $s1, $zero
     /* 498520 005983A0 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 498524 005983A4 08004526 */  addiu      $a1, $s2, 0x8
-    /* 498528 005983A8 E0B0150C */  jal        func_0056C380
+    /* 498528 005983A8 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 49852C 005983AC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 498530 005983B0 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 498534 005983B4 8A000524 */  addiu      $a1, $zero, 0x8A
     /* 498538 005983B8 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 49853C 005983BC E05F150C */  jal        func_00557F80
+    /* 49853C 005983BC E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 498540 005983C0 14000624 */   addiu     $a2, $zero, 0x14
     /* 498544 005983C4 08004014 */  bnez       $v0, .L005983E8
     /* 498548 005983C8 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 49854C 005983CC 8A000524 */  addiu      $a1, $zero, 0x8A
     /* 498550 005983D0 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 498554 005983D4 905F150C */  jal        func_00557E40
+    /* 498554 005983D4 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 498558 005983D8 14000624 */   addiu     $a2, $zero, 0x14
     /* 49855C 005983DC 22000010 */  b          .L00598468
     /* 498560 005983E0 00000000 */   nop
@@ -136,14 +136,14 @@ glabel ProjectileFire__26CAEGlobalWeaponAudioEntityF11eWeaponTypeP9CPhysicali
     /* 4985B4 00598434 80000A24 */  addiu      $t2, $zero, 0x80
     /* 4985B8 00598438 2D580000 */  daddu      $t3, $zero, $zero
     /* 4985BC 0059843C 00808244 */  mtc1       $v0, $f16
-    /* 4985C0 00598440 18A8150C */  jal        func_0056A060
+    /* 4985C0 00598440 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 4985C4 00598444 06A30046 */   mov.s     $f12, $f20
     /* 4985C8 00598448 2D282002 */  daddu      $a1, $s1, $zero
-    /* 4985CC 0059844C 64A8150C */  jal        func_0056A190
+    /* 4985CC 0059844C 64A8150C */  jal        RegisterWithPhysicalEntity__8CAESoundFP7CEntity
     /* 4985D0 00598450 08004426 */   addiu     $a0, $s2, 0x8
     /* 4985D4 00598454 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 4985D8 00598458 08004526 */  addiu      $a1, $s2, 0x8
-    /* 4985DC 0059845C E0B0150C */  jal        func_0056C380
+    /* 4985DC 0059845C E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 4985E0 00598460 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 4985E4 00598464 00000000 */  nop
   .L00598468:

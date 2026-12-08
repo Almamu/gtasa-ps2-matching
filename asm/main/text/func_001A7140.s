@@ -53,7 +53,7 @@ glabel func_001A7140
   .L001A71E0:
     /* A7360 001A71E0 0700C010 */  beqz       $a2, .L001A7200
     /* A7364 001A71E4 2D20C000 */   daddu     $a0, $a2, $zero
-    /* A7368 001A71E8 9C05130C */  jal        func_004C1670
+    /* A7368 001A71E8 9C05130C */  jal        IsTag__11CTagManagerFPC7CEntity
     /* A736C 001A71EC 00000000 */   nop
     /* A7370 001A71F0 03004010 */  beqz       $v0, .L001A7200
     /* A7374 001A71F4 2D300000 */   daddu     $a2, $zero, $zero
@@ -68,7 +68,7 @@ glabel func_001A7140
     /* A7394 001A7214 07006330 */  andi       $v1, $v1, 0x7
     /* A7398 001A7218 07006214 */  bne        $v1, $v0, .L001A7238
     /* A739C 001A721C 00000000 */   nop
-    /* A73A0 001A7220 7CD5060C */  jal        func_001B55F0
+    /* A73A0 001A7220 7CD5060C */  jal        CanBeTargetted__7CObjectFv
     /* A73A4 001A7224 00000000 */   nop
     /* A73A8 001A7228 04004010 */  beqz       $v0, .L001A723C
     /* A73AC 001A722C 2D200002 */   daddu     $a0, $s0, $zero

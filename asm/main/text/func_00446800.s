@@ -453,7 +453,7 @@ glabel func_00446800
     /* 346FFC 00446E7C 00000000 */   nop
     /* 347000 00446E80 2D204000 */  daddu      $a0, $v0, $zero
     /* 347004 00446E84 0001A527 */  addiu      $a1, $sp, 0x100
-    /* 347008 00446E88 2CB60F0C */  jal        func_003ED8B0
+    /* 347008 00446E88 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 34700C 00446E8C 2D300000 */   daddu     $a2, $zero, $zero
     /* 347010 00446E90 0800858E */  lw         $a1, 0x8($s4)
     /* 347014 00446E94 7A44023C */  lui        $v0, (0x447A0000 >> 16)
@@ -525,7 +525,7 @@ glabel func_00446800
     /* 347100 00446F80 B404628E */  lw         $v0, 0x4B4($s3)
     /* 347104 00446F84 9000A527 */  addiu      $a1, $sp, 0x90
     /* 347108 00446F88 2D300000 */  daddu      $a2, $zero, $zero
-    /* 34710C 00446F8C 2CB60F0C */  jal        func_003ED8B0
+    /* 34710C 00446F8C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 347110 00446F90 68004424 */   addiu     $a0, $v0, 0x68
     /* 347114 00446F94 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 347118 00446F98 B48F090C */  jal        FindPlayerVehicle__Fib

@@ -17,8 +17,8 @@ glabel func_003BE600
     /* 2BE790 003BE610 2D888000 */  daddu      $s1, $a0, $zero
     /* 2BE794 003BE614 20002012 */  beqz       $s1, .L003BE698
     /* 2BE798 003BE618 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2BE79C 003BE61C 6600023C */  lui        $v0, %hi(D_0065CD80)
-    /* 2BE7A0 003BE620 80CD4224 */  addiu      $v0, $v0, %lo(D_0065CD80)
+    /* 2BE79C 003BE61C 6600023C */  lui        $v0, %hi(__vt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
+    /* 2BE7A0 003BE620 80CD4224 */  addiu      $v0, $v0, %lo(__vt__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_)
     /* 2BE7A4 003BE624 000022AE */  sw         $v0, 0x0($s1)
     /* 2BE7A8 003BE628 0C00248E */  lw         $a0, 0xC($s1)
     /* 2BE7AC 003BE62C 06008010 */  beqz       $a0, .L003BE648
@@ -31,23 +31,23 @@ glabel func_003BE600
   .L003BE648:
     /* 2BE7C8 003BE648 40002326 */  addiu      $v1, $s1, 0x40
     /* 2BE7CC 003BE64C 08006010 */  beqz       $v1, .L003BE670
-    /* 2BE7D0 003BE650 6600023C */   lui       $v0, %hi(D_0065CD70)
-    /* 2BE7D4 003BE654 70CD4224 */  addiu      $v0, $v0, %lo(D_0065CD70)
+    /* 2BE7D0 003BE650 6600023C */   lui       $v0, %hi(__vt__32CEntitySeekPosCalculatorStandard)
+    /* 2BE7D4 003BE654 70CD4224 */  addiu      $v0, $v0, %lo(__vt__32CEntitySeekPosCalculatorStandard)
     /* 2BE7D8 003BE658 05006010 */  beqz       $v1, .L003BE670
     /* 2BE7DC 003BE65C 400022AE */   sw        $v0, 0x40($s1)
-    /* 2BE7E0 003BE660 6600023C */  lui        $v0, %hi(D_0065C4A8)
-    /* 2BE7E4 003BE664 A8C44224 */  addiu      $v0, $v0, %lo(D_0065C4A8)
+    /* 2BE7E0 003BE660 6600023C */  lui        $v0, %hi(__vt__24CEntitySeekPosCalculator)
+    /* 2BE7E4 003BE664 A8C44224 */  addiu      $v0, $v0, %lo(__vt__24CEntitySeekPosCalculator)
     /* 2BE7E8 003BE668 400022AE */  sw         $v0, 0x40($s1)
     /* 2BE7EC 003BE66C 00000000 */  nop
   .L003BE670:
     /* 2BE7F0 003BE670 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2BE7F4 003BE674 E0F20F0C */  jal        func_003FCB80
+    /* 2BE7F4 003BE674 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 2BE7F8 003BE678 2D280000 */   daddu     $a1, $zero, $zero
     /* 2BE7FC 003BE67C 3C141000 */  dsll32     $v0, $s0, 16
     /* 2BE800 003BE680 3F140200 */  dsra32     $v0, $v0, 16
     /* 2BE804 003BE684 04004018 */  blez       $v0, .L003BE698
     /* 2BE808 003BE688 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2BE80C 003BE68C A8F20F0C */  jal        func_003FCAA0
+    /* 2BE80C 003BE68C A8F20F0C */  jal        __dl__5CTaskFPv
     /* 2BE810 003BE690 00000000 */   nop
     /* 2BE814 003BE694 00000000 */  nop
   .L003BE698:

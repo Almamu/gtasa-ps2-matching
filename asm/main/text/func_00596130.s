@@ -259,7 +259,7 @@ glabel WeaponFire__20CAEWeaponAudioEntityF11eWeaponTypeP9CPhysicali
     /* 496640 005964C0 60C1023C */  lui        $v0, (0xC1600000 >> 16)
     /* 496644 005964C4 2D28C000 */  daddu      $a1, $a2, $zero
     /* 496648 005964C8 00608244 */  mtc1       $v0, $f12
-    /* 49664C 005964CC 845E160C */  jal        func_00597A10
+    /* 49664C 005964CC 845E160C */  jal        PlayCameraSound__20CAEWeaponAudioEntityFP9CPhysicalif
     /* 496650 005964D0 2D306001 */   daddu     $a2, $t3, $zero
     /* 496654 005964D4 1A000010 */  b          .L00596540
     /* 496658 005964D8 00000000 */   nop
@@ -288,7 +288,7 @@ glabel WeaponFire__20CAEWeaponAudioEntityF11eWeaponTypeP9CPhysicali
     /* 4966AC 0059652C 00000000 */  nop
   jlabel .L00596530
     /* 4966B0 00596530 2D306001 */  daddu      $a2, $t3, $zero
-    /* 4966B4 00596534 0060160C */  jal        func_00598000
+    /* 4966B4 00596534 0060160C */  jal        PlayGoggleSound__20CAEWeaponAudioEntityFsi
     /* 4966B8 00596538 3F000524 */   addiu     $a1, $zero, 0x3F
     /* 4966BC 0059653C 00000000 */  nop
   jlabel .L00596540

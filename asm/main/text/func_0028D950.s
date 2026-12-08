@@ -33,16 +33,16 @@ glabel func_0028D950
   .L0028D9A0:
     /* 18DB20 0028D9A0 4F00A0A3 */  sb         $zero, 0x4F($sp)
     /* 18DB24 0028D9A4 1800448E */  lw         $a0, 0x18($s2)
-    /* 18DB28 0028D9A8 2900053C */  lui        $a1, %hi(func_0028D920)
-    /* 18DB2C 0028D9AC 20D9A524 */  addiu      $a1, $a1, %lo(func_0028D920)
+    /* 18DB28 0028D9A8 2900053C */  lui        $a1, %hi(HasAlphaMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
+    /* 18DB2C 0028D9AC 20D9A524 */  addiu      $a1, $a1, %lo(HasAlphaMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
     /* 18DB30 0028D9B0 FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 18DB34 0028D9B4 4F00A627 */   addiu     $a2, $sp, 0x4F
     /* 18DB38 0028D9B8 4F00A293 */  lbu        $v0, 0x4F($sp)
     /* 18DB3C 0028D9BC 06004010 */  beqz       $v0, .L0028D9D8
-    /* 18DB40 0028D9C0 2900053C */   lui       $a1, %hi(func_002911E0)
+    /* 18DB40 0028D9C0 2900053C */   lui       $a1, %hi(RenderVehicleHiDetailAlphaCB__18CVisibilityPluginsFP8RpAtomic)
     /* 18DB44 0028D9C4 2D204002 */  daddu      $a0, $s2, $zero
     /* 18DB48 0028D9C8 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
-    /* 18DB4C 0028D9CC E011A524 */   addiu     $a1, $a1, %lo(func_002911E0)
+    /* 18DB4C 0028D9CC E011A524 */   addiu     $a1, $a1, %lo(RenderVehicleHiDetailAlphaCB__18CVisibilityPluginsFP8RpAtomic)
     /* 18DB50 0028D9D0 11000010 */  b          .L0028DA18
     /* 18DB54 0028D9D4 00000000 */   nop
   .L0028D9D8:
@@ -52,17 +52,17 @@ glabel func_0028D950
     /* 18DB64 0028D9E4 3247150C */  jal        strncmp
     /* 18DB68 0028D9E8 0A000624 */   addiu     $a2, $zero, 0xA
     /* 18DB6C 0028D9EC 06004014 */  bnez       $v0, .L0028DA08
-    /* 18DB70 0028D9F0 2900053C */   lui       $a1, %hi(func_002911E0)
+    /* 18DB70 0028D9F0 2900053C */   lui       $a1, %hi(RenderVehicleHiDetailAlphaCB__18CVisibilityPluginsFP8RpAtomic)
     /* 18DB74 0028D9F4 2D204002 */  daddu      $a0, $s2, $zero
     /* 18DB78 0028D9F8 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
-    /* 18DB7C 0028D9FC E011A524 */   addiu     $a1, $a1, %lo(func_002911E0)
+    /* 18DB7C 0028D9FC E011A524 */   addiu     $a1, $a1, %lo(RenderVehicleHiDetailAlphaCB__18CVisibilityPluginsFP8RpAtomic)
     /* 18DB80 0028DA00 05000010 */  b          .L0028DA18
     /* 18DB84 0028DA04 00000000 */   nop
   .L0028DA08:
-    /* 18DB88 0028DA08 2900053C */  lui        $a1, %hi(func_00291090)
+    /* 18DB88 0028DA08 2900053C */  lui        $a1, %hi(RenderVehicleHiDetailCB__18CVisibilityPluginsFP8RpAtomic)
     /* 18DB8C 0028DA0C 2D204002 */  daddu      $a0, $s2, $zero
     /* 18DB90 0028DA10 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
-    /* 18DB94 0028DA14 9010A524 */   addiu     $a1, $a1, %lo(func_00291090)
+    /* 18DB94 0028DA14 9010A524 */   addiu     $a1, $a1, %lo(RenderVehicleHiDetailCB__18CVisibilityPluginsFP8RpAtomic)
   .L0028DA18:
     /* 18DB98 0028DA18 0000108E */  lw         $s0, 0x0($s0)
     /* 18DB9C 0028DA1C CC47040C */  jal        GetFrameNodeName__FP7RwFrame

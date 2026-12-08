@@ -33,7 +33,7 @@ glabel func_00300D40
     /* 200F08 00300D88 2D880000 */  daddu      $s1, $zero, $zero
     /* 200F0C 00300D8C 700F9027 */  addiu      $s0, $gp, %gp_rel(D_0066C160)
   .L00300D90:
-    /* 200F10 00300D90 90030C0C */  jal        func_00300E40
+    /* 200F10 00300D90 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* 200F14 00300D94 08C68427 */   addiu     $a0, $gp, %gp_rel(D_006677F8)
     /* 200F18 00300D98 000002A6 */  sh         $v0, 0x0($s0)
     /* 200F1C 00300D9C 01003126 */  addiu      $s1, $s1, 0x1

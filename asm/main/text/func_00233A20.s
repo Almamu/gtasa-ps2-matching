@@ -53,7 +53,7 @@ glabel func_00233A20
     /* 133C3C 00233ABC 05000216 */  bne        $s0, $v0, .L00233AD4
     /* 133C40 00233AC0 00000000 */   nop
     /* 133C44 00233AC4 6000043C */  lui        $a0, %hi(D_005F9FA8)
-    /* 133C48 00233AC8 90030C0C */  jal        func_00300E40
+    /* 133C48 00233AC8 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* 133C4C 00233ACC A89F8424 */   addiu     $a0, $a0, %lo(D_005F9FA8)
     /* 133C50 00233AD0 2D804000 */  daddu      $s0, $v0, $zero
   .L00233AD4:
@@ -122,7 +122,7 @@ glabel func_00233A20
     /* 133D40 00233BC0 05000216 */  bne        $s0, $v0, .L00233BD8
     /* 133D44 00233BC4 00000000 */   nop
     /* 133D48 00233BC8 6000043C */  lui        $a0, %hi(D_005F9FF8)
-    /* 133D4C 00233BCC 90030C0C */  jal        func_00300E40
+    /* 133D4C 00233BCC 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* 133D50 00233BD0 F89F8424 */   addiu     $a0, $a0, %lo(D_005F9FF8)
     /* 133D54 00233BD4 2D804000 */  daddu      $s0, $v0, $zero
   .L00233BD8:

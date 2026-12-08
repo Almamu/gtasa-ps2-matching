@@ -936,11 +936,11 @@ glabel func_0051FB40
     /* 420A1C 0052089C 00000000 */  nop
   .L005208A0:
     /* 420A20 005208A0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 420A24 005208A4 6843060C */  jal        func_00190DA0
+    /* 420A24 005208A4 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* 420A28 005208A8 02000524 */   addiu     $a1, $zero, 0x2
-    /* 420A2C 005208AC E4F7090C */  jal        func_0027DF90
+    /* 420A2C 005208AC E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 420A30 005208B0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 420A34 005208B4 A4F20F0C */  jal        func_003FCA90
+    /* 420A34 005208B4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 420A38 005208B8 38000424 */   addiu     $a0, $zero, 0x38
     /* 420A3C 005208BC 0A004010 */  beqz       $v0, .L005208E8
     /* 420A40 005208C0 00000000 */   nop
@@ -950,19 +950,19 @@ glabel func_0051FB40
     /* 420A50 005208D0 2D380000 */  daddu      $a3, $zero, $zero
     /* 420A54 005208D4 2D400000 */  daddu      $t0, $zero, $zero
     /* 420A58 005208D8 2D480000 */  daddu      $t1, $zero, $zero
-    /* 420A5C 005208DC 4429100C */  jal        func_0040A510
+    /* 420A5C 005208DC 4429100C */  jal        __ct__25CTaskComplexKillPedOnFootFP4CPediUiUiUii
     /* 420A60 005208E0 02000A24 */   addiu     $t2, $zero, 0x2
     /* 420A64 005208E4 00000000 */  nop
   .L005208E8:
     /* 420A68 005208E8 2D304000 */  daddu      $a2, $v0, $zero
     /* 420A6C 005208EC 2001A427 */  addiu      $a0, $sp, 0x120
     /* 420A70 005208F0 03000524 */  addiu      $a1, $zero, 0x3
-    /* 420A74 005208F4 34A40F0C */  jal        func_003E90D0
+    /* 420A74 005208F4 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 420A78 005208F8 2D380000 */   daddu     $a3, $zero, $zero
     /* 420A7C 005208FC B404028E */  lw         $v0, 0x4B4($s0)
     /* 420A80 00520900 2001A527 */  addiu      $a1, $sp, 0x120
     /* 420A84 00520904 2D300000 */  daddu      $a2, $zero, $zero
-    /* 420A88 00520908 2CB60F0C */  jal        func_003ED8B0
+    /* 420A88 00520908 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 420A8C 0052090C 68004424 */   addiu     $a0, $v0, 0x68
     /* 420A90 00520910 D240150C */  jal        rand
     /* 420A94 00520914 00000000 */   nop
@@ -987,10 +987,10 @@ glabel func_0051FB40
     /* 420AE0 00520960 2D200002 */   daddu     $a0, $s0, $zero
     /* 420AE4 00520964 2D284002 */  daddu      $a1, $s2, $zero
     /* 420AE8 00520968 88130624 */  addiu      $a2, $zero, 0x1388
-    /* 420AEC 0052096C 1464060C */  jal        func_00199050
+    /* 420AEC 0052096C 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 420AF0 00520970 2D380000 */   daddu     $a3, $zero, $zero
     /* 420AF4 00520974 2D200002 */  daddu      $a0, $s0, $zero
-    /* 420AF8 00520978 EC64060C */  jal        func_001993B0
+    /* 420AF8 00520978 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 420AFC 0052097C 2D284002 */   daddu     $a1, $s2, $zero
     /* 420B00 00520980 09000010 */  b          .L005209A8
     /* 420B04 00520984 00000000 */   nop
@@ -998,10 +998,10 @@ glabel func_0051FB40
     /* 420B08 00520988 2D200002 */  daddu      $a0, $s0, $zero
     /* 420B0C 0052098C 2D28C002 */  daddu      $a1, $s6, $zero
     /* 420B10 00520990 88130624 */  addiu      $a2, $zero, 0x1388
-    /* 420B14 00520994 1464060C */  jal        func_00199050
+    /* 420B14 00520994 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 420B18 00520998 2D380000 */   daddu     $a3, $zero, $zero
     /* 420B1C 0052099C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 420B20 005209A0 EC64060C */  jal        func_001993B0
+    /* 420B20 005209A0 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 420B24 005209A4 2D28C002 */   daddu     $a1, $s6, $zero
   .L005209A8:
     /* 420B28 005209A8 8C42023C */  lui        $v0, (0x428C0000 >> 16)
@@ -1058,7 +1058,7 @@ glabel func_0051FB40
     /* 420BEC 00520A6C 00008690 */  lbu        $a2, 0x0($a0)
     /* 420BF0 00520A70 00006390 */  lbu        $v1, 0x0($v1)
     /* 420BF4 00520A74 00004290 */  lbu        $v0, 0x0($v0)
-    /* 420BF8 00520A78 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* 420BF8 00520A78 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 420BFC 00520A7C 00360600 */  sll        $a2, $a2, 24
     /* 420C00 00520A80 001C0300 */  sll        $v1, $v1, 16
     /* 420C04 00520A84 2518C300 */  or         $v1, $a2, $v1
@@ -1082,7 +1082,7 @@ glabel func_0051FB40
     /* 420C4C 00520ACC 01000264 */  daddiu     $v0, $zero, 0x1
     /* 420C50 00520AD0 2001A427 */  addiu      $a0, $sp, 0x120
     /* 420C54 00520AD4 C000A2A3 */  sb         $v0, 0xC0($sp)
-    /* 420C58 00520AD8 50A40F0C */  jal        func_003E9140
+    /* 420C58 00520AD8 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 420C5C 00520ADC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00520AE0:
     /* 420C60 00520AE0 0100F726 */  addiu      $s7, $s7, 0x1
@@ -1312,15 +1312,15 @@ glabel func_0051FB40
     /* 420FB4 00520E34 6C04448C */  lw         $a0, 0x46C($v0)
     /* 420FB8 00520E38 2F008010 */  beqz       $a0, .L00520EF8
     /* 420FBC 00520E3C 1C000524 */   addiu     $a1, $zero, 0x1C
-    /* 420FC0 00520E40 B863060C */  jal        func_00198EE0
+    /* 420FC0 00520E40 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* 420FC4 00520E44 DC050624 */   addiu     $a2, $zero, 0x5DC
     /* 420FC8 00520E48 0817838F */  lw         $v1, %gp_rel(D_0066C8F8)($gp)
     /* 420FCC 00520E4C 80101000 */  sll        $v0, $s0, 2
     /* 420FD0 00520E50 21104300 */  addu       $v0, $v0, $v1
     /* 420FD4 00520E54 6C04448C */  lw         $a0, 0x46C($v0)
-    /* 420FD8 00520E58 EC64060C */  jal        func_001993B0
+    /* 420FD8 00520E58 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 420FDC 00520E5C 1C000524 */   addiu     $a1, $zero, 0x1C
-    /* 420FE0 00520E60 A4F20F0C */  jal        func_003FCA90
+    /* 420FE0 00520E60 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 420FE4 00520E64 44000424 */   addiu     $a0, $zero, 0x44
     /* 420FE8 00520E68 2D884000 */  daddu      $s1, $v0, $zero
     /* 420FEC 00520E6C 10002012 */  beqz       $s1, .L00520EB0
@@ -1336,7 +1336,7 @@ glabel func_0051FB40
     /* 421014 00520E94 01000332 */  andi       $v1, $s0, 0x1
     /* 421018 00520E98 08000824 */  addiu      $t0, $zero, 0x8
     /* 42101C 00520E9C 2B180300 */  sltu       $v1, $zero, $v1
-    /* 421020 00520EA0 5440100C */  jal        func_00410150
+    /* 421020 00520EA0 5440100C */  jal        __ct__22CTaskSimpleGangDriveByFP7CEntityPC7CVectorfScScb
     /* 421024 00520EA4 01006938 */   xori      $t1, $v1, 0x1
     /* 421028 00520EA8 2D884000 */  daddu      $s1, $v0, $zero
     /* 42102C 00520EAC 00000000 */  nop
@@ -1344,7 +1344,7 @@ glabel func_0051FB40
     /* 421030 00520EB0 2D302002 */  daddu      $a2, $s1, $zero
     /* 421034 00520EB4 0001A427 */  addiu      $a0, $sp, 0x100
     /* 421038 00520EB8 03000524 */  addiu      $a1, $zero, 0x3
-    /* 42103C 00520EBC 34A40F0C */  jal        func_003E90D0
+    /* 42103C 00520EBC 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 421040 00520EC0 2D380000 */   daddu     $a3, $zero, $zero
     /* 421044 00520EC4 0817838F */  lw         $v1, %gp_rel(D_0066C8F8)($gp)
     /* 421048 00520EC8 80101000 */  sll        $v0, $s0, 2
@@ -1353,10 +1353,10 @@ glabel func_0051FB40
     /* 421054 00520ED4 21104300 */  addu       $v0, $v0, $v1
     /* 421058 00520ED8 6C04428C */  lw         $v0, 0x46C($v0)
     /* 42105C 00520EDC B404428C */  lw         $v0, 0x4B4($v0)
-    /* 421060 00520EE0 2CB60F0C */  jal        func_003ED8B0
+    /* 421060 00520EE0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 421064 00520EE4 68004424 */   addiu     $a0, $v0, 0x68
     /* 421068 00520EE8 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 42106C 00520EEC 50A40F0C */  jal        func_003E9140
+    /* 42106C 00520EEC 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 421070 00520EF0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 421074 00520EF4 00000000 */  nop
   .L00520EF8:
@@ -1377,7 +1377,7 @@ glabel func_0051FB40
     /* 4210AC 00520F2C B0004224 */  addiu      $v0, $v0, %lo(gaGangColoursB)
     /* 4210B0 00520F30 21105400 */  addu       $v0, $v0, $s4
     /* 4210B4 00520F34 00360600 */  sll        $a2, $a2, 24
-    /* 4210B8 00520F38 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* 4210B8 00520F38 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 4210BC 00520F3C 00004390 */  lbu        $v1, 0x0($v0)
     /* 4210C0 00520F40 002C0500 */  sll        $a1, $a1, 16
     /* 4210C4 00520F44 2528C500 */  or         $a1, $a2, $a1

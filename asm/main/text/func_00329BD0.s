@@ -190,7 +190,7 @@ glabel func_00329BD0
     /* 229FFC 00329E7C 42080546 */  mul.s      $f1, $f1, $f5
     /* 22A000 00329E80 02000246 */  mul.s      $f0, $f0, $f2
     /* 22A004 00329E84 00080046 */  add.s      $f0, $f1, $f0
-    /* 22A008 00329E88 44630B0C */  jal        func_002D8D10
+    /* 22A008 00329E88 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 22A00C 00329E8C 02A50046 */   mul.s     $f20, $f20, $f0
     /* 22A010 00329E90 1400428E */  lw         $v0, 0x14($s2)
     /* 22A014 00329E94 02A50046 */  mul.s      $f20, $f20, $f0
@@ -221,7 +221,7 @@ glabel func_00329BD0
     /* 22A078 00329EF8 02380046 */  mul.s      $f0, $f7, $f0
     /* 22A07C 00329EFC 8800A2E7 */  swc1       $f2, 0x88($sp)
     /* 22A080 00329F00 8400A1E7 */  swc1       $f1, 0x84($sp)
-    /* 22A084 00329F04 D031090C */  jal        func_0024C740
+    /* 22A084 00329F04 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 22A088 00329F08 8000A0E7 */   swc1      $f0, 0x80($sp)
     /* 22A08C 00329F0C 56000010 */  b          .L0032A068
     /* 22A090 00329F10 00000000 */   nop
@@ -278,7 +278,7 @@ glabel func_00329BD0
     /* 22A154 00329FD4 42080546 */  mul.s      $f1, $f1, $f5
     /* 22A158 00329FD8 02000246 */  mul.s      $f0, $f0, $f2
     /* 22A15C 00329FDC 00080046 */  add.s      $f0, $f1, $f0
-    /* 22A160 00329FE0 44630B0C */  jal        func_002D8D10
+    /* 22A160 00329FE0 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 22A164 00329FE4 02A50046 */   mul.s     $f20, $f20, $f0
     /* 22A168 00329FE8 1400428E */  lw         $v0, 0x14($s2)
     /* 22A16C 00329FEC 02A50046 */  mul.s      $f20, $f20, $f0
@@ -309,7 +309,7 @@ glabel func_00329BD0
     /* 22A1D0 0032A050 02380046 */  mul.s      $f0, $f7, $f0
     /* 22A1D4 0032A054 6800A2E7 */  swc1       $f2, 0x68($sp)
     /* 22A1D8 0032A058 6400A1E7 */  swc1       $f1, 0x64($sp)
-    /* 22A1DC 0032A05C D031090C */  jal        func_0024C740
+    /* 22A1DC 0032A05C D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 22A1E0 0032A060 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 22A1E4 0032A064 00000000 */  nop
   .L0032A068:
@@ -397,7 +397,7 @@ glabel func_00329BD0
     /* 22A31C 0032A19C 2D204002 */  daddu      $a0, $s2, $zero
     /* 22A320 0032A1A0 A40740C6 */  lwc1       $f0, 0x7A4($s2)
     /* 22A324 0032A1A4 00000146 */  add.s      $f0, $f0, $f1
-    /* 22A328 0032A1A8 14B70C0C */  jal        func_0032DC50
+    /* 22A328 0032A1A8 14B70C0C */  jal        PlayHornIfNecessary__5CBikeFv
     /* 22A32C 0032A1AC A40740E6 */   swc1      $f0, 0x7A4($s2)
     /* 22A330 0032A1B0 1C05428E */  lw         $v0, 0x51C($s2)
     /* 22A334 0032A1B4 04004010 */  beqz       $v0, .L0032A1C8
@@ -431,7 +431,7 @@ glabel func_00329BD0
     /* 22A39C 0032A21C 2D204002 */   daddu     $a0, $s2, $zero
     /* 22A3A0 0032A220 0446070C */  jal        func_001D1810
     /* 22A3A4 0032A224 2D204002 */   daddu     $a0, $s2, $zero
-    /* 22A3A8 0032A228 14B70C0C */  jal        func_0032DC50
+    /* 22A3A8 0032A228 14B70C0C */  jal        PlayHornIfNecessary__5CBikeFv
     /* 22A3AC 0032A22C 2D204002 */   daddu     $a0, $s2, $zero
     /* 22A3B0 0032A230 0000258E */  lw         $a1, 0x0($s1)
     /* 22A3B4 0032A234 01000430 */  andi       $a0, $zero, 0x1

@@ -21,12 +21,12 @@ glabel func_00438090
     /* 338230 004380B0 2D90C000 */  daddu      $s2, $a2, $zero
     /* 338234 004380B4 0000B07F */  sq         $s0, 0x0($sp)
     /* 338238 004380B8 2D88E000 */  daddu      $s1, $a3, $zero
-    /* 33823C 004380BC ACF20F0C */  jal        func_003FCAB0
+    /* 33823C 004380BC ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 338240 004380C0 2D800001 */   daddu     $s0, $t0, $zero
-    /* 338244 004380C4 6600023C */  lui        $v0, %hi(D_006607F0)
+    /* 338244 004380C4 6600023C */  lui        $v0, %hi(__vt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUse)
     /* 338248 004380C8 30000424 */  addiu      $a0, $zero, 0x30
-    /* 33824C 004380CC F0074224 */  addiu      $v0, $v0, %lo(D_006607F0)
-    /* 338250 004380D0 A4F20F0C */  jal        func_003FCA90
+    /* 33824C 004380CC F0074224 */  addiu      $v0, $v0, %lo(__vt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUse)
+    /* 338250 004380D0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 338254 004380D4 000082AE */   sw        $v0, 0x0($s4)
     /* 338258 004380D8 08004010 */  beqz       $v0, .L004380FC
     /* 33825C 004380DC 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
@@ -35,17 +35,17 @@ glabel func_00438090
     /* 338268 004380E8 2D302002 */  daddu      $a2, $s1, $zero
     /* 33826C 004380EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 338270 004380F0 2D380000 */  daddu      $a3, $zero, $zero
-    /* 338274 004380F4 8C3E110C */  jal        func_0044FA30
+    /* 338274 004380F4 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 338278 004380F8 2D400000 */   daddu     $t0, $zero, $zero
   .L004380FC:
     /* 33827C 004380FC 080082AE */  sw         $v0, 0x8($s4)
-    /* 338280 00438100 A4F20F0C */  jal        func_003FCA90
+    /* 338280 00438100 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 338284 00438104 14000424 */   addiu     $a0, $zero, 0x14
     /* 338288 00438108 05004010 */  beqz       $v0, .L00438120
     /* 33828C 0043810C 2D286002 */   daddu     $a1, $s3, $zero
     /* 338290 00438110 2D304002 */  daddu      $a2, $s2, $zero
     /* 338294 00438114 2D204000 */  daddu      $a0, $v0, $zero
-    /* 338298 00438118 84DF100C */  jal        func_00437E10
+    /* 338298 00438118 84DF100C */  jal        __ct__37CTaskSimpleCarWaitForDoorNotToBeInUseFP8CVehicleii
     /* 33829C 0043811C 2D380000 */   daddu     $a3, $zero, $zero
   .L00438120:
     /* 3382A0 00438120 0C0082AE */  sw         $v0, 0xC($s4)

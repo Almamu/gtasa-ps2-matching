@@ -17,7 +17,7 @@ glabel func_002C50C0
     /* 1C5250 002C50D0 0000B07F */  sq         $s0, 0x0($sp)
     /* 1C5254 002C50D4 2D800000 */  daddu      $s0, $zero, $zero
   .L002C50D8:
-    /* 1C5258 002C50D8 A03E0B0C */  jal        func_002CFA80
+    /* 1C5258 002C50D8 A03E0B0C */  jal        RemoveLoadedVehicle__10CStreamingFv
     /* 1C525C 002C50DC 00000000 */   nop
     /* 1C5260 002C50E0 01001026 */  addiu      $s0, $s0, 0x1
     /* 1C5264 002C50E4 1400032A */  slti       $v1, $s0, 0x14
@@ -41,7 +41,7 @@ glabel func_002C50C0
     /* 1C52A8 002C5128 08006384 */  lh         $v1, 0x8($v1)
     /* 1C52AC 002C512C 06006014 */  bnez       $v1, .L002C5148
     /* 1C52B0 002C5130 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1C52B4 002C5134 4C060B0C */  jal        func_002C1930
+    /* 1C52B4 002C5134 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C52B8 002C5138 00000000 */   nop
     /* 1C52BC 002C513C 06002392 */  lbu        $v1, 0x6($s1)
     /* 1C52C0 002C5140 07006330 */  andi       $v1, $v1, 0x7

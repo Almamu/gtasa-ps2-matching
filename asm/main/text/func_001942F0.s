@@ -71,7 +71,7 @@ glabel func_001942F0
     /* 94550 001943D0 24108200 */  and        $v0, $a0, $v0
     /* 94554 001943D4 25104300 */  or         $v0, $v0, $v1
     /* 94558 001943D8 410002A2 */  sb         $v0, 0x41($s0)
-    /* 9455C 001943DC 9C05120C */  jal        func_00481670
+    /* 9455C 001943DC 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 94560 001943E0 B404048E */   lw        $a0, 0x4B4($s0)
     /* 94564 001943E4 BC014010 */  beqz       $v0, .L00194AD8
     /* 94568 001943E8 00000000 */   nop
@@ -136,7 +136,7 @@ glabel func_001942F0
     /* 9464C 001944CC 1400238E */  lw         $v1, 0x14($s1)
     /* 94650 001944D0 06006014 */  bnez       $v1, .L001944EC
     /* 94654 001944D4 00000000 */   nop
-    /* 94658 001944D8 6080090C */  jal        func_00260180
+    /* 94658 001944D8 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 9465C 001944DC 2D202002 */   daddu     $a0, $s1, $zero
     /* 94660 001944E0 1400258E */  lw         $a1, 0x14($s1)
     /* 94664 001944E4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -368,7 +368,7 @@ glabel func_001942F0
     /* 949C4 00194844 2D900000 */   daddu     $s2, $zero, $zero
     /* 949C8 00194848 3D004010 */  beqz       $v0, .L00194940
     /* 949CC 0019484C 00000000 */   nop
-    /* 949D0 00194850 9C05120C */  jal        func_00481670
+    /* 949D0 00194850 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 949D4 00194854 B404048E */   lw        $a0, 0x4B4($s0)
     /* 949D8 00194858 07004010 */  beqz       $v0, .L00194878
     /* 949DC 0019485C 00000000 */   nop
@@ -412,7 +412,7 @@ glabel func_001942F0
     /* 94A6C 001948EC B404028E */  lw         $v0, 0x4B4($s0)
     /* 94A70 001948F0 8000A527 */  addiu      $a1, $sp, 0x80
     /* 94A74 001948F4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 94A78 001948F8 2CB60F0C */  jal        func_003ED8B0
+    /* 94A78 001948F8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 94A7C 001948FC 68004424 */   addiu     $a0, $v0, 0x68
     /* 94A80 00194900 8000A427 */  addiu      $a0, $sp, 0x80
     /* 94A84 00194904 D8A70F0C */  jal        func_003E9F60
@@ -451,7 +451,7 @@ glabel func_001942F0
     /* 94B00 00194980 B404028E */  lw         $v0, 0x4B4($s0)
     /* 94B04 00194984 7000A527 */  addiu      $a1, $sp, 0x70
     /* 94B08 00194988 2D300000 */  daddu      $a2, $zero, $zero
-    /* 94B0C 0019498C 2CB60F0C */  jal        func_003ED8B0
+    /* 94B0C 0019498C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 94B10 00194990 68004424 */   addiu     $a0, $v0, 0x68
     /* 94B14 00194994 7000A427 */  addiu      $a0, $sp, 0x70
     /* 94B18 00194998 D8A70F0C */  jal        func_003E9F60
@@ -482,7 +482,7 @@ glabel func_001942F0
     /* 94B74 001949F4 01006330 */  andi       $v1, $v1, 0x1
     /* 94B78 001949F8 0D006010 */  beqz       $v1, .L00194A30
     /* 94B7C 001949FC 00000000 */   nop
-    /* 94B80 00194A00 9C05120C */  jal        func_00481670
+    /* 94B80 00194A00 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 94B84 00194A04 B404048E */   lw        $a0, 0x4B4($s0)
     /* 94B88 00194A08 09004010 */  beqz       $v0, .L00194A30
     /* 94B8C 00194A0C 00000000 */   nop
@@ -529,7 +529,7 @@ glabel func_001942F0
     /* 94C28 00194AA8 24108200 */  and        $v0, $a0, $v0
     /* 94C2C 00194AAC 25104300 */  or         $v0, $v0, $v1
     /* 94C30 00194AB0 430002A2 */  sb         $v0, 0x43($s0)
-    /* 94C34 00194AB4 9C05120C */  jal        func_00481670
+    /* 94C34 00194AB4 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 94C38 00194AB8 B404048E */   lw        $a0, 0x4B4($s0)
     /* 94C3C 00194ABC 06004010 */  beqz       $v0, .L00194AD8
     /* 94C40 00194AC0 00000000 */   nop

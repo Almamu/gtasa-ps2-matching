@@ -86,11 +86,11 @@ glabel func_004E28C0
     /* 3E2B50 004E29D0 1000248E */  lw         $a0, 0x10($s1)
     /* 3E2B54 004E29D4 C8E0050C */  jal        func_00178320
     /* 3E2B58 004E29D8 01000624 */   addiu     $a2, $zero, 0x1
-    /* 3E2B5C 004E29DC 708E130C */  jal        func_004E39C0
+    /* 3E2B5C 004E29DC 708E130C */  jal        CalcTargetOffset__22CTaskGangHassleVehicleFv
     /* 3E2B60 004E29E0 2D202002 */   daddu     $a0, $s1, $zero
     /* 3E2B64 004E29E4 2D200002 */  daddu      $a0, $s0, $zero
     /* 3E2B68 004E29E8 01000524 */  addiu      $a1, $zero, 0x1
-    /* 3E2B6C 004E29EC 6C78060C */  jal        func_0019E1B0
+    /* 3E2B6C 004E29EC 6C78060C */  jal        DropEntityThatThisPedIsHolding__4CPedFUc
     /* 3E2B70 004E29F0 310020A2 */   sb        $zero, 0x31($s1)
     /* 3E2B74 004E29F4 D240150C */  jal        rand
     /* 3E2B78 004E29F8 00000000 */   nop
@@ -125,7 +125,7 @@ glabel func_004E28C0
     /* 3E2BEC 004E2A6C CC05028E */  lw         $v0, 0x5CC($s0)
     /* 3E2BF0 004E2A70 0E004010 */  beqz       $v0, .L004E2AAC
     /* 3E2BF4 004E2A74 00000000 */   nop
-    /* 3E2BF8 004E2A78 A4F20F0C */  jal        func_003FCA90
+    /* 3E2BF8 004E2A78 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E2BFC 004E2A7C 34000424 */   addiu     $a0, $zero, 0x34
     /* 3E2C00 004E2A80 0F004010 */  beqz       $v0, .L004E2AC0
     /* 3E2C04 004E2A84 00000000 */   nop
@@ -134,7 +134,7 @@ glabel func_004E28C0
     /* 3E2C10 004E2A90 2D300000 */  daddu      $a2, $zero, $zero
     /* 3E2C14 004E2A94 2D380000 */  daddu      $a3, $zero, $zero
     /* 3E2C18 004E2A98 01000824 */  addiu      $t0, $zero, 0x1
-    /* 3E2C1C 004E2A9C 98B1100C */  jal        func_0042C660
+    /* 3E2C1C 004E2A9C 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 3E2C20 004E2AA0 2D480000 */   daddu     $t1, $zero, $zero
     /* 3E2C24 004E2AA4 06000010 */  b          .L004E2AC0
     /* 3E2C28 004E2AA8 00000000 */   nop

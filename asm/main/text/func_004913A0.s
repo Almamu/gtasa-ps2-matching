@@ -213,38 +213,38 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 3917F8 00491678 2D800000 */  daddu      $s0, $zero, $zero
     /* 3917FC 0049167C 00000000 */  nop
   .L00491680:
-    /* 391800 00491680 307C100C */  jal        func_0041F0C0
+    /* 391800 00491680 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 391804 00491684 C001A427 */   addiu     $a0, $sp, 0x1C0
-    /* 391808 00491688 A4F20F0C */  jal        func_003FCA90
+    /* 391808 00491688 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 39180C 0049168C 24000424 */   addiu     $a0, $zero, 0x24
     /* 391810 00491690 07004010 */  beqz       $v0, .L004916B0
     /* 391814 00491694 2D30E002 */   daddu     $a2, $s7, $zero
     /* 391818 00491698 2D380002 */  daddu      $a3, $s0, $zero
     /* 39181C 0049169C 2D204000 */  daddu      $a0, $v0, $zero
     /* 391820 004916A0 2D284002 */  daddu      $a1, $s2, $zero
-    /* 391824 004916A4 04AB100C */  jal        func_0042AC10
+    /* 391824 004916A4 04AB100C */  jal        __ct__35CTaskComplexEnterCarAsPassengerWaitFP8CVehicleP4CPedbi
     /* 391828 004916A8 06000824 */   addiu     $t0, $zero, 0x6
     /* 39182C 004916AC 00000000 */  nop
   .L004916B0:
     /* 391830 004916B0 2D284000 */  daddu      $a1, $v0, $zero
     /* 391834 004916B4 F07C100C */  jal        func_0041F3C0
     /* 391838 004916B8 C001A427 */   addiu     $a0, $sp, 0x1C0
-    /* 39183C 004916BC A4F20F0C */  jal        func_003FCA90
+    /* 39183C 004916BC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 391840 004916C0 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 391844 004916C4 04004010 */  beqz       $v0, .L004916D8
     /* 391848 004916C8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 39184C 004916CC F08D100C */  jal        func_004237C0
+    /* 39184C 004916CC F08D100C */  jal        __ct__23CTaskComplexUseSequenceFi
     /* 391850 004916D0 2D286002 */   daddu     $a1, $s3, $zero
     /* 391854 004916D4 00000000 */  nop
   .L004916D8:
     /* 391858 004916D8 2D284000 */  daddu      $a1, $v0, $zero
     /* 39185C 004916DC F07C100C */  jal        func_0041F3C0
     /* 391860 004916E0 C001A427 */   addiu     $a0, $sp, 0x1C0
-    /* 391864 004916E4 ACF20F0C */  jal        func_003FCAB0
+    /* 391864 004916E4 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 391868 004916E8 3802A427 */   addiu     $a0, $sp, 0x238
-    /* 39186C 004916EC 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 39186C 004916EC 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 391870 004916F0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 391874 004916F4 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 391874 004916F4 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 391878 004916F8 2D282002 */  daddu      $a1, $s1, $zero
     /* 39187C 004916FC 3802A2AF */  sw         $v0, 0x238($sp)
     /* 391880 00491700 C001A627 */  addiu      $a2, $sp, 0x1C0
@@ -252,14 +252,14 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 391888 00491708 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 39188C 0049170C 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 391890 00491710 2D480000 */   daddu     $t1, $zero, $zero
-    /* 391894 00491714 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 391894 00491714 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 391898 00491718 3802A427 */  addiu      $a0, $sp, 0x238
-    /* 39189C 0049171C 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 39189C 0049171C 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 3918A0 00491720 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3918A4 00491724 B8F20F0C */  jal        func_003FCAE0
+    /* 3918A4 00491724 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 3918A8 00491728 3802A2AF */   sw        $v0, 0x238($sp)
     /* 3918AC 0049172C C001A427 */  addiu      $a0, $sp, 0x1C0
-    /* 3918B0 00491730 4C7C100C */  jal        func_0041F130
+    /* 3918B0 00491730 4C7C100C */  jal        __dt__20CTaskComplexSequenceFv
     /* 3918B4 00491734 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3918B8 00491738 9D000010 */  b          .L004919B0
     /* 3918BC 0049173C 00000000 */   nop
@@ -351,13 +351,13 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 3919E0 00491860 2D30E002 */  daddu      $a2, $s7, $zero
     /* 3919E4 00491864 9001A427 */  addiu      $a0, $sp, 0x190
     /* 3919E8 00491868 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3919EC 0049186C 04AB100C */  jal        func_0042AC10
+    /* 3919EC 0049186C 04AB100C */  jal        __ct__35CTaskComplexEnterCarAsPassengerWaitFP8CVehicleP4CPedbi
     /* 3919F0 00491870 06000824 */   addiu     $t0, $zero, 0x6
-    /* 3919F4 00491874 ACF20F0C */  jal        func_003FCAB0
+    /* 3919F4 00491874 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 3919F8 00491878 3002A427 */   addiu     $a0, $sp, 0x230
-    /* 3919FC 0049187C 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 3919FC 0049187C 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 391A00 00491880 2D208002 */  daddu      $a0, $s4, $zero
-    /* 391A04 00491884 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 391A04 00491884 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 391A08 00491888 2D282002 */  daddu      $a1, $s1, $zero
     /* 391A0C 0049188C 3002A2AF */  sw         $v0, 0x230($sp)
     /* 391A10 00491890 9001A627 */  addiu      $a2, $sp, 0x190
@@ -365,11 +365,11 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 391A18 00491898 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 391A1C 0049189C 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 391A20 004918A0 2D480000 */   daddu     $t1, $zero, $zero
-    /* 391A24 004918A4 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 391A24 004918A4 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 391A28 004918A8 3002A427 */  addiu      $a0, $sp, 0x230
-    /* 391A2C 004918AC 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 391A2C 004918AC 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 391A30 004918B0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 391A34 004918B4 B8F20F0C */  jal        func_003FCAE0
+    /* 391A34 004918B4 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 391A38 004918B8 3002A2AF */   sw        $v0, 0x230($sp)
     /* 391A3C 004918BC AF042492 */  lbu        $a0, 0x4AF($s1)
     /* 391A40 004918C0 BC170400 */  dsll32     $v0, $a0, 30
@@ -380,15 +380,15 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 391A54 004918D4 24108200 */  and        $v0, $a0, $v0
     /* 391A58 004918D8 25104300 */  or         $v0, $v0, $v1
     /* 391A5C 004918DC 5001A427 */  addiu      $a0, $sp, 0x150
-    /* 391A60 004918E0 307C100C */  jal        func_0041F0C0
+    /* 391A60 004918E0 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 391A64 004918E4 AF0422A2 */   sb        $v0, 0x4AF($s1)
-    /* 391A68 004918E8 A4F20F0C */  jal        func_003FCA90
+    /* 391A68 004918E8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 391A6C 004918EC 60000424 */   addiu     $a0, $zero, 0x60
     /* 391A70 004918F0 05004010 */  beqz       $v0, .L00491908
     /* 391A74 004918F4 2D204000 */   daddu     $a0, $v0, $zero
     /* 391A78 004918F8 2D284002 */  daddu      $a1, $s2, $zero
     /* 391A7C 004918FC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 391A80 00491900 98BB100C */  jal        func_0042EE60
+    /* 391A80 00491900 98BB100C */  jal        __ct__19CTaskSimpleCarDriveFP8CVehicleP28CTaskUtilityLineUpPedWithCarb
     /* 391A84 00491904 01000724 */   addiu     $a3, $zero, 0x1
   .L00491908:
     /* 391A88 00491908 2D284000 */  daddu      $a1, $v0, $zero
@@ -431,7 +431,7 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 391B0C 0049198C 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 391B10 00491990 2D480000 */   daddu     $t1, $zero, $zero
     /* 391B14 00491994 5001A427 */  addiu      $a0, $sp, 0x150
-    /* 391B18 00491998 4C7C100C */  jal        func_0041F130
+    /* 391B18 00491998 4C7C100C */  jal        __dt__20CTaskComplexSequenceFv
     /* 391B1C 0049199C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L004919A0:
     /* 391B20 004919A0 9001A427 */  addiu      $a0, $sp, 0x190
@@ -444,11 +444,11 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 391B38 004919B8 0100D626 */   addiu     $s6, $s6, 0x1
     /* 391B3C 004919BC 00000000 */  nop
   .L004919C0:
-    /* 391B40 004919C0 D4F20F0C */  jal        func_003FCB50
+    /* 391B40 004919C0 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 391B44 004919C4 3001A427 */   addiu     $a0, $sp, 0x130
-    /* 391B48 004919C8 6600023C */  lui        $v0, %hi(D_0065FFD0)
+    /* 391B48 004919C8 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexLeaveAnyCar)
     /* 391B4C 004919CC 01000324 */  addiu      $v1, $zero, 0x1
-    /* 391B50 004919D0 D0FF4224 */  addiu      $v0, $v0, %lo(D_0065FFD0)
+    /* 391B50 004919D0 D0FF4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexLeaveAnyCar)
     /* 391B54 004919D4 2802A427 */  addiu      $a0, $sp, 0x228
     /* 391B58 004919D8 3001A2AF */  sw         $v0, 0x130($sp)
     /* 391B5C 004919DC 3C01A227 */  addiu      $v0, $sp, 0x13C
@@ -456,11 +456,11 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 391B64 004919E4 4001A227 */  addiu      $v0, $sp, 0x140
     /* 391B68 004919E8 000043A0 */  sb         $v1, 0x0($v0)
     /* 391B6C 004919EC 4101A227 */  addiu      $v0, $sp, 0x141
-    /* 391B70 004919F0 ACF20F0C */  jal        func_003FCAB0
+    /* 391B70 004919F0 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 391B74 004919F4 000040A0 */   sb        $zero, 0x0($v0)
-    /* 391B78 004919F8 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 391B78 004919F8 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 391B7C 004919FC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 391B80 00491A00 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 391B80 00491A00 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 391B84 00491A04 2D208002 */  daddu      $a0, $s4, $zero
     /* 391B88 00491A08 2802A2AF */  sw         $v0, 0x228($sp)
     /* 391B8C 00491A0C 3001A627 */  addiu      $a2, $sp, 0x130
@@ -468,17 +468,17 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 391B94 00491A14 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 391B98 00491A18 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 391B9C 00491A1C 2D480000 */   daddu     $t1, $zero, $zero
-    /* 391BA0 00491A20 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 391BA0 00491A20 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 391BA4 00491A24 2802A427 */  addiu      $a0, $sp, 0x228
-    /* 391BA8 00491A28 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 391BA8 00491A28 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 391BAC 00491A2C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 391BB0 00491A30 B8F20F0C */  jal        func_003FCAE0
+    /* 391BB0 00491A30 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 391BB4 00491A34 2802A2AF */   sw        $v0, 0x228($sp)
-    /* 391BB8 00491A38 6600023C */  lui        $v0, %hi(D_0065FFD0)
+    /* 391BB8 00491A38 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexLeaveAnyCar)
     /* 391BBC 00491A3C 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 391BC0 00491A40 D0FF4224 */  addiu      $v0, $v0, %lo(D_0065FFD0)
+    /* 391BC0 00491A40 D0FF4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexLeaveAnyCar)
     /* 391BC4 00491A44 2D280000 */  daddu      $a1, $zero, $zero
-    /* 391BC8 00491A48 E0F20F0C */  jal        func_003FCB80
+    /* 391BC8 00491A48 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 391BCC 00491A4C 3001A2AF */   sw        $v0, 0x130($sp)
   .L00491A50:
     /* 391BD0 00491A50 0700C22B */  slti       $v0, $fp, 0x7
@@ -499,15 +499,15 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 391C0C 00491A8C 25184300 */  or         $v1, $v0, $v1
     /* 391C10 00491A90 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 391C14 00491A94 D000A28F */  lw         $v0, 0xD0($sp)
-    /* 391C18 00491A98 307C100C */  jal        func_0041F0C0
+    /* 391C18 00491A98 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 391C1C 00491A9C AF0443A0 */   sb        $v1, 0x4AF($v0)
-    /* 391C20 00491AA0 A4F20F0C */  jal        func_003FCA90
+    /* 391C20 00491AA0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 391C24 00491AA4 60000424 */   addiu     $a0, $zero, 0x60
     /* 391C28 00491AA8 05004010 */  beqz       $v0, .L00491AC0
     /* 391C2C 00491AAC 2D284002 */   daddu     $a1, $s2, $zero
     /* 391C30 00491AB0 2D204000 */  daddu      $a0, $v0, $zero
     /* 391C34 00491AB4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 391C38 00491AB8 98BB100C */  jal        func_0042EE60
+    /* 391C38 00491AB8 98BB100C */  jal        __ct__19CTaskSimpleCarDriveFP8CVehicleP28CTaskUtilityLineUpPedWithCarb
     /* 391C3C 00491ABC 01000724 */   addiu     $a3, $zero, 0x1
   .L00491AC0:
     /* 391C40 00491AC0 2D284000 */  daddu      $a1, $v0, $zero
@@ -552,7 +552,7 @@ glabel ComputeResponseLeaderEnteredCar__18CGroupEventHandlerFRC6CEventP9CPedGrou
     /* 391CCC 00491B4C 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 391CD0 00491B50 2D480000 */   daddu     $t1, $zero, $zero
     /* 391CD4 00491B54 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 391CD8 00491B58 4C7C100C */  jal        func_0041F130
+    /* 391CD8 00491B58 4C7C100C */  jal        __dt__20CTaskComplexSequenceFv
     /* 391CDC 00491B5C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00491B60:
     /* 391CE0 00491B60 2D100000 */  daddu      $v0, $zero, $zero

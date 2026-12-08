@@ -17,7 +17,7 @@ glabel func_001A9BE0
     /* A9D70 001A9BF0 6C01908C */  lw         $s0, 0x16C($a0)
     /* A9D74 001A9BF4 0E000012 */  beqz       $s0, .L001A9C30
     /* A9D78 001A9BF8 2D888000 */   daddu     $s1, $a0, $zero
-    /* A9D7C 001A9BFC 5CA7060C */  jal        func_001A9D70
+    /* A9D7C 001A9BFC 5CA7060C */  jal        TestRoomForDummyObject__11CPopulationFP7CObject
     /* A9D80 001A9C00 00000000 */   nop
     /* A9D84 001A9C04 52004010 */  beqz       $v0, .L001A9D50
     /* A9D88 001A9C08 00000000 */   nop
@@ -94,7 +94,7 @@ glabel func_001A9BE0
     /* A9E90 001A9D10 1C0002A2 */  sb         $v0, 0x1C($s0)
     /* A9E94 001A9D14 00000000 */  nop
   .L001A9D18:
-    /* A9E98 001A9D18 14F8090C */  jal        func_0027E050
+    /* A9E98 001A9D18 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* A9E9C 001A9D1C 2D202002 */   daddu     $a0, $s1, $zero
     /* A9EA0 001A9D20 07002012 */  beqz       $s1, .L001A9D40
     /* A9EA4 001A9D24 00000000 */   nop
@@ -107,7 +107,7 @@ glabel func_001A9BE0
   .L001A9D40:
     /* A9EC0 001A9D40 03000012 */  beqz       $s0, .L001A9D50
     /* A9EC4 001A9D44 2D200002 */   daddu     $a0, $s0, $zero
-    /* A9EC8 001A9D48 E4F7090C */  jal        func_0027DF90
+    /* A9EC8 001A9D48 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* A9ECC 001A9D4C 00000000 */   nop
   .L001A9D50:
     /* A9ED0 001A9D50 2000BFDF */  ld         $ra, 0x20($sp)

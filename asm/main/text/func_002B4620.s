@@ -19,9 +19,9 @@ glabel func_002B4620
     /* 1B47B8 002B4638 2D28C000 */  daddu      $a1, $a2, $zero
     /* 1B47BC 002B463C CC9B050C */  jal        func_00166F30
     /* 1B47C0 002B4640 0000B07F */   sq        $s0, 0x0($sp)
-    /* 1B47C4 002B4644 6600023C */  lui        $v0, %hi(D_0065C4C0)
+    /* 1B47C4 002B4644 6600023C */  lui        $v0, %hi(__vt__6CTrain)
     /* 1B47C8 002B4648 18063026 */  addiu      $s0, $s1, 0x618
-    /* 1B47CC 002B464C C0C44224 */  addiu      $v0, $v0, %lo(D_0065C4C0)
+    /* 1B47CC 002B464C C0C44224 */  addiu      $v0, $v0, %lo(__vt__6CTrain)
     /* 1B47D0 002B4650 000022AE */  sw         $v0, 0x0($s1)
     /* 1B47D4 002B4654 2D200002 */  daddu      $a0, $s0, $zero
   .L002B4658:

@@ -93,7 +93,7 @@ glabel func_0018E7F0
     /* 8EA98 0018E918 3C841100 */  dsll32     $s0, $s1, 16
     /* 8EA9C 0018E91C D6004012 */  beqz       $s2, .L0018EC78
     /* 8EAA0 0018E920 3F841000 */   dsra32    $s0, $s0, 16
-    /* 8EAA4 0018E924 2CCC080C */  jal        func_002330B0
+    /* 8EAA4 0018E924 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 8EAA8 0018E928 589E8427 */   addiu     $a0, $gp, %gp_rel(D_00665048)
     /* 8EAAC 0018E92C 7000013C */  lui        $at, %hi(D_006FFACC)
     /* 8EAB0 0018E930 04000224 */  addiu      $v0, $zero, 0x4
@@ -146,7 +146,7 @@ glabel func_0018E7F0
     /* 8EB58 0018E9D8 0444150C */  jal        sprintf
     /* 8EB5C 0018E9DC 688DA524 */   addiu     $a1, $a1, %lo(D_005F8D68)
   .L0018E9E0:
-    /* 8EB60 0018E9E0 20EE090C */  jal        func_0027B880
+    /* 8EB60 0018E9E0 20EE090C */  jal        Suspend__6CTimerFv
     /* 8EB64 0018E9E4 00000000 */   nop
     /* 8EB68 0018E9E8 3C1C1000 */  dsll32     $v1, $s0, 16
     /* 8EB6C 0018E9EC 9000A427 */  addiu      $a0, $sp, 0x90
@@ -156,7 +156,7 @@ glabel func_0018E7F0
     /* 8EB7C 0018E9FC 80100200 */  sll        $v0, $v0, 2
     /* 8EB80 0018EA00 21105400 */  addu       $v0, $v0, $s4
     /* 8EB84 0018EA04 3401508C */  lw         $s0, 0x134($v0)
-    /* 8EB88 0018EA08 84CC080C */  jal        func_00233210
+    /* 8EB88 0018EA08 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 8EB8C 0018EA0C 609E8527 */   addiu     $a1, $gp, %gp_rel(D_00665050)
     /* 8EB90 0018EA10 2DB04000 */  daddu      $s6, $v0, $zero
     /* 8EB94 0018EA14 2D280002 */  daddu      $a1, $s0, $zero
@@ -314,11 +314,11 @@ glabel func_0018E7F0
     /* 8EDC0 0018EC40 F9FF4014 */  bnez       $v0, .L0018EC28
     /* 8EDC4 0018EC44 08006324 */   addiu     $v1, $v1, 0x8
   .L0018EC48:
-    /* 8EDC8 0018EC48 DCCC080C */  jal        func_00233370
+    /* 8EDC8 0018EC48 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 8EDCC 0018EC4C 2D20C002 */   daddu     $a0, $s6, $zero
-    /* 8EDD0 0018EC50 34EE090C */  jal        func_0027B8D0
+    /* 8EDD0 0018EC50 34EE090C */  jal        Resume__6CTimerFv
     /* 8EDD4 0018EC54 00000000 */   nop
-    /* 8EDD8 0018EC58 2CCC080C */  jal        func_002330B0
+    /* 8EDD8 0018EC58 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 8EDDC 0018EC5C 789E8427 */   addiu     $a0, $gp, %gp_rel(D_00665068)
     /* 8EDE0 0018EC60 2D28E002 */  daddu      $a1, $s7, $zero
     /* 8EDE4 0018EC64 E845150C */  jal        strcpy

@@ -80,7 +80,7 @@ glabel func_003047C0
     /* 204A40 003048C0 0000068E */  lw         $a2, 0x0($s0)
     /* 204A44 003048C4 0000258E */  lw         $a1, 0x0($s1)
     /* 204A48 003048C8 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 204A4C 003048CC 1464060C */  jal        func_00199050
+    /* 204A4C 003048CC 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 204A50 003048D0 01000724 */   addiu     $a3, $zero, 0x1
     /* 204A54 003048D4 AC0F838F */  lw         $v1, %gp_rel(D_0066C19C)($gp)
     /* 204A58 003048D8 01009426 */  addiu      $s4, $s4, 0x1

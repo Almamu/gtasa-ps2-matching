@@ -100,7 +100,7 @@ glabel func_00110AA0
     /* 10D68 00110BE8 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 10D6C 00110BEC 2D288000 */  daddu      $a1, $a0, $zero
     /* 10D70 00110BF0 01000624 */  addiu      $a2, $zero, 0x1
-    /* 10D74 00110BF4 44E40C0C */  jal        func_00339110
+    /* 10D74 00110BF4 44E40C0C */  jal        RwV3dTransformPoints
     /* 10D78 00110BF8 7000A727 */   addiu     $a3, $sp, 0x70
     /* 10D7C 00110BFC 000000C6 */  lwc1       $f0, 0x0($s0)
     /* 10D80 00110C00 2D108002 */  daddu      $v0, $s4, $zero

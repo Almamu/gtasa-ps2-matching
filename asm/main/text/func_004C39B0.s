@@ -17,11 +17,11 @@ glabel func_004C39B0
     /* 3C3B40 004C39C0 2D90A000 */  daddu      $s2, $a1, $zero
     /* 3C3B44 004C39C4 0000B07F */  sq         $s0, 0x0($sp)
     /* 3C3B48 004C39C8 2D88C000 */  daddu      $s1, $a2, $zero
-    /* 3C3B4C 004C39CC D4F20F0C */  jal        func_003FCB50
+    /* 3C3B4C 004C39CC D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3C3B50 004C39D0 2D808000 */   daddu     $s0, $a0, $zero
-    /* 3C3B54 004C39D4 6600033C */  lui        $v1, %hi(D_00662530)
+    /* 3C3B54 004C39D4 6600033C */  lui        $v1, %hi(__vt__26CTaskComplexKillAllThreats)
     /* 3C3B58 004C39D8 03000224 */  addiu      $v0, $zero, 0x3
-    /* 3C3B5C 004C39DC 30256324 */  addiu      $v1, $v1, %lo(D_00662530)
+    /* 3C3B5C 004C39DC 30256324 */  addiu      $v1, $v1, %lo(__vt__26CTaskComplexKillAllThreats)
     /* 3C3B60 004C39E0 000003AE */  sw         $v1, 0x0($s0)
     /* 3C3B64 004C39E4 11004212 */  beq        $s2, $v0, .L004C3A2C
     /* 3C3B68 004C39E8 140011AE */   sw        $s1, 0x14($s0)

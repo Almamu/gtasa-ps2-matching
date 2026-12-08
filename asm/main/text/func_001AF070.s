@@ -33,7 +33,7 @@ glabel func_001AF070
     /* AF240 001AF0C0 34080046 */  c.lt.s     $f1, $f0
     /* AF244 001AF0C4 A0000145 */  bc1t       .L001AF348
     /* AF248 001AF0C8 00000000 */   nop
-    /* AF24C 001AF0CC 2808938F */  lw         $s3, %gp_rel(D_0066BA18)($gp)
+    /* AF24C 001AF0CC 2808938F */  lw         $s3, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* AF250 001AF0D0 0800718E */  lw         $s1, 0x8($s3)
     /* AF254 001AF0D4 2D102002 */  daddu      $v0, $s1, $zero
     /* AF258 001AF0D8 23004010 */  beqz       $v0, .L001AF168
@@ -57,11 +57,11 @@ glabel func_001AF070
   .L001AF118:
     /* AF298 001AF118 0F008012 */  beqz       $s4, .L001AF158
     /* AF29C 001AF11C 2D208002 */   daddu     $a0, $s4, $zero
-    /* AF2A0 001AF120 9461060C */  jal        func_00198650
+    /* AF2A0 001AF120 9461060C */  jal        CanBeDeleted__4CPedFv
     /* AF2A4 001AF124 00000000 */   nop
     /* AF2A8 001AF128 0B004010 */  beqz       $v0, .L001AF158
     /* AF2AC 001AF12C 2D208002 */   daddu     $a0, $s4, $zero
-    /* AF2B0 001AF130 14F8090C */  jal        func_0027E050
+    /* AF2B0 001AF130 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* AF2B4 001AF134 00000000 */   nop
     /* AF2B8 001AF138 07008012 */  beqz       $s4, .L001AF158
     /* AF2BC 001AF13C 00000000 */   nop
@@ -163,7 +163,7 @@ glabel func_001AF070
     /* AF428 001AF2A8 01009426 */  addiu      $s4, $s4, 0x1
     /* AF42C 001AF2AC 00000000 */  nop
   .L001AF2B0:
-    /* AF430 001AF2B0 C000838F */  lw         $v1, %gp_rel(D_0066B2B0)($gp)
+    /* AF430 001AF2B0 C000838F */  lw         $v1, %gp_rel(ms_numAnimAssocDefinitions__12CAnimManager)($gp)
     /* AF434 001AF2B4 2A088302 */  slt        $at, $s4, $v1
     /* AF438 001AF2B8 03002010 */  beqz       $at, .L001AF2C8
     /* AF43C 001AF2BC 00000000 */   nop
@@ -191,7 +191,7 @@ glabel func_001AF070
     /* AF488 001AF308 01009426 */  addiu      $s4, $s4, 0x1
     /* AF48C 001AF30C 00000000 */  nop
   .L001AF310:
-    /* AF490 001AF310 C000838F */  lw         $v1, %gp_rel(D_0066B2B0)($gp)
+    /* AF490 001AF310 C000838F */  lw         $v1, %gp_rel(ms_numAnimAssocDefinitions__12CAnimManager)($gp)
     /* AF494 001AF314 2A088302 */  slt        $at, $s4, $v1
     /* AF498 001AF318 03002010 */  beqz       $at, .L001AF328
     /* AF49C 001AF31C 00000000 */   nop

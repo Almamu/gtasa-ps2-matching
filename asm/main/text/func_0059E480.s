@@ -11,7 +11,7 @@ nonmatching func_0059E480, 0x8
 
 glabel func_0059E480
     /* 49E600 0059E480 0800E003 */  jr         $ra
-    /* 49E604 0059E484 2808828F */   lw        $v0, %gp_rel(D_0066BA18)($gp)
+    /* 49E604 0059E484 2808828F */   lw        $v0, %gp_rel(ms_pPedPool__6CPools)($gp)
 endlabel func_0059E480
     /* 49E608 0059E488 00000000 */  nop
     /* 49E60C 0059E48C 00000000 */  nop

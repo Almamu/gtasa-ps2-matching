@@ -22,13 +22,13 @@ glabel func_0065A430
     /* 55A5D4 0065A454 E81220E4 */  swc1       $f0, %lo(D_006512E8)($at)
     /* 55A5D8 0065A458 4600053C */  lui        $a1, %hi(func_0045B4C0)
     /* 55A5DC 0065A45C 8400013C */  lui        $at, %hi(D_00840350)
-    /* 55A5E0 0065A460 4600063C */  lui        $a2, %hi(func_0045B470)
+    /* 55A5E0 0065A460 4600063C */  lui        $a2, %hi(__dt__19CAnimNameDescriptorFv)
     /* 55A5E4 0065A464 500320AC */  sw         $zero, %lo(D_00840350)($at)
     /* 55A5E8 0065A468 8400113C */  lui        $s1, %hi(D_008403C0)
     /* 55A5EC 0065A46C 8400013C */  lui        $at, %hi(D_008403C0)
     /* 55A5F0 0065A470 C4038424 */  addiu      $a0, $a0, %lo(D_008403C4)
     /* 55A5F4 0065A474 C0B4A524 */  addiu      $a1, $a1, %lo(func_0045B4C0)
-    /* 55A5F8 0065A478 70B4C624 */  addiu      $a2, $a2, %lo(func_0045B470)
+    /* 55A5F8 0065A478 70B4C624 */  addiu      $a2, $a2, %lo(__dt__19CAnimNameDescriptorFv)
     /* 55A5FC 0065A47C 28000724 */  addiu      $a3, $zero, 0x28
     /* 55A600 0065A480 08000824 */  addiu      $t0, $zero, 0x8
     /* 55A604 0065A484 C0033126 */  addiu      $s1, $s1, %lo(D_008403C0)

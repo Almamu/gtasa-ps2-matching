@@ -26,7 +26,7 @@ glabel func_004D0570
     /* 3D0724 004D05A4 2D808000 */  daddu      $s0, $a0, $zero
     /* 3D0728 004D05A8 00004584 */  lh         $a1, 0x0($v0)
     /* 3D072C 004D05AC 6F00043C */  lui        $a0, %hi(D_006F59A0)
-    /* 3D0730 004D05B0 2C05140C */  jal        func_005014B0
+    /* 3D0730 004D05B0 2C05140C */  jal        StartNewStreamedScript__16CStreamedScriptsFi
     /* 3D0734 004D05B4 A0598424 */   addiu     $a0, $a0, %lo(D_006F59A0)
     /* 3D0738 004D05B8 21283002 */  addu       $a1, $s1, $s0
     /* 3D073C 004D05BC 04000324 */  addiu      $v1, $zero, 0x4
@@ -49,7 +49,7 @@ glabel func_004D0570
     /* 3D0780 004D0600 29000010 */  b          .L004D06A8
     /* 3D0784 004D0604 00000000 */   nop
   .L004D0608:
-    /* 3D0788 004D0608 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* 3D0788 004D0608 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 3D078C 004D060C 887E060C */  jal        func_0019FA20
     /* 3D0790 004D0610 2D286002 */   daddu     $a1, $s3, $zero
     /* 3D0794 004D0614 3C0022AE */  sw         $v0, 0x3C($s1)

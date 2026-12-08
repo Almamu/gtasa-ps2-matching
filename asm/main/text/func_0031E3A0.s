@@ -182,14 +182,14 @@ glabel func_0031E3A0
     /* 21E790 0031E610 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 21E794 0031E614 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 21E798 0031E618 2D280000 */   daddu     $a1, $zero, $zero
-    /* 21E79C 0031E61C E8A2050C */  jal        func_00168BA0
+    /* 21E79C 0031E61C E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 21E7A0 0031E620 2D204000 */   daddu     $a0, $v0, $zero
     /* 21E7A4 0031E624 03000324 */  addiu      $v1, $zero, 0x3
     /* 21E7A8 0031E628 26004310 */  beq        $v0, $v1, .L0031E6C4
     /* 21E7AC 0031E62C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 21E7B0 0031E630 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 21E7B4 0031E634 2D280000 */   daddu     $a1, $zero, $zero
-    /* 21E7B8 0031E638 E8A2050C */  jal        func_00168BA0
+    /* 21E7B8 0031E638 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 21E7BC 0031E63C 2D204000 */   daddu     $a0, $v0, $zero
     /* 21E7C0 0031E640 05000324 */  addiu      $v1, $zero, 0x5
     /* 21E7C4 0031E644 1F004310 */  beq        $v0, $v1, .L0031E6C4
@@ -296,14 +296,14 @@ glabel func_0031E3A0
     /* 21E938 0031E7B8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 21E93C 0031E7BC B48F090C */  jal        FindPlayerVehicle__Fib
     /* 21E940 0031E7C0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 21E944 0031E7C4 E8A2050C */  jal        func_00168BA0
+    /* 21E944 0031E7C4 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 21E948 0031E7C8 2D204000 */   daddu     $a0, $v0, $zero
     /* 21E94C 0031E7CC 03000324 */  addiu      $v1, $zero, 0x3
     /* 21E950 0031E7D0 BC014310 */  beq        $v0, $v1, .L0031EEC4
     /* 21E954 0031E7D4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 21E958 0031E7D8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 21E95C 0031E7DC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 21E960 0031E7E0 E8A2050C */  jal        func_00168BA0
+    /* 21E960 0031E7E0 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 21E964 0031E7E4 2D204000 */   daddu     $a0, $v0, $zero
     /* 21E968 0031E7E8 05000324 */  addiu      $v1, $zero, 0x5
     /* 21E96C 0031E7EC B5014310 */  beq        $v0, $v1, .L0031EEC4
@@ -406,7 +406,7 @@ glabel func_0031E3A0
     /* 21EAC4 0031E944 2D200002 */  daddu      $a0, $s0, $zero
     /* 21EAC8 0031E948 200020AE */  sw         $zero, 0x20($s1)
     /* 21EACC 0031E94C 240020AE */  sw         $zero, 0x24($s1)
-    /* 21EAD0 0031E950 8082070C */  jal        func_001E0A00
+    /* 21EAD0 0031E950 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* 21EAD4 0031E954 280022AE */   sw        $v0, 0x28($s1)
     /* 21EAD8 0031E958 CC8280C7 */  lwc1       $f0, %gp_rel(D_006634BC)($gp)
     /* 21EADC 0031E95C 07FF0224 */  addiu      $v0, $zero, -0xF9
@@ -416,7 +416,7 @@ glabel func_0031E3A0
     /* 21EAEC 0031E96C 36000592 */  lbu        $a1, 0x36($s0)
     /* 21EAF0 0031E970 2410A200 */  and        $v0, $a1, $v0
     /* 21EAF4 0031E974 25104300 */  or         $v0, $v0, $v1
-    /* 21EAF8 0031E978 E4F7090C */  jal        func_0027DF90
+    /* 21EAF8 0031E978 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 21EAFC 0031E97C 360002A2 */   sb        $v0, 0x36($s0)
     /* 21EB00 0031E980 26000224 */  addiu      $v0, $zero, 0x26
     /* 21EB04 0031E984 C20302A2 */  sb         $v0, 0x3C2($s0)
@@ -578,7 +578,7 @@ glabel func_0031E3A0
     /* 21ED54 0031EBD4 E1050224 */  addiu      $v0, $zero, 0x5E1
     /* 21ED58 0031EBD8 30002426 */  addiu      $a0, $s1, 0x30
     /* 21ED5C 0031EBDC 7E00A2A7 */  sh         $v0, 0x7E($sp)
-    /* 21ED60 0031EBE0 BC3F120C */  jal        func_0048FEF0
+    /* 21ED60 0031EBE0 BC3F120C */  jal        AddEvent__21CPedGroupIntelligenceFR6CEvent
     /* 21ED64 0031EBE4 7000A527 */   addiu     $a1, $sp, 0x70
     /* 21ED68 0031EBE8 7000A427 */  addiu      $a0, $sp, 0x70
     /* 21ED6C 0031EBEC C4AE0F0C */  jal        func_003EBB10
@@ -608,7 +608,7 @@ glabel func_0031E3A0
     /* 21EDC8 0031EC48 5E00A2A7 */  sh         $v0, 0x5E($sp)
     /* 21EDCC 0031EC4C 2D300000 */  daddu      $a2, $zero, $zero
     /* 21EDD0 0031EC50 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 21EDD4 0031EC54 2CB60F0C */  jal        func_003ED8B0
+    /* 21EDD4 0031EC54 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 21EDD8 0031EC58 68004424 */   addiu     $a0, $v0, 0x68
     /* 21EDDC 0031EC5C 5000A427 */  addiu      $a0, $sp, 0x50
     /* 21EDE0 0031EC60 C4AE0F0C */  jal        func_003EBB10
@@ -680,7 +680,7 @@ glabel func_0031E3A0
     /* 21EED4 0031ED54 2D200002 */  daddu      $a0, $s0, $zero
     /* 21EED8 0031ED58 200040AE */  sw         $zero, 0x20($s2)
     /* 21EEDC 0031ED5C 240040AE */  sw         $zero, 0x24($s2)
-    /* 21EEE0 0031ED60 8082070C */  jal        func_001E0A00
+    /* 21EEE0 0031ED60 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* 21EEE4 0031ED64 280042AE */   sw        $v0, 0x28($s2)
     /* 21EEE8 0031ED68 36000592 */  lbu        $a1, 0x36($s0)
     /* 21EEEC 0031ED6C 07FF0224 */  addiu      $v0, $zero, -0xF9
@@ -688,7 +688,7 @@ glabel func_0031E3A0
     /* 21EEF4 0031ED74 2D200002 */  daddu      $a0, $s0, $zero
     /* 21EEF8 0031ED78 2410A200 */  and        $v0, $a1, $v0
     /* 21EEFC 0031ED7C 25104300 */  or         $v0, $v0, $v1
-    /* 21EF00 0031ED80 E4F7090C */  jal        func_0027DF90
+    /* 21EF00 0031ED80 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 21EF04 0031ED84 360002A2 */   sb        $v0, 0x36($s0)
     /* 21EF08 0031ED88 24000224 */  addiu      $v0, $zero, 0x24
     /* 21EF0C 0031ED8C C20302A2 */  sb         $v0, 0x3C2($s0)

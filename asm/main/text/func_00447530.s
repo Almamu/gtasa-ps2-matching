@@ -59,7 +59,7 @@ glabel func_00447530
     /* 347764 004475E4 B404028E */  lw         $v0, 0x4B4($s0)
     /* 347768 004475E8 4000A527 */  addiu      $a1, $sp, 0x40
     /* 34776C 004475EC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 347770 004475F0 2CB60F0C */  jal        func_003ED8B0
+    /* 347770 004475F0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 347774 004475F4 68004424 */   addiu     $a0, $v0, 0x68
   .L004475F8:
     /* 347778 004475F8 A4040792 */  lbu        $a3, 0x4A4($s0)

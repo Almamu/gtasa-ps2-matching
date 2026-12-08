@@ -14,7 +14,7 @@ glabel func_00433C60
     /* 333DE4 00433C64 1000BFFF */  sd         $ra, 0x10($sp)
     /* 333DE8 00433C68 0000B07F */  sq         $s0, 0x0($sp)
     /* 333DEC 00433C6C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 333DF0 00433C70 A4F20F0C */  jal        func_003FCA90
+    /* 333DF0 00433C70 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 333DF4 00433C74 2C000424 */   addiu     $a0, $zero, 0x2C
     /* 333DF8 00433C78 07004010 */  beqz       $v0, .L00433C98
     /* 333DFC 00433C7C 00000000 */   nop
@@ -22,7 +22,7 @@ glabel func_00433C60
     /* 333E04 00433C84 1400068E */  lw         $a2, 0x14($s0)
     /* 333E08 00433C88 1000078E */  lw         $a3, 0x10($s0)
     /* 333E0C 00433C8C 18000892 */  lbu        $t0, 0x18($s0)
-    /* 333E10 00433C90 FCA9100C */  jal        func_0042A7F0
+    /* 333E10 00433C90 FCA9100C */  jal        __ct__36CTaskComplexEnterCarAsPassengerTimedFP8CVehicleiib
     /* 333E14 00433C94 2D204000 */   daddu     $a0, $v0, $zero
   .L00433C98:
     /* 333E18 00433C98 1C00038E */  lw         $v1, 0x1C($s0)

@@ -38,7 +38,7 @@ glabel func_004E43C0
     /* 3E45A4 004E4424 02080046 */  mul.s      $f0, $f1, $f0
     /* 3E45A8 004E4428 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3E45AC 004E442C 00000244 */  mfc1       $v0, $f0
-    /* 3E45B0 004E4430 A4F20F0C */  jal        func_003FCA90
+    /* 3E45B0 004E4430 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E45B4 004E4434 F4015024 */   addiu     $s0, $v0, 0x1F4
     /* 3E45B8 004E4438 16004010 */  beqz       $v0, .L004E4494
     /* 3E45BC 004E443C 00000000 */   nop
@@ -53,7 +53,7 @@ glabel func_004E43C0
     /* 3E45E0 004E4460 1000BFDF */   ld        $ra, 0x10($sp)
     /* 3E45E4 004E4464 28000424 */  addiu      $a0, $zero, 0x28
   .L004E4468:
-    /* 3E45E8 004E4468 A4F20F0C */  jal        func_003FCA90
+    /* 3E45E8 004E4468 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E45EC 004E446C 00000000 */   nop
     /* 3E45F0 004E4470 08004010 */  beqz       $v0, .L004E4494
     /* 3E45F4 004E4474 00000000 */   nop
@@ -62,7 +62,7 @@ glabel func_004E43C0
     /* 3E4600 004E4480 F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
     /* 3E4604 004E4484 6500013C */  lui        $at, %hi(D_00651300)
     /* 3E4608 004E4488 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
-    /* 3E460C 004E448C DC6B110C */  jal        func_0045AF70
+    /* 3E460C 004E448C DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 3E4610 004E4490 2D204000 */   daddu     $a0, $v0, $zero
   .L004E4494:
     /* 3E4614 004E4494 1000BFDF */  ld         $ra, 0x10($sp)

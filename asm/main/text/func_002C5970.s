@@ -151,7 +151,7 @@ glabel func_002C5970
     /* 1C5CE8 002C5B68 00000000 */   nop
     /* 1C5CEC 002C5B6C 06008012 */  beqz       $s4, .L002C5B88
     /* 1C5CF0 002C5B70 00000000 */   nop
-    /* 1C5CF4 002C5B74 40C5080C */  jal        func_00231500
+    /* 1C5CF4 002C5B74 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 1C5CF8 002C5B78 00000000 */   nop
     /* 1C5CFC 002C5B7C 26004010 */  beqz       $v0, .L002C5C18
     /* 1C5D00 002C5B80 00000000 */   nop
@@ -238,7 +238,7 @@ glabel func_002C5970
     /* 1C5E2C 002C5CAC 08004284 */  lh         $v0, 0x8($v0)
     /* 1C5E30 002C5CB0 05004014 */  bnez       $v0, .L002C5CC8
     /* 1C5E34 002C5CB4 00000000 */   nop
-    /* 1C5E38 002C5CB8 4C060B0C */  jal        func_002C1930
+    /* 1C5E38 002C5CB8 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C5E3C 002C5CBC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1C5E40 002C5CC0 07000010 */  b          .L002C5CE0
     /* 1C5E44 002C5CC4 01000224 */   addiu     $v0, $zero, 0x1

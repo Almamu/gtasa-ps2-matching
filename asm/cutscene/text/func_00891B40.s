@@ -47,7 +47,7 @@ glabel func_00891B40
     /* 4240 00891BC0 3400048E */  lw         $a0, 0x34($s0)
     /* 4244 00891BC4 BEF40D0C */  jal        RpLightSetColor
     /* 4248 00891BC8 8000A527 */   addiu     $a1, $sp, 0x80
-    /* 424C 00891BCC 78FE0C0C */  jal        func_0033F9E0
+    /* 424C 00891BCC 78FE0C0C */  jal        RwFrameCreate
     /* 4250 00891BD0 00000000 */   nop
     /* 4254 00891BD4 3400048E */  lw         $a0, 0x34($s0)
     /* 4258 00891BD8 E21A0D0C */  jal        func_00346B88
@@ -94,7 +94,7 @@ glabel func_00891B40
     /* 42F4 00891C74 01000624 */  addiu      $a2, $zero, 0x1
     /* 42F8 00891C78 540000E6 */  swc1       $f0, 0x54($s0)
     /* 42FC 00891C7C 0400228E */  lw         $v0, 0x4($s1)
-    /* 4300 00891C80 44E40C0C */  jal        func_00339110
+    /* 4300 00891C80 44E40C0C */  jal        RwV3dTransformPoints
     /* 4304 00891C84 10004724 */   addiu     $a3, $v0, 0x10
     /* 4308 00891C88 19000010 */  b          .L00891CF0
     /* 430C 00891C8C 00000000 */   nop
@@ -121,7 +121,7 @@ glabel func_00891B40
     /* 4358 00891CD8 440000E6 */  swc1       $f0, 0x44($s0)
     /* 435C 00891CDC 540000E6 */  swc1       $f0, 0x54($s0)
     /* 4360 00891CE0 0400228E */  lw         $v0, 0x4($s1)
-    /* 4364 00891CE4 44E40C0C */  jal        func_00339110
+    /* 4364 00891CE4 44E40C0C */  jal        RwV3dTransformPoints
     /* 4368 00891CE8 10004724 */   addiu     $a3, $v0, 0x10
     /* 436C 00891CEC 00000000 */  nop
   .L00891CF0:

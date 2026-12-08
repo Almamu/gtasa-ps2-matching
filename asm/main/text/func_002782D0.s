@@ -453,7 +453,7 @@ glabel func_002782D0
     /* 178AC0 00278940 200BA627 */  addiu      $a2, $sp, 0xB20
     /* 178AC4 00278944 A8DC090C */  jal        func_002772A0
     /* 178AC8 00278948 2D380000 */   daddu     $a3, $zero, $zero
-    /* 178ACC 0027894C 58BB82C7 */  lwc1       $f2, %gp_rel(D_00666D48)($gp)
+    /* 178ACC 0027894C 58BB82C7 */  lwc1       $f2, %gp_rel(LightsMult__8CCoronas)($gp)
     /* 178AD0 00278950 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 178AD4 00278954 00188244 */  mtc1       $v0, $f3
     /* 178AD8 00278958 4040023C */  lui        $v0, (0x40400000 >> 16)

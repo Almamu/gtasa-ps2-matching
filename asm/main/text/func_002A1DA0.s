@@ -16,7 +16,7 @@ glabel func_002A1DA0
     /* 1A1F2C 002A1DAC 8C98248C */  lw         $a0, %lo(D_0070988C)($at)
     /* 1A1F30 002A1DB0 19008010 */  beqz       $a0, .L002A1E18
     /* 1A1F34 002A1DB4 00000000 */   nop
-    /* 1A1F38 002A1DB8 14F8090C */  jal        func_0027E050
+    /* 1A1F38 002A1DB8 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1A1F3C 002A1DBC 00000000 */   nop
     /* 1A1F40 002A1DC0 7100013C */  lui        $at, %hi(D_0070988C)
     /* 1A1F44 002A1DC4 8C98248C */  lw         $a0, %lo(D_0070988C)($at)

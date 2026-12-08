@@ -853,7 +853,7 @@ glabel func_004E72F0
     /* 3E80B4 004E7F34 D400A2E7 */  swc1       $f2, 0xD4($sp)
     /* 3E80B8 004E7F38 E000A0AF */  sw         $zero, 0xE0($sp)
     /* 3E80BC 004E7F3C E800A0E7 */  swc1       $f0, 0xE8($sp)
-    /* 3E80C0 004E7F40 D031090C */  jal        func_0024C740
+    /* 3E80C0 004E7F40 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 3E80C4 004E7F44 E400A0AF */   sw        $zero, 0xE4($sp)
     /* 3E80C8 004E7F48 0C00828E */  lw         $v0, 0xC($s4)
     /* 3E80CC 004E7F4C 00608044 */  mtc1       $zero, $f12

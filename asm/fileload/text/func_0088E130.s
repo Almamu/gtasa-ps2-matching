@@ -21,7 +21,7 @@ glabel func_0088E130
     /* 7D0 0088E150 2D88A000 */   daddu     $s1, $a1, $zero
     /* 7D4 0088E154 2D204000 */  daddu      $a0, $v0, $zero
     /* 7D8 0088E158 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 7DC 0088E15C CC1C0F0C */  jal        func_003C7330
+    /* 7DC 0088E15C CC1C0F0C */  jal        GetNameAndDamage__FPCcPcRb
     /* 7E0 0088E160 5F00A627 */   addiu     $a2, $sp, 0x5F
     /* 7E4 0088E164 4000A427 */  addiu      $a0, $sp, 0x40
     /* 7E8 0088E168 F42D0A0C */  jal        GetModelInfo__10CModelInfoFPCcPi
@@ -44,7 +44,7 @@ glabel func_0088E130
     /* 82C 0088E1AC 09F82003 */  jalr       $t9
     /* 830 0088E1B0 2D200002 */   daddu     $a0, $s0, $zero
     /* 834 0088E1B4 2D204000 */  daddu      $a0, $v0, $zero
-    /* 838 0088E1B8 185D0F0C */  jal        func_003D7460
+    /* 838 0088E1B8 185D0F0C */  jal        SetDamagedAtomic__22CDamageAtomicModelInfoFP8RpAtomic
     /* 83C 0088E1BC 2D284002 */   daddu     $a1, $s2, $zero
     /* 840 0088E1C0 07000010 */  b          .L0088E1E0
     /* 844 0088E1C4 00000000 */   nop
@@ -59,7 +59,7 @@ glabel func_0088E130
     /* 860 0088E1E0 2D202002 */  daddu      $a0, $s1, $zero
     /* 864 0088E1E4 40E50D0C */  jal        RpClumpRemoveAtomic
     /* 868 0088E1E8 2D284002 */   daddu     $a1, $s2, $zero
-    /* 86C 0088E1EC 78FE0C0C */  jal        func_0033F9E0
+    /* 86C 0088E1EC 78FE0C0C */  jal        RwFrameCreate
     /* 870 0088E1F0 00000000 */   nop
     /* 874 0088E1F4 2D284000 */  daddu      $a1, $v0, $zero
     /* 878 0088E1F8 D0E40D0C */  jal        RpAtomicSetFrame

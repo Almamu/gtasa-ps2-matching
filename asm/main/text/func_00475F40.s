@@ -14,14 +14,14 @@ glabel func_00475F40
     /* 3760C4 00475F44 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3760C8 00475F48 0000B07F */  sq         $s0, 0x0($sp)
     /* 3760CC 00475F4C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3760D0 00475F50 A4F20F0C */  jal        func_003FCA90
+    /* 3760D0 00475F50 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3760D4 00475F54 28000424 */   addiu     $a0, $zero, 0x28
     /* 3760D8 00475F58 07004010 */  beqz       $v0, .L00475F78
     /* 3760DC 00475F5C 00000000 */   nop
     /* 3760E0 00475F60 24000592 */  lbu        $a1, 0x24($s0)
     /* 3760E4 00475F64 0C000696 */  lhu        $a2, 0xC($s0)
     /* 3760E8 00475F68 0E000786 */  lh         $a3, 0xE($s0)
-    /* 3760EC 00475F6C CCD3110C */  jal        func_00474F30
+    /* 3760EC 00475F6C CCD3110C */  jal        __ct__15CTaskSimpleDuckFUcUss
     /* 3760F0 00475F70 2D204000 */   daddu     $a0, $v0, $zero
     /* 3760F4 00475F74 00000000 */  nop
   .L00475F78:

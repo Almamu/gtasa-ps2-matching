@@ -37,7 +37,7 @@ glabel func_003F86B0
     /* 2F888C 003F870C 10000010 */  b          .L003F8750
     /* 2F8890 003F8710 240060AE */   sw        $zero, 0x24($s3)
   .L003F8714:
-    /* 2F8894 003F8714 A4F20F0C */  jal        func_003FCA90
+    /* 2F8894 003F8714 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F8898 003F8718 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 2F889C 003F871C 2D804000 */  daddu      $s0, $v0, $zero
     /* 2F88A0 003F8720 0A000012 */  beqz       $s0, .L003F874C
@@ -48,7 +48,7 @@ glabel func_003F86B0
     /* 2F88B4 003F8734 2D204002 */   daddu     $a0, $s2, $zero
     /* 2F88B8 003F8738 2D200002 */  daddu      $a0, $s0, $zero
     /* 2F88BC 003F873C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2F88C0 003F8740 8874110C */  jal        func_0045D220
+    /* 2F88C0 003F8740 8874110C */  jal        __ct__34CTaskComplexInvestigateDisturbanceFRC7CVectorP7CEntity
     /* 2F88C4 003F8744 2D304000 */   daddu     $a2, $v0, $zero
     /* 2F88C8 003F8748 2D804000 */  daddu      $s0, $v0, $zero
   .L003F874C:

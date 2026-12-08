@@ -139,7 +139,7 @@ glabel func_004C7A70
     /* 3C7DC0 004C7C40 1400428E */  lw         $v0, 0x14($s2)
     /* 3C7DC4 004C7C44 06004014 */  bnez       $v0, .L004C7C60
     /* 3C7DC8 004C7C48 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3C7DCC 004C7C4C 6080090C */  jal        func_00260180
+    /* 3C7DCC 004C7C4C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3C7DD0 004C7C50 00000000 */   nop
     /* 3C7DD4 004C7C54 1400458E */  lw         $a1, 0x14($s2)
     /* 3C7DD8 004C7C58 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -147,7 +147,7 @@ glabel func_004C7A70
   .L004C7C60:
     /* 3C7DE0 004C7C60 1400458E */  lw         $a1, 0x14($s2)
     /* 3C7DE4 004C7C64 7001A427 */  addiu      $a0, $sp, 0x170
-    /* 3C7DE8 004C7C68 C440040C */  jal        func_00110310
+    /* 3C7DE8 004C7C68 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3C7DEC 004C7C6C B001A627 */   addiu     $a2, $sp, 0x1B0
     /* 3C7DF0 004C7C70 7001A2C7 */  lwc1       $f2, 0x170($sp)
     /* 3C7DF4 004C7C74 7401A1C7 */  lwc1       $f1, 0x174($sp)
@@ -783,7 +783,7 @@ glabel func_004C7A70
     /* 3C8744 004C85C4 00000000 */   nop
     /* 3C8748 004C85C8 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C874C 004C85CC 5000A527 */  addiu      $a1, $sp, 0x50
-    /* 3C8750 004C85D0 2CB60F0C */  jal        func_003ED8B0
+    /* 3C8750 004C85D0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3C8754 004C85D4 2D300000 */   daddu     $a2, $zero, $zero
     /* 3C8758 004C85D8 6400A48F */  lw         $a0, 0x64($sp)
     /* 3C875C 004C85DC 6600023C */  lui        $v0, %hi(D_0065B8E0)
@@ -819,7 +819,7 @@ glabel func_004C7A70
     /* 3C87BC 004C863C 2D900000 */   daddu     $s2, $zero, $zero
     /* 3C87C0 004C8640 04004010 */  beqz       $v0, .L004C8654
     /* 3C87C4 004C8644 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C87C8 004C8648 E082060C */  jal        func_001A0B80
+    /* 3C87C8 004C8648 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 3C87CC 004C864C 00000000 */   nop
     /* 3C87D0 004C8650 2D904000 */  daddu      $s2, $v0, $zero
   .L004C8654:
@@ -1037,7 +1037,7 @@ glabel func_004C7A70
     /* 3C8AD8 004C8958 040041E4 */  swc1       $f1, 0x4($v0)
     /* 3C8ADC 004C895C 080040E4 */  swc1       $f0, 0x8($v0)
     /* 3C8AE0 004C8960 1400048E */  lw         $a0, 0x14($s0)
-    /* 3C8AE4 004C8964 803C040C */  jal        func_0010F200
+    /* 3C8AE4 004C8964 803C040C */  jal        SetRotate__7CMatrixFfff
     /* 3C8AE8 004C8968 46630046 */   mov.s     $f13, $f12
     /* 3C8AEC 004C896C 1400028E */  lw         $v0, 0x14($s0)
     /* 3C8AF0 004C8970 8000A3C7 */  lwc1       $f3, 0x80($sp)

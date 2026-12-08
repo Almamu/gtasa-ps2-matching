@@ -100,7 +100,7 @@ glabel func_004AA0E0
   .L004AA228:
     /* 3AA3A8 004AA228 0900E014 */  bnez       $a3, .L004AA250
     /* 3AA3AC 004AA22C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3AA3B0 004AA230 5C24140C */  jal        func_00509170
+    /* 3AA3B0 004AA230 5C24140C */  jal        Exit__15InteriorGroup_cFv
     /* 3AA3B4 004AA234 00000000 */   nop
     /* 3AA3B8 004AA238 F0050426 */  addiu      $a0, $s0, 0x5F0
     /* 3AA3BC 004AA23C EC4F0F0C */  jal        RemoveItem__6List_cFP10ListItem_c

@@ -16,7 +16,7 @@ glabel func_00108360
     /* 84EC 0010836C 00ED8424 */  addiu      $a0, $a0, %lo(D_005EED00)
     /* 84F0 00108370 9022040C */  jal        func_00108A40
     /* 84F4 00108374 0000B07F */   sq        $s0, 0x0($sp)
-    /* 84F8 00108378 C000908F */  lw         $s0, %gp_rel(D_0066B2B0)($gp)
+    /* 84F8 00108378 C000908F */  lw         $s0, %gp_rel(ms_numAnimAssocDefinitions__12CAnimManager)($gp)
     /* 84FC 0010837C 80101000 */  sll        $v0, $s0, 2
     /* 8500 00108380 21105000 */  addu       $v0, $v0, $s0
     /* 8504 00108384 80100200 */  sll        $v0, $v0, 2
@@ -31,7 +31,7 @@ glabel func_00108360
     /* 8528 001083A8 6459150C */  jal        func_00556590
     /* 852C 001083AC 14000724 */   addiu     $a3, $zero, 0x14
     /* 8530 001083B0 B421040C */  jal        func_001086D0
-    /* 8534 001083B4 BC0082AF */   sw        $v0, %gp_rel(D_0066B2AC)($gp)
+    /* 8534 001083B4 BC0082AF */   sw        $v0, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 8538 001083B8 1000BFDF */  ld         $ra, 0x10($sp)
     /* 853C 001083BC 0000B07B */  lq         $s0, 0x0($sp)
     /* 8540 001083C0 0800E003 */  jr         $ra

@@ -100,7 +100,7 @@ glabel func_00174910
     /* 74BDC 00174A5C 02000146 */  mul.s      $f0, $f0, $f1
     /* 74BE0 00174A60 2801A0E7 */  swc1       $f0, 0x128($sp)
     /* 74BE4 00174A64 1400058E */  lw         $a1, 0x14($s0)
-    /* 74BE8 00174A68 D03A040C */  jal        func_0010EB40
+    /* 74BE8 00174A68 D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* 74BEC 00174A6C 9000A427 */   addiu     $a0, $sp, 0x90
     /* 74BF0 00174A70 8C03038E */  lw         $v1, 0x38C($s0)
     /* 74BF4 00174A74 09000224 */  addiu      $v0, $zero, 0x9
@@ -112,7 +112,7 @@ glabel func_00174910
     /* 74C0C 00174A8C 50B80C0C */  jal        func_0032E140
     /* 74C10 00174A90 2D200002 */   daddu     $a0, $s0, $zero
     /* 74C14 00174A94 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 74C18 00174A98 7C3B040C */  jal        func_0010EDF0
+    /* 74C18 00174A98 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 74C1C 00174A9C 10060526 */   addiu     $a1, $s0, 0x610
     /* 74C20 00174AA0 22000386 */  lh         $v1, 0x22($s0)
     /* 74C24 00174AA4 09020224 */  addiu      $v0, $zero, 0x209
@@ -242,7 +242,7 @@ glabel func_00174910
   .L00174C6C:
     /* 74DEC 00174C6C 0801A427 */  addiu      $a0, $sp, 0x108
     /* 74DF0 00174C70 9000A527 */  addiu      $a1, $sp, 0x90
-    /* 74DF4 00174C74 C440040C */  jal        func_00110310
+    /* 74DF4 00174C74 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 74DF8 00174C78 3801A627 */   addiu     $a2, $sp, 0x138
     /* 74DFC 00174C7C 43000292 */  lbu        $v0, 0x43($s0)
     /* 74E00 00174C80 2D980000 */  daddu      $s3, $zero, $zero
@@ -269,7 +269,7 @@ glabel func_00174910
     /* 74E50 00174CD0 1E008012 */  beqz       $s4, .L00174D4C
     /* 74E54 00174CD4 D800A427 */   addiu     $a0, $sp, 0xD8
     /* 74E58 00174CD8 9000A527 */  addiu      $a1, $sp, 0x90
-    /* 74E5C 00174CDC C440040C */  jal        func_00110310
+    /* 74E5C 00174CDC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 74E60 00174CE0 2801A627 */   addiu     $a2, $sp, 0x128
     /* 74E64 00174CE4 D800A2C7 */  lwc1       $f2, 0xD8($sp)
     /* 74E68 00174CE8 DC00A1C7 */  lwc1       $f1, 0xDC($sp)

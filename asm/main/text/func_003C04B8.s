@@ -63,7 +63,7 @@ glabel func_003C04B8
     /* 2C0700 003C0580 2D100000 */   daddu     $v0, $zero, $zero
   .L003C0584:
     /* 2C0704 003C0584 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2C0708 003C0588 5EFF0E0C */  jal        func_003BFD78
+    /* 2C0708 003C0588 5EFF0E0C */  jal        RtAnimInterpolatorSetCurrentAnim
     /* 2C070C 003C058C 2D286002 */   daddu     $a1, $s3, $zero
     /* 2C0710 003C0590 040020C6 */  lwc1       $f0, 0x4($s1)
     /* 2C0714 003C0594 00088044 */  mtc1       $zero, $f1

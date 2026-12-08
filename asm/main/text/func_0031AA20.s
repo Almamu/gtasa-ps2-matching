@@ -669,7 +669,7 @@ glabel func_0031AA20
     /* 21B538 0031B3B8 F000A1E7 */  swc1       $f1, 0xF0($sp)
     /* 21B53C 0031B3BC F800A0E7 */  swc1       $f0, 0xF8($sp)
     /* 21B540 0031B3C0 1400058E */  lw         $a1, 0x14($s0)
-    /* 21B544 0031B3C4 C440040C */  jal        func_00110310
+    /* 21B544 0031B3C4 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 21B548 0031B3C8 F000A627 */   addiu     $a2, $sp, 0xF0
     /* 21B54C 0031B3CC B000A2C7 */  lwc1       $f2, 0xB0($sp)
     /* 21B550 0031B3D0 803F023C */  lui        $v0, (0x3F800000 >> 16)

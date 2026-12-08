@@ -223,7 +223,7 @@ glabel func_0016A490
     /* 6A918 0016A798 00000000 */   nop
     /* 6A91C 0016A79C 1001ACC7 */  lwc1       $f12, 0x110($sp)
     /* 6A920 0016A7A0 1401ADC7 */  lwc1       $f13, 0x114($sp)
-    /* 6A924 0016A7A4 94A8050C */  jal        func_0016A250
+    /* 6A924 0016A7A4 94A8050C */  jal        FindTyreNearestPoint__8CVehicleFff
     /* 6A928 0016A7A8 2D204002 */   daddu     $a0, $s2, $zero
     /* 6A92C 0016A7AC 0000598E */  lw         $t9, 0x0($s2)
     /* 6A930 0016A7B0 0D004224 */  addiu      $v0, $v0, 0xD
@@ -273,7 +273,7 @@ glabel func_0016A490
     /* 6A9C4 0016A844 00000000 */   nop
     /* 6A9C8 0016A848 1001ACC7 */  lwc1       $f12, 0x110($sp)
     /* 6A9CC 0016A84C 1401ADC7 */  lwc1       $f13, 0x114($sp)
-    /* 6A9D0 0016A850 94A8050C */  jal        func_0016A250
+    /* 6A9D0 0016A850 94A8050C */  jal        FindTyreNearestPoint__8CVehicleFff
     /* 6A9D4 0016A854 2D204002 */   daddu     $a0, $s2, $zero
     /* 6A9D8 0016A858 0000598E */  lw         $t9, 0x0($s2)
     /* 6A9DC 0016A85C 0D004224 */  addiu      $v0, $v0, 0xD
@@ -350,7 +350,7 @@ glabel func_0016A490
     /* 6AAE4 0016A964 00000000 */   nop
     /* 6AAE8 0016A968 1400458E */  lw         $a1, 0x14($s2)
     /* 6AAEC 0016A96C C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 6AAF0 0016A970 C440040C */  jal        func_00110310
+    /* 6AAF0 0016A970 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 6AAF4 0016A974 0001A627 */   addiu     $a2, $sp, 0x100
     /* 6AAF8 0016A978 C000A4C7 */  lwc1       $f4, 0xC0($sp)
     /* 6AAFC 0016A97C E000A327 */  addiu      $v1, $sp, 0xE0
@@ -477,7 +477,7 @@ glabel func_0016A490
     /* 6ACCC 0016AB4C 000062AE */  sw         $v0, 0x0($s3)
     /* 6ACD0 0016AB50 6804428E */  lw         $v0, 0x468($s2)
     /* 6ACD4 0016AB54 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 6ACD8 0016AB58 2CB60F0C */  jal        func_003ED8B0
+    /* 6ACD8 0016AB58 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 6ACDC 0016AB5C 68004424 */   addiu     $a0, $v0, 0x68
     /* 6ACE0 0016AB60 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 6ACE4 0016AB64 2D206002 */  daddu      $a0, $s3, $zero
@@ -508,7 +508,7 @@ glabel func_0016A490
     /* 6AD40 0016ABC0 6C04428C */  lw         $v0, 0x46C($v0)
     /* 6AD44 0016ABC4 2D300000 */  daddu      $a2, $zero, $zero
     /* 6AD48 0016ABC8 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 6AD4C 0016ABCC 2CB60F0C */  jal        func_003ED8B0
+    /* 6AD4C 0016ABCC 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 6AD50 0016ABD0 68004424 */   addiu     $a0, $v0, 0x68
     /* 6AD54 0016ABD4 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 6AD58 0016ABD8 2D206002 */  daddu      $a0, $s3, $zero
@@ -625,7 +625,7 @@ glabel func_0016A490
     /* 6AEE0 0016AD60 4C90090C */  jal        FindPlayerPed__Fi
     /* 6AEE4 0016AD64 00000000 */   nop
     /* 6AEE8 0016AD68 2D204000 */  daddu      $a0, $v0, $zero
-    /* 6AEEC 0016AD6C 8896060C */  jal        func_001A5A20
+    /* 6AEEC 0016AD6C 8896060C */  jal        SetWantedLevelNoDrop__10CPlayerPedFi
     /* 6AEF0 0016AD70 01000524 */   addiu     $a1, $zero, 0x1
   .L0016AD74:
     /* 6AEF4 0016AD74 6000BFDF */  ld         $ra, 0x60($sp)

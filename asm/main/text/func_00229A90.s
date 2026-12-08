@@ -130,7 +130,7 @@ glabel func_00229A90
     /* 129DD0 00229C50 0000A5FF */  sd         $a1, 0x0($sp)
     /* 129DD4 00229C54 0800A5FF */  sd         $a1, 0x8($sp)
     /* 129DD8 00229C58 04A48CC7 */  lwc1       $f12, %gp_rel(D_006655F4)($gp)
-    /* 129DDC 00229C5C E0110A0C */  jal        func_00284780
+    /* 129DDC 00229C5C E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 129DE0 00229C60 2DA80000 */   daddu     $s5, $zero, $zero
     /* 129DE4 00229C64 10270224 */  addiu      $v0, $zero, 0x2710
     /* 129DE8 00229C68 2D800000 */  daddu      $s0, $zero, $zero
@@ -164,7 +164,7 @@ glabel func_00229A90
     /* 129E50 00229CD0 1400828E */  lw         $v0, 0x14($s4)
     /* 129E54 00229CD4 06004014 */  bnez       $v0, .L00229CF0
     /* 129E58 00229CD8 2D208002 */   daddu     $a0, $s4, $zero
-    /* 129E5C 00229CDC 6080090C */  jal        func_00260180
+    /* 129E5C 00229CDC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 129E60 00229CE0 00000000 */   nop
     /* 129E64 00229CE4 1400858E */  lw         $a1, 0x14($s4)
     /* 129E68 00229CE8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -241,7 +241,7 @@ glabel func_00229A90
     /* 129F78 00229DF8 1400828E */  lw         $v0, 0x14($s4)
     /* 129F7C 00229DFC 06004014 */  bnez       $v0, .L00229E18
     /* 129F80 00229E00 2D208002 */   daddu     $a0, $s4, $zero
-    /* 129F84 00229E04 6080090C */  jal        func_00260180
+    /* 129F84 00229E04 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 129F88 00229E08 00000000 */   nop
     /* 129F8C 00229E0C 1400858E */  lw         $a1, 0x14($s4)
     /* 129F90 00229E10 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -249,7 +249,7 @@ glabel func_00229A90
   .L00229E18:
     /* 129F98 00229E18 1400858E */  lw         $a1, 0x14($s4)
     /* 129F9C 00229E1C 5801A427 */  addiu      $a0, $sp, 0x158
-    /* 129FA0 00229E20 C440040C */  jal        func_00110310
+    /* 129FA0 00229E20 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 129FA4 00229E24 B801A627 */   addiu     $a2, $sp, 0x1B8
     /* 129FA8 00229E28 5801A2C7 */  lwc1       $f2, 0x158($sp)
     /* 129FAC 00229E2C 3C141000 */  dsll32     $v0, $s0, 16

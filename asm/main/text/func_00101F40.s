@@ -46,7 +46,7 @@ glabel func_00101F40
     /* 2138 00101FB8 882B040C */  jal        ConvertPedNode2BoneTag__Fi
     /* 213C 00101FBC 2D202002 */   daddu     $a0, $s1, $zero
     /* 2140 00101FC0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2144 00101FC4 86790E0C */  jal        func_0039E618
+    /* 2144 00101FC4 86790E0C */  jal        RpHAnimIDGetIndex
     /* 2148 00101FC8 2D284000 */   daddu     $a1, $v0, $zero
     /* 214C 00101FCC 1000648E */  lw         $a0, 0x10($s3)
     /* 2150 00101FD0 40180200 */  sll        $v1, $v0, 1

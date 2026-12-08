@@ -10,7 +10,7 @@
 nonmatching func_0059E3B0, 0x8
 
 glabel func_0059E3B0
-    /* 49E530 0059E3B0 2CB60F08 */  j          func_003ED8B0
+    /* 49E530 0059E3B0 2CB60F08 */  j          Add__11CEventGroupFR6CEventb
     /* 49E534 0059E3B4 68008424 */   addiu     $a0, $a0, 0x68
 endlabel func_0059E3B0
     /* 49E538 0059E3B8 00000000 */  nop

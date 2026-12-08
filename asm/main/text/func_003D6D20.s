@@ -10,7 +10,7 @@
 nonmatching func_003D6D20, 0x8
 
 glabel func_003D6D20
-    /* 2D6EA0 003D6D20 DCCC0808 */  j          func_00233370
+    /* 2D6EA0 003D6D20 DCCC0808 */  j          CloseFile__8CFileMgrFi
     /* 2D6EA4 003D6D24 00000000 */   nop
 endlabel func_003D6D20
     /* 2D6EA8 003D6D28 00000000 */  nop

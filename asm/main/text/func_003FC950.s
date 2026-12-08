@@ -21,7 +21,7 @@ glabel func_003FC950
     /* 2FCAF0 003FC970 3F140200 */  dsra32     $v0, $v0, 16
     /* 2FCAF4 003FC974 04004018 */  blez       $v0, .L003FC988
     /* 2FCAF8 003FC978 000003AE */   sw        $v1, 0x0($s0)
-    /* 2FCAFC 003FC97C A8F20F0C */  jal        func_003FCAA0
+    /* 2FCAFC 003FC97C A8F20F0C */  jal        __dl__5CTaskFPv
     /* 2FCB00 003FC980 00000000 */   nop
     /* 2FCB04 003FC984 00000000 */  nop
   .L003FC988:

@@ -47,7 +47,7 @@ glabel func_002449A0
     /* 144BA0 00244A20 2D880000 */  daddu      $s1, $zero, $zero
     /* 144BA4 00244A24 00000000 */  nop
   .L00244A28:
-    /* 144BA8 00244A28 3008848F */  lw         $a0, %gp_rel(D_0066BA20)($gp)
+    /* 144BA8 00244A28 3008848F */  lw         $a0, %gp_rel(ms_pBuildingPool__6CPools)($gp)
     /* 144BAC 00244A2C 2D300000 */  daddu      $a2, $zero, $zero
   .L00244A30:
     /* 144BB0 00244A30 9407858F */  lw         $a1, %gp_rel(D_0066B984)($gp)

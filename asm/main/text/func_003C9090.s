@@ -20,13 +20,13 @@ glabel func_003C9090
     /* 2C922C 003C90AC 6600023C */  lui        $v0, %hi(D_0065CDC0)
     /* 2C9230 003C90B0 2D280000 */  daddu      $a1, $zero, $zero
     /* 2C9234 003C90B4 C0CD4224 */  addiu      $v0, $v0, %lo(D_0065CDC0)
-    /* 2C9238 003C90B8 F007050C */  jal        func_00141FC0
+    /* 2C9238 003C90B8 F007050C */  jal        __dt__11CAutomobileFv
     /* 2C923C 003C90BC 000022AE */   sw        $v0, 0x0($s1)
     /* 2C9240 003C90C0 3C141000 */  dsll32     $v0, $s0, 16
     /* 2C9244 003C90C4 3F140200 */  dsra32     $v0, $v0, 16
     /* 2C9248 003C90C8 03004018 */  blez       $v0, .L003C90D8
     /* 2C924C 003C90CC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2C9250 003C90D0 E49E050C */  jal        func_00167B90
+    /* 2C9250 003C90D0 E49E050C */  jal        __dl__8CVehicleFPv
     /* 2C9254 003C90D4 00000000 */   nop
   .L003C90D8:
     /* 2C9258 003C90D8 2D102002 */  daddu      $v0, $s1, $zero

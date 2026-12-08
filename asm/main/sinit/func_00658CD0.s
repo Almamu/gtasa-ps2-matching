@@ -12,11 +12,11 @@ nonmatching func_00658CD0, 0x20C
 glabel func_00658CD0
     /* 558E50 00658CD0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 558E54 00658CD4 7000043C */  lui        $a0, %hi(gHandShaker)
-    /* 558E58 00658CD8 2300053C */  lui        $a1, %hi(func_0022CC90)
+    /* 558E58 00658CD8 2300053C */  lui        $a1, %hi(__ct__11CHandShakerFv)
     /* 558E5C 00658CDC 2300063C */  lui        $a2, %hi(func_0022CC30)
     /* 558E60 00658CE0 0000BFFF */  sd         $ra, 0x0($sp)
     /* 558E64 00658CE4 C0E28424 */  addiu      $a0, $a0, %lo(gHandShaker)
-    /* 558E68 00658CE8 90CCA524 */  addiu      $a1, $a1, %lo(func_0022CC90)
+    /* 558E68 00658CE8 90CCA524 */  addiu      $a1, $a1, %lo(__ct__11CHandShakerFv)
     /* 558E6C 00658CEC 30CCC624 */  addiu      $a2, $a2, %lo(func_0022CC30)
     /* 558E70 00658CF0 90000724 */  addiu      $a3, $zero, 0x90
     /* 558E74 00658CF4 1859150C */  jal        __construct_array
@@ -24,9 +24,9 @@ glabel func_00658CD0
     /* 558E7C 00658CFC 6500013C */  lui        $at, %hi(D_0064CB30)
     /* 558E80 00658D00 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 558E84 00658D04 30CB20C4 */  lwc1       $f0, %lo(D_0064CB30)($at)
-    /* 558E88 00658D08 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 558E88 00658D08 7000043C */  lui        $a0, %hi(TheCamera)
     /* 558E8C 00658D0C 00408244 */  mtc1       $v0, $f8
-    /* 558E90 00658D10 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 558E90 00658D10 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 558E94 00658D14 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 558E98 00658D18 00308244 */  mtc1       $v0, $f6
     /* 558E9C 00658D1C 6500013C */  lui        $at, %hi(D_0064CB38)
@@ -72,9 +72,9 @@ glabel func_00658CD0
     /* 558F3C 00658DBC 00000244 */  mfc1       $v0, $f0
     /* 558F40 00658DC0 3050080C */  jal        func_002140C0
     /* 558F44 00658DC4 78CB22AC */   sw        $v0, %lo(D_0064CB78)($at)
-    /* 558F48 00658DC8 7000043C */  lui        $a0, %hi(D_006FF3C0)
+    /* 558F48 00658DC8 7000043C */  lui        $a0, %hi(gIdleCam)
     /* 558F4C 00658DCC 8C1A080C */  jal        func_00206A30
-    /* 558F50 00658DD0 C0F38424 */   addiu     $a0, $a0, %lo(D_006FF3C0)
+    /* 558F50 00658DD0 C0F38424 */   addiu     $a0, $a0, %lo(gIdleCam)
     /* 558F54 00658DD4 7000013C */  lui        $at, %hi(D_006FF460)
     /* 558F58 00658DD8 10270224 */  addiu      $v0, $zero, 0x2710
     /* 558F5C 00658DDC 60F420AC */  sw         $zero, %lo(D_006FF460)($at)

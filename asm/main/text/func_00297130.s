@@ -72,9 +72,9 @@ glabel func_00297130
     /* 197394 00297214 09F84000 */  jalr       $v0
     /* 197398 00297218 01000524 */   addiu     $a1, $zero, 0x1
     /* 19739C 0029721C 01000364 */  daddiu     $v1, $zero, 0x1
-    /* 1973A0 00297220 7C00113C */  lui        $s1, %hi(D_007BFBB0)
+    /* 1973A0 00297220 7C00113C */  lui        $s1, %hi(aCoronas__8CCoronas)
     /* 1973A4 00297224 C000A3A3 */  sb         $v1, 0xC0($sp)
-    /* 1973A8 00297228 B0FB3126 */  addiu      $s1, $s1, %lo(D_007BFBB0)
+    /* 1973A8 00297228 B0FB3126 */  addiu      $s1, $s1, %lo(aCoronas__8CCoronas)
     /* 1973AC 0029722C F000A0A7 */  sh         $zero, 0xF0($sp)
     /* 1973B0 00297230 5401B627 */  addiu      $s6, $sp, 0x154
     /* 1973B4 00297234 6101B727 */  addiu      $s7, $sp, 0x161
@@ -105,7 +105,7 @@ glabel func_00297130
     /* 197410 00297290 0F006214 */  bne        $v1, $v0, .L002972D0
     /* 197414 00297294 10060526 */   addiu     $a1, $s0, 0x610
     /* 197418 00297298 1001A427 */  addiu      $a0, $sp, 0x110
-    /* 19741C 0029729C C440040C */  jal        func_00110310
+    /* 19741C 0029729C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 197420 002972A0 2D302002 */   daddu     $a2, $s1, $zero
     /* 197424 002972A4 1001A0C7 */  lwc1       $f0, 0x110($sp)
     /* 197428 002972A8 1401A227 */  addiu      $v0, $sp, 0x114
@@ -122,7 +122,7 @@ glabel func_00297130
     /* 197450 002972D0 1400028E */  lw         $v0, 0x14($s0)
     /* 197454 002972D4 06004014 */  bnez       $v0, .L002972F0
     /* 197458 002972D8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 19745C 002972DC 6080090C */  jal        func_00260180
+    /* 19745C 002972DC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 197460 002972E0 00000000 */   nop
     /* 197464 002972E4 1400058E */  lw         $a1, 0x14($s0)
     /* 197468 002972E8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -130,7 +130,7 @@ glabel func_00297130
   .L002972F0:
     /* 197470 002972F0 1400058E */  lw         $a1, 0x14($s0)
     /* 197474 002972F4 0001A427 */  addiu      $a0, $sp, 0x100
-    /* 197478 002972F8 C440040C */  jal        func_00110310
+    /* 197478 002972F8 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 19747C 002972FC 2D302002 */   daddu     $a2, $s1, $zero
     /* 197480 00297300 0001A0C7 */  lwc1       $f0, 0x100($sp)
     /* 197484 00297304 0401A227 */  addiu      $v0, $sp, 0x104

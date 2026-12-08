@@ -40,7 +40,7 @@ glabel func_0022E580
     /* 12E76C 0022E5EC E800BE27 */  addiu      $fp, $sp, 0xE8
   .L0022E5F0:
     /* 12E770 0022E5F0 A000A48F */  lw         $a0, 0xA0($sp)
-    /* 12E774 0022E5F4 88410A0C */  jal        func_00290620
+    /* 12E774 0022E5F4 88410A0C */  jal        Get2dEffect__14CBaseModelInfoFi
     /* 12E778 0022E5F8 2D284002 */   daddu     $a1, $s2, $zero
     /* 12E77C 0022E5FC 0C004490 */  lbu        $a0, 0xC($v0)
     /* 12E780 0022E600 03000324 */  addiu      $v1, $zero, 0x3
@@ -104,7 +104,7 @@ glabel func_0022E580
     /* 12E854 0022E6D4 080020C6 */  lwc1       $f0, 0x8($s1)
     /* 12E858 0022E6D8 0000E0E6 */  swc1       $f0, 0x0($s7)
     /* 12E85C 0022E6DC 1400858E */  lw         $a1, 0x14($s4)
-    /* 12E860 0022E6E0 C440040C */  jal        func_00110310
+    /* 12E860 0022E6E0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 12E864 0022E6E4 B800A627 */   addiu     $a2, $sp, 0xB8
     /* 12E868 0022E6E8 C800A227 */  addiu      $v0, $sp, 0xC8
     /* 12E86C 0022E6EC 000040C4 */  lwc1       $f0, 0x0($v0)

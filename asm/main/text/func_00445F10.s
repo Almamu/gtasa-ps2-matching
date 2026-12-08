@@ -17,7 +17,7 @@ glabel func_00445F10
     /* 3460A0 00445F20 2D888000 */  daddu      $s1, $a0, $zero
     /* 3460A4 00445F24 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 3460A8 00445F28 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 3460AC 00445F2C D4F20F0C */  jal        func_003FCB50
+    /* 3460AC 00445F2C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3460B0 00445F30 06650046 */   mov.s     $f20, $f12
     /* 3460B4 00445F34 6600023C */  lui        $v0, %hi(D_00660C80)
     /* 3460B8 00445F38 6500013C */  lui        $at, %hi(D_00651288)

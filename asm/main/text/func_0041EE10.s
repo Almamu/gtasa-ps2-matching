@@ -12,11 +12,11 @@ nonmatching func_0041EE10, 0x2C
 glabel func_0041EE10
     /* 31EF90 0041EE10 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 31EF94 0041EE14 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 31EF98 0041EE18 A4F20F0C */  jal        func_003FCA90
+    /* 31EF98 0041EE18 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31EF9C 0041EE1C 0C000424 */   addiu     $a0, $zero, 0xC
     /* 31EFA0 0041EE20 03004010 */  beqz       $v0, .L0041EE30
     /* 31EFA4 0041EE24 2D204000 */   daddu     $a0, $v0, $zero
-    /* 31EFA8 0041EE28 E07B100C */  jal        func_0041EF80
+    /* 31EFA8 0041EE28 E07B100C */  jal        __ct__21CTaskSimpleWaitForBusFv
     /* 31EFAC 0041EE2C 00000000 */   nop
   .L0041EE30:
     /* 31EFB0 0041EE30 0000BFDF */  ld         $ra, 0x0($sp)

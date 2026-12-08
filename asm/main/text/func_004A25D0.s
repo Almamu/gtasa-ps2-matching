@@ -156,7 +156,7 @@ glabel Update__13BreakObject_cFf
     /* 3A2978 004A27F8 040000C6 */  lwc1       $f0, 0x4($s0)
     /* 3A297C 004A27FC 1A080346 */  mula.s     $f1, $f3
     /* 3A2980 004A2800 1D000246 */  msub.s     $f0, $f0, $f2
-    /* 3A2984 004A2804 C2E30C0C */  jal        func_00338F08
+    /* 3A2984 004A2804 C2E30C0C */  jal        RwV3dNormalize
     /* 3A2988 004A2808 7800A0E7 */   swc1      $f0, 0x78($sp)
     /* 3A298C 004A280C 0800638E */  lw         $v1, 0x8($s3)
     /* 3A2990 004A2810 C0211100 */  sll        $a0, $s1, 7

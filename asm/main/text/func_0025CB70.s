@@ -27,8 +27,8 @@ glabel func_0025CB70
     /* 15CD28 0025CBA8 2DA08000 */   daddu     $s4, $a0, $zero
     /* 15CD2C 0025CBAC 7000033C */  lui        $v1, %hi(D_00701370)
     /* 15CD30 0025CBB0 70136324 */  addiu      $v1, $v1, %lo(D_00701370)
-    /* 15CD34 0025CBB4 7000023C */  lui        $v0, %hi(D_00701970)
-    /* 15CD38 0025CBB8 70194224 */  addiu      $v0, $v0, %lo(D_00701970)
+    /* 15CD34 0025CBB4 7000023C */  lui        $v0, %hi(gDummyMatrix)
+    /* 15CD38 0025CBB8 70194224 */  addiu      $v0, $v0, %lo(gDummyMatrix)
     /* 15CD3C 0025CBBC 00000000 */  nop
   .L0025CBC0:
     /* 15CD40 0025CBC0 30006324 */  addiu      $v1, $v1, 0x30
@@ -72,7 +72,7 @@ glabel func_0025CB70
     /* 15CDD0 0025CC50 0800C0C4 */  lwc1       $f0, 0x8($a2)
     /* 15CDD4 0025CC54 E000A0E7 */  swc1       $f0, 0xE0($sp)
     /* 15CDD8 0025CC58 1400858E */  lw         $a1, 0x14($s4)
-    /* 15CDDC 0025CC5C C440040C */  jal        func_00110310
+    /* 15CDDC 0025CC5C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 15CDE0 0025CC60 D800A627 */   addiu     $a2, $sp, 0xD8
     /* 15CDE4 0025CC64 E800A227 */  addiu      $v0, $sp, 0xE8
     /* 15CDE8 0025CC68 000040C4 */  lwc1       $f0, 0x0($v0)
@@ -123,7 +123,7 @@ glabel func_0025CB70
     /* 15CE84 0025CD04 1400028E */  lw         $v0, 0x14($s0)
     /* 15CE88 0025CD08 07004014 */  bnez       $v0, .L0025CD28
     /* 15CE8C 0025CD0C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 15CE90 0025CD10 6080090C */  jal        func_00260180
+    /* 15CE90 0025CD10 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 15CE94 0025CD14 00000000 */   nop
     /* 15CE98 0025CD18 1400058E */  lw         $a1, 0x14($s0)
     /* 15CE9C 0025CD1C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -172,7 +172,7 @@ glabel func_0025CB70
     /* 15CF40 0025CDC0 0800C0C4 */  lwc1       $f0, 0x8($a2)
     /* 15CF44 0025CDC4 C000A0E7 */  swc1       $f0, 0xC0($sp)
     /* 15CF48 0025CDC8 1400058E */  lw         $a1, 0x14($s0)
-    /* 15CF4C 0025CDCC C440040C */  jal        func_00110310
+    /* 15CF4C 0025CDCC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 15CF50 0025CDD0 B800A627 */   addiu     $a2, $sp, 0xB8
     /* 15CF54 0025CDD4 C800A227 */  addiu      $v0, $sp, 0xC8
     /* 15CF58 0025CDD8 000040C4 */  lwc1       $f0, 0x0($v0)
@@ -699,7 +699,7 @@ glabel func_0025CB70
     /* 15D734 0025D5B4 07004230 */  andi       $v0, $v0, 0x7
     /* 15D738 0025D5B8 03004514 */  bne        $v0, $a1, .L0025D5C8
     /* 15D73C 0025D5BC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 15D740 0025D5C0 7082070C */  jal        func_001E09C0
+    /* 15D740 0025D5C0 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* 15D744 0025D5C4 00000000 */   nop
   .L0025D5C8:
     /* 15D748 0025D5C8 07000010 */  b          .L0025D5E8

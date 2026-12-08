@@ -70,7 +70,7 @@ glabel func_003D68E0
     /* 2D6B38 003D69B8 7400258E */  lw         $a1, 0x74($s1)
     /* 2D6B3C 003D69BC 2D200002 */  daddu      $a0, $s0, $zero
     /* 2D6B40 003D69C0 01000624 */  addiu      $a2, $zero, 0x1
-    /* 2D6B44 003D69C4 44E40C0C */  jal        func_00339110
+    /* 2D6B44 003D69C4 44E40C0C */  jal        RwV3dTransformPoints
     /* 2D6B48 003D69C8 3000A727 */   addiu     $a3, $sp, 0x30
     /* 2D6B4C 003D69CC 7400238E */  lw         $v1, 0x74($s1)
     /* 2D6B50 003D69D0 01000224 */  addiu      $v0, $zero, 0x1

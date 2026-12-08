@@ -65,7 +65,7 @@ glabel func_002C2900
     /* 1C2B48 002C29C8 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1C2B4C 002C29CC 0A004486 */   lh        $a0, 0xA($s2)
     /* 1C2B50 002C29D0 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1C2B54 002C29D4 341E0F0C */  jal        func_003C78D0
+    /* 1C2B54 002C29D4 341E0F0C */  jal        FinishLoadClumpFile__11CFileLoaderFP8RwStreamUi
     /* 1C2B58 002C29D8 2D280002 */   daddu     $a1, $s0, $zero
     /* 1C2B5C 002C29DC FF005430 */  andi       $s4, $v0, 0xFF
     /* 1C2B60 002C29E0 05008012 */  beqz       $s4, .L002C29F8
@@ -129,7 +129,7 @@ glabel func_002C2900
     /* 1C2C3C 002C2ABC 01006334 */  ori        $v1, $v1, 0x1
     /* 1C2C40 002C2AC0 1B004014 */  bnez       $v0, .L002C2B30
     /* 1C2C44 002C2AC4 000023A2 */   sb        $v1, 0x0($s1)
-    /* 1C2C48 002C2AC8 4C060B0C */  jal        func_002C1930
+    /* 1C2C48 002C2AC8 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C2C4C 002C2ACC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1C2C50 002C2AD0 00002392 */  lbu        $v1, 0x0($s1)
     /* 1C2C54 002C2AD4 F8FF0224 */  addiu      $v0, $zero, -0x8

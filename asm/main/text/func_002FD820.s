@@ -245,7 +245,7 @@ glabel func_002FD820
     /* 1FDCE8 002FDB68 80181000 */  sll        $v1, $s0, 2
     /* 1FDCEC 002FDB6C 500F8227 */  addiu      $v0, $gp, %gp_rel(pHelis__5CHeli)
     /* 1FDCF0 002FDB70 21104300 */  addu       $v0, $v0, $v1
-    /* 1FDCF4 002FDB74 14F8090C */  jal        func_0027E050
+    /* 1FDCF4 002FDB74 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1FDCF8 002FDB78 0000448C */   lw        $a0, 0x0($v0)
     /* 1FDCFC 002FDB7C 80201000 */  sll        $a0, $s0, 2
     /* 1FDD00 002FDB80 500F8327 */  addiu      $v1, $gp, %gp_rel(pHelis__5CHeli)

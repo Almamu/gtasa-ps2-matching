@@ -89,7 +89,7 @@ glabel func_0044E780
     /* 34EA1C 0044E89C 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 34EA20 0044E8A0 000082E4 */  swc1       $f2, 0x0($a0)
     /* 34EA24 0044E8A4 040081E4 */  swc1       $f1, 0x4($a0)
-    /* 34EA28 0044E8A8 ECCA0A0C */  jal        func_002B2BB0
+    /* 34EA28 0044E8A8 ECCA0A0C */  jal        FindZCoorForPed__13CPedPlacementFP7CVector
     /* 34EA2C 0044E8AC 080080E4 */   swc1      $f0, 0x8($a0)
     /* 34EA30 0044E8B0 1400228E */  lw         $v0, 0x14($s1)
     /* 34EA34 0044E8B4 03004010 */  beqz       $v0, .L0044E8C4
@@ -118,7 +118,7 @@ glabel func_0044E780
     /* 34EA88 0044E908 49004010 */  beqz       $v0, .L0044EA30
     /* 34EA8C 0044E90C 2D204002 */   daddu     $a0, $s2, $zero
     /* 34EA90 0044E910 2D302002 */  daddu      $a2, $s1, $zero
-    /* 34EA94 0044E914 943A110C */  jal        func_0044EA50
+    /* 34EA94 0044E914 943A110C */  jal        CreateSubTask__23CTaskComplexUseSwatRopeCFiP4CPed
     /* 34EA98 0044E918 C8000524 */   addiu     $a1, $zero, 0xC8
     /* 34EA9C 0044E91C 44000010 */  b          .L0044EA30
     /* 34EAA0 0044E920 2D804000 */   daddu     $s0, $v0, $zero
@@ -189,7 +189,7 @@ glabel func_0044E780
     /* 34EB94 0044EA14 06004010 */  beqz       $v0, .L0044EA30
     /* 34EB98 0044EA18 2D204002 */   daddu     $a0, $s2, $zero
     /* 34EB9C 0044EA1C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 34EBA0 0044EA20 943A110C */  jal        func_0044EA50
+    /* 34EBA0 0044EA20 943A110C */  jal        CreateSubTask__23CTaskComplexUseSwatRopeCFiP4CPed
     /* 34EBA4 0044EA24 C8000524 */   addiu     $a1, $zero, 0xC8
     /* 34EBA8 0044EA28 2D804000 */  daddu      $s0, $v0, $zero
     /* 34EBAC 0044EA2C 00000000 */  nop

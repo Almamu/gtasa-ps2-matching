@@ -16,7 +16,7 @@ glabel func_0027DE40
     /* 17DFCC 0027DE4C 940980A3 */  sb         $zero, %gp_rel(bIncludeCarTyres__6CWorld)($gp)
     /* 17DFD0 0027DE50 980980A3 */  sb         $zero, %gp_rel(bIncludeBikers__6CWorld)($gp)
     /* 17DFD4 0027DE54 9C0980A3 */  sb         $zero, %gp_rel(D_0066BB8C)($gp)
-    /* 17DFD8 0027DE58 A00980A3 */  sb         $zero, %gp_rel(D_0066BB90)($gp)
+    /* 17DFD8 0027DE58 A00980A3 */  sb         $zero, %gp_rel(bProcessCutsceneOnly__6CWorld)($gp)
     /* 17DFDC 0027DE5C A40980A3 */  sb         $zero, %gp_rel(D_0066BB94)($gp)
     /* 17DFE0 0027DE60 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 17DFE4 0027DE64 7C6C1308 */  j          func_004DB1F0

@@ -42,7 +42,7 @@ glabel func_004A8440
     /* 3A8634 004A84B4 00000000 */  nop
     /* 3A8638 004A84B8 20008046 */  cvt.s.w    $f0, $f0
     /* 3A863C 004A84BC 02080046 */  mul.s      $f0, $f1, $f0
-    /* 3A8640 004A84C0 44E40C08 */  j          func_00339110
+    /* 3A8640 004A84C0 44E40C08 */  j          RwV3dTransformPoints
     /* 3A8644 004A84C4 0800A0E4 */   swc1      $f0, 0x8($a1)
 endlabel func_004A8440
     /* 3A8648 004A84C8 00000000 */  nop

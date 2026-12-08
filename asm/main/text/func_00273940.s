@@ -131,7 +131,7 @@ glabel func_00273940
   .L00273AF8:
     /* 173C78 00273AF8 6000A427 */  addiu      $a0, $sp, 0x60
     /* 173C7C 00273AFC 2D288000 */  daddu      $a1, $a0, $zero
-    /* 173C80 00273B00 44E40C0C */  jal        func_00339110
+    /* 173C80 00273B00 44E40C0C */  jal        RwV3dTransformPoints
     /* 173C84 00273B04 0D000624 */   addiu     $a2, $zero, 0xD
     /* 173C88 00273B08 6000A5C7 */  lwc1       $f5, 0x60($sp)
     /* 173C8C 00273B0C 4842023C */  lui        $v0, (0x42480000 >> 16)
@@ -167,7 +167,7 @@ glabel func_00273940
     /* 173D04 00273B84 2700063C */  lui        $a2, %hi(func_00273540)
     /* 173D08 00273B88 4000A427 */  addiu      $a0, $sp, 0x40
     /* 173D0C 00273B8C 03000524 */  addiu      $a1, $zero, 0x3
-    /* 173D10 00273B90 444D160C */  jal        func_00593510
+    /* 173D10 00273B90 444D160C */  jal        ScanWorld__10CWorldScanFP5RwV2diPFii_v
     /* 173D14 00273B94 4035C624 */   addiu     $a2, $a2, %lo(func_00273540)
     /* 173D18 00273B98 07000010 */  b          .L00273BB8
     /* 173D1C 00273B9C 00000000 */   nop
@@ -175,7 +175,7 @@ glabel func_00273940
     /* 173D20 00273BA0 2700063C */  lui        $a2, %hi(func_00273720)
     /* 173D24 00273BA4 4000A427 */  addiu      $a0, $sp, 0x40
     /* 173D28 00273BA8 03000524 */  addiu      $a1, $zero, 0x3
-    /* 173D2C 00273BAC 444D160C */  jal        func_00593510
+    /* 173D2C 00273BAC 444D160C */  jal        ScanWorld__10CWorldScanFP5RwV2diPFii_v
     /* 173D30 00273BB0 2037C624 */   addiu     $a2, $a2, %lo(func_00273720)
     /* 173D34 00273BB4 00000000 */  nop
   .L00273BB8:

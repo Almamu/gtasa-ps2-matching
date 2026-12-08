@@ -67,18 +67,18 @@ glabel func_004819A0
     /* 381BE8 00481A68 43008310 */  beq        $a0, $v1, .L00481B78
     /* 381BEC 00481A6C 00000000 */   nop
   .L00481A70:
-    /* 381BF0 00481A70 A4F20F0C */  jal        func_003FCA90
+    /* 381BF0 00481A70 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 381BF4 00481A74 28000424 */   addiu     $a0, $zero, 0x28
     /* 381BF8 00481A78 05004010 */  beqz       $v0, .L00481A90
     /* 381BFC 00481A7C 2D302002 */   daddu     $a2, $s1, $zero
     /* 381C00 00481A80 2D204000 */  daddu      $a0, $v0, $zero
     /* 381C04 00481A84 02000524 */  addiu      $a1, $zero, 0x2
-    /* 381C08 00481A88 CCD3110C */  jal        func_00474F30
+    /* 381C08 00481A88 CCD3110C */  jal        __ct__15CTaskSimpleDuckFUcUss
     /* 381C0C 00481A8C FFFF0724 */   addiu     $a3, $zero, -0x1
   .L00481A90:
     /* 381C10 00481A90 2D284000 */  daddu      $a1, $v0, $zero
     /* 381C14 00481A94 04000426 */  addiu      $a0, $s0, 0x4
-    /* 381C18 00481A98 8C7F110C */  jal        func_0045FE30
+    /* 381C18 00481A98 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 381C1C 00481A9C 01000624 */   addiu     $a2, $zero, 0x1
     /* 381C20 00481AA0 04000426 */  addiu      $a0, $s0, 0x4
     /* 381C24 00481AA4 C07F110C */  jal        GetTaskSecondary__12CTaskManagerCFi

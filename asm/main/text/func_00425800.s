@@ -14,7 +14,7 @@ glabel func_00425800
     /* 325984 00425804 1000BFFF */  sd         $ra, 0x10($sp)
     /* 325988 00425808 0000B07F */  sq         $s0, 0x0($sp)
     /* 32598C 0042580C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 325990 00425810 A4F20F0C */  jal        func_003FCA90
+    /* 325990 00425810 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 325994 00425814 28000424 */   addiu     $a0, $zero, 0x28
     /* 325998 00425818 13004010 */  beqz       $v0, .L00425868
     /* 32599C 0042581C 00000000 */   nop
@@ -33,7 +33,7 @@ glabel func_00425800
     /* 3259D0 00425850 7C170900 */  dsll32     $v0, $t1, 29
     /* 3259D4 00425854 FE170200 */  dsrl32     $v0, $v0, 31
     /* 3259D8 00425858 2B480300 */  sltu       $t1, $zero, $v1
-    /* 3259DC 0042585C 3469100C */  jal        func_0041A4D0
+    /* 3259DC 0042585C 3469100C */  jal        __ct__15CTaskComplexDieF11eWeaponType12AssocGroupId11AnimationIdffbbib
     /* 3259E0 00425860 2B580200 */   sltu      $t3, $zero, $v0
     /* 3259E4 00425864 00000000 */  nop
   .L00425868:

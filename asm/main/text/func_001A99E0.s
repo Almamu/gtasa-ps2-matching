@@ -23,7 +23,7 @@ glabel func_001A99E0
     /* A9B88 001A9A08 2D804000 */  daddu      $s0, $v0, $zero
     /* A9B8C 001A9A0C 68000012 */  beqz       $s0, .L001A9BB0
     /* A9B90 001A9A10 2D202002 */   daddu     $a0, $s1, $zero
-    /* A9B94 001A9A14 14F8090C */  jal        func_0027E050
+    /* A9B94 001A9A14 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* A9B98 001A9A18 00000000 */   nop
     /* A9B9C 001A9A1C 1C002592 */  lbu        $a1, 0x1C($s1)
     /* A9BA0 001A9A20 01000230 */  andi       $v0, $zero, 0x1
@@ -32,12 +32,12 @@ glabel func_001A99E0
     /* A9BAC 001A9A2C 7FFF0224 */  addiu      $v0, $zero, -0x81
     /* A9BB0 001A9A30 2410A200 */  and        $v0, $a1, $v0
     /* A9BB4 001A9A34 25104300 */  or         $v0, $v0, $v1
-    /* A9BB8 001A9A38 28AF0B0C */  jal        func_002EBCA0
+    /* A9BB8 001A9A38 28AF0B0C */  jal        ResolveReferences__7CEntityFv
     /* A9BBC 001A9A3C 1C0022A2 */   sb        $v0, 0x1C($s1)
     /* A9BC0 001A9A40 2D282002 */  daddu      $a1, $s1, $zero
     /* A9BC4 001A9A44 14C6060C */  jal        func_001B1850
     /* A9BC8 001A9A48 2D200002 */   daddu     $a0, $s0, $zero
-    /* A9BCC 001A9A4C E4F7090C */  jal        func_0027DF90
+    /* A9BCC 001A9A4C E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* A9BD0 001A9A50 2D200002 */   daddu     $a0, $s0, $zero
     /* A9BD4 001A9A54 36000392 */  lbu        $v1, 0x36($s0)
     /* A9BD8 001A9A58 07006330 */  andi       $v1, $v1, 0x7
@@ -130,7 +130,7 @@ glabel func_001A99E0
     /* A9D1C 001A9B9C 2D200002 */  daddu      $a0, $s0, $zero
     /* A9D20 001A9BA0 2410A200 */  and        $v0, $a1, $v0
     /* A9D24 001A9BA4 25104300 */  or         $v0, $v0, $v1
-    /* A9D28 001A9BA8 F030090C */  jal        func_0024C3C0
+    /* A9D28 001A9BA8 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* A9D2C 001A9BAC 430002A2 */   sb        $v0, 0x43($s0)
   .L001A9BB0:
     /* A9D30 001A9BB0 2000BFDF */  ld         $ra, 0x20($sp)

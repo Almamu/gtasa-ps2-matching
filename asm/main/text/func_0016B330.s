@@ -203,7 +203,7 @@ glabel func_0016B330
     /* 6B768 0016B5E8 4400A0AF */  sw         $zero, 0x44($sp)
     /* 6B76C 0016B5EC 4800A5E7 */  swc1       $f5, 0x48($sp)
     /* 6B770 0016B5F0 3400A2E7 */  swc1       $f2, 0x34($sp)
-    /* 6B774 0016B5F4 D031090C */  jal        func_0024C740
+    /* 6B774 0016B5F4 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6B778 0016B5F8 3000A0E7 */   swc1      $f0, 0x30($sp)
     /* 6B77C 0016B5FC 2000BFDF */  ld         $ra, 0x20($sp)
   .L0016B600:

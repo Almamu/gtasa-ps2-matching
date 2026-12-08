@@ -21,7 +21,7 @@ glabel func_00447AF0
     /* 347C90 00447B10 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 347C94 00447B14 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 347C98 00447B18 2000828C */  lw         $v0, 0x20($a0)
-    /* 347C9C 00447B1C 6C20110C */  jal        func_004481B0
+    /* 347C9C 00447B1C 6C20110C */  jal        ComputeRoute__24CTaskComplexWalkRoundCarFPC4CPed
     /* 347CA0 00447B20 000040AC */   sw        $zero, 0x0($v0)
     /* 347CA4 00447B24 2000228E */  lw         $v0, 0x20($s1)
     /* 347CA8 00447B28 0000428C */  lw         $v0, 0x0($v0)
@@ -179,7 +179,7 @@ glabel func_00447AF0
     /* 347ED8 00447D58 0F000010 */  b          .L00447D98
     /* 347EDC 00447D5C 00000000 */   nop
   .L00447D60:
-    /* 347EE0 00447D60 A4F20F0C */  jal        func_003FCA90
+    /* 347EE0 00447D60 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 347EE4 00447D64 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 347EE8 00447D68 0B004010 */  beqz       $v0, .L00447D98
     /* 347EEC 00447D6C 6500013C */   lui       $at, %hi(D_00651328)
@@ -191,7 +191,7 @@ glabel func_00447AF0
     /* 347F04 00447D84 2D380000 */  daddu      $a3, $zero, $zero
     /* 347F08 00447D88 01000824 */  addiu      $t0, $zero, 0x1
     /* 347F0C 00447D8C 2D480000 */  daddu      $t1, $zero, $zero
-    /* 347F10 00447D90 8447110C */  jal        func_00451E10
+    /* 347F10 00447D90 8447110C */  jal        __ct__28CTaskComplexFollowPointRouteFiRC11CPointRouteiffbbb
     /* 347F14 00447D94 2D500000 */   daddu     $t2, $zero, $zero
   .L00447D98:
     /* 347F18 00447D98 2F000010 */  b          .L00447E58
@@ -225,7 +225,7 @@ glabel func_00447AF0
     /* 347F80 00447E00 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 347F84 00447E04 06030046 */   mov.s     $f12, $f0
     /* 347F88 00447E08 06050046 */  mov.s      $f20, $f0
-    /* 347F8C 00447E0C A4F20F0C */  jal        func_003FCA90
+    /* 347F8C 00447E0C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 347F90 00447E10 18000424 */   addiu     $a0, $zero, 0x18
     /* 347F94 00447E14 2D804000 */  daddu      $s0, $v0, $zero
     /* 347F98 00447E18 0B000012 */  beqz       $s0, .L00447E48
@@ -236,7 +236,7 @@ glabel func_00447AF0
     /* 347FAC 00447E2C 2D200002 */  daddu      $a0, $s0, $zero
     /* 347FB0 00447E30 00688344 */  mtc1       $v1, $f13
     /* 347FB4 00447E34 00708244 */  mtc1       $v0, $f14
-    /* 347FB8 00447E38 C040110C */  jal        func_00450300
+    /* 347FB8 00447E38 C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 347FBC 00447E3C 06A30046 */   mov.s     $f12, $f20
     /* 347FC0 00447E40 2D804000 */  daddu      $s0, $v0, $zero
     /* 347FC4 00447E44 00000000 */  nop

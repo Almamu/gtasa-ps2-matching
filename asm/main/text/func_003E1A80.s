@@ -113,7 +113,7 @@ glabel func_003E1A80
     /* 2E1D80 003E1C00 64890F0C */  jal        __ct__12CEventDamageFP7CEntityUi11eWeaponType14ePedPieceTypesUcbb
     /* 2E1D84 003E1C04 2B580200 */   sltu      $t3, $zero, $v0
     /* 2E1D88 003E1C08 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2E1D8C 003E1C0C A49C060C */  jal        func_001A7290
+    /* 2E1D8C 003E1C0C A49C060C */  jal        MakeGroupRespondToPlayerTakingDamage__10CPlayerPedFRC12CEventDamage
     /* 2E1D90 003E1C10 5000A527 */   addiu     $a1, $sp, 0x50
     /* 2E1D94 003E1C14 5000A427 */  addiu      $a0, $sp, 0x50
     /* 2E1D98 003E1C18 C4890F0C */  jal        func_003E2710
@@ -181,7 +181,7 @@ glabel func_003E1A80
     /* 2E1E84 003E1D04 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 2E1E88 003E1D08 18188300 */  mult       $v1, $a0, $v1
     /* 2E1E8C 003E1D0C 21104300 */  addu       $v0, $v0, $v1
-    /* 2E1E90 003E1D10 743A120C */  jal        func_0048E9D0
+    /* 2E1E90 003E1D10 743A120C */  jal        IsMember__19CPedGroupMembershipCFPC4CPed
     /* 2E1E94 003E1D14 08004424 */   addiu     $a0, $v0, 0x8
   .L003E1D18:
     /* 2E1E98 003E1D18 4000BFDF */  ld         $ra, 0x40($sp)

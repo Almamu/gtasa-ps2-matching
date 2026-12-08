@@ -37,7 +37,7 @@ glabel func_004C0EF0
     /* 3C10D0 004C0F50 740040E4 */  swc1       $f0, 0x74($v0)
     /* 3C10D4 004C0F54 B804228E */  lw         $v0, 0x4B8($s1)
     /* 3C10D8 004C0F58 0400458C */  lw         $a1, 0x4($v0)
-    /* 3C10DC 004C0F5C 7404130C */  jal        func_004C11D0
+    /* 3C10DC 004C0F5C 7404130C */  jal        ConstructPedModel__8CClothesFUiR15CPedClothesDescPC15CPedClothesDescb
     /* 3C10E0 004C0F60 01000724 */   addiu     $a3, $zero, 0x1
     /* 3C10E4 004C0F64 E41A0F0C */  jal        func_003C6B90
     /* 3C10E8 004C0F68 00000000 */   nop

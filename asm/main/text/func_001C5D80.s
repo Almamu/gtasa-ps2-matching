@@ -32,7 +32,7 @@ glabel func_001C5D80
     /* C5F48 001C5DC8 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* C5F4C 001C5DCC 12016014 */  bnez       $v1, .L001C6218
     /* C5F50 001C5DD0 2D200002 */   daddu     $a0, $s0, $zero
-    /* C5F54 001C5DD4 90A3050C */  jal        func_00168E40
+    /* C5F54 001C5DD4 90A3050C */  jal        CanBeDeleted__8CVehicleCFv
     /* C5F58 001C5DD8 00000000 */   nop
     /* C5F5C 001C5DDC 0E014010 */  beqz       $v0, .L001C6218
     /* C5F60 001C5DE0 2D200002 */   daddu     $a0, $s0, $zero
@@ -49,7 +49,7 @@ glabel func_001C5D80
     /* C5F8C 001C5E0C 1800048E */   lw        $a0, 0x18($s0)
     /* C5F90 001C5E10 0D004014 */  bnez       $v0, .L001C5E48
     /* C5F94 001C5E14 2D200002 */   daddu     $a0, $s0, $zero
-    /* C5F98 001C5E18 14F8090C */  jal        func_0027E050
+    /* C5F98 001C5E18 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* C5F9C 001C5E1C 00000000 */   nop
     /* C5FA0 001C5E20 07000012 */  beqz       $s0, .L001C5E40
     /* C5FA4 001C5E24 00000000 */   nop
@@ -99,7 +99,7 @@ glabel func_001C5D80
     /* C603C 001C5EBC 01080046 */  sub.s      $f0, $f1, $f0
     /* C6040 001C5EC0 1C000046 */  madd.s     $f0, $f0, $f0
     /* C6044 001C5EC4 04050046 */  c1         0x504
-    /* C6048 001C5EC8 40C5080C */  jal        func_00231500
+    /* C6048 001C5EC8 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* C604C 001C5ECC 2D200002 */   daddu     $a0, $s0, $zero
     /* C6050 001C5ED0 3B004014 */  bnez       $v0, .L001C5FC0
     /* C6054 001C5ED4 7000013C */   lui       $at, %hi(D_006FE689)
@@ -126,9 +126,9 @@ glabel func_001C5D80
     /* C60A8 001C5F28 00006390 */  lbu        $v1, 0x0($v1)
     /* C60AC 001C5F2C 24006014 */  bnez       $v1, .L001C5FC0
     /* C60B0 001C5F30 00000000 */   nop
-    /* C60B4 001C5F34 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* C60B4 001C5F34 7000043C */  lui        $a0, %hi(TheCamera)
     /* C60B8 001C5F38 F46B080C */  jal        GetLookDirection__7CCameraFv
-    /* C60BC 001C5F3C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* C60BC 001C5F3C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* C60C0 001C5F40 1F004010 */  beqz       $v0, .L001C5FC0
     /* C60C4 001C5F44 00000000 */   nop
     /* C60C8 001C5F48 AC040492 */  lbu        $a0, 0x4AC($s0)
@@ -228,7 +228,7 @@ glabel func_001C5D80
     /* C6228 001C60A8 17000010 */  b          .L001C6108
     /* C622C 001C60AC B80003A2 */   sb        $v1, 0xB8($s0)
   .L001C60B0:
-    /* C6230 001C60B0 40C5080C */  jal        func_00231500
+    /* C6230 001C60B0 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* C6234 001C60B4 2D200002 */   daddu     $a0, $s0, $zero
     /* C6238 001C60B8 09004010 */  beqz       $v0, .L001C60E0
     /* C623C 001C60BC 00000000 */   nop
@@ -241,7 +241,7 @@ glabel func_001C5D80
     /* C6258 001C60D8 320403A2 */   sb        $v1, 0x432($s0)
     /* C625C 001C60DC 00000000 */  nop
   .L001C60E0:
-    /* C6260 001C60E0 14F8090C */  jal        func_0027E050
+    /* C6260 001C60E0 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* C6264 001C60E4 2D200002 */   daddu     $a0, $s0, $zero
     /* C6268 001C60E8 07000012 */  beqz       $s0, .L001C6108
     /* C626C 001C60EC 00000000 */   nop
@@ -277,7 +277,7 @@ glabel func_001C5D80
     /* C62D8 001C6158 34080046 */  c.lt.s     $f1, $f0
     /* C62DC 001C615C 0C000045 */  bc1f       .L001C6190
     /* C62E0 001C6160 2D200002 */   daddu     $a0, $s0, $zero
-    /* C62E4 001C6164 14F8090C */  jal        func_0027E050
+    /* C62E4 001C6164 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* C62E8 001C6168 00000000 */   nop
     /* C62EC 001C616C 06000012 */  beqz       $s0, .L001C6188
     /* C62F0 001C6170 00000000 */   nop
@@ -311,7 +311,7 @@ glabel func_001C5D80
     /* C6350 001C61D0 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* C6354 001C61D4 10006010 */  beqz       $v1, .L001C6218
     /* C6358 001C61D8 2D200002 */   daddu     $a0, $s0, $zero
-    /* C635C 001C61DC 14F8090C */  jal        func_0027E050
+    /* C635C 001C61DC 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* C6360 001C61E0 00000000 */   nop
     /* C6364 001C61E4 06000012 */  beqz       $s0, .L001C6200
     /* C6368 001C61E8 00000000 */   nop
@@ -364,7 +364,7 @@ glabel func_001C5D80
     /* C6418 001C6298 2B086400 */   sltu      $at, $v1, $a0
     /* C641C 001C629C 58002010 */  beqz       $at, .L001C6400
     /* C6420 001C62A0 2D200002 */   daddu     $a0, $s0, $zero
-    /* C6424 001C62A4 40C5080C */  jal        func_00231500
+    /* C6424 001C62A4 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* C6428 001C62A8 00000000 */   nop
     /* C642C 001C62AC 54004014 */  bnez       $v0, .L001C6400
     /* C6430 001C62B0 00000000 */   nop
@@ -412,7 +412,7 @@ glabel func_001C5D80
     /* C64D0 001C6350 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* C64D4 001C6354 2A006014 */  bnez       $v1, .L001C6400
     /* C64D8 001C6358 2D200002 */   daddu     $a0, $s0, $zero
-    /* C64DC 001C635C 90A3050C */  jal        func_00168E40
+    /* C64DC 001C635C 90A3050C */  jal        CanBeDeleted__8CVehicleCFv
     /* C64E0 001C6360 00000000 */   nop
     /* C64E4 001C6364 26004010 */  beqz       $v0, .L001C6400
     /* C64E8 001C6368 2D200002 */   daddu     $a0, $s0, $zero
@@ -420,7 +420,7 @@ glabel func_001C5D80
     /* C64F0 001C6370 01000524 */   addiu     $a1, $zero, 0x1
     /* C64F4 001C6374 22004014 */  bnez       $v0, .L001C6400
     /* C64F8 001C6378 2D200002 */   daddu     $a0, $s0, $zero
-    /* C64FC 001C637C E404080C */  jal        func_00201390
+    /* C64FC 001C637C E404080C */  jal        ShouldCarStopForBridge__14CTrafficLightsFP8CVehicle
     /* C6500 001C6380 00000000 */   nop
     /* C6504 001C6384 1E004014 */  bnez       $v0, .L001C6400
     /* C6508 001C6388 00000000 */   nop
@@ -443,7 +443,7 @@ glabel func_001C5D80
     /* C6544 001C63C4 5800A0E7 */   swc1      $f0, 0x58($sp)
     /* C6548 001C63C8 0D004014 */  bnez       $v0, .L001C6400
     /* C654C 001C63CC 2D200002 */   daddu     $a0, $s0, $zero
-    /* C6550 001C63D0 14F8090C */  jal        func_0027E050
+    /* C6550 001C63D0 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* C6554 001C63D4 00000000 */   nop
     /* C6558 001C63D8 07000012 */  beqz       $s0, .L001C63F8
     /* C655C 001C63DC 00000000 */   nop
@@ -476,7 +476,7 @@ glabel func_001C5D80
     /* C65C0 001C6440 2B086400 */  sltu       $at, $v1, $a0
     /* C65C4 001C6444 42002010 */  beqz       $at, .L001C6550
     /* C65C8 001C6448 00000000 */   nop
-    /* C65CC 001C644C 40C5080C */  jal        func_00231500
+    /* C65CC 001C644C 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* C65D0 001C6450 2D200002 */   daddu     $a0, $s0, $zero
     /* C65D4 001C6454 3E004014 */  bnez       $v0, .L001C6550
     /* C65D8 001C6458 00000000 */   nop
@@ -533,7 +533,7 @@ glabel func_001C5D80
     /* C6694 001C6514 5800A0E7 */   swc1      $f0, 0x58($sp)
     /* C6698 001C6518 0D004014 */  bnez       $v0, .L001C6550
     /* C669C 001C651C 2D200002 */   daddu     $a0, $s0, $zero
-    /* C66A0 001C6520 14F8090C */  jal        func_0027E050
+    /* C66A0 001C6520 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* C66A4 001C6524 00000000 */   nop
     /* C66A8 001C6528 07000012 */  beqz       $s0, .L001C6548
     /* C66AC 001C652C 00000000 */   nop

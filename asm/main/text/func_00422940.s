@@ -17,16 +17,16 @@ glabel func_00422940
     /* 322AD0 00422950 2D888000 */  daddu      $s1, $a0, $zero
     /* 322AD4 00422954 0C002012 */  beqz       $s1, .L00422988
     /* 322AD8 00422958 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 322ADC 0042295C 6600023C */  lui        $v0, %hi(D_0065F1A0)
+    /* 322ADC 0042295C 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexUseMobilePhone)
     /* 322AE0 00422960 2D280000 */  daddu      $a1, $zero, $zero
-    /* 322AE4 00422964 A0F14224 */  addiu      $v0, $v0, %lo(D_0065F1A0)
-    /* 322AE8 00422968 E0F20F0C */  jal        func_003FCB80
+    /* 322AE4 00422964 A0F14224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexUseMobilePhone)
+    /* 322AE8 00422968 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 322AEC 0042296C 000022AE */   sw        $v0, 0x0($s1)
     /* 322AF0 00422970 3C141000 */  dsll32     $v0, $s0, 16
     /* 322AF4 00422974 3F140200 */  dsra32     $v0, $v0, 16
     /* 322AF8 00422978 04004018 */  blez       $v0, .L0042298C
     /* 322AFC 0042297C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 322B00 00422980 A8F20F0C */  jal        func_003FCAA0
+    /* 322B00 00422980 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 322B04 00422984 2D202002 */   daddu     $a0, $s1, $zero
   .L00422988:
     /* 322B08 00422988 2D102002 */  daddu      $v0, $s1, $zero

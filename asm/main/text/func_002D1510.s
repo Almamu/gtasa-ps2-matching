@@ -31,7 +31,7 @@ glabel func_002D1510
   .L002D1558:
     /* 1D16D8 002D1558 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D16DC 002D155C DC0D838F */  lw         $v1, %gp_rel(TimeOfFrenzyStart__7CDarkel)($gp)
-    /* 1D16E0 002D1560 F00D8293 */  lbu        $v0, %gp_rel(D_0066BFE0)($gp)
+    /* 1D16E0 002D1560 F00D8293 */  lbu        $v0, %gp_rel(bStandardSoundAndMessages__7CDarkel)($gp)
     /* 1D16E4 002D1564 0E004010 */  beqz       $v0, .L002D15A0
     /* 1D16E8 002D1568 23188300 */   subu      $v1, $a0, $v1
     /* 1D16EC 002D156C B80B622C */  sltiu      $v0, $v1, 0xBB8
@@ -39,7 +39,7 @@ glabel func_002D1510
     /* 1D16F4 002D1574 F82A612C */   sltiu     $at, $v1, 0x2AF8
     /* 1D16F8 002D1578 11002010 */  beqz       $at, .L002D15C0
     /* 1D16FC 002D157C 00000000 */   nop
-    /* 1D1700 002D1580 EC0D848F */  lw         $a0, %gp_rel(D_0066BFDC)($gp)
+    /* 1D1700 002D1580 EC0D848F */  lw         $a0, %gp_rel(pStartMessage__7CDarkel)($gp)
     /* 1D1704 002D1584 0E008010 */  beqz       $a0, .L002D15C0
     /* 1D1708 002D1588 B80B0524 */   addiu     $a1, $zero, 0xBB8
     /* 1D170C 002D158C 342F060C */  jal        func_0018BCD0
@@ -51,7 +51,7 @@ glabel func_002D1510
     /* 1D1720 002D15A0 401F612C */  sltiu      $at, $v1, 0x1F40
     /* 1D1724 002D15A4 06002010 */  beqz       $at, .L002D15C0
     /* 1D1728 002D15A8 00000000 */   nop
-    /* 1D172C 002D15AC EC0D848F */  lw         $a0, %gp_rel(D_0066BFDC)($gp)
+    /* 1D172C 002D15AC EC0D848F */  lw         $a0, %gp_rel(pStartMessage__7CDarkel)($gp)
     /* 1D1730 002D15B0 03008010 */  beqz       $a0, .L002D15C0
     /* 1D1734 002D15B4 B80B0524 */   addiu     $a1, $zero, 0xBB8
     /* 1D1738 002D15B8 342F060C */  jal        func_0018BCD0
@@ -128,7 +128,7 @@ glabel func_002D1510
     /* 1D1850 002D16D0 00A50046 */  add.s      $f20, $f20, $f0
     /* 1D1854 002D16D4 00000000 */  nop
   .L002D16D8:
-    /* 1D1858 002D16D8 D40D898F */  lw         $t1, %gp_rel(D_0066BFC4)($gp)
+    /* 1D1858 002D16D8 D40D898F */  lw         $t1, %gp_rel(TimeLimit__7CDarkel)($gp)
     /* 1D185C 002D16DC 2E002005 */  bltz       $t1, .L002D1798
     /* 1D1860 002D16E0 00000000 */   nop
     /* 1D1864 002D16E4 2409888F */  lw         $t0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -160,7 +160,7 @@ glabel func_002D1510
     /* 1D18CC 002D174C 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1D18D0 002D1750 6A00053C */  lui        $a1, %hi(D_0069FE20)
     /* 1D18D4 002D1754 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 1D18D8 002D1758 34950A0C */  jal        func_002A54D0
+    /* 1D18D8 002D1758 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1D18DC 002D175C 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 1D18E0 002D1760 A10F012E */  sltiu      $at, $s0, 0xFA1
     /* 1D18E4 002D1764 06002010 */  beqz       $at, .L002D1780
@@ -178,7 +178,7 @@ glabel func_002D1510
     /* 1D1910 002D1790 C49B0A0C */  jal        PrintString__5CFontFffPc
     /* 1D1914 002D1794 46AB0046 */   mov.s     $f13, $f21
   .L002D1798:
-    /* 1D1918 002D1798 D00D868F */  lw         $a2, %gp_rel(D_0066BFC0)($gp)
+    /* 1D1918 002D1798 D00D868F */  lw         $a2, %gp_rel(KillsNeeded__7CDarkel)($gp)
     /* 1D191C 002D179C 2A08C000 */  slt        $at, $a2, $zero
     /* 1D1920 002D17A0 02002010 */  beqz       $at, .L002D17AC
     /* 1D1924 002D17A4 00000000 */   nop
@@ -191,7 +191,7 @@ glabel func_002D1510
     /* 1D193C 002D17BC 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1D1940 002D17C0 6A00053C */  lui        $a1, %hi(D_0069FE20)
     /* 1D1944 002D17C4 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 1D1948 002D17C8 34950A0C */  jal        func_002A54D0
+    /* 1D1948 002D17C8 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1D194C 002D17CC 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 1D1950 002D17D0 1844023C */  lui        $v0, (0x44180000 >> 16)
     /* 1D1954 002D17D4 6A00043C */  lui        $a0, %hi(D_0069FE20)
@@ -202,7 +202,7 @@ glabel func_002D1510
     /* 1D1968 002D17E8 11000010 */  b          .L002D1830
     /* 1D196C 002D17EC 00000000 */   nop
   .L002D17F0:
-    /* 1D1970 002D17F0 F00D8393 */  lbu        $v1, %gp_rel(D_0066BFE0)($gp)
+    /* 1D1970 002D17F0 F00D8393 */  lbu        $v1, %gp_rel(bStandardSoundAndMessages__7CDarkel)($gp)
     /* 1D1974 002D17F4 0E006010 */  beqz       $v1, .L002D1830
     /* 1D1978 002D17F8 00000000 */   nop
     /* 1D197C 002D17FC 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

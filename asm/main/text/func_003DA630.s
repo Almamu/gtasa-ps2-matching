@@ -52,7 +52,7 @@ glabel func_003DA630
     /* 2DA84C 003DA6CC 2D480000 */  daddu      $t1, $zero, $zero
     /* 2DA850 003DA6D0 2D50A000 */  daddu      $t2, $a1, $zero
     /* 2DA854 003DA6D4 2D580000 */  daddu      $t3, $zero, $zero
-    /* 2DA858 003DA6D8 E0110A0C */  jal        func_00284780
+    /* 2DA858 003DA6D8 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 2DA85C 003DA6DC 0800A0FF */   sd        $zero, 0x8($sp)
     /* 2DA860 003DA6E0 39000010 */  b          .L003DA7C8
     /* 2DA864 003DA6E4 2D800000 */   daddu     $s0, $zero, $zero

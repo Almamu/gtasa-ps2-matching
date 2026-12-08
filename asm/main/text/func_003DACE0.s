@@ -25,9 +25,9 @@ glabel func_003DACE0
     /* 2DAE90 003DAD10 2D80A000 */  daddu      $s0, $a1, $zero
     /* 2DAE94 003DAD14 E08B0C0C */  jal        func_00322F80
     /* 2DAE98 003DAD18 0000B4E7 */   swc1      $f20, 0x0($sp)
-    /* 2DAE9C 003DAD1C 6600023C */  lui        $v0, %hi(D_0065D750)
+    /* 2DAE9C 003DAD1C 6600023C */  lui        $v0, %hi(__vt__4CBmx)
     /* 2DAEA0 003DAD20 80181000 */  sll        $v1, $s0, 2
-    /* 2DAEA4 003DAD24 50D74224 */  addiu      $v0, $v0, %lo(D_0065D750)
+    /* 2DAEA4 003DAD24 50D74224 */  addiu      $v0, $v0, %lo(__vt__4CBmx)
     /* 2DAEA8 003DAD28 0000A2AE */  sw         $v0, 0x0($s5)
     /* 2DAEAC 003DAD2C 7B00023C */  lui        $v0, %hi(ms_modelInfoPtrs__10CModelInfo)
     /* 2DAEB0 003DAD30 80884224 */  addiu      $v0, $v0, %lo(ms_modelInfoPtrs__10CModelInfo)

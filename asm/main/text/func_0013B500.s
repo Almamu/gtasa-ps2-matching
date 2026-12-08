@@ -67,12 +67,12 @@ glabel func_0013B500
     /* 3B750 0013B5D0 00000000 */   nop
     /* 3B754 0013B5D4 2D204000 */  daddu      $a0, $v0, $zero
     /* 3B758 0013B5D8 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 3B75C 0013B5DC 2CB60F0C */  jal        func_003ED8B0
+    /* 3B75C 0013B5DC 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3B760 0013B5E0 2D300000 */   daddu     $a2, $zero, $zero
     /* 3B764 0013B5E4 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 3B768 0013B5E8 16000524 */  addiu      $a1, $zero, 0x16
     /* 3B76C 0013B5EC 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
-    /* 3B770 0013B5F0 4410120C */  jal        func_00484110
+    /* 3B770 0013B5F0 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 3B774 0013B5F4 2D300002 */   daddu     $a2, $s0, $zero
     /* 3B778 0013B5F8 4040023C */  lui        $v0, (0x40400000 >> 16)
     /* 3B77C 0013B5FC 2D200000 */  daddu      $a0, $zero, $zero

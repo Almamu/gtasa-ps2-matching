@@ -25,7 +25,7 @@ glabel func_0028CE20
     /* 18CFD0 0028CE50 3400828C */  lw         $v0, 0x34($a0)
     /* 18CFD4 0028CE54 04004014 */  bnez       $v0, .L0028CE68
     /* 18CFD8 0028CE58 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 18CFDC 0028CE5C 18320A0C */  jal        func_0028C860
+    /* 18CFDC 0028CE5C 18320A0C */  jal        CreateHitColModelSkinned__13CPedModelInfoFP7RpClump
     /* 18CFE0 0028CE60 00000000 */   nop
     /* 18CFE4 0028CE64 00000000 */  nop
   .L0028CE68:
@@ -49,7 +49,7 @@ glabel func_0028CE20
     /* 18D028 0028CEA8 140040C6 */  lwc1       $f0, 0x14($s2)
     /* 18D02C 0028CEAC 0000C0E7 */  swc1       $f0, 0x0($fp)
     /* 18D030 0028CEB0 0400458E */  lw         $a1, 0x4($s2)
-    /* 18D034 0028CEB4 86790E0C */  jal        func_0039E618
+    /* 18D034 0028CEB4 86790E0C */  jal        RpHAnimIDGetIndex
     /* 18D038 0028CEB8 2D208002 */   daddu     $a0, $s4, $zero
     /* 18D03C 0028CEBC 80810200 */  sll        $s0, $v0, 6
     /* 18D040 0028CEC0 84790E0C */  jal        func_0039E610
@@ -57,7 +57,7 @@ glabel func_0028CE20
     /* 18D048 0028CEC8 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 18D04C 0028CECC 21385000 */  addu       $a3, $v0, $s0
     /* 18D050 0028CED0 2D288000 */  daddu      $a1, $a0, $zero
-    /* 18D054 0028CED4 44E40C0C */  jal        func_00339110
+    /* 18D054 0028CED4 44E40C0C */  jal        RwV3dTransformPoints
     /* 18D058 0028CED8 01000624 */   addiu     $a2, $zero, 0x1
     /* 18D05C 0028CEDC 0800A38E */  lw         $v1, 0x8($s5)
     /* 18D060 0028CEE0 01007326 */  addiu      $s3, $s3, 0x1
@@ -76,7 +76,7 @@ glabel func_0028CE20
     /* 18D094 0028CF14 2D208002 */  daddu      $a0, $s4, $zero
     /* 18D098 0028CF18 0000E0AE */  sw         $zero, 0x0($s7)
     /* 18D09C 0028CF1C 03000524 */  addiu      $a1, $zero, 0x3
-    /* 18D0A0 0028CF20 86790E0C */  jal        func_0039E618
+    /* 18D0A0 0028CF20 86790E0C */  jal        RpHAnimIDGetIndex
     /* 18D0A4 0028CF24 0000C0AF */   sw        $zero, 0x0($fp)
     /* 18D0A8 0028CF28 2D208002 */  daddu      $a0, $s4, $zero
     /* 18D0AC 0028CF2C 84790E0C */  jal        func_0039E610
@@ -85,7 +85,7 @@ glabel func_0028CE20
     /* 18D0B8 0028CF38 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 18D0BC 0028CF3C 21384300 */  addu       $a3, $v0, $v1
     /* 18D0C0 0028CF40 2D288000 */  daddu      $a1, $a0, $zero
-    /* 18D0C4 0028CF44 44E40C0C */  jal        func_00339110
+    /* 18D0C4 0028CF44 44E40C0C */  jal        RwV3dTransformPoints
     /* 18D0C8 0028CF48 01000624 */   addiu     $a2, $zero, 0x1
     /* 18D0CC 0028CF4C 3400C38E */  lw         $v1, 0x34($s6)
     /* 18D0D0 0028CF50 C03F023C */  lui        $v0, (0x3FC00000 >> 16)

@@ -10,7 +10,7 @@
 nonmatching func_004A3460, 0x14
 
 glabel func_004A3460
-    /* 3A35E0 004A3460 AC13838F */  lw         $v1, %gp_rel(D_0066C59C)($gp)
+    /* 3A35E0 004A3460 AC13838F */  lw         $v1, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 3A35E4 004A3464 2D108000 */  daddu      $v0, $a0, $zero
     /* 3A35E8 004A3468 21188300 */  addu       $v1, $a0, $v1
     /* 3A35EC 004A346C 0800E003 */  jr         $ra

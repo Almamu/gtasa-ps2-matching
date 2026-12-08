@@ -14,12 +14,12 @@ dlabel __vt__19CEventVehicleDamage
     /* 55DD20 0065DBA0 10F31300 */ .word func_0013F310
     /* 55DD24 0065DBA4 20F31300 */ .word func_0013F320
     /* 55DD28 0065DBA8 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55DD2C 0065DBAC D0A63E00 */ .word func_003EA6D0
+    /* 55DD2C 0065DBAC D0A63E00 */ .word AffectsPed__19CEventVehicleDamageCFP4CPed
     /* 55DD30 0065DBB0 A0F31300 */ .word func_0013F3A0
     /* 55DD34 0065DBB4 B0F31300 */ .word func_0013F3B0
     /* 55DD38 0065DBB8 C0F31300 */ .word func_0013F3C0
     /* 55DD3C 0065DBBC 90F31300 */ .word func_0013F390
-    /* 55DD40 0065DBC0 90A73E00 */ .word func_003EA790
+    /* 55DD40 0065DBC0 90A73E00 */ .word GetSourceEntity__19CEventVehicleDamageCFv
     /* 55DD44 0065DBC4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
     /* 55DD48 0065DBC8 30F31300 */ .word func_0013F330
     /* 55DD4C 0065DBCC 20F41300 */ .word func_0013F420

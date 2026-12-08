@@ -64,7 +64,7 @@ glabel func_00308D70
     /* 208FA8 00308E28 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 208FAC 00308E2C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 208FB0 00308E30 ECFE070C */  jal        func_001FFBB0
-    /* 208FB4 00308E34 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 208FB4 00308E34 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 208FB8 00308E38 2D904000 */  daddu      $s2, $v0, $zero
     /* 208FBC 00308E3C 0AFA6226 */  addiu      $v0, $s3, -0x5F6
     /* 208FC0 00308E40 0C00412C */  sltiu      $at, $v0, 0xC

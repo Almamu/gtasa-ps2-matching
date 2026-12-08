@@ -36,13 +36,13 @@ glabel func_00436D90
     /* 336F68 00436DE8 D027A524 */   addiu     $a1, $a1, %lo(DefaultAnimCB__20CDefaultAnimCallbackFP21CAnimBlendAssociationPv)
   .L00436DEC:
     /* 336F6C 00436DEC 2D202002 */  daddu      $a0, $s1, $zero
-    /* 336F70 00436DF0 B8F20F0C */  jal        func_003FCAE0
+    /* 336F70 00436DF0 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 336F74 00436DF4 2D280000 */   daddu     $a1, $zero, $zero
     /* 336F78 00436DF8 3C141000 */  dsll32     $v0, $s0, 16
     /* 336F7C 00436DFC 3F140200 */  dsra32     $v0, $v0, 16
     /* 336F80 00436E00 04004018 */  blez       $v0, .L00436E14
     /* 336F84 00436E04 2D102002 */   daddu     $v0, $s1, $zero
-    /* 336F88 00436E08 A8F20F0C */  jal        func_003FCAA0
+    /* 336F88 00436E08 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 336F8C 00436E0C 2D202002 */   daddu     $a0, $s1, $zero
   .L00436E10:
     /* 336F90 00436E10 2D102002 */  daddu      $v0, $s1, $zero

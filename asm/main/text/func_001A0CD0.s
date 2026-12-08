@@ -145,11 +145,11 @@ glabel func_001A0CD0
     /* A102C 001A0EAC 00000000 */   nop
     /* A1030 001A0EB0 B404248E */  lw         $a0, 0x4B4($s1)
     /* A1034 001A0EB4 2D984000 */  daddu      $s3, $v0, $zero
-    /* A1038 001A0EB8 2C05120C */  jal        func_004814B0
+    /* A1038 001A0EB8 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* A103C 001A0EBC 2D900000 */   daddu     $s2, $zero, $zero
     /* A1040 001A0EC0 04004010 */  beqz       $v0, .L001A0ED4
     /* A1044 001A0EC4 00000000 */   nop
-    /* A1048 001A0EC8 2C05120C */  jal        func_004814B0
+    /* A1048 001A0EC8 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* A104C 001A0ECC B404248E */   lw        $a0, 0x4B4($s1)
     /* A1050 001A0ED0 2C00528C */  lw         $s2, 0x2C($v0)
   .L001A0ED4:
@@ -201,14 +201,14 @@ glabel func_001A0CD0
     /* A1100 001A0F80 34000146 */  c.lt.s     $f0, $f1
     /* A1104 001A0F84 05000145 */  bc1t       .L001A0F9C
     /* A1108 001A0F88 B0032426 */   addiu     $a0, $s1, 0x3B0
-    /* A110C 001A0F8C D091150C */  jal        func_00564740
+    /* A110C 001A0F8C D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* A1110 001A0F90 96000524 */   addiu     $a1, $zero, 0x96
     /* A1114 001A0F94 18000010 */  b          .L001A0FF8
     /* A1118 001A0F98 58072482 */   lb        $a0, 0x758($s1)
   .L001A0F9C:
     /* A111C 001A0F9C B0032426 */  addiu      $a0, $s1, 0x3B0
   .L001A0FA0:
-    /* A1120 001A0FA0 D091150C */  jal        func_00564740
+    /* A1120 001A0FA0 D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* A1124 001A0FA4 97000524 */   addiu     $a1, $zero, 0x97
     /* A1128 001A0FA8 12000010 */  b          .L001A0FF4
     /* A112C 001A0FAC 00000000 */   nop
@@ -249,7 +249,7 @@ glabel func_001A0CD0
     /* A11AC 001A102C 01004230 */  andi       $v0, $v0, 0x1
     /* A11B0 001A1030 03004014 */  bnez       $v0, .L001A1040
     /* A11B4 001A1034 00000000 */   nop
-    /* A11B8 001A1038 9C05120C */  jal        func_00481670
+    /* A11B8 001A1038 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* A11BC 001A103C B404248E */   lw        $a0, 0x4B4($s1)
   .L001A1040:
     /* A11C0 001A1040 5C07228E */  lw         $v0, 0x75C($s1)
@@ -272,7 +272,7 @@ glabel func_001A0CD0
     /* A1204 001A1084 80100200 */  sll        $v0, $v0, 2
     /* A1208 001A1088 21102202 */  addu       $v0, $s1, $v0
     /* A120C 001A108C E005528C */  lw         $s2, 0x5E0($v0)
-    /* A1210 001A1090 6868060C */  jal        func_0019A1A0
+    /* A1210 001A1090 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* A1214 001A1094 2D202002 */   daddu     $a0, $s1, $zero
     /* A1218 001A1098 2D204002 */  daddu      $a0, $s2, $zero
     /* A121C 001A109C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -716,14 +716,14 @@ glabel func_001A0CD0
     /* A1884 001A1704 37000224 */  addiu      $v0, $zero, 0x37
     /* A1888 001A1708 05006214 */  bne        $v1, $v0, .L001A1720
     /* A188C 001A170C 36000224 */   addiu     $v0, $zero, 0x36
-    /* A1890 001A1710 C08F060C */  jal        func_001A3F00
+    /* A1890 001A1710 C08F060C */  jal        ClearWeaponTarget__10CPlayerPedFv
     /* A1894 001A1714 2D202002 */   daddu     $a0, $s1, $zero
     /* A1898 001A1718 8B020010 */  b          .L001A2148
     /* A189C 001A171C 5000BFDF */   ld        $ra, 0x50($sp)
   .L001A1720:
     /* A18A0 001A1720 05006214 */  bne        $v1, $v0, .L001A1738
     /* A18A4 001A1724 2D202002 */   daddu     $a0, $s1, $zero
-    /* A18A8 001A1728 C08F060C */  jal        func_001A3F00
+    /* A18A8 001A1728 C08F060C */  jal        ClearWeaponTarget__10CPlayerPedFv
     /* A18AC 001A172C 00000000 */   nop
     /* A18B0 001A1730 84020010 */  b          .L001A2144
     /* A18B4 001A1734 00000000 */   nop
@@ -735,14 +735,14 @@ glabel func_001A0CD0
     /* A18C8 001A1748 31004010 */  beqz       $v0, .L001A1810
     /* A18CC 001A174C 00000000 */   nop
     /* A18D0 001A1750 58072382 */  lb         $v1, 0x758($s1)
-    /* A18D4 001A1754 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* A18D4 001A1754 7000043C */  lui        $a0, %hi(TheCamera)
     /* A18D8 001A1758 C0100300 */  sll        $v0, $v1, 3
     /* A18DC 001A175C 23104300 */  subu       $v0, $v0, $v1
     /* A18E0 001A1760 80100200 */  sll        $v0, $v0, 2
     /* A18E4 001A1764 21102202 */  addu       $v0, $s1, $v0
     /* A18E8 001A1768 E005528C */  lw         $s2, 0x5E0($v0)
     /* A18EC 001A176C B481080C */  jal        Using1stPersonWeaponMode__7CCameraFv
-    /* A18F0 001A1770 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* A18F0 001A1770 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* A18F4 001A1774 0A004010 */  beqz       $v0, .L001A17A0
     /* A18F8 001A1778 00000000 */   nop
     /* A18FC 001A177C 58072482 */  lb         $a0, 0x758($s1)
@@ -755,7 +755,7 @@ glabel func_001A0CD0
     /* A1918 001A1798 1D006214 */  bne        $v1, $v0, .L001A1810
     /* A191C 001A179C 00000000 */   nop
   .L001A17A0:
-    /* A1920 001A17A0 9C05120C */  jal        func_00481670
+    /* A1920 001A17A0 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* A1924 001A17A4 B404248E */   lw        $a0, 0x4B4($s1)
     /* A1928 001A17A8 19004014 */  bnez       $v0, .L001A1810
     /* A192C 001A17AC 00000000 */   nop
@@ -987,7 +987,7 @@ glabel func_001A0CD0
     /* A1C78 001A1AF8 2528A200 */  or         $a1, $a1, $v0
     /* A1C7C 001A1AFC 2D202002 */  daddu      $a0, $s1, $zero
   .L001A1B00:
-    /* A1C80 001A1B00 0872060C */  jal        func_0019C820
+    /* A1C80 001A1B00 0872060C */  jal        SetLookTimer__4CPedFUi
     /* A1C84 001A1B04 00000000 */   nop
     /* A1C88 001A1B08 04000010 */  b          .L001A1B1C
     /* A1C8C 001A1B0C 00000000 */   nop
@@ -1010,7 +1010,7 @@ glabel func_001A0CD0
     /* A1CC0 001A1B40 104C060C */  jal        func_00193040
     /* A1CC4 001A1B44 00000000 */   nop
     /* A1CC8 001A1B48 2D202002 */  daddu      $a0, $s1, $zero
-    /* A1CCC 001A1B4C 0872060C */  jal        func_0019C820
+    /* A1CCC 001A1B4C 0872060C */  jal        SetLookTimer__4CPedFUi
     /* A1CD0 001A1B50 FA000524 */   addiu     $a1, $zero, 0xFA
   .L001A1B54:
     /* A1CD4 001A1B54 44002226 */  addiu      $v0, $s1, 0x44
@@ -1405,7 +1405,7 @@ glabel func_001A0CD0
   .L001A20FC:
     /* A227C 001A20FC 2D202002 */  daddu      $a0, $s1, $zero
   .L001A2100:
-    /* A2280 001A2100 5C88060C */  jal        func_001A2170
+    /* A2280 001A2100 5C88060C */  jal        IsHidden__10CPlayerPedCFv
     /* A2284 001A2104 00000000 */   nop
     /* A2288 001A2108 0E004010 */  beqz       $v0, .L001A2144
     /* A228C 001A210C 00000000 */   nop

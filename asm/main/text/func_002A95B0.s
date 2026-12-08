@@ -31,12 +31,12 @@ glabel func_002A95B0
     /* 1A9778 002A95F8 2D48C000 */  daddu      $t1, $a2, $zero
     /* 1A977C 002A95FC 1C31060C */  jal        func_0018C470
     /* 1A9780 002A9600 2D50C000 */   daddu     $t2, $a2, $zero
-    /* 1A9784 002A9604 D82B060C */  jal        func_0018AF60
+    /* 1A9784 002A9604 D82B060C */  jal        GetGxtStringLength__9CMessagesFPc
     /* 1A9788 002A9608 3000A427 */   addiu     $a0, $sp, 0x30
     /* 1A978C 002A960C 7C00043C */  lui        $a0, %hi(D_007C3090)
     /* 1A9790 002A9610 3000A527 */  addiu      $a1, $sp, 0x30
     /* 1A9794 002A9614 90308424 */  addiu      $a0, $a0, %lo(D_007C3090)
-    /* 1A9798 002A9618 E82B060C */  jal        func_0018AFA0
+    /* 1A9798 002A9618 E82B060C */  jal        GxtStringCopy__9CMessagesFPcPcUs
     /* 1A979C 002A961C 00010624 */   addiu     $a2, $zero, 0x100
     /* 1A97A0 002A9620 7C00043C */  lui        $a0, %hi(D_007C3090)
     /* 1A97A4 002A9624 E432060C */  jal        func_0018CB90
@@ -60,13 +60,13 @@ glabel func_002A95B0
     /* 1A97E8 002A9668 90328424 */  addiu      $a0, $a0, %lo(D_007C3290)
     /* 1A97EC 002A966C 300B82AF */  sw         $v0, %gp_rel(D_0066BD20)($gp)
     /* 1A97F0 002A9670 9030A524 */  addiu      $a1, $a1, %lo(D_007C3090)
-    /* 1A97F4 002A9674 E82B060C */  jal        func_0018AFA0
+    /* 1A97F4 002A9674 E82B060C */  jal        GxtStringCopy__9CMessagesFPcPcUs
     /* 1A97F8 002A9678 00010624 */   addiu     $a2, $zero, 0x100
     /* 1A97FC 002A967C 7C00043C */  lui        $a0, %hi(D_007C3190)
     /* 1A9800 002A9680 7C00053C */  lui        $a1, %hi(D_007C3090)
     /* 1A9804 002A9684 90318424 */  addiu      $a0, $a0, %lo(D_007C3190)
     /* 1A9808 002A9688 9030A524 */  addiu      $a1, $a1, %lo(D_007C3090)
-    /* 1A980C 002A968C E82B060C */  jal        func_0018AFA0
+    /* 1A980C 002A968C E82B060C */  jal        GxtStringCopy__9CMessagesFPcPcUs
     /* 1A9810 002A9690 00010624 */   addiu     $a2, $zero, 0x100
     /* 1A9814 002A9694 03000010 */  b          .L002A96A4
     /* 1A9818 002A9698 E8030324 */   addiu     $v1, $zero, 0x3E8

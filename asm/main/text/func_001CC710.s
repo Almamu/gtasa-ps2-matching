@@ -1074,7 +1074,7 @@ glabel func_001CC710
     /* CD864 001CD6E4 FE260400 */  dsrl32     $a0, $a0, 27
     /* CD868 001CD6E8 03008310 */  beq        $a0, $v1, .L001CD6F8
     /* CD86C 001CD6EC 00000000 */   nop
-    /* CD870 001CD6F0 7082070C */  jal        func_001E09C0
+    /* CD870 001CD6F0 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* CD874 001CD6F4 2D208002 */   daddu     $a0, $s4, $zero
   .L001CD6F8:
     /* CD878 001CD6F8 9C038686 */  lh         $a2, 0x39C($s4)
@@ -1108,14 +1108,14 @@ glabel func_001CC710
     /* CD8E8 001CD768 1B000010 */  b          .L001CD7D8
     /* CD8EC 001CD76C 00000000 */   nop
   .L001CD770:
-    /* CD8F0 001CD770 7082070C */  jal        func_001E09C0
+    /* CD8F0 001CD770 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* CD8F4 001CD774 2D208002 */   daddu     $a0, $s4, $zero
     /* CD8F8 001CD778 2E000324 */  addiu      $v1, $zero, 0x2E
     /* CD8FC 001CD77C C20383A2 */  sb         $v1, 0x3C2($s4)
     /* CD900 001CD780 15000010 */  b          .L001CD7D8
     /* CD904 001CD784 C10380A2 */   sb        $zero, 0x3C1($s4)
   .L001CD788:
-    /* CD908 001CD788 7082070C */  jal        func_001E09C0
+    /* CD908 001CD788 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* CD90C 001CD78C 2D208002 */   daddu     $a0, $s4, $zero
     /* CD910 001CD790 2D000324 */  addiu      $v1, $zero, 0x2D
     /* CD914 001CD794 C20383A2 */  sb         $v1, 0x3C2($s4)

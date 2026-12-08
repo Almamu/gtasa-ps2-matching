@@ -92,7 +92,7 @@ glabel func_0045EA30
     /* 35ECD8 0045EB58 2D200002 */  daddu      $a0, $s0, $zero
     /* 35ECDC 0045EB5C 2410C200 */  and        $v0, $a2, $v0
     /* 35ECE0 0045EB60 25104300 */  or         $v0, $v0, $v1
-    /* 35ECE4 0045EB64 744A060C */  jal        func_001929D0
+    /* 35ECE4 0045EB64 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 35ECE8 0045EB68 540022A2 */   sb        $v0, 0x54($s1)
     /* 35ECEC 0045EB6C 2D202002 */  daddu      $a0, $s1, $zero
     /* 35ECF0 0045EB70 2D300002 */  daddu      $a2, $s0, $zero

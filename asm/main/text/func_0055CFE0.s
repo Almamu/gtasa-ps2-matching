@@ -26,7 +26,7 @@ glabel func_0055CFE0
     /* 45D194 0055D014 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 45D198 0055D018 41026014 */  bnez       $v1, .L0055D920
     /* 45D19C 0055D01C 466D0046 */   mov.s     $f21, $f13
-    /* 45D1A0 0055D020 8C1A828F */  lw         $v0, %gp_rel(D_0066CC7C)($gp)
+    /* 45D1A0 0055D020 8C1A828F */  lw         $v0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 45D1A4 0055D024 FDFF0424 */  addiu      $a0, $zero, -0x3
     /* 45D1A8 0055D028 21104500 */  addu       $v0, $v0, $a1
     /* 45D1AC 0055D02C 00004280 */  lb         $v0, 0x0($v0)
@@ -60,24 +60,24 @@ glabel func_0055CFE0
     /* 45D218 0055D098 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D21C 0055D09C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D220 0055D0A0 80000524 */  addiu      $a1, $zero, 0x80
-    /* 45D224 0055D0A4 E05F150C */  jal        func_00557F80
+    /* 45D224 0055D0A4 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D228 0055D0A8 21000624 */   addiu     $a2, $zero, 0x21
     /* 45D22C 0055D0AC 1A004014 */  bnez       $v0, .L0055D118
     /* 45D230 0055D0B0 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D234 0055D0B4 80000524 */  addiu      $a1, $zero, 0x80
     /* 45D238 0055D0B8 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D23C 0055D0BC 905F150C */  jal        func_00557E40
+    /* 45D23C 0055D0BC 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D240 0055D0C0 21000624 */   addiu     $a2, $zero, 0x21
     /* 45D244 0055D0C4 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D248 0055D0C8 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D24C 0055D0CC 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D250 0055D0D0 E05F150C */  jal        func_00557F80
+    /* 45D250 0055D0D0 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D254 0055D0D4 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D258 0055D0D8 07004014 */  bnez       $v0, .L0055D0F8
     /* 45D25C 0055D0DC 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D260 0055D0E0 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D264 0055D0E4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D268 0055D0E8 905F150C */  jal        func_00557E40
+    /* 45D268 0055D0E8 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D26C 0055D0EC 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D270 0055D0F0 0B020010 */  b          .L0055D920
     /* 45D274 0055D0F4 00000000 */   nop
@@ -109,13 +109,13 @@ glabel func_0055CFE0
     /* 45D2D0 0055D150 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D2D4 0055D154 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D2D8 0055D158 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D2DC 0055D15C E05F150C */  jal        func_00557F80
+    /* 45D2DC 0055D15C E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D2E0 0055D160 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D2E4 0055D164 08004014 */  bnez       $v0, .L0055D188
     /* 45D2E8 0055D168 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D2EC 0055D16C 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D2F0 0055D170 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D2F4 0055D174 905F150C */  jal        func_00557E40
+    /* 45D2F4 0055D174 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D2F8 0055D178 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D2FC 0055D17C E8010010 */  b          .L0055D920
     /* 45D300 0055D180 00000000 */   nop
@@ -148,12 +148,12 @@ glabel func_0055CFE0
     /* 45D360 0055D1E0 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D364 0055D1E4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D368 0055D1E8 01000524 */  addiu      $a1, $zero, 0x1
-    /* 45D36C 0055D1EC E05F150C */  jal        func_00557F80
+    /* 45D36C 0055D1EC E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D370 0055D1F0 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D374 0055D1F4 2E004014 */  bnez       $v0, .L0055D2B0
     /* 45D378 0055D1F8 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 45D37C 0055D1FC 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D380 0055D200 28B1150C */  jal        func_0056C4A0
+    /* 45D380 0055D200 28B1150C */  jal        AreSoundsPlayingInBankSlot__15CAESoundManagerFs
     /* 45D384 0055D204 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45D388 0055D208 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 45D38C 0055D20C 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -169,25 +169,25 @@ glabel func_0055CFE0
     /* 45D3B0 0055D230 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45D3B4 0055D234 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45D3B8 0055D238 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D3BC 0055D23C ACB2150C */  jal        func_0056CAB0
+    /* 45D3BC 0055D23C ACB2150C */  jal        CancelSoundsInBankSlot__15CAESoundManagerFsUc
     /* 45D3C0 0055D240 2D300000 */   daddu     $a2, $zero, $zero
     /* 45D3C4 0055D244 00000000 */  nop
   .L0055D248:
     /* 45D3C8 0055D248 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D3CC 0055D24C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D3D0 0055D250 01000524 */  addiu      $a1, $zero, 0x1
-    /* 45D3D4 0055D254 905F150C */  jal        func_00557E40
+    /* 45D3D4 0055D254 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D3D8 0055D258 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D3DC 0055D25C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D3E0 0055D260 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D3E4 0055D264 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D3E8 0055D268 E05F150C */  jal        func_00557F80
+    /* 45D3E8 0055D268 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D3EC 0055D26C 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D3F0 0055D270 07004014 */  bnez       $v0, .L0055D290
     /* 45D3F4 0055D274 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D3F8 0055D278 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D3FC 0055D27C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D400 0055D280 905F150C */  jal        func_00557E40
+    /* 45D400 0055D280 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D404 0055D284 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D408 0055D288 A5010010 */  b          .L0055D920
     /* 45D40C 0055D28C 00000000 */   nop
@@ -219,12 +219,12 @@ glabel func_0055CFE0
     /* 45D468 0055D2E8 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D46C 0055D2EC 04000524 */  addiu      $a1, $zero, 0x4
     /* 45D470 0055D2F0 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D474 0055D2F4 E05F150C */  jal        func_00557F80
+    /* 45D474 0055D2F4 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D478 0055D2F8 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D47C 0055D2FC 2E004014 */  bnez       $v0, .L0055D3B8
     /* 45D480 0055D300 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 45D484 0055D304 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D488 0055D308 28B1150C */  jal        func_0056C4A0
+    /* 45D488 0055D308 28B1150C */  jal        AreSoundsPlayingInBankSlot__15CAESoundManagerFs
     /* 45D48C 0055D30C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45D490 0055D310 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 45D494 0055D314 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -240,25 +240,25 @@ glabel func_0055CFE0
     /* 45D4B8 0055D338 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45D4BC 0055D33C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45D4C0 0055D340 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D4C4 0055D344 ACB2150C */  jal        func_0056CAB0
+    /* 45D4C4 0055D344 ACB2150C */  jal        CancelSoundsInBankSlot__15CAESoundManagerFsUc
     /* 45D4C8 0055D348 2D300000 */   daddu     $a2, $zero, $zero
     /* 45D4CC 0055D34C 00000000 */  nop
   .L0055D350:
     /* 45D4D0 0055D350 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D4D4 0055D354 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D4D8 0055D358 04000524 */  addiu      $a1, $zero, 0x4
-    /* 45D4DC 0055D35C 905F150C */  jal        func_00557E40
+    /* 45D4DC 0055D35C 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D4E0 0055D360 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D4E4 0055D364 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D4E8 0055D368 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D4EC 0055D36C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D4F0 0055D370 E05F150C */  jal        func_00557F80
+    /* 45D4F0 0055D370 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D4F4 0055D374 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D4F8 0055D378 07004014 */  bnez       $v0, .L0055D398
     /* 45D4FC 0055D37C 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D500 0055D380 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D504 0055D384 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D508 0055D388 905F150C */  jal        func_00557E40
+    /* 45D508 0055D388 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D50C 0055D38C 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D510 0055D390 63010010 */  b          .L0055D920
     /* 45D514 0055D394 00000000 */   nop
@@ -290,12 +290,12 @@ glabel func_0055CFE0
     /* 45D570 0055D3F0 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D574 0055D3F4 02000524 */  addiu      $a1, $zero, 0x2
     /* 45D578 0055D3F8 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D57C 0055D3FC E05F150C */  jal        func_00557F80
+    /* 45D57C 0055D3FC E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D580 0055D400 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D584 0055D404 2E004014 */  bnez       $v0, .L0055D4C0
     /* 45D588 0055D408 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 45D58C 0055D40C 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D590 0055D410 28B1150C */  jal        func_0056C4A0
+    /* 45D590 0055D410 28B1150C */  jal        AreSoundsPlayingInBankSlot__15CAESoundManagerFs
     /* 45D594 0055D414 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45D598 0055D418 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 45D59C 0055D41C 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -311,25 +311,25 @@ glabel func_0055CFE0
     /* 45D5C0 0055D440 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45D5C4 0055D444 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45D5C8 0055D448 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D5CC 0055D44C ACB2150C */  jal        func_0056CAB0
+    /* 45D5CC 0055D44C ACB2150C */  jal        CancelSoundsInBankSlot__15CAESoundManagerFsUc
     /* 45D5D0 0055D450 2D300000 */   daddu     $a2, $zero, $zero
     /* 45D5D4 0055D454 00000000 */  nop
   .L0055D458:
     /* 45D5D8 0055D458 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D5DC 0055D45C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D5E0 0055D460 02000524 */  addiu      $a1, $zero, 0x2
-    /* 45D5E4 0055D464 905F150C */  jal        func_00557E40
+    /* 45D5E4 0055D464 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D5E8 0055D468 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D5EC 0055D46C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D5F0 0055D470 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D5F4 0055D474 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D5F8 0055D478 E05F150C */  jal        func_00557F80
+    /* 45D5F8 0055D478 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D5FC 0055D47C 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D600 0055D480 07004014 */  bnez       $v0, .L0055D4A0
     /* 45D604 0055D484 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D608 0055D488 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D60C 0055D48C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D610 0055D490 905F150C */  jal        func_00557E40
+    /* 45D610 0055D490 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D614 0055D494 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D618 0055D498 21010010 */  b          .L0055D920
     /* 45D61C 0055D49C 00000000 */   nop
@@ -361,12 +361,12 @@ glabel func_0055CFE0
     /* 45D678 0055D4F8 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D67C 0055D4FC 06000524 */  addiu      $a1, $zero, 0x6
     /* 45D680 0055D500 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D684 0055D504 E05F150C */  jal        func_00557F80
+    /* 45D684 0055D504 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D688 0055D508 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D68C 0055D50C 2E004014 */  bnez       $v0, .L0055D5C8
     /* 45D690 0055D510 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 45D694 0055D514 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D698 0055D518 28B1150C */  jal        func_0056C4A0
+    /* 45D698 0055D518 28B1150C */  jal        AreSoundsPlayingInBankSlot__15CAESoundManagerFs
     /* 45D69C 0055D51C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45D6A0 0055D520 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 45D6A4 0055D524 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -382,25 +382,25 @@ glabel func_0055CFE0
     /* 45D6C8 0055D548 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45D6CC 0055D54C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45D6D0 0055D550 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D6D4 0055D554 ACB2150C */  jal        func_0056CAB0
+    /* 45D6D4 0055D554 ACB2150C */  jal        CancelSoundsInBankSlot__15CAESoundManagerFsUc
     /* 45D6D8 0055D558 2D300000 */   daddu     $a2, $zero, $zero
     /* 45D6DC 0055D55C 00000000 */  nop
   .L0055D560:
     /* 45D6E0 0055D560 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D6E4 0055D564 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D6E8 0055D568 06000524 */  addiu      $a1, $zero, 0x6
-    /* 45D6EC 0055D56C 905F150C */  jal        func_00557E40
+    /* 45D6EC 0055D56C 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D6F0 0055D570 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D6F4 0055D574 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D6F8 0055D578 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D6FC 0055D57C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D700 0055D580 E05F150C */  jal        func_00557F80
+    /* 45D700 0055D580 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D704 0055D584 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D708 0055D588 07004014 */  bnez       $v0, .L0055D5A8
     /* 45D70C 0055D58C 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D710 0055D590 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D714 0055D594 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D718 0055D598 905F150C */  jal        func_00557E40
+    /* 45D718 0055D598 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D71C 0055D59C 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D720 0055D5A0 DF000010 */  b          .L0055D920
     /* 45D724 0055D5A4 00000000 */   nop
@@ -432,12 +432,12 @@ glabel func_0055CFE0
     /* 45D780 0055D600 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D784 0055D604 05000524 */  addiu      $a1, $zero, 0x5
     /* 45D788 0055D608 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D78C 0055D60C E05F150C */  jal        func_00557F80
+    /* 45D78C 0055D60C E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D790 0055D610 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D794 0055D614 2E004014 */  bnez       $v0, .L0055D6D0
     /* 45D798 0055D618 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 45D79C 0055D61C 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D7A0 0055D620 28B1150C */  jal        func_0056C4A0
+    /* 45D7A0 0055D620 28B1150C */  jal        AreSoundsPlayingInBankSlot__15CAESoundManagerFs
     /* 45D7A4 0055D624 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45D7A8 0055D628 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 45D7AC 0055D62C 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -453,25 +453,25 @@ glabel func_0055CFE0
     /* 45D7D0 0055D650 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45D7D4 0055D654 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45D7D8 0055D658 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D7DC 0055D65C ACB2150C */  jal        func_0056CAB0
+    /* 45D7DC 0055D65C ACB2150C */  jal        CancelSoundsInBankSlot__15CAESoundManagerFsUc
     /* 45D7E0 0055D660 2D300000 */   daddu     $a2, $zero, $zero
     /* 45D7E4 0055D664 00000000 */  nop
   .L0055D668:
     /* 45D7E8 0055D668 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D7EC 0055D66C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D7F0 0055D670 05000524 */  addiu      $a1, $zero, 0x5
-    /* 45D7F4 0055D674 905F150C */  jal        func_00557E40
+    /* 45D7F4 0055D674 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D7F8 0055D678 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D7FC 0055D67C 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D800 0055D680 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D804 0055D684 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D808 0055D688 E05F150C */  jal        func_00557F80
+    /* 45D808 0055D688 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D80C 0055D68C 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D810 0055D690 07004014 */  bnez       $v0, .L0055D6B0
     /* 45D814 0055D694 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D818 0055D698 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D81C 0055D69C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D820 0055D6A0 905F150C */  jal        func_00557E40
+    /* 45D820 0055D6A0 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D824 0055D6A4 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D828 0055D6A8 9D000010 */  b          .L0055D920
     /* 45D82C 0055D6AC 00000000 */   nop
@@ -503,12 +503,12 @@ glabel func_0055CFE0
     /* 45D888 0055D708 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D88C 0055D70C 03000524 */  addiu      $a1, $zero, 0x3
     /* 45D890 0055D710 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D894 0055D714 E05F150C */  jal        func_00557F80
+    /* 45D894 0055D714 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D898 0055D718 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D89C 0055D71C 2E004014 */  bnez       $v0, .L0055D7D8
     /* 45D8A0 0055D720 8800043C */   lui       $a0, %hi(AESoundManager)
     /* 45D8A4 0055D724 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D8A8 0055D728 28B1150C */  jal        func_0056C4A0
+    /* 45D8A8 0055D728 28B1150C */  jal        AreSoundsPlayingInBankSlot__15CAESoundManagerFs
     /* 45D8AC 0055D72C 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45D8B0 0055D730 3C1C0200 */  dsll32     $v1, $v0, 16
     /* 45D8B4 0055D734 3F1C0300 */  dsra32     $v1, $v1, 16
@@ -524,25 +524,25 @@ glabel func_0055CFE0
     /* 45D8D8 0055D758 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45D8DC 0055D75C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 45D8E0 0055D760 1F000524 */  addiu      $a1, $zero, 0x1F
-    /* 45D8E4 0055D764 ACB2150C */  jal        func_0056CAB0
+    /* 45D8E4 0055D764 ACB2150C */  jal        CancelSoundsInBankSlot__15CAESoundManagerFsUc
     /* 45D8E8 0055D768 2D300000 */   daddu     $a2, $zero, $zero
     /* 45D8EC 0055D76C 00000000 */  nop
   .L0055D770:
     /* 45D8F0 0055D770 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D8F4 0055D774 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D8F8 0055D778 03000524 */  addiu      $a1, $zero, 0x3
-    /* 45D8FC 0055D77C 905F150C */  jal        func_00557E40
+    /* 45D8FC 0055D77C 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D900 0055D780 1F000624 */   addiu     $a2, $zero, 0x1F
     /* 45D904 0055D784 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D908 0055D788 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D90C 0055D78C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D910 0055D790 E05F150C */  jal        func_00557F80
+    /* 45D910 0055D790 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D914 0055D794 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D918 0055D798 07004014 */  bnez       $v0, .L0055D7B8
     /* 45D91C 0055D79C 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D920 0055D7A0 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D924 0055D7A4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D928 0055D7A8 905F150C */  jal        func_00557E40
+    /* 45D928 0055D7A8 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D92C 0055D7AC 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D930 0055D7B0 5B000010 */  b          .L0055D920
     /* 45D934 0055D7B4 00000000 */   nop
@@ -568,13 +568,13 @@ glabel func_0055CFE0
     /* 45D978 0055D7F8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D97C 0055D7FC 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D980 0055D800 2D280000 */  daddu      $a1, $zero, $zero
-    /* 45D984 0055D804 E05F150C */  jal        func_00557F80
+    /* 45D984 0055D804 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D988 0055D808 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D98C 0055D80C 08004014 */  bnez       $v0, .L0055D830
     /* 45D990 0055D810 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D994 0055D814 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D998 0055D818 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D99C 0055D81C 905F150C */  jal        func_00557E40
+    /* 45D99C 0055D81C 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D9A0 0055D820 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D9A4 0055D824 3E000010 */  b          .L0055D920
     /* 45D9A8 0055D828 00000000 */   nop
@@ -592,13 +592,13 @@ glabel func_0055CFE0
     /* 45D9D0 0055D850 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 45D9D4 0055D854 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 45D9D8 0055D858 2D280000 */  daddu      $a1, $zero, $zero
-    /* 45D9DC 0055D85C E05F150C */  jal        func_00557F80
+    /* 45D9DC 0055D85C E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 45D9E0 0055D860 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D9E4 0055D864 08004014 */  bnez       $v0, .L0055D888
     /* 45D9E8 0055D868 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 45D9EC 0055D86C 2D280000 */  daddu      $a1, $zero, $zero
     /* 45D9F0 0055D870 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 45D9F4 0055D874 905F150C */  jal        func_00557E40
+    /* 45D9F4 0055D874 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 45D9F8 0055D878 2A000624 */   addiu     $a2, $zero, 0x2A
     /* 45D9FC 0055D87C 28000010 */  b          .L0055D920
     /* 45DA00 0055D880 00000000 */   nop
@@ -634,14 +634,14 @@ glabel func_0055CFE0
     /* 45DA6C 0055D8EC C66B0046 */  mov.s      $f15, $f13
     /* 45DA70 0055D8F0 2D384002 */  daddu      $a3, $s2, $zero
     /* 45DA74 0055D8F4 2D480000 */  daddu      $t1, $zero, $zero
-    /* 45DA78 0055D8F8 18A8150C */  jal        func_0056A060
+    /* 45DA78 0055D8F8 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 45DA7C 0055D8FC A0000A24 */   addiu     $t2, $zero, 0xA0
     /* 45DA80 0055D900 9400458E */  lw         $a1, 0x94($s2)
-    /* 45DA84 0055D904 64A8150C */  jal        func_0056A190
+    /* 45DA84 0055D904 64A8150C */  jal        RegisterWithPhysicalEntity__8CAESoundFP7CEntity
     /* 45DA88 0055D908 08004426 */   addiu     $a0, $s2, 0x8
     /* 45DA8C 0055D90C 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 45DA90 0055D910 08004526 */  addiu      $a1, $s2, 0x8
-    /* 45DA94 0055D914 E0B0150C */  jal        func_0056C380
+    /* 45DA94 0055D914 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 45DA98 0055D918 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 45DA9C 0055D91C 00000000 */  nop
   .L0055D920:

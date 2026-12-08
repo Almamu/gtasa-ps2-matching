@@ -51,7 +51,7 @@ glabel ReleaseCarsInAttackWave__9CGangWarsFv
     /* 42223C 005220BC C0180300 */  sll        $v1, $v1, 3
     /* 422240 005220C0 25104300 */  or         $v0, $v0, $v1
     /* 422244 005220C4 01000524 */  addiu      $a1, $zero, 0x1
-    /* 422248 005220C8 A4FB050C */  jal        func_0017EE90
+    /* 422248 005220C8 A4FB050C */  jal        SetVehicleCreatedBy__8CVehicleFi
     /* 42224C 005220CC 350482A0 */   sb        $v0, 0x435($a0)
   .L005220D0:
     /* 422250 005220D0 2D182002 */  daddu      $v1, $s1, $zero

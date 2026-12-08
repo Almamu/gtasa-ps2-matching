@@ -20,7 +20,7 @@ glabel func_00434900
     /* 334A9C 0043491C 4C00828C */  lw         $v0, 0x4C($a0)
     /* 334AA0 00434920 07004014 */  bnez       $v0, .L00434940
     /* 334AA4 00434924 2D90A000 */   daddu     $s2, $a1, $zero
-    /* 334AA8 00434928 3859130C */  jal        func_004D64E0
+    /* 334AA8 00434928 3859130C */  jal        __nw__11CPointRouteFUi
     /* 334AAC 0043492C 64000424 */   addiu     $a0, $zero, 0x64
     /* 334AB0 00434930 02004010 */  beqz       $v0, .L0043493C
     /* 334AB4 00434934 00000000 */   nop
@@ -53,7 +53,7 @@ glabel func_00434900
     /* 334B0C 0043498C 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 334B10 00434990 0C00648E */  lw         $a0, 0xC($s3)
     /* 334B14 00434994 D000A527 */  addiu      $a1, $sp, 0xD0
-    /* 334B18 00434998 4C18160C */  jal        func_00586130
+    /* 334B18 00434998 4C18160C */  jal        ComputeEntityBoundingBoxPlanes__20CPedGeometryAnalyserFfR7CEntityP7CVectorPf
     /* 334B1C 0043499C C000A627 */   addiu     $a2, $sp, 0xC0
     /* 334B20 004349A0 1400448E */  lw         $a0, 0x14($s2)
     /* 334B24 004349A4 02008010 */  beqz       $a0, .L004349B0

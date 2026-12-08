@@ -51,7 +51,7 @@ glabel func_003C6F30
     /* 2C7140 003C6FC0 21104300 */  addu       $v0, $v0, $v1
     /* 2C7144 003C6FC4 4C90090C */  jal        FindPlayerPed__Fi
     /* 2C7148 003C6FC8 000040A4 */   sh        $zero, 0x0($v0)
-    /* 2C714C 003C6FCC 609E060C */  jal        func_001A7980
+    /* 2C714C 003C6FCC 609E060C */  jal        ResetSprintEnergy__10CPlayerPedFv
     /* 2C7150 003C6FD0 2D204000 */   daddu     $a0, $v0, $zero
     /* 2C7154 003C6FD4 4C90090C */  jal        FindPlayerPed__Fi
     /* 2C7158 003C6FD8 FFFF0424 */   addiu     $a0, $zero, -0x1

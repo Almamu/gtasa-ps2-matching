@@ -129,12 +129,12 @@ glabel func_00896740
     /* 8F68 008968E8 0000328E */  lw         $s2, 0x0($s1)
     /* 8F6C 008968EC 08004012 */  beqz       $s2, .L00896910
     /* 8F70 008968F0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 8F74 008968F4 14F8090C */  jal        func_0027E050
+    /* 8F74 008968F4 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 8F78 008968F8 00000000 */   nop
     /* 8F7C 008968FC 0400258E */  lw         $a1, 0x4($s1)
     /* 8F80 00896900 CC05080C */  jal        ReplaceWithNewModel__9CBuildingFi
     /* 8F84 00896904 2D204002 */   daddu     $a0, $s2, $zero
-    /* 8F88 00896908 E4F7090C */  jal        func_0027DF90
+    /* 8F88 00896908 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 8F8C 0089690C 2D204002 */   daddu     $a0, $s2, $zero
   .L00896910:
     /* 8F90 00896910 01001026 */  addiu      $s0, $s0, 0x1
@@ -303,7 +303,7 @@ glabel func_00896740
     /* 91D8 00896B58 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 91DC 00896B5C 04008210 */  beq        $a0, $v0, .L00896B70
     /* 91E0 00896B60 04002526 */   addiu     $a1, $s1, 0x4
-    /* 91E4 00896B64 0C8E140C */  jal        func_00523830
+    /* 91E4 00896B64 0C8E140C */  jal        ScriptAttachAnimGroupToCharModel__11CTheScriptsFiPc
     /* 91E8 00896B68 00000000 */   nop
     /* 91EC 00896B6C 00000000 */  nop
   .L00896B70:

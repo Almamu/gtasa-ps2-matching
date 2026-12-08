@@ -253,19 +253,19 @@ glabel BuildCacheOfCameraCollision__10CCollisionFP10CColSphereP10CColSphere
     /* 284D8 00128358 2D804000 */  daddu      $s0, $v0, $zero
     /* 284DC 0012835C BD020524 */  addiu      $a1, $zero, 0x2BD
     /* 284E0 00128360 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 284E4 00128364 0C7F110C */  jal        func_0045FC30
+    /* 284E4 00128364 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 284E8 00128368 04004424 */   addiu     $a0, $v0, 0x4
     /* 284EC 0012836C 06004014 */  bnez       $v0, .L00128388
     /* 284F0 00128370 00000000 */   nop
     /* 284F4 00128374 B404028E */  lw         $v0, 0x4B4($s0)
     /* 284F8 00128378 BC020524 */  addiu      $a1, $zero, 0x2BC
-    /* 284FC 0012837C 0C7F110C */  jal        func_0045FC30
+    /* 284FC 0012837C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 28500 00128380 04004424 */   addiu     $a0, $v0, 0x4
     /* 28504 00128384 00000000 */  nop
   .L00128388:
     /* 28508 00128388 05004010 */  beqz       $v0, .L001283A0
     /* 2850C 0012838C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 28510 00128390 9499100C */  jal        func_00426650
+    /* 28510 00128390 9499100C */  jal        GetCameraAvoidVehicle__20CTaskComplexEnterCarFv
     /* 28514 00128394 00000000 */   nop
     /* 28518 00128398 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 2851C 0012839C 00000000 */  nop

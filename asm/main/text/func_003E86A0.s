@@ -298,7 +298,7 @@ glabel func_003E86A0
     /* 2E8C2C 003E8AAC 37006582 */  lb         $a1, 0x37($s3)
     /* 2E8C30 003E8AB0 2D380002 */  daddu      $a3, $s0, $zero
     /* 2E8C34 003E8AB4 3800668E */  lw         $a2, 0x38($s3)
-    /* 2E8C38 003E8AB8 7C44060C */  jal        func_001911F0
+    /* 2E8C38 003E8AB8 7C44060C */  jal        PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 2E8C3C 003E8ABC 2D204002 */   daddu     $a0, $s2, $zero
     /* 2E8C40 003E8AC0 FF005130 */  andi       $s1, $v0, 0xFF
   .L003E8AC4:

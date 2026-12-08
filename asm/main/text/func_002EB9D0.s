@@ -52,7 +52,7 @@ glabel RegisterReference__7CEntityFPP7CEntity
     /* 1EBBE0 002EBA60 CC0E838F */  lw         $v1, %gp_rel(pEmptyList__11CReferences)($gp)
     /* 1EBBE4 002EBA64 20006014 */  bnez       $v1, .L002EBAE8
     /* 1EBBE8 002EBA68 00000000 */   nop
-    /* 1EBBEC 002EBA6C 2808948F */  lw         $s4, %gp_rel(D_0066BA18)($gp)
+    /* 1EBBEC 002EBA6C 2808948F */  lw         $s4, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 1EBBF0 002EBA70 0800938E */  lw         $s3, 0x8($s4)
     /* 1EBBF4 002EBA74 2D206002 */  daddu      $a0, $s3, $zero
     /* 1EBBF8 002EBA78 1B008010 */  beqz       $a0, .L002EBAE8

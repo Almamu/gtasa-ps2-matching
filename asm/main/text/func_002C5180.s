@@ -17,7 +17,7 @@ glabel func_002C5180
     /* 1C5310 002C5190 2D800000 */  daddu      $s0, $zero, $zero
     /* 1C5314 002C5194 00000000 */  nop
   .L002C5198:
-    /* 1C5318 002C5198 A03E0B0C */  jal        func_002CFA80
+    /* 1C5318 002C5198 A03E0B0C */  jal        RemoveLoadedVehicle__10CStreamingFv
     /* 1C531C 002C519C 00000000 */   nop
     /* 1C5320 002C51A0 01001026 */  addiu      $s0, $s0, 0x1
     /* 1C5324 002C51A4 1400032A */  slti       $v1, $s0, 0x14
@@ -77,7 +77,7 @@ glabel func_002C5180
     /* 1C53E8 002C5268 08006384 */  lh         $v1, 0x8($v1)
     /* 1C53EC 002C526C 2E006014 */  bnez       $v1, .L002C5328
     /* 1C53F0 002C5270 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1C53F4 002C5274 4C060B0C */  jal        func_002C1930
+    /* 1C53F4 002C5274 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C53F8 002C5278 00000000 */   nop
     /* 1C53FC 002C527C 0C0D848F */  lw         $a0, %gp_rel(D_0066BEFC)($gp)
     /* 1C5400 002C5280 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -110,7 +110,7 @@ glabel func_002C5180
     /* 1C5460 002C52E0 00000000 */   nop
     /* 1C5464 002C52E4 10004014 */  bnez       $v0, .L002C5328
     /* 1C5468 002C52E8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1C546C 002C52EC 4C060B0C */  jal        func_002C1930
+    /* 1C546C 002C52EC 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C5470 002C52F0 00000000 */   nop
     /* 1C5474 002C52F4 0C0D848F */  lw         $a0, %gp_rel(D_0066BEFC)($gp)
     /* 1C5478 002C52F8 FFFF0324 */  addiu      $v1, $zero, -0x1

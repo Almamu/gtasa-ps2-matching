@@ -51,7 +51,7 @@ glabel func_002F30D0
     /* 1F32E8 002F3168 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1F32EC 002F316C 6A00053C */  lui        $a1, %hi(D_0069FE20)
     /* 1F32F0 002F3170 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 1F32F4 002F3174 34950A0C */  jal        func_002A54D0
+    /* 1F32F4 002F3174 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1F32F8 002F3178 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 1F32FC 002F317C 0044033C */  lui        $v1, (0x44000000 >> 16)
     /* 1F3300 002F3180 B343023C */  lui        $v0, (0x43B30000 >> 16)

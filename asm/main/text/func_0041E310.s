@@ -40,7 +40,7 @@ glabel func_0041E310
     /* 31E4F0 0041E370 1000508E */  lw         $s0, 0x10($s2)
     /* 31E4F4 0041E374 0B000012 */  beqz       $s0, .L0041E3A4
     /* 31E4F8 0041E378 00000000 */   nop
-    /* 31E4FC 0041E37C C0870E0C */  jal        func_003A1F00
+    /* 31E4FC 0041E37C C0870E0C */  jal        GetPedAttractorManager__Fv
     /* 31E500 0041E380 00000000 */   nop
     /* 31E504 0041E384 0C00468E */  lw         $a2, 0xC($s2)
     /* 31E508 0041E388 2D380002 */  daddu      $a3, $s0, $zero
@@ -51,7 +51,7 @@ glabel func_0041E310
     /* 31E51C 0041E39C 0A000010 */  b          .L0041E3C8
     /* 31E520 0041E3A0 140042AE */   sw        $v0, 0x14($s2)
   .L0041E3A4:
-    /* 31E524 0041E3A4 C0870E0C */  jal        func_003A1F00
+    /* 31E524 0041E3A4 C0870E0C */  jal        GetPedAttractorManager__Fv
     /* 31E528 0041E3A8 00000000 */   nop
     /* 31E52C 0041E3AC 0C00468E */  lw         $a2, 0xC($s2)
     /* 31E530 0041E3B0 2D204000 */  daddu      $a0, $v0, $zero
@@ -64,19 +64,19 @@ glabel func_0041E310
     /* 31E548 0041E3C8 1400448E */  lw         $a0, 0x14($s2)
     /* 31E54C 0041E3CC 05008010 */  beqz       $a0, .L0041E3E4
     /* 31E550 0041E3D0 2D282002 */   daddu     $a1, $s1, $zero
-    /* 31E554 0041E3D4 A0820E0C */  jal        func_003A0A80
+    /* 31E554 0041E3D4 A0820E0C */  jal        GetTaskForPed__13CPedAttractorCFP4CPed
     /* 31E558 0041E3D8 00000000 */   nop
     /* 31E55C 0041E3DC 0C000010 */  b          .L0041E410
     /* 31E560 0041E3E0 3000BFDF */   ld        $ra, 0x30($sp)
   .L0041E3E4:
-    /* 31E564 0041E3E4 A4F20F0C */  jal        func_003FCA90
+    /* 31E564 0041E3E4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31E568 0041E3E8 08000424 */   addiu     $a0, $zero, 0x8
     /* 31E56C 0041E3EC 06004010 */  beqz       $v0, .L0041E408
     /* 31E570 0041E3F0 2D804000 */   daddu     $s0, $v0, $zero
-    /* 31E574 0041E3F4 ACF20F0C */  jal        func_003FCAB0
+    /* 31E574 0041E3F4 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 31E578 0041E3F8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 31E57C 0041E3FC 6600023C */  lui        $v0, %hi(D_0065C090)
-    /* 31E580 0041E400 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 31E57C 0041E3FC 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
+    /* 31E580 0041E400 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 31E584 0041E404 000002AE */  sw         $v0, 0x0($s0)
   .L0041E408:
     /* 31E588 0041E408 2D100002 */  daddu      $v0, $s0, $zero

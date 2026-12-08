@@ -16,7 +16,7 @@ glabel func_00415E30
     /* 315FBC 00415E3C 0000B07F */  sq         $s0, 0x0($sp)
     /* 315FC0 00415E40 2D888000 */  daddu      $s1, $a0, $zero
     /* 315FC4 00415E44 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 315FC8 00415E48 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* 315FC8 00415E48 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 315FCC 00415E4C 1000858C */  lw         $a1, 0x10($a0)
     /* 315FD0 00415E50 80200500 */  sll        $a0, $a1, 2
     /* 315FD4 00415E54 21208500 */  addu       $a0, $a0, $a1
@@ -151,7 +151,7 @@ glabel func_00415E30
     /* 3161C0 00416040 6400A7AF */  sw         $a3, 0x64($sp)
     /* 3161C4 00416044 5500A2A3 */  sb         $v0, 0x55($sp)
     /* 3161C8 00416048 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 3161CC 0041604C 2CB60F0C */  jal        func_003ED8B0
+    /* 3161CC 0041604C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3161D0 00416050 68004424 */   addiu     $a0, $v0, 0x68
     /* 3161D4 00416054 3000A427 */  addiu      $a0, $sp, 0x30
   .L00416058:

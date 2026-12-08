@@ -14,7 +14,7 @@ glabel func_004CDFC0
     /* 3CE144 004CDFC4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3CE148 004CDFC8 0000B07F */  sq         $s0, 0x0($sp)
     /* 3CE14C 004CDFCC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3CE150 004CDFD0 A4F20F0C */  jal        func_003FCA90
+    /* 3CE150 004CDFD0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3CE154 004CDFD4 24000424 */   addiu     $a0, $zero, 0x24
     /* 3CE158 004CDFD8 0B004010 */  beqz       $v0, .L004CE008
     /* 3CE15C 004CDFDC 2D204000 */   daddu     $a0, $v0, $zero
@@ -26,7 +26,7 @@ glabel func_004CDFC0
     /* 3CE174 004CDFF4 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 3CE178 004CDFF8 FE170200 */  dsrl32     $v0, $v0, 31
     /* 3CE17C 004CDFFC 2B380300 */  sltu       $a3, $zero, $v1
-    /* 3CE180 004CE000 D415130C */  jal        func_004C5750
+    /* 3CE180 004CE000 D415130C */  jal        __ct__23CTaskComplexFallToDeathFiRC7CVectorbb
     /* 3CE184 004CE004 2B400200 */   sltu      $t0, $zero, $v0
   .L004CE008:
     /* 3CE188 004CE008 1000BFDF */  ld         $ra, 0x10($sp)

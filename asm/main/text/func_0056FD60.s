@@ -37,7 +37,7 @@ glabel func_0056FD60
     /* 46FF40 0056FDC0 03004014 */  bnez       $v0, .L0056FDD0
     /* 46FF44 0056FDC4 00000000 */   nop
   .L0056FDC8:
-    /* 46FF48 0056FDC8 6CD2150C */  jal        func_005749B0
+    /* 46FF48 0056FDC8 6CD2150C */  jal        PlayerAboutToExitVehicleAsDriver__21CAEVehicleAudioEntityFv
     /* 46FF4C 0056FDCC 2D206002 */   daddu     $a0, $s3, $zero
   .L0056FDD0:
     /* 46FF50 0056FDD0 0400628E */  lw         $v0, 0x4($s3)
@@ -69,7 +69,7 @@ glabel func_0056FD60
     /* 46FFB0 0056FE30 2D900000 */  daddu      $s2, $zero, $zero
     /* 46FFB4 0056FE34 00000000 */  nop
   .L0056FE38:
-    /* 46FFB8 0056FE38 0466150C */  jal        func_00559810
+    /* 46FFB8 0056FE38 0466150C */  jal        FindVehicleOfPlayer__15CAEAudioUtilityFv
     /* 46FFBC 0056FE3C 00000000 */   nop
     /* 46FFC0 0056FE40 0400638E */  lw         $v1, 0x4($s3)
     /* 46FFC4 0056FE44 26884300 */  xor        $s1, $v0, $v1

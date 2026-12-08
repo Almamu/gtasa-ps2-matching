@@ -11,11 +11,11 @@ nonmatching func_003D0010, 0x70
 
 glabel func_003D0010
     /* 2D0190 003D0010 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 2D0194 003D0014 6600033C */  lui        $v1, %hi(D_0065D340)
+    /* 2D0194 003D0014 6600033C */  lui        $v1, %hi(__vt__8FxInfo_c)
     /* 2D0198 003D0018 1000BFFF */  sd         $ra, 0x10($sp)
     /* 2D019C 003D001C 6600023C */  lui        $v0, %hi(D_0065D1E0)
     /* 2D01A0 003D0020 0000B07F */  sq         $s0, 0x0($sp)
-    /* 2D01A4 003D0024 40D36324 */  addiu      $v1, $v1, %lo(D_0065D340)
+    /* 2D01A4 003D0024 40D36324 */  addiu      $v1, $v1, %lo(__vt__8FxInfo_c)
     /* 2D01A8 003D0028 E0D14224 */  addiu      $v0, $v0, %lo(D_0065D1E0)
     /* 2D01AC 003D002C 000083AC */  sw         $v1, 0x0($a0)
     /* 2D01B0 003D0030 2D808000 */  daddu      $s0, $a0, $zero

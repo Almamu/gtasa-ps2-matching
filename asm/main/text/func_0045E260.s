@@ -14,7 +14,7 @@ glabel func_0045E260
     /* 35E3E4 0045E264 1000BFFF */  sd         $ra, 0x10($sp)
     /* 35E3E8 0045E268 0000B07F */  sq         $s0, 0x0($sp)
     /* 35E3EC 0045E26C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 35E3F0 0045E270 A4F20F0C */  jal        func_003FCA90
+    /* 35E3F0 0045E270 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35E3F4 0045E274 38000424 */   addiu     $a0, $zero, 0x38
     /* 35E3F8 0045E278 09004010 */  beqz       $v0, .L0045E2A0
     /* 35E3FC 0045E27C 00000000 */   nop
@@ -24,7 +24,7 @@ glabel func_0045E260
     /* 35E40C 0045E28C 30000DC6 */  lwc1       $f13, 0x30($s0)
     /* 35E410 0045E290 2D204000 */  daddu      $a0, $v0, $zero
     /* 35E414 0045E294 20000626 */  addiu      $a2, $s0, 0x20
-    /* 35E418 0045E298 0445110C */  jal        func_00451410
+    /* 35E418 0045E298 0445110C */  jal        __ct__27CTaskComplexGoToPointAimingFiRC7CVectorP7CEntity7CVectorff
     /* 35E41C 0045E29C 14000826 */   addiu     $t0, $s0, 0x14
   .L0045E2A0:
     /* 35E420 0045E2A0 1000BFDF */  ld         $ra, 0x10($sp)

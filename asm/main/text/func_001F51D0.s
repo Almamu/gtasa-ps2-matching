@@ -87,7 +87,7 @@ glabel func_001F51D0
   .L001F52E0:
     /* F5460 001F52E0 03006014 */  bnez       $v1, .L001F52F0
     /* F5464 001F52E4 2D200002 */   daddu     $a0, $s0, $zero
-    /* F5468 001F52E8 F030090C */  jal        func_0024C3C0
+    /* F5468 001F52E8 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* F546C 001F52EC 00000000 */   nop
   .L001F52F0:
     /* F5470 001F52F0 CC05048E */  lw         $a0, 0x5CC($s0)
@@ -101,24 +101,24 @@ glabel func_001F51D0
     /* F5490 001F5310 77000010 */  b          .L001F54F0
     /* F5494 001F5314 00000000 */   nop
   .L001F5318:
-    /* F5498 001F5318 806A050C */  jal        func_0015AA00
+    /* F5498 001F5318 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* F549C 001F531C 2D200002 */   daddu     $a0, $s0, $zero
     /* F54A0 001F5320 73000010 */  b          .L001F54F0
     /* F54A4 001F5324 00000000 */   nop
   .L001F5328:
-    /* F54A8 001F5328 28B70C0C */  jal        func_0032DCA0
+    /* F54A8 001F5328 28B70C0C */  jal        PlaceOnRoadProperly__5CBikeFv
     /* F54AC 001F532C 2D200002 */   daddu     $a0, $s0, $zero
     /* F54B0 001F5330 6F000010 */  b          .L001F54F0
     /* F54B4 001F5334 00000000 */   nop
   .L001F5338:
-    /* F54B8 001F5338 806A050C */  jal        func_0015AA00
+    /* F54B8 001F5338 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* F54BC 001F533C 2D200002 */   daddu     $a0, $s0, $zero
     /* F54C0 001F5340 6B000010 */  b          .L001F54F0
     /* F54C4 001F5344 00000000 */   nop
   jlabel .L001F5348
     /* F54C8 001F5348 0400258E */  lw         $a1, 0x4($s1)
     /* F54CC 001F534C ECFE070C */  jal        func_001FFBB0
-    /* F54D0 001F5350 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* F54D0 001F5350 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* F54D4 001F5354 2D804000 */  daddu      $s0, $v0, $zero
     /* F54D8 001F5358 65000012 */  beqz       $s0, .L001F54F0
     /* F54DC 001F535C 00000000 */   nop
@@ -171,7 +171,7 @@ glabel func_001F51D0
   .L001F5408:
     /* F5588 001F5408 39006014 */  bnez       $v1, .L001F54F0
     /* F558C 001F540C 2D200002 */   daddu     $a0, $s0, $zero
-    /* F5590 001F5410 F030090C */  jal        func_0024C3C0
+    /* F5590 001F5410 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* F5594 001F5414 00000000 */   nop
     /* F5598 001F5418 35000010 */  b          .L001F54F0
     /* F559C 001F541C 00000000 */   nop
@@ -231,7 +231,7 @@ glabel func_001F51D0
   .L001F54E0:
     /* F5660 001F54E0 03006014 */  bnez       $v1, .L001F54F0
     /* F5664 001F54E4 2D200002 */   daddu     $a0, $s0, $zero
-    /* F5668 001F54E8 F030090C */  jal        func_0024C3C0
+    /* F5668 001F54E8 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* F566C 001F54EC 00000000 */   nop
   jlabel .L001F54F0
     /* F5670 001F54F0 01004326 */  addiu      $v1, $s2, 0x1

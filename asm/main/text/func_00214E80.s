@@ -237,7 +237,7 @@ glabel func_00214E80
     /* 115344 002151C4 3C006214 */  bne        $v1, $v0, .L002152B8
     /* 115348 002151C8 00000000 */   nop
   .L002151CC:
-    /* 11534C 002151CC 58870A0C */  jal        func_002A1D60
+    /* 11534C 002151CC 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 115350 002151D0 00000000 */   nop
     /* 115354 002151D4 38004014 */  bnez       $v0, .L002152B8
     /* 115358 002151D8 00000000 */   nop
@@ -399,7 +399,7 @@ glabel func_00214E80
     /* 11557C 002153FC 7A008010 */  beqz       $a0, .L002155E8
     /* 115580 00215400 00000000 */   nop
     /* 115584 00215404 7806A527 */  addiu      $a1, $sp, 0x678
-    /* 115588 00215408 C4A80B0C */  jal        func_002EA310
+    /* 115588 00215408 C4A80B0C */  jal        FindDoorsWithGarage__7CGarageFPP7CObjectPP7CObject
     /* 11558C 0021540C 7406A627 */   addiu     $a2, $sp, 0x674
     /* 115590 00215410 7806A38F */  lw         $v1, 0x678($sp)
     /* 115594 00215414 2A006010 */  beqz       $v1, .L002154C0
@@ -1086,7 +1086,7 @@ glabel func_00214E80
     /* 115F3C 00215DBC 1400228E */  lw         $v0, 0x14($s1)
     /* 115F40 00215DC0 06004014 */  bnez       $v0, .L00215DDC
     /* 115F44 00215DC4 00000000 */   nop
-    /* 115F48 00215DC8 6080090C */  jal        func_00260180
+    /* 115F48 00215DC8 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 115F4C 00215DCC 2D202002 */   daddu     $a0, $s1, $zero
     /* 115F50 00215DD0 1400258E */  lw         $a1, 0x14($s1)
     /* 115F54 00215DD4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -1129,7 +1129,7 @@ glabel func_00214E80
     /* 115FD8 00215E58 1400228E */  lw         $v0, 0x14($s1)
     /* 115FDC 00215E5C 06004014 */  bnez       $v0, .L00215E78
     /* 115FE0 00215E60 00000000 */   nop
-    /* 115FE4 00215E64 6080090C */  jal        func_00260180
+    /* 115FE4 00215E64 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 115FE8 00215E68 2D202002 */   daddu     $a0, $s1, $zero
     /* 115FEC 00215E6C 1400258E */  lw         $a1, 0x14($s1)
     /* 115FF0 00215E70 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -1339,7 +1339,7 @@ glabel func_00214E80
     /* 1162E4 00216164 16000224 */  addiu      $v0, $zero, 0x16
     /* 1162E8 00216168 E00582A7 */  sh         $v0, %gp_rel(D_0066B7D0)($gp)
   .L0021616C:
-    /* 1162EC 0021616C E8A2050C */  jal        func_00168BA0
+    /* 1162EC 0021616C E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 1162F0 00216170 5809848E */   lw        $a0, 0x958($s4)
     /* 1162F4 00216174 2D284000 */  daddu      $a1, $v0, $zero
     /* 1162F8 00216178 2D208002 */  daddu      $a0, $s4, $zero
@@ -1593,7 +1593,7 @@ glabel func_00214E80
     /* 116668 002164E8 1D006214 */  bne        $v1, $v0, .L00216560
     /* 11666C 002164EC 00000000 */   nop
   .L002164F0:
-    /* 116670 002164F0 58870A0C */  jal        func_002A1D60
+    /* 116670 002164F0 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 116674 002164F4 00000000 */   nop
     /* 116678 002164F8 19004014 */  bnez       $v0, .L00216560
     /* 11667C 002164FC 00000000 */   nop
@@ -1681,13 +1681,13 @@ glabel func_00214E80
     /* 1167A4 00216624 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1167A8 00216628 D823090C */  jal        GetPad__4CPadFi
     /* 1167AC 0021662C 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1167B0 00216630 7024090C */  jal        func_002491C0
+    /* 1167B0 00216630 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* 1167B4 00216634 2D204000 */   daddu     $a0, $v0, $zero
     /* 1167B8 00216638 20004014 */  bnez       $v0, .L002166BC
     /* 1167BC 0021663C 00000000 */   nop
     /* 1167C0 00216640 D823090C */  jal        GetPad__4CPadFi
     /* 1167C4 00216644 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1167C8 00216648 BC24090C */  jal        func_002492F0
+    /* 1167C8 00216648 BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* 1167CC 0021664C 2D204000 */   daddu     $a0, $v0, $zero
     /* 1167D0 00216650 1A004014 */  bnez       $v0, .L002166BC
     /* 1167D4 00216654 00000000 */   nop
@@ -1765,7 +1765,7 @@ glabel func_00214E80
   .L00216758:
     /* 1168D8 00216758 4C90090C */  jal        FindPlayerPed__Fi
     /* 1168DC 0021675C 00000000 */   nop
-    /* 1168E0 00216760 4461060C */  jal        func_00198510
+    /* 1168E0 00216760 4461060C */  jal        IsPedInControl__4CPedFv
     /* 1168E4 00216764 2D204000 */   daddu     $a0, $v0, $zero
     /* 1168E8 00216768 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1168EC 0021676C 09004010 */  beqz       $v0, .L00216794
@@ -2039,7 +2039,7 @@ glabel func_00214E80
     /* 116C94 00216B14 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 116C98 00216B18 2806A0E7 */  swc1       $f0, 0x628($sp)
     /* 116C9C 00216B1C 1C08848E */  lw         $a0, 0x81C($s4)
-    /* 116CA0 00216B20 C4A80B0C */  jal        func_002EA310
+    /* 116CA0 00216B20 C4A80B0C */  jal        FindDoorsWithGarage__7CGarageFPP7CObjectPP7CObject
     /* 116CA4 00216B24 6806A627 */   addiu     $a2, $sp, 0x668
     /* 116CA8 00216B28 6C06A38F */  lw         $v1, 0x66C($sp)
     /* 116CAC 00216B2C 2C006010 */  beqz       $v1, .L00216BE0
@@ -2777,7 +2777,7 @@ glabel func_00214E80
     /* 117704 00217584 CF008010 */  beqz       $a0, .L002178C4
     /* 117708 00217588 00000000 */   nop
     /* 11770C 0021758C 6406A527 */  addiu      $a1, $sp, 0x664
-    /* 117710 00217590 C4A80B0C */  jal        func_002EA310
+    /* 117710 00217590 C4A80B0C */  jal        FindDoorsWithGarage__7CGarageFPP7CObjectPP7CObject
     /* 117714 00217594 6006A627 */   addiu     $a2, $sp, 0x660
     /* 117718 00217598 6406A28F */  lw         $v0, 0x664($sp)
     /* 11771C 0021759C 25004010 */  beqz       $v0, .L00217634
@@ -2802,7 +2802,7 @@ glabel func_00214E80
     /* 117760 002175E0 1400028E */  lw         $v0, 0x14($s0)
     /* 117764 002175E4 06004014 */  bnez       $v0, .L00217600
     /* 117768 002175E8 00000000 */   nop
-    /* 11776C 002175EC 6080090C */  jal        func_00260180
+    /* 11776C 002175EC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 117770 002175F0 2D200002 */   daddu     $a0, $s0, $zero
     /* 117774 002175F4 1400058E */  lw         $a1, 0x14($s0)
     /* 117778 002175F8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -2845,7 +2845,7 @@ glabel func_00214E80
     /* 1177FC 0021767C 1400028E */  lw         $v0, 0x14($s0)
     /* 117800 00217680 06004014 */  bnez       $v0, .L0021769C
     /* 117804 00217684 00000000 */   nop
-    /* 117808 00217688 6080090C */  jal        func_00260180
+    /* 117808 00217688 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 11780C 0021768C 2D200002 */   daddu     $a0, $s0, $zero
     /* 117810 00217690 1400058E */  lw         $a1, 0x14($s0)
     /* 117814 00217694 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -3112,7 +3112,7 @@ glabel func_00214E80
     /* 117BE0 00217A60 23104300 */  subu       $v0, $v0, $v1
     /* 117BE4 00217A64 C0100200 */  sll        $v0, $v0, 3
     /* 117BE8 00217A68 21108202 */  addu       $v0, $s4, $v0
-    /* 117BEC 00217A6C E40C080C */  jal        func_00203390
+    /* 117BEC 00217A6C E40C080C */  jal        GetWeaponFirstPersonOn__4CCamFv
     /* 117BF0 00217A70 74014424 */   addiu     $a0, $v0, 0x174
     /* 117BF4 00217A74 27004010 */  beqz       $v0, .L00217B14
     /* 117BF8 00217A78 00000000 */   nop
@@ -3142,7 +3142,7 @@ glabel func_00214E80
     /* 117C54 00217AD4 23104300 */  subu       $v0, $v0, $v1
     /* 117C58 00217AD8 C0100200 */  sll        $v0, $v0, 3
     /* 117C5C 00217ADC 21108202 */  addu       $v0, $s4, $v0
-    /* 117C60 00217AE0 E40C080C */  jal        func_00203390
+    /* 117C60 00217AE0 E40C080C */  jal        GetWeaponFirstPersonOn__4CCamFv
     /* 117C64 00217AE4 74014424 */   addiu     $a0, $v0, 0x174
     /* 117C68 00217AE8 04004014 */  bnez       $v0, .L00217AFC
     /* 117C6C 00217AEC 00000000 */   nop
@@ -3617,7 +3617,7 @@ glabel func_00214E80
     /* 118330 002181B0 00000000 */   nop
     /* 118334 002181B4 B404A28E */  lw         $v0, 0x4B4($s5)
     /* 118338 002181B8 4C040524 */  addiu      $a1, $zero, 0x44C
-    /* 11833C 002181BC 0C7F110C */  jal        func_0045FC30
+    /* 11833C 002181BC 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 118340 002181C0 04004424 */   addiu     $a0, $v0, 0x4
     /* 118344 002181C4 3B004010 */  beqz       $v0, .L002182B4
     /* 118348 002181C8 00000000 */   nop
@@ -3745,7 +3745,7 @@ glabel func_00214E80
     /* 118518 00218398 18058293 */  lbu        $v0, %gp_rel(m_bUseMouse3rdPerson__7CCamera)($gp)
     /* 11851C 0021839C 03004014 */  bnez       $v0, .L002183AC
     /* 118520 002183A0 00000000 */   nop
-    /* 118524 002183A4 1081080C */  jal        func_00220440
+    /* 118524 002183A4 1081080C */  jal        SetCameraDirectlyBehindForFollowPed_CamOnAString__7CCameraFv
     /* 118528 002183A8 2D208002 */   daddu     $a0, $s4, $zero
   .L002183AC:
     /* 11852C 002183AC 440C8286 */  lh         $v0, 0xC44($s4)
@@ -4101,7 +4101,7 @@ glabel func_00214E80
     /* 118A68 002188E8 28000010 */  b          .L0021898C
     /* 118A6C 002188EC 2B008392 */   lbu       $v1, 0x2B($s4)
   .L002188F0:
-    /* 118A70 002188F0 E8A2050C */  jal        func_00168BA0
+    /* 118A70 002188F0 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 118A74 002188F4 00000000 */   nop
     /* 118A78 002188F8 03000324 */  addiu      $v1, $zero, 0x3
     /* 118A7C 002188FC 05004314 */  bne        $v0, $v1, .L00218914
@@ -4231,7 +4231,7 @@ glabel func_00214E80
     /* 118C2C 00218AAC 00000000 */   nop
     /* 118C30 00218AB0 06006214 */  bne        $v1, $v0, .L00218ACC
     /* 118C34 00218AB4 2D880000 */   daddu     $s1, $zero, $zero
-    /* 118C38 00218AB8 E405120C */  jal        func_00481790
+    /* 118C38 00218AB8 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 118C3C 00218ABC B404848C */   lw        $a0, 0x4B4($a0)
     /* 118C40 00218AC0 02004010 */  beqz       $v0, .L00218ACC
     /* 118C44 00218AC4 00000000 */   nop
@@ -5178,7 +5178,7 @@ glabel func_00214E80
     /* 119A18 00219898 18058293 */  lbu        $v0, %gp_rel(m_bUseMouse3rdPerson__7CCamera)($gp)
     /* 119A1C 0021989C 03004014 */  bnez       $v0, .L002198AC
     /* 119A20 002198A0 00000000 */   nop
-    /* 119A24 002198A4 1081080C */  jal        func_00220440
+    /* 119A24 002198A4 1081080C */  jal        SetCameraDirectlyBehindForFollowPed_CamOnAString__7CCameraFv
     /* 119A28 002198A8 2D208002 */   daddu     $a0, $s4, $zero
   .L002198AC:
     /* 119A2C 002198AC 59008492 */  lbu        $a0, 0x59($s4)
@@ -5858,7 +5858,7 @@ glabel func_00214E80
     /* 11A41C 0021A29C 4C90090C */  jal        FindPlayerPed__Fi
     /* 11A420 0021A2A0 1C0043A0 */   sb        $v1, 0x1C($v0)
     /* 11A424 0021A2A4 B404448C */  lw         $a0, 0x4B4($v0)
-    /* 11A428 0021A2A8 6405120C */  jal        func_00481590
+    /* 11A428 0021A2A8 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* 11A42C 0021A2AC 2D280000 */   daddu     $a1, $zero, $zero
     /* 11A430 0021A2B0 16004010 */  beqz       $v0, .L0021A30C
     /* 11A434 0021A2B4 00000000 */   nop
@@ -5917,7 +5917,7 @@ glabel func_00214E80
     /* 11A4FC 0021A37C 4C80080C */  jal        func_00220130
     /* 11A500 0021A380 2D208002 */   daddu     $a0, $s4, $zero
     /* 11A504 0021A384 2D208002 */  daddu      $a0, $s4, $zero
-    /* 11A508 0021A388 1081080C */  jal        func_00220440
+    /* 11A508 0021A388 1081080C */  jal        SetCameraDirectlyBehindForFollowPed_CamOnAString__7CCameraFv
     /* 11A50C 0021A38C 01001064 */   daddiu    $s0, $zero, 0x1
   .L0021A390:
     /* 11A510 0021A390 59008492 */  lbu        $a0, 0x59($s4)

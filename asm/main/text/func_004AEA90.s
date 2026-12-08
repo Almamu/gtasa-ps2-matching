@@ -40,7 +40,7 @@ glabel func_004AEA90
     /* 3AEC74 004AEAF4 06004010 */  beqz       $v0, .L004AEB10
     /* 3AEC78 004AEAF8 2D202002 */   daddu     $a0, $s1, $zero
     /* 3AEC7C 004AEAFC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3AEC80 004AEB00 CCBA120C */  jal        func_004AEB30
+    /* 3AEC80 004AEB00 CCBA120C */  jal        CreateSubTask__32CTaskComplexFollowLeaderAnyMeansCFiPC4CPed
     /* 3AEC84 004AEB04 9A030524 */   addiu     $a1, $zero, 0x39A
     /* 3AEC88 004AEB08 2D904000 */  daddu      $s2, $v0, $zero
     /* 3AEC8C 004AEB0C 00000000 */  nop

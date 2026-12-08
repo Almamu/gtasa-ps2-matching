@@ -69,7 +69,7 @@ glabel func_003C0138
     /* 2C0388 003C0208 040034C6 */  lwc1       $f20, 0x4($s1)
   .L003C020C:
     /* 2C038C 003C020C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2C0390 003C0210 5EFF0E0C */  jal        func_003BFD78
+    /* 2C0390 003C0210 5EFF0E0C */  jal        RtAnimInterpolatorSetCurrentAnim
     /* 2C0394 003C0214 2D280002 */   daddu     $a1, $s0, $zero
     /* 2C0398 003C0218 040034E6 */  swc1       $f20, 0x4($s1)
   .L003C021C:
@@ -78,7 +78,7 @@ glabel func_003C0138
     /* 2C03A4 003C0224 2800228E */   lw        $v0, 0x28($s1)
     /* 2C03A8 003C0228 040034C6 */  lwc1       $f20, 0x4($s1)
     /* 2C03AC 003C022C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2C03B0 003C0230 5EFF0E0C */  jal        func_003BFD78
+    /* 2C03B0 003C0230 5EFF0E0C */  jal        RtAnimInterpolatorSetCurrentAnim
     /* 2C03B4 003C0234 2D280002 */   daddu     $a1, $s0, $zero
     /* 2C03B8 003C0238 040034E6 */  swc1       $f20, 0x4($s1)
     /* 2C03BC 003C023C 2800228E */  lw         $v0, 0x28($s1)

@@ -38,7 +38,7 @@ glabel func_004DBCB0
     /* 3DBE90 004DBD10 80180300 */  sll        $v1, $v1, 2
     /* 3DBE94 004DBD14 21884300 */  addu       $s1, $v0, $v1
   .L004DBD18:
-    /* 3DBE98 004DBD18 3008908F */  lw         $s0, %gp_rel(D_0066BA20)($gp)
+    /* 3DBE98 004DBD18 3008908F */  lw         $s0, %gp_rel(ms_pBuildingPool__6CPools)($gp)
     /* 3DBE9C 004DBD1C 3808978F */  lw         $s7, %gp_rel(D_0066BA28)($gp)
     /* 3DBEA0 004DBD20 3408968F */  lw         $s6, %gp_rel(D_0066BA24)($gp)
     /* 3DBEA4 004DBD24 2D0020A2 */  sb         $zero, 0x2D($s1)
@@ -68,7 +68,7 @@ glabel func_004DBCB0
     /* 3DBEF8 004DBD78 2E00A292 */  lbu        $v0, 0x2E($s5)
     /* 3DBEFC 004DBD7C 0A004216 */  bne        $s2, $v0, .L004DBDA8
     /* 3DBF00 004DBD80 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 3DBF04 004DBD84 14F8090C */  jal        func_0027E050
+    /* 3DBF04 004DBD84 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 3DBF08 004DBD88 00000000 */   nop
     /* 3DBF0C 004DBD8C 0600A012 */  beqz       $s5, .L004DBDA8
     /* 3DBF10 004DBD90 00000000 */   nop
@@ -112,10 +112,10 @@ glabel func_004DBCB0
     /* 3DBF94 004DBE14 6C01048E */  lw         $a0, 0x16C($s0)
     /* 3DBF98 004DBE18 03008010 */  beqz       $a0, .L004DBE28
     /* 3DBF9C 004DBE1C 00000000 */   nop
-    /* 3DBFA0 004DBE20 E4F7090C */  jal        func_0027DF90
+    /* 3DBFA0 004DBE20 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 3DBFA4 004DBE24 00000000 */   nop
   .L004DBE28:
-    /* 3DBFA8 004DBE28 14F8090C */  jal        func_0027E050
+    /* 3DBFA8 004DBE28 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 3DBFAC 004DBE2C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3DBFB0 004DBE30 07000012 */  beqz       $s0, .L004DBE50
     /* 3DBFB4 004DBE34 00000000 */   nop
@@ -159,7 +159,7 @@ glabel func_004DBCB0
     /* 3DC038 004DBEB8 2E008292 */  lbu        $v0, 0x2E($s4)
     /* 3DC03C 004DBEBC 0A004216 */  bne        $s2, $v0, .L004DBEE8
     /* 3DC040 004DBEC0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3DC044 004DBEC4 14F8090C */  jal        func_0027E050
+    /* 3DC044 004DBEC4 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 3DC048 004DBEC8 00000000 */   nop
     /* 3DC04C 004DBECC 06008012 */  beqz       $s4, .L004DBEE8
     /* 3DC050 004DBED0 00000000 */   nop
@@ -176,7 +176,7 @@ glabel func_004DBCB0
     /* 3DC078 004DBEF8 38007326 */   addiu     $s3, $s3, 0x38
     /* 3DC07C 004DBEFC 00000000 */  nop
   .L004DBF00:
-    /* 3DC080 004DBF00 685A0A0C */  jal        func_002969A0
+    /* 3DC080 004DBF00 685A0A0C */  jal        RemoveCarGenerators__17CTheCarGeneratorsFUc
     /* 3DC084 004DBF04 FF004432 */   andi      $a0, $s2, 0xFF
     /* 3DC088 004DBF08 8000BFDF */  ld         $ra, 0x80($sp)
     /* 3DC08C 004DBF0C 7000B77B */  lq         $s7, 0x70($sp)

@@ -15,7 +15,7 @@ glabel func_004EDB90
     /* 3EDD18 004EDB98 1000B17F */  sq         $s1, 0x10($sp)
     /* 3EDD1C 004EDB9C 2D888000 */  daddu      $s1, $a0, $zero
     /* 3EDD20 004EDBA0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3EDD24 004EDBA4 A4F20F0C */  jal        func_003FCA90
+    /* 3EDD24 004EDBA4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EDD28 004EDBA8 74000424 */   addiu     $a0, $zero, 0x74
     /* 3EDD2C 004EDBAC 1C004010 */  beqz       $v0, .L004EDC20
     /* 3EDD30 004EDBB0 2D804000 */   daddu     $s0, $v0, $zero
@@ -32,10 +32,10 @@ glabel func_004EDB90
     /* 3EDD5C 004EDBDC 2D480001 */  daddu      $t1, $t0, $zero
     /* 3EDD60 004EDBE0 000042E5 */  swc1       $f2, 0x0($t2)
     /* 3EDD64 004EDBE4 040041E5 */  swc1       $f1, 0x4($t2)
-    /* 3EDD68 004EDBE8 BCA2130C */  jal        func_004E8AF0
+    /* 3EDD68 004EDBE8 BCA2130C */  jal        __ct__19CTaskComplexPartnerFPcP4CPedUcfUci7CVector
     /* 3EDD6C 004EDBEC 080040E5 */   swc1      $f0, 0x8($t2)
-    /* 3EDD70 004EDBF0 6600023C */  lui        $v0, %hi(D_00662C70)
-    /* 3EDD74 004EDBF4 702C4224 */  addiu      $v0, $v0, %lo(D_00662C70)
+    /* 3EDD70 004EDBF0 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexPartnerDeal)
+    /* 3EDD74 004EDBF4 702C4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexPartnerDeal)
     /* 3EDD78 004EDBF8 000002AE */  sw         $v0, 0x0($s0)
     /* 3EDD7C 004EDBFC 0000198E */  lw         $t9, 0x0($s0)
     /* 3EDD80 004EDC00 1800398F */  lw         $t9, 0x18($t9)

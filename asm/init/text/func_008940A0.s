@@ -21,14 +21,14 @@ glabel func_008940A0
     /* 6740 008940C0 C000B37F */  sq         $s3, 0xC0($sp)
     /* 6744 008940C4 B000B27F */  sq         $s2, 0xB0($sp)
     /* 6748 008940C8 A000B17F */  sq         $s1, 0xA0($sp)
-    /* 674C 008940CC 2CCC080C */  jal        func_002330B0
+    /* 674C 008940CC 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 6750 008940D0 9000B07F */   sq        $s0, 0x90($sp)
     /* 6754 008940D4 8A00043C */  lui        $a0, %hi(D_008A2390)
     /* 6758 008940D8 A8F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A298)
-    /* 675C 008940DC 84CC080C */  jal        func_00233210
+    /* 675C 008940DC 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 6760 008940E0 90238424 */   addiu     $a0, $a0, %lo(D_008A2390)
     /* 6764 008940E4 2D984000 */  daddu      $s3, $v0, $zero
-    /* 6768 008940E8 2CCC080C */  jal        func_002330B0
+    /* 6768 008940E8 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 676C 008940EC ACF08427 */   addiu     $a0, $gp, %gp_rel(D_0066A29C)
     /* 6770 008940F0 E001A0AF */  sw         $zero, 0x1E0($sp)
     /* 6774 008940F4 C001A0AF */  sw         $zero, 0x1C0($sp)
@@ -98,7 +98,7 @@ glabel func_008940A0
     /* 6868 008941E8 05008014 */  bnez       $a0, .L00894200
     /* 686C 008941EC 00000000 */   nop
   .L008941F0:
-    /* 6870 008941F0 641C0F0C */  jal        func_003C7190
+    /* 6870 008941F0 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 6874 008941F4 2D206002 */   daddu     $a0, $s3, $zero
     /* 6878 008941F8 F7FF4014 */  bnez       $v0, .L008941D8
     /* 687C 008941FC 00000000 */   nop
@@ -476,7 +476,7 @@ glabel func_008940A0
     /* 6DD4 00894754 E81482AF */  sw         $v0, 0x14E8($gp) /* Failed to symbolize address 0x0066C6D8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6DD8 00894758 E01480AF */  sw         $zero, 0x14E0($gp) /* Failed to symbolize address 0x0066C6D0 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6DDC 0089475C E41480AF */  sw         $zero, 0x14E4($gp) /* Failed to symbolize address 0x0066C6D4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 6DE0 00894760 DCCC080C */  jal        func_00233370
+    /* 6DE0 00894760 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 6DE4 00894764 EC1480AF */   sw        $zero, 0x14EC($gp) /* Failed to symbolize address 0x0066C6DC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6DE8 00894768 2001BFDF */  ld         $ra, 0x120($sp)
     /* 6DEC 0089476C 1001BE7B */  lq         $fp, 0x110($sp)

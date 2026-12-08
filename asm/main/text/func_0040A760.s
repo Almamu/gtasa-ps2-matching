@@ -22,7 +22,7 @@ glabel func_0040A760
     /* 30A904 0040A784 06004014 */  bnez       $v0, .L0040A7A0
     /* 30A908 0040A788 2D800000 */   daddu     $s0, $zero, $zero
     /* 30A90C 0040A78C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30A910 0040A790 3C2C100C */  jal        func_0040B0F0
+    /* 30A910 0040A790 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30A914 0040A794 16050524 */   addiu     $a1, $zero, 0x516
     /* 30A918 0040A798 1C010010 */  b          .L0040AC0C
     /* 30A91C 0040A79C 2D804000 */   daddu     $s0, $v0, $zero
@@ -66,7 +66,7 @@ glabel func_0040A760
     /* 30A9B0 0040A830 2D100002 */   daddu     $v0, $s0, $zero
     /* 30A9B4 0040A834 2D204002 */  daddu      $a0, $s2, $zero
   .L0040A838:
-    /* 30A9B8 0040A838 3C2C100C */  jal        func_0040B0F0
+    /* 30A9B8 0040A838 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30A9BC 0040A83C 2D302002 */   daddu     $a2, $s1, $zero
     /* 30A9C0 0040A840 F2000010 */  b          .L0040AC0C
     /* 30A9C4 0040A844 2D804000 */   daddu     $s0, $v0, $zero
@@ -83,7 +83,7 @@ glabel func_0040A760
     /* 30A9E8 0040A868 00000000 */   nop
     /* 30A9EC 0040A86C 2D204002 */  daddu      $a0, $s2, $zero
     /* 30A9F0 0040A870 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30A9F4 0040A874 3C2C100C */  jal        func_0040B0F0
+    /* 30A9F4 0040A874 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30A9F8 0040A878 CF020524 */   addiu     $a1, $zero, 0x2CF
     /* 30A9FC 0040A87C E3000010 */  b          .L0040AC0C
     /* 30AA00 0040A880 2D804000 */   daddu     $s0, $v0, $zero
@@ -180,13 +180,13 @@ glabel func_0040A760
     /* 30AB50 0040A9D0 2D202002 */  daddu      $a0, $s1, $zero
     /* 30AB54 0040A9D4 16000524 */  addiu      $a1, $zero, 0x16
     /* 30AB58 0040A9D8 E8030624 */  addiu      $a2, $zero, 0x3E8
-    /* 30AB5C 0040A9DC 1464060C */  jal        func_00199050
+    /* 30AB5C 0040A9DC 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 30AB60 0040A9E0 01000724 */   addiu     $a3, $zero, 0x1
     /* 30AB64 0040A9E4 2D202002 */  daddu      $a0, $s1, $zero
-    /* 30AB68 0040A9E8 EC64060C */  jal        func_001993B0
+    /* 30AB68 0040A9E8 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 30AB6C 0040A9EC 16000524 */   addiu     $a1, $zero, 0x16
     /* 30AB70 0040A9F0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 30AB74 0040A9F4 744A060C */  jal        func_001929D0
+    /* 30AB74 0040A9F4 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 30AB78 0040A9F8 01000524 */   addiu     $a1, $zero, 0x1
   .L0040A9FC:
     /* 30AB7C 0040A9FC 58072382 */  lb         $v1, 0x758($s1)
@@ -200,14 +200,14 @@ glabel func_0040A760
     /* 30AB9C 0040AA1C 2D204002 */   daddu     $a0, $s2, $zero
     /* 30ABA0 0040AA20 2D204002 */  daddu      $a0, $s2, $zero
     /* 30ABA4 0040AA24 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30ABA8 0040AA28 3C2C100C */  jal        func_0040B0F0
+    /* 30ABA8 0040AA28 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30ABAC 0040AA2C E9030524 */   addiu     $a1, $zero, 0x3E9
     /* 30ABB0 0040AA30 76000010 */  b          .L0040AC0C
     /* 30ABB4 0040AA34 2D804000 */   daddu     $s0, $v0, $zero
     /* 30ABB8 0040AA38 2D204002 */  daddu      $a0, $s2, $zero
   .L0040AA3C:
     /* 30ABBC 0040AA3C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30ABC0 0040AA40 3C2C100C */  jal        func_0040B0F0
+    /* 30ABC0 0040AA40 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30ABC4 0040AA44 EA030524 */   addiu     $a1, $zero, 0x3EA
     /* 30ABC8 0040AA48 70000010 */  b          .L0040AC0C
     /* 30ABCC 0040AA4C 2D804000 */   daddu     $s0, $v0, $zero
@@ -231,20 +231,20 @@ glabel func_0040A760
     /* 30AC10 0040AA90 2D204002 */   daddu     $a0, $s2, $zero
     /* 30AC14 0040AA94 2D204002 */  daddu      $a0, $s2, $zero
     /* 30AC18 0040AA98 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30AC1C 0040AA9C 3C2C100C */  jal        func_0040B0F0
+    /* 30AC1C 0040AA9C 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30AC20 0040AAA0 E9030524 */   addiu     $a1, $zero, 0x3E9
     /* 30AC24 0040AAA4 59000010 */  b          .L0040AC0C
     /* 30AC28 0040AAA8 2D804000 */   daddu     $s0, $v0, $zero
     /* 30AC2C 0040AAAC 2D204002 */  daddu      $a0, $s2, $zero
   .L0040AAB0:
     /* 30AC30 0040AAB0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30AC34 0040AAB4 3C2C100C */  jal        func_0040B0F0
+    /* 30AC34 0040AAB4 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30AC38 0040AAB8 EA030524 */   addiu     $a1, $zero, 0x3EA
     /* 30AC3C 0040AABC 53000010 */  b          .L0040AC0C
     /* 30AC40 0040AAC0 2D804000 */   daddu     $s0, $v0, $zero
     /* 30AC44 0040AAC4 2D204002 */  daddu      $a0, $s2, $zero
   .L0040AAC8:
-    /* 30AC48 0040AAC8 3C2C100C */  jal        func_0040B0F0
+    /* 30AC48 0040AAC8 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30AC4C 0040AACC 2D302002 */   daddu     $a2, $s1, $zero
     /* 30AC50 0040AAD0 4E000010 */  b          .L0040AC0C
     /* 30AC54 0040AAD4 2D804000 */   daddu     $s0, $v0, $zero
@@ -252,7 +252,7 @@ glabel func_0040A760
     /* 30AC58 0040AAD8 2D204002 */  daddu      $a0, $s2, $zero
   .L0040AADC:
     /* 30AC5C 0040AADC 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30AC60 0040AAE0 3C2C100C */  jal        func_0040B0F0
+    /* 30AC60 0040AAE0 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30AC64 0040AAE4 16050524 */   addiu     $a1, $zero, 0x516
     /* 30AC68 0040AAE8 48000010 */  b          .L0040AC0C
     /* 30AC6C 0040AAEC 2D804000 */   daddu     $s0, $v0, $zero
@@ -260,14 +260,14 @@ glabel func_0040A760
     /* 30AC70 0040AAF0 2D204002 */  daddu      $a0, $s2, $zero
   .L0040AAF4:
     /* 30AC74 0040AAF4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30AC78 0040AAF8 3C2C100C */  jal        func_0040B0F0
+    /* 30AC78 0040AAF8 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30AC7C 0040AAFC 16050524 */   addiu     $a1, $zero, 0x516
     /* 30AC80 0040AB00 42000010 */  b          .L0040AC0C
     /* 30AC84 0040AB04 2D804000 */   daddu     $s0, $v0, $zero
     /* 30AC88 0040AB08 2D204002 */  daddu      $a0, $s2, $zero
   .L0040AB0C:
     /* 30AC8C 0040AB0C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30AC90 0040AB10 3C2C100C */  jal        func_0040B0F0
+    /* 30AC90 0040AB10 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30AC94 0040AB14 16050524 */   addiu     $a1, $zero, 0x516
     /* 30AC98 0040AB18 3C000010 */  b          .L0040AC0C
     /* 30AC9C 0040AB1C 2D804000 */   daddu     $s0, $v0, $zero
@@ -286,14 +286,14 @@ glabel func_0040A760
     /* 30ACCC 0040AB4C 2D204002 */   daddu     $a0, $s2, $zero
     /* 30ACD0 0040AB50 2D204002 */  daddu      $a0, $s2, $zero
     /* 30ACD4 0040AB54 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30ACD8 0040AB58 3C2C100C */  jal        func_0040B0F0
+    /* 30ACD8 0040AB58 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30ACDC 0040AB5C EA030524 */   addiu     $a1, $zero, 0x3EA
     /* 30ACE0 0040AB60 2A000010 */  b          .L0040AC0C
     /* 30ACE4 0040AB64 2D804000 */   daddu     $s0, $v0, $zero
     /* 30ACE8 0040AB68 2D204002 */  daddu      $a0, $s2, $zero
   .L0040AB6C:
     /* 30ACEC 0040AB6C 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30ACF0 0040AB70 3C2C100C */  jal        func_0040B0F0
+    /* 30ACF0 0040AB70 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30ACF4 0040AB74 CA000524 */   addiu     $a1, $zero, 0xCA
     /* 30ACF8 0040AB78 24000010 */  b          .L0040AC0C
     /* 30ACFC 0040AB7C 2D804000 */   daddu     $s0, $v0, $zero
@@ -332,7 +332,7 @@ glabel func_0040A760
     /* 30AD78 0040ABF8 2D204002 */  daddu      $a0, $s2, $zero
   .L0040ABFC:
     /* 30AD7C 0040ABFC 2D302002 */  daddu      $a2, $s1, $zero
-    /* 30AD80 0040AC00 3C2C100C */  jal        func_0040B0F0
+    /* 30AD80 0040AC00 3C2C100C */  jal        CreateSubTask__25CTaskComplexKillPedOnFootFiP4CPed
     /* 30AD84 0040AC04 16050524 */   addiu     $a1, $zero, 0x516
     /* 30AD88 0040AC08 2D804000 */  daddu      $s0, $v0, $zero
   .L0040AC0C:

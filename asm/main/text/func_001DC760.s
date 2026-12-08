@@ -83,7 +83,7 @@ glabel func_001DC760
     /* DC9E8 001DC868 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* DC9EC 001DC86C B48F090C */  jal        FindPlayerVehicle__Fib
     /* DC9F0 001DC870 2D280000 */   daddu     $a1, $zero, $zero
-    /* DC9F4 001DC874 E8A2050C */  jal        func_00168BA0
+    /* DC9F4 001DC874 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* DC9F8 001DC878 2D204000 */   daddu     $a0, $v0, $zero
     /* DC9FC 001DC87C 05000324 */  addiu      $v1, $zero, 0x5
     /* DCA00 001DC880 07004314 */  bne        $v0, $v1, .L001DC8A0

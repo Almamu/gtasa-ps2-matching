@@ -57,7 +57,7 @@ glabel func_004C9000
     /* 3C922C 004C90AC 1400028E */  lw         $v0, 0x14($s0)
     /* 3C9230 004C90B0 06004014 */  bnez       $v0, .L004C90CC
     /* 3C9234 004C90B4 00000000 */   nop
-    /* 3C9238 004C90B8 6080090C */  jal        func_00260180
+    /* 3C9238 004C90B8 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3C923C 004C90BC 2D200002 */   daddu     $a0, $s0, $zero
     /* 3C9240 004C90C0 1400058E */  lw         $a1, 0x14($s0)
     /* 3C9244 004C90C4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -65,7 +65,7 @@ glabel func_004C9000
   .L004C90CC:
     /* 3C924C 004C90CC 1400058E */  lw         $a1, 0x14($s0)
     /* 3C9250 004C90D0 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 3C9254 004C90D4 C440040C */  jal        func_00110310
+    /* 3C9254 004C90D4 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3C9258 004C90D8 C000A627 */   addiu     $a2, $sp, 0xC0
     /* 3C925C 004C90DC B000A2C7 */  lwc1       $f2, 0xB0($sp)
     /* 3C9260 004C90E0 B400A1C7 */  lwc1       $f1, 0xB4($sp)

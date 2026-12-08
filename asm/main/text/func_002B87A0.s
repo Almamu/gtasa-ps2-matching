@@ -162,7 +162,7 @@ glabel func_002B87A0
     /* 1B8B58 002B89D8 080001E6 */  swc1       $f1, 0x8($s0)
     /* 1B8B5C 002B89DC 0C0000E6 */  swc1       $f0, 0xC($s0)
   .L002B89E0:
-    /* 1B8B60 002B89E0 2CE80A0C */  jal        func_002BA0B0
+    /* 1B8B60 002B89E0 2CE80A0C */  jal        FindPositionOnTrackFromCoors__6CTrainFv
     /* 1B8B64 002B89E4 2D200002 */   daddu     $a0, $s0, $zero
   .L002B89E8:
     /* 1B8B68 002B89E8 03002016 */  bnez       $s1, .L002B89F8
@@ -279,9 +279,9 @@ glabel func_002B87A0
     /* 1B8CFC 002B8B7C 80101100 */  sll        $v0, $s1, 2
     /* 1B8D00 002B8B80 21105D00 */  addu       $v0, $v0, $sp
     /* 1B8D04 002B8B84 0001508C */  lw         $s0, 0x100($v0)
-    /* 1B8D08 002B8B88 14F8090C */  jal        func_0027E050
+    /* 1B8D08 002B8B88 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1B8D0C 002B8B8C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1B8D10 002B8B90 E4F7090C */  jal        func_0027DF90
+    /* 1B8D10 002B8B90 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 1B8D14 002B8B94 2D200002 */   daddu     $a0, $s0, $zero
     /* 1B8D18 002B8B98 FFFF3126 */  addiu      $s1, $s1, -0x1
   .L002B8B9C:
@@ -295,7 +295,7 @@ glabel func_002B87A0
     /* 1B8D38 002B8BB8 FFFF0624 */  addiu      $a2, $zero, -0x1
     /* 1B8D3C 002B8BBC 2D380000 */  daddu      $a3, $zero, $zero
     /* 1B8D40 002B8BC0 2D400000 */  daddu      $t0, $zero, $zero
-    /* 1B8D44 002B8BC4 ECB6060C */  jal        func_001ADBB0
+    /* 1B8D44 002B8BC4 ECB6060C */  jal        AddPedInCar__11CPopulationFP8CVehiclebiibb
     /* 1B8D48 002B8BC8 2D480000 */   daddu     $t1, $zero, $zero
     /* 1B8D4C 002B8BCC 0000A38E */  lw         $v1, 0x0($s5)
     /* 1B8D50 002B8BD0 07006010 */  beqz       $v1, .L002B8BF0

@@ -49,7 +49,7 @@ glabel func_001F1E40
     /* F204C 001F1ECC 000045A0 */  sb         $a1, 0x0($v0)
     /* F2050 001F1ED0 6000043C */  lui        $a0, %hi(D_005F9270)
     /* F2054 001F1ED4 70928424 */  addiu      $a0, $a0, %lo(D_005F9270)
-    /* F2058 001F1ED8 84CC080C */  jal        func_00233210
+    /* F2058 001F1ED8 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* F205C 001F1EDC 68A08527 */   addiu     $a1, $gp, %gp_rel(D_00665258)
     /* F2060 001F1EE0 2D804000 */  daddu      $s0, $v0, $zero
     /* F2064 001F1EE4 10048527 */  addiu      $a1, $gp, %gp_rel(D_0066B600)
@@ -61,7 +61,7 @@ glabel func_001F1E40
     /* F207C 001F1EFC C0C4A524 */  addiu      $a1, $a1, %lo(D_006AC4C0)
     /* F2080 001F1F00 94CC080C */  jal        func_00233250
     /* F2084 001F1F04 14050624 */   addiu     $a2, $zero, 0x514
-    /* F2088 001F1F08 DCCC080C */  jal        func_00233370
+    /* F2088 001F1F08 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* F208C 001F1F0C 2D200002 */   daddu     $a0, $s0, $zero
     /* F2090 001F1F10 58D3070C */  jal        ClearScriptRoadBlocks__11CRoadBlocksFv
     /* F2094 001F1F14 00000000 */   nop

@@ -27,7 +27,7 @@ glabel func_0042AFE0
     /* 32B198 0042B018 00000000 */   nop
     /* 32B19C 0042B01C B404028E */  lw         $v0, 0x4B4($s0)
     /* 32B1A0 0042B020 27030524 */  addiu      $a1, $zero, 0x327
-    /* 32B1A4 0042B024 0C7F110C */  jal        func_0045FC30
+    /* 32B1A4 0042B024 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 32B1A8 0042B028 04004424 */   addiu     $a0, $v0, 0x4
     /* 32B1AC 0042B02C 31004010 */  beqz       $v0, .L0042B0F4
     /* 32B1B0 0042B030 00000000 */   nop
@@ -65,7 +65,7 @@ glabel func_0042AFE0
     /* 32B22C 0042B0AC 00000000 */   nop
     /* 32B230 0042B0B0 B404028E */  lw         $v0, 0x4B4($s0)
     /* 32B234 0042B0B4 27030524 */  addiu      $a1, $zero, 0x327
-    /* 32B238 0042B0B8 0C7F110C */  jal        func_0045FC30
+    /* 32B238 0042B0B8 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 32B23C 0042B0BC 04004424 */   addiu     $a0, $v0, 0x4
     /* 32B240 0042B0C0 0C004010 */  beqz       $v0, .L0042B0F4
     /* 32B244 0042B0C4 00000000 */   nop
@@ -95,7 +95,7 @@ glabel func_0042AFE0
     /* 32B29C 0042B11C 00000000 */   nop
     /* 32B2A0 0042B120 0C00258E */  lw         $a1, 0xC($s1)
     /* 32B2A4 0042B124 2D200002 */  daddu      $a0, $s0, $zero
-    /* 32B2A8 0042B128 5020160C */  jal        func_00588140
+    /* 32B2A8 0042B128 5020160C */  jal        ComputeClosestSurfacePoint__20CPedGeometryAnalyserFRC4CPedR7CEntityR7CVector
     /* 32B2AC 0042B12C 5000A627 */   addiu     $a2, $sp, 0x50
     /* 32B2B0 0042B130 4C004010 */  beqz       $v0, .L0042B264
     /* 32B2B4 0042B134 00000000 */   nop

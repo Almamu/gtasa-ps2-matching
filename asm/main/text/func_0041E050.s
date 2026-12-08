@@ -28,22 +28,22 @@ glabel func_0041E050
     /* 31E20C 0041E08C 1400718E */  lw         $s1, 0x14($s3)
     /* 31E210 0041E090 07002012 */  beqz       $s1, .L0041E0B0
     /* 31E214 0041E094 00000000 */   nop
-    /* 31E218 0041E098 C0870E0C */  jal        func_003A1F00
+    /* 31E218 0041E098 C0870E0C */  jal        GetPedAttractorManager__Fv
     /* 31E21C 0041E09C 00000000 */   nop
     /* 31E220 0041E0A0 2D204000 */  daddu      $a0, $v0, $zero
     /* 31E224 0041E0A4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 31E228 0041E0A8 54890E0C */  jal        func_003A2550
+    /* 31E228 0041E0A8 54890E0C */  jal        DeRegisterPed__20CPedAttractorManagerFP4CPedP13CPedAttractor
     /* 31E22C 0041E0AC 2D302002 */   daddu     $a2, $s1, $zero
   .L0041E0B0:
     /* 31E230 0041E0B0 2D206002 */  daddu      $a0, $s3, $zero
   .L0041E0B4:
-    /* 31E234 0041E0B4 E0F20F0C */  jal        func_003FCB80
+    /* 31E234 0041E0B4 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 31E238 0041E0B8 2D280000 */   daddu     $a1, $zero, $zero
     /* 31E23C 0041E0BC 3C141200 */  dsll32     $v0, $s2, 16
     /* 31E240 0041E0C0 3F140200 */  dsra32     $v0, $v0, 16
     /* 31E244 0041E0C4 04004018 */  blez       $v0, .L0041E0D8
     /* 31E248 0041E0C8 2D106002 */   daddu     $v0, $s3, $zero
-    /* 31E24C 0041E0CC A8F20F0C */  jal        func_003FCAA0
+    /* 31E24C 0041E0CC A8F20F0C */  jal        __dl__5CTaskFPv
     /* 31E250 0041E0D0 2D206002 */   daddu     $a0, $s3, $zero
   .L0041E0D4:
     /* 31E254 0041E0D4 2D106002 */  daddu      $v0, $s3, $zero

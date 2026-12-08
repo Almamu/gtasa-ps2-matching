@@ -22,7 +22,7 @@ glabel func_00429B80
     /* 329D24 00429BA4 01000624 */   addiu     $a2, $zero, 0x1
     /* 329D28 00429BA8 0C00048E */  lw         $a0, 0xC($s0)
     /* 329D2C 00429BAC 2D904000 */  daddu      $s2, $v0, $zero
-    /* 329D30 00429BB0 58DB050C */  jal        func_00176D60
+    /* 329D30 00429BB0 58DB050C */  jal        SetGettingInFlags__8CVehicleFUc
     /* 329D34 00429BB4 FF004530 */   andi      $a1, $v0, 0xFF
     /* 329D38 00429BB8 440012A2 */  sb         $s2, 0x44($s0)
     /* 329D3C 00429BBC 01000624 */  addiu      $a2, $zero, 0x1
@@ -41,7 +41,7 @@ glabel func_00429B80
     /* 329D70 00429BF0 07003212 */  beq        $s1, $s2, .L00429C10
     /* 329D74 00429BF4 00000000 */   nop
     /* 329D78 00429BF8 0C00048E */  lw         $a0, 0xC($s0)
-    /* 329D7C 00429BFC 58DB050C */  jal        func_00176D60
+    /* 329D7C 00429BFC 58DB050C */  jal        SetGettingInFlags__8CVehicleFUc
     /* 329D80 00429C00 2D282002 */   daddu     $a1, $s1, $zero
     /* 329D84 00429C04 44000392 */  lbu        $v1, 0x44($s0)
     /* 329D88 00429C08 25187100 */  or         $v1, $v1, $s1

@@ -25,7 +25,7 @@ glabel func_0042AF10
     /* 32B0C0 0042AF40 0C00248E */  lw         $a0, 0xC($s1)
     /* 32B0C4 0042AF44 0A004414 */  bne        $v0, $a0, .L0042AF70
     /* 32B0C8 0042AF48 00000000 */   nop
-    /* 32B0CC 0042AF4C 84AE050C */  jal        func_0016BA10
+    /* 32B0CC 0042AF4C 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 32B0D0 0042AF50 00000000 */   nop
     /* 32B0D4 0042AF54 06004010 */  beqz       $v0, .L0042AF70
     /* 32B0D8 0042AF58 2D202002 */   daddu     $a0, $s1, $zero

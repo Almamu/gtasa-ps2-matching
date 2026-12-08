@@ -18,7 +18,7 @@ glabel func_0010AAC0
     /* AC54 0010AAD4 43080246 */  div.s      $f1, $f1, $f2
     /* AC58 0010AAD8 00000000 */  nop
     /* AC5C 0010AADC 00000000 */  nop
-    /* AC60 0010AAE0 5C2A0408 */  j          func_0010A970
+    /* AC60 0010AAE0 5C2A0408 */  j          SetCurrentTime__21CAnimBlendAssociationFf
     /* AC64 0010AAE4 020B0046 */   mul.s     $f12, $f1, $f0
 endlabel func_0010AAC0
     /* AC68 0010AAE8 00000000 */  nop

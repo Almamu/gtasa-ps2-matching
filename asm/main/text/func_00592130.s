@@ -65,11 +65,11 @@ glabel func_00592130
     /* 492374 005921F4 21105300 */  addu       $v0, $v0, $s3
     /* 492378 005921F8 3F340600 */  dsra32     $a2, $a2, 16
     /* 49237C 005921FC AC004594 */  lhu        $a1, 0xAC($v0)
-    /* 492380 00592200 E05F150C */  jal        func_00557F80
+    /* 492380 00592200 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 492384 00592204 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 492388 00592208 B9004010 */  beqz       $v0, .L005924F0
     /* 49238C 0059220C 00000000 */   nop
-    /* 492390 00592210 8C1A828F */  lw         $v0, %gp_rel(D_0066CC7C)($gp)
+    /* 492390 00592210 8C1A828F */  lw         $v0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 492394 00592214 FFFF4332 */  andi       $v1, $s2, 0xFFFF
     /* 492398 00592218 21104300 */  addu       $v0, $v0, $v1
     /* 49239C 0059221C 00004280 */  lb         $v0, 0x0($v0)
@@ -249,21 +249,21 @@ glabel func_00592130
     /* 492608 00592488 A000A827 */  addiu      $t0, $sp, 0xA0
     /* 49260C 0059248C 2D480000 */  daddu      $t1, $zero, $zero
     /* 492610 00592490 2D500000 */  daddu      $t2, $zero, $zero
-    /* 492614 00592494 18A8150C */  jal        func_0056A060
+    /* 492614 00592494 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 492618 00592498 2D580000 */   daddu     $t3, $zero, $zero
     /* 49261C 0059249C 06000224 */  addiu      $v0, $zero, 0x6
     /* 492620 005924A0 FF00A632 */  andi       $a2, $s5, 0xFF
     /* 492624 005924A4 5E0062A6 */  sh         $v0, 0x5E($s3)
     /* 492628 005924A8 08006426 */  addiu      $a0, $s3, 0x8
-    /* 49262C 005924AC 5CA9150C */  jal        func_0056A570
+    /* 49262C 005924AC 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 492630 005924B0 01000524 */   addiu     $a1, $zero, 0x1
     /* 492634 005924B4 08000012 */  beqz       $s0, .L005924D8
     /* 492638 005924B8 08006426 */   addiu     $a0, $s3, 0x8
     /* 49263C 005924BC 80000524 */  addiu      $a1, $zero, 0x80
-    /* 492640 005924C0 5CA9150C */  jal        func_0056A570
+    /* 492640 005924C0 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 492644 005924C4 01000624 */   addiu     $a2, $zero, 0x1
     /* 492648 005924C8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 49264C 005924CC 64A8150C */  jal        func_0056A190
+    /* 49264C 005924CC 64A8150C */  jal        RegisterWithPhysicalEntity__8CAESoundFP7CEntity
     /* 492650 005924D0 08006426 */   addiu     $a0, $s3, 0x8
     /* 492654 005924D4 00000000 */  nop
   .L005924D8:
@@ -271,7 +271,7 @@ glabel func_00592130
     /* 49265C 005924DC 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 492660 005924E0 140062AE */  sw         $v0, 0x14($s3)
     /* 492664 005924E4 08006526 */  addiu      $a1, $s3, 0x8
-    /* 492668 005924E8 E0B0150C */  jal        func_0056C380
+    /* 492668 005924E8 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 49266C 005924EC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
   .L005924F0:
     /* 492670 005924F0 9000BFDF */  ld         $ra, 0x90($sp)

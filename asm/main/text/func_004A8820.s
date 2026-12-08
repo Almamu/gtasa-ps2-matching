@@ -58,7 +58,7 @@ glabel AddInteriorInfo__10Interior_cFiffiP7CEntity
     /* 3A8A54 004A88D4 00000000 */  nop
     /* 3A8A58 004A88D8 20008046 */  cvt.s.w    $f0, $f0
     /* 3A8A5C 004A88DC 02080046 */  mul.s      $f0, $f1, $f0
-    /* 3A8A60 004A88E0 44E40C0C */  jal        func_00339110
+    /* 3A8A60 004A88E0 44E40C0C */  jal        RwV3dTransformPoints
     /* 3A8A64 004A88E4 000000E6 */   swc1      $f0, 0x0($s0)
     /* 3A8A68 004A88E8 000001C6 */  lwc1       $f1, 0x0($s0)
     /* 3A8A6C 004A88EC 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)

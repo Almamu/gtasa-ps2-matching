@@ -29,7 +29,7 @@ glabel func_0045EBF0
     /* 35EDB0 0045EC30 EF006214 */  bne        $v1, $v0, .L0045EFF0
     /* 35EDB4 0045EC34 2D206002 */   daddu     $a0, $s3, $zero
     /* 35EDB8 0045EC38 2D280002 */  daddu      $a1, $s0, $zero
-    /* 35EDBC 0045EC3C 4858120C */  jal        func_00496120
+    /* 35EDBC 0045EC3C 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 35EDC0 0045EC40 2D880000 */   daddu     $s1, $zero, $zero
     /* 35EDC4 0045EC44 EA004010 */  beqz       $v0, .L0045EFF0
     /* 35EDC8 0045EC48 00000000 */   nop
@@ -198,7 +198,7 @@ glabel func_0045EBF0
     /* 35F024 0045EEA4 000062DC */  ld         $v0, 0x0($v1)
     /* 35F028 0045EEA8 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 35F02C 0045EEAC 000082FC */  sd         $v0, 0x0($a0)
-    /* 35F030 0045EEB0 ECCA0A0C */  jal        func_002B2BB0
+    /* 35F030 0045EEB0 ECCA0A0C */  jal        FindZCoorForPed__13CPedPlacementFP7CVector
     /* 35F034 0045EEB4 080080E4 */   swc1      $f0, 0x8($a0)
     /* 35F038 0045EEB8 07004010 */  beqz       $v0, .L0045EED8
     /* 35F03C 0045EEBC 00000000 */   nop
@@ -232,7 +232,7 @@ glabel func_0045EBF0
     /* 35F0A0 0045EF20 8C00A0AF */  sw         $zero, 0x8C($sp)
     /* 35F0A4 0045EF24 1801A0E7 */  swc1       $f0, 0x118($sp)
     /* 35F0A8 0045EF28 1400248E */  lw         $a0, 0x14($s1)
-    /* 35F0AC 0045EF2C FC3E040C */  jal        func_0010FBF0
+    /* 35F0AC 0045EF2C FC3E040C */  jal        Invert__FRC7CMatrixR7CMatrix
     /* 35F0B0 0045EF30 7000A527 */   addiu     $a1, $sp, 0x70
     /* 35F0B4 0045EF34 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 35F0B8 0045EF38 7000A527 */  addiu      $a1, $sp, 0x70
@@ -271,7 +271,7 @@ glabel func_0045EBF0
   .L0045EFB8:
     /* 35F138 0045EFB8 2D282002 */  daddu      $a1, $s1, $zero
     /* 35F13C 0045EFBC 2D206002 */  daddu      $a0, $s3, $zero
-    /* 35F140 0045EFC0 3075060C */  jal        func_0019D4C0
+    /* 35F140 0045EFC0 3075060C */  jal        AttachPedToEntity__4CPedFP7CEntity7CVectorUsf11eWeaponType
     /* 35F144 0045EFC4 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 35F148 0045EFC8 2D208002 */  daddu      $a0, $s4, $zero
     /* 35F14C 0045EFCC 2D306002 */  daddu      $a2, $s3, $zero
@@ -579,7 +579,7 @@ glabel func_0045EBF0
     /* 35F5B0 0045F430 30A94224 */  addiu      $v0, $v0, %lo(ms_groups__10CPedGroups)
     /* 35F5B4 0045F434 18188300 */  mult       $v1, $a0, $v1
     /* 35F5B8 0045F438 21104300 */  addu       $v0, $v0, $v1
-    /* 35F5BC 0045F43C 743A120C */  jal        func_0048E9D0
+    /* 35F5BC 0045F43C 743A120C */  jal        IsMember__19CPedGroupMembershipCFPC4CPed
     /* 35F5C0 0045F440 08004424 */   addiu     $a0, $v0, 0x8
     /* 35F5C4 0045F444 18004010 */  beqz       $v0, .L0045F4A8
     /* 35F5C8 0045F448 00000000 */   nop

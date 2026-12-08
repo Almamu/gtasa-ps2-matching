@@ -30,7 +30,7 @@ glabel func_00401800
     /* 3019C4 00401844 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 3019C8 00401848 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 3019CC 0040184C C804D5C4 */  lwc1       $f21, 0x4C8($a2)
-    /* 3019D0 00401850 B800100C */  jal        func_004002E0
+    /* 3019D0 00401850 B800100C */  jal        GetStrikeDamage__16CTaskSimpleFightFP4CPed
     /* 3019D4 00401854 2D880001 */   daddu     $s1, $t0, $zero
     /* 3019D8 00401858 58078482 */  lb         $a0, 0x758($s4)
     /* 3019DC 0040185C 09000224 */  addiu      $v0, $zero, 0x9
@@ -48,7 +48,7 @@ glabel func_00401800
     /* 301A0C 0040188C 1800848E */   lw        $a0, 0x18($s4)
     /* 301A10 00401890 2DB04000 */  daddu      $s6, $v0, $zero
     /* 301A14 00401894 18000524 */  addiu      $a1, $zero, 0x18
-    /* 301A18 00401898 86790E0C */  jal        func_0039E618
+    /* 301A18 00401898 86790E0C */  jal        RpHAnimIDGetIndex
     /* 301A1C 0040189C 2D20C002 */   daddu     $a0, $s6, $zero
     /* 301A20 004018A0 2D20C002 */  daddu      $a0, $s6, $zero
     /* 301A24 004018A4 84790E0C */  jal        func_0039E610
@@ -124,7 +124,7 @@ glabel func_00401800
     /* 301B34 004019B4 D000A2AF */  sw         $v0, 0xD0($sp)
     /* 301B38 004019B8 6804628E */  lw         $v0, 0x468($s3)
     /* 301B3C 004019BC B404428C */  lw         $v0, 0x4B4($v0)
-    /* 301B40 004019C0 2CB60F0C */  jal        func_003ED8B0
+    /* 301B40 004019C0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 301B44 004019C4 68004424 */   addiu     $a0, $v0, 0x68
     /* 301B48 004019C8 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 301B4C 004019CC D000A427 */  addiu      $a0, $sp, 0xD0
@@ -151,7 +151,7 @@ glabel func_00401800
     /* 301B98 00401A18 2D300000 */  daddu      $a2, $zero, $zero
     /* 301B9C 00401A1C B000A2AF */  sw         $v0, 0xB0($sp)
     /* 301BA0 00401A20 B404C28E */  lw         $v0, 0x4B4($s6)
-    /* 301BA4 00401A24 2CB60F0C */  jal        func_003ED8B0
+    /* 301BA4 00401A24 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 301BA8 00401A28 68004424 */   addiu     $a0, $v0, 0x68
     /* 301BAC 00401A2C 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 301BB0 00401A30 B000A427 */  addiu      $a0, $sp, 0xB0
@@ -188,16 +188,16 @@ glabel func_00401800
     /* 301C20 00401AA0 E005638C */  lw         $v1, 0x5E0($v1)
     /* 301C24 00401AA4 03006214 */  bne        $v1, $v0, .L00401AB4
     /* 301C28 00401AA8 B0038426 */   addiu     $a0, $s4, 0x3B0
-    /* 301C2C 00401AAC D091150C */  jal        func_00564740
+    /* 301C2C 00401AAC D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 301C30 00401AB0 9B000524 */   addiu     $a1, $zero, 0x9B
   .L00401AB4:
     /* 301C34 00401AB4 2400EA82 */  lb         $t2, 0x24($s7)
     /* 301C38 00401AB8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 301C3C 00401ABC 2500E382 */  lb         $v1, 0x25($s7)
     /* 301C40 00401AC0 00688244 */  mtc1       $v0, $f13
-    /* 301C44 00401AC4 8400053C */  lui        $a1, %hi(D_0083E7F0)
+    /* 301C44 00401AC4 8400053C */  lui        $a1, %hi(m_aComboData__16CTaskSimpleFight)
     /* 301C48 00401AC8 34018426 */  addiu      $a0, $s4, 0x134
-    /* 301C4C 00401ACC F0E7A524 */  addiu      $a1, $a1, %lo(D_0083E7F0)
+    /* 301C4C 00401ACC F0E7A524 */  addiu      $a1, $a1, %lo(m_aComboData__16CTaskSimpleFight)
     /* 301C50 00401AD0 2D306002 */  daddu      $a2, $s3, $zero
     /* 301C54 00401AD4 00608044 */  mtc1       $zero, $f12
     /* 301C58 00401AD8 2D38C003 */  daddu      $a3, $fp, $zero

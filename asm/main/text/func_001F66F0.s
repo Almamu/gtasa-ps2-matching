@@ -200,7 +200,7 @@ glabel func_001F66F0
     /* F6B1C 001F699C 0000428C */  lw         $v0, 0x0($v0)
     /* F6B20 001F69A0 1400428C */  lw         $v0, 0x14($v0)
     /* F6B24 001F69A4 240054C4 */  lwc1       $f20, 0x24($v0)
-    /* F6B28 001F69A8 ECBC080C */  jal        func_0022F3B0
+    /* F6B28 001F69A8 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* F6B2C 001F69AC 2D282002 */   daddu     $a1, $s1, $zero
     /* F6B30 001F69B0 7000043C */  lui        $a0, %hi(D_006FF070)
     /* F6B34 001F69B4 D800A327 */  addiu      $v1, $sp, 0xD8
@@ -403,7 +403,7 @@ glabel func_001F66F0
     /* F6E10 001F6C90 9E032296 */  lhu        $v0, 0x39E($s1)
     /* F6E14 001F6C94 1E01A2A7 */  sh         $v0, 0x11E($sp)
     /* F6E18 001F6C98 1C01A78F */  lw         $a3, 0x11C($sp)
-    /* F6E1C 001F6C9C 80B1070C */  jal        func_001EC600
+    /* F6E1C 001F6C9C 80B1070C */  jal        FindNodeCoorsForScript__9CPathFindF12CNodeAddress12CNodeAddressPfPb
     /* F6E20 001F6CA0 2F01A927 */   addiu     $t1, $sp, 0x12F
     /* F6E24 001F6CA4 C800A2C7 */  lwc1       $f2, 0xC8($sp)
     /* F6E28 001F6CA8 2F01A393 */  lbu        $v1, 0x12F($sp)

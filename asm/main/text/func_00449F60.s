@@ -39,7 +39,7 @@ glabel func_00449F60
     /* 34A148 00449FC8 93000010 */  b          .L0044A218
     /* 34A14C 00449FCC 00000000 */   nop
   .L00449FD0:
-    /* 34A150 00449FD0 A4F20F0C */  jal        func_003FCA90
+    /* 34A150 00449FD0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A154 00449FD4 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 34A158 00449FD8 0B004010 */  beqz       $v0, .L0044A008
     /* 34A15C 00449FDC 6500013C */   lui       $at, %hi(D_00651328)
@@ -51,13 +51,13 @@ glabel func_00449F60
     /* 34A174 00449FF4 2D400000 */  daddu      $t0, $zero, $zero
     /* 34A178 00449FF8 2D480000 */  daddu      $t1, $zero, $zero
     /* 34A17C 00449FFC 01000A24 */  addiu      $t2, $zero, 0x1
-    /* 34A180 0044A000 8447110C */  jal        func_00451E10
+    /* 34A180 0044A000 8447110C */  jal        __ct__28CTaskComplexFollowPointRouteFiRC11CPointRouteiffbbb
     /* 34A184 0044A004 46630046 */   mov.s     $f13, $f12
   .L0044A008:
     /* 34A188 0044A008 83000010 */  b          .L0044A218
     /* 34A18C 0044A00C 00000000 */   nop
   .L0044A010:
-    /* 34A190 0044A010 A4F20F0C */  jal        func_003FCA90
+    /* 34A190 0044A010 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A194 0044A014 20000424 */   addiu     $a0, $zero, 0x20
     /* 34A198 0044A018 0F004010 */  beqz       $v0, .L0044A058
     /* 34A19C 0044A01C 2D804000 */   daddu     $s0, $v0, $zero
@@ -69,17 +69,17 @@ glabel func_00449F60
     /* 34A1B4 0044A034 87000624 */  addiu      $a2, $zero, 0x87
     /* 34A1B8 0044A038 A5010724 */  addiu      $a3, $zero, 0x1A5
     /* 34A1BC 0044A03C 980A0825 */  addiu      $t0, $t0, %lo(D_00650A98)
-    /* 34A1C0 0044A040 84F40F0C */  jal        func_003FD210
+    /* 34A1C0 0044A040 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 34A1C4 0044A044 2D480000 */   daddu     $t1, $zero, $zero
-    /* 34A1C8 0044A048 6600023C */  lui        $v0, %hi(D_0065CC50)
-    /* 34A1CC 0044A04C 50CC4224 */  addiu      $v0, $v0, %lo(D_0065CC50)
+    /* 34A1C8 0044A048 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleScratchHead)
+    /* 34A1CC 0044A04C 50CC4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleScratchHead)
     /* 34A1D0 0044A050 000002AE */  sw         $v0, 0x0($s0)
     /* 34A1D4 0044A054 00000000 */  nop
   .L0044A058:
     /* 34A1D8 0044A058 6F000010 */  b          .L0044A218
     /* 34A1DC 0044A05C 2D100002 */   daddu     $v0, $s0, $zero
   .L0044A060:
-    /* 34A1E0 0044A060 A4F20F0C */  jal        func_003FCA90
+    /* 34A1E0 0044A060 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A1E4 0044A064 20000424 */   addiu     $a0, $zero, 0x20
     /* 34A1E8 0044A068 0F004010 */  beqz       $v0, .L0044A0A8
     /* 34A1EC 0044A06C 2D804000 */   daddu     $s0, $v0, $zero
@@ -91,17 +91,17 @@ glabel func_00449F60
     /* 34A204 0044A084 26000624 */  addiu      $a2, $zero, 0x26
     /* 34A208 0044A088 9B010724 */  addiu      $a3, $zero, 0x19B
     /* 34A20C 0044A08C C8120825 */  addiu      $t0, $t0, %lo(D_006512C8)
-    /* 34A210 0044A090 84F40F0C */  jal        func_003FD210
+    /* 34A210 0044A090 84F40F0C */  jal        __ct__18CTaskSimpleRunAnimF12AssocGroupId11AnimationIdfiPCcb
     /* 34A214 0044A094 2D480000 */   daddu     $t1, $zero, $zero
-    /* 34A218 0044A098 6600023C */  lui        $v0, %hi(D_00660B40)
-    /* 34A21C 0044A09C 400B4224 */  addiu      $v0, $v0, %lo(D_00660B40)
+    /* 34A218 0044A098 6600023C */  lui        $v0, %hi(__vt__18CTaskSimpleHitWall)
+    /* 34A21C 0044A09C 400B4224 */  addiu      $v0, $v0, %lo(__vt__18CTaskSimpleHitWall)
     /* 34A220 0044A0A0 000002AE */  sw         $v0, 0x0($s0)
     /* 34A224 0044A0A4 00000000 */  nop
   .L0044A0A8:
     /* 34A228 0044A0A8 5B000010 */  b          .L0044A218
     /* 34A22C 0044A0AC 2D100002 */   daddu     $v0, $s0, $zero
   .L0044A0B0:
-    /* 34A230 0044A0B0 A4F20F0C */  jal        func_003FCA90
+    /* 34A230 0044A0B0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A234 0044A0B4 30000424 */   addiu     $a0, $zero, 0x30
     /* 34A238 0044A0B8 09004010 */  beqz       $v0, .L0044A0E0
     /* 34A23C 0044A0BC 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
@@ -110,14 +110,14 @@ glabel func_00449F60
     /* 34A248 0044A0C8 14000626 */  addiu      $a2, $s0, 0x14
     /* 34A24C 0044A0CC 2D204000 */  daddu      $a0, $v0, $zero
     /* 34A250 0044A0D0 2D380000 */  daddu      $a3, $zero, $zero
-    /* 34A254 0044A0D4 8C3E110C */  jal        func_0044FA30
+    /* 34A254 0044A0D4 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 34A258 0044A0D8 2D400000 */   daddu     $t0, $zero, $zero
     /* 34A25C 0044A0DC 00000000 */  nop
   .L0044A0E0:
     /* 34A260 0044A0E0 4D000010 */  b          .L0044A218
     /* 34A264 0044A0E4 00000000 */   nop
   .L0044A0E8:
-    /* 34A268 0044A0E8 A4F20F0C */  jal        func_003FCA90
+    /* 34A268 0044A0E8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A26C 0044A0EC 34000424 */   addiu     $a0, $zero, 0x34
     /* 34A270 0044A0F0 11004010 */  beqz       $v0, .L0044A138
     /* 34A274 0044A0F4 2D804000 */   daddu     $s0, $v0, $zero
@@ -132,10 +132,10 @@ glabel func_00449F60
     /* 34A298 0044A118 E8030724 */  addiu      $a3, $zero, 0x3E8
     /* 34A29C 0044A11C A6010824 */  addiu      $t0, $zero, 0x1A6
     /* 34A2A0 0044A120 780A2925 */  addiu      $t1, $t1, %lo(D_00650A78)
-    /* 34A2A4 0044A124 18F70F0C */  jal        func_003FDC60
+    /* 34A2A4 0044A124 18F70F0C */  jal        __ct__23CTaskSimpleRunTimedAnimF12AssocGroupId11AnimationIdffiiPCcb
     /* 34A2A8 0044A128 2D500000 */   daddu     $t2, $zero, $zero
-    /* 34A2AC 0044A12C 6600023C */  lui        $v0, %hi(D_0065CC20)
-    /* 34A2B0 0044A130 20CC4224 */  addiu      $v0, $v0, %lo(D_0065CC20)
+    /* 34A2AC 0044A12C 6600023C */  lui        $v0, %hi(__vt__20CTaskSimpleLookAbout)
+    /* 34A2B0 0044A130 20CC4224 */  addiu      $v0, $v0, %lo(__vt__20CTaskSimpleLookAbout)
     /* 34A2B4 0044A134 000002AE */  sw         $v0, 0x0($s0)
   .L0044A138:
     /* 34A2B8 0044A138 37000010 */  b          .L0044A218
@@ -170,7 +170,7 @@ glabel func_00449F60
     /* 34A324 0044A1A4 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 34A328 0044A1A8 06030046 */   mov.s     $f12, $f0
     /* 34A32C 0044A1AC 06050046 */  mov.s      $f20, $f0
-    /* 34A330 0044A1B0 A4F20F0C */  jal        func_003FCA90
+    /* 34A330 0044A1B0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A334 0044A1B4 18000424 */   addiu     $a0, $zero, 0x18
     /* 34A338 0044A1B8 09004010 */  beqz       $v0, .L0044A1E0
     /* 34A33C 0044A1BC 803F033C */   lui       $v1, (0x3F800000 >> 16)
@@ -179,7 +179,7 @@ glabel func_00449F60
     /* 34A348 0044A1C8 CC3D033C */  lui        $v1, (0x3DCCCCCD >> 16)
     /* 34A34C 0044A1CC CDCC6334 */  ori        $v1, $v1, (0x3DCCCCCD & 0xFFFF)
     /* 34A350 0044A1D0 00708344 */  mtc1       $v1, $f14
-    /* 34A354 0044A1D4 C040110C */  jal        func_00450300
+    /* 34A354 0044A1D4 C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 34A358 0044A1D8 06A30046 */   mov.s     $f12, $f20
     /* 34A35C 0044A1DC 00000000 */  nop
   .L0044A1E0:
@@ -189,7 +189,7 @@ glabel func_00449F60
     /* 34A368 0044A1E8 0B000010 */  b          .L0044A218
     /* 34A36C 0044A1EC 00000000 */   nop
   .L0044A1F0:
-    /* 34A370 0044A1F0 A4F20F0C */  jal        func_003FCA90
+    /* 34A370 0044A1F0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A374 0044A1F4 20000424 */   addiu     $a0, $zero, 0x20
     /* 34A378 0044A1F8 07004010 */  beqz       $v0, .L0044A218
     /* 34A37C 0044A1FC 0041033C */   lui       $v1, (0x41000000 >> 16)

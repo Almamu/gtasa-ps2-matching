@@ -62,7 +62,7 @@ glabel func_004FA6F0
     /* 3FA920 004FA7A0 1800448C */   lw        $a0, 0x18($v0)
     /* 3FA924 004FA7A4 2C004586 */  lh         $a1, 0x2C($s2)
     /* 3FA928 004FA7A8 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3FA92C 004FA7AC 86790E0C */  jal        func_0039E618
+    /* 3FA92C 004FA7AC 86790E0C */  jal        RpHAnimIDGetIndex
     /* 3FA930 004FA7B0 2D200002 */   daddu     $a0, $s0, $zero
     /* 3FA934 004FA7B4 2D200002 */  daddu      $a0, $s0, $zero
     /* 3FA938 004FA7B8 84790E0C */  jal        func_0039E610

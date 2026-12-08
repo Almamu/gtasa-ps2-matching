@@ -62,7 +62,7 @@ glabel func_002AB3F0
     /* 1AB634 002AB4B4 0444150C */  jal        sprintf
     /* 1AB638 002AB4B8 60EAA524 */   addiu     $a1, $a1, %lo(D_005FEA60)
     /* 1AB63C 002AB4BC 3001A427 */  addiu      $a0, $sp, 0x130
-    /* 1AB640 002AB4C0 34950A0C */  jal        func_002A54D0
+    /* 1AB640 002AB4C0 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1AB644 002AB4C4 6000A527 */   addiu     $a1, $sp, 0x60
     /* 1AB648 002AB4C8 8900053C */  lui        $a1, %hi(D_0088B980)
     /* 1AB64C 002AB4CC 0802A427 */  addiu      $a0, $sp, 0x208
@@ -170,7 +170,7 @@ glabel func_002AB3F0
   .L002AB654:
     /* 1AB7D4 002AB654 B404448E */  lw         $a0, 0x4B4($s2)
     /* 1AB7D8 002AB658 2D880000 */  daddu      $s1, $zero, $zero
-    /* 1AB7DC 002AB65C 9C05120C */  jal        func_00481670
+    /* 1AB7DC 002AB65C 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 1AB7E0 002AB660 2D800000 */   daddu     $s0, $zero, $zero
     /* 1AB7E4 002AB664 1E004014 */  bnez       $v0, .L002AB6E0
     /* 1AB7E8 002AB668 00000000 */   nop
@@ -192,7 +192,7 @@ glabel func_002AB3F0
     /* 1AB828 002AB6A8 00000000 */   nop
   .L002AB6AC:
     /* 1AB82C 002AB6AC B804538E */  lw         $s3, 0x4B8($s2)
-    /* 1AB830 002AB6B0 44630B0C */  jal        func_002D8D10
+    /* 1AB830 002AB6B0 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 1AB834 002AB6B4 08000424 */   addiu     $a0, $zero, 0x8
     /* 1AB838 002AB6B8 440061C6 */  lwc1       $f1, 0x44($s3)
     /* 1AB83C 002AB6BC 34080046 */  c.lt.s     $f1, $f0
@@ -213,7 +213,7 @@ glabel func_002AB3F0
     /* 1AB870 002AB6F0 8C98228C */  lw         $v0, %lo(D_0070988C)($at)
     /* 1AB874 002AB6F4 20004010 */  beqz       $v0, .L002AB778
     /* 1AB878 002AB6F8 00000000 */   nop
-    /* 1AB87C 002AB6FC 9C05120C */  jal        func_00481670
+    /* 1AB87C 002AB6FC 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 1AB880 002AB700 B404448C */   lw        $a0, 0x4B4($v0)
     /* 1AB884 002AB704 19004014 */  bnez       $v0, .L002AB76C
     /* 1AB888 002AB708 7100013C */   lui       $at, %hi(D_0070988C)
@@ -236,7 +236,7 @@ glabel func_002AB3F0
     /* 1AB8CC 002AB74C 00000000 */   nop
   .L002AB750:
     /* 1AB8D0 002AB750 B804938C */  lw         $s3, 0x4B8($a0)
-    /* 1AB8D4 002AB754 44630B0C */  jal        func_002D8D10
+    /* 1AB8D4 002AB754 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 1AB8D8 002AB758 08000424 */   addiu     $a0, $zero, 0x8
     /* 1AB8DC 002AB75C 440061C6 */  lwc1       $f1, 0x44($s3)
     /* 1AB8E0 002AB760 34080046 */  c.lt.s     $f1, $f0
@@ -415,7 +415,7 @@ glabel func_002AB3F0
     /* 1ABB60 002AB9E0 68BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666E58)
     /* 1ABB64 002AB9E4 3001A427 */  addiu      $a0, $sp, 0x130
   .L002AB9E8:
-    /* 1ABB68 002AB9E8 34950A0C */  jal        func_002A54D0
+    /* 1ABB68 002AB9E8 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1ABB6C 002AB9EC 6000A527 */   addiu     $a1, $sp, 0x60
     /* 1ABB70 002AB9F0 30A30A0C */  jal        func_002A8CC0
     /* 1ABB74 002AB9F4 2D200000 */   daddu     $a0, $zero, $zero

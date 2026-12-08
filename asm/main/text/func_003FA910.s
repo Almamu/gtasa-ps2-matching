@@ -58,7 +58,7 @@ glabel func_003FA910
     /* 2FAB3C 003FA9BC D0000010 */  b          .L003FAD00
     /* 2FAB40 003FA9C0 4000BFDF */   ld        $ra, 0x40($sp)
   .L003FA9C4:
-    /* 2FAB44 003FA9C4 A4F20F0C */  jal        func_003FCA90
+    /* 2FAB44 003FA9C4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FAB48 003FA9C8 28000424 */   addiu     $a0, $zero, 0x28
     /* 2FAB4C 003FA9CC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FAB50 003FA9D0 0D008010 */  beqz       $a0, .L003FAA08
@@ -72,7 +72,7 @@ glabel func_003FA910
     /* 2FAB70 003FA9F0 2D400000 */  daddu      $t0, $zero, $zero
     /* 2FAB74 003FA9F4 2D480000 */  daddu      $t1, $zero, $zero
     /* 2FAB78 003FA9F8 2D500000 */  daddu      $t2, $zero, $zero
-    /* 2FAB7C 003FA9FC 3469100C */  jal        func_0041A4D0
+    /* 2FAB7C 003FA9FC 3469100C */  jal        __ct__15CTaskComplexDieF11eWeaponType12AssocGroupId11AnimationIdffbbib
     /* 2FAB80 003FAA00 2D580000 */   daddu     $t3, $zero, $zero
     /* 2FAB84 003FAA04 2D204000 */  daddu      $a0, $v0, $zero
   .L003FAA08:
@@ -98,15 +98,15 @@ glabel func_003FA910
     /* 2FABD0 003FAA50 AA000010 */  b          .L003FACFC
     /* 2FABD4 003FAA54 00000000 */   nop
   .L003FAA58:
-    /* 2FABD8 003FAA58 A4F20F0C */  jal        func_003FCA90
+    /* 2FABD8 003FAA58 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FABDC 003FAA5C 14000424 */   addiu     $a0, $zero, 0x14
     /* 2FABE0 003FAA60 0A004010 */  beqz       $v0, .L003FAA8C
     /* 2FABE4 003FAA64 2D804000 */   daddu     $s0, $v0, $zero
-    /* 2FABE8 003FAA68 D4F20F0C */  jal        func_003FCB50
+    /* 2FABE8 003FAA68 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 2FABEC 003FAA6C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2FABF0 003FAA70 6600043C */  lui        $a0, %hi(D_0065FFD0)
+    /* 2FABF0 003FAA70 6600043C */  lui        $a0, %hi(__vt__23CTaskComplexLeaveAnyCar)
     /* 2FABF4 003FAA74 01000324 */  addiu      $v1, $zero, 0x1
-    /* 2FABF8 003FAA78 D0FF8424 */  addiu      $a0, $a0, %lo(D_0065FFD0)
+    /* 2FABF8 003FAA78 D0FF8424 */  addiu      $a0, $a0, %lo(__vt__23CTaskComplexLeaveAnyCar)
     /* 2FABFC 003FAA7C 000004AE */  sw         $a0, 0x0($s0)
     /* 2FAC00 003FAA80 0C0000AE */  sw         $zero, 0xC($s0)
     /* 2FAC04 003FAA84 100000A2 */  sb         $zero, 0x10($s0)
@@ -115,25 +115,25 @@ glabel func_003FA910
     /* 2FAC0C 003FAA8C 9B000010 */  b          .L003FACFC
     /* 2FAC10 003FAA90 240030AE */   sw        $s0, 0x24($s1)
   .L003FAA94:
-    /* 2FAC14 003FAA94 A4F20F0C */  jal        func_003FCA90
+    /* 2FAC14 003FAA94 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FAC18 003FAA98 40000424 */   addiu     $a0, $zero, 0x40
     /* 2FAC1C 003FAA9C 2D904000 */  daddu      $s2, $v0, $zero
     /* 2FAC20 003FAAA0 05004012 */  beqz       $s2, .L003FAAB8
     /* 2FAC24 003FAAA4 14000424 */   addiu     $a0, $zero, 0x14
-    /* 2FAC28 003FAAA8 307C100C */  jal        func_0041F0C0
+    /* 2FAC28 003FAAA8 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 2FAC2C 003FAAAC 2D204002 */   daddu     $a0, $s2, $zero
     /* 2FAC30 003FAAB0 2D904000 */  daddu      $s2, $v0, $zero
     /* 2FAC34 003FAAB4 14000424 */  addiu      $a0, $zero, 0x14
   .L003FAAB8:
-    /* 2FAC38 003FAAB8 A4F20F0C */  jal        func_003FCA90
+    /* 2FAC38 003FAAB8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FAC3C 003FAABC 00000000 */   nop
     /* 2FAC40 003FAAC0 0A004010 */  beqz       $v0, .L003FAAEC
     /* 2FAC44 003FAAC4 2D984000 */   daddu     $s3, $v0, $zero
-    /* 2FAC48 003FAAC8 D4F20F0C */  jal        func_003FCB50
+    /* 2FAC48 003FAAC8 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 2FAC4C 003FAACC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2FAC50 003FAAD0 6600033C */  lui        $v1, %hi(D_0065FFD0)
+    /* 2FAC50 003FAAD0 6600033C */  lui        $v1, %hi(__vt__23CTaskComplexLeaveAnyCar)
     /* 2FAC54 003FAAD4 01000224 */  addiu      $v0, $zero, 0x1
-    /* 2FAC58 003FAAD8 D0FF6324 */  addiu      $v1, $v1, %lo(D_0065FFD0)
+    /* 2FAC58 003FAAD8 D0FF6324 */  addiu      $v1, $v1, %lo(__vt__23CTaskComplexLeaveAnyCar)
     /* 2FAC5C 003FAADC 000063AE */  sw         $v1, 0x0($s3)
     /* 2FAC60 003FAAE0 0C0060AE */  sw         $zero, 0xC($s3)
     /* 2FAC64 003FAAE4 100060A2 */  sb         $zero, 0x10($s3)
@@ -142,7 +142,7 @@ glabel func_003FA910
     /* 2FAC6C 003FAAEC 2D286002 */  daddu      $a1, $s3, $zero
     /* 2FAC70 003FAAF0 F07C100C */  jal        func_0041F3C0
     /* 2FAC74 003FAAF4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 2FAC78 003FAAF8 A4F20F0C */  jal        func_003FCA90
+    /* 2FAC78 003FAAF8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FAC7C 003FAAFC 40000424 */   addiu     $a0, $zero, 0x40
     /* 2FAC80 003FAB00 0E004010 */  beqz       $v0, .L003FAB3C
     /* 2FAC84 003FAB04 2D204002 */   daddu     $a0, $s2, $zero
@@ -156,7 +156,7 @@ glabel func_003FA910
     /* 2FACA4 003FAB24 A01E288C */  lw         $t0, %lo(D_00651EA0)($at)
     /* 2FACA8 003FAB28 6500013C */  lui        $at, %hi(D_00651EA8)
     /* 2FACAC 003FAB2C A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* 2FACB0 003FAB30 38BD130C */  jal        func_004EF4E0
+    /* 2FACB0 003FAB30 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 2FACB4 003FAB34 2D300000 */   daddu     $a2, $zero, $zero
     /* 2FACB8 003FAB38 2D204002 */  daddu      $a0, $s2, $zero
   .L003FAB3C:
@@ -165,25 +165,25 @@ glabel func_003FA910
     /* 2FACC4 003FAB44 6D000010 */  b          .L003FACFC
     /* 2FACC8 003FAB48 240032AE */   sw        $s2, 0x24($s1)
   .L003FAB4C:
-    /* 2FACCC 003FAB4C A4F20F0C */  jal        func_003FCA90
+    /* 2FACCC 003FAB4C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FACD0 003FAB50 40000424 */   addiu     $a0, $zero, 0x40
     /* 2FACD4 003FAB54 2D804000 */  daddu      $s0, $v0, $zero
     /* 2FACD8 003FAB58 05000012 */  beqz       $s0, .L003FAB70
     /* 2FACDC 003FAB5C 14000424 */   addiu     $a0, $zero, 0x14
-    /* 2FACE0 003FAB60 307C100C */  jal        func_0041F0C0
+    /* 2FACE0 003FAB60 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 2FACE4 003FAB64 2D200002 */   daddu     $a0, $s0, $zero
     /* 2FACE8 003FAB68 2D804000 */  daddu      $s0, $v0, $zero
     /* 2FACEC 003FAB6C 14000424 */  addiu      $a0, $zero, 0x14
   .L003FAB70:
-    /* 2FACF0 003FAB70 A4F20F0C */  jal        func_003FCA90
+    /* 2FACF0 003FAB70 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FACF4 003FAB74 00000000 */   nop
     /* 2FACF8 003FAB78 0A004010 */  beqz       $v0, .L003FABA4
     /* 2FACFC 003FAB7C 2D904000 */   daddu     $s2, $v0, $zero
-    /* 2FAD00 003FAB80 D4F20F0C */  jal        func_003FCB50
+    /* 2FAD00 003FAB80 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 2FAD04 003FAB84 2D204002 */   daddu     $a0, $s2, $zero
-    /* 2FAD08 003FAB88 6600033C */  lui        $v1, %hi(D_0065FFD0)
+    /* 2FAD08 003FAB88 6600033C */  lui        $v1, %hi(__vt__23CTaskComplexLeaveAnyCar)
     /* 2FAD0C 003FAB8C 01000224 */  addiu      $v0, $zero, 0x1
-    /* 2FAD10 003FAB90 D0FF6324 */  addiu      $v1, $v1, %lo(D_0065FFD0)
+    /* 2FAD10 003FAB90 D0FF6324 */  addiu      $v1, $v1, %lo(__vt__23CTaskComplexLeaveAnyCar)
     /* 2FAD14 003FAB94 000043AE */  sw         $v1, 0x0($s2)
     /* 2FAD18 003FAB98 0C0040AE */  sw         $zero, 0xC($s2)
     /* 2FAD1C 003FAB9C 100040A2 */  sb         $zero, 0x10($s2)
@@ -195,7 +195,7 @@ glabel func_003FA910
     /* 2FAD30 003FABB0 52000010 */  b          .L003FACFC
     /* 2FAD34 003FABB4 240030AE */   sw        $s0, 0x24($s1)
   .L003FABB8:
-    /* 2FAD38 003FABB8 A4F20F0C */  jal        func_003FCA90
+    /* 2FAD38 003FABB8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FAD3C 003FABBC 40000424 */   addiu     $a0, $zero, 0x40
     /* 2FAD40 003FABC0 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FAD44 003FABC4 0C008010 */  beqz       $a0, .L003FABF8
@@ -208,14 +208,14 @@ glabel func_003FA910
     /* 2FAD60 003FABE0 A01E288C */  lw         $t0, %lo(D_00651EA0)($at)
     /* 2FAD64 003FABE4 6500013C */  lui        $at, %hi(D_00651EA8)
     /* 2FAD68 003FABE8 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* 2FAD6C 003FABEC 38BD130C */  jal        func_004EF4E0
+    /* 2FAD6C 003FABEC 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 2FAD70 003FABF0 2D300000 */   daddu     $a2, $zero, $zero
     /* 2FAD74 003FABF4 2D204000 */  daddu      $a0, $v0, $zero
   .L003FABF8:
     /* 2FAD78 003FABF8 40000010 */  b          .L003FACFC
     /* 2FAD7C 003FABFC 240024AE */   sw        $a0, 0x24($s1)
   .L003FAC00:
-    /* 2FAD80 003FAC00 A4F20F0C */  jal        func_003FCA90
+    /* 2FAD80 003FAC00 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FAD84 003FAC04 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 2FAD88 003FAC08 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FAD8C 003FAC0C 0C008010 */  beqz       $a0, .L003FAC40
@@ -228,7 +228,7 @@ glabel func_003FA910
     /* 2FADA8 003FAC28 701E288C */  lw         $t0, %lo(D_00651E70)($at)
     /* 2FADAC 003FAC2C 6500013C */  lui        $at, %hi(D_00651E78)
     /* 2FADB0 003FAC30 781E2DC4 */  lwc1       $f13, %lo(D_00651E78)($at)
-    /* 2FADB4 003FAC34 60B9130C */  jal        func_004EE580
+    /* 2FADB4 003FAC34 60B9130C */  jal        __ct__22CTaskComplexFleeEntityFP7CEntitybfiif
     /* 2FADB8 003FAC38 2D300000 */   daddu     $a2, $zero, $zero
     /* 2FADBC 003FAC3C 2D204000 */  daddu      $a0, $v0, $zero
   .L003FAC40:
@@ -239,11 +239,11 @@ glabel func_003FA910
     /* 2FADCC 003FAC4C CC05A48C */  lw         $a0, 0x5CC($a1)
     /* 2FADD0 003FAC50 17008010 */  beqz       $a0, .L003FACB0
     /* 2FADD4 003FAC54 00000000 */   nop
-    /* 2FADD8 003FAC58 98AE050C */  jal        func_0016BA60
+    /* 2FADD8 003FAC58 98AE050C */  jal        IsDriver__8CVehicleCFPC4CPed
     /* 2FADDC 003FAC5C 00000000 */   nop
     /* 2FADE0 003FAC60 14004010 */  beqz       $v0, .L003FACB4
     /* 2FADE4 003FAC64 40000424 */   addiu     $a0, $zero, 0x40
-    /* 2FADE8 003FAC68 A4F20F0C */  jal        func_003FCA90
+    /* 2FADE8 003FAC68 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FADEC 003FAC6C 2C000424 */   addiu     $a0, $zero, 0x2C
     /* 2FADF0 003FAC70 0D004010 */  beqz       $v0, .L003FACA8
     /* 2FADF4 003FAC74 2D804000 */   daddu     $s0, $v0, $zero
@@ -254,10 +254,10 @@ glabel func_003FA910
     /* 2FAE08 003FAC88 2D300000 */  daddu      $a2, $zero, $zero
     /* 2FAE0C 003FAC8C 01000724 */  addiu      $a3, $zero, 0x1
     /* 2FAE10 003FAC90 CC05658C */  lw         $a1, 0x5CC($v1)
-    /* 2FAE14 003FAC94 FCC6100C */  jal        func_00431BF0
+    /* 2FAE14 003FAC94 FCC6100C */  jal        __ct__27CTaskComplexCarDriveMissionFP8CVehicleP7CEntityiif
     /* 2FAE18 003FAC98 02000824 */   addiu     $t0, $zero, 0x2
-    /* 2FAE1C 003FAC9C 6600033C */  lui        $v1, %hi(D_0065E8F0)
-    /* 2FAE20 003FACA0 F0E86324 */  addiu      $v1, $v1, %lo(D_0065E8F0)
+    /* 2FAE1C 003FAC9C 6600033C */  lui        $v1, %hi(__vt__36CTaskComplexCarDriveMissionFleeScene)
+    /* 2FAE20 003FACA0 F0E86324 */  addiu      $v1, $v1, %lo(__vt__36CTaskComplexCarDriveMissionFleeScene)
     /* 2FAE24 003FACA4 000003AE */  sw         $v1, 0x0($s0)
   .L003FACA8:
     /* 2FAE28 003FACA8 14000010 */  b          .L003FACFC
@@ -265,7 +265,7 @@ glabel func_003FA910
   .L003FACB0:
     /* 2FAE30 003FACB0 40000424 */  addiu      $a0, $zero, 0x40
   .L003FACB4:
-    /* 2FAE34 003FACB4 A4F20F0C */  jal        func_003FCA90
+    /* 2FAE34 003FACB4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FAE38 003FACB8 00000000 */   nop
     /* 2FAE3C 003FACBC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FAE40 003FACC0 0D008010 */  beqz       $a0, .L003FACF8
@@ -279,7 +279,7 @@ glabel func_003FA910
     /* 2FAE60 003FACE0 A01E288C */  lw         $t0, %lo(D_00651EA0)($at)
     /* 2FAE64 003FACE4 6500013C */  lui        $at, %hi(D_00651EA8)
     /* 2FAE68 003FACE8 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* 2FAE6C 003FACEC 38BD130C */  jal        func_004EF4E0
+    /* 2FAE6C 003FACEC 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 2FAE70 003FACF0 2D300000 */   daddu     $a2, $zero, $zero
     /* 2FAE74 003FACF4 2D204000 */  daddu      $a0, $v0, $zero
   .L003FACF8:

@@ -115,7 +115,7 @@ glabel func_0024E200
     /* 14E50C 0024E38C 02000146 */  mul.s      $f0, $f0, $f1
     /* 14E510 0024E390 3800A0E7 */  swc1       $f0, 0x38($sp)
     /* 14E514 0024E394 1400058E */  lw         $a1, 0x14($s0)
-    /* 14E518 0024E398 3440040C */  jal        func_001100D0
+    /* 14E518 0024E398 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 14E51C 0024E39C A4000626 */   addiu     $a2, $s0, 0xA4
     /* 14E520 0024E3A0 2D200002 */  daddu      $a0, $s0, $zero
     /* 14E524 0024E3A4 3000A527 */  addiu      $a1, $sp, 0x30

@@ -12,7 +12,7 @@ nonmatching func_002969F0, 0xA8
 glabel func_002969F0
     /* 196B70 002969F0 7C00053C */  lui        $a1, %hi(D_007BFA70)
     /* 196B74 002969F4 7C00013C */  lui        $at, %hi(D_007BFB60)
-    /* 196B78 002969F8 5C0A80AF */  sw         $zero, %gp_rel(D_0066BC4C)($gp)
+    /* 196B78 002969F8 5C0A80AF */  sw         $zero, %gp_rel(NumOfCarGenerators__17CTheCarGenerators)($gp)
     /* 196B7C 002969FC 2D300000 */  daddu      $a2, $zero, $zero
     /* 196B80 00296A00 600A80A3 */  sb         $zero, %gp_rel(D_0066BC50)($gp)
     /* 196B84 00296A04 70FAA524 */  addiu      $a1, $a1, %lo(D_007BFA70)

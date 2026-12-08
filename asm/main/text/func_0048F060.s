@@ -42,7 +42,7 @@ glabel func_0048F060
     /* 38F250 0048F0D0 00000000 */   nop
     /* 38F254 0048F0D4 00000000 */  nop
   .L0048F0D8:
-    /* 38F258 0048F0D8 A4F20F0C */  jal        func_003FCA90
+    /* 38F258 0048F0D8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 38F25C 0048F0DC 28000424 */   addiu     $a0, $zero, 0x28
     /* 38F260 0048F0E0 2D204000 */  daddu      $a0, $v0, $zero
     /* 38F264 0048F0E4 0E008010 */  beqz       $a0, .L0048F120
@@ -56,7 +56,7 @@ glabel func_0048F060
     /* 38F284 0048F104 0000E1E6 */  swc1       $f1, 0x0($s7)
     /* 38F288 0048F108 0000C0AF */  sw         $zero, 0x0($fp)
     /* 38F28C 0048F10C 2000668E */  lw         $a2, 0x20($s3)
-    /* 38F290 0048F110 F4B6120C */  jal        func_004ADBD0
+    /* 38F290 0048F110 F4B6120C */  jal        __ct__35CTaskComplexFollowLeaderInFormationFP9CPedGroupP4CPedRC7CVectorf
     /* 38F294 0048F114 A000A727 */   addiu     $a3, $sp, 0xA0
     /* 38F298 0048F118 2D204000 */  daddu      $a0, $v0, $zero
     /* 38F29C 0048F11C 00000000 */  nop
@@ -77,7 +77,7 @@ glabel func_0048F060
     /* 38F2D0 0048F150 21007414 */  bne        $v1, $s4, .L0048F1D8
     /* 38F2D4 0048F154 00000000 */   nop
   .L0048F158:
-    /* 38F2D8 0048F158 A4F20F0C */  jal        func_003FCA90
+    /* 38F2D8 0048F158 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 38F2DC 0048F15C 38000424 */   addiu     $a0, $zero, 0x38
     /* 38F2E0 0048F160 2D804000 */  daddu      $s0, $v0, $zero
     /* 38F2E4 0048F164 1A000012 */  beqz       $s0, .L0048F1D0
@@ -85,10 +85,10 @@ glabel func_0048F060
     /* 38F2EC 0048F16C D240150C */  jal        rand
     /* 38F2F0 0048F170 00000000 */   nop
     /* 38F2F4 0048F174 FFFF4230 */  andi       $v0, $v0, 0xFFFF
-    /* 38F2F8 0048F178 6500013C */  lui        $at, %hi(D_00651358)
+    /* 38F2F8 0048F178 6500013C */  lui        $at, %hi(ms_fTargetRadius__18CTaskComplexWander)
     /* 38F2FC 0048F17C 00088244 */  mtc1       $v0, $f1
     /* 38F300 0048F180 2D200002 */  daddu      $a0, $s0, $zero
-    /* 38F304 0048F184 58132CC4 */  lwc1       $f12, %lo(D_00651358)($at)
+    /* 38F304 0048F184 58132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__18CTaskComplexWander)($at)
     /* 38F308 0048F188 04000524 */  addiu      $a1, $zero, 0x4
     /* 38F30C 0048F18C 60088046 */  cvt.s.w    $f1, $f1
     /* 38F310 0048F190 8047023C */  lui        $v0, (0x47800000 >> 16)
@@ -103,7 +103,7 @@ glabel func_0048F060
     /* 38F334 0048F1B4 02080046 */  mul.s      $f0, $f1, $f0
     /* 38F338 0048F1B8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 38F33C 0048F1BC 00000244 */  mfc1       $v0, $f0
-    /* 38F340 0048F1C0 985C110C */  jal        func_00457260
+    /* 38F340 0048F1C0 985C110C */  jal        __ct__22CTaskComplexWanderGangFiUcibf
     /* 38F344 0048F1C4 FF004630 */   andi      $a2, $v0, 0xFF
     /* 38F348 0048F1C8 2D804000 */  daddu      $s0, $v0, $zero
     /* 38F34C 0048F1CC 00000000 */  nop

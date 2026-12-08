@@ -67,7 +67,7 @@ glabel func_0043ABE0
     /* 33AE24 0043ACA4 07000010 */  b          .L0043ACC4
     /* 33AE28 0043ACA8 6804928C */   lw        $s2, 0x468($a0)
   .L0043ACAC:
-    /* 33AE2C 0043ACAC 4C07110C */  jal        func_00441D30
+    /* 33AE2C 0043ACAC 4C07110C */  jal        ComputePassengerIndexFromCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 33AE30 0043ACB0 00000000 */   nop
     /* 33AE34 0043ACB4 1000238E */  lw         $v1, 0x10($s1)
     /* 33AE38 0043ACB8 80100200 */  sll        $v0, $v0, 2
@@ -111,7 +111,7 @@ glabel func_0043ABE0
     /* 33AEC4 0043AD44 2D202002 */  daddu      $a0, $s1, $zero
   .L0043AD48:
     /* 33AEC8 0043AD48 4C00A527 */  addiu      $a1, $sp, 0x4C
-    /* 33AECC 0043AD4C 74EB100C */  jal        func_0043ADD0
+    /* 33AECC 0043AD4C 74EB100C */  jal        ComputeAnimID__28CTaskSimpleCarSlowDragPedOutCFRiRi
     /* 33AED0 0043AD50 4800A627 */   addiu     $a2, $sp, 0x48
     /* 33AED4 0043AD54 1000248E */  lw         $a0, 0x10($s1)
     /* 33AED8 0043AD58 0C00228E */  lw         $v0, 0xC($s1)

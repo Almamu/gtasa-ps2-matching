@@ -19,7 +19,7 @@ glabel func_0051F810
     /* 41F9A8 0051F828 2000B27F */  sq         $s2, 0x20($sp)
     /* 41F9AC 0051F82C 1000B17F */  sq         $s1, 0x10($sp)
     /* 41F9B0 0051F830 0000B07F */  sq         $s0, 0x0($sp)
-    /* 41F9B4 0051F834 2808938F */  lw         $s3, %gp_rel(D_0066BA18)($gp)
+    /* 41F9B4 0051F834 2808938F */  lw         $s3, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 41F9B8 0051F838 0800728E */  lw         $s2, 0x8($s3)
     /* 41F9BC 0051F83C 2D184002 */  daddu      $v1, $s2, $zero
     /* 41F9C0 0051F840 B5006010 */  beqz       $v1, .L0051FB18
@@ -67,7 +67,7 @@ glabel func_0051F810
     /* 41FA58 0051F8D8 4C90090C */  jal        FindPlayerPed__Fi
     /* 41FA5C 0051F8DC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 41FA60 0051F8E0 2DA84000 */  daddu      $s5, $v0, $zero
-    /* 41FA64 0051F8E4 A4F20F0C */  jal        func_003FCA90
+    /* 41FA64 0051F8E4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 41FA68 0051F8E8 38000424 */   addiu     $a0, $zero, 0x38
     /* 41FA6C 0051F8EC 08004010 */  beqz       $v0, .L0051F910
     /* 41FA70 0051F8F0 2D28A002 */   daddu     $a1, $s5, $zero
@@ -76,21 +76,21 @@ glabel func_0051F810
     /* 41FA7C 0051F8FC 2D380000 */  daddu      $a3, $zero, $zero
     /* 41FA80 0051F900 2D400000 */  daddu      $t0, $zero, $zero
     /* 41FA84 0051F904 2D480000 */  daddu      $t1, $zero, $zero
-    /* 41FA88 0051F908 4429100C */  jal        func_0040A510
+    /* 41FA88 0051F908 4429100C */  jal        __ct__25CTaskComplexKillPedOnFootFP4CPediUiUiUii
     /* 41FA8C 0051F90C 02000A24 */   addiu     $t2, $zero, 0x2
   .L0051F910:
     /* 41FA90 0051F910 2D304000 */  daddu      $a2, $v0, $zero
     /* 41FA94 0051F914 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 41FA98 0051F918 03000524 */  addiu      $a1, $zero, 0x3
-    /* 41FA9C 0051F91C 34A40F0C */  jal        func_003E90D0
+    /* 41FA9C 0051F91C 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 41FAA0 0051F920 2D380000 */   daddu     $a3, $zero, $zero
     /* 41FAA4 0051F924 B404228E */  lw         $v0, 0x4B4($s1)
     /* 41FAA8 0051F928 D000A527 */  addiu      $a1, $sp, 0xD0
     /* 41FAAC 0051F92C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 41FAB0 0051F930 2CB60F0C */  jal        func_003ED8B0
+    /* 41FAB0 0051F930 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 41FAB4 0051F934 68004424 */   addiu     $a0, $v0, 0x68
     /* 41FAB8 0051F938 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 41FABC 0051F93C 50A40F0C */  jal        func_003E9140
+    /* 41FABC 0051F93C 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 41FAC0 0051F940 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 41FAC4 0051F944 70000010 */  b          .L0051FB08
     /* 41FAC8 0051F948 00000000 */   nop
@@ -101,11 +101,11 @@ glabel func_0051F810
     /* 41FAD8 0051F958 21004010 */  beqz       $v0, .L0051F9E0
     /* 41FADC 0051F95C 00000000 */   nop
     /* 41FAE0 0051F960 CC05248E */  lw         $a0, 0x5CC($s1)
-    /* 41FAE4 0051F964 98AE050C */  jal        func_0016BA60
+    /* 41FAE4 0051F964 98AE050C */  jal        IsDriver__8CVehicleCFPC4CPed
     /* 41FAE8 0051F968 2D282002 */   daddu     $a1, $s1, $zero
     /* 41FAEC 0051F96C 1C004010 */  beqz       $v0, .L0051F9E0
     /* 41FAF0 0051F970 24000424 */   addiu     $a0, $zero, 0x24
-    /* 41FAF4 0051F974 A4F20F0C */  jal        func_003FCA90
+    /* 41FAF4 0051F974 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 41FAF8 0051F978 00000000 */   nop
     /* 41FAFC 0051F97C 08004010 */  beqz       $v0, .L0051F9A0
     /* 41FB00 0051F980 00000000 */   nop
@@ -113,22 +113,22 @@ glabel func_0051F810
     /* 41FB08 0051F988 2041033C */  lui        $v1, (0x41200000 >> 16)
     /* 41FB0C 0051F98C 00608344 */  mtc1       $v1, $f12
     /* 41FB10 0051F990 2D204000 */  daddu      $a0, $v0, $zero
-    /* 41FB14 0051F994 7CC6100C */  jal        func_004319F0
+    /* 41FB14 0051F994 7CC6100C */  jal        __ct__26CTaskComplexCarDriveWanderFP8CVehicleif
     /* 41FB18 0051F998 2D300000 */   daddu     $a2, $zero, $zero
     /* 41FB1C 0051F99C 00000000 */  nop
   .L0051F9A0:
     /* 41FB20 0051F9A0 2D304000 */  daddu      $a2, $v0, $zero
     /* 41FB24 0051F9A4 B000A427 */  addiu      $a0, $sp, 0xB0
     /* 41FB28 0051F9A8 03000524 */  addiu      $a1, $zero, 0x3
-    /* 41FB2C 0051F9AC 34A40F0C */  jal        func_003E90D0
+    /* 41FB2C 0051F9AC 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 41FB30 0051F9B0 2D380000 */   daddu     $a3, $zero, $zero
     /* 41FB34 0051F9B4 B404228E */  lw         $v0, 0x4B4($s1)
     /* 41FB38 0051F9B8 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 41FB3C 0051F9BC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 41FB40 0051F9C0 2CB60F0C */  jal        func_003ED8B0
+    /* 41FB40 0051F9C0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 41FB44 0051F9C4 68004424 */   addiu     $a0, $v0, 0x68
     /* 41FB48 0051F9C8 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 41FB4C 0051F9CC 50A40F0C */  jal        func_003E9140
+    /* 41FB4C 0051F9CC 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 41FB50 0051F9D0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 41FB54 0051F9D4 4C000010 */  b          .L0051FB08
     /* 41FB58 0051F9D8 00000000 */   nop
@@ -138,35 +138,35 @@ glabel func_0051F810
     /* 41FB64 0051F9E4 01004230 */  andi       $v0, $v0, 0x1
     /* 41FB68 0051F9E8 1B004010 */  beqz       $v0, .L0051FA58
     /* 41FB6C 0051F9EC 60000424 */   addiu     $a0, $zero, 0x60
-    /* 41FB70 0051F9F0 A4F20F0C */  jal        func_003FCA90
+    /* 41FB70 0051F9F0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 41FB74 0051F9F4 00000000 */   nop
     /* 41FB78 0051F9F8 07004010 */  beqz       $v0, .L0051FA18
     /* 41FB7C 0051F9FC 00000000 */   nop
     /* 41FB80 0051FA00 CC05258E */  lw         $a1, 0x5CC($s1)
     /* 41FB84 0051FA04 2D204000 */  daddu      $a0, $v0, $zero
     /* 41FB88 0051FA08 2D300000 */  daddu      $a2, $zero, $zero
-    /* 41FB8C 0051FA0C 98BB100C */  jal        func_0042EE60
+    /* 41FB8C 0051FA0C 98BB100C */  jal        __ct__19CTaskSimpleCarDriveFP8CVehicleP28CTaskUtilityLineUpPedWithCarb
     /* 41FB90 0051FA10 2D380000 */   daddu     $a3, $zero, $zero
     /* 41FB94 0051FA14 00000000 */  nop
   .L0051FA18:
     /* 41FB98 0051FA18 2D304000 */  daddu      $a2, $v0, $zero
     /* 41FB9C 0051FA1C 9000A427 */  addiu      $a0, $sp, 0x90
     /* 41FBA0 0051FA20 03000524 */  addiu      $a1, $zero, 0x3
-    /* 41FBA4 0051FA24 34A40F0C */  jal        func_003E90D0
+    /* 41FBA4 0051FA24 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 41FBA8 0051FA28 2D380000 */   daddu     $a3, $zero, $zero
     /* 41FBAC 0051FA2C B404228E */  lw         $v0, 0x4B4($s1)
     /* 41FBB0 0051FA30 9000A527 */  addiu      $a1, $sp, 0x90
     /* 41FBB4 0051FA34 2D300000 */  daddu      $a2, $zero, $zero
-    /* 41FBB8 0051FA38 2CB60F0C */  jal        func_003ED8B0
+    /* 41FBB8 0051FA38 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 41FBBC 0051FA3C 68004424 */   addiu     $a0, $v0, 0x68
     /* 41FBC0 0051FA40 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 41FBC4 0051FA44 50A40F0C */  jal        func_003E9140
+    /* 41FBC4 0051FA44 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 41FBC8 0051FA48 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 41FBCC 0051FA4C 2E000010 */  b          .L0051FB08
     /* 41FBD0 0051FA50 00000000 */   nop
     /* 41FBD4 0051FA54 00000000 */  nop
   .L0051FA58:
-    /* 41FBD8 0051FA58 A4F20F0C */  jal        func_003FCA90
+    /* 41FBD8 0051FA58 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 41FBDC 0051FA5C 38000424 */   addiu     $a0, $zero, 0x38
     /* 41FBE0 0051FA60 2DA84000 */  daddu      $s5, $v0, $zero
     /* 41FBE4 0051FA64 1A00A012 */  beqz       $s5, .L0051FAD0
@@ -174,10 +174,10 @@ glabel func_0051F810
     /* 41FBEC 0051FA6C D240150C */  jal        rand
     /* 41FBF0 0051FA70 00000000 */   nop
     /* 41FBF4 0051FA74 FFFF4230 */  andi       $v0, $v0, 0xFFFF
-    /* 41FBF8 0051FA78 6500013C */  lui        $at, %hi(D_00651358)
+    /* 41FBF8 0051FA78 6500013C */  lui        $at, %hi(ms_fTargetRadius__18CTaskComplexWander)
     /* 41FBFC 0051FA7C 00088244 */  mtc1       $v0, $f1
     /* 41FC00 0051FA80 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 41FC04 0051FA84 58132CC4 */  lwc1       $f12, %lo(D_00651358)($at)
+    /* 41FC04 0051FA84 58132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__18CTaskComplexWander)($at)
     /* 41FC08 0051FA88 04000524 */  addiu      $a1, $zero, 0x4
     /* 41FC0C 0051FA8C 60088046 */  cvt.s.w    $f1, $f1
     /* 41FC10 0051FA90 8047023C */  lui        $v0, (0x47800000 >> 16)
@@ -192,7 +192,7 @@ glabel func_0051F810
     /* 41FC34 0051FAB4 02080046 */  mul.s      $f0, $f1, $f0
     /* 41FC38 0051FAB8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 41FC3C 0051FABC 00000244 */  mfc1       $v0, $f0
-    /* 41FC40 0051FAC0 985C110C */  jal        func_00457260
+    /* 41FC40 0051FAC0 985C110C */  jal        __ct__22CTaskComplexWanderGangFiUcibf
     /* 41FC44 0051FAC4 FF004630 */   andi      $a2, $v0, 0xFF
     /* 41FC48 0051FAC8 2DA84000 */  daddu      $s5, $v0, $zero
     /* 41FC4C 0051FACC 00000000 */  nop
@@ -200,15 +200,15 @@ glabel func_0051F810
     /* 41FC50 0051FAD0 2D30A002 */  daddu      $a2, $s5, $zero
     /* 41FC54 0051FAD4 7000A427 */  addiu      $a0, $sp, 0x70
     /* 41FC58 0051FAD8 03000524 */  addiu      $a1, $zero, 0x3
-    /* 41FC5C 0051FADC 34A40F0C */  jal        func_003E90D0
+    /* 41FC5C 0051FADC 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 41FC60 0051FAE0 2D380000 */   daddu     $a3, $zero, $zero
     /* 41FC64 0051FAE4 B404228E */  lw         $v0, 0x4B4($s1)
     /* 41FC68 0051FAE8 7000A527 */  addiu      $a1, $sp, 0x70
     /* 41FC6C 0051FAEC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 41FC70 0051FAF0 2CB60F0C */  jal        func_003ED8B0
+    /* 41FC70 0051FAF0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 41FC74 0051FAF4 68004424 */   addiu     $a0, $v0, 0x68
     /* 41FC78 0051FAF8 7000A427 */  addiu      $a0, $sp, 0x70
-    /* 41FC7C 0051FAFC 50A40F0C */  jal        func_003E9140
+    /* 41FC7C 0051FAFC 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 41FC80 0051FB00 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 41FC84 0051FB04 00000000 */  nop
   .L0051FB08:

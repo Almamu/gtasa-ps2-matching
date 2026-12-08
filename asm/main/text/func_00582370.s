@@ -36,7 +36,7 @@ glabel func_00582370
     /* 48254C 005823CC B800A9AF */  sw         $t1, 0xB8($sp)
     /* 482550 005823D0 06650046 */  mov.s      $f20, $f12
     /* 482554 005823D4 466D0046 */  mov.s      $f21, $f13
-    /* 482558 005823D8 E05F150C */  jal        func_00557F80
+    /* 482558 005823D8 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 48255C 005823DC B700ABA3 */   sb        $t3, 0xB7($sp)
     /* 482560 005823E0 45014010 */  beqz       $v0, .L005828F8
     /* 482564 005823E4 00000000 */   nop

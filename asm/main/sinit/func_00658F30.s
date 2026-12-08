@@ -15,9 +15,9 @@ glabel func_00658F30
     /* 5590B8 00658F38 0000BFFF */  sd         $ra, 0x0($sp)
     /* 5590BC 00658F3C 7000013C */  lui        $at, %hi(D_0070197C)
     /* 5590C0 00658F40 7C1920AC */  sw         $zero, %lo(D_0070197C)($at)
-    /* 5590C4 00658F44 7000043C */  lui        $a0, %hi(D_00701970)
+    /* 5590C4 00658F44 7000043C */  lui        $a0, %hi(gDummyMatrix)
     /* 5590C8 00658F48 7000013C */  lui        $at, %hi(D_0070198C)
-    /* 5590CC 00658F4C 70198424 */  addiu      $a0, $a0, %lo(D_00701970)
+    /* 5590CC 00658F4C 70198424 */  addiu      $a0, $a0, %lo(gDummyMatrix)
     /* 5590D0 00658F50 00608244 */  mtc1       $v0, $f12
     /* 5590D4 00658F54 D03B040C */  jal        SetScale__7CMatrixFf
     /* 5590D8 00658F58 8C1920AC */   sw        $zero, %lo(D_0070198C)($at)

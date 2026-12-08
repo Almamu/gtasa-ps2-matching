@@ -68,10 +68,10 @@ glabel func_00439250
     /* 33949C 0043931C 00000000 */   nop
     /* 3394A0 00439320 6073060C */  jal        SetPedPositionInCar__4CPedFv
     /* 3394A4 00439324 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3394A8 00439328 1467060C */  jal        func_00199C50
+    /* 3394A8 00439328 1467060C */  jal        ReplaceWeaponWhenExitingVehicle__4CPedFv
     /* 3394AC 0043932C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3394B0 00439330 1800258E */  lw         $a1, 0x18($s1)
-    /* 3394B4 00439334 0405110C */  jal        func_00441410
+    /* 3394B4 00439334 0405110C */  jal        CarHasDoorToOpen__13CCarEnterExitFRC8CVehiclei
     /* 3394B8 00439338 1400248E */   lw        $a0, 0x14($s1)
     /* 3394BC 0043933C 090022A2 */  sb         $v0, 0x9($s1)
     /* 3394C0 00439340 24000010 */  b          .L004393D4
@@ -100,7 +100,7 @@ glabel func_00439250
     /* 339514 00439394 0E004014 */  bnez       $v0, .L004393D0
     /* 339518 00439398 2D202002 */   daddu     $a0, $s1, $zero
     /* 33951C 0043939C 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 339520 004393A0 34E5100C */  jal        func_004394D0
+    /* 339520 004393A0 34E5100C */  jal        ComputeAnimID__20CTaskSimpleCarGetOutFRiRi
     /* 339524 004393A4 3800A627 */   addiu     $a2, $sp, 0x38
     /* 339528 004393A8 1400248E */  lw         $a0, 0x14($s1)
     /* 33952C 004393AC 0C00228E */  lw         $v0, 0xC($s1)

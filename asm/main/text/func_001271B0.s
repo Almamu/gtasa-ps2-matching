@@ -28,7 +28,7 @@ glabel func_001271B0
     /* 27368 001271E8 2D20A000 */  daddu      $a0, $a1, $zero
     /* 2736C 001271EC B000A527 */  addiu      $a1, $sp, 0xB0
     /* 27370 001271F0 BC00A0AF */  sw         $zero, 0xBC($sp)
-    /* 27374 001271F4 FC3E040C */  jal        func_0010FBF0
+    /* 27374 001271F4 FC3E040C */  jal        Invert__FRC7CMatrixR7CMatrix
     /* 27378 001271F8 CC00A0AF */   sw        $zero, 0xCC($sp)
     /* 2737C 001271FC 2D386002 */  daddu      $a3, $s3, $zero
     /* 27380 00127200 9000A427 */  addiu      $a0, $sp, 0x90

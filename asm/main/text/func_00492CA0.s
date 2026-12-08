@@ -48,7 +48,7 @@ glabel ComputeResponseDraggedOutCar__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 392EA8 00492D28 0F002012 */  beqz       $s1, .L00492D68
     /* 392EAC 00492D2C 00000000 */   nop
     /* 392EB0 00492D30 B404248E */  lw         $a0, 0x4B4($s1)
-    /* 392EB4 00492D34 D80A120C */  jal        func_00482B60
+    /* 392EB4 00492D34 D80A120C */  jal        Respects__16CPedIntelligenceCFRC4CPed
     /* 392EB8 00492D38 2D280002 */   daddu     $a1, $s0, $zero
     /* 392EBC 00492D3C 0A004010 */  beqz       $v0, .L00492D68
     /* 392EC0 00492D40 00000000 */   nop

@@ -137,7 +137,7 @@ glabel func_0044FC20
     /* 34FF7C 0044FDFC BC00A0E7 */  swc1       $f0, 0xBC($sp)
   .L0044FE00:
     /* 34FF80 0044FE00 B404648E */  lw         $a0, 0x4B4($s3)
-    /* 34FF84 0044FE04 B405120C */  jal        func_004816D0
+    /* 34FF84 0044FE04 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 34FF88 0044FE08 2D280000 */   daddu     $a1, $zero, $zero
     /* 34FF8C 0044FE0C 14004010 */  beqz       $v0, .L0044FE60
     /* 34FF90 0044FE10 00000000 */   nop
@@ -153,7 +153,7 @@ glabel func_0044FC20
     /* 34FFB4 0044FE34 9400A0E7 */  swc1       $f0, 0x94($sp)
     /* 34FFB8 0044FE38 2D280000 */  daddu      $a1, $zero, $zero
     /* 34FFBC 0044FE3C B404648E */  lw         $a0, 0x4B4($s3)
-    /* 34FFC0 0044FE40 B405120C */  jal        func_004816D0
+    /* 34FFC0 0044FE40 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 34FFC4 0044FE44 9000B027 */   addiu     $s0, $sp, 0x90
     /* 34FFC8 0044FE48 0000056E */  ldr        $a1, 0x0($s0)
     /* 34FFCC 0044FE4C 0700056A */  ldl        $a1, 0x7($s0)
@@ -163,7 +163,7 @@ glabel func_0044FC20
     /* 34FFDC 0044FE5C 180080C6 */   lwc1      $f0, 0x18($s4)
   .L0044FE60:
     /* 34FFE0 0044FE60 0800858E */  lw         $a1, 0x8($s4)
-    /* 34FFE4 0044FE64 744A060C */  jal        func_001929D0
+    /* 34FFE4 0044FE64 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 34FFE8 0044FE68 2D206002 */   daddu     $a0, $s3, $zero
     /* 34FFEC 0044FE6C 1073060C */  jal        IsPlayer__4CPedCFv
     /* 34FFF0 0044FE70 2D206002 */   daddu     $a0, $s3, $zero
@@ -195,12 +195,12 @@ glabel func_0044FC20
     /* 350054 0044FED4 25004014 */  bnez       $v0, .L0044FF6C
     /* 350058 0044FED8 00000000 */   nop
     /* 35005C 0044FEDC B404648E */  lw         $a0, 0x4B4($s3)
-    /* 350060 0044FEE0 6405120C */  jal        func_00481590
+    /* 350060 0044FEE0 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* 350064 0044FEE4 2D280000 */   daddu     $a1, $zero, $zero
     /* 350068 0044FEE8 07004010 */  beqz       $v0, .L0044FF08
     /* 35006C 0044FEEC 00000000 */   nop
     /* 350070 0044FEF0 B404648E */  lw         $a0, 0x4B4($s3)
-    /* 350074 0044FEF4 6405120C */  jal        func_00481590
+    /* 350074 0044FEF4 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* 350078 0044FEF8 2D280000 */   daddu     $a1, $zero, $zero
     /* 35007C 0044FEFC 3800428C */  lw         $v0, 0x38($v0)
     /* 350080 0044FF00 1A004014 */  bnez       $v0, .L0044FF6C
@@ -208,7 +208,7 @@ glabel func_0044FC20
   .L0044FF08:
     /* 350088 0044FF08 0C05648E */  lw         $a0, 0x50C($s3)
     /* 35008C 0044FF0C B804658E */  lw         $a1, 0x4B8($s3)
-    /* 350090 0044FF10 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* 350090 0044FF10 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 350094 0044FF14 80100400 */  sll        $v0, $a0, 2
     /* 350098 0044FF18 21104400 */  addu       $v0, $v0, $a0
     /* 35009C 0044FF1C 80200200 */  sll        $a0, $v0, 2
@@ -242,7 +242,7 @@ glabel func_0044FC20
     /* 350108 0044FF88 34000146 */  c.lt.s     $f0, $f1
     /* 35010C 0044FF8C 05000145 */  bc1t       .L0044FFA4
     /* 350110 0044FF90 2D206002 */   daddu     $a0, $s3, $zero
-    /* 350114 0044FF94 744A060C */  jal        func_001929D0
+    /* 350114 0044FF94 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 350118 0044FF98 07000524 */   addiu     $a1, $zero, 0x7
     /* 35011C 0044FF9C 08000010 */  b          .L0044FFC0
     /* 350120 0044FFA0 20008292 */   lbu       $v0, 0x20($s4)
@@ -251,7 +251,7 @@ glabel func_0044FC20
     /* 350128 0044FFA8 07000224 */  addiu      $v0, $zero, 0x7
     /* 35012C 0044FFAC 03006214 */  bne        $v1, $v0, .L0044FFBC
     /* 350130 0044FFB0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 350134 0044FFB4 744A060C */  jal        func_001929D0
+    /* 350134 0044FFB4 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 350138 0044FFB8 06000524 */   addiu     $a1, $zero, 0x6
   .L0044FFBC:
     /* 35013C 0044FFBC 20008292 */  lbu        $v0, 0x20($s4)

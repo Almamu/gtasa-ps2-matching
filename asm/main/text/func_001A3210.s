@@ -22,7 +22,7 @@ glabel func_001A3210
     /* A33B4 001A3234 FC00238E */  lw         $v1, 0xFC($s1)
     /* A33B8 001A3238 05016014 */  bnez       $v1, .L001A3650
     /* A33BC 001A323C 00000000 */   nop
-    /* A33C0 001A3240 E405120C */  jal        func_00481790
+    /* A33C0 001A3240 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* A33C4 001A3244 B404248E */   lw        $a0, 0x4B4($s1)
     /* A33C8 001A3248 01014014 */  bnez       $v0, .L001A3650
     /* A33CC 001A324C 00000000 */   nop
@@ -100,7 +100,7 @@ glabel func_001A3210
     /* A34E4 001A3364 E0056424 */   addiu     $a0, $v1, 0x5E0
     /* A34E8 001A3368 0F004010 */  beqz       $v0, .L001A33A8
     /* A34EC 001A336C 00000000 */   nop
-    /* A34F0 001A3370 58870A0C */  jal        func_002A1D60
+    /* A34F0 001A3370 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* A34F4 001A3374 00000000 */   nop
     /* A34F8 001A3378 53004010 */  beqz       $v0, .L001A34C8
     /* A34FC 001A337C 00000000 */   nop
@@ -110,7 +110,7 @@ glabel func_001A3210
     /* A350C 001A338C 23104300 */  subu       $v0, $v0, $v1
     /* A3510 001A3390 80100200 */  sll        $v0, $v0, 2
     /* A3514 001A3394 21102202 */  addu       $v0, $s1, $v0
-    /* A3518 001A3398 F0F5040C */  jal        func_0013D7C0
+    /* A3518 001A3398 F0F5040C */  jal        CanBeUsedFor2Player__7CWeaponFv
     /* A351C 001A339C E0054424 */   addiu     $a0, $v0, 0x5E0
     /* A3520 001A33A0 49004014 */  bnez       $v0, .L001A34C8
     /* A3524 001A33A4 00000000 */   nop
@@ -171,7 +171,7 @@ glabel func_001A3210
     /* A35F0 001A3470 E0056424 */   addiu     $a0, $v1, 0x5E0
     /* A35F4 001A3474 0F004010 */  beqz       $v0, .L001A34B4
     /* A35F8 001A3478 00000000 */   nop
-    /* A35FC 001A347C 58870A0C */  jal        func_002A1D60
+    /* A35FC 001A347C 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* A3600 001A3480 00000000 */   nop
     /* A3604 001A3484 10004010 */  beqz       $v0, .L001A34C8
     /* A3608 001A3488 00000000 */   nop
@@ -181,7 +181,7 @@ glabel func_001A3210
     /* A3618 001A3498 23104300 */  subu       $v0, $v0, $v1
     /* A361C 001A349C 80100200 */  sll        $v0, $v0, 2
     /* A3620 001A34A0 21102202 */  addu       $v0, $s1, $v0
-    /* A3624 001A34A4 F0F5040C */  jal        func_0013D7C0
+    /* A3624 001A34A4 F0F5040C */  jal        CanBeUsedFor2Player__7CWeaponFv
     /* A3628 001A34A8 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* A362C 001A34AC 06004014 */  bnez       $v0, .L001A34C8
     /* A3630 001A34B0 00000000 */   nop
@@ -303,11 +303,11 @@ glabel func_001A3210
     /* A37D8 001A3658 20006380 */  lb         $v1, 0x20($v1)
     /* A37DC 001A365C 23008310 */  beq        $a0, $v1, .L001A36EC
     /* A37E0 001A3660 00000000 */   nop
-    /* A37E4 001A3664 2C05120C */  jal        func_004814B0
+    /* A37E4 001A3664 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* A37E8 001A3668 B404248E */   lw        $a0, 0x4B4($s1)
     /* A37EC 001A366C 16004010 */  beqz       $v0, .L001A36C8
     /* A37F0 001A3670 00000000 */   nop
-    /* A37F4 001A3674 2C05120C */  jal        func_004814B0
+    /* A37F4 001A3674 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* A37F8 001A3678 B404248E */   lw        $a0, 0x4B4($s1)
     /* A37FC 001A367C 10004380 */  lb         $v1, 0x10($v0)
     /* A3800 001A3680 FEFF6324 */  addiu      $v1, $v1, -0x2
@@ -318,7 +318,7 @@ glabel func_001A3210
   .L001A3694:
     /* A3814 001A3694 15008014 */  bnez       $a0, .L001A36EC
     /* A3818 001A3698 00000000 */   nop
-    /* A381C 001A369C 2C05120C */  jal        func_004814B0
+    /* A381C 001A369C 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* A3820 001A36A0 B404248E */   lw        $a0, 0x4B4($s1)
     /* A3824 001A36A4 10004380 */  lb         $v1, 0x10($v0)
     /* A3828 001A36A8 04006338 */  xori       $v1, $v1, 0x4
@@ -334,11 +334,11 @@ glabel func_001A3210
     /* A3848 001A36C8 58072582 */  lb         $a1, 0x758($s1)
     /* A384C 001A36CC 7AC4023C */  lui        $v0, (0xC47A0000 >> 16)
     /* A3850 001A36D0 00608244 */  mtc1       $v0, $f12
-    /* A3854 001A36D4 4C1A0C0C */  jal        func_00306930
+    /* A3854 001A36D4 4C1A0C0C */  jal        RemoveWeaponAnims__4CPedFif
     /* A3858 001A36D8 2D202002 */   daddu     $a0, $s1, $zero
     /* A385C 001A36DC B804228E */  lw         $v0, 0x4B8($s1)
     /* A3860 001A36E0 20004580 */  lb         $a1, 0x20($v0)
-    /* A3864 001A36E4 D48D060C */  jal        func_001A3750
+    /* A3864 001A36E4 D48D060C */  jal        MakeChangesForNewWeapon__10CPlayerPedFi
     /* A3868 001A36E8 2D202002 */   daddu     $a0, $s1, $zero
   .L001A36EC:
     /* A386C 001A36EC 2000BFDF */  ld         $ra, 0x20($sp)

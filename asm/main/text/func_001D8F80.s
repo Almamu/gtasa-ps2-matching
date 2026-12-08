@@ -218,7 +218,7 @@ glabel func_001D8F80
     /* D93E8 001D9268 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* D93EC 001D926C B48F090C */  jal        FindPlayerVehicle__Fib
     /* D93F0 001D9270 2D280000 */   daddu     $a1, $zero, $zero
-    /* D93F4 001D9274 04AF050C */  jal        func_0016BC10
+    /* D93F4 001D9274 04AF050C */  jal        IsUpsideDown__8CVehicleCFv
     /* D93F8 001D9278 2D204000 */   daddu     $a0, $v0, $zero
     /* D93FC 001D927C 16004014 */  bnez       $v0, .L001D92D8
     /* D9400 001D9280 FFFF0424 */   addiu     $a0, $zero, -0x1

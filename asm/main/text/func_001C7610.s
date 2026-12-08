@@ -23,7 +23,7 @@ glabel func_001C7610
     /* C77B8 001C7638 2D280000 */   daddu     $a1, $zero, $zero
     /* C77BC 001C763C 06004014 */  bnez       $v0, .L001C7658
     /* C77C0 001C7640 2D200002 */   daddu     $a0, $s0, $zero
-    /* C77C4 001C7644 E404080C */  jal        func_00201390
+    /* C77C4 001C7644 E404080C */  jal        ShouldCarStopForBridge__14CTrafficLightsFP8CVehicle
     /* C77C8 001C7648 00000000 */   nop
     /* C77CC 001C764C 06004010 */  beqz       $v0, .L001C7668
     /* C77D0 001C7650 00000000 */   nop

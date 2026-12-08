@@ -23,14 +23,14 @@ glabel func_00894D10
     /* 73B8 00894D38 1000B17F */  sq         $s1, 0x10($sp)
     /* 73BC 00894D3C 0000B07F */  sq         $s0, 0x0($sp)
     /* 73C0 00894D40 D8F880C7 */  lwc1       $f0, -0x728($gp) /* Failed to symbolize address 0x0066AAC8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 73C4 00894D44 84CC080C */  jal        func_00233210
+    /* 73C4 00894D44 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 73C8 00894D48 000040E4 */   swc1      $f0, 0x0($v0)
     /* 73CC 00894D4C 2D904000 */  daddu      $s2, $v0, $zero
     /* 73D0 00894D50 D80980A7 */  sh         $zero, 0x9D8($gp) /* Failed to symbolize address 0x0066BBC8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 73D4 00894D54 2D204002 */  daddu      $a0, $s2, $zero
     /* 73D8 00894D58 DA0980A7 */  sh         $zero, 0x9DA($gp) /* Failed to symbolize address 0x0066BBCA for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 73DC 00894D5C DC0980A7 */  sh         $zero, 0x9DC($gp) /* Failed to symbolize address 0x0066BBCC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 73E0 00894D60 641C0F0C */  jal        func_003C7190
+    /* 73E0 00894D60 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 73E4 00894D64 DE0980A7 */   sh        $zero, 0x9DE($gp) /* Failed to symbolize address 0x0066BBCE for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 73E8 00894D68 AB004010 */  beqz       $v0, .L00895018
     /* 73EC 00894D6C 2D804000 */   daddu     $s0, $v0, $zero
@@ -91,7 +91,7 @@ glabel func_00894D10
     /* 74B4 00894E34 00000000 */   nop
   .L00894E38:
     /* 74B8 00894E38 2D200002 */  daddu      $a0, $s0, $zero
-    /* 74BC 00894E3C 204C150C */  jal        func_00553080
+    /* 74BC 00894E3C 204C150C */  jal        strtok
     /* 74C0 00894E40 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 74C4 00894E44 70004010 */  beqz       $v0, .L00895008
     /* 74C8 00894E48 FFFF0324 */   addiu     $v1, $zero, -0x1
@@ -102,7 +102,7 @@ glabel func_00894D10
     /* 74DC 00894E5C 2D880000 */   daddu     $s1, $zero, $zero
     /* 74E0 00894E60 2D804000 */  daddu      $s0, $v0, $zero
     /* 74E4 00894E64 2D200000 */  daddu      $a0, $zero, $zero
-    /* 74E8 00894E68 204C150C */  jal        func_00553080
+    /* 74E8 00894E68 204C150C */  jal        strtok
     /* 74EC 00894E6C 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 74F0 00894E70 11004010 */  beqz       $v0, .L00894EB8
     /* 74F4 00894E74 2DA04000 */   daddu     $s4, $v0, $zero
@@ -119,7 +119,7 @@ glabel func_00894D10
     /* 751C 00894E9C 2D200000 */  daddu      $a0, $zero, $zero
     /* 7520 00894EA0 7C00A527 */  addiu      $a1, $sp, 0x7C
     /* 7524 00894EA4 01003126 */  addiu      $s1, $s1, 0x1
-    /* 7528 00894EA8 204C150C */  jal        func_00553080
+    /* 7528 00894EA8 204C150C */  jal        strtok
     /* 752C 00894EAC 860043A4 */   sh        $v1, 0x86($v0)
     /* 7530 00894EB0 F1FF4014 */  bnez       $v0, .L00894E78
     /* 7534 00894EB4 2DA04000 */   daddu     $s4, $v0, $zero
@@ -153,7 +153,7 @@ glabel func_00894D10
     /* 759C 00894F1C 2D200002 */  daddu      $a0, $s0, $zero
     /* 75A0 00894F20 7C00A527 */  addiu      $a1, $sp, 0x7C
     /* 75A4 00894F24 7400A2AF */  sw         $v0, 0x74($sp)
-    /* 75A8 00894F28 204C150C */  jal        func_00553080
+    /* 75A8 00894F28 204C150C */  jal        strtok
     /* 75AC 00894F2C 7000A2AF */   sw        $v0, 0x70($sp)
     /* 75B0 00894F30 2D804000 */  daddu      $s0, $v0, $zero
     /* 75B4 00894F34 34000012 */  beqz       $s0, .L00895008
@@ -164,7 +164,7 @@ glabel func_00894D10
     /* 75C8 00894F48 585C0F0C */  jal        func_003D7160
     /* 75CC 00894F4C 2D280002 */   daddu     $a1, $s0, $zero
     /* 75D0 00894F50 2D200000 */  daddu      $a0, $zero, $zero
-    /* 75D4 00894F54 204C150C */  jal        func_00553080
+    /* 75D4 00894F54 204C150C */  jal        strtok
     /* 75D8 00894F58 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 75DC 00894F5C 2D804000 */  daddu      $s0, $v0, $zero
     /* 75E0 00894F60 7000A527 */  addiu      $a1, $sp, 0x70
@@ -189,10 +189,10 @@ glabel func_00894D10
     /* 7628 00894FA8 2A44150C */  jal        sscanf
     /* 762C 00894FAC 6C00A627 */   addiu     $a2, $sp, 0x6C
     /* 7630 00894FB0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 7634 00894FB4 204C150C */  jal        func_00553080
+    /* 7634 00894FB4 204C150C */  jal        strtok
     /* 7638 00894FB8 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 763C 00894FBC 2D200000 */  daddu      $a0, $zero, $zero
-    /* 7640 00894FC0 204C150C */  jal        func_00553080
+    /* 7640 00894FC0 204C150C */  jal        strtok
     /* 7644 00894FC4 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 7648 00894FC8 0F004010 */  beqz       $v0, .L00895008
     /* 764C 00894FCC 2D804000 */   daddu     $s0, $v0, $zero
@@ -207,17 +207,17 @@ glabel func_00894D10
     /* 766C 00894FEC A03E0A0C */  jal        func_0028FA80
     /* 7670 00894FF0 6C00A48F */   lw        $a0, 0x6C($sp)
     /* 7674 00894FF4 2D200000 */  daddu      $a0, $zero, $zero
-    /* 7678 00894FF8 204C150C */  jal        func_00553080
+    /* 7678 00894FF8 204C150C */  jal        strtok
     /* 767C 00894FFC 7C00A527 */   addiu     $a1, $sp, 0x7C
     /* 7680 00895000 F3FF4014 */  bnez       $v0, .L00894FD0
     /* 7684 00895004 2D804000 */   daddu     $s0, $v0, $zero
   .L00895008:
-    /* 7688 00895008 641C0F0C */  jal        func_003C7190
+    /* 7688 00895008 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 768C 0089500C 2D204002 */   daddu     $a0, $s2, $zero
     /* 7690 00895010 57FF4014 */  bnez       $v0, .L00894D70
     /* 7694 00895014 2D804000 */   daddu     $s0, $v0, $zero
   .L00895018:
-    /* 7698 00895018 DCCC080C */  jal        func_00233370
+    /* 7698 00895018 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 769C 0089501C 2D204002 */   daddu     $a0, $s2, $zero
     /* 76A0 00895020 5000BFDF */  ld         $ra, 0x50($sp)
     /* 76A4 00895024 4000B47B */  lq         $s4, 0x40($sp)

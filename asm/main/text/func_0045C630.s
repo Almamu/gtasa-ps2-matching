@@ -17,23 +17,23 @@ glabel func_0045C630
     /* 35C7C0 0045C640 01004230 */  andi       $v0, $v0, 0x1
     /* 35C7C4 0045C644 0A004010 */  beqz       $v0, .L0045C670
     /* 35C7C8 0045C648 2D808000 */   daddu     $s0, $a0, $zero
-    /* 35C7CC 0045C64C A4F20F0C */  jal        func_003FCA90
+    /* 35C7CC 0045C64C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35C7D0 0045C650 38000424 */   addiu     $a0, $zero, 0x38
     /* 35C7D4 0045C654 0E004010 */  beqz       $v0, .L0045C690
     /* 35C7D8 0045C658 00000000 */   nop
     /* 35C7DC 0045C65C 0C00058E */  lw         $a1, 0xC($s0)
-    /* 35C7E0 0045C660 E470110C */  jal        func_0045C390
+    /* 35C7E0 0045C660 E470110C */  jal        __ct__27CTaskComplexGotoDoorAndOpenFP7CObject
     /* 35C7E4 0045C664 2D204000 */   daddu     $a0, $v0, $zero
     /* 35C7E8 0045C668 0A000010 */  b          .L0045C694
     /* 35C7EC 0045C66C 1000BFDF */   ld        $ra, 0x10($sp)
   .L0045C670:
-    /* 35C7F0 0045C670 A4F20F0C */  jal        func_003FCA90
+    /* 35C7F0 0045C670 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35C7F4 0045C674 38000424 */   addiu     $a0, $zero, 0x38
     /* 35C7F8 0045C678 05004010 */  beqz       $v0, .L0045C690
     /* 35C7FC 0045C67C 00000000 */   nop
     /* 35C800 0045C680 2D204000 */  daddu      $a0, $v0, $zero
     /* 35C804 0045C684 10000526 */  addiu      $a1, $s0, 0x10
-    /* 35C808 0045C688 1871110C */  jal        func_0045C460
+    /* 35C808 0045C688 1871110C */  jal        __ct__27CTaskComplexGotoDoorAndOpenFRC7CVectorRC7CVector
     /* 35C80C 0045C68C 1C000626 */   addiu     $a2, $s0, 0x1C
   .L0045C690:
     /* 35C810 0045C690 1000BFDF */  ld         $ra, 0x10($sp)

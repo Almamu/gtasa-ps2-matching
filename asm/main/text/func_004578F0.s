@@ -66,7 +66,7 @@ glabel func_004578F0
     /* 357B34 004579B4 30000424 */  addiu      $a0, $zero, 0x30
     /* 357B38 004579B8 2410A200 */  and        $v0, $a1, $v0
     /* 357B3C 004579BC 25104300 */  or         $v0, $v0, $v1
-    /* 357B40 004579C0 A4F20F0C */  jal        func_003FCA90
+    /* 357B40 004579C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 357B44 004579C4 B00402A2 */   sb        $v0, 0x4B0($s0)
     /* 357B48 004579C8 08004010 */  beqz       $v0, .L004579EC
     /* 357B4C 004579CC 6500013C */   lui       $at, %hi(ms_fTargetRadius__15CTaskSimpleGoTo)
@@ -75,7 +75,7 @@ glabel func_004578F0
     /* 357B58 004579D8 2D204000 */  daddu      $a0, $v0, $zero
     /* 357B5C 004579DC 28002626 */  addiu      $a2, $s1, 0x28
     /* 357B60 004579E0 2D380000 */  daddu      $a3, $zero, $zero
-    /* 357B64 004579E4 8C3E110C */  jal        func_0044FA30
+    /* 357B64 004579E4 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 357B68 004579E8 2D400000 */   daddu     $t0, $zero, $zero
   .L004579EC:
     /* 357B6C 004579EC 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)

@@ -30,7 +30,7 @@ glabel func_001AFA80
     /* AFC44 001AFAC4 000062E4 */  swc1       $f2, 0x0($v1)
     /* AFC48 001AFAC8 040061E4 */  swc1       $f1, 0x4($v1)
     /* AFC4C 001AFACC 080060E4 */  swc1       $f0, 0x8($v1)
-    /* AFC50 001AFAD0 2808868F */  lw         $a2, %gp_rel(D_0066BA18)($gp)
+    /* AFC50 001AFAD0 2808868F */  lw         $a2, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* AFC54 001AFAD4 8000A5C7 */  lwc1       $f5, 0x80($sp)
     /* AFC58 001AFAD8 8400A1C7 */  lwc1       $f1, 0x84($sp)
     /* AFC5C 001AFADC 0800C58C */  lw         $a1, 0x8($a2)
@@ -94,7 +94,7 @@ glabel func_001AFA80
     /* AFD2C 001AFBAC 36300046 */  c.le.s     $f6, $f0
     /* AFD30 001AFBB0 4B000145 */  bc1t       .L001AFCE0
     /* AFD34 001AFBB4 00000000 */   nop
-    /* AFD38 001AFBB8 C0870E0C */  jal        func_003A1F00
+    /* AFD38 001AFBB8 C0870E0C */  jal        GetPedAttractorManager__Fv
     /* AFD3C 001AFBBC 00000000 */   nop
     /* AFD40 001AFBC0 2D204000 */  daddu      $a0, $v0, $zero
     /* AFD44 001AFBC4 2D286002 */  daddu      $a1, $s3, $zero
@@ -115,7 +115,7 @@ glabel func_001AFA80
     /* AFD80 001AFC00 2D804000 */  daddu      $s0, $v0, $zero
     /* AFD84 001AFC04 36000012 */  beqz       $s0, .L001AFCE0
     /* AFD88 001AFC08 2D200002 */   daddu     $a0, $s0, $zero
-    /* AFD8C 001AFC0C 6843060C */  jal        func_00190DA0
+    /* AFD8C 001AFC0C 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* AFD90 001AFC10 01000524 */   addiu     $a1, $zero, 0x1
     /* AFD94 001AFC14 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* AFD98 001AFC18 03002216 */  bne        $s1, $v0, .L001AFC28
@@ -126,7 +126,7 @@ glabel func_001AFA80
     /* AFDA8 001AFC28 B404048E */  lw         $a0, 0x4B4($s0)
     /* AFDAC 001AFC2C 7803120C */  jal        SetPedDecisionMakerType__16CPedIntelligenceFi
     /* AFDB0 001AFC30 2D282002 */   daddu     $a1, $s1, $zero
-    /* AFDB4 001AFC34 2457110C */  jal        func_00455C90
+    /* AFDB4 001AFC34 2457110C */  jal        GetWanderTaskByPedType__18CTaskComplexWanderFRC4CPed
     /* AFDB8 001AFC38 2D200002 */   daddu     $a0, $s0, $zero
     /* AFDBC 001AFC3C 2D284000 */  daddu      $a1, $v0, $zero
     /* AFDC0 001AFC40 04000624 */  addiu      $a2, $zero, 0x4
@@ -157,7 +157,7 @@ glabel func_001AFA80
     /* AFE24 001AFCA4 5E00A2A7 */  sh         $v0, 0x5E($sp)
     /* AFE28 001AFCA8 2D300000 */  daddu      $a2, $zero, $zero
     /* AFE2C 001AFCAC B404028E */  lw         $v0, 0x4B4($s0)
-    /* AFE30 001AFCB0 2CB60F0C */  jal        func_003ED8B0
+    /* AFE30 001AFCB0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* AFE34 001AFCB4 68004424 */   addiu     $a0, $v0, 0x68
     /* AFE38 001AFCB8 880A120C */  jal        func_00482A20
     /* AFE3C 001AFCBC B404048E */   lw        $a0, 0x4B4($s0)

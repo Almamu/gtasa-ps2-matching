@@ -41,7 +41,7 @@ glabel func_00441920
   .L0044198C:
     /* 341B0C 0044198C 3000A427 */  addiu      $a0, $sp, 0x30
   .L00441990:
-    /* 341B10 00441990 34D8070C */  jal        func_001F60D0
+    /* 341B10 00441990 34D8070C */  jal        IsCarUpsideDown__19CUpsideDownCarCheckFPC8CVehicle
     /* 341B14 00441994 2D282002 */   daddu     $a1, $s1, $zero
     /* 341B18 00441998 3E004014 */  bnez       $v0, .L00441A94
     /* 341B1C 0044199C 2D202002 */   daddu     $a0, $s1, $zero
@@ -65,12 +65,12 @@ glabel func_00441920
     /* 341B64 004419E4 2B004014 */  bnez       $v0, .L00441A94
     /* 341B68 004419E8 00000000 */   nop
     /* 341B6C 004419EC 6804258E */  lw         $a1, 0x468($s1)
-    /* 341B70 004419F0 8C0A120C */  jal        func_00482A30
+    /* 341B70 004419F0 8C0A120C */  jal        IsFriendlyWith__16CPedIntelligenceCFRC4CPed
     /* 341B74 004419F4 B404048E */   lw        $a0, 0x4B4($s0)
     /* 341B78 004419F8 26004014 */  bnez       $v0, .L00441A94
     /* 341B7C 004419FC 00000000 */   nop
     /* 341B80 00441A00 6804258E */  lw         $a1, 0x468($s1)
-    /* 341B84 00441A04 4858120C */  jal        func_00496120
+    /* 341B84 00441A04 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 341B88 00441A08 2D200002 */   daddu     $a0, $s0, $zero
     /* 341B8C 00441A0C 21004014 */  bnez       $v0, .L00441A94
     /* 341B90 00441A10 00000000 */   nop
@@ -94,15 +94,15 @@ glabel func_00441920
     /* 341BD0 00441A50 36080046 */  c.le.s     $f1, $f0
     /* 341BD4 00441A54 0F000145 */  bc1t       .L00441A94
     /* 341BD8 00441A58 2D202002 */   daddu     $a0, $s1, $zero
-    /* 341BDC 00441A5C 04AF050C */  jal        func_0016BC10
+    /* 341BDC 00441A5C 04AF050C */  jal        IsUpsideDown__8CVehicleCFv
     /* 341BE0 00441A60 00000000 */   nop
     /* 341BE4 00441A64 0B004014 */  bnez       $v0, .L00441A94
     /* 341BE8 00441A68 2D202002 */   daddu     $a0, $s1, $zero
-    /* 341BEC 00441A6C 10AF050C */  jal        func_0016BC40
+    /* 341BEC 00441A6C 10AF050C */  jal        IsOnItsSide__8CVehicleCFv
     /* 341BF0 00441A70 00000000 */   nop
     /* 341BF4 00441A74 07004014 */  bnez       $v0, .L00441A94
     /* 341BF8 00441A78 2D202002 */   daddu     $a0, $s1, $zero
-    /* 341BFC 00441A7C AC06110C */  jal        func_00441AB0
+    /* 341BFC 00441A7C AC06110C */  jal        IsClearToDriveAway__13CCarEnterExitFRC8CVehicle
     /* 341C00 00441A80 00000000 */   nop
     /* 341C04 00441A84 03004010 */  beqz       $v0, .L00441A94
     /* 341C08 00441A88 00000000 */   nop

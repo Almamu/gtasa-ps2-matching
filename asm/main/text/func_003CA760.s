@@ -17,7 +17,7 @@ glabel func_003CA760
     /* 2CA8F0 003CA770 0000B07F */   sq        $s0, 0x0($sp)
     /* 2CA8F4 003CA774 06004010 */  beqz       $v0, .L003CA790
     /* 2CA8F8 003CA778 2D804000 */   daddu     $s0, $v0, $zero
-    /* 2CA8FC 003CA77C 14540F0C */  jal        func_003D5050
+    /* 2CA8FC 003CA77C 14540F0C */  jal        __ct__8FxPrim_cFv
     /* 2CA900 003CA780 2D200002 */   daddu     $a0, $s0, $zero
     /* 2CA904 003CA784 6600023C */  lui        $v0, %hi(D_0065CEF0)
     /* 2CA908 003CA788 F0CE4224 */  addiu      $v0, $v0, %lo(D_0065CEF0)

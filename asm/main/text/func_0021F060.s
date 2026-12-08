@@ -19,10 +19,10 @@ glabel CalculateDerivedValues__7CCameraFbb
     /* 11F1F8 0021F078 2D88A000 */  daddu      $s1, $a1, $zero
     /* 11F1FC 0021F07C 2D80C000 */  daddu      $s0, $a2, $zero
     /* 11F200 0021F080 80094526 */  addiu      $a1, $s2, 0x980
-    /* 11F204 0021F084 B83E040C */  jal        func_0010FAE0
+    /* 11F204 0021F084 B83E040C */  jal        Invert__FRC7CMatrix
     /* 11F208 0021F088 4000A427 */   addiu     $a0, $sp, 0x40
     /* 11F20C 0021F08C 400A4426 */  addiu      $a0, $s2, 0xA40
-    /* 11F210 0021F090 7C3B040C */  jal        func_0010EDF0
+    /* 11F210 0021F090 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 11F214 0021F094 4000A527 */   addiu     $a1, $sp, 0x40
     /* 11F218 0021F098 4000A427 */  addiu      $a0, $sp, 0x40
     /* 11F21C 0021F09C E83A040C */  jal        __dt__7CMatrixFv

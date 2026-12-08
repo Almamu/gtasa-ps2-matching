@@ -95,7 +95,7 @@ glabel func_002E9EC0
     /* 1EA170 002E9FF0 0800428E */  lw         $v0, 0x8($s2)
     /* 1EA174 002E9FF4 1400A58E */  lw         $a1, 0x14($s5)
     /* 1EA178 002E9FF8 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 1EA17C 002E9FFC C440040C */  jal        func_00110310
+    /* 1EA17C 002E9FFC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 1EA180 002EA000 21305100 */   addu      $a2, $v0, $s1
     /* 1EA184 002EA004 D000A0C7 */  lwc1       $f0, 0xD0($sp)
     /* 1EA188 002EA008 E800A227 */  addiu      $v0, $sp, 0xE8
@@ -124,7 +124,7 @@ glabel func_002E9EC0
   .L002EA060:
     /* 1EA1E0 002EA060 0B006012 */  beqz       $s3, .L002EA090
     /* 1EA1E4 002EA064 2D20A002 */   daddu     $a0, $s5, $zero
-    /* 1EA1E8 002EA068 14F8090C */  jal        func_0027E050
+    /* 1EA1E8 002EA068 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1EA1EC 002EA06C 00000000 */   nop
     /* 1EA1F0 002EA070 0700A012 */  beqz       $s5, .L002EA090
     /* 1EA1F4 002EA074 00000000 */   nop

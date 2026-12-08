@@ -35,7 +35,7 @@ glabel func_00580CF0
     /* 480EC8 00580D48 B4000426 */   addiu     $a0, $s0, 0xB4
     /* 480ECC 00580D4C D038160C */  jal        func_0058E340
     /* 480ED0 00580D50 AC020426 */   addiu     $a0, $s0, 0x2AC
-    /* 480ED4 00580D54 4862160C */  jal        func_00598920
+    /* 480ED4 00580D54 4862160C */  jal        StaticReset__21CAEWeatherAudioEntityFv
     /* 480ED8 00580D58 00000000 */   nop
     /* 480EDC 00580D5C 7480150C */  jal        func_005601D0
     /* 480EE0 00580D60 00000000 */   nop

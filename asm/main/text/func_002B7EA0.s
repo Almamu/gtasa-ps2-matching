@@ -46,7 +46,7 @@ glabel func_002B7EA0
   .L002B7F20:
     /* 1B80A0 002B7F20 2D202002 */  daddu      $a0, $s1, $zero
   .L002B7F24:
-    /* 1B80A4 002B7F24 B8EA0A0C */  jal        func_002BAAE0
+    /* 1B80A4 002B7F24 B8EA0A0C */  jal        FindSideStationIsOn__6CTrainFv
     /* 1B80A8 002B7F28 00000000 */   nop
     /* 1B80AC 002B7F2C FF005030 */  andi       $s0, $v0, 0xFF
     /* 1B80B0 002B7F30 4C90090C */  jal        FindPlayerPed__Fi
@@ -123,7 +123,7 @@ glabel func_002B7EA0
     /* 1B81B4 002B8034 2D202002 */  daddu      $a0, $s1, $zero
     /* 1B81B8 002B8038 2D380000 */  daddu      $a3, $zero, $zero
     /* 1B81BC 002B803C 2D400000 */  daddu      $t0, $zero, $zero
-    /* 1B81C0 002B8040 ECB6060C */  jal        func_001ADBB0
+    /* 1B81C0 002B8040 ECB6060C */  jal        AddPedInCar__11CPopulationFP8CVehiclebiibb
     /* 1B81C4 002B8044 2D480000 */   daddu     $t1, $zero, $zero
     /* 1B81C8 002B8048 2D804000 */  daddu      $s0, $v0, $zero
     /* 1B81CC 002B804C 22000012 */  beqz       $s0, .L002B80D8
@@ -146,14 +146,14 @@ glabel func_002B7EA0
     /* 1B8210 002B8090 0C06248E */  lw         $a0, 0x60C($s1)
     /* 1B8214 002B8094 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 1B8218 002B8098 0C062526 */   addiu     $a1, $s1, 0x60C
-    /* 1B821C 002B809C A4F20F0C */  jal        func_003FCA90
+    /* 1B821C 002B809C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 1B8220 002B80A0 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 1B8224 002B80A4 06004010 */  beqz       $v0, .L002B80C0
     /* 1B8228 002B80A8 2D282002 */   daddu     $a1, $s1, $zero
     /* 1B822C 002B80AC 2D204000 */  daddu      $a0, $v0, $zero
     /* 1B8230 002B80B0 2D300000 */  daddu      $a2, $zero, $zero
     /* 1B8234 002B80B4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1B8238 002B80B8 60B8100C */  jal        func_0042E180
+    /* 1B8238 002B80B8 60B8100C */  jal        __ct__29CTaskComplexLeaveCarAndWanderFP8CVehicleiib
     /* 1B823C 002B80BC 01000824 */   addiu     $t0, $zero, 0x1
   .L002B80C0:
     /* 1B8240 002B80C0 B404038E */  lw         $v1, 0x4B4($s0)

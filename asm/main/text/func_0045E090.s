@@ -14,7 +14,7 @@ glabel func_0045E090
     /* 35E214 0045E094 1000BFFF */  sd         $ra, 0x10($sp)
     /* 35E218 0045E098 0000B07F */  sq         $s0, 0x0($sp)
     /* 35E21C 0045E09C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 35E220 0045E0A0 A4F20F0C */  jal        func_003FCA90
+    /* 35E220 0045E0A0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35E224 0045E0A4 60000424 */   addiu     $a0, $zero, 0x60
     /* 35E228 0045E0A8 0F004010 */  beqz       $v0, .L0045E0E8
     /* 35E22C 0045E0AC 00000000 */   nop
@@ -30,7 +30,7 @@ glabel func_0045E090
     /* 35E254 0045E0D4 0100E330 */  andi       $v1, $a3, 0x1
     /* 35E258 0045E0D8 FE170200 */  dsrl32     $v0, $v0, 31
     /* 35E25C 0045E0DC 2B380300 */  sltu       $a3, $zero, $v1
-    /* 35E260 0045E0E0 844E110C */  jal        func_00453A10
+    /* 35E260 0045E0E0 844E110C */  jal        __ct__27CTaskComplexFollowNodeRouteFiRC7CVectorfffbib
     /* 35E264 0045E0E4 2B480200 */   sltu      $t1, $zero, $v0
   .L0045E0E8:
     /* 35E268 0045E0E8 28000396 */  lhu        $v1, 0x28($s0)

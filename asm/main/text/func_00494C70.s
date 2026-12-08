@@ -54,7 +54,7 @@ glabel func_00494C70
     /* 394E88 00494D08 0F004010 */  beqz       $v0, .L00494D48
     /* 394E8C 00494D0C 00000000 */   nop
     /* 394E90 00494D10 887E060C */  jal        func_0019FA20
-    /* 394E94 00494D14 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 394E94 00494D14 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 394E98 00494D18 2D284000 */  daddu      $a1, $v0, $zero
     /* 394E9C 00494D1C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 394EA0 00494D20 02000424 */   addiu     $a0, $zero, 0x2

@@ -109,7 +109,7 @@ glabel func_002E94F0
     /* 1E97D4 002E9654 0000028E */  lw         $v0, 0x0($s0)
     /* 1E97D8 002E9658 07004014 */  bnez       $v0, .L002E9678
     /* 1E97DC 002E965C 21A87100 */   addu      $s5, $v1, $s1
-    /* 1E97E0 002E9660 6080090C */  jal        func_00260180
+    /* 1E97E0 002E9660 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 1E97E4 002E9664 2D206002 */   daddu     $a0, $s3, $zero
     /* 1E97E8 002E9668 0000058E */  lw         $a1, 0x0($s0)
     /* 1E97EC 002E966C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -118,7 +118,7 @@ glabel func_002E94F0
   .L002E9678:
     /* 1E97F8 002E9678 0000058E */  lw         $a1, 0x0($s0)
     /* 1E97FC 002E967C 2D30A002 */  daddu      $a2, $s5, $zero
-    /* 1E9800 002E9680 C440040C */  jal        func_00110310
+    /* 1E9800 002E9680 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 1E9804 002E9684 0001A427 */   addiu     $a0, $sp, 0x100
     /* 1E9808 002E9688 0001A1C7 */  lwc1       $f1, 0x100($sp)
     /* 1E980C 002E968C 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -177,7 +177,7 @@ glabel func_002E94F0
     /* 1E98D0 002E9750 80180300 */  sll        $v1, $v1, 2
     /* 1E98D4 002E9754 EC92090C */  jal        func_00264BB0
     /* 1E98D8 002E9758 21204300 */   addu      $a0, $v0, $v1
-    /* 1E98DC 002E975C 14F8090C */  jal        func_0027E050
+    /* 1E98DC 002E975C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1E98E0 002E9760 2D206002 */   daddu     $a0, $s3, $zero
     /* 1E98E4 002E9764 06006012 */  beqz       $s3, .L002E9780
     /* 1E98E8 002E9768 00000000 */   nop

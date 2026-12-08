@@ -30,7 +30,7 @@ glabel func_00415690
     /* 315854 004156D4 1000BFDF */   ld        $ra, 0x10($sp)
     /* 315858 004156D8 38000424 */  addiu      $a0, $zero, 0x38
   .L004156DC:
-    /* 31585C 004156DC A4F20F0C */  jal        func_003FCA90
+    /* 31585C 004156DC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 315860 004156E0 00000000 */   nop
     /* 315864 004156E4 3A004010 */  beqz       $v0, .L004157D0
     /* 315868 004156E8 00000000 */   nop
@@ -40,13 +40,13 @@ glabel func_00415690
     /* 315878 004156F8 2D380000 */  daddu      $a3, $zero, $zero
     /* 31587C 004156FC 2D400000 */  daddu      $t0, $zero, $zero
     /* 315880 00415700 2D480000 */  daddu      $t1, $zero, $zero
-    /* 315884 00415704 4429100C */  jal        func_0040A510
+    /* 315884 00415704 4429100C */  jal        __ct__25CTaskComplexKillPedOnFootFP4CPediUiUiUii
     /* 315888 00415708 01000A24 */   addiu     $t2, $zero, 0x1
     /* 31588C 0041570C 30000010 */  b          .L004157D0
     /* 315890 00415710 00000000 */   nop
     /* 315894 00415714 34000424 */  addiu      $a0, $zero, 0x34
   .L00415718:
-    /* 315898 00415718 A4F20F0C */  jal        func_003FCA90
+    /* 315898 00415718 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31589C 0041571C 00000000 */   nop
     /* 3158A0 00415720 1E004010 */  beqz       $v0, .L0041579C
     /* 3158A4 00415724 2D804000 */   daddu     $s0, $v0, $zero
@@ -74,24 +74,24 @@ glabel func_00415690
     /* 3158FC 0041577C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 315900 00415780 00000344 */  mfc1       $v1, $f0
     /* 315904 00415784 00688244 */  mtc1       $v0, $f13
-    /* 315908 00415788 18F70F0C */  jal        func_003FDC60
+    /* 315908 00415788 18F70F0C */  jal        __ct__23CTaskSimpleRunTimedAnimF12AssocGroupId11AnimationIdffiiPCcb
     /* 31590C 0041578C B80B6724 */   addiu     $a3, $v1, 0xBB8
-    /* 315910 00415790 6600023C */  lui        $v0, %hi(D_0065CC20)
-    /* 315914 00415794 20CC4224 */  addiu      $v0, $v0, %lo(D_0065CC20)
+    /* 315910 00415790 6600023C */  lui        $v0, %hi(__vt__20CTaskSimpleLookAbout)
+    /* 315914 00415794 20CC4224 */  addiu      $v0, $v0, %lo(__vt__20CTaskSimpleLookAbout)
     /* 315918 00415798 000002AE */  sw         $v0, 0x0($s0)
   .L0041579C:
     /* 31591C 0041579C 0C000010 */  b          .L004157D0
     /* 315920 004157A0 2D100002 */   daddu     $v0, $s0, $zero
     /* 315924 004157A4 08000424 */  addiu      $a0, $zero, 0x8
   .L004157A8:
-    /* 315928 004157A8 A4F20F0C */  jal        func_003FCA90
+    /* 315928 004157A8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31592C 004157AC 00000000 */   nop
     /* 315930 004157B0 06004010 */  beqz       $v0, .L004157CC
     /* 315934 004157B4 2D804000 */   daddu     $s0, $v0, $zero
-    /* 315938 004157B8 ACF20F0C */  jal        func_003FCAB0
+    /* 315938 004157B8 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 31593C 004157BC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 315940 004157C0 6600023C */  lui        $v0, %hi(D_0065C090)
-    /* 315944 004157C4 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 315940 004157C0 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
+    /* 315944 004157C4 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 315948 004157C8 000002AE */  sw         $v0, 0x0($s0)
   .L004157CC:
     /* 31594C 004157CC 2D100002 */  daddu      $v0, $s0, $zero

@@ -22,7 +22,7 @@ glabel func_00407F10
     /* 3080B4 00407F34 08008290 */  lbu        $v0, 0x8($a0)
     /* 3080B8 00407F38 1B004010 */  beqz       $v0, .L00407FA8
     /* 3080BC 00407F3C 2D98A000 */   daddu     $s3, $a1, $zero
-    /* 3080C0 00407F40 2C05120C */  jal        func_004814B0
+    /* 3080C0 00407F40 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 3080C4 00407F44 B404648E */   lw        $a0, 0x4B4($s3)
     /* 3080C8 00407F48 05004010 */  beqz       $v0, .L00407F60
     /* 3080CC 00407F4C 2D904000 */   daddu     $s2, $v0, $zero
@@ -37,12 +37,12 @@ glabel func_00407F10
     /* 3080EC 00407F6C 0C004010 */  beqz       $v0, .L00407FA0
     /* 3080F0 00407F70 01000224 */   addiu     $v0, $zero, 0x1
     /* 3080F4 00407F74 B404648E */  lw         $a0, 0x4B4($s3)
-    /* 3080F8 00407F78 B405120C */  jal        func_004816D0
+    /* 3080F8 00407F78 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 3080FC 00407F7C 01000524 */   addiu     $a1, $zero, 0x1
     /* 308100 00407F80 06004010 */  beqz       $v0, .L00407F9C
     /* 308104 00407F84 00000000 */   nop
     /* 308108 00407F88 B404648E */  lw         $a0, 0x4B4($s3)
-    /* 30810C 00407F8C B405120C */  jal        func_004816D0
+    /* 30810C 00407F8C B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 308110 00407F90 01000524 */   addiu     $a1, $zero, 0x1
     /* 308114 00407F94 B0D6110C */  jal        ForceStopMove__15CTaskSimpleDuckFv
     /* 308118 00407F98 2D204000 */   daddu     $a0, $v0, $zero
@@ -53,7 +53,7 @@ glabel func_00407F10
     /* 308124 00407FA4 6000BFDF */   ld        $ra, 0x60($sp)
   .L00407FA8:
     /* 308128 00407FA8 2D206002 */  daddu      $a0, $s3, $zero
-    /* 30812C 00407FAC 744A060C */  jal        func_001929D0
+    /* 30812C 00407FAC 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 308130 00407FB0 01000524 */   addiu     $a1, $zero, 0x1
     /* 308134 00407FB4 2E008282 */  lb         $v0, 0x2E($s4)
     /* 308138 00407FB8 2D880000 */  daddu      $s1, $zero, $zero
@@ -66,7 +66,7 @@ glabel func_00407F10
     /* 308154 00407FD4 04004424 */   addiu     $a0, $v0, 0x4
     /* 308158 00407FD8 15004014 */  bnez       $v0, .L00408030
     /* 30815C 00407FDC 00000000 */   nop
-    /* 308160 00407FE0 A4F20F0C */  jal        func_003FCA90
+    /* 308160 00407FE0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 308164 00407FE4 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 308168 00407FE8 09004010 */  beqz       $v0, .L00408010
     /* 30816C 00407FEC 2D284000 */   daddu     $a1, $v0, $zero
@@ -75,13 +75,13 @@ glabel func_00407F10
     /* 308178 00407FF8 2C008886 */  lh         $t0, 0x2C($s4)
     /* 30817C 00407FFC 10008626 */  addiu      $a2, $s4, 0x10
     /* 308180 00408000 3A008992 */  lbu        $t1, 0x3A($s4)
-    /* 308184 00408004 F810100C */  jal        func_004043E0
+    /* 308184 00408004 F810100C */  jal        __ct__17CTaskSimpleUseGunFP7CEntity7CVectorScsUc
     /* 308188 00408008 01000724 */   addiu     $a3, $zero, 0x1
     /* 30818C 0040800C 2D284000 */  daddu      $a1, $v0, $zero
   .L00408010:
     /* 308190 00408010 2D300000 */  daddu      $a2, $zero, $zero
     /* 308194 00408014 B404628E */  lw         $v0, 0x4B4($s3)
-    /* 308198 00408018 8C7F110C */  jal        func_0045FE30
+    /* 308198 00408018 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 30819C 0040801C 04004424 */   addiu     $a0, $v0, 0x4
     /* 3081A0 00408020 340080AE */  sw         $zero, 0x34($s4)
     /* 3081A4 00408024 380080A2 */  sb         $zero, 0x38($s4)
@@ -130,7 +130,7 @@ glabel func_00407F10
     /* 308248 004080C8 6011100C */  jal        Reset__17CTaskSimpleUseGunFP4CPedP7CEntity7CVectorScs
     /* 30824C 004080CC 01000824 */   addiu     $t0, $zero, 0x1
   .L004080D0:
-    /* 308250 004080D0 2C05120C */  jal        func_004814B0
+    /* 308250 004080D0 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 308254 004080D4 B404648E */   lw        $a0, 0x4B4($s3)
     /* 308258 004080D8 D805638E */  lw         $v1, 0x5D8($s3)
     /* 30825C 004080DC 2D904000 */  daddu      $s2, $v0, $zero
@@ -213,7 +213,7 @@ glabel func_00407F10
     /* 308374 004081F4 80100200 */  sll        $v0, $v0, 2
     /* 308378 004081F8 21106202 */  addu       $v0, $s3, $v0
     /* 30837C 004081FC E005508C */  lw         $s0, 0x5E0($v0)
-    /* 308380 00408200 6868060C */  jal        func_0019A1A0
+    /* 308380 00408200 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 308384 00408204 2D206002 */   daddu     $a0, $s3, $zero
     /* 308388 00408208 2D200002 */  daddu      $a0, $s0, $zero
     /* 30838C 0040820C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -509,12 +509,12 @@ glabel func_00407F10
     /* 308790 00408610 0C004010 */  beqz       $v0, .L00408644
     /* 308794 00408614 01000224 */   addiu     $v0, $zero, 0x1
     /* 308798 00408618 B404648E */  lw         $a0, 0x4B4($s3)
-    /* 30879C 0040861C B405120C */  jal        func_004816D0
+    /* 30879C 0040861C B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 3087A0 00408620 01000524 */   addiu     $a1, $zero, 0x1
     /* 3087A4 00408624 06004010 */  beqz       $v0, .L00408640
     /* 3087A8 00408628 00000000 */   nop
     /* 3087AC 0040862C B404648E */  lw         $a0, 0x4B4($s3)
-    /* 3087B0 00408630 B405120C */  jal        func_004816D0
+    /* 3087B0 00408630 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 3087B4 00408634 01000524 */   addiu     $a1, $zero, 0x1
     /* 3087B8 00408638 B0D6110C */  jal        ForceStopMove__15CTaskSimpleDuckFv
     /* 3087BC 0040863C 2D204000 */   daddu     $a0, $v0, $zero

@@ -16,11 +16,11 @@ glabel func_00439450
     /* 3395DC 0043945C 0000B07F */  sq         $s0, 0x0($sp)
     /* 3395E0 00439460 2D888000 */  daddu      $s1, $a0, $zero
     /* 3395E4 00439464 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 3395E8 00439468 1C09110C */  jal        func_00442470
+    /* 3395E8 00439468 1C09110C */  jal        RemoveCarSitAnim__13CCarEnterExitFRC4CPed
     /* 3395EC 0043946C 2D200002 */   daddu     $a0, $s0, $zero
     /* 3395F0 00439470 2D202002 */  daddu      $a0, $s1, $zero
     /* 3395F4 00439474 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 3395F8 00439478 34E5100C */  jal        func_004394D0
+    /* 3395F8 00439478 34E5100C */  jal        ComputeAnimID__20CTaskSimpleCarGetOutFRiRi
     /* 3395FC 0043947C 3800A627 */   addiu     $a2, $sp, 0x38
     /* 339600 00439480 7A44023C */  lui        $v0, (0x447A0000 >> 16)
     /* 339604 00439484 3C00A58F */  lw         $a1, 0x3C($sp)

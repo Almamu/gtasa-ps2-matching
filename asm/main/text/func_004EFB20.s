@@ -178,7 +178,7 @@ glabel func_004EFB20
     /* 3EFF04 004EFD84 00000000 */   nop
     /* 3EFF08 004EFD88 2D204000 */  daddu      $a0, $v0, $zero
     /* 3EFF0C 004EFD8C 3000A527 */  addiu      $a1, $sp, 0x30
-    /* 3EFF10 004EFD90 2CB60F0C */  jal        func_003ED8B0
+    /* 3EFF10 004EFD90 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3EFF14 004EFD94 2D300000 */   daddu     $a2, $zero, $zero
     /* 3EFF18 004EFD98 3000A427 */  addiu      $a0, $sp, 0x30
     /* 3EFF1C 004EFD9C C0AC0F0C */  jal        func_003EB300

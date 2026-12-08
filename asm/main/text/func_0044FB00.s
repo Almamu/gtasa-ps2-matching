@@ -17,16 +17,16 @@ glabel func_0044FB00
     /* 34FC90 0044FB10 2D888000 */  daddu      $s1, $a0, $zero
     /* 34FC94 0044FB14 0C002012 */  beqz       $s1, .L0044FB48
     /* 34FC98 0044FB18 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 34FC9C 0044FB1C 6600023C */  lui        $v0, %hi(D_006615E0)
+    /* 34FC9C 0044FB1C 6600023C */  lui        $v0, %hi(__vt__20CTaskSimpleGoToPoint)
     /* 34FCA0 0044FB20 2D280000 */  daddu      $a1, $zero, $zero
-    /* 34FCA4 0044FB24 E0154224 */  addiu      $v0, $v0, %lo(D_006615E0)
+    /* 34FCA4 0044FB24 E0154224 */  addiu      $v0, $v0, %lo(__vt__20CTaskSimpleGoToPoint)
     /* 34FCA8 0044FB28 443D110C */  jal        func_0044F510
     /* 34FCAC 0044FB2C 000022AE */   sw        $v0, 0x0($s1)
     /* 34FCB0 0044FB30 3C141000 */  dsll32     $v0, $s0, 16
     /* 34FCB4 0044FB34 3F140200 */  dsra32     $v0, $v0, 16
     /* 34FCB8 0044FB38 04004018 */  blez       $v0, .L0044FB4C
     /* 34FCBC 0044FB3C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 34FCC0 0044FB40 A8F20F0C */  jal        func_003FCAA0
+    /* 34FCC0 0044FB40 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 34FCC4 0044FB44 2D202002 */   daddu     $a0, $s1, $zero
   .L0044FB48:
     /* 34FCC8 0044FB48 2D102002 */  daddu      $v0, $s1, $zero

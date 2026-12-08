@@ -582,7 +582,7 @@ glabel func_00169940
     /* 6A310 0016A190 1801A3E7 */  swc1       $f3, 0x118($sp)
     /* 6A314 0016A194 1401A2E7 */  swc1       $f2, 0x114($sp)
     /* 6A318 0016A198 02000146 */  mul.s      $f0, $f0, $f1
-    /* 6A31C 0016A19C D031090C */  jal        func_0024C740
+    /* 6A31C 0016A19C D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6A320 0016A1A0 1001A0E7 */   swc1      $f0, 0x110($sp)
   .L0016A1A4:
     /* 6A324 0016A1A4 1400828E */  lw         $v0, 0x14($s4)
@@ -607,7 +607,7 @@ glabel func_00169940
     /* 6A370 0016A1F0 02A80046 */  mul.s      $f0, $f21, $f0
     /* 6A374 0016A1F4 C800A2E7 */  swc1       $f2, 0xC8($sp)
     /* 6A378 0016A1F8 C400A1E7 */  swc1       $f1, 0xC4($sp)
-    /* 6A37C 0016A1FC D031090C */  jal        func_0024C740
+    /* 6A37C 0016A1FC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 6A380 0016A200 C000A0E7 */   swc1      $f0, 0xC0($sp)
   .L0016A204:
     /* 6A384 0016A204 A000BFDF */  ld         $ra, 0xA0($sp)

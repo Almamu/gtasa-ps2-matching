@@ -41,7 +41,7 @@ glabel func_004E6050
     /* 3E6240 004E60C0 FFFF0924 */  addiu      $t1, $zero, -0x1
     /* 3E6244 004E60C4 0CEC130C */  jal        func_004FB030
     /* 3E6248 004E60C8 FA000B24 */   addiu     $t3, $zero, 0xFA
-    /* 3E624C 004E60CC A4F20F0C */  jal        func_003FCA90
+    /* 3E624C 004E60CC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E6250 004E60D0 20000424 */   addiu     $a0, $zero, 0x20
     /* 3E6254 004E60D4 0F004010 */  beqz       $v0, .L004E6114
     /* 3E6258 004E60D8 00000000 */   nop

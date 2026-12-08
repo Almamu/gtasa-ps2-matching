@@ -79,17 +79,17 @@ glabel func_004ECEB0
   .L004ECFA0:
     /* 3ED120 004ECFA0 B404628E */  lw         $v0, 0x4B4($s3)
     /* 3ED124 004ECFA4 BF040524 */  addiu      $a1, $zero, 0x4BF
-    /* 3ED128 004ECFA8 0C7F110C */  jal        func_0045FC30
+    /* 3ED128 004ECFA8 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3ED12C 004ECFAC 04004424 */   addiu     $a0, $v0, 0x4
     /* 3ED130 004ECFB0 2D904000 */  daddu      $s2, $v0, $zero
     /* 3ED134 004ECFB4 BF040524 */  addiu      $a1, $zero, 0x4BF
     /* 3ED138 004ECFB8 1000828E */  lw         $v0, 0x10($s4)
     /* 3ED13C 004ECFBC B404428C */  lw         $v0, 0x4B4($v0)
-    /* 3ED140 004ECFC0 0C7F110C */  jal        func_0045FC30
+    /* 3ED140 004ECFC0 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3ED144 004ECFC4 04004424 */   addiu     $a0, $v0, 0x4
     /* 3ED148 004ECFC8 2D884000 */  daddu      $s1, $v0, $zero
     /* 3ED14C 004ECFCC 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3ED150 004ECFD0 88B5130C */  jal        func_004ED620
+    /* 3ED150 004ECFD0 88B5130C */  jal        GetPartnerSide__22CTaskComplexBeInCoupleFP4CPed
     /* 3ED154 004ECFD4 2D286002 */   daddu     $a1, $s3, $zero
     /* 3ED158 004ECFD8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3ED15C 004ECFDC 14008292 */  lbu        $v0, 0x14($s4)
@@ -223,13 +223,13 @@ glabel func_004ECEB0
     /* 3ED33C 004ED1BC BD040524 */   addiu     $a1, $zero, 0x4BD
     /* 3ED340 004ED1C0 1D004014 */  bnez       $v0, .L004ED238
     /* 3ED344 004ED1C4 2C000424 */   addiu     $a0, $zero, 0x2C
-    /* 3ED348 004ED1C8 A4F20F0C */  jal        func_003FCA90
+    /* 3ED348 004ED1C8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3ED34C 004ED1CC 00000000 */   nop
     /* 3ED350 004ED1D0 17004010 */  beqz       $v0, .L004ED230
     /* 3ED354 004ED1D4 00000000 */   nop
     /* 3ED358 004ED1D8 1000908E */  lw         $s0, 0x10($s4)
     /* 3ED35C 004ED1DC 2D884000 */  daddu      $s1, $v0, $zero
-    /* 3ED360 004ED1E0 D4F20F0C */  jal        func_003FCB50
+    /* 3ED360 004ED1E0 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3ED364 004ED1E4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3ED368 004ED1E8 6600023C */  lui        $v0, %hi(D_00662AF0)
     /* 3ED36C 004ED1EC 403F033C */  lui        $v1, (0x3F400000 >> 16)

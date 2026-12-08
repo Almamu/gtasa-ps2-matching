@@ -33,7 +33,7 @@ glabel func_003FD8C0
     /* 2FDA88 003FD908 1800A48C */  lw         $a0, 0x18($a1)
     /* 2FDA8C 003FD90C 38000CC6 */  lwc1       $f12, 0x38($s0)
     /* 2FDA90 003FD910 3C00058E */  lw         $a1, 0x3C($s0)
-    /* 2FDA94 003FD914 701F040C */  jal        func_00107DC0
+    /* 2FDA94 003FD914 701F040C */  jal        BlendAnimation__12CAnimManagerFP7RpClumpP19CAnimBlendHierarchyif
     /* 2FDA98 003FD918 5C00068E */   lw        $a2, 0x5C($s0)
     /* 2FDA9C 003FD91C 080002AE */  sw         $v0, 0x8($s0)
     /* 2FDAA0 003FD920 0C000382 */  lb         $v1, 0xC($s0)

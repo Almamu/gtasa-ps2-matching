@@ -28,7 +28,7 @@ glabel func_0041D370
     /* 31D528 0041D3A8 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 31D52C 0041D3AC 02000524 */  addiu      $a1, $zero, 0x2
     /* 31D530 0041D3B0 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
-    /* 31D534 0041D3B4 4410120C */  jal        func_00484110
+    /* 31D534 0041D3B4 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 31D538 0041D3B8 2D302002 */   daddu     $a2, $s1, $zero
   .L0041D3BC:
     /* 31D53C 0041D3BC 0800448E */  lw         $a0, 0x8($s2)

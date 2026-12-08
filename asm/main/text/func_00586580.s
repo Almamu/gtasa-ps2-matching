@@ -28,9 +28,9 @@ glabel func_00586580
     /* 48673C 005865BC 2000B4E7 */  swc1       $f20, 0x20($sp)
     /* 486740 005865C0 0C01A6AF */  sw         $a2, 0x10C($sp)
     /* 486744 005865C4 000000AD */  sw         $zero, 0x0($t0)
-    /* 486748 005865C8 90DB94C7 */  lwc1       $f20, %gp_rel(D_00668D80)($gp)
+    /* 486748 005865C8 90DB94C7 */  lwc1       $f20, %gp_rel(ms_fPedNominalRadius__20CPedGeometryAnalyser)($gp)
     /* 48674C 005865CC C48480C7 */  lwc1       $f0, %gp_rel(D_006636B4)($gp)
-    /* 486750 005865D0 90DB80E7 */  swc1       $f0, %gp_rel(D_00668D80)($gp)
+    /* 486750 005865D0 90DB80E7 */  swc1       $f0, %gp_rel(ms_fPedNominalRadius__20CPedGeometryAnalyser)($gp)
     /* 486754 005865D4 1400828C */  lw         $v0, 0x14($a0)
     /* 486758 005865D8 03004010 */  beqz       $v0, .L005865E8
     /* 48675C 005865DC 2D880001 */   daddu     $s1, $t0, $zero
@@ -54,12 +54,12 @@ glabel func_00586580
     /* 486794 00586614 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 486798 00586618 0C01A48F */  lw         $a0, 0x10C($sp)
     /* 48679C 0058661C 6002A527 */  addiu      $a1, $sp, 0x260
-    /* 4867A0 00586620 4C18160C */  jal        func_00586130
+    /* 4867A0 00586620 4C18160C */  jal        ComputeEntityBoundingBoxPlanes__20CPedGeometryAnalyserFfR7CEntityP7CVectorPf
     /* 4867A4 00586624 5002A627 */   addiu     $a2, $sp, 0x250
     /* 4867A8 00586628 00008044 */  mtc1       $zero, $f0
     /* 4867AC 0058662C 2D800000 */  daddu      $s0, $zero, $zero
     /* 4867B0 00586630 22000010 */  b          .L005866BC
-    /* 4867B4 00586634 90DB94E7 */   swc1      $f20, %gp_rel(D_00668D80)($gp)
+    /* 4867B4 00586634 90DB94E7 */   swc1      $f20, %gp_rel(ms_fPedNominalRadius__20CPedGeometryAnalyser)($gp)
   .L00586638:
     /* 4867B8 00586638 21105000 */  addu       $v0, $v0, $s0
     /* 4867BC 0058663C 80100200 */  sll        $v0, $v0, 2
@@ -149,7 +149,7 @@ glabel func_00586580
     /* 4868E8 00586768 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 4868EC 0058676C 0C01A48F */  lw         $a0, 0x10C($sp)
     /* 4868F0 00586770 6002A527 */  addiu      $a1, $sp, 0x260
-    /* 4868F4 00586774 4C18160C */  jal        func_00586130
+    /* 4868F4 00586774 4C18160C */  jal        ComputeEntityBoundingBoxPlanes__20CPedGeometryAnalyserFfR7CEntityP7CVectorPf
     /* 4868F8 00586778 5002A627 */   addiu     $a2, $sp, 0x250
     /* 4868FC 0058677C 000060C6 */  lwc1       $f0, 0x0($s3)
     /* 486900 00586780 B804A427 */  addiu      $a0, $sp, 0x4B8
@@ -1004,7 +1004,7 @@ glabel func_00586580
     /* 4875A0 00587420 1400C28F */  lw         $v0, 0x14($fp)
     /* 4875A4 00587424 06004014 */  bnez       $v0, .L00587440
     /* 4875A8 00587428 2D20C003 */   daddu     $a0, $fp, $zero
-    /* 4875AC 0058742C 6080090C */  jal        func_00260180
+    /* 4875AC 0058742C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 4875B0 00587430 00000000 */   nop
     /* 4875B4 00587434 1400C58F */  lw         $a1, 0x14($fp)
     /* 4875B8 00587438 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -1224,7 +1224,7 @@ glabel func_00586580
     /* 4878E8 00587768 1400C28F */  lw         $v0, 0x14($fp)
     /* 4878EC 0058776C 06004014 */  bnez       $v0, .L00587788
     /* 4878F0 00587770 2D20C003 */   daddu     $a0, $fp, $zero
-    /* 4878F4 00587774 6080090C */  jal        func_00260180
+    /* 4878F4 00587774 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 4878F8 00587778 00000000 */   nop
     /* 4878FC 0058777C 1400C58F */  lw         $a1, 0x14($fp)
     /* 487900 00587780 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

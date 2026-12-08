@@ -49,7 +49,7 @@ glabel func_0022D1B0
     /* 12D3B4 0022D234 07008430 */  andi       $a0, $a0, 0x7
     /* 12D3B8 0022D238 2F008314 */  bne        $a0, $v1, .L0022D2F8
     /* 12D3BC 0022D23C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 12D3C0 0022D240 1C73060C */  jal        func_0019CC70
+    /* 12D3C0 0022D240 1C73060C */  jal        IsPedPointerValid__FP4CPed
     /* 12D3C4 0022D244 00000000 */   nop
     /* 12D3C8 0022D248 2B004010 */  beqz       $v0, .L0022D2F8
     /* 12D3CC 0022D24C 00000000 */   nop
@@ -178,7 +178,7 @@ glabel func_0022D1B0
     /* 12D590 0022D410 2D400002 */  daddu      $t0, $s0, $zero
     /* 12D594 0022D414 2D286002 */  daddu      $a1, $s3, $zero
     /* 12D598 0022D418 0000448C */  lw         $a0, 0x0($v0)
-    /* 12D59C 0022D41C 90F0090C */  jal        func_0027C240
+    /* 12D59C 0022D41C 90F0090C */  jal        RegisterCrime__7CWantedF10eCrimeTypeRC7CVectorib
     /* 12D5A0 0022D420 5000A627 */   addiu     $a2, $sp, 0x50
     /* 12D5A4 0022D424 00000000 */  nop
   .L0022D428:
@@ -188,7 +188,7 @@ glabel func_0022D1B0
     /* 12D5B4 0022D434 4C90090C */  jal        FindPlayerPed__Fi
     /* 12D5B8 0022D438 00000000 */   nop
     /* 12D5BC 0022D43C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 12D5C0 0022D440 8896060C */  jal        func_001A5A20
+    /* 12D5C0 0022D440 8896060C */  jal        SetWantedLevelNoDrop__10CPlayerPedFi
     /* 12D5C4 0022D444 01000524 */   addiu     $a1, $zero, 0x1
   .L0022D448:
     /* 12D5C8 0022D448 05000324 */  addiu      $v1, $zero, 0x5
@@ -201,7 +201,7 @@ glabel func_0022D1B0
     /* 12D5E0 0022D460 4C90090C */  jal        FindPlayerPed__Fi
     /* 12D5E4 0022D464 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 12D5E8 0022D468 2D204000 */  daddu      $a0, $v0, $zero
-    /* 12D5EC 0022D46C 8896060C */  jal        func_001A5A20
+    /* 12D5EC 0022D46C 8896060C */  jal        SetWantedLevelNoDrop__10CPlayerPedFi
     /* 12D5F0 0022D470 02000524 */   addiu     $a1, $zero, 0x2
     /* 12D5F4 0022D474 00000000 */  nop
   .L0022D478:

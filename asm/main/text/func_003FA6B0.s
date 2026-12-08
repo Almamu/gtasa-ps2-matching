@@ -16,7 +16,7 @@ glabel func_003FA6B0
     /* 2FA83C 003FA6BC 0000B07F */  sq         $s0, 0x0($sp)
     /* 2FA840 003FA6C0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2FA844 003FA6C4 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2FA848 003FA6C8 A4F20F0C */  jal        func_003FCA90
+    /* 2FA848 003FA6C8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA84C 003FA6CC 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 2FA850 003FA6D0 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA854 003FA6D4 07008010 */  beqz       $a0, .L003FA6F4
@@ -24,7 +24,7 @@ glabel func_003FA6B0
     /* 2FA85C 003FA6DC 1000068E */  lw         $a2, 0x10($s0)
     /* 2FA860 003FA6E0 1400078E */  lw         $a3, 0x14($s0)
     /* 2FA864 003FA6E4 18000892 */  lbu        $t0, 0x18($s0)
-    /* 2FA868 003FA6E8 A0CA120C */  jal        func_004B2A80
+    /* 2FA868 003FA6E8 A0CA120C */  jal        __ct__20CTaskInteriorUseInfoFP14InteriorInfo_tP10Interior_ciUc
     /* 2FA86C 003FA6EC 0C00058E */   lw        $a1, 0xC($s0)
     /* 2FA870 003FA6F0 2D204000 */  daddu      $a0, $v0, $zero
   .L003FA6F4:

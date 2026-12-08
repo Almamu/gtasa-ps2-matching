@@ -27,7 +27,7 @@ glabel func_003FA160
     /* 2FA314 003FA194 12000010 */  b          .L003FA1E0
     /* 2FA318 003FA198 240020AE */   sw        $zero, 0x24($s1)
   .L003FA19C:
-    /* 2FA31C 003FA19C A4F20F0C */  jal        func_003FCA90
+    /* 2FA31C 003FA19C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA320 003FA1A0 24000424 */   addiu     $a0, $zero, 0x24
     /* 2FA324 003FA1A4 0D004010 */  beqz       $v0, .L003FA1DC
     /* 2FA328 003FA1A8 2D804000 */   daddu     $s0, $v0, $zero
@@ -38,7 +38,7 @@ glabel func_003FA160
     /* 2FA33C 003FA1BC 01000824 */  addiu      $t0, $zero, 0x1
     /* 2FA340 003FA1C0 3000A0AF */  sw         $zero, 0x30($sp)
     /* 2FA344 003FA1C4 3400A0AF */  sw         $zero, 0x34($sp)
-    /* 2FA348 003FA1C8 A816110C */  jal        func_00445AA0
+    /* 2FA348 003FA1C8 A816110C */  jal        __ct__31CTaskComplexEvasiveDiveAndGetUpFP8CVehicleiRC7CVectorb
     /* 2FA34C 003FA1CC 3800A0AF */   sw        $zero, 0x38($sp)
     /* 2FA350 003FA1D0 6600033C */  lui        $v1, %hi(D_00660A80)
     /* 2FA354 003FA1D4 800A6324 */  addiu      $v1, $v1, %lo(D_00660A80)

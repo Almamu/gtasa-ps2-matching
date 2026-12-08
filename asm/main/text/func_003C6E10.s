@@ -57,11 +57,11 @@ glabel func_003C6E10
     /* 2C702C 003C6EAC 00000000 */   nop
   .L003C6EB0:
     /* 2C7030 003C6EB0 01000224 */  addiu      $v0, $zero, 0x1
-    /* 2C7034 003C6EB4 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 2C7034 003C6EB4 7000043C */  lui        $a0, %hi(TheCamera)
     /* 2C7038 003C6EB8 B41282A3 */  sb         $v0, %gp_rel(D_0066C4A4)($gp)
     /* 2C703C 003C6EBC 00608044 */  mtc1       $zero, $f12
     /* 2C7040 003C6EC0 B81282A3 */  sb         $v0, %gp_rel(D_0066C4A8)($gp)
-    /* 2C7044 003C6EC4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 2C7044 003C6EC4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 2C7048 003C6EC8 486A080C */  jal        func_0021A920
     /* 2C704C 003C6ECC 2D280000 */   daddu     $a1, $zero, $zero
     /* 2C7050 003C6ED0 74E7070C */  jal        func_001F9DD0

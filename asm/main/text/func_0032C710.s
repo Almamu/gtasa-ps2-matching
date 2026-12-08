@@ -64,10 +64,10 @@ glabel func_0032C710
     /* 22C950 0032C7D0 00008DC4 */  lwc1       $f13, 0x0($a0)
     /* 22C954 0032C7D4 0400AEC4 */  lwc1       $f14, 0x4($a1)
     /* 22C958 0032C7D8 08004FC4 */  lwc1       $f15, 0x8($v0)
-    /* 22C95C 0032C7DC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 22C95C 0032C7DC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 22C960 0032C7E0 6469080C */  jal        func_0021A590
-    /* 22C964 0032C7E4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 22C968 0032C7E8 A4AE050C */  jal        func_0016BA90
+    /* 22C964 0032C7E4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 22C968 0032C7E8 A4AE050C */  jal        KillPedsInVehicle__8CVehicleFv
     /* 22C96C 0032C7EC 2D204002 */   daddu     $a0, $s2, $zero
     /* 22C970 0032C7F0 30044A92 */  lbu        $t2, 0x430($s2)
     /* 22C974 0032C7F4 01000230 */  andi       $v0, $zero, 0x1
@@ -90,7 +90,7 @@ glabel func_0032C710
     /* 22C9B8 0032C838 30044692 */  lbu        $a2, 0x430($s2)
     /* 22C9BC 0032C83C 2410C200 */  and        $v0, $a2, $v0
     /* 22C9C0 0032C840 25104300 */  or         $v0, $v0, $v1
-    /* 22C9C4 0032C844 64B1050C */  jal        func_0016C590
+    /* 22C9C4 0032C844 64B1050C */  jal        ChangeLawEnforcerState__8CVehicleFUc
     /* 22C9C8 0032C848 300442A2 */   sb        $v0, 0x430($s2)
     /* 22C9CC 0032C84C 1400428E */  lw         $v0, 0x14($s2)
     /* 22C9D0 0032C850 02004010 */  beqz       $v0, .L0032C85C

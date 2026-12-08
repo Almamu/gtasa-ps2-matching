@@ -55,7 +55,7 @@ glabel func_0013B6F0
     /* 3B918 0013B798 2D480000 */  daddu      $t1, $zero, $zero
     /* 3B91C 0013B79C 01000A24 */  addiu      $t2, $zero, 0x1
     /* 3B920 0013B7A0 01000B24 */  addiu      $t3, $zero, 0x1
-    /* 3B924 0013B7A4 E0110A0C */  jal        func_00284780
+    /* 3B924 0013B7A4 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 3B928 0013B7A8 0800A0FF */   sd        $zero, 0x8($sp)
     /* 3B92C 0013B7AC 10270324 */  addiu      $v1, $zero, 0x2710
     /* 3B930 0013B7B0 2D880000 */  daddu      $s1, $zero, $zero
@@ -70,7 +70,7 @@ glabel func_0013B6F0
     /* 3B950 0013B7D0 F1006512 */  beq        $s3, $a1, .L0013BB98
     /* 3B954 0013B7D4 01002326 */   addiu     $v1, $s1, 0x1
     /* 3B958 0013B7D8 C4828CC7 */  lwc1       $f12, %gp_rel(D_006634B4)($gp)
-    /* 3B95C 0013B7DC 2844060C */  jal        func_001910A0
+    /* 3B95C 0013B7DC 2844060C */  jal        CanSeeEntity__4CPedFP7CEntityf
     /* 3B960 0013B7E0 2D206002 */   daddu     $a0, $s3, $zero
     /* 3B964 0013B7E4 EB004010 */  beqz       $v0, .L0013BB94
     /* 3B968 0013B7E8 3C241100 */   dsll32    $a0, $s1, 16
@@ -101,7 +101,7 @@ glabel func_0013B6F0
     /* 3B9C8 0013B848 1400638E */  lw         $v1, 0x14($s3)
     /* 3B9CC 0013B84C 06006014 */  bnez       $v1, .L0013B868
     /* 3B9D0 0013B850 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3B9D4 0013B854 6080090C */  jal        func_00260180
+    /* 3B9D4 0013B854 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3B9D8 0013B858 00000000 */   nop
     /* 3B9DC 0013B85C 1400658E */  lw         $a1, 0x14($s3)
     /* 3B9E0 0013B860 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -117,7 +117,7 @@ glabel func_0013B6F0
     /* 3BA04 0013B884 1400838E */  lw         $v1, 0x14($s4)
     /* 3BA08 0013B888 06006014 */  bnez       $v1, .L0013B8A4
     /* 3BA0C 0013B88C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3BA10 0013B890 6080090C */  jal        func_00260180
+    /* 3BA10 0013B890 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BA14 0013B894 00000000 */   nop
     /* 3BA18 0013B898 1400858E */  lw         $a1, 0x14($s4)
     /* 3BA1C 0013B89C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -128,7 +128,7 @@ glabel func_0013B6F0
     /* 3BA2C 0013B8AC 1400638E */  lw         $v1, 0x14($s3)
     /* 3BA30 0013B8B0 06006014 */  bnez       $v1, .L0013B8CC
     /* 3BA34 0013B8B4 2D206002 */   daddu     $a0, $s3, $zero
-    /* 3BA38 0013B8B8 6080090C */  jal        func_00260180
+    /* 3BA38 0013B8B8 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BA3C 0013B8BC 00000000 */   nop
     /* 3BA40 0013B8C0 1400658E */  lw         $a1, 0x14($s3)
     /* 3BA44 0013B8C4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -144,7 +144,7 @@ glabel func_0013B6F0
     /* 3BA68 0013B8E8 1400838E */  lw         $v1, 0x14($s4)
     /* 3BA6C 0013B8EC 06006014 */  bnez       $v1, .L0013B908
     /* 3BA70 0013B8F0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3BA74 0013B8F4 6080090C */  jal        func_00260180
+    /* 3BA74 0013B8F4 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BA78 0013B8F8 00000000 */   nop
     /* 3BA7C 0013B8FC 1400858E */  lw         $a1, 0x14($s4)
     /* 3BA80 0013B900 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -153,7 +153,7 @@ glabel func_0013B6F0
     /* 3BA88 0013B908 1400638E */  lw         $v1, 0x14($s3)
     /* 3BA8C 0013B90C 06006014 */  bnez       $v1, .L0013B928
     /* 3BA90 0013B910 14009E8E */   lw        $fp, 0x14($s4)
-    /* 3BA94 0013B914 6080090C */  jal        func_00260180
+    /* 3BA94 0013B914 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BA98 0013B918 2D206002 */   daddu     $a0, $s3, $zero
     /* 3BA9C 0013B91C 1400658E */  lw         $a1, 0x14($s3)
     /* 3BAA0 0013B920 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -169,7 +169,7 @@ glabel func_0013B6F0
     /* 3BAC4 0013B944 1400838E */  lw         $v1, 0x14($s4)
     /* 3BAC8 0013B948 06006014 */  bnez       $v1, .L0013B964
     /* 3BACC 0013B94C 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3BAD0 0013B950 6080090C */  jal        func_00260180
+    /* 3BAD0 0013B950 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BAD4 0013B954 00000000 */   nop
     /* 3BAD8 0013B958 1400858E */  lw         $a1, 0x14($s4)
     /* 3BADC 0013B95C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -178,7 +178,7 @@ glabel func_0013B6F0
     /* 3BAE4 0013B964 1400638E */  lw         $v1, 0x14($s3)
     /* 3BAE8 0013B968 06006014 */  bnez       $v1, .L0013B984
     /* 3BAEC 0013B96C 1400968E */   lw        $s6, 0x14($s4)
-    /* 3BAF0 0013B970 6080090C */  jal        func_00260180
+    /* 3BAF0 0013B970 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BAF4 0013B974 2D206002 */   daddu     $a0, $s3, $zero
     /* 3BAF8 0013B978 1400658E */  lw         $a1, 0x14($s3)
     /* 3BAFC 0013B97C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -192,7 +192,7 @@ glabel func_0013B6F0
     /* 3BB18 0013B998 1400838E */  lw         $v1, 0x14($s4)
     /* 3BB1C 0013B99C 06006014 */  bnez       $v1, .L0013B9B8
     /* 3BB20 0013B9A0 1400778E */   lw        $s7, 0x14($s3)
-    /* 3BB24 0013B9A4 6080090C */  jal        func_00260180
+    /* 3BB24 0013B9A4 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BB28 0013B9A8 2D208002 */   daddu     $a0, $s4, $zero
     /* 3BB2C 0013B9AC 1400858E */  lw         $a1, 0x14($s4)
     /* 3BB30 0013B9B0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -222,7 +222,7 @@ glabel func_0013B6F0
     /* 3BB8C 0013BA0C 04050046 */  c1         0x504
     /* 3BB90 0013BA10 07006014 */  bnez       $v1, .L0013BA30
     /* 3BB94 0013BA14 3C1C1100 */   dsll32    $v1, $s1, 16
-    /* 3BB98 0013BA18 6080090C */  jal        func_00260180
+    /* 3BB98 0013BA18 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BB9C 0013BA1C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3BBA0 0013BA20 1400658E */  lw         $a1, 0x14($s3)
     /* 3BBA4 0013BA24 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -236,7 +236,7 @@ glabel func_0013B6F0
     /* 3BBC0 0013BA40 1400838E */  lw         $v1, 0x14($s4)
     /* 3BBC4 0013BA44 06006014 */  bnez       $v1, .L0013BA60
     /* 3BBC8 0013BA48 1400768E */   lw        $s6, 0x14($s3)
-    /* 3BBCC 0013BA4C 6080090C */  jal        func_00260180
+    /* 3BBCC 0013BA4C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BBD0 0013BA50 2D208002 */   daddu     $a0, $s4, $zero
     /* 3BBD4 0013BA54 1400858E */  lw         $a1, 0x14($s4)
     /* 3BBD8 0013BA58 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -253,7 +253,7 @@ glabel func_0013B6F0
     /* 3BC00 0013BA80 1400638E */  lw         $v1, 0x14($s3)
     /* 3BC04 0013BA84 07006014 */  bnez       $v1, .L0013BAA4
     /* 3BC08 0013BA88 3C1C1100 */   dsll32    $v1, $s1, 16
-    /* 3BC0C 0013BA8C 6080090C */  jal        func_00260180
+    /* 3BC0C 0013BA8C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BC10 0013BA90 2D206002 */   daddu     $a0, $s3, $zero
     /* 3BC14 0013BA94 1400658E */  lw         $a1, 0x14($s3)
     /* 3BC18 0013BA98 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -267,7 +267,7 @@ glabel func_0013B6F0
     /* 3BC34 0013BAB4 1400838E */  lw         $v1, 0x14($s4)
     /* 3BC38 0013BAB8 06006014 */  bnez       $v1, .L0013BAD4
     /* 3BC3C 0013BABC 1400768E */   lw        $s6, 0x14($s3)
-    /* 3BC40 0013BAC0 6080090C */  jal        func_00260180
+    /* 3BC40 0013BAC0 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BC44 0013BAC4 2D208002 */   daddu     $a0, $s4, $zero
     /* 3BC48 0013BAC8 1400858E */  lw         $a1, 0x14($s4)
     /* 3BC4C 0013BACC EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -283,7 +283,7 @@ glabel func_0013B6F0
     /* 3BC6C 0013BAEC 1400638E */  lw         $v1, 0x14($s3)
     /* 3BC70 0013BAF0 07006014 */  bnez       $v1, .L0013BB10
     /* 3BC74 0013BAF4 3C1C1100 */   dsll32    $v1, $s1, 16
-    /* 3BC78 0013BAF8 6080090C */  jal        func_00260180
+    /* 3BC78 0013BAF8 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BC7C 0013BAFC 2D206002 */   daddu     $a0, $s3, $zero
     /* 3BC80 0013BB00 1400658E */  lw         $a1, 0x14($s3)
     /* 3BC84 0013BB04 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -297,7 +297,7 @@ glabel func_0013B6F0
     /* 3BCA0 0013BB20 1400838E */  lw         $v1, 0x14($s4)
     /* 3BCA4 0013BB24 06006014 */  bnez       $v1, .L0013BB40
     /* 3BCA8 0013BB28 1400768E */   lw        $s6, 0x14($s3)
-    /* 3BCAC 0013BB2C 6080090C */  jal        func_00260180
+    /* 3BCAC 0013BB2C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3BCB0 0013BB30 2D208002 */   daddu     $a0, $s4, $zero
     /* 3BCB4 0013BB34 1400858E */  lw         $a1, 0x14($s4)
     /* 3BCB8 0013BB38 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

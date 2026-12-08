@@ -41,7 +41,7 @@ glabel func_0021FA90
     /* 11FC7C 0021FAFC 14058293 */  lbu        $v0, %gp_rel(D_0066B704)($gp)
     /* 11FC80 0021FB00 10004010 */  beqz       $v0, .L0021FB44
     /* 11FC84 0021FB04 00000000 */   nop
-    /* 11FC88 0021FB08 FC7D080C */  jal        func_0021F7F0
+    /* 11FC88 0021FB08 FC7D080C */  jal        CameraObscuredByWaterLevel__Fv
     /* 11FC8C 0021FB0C 00000000 */   nop
     /* 11FC90 0021FB10 0C004014 */  bnez       $v0, .L0021FB44
     /* 11FC94 0021FB14 00000000 */   nop

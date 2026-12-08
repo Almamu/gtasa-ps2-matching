@@ -51,12 +51,12 @@ glabel SetTask__12CTaskManagerFP5CTaskib
   .L0045FB00:
     /* 35FC80 0045FB00 000011AE */  sw         $s1, 0x0($s0)
     /* 35FC84 0045FB04 0000058E */  lw         $a1, 0x0($s0)
-    /* 35FC88 0045FB08 E87F110C */  jal        func_0045FFA0
+    /* 35FC88 0045FB08 E87F110C */  jal        AddSubTasks__12CTaskManagerFP5CTask
     /* 35FC8C 0045FB0C 2D204002 */   daddu     $a0, $s2, $zero
     /* 35FC90 0045FB10 0000048E */  lw         $a0, 0x0($s0)
     /* 35FC94 0045FB14 12008010 */  beqz       $a0, .L0045FB60
     /* 35FC98 0045FB18 00000000 */   nop
-    /* 35FC9C 0045FB1C 7887110C */  jal        func_00461DE0
+    /* 35FC9C 0045FB1C 7887110C */  jal        GetSimplestTask__12CTaskManagerFP5CTask
     /* 35FCA0 0045FB20 00000000 */   nop
     /* 35FCA4 0045FB24 0000598C */  lw         $t9, 0x0($v0)
     /* 35FCA8 0045FB28 1400398F */  lw         $t9, 0x14($t9)

@@ -196,7 +196,7 @@ glabel func_00211DA0
     /* 1121D0 00212050 21104202 */  addu       $v0, $s2, $v0
     /* 1121D4 00212054 E0054224 */  addiu      $v0, $v0, 0x5E0
     /* 1121D8 00212058 0000508C */  lw         $s0, 0x0($v0)
-    /* 1121DC 0021205C 6868060C */  jal        func_0019A1A0
+    /* 1121DC 0021205C 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 1121E0 00212060 2D204002 */   daddu     $a0, $s2, $zero
     /* 1121E4 00212064 2D200002 */  daddu      $a0, $s0, $zero
     /* 1121E8 00212068 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -400,7 +400,7 @@ glabel func_00211DA0
     /* 1124CC 0021234C 02000146 */  mul.s      $f0, $f0, $f1
     /* 1124D0 00212350 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 1124D4 00212354 00A08244 */  mtc1       $v0, $f20
-    /* 1124D8 00212358 E8A2050C */  jal        func_00168BA0
+    /* 1124D8 00212358 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 1124DC 0021235C 00A50046 */   add.s     $f20, $f20, $f0
     /* 1124E0 00212360 03000324 */  addiu      $v1, $zero, 0x3
     /* 1124E4 00212364 27004314 */  bne        $v0, $v1, .L00212404
@@ -647,10 +647,10 @@ glabel func_00211DA0
     /* 11287C 002126FC CC4E080C */  jal        func_00213B30
     /* 112880 00212700 A40180E6 */   swc1      $f0, 0x1A4($s4)
     /* 112884 00212704 B801A0C7 */  lwc1       $f0, 0x1B8($sp)
-    /* 112888 00212708 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 112888 00212708 7000043C */  lui        $a0, %hi(TheCamera)
     /* 11288C 0021270C A801A527 */  addiu      $a1, $sp, 0x1A8
     /* 112890 00212710 9C018726 */  addiu      $a3, $s4, 0x19C
-    /* 112894 00212714 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 112894 00212714 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 112898 00212718 480180E6 */  swc1       $f0, 0x148($s4)
     /* 11289C 0021271C BC01A0C7 */  lwc1       $f0, 0x1BC($sp)
     /* 1128A0 00212720 4C0180E6 */  swc1       $f0, 0x14C($s4)
@@ -713,7 +713,7 @@ glabel func_00211DA0
     /* 112984 00212804 B00C080C */  jal        GetVectorsReadyForRW__4CCamFv
     /* 112988 00212808 0A0080A2 */   sb        $zero, 0xA($s4)
     /* 11298C 0021280C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 112990 00212810 78FB050C */  jal        func_0017EDE0
+    /* 112990 00212810 78FB050C */  jal        CanPedLeanOut__8CVehicleCFP4CPed
     /* 112994 00212814 2D284002 */   daddu     $a1, $s2, $zero
     /* 112998 00212818 0A004014 */  bnez       $v0, .L00212844
     /* 11299C 0021281C 2D206002 */   daddu     $a0, $s3, $zero
@@ -727,11 +727,11 @@ glabel func_00211DA0
     /* 1129BC 0021283C E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 1129C0 00212840 2D206002 */  daddu      $a0, $s3, $zero
   .L00212844:
-    /* 1129C4 00212844 FC25090C */  jal        func_002497F0
+    /* 1129C4 00212844 FC25090C */  jal        GetCarGunFired__4CPadFv
     /* 1129C8 00212848 00000000 */   nop
     /* 1129CC 0021284C F4004010 */  beqz       $v0, .L00212C20
     /* 1129D0 00212850 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1129D4 00212854 78FB050C */  jal        func_0017EDE0
+    /* 1129D4 00212854 78FB050C */  jal        CanPedLeanOut__8CVehicleCFP4CPed
     /* 1129D8 00212858 2D284002 */   daddu     $a1, $s2, $zero
     /* 1129DC 0021285C F0004014 */  bnez       $v0, .L00212C20
     /* 1129E0 00212860 00000000 */   nop
@@ -959,7 +959,7 @@ glabel func_00211DA0
     /* 112D30 00212BB0 00000000 */  nop
     /* 112D34 00212BB4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 112D38 00212BB8 00001044 */  mfc1       $s0, $f0
-    /* 112D3C 00212BBC 5440100C */  jal        func_00410150
+    /* 112D3C 00212BBC 5440100C */  jal        __ct__22CTaskSimpleGangDriveByFP7CEntityPC7CVectorfScScb
     /* 112D40 00212BC0 00000000 */   nop
     /* 112D44 00212BC4 58074382 */  lb         $v1, 0x758($s2)
     /* 112D48 00212BC8 C0100300 */  sll        $v0, $v1, 3
@@ -967,7 +967,7 @@ glabel func_00211DA0
     /* 112D50 00212BD0 80100200 */  sll        $v0, $v0, 2
     /* 112D54 00212BD4 21104202 */  addu       $v0, $s2, $v0
     /* 112D58 00212BD8 E005518C */  lw         $s1, 0x5E0($v0)
-    /* 112D5C 00212BDC 6868060C */  jal        func_0019A1A0
+    /* 112D5C 00212BDC 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 112D60 00212BE0 2D204002 */   daddu     $a0, $s2, $zero
     /* 112D64 00212BE4 2D202002 */  daddu      $a0, $s1, $zero
     /* 112D68 00212BE8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -978,11 +978,11 @@ glabel func_00211DA0
     /* 112D7C 00212BFC 2C47100C */  jal        func_00411CB0
     /* 112D80 00212C00 A400B0A3 */   sb        $s0, 0xA4($sp)
     /* 112D84 00212C04 A4A28CC7 */  lwc1       $f12, %gp_rel(D_00665494)($gp)
-    /* 112D88 00212C08 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 112D88 00212C08 7000043C */  lui        $a0, %hi(TheCamera)
     /* 112D8C 00212C0C 3869080C */  jal        CamShakeNoPos__FP7CCameraf
-    /* 112D90 00212C10 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 112D90 00212C10 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 112D94 00212C14 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 112D98 00212C18 9C40100C */  jal        func_00410270
+    /* 112D98 00212C18 9C40100C */  jal        __dt__22CTaskSimpleGangDriveByFv
     /* 112D9C 00212C1C FFFF0524 */   addiu     $a1, $zero, -0x1
   .L00212C20:
     /* 112DA0 00212C20 8000BFDF */  ld         $ra, 0x80($sp)

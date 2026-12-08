@@ -25,17 +25,17 @@ glabel func_0045B100
   .L0045B130:
     /* 35B2B0 0045B130 2D200002 */  daddu      $a0, $s0, $zero
   .L0045B134:
-    /* 35B2B4 0045B134 946C110C */  jal        func_0045B250
+    /* 35B2B4 0045B134 946C110C */  jal        ComputeTargetHeading__35CTaskComplexTurnToFaceEntityOrCoordCFP4CPed
     /* 35B2B8 0045B138 00000000 */   nop
     /* 35B2BC 0045B13C 06050046 */  mov.s      $f20, $f0
-    /* 35B2C0 0045B140 A4F20F0C */  jal        func_003FCA90
+    /* 35B2C0 0045B140 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35B2C4 0045B144 18000424 */   addiu     $a0, $zero, 0x18
     /* 35B2C8 0045B148 06004010 */  beqz       $v0, .L0045B164
     /* 35B2CC 0045B14C 00000000 */   nop
     /* 35B2D0 0045B150 20000DC6 */  lwc1       $f13, 0x20($s0)
     /* 35B2D4 0045B154 2D204000 */  daddu      $a0, $v0, $zero
     /* 35B2D8 0045B158 24000EC6 */  lwc1       $f14, 0x24($s0)
-    /* 35B2DC 0045B15C C040110C */  jal        func_00450300
+    /* 35B2DC 0045B15C C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 35B2E0 0045B160 06A30046 */   mov.s     $f12, $f20
   .L0045B164:
     /* 35B2E4 0045B164 2000BFDF */  ld         $ra, 0x20($sp)

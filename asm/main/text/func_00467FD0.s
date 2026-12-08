@@ -30,14 +30,14 @@ glabel func_00467FD0
     /* 368190 00468010 9C020010 */  b          .L00468A84
     /* 368194 00468014 140060AC */   sw        $zero, 0x14($v1)
   .L00468018:
-    /* 368198 00468018 E082060C */  jal        func_001A0B80
+    /* 368198 00468018 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 36819C 0046801C 00000000 */   nop
     /* 3681A0 00468020 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3681A4 00468024 BC24090C */  jal        func_002492F0
+    /* 3681A4 00468024 BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* 3681A8 00468028 2D200002 */   daddu     $a0, $s0, $zero
     /* 3681AC 0046802C 00008244 */  mtc1       $v0, $f0
     /* 3681B0 00468030 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3681B4 00468034 7024090C */  jal        func_002491C0
+    /* 3681B4 00468034 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* 3681B8 00468038 20058046 */   cvt.s.w   $f20, $f0
     /* 3681BC 0046803C 00008244 */  mtc1       $v0, $f0
     /* 3681C0 00468040 003C033C */  lui        $v1, (0x3C000000 >> 16)

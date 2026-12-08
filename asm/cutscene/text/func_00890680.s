@@ -21,7 +21,7 @@ glabel func_00890680
     /* 2D20 008906A0 8001228E */  lw         $v0, 0x180($s1)
     /* 2D24 008906A4 14004010 */  beqz       $v0, .L008906F8
     /* 2D28 008906A8 00000000 */   nop
-    /* 2D2C 008906AC 6443040C */  jal        func_00110D90
+    /* 2D2C 008906AC 6443040C */  jal        GetAnimHierarchyFromClump__FP7RpClump
     /* 2D30 008906B0 1800448C */   lw        $a0, 0x18($v0)
     /* 2D34 008906B4 84790E0C */  jal        func_0039E610
     /* 2D38 008906B8 2D204000 */   daddu     $a0, $v0, $zero
@@ -29,10 +29,10 @@ glabel func_00890680
     /* 2D40 008906C0 8000A427 */  addiu      $a0, $sp, 0x80
     /* 2D44 008906C4 2D300000 */  daddu      $a2, $zero, $zero
     /* 2D48 008906C8 80190300 */  sll        $v1, $v1, 6
-    /* 2D4C 008906CC DC3A040C */  jal        func_0010EB70
+    /* 2D4C 008906CC DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 2D50 008906D0 21284300 */   addu      $a1, $v0, $v1
     /* 2D54 008906D4 1400248E */  lw         $a0, 0x14($s1)
-    /* 2D58 008906D8 7C3B040C */  jal        func_0010EDF0
+    /* 2D58 008906D8 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 2D5C 008906DC 8000A527 */   addiu     $a1, $sp, 0x80
     /* 2D60 008906E0 8000A427 */  addiu      $a0, $sp, 0x80
     /* 2D64 008906E4 E83A040C */  jal        __dt__7CMatrixFv
@@ -45,10 +45,10 @@ glabel func_00890680
     /* 2D7C 008906FC 00000000 */   nop
     /* 2D80 00890700 2D284000 */  daddu      $a1, $v0, $zero
     /* 2D84 00890704 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 2D88 00890708 DC3A040C */  jal        func_0010EB70
+    /* 2D88 00890708 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 2D8C 0089070C 2D300000 */   daddu     $a2, $zero, $zero
     /* 2D90 00890710 1400248E */  lw         $a0, 0x14($s1)
-    /* 2D94 00890714 7C3B040C */  jal        func_0010EDF0
+    /* 2D94 00890714 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 2D98 00890718 4000A527 */   addiu     $a1, $sp, 0x40
     /* 2D9C 0089071C 4000A427 */  addiu      $a0, $sp, 0x40
     /* 2DA0 00890720 E83A040C */  jal        __dt__7CMatrixFv

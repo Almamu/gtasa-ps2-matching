@@ -197,7 +197,7 @@ glabel func_0017AB70
     /* 7AF70 0017ADF0 02300046 */  mul.s      $f0, $f6, $f0
     /* 7AF74 0017ADF4 C2350246 */  mul.s      $f23, $f6, $f2
     /* 7AF78 0017ADF8 42A50146 */  mul.s      $f21, $f20, $f1
-    /* 7AF7C 0017ADFC C440040C */  jal        func_00110310
+    /* 7AF7C 0017ADFC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 7AF80 0017AE00 82A50046 */   mul.s     $f22, $f20, $f0
     /* 7AF84 0017AE04 C000A2C7 */  lwc1       $f2, 0xC0($sp)
     /* 7AF88 0017AE08 D400B027 */  addiu      $s0, $sp, 0xD4
@@ -263,7 +263,7 @@ glabel func_0017AB70
     /* 7B070 0017AEF0 02300046 */  mul.s      $f0, $f6, $f0
     /* 7B074 0017AEF4 C2350246 */  mul.s      $f23, $f6, $f2
     /* 7B078 0017AEF8 42A50146 */  mul.s      $f21, $f20, $f1
-    /* 7B07C 0017AEFC C440040C */  jal        func_00110310
+    /* 7B07C 0017AEFC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 7B080 0017AF00 82A50046 */   mul.s     $f22, $f20, $f0
     /* 7B084 0017AF04 A000A2C7 */  lwc1       $f2, 0xA0($sp)
     /* 7B088 0017AF08 8000A427 */  addiu      $a0, $sp, 0x80

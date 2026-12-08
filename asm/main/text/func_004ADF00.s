@@ -21,7 +21,7 @@ glabel func_004ADF00
     /* 3AE0A0 004ADF20 07004014 */  bnez       $v0, .L004ADF40
     /* 3AE0A4 004ADF24 2D88A000 */   daddu     $s1, $a1, $zero
     /* 3AE0A8 004ADF28 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3AE0AC 004ADF2C 0CB9120C */  jal        func_004AE430
+    /* 3AE0AC 004ADF2C 0CB9120C */  jal        CreateSubTask__35CTaskComplexFollowLeaderInFormationFiPC4CPed
     /* 3AE0B0 004ADF30 16050524 */   addiu     $a1, $zero, 0x516
     /* 3AE0B4 004ADF34 36010010 */  b          .L004AE410
     /* 3AE0B8 004ADF38 2D804000 */   daddu     $s0, $v0, $zero
@@ -144,7 +144,7 @@ glabel func_004ADF00
     /* 3AE274 004AE0F4 2D282002 */   daddu     $a1, $s1, $zero
     /* 3AE278 004AE0F8 2D204002 */  daddu      $a0, $s2, $zero
     /* 3AE27C 004AE0FC 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3AE280 004AE100 0CB9120C */  jal        func_004AE430
+    /* 3AE280 004AE100 0CB9120C */  jal        CreateSubTask__35CTaskComplexFollowLeaderInFormationFiPC4CPed
     /* 3AE284 004AE104 CA000524 */   addiu     $a1, $zero, 0xCA
     /* 3AE288 004AE108 2D804000 */  daddu      $s0, $v0, $zero
     /* 3AE28C 004AE10C 4000A427 */  addiu      $a0, $sp, 0x40
@@ -234,7 +234,7 @@ glabel func_004ADF00
     /* 3AE3C8 004AE248 71004010 */  beqz       $v0, .L004AE410
     /* 3AE3CC 004AE24C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3AE3D0 004AE250 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3AE3D4 004AE254 0CB9120C */  jal        func_004AE430
+    /* 3AE3D4 004AE254 0CB9120C */  jal        CreateSubTask__35CTaskComplexFollowLeaderInFormationFiPC4CPed
     /* 3AE3D8 004AE258 BC020524 */   addiu     $a1, $zero, 0x2BC
     /* 3AE3DC 004AE25C 6C000010 */  b          .L004AE410
     /* 3AE3E0 004AE260 2D804000 */   daddu     $s0, $v0, $zero
@@ -255,7 +255,7 @@ glabel func_004ADF00
     /* 3AE418 004AE298 5D004010 */  beqz       $v0, .L004AE410
     /* 3AE41C 004AE29C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3AE420 004AE2A0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3AE424 004AE2A4 0CB9120C */  jal        func_004AE430
+    /* 3AE424 004AE2A4 0CB9120C */  jal        CreateSubTask__35CTaskComplexFollowLeaderInFormationFiPC4CPed
     /* 3AE428 004AE2A8 8B030524 */   addiu     $a1, $zero, 0x38B
     /* 3AE42C 004AE2AC 58000010 */  b          .L004AE410
     /* 3AE430 004AE2B0 2D804000 */   daddu     $s0, $v0, $zero
@@ -350,7 +350,7 @@ glabel func_004ADF00
     /* 3AE578 004AE3F8 00000000 */   nop
     /* 3AE57C 004AE3FC 2D204002 */  daddu      $a0, $s2, $zero
     /* 3AE580 004AE400 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3AE584 004AE404 0CB9120C */  jal        func_004AE430
+    /* 3AE584 004AE404 0CB9120C */  jal        CreateSubTask__35CTaskComplexFollowLeaderInFormationFiPC4CPed
     /* 3AE588 004AE408 8B030524 */   addiu     $a1, $zero, 0x38B
     /* 3AE58C 004AE40C 2D804000 */  daddu      $s0, $v0, $zero
   .L004AE410:

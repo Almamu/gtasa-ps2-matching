@@ -26,7 +26,7 @@ glabel func_00220990
     /* 120B44 002209C4 2E000010 */  b          .L00220A80
     /* 120B48 002209C8 2000BFDF */   ld        $ra, 0x20($sp)
   .L002209CC:
-    /* 120B4C 002209CC E8A2050C */  jal        func_00168BA0
+    /* 120B4C 002209CC E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 120B50 002209D0 00000000 */   nop
     /* 120B54 002209D4 2D200002 */  daddu      $a0, $s0, $zero
     /* 120B58 002209D8 2D284000 */  daddu      $a1, $v0, $zero

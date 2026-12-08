@@ -23,7 +23,7 @@ glabel func_00265CC0
     /* 165E68 00265CE8 00000000 */   nop
     /* 165E6C 00265CEC 06000012 */  beqz       $s0, .L00265D08
     /* 165E70 00265CF0 1C020426 */   addiu     $a0, $s0, 0x21C
-    /* 165E74 00265CF4 4881160C */  jal        func_005A0520
+    /* 165E74 00265CF4 4881160C */  jal        __dt__27CAEPoliceScannerAudioEntityFv
     /* 165E78 00265CF8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 165E7C 00265CFC 3806040C */  jal        __dl__FPv
     /* 165E80 00265D00 2D200002 */   daddu     $a0, $s0, $zero

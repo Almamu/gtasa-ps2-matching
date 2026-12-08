@@ -25,12 +25,12 @@ glabel func_0042A1F0
     /* 32A3A0 0042A220 01004230 */  andi       $v0, $v0, 0x1
     /* 32A3A4 0042A224 52004010 */  beqz       $v0, .L0042A370
     /* 32A3A8 0042A228 00000000 */   nop
-    /* 32A3AC 0042A22C 84AE050C */  jal        func_0016BA10
+    /* 32A3AC 0042A22C 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 32A3B0 0042A230 00000000 */   nop
     /* 32A3B4 0042A234 06004014 */  bnez       $v0, .L0042A250
     /* 32A3B8 0042A238 00000000 */   nop
     /* 32A3BC 0042A23C 5000258E */  lw         $a1, 0x50($s1)
-    /* 32A3C0 0042A240 98AE050C */  jal        func_0016BA60
+    /* 32A3C0 0042A240 98AE050C */  jal        IsDriver__8CVehicleCFPC4CPed
     /* 32A3C4 0042A244 CC05A48C */   lw        $a0, 0x5CC($a1)
     /* 32A3C8 0042A248 4A004010 */  beqz       $v0, .L0042A374
     /* 32A3CC 0042A24C 2D202002 */   daddu     $a0, $s1, $zero
@@ -117,7 +117,7 @@ glabel func_0042A1F0
     /* 32A4F0 0042A370 2D202002 */  daddu      $a0, $s1, $zero
   .L0042A374:
     /* 32A4F4 0042A374 2D300002 */  daddu      $a2, $s0, $zero
-    /* 32A4F8 0042A378 EC9A100C */  jal        func_00426BB0
+    /* 32A4F8 0042A378 EC9A100C */  jal        CreateSubTask__20CTaskComplexEnterCarFiP4CPed
     /* 32A4FC 0042A37C C8000524 */   addiu     $a1, $zero, 0xC8
     /* 32A500 0042A380 2000BFDF */  ld         $ra, 0x20($sp)
   .L0042A384:

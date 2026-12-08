@@ -17,12 +17,12 @@ glabel func_003FF120
     /* 2FF2B0 003FF130 2D888000 */  daddu      $s1, $a0, $zero
     /* 2FF2B4 003FF134 2E002012 */  beqz       $s1, .L003FF1F0
     /* 2FF2B8 003FF138 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2FF2BC 003FF13C 6600023C */  lui        $v0, %hi(D_0065EA70)
-    /* 2FF2C0 003FF140 70EA4224 */  addiu      $v0, $v0, %lo(D_0065EA70)
+    /* 2FF2BC 003FF13C 6600023C */  lui        $v0, %hi(__vt__23CTaskSimpleRunNamedAnim)
+    /* 2FF2C0 003FF140 70EA4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskSimpleRunNamedAnim)
     /* 2FF2C4 003FF144 24002012 */  beqz       $s1, .L003FF1D8
     /* 2FF2C8 003FF148 000022AE */   sw        $v0, 0x0($s1)
-    /* 2FF2CC 003FF14C 6600023C */  lui        $v0, %hi(D_0065EAD0)
-    /* 2FF2D0 003FF150 D0EA4224 */  addiu      $v0, $v0, %lo(D_0065EAD0)
+    /* 2FF2CC 003FF14C 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleAnim)
+    /* 2FF2D0 003FF150 D0EA4224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleAnim)
     /* 2FF2D4 003FF154 000022AE */  sw         $v0, 0x0($s1)
     /* 2FF2D8 003FF158 0800248E */  lw         $a0, 0x8($s1)
     /* 2FF2DC 003FF15C 1A008010 */  beqz       $a0, .L003FF1C8
@@ -55,7 +55,7 @@ glabel func_003FF120
     /* 2FF344 003FF1C4 00000000 */  nop
   .L003FF1C8:
     /* 2FF348 003FF1C8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2FF34C 003FF1CC B8F20F0C */  jal        func_003FCAE0
+    /* 2FF34C 003FF1CC B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 2FF350 003FF1D0 2D280000 */   daddu     $a1, $zero, $zero
     /* 2FF354 003FF1D4 00000000 */  nop
   .L003FF1D8:
@@ -63,7 +63,7 @@ glabel func_003FF120
     /* 2FF35C 003FF1DC 3F140200 */  dsra32     $v0, $v0, 16
     /* 2FF360 003FF1E0 03004018 */  blez       $v0, .L003FF1F0
     /* 2FF364 003FF1E4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2FF368 003FF1E8 A8F20F0C */  jal        func_003FCAA0
+    /* 2FF368 003FF1E8 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 2FF36C 003FF1EC 00000000 */   nop
   .L003FF1F0:
     /* 2FF370 003FF1F0 2D102002 */  daddu      $v0, $s1, $zero

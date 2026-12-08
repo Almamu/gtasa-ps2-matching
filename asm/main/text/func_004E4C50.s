@@ -44,7 +44,7 @@ glabel func_004E4C50
     /* 3E4E4C 004E4CCC 00001044 */  mfc1       $s0, $f0
     /* 3E4E50 004E4CD0 20000424 */  addiu      $a0, $zero, 0x20
   .L004E4CD4:
-    /* 3E4E54 004E4CD4 A4F20F0C */  jal        func_003FCA90
+    /* 3E4E54 004E4CD4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E4E58 004E4CD8 00000000 */   nop
     /* 3E4E5C 004E4CDC 3E004010 */  beqz       $v0, .L004E4DD8
     /* 3E4E60 004E4CE0 00000000 */   nop
@@ -66,11 +66,11 @@ glabel func_004E4C50
     /* 3E4E9C 004E4D1C CB000324 */  addiu      $v1, $zero, 0xCB
     /* 3E4EA0 004E4D20 09004314 */  bne        $v0, $v1, .L004E4D48
     /* 3E4EA4 004E4D24 00000000 */   nop
-    /* 3E4EA8 004E4D28 A4F20F0C */  jal        func_003FCA90
+    /* 3E4EA8 004E4D28 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E4EAC 004E4D2C 0C000424 */   addiu     $a0, $zero, 0xC
     /* 3E4EB0 004E4D30 29004010 */  beqz       $v0, .L004E4DD8
     /* 3E4EB4 004E4D34 00000000 */   nop
-    /* 3E4EB8 004E4D38 4492130C */  jal        func_004E4910
+    /* 3E4EB8 004E4D38 4492130C */  jal        __ct__23CTaskSimpleDoHandSignalFv
     /* 3E4EBC 004E4D3C 2D204000 */   daddu     $a0, $v0, $zero
     /* 3E4EC0 004E4D40 25000010 */  b          .L004E4DD8
     /* 3E4EC4 004E4D44 00000000 */   nop
@@ -89,7 +89,7 @@ glabel func_004E4C50
     /* 3E4EF4 004E4D74 14000292 */  lbu        $v0, 0x14($s0)
     /* 3E4EF8 004E4D78 13004010 */  beqz       $v0, .L004E4DC8
     /* 3E4EFC 004E4D7C 00000000 */   nop
-    /* 3E4F00 004E4D80 A4F20F0C */  jal        func_003FCA90
+    /* 3E4F00 004E4D80 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E4F04 004E4D84 20000424 */   addiu     $a0, $zero, 0x20
     /* 3E4F08 004E4D88 2D804000 */  daddu      $s0, $v0, $zero
     /* 3E4F0C 004E4D8C 0C000012 */  beqz       $s0, .L004E4DC0

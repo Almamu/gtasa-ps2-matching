@@ -21,7 +21,7 @@ glabel func_001A6390
     /* A6530 001A63B0 2000B17F */  sq         $s1, 0x20($sp)
     /* A6534 001A63B4 1000B07F */  sq         $s0, 0x10($sp)
     /* A6538 001A63B8 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* A653C 001A63BC 2808938F */  lw         $s3, %gp_rel(D_0066BA18)($gp)
+    /* A653C 001A63BC 2808938F */  lw         $s3, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* A6540 001A63C0 088394C7 */  lwc1       $f20, %gp_rel(D_006634F8)($gp)
     /* A6544 001A63C4 0800718E */  lw         $s1, 0x8($s3)
     /* A6548 001A63C8 608F090C */  jal        FindPlayerCoors__Fi
@@ -84,7 +84,7 @@ glabel func_001A6390
     /* A6620 001A64A0 3800848C */  lw         $a0, 0x38($a0)
     /* A6624 001A64A4 18188300 */  mult       $v1, $a0, $v1
     /* A6628 001A64A8 21104300 */  addu       $v0, $v0, $v1
-    /* A662C 001A64AC 743A120C */  jal        func_0048E9D0
+    /* A662C 001A64AC 743A120C */  jal        IsMember__19CPedGroupMembershipCFPC4CPed
     /* A6630 001A64B0 08004424 */   addiu     $a0, $v0, 0x8
     /* A6634 001A64B4 49004014 */  bnez       $v0, .L001A65DC
     /* A6638 001A64B8 00000000 */   nop

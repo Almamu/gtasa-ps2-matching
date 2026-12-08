@@ -32,7 +32,7 @@ glabel func_0024A9B0
   .L0024A9F8:
     /* 14AB78 0024A9F8 17004012 */  beqz       $s2, .L0024AA58
     /* 14AB7C 0024A9FC 2D800000 */   daddu     $s0, $zero, $zero
-    /* 14AB80 0024AA00 2C05120C */  jal        func_004814B0
+    /* 14AB80 0024AA00 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 14AB84 0024AA04 B404448E */   lw        $a0, 0x4B4($s2)
     /* 14AB88 0024AA08 03004010 */  beqz       $v0, .L0024AA18
     /* 14AB8C 0024AA0C 00000000 */   nop

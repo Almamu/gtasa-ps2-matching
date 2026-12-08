@@ -66,7 +66,7 @@ glabel func_0010FD70
     /* FFC4 0010FE44 3800C0C4 */  lwc1       $f0, 0x38($a2)
     /* FFC8 0010FE48 3000A527 */  addiu      $a1, $sp, 0x30
     /* FFCC 0010FE4C 00080046 */  add.s      $f0, $f1, $f0
-    /* FFD0 0010FE50 D03A040C */  jal        func_0010EB40
+    /* FFD0 0010FE50 D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* FFD4 0010FE54 6800A0E7 */   swc1      $f0, 0x68($sp)
     /* FFD8 0010FE58 0000228E */  lw         $v0, 0x0($s1)
     /* FFDC 0010FE5C 06004010 */  beqz       $v0, .L0010FE78
@@ -74,7 +74,7 @@ glabel func_0010FD70
     /* FFE4 0010FE64 0000048E */  lw         $a0, 0x0($s0)
     /* FFE8 0010FE68 03008010 */  beqz       $a0, .L0010FE78
     /* FFEC 0010FE6C 00000000 */   nop
-    /* FFF0 0010FE70 64D40C0C */  jal        func_00335190
+    /* FFF0 0010FE70 64D40C0C */  jal        RwMatrixDestroy
     /* FFF4 0010FE74 00000000 */   nop
   .L0010FE78:
     /* FFF8 0010FE78 2000BFDF */  ld         $ra, 0x20($sp)

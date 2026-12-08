@@ -48,7 +48,7 @@ glabel func_001C9DF0
     /* C9FF8 001C9E78 00000000 */   nop
     /* C9FFC 001C9E7C 2C0004A6 */  sh         $a0, 0x2C($s0)
     /* CA000 001C9E80 2D280002 */  daddu      $a1, $s0, $zero
-    /* CA004 001C9E84 ECBC080C */  jal        func_0022F3B0
+    /* CA004 001C9E84 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* CA008 001C9E88 9000A427 */   addiu     $a0, $sp, 0x90
     /* CA00C 001C9E8C 9000A0C7 */  lwc1       $f0, 0x90($sp)
     /* CA010 001C9E90 36001746 */  c.le.s     $f0, $f23

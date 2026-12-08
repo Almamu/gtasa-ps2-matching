@@ -53,7 +53,7 @@ glabel func_00168110
     /* 6832C 001681AC 08000324 */   addiu     $v1, $zero, 0x8
     /* 68330 001681B0 07008310 */  beq        $a0, $v1, .L001681D0
     /* 68334 001681B4 00000000 */   nop
-    /* 68338 001681B8 4CBE080C */  jal        func_0022F930
+    /* 68338 001681B8 4CBE080C */  jal        DoesNotCollideWithFlyers__7CEntityFv
     /* 6833C 001681BC 2D206002 */   daddu     $a0, $s3, $zero
     /* 68340 001681C0 03004010 */  beqz       $v0, .L001681D0
     /* 68344 001681C4 01000324 */   addiu     $v1, $zero, 0x1
@@ -292,7 +292,7 @@ glabel func_00168110
     /* 68698 00168518 0000E2E6 */  swc1       $f2, 0x0($s7)
     /* 6869C 0016851C 0000C4E6 */  swc1       $f4, 0x0($s6)
     /* 686A0 00168520 1400658E */  lw         $a1, 0x14($s3)
-    /* 686A4 00168524 C440040C */  jal        func_00110310
+    /* 686A4 00168524 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 686A8 00168528 F000A627 */   addiu     $a2, $sp, 0xF0
     /* 686AC 0016852C E000A1C7 */  lwc1       $f1, 0xE0($sp)
     /* 686B0 00168530 E400A0C7 */  lwc1       $f0, 0xE4($sp)
@@ -314,14 +314,14 @@ glabel func_00168110
     /* 686EC 0016856C 12000010 */  b          .L001685B8
     /* 686F0 00168570 000022A2 */   sb        $v0, 0x0($s1)
   .L00168574:
-    /* 686F4 00168574 FC3E040C */  jal        func_0010FBF0
+    /* 686F4 00168574 FC3E040C */  jal        Invert__FRC7CMatrixR7CMatrix
     /* 686F8 00168578 00000000 */   nop
     /* 686FC 0016857C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 68700 00168580 7C3B040C */  jal        func_0010EDF0
+    /* 68700 00168580 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 68704 00168584 9000A427 */   addiu     $a0, $sp, 0x90
     /* 68708 00168588 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 6870C 0016858C 9000A527 */  addiu      $a1, $sp, 0x90
-    /* 68710 00168590 C440040C */  jal        func_00110310
+    /* 68710 00168590 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 68714 00168594 F000A627 */   addiu     $a2, $sp, 0xF0
     /* 68718 00168598 D800A1C7 */  lwc1       $f1, 0xD8($sp)
     /* 6871C 0016859C 00008044 */  mtc1       $zero, $f0

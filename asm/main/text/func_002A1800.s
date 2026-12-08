@@ -43,7 +43,7 @@ glabel func_002A1800
     /* 1A19F4 002A1874 01006330 */  andi       $v1, $v1, 0x1
     /* 1A19F8 002A1878 05006014 */  bnez       $v1, .L002A1890
     /* 1A19FC 002A187C 2D808000 */   daddu     $s0, $a0, $zero
-    /* 1A1A00 002A1880 E405120C */  jal        func_00481790
+    /* 1A1A00 002A1880 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 1A1A04 002A1884 B404848C */   lw        $a0, 0x4B4($a0)
     /* 1A1A08 002A1888 21004010 */  beqz       $v0, .L002A1910
     /* 1A1A0C 002A188C 00000000 */   nop

@@ -42,7 +42,7 @@ glabel func_003F7670
     /* 2F785C 003F76DC 14000010 */  b          .L003F7730
     /* 2F7860 003F76E0 240000AE */   sw        $zero, 0x24($s0)
   .L003F76E4:
-    /* 2F7864 003F76E4 C0870E0C */  jal        func_003A1F00
+    /* 2F7864 003F76E4 C0870E0C */  jal        GetPedAttractorManager__Fv
     /* 2F7868 003F76E8 00000000 */   nop
     /* 2F786C 003F76EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F7870 003F76F0 2D284002 */  daddu      $a1, $s2, $zero
@@ -50,12 +50,12 @@ glabel func_003F7670
     /* 2F7878 003F76F8 2D302002 */   daddu     $a2, $s1, $zero
     /* 2F787C 003F76FC 0B004010 */  beqz       $v0, .L003F772C
     /* 2F7880 003F7700 24000424 */   addiu     $a0, $zero, 0x24
-    /* 2F7884 003F7704 A4F20F0C */  jal        func_003FCA90
+    /* 2F7884 003F7704 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F7888 003F7708 00000000 */   nop
     /* 2F788C 003F770C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F7890 003F7710 04008010 */  beqz       $a0, .L003F7724
     /* 2F7894 003F7714 2D284002 */   daddu     $a1, $s2, $zero
-    /* 2F7898 003F7718 F877100C */  jal        func_0041DFE0
+    /* 2F7898 003F7718 F877100C */  jal        __ct__21CTaskComplexUseEffectFP9C2dEffectP7CEntity
     /* 2F789C 003F771C 2D302002 */   daddu     $a2, $s1, $zero
     /* 2F78A0 003F7720 2D204000 */  daddu      $a0, $v0, $zero
   .L003F7724:

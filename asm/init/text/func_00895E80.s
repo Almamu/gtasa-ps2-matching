@@ -24,7 +24,7 @@ glabel func_00895E80
     /* 852C 00895EAC 0000B07F */   sq        $s0, 0x0($sp)
     /* 8530 00895EB0 8A00043C */  lui        $a0, %hi(D_008A2620)
     /* 8534 00895EB4 30F18527 */  addiu      $a1, $gp, %gp_rel(D_0066A320)
-    /* 8538 00895EB8 84CC080C */  jal        func_00233210
+    /* 8538 00895EB8 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 853C 00895EBC 20268424 */   addiu     $a0, $a0, %lo(D_008A2620)
     /* 8540 00895EC0 2DB84000 */  daddu      $s7, $v0, $zero
     /* 8544 00895EC4 04CC080C */  jal        func_00233010
@@ -155,7 +155,7 @@ glabel func_00895E80
     /* 86F8 00896078 9DFF4014 */  bnez       $v0, .L00895EF0
     /* 86FC 0089607C 00000000 */   nop
   .L00896080:
-    /* 8700 00896080 DCCC080C */  jal        func_00233370
+    /* 8700 00896080 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 8704 00896084 2D20E002 */   daddu     $a0, $s7, $zero
     /* 8708 00896088 05000010 */  b          .L008960A0
     /* 870C 0089608C 00000000 */   nop

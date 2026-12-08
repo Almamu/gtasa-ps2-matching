@@ -53,7 +53,7 @@ glabel func_001C9180
     /* C939C 001C921C 00000000 */   nop
   .L001C9220:
     /* C93A0 001C9220 9000A427 */  addiu      $a0, $sp, 0x90
-    /* C93A4 001C9224 ECBC080C */  jal        func_0022F3B0
+    /* C93A4 001C9224 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* C93A8 001C9228 2D282002 */   daddu     $a1, $s1, $zero
     /* C93AC 001C922C 9000A0C7 */  lwc1       $f0, 0x90($sp)
     /* C93B0 001C9230 36001946 */  c.le.s     $f0, $f25

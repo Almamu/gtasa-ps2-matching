@@ -52,7 +52,7 @@ glabel func_00416B00
     /* 316D10 00416B90 2D380000 */   daddu     $a3, $zero, $zero
     /* 316D14 00416B94 0E004010 */  beqz       $v0, .L00416BD0
     /* 316D18 00416B98 00000000 */   nop
-    /* 316D1C 00416B9C A4F20F0C */  jal        func_003FCA90
+    /* 316D1C 00416B9C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316D20 00416BA0 20000424 */   addiu     $a0, $zero, 0x20
     /* 316D24 00416BA4 8E004010 */  beqz       $v0, .L00416DE0
     /* 316D28 00416BA8 00000000 */   nop
@@ -103,7 +103,7 @@ glabel func_00416B00
     /* 316DCC 00416C4C 2D380000 */   daddu     $a3, $zero, $zero
     /* 316DD0 00416C50 62004010 */  beqz       $v0, .L00416DDC
     /* 316DD4 00416C54 00000000 */   nop
-    /* 316DD8 00416C58 A4F20F0C */  jal        func_003FCA90
+    /* 316DD8 00416C58 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316DDC 00416C5C 20000424 */   addiu     $a0, $zero, 0x20
     /* 316DE0 00416C60 5F004010 */  beqz       $v0, .L00416DE0
     /* 316DE4 00416C64 00000000 */   nop
@@ -126,17 +126,17 @@ glabel func_00416B00
     /* 316E24 00416CA4 2D380000 */   daddu     $a3, $zero, $zero
     /* 316E28 00416CA8 4C004010 */  beqz       $v0, .L00416DDC
     /* 316E2C 00416CAC 00000000 */   nop
-    /* 316E30 00416CB0 A4F20F0C */  jal        func_003FCA90
+    /* 316E30 00416CB0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316E34 00416CB4 40000424 */   addiu     $a0, $zero, 0x40
     /* 316E38 00416CB8 2D804000 */  daddu      $s0, $v0, $zero
     /* 316E3C 00416CBC 05000012 */  beqz       $s0, .L00416CD4
     /* 316E40 00416CC0 54000424 */   addiu     $a0, $zero, 0x54
-    /* 316E44 00416CC4 307C100C */  jal        func_0041F0C0
+    /* 316E44 00416CC4 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 316E48 00416CC8 2D200002 */   daddu     $a0, $s0, $zero
     /* 316E4C 00416CCC 2D804000 */  daddu      $s0, $v0, $zero
     /* 316E50 00416CD0 54000424 */  addiu      $a0, $zero, 0x54
   .L00416CD4:
-    /* 316E54 00416CD4 A4F20F0C */  jal        func_003FCA90
+    /* 316E54 00416CD4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316E58 00416CD8 00000000 */   nop
     /* 316E5C 00416CDC 11004010 */  beqz       $v0, .L00416D24
     /* 316E60 00416CE0 C03F033C */   lui       $v1, (0x3FC00000 >> 16)
@@ -153,15 +153,15 @@ glabel func_00416B00
     /* 316E8C 00416D0C 68112DC4 */  lwc1       $f13, %lo(D_00651168)($at)
     /* 316E90 00416D10 6500013C */  lui        $at, %hi(D_00651170)
     /* 316E94 00416D14 70112EC4 */  lwc1       $f14, %lo(D_00651170)($at)
-    /* 316E98 00416D18 B85D100C */  jal        func_004176E0
+    /* 316E98 00416D18 B85D100C */  jal        __ct__67CTaskComplexSeekEntity_LT_41CEntitySeekPosCalculatorRadiusAngleOffset_GT_FP7CEntityiifffUcUc
     /* 316E9C 00416D1C 2D480001 */   daddu     $t1, $t0, $zero
     /* 316EA0 00416D20 C03F033C */  lui        $v1, (0x3FC00000 >> 16)
   .L00416D24:
-    /* 316EA4 00416D24 6600043C */  lui        $a0, %hi(D_00662038)
+    /* 316EA4 00416D24 6600043C */  lui        $a0, %hi(__vt__41CEntitySeekPosCalculatorRadiusAngleOffset)
     /* 316EA8 00416D28 3400A3AF */  sw         $v1, 0x34($sp)
     /* 316EAC 00416D2C D08081C7 */  lwc1       $f1, %gp_rel(D_006632C0)($gp)
     /* 316EB0 00416D30 3400A0C7 */  lwc1       $f0, 0x34($sp)
-    /* 316EB4 00416D34 38208424 */  addiu      $a0, $a0, %lo(D_00662038)
+    /* 316EB4 00416D34 38208424 */  addiu      $a0, $a0, %lo(__vt__41CEntitySeekPosCalculatorRadiusAngleOffset)
     /* 316EB8 00416D38 3000A4AF */  sw         $a0, 0x30($sp)
     /* 316EBC 00416D3C 2D284000 */  daddu      $a1, $v0, $zero
     /* 316EC0 00416D40 2D200002 */  daddu      $a0, $s0, $zero
@@ -170,7 +170,7 @@ glabel func_00416B00
     /* 316ECC 00416D4C 3800A0C7 */  lwc1       $f0, 0x38($sp)
     /* 316ED0 00416D50 F07C100C */  jal        func_0041F3C0
     /* 316ED4 00416D54 480040E4 */   swc1      $f0, 0x48($v0)
-    /* 316ED8 00416D58 A4F20F0C */  jal        func_003FCA90
+    /* 316ED8 00416D58 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316EDC 00416D5C 28000424 */   addiu     $a0, $zero, 0x28
     /* 316EE0 00416D60 09004010 */  beqz       $v0, .L00416D88
     /* 316EE4 00416D64 2D284000 */   daddu     $a1, $v0, $zero
@@ -179,13 +179,13 @@ glabel func_00416B00
     /* 316EF0 00416D70 F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
     /* 316EF4 00416D74 6500013C */  lui        $at, %hi(D_00651300)
     /* 316EF8 00416D78 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
-    /* 316EFC 00416D7C DC6B110C */  jal        func_0045AF70
+    /* 316EFC 00416D7C DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 316F00 00416D80 2D204000 */   daddu     $a0, $v0, $zero
     /* 316F04 00416D84 2D284000 */  daddu      $a1, $v0, $zero
   .L00416D88:
     /* 316F08 00416D88 F07C100C */  jal        func_0041F3C0
     /* 316F0C 00416D8C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 316F10 00416D90 A4F20F0C */  jal        func_003FCA90
+    /* 316F10 00416D90 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316F14 00416D94 20000424 */   addiu     $a0, $zero, 0x20
     /* 316F18 00416D98 09004010 */  beqz       $v0, .L00416DC0
     /* 316F1C 00416D9C 2D284000 */   daddu     $a1, $v0, $zero
@@ -200,9 +200,9 @@ glabel func_00416B00
   .L00416DC0:
     /* 316F40 00416DC0 F07C100C */  jal        func_0041F3C0
     /* 316F44 00416DC4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 316F48 00416DC8 6600033C */  lui        $v1, %hi(D_0065C4A8)
+    /* 316F48 00416DC8 6600033C */  lui        $v1, %hi(__vt__24CEntitySeekPosCalculator)
     /* 316F4C 00416DCC 2D100002 */  daddu      $v0, $s0, $zero
-    /* 316F50 00416DD0 A8C46324 */  addiu      $v1, $v1, %lo(D_0065C4A8)
+    /* 316F50 00416DD0 A8C46324 */  addiu      $v1, $v1, %lo(__vt__24CEntitySeekPosCalculator)
     /* 316F54 00416DD4 02000010 */  b          .L00416DE0
     /* 316F58 00416DD8 3000A3AF */   sw        $v1, 0x30($sp)
   .L00416DDC:

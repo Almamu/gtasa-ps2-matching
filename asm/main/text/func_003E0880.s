@@ -82,7 +82,7 @@ glabel func_003E0880
     /* 2E0AFC 003E097C 00000000 */   nop
     /* 2E0B00 003E0980 1400458E */  lw         $a1, 0x14($s2)
     /* 2E0B04 003E0984 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2E0B08 003E0988 B413160C */  jal        func_00584ED0
+    /* 2E0B08 003E0988 B413160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC4CPedR7CEntity
     /* 2E0B0C 003E098C 0C001026 */   addiu     $s0, $s0, 0xC
     /* 2E0B10 003E0990 1400458E */  lw         $a1, 0x14($s2)
     /* 2E0B14 003E0994 2D984000 */  daddu      $s3, $v0, $zero
@@ -108,7 +108,7 @@ glabel func_003E0880
   .L003E09DC:
     /* 2E0B5C 003E09DC 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 2E0B60 003E09E0 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 2E0B64 003E09E4 4C18160C */  jal        func_00586130
+    /* 2E0B64 003E09E4 4C18160C */  jal        ComputeEntityBoundingBoxPlanes__20CPedGeometryAnalyserFfR7CEntityP7CVectorPf
     /* 2E0B68 003E09E8 5000A627 */   addiu     $a2, $sp, 0x50
     /* 2E0B6C 003E09EC 2D280000 */  daddu      $a1, $zero, $zero
     /* 2E0B70 003E09F0 2D200000 */  daddu      $a0, $zero, $zero

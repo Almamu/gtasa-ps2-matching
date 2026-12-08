@@ -46,7 +46,7 @@ glabel func_0043B320
     /* 33B51C 0043B39C 00000000 */   nop
   .L0043B3A0:
     /* 33B520 0043B3A0 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 33B524 0043B3A4 FCEC100C */  jal        func_0043B3F0
+    /* 33B524 0043B3A4 FCEC100C */  jal        ComputeAnimID__30CTaskSimpleCarSlowBeDraggedOutCFRiRi
     /* 33B528 0043B3A8 3800A627 */   addiu     $a2, $sp, 0x38
     /* 33B52C 0043B3AC 1800048E */  lw         $a0, 0x18($s0)
     /* 33B530 0043B3B0 3409040C */  jal        RpAnimBlendClumpGetAssociation__FP7RpClumpUi

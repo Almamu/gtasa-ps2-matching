@@ -20,7 +20,7 @@ glabel func_00476AC0
     /* 376C5C 00476ADC 06004014 */  bnez       $v0, .L00476AF8
     /* 376C60 00476AE0 2D88A000 */   daddu     $s1, $a1, $zero
     /* 376C64 00476AE4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 376C68 00476AE8 98DB110C */  jal        func_00476E60
+    /* 376C68 00476AE8 98DB110C */  jal        CreateSubTask__30CTaskComplexInvestigateDeadPedFiP4CPed
     /* 376C6C 00476AEC 16050524 */   addiu     $a1, $zero, 0x516
     /* 376C70 00476AF0 D3000010 */  b          .L00476E40
     /* 376C74 00476AF4 00000000 */   nop

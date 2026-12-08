@@ -15,7 +15,7 @@ glabel func_0041E2E0
     /* 31E468 0041E2E8 1400848C */  lw         $a0, 0x14($a0)
     /* 31E46C 0041E2EC 03008010 */  beqz       $a0, .L0041E2FC
     /* 31E470 0041E2F0 2D100000 */   daddu     $v0, $zero, $zero
-    /* 31E474 0041E2F4 A0820E0C */  jal        func_003A0A80
+    /* 31E474 0041E2F4 A0820E0C */  jal        GetTaskForPed__13CPedAttractorCFP4CPed
     /* 31E478 0041E2F8 00000000 */   nop
   .L0041E2FC:
     /* 31E47C 0041E2FC 0000BFDF */  ld         $ra, 0x0($sp)

@@ -65,9 +65,9 @@ glabel func_00139E50
     /* 3A09C 00139F1C 4040033C */  lui        $v1, (0x40400000 >> 16)
     /* 3A0A0 00139F20 89E62C90 */  lbu        $t4, %lo(D_006FE689)($at)
     /* 3A0A4 00139F24 00308344 */  mtc1       $v1, $f6
-    /* 3A0A8 00139F28 7000083C */  lui        $t0, %hi(D_006FE630)
+    /* 3A0A8 00139F28 7000083C */  lui        $t0, %hi(TheCamera)
     /* 3A0AC 00139F2C 01000A24 */  addiu      $t2, $zero, 0x1
-    /* 3A0B0 00139F30 30E60825 */  addiu      $t0, $t0, %lo(D_006FE630)
+    /* 3A0B0 00139F30 30E60825 */  addiu      $t0, $t0, %lo(TheCamera)
     /* 3A0B4 00139F34 2D804000 */  daddu      $s0, $v0, $zero
     /* 3A0B8 00139F38 0001A427 */  addiu      $a0, $sp, 0x100
     /* 3A0BC 00139F3C 1001A527 */  addiu      $a1, $sp, 0x110

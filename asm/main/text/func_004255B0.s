@@ -12,11 +12,11 @@ nonmatching func_004255B0, 0x2C
 glabel func_004255B0
     /* 325730 004255B0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 325734 004255B4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 325738 004255B8 A4F20F0C */  jal        func_003FCA90
+    /* 325738 004255B8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32573C 004255BC 18000424 */   addiu     $a0, $zero, 0x18
     /* 325740 004255C0 03004010 */  beqz       $v0, .L004255D0
     /* 325744 004255C4 2D204000 */   daddu     $a0, $v0, $zero
-    /* 325748 004255C8 0C72100C */  jal        func_0041C830
+    /* 325748 004255C8 0C72100C */  jal        __ct__32CTaskComplexObserveTrafficLightsFv
     /* 32574C 004255CC 00000000 */   nop
   .L004255D0:
     /* 325750 004255D0 0000BFDF */  ld         $ra, 0x0($sp)

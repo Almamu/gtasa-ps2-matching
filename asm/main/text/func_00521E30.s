@@ -22,7 +22,7 @@ glabel ReleasePedsInAttackWave__9CGangWarsFbb
     /* 421FD4 00521E54 2000B27F */  sq         $s2, 0x20($sp)
     /* 421FD8 00521E58 1000B17F */  sq         $s1, 0x10($sp)
     /* 421FDC 00521E5C 0000B07F */  sq         $s0, 0x0($sp)
-    /* 421FE0 00521E60 2808938F */  lw         $s3, %gp_rel(D_0066BA18)($gp)
+    /* 421FE0 00521E60 2808938F */  lw         $s3, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 421FE4 00521E64 0800728E */  lw         $s2, 0x8($s3)
     /* 421FE8 00521E68 2D104002 */  daddu      $v0, $s2, $zero
     /* 421FEC 00521E6C 62004010 */  beqz       $v0, .L00521FF8
@@ -56,9 +56,9 @@ glabel ReleasePedsInAttackWave__9CGangWarsFbb
     /* 422050 00521ED0 25104300 */  or         $v0, $v0, $v1
     /* 422054 00521ED4 2D202002 */  daddu      $a0, $s1, $zero
     /* 422058 00521ED8 AD0422A2 */  sb         $v0, 0x4AD($s1)
-    /* 42205C 00521EDC 6843060C */  jal        func_00190DA0
+    /* 42205C 00521EDC 6843060C */  jal        SetCharCreatedBy__4CPedFUc
     /* 422060 00521EE0 01000524 */   addiu     $a1, $zero, 0x1
-    /* 422064 00521EE4 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* 422064 00521EE4 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 422068 00521EE8 2D282002 */  daddu      $a1, $s1, $zero
     /* 42206C 00521EEC 887E060C */  jal        func_0019FA20
     /* 422070 00521EF0 01009426 */   addiu     $s4, $s4, 0x1
@@ -73,17 +73,17 @@ glabel ReleasePedsInAttackWave__9CGangWarsFbb
     /* 422094 00521F14 25104300 */  or         $v0, $v0, $v1
     /* 422098 00521F18 1D00C012 */  beqz       $s6, .L00521F90
     /* 42209C 00521F1C AD0422A2 */   sb        $v0, 0x4AD($s1)
-    /* 4220A0 00521F20 2457110C */  jal        func_00455C90
+    /* 4220A0 00521F20 2457110C */  jal        GetWanderTaskByPedType__18CTaskComplexWanderFRC4CPed
     /* 4220A4 00521F24 2D202002 */   daddu     $a0, $s1, $zero
     /* 4220A8 00521F28 2D304000 */  daddu      $a2, $v0, $zero
     /* 4220AC 00521F2C 8000A427 */  addiu      $a0, $sp, 0x80
     /* 4220B0 00521F30 03000524 */  addiu      $a1, $zero, 0x3
-    /* 4220B4 00521F34 34A40F0C */  jal        func_003E90D0
+    /* 4220B4 00521F34 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 4220B8 00521F38 2D380000 */   daddu     $a3, $zero, $zero
     /* 4220BC 00521F3C B404228E */  lw         $v0, 0x4B4($s1)
     /* 4220C0 00521F40 8000A527 */  addiu      $a1, $sp, 0x80
     /* 4220C4 00521F44 2D300000 */  daddu      $a2, $zero, $zero
-    /* 4220C8 00521F48 2CB60F0C */  jal        func_003ED8B0
+    /* 4220C8 00521F48 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 4220CC 00521F4C 68004424 */   addiu     $a0, $v0, 0x68
     /* 4220D0 00521F50 9880060C */  jal        GetPedTypeAcquaintances__8CPedTypeFi
     /* 4220D4 00521F54 D805248E */   lw        $a0, 0x5D8($s1)
@@ -98,7 +98,7 @@ glabel ReleasePedsInAttackWave__9CGangWarsFbb
     /* 4220F8 00521F78 0C00438C */  lw         $v1, 0xC($v0)
     /* 4220FC 00521F7C 240523AE */  sw         $v1, 0x524($s1)
     /* 422100 00521F80 1000428C */  lw         $v0, 0x10($v0)
-    /* 422104 00521F84 50A40F0C */  jal        func_003E9140
+    /* 422104 00521F84 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 422108 00521F88 280522AE */   sw        $v0, 0x528($s1)
     /* 42210C 00521F8C 00000000 */  nop
   .L00521F90:
@@ -111,7 +111,7 @@ glabel ReleasePedsInAttackWave__9CGangWarsFbb
     /* 422128 00521FA8 FE170200 */  dsrl32     $v0, $v0, 31
     /* 42212C 00521FAC 0E004010 */  beqz       $v0, .L00521FE8
     /* 422130 00521FB0 00000000 */   nop
-    /* 422134 00521FB4 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* 422134 00521FB4 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 422138 00521FB8 887E060C */  jal        func_0019FA20
     /* 42213C 00521FBC 2D282002 */   daddu     $a1, $s1, $zero
     /* 422140 00521FC0 2D284000 */  daddu      $a1, $v0, $zero

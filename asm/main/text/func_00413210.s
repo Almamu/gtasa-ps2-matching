@@ -89,7 +89,7 @@ glabel func_00413210
     /* 3134A8 00413328 EC05428C */  lw         $v0, 0x5EC($v0)
     /* 3134AC 0041332C 05004018 */  blez       $v0, .L00413344
     /* 3134B0 00413330 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3134B4 00413334 B864060C */  jal        func_001992E0
+    /* 3134B4 00413334 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 3134B8 00413338 2D280002 */   daddu     $a1, $s0, $zero
     /* 3134BC 0041333C 06000010 */  b          .L00413358
     /* 3134C0 00413340 0D000224 */   addiu     $v0, $zero, 0xD
@@ -103,7 +103,7 @@ glabel func_00413210
   .L00413358:
     /* 3134D8 00413358 04000216 */  bne        $s0, $v0, .L0041336C
     /* 3134DC 0041335C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3134E0 00413360 B864060C */  jal        func_001992E0
+    /* 3134E0 00413360 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 3134E4 00413364 2D280000 */   daddu     $a1, $zero, $zero
     /* 3134E8 00413368 EC031124 */  addiu      $s1, $zero, 0x3EC
   .L0041336C:

@@ -31,12 +31,12 @@ glabel func_003F8620
     /* 2F87E4 003F8664 0A000010 */  b          .L003F8690
     /* 2F87E8 003F8668 240040AE */   sw        $zero, 0x24($s2)
   .L003F866C:
-    /* 2F87EC 003F866C A4F20F0C */  jal        func_003FCA90
+    /* 2F87EC 003F866C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F87F0 003F8670 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 2F87F4 003F8674 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F87F8 003F8678 04008010 */  beqz       $a0, .L003F868C
     /* 2F87FC 003F867C 2D280002 */   daddu     $a1, $s0, $zero
-    /* 2F8800 003F8680 8874110C */  jal        func_0045D220
+    /* 2F8800 003F8680 8874110C */  jal        __ct__34CTaskComplexInvestigateDisturbanceFRC7CVectorP7CEntity
     /* 2F8804 003F8684 2D302002 */   daddu     $a2, $s1, $zero
     /* 2F8808 003F8688 2D204000 */  daddu      $a0, $v0, $zero
   .L003F868C:

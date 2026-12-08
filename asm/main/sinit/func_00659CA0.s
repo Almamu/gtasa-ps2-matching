@@ -44,10 +44,10 @@ glabel func_00659CA0
     /* 559E9C 00659D1C 58000724 */  addiu      $a3, $zero, 0x58
     /* 559EA0 00659D20 1859150C */  jal        __construct_array
     /* 559EA4 00659D24 20000824 */   addiu     $t0, $zero, 0x20
-    /* 559EA8 00659D28 8200043C */  lui        $a0, %hi(D_00818920)
+    /* 559EA8 00659D28 8200043C */  lui        $a0, %hi(m_aMarkerArray__10C3dMarkers)
     /* 559EAC 00659D2C 3000053C */  lui        $a1, %hi(func_002FB180)
     /* 559EB0 00659D30 3000063C */  lui        $a2, %hi(func_002FB120)
-    /* 559EB4 00659D34 20898424 */  addiu      $a0, $a0, %lo(D_00818920)
+    /* 559EB4 00659D34 20898424 */  addiu      $a0, $a0, %lo(m_aMarkerArray__10C3dMarkers)
     /* 559EB8 00659D38 80B1A524 */  addiu      $a1, $a1, %lo(func_002FB180)
     /* 559EBC 00659D3C 20B1C624 */  addiu      $a2, $a2, %lo(func_002FB120)
     /* 559EC0 00659D40 A0000724 */  addiu      $a3, $zero, 0xA0

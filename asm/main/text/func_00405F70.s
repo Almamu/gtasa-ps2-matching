@@ -23,7 +23,7 @@ glabel func_00405F70
     /* 306118 00405F98 05006010 */  beqz       $v1, .L00405FB0
     /* 30611C 00405F9C 2D800000 */   daddu     $s0, $zero, $zero
     /* 306120 00405FA0 B404248E */  lw         $a0, 0x4B4($s1)
-    /* 306124 00405FA4 B405120C */  jal        func_004816D0
+    /* 306124 00405FA4 B405120C */  jal        GetTaskDuck__16CPedIntelligenceCFb
     /* 306128 00405FA8 01000524 */   addiu     $a1, $zero, 0x1
     /* 30612C 00405FAC 2D804000 */  daddu      $s0, $v0, $zero
   .L00405FB0:
@@ -259,7 +259,7 @@ glabel func_00405F70
   .L004062E8:
     /* 306468 004062E8 40006CC4 */  lwc1       $f12, 0x40($v1)
   .L004062EC:
-    /* 30646C 004062EC 5C2A040C */  jal        func_0010A970
+    /* 30646C 004062EC 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 306470 004062F0 2C00448E */   lw        $a0, 0x2C($s2)
     /* 306474 004062F4 2C00438E */  lw         $v1, 0x2C($s2)
     /* 306478 004062F8 2A006294 */  lhu        $v0, 0x2A($v1)
@@ -453,7 +453,7 @@ glabel func_00405F70
     /* 30670C 0040658C 8040023C */  lui        $v0, (0x40800000 >> 16)
     /* 306710 00406590 2D282002 */  daddu      $a1, $s1, $zero
     /* 306714 00406594 00608244 */  mtc1       $v0, $f12
-    /* 306718 00406598 581B100C */  jal        func_00406D60
+    /* 306718 00406598 581B100C */  jal        RemoveStanceAnims__17CTaskSimpleUseGunFP4CPedf
     /* 30671C 0040659C 2D204002 */   daddu     $a0, $s2, $zero
     /* 306720 004065A0 01000324 */  addiu      $v1, $zero, 0x1
     /* 306724 004065A4 08000010 */  b          .L004065C8
@@ -462,7 +462,7 @@ glabel func_00405F70
     /* 30672C 004065AC 0041023C */  lui        $v0, (0x41000000 >> 16)
     /* 306730 004065B0 2D282002 */  daddu      $a1, $s1, $zero
     /* 306734 004065B4 00608244 */  mtc1       $v0, $f12
-    /* 306738 004065B8 581B100C */  jal        func_00406D60
+    /* 306738 004065B8 581B100C */  jal        RemoveStanceAnims__17CTaskSimpleUseGunFP4CPedf
     /* 30673C 004065BC 2D204002 */   daddu     $a0, $s2, $zero
     /* 306740 004065C0 01000324 */  addiu      $v1, $zero, 0x1
     /* 306744 004065C4 080043A2 */  sb         $v1, 0x8($s2)

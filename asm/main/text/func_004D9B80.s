@@ -36,10 +36,10 @@ glabel func_004D9B80
     /* 3D9D5C 004D9BDC 2D300000 */  daddu      $a2, $zero, $zero
     /* 3D9D60 004D9BE0 80190300 */  sll        $v1, $v1, 6
     /* 3D9D64 004D9BE4 21804300 */  addu       $s0, $v0, $v1
-    /* 3D9D68 004D9BE8 DC3A040C */  jal        func_0010EB70
+    /* 3D9D68 004D9BE8 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 3D9D6C 004D9BEC 2D280002 */   daddu     $a1, $s0, $zero
     /* 3D9D70 004D9BF0 1400448E */  lw         $a0, 0x14($s2)
-    /* 3D9D74 004D9BF4 7C3B040C */  jal        func_0010EDF0
+    /* 3D9D74 004D9BF4 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 3D9D78 004D9BF8 4000A527 */   addiu     $a1, $sp, 0x40
     /* 3D9D7C 004D9BFC 4000A427 */  addiu      $a0, $sp, 0x40
     /* 3D9D80 004D9C00 E83A040C */  jal        __dt__7CMatrixFv
@@ -117,7 +117,7 @@ glabel func_004D9B80
     /* 3D9E84 004D9D04 1400448E */  lw         $a0, 0x14($s2)
     /* 3D9E88 004D9D08 05008010 */  beqz       $a0, .L004D9D20
     /* 3D9E8C 004D9D0C 10004524 */   addiu     $a1, $v0, 0x10
-    /* 3D9E90 004D9D10 603B040C */  jal        func_0010ED80
+    /* 3D9E90 004D9D10 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 3D9E94 004D9D14 00000000 */   nop
     /* 3D9E98 004D9D18 03000010 */  b          .L004D9D28
     /* 3D9E9C 004D9D1C 00000000 */   nop

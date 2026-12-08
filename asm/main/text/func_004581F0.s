@@ -88,7 +88,7 @@ glabel func_004581F0
     /* 35848C 0045830C 2D202002 */   daddu     $a0, $s1, $zero
     /* 358490 00458310 E45D110C */  jal        QuitIK__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPed
     /* 358494 00458314 2D280002 */   daddu     $a1, $s0, $zero
-    /* 358498 00458318 A4F20F0C */  jal        func_003FCA90
+    /* 358498 00458318 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35849C 0045831C 20000424 */   addiu     $a0, $zero, 0x20
     /* 3584A0 00458320 2D804000 */  daddu      $s0, $v0, $zero
     /* 3584A4 00458324 17000012 */  beqz       $s0, .L00458384

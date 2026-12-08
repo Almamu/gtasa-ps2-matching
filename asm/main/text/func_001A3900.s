@@ -30,9 +30,9 @@ glabel func_001A3900
     /* A3AC4 001A3944 00000000 */   nop
   .L001A3948:
     /* A3AC8 001A3948 7000013C */  lui        $at, %hi(D_006FE689)
-    /* A3ACC 001A394C 7000023C */  lui        $v0, %hi(D_006FE630)
+    /* A3ACC 001A394C 7000023C */  lui        $v0, %hi(TheCamera)
     /* A3AD0 001A3950 89E62490 */  lbu        $a0, %lo(D_006FE689)($at)
-    /* A3AD4 001A3954 30E64224 */  addiu      $v0, $v0, %lo(D_006FE630)
+    /* A3AD4 001A3954 30E64224 */  addiu      $v0, $v0, %lo(TheCamera)
     /* A3AD8 001A3958 C0180400 */  sll        $v1, $a0, 3
     /* A3ADC 001A395C 21186400 */  addu       $v1, $v1, $a0
     /* A3AE0 001A3960 C0180300 */  sll        $v1, $v1, 3
@@ -44,7 +44,7 @@ glabel func_001A3900
     /* A3AF8 001A3978 FF004230 */  andi       $v0, $v0, 0xFF
     /* A3AFC 001A397C 05004010 */  beqz       $v0, .L001A3994
     /* A3B00 001A3980 2D200002 */   daddu     $a0, $s0, $zero
-    /* A3B04 001A3984 7C61060C */  jal        func_001985F0
+    /* A3B04 001A3984 7C61060C */  jal        CanStrafeOrMouseControl__4CPedFv
     /* A3B08 001A3988 00000000 */   nop
     /* A3B0C 001A398C 4C004014 */  bnez       $v0, .L001A3AC0
     /* A3B10 001A3990 36000424 */   addiu     $a0, $zero, 0x36
@@ -52,7 +52,7 @@ glabel func_001A3900
     /* A3B14 001A3994 2C05048E */  lw         $a0, 0x52C($s0)
     /* A3B18 001A3998 0F008010 */  beqz       $a0, .L001A39D8
     /* A3B1C 001A399C 2D900000 */   daddu     $s2, $zero, $zero
-    /* A3B20 001A39A0 50480A0C */  jal        func_00292140
+    /* A3B20 001A39A0 50480A0C */  jal        GetClumpModelInfo__18CVisibilityPluginsFP7RpClump
     /* A3B24 001A39A4 00000000 */   nop
     /* A3B28 001A39A8 2D884000 */  daddu      $s1, $v0, $zero
     /* A3B2C 001A39AC 0A002012 */  beqz       $s1, .L001A39D8
@@ -77,7 +77,7 @@ glabel func_001A3900
     /* A3B70 001A39F0 32000010 */  b          .L001A3ABC
     /* A3B74 001A39F4 00000000 */   nop
   .L001A39F8:
-    /* A3B78 001A39F8 E405120C */  jal        func_00481790
+    /* A3B78 001A39F8 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* A3B7C 001A39FC B404048E */   lw        $a0, 0x4B4($s0)
     /* A3B80 001A3A00 03004010 */  beqz       $v0, .L001A3A10
     /* A3B84 001A3A04 46001124 */   addiu     $s1, $zero, 0x46
@@ -158,7 +158,7 @@ glabel func_001A3900
   .L001A3B04:
     /* A3C84 001A3B04 05006012 */  beqz       $s3, .L001A3B1C
     /* A3C88 001A3B08 00000000 */   nop
-    /* A3C8C 001A3B0C 2C05130C */  jal        func_004C14B0
+    /* A3C8C 001A3B0C 2C05130C */  jal        GetDefaultPlayerMotionGroup__8CClothesFv
     /* A3C90 001A3B10 00000000 */   nop
     /* A3C94 001A3B14 21102202 */  addu       $v0, $s1, $v0
     /* A3C98 001A3B18 CAFF5124 */  addiu      $s1, $v0, -0x36
@@ -196,7 +196,7 @@ glabel func_001A3900
     /* A3D10 001A3B90 00000000 */   nop
     /* A3D14 001A3B94 1800048E */  lw         $a0, 0x18($s0)
     /* A3D18 001A3B98 0C05058E */  lw         $a1, 0x50C($s0)
-    /* A3D1C 001A3B9C E41E040C */  jal        func_00107B90
+    /* A3D1C 001A3B9C E41E040C */  jal        AddAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationId
     /* A3D20 001A3BA0 2D302002 */   daddu     $a2, $s1, $zero
     /* A3D24 001A3BA4 180060C6 */  lwc1       $f0, 0x18($s3)
     /* A3D28 001A3BA8 7AC4033C */  lui        $v1, (0xC47A0000 >> 16)
@@ -219,7 +219,7 @@ glabel func_001A3900
     /* A3D64 001A3BE4 80100200 */  sll        $v0, $v0, 2
     /* A3D68 001A3BE8 21100202 */  addu       $v0, $s0, $v0
     /* A3D6C 001A3BEC E005518C */  lw         $s1, 0x5E0($v0)
-    /* A3D70 001A3BF0 6868060C */  jal        func_0019A1A0
+    /* A3D70 001A3BF0 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* A3D74 001A3BF4 2D200002 */   daddu     $a0, $s0, $zero
     /* A3D78 001A3BF8 2D202002 */  daddu      $a0, $s1, $zero
     /* A3D7C 001A3BFC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -250,7 +250,7 @@ glabel func_001A3900
     /* A3DE0 001A3C60 00000000 */   nop
     /* A3DE4 001A3C64 01001364 */  daddiu     $s3, $zero, 0x1
   .L001A3C68:
-    /* A3DE8 001A3C68 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* A3DE8 001A3C68 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* A3DEC 001A3C6C 80201100 */  sll        $a0, $s1, 2
     /* A3DF0 001A3C70 21209100 */  addu       $a0, $a0, $s1
     /* A3DF4 001A3C74 80200400 */  sll        $a0, $a0, 2
@@ -317,7 +317,7 @@ glabel func_001A3900
     /* A3ED0 001A3D50 00000000 */   nop
     /* A3ED4 001A3D54 01001264 */  daddiu     $s2, $zero, 0x1
   .L001A3D58:
-    /* A3ED8 001A3D58 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* A3ED8 001A3D58 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* A3EDC 001A3D5C 80201100 */  sll        $a0, $s1, 2
     /* A3EE0 001A3D60 21209100 */  addu       $a0, $a0, $s1
     /* A3EE4 001A3D64 80200400 */  sll        $a0, $a0, 2
@@ -375,7 +375,7 @@ glabel func_001A3900
     /* A3F9C 001A3E1C 4800648C */  lw         $a0, 0x48($v1)
     /* A3FA0 001A3E20 12008010 */  beqz       $a0, .L001A3E6C
     /* A3FA4 001A3E24 00000000 */   nop
-    /* A3FA8 001A3E28 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* A3FA8 001A3E28 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* A3FAC 001A3E2C 80100400 */  sll        $v0, $a0, 2
     /* A3FB0 001A3E30 21204400 */  addu       $a0, $v0, $a0
     /* A3FB4 001A3E34 80200400 */  sll        $a0, $a0, 2
@@ -400,7 +400,7 @@ glabel func_001A3900
     /* A3FF8 001A3E78 4C00648C */  lw         $a0, 0x4C($v1)
     /* A3FFC 001A3E7C 12008010 */  beqz       $a0, .L001A3EC8
     /* A4000 001A3E80 00000000 */   nop
-    /* A4004 001A3E84 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* A4004 001A3E84 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* A4008 001A3E88 80100400 */  sll        $v0, $a0, 2
     /* A400C 001A3E8C 21204400 */  addu       $a0, $v0, $a0
     /* A4010 001A3E90 80200400 */  sll        $a0, $a0, 2

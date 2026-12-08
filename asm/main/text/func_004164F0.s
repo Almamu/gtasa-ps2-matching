@@ -15,11 +15,11 @@ glabel func_004164F0
     /* 316678 004164F8 1000B17F */  sq         $s1, 0x10($sp)
     /* 31667C 004164FC 0000B07F */  sq         $s0, 0x0($sp)
     /* 316680 00416500 2D888000 */  daddu      $s1, $a0, $zero
-    /* 316684 00416504 D4F20F0C */  jal        func_003FCB50
+    /* 316684 00416504 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 316688 00416508 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 31668C 0041650C 6600033C */  lui        $v1, %hi(D_0065EB00)
+    /* 31668C 0041650C 6600033C */  lui        $v1, %hi(__vt__36CTaskComplexSeekCoverUntilTargetDead)
     /* 316690 00416510 2D102002 */  daddu      $v0, $s1, $zero
-    /* 316694 00416514 00EB6324 */  addiu      $v1, $v1, %lo(D_0065EB00)
+    /* 316694 00416514 00EB6324 */  addiu      $v1, $v1, %lo(__vt__36CTaskComplexSeekCoverUntilTargetDead)
     /* 316698 00416518 000023AE */  sw         $v1, 0x0($s1)
     /* 31669C 0041651C 0C0030AE */  sw         $s0, 0xC($s1)
     /* 3166A0 00416520 100020AE */  sw         $zero, 0x10($s1)

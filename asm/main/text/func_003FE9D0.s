@@ -134,16 +134,16 @@ glabel func_003FE9D0
     /* 2FED14 003FEB94 FF170200 */  dsra32     $v0, $v0, 31
     /* 2FED18 003FEB98 29004010 */  beqz       $v0, .L003FEC40
     /* 2FED1C 003FEB9C 00000000 */   nop
-    /* 2FED20 003FEBA0 00CD838F */  lw         $v1, %gp_rel(D_00667EF0)($gp)
+    /* 2FED20 003FEBA0 00CD838F */  lw         $v1, %gp_rel(ms_animBlock__30CTaskComplexPlayHandSignalAnim)($gp)
     /* 2FED24 003FEBA4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 2FED28 003FEBA8 05006214 */  bne        $v1, $v0, .L003FEBC0
     /* 2FED2C 003FEBAC 08CD8427 */   addiu     $a0, $gp, %gp_rel(D_00667EF8)
     /* 2FED30 003FEBB0 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
     /* 2FED34 003FEBB4 00000000 */   nop
-    /* 2FED38 003FEBB8 00CD82AF */  sw         $v0, %gp_rel(D_00667EF0)($gp)
+    /* 2FED38 003FEBB8 00CD82AF */  sw         $v0, %gp_rel(ms_animBlock__30CTaskComplexPlayHandSignalAnim)($gp)
     /* 2FED3C 003FEBBC 00000000 */  nop
   .L003FEBC0:
-    /* 2FED40 003FEBC0 00CD848F */  lw         $a0, %gp_rel(D_00667EF0)($gp)
+    /* 2FED40 003FEBC0 00CD848F */  lw         $a0, %gp_rel(ms_animBlock__30CTaskComplexPlayHandSignalAnim)($gp)
     /* 2FED44 003FEBC4 7C00033C */  lui        $v1, %hi(D_007C3D76)
     /* 2FED48 003FEBC8 01000224 */  addiu      $v0, $zero, 0x1
     /* 2FED4C 003FEBCC 763D6324 */  addiu      $v1, $v1, %lo(D_007C3D76)
@@ -190,17 +190,17 @@ glabel func_003FE9D0
     /* 2FEDE8 003FEC68 CB000324 */  addiu      $v1, $zero, 0xCB
     /* 2FEDEC 003FEC6C 58004314 */  bne        $v0, $v1, .L003FEDD0
     /* 2FEDF0 003FEC70 40000424 */   addiu     $a0, $zero, 0x40
-    /* 2FEDF4 003FEC74 A4F20F0C */  jal        func_003FCA90
+    /* 2FEDF4 003FEC74 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FEDF8 003FEC78 00000000 */   nop
     /* 2FEDFC 003FEC7C 2D904000 */  daddu      $s2, $v0, $zero
     /* 2FEE00 003FEC80 05004012 */  beqz       $s2, .L003FEC98
     /* 2FEE04 003FEC84 2D204002 */   daddu     $a0, $s2, $zero
-    /* 2FEE08 003FEC88 307C100C */  jal        func_0041F0C0
+    /* 2FEE08 003FEC88 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 2FEE0C 003FEC8C 00000000 */   nop
     /* 2FEE10 003FEC90 2D904000 */  daddu      $s2, $v0, $zero
     /* 2FEE14 003FEC94 00000000 */  nop
   .L003FEC98:
-    /* 2FEE18 003FEC98 A4F20F0C */  jal        func_003FCA90
+    /* 2FEE18 003FEC98 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FEE1C 003FEC9C 20000424 */   addiu     $a0, $zero, 0x20
     /* 2FEE20 003FECA0 2D884000 */  daddu      $s1, $v0, $zero
     /* 2FEE24 003FECA4 18002012 */  beqz       $s1, .L003FED08
@@ -232,7 +232,7 @@ glabel func_003FE9D0
     /* 2FEE88 003FED08 2D282002 */  daddu      $a1, $s1, $zero
     /* 2FEE8C 003FED0C F07C100C */  jal        func_0041F3C0
     /* 2FEE90 003FED10 2D204002 */   daddu     $a0, $s2, $zero
-    /* 2FEE94 003FED14 A4F20F0C */  jal        func_003FCA90
+    /* 2FEE94 003FED14 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FEE98 003FED18 24000424 */   addiu     $a0, $zero, 0x24
     /* 2FEE9C 003FED1C 28004010 */  beqz       $v0, .L003FEDC0
     /* 2FEEA0 003FED20 2D884000 */   daddu     $s1, $v0, $zero
@@ -242,11 +242,11 @@ glabel func_003FE9D0
     /* 2FEEB0 003FED30 0C00108E */  lw         $s0, 0xC($s0)
     /* 2FEEB4 003FED34 3C170200 */  dsll32     $v0, $v0, 28
     /* 2FEEB8 003FED38 FF170200 */  dsra32     $v0, $v0, 31
-    /* 2FEEBC 003FED3C ACF20F0C */  jal        func_003FCAB0
+    /* 2FEEBC 003FED3C ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 2FEEC0 003FED40 FF005330 */   andi      $s3, $v0, 0xFF
-    /* 2FEEC4 003FED44 6600033C */  lui        $v1, %hi(D_0065EAD0)
+    /* 2FEEC4 003FED44 6600033C */  lui        $v1, %hi(__vt__15CTaskSimpleAnim)
     /* 2FEEC8 003FED48 01000930 */  andi       $t1, $zero, 0x1
-    /* 2FEECC 003FED4C D0EA6324 */  addiu      $v1, $v1, %lo(D_0065EAD0)
+    /* 2FEECC 003FED4C D0EA6324 */  addiu      $v1, $v1, %lo(__vt__15CTaskSimpleAnim)
     /* 2FEED0 003FED50 FEFF0824 */  addiu      $t0, $zero, -0x2
     /* 2FEED4 003FED54 000023AE */  sw         $v1, 0x0($s1)
     /* 2FEED8 003FED58 FDFF0624 */  addiu      $a2, $zero, -0x3

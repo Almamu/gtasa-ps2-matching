@@ -115,7 +115,7 @@ glabel func_003FE810
     /* 2FEAF8 003FE978 140022A2 */  sb         $v0, 0x14($s1)
     /* 2FEAFC 003FE97C 00000000 */  nop
   .L003FE980:
-    /* 2FEB00 003FE980 A4F20F0C */  jal        func_003FCA90
+    /* 2FEB00 003FE980 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FEB04 003FE984 20000424 */   addiu     $a0, $zero, 0x20
     /* 2FEB08 003FE988 07004010 */  beqz       $v0, .L003FE9A8
     /* 2FEB0C 003FE98C 0041033C */   lui       $v1, (0x41000000 >> 16)

@@ -30,7 +30,7 @@ glabel func_001716F0
     /* 718B4 00171734 1000A524 */  addiu      $a1, $a1, 0x10
     /* 718B8 00171738 2D300000 */  daddu      $a2, $zero, $zero
     /* 718BC 0017173C 3C00A0AF */  sw         $zero, 0x3C($sp)
-    /* 718C0 00171740 043B040C */  jal        func_0010EC10
+    /* 718C0 00171740 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 718C4 00171744 4C00A0AF */   sw        $zero, 0x4C($sp)
     /* 718C8 00171748 C0A81446 */  add.s      $f3, $f21, $f20
     /* 718CC 0017174C 0040023C */  lui        $v0, (0x40000000 >> 16)
@@ -64,7 +64,7 @@ glabel func_001716F0
     /* 7193C 001717BC 40AD0046 */  add.s      $f21, $f21, $f0
   .L001717C0:
     /* 71940 001717C0 06AB0046 */  mov.s      $f12, $f21
-    /* 71944 001717C4 203C040C */  jal        func_0010F080
+    /* 71944 001717C4 203C040C */  jal        SetRotateX__7CMatrixFf
     /* 71948 001717C8 3000A427 */   addiu     $a0, $sp, 0x30
     /* 7194C 001717CC 06A30046 */  mov.s      $f12, $f20
     /* 71950 001717D0 203D040C */  jal        RotateY__7CMatrixFf
@@ -81,7 +81,7 @@ glabel func_001716F0
     /* 7197C 001717FC 40080446 */  add.s      $f1, $f1, $f4
     /* 71980 00171800 6000A2E7 */  swc1       $f2, 0x60($sp)
     /* 71984 00171804 6400A1E7 */  swc1       $f1, 0x64($sp)
-    /* 71988 00171808 543B040C */  jal        func_0010ED50
+    /* 71988 00171808 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 7198C 0017180C 6800A0E7 */   swc1      $f0, 0x68($sp)
     /* 71990 00171810 3000A427 */  addiu      $a0, $sp, 0x30
     /* 71994 00171814 E83A040C */  jal        __dt__7CMatrixFv

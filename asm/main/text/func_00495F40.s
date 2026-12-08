@@ -12,7 +12,7 @@ nonmatching GetPedsGroup__10CPedGroupsFPC4CPed, 0xE0
 glabel GetPedsGroup__10CPedGroupsFPC4CPed
     /* 3960C0 00495F40 8500063C */  lui        $a2, %hi(ms_groups__10CPedGroups)
     /* 3960C4 00495F44 2D580000 */  daddu      $t3, $zero, $zero
-    /* 3960C8 00495F48 98138727 */  addiu      $a3, $gp, %gp_rel(D_0066C588)
+    /* 3960C8 00495F48 98138727 */  addiu      $a3, $gp, %gp_rel(ms_activeGroups__10CPedGroups)
     /* 3960CC 00495F4C 30A9C624 */  addiu      $a2, $a2, %lo(ms_groups__10CPedGroups)
     /* 3960D0 00495F50 2B280400 */  sltu       $a1, $zero, $a0
     /* 3960D4 00495F54 00000000 */  nop

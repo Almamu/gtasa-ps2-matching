@@ -18,7 +18,7 @@ glabel func_003AA620
     /* 2AA7B0 003AA630 2D908000 */  daddu      $s2, $a0, $zero
     /* 2AA7B4 003AA634 0000B07F */  sq         $s0, 0x0($sp)
     /* 2AA7B8 003AA638 4400828C */  lw         $v0, 0x44($a0)
-    /* 2AA7BC 003AA63C E809848F */  lw         $a0, %gp_rel(D_0066BBD8)($gp)
+    /* 2AA7BC 003AA63C E809848F */  lw         $a0, %gp_rel(ms_pRemapTexture__17CVehicleModelInfo)($gp)
     /* 2AA7C0 003AA640 3C2A0200 */  dsll32     $a1, $v0, 8
     /* 2AA7C4 003AA644 0A008010 */  beqz       $a0, .L003AA670
     /* 2AA7C8 003AA648 3E2A0500 */   dsrl32    $a1, $a1, 8

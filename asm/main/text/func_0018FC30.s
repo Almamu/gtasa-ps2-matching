@@ -53,7 +53,7 @@ glabel func_0018FC30
     /* 8FE50 0018FCD0 07000010 */  b          .L0018FCF0
     /* 8FE54 0018FCD4 00000000 */   nop
   .L0018FCD8:
-    /* 8FE58 0018FCD8 4461060C */  jal        func_00198510
+    /* 8FE58 0018FCD8 4461060C */  jal        IsPedInControl__4CPedFv
     /* 8FE5C 0018FCDC 2D200002 */   daddu     $a0, $s0, $zero
     /* 8FE60 0018FCE0 03004010 */  beqz       $v0, .L0018FCF0
     /* 8FE64 0018FCE4 2D200002 */   daddu     $a0, $s0, $zero

@@ -17,8 +17,8 @@ glabel func_004EADA0
     /* 3EAF30 004EADB0 2D888000 */  daddu      $s1, $a0, $zero
     /* 3EAF34 004EADB4 26002012 */  beqz       $s1, .L004EAE50
     /* 3EAF38 004EADB8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3EAF3C 004EADBC 6600023C */  lui        $v0, %hi(D_00662BF0)
-    /* 3EAF40 004EADC0 F02B4224 */  addiu      $v0, $v0, %lo(D_00662BF0)
+    /* 3EAF3C 004EADBC 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexPartnerChat)
+    /* 3EAF40 004EADC0 F02B4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexPartnerChat)
     /* 3EAF44 004EADC4 000022AE */  sw         $v0, 0x0($s1)
     /* 3EAF48 004EADC8 74002292 */  lbu        $v0, 0x74($s1)
     /* 3EAF4C 004EADCC 06004010 */  beqz       $v0, .L004EADE8
@@ -26,7 +26,7 @@ glabel func_004EADA0
     /* 3EAF54 004EADD4 76002292 */  lbu        $v0, 0x76($s1)
     /* 3EAF58 004EADD8 03004010 */  beqz       $v0, .L004EADE8
     /* 3EAF5C 004EADDC 00000000 */   nop
-    /* 3EAF60 004EADE0 4482150C */  jal        func_00560910
+    /* 3EAF60 004EADE0 4482150C */  jal        ReleasePedConversation__23CAEPedSpeechAudioEntityFv
     /* 3EAF64 004EADE4 00000000 */   nop
   .L004EADE8:
     /* 3EAF68 004EADE8 13002012 */  beqz       $s1, .L004EAE38
@@ -47,7 +47,7 @@ glabel func_004EADA0
     /* 3EAFA0 004EAE20 09F82003 */  jalr       $t9
     /* 3EAFA4 004EAE24 2D202002 */   daddu     $a0, $s1, $zero
     /* 3EAFA8 004EAE28 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3EAFAC 004EAE2C E0F20F0C */  jal        func_003FCB80
+    /* 3EAFAC 004EAE2C E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 3EAFB0 004EAE30 2D280000 */   daddu     $a1, $zero, $zero
     /* 3EAFB4 004EAE34 00000000 */  nop
   .L004EAE38:
@@ -55,7 +55,7 @@ glabel func_004EADA0
     /* 3EAFBC 004EAE3C 3F140200 */  dsra32     $v0, $v0, 16
     /* 3EAFC0 004EAE40 03004018 */  blez       $v0, .L004EAE50
     /* 3EAFC4 004EAE44 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3EAFC8 004EAE48 A8F20F0C */  jal        func_003FCAA0
+    /* 3EAFC8 004EAE48 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 3EAFCC 004EAE4C 00000000 */   nop
   .L004EAE50:
     /* 3EAFD0 004EAE50 2D102002 */  daddu      $v0, $s1, $zero

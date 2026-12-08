@@ -18,7 +18,7 @@ glabel func_001A0910
     /* A0AA4 001A0924 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* A0AA8 001A0928 80180300 */  sll        $v1, $v1, 2
     /* A0AAC 001A092C 21104300 */  addu       $v0, $v0, $v1
-    /* A0AB0 001A0930 E4F70908 */  j          func_0027DF90
+    /* A0AB0 001A0930 E4F70908 */  j          Add__6CWorldFP7CEntity
     /* A0AB4 001A0934 0000448C */   lw        $a0, 0x0($v0)
 endlabel func_001A0910
     /* A0AB8 001A0938 00000000 */  nop

@@ -233,7 +233,7 @@ glabel func_00584570
     /* 484A28 005848A8 10ED140C */  jal        log10f
     /* 484A2C 005848AC 00000000 */   nop
     /* 484A30 005848B0 A041023C */  lui        $v0, (0x41A00000 >> 16)
-    /* 484A34 005848B4 8C1A838F */  lw         $v1, %gp_rel(D_0066CC7C)($gp)
+    /* 484A34 005848B4 8C1A838F */  lw         $v1, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 484A38 005848B8 00108244 */  mtc1       $v0, $f2
     /* 484A3C 005848BC 403F023C */  lui        $v0, (0x3F400000 >> 16)
     /* 484A40 005848C0 00088244 */  mtc1       $v0, $f1

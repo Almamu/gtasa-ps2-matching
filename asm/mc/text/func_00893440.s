@@ -356,7 +356,7 @@ glabel func_00893440
     /* 5F94 00893914 00000000 */   nop
     /* 5F98 00893918 60140B0C */  jal        func_002C5180
     /* 5F9C 0089391C 00000000 */   nop
-    /* 5FA0 00893920 0411090C */  jal        func_00244410
+    /* 5FA0 00893920 0411090C */  jal        DrasticTidyUpMemory__5CGameFb
     /* 5FA4 00893924 2D200000 */   daddu     $a0, $zero, $zero
     /* 5FA8 00893928 4000BFDF */  ld         $ra, 0x40($sp)
     /* 5FAC 0089392C 3000B37B */  lq         $s3, 0x30($sp)

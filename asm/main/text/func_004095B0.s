@@ -24,7 +24,7 @@ glabel func_004095B0
     /* 30975C 004095DC 01000224 */   addiu     $v0, $zero, 0x1
   .L004095E0:
     /* 309760 004095E0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 309764 004095E4 744A060C */  jal        func_001929D0
+    /* 309764 004095E4 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 309768 004095E8 01000524 */   addiu     $a1, $zero, 0x1
     /* 30976C 004095EC B404428E */  lw         $v0, 0x4B4($s2)
     /* 309770 004095F0 2D280000 */  daddu      $a1, $zero, $zero
@@ -38,19 +38,19 @@ glabel func_004095B0
     /* 309790 00409610 7B000010 */  b          .L00409800
     /* 309794 00409614 01000224 */   addiu     $v0, $zero, 0x1
   .L00409618:
-    /* 309798 00409618 A4F20F0C */  jal        func_003FCA90
+    /* 309798 00409618 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30979C 0040961C 00000000 */   nop
     /* 3097A0 00409620 06004010 */  beqz       $v0, .L0040963C
     /* 3097A4 00409624 2D284000 */   daddu     $a1, $v0, $zero
     /* 3097A8 00409628 0C00658E */  lw         $a1, 0xC($s3)
     /* 3097AC 0040962C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3097B0 00409630 D822100C */  jal        func_00408B60
+    /* 3097B0 00409630 D822100C */  jal        __ct__26CTaskSimpleThrowProjectileFP7CEntity7CVector
     /* 3097B4 00409634 10006626 */   addiu     $a2, $s3, 0x10
     /* 3097B8 00409638 2D284000 */  daddu      $a1, $v0, $zero
   .L0040963C:
     /* 3097BC 0040963C 2D300000 */  daddu      $a2, $zero, $zero
     /* 3097C0 00409640 B404428E */  lw         $v0, 0x4B4($s2)
-    /* 3097C4 00409644 8C7F110C */  jal        func_0045FE30
+    /* 3097C4 00409644 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3097C8 00409648 04004424 */   addiu     $a0, $v0, 0x4
     /* 3097CC 0040964C 01000224 */  addiu      $v0, $zero, 0x1
     /* 3097D0 00409650 19000010 */  b          .L004096B8
@@ -81,7 +81,7 @@ glabel func_004095B0
     /* 309830 004096B0 53000010 */  b          .L00409800
     /* 309834 004096B4 2D100000 */   daddu     $v0, $zero, $zero
   .L004096B8:
-    /* 309838 004096B8 4805120C */  jal        func_00481520
+    /* 309838 004096B8 4805120C */  jal        GetTaskThrow__16CPedIntelligenceCFv
     /* 30983C 004096BC B404448E */   lw        $a0, 0x4B4($s2)
     /* 309840 004096C0 100063C6 */  lwc1       $f3, 0x10($s3)
     /* 309844 004096C4 2D884000 */  daddu      $s1, $v0, $zero

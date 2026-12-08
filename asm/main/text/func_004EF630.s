@@ -82,14 +82,14 @@ glabel func_004EF630
     /* 3EF8B0 004EF730 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 3EF8B4 004EF734 140060E6 */  swc1       $f0, 0x14($s3)
     /* 3EF8B8 004EF738 080040C4 */  lwc1       $f0, 0x8($v0)
-    /* 3EF8BC 004EF73C A4F20F0C */  jal        func_003FCA90
+    /* 3EF8BC 004EF73C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EF8C0 004EF740 180060E6 */   swc1      $f0, 0x18($s3)
     /* 3EF8C4 004EF744 24004010 */  beqz       $v0, .L004EF7D8
     /* 3EF8C8 004EF748 2D904000 */   daddu     $s2, $v0, $zero
     /* 3EF8CC 004EF74C 1C00708E */  lw         $s0, 0x1C($s3)
     /* 3EF8D0 004EF750 200074C6 */  lwc1       $f20, 0x20($s3)
     /* 3EF8D4 004EF754 24007192 */  lbu        $s1, 0x24($s3)
-    /* 3EF8D8 004EF758 D4F20F0C */  jal        func_003FCB50
+    /* 3EF8D8 004EF758 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3EF8DC 004EF75C 2D204002 */   daddu     $a0, $s2, $zero
     /* 3EF8E0 004EF760 6600023C */  lui        $v0, %hi(D_00662DB0)
     /* 3EF8E4 004EF764 07000324 */  addiu      $v1, $zero, 0x7

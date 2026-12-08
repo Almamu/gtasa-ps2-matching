@@ -80,7 +80,7 @@ glabel func_003E3910
     /* 2E3B8C 003E3A0C 07006330 */  andi       $v1, $v1, 0x7
     /* 2E3B90 003E3A10 04006214 */  bne        $v1, $v0, .L003E3A24
     /* 2E3B94 003E3A14 00000000 */   nop
-    /* 2E3B98 003E3A18 1005120C */  jal        func_00481440
+    /* 2E3B98 003E3A18 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 2E3B9C 003E3A1C B404848C */   lw        $a0, 0x4B4($a0)
     /* 2E3BA0 003E3A20 2D804000 */  daddu      $s0, $v0, $zero
   .L003E3A24:
@@ -90,7 +90,7 @@ glabel func_003E3910
     /* 2E3BB0 003E3A30 2D380000 */  daddu      $a3, $zero, $zero
     /* 2E3BB4 003E3A34 7000A0AF */  sw         $zero, 0x70($sp)
     /* 2E3BB8 003E3A38 7400A0AF */  sw         $zero, 0x74($sp)
-    /* 2E3BBC 003E3A3C AC77060C */  jal        func_0019DEB0
+    /* 2E3BBC 003E3A3C AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 2E3BC0 003E3A40 7800A0AF */   sw        $zero, 0x78($sp)
     /* 2E3BC4 003E3A44 1400238E */  lw         $v1, 0x14($s1)
     /* 2E3BC8 003E3A48 03006010 */  beqz       $v1, .L003E3A58
@@ -192,9 +192,9 @@ glabel func_003E3910
     /* 2E3D30 003E3BB0 2D200000 */  daddu      $a0, $zero, $zero
   .L003E3BB4:
     /* 2E3D34 003E3BB4 00190400 */  sll        $v1, $a0, 4
-    /* 2E3D38 003E3BB8 8400053C */  lui        $a1, %hi(D_0083E7F0)
+    /* 2E3D38 003E3BB8 8400053C */  lui        $a1, %hi(m_aComboData__16CTaskSimpleFight)
     /* 2E3D3C 003E3BBC 21186400 */  addu       $v1, $v1, $a0
-    /* 2E3D40 003E3BC0 F0E7A524 */  addiu      $a1, $a1, %lo(D_0083E7F0)
+    /* 2E3D40 003E3BC0 F0E7A524 */  addiu      $a1, $a1, %lo(m_aComboData__16CTaskSimpleFight)
     /* 2E3D44 003E3BC4 C0300300 */  sll        $a2, $v1, 3
     /* 2E3D48 003E3BC8 8041043C */  lui        $a0, (0x41800000 >> 16)
     /* 2E3D4C 003E3BCC 2128A600 */  addu       $a1, $a1, $a2
@@ -289,7 +289,7 @@ glabel func_003E3910
     /* 2E3E84 003E3D04 87000010 */  b          .L003E3F24
     /* 2E3E88 003E3D08 02A50046 */   mul.s     $f20, $f20, $f0
   .L003E3D0C:
-    /* 2E3E8C 003E3D0C 44630B0C */  jal        func_002D8D10
+    /* 2E3E8C 003E3D0C 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 2E3E90 003E3D10 00000000 */   nop
     /* 2E3E94 003E3D14 83000010 */  b          .L003E3F24
     /* 2E3E98 003E3D18 02A50046 */   mul.s     $f20, $f20, $f0

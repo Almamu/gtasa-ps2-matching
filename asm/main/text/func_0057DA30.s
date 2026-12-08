@@ -30,7 +30,7 @@ glabel func_0057DA30
     /* 47DBF4 0057DA74 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 47DBF8 0057DA78 0900C214 */  bne        $a2, $v0, .L0057DAA0
     /* 47DBFC 0057DA7C 00000000 */   nop
-    /* 47DC00 0057DA80 F4BB150C */  jal        func_0056EFD0
+    /* 47DC00 0057DA80 F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 47DC04 0057DA84 D8004486 */   lh        $a0, 0xD8($s2)
     /* 47DC08 0057DA88 DC0042A6 */  sh         $v0, 0xDC($s2)
     /* 47DC0C 0057DA8C FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -41,7 +41,7 @@ glabel func_0057DA30
   .L0057DAA0:
     /* 47DC20 0057DAA0 D8004596 */  lhu        $a1, 0xD8($s2)
     /* 47DC24 0057DAA4 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 47DC28 0057DAA8 E05F150C */  jal        func_00557F80
+    /* 47DC28 0057DAA8 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 47DC2C 0057DAAC 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47DC30 0057DAB0 1D004014 */  bnez       $v0, .L0057DB28
     /* 47DC34 0057DAB4 00000000 */   nop
@@ -60,9 +60,9 @@ glabel func_0057DA30
     /* 47DC64 0057DAE4 2D180000 */   daddu     $v1, $zero, $zero
   .L0057DAE8:
     /* 47DC68 0057DAE8 80300500 */  sll        $a2, $a1, 2
-    /* 47DC6C 0057DAEC 8900053C */  lui        $a1, %hi(D_00889D50)
+    /* 47DC6C 0057DAEC 8900053C */  lui        $a1, %hi(s_DummyEngineSlots__21CAEVehicleAudioEntity)
     /* 47DC70 0057DAF0 3C1C0400 */  dsll32     $v1, $a0, 16
-    /* 47DC74 0057DAF4 509DA524 */  addiu      $a1, $a1, %lo(D_00889D50)
+    /* 47DC74 0057DAF4 509DA524 */  addiu      $a1, $a1, %lo(s_DummyEngineSlots__21CAEVehicleAudioEntity)
     /* 47DC78 0057DAF8 3F1C0300 */  dsra32     $v1, $v1, 16
     /* 47DC7C 0057DAFC 2128A600 */  addu       $a1, $a1, $a2
     /* 47DC80 0057DB00 0000A584 */  lh         $a1, 0x0($a1)
@@ -72,7 +72,7 @@ glabel func_0057DA30
   .L0057DB10:
     /* 47DC90 0057DB10 E5006014 */  bnez       $v1, .L0057DEA8
     /* 47DC94 0057DB14 00000000 */   nop
-    /* 47DC98 0057DB18 F4BB150C */  jal        func_0056EFD0
+    /* 47DC98 0057DB18 F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 47DC9C 0057DB1C 00000000 */   nop
     /* 47DCA0 0057DB20 E1000010 */  b          .L0057DEA8
     /* 47DCA4 0057DB24 DC0042A6 */   sh        $v0, 0xDC($s2)
@@ -102,7 +102,7 @@ glabel func_0057DA30
     /* 47DCF8 0057DB78 EC00448E */  lw         $a0, 0xEC($s2)
     /* 47DCFC 0057DB7C 0A008010 */  beqz       $a0, .L0057DBA8
     /* 47DD00 0057DB80 04000524 */   addiu     $a1, $zero, 0x4
-    /* 47DD04 0057DB84 5CA9150C */  jal        func_0056A570
+    /* 47DD04 0057DB84 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 47DD08 0057DB88 2D300000 */   daddu     $a2, $zero, $zero
     /* 47DD0C 0057DB8C 88A8150C */  jal        func_0056A220
     /* 47DD10 0057DB90 EC00448E */   lw        $a0, 0xEC($s2)

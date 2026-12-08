@@ -72,7 +72,7 @@ glabel func_003C9FB0
     /* 2CA210 003CA090 1400828E */  lw         $v0, 0x14($s4)
     /* 2CA214 003CA094 06004014 */  bnez       $v0, .L003CA0B0
     /* 2CA218 003CA098 1400B38E */   lw        $s3, 0x14($s5)
-    /* 2CA21C 003CA09C 6080090C */  jal        func_00260180
+    /* 2CA21C 003CA09C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2CA220 003CA0A0 2D208002 */   daddu     $a0, $s4, $zero
     /* 2CA224 003CA0A4 1400858E */  lw         $a1, 0x14($s4)
     /* 2CA228 003CA0A8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

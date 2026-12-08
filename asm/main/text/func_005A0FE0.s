@@ -60,7 +60,7 @@ glabel func_005A0FE0
     /* 4A1208 005A1088 0500012A */  slti       $at, $s0, 0x5
     /* 4A120C 005A108C 32002010 */  beqz       $at, .L005A1158
     /* 4A1210 005A1090 00000000 */   nop
-    /* 4A1214 005A1094 8C1A8A8F */  lw         $t2, %gp_rel(D_0066CC7C)($gp)
+    /* 4A1214 005A1094 8C1A8A8F */  lw         $t2, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 4A1218 005A1098 22000226 */  addiu      $v0, $s0, 0x22
     /* 4A121C 005A109C 3C2C0200 */  dsll32     $a1, $v0, 16
     /* 4A1220 005A10A0 341A868F */  lw         $a2, %gp_rel(s_pCurrentSlots__27CAEPoliceScannerAudioEntity)($gp)
@@ -82,7 +82,7 @@ glabel func_005A0FE0
     /* 4A1260 005A10E0 00088C44 */  mtc1       $t4, $f1
     /* 4A1264 005A10E4 2D500000 */  daddu      $t2, $zero, $zero
     /* 4A1268 005A10E8 60088046 */  cvt.s.w    $f1, $f1
-    /* 4A126C 005A10EC 18A8150C */  jal        func_0056A060
+    /* 4A126C 005A10EC 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 4A1270 005A10F0 000B0046 */   add.s     $f12, $f1, $f0
     /* 4A1274 005A10F4 00009144 */  mtc1       $s1, $f0
     /* 4A1278 005A10F8 07010224 */  addiu      $v0, $zero, 0x107
@@ -93,7 +93,7 @@ glabel func_005A0FE0
     /* 4A128C 005A110C 3C00A2AF */  sw         $v0, 0x3C($sp)
     /* 4A1290 005A1110 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 4A1294 005A1114 3000A527 */  addiu      $a1, $sp, 0x30
-    /* 4A1298 005A1118 E0B0150C */  jal        func_0056C380
+    /* 4A1298 005A1118 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 4A129C 005A111C 4000A0E7 */   swc1      $f0, 0x40($sp)
     /* 4A12A0 005A1120 441A82A7 */  sh         $v0, %gp_rel(D_0066CC34)($gp)
     /* 4A12A4 005A1124 441A8387 */  lh         $v1, %gp_rel(D_0066CC34)($gp)
@@ -174,7 +174,7 @@ glabel func_005A0FE0
     /* 4A13B4 005A1234 00000000 */   nop
   .L005A1238:
     /* 4A13B8 005A1238 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 4A13BC 005A123C A4A7150C */  jal        func_00569E90
+    /* 4A13BC 005A123C A4A7150C */  jal        __dt__8CAESoundFv
     /* 4A13C0 005A1240 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4A13C4 005A1244 0A000010 */  b          .L005A1270
     /* 4A13C8 005A1248 00000000 */   nop

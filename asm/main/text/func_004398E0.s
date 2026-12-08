@@ -128,7 +128,7 @@ glabel func_004398E0
     /* 339C00 00439A80 1D002292 */  lbu        $v0, 0x1D($s1)
     /* 339C04 00439A84 88E9100C */  jal        ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed
     /* 339C08 00439A88 4500A2A3 */   sb        $v0, 0x45($sp)
-    /* 339C0C 00439A8C 1C09110C */  jal        func_00442470
+    /* 339C0C 00439A8C 1C09110C */  jal        RemoveCarSitAnim__13CCarEnterExitFRC4CPed
     /* 339C10 00439A90 2D200002 */   daddu     $a0, $s0, $zero
     /* 339C14 00439A94 1000238E */  lw         $v1, 0x10($s1)
     /* 339C18 00439A98 00008044 */  mtc1       $zero, $f0
@@ -200,13 +200,13 @@ glabel func_004398E0
     /* 339D04 00439B84 17004014 */  bnez       $v0, .L00439BE4
     /* 339D08 00439B88 3000A427 */   addiu     $a0, $sp, 0x30
     /* 339D0C 00439B8C 1800258E */  lw         $a1, 0x18($s1)
-    /* 339D10 00439B90 9489050C */  jal        func_00162650
+    /* 339D10 00439B90 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 339D14 00439B94 E0056424 */   addiu     $a0, $v1, 0x5E0
     /* 339D18 00439B98 08004010 */  beqz       $v0, .L00439BBC
     /* 339D1C 00439B9C 00000000 */   nop
     /* 339D20 00439BA0 1000228E */  lw         $v0, 0x10($s1)
     /* 339D24 00439BA4 1800258E */  lw         $a1, 0x18($s1)
-    /* 339D28 00439BA8 9489050C */  jal        func_00162650
+    /* 339D28 00439BA8 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 339D2C 00439BAC E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 339D30 00439BB0 02000324 */  addiu      $v1, $zero, 0x2
     /* 339D34 00439BB4 0A004314 */  bne        $v0, $v1, .L00439BE0
@@ -214,12 +214,12 @@ glabel func_004398E0
   .L00439BBC:
     /* 339D3C 00439BBC 1000228E */  lw         $v0, 0x10($s1)
     /* 339D40 00439BC0 1800258E */  lw         $a1, 0x18($s1)
-    /* 339D44 00439BC4 9489050C */  jal        func_00162650
+    /* 339D44 00439BC4 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 339D48 00439BC8 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 339D4C 00439BCC 01004624 */  addiu      $a2, $v0, 0x1
     /* 339D50 00439BD0 1800258E */  lw         $a1, 0x18($s1)
     /* 339D54 00439BD4 1000228E */  lw         $v0, 0x10($s1)
-    /* 339D58 00439BD8 7089050C */  jal        func_001625C0
+    /* 339D58 00439BD8 7089050C */  jal        SetDoorStatus__14CDamageManagerFiUi
     /* 339D5C 00439BDC E0054424 */   addiu     $a0, $v0, 0x5E0
   .L00439BE0:
     /* 339D60 00439BE0 3000A427 */  addiu      $a0, $sp, 0x30

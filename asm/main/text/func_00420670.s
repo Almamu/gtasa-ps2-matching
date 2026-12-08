@@ -23,11 +23,11 @@ glabel func_00420670
     /* 320814 00420694 1000828C */  lw         $v0, 0x10($a0)
     /* 320818 00420698 1800508C */  lw         $s0, 0x18($v0)
   .L0042069C:
-    /* 32081C 0042069C A4F20F0C */  jal        func_003FCA90
+    /* 32081C 0042069C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 320820 004206A0 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 320824 004206A4 03004010 */  beqz       $v0, .L004206B4
     /* 320828 004206A8 2D280002 */   daddu     $a1, $s0, $zero
-    /* 32082C 004206AC F08D100C */  jal        func_004237C0
+    /* 32082C 004206AC F08D100C */  jal        __ct__23CTaskComplexUseSequenceFi
     /* 320830 004206B0 2D204000 */   daddu     $a0, $v0, $zero
   .L004206B4:
     /* 320834 004206B4 1000BFDF */  ld         $ra, 0x10($sp)

@@ -38,7 +38,7 @@ glabel func_002A2D20
     /* 1A2F00 002A2D80 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1A2F04 002A2D84 4C90090C */  jal        FindPlayerPed__Fi
     /* 1A2F08 002A2D88 00000000 */   nop
-    /* 1A2F0C 002A2D8C 9C05120C */  jal        func_00481670
+    /* 1A2F0C 002A2D8C 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 1A2F10 002A2D90 B404448C */   lw        $a0, 0x4B4($v0)
     /* 1A2F14 002A2D94 92004014 */  bnez       $v0, .L002A2FE0
     /* 1A2F18 002A2D98 FFFF0424 */   addiu     $a0, $zero, -0x1

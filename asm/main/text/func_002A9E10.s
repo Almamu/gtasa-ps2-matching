@@ -66,7 +66,7 @@ glabel func_002A9E10
     /* 1AA05C 002A9EDC C858130C */  jal        func_004D6320
     /* 1AA060 002A9EE0 40BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666E30)
     /* 1AA064 002A9EE4 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1AA068 002A9EE8 A844040C */  jal        func_001112A0
+    /* 1AA068 002A9EE8 A844040C */  jal        RwTexDictionaryFindHashNamedTexture__FP15RwTexDictionaryUi
     /* 1AA06C 002A9EEC 2D284000 */   daddu     $a1, $v0, $zero
     /* 1AA070 002A9EF0 2D984000 */  daddu      $s3, $v0, $zero
     /* 1AA074 002A9EF4 4A006012 */  beqz       $s3, .L002AA020

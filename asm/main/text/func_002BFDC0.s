@@ -16,7 +16,7 @@ glabel func_002BFDC0
     /* 1BFF4C 002BFDCC 07000424 */  addiu      $a0, $zero, 0x7
     /* 1BFF50 002BFDD0 1000B07F */  sq         $s0, 0x10($sp)
     /* 1BFF54 002BFDD4 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 1BFF58 002BFDD8 180D828F */  lw         $v0, %gp_rel(D_0066BF08)($gp)
+    /* 1BFF58 002BFDD8 180D828F */  lw         $v0, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
     /* 1BFF5C 002BFDDC 9405040C */  jal        func_00101650
     /* 1BFF60 002BFDE0 F4D222AC */   sw        $v0, %lo(D_0088D2F4)($at)
     /* 1BFF64 002BFDE4 2D804000 */  daddu      $s0, $v0, $zero
@@ -42,8 +42,8 @@ glabel func_002BFDC0
     /* 1BFFB0 002BFE30 B1000010 */  b          .L002C00F8
     /* 1BFFB4 002BFE34 00000000 */   nop
   .L002BFE38:
-    /* 1BFFB8 002BFE38 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 1BFFBC 002BFE3C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1BFFB8 002BFE38 7000043C */  lui        $a0, %hi(TheCamera)
+    /* 1BFFBC 002BFE3C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1BFFC0 002BFE40 2C71080C */  jal        CalculateGroundHeight__7CCameraFUi
     /* 1BFFC4 002BFE44 2D280000 */   daddu     $a1, $zero, $zero
     /* 1BFFC8 002BFE48 7000013C */  lui        $at, %hi(D_006FE644)
@@ -59,7 +59,7 @@ glabel func_002BFDC0
     /* 1BFFE8 002BFE68 F40C8293 */  lbu        $v0, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 1BFFEC 002BFE6C 20004014 */  bnez       $v0, .L002BFEF0
     /* 1BFFF0 002BFE70 010D0046 */   sub.s     $f20, $f1, $f0
-    /* 1BFFF4 002BFE74 C0088293 */  lbu        $v0, %gp_rel(D_0066BAB0)($gp)
+    /* 1BFFF4 002BFE74 C0088293 */  lbu        $v0, %gp_rel(m_loadingPriority__9CRenderer)($gp)
     /* 1BFFF8 002BFE78 1D004014 */  bnez       $v0, .L002BFEF0
     /* 1BFFFC 002BFE7C 4842023C */   lui       $v0, (0x42480000 >> 16)
     /* 1C0000 002BFE80 00008244 */  mtc1       $v0, $f0
@@ -149,7 +149,7 @@ glabel func_002BFDC0
     /* 1C0124 002BFFA4 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 1C0128 002BFFA8 C0350B0C */  jal        func_002CD700
     /* 1C012C 002BFFAC 4000A427 */   addiu     $a0, $sp, 0x40
-    /* 1C0130 002BFFB0 7C000B0C */  jal        func_002C01F0
+    /* 1C0130 002BFFB0 7C000B0C */  jal        IsVeryBusy__10CStreamingFv
     /* 1C0134 002BFFB4 00000000 */   nop
     /* 1C0138 002BFFB8 0F004014 */  bnez       $v0, .L002BFFF8
     /* 1C013C 002BFFBC 00000000 */   nop

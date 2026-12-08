@@ -125,7 +125,7 @@ glabel func_003A1140
     /* 2A1464 003A12E4 09F82003 */  jalr       $t9
     /* 2A1468 003A12E8 7800A627 */   addiu     $a2, $sp, 0x78
     /* 2A146C 003A12EC 380034C6 */  lwc1       $f20, 0x38($s1)
-    /* 2A1470 003A12F0 A4F20F0C */  jal        func_003FCA90
+    /* 2A1470 003A12F0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2A1474 003A12F4 2C000424 */   addiu     $a0, $zero, 0x2C
     /* 2A1478 003A12F8 09004010 */  beqz       $v0, .L003A1320
     /* 2A147C 003A12FC 00000000 */   nop
@@ -135,7 +135,7 @@ glabel func_003A1140
     /* 2A148C 003A130C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2A1490 003A1310 2D282002 */  daddu      $a1, $s1, $zero
     /* 2A1494 003A1314 6000A627 */  addiu      $a2, $sp, 0x60
-    /* 2A1498 003A1318 FC68110C */  jal        func_0045A3F0
+    /* 2A1498 003A1318 FC68110C */  jal        __ct__25CTaskComplexGoToAttractorFP13CPedAttractorRC7CVectorffii
     /* 2A149C 003A131C 04000824 */   addiu     $t0, $zero, 0x4
   .L003A1320:
     /* 2A14A0 003A1320 2D284002 */  daddu      $a1, $s2, $zero
@@ -167,11 +167,11 @@ glabel func_003A1140
     /* 2A1504 003A1384 07000324 */  addiu      $v1, $zero, 0x7
     /* 2A1508 003A1388 0D004314 */  bne        $v0, $v1, .L003A13C0
     /* 2A150C 003A138C 24000424 */   addiu     $a0, $zero, 0x24
-    /* 2A1510 003A1390 A4F20F0C */  jal        func_003FCA90
+    /* 2A1510 003A1390 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2A1514 003A1394 00000000 */   nop
     /* 2A1518 003A1398 03004010 */  beqz       $v0, .L003A13A8
     /* 2A151C 003A139C 2D204000 */   daddu     $a0, $v0, $zero
-    /* 2A1520 003A13A0 E87E100C */  jal        func_0041FBA0
+    /* 2A1520 003A13A0 E87E100C */  jal        __ct__30CTaskComplexUsePairedAttractorFP13CPedAttractor
     /* 2A1524 003A13A4 2D282002 */   daddu     $a1, $s1, $zero
   .L003A13A8:
     /* 2A1528 003A13A8 5C00A58F */  lw         $a1, 0x5C($sp)
@@ -181,7 +181,7 @@ glabel func_003A1140
     /* 2A1538 003A13B8 1F000010 */  b          .L003A1438
     /* 2A153C 003A13BC 00000000 */   nop
   .L003A13C0:
-    /* 2A1540 003A13C0 A4F20F0C */  jal        func_003FCA90
+    /* 2A1540 003A13C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2A1544 003A13C4 10000424 */   addiu     $a0, $zero, 0x10
     /* 2A1548 003A13C8 03004010 */  beqz       $v0, .L003A13D8
     /* 2A154C 003A13CC 2D204000 */   daddu     $a0, $v0, $zero
@@ -195,17 +195,17 @@ glabel func_003A1140
     /* 2A1568 003A13E8 13000010 */  b          .L003A1438
     /* 2A156C 003A13EC 00000000 */   nop
   .L003A13F0:
-    /* 2A1570 003A13F0 A4F20F0C */  jal        func_003FCA90
+    /* 2A1570 003A13F0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2A1574 003A13F4 14000424 */   addiu     $a0, $zero, 0x14
     /* 2A1578 003A13F8 2D804000 */  daddu      $s0, $v0, $zero
     /* 2A157C 003A13FC 0A000012 */  beqz       $s0, .L003A1428
     /* 2A1580 003A1400 00000000 */   nop
     /* 2A1584 003A1404 5C00A58F */  lw         $a1, 0x5C($sp)
-    /* 2A1588 003A1408 20850E0C */  jal        func_003A1480
+    /* 2A1588 003A1408 20850E0C */  jal        GetQueueSlot__13CPedAttractorCFPC4CPed
     /* 2A158C 003A140C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2A1590 003A1410 2D200002 */  daddu      $a0, $s0, $zero
     /* 2A1594 003A1414 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2A1598 003A1418 4479100C */  jal        func_0041E510
+    /* 2A1598 003A1418 4479100C */  jal        __ct__27CTaskComplexWaitAtAttractorFP13CPedAttractori
     /* 2A159C 003A141C 2D304000 */   daddu     $a2, $v0, $zero
     /* 2A15A0 003A1420 2D804000 */  daddu      $s0, $v0, $zero
     /* 2A15A4 003A1424 00000000 */  nop

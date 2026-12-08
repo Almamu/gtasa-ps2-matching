@@ -351,7 +351,7 @@ glabel func_002A70E0
     /* 1A771C 002A759C 00000000 */  nop
   .L002A75A0:
     /* 1A7720 002A75A0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1A7724 002A75A4 F49F0A0C */  jal        func_002A7FD0
+    /* 1A7724 002A75A4 F49F0A0C */  jal        GetNextSpace__5CFontFPc
     /* 1A7728 002A75A8 C0BD1446 */   add.s     $f23, $f23, $f20
     /* 1A772C 002A75AC 00004390 */  lbu        $v1, 0x0($v0)
     /* 1A7730 002A75B0 1F006014 */  bnez       $v1, .L002A7630

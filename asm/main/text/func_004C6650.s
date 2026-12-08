@@ -26,7 +26,7 @@ glabel func_004C6650
     /* 3C6804 004C6684 07004014 */  bnez       $v0, .L004C66A4
     /* 3C6808 004C6688 2D98A000 */   daddu     $s3, $a1, $zero
     /* 3C680C 004C668C B404628E */  lw         $v0, 0x4B4($s3)
-    /* 3C6810 004C6690 68BA0F0C */  jal        func_003EE9A0
+    /* 3C6810 004C6690 68BA0F0C */  jal        GetCurrentEventType__13CEventHandlerCFv
     /* 3C6814 004C6694 34004424 */   addiu     $a0, $v0, 0x34
     /* 3C6818 004C6698 5D000324 */  addiu      $v1, $zero, 0x5D
     /* 3C681C 004C669C 03004314 */  bne        $v0, $v1, .L004C66AC
@@ -107,7 +107,7 @@ glabel func_004C6650
     /* 3C6934 004C67B4 0000A0AE */  sw         $zero, 0x0($s5)
     /* 3C6938 004C67B8 0000C2AE */  sw         $v0, 0x0($s6)
     /* 3C693C 004C67BC 1400658E */  lw         $a1, 0x14($s3)
-    /* 3C6940 004C67C0 C440040C */  jal        func_00110310
+    /* 3C6940 004C67C0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3C6944 004C67C4 9000A627 */   addiu     $a2, $sp, 0x90
     /* 3C6948 004C67C8 8000A1C7 */  lwc1       $f1, 0x80($sp)
     /* 3C694C 004C67CC 8400A0C7 */  lwc1       $f0, 0x84($sp)

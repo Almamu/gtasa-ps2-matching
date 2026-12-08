@@ -111,7 +111,7 @@ glabel LoadIpls__9CIplStoreF7CVectorb
     /* 3DCC38 004DCAB8 02000324 */  addiu      $v1, $zero, 0x2
     /* 3DCC3C 004DCABC 2E008314 */  bne        $a0, $v1, .L004DCB78
     /* 3DCC40 004DCAC0 00000000 */   nop
-    /* 3DCC44 004DCAC4 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* 3DCC44 004DCAC4 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 3DCC48 004DCAC8 ECFE070C */  jal        func_001FFBB0
     /* 3DCC4C 004DCACC 0400A58C */   lw        $a1, 0x4($a1)
     /* 3DCC50 004DCAD0 0B004010 */  beqz       $v0, .L004DCB00
@@ -231,7 +231,7 @@ glabel LoadIpls__9CIplStoreF7CVectorb
     /* 3DCDE8 004DCC68 2D000392 */  lbu        $v1, 0x2D($s0)
     /* 3DCDEC 004DCC6C 08006010 */  beqz       $v1, .L004DCC90
     /* 3DCDF0 004DCC70 014A2426 */   addiu     $a0, $s1, 0x4A01
-    /* 3DCDF4 004DCC74 4C060B0C */  jal        func_002C1930
+    /* 3DCDF4 004DCC74 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 3DCDF8 004DCC78 00000000 */   nop
     /* 3DCDFC 004DCC7C 30000392 */  lbu        $v1, 0x30($s0)
     /* 3DCE00 004DCC80 03006010 */  beqz       $v1, .L004DCC90

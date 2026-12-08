@@ -31,7 +31,7 @@ glabel func_002108B0
     /* 110A78 002108F8 0700A614 */  bne        $a1, $a2, .L00210918
     /* 110A7C 002108FC 02000324 */   addiu     $v1, $zero, 0x2
     /* 110A80 00210900 2001A527 */  addiu      $a1, $sp, 0x120
-    /* 110A84 00210904 AC77060C */  jal        func_0019DEB0
+    /* 110A84 00210904 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 110A88 00210908 01000724 */   addiu     $a3, $zero, 0x1
     /* 110A8C 0021090C 17000010 */  b          .L0021096C
     /* 110A90 00210910 0A004292 */   lbu       $v0, 0xA($s2)
@@ -114,7 +114,7 @@ glabel func_002108B0
     /* 110BA8 00210A28 1400628E */  lw         $v0, 0x14($s3)
     /* 110BAC 00210A2C 06004014 */  bnez       $v0, .L00210A48
     /* 110BB0 00210A30 00000000 */   nop
-    /* 110BB4 00210A34 6080090C */  jal        func_00260180
+    /* 110BB4 00210A34 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 110BB8 00210A38 2D206002 */   daddu     $a0, $s3, $zero
     /* 110BBC 00210A3C 1400658E */  lw         $a1, 0x14($s3)
     /* 110BC0 00210A40 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -199,7 +199,7 @@ glabel func_002108B0
     /* 110CF0 00210B70 1400028E */  lw         $v0, 0x14($s0)
     /* 110CF4 00210B74 06004014 */  bnez       $v0, .L00210B90
     /* 110CF8 00210B78 00000000 */   nop
-    /* 110CFC 00210B7C 6080090C */  jal        func_00260180
+    /* 110CFC 00210B7C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 110D00 00210B80 2D200002 */   daddu     $a0, $s0, $zero
     /* 110D04 00210B84 1400058E */  lw         $a1, 0x14($s0)
     /* 110D08 00210B88 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -395,13 +395,13 @@ glabel func_002108B0
     /* 110FD4 00210E54 BC0140E6 */   swc1      $f0, 0x1BC($s2)
   .L00210E58:
     /* 110FD8 00210E58 9C0158E6 */  swc1       $f24, 0x19C($s2)
-    /* 110FDC 00210E5C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 110FDC 00210E5C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 110FE0 00210E60 A00157E6 */  swc1       $f23, 0x1A0($s2)
     /* 110FE4 00210E64 F000A527 */  addiu      $a1, $sp, 0xF0
     /* 110FE8 00210E68 A40156E6 */  swc1       $f22, 0x1A4($s2)
     /* 110FEC 00210E6C 9C014726 */  addiu      $a3, $s2, 0x19C
     /* 110FF0 00210E70 9C0142C6 */  lwc1       $f2, 0x19C($s2)
-    /* 110FF4 00210E74 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 110FF4 00210E74 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 110FF8 00210E78 A00141C6 */  lwc1       $f1, 0x1A0($s2)
     /* 110FFC 00210E7C A40140C6 */  lwc1       $f0, 0x1A4($s2)
     /* 111000 00210E80 0000A2E4 */  swc1       $f2, 0x0($a1)

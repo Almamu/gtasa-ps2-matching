@@ -14,7 +14,7 @@ glabel func_0043F380
     /* 33F504 0043F384 1000BFFF */  sd         $ra, 0x10($sp)
     /* 33F508 0043F388 0000B07F */  sq         $s0, 0x0($sp)
     /* 33F50C 0043F38C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 33F510 0043F390 A4F20F0C */  jal        func_003FCA90
+    /* 33F510 0043F390 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 33F514 0043F394 24000424 */   addiu     $a0, $zero, 0x24
     /* 33F518 0043F398 07004010 */  beqz       $v0, .L0043F3B8
     /* 33F51C 0043F39C 00000000 */   nop
@@ -22,7 +22,7 @@ glabel func_0043F380
     /* 33F524 0043F3A4 1400068E */  lw         $a2, 0x14($s0)
     /* 33F528 0043F3A8 1C00078E */  lw         $a3, 0x1C($s0)
     /* 33F52C 0043F3AC 18000892 */  lbu        $t0, 0x18($s0)
-    /* 33F530 0043F3B0 C0D6100C */  jal        func_00435B00
+    /* 33F530 0043F3B0 C0D6100C */  jal        __ct__33CTaskSimpleCarOpenDoorFromOutsideFP8CVehicleiP28CTaskUtilityLineUpPedWithCarb
     /* 33F534 0043F3B4 2D204000 */   daddu     $a0, $v0, $zero
   .L0043F3B8:
     /* 33F538 0043F3B8 1000BFDF */  ld         $ra, 0x10($sp)

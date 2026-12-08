@@ -19,12 +19,12 @@ glabel func_0028C1F0
     /* 18C388 0028C208 10C44224 */  addiu      $v0, $v0, %lo(D_0065C410)
     /* 18C38C 0028C20C 08000012 */  beqz       $s0, .L0028C230
     /* 18C390 0028C210 000002AE */   sw        $v0, 0x0($s0)
-    /* 18C394 0028C214 6600023C */  lui        $v0, %hi(D_0065C2D0)
-    /* 18C398 0028C218 D0C24224 */  addiu      $v0, $v0, %lo(D_0065C2D0)
+    /* 18C394 0028C214 6600023C */  lui        $v0, %hi(__vt__15CClumpModelInfo)
+    /* 18C398 0028C218 D0C24224 */  addiu      $v0, $v0, %lo(__vt__15CClumpModelInfo)
     /* 18C39C 0028C21C 04000012 */  beqz       $s0, .L0028C230
     /* 18C3A0 0028C220 000002AE */   sw        $v0, 0x0($s0)
-    /* 18C3A4 0028C224 6600023C */  lui        $v0, %hi(D_0065C460)
-    /* 18C3A8 0028C228 60C44224 */  addiu      $v0, $v0, %lo(D_0065C460)
+    /* 18C3A4 0028C224 6600023C */  lui        $v0, %hi(__vt__14CBaseModelInfo)
+    /* 18C3A8 0028C228 60C44224 */  addiu      $v0, $v0, %lo(__vt__14CBaseModelInfo)
     /* 18C3AC 0028C22C 000002AE */  sw         $v0, 0x0($s0)
   .L0028C230:
     /* 18C3B0 0028C230 3C140500 */  dsll32     $v0, $a1, 16

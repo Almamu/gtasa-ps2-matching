@@ -14,9 +14,9 @@ glabel func_0088FFD0
     /* 2654 0088FFD4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 2658 0088FFD8 041B8293 */  lbu        $v0, 0x1B04($gp) /* Failed to symbolize address 0x0066CCF4 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 265C 0088FFDC 18004010 */  beqz       $v0, .L00890040
-    /* 2660 0088FFE0 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 2660 0088FFE0 7000043C */   lui       $a0, %hi(TheCamera)
     /* 2664 0088FFE4 A06B080C */  jal        GetCutSceneFinishTime__7CCameraFv
-    /* 2668 0088FFE8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 2668 0088FFE8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 266C 0088FFEC 04004004 */  bltz       $v0, .L00890000
     /* 2670 0088FFF0 42180200 */   srl       $v1, $v0, 1
     /* 2674 0088FFF4 00008244 */  mtc1       $v0, $f0
@@ -31,9 +31,9 @@ glabel func_0088FFD0
     /* 2694 00890014 40080146 */  add.s      $f1, $f1, $f1
   .L00890018:
     /* 2698 00890018 7A44023C */  lui        $v0, (0x447A0000 >> 16)
-    /* 269C 0089001C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 269C 0089001C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 26A0 00890020 00008244 */  mtc1       $v0, $f0
-    /* 26A4 00890024 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 26A4 00890024 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 26A8 00890028 03080046 */  div.s      $f0, $f1, $f0
     /* 26AC 0089002C 00000000 */  nop
     /* 26B0 00890030 00000000 */  nop

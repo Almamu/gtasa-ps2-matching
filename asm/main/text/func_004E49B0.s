@@ -14,11 +14,11 @@ glabel func_004E49B0
     /* 3E4B34 004E49B4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3E4B38 004E49B8 0000B07F */  sq         $s0, 0x0($sp)
     /* 3E4B3C 004E49BC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3E4B40 004E49C0 A4F20F0C */  jal        func_003FCA90
+    /* 3E4B40 004E49C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E4B44 004E49C4 0C000424 */   addiu     $a0, $zero, 0xC
     /* 3E4B48 004E49C8 03004010 */  beqz       $v0, .L004E49D8
     /* 3E4B4C 004E49CC 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3E4B50 004E49D0 4492130C */  jal        func_004E4910
+    /* 3E4B50 004E49D0 4492130C */  jal        __ct__23CTaskSimpleDoHandSignalFv
     /* 3E4B54 004E49D4 00000000 */   nop
   .L004E49D8:
     /* 3E4B58 004E49D8 08000392 */  lbu        $v1, 0x8($s0)

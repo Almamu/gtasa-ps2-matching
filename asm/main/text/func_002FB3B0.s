@@ -60,16 +60,16 @@ glabel func_002FB3B0
     /* 1FB5E0 002FB460 740A60AE */  sw         $zero, 0xA74($s3)
     /* 1FB5E4 002FB464 00000000 */  nop
   .L002FB468:
-    /* 1FB5E8 002FB468 FCBD150C */  jal        func_0056F7F0
+    /* 1FB5E8 002FB468 FCBD150C */  jal        Terminate__21CAEVehicleAudioEntityFv
     /* 1FB5EC 002FB46C 34016426 */   addiu     $a0, $s3, 0x134
     /* 1FB5F0 002FB470 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1FB5F4 002FB474 F007050C */  jal        func_00141FC0
+    /* 1FB5F4 002FB474 F007050C */  jal        __dt__11CAutomobileFv
     /* 1FB5F8 002FB478 2D280000 */   daddu     $a1, $zero, $zero
     /* 1FB5FC 002FB47C 3C141200 */  dsll32     $v0, $s2, 16
     /* 1FB600 002FB480 3F140200 */  dsra32     $v0, $v0, 16
     /* 1FB604 002FB484 04004018 */  blez       $v0, .L002FB498
     /* 1FB608 002FB488 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1FB60C 002FB48C E49E050C */  jal        func_00167B90
+    /* 1FB60C 002FB48C E49E050C */  jal        __dl__8CVehicleFPv
     /* 1FB610 002FB490 00000000 */   nop
     /* 1FB614 002FB494 00000000 */  nop
   .L002FB498:

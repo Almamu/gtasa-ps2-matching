@@ -24,7 +24,7 @@ glabel func_00895040
     /* 76EC 0089506C 0001B27F */  sq         $s2, 0x100($sp)
     /* 76F0 00895070 F000B17F */  sq         $s1, 0xF0($sp)
     /* 76F4 00895074 E000B07F */  sq         $s0, 0xE0($sp)
-    /* 76F8 00895078 84CC080C */  jal        func_00233210
+    /* 76F8 00895078 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 76FC 0089507C 2D800000 */   daddu     $s0, $zero, $zero
     /* 7700 00895080 2DA84000 */  daddu      $s5, $v0, $zero
     /* 7704 00895084 4002A527 */  addiu      $a1, $sp, 0x240
@@ -357,7 +357,7 @@ glabel func_00895040
     /* 7BC8 00895548 D9FE4014 */  bnez       $v0, .L008950B0
     /* 7BCC 0089554C 00000000 */   nop
   .L00895550:
-    /* 7BD0 00895550 DCCC080C */  jal        func_00233370
+    /* 7BD0 00895550 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 7BD4 00895554 2D20A002 */   daddu     $a0, $s5, $zero
     /* 7BD8 00895558 7001BFDF */  ld         $ra, 0x170($sp)
     /* 7BDC 0089555C 6001BE7B */  lq         $fp, 0x160($sp)

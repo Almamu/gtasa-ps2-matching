@@ -32,7 +32,7 @@ glabel func_00415C50
     /* 315E14 00415C94 05004014 */  bnez       $v0, .L00415CAC
     /* 315E18 00415C98 2D202002 */   daddu     $a0, $s1, $zero
     /* 315E1C 00415C9C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 315E20 00415CA0 F87D060C */  jal        func_0019F7E0
+    /* 315E20 00415CA0 F87D060C */  jal        SetPedState__4CPedF9ePedState
     /* 315E24 00415CA4 38000524 */   addiu     $a1, $zero, 0x38
     /* 315E28 00415CA8 2D202002 */  daddu      $a0, $s1, $zero
   .L00415CAC:

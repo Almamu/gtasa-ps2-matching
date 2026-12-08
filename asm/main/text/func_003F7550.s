@@ -17,7 +17,7 @@ glabel func_003F7550
     /* 2F76E0 003F7560 0C00B08C */  lw         $s0, 0xC($a1)
     /* 2F76E4 003F7564 14000012 */  beqz       $s0, .L003F75B8
     /* 2F76E8 003F7568 2D888000 */   daddu     $s1, $a0, $zero
-    /* 2F76EC 003F756C A4F20F0C */  jal        func_003FCA90
+    /* 2F76EC 003F756C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F76F0 003F7570 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 2F76F4 003F7574 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F76F8 003F7578 0E008010 */  beqz       $a0, .L003F75B4
@@ -32,7 +32,7 @@ glabel func_003F7550
     /* 2F771C 003F759C 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
     /* 2F7720 003F75A0 6500013C */  lui        $at, %hi(D_00650A70)
     /* 2F7724 003F75A4 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
-    /* 2F7728 003F75A8 14F90E0C */  jal        func_003BE450
+    /* 2F7728 003F75A8 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 2F772C 003F75AC 2D480001 */   daddu     $t1, $t0, $zero
     /* 2F7730 003F75B0 2D204000 */  daddu      $a0, $v0, $zero
   .L003F75B4:

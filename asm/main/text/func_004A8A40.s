@@ -136,7 +136,7 @@ glabel func_004A8A40
     /* 3A8D98 004A8C18 00000000 */  nop
     /* 3A8D9C 004A8C1C 20008046 */  cvt.s.w    $f0, $f0
     /* 3A8DA0 004A8C20 02180046 */  mul.s      $f0, $f3, $f0
-    /* 3A8DA4 004A8C24 44E40C0C */  jal        func_00339110
+    /* 3A8DA4 004A8C24 44E40C0C */  jal        RwV3dTransformPoints
     /* 3A8DA8 004A8C28 0000A0E6 */   swc1      $f0, 0x0($s5)
     /* 3A8DAC 004A8C2C D240150C */  jal        rand
     /* 3A8DB0 004A8C30 00000000 */   nop

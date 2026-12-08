@@ -86,7 +86,7 @@ glabel func_00890620
     /* 2DAC 0089072C 21104300 */  addu       $v0, $v0, $v1
     /* 2DB0 00890730 0000448C */  lw         $a0, 0x0($v0)
   .L00890734:
-    /* 2DB4 00890734 0042040C */  jal        func_00110800
+    /* 2DB4 00890734 0042040C */  jal        GetFirstTexture__FP15RwTexDictionary
     /* 2DB8 00890738 00000000 */   nop
     /* 2DBC 0089073C 06000012 */  beqz       $s0, .L00890758
     /* 2DC0 00890740 2D284000 */   daddu     $a1, $v0, $zero
@@ -101,7 +101,7 @@ glabel func_00890620
     /* 2DE0 00890760 2D804000 */  daddu      $s0, $v0, $zero
     /* 2DE4 00890764 00000000 */  nop
   .L00890768:
-    /* 2DE8 00890768 4C060B0C */  jal        func_002C1930
+    /* 2DE8 00890768 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 2DEC 0089076C E83A8426 */   addiu     $a0, $s4, 0x3AE8
     /* 2DF0 00890770 27000010 */  b          .L00890810
     /* 2DF4 00890774 00000000 */   nop

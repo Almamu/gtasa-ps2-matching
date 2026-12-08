@@ -11,7 +11,7 @@ nonmatching func_0044E770, 0xC
 
 glabel func_0044E770
     /* 34E8F0 0044E770 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 34E8F4 0044E774 943A1108 */  j          func_0044EA50
+    /* 34E8F4 0044E774 943A1108 */  j          CreateSubTask__23CTaskComplexUseSwatRopeCFiP4CPed
     /* 34E8F8 0044E778 A7010524 */   addiu     $a1, $zero, 0x1A7
 endlabel func_0044E770
     /* 34E8FC 0044E77C 00000000 */  nop

@@ -17,8 +17,8 @@ glabel func_001B0D20
     /* B0EB0 001B0D30 2D888000 */  daddu      $s1, $a0, $zero
     /* B0EB4 001B0D34 7C002012 */  beqz       $s1, .L001B0F28
     /* B0EB8 001B0D38 2D80A000 */   daddu     $s0, $a1, $zero
-    /* B0EBC 001B0D3C 6600023C */  lui        $v0, %hi(D_0065BF80)
-    /* B0EC0 001B0D40 80BF4224 */  addiu      $v0, $v0, %lo(D_0065BF80)
+    /* B0EBC 001B0D3C 6600023C */  lui        $v0, %hi(__vt__7CObject)
+    /* B0EC0 001B0D40 80BF4224 */  addiu      $v0, $v0, %lo(__vt__7CObject)
     /* B0EC4 001B0D44 000022AE */  sw         $v0, 0x0($s1)
     /* B0EC8 001B0D48 3E012292 */  lbu        $v0, 0x13E($s1)
     /* B0ECC 001B0D4C BC160200 */  dsll32     $v0, $v0, 26
@@ -33,7 +33,7 @@ glabel func_001B0D20
     /* B0EF0 001B0D70 80180300 */  sll        $v1, $v1, 2
     /* B0EF4 001B0D74 21104300 */  addu       $v0, $v0, $v1
     /* B0EF8 001B0D78 00004284 */  lh         $v0, 0x0($v0)
-    /* B0EFC 001B0D7C EC1D0B0C */  jal        func_002C77B0
+    /* B0EFC 001B0D7C EC1D0B0C */  jal        SetMissionDoesntRequireModel__10CStreamingFi
     /* B0F00 001B0D80 D04D4424 */   addiu     $a0, $v0, 0x4DD0
     /* B0F04 001B0D84 3E012592 */  lbu        $a1, 0x13E($s1)
     /* B0F08 001B0D88 03000230 */  andi       $v0, $zero, 0x3
@@ -99,7 +99,7 @@ glabel func_001B0D20
     /* B0FE8 001B0E68 600382A7 */  sh         $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* B0FEC 001B0E6C 00000000 */  nop
   .L001B0E70:
-    /* B0FF0 001B0E70 40D7060C */  jal        func_001B5D00
+    /* B0FF0 001B0E70 40D7060C */  jal        RemoveFromControlCodeList__7CObjectFv
     /* B0FF4 001B0E74 2D202002 */   daddu     $a0, $s1, $zero
     /* B0FF8 001B0E78 40C58397 */  lhu        $v1, %gp_rel(D_00667730)($gp)
     /* B0FFC 001B0E7C 22002286 */  lh         $v0, 0x22($s1)
@@ -128,7 +128,7 @@ glabel func_001B0D20
     /* B1054 001B0ED4 81130046 */  sub.s      $f14, $f2, $f0
     /* B1058 001B0ED8 C0030246 */  add.s      $f15, $f0, $f2
     /* B105C 001B0EDC 010B0046 */  sub.s      $f12, $f1, $f0
-    /* B1060 001B0EE0 F0AF070C */  jal        func_001EBFC0
+    /* B1060 001B0EE0 F0AF070C */  jal        SetLinksBridgeLights__9CPathFindFffffb
     /* B1064 001B0EE4 40030146 */   add.s     $f13, $f0, $f1
   .L001B0EE8:
     /* B1068 001B0EE8 6001248E */  lw         $a0, 0x160($s1)

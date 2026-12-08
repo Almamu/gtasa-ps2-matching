@@ -27,7 +27,7 @@ glabel func_00304F70
     /* 205128 00304FA8 2D904000 */  daddu      $s2, $v0, $zero
     /* 20512C 00304FAC C804028E */  lw         $v0, 0x4C8($s0)
     /* 205130 00304FB0 1400458C */  lw         $a1, 0x14($v0)
-    /* 205134 00304FB4 86790E0C */  jal        func_0039E618
+    /* 205134 00304FB4 86790E0C */  jal        RpHAnimIDGetIndex
     /* 205138 00304FB8 2D204002 */   daddu     $a0, $s2, $zero
     /* 20513C 00304FBC 2D204002 */  daddu      $a0, $s2, $zero
     /* 205140 00304FC0 84790E0C */  jal        func_0039E610
@@ -36,7 +36,7 @@ glabel func_00304F70
     /* 20514C 00304FCC 5000A427 */  addiu      $a0, $sp, 0x50
     /* 205150 00304FD0 21384300 */  addu       $a3, $v0, $v1
     /* 205154 00304FD4 2D288000 */  daddu      $a1, $a0, $zero
-    /* 205158 00304FD8 44E40C0C */  jal        func_00339110
+    /* 205158 00304FD8 44E40C0C */  jal        RwV3dTransformPoints
     /* 20515C 00304FDC 01000624 */   addiu     $a2, $zero, 0x1
     /* 205160 00304FE0 1400028E */  lw         $v0, 0x14($s0)
     /* 205164 00304FE4 03004010 */  beqz       $v0, .L00304FF4

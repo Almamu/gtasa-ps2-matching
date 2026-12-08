@@ -72,17 +72,17 @@ glabel func_001F57C0
     /* F5A28 001F58A8 6A00043C */  lui        $a0, %hi(ThePaths)
     /* F5A2C 001F58AC E4AA070C */  jal        TidyUpNodeSwitchesAfterMission__9CPathFindFv
     /* F5A30 001F58B0 80628424 */   addiu     $a0, $a0, %lo(ThePaths)
-    /* F5A34 001F58B4 70C7070C */  jal        func_001F1DC0
+    /* F5A34 001F58B4 70C7070C */  jal        RemoveAllRecordingsThatArentUsed__17CVehicleRecordingFv
     /* F5A38 001F58B8 00000000 */   nop
-    /* F5A3C 001F58BC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* F5A3C 001F58BC 7000043C */  lui        $a0, %hi(TheCamera)
     /* F5A40 001F58C0 4082080C */  jal        func_00220900
-    /* F5A44 001F58C4 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* F5A44 001F58C4 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* F5A48 001F58C8 7000013C */  lui        $at, %hi(D_006FE675)
-    /* F5A4C 001F58CC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* F5A4C 001F58CC 7000043C */  lui        $a0, %hi(TheCamera)
     /* F5A50 001F58D0 75E620A0 */  sb         $zero, %lo(D_006FE675)($at)
     /* F5A54 001F58D4 32000224 */  addiu      $v0, $zero, 0x32
     /* F5A58 001F58D8 7000013C */  lui        $at, %hi(D_006FE676)
-    /* F5A5C 001F58DC 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* F5A5C 001F58DC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* F5A60 001F58E0 76E622A4 */  sh         $v0, %lo(D_006FE676)($at)
     /* F5A64 001F58E4 31000224 */  addiu      $v0, $zero, 0x31
     /* F5A68 001F58E8 7000013C */  lui        $at, %hi(D_006FE678)
@@ -96,10 +96,10 @@ glabel func_001F57C0
     /* F5A88 001F5908 7000013C */  lui        $at, %hi(D_006FF32C)
     /* F5A8C 001F590C D09A080C */  jal        func_00226B40
     /* F5A90 001F5910 2CF320A0 */   sb        $zero, %lo(D_006FF32C)($at)
-    /* F5A94 001F5914 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* F5A94 001F5914 7000043C */  lui        $a0, %hi(TheCamera)
     /* F5A98 001F5918 2D280000 */  daddu      $a1, $zero, $zero
     /* F5A9C 001F591C 9899080C */  jal        func_00226660
-    /* F5AA0 001F5920 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* F5AA0 001F5920 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* F5AA4 001F5924 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* F5AA8 001F5928 100580A3 */  sb         $zero, %gp_rel(D_0066B700)($gp)
     /* F5AAC 001F592C 74A382AF */  sw         $v0, %gp_rel(gCurDistForCam)($gp)
@@ -187,7 +187,7 @@ glabel func_001F57C0
     /* F5BE8 001F5A68 A83F120C */  jal        SetDefaultTaskAllocatorType__21CPedGroupIntelligenceFi
     /* F5BEC 001F5A6C 2D202002 */   daddu     $a0, $s1, $zero
     /* F5BF0 001F5A70 2D202002 */  daddu      $a0, $s1, $zero
-    /* F5BF4 001F5A74 383F120C */  jal        func_0048FCE0
+    /* F5BF4 001F5A74 383F120C */  jal        SetGroupDecisionMakerType__21CPedGroupIntelligenceFi
     /* F5BF8 001F5A78 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* F5BFC 001F5A7C 6500013C */  lui        $at, %hi(D_00651490)
     /* F5C00 001F5A80 FEFF0224 */  addiu      $v0, $zero, -0x2
@@ -203,14 +203,14 @@ glabel func_001F57C0
     /* F5C28 001F5AA8 25104300 */  or         $v0, $v0, $v1
     /* F5C2C 001F5AAC 3500C2A0 */  sb         $v0, 0x35($a2)
     /* F5C30 001F5AB0 D096248C */  lw         $a0, %lo(D_007096D0)($at)
-    /* F5C34 001F5AB4 4C9A060C */  jal        func_001A6930
+    /* F5C34 001F5AB4 4C9A060C */  jal        ForceGroupToAlwaysFollow__10CPlayerPedFb
     /* F5C38 001F5AB8 2D280000 */   daddu     $a1, $zero, $zero
     /* F5C3C 001F5ABC 7100013C */  lui        $at, %hi(D_007096D0)
     /* F5C40 001F5AC0 D096248C */  lw         $a0, %lo(D_007096D0)($at)
-    /* F5C44 001F5AC4 689A060C */  jal        func_001A69A0
+    /* F5C44 001F5AC4 689A060C */  jal        ForceGroupToNeverFollow__10CPlayerPedFb
     /* F5C48 001F5AC8 2D280000 */   daddu     $a1, $zero, $zero
     /* F5C4C 001F5ACC 7100013C */  lui        $at, %hi(D_007096D0)
-    /* F5C50 001F5AD0 289E060C */  jal        func_001A78A0
+    /* F5C50 001F5AD0 289E060C */  jal        MakePlayerGroupReappear__10CPlayerPedFv
     /* F5C54 001F5AD4 D096248C */   lw        $a0, %lo(D_007096D0)($at)
     /* F5C58 001F5AD8 7100013C */  lui        $at, %hi(D_007096D0)
     /* F5C5C 001F5ADC 63000524 */  addiu      $a1, $zero, 0x63
@@ -282,12 +282,12 @@ glabel func_001F57C0
     /* F5D64 001F5BE4 04004314 */  bne        $v0, $v1, .L001F5BF8
     /* F5D68 001F5BE8 00000000 */   nop
     /* F5D6C 001F5BEC 0000058E */  lw         $a1, 0x0($s0)
-    /* F5D70 001F5BF0 F08A100C */  jal        func_00422BC0
+    /* F5D70 001F5BF0 F08A100C */  jal        Stop__26CTaskComplexUseMobilePhoneFP4CPed
     /* F5D74 001F5BF4 2D202002 */   daddu     $a0, $s1, $zero
   .L001F5BF8:
     /* F5D78 001F5BF8 01000424 */  addiu      $a0, $zero, 0x1
     /* F5D7C 001F5BFC 180280A3 */  sb         $zero, %gp_rel(D_0066B408)($gp)
-    /* F5D80 001F5C00 30890A0C */  jal        func_002A24C0
+    /* F5D80 001F5C00 30890A0C */  jal        ClearSkip__10CGameLogicFb
     /* F5D84 001F5C04 1C0280A3 */   sb        $zero, %gp_rel(D_0066B40C)($gp)
     /* F5D88 001F5C08 B40A8393 */  lbu        $v1, %gp_rel(D_0066BCA4)($gp)
     /* F5D8C 001F5C0C 02000224 */  addiu      $v0, $zero, 0x2
@@ -345,9 +345,9 @@ glabel func_001F57C0
     /* F5E58 001F5CD8 21104300 */  addu       $v0, $v0, $v1
     /* F5E5C 001F5CDC 0000428C */  lw         $v0, 0x0($v0)
     /* F5E60 001F5CE0 03004014 */  bnez       $v0, .L001F5CF0
-    /* F5E64 001F5CE4 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* F5E64 001F5CE4 7000043C */   lui       $a0, %hi(TheCamera)
     /* F5E68 001F5CE8 CC7F080C */  jal        func_0021FF30
-    /* F5E6C 001F5CEC 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* F5E6C 001F5CEC 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
   .L001F5CF0:
     /* F5E70 001F5CF0 0000028E */  lw         $v0, 0x0($s0)
     /* F5E74 001F5CF4 B804428C */  lw         $v0, 0x4B8($v0)
@@ -415,7 +415,7 @@ glabel func_001F57C0
   jlabel .L001F5DD8
     /* F5F58 001F5DD8 0400458E */  lw         $a1, 0x4($s2)
     /* F5F5C 001F5DDC ECFE070C */  jal        func_001FFBB0
-    /* F5F60 001F5DE0 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* F5F60 001F5DE0 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* F5F64 001F5DE4 74004010 */  beqz       $v0, .L001F5FB8
     /* F5F68 001F5DE8 2D204000 */   daddu     $a0, $v0, $zero
     /* F5F6C 001F5DEC 0C2D0C0C */  jal        func_0030B430
@@ -429,7 +429,7 @@ glabel func_001F57C0
     /* F5F88 001F5E08 3408848F */   lw        $a0, %gp_rel(D_0066BA24)($gp)
     /* F5F8C 001F5E0C 6A004010 */  beqz       $v0, .L001F5FB8
     /* F5F90 001F5E10 2D204000 */   daddu     $a0, $v0, $zero
-    /* F5F94 001F5E14 402E0C0C */  jal        func_0030B900
+    /* F5F94 001F5E14 402E0C0C */  jal        CleanUpThisObject__11CTheScriptsFP7CObject
     /* F5F98 001F5E18 00000000 */   nop
     /* F5F9C 001F5E1C 66000010 */  b          .L001F5FB8
     /* F5FA0 001F5E20 00000000 */   nop

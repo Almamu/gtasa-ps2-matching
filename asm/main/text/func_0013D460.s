@@ -103,12 +103,12 @@ glabel func_0013D460
     /* 3D73C 0013D5BC 81180246 */  sub.s      $f2, $f3, $f2
     /* 3D740 0013D5C0 01080046 */  sub.s      $f0, $f1, $f0
     /* 3D744 0013D5C4 F400A2E7 */  swc1       $f2, 0xF4($sp)
-    /* 3D748 0013D5C8 1861060C */  jal        func_00198460
+    /* 3D748 0013D5C8 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 3D74C 0013D5CC F000A0E7 */   swc1      $f0, 0xF0($sp)
     /* 3D750 0013D5D0 1800048E */  lw         $a0, 0x18($s0)
     /* 3D754 0013D5D4 2DA04000 */  daddu      $s4, $v0, $zero
     /* 3D758 0013D5D8 1C008626 */  addiu      $a2, $s4, 0x1C
-    /* 3D75C 0013D5DC E41E040C */  jal        func_00107B90
+    /* 3D75C 0013D5DC E41E040C */  jal        AddAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationId
     /* 3D760 0013D5E0 2D280000 */   daddu     $a1, $zero, $zero
     /* 3D764 0013D5E4 140040AC */  sw         $zero, 0x14($v0)
     /* 3D768 0013D5E8 0041033C */  lui        $v1, (0x41000000 >> 16)
@@ -118,7 +118,7 @@ glabel func_0013D460
     /* 3D778 0013D5F8 2D382002 */  daddu      $a3, $s1, $zero
     /* 3D77C 0013D5FC 2D488002 */  daddu      $t1, $s4, $zero
     /* 3D780 0013D600 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3D784 0013D604 90D9040C */  jal        func_00136640
+    /* 3D784 0013D604 90D9040C */  jal        GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTypesi
     /* 3D788 0013D608 34000624 */   addiu     $a2, $zero, 0x34
     /* 3D78C 0013D60C 0E000010 */  b          .L0013D648
     /* 3D790 0013D610 080045C6 */   lwc1      $f5, 0x8($s2)

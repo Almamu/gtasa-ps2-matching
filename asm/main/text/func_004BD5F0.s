@@ -14,7 +14,7 @@ glabel func_004BD5F0
     /* 3BD774 004BD5F4 2D188000 */  daddu      $v1, $a0, $zero
     /* 3BD778 004BD5F8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 3BD77C 004BD5FC 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 3BD780 004BD600 0814828F */  lw         $v0, %gp_rel(D_0066C5F8)($gp)
+    /* 3BD780 004BD600 0814828F */  lw         $v0, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
     /* 3BD784 004BD604 280041C4 */  lwc1       $f1, 0x28($v0)
     /* 3BD788 004BD608 240042C4 */  lwc1       $f2, 0x24($v0)
     /* 3BD78C 004BD60C 200040C4 */  lwc1       $f0, 0x20($v0)

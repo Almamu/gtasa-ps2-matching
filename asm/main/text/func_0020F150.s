@@ -32,7 +32,7 @@ glabel func_0020F150
     /* 10F31C 0020F19C 00000000 */  nop
     /* 10F320 0020F1A0 06004014 */  bnez       $v0, .L0020F1BC
     /* 10F324 0020F1A4 00000000 */   nop
-    /* 10F328 0020F1A8 6080090C */  jal        func_00260180
+    /* 10F328 0020F1A8 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 10F32C 0020F1AC 2D202002 */   daddu     $a0, $s1, $zero
     /* 10F330 0020F1B0 1400258E */  lw         $a1, 0x14($s1)
     /* 10F334 0020F1B4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -41,7 +41,7 @@ glabel func_0020F150
     /* 10F33C 0020F1BC 1400258E */  lw         $a1, 0x14($s1)
     /* 10F340 0020F1C0 7000063C */  lui        $a2, %hi(D_006FEF68)
     /* 10F344 0020F1C4 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 10F348 0020F1C8 3440040C */  jal        func_001100D0
+    /* 10F348 0020F1C8 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 10F34C 0020F1CC 68EFC624 */   addiu     $a2, $a2, %lo(D_006FEF68)
     /* 10F350 0020F1D0 C000A0C7 */  lwc1       $f0, 0xC0($sp)
     /* 10F354 0020F1D4 7000013C */  lui        $at, %hi(D_006FEF8C)
@@ -91,7 +91,7 @@ glabel func_0020F150
     /* 10F3FC 0020F27C 1400228E */  lw         $v0, 0x14($s1)
     /* 10F400 0020F280 06004014 */  bnez       $v0, .L0020F29C
     /* 10F404 0020F284 2D202002 */   daddu     $a0, $s1, $zero
-    /* 10F408 0020F288 6080090C */  jal        func_00260180
+    /* 10F408 0020F288 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 10F40C 0020F28C 00000000 */   nop
     /* 10F410 0020F290 1400258E */  lw         $a1, 0x14($s1)
     /* 10F414 0020F294 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -100,7 +100,7 @@ glabel func_0020F150
     /* 10F41C 0020F29C 1400258E */  lw         $a1, 0x14($s1)
     /* 10F420 0020F2A0 7000063C */  lui        $a2, %hi(D_006FEF74)
     /* 10F424 0020F2A4 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 10F428 0020F2A8 3440040C */  jal        func_001100D0
+    /* 10F428 0020F2A8 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 10F42C 0020F2AC 74EFC624 */   addiu     $a2, $a2, %lo(D_006FEF74)
     /* 10F430 0020F2B0 B000A0C7 */  lwc1       $f0, 0xB0($sp)
     /* 10F434 0020F2B4 7000013C */  lui        $at, %hi(D_006FEF8C)
@@ -273,9 +273,9 @@ glabel func_0020F150
     /* 10F6B8 0020F538 00000000 */  nop
     /* 10F6BC 0020F53C 00000000 */  nop
     /* 10F6C0 0020F540 43010546 */  div.s      $f5, $f0, $f5
-    /* 10F6C4 0020F544 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10F6C4 0020F544 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10F6C8 0020F548 F8A1888F */  lw         $t0, %gp_rel(D_006653E8)($gp)
-    /* 10F6CC 0020F54C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10F6CC 0020F54C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10F6D0 0020F550 02280346 */  mul.s      $f0, $f5, $f3
     /* 10F6D4 0020F554 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10F6D8 0020F558 00000544 */  mfc1       $a1, $f0
@@ -291,9 +291,9 @@ glabel func_0020F150
     /* 10F700 0020F580 00000000 */   nop
   .L0020F584:
     /* 10F704 0020F584 24180046 */  .word      0x46001824                    # cvt.w.s    $f0, $f3 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 10F708 0020F588 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10F708 0020F588 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10F70C 0020F58C F8A1888F */  lw         $t0, %gp_rel(D_006653E8)($gp)
-    /* 10F710 0020F590 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10F710 0020F590 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10F714 0020F594 00000544 */  mfc1       $a1, $f0
     /* 10F718 0020F598 24100046 */  .word      0x46001024                    # cvt.w.s    $f0, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10F71C 0020F59C 00000644 */  mfc1       $a2, $f0

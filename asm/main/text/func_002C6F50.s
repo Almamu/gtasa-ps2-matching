@@ -73,7 +73,7 @@ glabel func_002C6F50
     /* 1C71AC 002C702C 00000000 */   nop
     /* 1C71B0 002C7030 09004014 */  bnez       $v0, .L002C7058
     /* 1C71B4 002C7034 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1C71B8 002C7038 4C060B0C */  jal        func_002C1930
+    /* 1C71B8 002C7038 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C71BC 002C703C 00000000 */   nop
     /* 1C71C0 002C7040 1C0D828F */  lw         $v0, %gp_rel(D_0066BF0C)($gp)
     /* 1C71C4 002C7044 2A085200 */  slt        $at, $v0, $s2

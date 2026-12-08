@@ -32,7 +32,7 @@ glabel func_004B1E80
     /* 3B204C 004B1ECC 02080046 */  mul.s      $f0, $f1, $f0
     /* 3B2050 004B1ED0 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3B2054 004B1ED4 00000244 */  mfc1       $v0, $f0
-    /* 3B2058 004B1ED8 E457110C */  jal        func_00455F90
+    /* 3B2058 004B1ED8 E457110C */  jal        __ct__18CTaskComplexWanderFiUcbf
     /* 3B205C 004B1EDC FF004630 */   andi      $a2, $v0, 0xFF
     /* 3B2060 004B1EE0 6600023C */  lui        $v0, %hi(D_00662240)
     /* 3B2064 004B1EE4 01000324 */  addiu      $v1, $zero, 0x1

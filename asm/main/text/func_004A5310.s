@@ -24,7 +24,7 @@ glabel func_004A5310
     /* 3A54BC 004A533C 1400428C */  lw         $v0, 0x14($v0)
     /* 3A54C0 004A5340 07004014 */  bnez       $v0, .L004A5360
     /* 3A54C4 004A5344 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3A54C8 004A5348 6080090C */  jal        func_00260180
+    /* 3A54C8 004A5348 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3A54CC 004A534C 00000000 */   nop
     /* 3A54D0 004A5350 1400258E */  lw         $a1, 0x14($s1)
     /* 3A54D4 004A5354 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -32,7 +32,7 @@ glabel func_004A5310
     /* 3A54DC 004A535C 00000000 */  nop
   .L004A5360:
     /* 3A54E0 004A5360 1400258E */  lw         $a1, 0x14($s1)
-    /* 3A54E4 004A5364 D03A040C */  jal        func_0010EB40
+    /* 3A54E4 004A5364 D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* 3A54E8 004A5368 3000A427 */   addiu     $a0, $sp, 0x30
     /* 3A54EC 004A536C 1400048E */  lw         $a0, 0x14($s0)
     /* 3A54F0 004A5370 63000224 */  addiu      $v0, $zero, 0x63
@@ -119,10 +119,10 @@ glabel func_004A5310
     /* 3A561C 004A549C 150400A2 */   sb        $zero, 0x415($s0)
     /* 3A5620 004A54A0 5C97120C */  jal        func_004A5D70
     /* 3A5624 004A54A4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3A5628 004A54A8 8500043C */  lui        $a0, %hi(D_00851600)
+    /* 3A5628 004A54A8 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 3A562C 004A54AC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 3A5630 004A54B0 D8A9120C */  jal        func_004AA760
-    /* 3A5634 004A54B4 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
+    /* 3A5630 004A54B0 D8A9120C */  jal        HasInteriorHadStealDataSetup__17InteriorManager_cFP10Interior_c
+    /* 3A5634 004A54B4 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3A5638 004A54B8 11004014 */  bnez       $v0, .L004A5500
     /* 3A563C 004A54BC 8500013C */   lui       $at, %hi(D_00851C08)
     /* 3A5640 004A54C0 081C228C */  lw         $v0, %lo(D_00851C08)($at)

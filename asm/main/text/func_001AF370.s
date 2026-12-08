@@ -55,7 +55,7 @@ glabel func_001AF370
     /* AF594 001AF414 C000A827 */  addiu      $t0, $sp, 0xC0
     /* AF598 001AF418 2D500000 */  daddu      $t2, $zero, $zero
     /* AF59C 001AF41C 2D580000 */  daddu      $t3, $zero, $zero
-    /* AF5A0 001AF420 E0110A0C */  jal        func_00284780
+    /* AF5A0 001AF420 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* AF5A4 001AF424 0800A0FF */   sd        $zero, 0x8($sp)
     /* AF5A8 001AF428 81010010 */  b          .L001AFA30
     /* AF5AC 001AF42C 00000000 */   nop
@@ -144,7 +144,7 @@ glabel func_001AF370
     /* AF6D8 001AF558 1400028E */  lw         $v0, 0x14($s0)
     /* AF6DC 001AF55C 06004014 */  bnez       $v0, .L001AF578
     /* AF6E0 001AF560 2D200002 */   daddu     $a0, $s0, $zero
-    /* AF6E4 001AF564 6080090C */  jal        func_00260180
+    /* AF6E4 001AF564 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* AF6E8 001AF568 00000000 */   nop
     /* AF6EC 001AF56C 1400058E */  lw         $a1, 0x14($s0)
     /* AF6F0 001AF570 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -152,7 +152,7 @@ glabel func_001AF370
   .L001AF578:
     /* AF6F8 001AF578 1400058E */  lw         $a1, 0x14($s0)
     /* AF6FC 001AF57C C008A427 */  addiu      $a0, $sp, 0x8C0
-    /* AF700 001AF580 C440040C */  jal        func_00110310
+    /* AF700 001AF580 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* AF704 001AF584 E008A627 */   addiu     $a2, $sp, 0x8E0
     /* AF708 001AF588 C008A4C7 */  lwc1       $f4, 0x8C0($sp)
     /* AF70C 001AF58C D008A227 */  addiu      $v0, $sp, 0x8D0

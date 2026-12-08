@@ -156,9 +156,9 @@ glabel func_0021C780
   .L0021C984:
     /* 11CB04 0021C984 A053080C */  jal        func_00214E80
     /* 11CB08 0021C988 00000000 */   nop
-    /* 11CB0C 0021C98C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 11CB0C 0021C98C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 11CB10 0021C990 589D080C */  jal        func_00227560
-    /* 11CB14 0021C994 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 11CB14 0021C994 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 11CB18 0021C998 51002292 */  lbu        $v0, 0x51($s1)
     /* 11CB1C 0021C99C 03004010 */  beqz       $v0, .L0021C9AC
     /* 11CB20 0021C9A0 00000000 */   nop

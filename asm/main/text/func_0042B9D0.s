@@ -34,7 +34,7 @@ glabel CreateSubTask__35CTaskComplexLeaveCarAsPassengerWaitCFiP4CPed
   .L0042BA24:
     /* 32BBA4 0042BA24 3CAF100C */  jal        SetPedInZerothPassengerSeat__35CTaskComplexLeaveCarAsPassengerWaitCFP4CPed
     /* 32BBA8 0042BA28 2D280002 */   daddu     $a1, $s0, $zero
-    /* 32BBAC 0042BA2C A4F20F0C */  jal        func_003FCA90
+    /* 32BBAC 0042BA2C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32BBB0 0042BA30 34000424 */   addiu     $a0, $zero, 0x34
     /* 32BBB4 0042BA34 92004010 */  beqz       $v0, .L0042BC80
     /* 32BBB8 0042BA38 00000000 */   nop
@@ -43,19 +43,19 @@ glabel CreateSubTask__35CTaskComplexLeaveCarAsPassengerWaitCFiP4CPed
     /* 32BBC4 0042BA44 2D300000 */  daddu      $a2, $zero, $zero
     /* 32BBC8 0042BA48 2D380000 */  daddu      $a3, $zero, $zero
     /* 32BBCC 0042BA4C 01000824 */  addiu      $t0, $zero, 0x1
-    /* 32BBD0 0042BA50 98B1100C */  jal        func_0042C660
+    /* 32BBD0 0042BA50 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 32BBD4 0042BA54 2D480000 */   daddu     $t1, $zero, $zero
     /* 32BBD8 0042BA58 89000010 */  b          .L0042BC80
     /* 32BBDC 0042BA5C 00000000 */   nop
   .L0042BA60:
-    /* 32BBE0 0042BA60 A4F20F0C */  jal        func_003FCA90
+    /* 32BBE0 0042BA60 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32BBE4 0042BA64 60000424 */   addiu     $a0, $zero, 0x60
     /* 32BBE8 0042BA68 85004010 */  beqz       $v0, .L0042BC80
     /* 32BBEC 0042BA6C 00000000 */   nop
     /* 32BBF0 0042BA70 0C00258E */  lw         $a1, 0xC($s1)
     /* 32BBF4 0042BA74 2D204000 */  daddu      $a0, $v0, $zero
     /* 32BBF8 0042BA78 2D300000 */  daddu      $a2, $zero, $zero
-    /* 32BBFC 0042BA7C 98BB100C */  jal        func_0042EE60
+    /* 32BBFC 0042BA7C 98BB100C */  jal        __ct__19CTaskSimpleCarDriveFP8CVehicleP28CTaskUtilityLineUpPedWithCarb
     /* 32BC00 0042BA80 2D380000 */   daddu     $a3, $zero, $zero
     /* 32BC04 0042BA84 7E000010 */  b          .L0042BC80
     /* 32BC08 0042BA88 00000000 */   nop
@@ -177,7 +177,7 @@ glabel CreateSubTask__35CTaskComplexLeaveCarAsPassengerWaitCFiP4CPed
     /* 32BDC4 0042BC44 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 32BDC8 0042BC48 4800A0C7 */  lwc1       $f0, 0x48($sp)
     /* 32BDCC 0042BC4C 00080046 */  add.s      $f0, $f1, $f0
-    /* 32BDD0 0042BC50 A4F20F0C */  jal        func_003FCA90
+    /* 32BDD0 0042BC50 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32BDD4 0042BC54 000060E4 */   swc1      $f0, 0x0($v1)
     /* 32BDD8 0042BC58 09004010 */  beqz       $v0, .L0042BC80
     /* 32BDDC 0042BC5C 00000000 */   nop
@@ -187,7 +187,7 @@ glabel CreateSubTask__35CTaskComplexLeaveCarAsPassengerWaitCFiP4CPed
     /* 32BDEC 0042BC6C 04000524 */  addiu      $a1, $zero, 0x4
     /* 32BDF0 0042BC70 4000A627 */  addiu      $a2, $sp, 0x40
     /* 32BDF4 0042BC74 2D380000 */  daddu      $a3, $zero, $zero
-    /* 32BDF8 0042BC78 8C3E110C */  jal        func_0044FA30
+    /* 32BDF8 0042BC78 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 32BDFC 0042BC7C 2D400000 */   daddu     $t0, $zero, $zero
   .L0042BC80:
     /* 32BE00 0042BC80 3000BFDF */  ld         $ra, 0x30($sp)

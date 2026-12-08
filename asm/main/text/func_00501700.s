@@ -28,11 +28,11 @@ glabel func_00501700
     /* 4018BC 0050173C 2D200002 */  daddu      $a0, $s0, $zero
     /* 4018C0 00501740 34004390 */  lbu        $v1, 0x34($v0)
     /* 4018C4 00501744 01006324 */  addiu      $v1, $v1, 0x1
-    /* 4018C8 00501748 14F8090C */  jal        func_0027E050
+    /* 4018C8 00501748 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 4018CC 0050174C 340043A0 */   sb        $v1, 0x34($v0)
     /* 4018D0 00501750 7CC9080C */  jal        func_002325F0
     /* 4018D4 00501754 2D200002 */   daddu     $a0, $s0, $zero
-    /* 4018D8 00501758 E4F7090C */  jal        func_0027DF90
+    /* 4018D8 00501758 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 4018DC 0050175C 2D200002 */   daddu     $a0, $s0, $zero
     /* 4018E0 00501760 2000BFDF */  ld         $ra, 0x20($sp)
     /* 4018E4 00501764 1000B17B */  lq         $s1, 0x10($sp)

@@ -26,7 +26,7 @@ glabel func_0018DF90
     /* 8E144 0018DFC4 210080A0 */  sb         $zero, 0x21($a0)
     /* 8E148 0018DFC8 2C3B060C */  jal        func_0018ECB0
     /* 8E14C 0018DFCC 2D800000 */   daddu     $s0, $zero, $zero
-    /* 8E150 0018DFD0 2CCC080C */  jal        func_002330B0
+    /* 8E150 0018DFD0 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 8E154 0018DFD4 009E8427 */   addiu     $a0, $gp, %gp_rel(D_00664FF0)
     /* 8E158 0018DFD8 7000013C */  lui        $at, %hi(D_006FFACC)
     /* 8E15C 0018DFDC 04000224 */  addiu      $v0, $zero, 0x4
@@ -79,7 +79,7 @@ glabel func_0018DF90
     /* 8E204 0018E084 E88CA524 */   addiu     $a1, $a1, %lo(D_005F8CE8)
   .L0018E088:
     /* 8E208 0018E088 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 8E20C 0018E08C 84CC080C */  jal        func_00233210
+    /* 8E20C 0018E08C 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 8E210 0018E090 089E8527 */   addiu     $a1, $gp, %gp_rel(D_00664FF8)
     /* 8E214 0018E094 2DA84000 */  daddu      $s5, $v0, $zero
     /* 8E218 0018E098 BA00A527 */  addiu      $a1, $sp, 0xBA
@@ -260,7 +260,7 @@ glabel func_0018DF90
     /* 8E4A0 0018E320 F9FF4014 */  bnez       $v0, .L0018E308
     /* 8E4A4 0018E324 08006324 */   addiu     $v1, $v1, 0x8
   .L0018E328:
-    /* 8E4A8 0018E328 DCCC080C */  jal        func_00233370
+    /* 8E4A8 0018E328 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 8E4AC 0018E32C 2D20A002 */   daddu     $a0, $s5, $zero
     /* 8E4B0 0018E330 6A00043C */  lui        $a0, %hi(TheText)
     /* 8E4B4 0018E334 289E8527 */  addiu      $a1, $gp, %gp_rel(D_00665018)
@@ -274,18 +274,18 @@ glabel func_0018DF90
     /* 8E4D4 0018E354 2C002426 */   addiu     $a0, $s1, 0x2C
     /* 8E4D8 0018E358 01000224 */  addiu      $v0, $zero, 0x1
     /* 8E4DC 0018E35C 309E8427 */  addiu      $a0, $gp, %gp_rel(D_00665020)
-    /* 8E4E0 0018E360 2CCC080C */  jal        func_002330B0
+    /* 8E4E0 0018E360 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 8E4E4 0018E364 220022A2 */   sb        $v0, 0x22($s1)
     /* 8E4E8 0018E368 1F00E016 */  bnez       $s7, .L0018E3E8
     /* 8E4EC 0018E36C 00000000 */   nop
     /* 8E4F0 0018E370 70078393 */  lbu        $v1, %gp_rel(D_0066B960)($gp)
     /* 8E4F4 0018E374 1C006010 */  beqz       $v1, .L0018E3E8
     /* 8E4F8 0018E378 00000000 */   nop
-    /* 8E4FC 0018E37C 20EE090C */  jal        func_0027B880
+    /* 8E4FC 0018E37C 20EE090C */  jal        Suspend__6CTimerFv
     /* 8E500 0018E380 00000000 */   nop
     /* 8E504 0018E384 0839060C */  jal        func_0018E420
     /* 8E508 0018E388 2D202002 */   daddu     $a0, $s1, $zero
-    /* 8E50C 0018E38C 34EE090C */  jal        func_0027B8D0
+    /* 8E50C 0018E38C 34EE090C */  jal        Resume__6CTimerFv
     /* 8E510 0018E390 00000000 */   nop
     /* 8E514 0018E394 0E000010 */  b          .L0018E3D0
     /* 8E518 0018E398 00000000 */   nop
@@ -296,11 +296,11 @@ glabel func_0018DF90
     /* 8E528 0018E3A8 40FA8424 */   addiu     $a0, $a0, %lo(D_006FFA40)
     /* 8E52C 0018E3AC 08004010 */  beqz       $v0, .L0018E3D0
     /* 8E530 0018E3B0 00000000 */   nop
-    /* 8E534 0018E3B4 20EE090C */  jal        func_0027B880
+    /* 8E534 0018E3B4 20EE090C */  jal        Suspend__6CTimerFv
     /* 8E538 0018E3B8 00000000 */   nop
     /* 8E53C 0018E3BC 0839060C */  jal        func_0018E420
     /* 8E540 0018E3C0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 8E544 0018E3C4 34EE090C */  jal        func_0027B8D0
+    /* 8E544 0018E3C4 34EE090C */  jal        Resume__6CTimerFv
     /* 8E548 0018E3C8 00000000 */   nop
     /* 8E54C 0018E3CC 00000000 */  nop
   .L0018E3D0:

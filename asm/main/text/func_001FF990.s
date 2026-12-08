@@ -17,21 +17,21 @@ glabel func_001FF990
     /* FFB20 001FF9A0 2D888000 */  daddu      $s1, $a0, $zero
     /* FFB24 001FF9A4 10002012 */  beqz       $s1, .L001FF9E8
     /* FFB28 001FF9A8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* FFB2C 001FF9AC 6600023C */  lui        $v0, %hi(D_0065C060)
-    /* FFB30 001FF9B0 60C04224 */  addiu      $v0, $v0, %lo(D_0065C060)
+    /* FFB2C 001FF9AC 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleFinishBrain)
+    /* FFB30 001FF9B0 60C04224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleFinishBrain)
     /* FFB34 001FF9B4 06002012 */  beqz       $s1, .L001FF9D0
     /* FFB38 001FF9B8 000022AE */   sw        $v0, 0x0($s1)
-    /* FFB3C 001FF9BC 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* FFB3C 001FF9BC 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* FFB40 001FF9C0 2D280000 */  daddu      $a1, $zero, $zero
-    /* FFB44 001FF9C4 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
-    /* FFB48 001FF9C8 B8F20F0C */  jal        func_003FCAE0
+    /* FFB44 001FF9C4 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
+    /* FFB48 001FF9C8 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* FFB4C 001FF9CC 000022AE */   sw        $v0, 0x0($s1)
   .L001FF9D0:
     /* FFB50 001FF9D0 3C141000 */  dsll32     $v0, $s0, 16
     /* FFB54 001FF9D4 3F140200 */  dsra32     $v0, $v0, 16
     /* FFB58 001FF9D8 03004018 */  blez       $v0, .L001FF9E8
     /* FFB5C 001FF9DC 2D202002 */   daddu     $a0, $s1, $zero
-    /* FFB60 001FF9E0 A8F20F0C */  jal        func_003FCAA0
+    /* FFB60 001FF9E0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* FFB64 001FF9E4 00000000 */   nop
   .L001FF9E8:
     /* FFB68 001FF9E8 2D102002 */  daddu      $v0, $s1, $zero

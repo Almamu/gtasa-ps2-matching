@@ -18,7 +18,7 @@ glabel func_0028AA60
     /* 18ABF4 0028AA74 0E002012 */  beqz       $s1, .L0028AAB0
     /* 18ABF8 0028AA78 2D80A000 */   daddu     $s0, $a1, $zero
     /* 18ABFC 0028AA7C B0002426 */  addiu      $a0, $s1, 0xB0
-    /* 18AC00 0028AA80 B0AF040C */  jal        func_0012BEC0
+    /* 18AC00 0028AA80 B0AF040C */  jal        __dt__9CColModelFv
     /* 18AC04 0028AA84 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 18AC08 0028AA88 04002426 */  addiu      $a0, $s1, 0x4
     /* 18AC0C 0028AA8C 3097090C */  jal        func_00265CC0

@@ -75,7 +75,7 @@ glabel func_004027F0
     /* 302A50 004028D0 04000224 */   addiu     $v0, $zero, 0x4
     /* 302A54 004028D4 40006210 */  beq        $v1, $v0, .L004029D8
     /* 302A58 004028D8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 302A5C 004028DC 744A060C */  jal        func_001929D0
+    /* 302A5C 004028DC 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 302A60 004028E0 01000524 */   addiu     $a1, $zero, 0x1
     /* 302A64 004028E4 FF008332 */  andi       $v1, $s4, 0xFF
     /* 302A68 004028E8 02006230 */  andi       $v0, $v1, 0x2

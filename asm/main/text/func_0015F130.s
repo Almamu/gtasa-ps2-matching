@@ -26,7 +26,7 @@ glabel func_0015F130
     /* 5F2E0 0015F160 F7FF4014 */  bnez       $v0, .L0015F140
     /* 5F2E4 0015F164 18006324 */   addiu     $v1, $v1, 0x18
     /* 5F2E8 0015F168 1800A48C */  lw         $a0, 0x18($a1)
-    /* 5F2EC 0015F16C 102D0A08 */  j          func_0028B440
+    /* 5F2EC 0015F16C 102D0A08 */  j          FillFrameArray__15CClumpModelInfoFP7RpClumpPP7RwFrame
     /* 5F2F0 0015F170 F005A524 */   addiu     $a1, $a1, 0x5F0
 endlabel func_0015F130
     /* 5F2F4 0015F174 00000000 */  nop

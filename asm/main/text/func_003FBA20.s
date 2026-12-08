@@ -25,7 +25,7 @@ glabel func_003FBA20
     /* 2FBBD0 003FBA50 00000000 */   nop
     /* 2FBBD4 003FBA54 1F006514 */  bne        $v1, $a1, .L003FBAD4
     /* 2FBBD8 003FBA58 34000424 */   addiu     $a0, $zero, 0x34
-    /* 2FBBDC 003FBA5C A4F20F0C */  jal        func_003FCA90
+    /* 2FBBDC 003FBA5C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FBBE0 003FBA60 00000000 */   nop
     /* 2FBBE4 003FBA64 2D884000 */  daddu      $s1, $v0, $zero
     /* 2FBBE8 003FBA68 19002012 */  beqz       $s1, .L003FBAD0
@@ -51,7 +51,7 @@ glabel func_003FBA20
     /* 2FBC38 003FBAB8 02080046 */  mul.s      $f0, $f1, $f0
     /* 2FBC3C 003FBABC 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 2FBC40 003FBAC0 00000244 */  mfc1       $v0, $f0
-    /* 2FBC44 003FBAC4 98B1100C */  jal        func_0042C660
+    /* 2FBC44 003FBAC4 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 2FBC48 003FBAC8 64004724 */   addiu     $a3, $v0, 0x64
     /* 2FBC4C 003FBACC 2D884000 */  daddu      $s1, $v0, $zero
   .L003FBAD0:

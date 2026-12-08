@@ -53,7 +53,7 @@ glabel func_00595BD0
     /* 495DE8 00595C68 840020AE */   sw        $zero, 0x84($s1)
     /* 495DEC 00595C6C 00000000 */  nop
   .L00595C70:
-    /* 495DF0 00595C70 8C1A848F */  lw         $a0, %gp_rel(D_0066CC7C)($gp)
+    /* 495DF0 00595C70 8C1A848F */  lw         $a0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 495DF4 00595C74 60C1033C */  lui        $v1, (0xC1600000 >> 16)
     /* 495DF8 00595C78 00008344 */  mtc1       $v1, $f0
     /* 495DFC 00595C7C 140002C6 */  lwc1       $f2, 0x14($s0)
@@ -274,7 +274,7 @@ glabel func_00595BD0
     /* 4960FC 00595F7C 48002010 */  beqz       $at, .L005960A0
     /* 496100 00595F80 00000000 */   nop
     /* 496104 00595F84 0800058E */  lw         $a1, 0x8($s0)
-    /* 496108 00595F88 BC5F160C */  jal        func_00597EF0
+    /* 496108 00595F88 BC5F160C */  jal        PlayChainsawStopSound__20CAEWeaponAudioEntityFP9CPhysical
     /* 49610C 00595F8C 2D202002 */   daddu     $a0, $s1, $zero
     /* 496110 00595F90 43000010 */  b          .L005960A0
     /* 496114 00595F94 00000000 */   nop

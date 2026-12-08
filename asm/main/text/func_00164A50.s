@@ -24,7 +24,7 @@ glabel func_00164A50
     /* 64BFC 00164A7C 2D80E000 */   daddu     $s0, $a3, $zero
     /* 64C00 00164A80 5000A427 */  addiu      $a0, $sp, 0x50
     /* 64C04 00164A84 10006526 */  addiu      $a1, $s3, 0x10
-    /* 64C08 00164A88 3440040C */  jal        func_001100D0
+    /* 64C08 00164A88 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 64C0C 00164A8C BC006626 */   addiu     $a2, $s3, 0xBC
     /* 64C10 00164A90 5000A1C7 */  lwc1       $f1, 0x50($sp)
     /* 64C14 00164A94 8040023C */  lui        $v0, (0x40800000 >> 16)

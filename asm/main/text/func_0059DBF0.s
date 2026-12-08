@@ -43,49 +43,49 @@ glabel func_0059DBF0
     /* 49DDE8 0059DC68 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DDEC 0059DC6C 09000524 */  addiu      $a1, $zero, 0x9
     /* 49DDF0 0059DC70 2D300000 */  daddu      $a2, $zero, $zero
-    /* 49DDF4 0059DC74 1464060C */  jal        func_00199050
+    /* 49DDF4 0059DC74 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DDF8 0059DC78 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DDFC 0059DC7C 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DE00 0059DC80 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49DE04 0059DC84 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DE08 0059DC88 27000524 */  addiu      $a1, $zero, 0x27
     /* 49DE0C 0059DC8C 05000624 */  addiu      $a2, $zero, 0x5
-    /* 49DE10 0059DC90 1464060C */  jal        func_00199050
+    /* 49DE10 0059DC90 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DE14 0059DC94 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DE18 0059DC98 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DE1C 0059DC9C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49DE20 0059DCA0 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DE24 0059DCA4 17000524 */  addiu      $a1, $zero, 0x17
     /* 49DE28 0059DCA8 28000624 */  addiu      $a2, $zero, 0x28
-    /* 49DE2C 0059DCAC 1464060C */  jal        func_00199050
+    /* 49DE2C 0059DCAC 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DE30 0059DCB0 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DE34 0059DCB4 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DE38 0059DCB8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49DE3C 0059DCBC 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DE40 0059DCC0 1B000524 */  addiu      $a1, $zero, 0x1B
     /* 49DE44 0059DCC4 1E000624 */  addiu      $a2, $zero, 0x1E
-    /* 49DE48 0059DCC8 1464060C */  jal        func_00199050
+    /* 49DE48 0059DCC8 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DE4C 0059DCCC 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DE50 0059DCD0 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DE54 0059DCD4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49DE58 0059DCD8 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DE5C 0059DCDC 1D000524 */  addiu      $a1, $zero, 0x1D
     /* 49DE60 0059DCE0 64000624 */  addiu      $a2, $zero, 0x64
-    /* 49DE64 0059DCE4 1464060C */  jal        func_00199050
+    /* 49DE64 0059DCE4 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DE68 0059DCE8 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DE6C 0059DCEC 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DE70 0059DCF0 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49DE74 0059DCF4 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DE78 0059DCF8 1F000524 */  addiu      $a1, $zero, 0x1F
     /* 49DE7C 0059DCFC 96000624 */  addiu      $a2, $zero, 0x96
-    /* 49DE80 0059DD00 1464060C */  jal        func_00199050
+    /* 49DE80 0059DD00 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DE84 0059DD04 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DE88 0059DD08 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DE8C 0059DD0C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49DE90 0059DD10 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DE94 0059DD14 24000524 */  addiu      $a1, $zero, 0x24
     /* 49DE98 0059DD18 C8000624 */  addiu      $a2, $zero, 0xC8
-    /* 49DE9C 0059DD1C 1464060C */  jal        func_00199050
+    /* 49DE9C 0059DD1C 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DEA0 0059DD20 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DEA4 0059DD24 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DEA8 0059DD28 01000424 */   addiu     $a0, $zero, 0x1
@@ -96,49 +96,49 @@ glabel func_0059DBF0
     /* 49DEBC 0059DD3C 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DEC0 0059DD40 09000524 */  addiu      $a1, $zero, 0x9
     /* 49DEC4 0059DD44 2D300000 */  daddu      $a2, $zero, $zero
-    /* 49DEC8 0059DD48 1464060C */  jal        func_00199050
+    /* 49DEC8 0059DD48 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DECC 0059DD4C 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DED0 0059DD50 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DED4 0059DD54 01000424 */   addiu     $a0, $zero, 0x1
     /* 49DED8 0059DD58 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DEDC 0059DD5C 27000524 */  addiu      $a1, $zero, 0x27
     /* 49DEE0 0059DD60 05000624 */  addiu      $a2, $zero, 0x5
-    /* 49DEE4 0059DD64 1464060C */  jal        func_00199050
+    /* 49DEE4 0059DD64 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DEE8 0059DD68 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DEEC 0059DD6C 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DEF0 0059DD70 01000424 */   addiu     $a0, $zero, 0x1
     /* 49DEF4 0059DD74 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DEF8 0059DD78 17000524 */  addiu      $a1, $zero, 0x17
     /* 49DEFC 0059DD7C 28000624 */  addiu      $a2, $zero, 0x28
-    /* 49DF00 0059DD80 1464060C */  jal        func_00199050
+    /* 49DF00 0059DD80 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DF04 0059DD84 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DF08 0059DD88 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DF0C 0059DD8C 01000424 */   addiu     $a0, $zero, 0x1
     /* 49DF10 0059DD90 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DF14 0059DD94 1B000524 */  addiu      $a1, $zero, 0x1B
     /* 49DF18 0059DD98 1E000624 */  addiu      $a2, $zero, 0x1E
-    /* 49DF1C 0059DD9C 1464060C */  jal        func_00199050
+    /* 49DF1C 0059DD9C 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DF20 0059DDA0 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DF24 0059DDA4 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DF28 0059DDA8 01000424 */   addiu     $a0, $zero, 0x1
     /* 49DF2C 0059DDAC 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DF30 0059DDB0 1D000524 */  addiu      $a1, $zero, 0x1D
     /* 49DF34 0059DDB4 64000624 */  addiu      $a2, $zero, 0x64
-    /* 49DF38 0059DDB8 1464060C */  jal        func_00199050
+    /* 49DF38 0059DDB8 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DF3C 0059DDBC 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DF40 0059DDC0 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DF44 0059DDC4 01000424 */   addiu     $a0, $zero, 0x1
     /* 49DF48 0059DDC8 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DF4C 0059DDCC 1F000524 */  addiu      $a1, $zero, 0x1F
     /* 49DF50 0059DDD0 96000624 */  addiu      $a2, $zero, 0x96
-    /* 49DF54 0059DDD4 1464060C */  jal        func_00199050
+    /* 49DF54 0059DDD4 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DF58 0059DDD8 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DF5C 0059DDDC 4C90090C */  jal        FindPlayerPed__Fi
     /* 49DF60 0059DDE0 01000424 */   addiu     $a0, $zero, 0x1
     /* 49DF64 0059DDE4 2D204000 */  daddu      $a0, $v0, $zero
     /* 49DF68 0059DDE8 24000524 */  addiu      $a1, $zero, 0x24
     /* 49DF6C 0059DDEC C8000624 */  addiu      $a2, $zero, 0xC8
-    /* 49DF70 0059DDF0 1464060C */  jal        func_00199050
+    /* 49DF70 0059DDF0 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49DF74 0059DDF4 01000724 */   addiu     $a3, $zero, 0x1
     /* 49DF78 0059DDF8 55010424 */  addiu      $a0, $zero, 0x155
   .L0059DDFC:

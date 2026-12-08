@@ -56,7 +56,7 @@ glabel func_00308500
     /* 208718 00308598 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 20871C 0030859C B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 208720 003085A0 ECFE070C */  jal        func_001FFBB0
-    /* 208724 003085A4 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 208724 003085A4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 208728 003085A8 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 20872C 003085AC 3408848F */  lw         $a0, %gp_rel(D_0066BA24)($gp)
     /* 208730 003085B0 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)

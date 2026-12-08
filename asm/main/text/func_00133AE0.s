@@ -59,7 +59,7 @@ glabel func_00133AE0
     /* 33D14 00133B94 1400628E */  lw         $v0, 0x14($s3)
     /* 33D18 00133B98 06004014 */  bnez       $v0, .L00133BB4
     /* 33D1C 00133B9C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 33D20 00133BA0 6080090C */  jal        func_00260180
+    /* 33D20 00133BA0 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 33D24 00133BA4 00000000 */   nop
     /* 33D28 00133BA8 1400658E */  lw         $a1, 0x14($s3)
     /* 33D2C 00133BAC EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -67,7 +67,7 @@ glabel func_00133AE0
   .L00133BB4:
     /* 33D34 00133BB4 1400658E */  lw         $a1, 0x14($s3)
     /* 33D38 00133BB8 F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 33D3C 00133BBC C440040C */  jal        func_00110310
+    /* 33D3C 00133BBC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 33D40 00133BC0 2001A627 */   addiu     $a2, $sp, 0x120
     /* 33D44 00133BC4 F000A2C7 */  lwc1       $f2, 0xF0($sp)
     /* 33D48 00133BC8 2001B627 */  addiu      $s6, $sp, 0x120
@@ -506,7 +506,7 @@ glabel func_00133AE0
   .L001341F0:
     /* 34370 001341F0 B0036426 */  addiu      $a0, $s3, 0x3B0
   .L001341F4:
-    /* 34374 001341F4 D091150C */  jal        func_00564740
+    /* 34374 001341F4 D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 34378 001341F8 91000524 */   addiu     $a1, $zero, 0x91
     /* 3437C 001341FC 14002012 */  beqz       $s1, .L00134250
     /* 34380 00134200 00000000 */   nop
@@ -536,7 +536,7 @@ glabel func_00133AE0
     /* 343DC 0013425C 01000624 */   addiu     $a2, $zero, 0x1
     /* 343E0 00134260 2D206002 */  daddu      $a0, $s3, $zero
     /* 343E4 00134264 28000524 */  addiu      $a1, $zero, 0x28
-    /* 343E8 00134268 1464060C */  jal        func_00199050
+    /* 343E8 00134268 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 343EC 0013426C 2D38C000 */   daddu     $a3, $a2, $zero
     /* 343F0 00134270 2D206002 */  daddu      $a0, $s3, $zero
     /* 343F4 00134274 AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
@@ -557,7 +557,7 @@ glabel func_00133AE0
     /* 34430 001342B0 28000524 */  addiu      $a1, $zero, 0x28
     /* 34434 001342B4 80100200 */  sll        $v0, $v0, 2
     /* 34438 001342B8 21106202 */  addu       $v0, $s3, $v0
-    /* 3443C 001342BC EC64060C */  jal        func_001993B0
+    /* 3443C 001342BC EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 34440 001342C0 E40540AC */   sw        $zero, 0x5E4($v0)
   .L001342C4:
     /* 34444 001342C4 17002012 */  beqz       $s1, .L00134324

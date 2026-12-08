@@ -31,7 +31,7 @@ glabel func_00475E70
     /* 376034 00475EB4 80100200 */  sll        $v0, $v0, 2
     /* 376038 00475EB8 21100202 */  addu       $v0, $s0, $v0
     /* 37603C 00475EBC E005518C */  lw         $s1, 0x5E0($v0)
-    /* 376040 00475EC0 6868060C */  jal        func_0019A1A0
+    /* 376040 00475EC0 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 376044 00475EC4 2D200002 */   daddu     $a0, $s0, $zero
     /* 376048 00475EC8 2D202002 */  daddu      $a0, $s1, $zero
     /* 37604C 00475ECC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc

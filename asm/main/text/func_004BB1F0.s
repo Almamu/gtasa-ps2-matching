@@ -33,7 +33,7 @@ glabel func_004BB1F0
   .L004BB240:
     /* 3BB3C0 004BB240 07000016 */  bnez       $s0, .L004BB260
     /* 3BB3C4 004BB244 00000000 */   nop
-    /* 3BB3C8 004BB248 58870A0C */  jal        func_002A1D60
+    /* 3BB3C8 004BB248 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 3BB3CC 004BB24C 00000000 */   nop
     /* 3BB3D0 004BB250 03004014 */  bnez       $v0, .L004BB260
     /* 3BB3D4 004BB254 00000000 */   nop

@@ -38,7 +38,7 @@ glabel func_0037C540
     /* 27C720 0037C5A0 21984300 */  addu       $s3, $v0, $v1
     /* 27C724 0037C5A4 1400648E */  lw         $a0, 0x14($s3)
     /* 27C728 0037C5A8 1800718E */  lw         $s1, 0x18($s3)
-    /* 27C72C 0037C5AC 44E40C0C */  jal        func_00339110
+    /* 27C72C 0037C5AC 44E40C0C */  jal        RwV3dTransformPoints
     /* 27C730 0037C5B0 2D288000 */   daddu     $a1, $a0, $zero
     /* 27C734 0037C5B4 11002012 */  beqz       $s1, .L0037C5FC
     /* 27C738 0037C5B8 2D202002 */   daddu     $a0, $s1, $zero

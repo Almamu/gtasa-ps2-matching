@@ -78,7 +78,7 @@ glabel func_0029A130
     /* 19A3A4 0029A224 2D980000 */   daddu     $s3, $zero, $zero
   .L0029A228:
     /* 19A3A8 0029A228 2D20E002 */  daddu      $a0, $s7, $zero
-    /* 19A3AC 0029A22C 88410A0C */  jal        func_00290620
+    /* 19A3AC 0029A22C 88410A0C */  jal        Get2dEffect__14CBaseModelInfoFi
     /* 19A3B0 0029A230 2D286002 */   daddu     $a1, $s3, $zero
     /* 19A3B4 0029A234 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 19A3B8 0029A238 07006432 */  andi       $a0, $s3, 0x7
@@ -111,7 +111,7 @@ glabel func_0029A130
     /* 19A420 0029A2A0 080020C6 */  lwc1       $f0, 0x8($s1)
     /* 19A424 0029A2A4 0801A0E7 */  swc1       $f0, 0x108($sp)
     /* 19A428 0029A2A8 1400858E */  lw         $a1, 0x14($s4)
-    /* 19A42C 0029A2AC C440040C */  jal        func_00110310
+    /* 19A42C 0029A2AC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 19A430 0029A2B0 1001A427 */   addiu     $a0, $sp, 0x110
     /* 19A434 0029A2B4 1001A227 */  addiu      $v0, $sp, 0x110
     /* 19A438 0029A2B8 000040C4 */  lwc1       $f0, 0x0($v0)
@@ -503,7 +503,7 @@ glabel func_0029A130
     /* 19A9A8 0029A828 1400828E */  lw         $v0, 0x14($s4)
     /* 19A9AC 0029A82C 06004014 */  bnez       $v0, .L0029A848
     /* 19A9B0 0029A830 2D208002 */   daddu     $a0, $s4, $zero
-    /* 19A9B4 0029A834 6080090C */  jal        func_00260180
+    /* 19A9B4 0029A834 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 19A9B8 0029A838 00000000 */   nop
     /* 19A9BC 0029A83C 1400858E */  lw         $a1, 0x14($s4)
     /* 19A9C0 0029A840 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -511,7 +511,7 @@ glabel func_0029A130
   .L0029A848:
     /* 19A9C8 0029A848 1400858E */  lw         $a1, 0x14($s4)
     /* 19A9CC 0029A84C 9001A427 */  addiu      $a0, $sp, 0x190
-    /* 19A9D0 0029A850 3440040C */  jal        func_001100D0
+    /* 19A9D0 0029A850 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 19A9D4 0029A854 A001A627 */   addiu     $a2, $sp, 0x1A0
     /* 19A9D8 0029A858 7000013C */  lui        $at, %hi(D_006FE644)
     /* 19A9DC 0029A85C 44E6238C */  lw         $v1, %lo(D_006FE644)($at)
@@ -900,10 +900,10 @@ glabel func_0029A130
     /* 19AF4C 0029ADCC 00000000 */   nop
     /* 19AF50 0029ADD0 B001A0C7 */  lwc1       $f0, 0x1B0($sp)
     /* 19AF54 0029ADD4 00190500 */  sll        $v1, $a1, 4
-    /* 19AF58 0029ADD8 7C00043C */  lui        $a0, %hi(D_007BFBB0)
+    /* 19AF58 0029ADD8 7C00043C */  lui        $a0, %hi(aCoronas__8CCoronas)
     /* 19AF5C 0029ADDC 23186500 */  subu       $v1, $v1, $a1
     /* 19AF60 0029ADE0 80280300 */  sll        $a1, $v1, 2
-    /* 19AF64 0029ADE4 B0FB8424 */  addiu      $a0, $a0, %lo(D_007BFBB0)
+    /* 19AF64 0029ADE4 B0FB8424 */  addiu      $a0, $a0, %lo(aCoronas__8CCoronas)
     /* 19AF68 0029ADE8 21208500 */  addu       $a0, $a0, $a1
     /* 19AF6C 0029ADEC 7C00033C */  lui        $v1, %hi(D_007BFBC8)
     /* 19AF70 0029ADF0 C8FB6324 */  addiu      $v1, $v1, %lo(D_007BFBC8)
@@ -1431,7 +1431,7 @@ glabel func_0029A130
     /* 19B6E0 0029B560 080020C6 */  lwc1       $f0, 0x8($s1)
     /* 19B6E4 0029B564 E800A0E7 */  swc1       $f0, 0xE8($sp)
     /* 19B6E8 0029B568 1400858E */  lw         $a1, 0x14($s4)
-    /* 19B6EC 0029B56C C440040C */  jal        func_00110310
+    /* 19B6EC 0029B56C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 19B6F0 0029B570 F000A427 */   addiu     $a0, $sp, 0xF0
     /* 19B6F4 0029B574 F000A227 */  addiu      $v0, $sp, 0xF0
     /* 19B6F8 0029B578 000040C4 */  lwc1       $f0, 0x0($v0)

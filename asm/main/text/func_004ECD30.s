@@ -28,7 +28,7 @@ glabel func_004ECD30
     /* 3ECEE8 004ECD68 00000000 */   nop
     /* 3ECEEC 004ECD6C 68B5130C */  jal        AbortArmIK__22CTaskComplexBeInCoupleFP4CPed
     /* 3ECEF0 004ECD70 00000000 */   nop
-    /* 3ECEF4 004ECD74 A4F20F0C */  jal        func_003FCA90
+    /* 3ECEF4 004ECD74 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3ECEF8 004ECD78 38000424 */   addiu     $a0, $zero, 0x38
     /* 3ECEFC 004ECD7C 1E004010 */  beqz       $v0, .L004ECDF8
     /* 3ECF00 004ECD80 2D804000 */   daddu     $s0, $v0, $zero
@@ -37,7 +37,7 @@ glabel func_004ECD30
     /* 3ECF0C 004ECD8C FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* 3ECF10 004ECD90 8047033C */  lui        $v1, (0x47800000 >> 16)
     /* 3ECF14 004ECD94 00088244 */  mtc1       $v0, $f1
-    /* 3ECF18 004ECD98 6500013C */  lui        $at, %hi(D_00651358)
+    /* 3ECF18 004ECD98 6500013C */  lui        $at, %hi(ms_fTargetRadius__18CTaskComplexWander)
     /* 3ECF1C 004ECD9C 00008344 */  mtc1       $v1, $f0
     /* 3ECF20 004ECDA0 2D200002 */  daddu      $a0, $s0, $zero
     /* 3ECF24 004ECDA4 60088046 */  cvt.s.w    $f1, $f1
@@ -46,14 +46,14 @@ glabel func_004ECD30
     /* 3ECF30 004ECDB0 01000724 */  addiu      $a3, $zero, 0x1
     /* 3ECF34 004ECDB4 43080046 */  div.s      $f1, $f1, $f0
     /* 3ECF38 004ECDB8 00008244 */  mtc1       $v0, $f0
-    /* 3ECF3C 004ECDBC 58132CC4 */  lwc1       $f12, %lo(D_00651358)($at)
+    /* 3ECF3C 004ECDBC 58132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__18CTaskComplexWander)($at)
     /* 3ECF40 004ECDC0 02080046 */  mul.s      $f0, $f1, $f0
     /* 3ECF44 004ECDC4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3ECF48 004ECDC8 00000244 */  mfc1       $v0, $f0
-    /* 3ECF4C 004ECDCC E457110C */  jal        func_00455F90
+    /* 3ECF4C 004ECDCC E457110C */  jal        __ct__18CTaskComplexWanderFiUcbf
     /* 3ECF50 004ECDD0 FF004630 */   andi      $a2, $v0, 0xFF
-    /* 3ECF54 004ECDD4 6600023C */  lui        $v0, %hi(D_00661300)
-    /* 3ECF58 004ECDD8 00134224 */  addiu      $v0, $v0, %lo(D_00661300)
+    /* 3ECF54 004ECDD4 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexWanderStandard)
+    /* 3ECF58 004ECDD8 00134224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexWanderStandard)
     /* 3ECF5C 004ECDDC 000002AE */  sw         $v0, 0x0($s0)
     /* 3ECF60 004ECDE0 280000AE */  sw         $zero, 0x28($s0)
     /* 3ECF64 004ECDE4 2C0000AE */  sw         $zero, 0x2C($s0)
@@ -67,13 +67,13 @@ glabel func_004ECD30
   .L004ECE00:
     /* 3ECF80 004ECE00 68B5130C */  jal        AbortArmIK__22CTaskComplexBeInCoupleFP4CPed
     /* 3ECF84 004ECE04 00000000 */   nop
-    /* 3ECF88 004ECE08 A4F20F0C */  jal        func_003FCA90
+    /* 3ECF88 004ECE08 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3ECF8C 004ECE0C 20000424 */   addiu     $a0, $zero, 0x20
     /* 3ECF90 004ECE10 19004010 */  beqz       $v0, .L004ECE78
     /* 3ECF94 004ECE14 2D884000 */   daddu     $s1, $v0, $zero
     /* 3ECF98 004ECE18 180014C6 */  lwc1       $f20, 0x18($s0)
     /* 3ECF9C 004ECE1C 1000108E */  lw         $s0, 0x10($s0)
-    /* 3ECFA0 004ECE20 D4F20F0C */  jal        func_003FCB50
+    /* 3ECFA0 004ECE20 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3ECFA4 004ECE24 2D202002 */   daddu     $a0, $s1, $zero
     /* 3ECFA8 004ECE28 6600033C */  lui        $v1, %hi(D_00662B30)
     /* 3ECFAC 004ECE2C 4000A227 */  addiu      $v0, $sp, 0x40

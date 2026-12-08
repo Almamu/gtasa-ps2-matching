@@ -17,15 +17,15 @@ glabel func_003D23C0
     /* 2D2550 003D23D0 2D888000 */  daddu      $s1, $a0, $zero
     /* 2D2554 003D23D4 12002012 */  beqz       $s1, .L003D2420
     /* 2D2558 003D23D8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2D255C 003D23DC 6600023C */  lui        $v0, %hi(D_0065D040)
+    /* 2D255C 003D23DC 6600023C */  lui        $v0, %hi(__vt__16FxInfoHeatHaze_c)
     /* 2D2560 003D23E0 08002426 */  addiu      $a0, $s1, 0x8
-    /* 2D2564 003D23E4 40D04224 */  addiu      $v0, $v0, %lo(D_0065D040)
+    /* 2D2564 003D23E4 40D04224 */  addiu      $v0, $v0, %lo(__vt__16FxInfoHeatHaze_c)
     /* 2D2568 003D23E8 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 2D256C 003D23EC F84E0F0C */  jal        func_003D3BE0
     /* 2D2570 003D23F0 000022AE */   sw        $v0, 0x0($s1)
     /* 2D2574 003D23F4 04002012 */  beqz       $s1, .L003D2408
-    /* 2D2578 003D23F8 6600023C */   lui       $v0, %hi(D_0065D340)
-    /* 2D257C 003D23FC 40D34224 */  addiu      $v0, $v0, %lo(D_0065D340)
+    /* 2D2578 003D23F8 6600023C */   lui       $v0, %hi(__vt__8FxInfo_c)
+    /* 2D257C 003D23FC 40D34224 */  addiu      $v0, $v0, %lo(__vt__8FxInfo_c)
     /* 2D2580 003D2400 000022AE */  sw         $v0, 0x0($s1)
     /* 2D2584 003D2404 00000000 */  nop
   .L003D2408:

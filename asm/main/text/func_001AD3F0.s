@@ -224,7 +224,7 @@ glabel func_001AD3F0
     /* AD884 001AD704 07000046 */  neg.s      $f0, $f0
     /* AD888 001AD708 000040E4 */  swc1       $f0, 0x0($v0)
     /* AD88C 001AD70C 040041E4 */  swc1       $f1, 0x4($v0)
-    /* AD890 001AD710 806A050C */  jal        func_0015AA00
+    /* AD890 001AD710 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* AD894 001AD714 080040AC */   sw        $zero, 0x8($v0)
     /* AD898 001AD718 0000998E */  lw         $t9, 0x0($s4)
     /* AD89C 001AD71C 2D208002 */  daddu      $a0, $s4, $zero
@@ -238,7 +238,7 @@ glabel func_001AD3F0
     /* AD8BC 001AD73C 1400848E */  lw         $a0, 0x14($s4)
     /* AD8C0 001AD740 05008010 */  beqz       $a0, .L001AD758
     /* AD8C4 001AD744 10004524 */   addiu     $a1, $v0, 0x10
-    /* AD8C8 001AD748 603B040C */  jal        func_0010ED80
+    /* AD8C8 001AD748 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* AD8CC 001AD74C 00000000 */   nop
     /* AD8D0 001AD750 03000010 */  b          .L001AD760
     /* AD8D4 001AD754 00000000 */   nop
@@ -246,7 +246,7 @@ glabel func_001AD3F0
     /* AD8D8 001AD758 C47E090C */  jal        UpdateRwMatrix__16CSimpleTransformCFP11RwMatrixTag
     /* AD8DC 001AD75C 04008426 */   addiu     $a0, $s4, 0x4
   .L001AD760:
-    /* AD8E0 001AD760 8082070C */  jal        func_001E0A00
+    /* AD8E0 001AD760 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* AD8E4 001AD764 2D208002 */   daddu     $a0, $s4, $zero
     /* AD8E8 001AD768 E8AE050C */  jal        UsesSiren__8CVehicleCFv
     /* AD8EC 001AD76C 2D208002 */   daddu     $a0, $s4, $zero
@@ -265,7 +265,7 @@ glabel func_001AD3F0
     /* AD920 001AD7A0 350482A2 */  sb         $v0, 0x435($s4)
     /* AD924 001AD7A4 00000000 */  nop
   .L001AD7A8:
-    /* AD928 001AD7A8 E4F7090C */  jal        func_0027DF90
+    /* AD928 001AD7A8 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* AD92C 001AD7AC 2D208002 */   daddu     $a0, $s4, $zero
     /* AD930 001AD7B0 FFFF1026 */  addiu      $s0, $s0, -0x1
     /* AD934 001AD7B4 00000000 */  nop
@@ -362,7 +362,7 @@ glabel func_001AD3F0
     /* ADA94 001AD914 2D480000 */  daddu      $t1, $zero, $zero
     /* ADA98 001AD918 2D50A000 */  daddu      $t2, $a1, $zero
     /* ADA9C 001AD91C 2D58A000 */  daddu      $t3, $a1, $zero
-    /* ADAA0 001AD920 E0110A0C */  jal        func_00284780
+    /* ADAA0 001AD920 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* ADAA4 001AD924 0800A0FF */   sd        $zero, 0x8($sp)
     /* ADAA8 001AD928 3C01A387 */  lh         $v1, 0x13C($sp)
     /* ADAAC 001AD92C 86006014 */  bnez       $v1, .L001ADB48
@@ -441,7 +441,7 @@ glabel func_001AD3F0
     /* ADBC0 001ADA40 10006CE6 */  swc1       $f12, 0x10($s3)
     /* ADBC4 001ADA44 00000000 */  nop
   .L001ADA48:
-    /* ADBC8 001ADA48 E4F7090C */  jal        func_0027DF90
+    /* ADBC8 001ADA48 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* ADBCC 001ADA4C 2D206002 */   daddu     $a0, $s3, $zero
     /* ADBD0 001ADA50 4C90090C */  jal        FindPlayerPed__Fi
     /* ADBD4 001ADA54 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -459,17 +459,17 @@ glabel func_001AD3F0
     /* ADBFC 001ADA7C 2D206002 */   daddu     $a0, $s3, $zero
     /* ADC00 001ADA80 16000524 */  addiu      $a1, $zero, 0x16
     /* ADC04 001ADA84 30750624 */  addiu      $a2, $zero, 0x7530
-    /* ADC08 001ADA88 1464060C */  jal        func_00199050
+    /* ADC08 001ADA88 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* ADC0C 001ADA8C 01000724 */   addiu     $a3, $zero, 0x1
     /* ADC10 001ADA90 2D206002 */  daddu      $a0, $s3, $zero
-    /* ADC14 001ADA94 EC64060C */  jal        func_001993B0
+    /* ADC14 001ADA94 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* ADC18 001ADA98 16000524 */   addiu     $a1, $zero, 0x16
     /* ADC1C 001ADA9C 00000000 */  nop
   .L001ADAA0:
     /* ADC20 001ADAA0 4C90090C */  jal        FindPlayerPed__Fi
     /* ADC24 001ADAA4 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* ADC28 001ADAA8 2DA04000 */  daddu      $s4, $v0, $zero
-    /* ADC2C 001ADAAC A4F20F0C */  jal        func_003FCA90
+    /* ADC2C 001ADAAC A4F20F0C */  jal        __nw__5CTaskFUi
     /* ADC30 001ADAB0 38000424 */   addiu     $a0, $zero, 0x38
     /* ADC34 001ADAB4 08004010 */  beqz       $v0, .L001ADAD8
     /* ADC38 001ADAB8 2D288002 */   daddu     $a1, $s4, $zero
@@ -478,7 +478,7 @@ glabel func_001AD3F0
     /* ADC44 001ADAC4 2D380000 */  daddu      $a3, $zero, $zero
     /* ADC48 001ADAC8 2D400000 */  daddu      $t0, $zero, $zero
     /* ADC4C 001ADACC 2D480000 */  daddu      $t1, $zero, $zero
-    /* ADC50 001ADAD0 4429100C */  jal        func_0040A510
+    /* ADC50 001ADAD0 4429100C */  jal        __ct__25CTaskComplexKillPedOnFootFP4CPediUiUiUii
     /* ADC54 001ADAD4 02000A24 */   addiu     $t2, $zero, 0x2
   .L001ADAD8:
     /* ADC58 001ADAD8 0C004B90 */  lbu        $t3, 0xC($v0)
@@ -496,18 +496,18 @@ glabel func_001AD3F0
     /* ADC88 001ADB08 0C004990 */  lbu        $t1, 0xC($v0)
     /* ADC8C 001ADB0C 24182301 */  and        $v1, $t1, $v1
     /* ADC90 001ADB10 25186800 */  or         $v1, $v1, $t0
-    /* ADC94 001ADB14 34A40F0C */  jal        func_003E90D0
+    /* ADC94 001ADB14 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* ADC98 001ADB18 0C0043A0 */   sb        $v1, 0xC($v0)
     /* ADC9C 001ADB1C B404628E */  lw         $v0, 0x4B4($s3)
     /* ADCA0 001ADB20 C000A527 */  addiu      $a1, $sp, 0xC0
     /* ADCA4 001ADB24 2D300000 */  daddu      $a2, $zero, $zero
-    /* ADCA8 001ADB28 2CB60F0C */  jal        func_003ED8B0
+    /* ADCA8 001ADB28 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* ADCAC 001ADB2C 68004424 */   addiu     $a0, $v0, 0x68
     /* ADCB0 001ADB30 2009120C */  jal        func_00482480
     /* ADCB4 001ADB34 B404648E */   lw        $a0, 0x4B4($s3)
     /* ADCB8 001ADB38 C000A427 */  addiu      $a0, $sp, 0xC0
     /* ADCBC 001ADB3C FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* ADCC0 001ADB40 50A40F0C */  jal        func_003E9140
+    /* ADCC0 001ADB40 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* ADCC4 001ADB44 FFFF3126 */   addiu     $s1, $s1, -0x1
   .L001ADB48:
     /* ADCC8 001ADB48 0100B526 */  addiu      $s5, $s5, 0x1

@@ -41,7 +41,7 @@ glabel func_001E1B20
     /* E1D08 001E1B88 6F006010 */  beqz       $v1, .L001E1D48
     /* E1D0C 001E1B8C 00000000 */   nop
     /* E1D10 001E1B90 6803888F */  lw         $t0, %gp_rel(D_0066B558)($gp)
-    /* E1D14 001E1B94 6C03878F */  lw         $a3, %gp_rel(D_0066B55C)($gp)
+    /* E1D14 001E1B94 6C03878F */  lw         $a3, %gp_rel(NumLawEnforcerCars__8CCarCtrl)($gp)
     /* E1D18 001E1B98 7003868F */  lw         $a2, %gp_rel(D_0066B560)($gp)
     /* E1D1C 001E1B9C 7403858F */  lw         $a1, %gp_rel(D_0066B564)($gp)
     /* E1D20 001E1BA0 7C03898F */  lw         $t1, %gp_rel(D_0066B56C)($gp)

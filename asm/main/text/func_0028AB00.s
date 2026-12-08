@@ -10,7 +10,7 @@
 nonmatching func_0028AB00, 0x8
 
 glabel func_0028AB00
-    /* 18AC80 0028AB00 F8400A08 */  j          func_002903E0
+    /* 18AC80 0028AB00 F8400A08 */  j          Shutdown__14CBaseModelInfoFv
     /* 18AC84 0028AB04 00000000 */   nop
 endlabel func_0028AB00
     /* 18AC88 0028AB08 00000000 */  nop

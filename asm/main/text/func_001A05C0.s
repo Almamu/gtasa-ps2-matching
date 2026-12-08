@@ -24,7 +24,7 @@ glabel func_001A05C0
     /* A076C 001A05EC 4800448C */  lw         $a0, 0x48($v0)
     /* A0770 001A05F0 12008010 */  beqz       $a0, .L001A063C
     /* A0774 001A05F4 00000000 */   nop
-    /* A0778 001A05F8 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* A0778 001A05F8 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* A077C 001A05FC 80100400 */  sll        $v0, $a0, 2
     /* A0780 001A0600 21204400 */  addu       $a0, $v0, $a0
     /* A0784 001A0604 80200400 */  sll        $a0, $a0, 2
@@ -47,7 +47,7 @@ glabel func_001A05C0
     /* A07C0 001A0640 4C00448C */  lw         $a0, 0x4C($v0)
     /* A07C4 001A0644 12008010 */  beqz       $a0, .L001A0690
     /* A07C8 001A0648 00000000 */   nop
-    /* A07CC 001A064C BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* A07CC 001A064C BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* A07D0 001A0650 80100400 */  sll        $v0, $a0, 2
     /* A07D4 001A0654 21204400 */  addu       $a0, $v0, $a0
     /* A07D8 001A0658 80200400 */  sll        $a0, $a0, 2

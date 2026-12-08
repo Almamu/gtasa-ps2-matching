@@ -89,7 +89,7 @@ glabel func_00467AC0
     /* 367D54 00467BD4 00608244 */  mtc1       $v0, $f12
     /* 367D58 00467BD8 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 367D5C 00467BDC 1800048E */   lw        $a0, 0x18($s0)
-    /* 367D60 00467BE0 A874060C */  jal        func_0019D2A0
+    /* 367D60 00467BE0 A874060C */  jal        RestoreHeadingRate__4CPedFv
     /* 367D64 00467BE4 2D200002 */   daddu     $a0, $s0, $zero
     /* 367D68 00467BE8 34A9110C */  jal        DestroyFxSystem__15CTaskSimpleSwimFv
     /* 367D6C 00467BEC 2D202002 */   daddu     $a0, $s1, $zero
@@ -217,7 +217,7 @@ glabel func_00467AC0
     /* 367F30 00467DB0 0C05058E */  lw         $a1, 0x50C($s0)
     /* 367F34 00467DB4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 367F38 00467DB8 03000624 */   addiu     $a2, $zero, 0x3
-    /* 367F3C 00467DBC A874060C */  jal        func_0019D2A0
+    /* 367F3C 00467DBC A874060C */  jal        RestoreHeadingRate__4CPedFv
     /* 367F40 00467DC0 2D200002 */   daddu     $a0, $s0, $zero
     /* 367F44 00467DC4 34A9110C */  jal        DestroyFxSystem__15CTaskSimpleSwimFv
     /* 367F48 00467DC8 2D202002 */   daddu     $a0, $s1, $zero
@@ -268,7 +268,7 @@ glabel func_00467AC0
     /* 367FE4 00467E64 13006210 */  beq        $v1, $v0, .L00467EB4
     /* 367FE8 00467E68 00000000 */   nop
     /* 367FEC 00467E6C B804128E */  lw         $s2, 0x4B8($s0)
-    /* 367FF0 00467E70 44630B0C */  jal        func_002D8D10
+    /* 367FF0 00467E70 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 367FF4 00467E74 08000424 */   addiu     $a0, $zero, 0x8
     /* 367FF8 00467E78 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 367FFC 00467E7C 00108244 */  mtc1       $v0, $f2
@@ -288,7 +288,7 @@ glabel func_00467AC0
   .L00467EB4:
     /* 368034 00467EB4 2D200002 */  daddu      $a0, $s0, $zero
   .L00467EB8:
-    /* 368038 00467EB8 744A060C */  jal        func_001929D0
+    /* 368038 00467EB8 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 36803C 00467EBC 2D280000 */   daddu     $a1, $zero, $zero
     /* 368040 00467EC0 33000010 */  b          .L00467F90
     /* 368044 00467EC4 2D202002 */   daddu     $a0, $s1, $zero
@@ -336,7 +336,7 @@ glabel func_00467AC0
   .L00467F64:
     /* 3680E4 00467F64 5000A527 */  addiu      $a1, $sp, 0x50
     /* 3680E8 00467F68 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3680EC 00467F6C 2CB60F0C */  jal        func_003ED8B0
+    /* 3680EC 00467F6C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3680F0 00467F70 68004424 */   addiu     $a0, $v0, 0x68
     /* 3680F4 00467F74 5000A427 */  addiu      $a0, $sp, 0x50
     /* 3680F8 00467F78 C4890F0C */  jal        func_003E2710

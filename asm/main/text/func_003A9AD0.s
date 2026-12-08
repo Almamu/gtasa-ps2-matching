@@ -21,7 +21,7 @@ glabel func_003A9AD0
     /* 2A9C70 003A9AF0 00000000 */   nop
     /* 2A9C74 003A9AF4 0400828C */  lw         $v0, 0x4($a0)
     /* 2A9C78 003A9AF8 1000A527 */  addiu      $a1, $sp, 0x10
-    /* 2A9C7C 003A9AFC FC3E040C */  jal        func_0010FBF0
+    /* 2A9C7C 003A9AFC FC3E040C */  jal        Invert__FRC7CMatrixR7CMatrix
     /* 2A9C80 003A9B00 50004424 */   addiu     $a0, $v0, 0x50
     /* 2A9C84 003A9B04 1000A327 */  addiu      $v1, $sp, 0x10
     /* 2A9C88 003A9B08 61006010 */  beqz       $v1, .L003A9C90

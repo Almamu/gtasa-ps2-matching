@@ -57,7 +57,7 @@ glabel func_0044A3A0
   .L0044A448:
     /* 34A5C8 0044A448 1C00258E */  lw         $a1, 0x1C($s1)
     /* 34A5CC 0044A44C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 34A5D0 0044A450 5020160C */  jal        func_00588140
+    /* 34A5D0 0044A450 5020160C */  jal        ComputeClosestSurfacePoint__20CPedGeometryAnalyserFRC4CPedR7CEntityR7CVector
     /* 34A5D4 0044A454 4000A627 */   addiu     $a2, $sp, 0x40
     /* 34A5D8 0044A458 1C00258E */  lw         $a1, 0x1C($s1)
     /* 34A5DC 0044A45C BC13160C */  jal        ComputeEntityHitSide__20CPedGeometryAnalyserFRC7CVectorR7CEntity
@@ -118,7 +118,7 @@ glabel func_0044A3A0
     /* 34A6B0 0044A530 23000010 */  b          .L0044A5C0
     /* 34A6B4 0044A534 2D904000 */   daddu     $s2, $v0, $zero
   .L0044A538:
-    /* 34A6B8 0044A538 A4F20F0C */  jal        func_003FCA90
+    /* 34A6B8 0044A538 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A6BC 0044A53C 28000424 */   addiu     $a0, $zero, 0x28
     /* 34A6C0 0044A540 0B004010 */  beqz       $v0, .L0044A570
     /* 34A6C4 0044A544 6500013C */   lui       $at, %hi(D_00651308)
@@ -129,7 +129,7 @@ glabel func_0044A3A0
     /* 34A6D8 0044A558 2D380000 */  daddu      $a3, $zero, $zero
     /* 34A6DC 0044A55C 6500013C */  lui        $at, %hi(D_00651310)
     /* 34A6E0 0044A560 10132DC4 */  lwc1       $f13, %lo(D_00651310)($at)
-    /* 34A6E4 0044A564 EC41110C */  jal        func_004507B0
+    /* 34A6E4 0044A564 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 34A6E8 0044A568 2D400000 */   daddu     $t0, $zero, $zero
     /* 34A6EC 0044A56C 00000000 */  nop
   .L0044A570:

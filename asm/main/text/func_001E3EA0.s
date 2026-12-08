@@ -275,7 +275,7 @@ glabel func_001E3EA0
     /* E4404 001E4284 4C00A3E6 */  swc1       $f3, 0x4C($s5)
   .L001E4288:
     /* E4408 001E4288 1400A58E */  lw         $a1, 0x14($s5)
-    /* E440C 001E428C 7C3B040C */  jal        func_0010EDF0
+    /* E440C 001E428C 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* E4410 001E4290 1400648E */   lw        $a0, 0x14($s3)
     /* E4414 001E4294 1400628E */  lw         $v0, 0x14($s3)
     /* E4418 001E4298 0000C1C7 */  lwc1       $f1, 0x0($fp)
@@ -316,20 +316,20 @@ glabel func_001E3EA0
     /* E449C 001E431C 33046592 */  lbu        $a1, 0x433($s3)
     /* E44A0 001E4320 2410A200 */  and        $v0, $a1, $v0
     /* E44A4 001E4324 25104300 */  or         $v0, $v0, $v1
-    /* E44A8 001E4328 E4F7090C */  jal        func_0027DF90
+    /* E44A8 001E4328 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* E44AC 001E432C 330462A2 */   sb        $v0, 0x433($s3)
     /* E44B0 001E4330 CC05638E */  lw         $v1, 0x5CC($s3)
     /* E44B4 001E4334 09000224 */  addiu      $v0, $zero, 0x9
     /* E44B8 001E4338 05006214 */  bne        $v1, $v0, .L001E4350
     /* E44BC 001E433C 2D206002 */   daddu     $a0, $s3, $zero
-    /* E44C0 001E4340 28B70C0C */  jal        func_0032DCA0
+    /* E44C0 001E4340 28B70C0C */  jal        PlaceOnRoadProperly__5CBikeFv
     /* E44C4 001E4344 00000000 */   nop
     /* E44C8 001E4348 05000010 */  b          .L001E4360
     /* E44CC 001E434C 00000000 */   nop
   .L001E4350:
     /* E44D0 001E4350 03006014 */  bnez       $v1, .L001E4360
     /* E44D4 001E4354 2D206002 */   daddu     $a0, $s3, $zero
-    /* E44D8 001E4358 806A050C */  jal        func_0015AA00
+    /* E44D8 001E4358 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* E44DC 001E435C 00000000 */   nop
   .L001E4360:
     /* E44E0 001E4360 2D206002 */  daddu      $a0, $s3, $zero
@@ -339,14 +339,14 @@ glabel func_001E3EA0
     /* E44F0 001E4370 2D400000 */  daddu      $t0, $zero, $zero
     /* E44F4 001E4374 6C12070C */  jal        func_001C49B0
     /* E44F8 001E4378 63000924 */   addiu     $t1, $zero, 0x63
-    /* E44FC 001E437C A4F20F0C */  jal        func_003FCA90
+    /* E44FC 001E437C A4F20F0C */  jal        __nw__5CTaskFUi
     /* E4500 001E4380 24000424 */   addiu     $a0, $zero, 0x24
     /* E4504 001E4384 06004010 */  beqz       $v0, .L001E43A0
     /* E4508 001E4388 2041033C */   lui       $v1, (0x41200000 >> 16)
     /* E450C 001E438C 2D204000 */  daddu      $a0, $v0, $zero
     /* E4510 001E4390 00608344 */  mtc1       $v1, $f12
     /* E4514 001E4394 2D286002 */  daddu      $a1, $s3, $zero
-    /* E4518 001E4398 7CC6100C */  jal        func_004319F0
+    /* E4518 001E4398 7CC6100C */  jal        __ct__26CTaskComplexCarDriveWanderFP8CVehicleif
     /* E451C 001E439C 2D300000 */   daddu     $a2, $zero, $zero
   .L001E43A0:
     /* E4520 001E43A0 2D284000 */  daddu      $a1, $v0, $zero

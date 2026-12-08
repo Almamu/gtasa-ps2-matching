@@ -278,7 +278,7 @@ glabel func_0043FB20
     /* 340054 0043FED4 00000000 */   nop
     /* 340058 0043FED8 D004658E */  lw         $a1, 0x4D0($s3)
     /* 34005C 0043FEDC 2D208002 */  daddu      $a0, $s4, $zero
-    /* 340060 0043FEE0 8408110C */  jal        func_00442210
+    /* 340060 0043FEE0 8408110C */  jal        IsPathToDoorBlockedByVehicleCollisionModel__13CCarEnterExitFRC4CPedR8CVehicleRC7CVector
     /* 340064 0043FEE4 C000A627 */   addiu     $a2, $sp, 0xC0
     /* 340068 0043FEE8 0E004010 */  beqz       $v0, .L0043FF24
     /* 34006C 0043FEEC 00000000 */   nop
@@ -289,7 +289,7 @@ glabel func_0043FB20
   .L0043FF00:
     /* 340080 0043FF00 D004658E */  lw         $a1, 0x4D0($s3)
     /* 340084 0043FF04 2D208002 */  daddu      $a0, $s4, $zero
-    /* 340088 0043FF08 8408110C */  jal        func_00442210
+    /* 340088 0043FF08 8408110C */  jal        IsPathToDoorBlockedByVehicleCollisionModel__13CCarEnterExitFRC4CPedR8CVehicleRC7CVector
     /* 34008C 0043FF0C B000A627 */   addiu     $a2, $sp, 0xB0
     /* 340090 0043FF10 04004010 */  beqz       $v0, .L0043FF24
     /* 340094 0043FF14 00000000 */   nop
@@ -391,7 +391,7 @@ glabel func_0043FB20
     /* 3401F0 00440070 6804648E */  lw         $a0, 0x468($s3)
     /* 3401F4 00440074 0D008010 */  beqz       $a0, .L004400AC
     /* 3401F8 00440078 2D288002 */   daddu     $a1, $s4, $zero
-    /* 3401FC 0044007C 4858120C */  jal        func_00496120
+    /* 3401FC 0044007C 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 340200 00440080 00000000 */   nop
     /* 340204 00440084 07004014 */  bnez       $v0, .L004400A4
     /* 340208 00440088 00000000 */   nop
@@ -474,7 +474,7 @@ glabel func_0043FB20
     /* 340324 004401A4 00024230 */  andi       $v0, $v0, 0x200
     /* 340328 004401A8 1E004014 */  bnez       $v0, .L00440224
     /* 34032C 004401AC 2D288002 */   daddu     $a1, $s4, $zero
-    /* 340330 004401B0 4858120C */  jal        func_00496120
+    /* 340330 004401B0 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 340334 004401B4 00000000 */   nop
     /* 340338 004401B8 0C004014 */  bnez       $v0, .L004401EC
     /* 34033C 004401BC 2D206002 */   daddu     $a0, $s3, $zero

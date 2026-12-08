@@ -108,7 +108,7 @@ glabel func_001B2760
     /* B2A58 001B28D8 00B80046 */  add.s      $f0, $f23, $f0
     /* B2A5C 001B28DC 000020E6 */  swc1       $f0, 0x0($s1)
     /* B2A60 001B28E0 1400A58E */  lw         $a1, 0x14($s5)
-    /* B2A64 001B28E4 C440040C */  jal        func_00110310
+    /* B2A64 001B28E4 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* B2A68 001B28E8 2001A627 */   addiu     $a2, $sp, 0x120
     /* B2A6C 001B28EC 0001A0C7 */  lwc1       $f0, 0x100($sp)
     /* B2A70 001B28F0 E000A427 */  addiu      $a0, $sp, 0xE0

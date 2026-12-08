@@ -112,7 +112,7 @@ glabel AddGotoPt__10Interior_cFiiff
     /* 3A8900 004A8780 00000000 */  nop
     /* 3A8904 004A8784 20008046 */  cvt.s.w    $f0, $f0
     /* 3A8908 004A8788 02180046 */  mul.s      $f0, $f3, $f0
-    /* 3A890C 004A878C 44E40C0C */  jal        func_00339110
+    /* 3A890C 004A878C 44E40C0C */  jal        RwV3dTransformPoints
     /* 3A8910 004A8790 4800A0E7 */   swc1      $f0, 0x48($sp)
     /* 3A8914 004A8794 14044282 */  lb         $v0, 0x414($s2)
     /* 3A8918 004A8798 01000724 */  addiu      $a3, $zero, 0x1

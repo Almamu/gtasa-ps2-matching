@@ -34,7 +34,7 @@ glabel func_002A5950
     /* 1A5B20 002A59A0 10BC8427 */   addiu     $a0, $gp, %gp_rel(D_00666E00)
     /* 1A5B24 002A59A4 A8030C0C */  jal        func_00300EA0
     /* 1A5B28 002A59A8 2D204000 */   daddu     $a0, $v0, $zero
-    /* 1A5B2C 002A59AC 90030C0C */  jal        func_00300E40
+    /* 1A5B2C 002A59AC 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* 1A5B30 002A59B0 18BC8427 */   addiu     $a0, $gp, %gp_rel(D_00666E08)
     /* 1A5B34 002A59B4 A8030C0C */  jal        func_00300EA0
     /* 1A5B38 002A59B8 2D204000 */   daddu     $a0, $v0, $zero

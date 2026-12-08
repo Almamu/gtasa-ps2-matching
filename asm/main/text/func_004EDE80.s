@@ -42,16 +42,16 @@ glabel func_004EDE80
     /* 3EE074 004EDEF4 00000000 */  nop
   .L004EDEF8:
     /* 3EE078 004EDEF8 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3EE07C 004EDEFC FCB8130C */  jal        func_004EE3F0
+    /* 3EE07C 004EDEFC FCB8130C */  jal        ComputeTargetPoint__21CTaskComplexFleePointFPC4CPed
     /* 3EE080 004EDF00 2D200002 */   daddu     $a0, $s0, $zero
     /* 3EE084 004EDF04 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3EE088 004EDF08 FCB7130C */  jal        func_004EDFF0
+    /* 3EE088 004EDF08 FCB7130C */  jal        CreateSubTask__21CTaskComplexFleePointFi
     /* 3EE08C 004EDF0C 84030524 */   addiu     $a1, $zero, 0x384
     /* 3EE090 004EDF10 2F000010 */  b          .L004EDFD0
     /* 3EE094 004EDF14 2D884000 */   daddu     $s1, $v0, $zero
   .L004EDF18:
     /* 3EE098 004EDF18 2D284002 */  daddu      $a1, $s2, $zero
-    /* 3EE09C 004EDF1C FCB8130C */  jal        func_004EE3F0
+    /* 3EE09C 004EDF1C FCB8130C */  jal        ComputeTargetPoint__21CTaskComplexFleePointFPC4CPed
     /* 3EE0A0 004EDF20 2D200002 */   daddu     $a0, $s0, $zero
     /* 3EE0A4 004EDF24 180001C6 */  lwc1       $f1, 0x18($s0)
     /* 3EE0A8 004EDF28 4000A227 */  addiu      $v0, $sp, 0x40
@@ -78,25 +78,25 @@ glabel func_004EDE80
     /* 3EE0FC 004EDF7C 36100046 */  c.le.s     $f2, $f0
     /* 3EE100 004EDF80 05000145 */  bc1t       .L004EDF98
     /* 3EE104 004EDF84 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3EE108 004EDF88 FCB7130C */  jal        func_004EDFF0
+    /* 3EE108 004EDF88 FCB7130C */  jal        CreateSubTask__21CTaskComplexFleePointFi
     /* 3EE10C 004EDF8C 87030524 */   addiu     $a1, $zero, 0x387
     /* 3EE110 004EDF90 0F000010 */  b          .L004EDFD0
     /* 3EE114 004EDF94 2D884000 */   daddu     $s1, $v0, $zero
   .L004EDF98:
     /* 3EE118 004EDF98 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3EE11C 004EDF9C FCB7130C */  jal        func_004EDFF0
+    /* 3EE11C 004EDF9C FCB7130C */  jal        CreateSubTask__21CTaskComplexFleePointFi
     /* 3EE120 004EDFA0 84030524 */   addiu     $a1, $zero, 0x384
     /* 3EE124 004EDFA4 0A000010 */  b          .L004EDFD0
     /* 3EE128 004EDFA8 2D884000 */   daddu     $s1, $v0, $zero
     /* 3EE12C 004EDFAC 00000000 */  nop
   .L004EDFB0:
-    /* 3EE130 004EDFB0 FCB7130C */  jal        func_004EDFF0
+    /* 3EE130 004EDFB0 FCB7130C */  jal        CreateSubTask__21CTaskComplexFleePointFi
     /* 3EE134 004EDFB4 2D200002 */   daddu     $a0, $s0, $zero
     /* 3EE138 004EDFB8 05000010 */  b          .L004EDFD0
     /* 3EE13C 004EDFBC 2D884000 */   daddu     $s1, $v0, $zero
   .L004EDFC0:
     /* 3EE140 004EDFC0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3EE144 004EDFC4 FCB7130C */  jal        func_004EDFF0
+    /* 3EE144 004EDFC4 FCB7130C */  jal        CreateSubTask__21CTaskComplexFleePointFi
     /* 3EE148 004EDFC8 16050524 */   addiu     $a1, $zero, 0x516
     /* 3EE14C 004EDFCC 2D884000 */  daddu      $s1, $v0, $zero
   .L004EDFD0:

@@ -48,7 +48,7 @@ glabel func_004229F0
     /* 322BFC 00422A7C 05006210 */  beq        $v1, $v0, .L00422A94
     /* 322C00 00422A80 2D100002 */   daddu     $v0, $s0, $zero
     /* 322C04 00422A84 2D206002 */  daddu      $a0, $s3, $zero
-    /* 322C08 00422A88 688A100C */  jal        func_004229A0
+    /* 322C08 00422A88 688A100C */  jal        RemovePhoneModel__26CTaskComplexUseMobilePhoneFP4CPed
     /* 322C0C 00422A8C 2D284002 */   daddu     $a1, $s2, $zero
   .L00422A90:
     /* 322C10 00422A90 2D100002 */  daddu      $v0, $s0, $zero

@@ -18,7 +18,7 @@ glabel func_004119F0
     /* 311B84 00411A04 2D908000 */  daddu      $s2, $a0, $zero
     /* 311B88 00411A08 0000B07F */  sq         $s0, 0x0($sp)
     /* 311B8C 00411A0C 2800848C */  lw         $a0, 0x28($a0)
-    /* 311B90 00411A10 BC00828F */  lw         $v0, %gp_rel(D_0066B2AC)($gp)
+    /* 311B90 00411A10 BC00828F */  lw         $v0, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 311B94 00411A14 80180400 */  sll        $v1, $a0, 2
     /* 311B98 00411A18 21186400 */  addu       $v1, $v1, $a0
     /* 311B9C 00411A1C 80180300 */  sll        $v1, $v1, 2
@@ -152,7 +152,7 @@ glabel func_004119F0
     /* 311D74 00411BF4 12000012 */  beqz       $s0, .L00411C40
     /* 311D78 00411BF8 00000000 */   nop
     /* 311D7C 00411BFC 7CCD8CC7 */  lwc1       $f12, %gp_rel(D_00667F6C)($gp)
-    /* 311D80 00411C00 5C2A040C */  jal        func_0010A970
+    /* 311D80 00411C00 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 311D84 00411C04 2C00448E */   lw        $a0, 0x2C($s2)
     /* 311D88 00411C08 2C00458E */  lw         $a1, 0x2C($s2)
     /* 311D8C 00411C0C 01000224 */  addiu      $v0, $zero, 0x1

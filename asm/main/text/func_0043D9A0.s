@@ -18,7 +18,7 @@ glabel func_0043D9A0
     /* 33DB34 0043D9B4 00044230 */  andi       $v0, $v0, 0x400
     /* 33DB38 0043D9B8 0E004010 */  beqz       $v0, .L0043D9F4
     /* 33DB3C 0043D9BC 00000000 */   nop
-    /* 33DB40 0043D9C0 A4F20F0C */  jal        func_003FCA90
+    /* 33DB40 0043D9C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 33DB44 0043D9C4 20000424 */   addiu     $a0, $zero, 0x20
     /* 33DB48 0043D9C8 15004010 */  beqz       $v0, .L0043DA20
     /* 33DB4C 0043D9CC 00000000 */   nop
@@ -32,7 +32,7 @@ glabel func_0043D9A0
     /* 33DB6C 0043D9EC 0D000010 */  b          .L0043DA24
     /* 33DB70 0043D9F0 0000BFDF */   ld        $ra, 0x0($sp)
   .L0043D9F4:
-    /* 33DB74 0043D9F4 A4F20F0C */  jal        func_003FCA90
+    /* 33DB74 0043D9F4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 33DB78 0043D9F8 20000424 */   addiu     $a0, $zero, 0x20
     /* 33DB7C 0043D9FC 08004010 */  beqz       $v0, .L0043DA20
     /* 33DB80 0043DA00 00000000 */   nop

@@ -76,7 +76,7 @@ glabel func_002E7B20
     /* 1E7D8C 002E7C0C 0800028E */  lw         $v0, 0x8($s0)
     /* 1E7D90 002E7C10 80180300 */  sll        $v1, $v1, 2
     /* 1E7D94 002E7C14 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 1E7D98 002E7C18 C440040C */  jal        func_00110310
+    /* 1E7D98 002E7C18 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 1E7D9C 002E7C1C 21304300 */   addu      $a2, $v0, $v1
     /* 1E7DA0 002E7C20 C000A0C7 */  lwc1       $f0, 0xC0($sp)
     /* 1E7DA4 002E7C24 E400A227 */  addiu      $v0, $sp, 0xE4

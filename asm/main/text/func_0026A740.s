@@ -181,7 +181,7 @@ glabel func_0026A740
   jlabel .L0026A9B8
     /* 16AB38 0026A9B8 0400458E */  lw         $a1, 0x4($s2)
     /* 16AB3C 0026A9BC ECFE070C */  jal        func_001FFBB0
-    /* 16AB40 0026A9C0 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 16AB40 0026A9C0 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 16AB44 0026A9C4 2D284000 */  daddu      $a1, $v0, $zero
     /* 16AB48 0026A9C8 0C00A010 */  beqz       $a1, .L0026A9FC
     /* 16AB4C 0026A9CC 00000000 */   nop

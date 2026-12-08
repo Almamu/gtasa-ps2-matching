@@ -43,7 +43,7 @@ glabel func_0014F000
     /* 4F1F8 0014F078 01006330 */  andi       $v1, $v1, 0x1
     /* 4F1FC 0014F07C 88006010 */  beqz       $v1, .L0014F2A0
     /* 4F200 0014F080 00000000 */   nop
-    /* 4F204 0014F084 2808948F */  lw         $s4, %gp_rel(D_0066BA18)($gp)
+    /* 4F204 0014F084 2808948F */  lw         $s4, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 4F208 0014F088 7F000010 */  b          .L0014F288
     /* 4F20C 0014F08C 0800928E */   lw        $s2, 0x8($s4)
   .L0014F090:
@@ -165,7 +165,7 @@ glabel func_0014F000
     /* 4F3BC 0014F23C 34080046 */  c.lt.s     $f1, $f0
     /* 4F3C0 0014F240 11000045 */  bc1f       .L0014F288
     /* 4F3C4 0014F244 2D206002 */   daddu     $a0, $s3, $zero
-    /* 4F3C8 0014F248 14F8090C */  jal        func_0027E050
+    /* 4F3C8 0014F248 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 4F3CC 0014F24C 00000000 */   nop
     /* 4F3D0 0014F250 07006012 */  beqz       $s3, .L0014F270
     /* 4F3D4 0014F254 00000000 */   nop
@@ -354,7 +354,7 @@ glabel func_0014F000
     /* 4F674 0014F4F4 A400A2AF */  sw         $v0, 0xA4($sp)
     /* 4F678 0014F4F8 FFFF1224 */  addiu      $s2, $zero, -0x1
     /* 4F67C 0014F4FC C03F023C */  lui        $v0, (0x3FC00000 >> 16)
-    /* 4F680 0014F500 C440040C */  jal        func_00110310
+    /* 4F680 0014F500 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 4F684 0014F504 A800A2AF */   sw        $v0, 0xA8($sp)
     /* 4F688 0014F508 180002C6 */  lwc1       $f2, 0x18($s0)
     /* 4F68C 0014F50C CCBD023C */  lui        $v0, (0xBDCCCCCD >> 16)
@@ -437,7 +437,7 @@ glabel func_0014F000
     /* 4F7A8 0014F628 6CC59297 */  lhu        $s2, %gp_rel(D_0066775C)($gp)
     /* 4F7AC 0014F62C 00000000 */  nop
   jlabel .L0014F630
-    /* 4F7B0 0014F630 4837120C */  jal        func_0048DD20
+    /* 4F7B0 0014F630 4837120C */  jal        ShootLimbs__13CLocalisationFv
     /* 4F7B4 0014F634 00000000 */   nop
     /* 4F7B8 0014F638 03004014 */  bnez       $v0, .L0014F648
     /* 4F7BC 0014F63C 00000000 */   nop
@@ -451,7 +451,7 @@ glabel func_0014F000
     /* 4F7D8 0014F658 05004010 */  beqz       $v0, .L0014F670
     /* 4F7DC 0014F65C 2D284002 */   daddu     $a1, $s2, $zero
     /* 4F7E0 0014F660 2D204000 */  daddu      $a0, $v0, $zero
-    /* 4F7E4 0014F664 D0C2060C */  jal        func_001B0B40
+    /* 4F7E4 0014F664 D0C2060C */  jal        __ct__7CObjectFib
     /* 4F7E8 0014F668 01000624 */   addiu     $a2, $zero, 0x1
     /* 4F7EC 0014F66C 00000000 */  nop
   .L0014F670:
@@ -550,7 +550,7 @@ glabel func_0014F000
     /* 4F958 0014F7D8 1400448E */  lw         $a0, 0x14($s2)
     /* 4F95C 0014F7DC 06008010 */  beqz       $a0, .L0014F7F8
     /* 4F960 0014F7E0 10004524 */   addiu     $a1, $v0, 0x10
-    /* 4F964 0014F7E4 603B040C */  jal        func_0010ED80
+    /* 4F964 0014F7E4 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 4F968 0014F7E8 00000000 */   nop
     /* 4F96C 0014F7EC 04000010 */  b          .L0014F800
     /* 4F970 0014F7F0 00000000 */   nop
@@ -569,7 +569,7 @@ glabel func_0014F000
     /* 4F99C 0014F81C 60038297 */  lhu        $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
     /* 4F9A0 0014F820 2D204002 */  daddu      $a0, $s2, $zero
     /* 4F9A4 0014F824 01004224 */  addiu      $v0, $v0, 0x1
-    /* 4F9A8 0014F828 E4F7090C */  jal        func_0027DF90
+    /* 4F9A8 0014F828 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 4F9AC 0014F82C 600382A7 */   sh        $v0, %gp_rel(nNoTempObjects__7CObject)($gp)
   .L0014F830:
     /* 4F9B0 0014F830 DC092292 */  lbu        $v0, 0x9DC($s1)

@@ -607,7 +607,7 @@ glabel func_001D0D40
     /* D17BC 001D163C B001A1C7 */  lwc1       $f1, 0x1B0($sp)
     /* D17C0 001D1640 2D200002 */  daddu      $a0, $s0, $zero
     /* D17C4 001D1644 00080046 */  add.s      $f0, $f1, $f0
-    /* D17C8 001D1648 749F050C */  jal        func_00167DD0
+    /* D17C8 001D1648 749F050C */  jal        UpdateLightingFromStoredPolys__8CVehicleFv
     /* D17CC 001D164C B001A0E7 */   swc1      $f0, 0x1B0($sp)
     /* D17D0 001D1650 1400028E */  lw         $v0, 0x14($s0)
     /* D17D4 001D1654 AC01A1C7 */  lwc1       $f1, 0x1AC($sp)

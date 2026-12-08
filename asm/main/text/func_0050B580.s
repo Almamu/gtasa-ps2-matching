@@ -28,7 +28,7 @@ glabel UpdatePeds__15InteriorGroup_cFv
     /* 40B738 0050B5B8 7800048E */  lw         $a0, 0x78($s0)
     /* 40B73C 0050B5BC 1C008010 */  beqz       $a0, .L0050B630
     /* 40B740 0050B5C0 00000000 */   nop
-    /* 40B744 0050B5C4 4073060C */  jal        func_0019CD00
+    /* 40B744 0050B5C4 4073060C */  jal        IsPointerValid__4CPedFv
     /* 40B748 0050B5C8 00000000 */   nop
     /* 40B74C 0050B5CC 16004010 */  beqz       $v0, .L0050B628
     /* 40B750 0050B5D0 00000000 */   nop

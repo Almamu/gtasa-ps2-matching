@@ -18,7 +18,7 @@ glabel func_0050CDB0
     /* 40CF44 0050CDC4 608F090C */  jal        FindPlayerCoors__Fi
     /* 40CF48 0050CDC8 2000A427 */   addiu     $a0, $sp, 0x20
     /* 40CF4C 0050CDCC 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 40CF50 0050CDD0 ECBC080C */  jal        func_0022F3B0
+    /* 40CF50 0050CDD0 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 40CF54 0050CDD4 2D280002 */   daddu     $a1, $s0, $zero
     /* 40CF58 0050CDD8 3800A5C7 */  lwc1       $f5, 0x38($sp)
     /* 40CF5C 0050CDDC 4000A227 */  addiu      $v0, $sp, 0x40

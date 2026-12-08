@@ -61,11 +61,11 @@ glabel func_002E8030
     /* 1E8260 002E80E0 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1E8264 002E80E4 10006014 */  bnez       $v1, .L002E8128
     /* 1E8268 002E80E8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1E826C 002E80EC 90A3050C */  jal        func_00168E40
+    /* 1E826C 002E80EC 90A3050C */  jal        CanBeDeleted__8CVehicleCFv
     /* 1E8270 002E80F0 00000000 */   nop
     /* 1E8274 002E80F4 0C004010 */  beqz       $v0, .L002E8128
     /* 1E8278 002E80F8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1E827C 002E80FC 14F8090C */  jal        func_0027E050
+    /* 1E827C 002E80FC 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1E8280 002E8100 00000000 */   nop
     /* 1E8284 002E8104 06002012 */  beqz       $s1, .L002E8120
     /* 1E8288 002E8108 00000000 */   nop

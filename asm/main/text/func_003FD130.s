@@ -21,11 +21,11 @@ glabel func_003FD130
     /* 2FD2D0 003FD150 2D88A000 */  daddu      $s1, $a1, $zero
     /* 2FD2D4 003FD154 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 2FD2D8 003FD158 2D80C000 */  daddu      $s0, $a2, $zero
-    /* 2FD2DC 003FD15C ACF20F0C */  jal        func_003FCAB0
+    /* 2FD2DC 003FD15C ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 2FD2E0 003FD160 06650046 */   mov.s     $f20, $f12
-    /* 2FD2E4 003FD164 6600033C */  lui        $v1, %hi(D_0065EAD0)
+    /* 2FD2E4 003FD164 6600033C */  lui        $v1, %hi(__vt__15CTaskSimpleAnim)
     /* 2FD2E8 003FD168 01000A30 */  andi       $t2, $zero, 0x1
-    /* 2FD2EC 003FD16C D0EA6324 */  addiu      $v1, $v1, %lo(D_0065EAD0)
+    /* 2FD2EC 003FD16C D0EA6324 */  addiu      $v1, $v1, %lo(__vt__15CTaskSimpleAnim)
     /* 2FD2F0 003FD170 3C161300 */  dsll32     $v0, $s3, 24
     /* 2FD2F4 003FD174 000043AE */  sw         $v1, 0x0($s2)
     /* 2FD2F8 003FD178 3F160200 */  dsra32     $v0, $v0, 24

@@ -10,7 +10,7 @@
 nonmatching func_004BD560, 0x88
 
 glabel func_004BD560
-    /* 3BD6E0 004BD560 0814838F */  lw         $v1, %gp_rel(D_0066C5F8)($gp)
+    /* 3BD6E0 004BD560 0814838F */  lw         $v1, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
     /* 3BD6E4 004BD564 32006290 */  lbu        $v0, 0x32($v1)
     /* 3BD6E8 004BD568 05004010 */  beqz       $v0, .L004BD580
     /* 3BD6EC 004BD56C 00000000 */   nop

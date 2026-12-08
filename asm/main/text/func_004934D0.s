@@ -20,13 +20,13 @@ glabel ComputeLeanOnVehicleResponse__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 39366C 004934EC 3000B124 */   addiu     $s1, $a1, 0x30
     /* 393670 004934F0 0C00458C */  lw         $a1, 0xC($v0)
     /* 393674 004934F4 1000468C */  lw         $a2, 0x10($v0)
-    /* 393678 004934F8 FC93130C */  jal        func_004E4FF0
+    /* 393678 004934F8 FC93130C */  jal        __ct__23CTaskGoToVehicleAndLeanFP8CVehiclei
     /* 39367C 004934FC 3000A427 */   addiu     $a0, $sp, 0x30
-    /* 393680 00493500 ACF20F0C */  jal        func_003FCAB0
+    /* 393680 00493500 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 393684 00493504 5800A427 */   addiu     $a0, $sp, 0x58
-    /* 393688 00493508 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 393688 00493508 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 39368C 0049350C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 393690 00493510 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 393690 00493510 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 393694 00493514 2D202002 */  daddu      $a0, $s1, $zero
     /* 393698 00493518 5800A2AF */  sw         $v0, 0x58($sp)
     /* 39369C 0049351C 0C002726 */  addiu      $a3, $s1, 0xC
@@ -34,11 +34,11 @@ glabel ComputeLeanOnVehicleResponse__18CGroupEventHandlerFRC6CEventP9CPedGroupP4
     /* 3936A4 00493524 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 3936A8 00493528 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 3936AC 0049352C 2D480000 */   daddu     $t1, $zero, $zero
-    /* 3936B0 00493530 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 3936B0 00493530 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 3936B4 00493534 5800A427 */  addiu      $a0, $sp, 0x58
-    /* 3936B8 00493538 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 3936B8 00493538 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 3936BC 0049353C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3936C0 00493540 B8F20F0C */  jal        func_003FCAE0
+    /* 3936C0 00493540 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 3936C4 00493544 5800A2AF */   sw        $v0, 0x58($sp)
     /* 3936C8 00493548 3000A427 */  addiu      $a0, $sp, 0x30
     /* 3936CC 0049354C 1894130C */  jal        func_004E5060

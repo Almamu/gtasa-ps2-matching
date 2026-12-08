@@ -920,7 +920,7 @@ glabel func_0023ED40
     /* 13FB40 0023F9C0 14000010 */  b          .L0023FA14
     /* 13FB44 0023F9C4 00000000 */   nop
   .L0023F9C8:
-    /* 13FB48 0023F9C8 D8B5090C */  jal        func_0026D760
+    /* 13FB48 0023F9C8 D8B5090C */  jal        RemoveRadarSections__6CRadarFv
     /* 13FB4C 0023F9CC 00000000 */   nop
     /* 13FB50 0023F9D0 2D208002 */  daddu      $a0, $s4, $zero
   .L0023F9D4:

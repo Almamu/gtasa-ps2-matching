@@ -31,7 +31,7 @@ glabel func_0025D620
     /* 15D7E8 0025D668 1400748C */  lw         $s4, 0x14($v1)
     /* 15D7EC 0025D66C 06004014 */  bnez       $v0, .L0025D688
     /* 15D7F0 0025D670 2D88C000 */   daddu     $s1, $a2, $zero
-    /* 15D7F4 0025D674 6080090C */  jal        func_00260180
+    /* 15D7F4 0025D674 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 15D7F8 0025D678 2D204002 */   daddu     $a0, $s2, $zero
     /* 15D7FC 0025D67C 1400458E */  lw         $a1, 0x14($s2)
     /* 15D800 0025D680 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

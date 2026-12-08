@@ -53,7 +53,7 @@ glabel func_00434550
     /* 334768 004345E8 4800A0C7 */  lwc1       $f0, 0x48($sp)
     /* 33476C 004345EC 400020E6 */  swc1       $f0, 0x40($s1)
     /* 334770 004345F0 0C00258E */  lw         $a1, 0xC($s1)
-    /* 334774 004345F4 8408110C */  jal        func_00442210
+    /* 334774 004345F4 8408110C */  jal        IsPathToDoorBlockedByVehicleCollisionModel__13CCarEnterExitFRC4CPedR8CVehicleRC7CVector
     /* 334778 004345F8 38002626 */   addiu     $a2, $s1, 0x38
     /* 33477C 004345FC FF004230 */  andi       $v0, $v0, 0xFF
     /* 334780 00434600 0A004010 */  beqz       $v0, .L0043462C
@@ -89,7 +89,7 @@ glabel func_00434550
     /* 3347F0 00434670 2C0025AE */  sw         $a1, 0x2C($s1)
     /* 3347F4 00434674 300022A2 */  sb         $v0, 0x30($s1)
     /* 3347F8 00434678 0C00258E */  lw         $a1, 0xC($s1)
-    /* 3347FC 0043467C 8408110C */  jal        func_00442210
+    /* 3347FC 0043467C 8408110C */  jal        IsPathToDoorBlockedByVehicleCollisionModel__13CCarEnterExitFRC4CPedR8CVehicleRC7CVector
     /* 334800 00434680 38002626 */   addiu     $a2, $s1, 0x38
     /* 334804 00434684 FF004230 */  andi       $v0, $v0, 0xFF
     /* 334808 00434688 0A004010 */  beqz       $v0, .L004346B4
@@ -137,7 +137,7 @@ glabel func_00434550
     /* 3348A4 00434724 2C0025AE */  sw         $a1, 0x2C($s1)
     /* 3348A8 00434728 300022A2 */  sb         $v0, 0x30($s1)
     /* 3348AC 0043472C 0C00258E */  lw         $a1, 0xC($s1)
-    /* 3348B0 00434730 8408110C */  jal        func_00442210
+    /* 3348B0 00434730 8408110C */  jal        IsPathToDoorBlockedByVehicleCollisionModel__13CCarEnterExitFRC4CPedR8CVehicleRC7CVector
     /* 3348B4 00434734 38002626 */   addiu     $a2, $s1, 0x38
     /* 3348B8 00434738 FF004230 */  andi       $v0, $v0, 0xFF
     /* 3348BC 0043473C 0A004010 */  beqz       $v0, .L00434768
@@ -170,7 +170,7 @@ glabel func_00434550
     /* 334920 004347A0 2D202002 */   daddu     $a0, $s1, $zero
     /* 334924 004347A4 0C00258E */  lw         $a1, 0xC($s1)
     /* 334928 004347A8 2D200002 */  daddu      $a0, $s0, $zero
-    /* 33492C 004347AC 8408110C */  jal        func_00442210
+    /* 33492C 004347AC 8408110C */  jal        IsPathToDoorBlockedByVehicleCollisionModel__13CCarEnterExitFRC4CPedR8CVehicleRC7CVector
     /* 334930 004347B0 38002626 */   addiu     $a2, $s1, 0x38
     /* 334934 004347B4 FF004230 */  andi       $v0, $v0, 0xFF
     /* 334938 004347B8 0A004010 */  beqz       $v0, .L004347E4
@@ -197,7 +197,7 @@ glabel func_00434550
     /* 334984 00434804 38000010 */  b          .L004348E8
     /* 334988 00434808 00000000 */   nop
   .L0043480C:
-    /* 33498C 0043480C 4C07110C */  jal        func_00441D30
+    /* 33498C 0043480C 4C07110C */  jal        ComputePassengerIndexFromCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 334990 00434810 0C00248E */   lw        $a0, 0xC($s1)
     /* 334994 00434814 0C00238E */  lw         $v1, 0xC($s1)
     /* 334998 00434818 80100200 */  sll        $v0, $v0, 2
@@ -236,7 +236,7 @@ glabel func_00434550
     /* 334A18 00434898 2C0025AE */  sw         $a1, 0x2C($s1)
     /* 334A1C 0043489C 300022A2 */  sb         $v0, 0x30($s1)
     /* 334A20 004348A0 0C00258E */  lw         $a1, 0xC($s1)
-    /* 334A24 004348A4 8408110C */  jal        func_00442210
+    /* 334A24 004348A4 8408110C */  jal        IsPathToDoorBlockedByVehicleCollisionModel__13CCarEnterExitFRC4CPedR8CVehicleRC7CVector
     /* 334A28 004348A8 38002626 */   addiu     $a2, $s1, 0x38
     /* 334A2C 004348AC FF004230 */  andi       $v0, $v0, 0xFF
     /* 334A30 004348B0 0A004010 */  beqz       $v0, .L004348DC

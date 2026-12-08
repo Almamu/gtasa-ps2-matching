@@ -10,7 +10,7 @@
 nonmatching func_002EBE70, 0x220
 
 glabel func_002EBE70
-    /* 1EBFF0 002EBE70 28088A8F */  lw         $t2, %gp_rel(D_0066BA18)($gp)
+    /* 1EBFF0 002EBE70 28088A8F */  lw         $t2, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 1EBFF4 002EBE74 0800488D */  lw         $t0, 0x8($t2)
     /* 1EBFF8 002EBE78 2D180001 */  daddu      $v1, $t0, $zero
     /* 1EBFFC 002EBE7C 28006010 */  beqz       $v1, .L002EBF20

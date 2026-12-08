@@ -28,7 +28,7 @@ glabel func_00436E30
     /* 336FE8 00436E68 01000224 */   addiu     $v0, $zero, 0x1
     /* 336FEC 00436E6C 2D202002 */  daddu      $a0, $s1, $zero
     /* 336FF0 00436E70 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 336FF4 00436E74 B8DC100C */  jal        func_004372E0
+    /* 336FF4 00436E74 B8DC100C */  jal        ComputeAnimID__34CTaskSimpleCarCloseDoorFromOutsideFRiRi
     /* 336FF8 00436E78 3800A627 */   addiu     $a2, $sp, 0x38
     /* 336FFC 00436E7C 1000248E */  lw         $a0, 0x10($s1)
     /* 337000 00436E80 803F023C */  lui        $v0, (0x3F800000 >> 16)

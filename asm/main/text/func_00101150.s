@@ -89,7 +89,7 @@ glabel func_00101150
     /* 13EC 0010126C 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* 13F0 00101270 03004010 */  beqz       $v0, .L00101280
     /* 13F4 00101274 00000000 */   nop
-    /* 13F8 00101278 94110C0C */  jal        func_00304650
+    /* 13F8 00101278 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
     /* 13FC 0010127C 00000000 */   nop
   .L00101280:
     /* 1400 00101280 8C00040C */  jal        func_00100230
@@ -186,7 +186,7 @@ glabel func_00101150
     /* 154C 001013CC 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* 1550 001013D0 03004010 */  beqz       $v0, .L001013E0
     /* 1554 001013D4 00000000 */   nop
-    /* 1558 001013D8 94110C0C */  jal        func_00304650
+    /* 1558 001013D8 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
     /* 155C 001013DC 00000000 */   nop
   .L001013E0:
     /* 1560 001013E0 8C00040C */  jal        func_00100230

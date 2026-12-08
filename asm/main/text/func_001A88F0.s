@@ -15,7 +15,7 @@ glabel func_001A88F0
     /* A8A78 001A88F8 1000B17F */  sq         $s1, 0x10($sp)
     /* A8A7C 001A88FC 0000B07F */  sq         $s0, 0x0($sp)
     /* A8A80 001A8900 2D888000 */  daddu      $s1, $a0, $zero
-    /* A8A84 001A8904 F8C5060C */  jal        func_001B17E0
+    /* A8A84 001A8904 F8C5060C */  jal        CanBeDeleted__7CObjectFv
     /* A8A88 001A8908 2D80A000 */   daddu     $s0, $a1, $zero
     /* A8A8C 001A890C F2004010 */  beqz       $v0, .L001A8CD8
     /* A8A90 001A8910 00000000 */   nop
@@ -73,7 +73,7 @@ glabel func_001A88F0
     /* A8B54 001A89D4 36300046 */  c.le.s     $f6, $f0
     /* A8B58 001A89D8 BF000145 */  bc1t       .L001A8CD8
     /* A8B5C 001A89DC 2D202002 */   daddu     $a0, $s1, $zero
-    /* A8B60 001A89E0 14F8090C */  jal        func_0027E050
+    /* A8B60 001A89E0 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* A8B64 001A89E4 00000000 */   nop
     /* A8B68 001A89E8 BB002012 */  beqz       $s1, .L001A8CD8
     /* A8B6C 001A89EC 00000000 */   nop
@@ -105,13 +105,13 @@ glabel func_001A88F0
     /* A8BD0 001A8A50 36300046 */  c.le.s     $f6, $f0
     /* A8BD4 001A8A54 A0000145 */  bc1t       .L001A8CD8
     /* A8BD8 001A8A58 2D202002 */   daddu     $a0, $s1, $zero
-    /* A8BDC 001A8A5C 40C5080C */  jal        func_00231500
+    /* A8BDC 001A8A5C 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* A8BE0 001A8A60 00000000 */   nop
     /* A8BE4 001A8A64 9C004014 */  bnez       $v0, .L001A8CD8
     /* A8BE8 001A8A68 00000000 */   nop
     /* A8BEC 001A8A6C 00000000 */  nop
   .L001A8A70:
-    /* A8BF0 001A8A70 14F8090C */  jal        func_0027E050
+    /* A8BF0 001A8A70 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* A8BF4 001A8A74 2D202002 */   daddu     $a0, $s1, $zero
     /* A8BF8 001A8A78 97002012 */  beqz       $s1, .L001A8CD8
     /* A8BFC 001A8A7C 00000000 */   nop
@@ -135,7 +135,7 @@ glabel func_001A88F0
     /* A8C40 001A8AC0 36300046 */  c.le.s     $f6, $f0
     /* A8C44 001A8AC4 06000145 */  bc1t       .L001A8AE0
     /* A8C48 001A8AC8 2D202002 */   daddu     $a0, $s1, $zero
-    /* A8C4C 001A8ACC 40C5080C */  jal        func_00231500
+    /* A8C4C 001A8ACC 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* A8C50 001A8AD0 00000000 */   nop
     /* A8C54 001A8AD4 08004010 */  beqz       $v0, .L001A8AF8
     /* A8C58 001A8AD8 00000000 */   nop
@@ -148,7 +148,7 @@ glabel func_001A88F0
     /* A8C70 001A8AF0 00000000 */   nop
     /* A8C74 001A8AF4 00000000 */  nop
   .L001A8AF8:
-    /* A8C78 001A8AF8 14F8090C */  jal        func_0027E050
+    /* A8C78 001A8AF8 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* A8C7C 001A8AFC 2D202002 */   daddu     $a0, $s1, $zero
     /* A8C80 001A8B00 75002012 */  beqz       $s1, .L001A8CD8
     /* A8C84 001A8B04 00000000 */   nop
@@ -182,7 +182,7 @@ glabel func_001A88F0
     /* A8CF0 001A8B70 59004014 */  bnez       $v0, .L001A8CD8
     /* A8CF4 001A8B74 00000000 */   nop
   .L001A8B78:
-    /* A8CF8 001A8B78 14F8090C */  jal        func_0027E050
+    /* A8CF8 001A8B78 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* A8CFC 001A8B7C 2D202002 */   daddu     $a0, $s1, $zero
     /* A8D00 001A8B80 55002012 */  beqz       $s1, .L001A8CD8
     /* A8D04 001A8B84 00000000 */   nop

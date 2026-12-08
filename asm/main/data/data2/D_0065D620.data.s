@@ -15,7 +15,7 @@ dlabel D_0065D620
     /* 55D7B4 0065D634 A0BE2400 */ .word func_0024BEA0
     /* 55D7B8 0065D638 D0EA1500 */ .word SetIsStatic__7CEntityFb
     /* 55D7BC 0065D63C 50201400 */ .word func_00142050
-    /* 55D7C0 0065D640 A0DB2200 */ .word func_0022DBA0
+    /* 55D7C0 0065D640 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
     /* 55D7C4 0065D644 F0E72200 */ .word func_0022E7F0
     /* 55D7C8 0065D648 A07B1600 */ .word DeleteRwObject__8CVehicleFv
     /* 55D7CC 0065D64C 70BB2400 */ .word func_0024BB70
@@ -23,7 +23,7 @@ dlabel D_0065D620
     /* 55D7D4 0065D654 40E52400 */ .word func_0024E540
     /* 55D7D8 0065D658 E0F52400 */ .word func_0024F5E0
     /* 55D7DC 0065D65C 10FC2400 */ .word func_0024FC10
-    /* 55D7E0 0065D660 10F91400 */ .word func_0014F910
+    /* 55D7E0 0065D660 10F91400 */ .word Teleport__11CAutomobileF7CVectorUc
     /* 55D7E4 0065D664 10811600 */ .word func_00168110
     /* 55D7E8 0065D668 00871600 */ .word func_00168700
     /* 55D7EC 0065D66C 609D3D00 */ .word func_003D9D60
@@ -35,24 +35,24 @@ dlabel D_0065D620
     /* 55D804 0065D684 60EE1400 */ .word func_0014EE60
     /* 55D808 0065D688 70511500 */ .word func_00155170
     /* 55D80C 0065D68C 704E1400 */ .word func_00144E70
-    /* 55D810 0065D690 E04E1400 */ .word func_00144EE0
+    /* 55D810 0065D690 E04E1400 */ .word IsComponentPresent__11CAutomobileCFi
     /* 55D814 0065D694 004F1400 */ .word func_00144F00
     /* 55D818 0065D698 20E31700 */ .word func_0017E320
     /* 55D81C 0065D69C 50541400 */ .word func_00145450
     /* 55D820 0065D6A0 70541400 */ .word func_00145470
     /* 55D824 0065D6A4 F0541400 */ .word func_001454F0
     /* 55D828 0065D6A8 70551400 */ .word func_00145570
-    /* 55D82C 0065D6AC 90551400 */ .word func_00145590
-    /* 55D830 0065D6B0 00E71500 */ .word func_0015E700
-    /* 55D834 0065D6B4 C0E71500 */ .word func_0015E7C0
-    /* 55D838 0065D6B8 80E81500 */ .word func_0015E880
-    /* 55D83C 0065D6BC 40E91500 */ .word func_0015E940
-    /* 55D840 0065D6C0 00EA1500 */ .word func_0015EA00
+    /* 55D82C 0065D6AC 90551400 */ .word IsDoorMissing__11CAutomobileCF6eDoors
+    /* 55D830 0065D6B0 00E71500 */ .word GetDooorAngleOpenRatio__11CAutomobileCFUi
+    /* 55D834 0065D6B4 C0E71500 */ .word IsDoorReady__11CAutomobileCFUi
+    /* 55D838 0065D6B8 80E81500 */ .word IsDoorFullyOpen__11CAutomobileCFUi
+    /* 55D83C 0065D6BC 40E91500 */ .word IsDoorClosed__11CAutomobileCFUi
+    /* 55D840 0065D6C0 00EA1500 */ .word IsDoorMissing__11CAutomobileCFUi
     /* 55D844 0065D6C4 C0551400 */ .word func_001455C0
     /* 55D848 0065D6C8 20651500 */ .word func_00156520
     /* 55D84C 0065D6CC A05A1500 */ .word func_00155AA0
     /* 55D850 0065D6D0 C0601500 */ .word func_001560C0
-    /* 55D854 0065D6D4 50651500 */ .word func_00156550
+    /* 55D854 0065D6D4 50651500 */ .word SetUpWheelColModel__11CAutomobileFP9CColModel
     /* 55D858 0065D6D8 F0671500 */ .word func_001567F0
     /* 55D85C 0065D6DC B0731500 */ .word func_001573B0
     /* 55D860 0065D6E0 50661700 */ .word func_00176650
@@ -60,7 +60,7 @@ dlabel D_0065D620
     /* 55D868 0065D6E8 708F3D00 */ .word func_003D8F70
     /* 55D86C 0065D6EC 90481400 */ .word func_00144890
     /* 55D870 0065D6F0 106A1500 */ .word func_00156A10
-    /* 55D874 0065D6F4 206F1500 */ .word func_00156F20
+    /* 55D874 0065D6F4 206F1500 */ .word SetupDamageAfterLoad__11CAutomobileFv
     /* 55D878 0065D6F8 F0B61500 */ .word func_0015B6F0
     /* 55D87C 0065D6FC F0B11500 */ .word func_0015B1F0
     /* 55D880 0065D700 50701500 */ .word func_00157050

@@ -26,7 +26,7 @@ glabel func_0058F080
     /* 48F234 0058F0B4 3C2C0200 */  dsll32     $a1, $v0, 16
     /* 48F238 0058F0B8 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 48F23C 0058F0BC 3F2C0500 */  dsra32     $a1, $a1, 16
-    /* 48F240 0058F0C0 ACB2150C */  jal        func_0056CAB0
+    /* 48F240 0058F0C0 ACB2150C */  jal        CancelSoundsInBankSlot__15CAESoundManagerFsUc
     /* 48F244 0058F0C4 01000624 */   addiu     $a2, $zero, 0x1
     /* 48F248 0058F0C8 FF002632 */  andi       $a2, $s1, 0xFF
     /* 48F24C 0058F0CC FFFF0424 */  addiu      $a0, $zero, -0x1

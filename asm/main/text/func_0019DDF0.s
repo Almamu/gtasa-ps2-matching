@@ -27,7 +27,7 @@ glabel func_0019DDF0
     /* 9DFA8 0019DE28 01000224 */  addiu      $v0, $zero, 0x1
     /* 9DFAC 0019DE2C 680502AE */  sw         $v0, 0x568($s0)
   .L0019DE30:
-    /* 9DFB0 0019DE30 E4F7090C */  jal        func_0027DF90
+    /* 9DFB0 0019DE30 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 9DFB4 0019DE34 6C0500AE */   sw        $zero, 0x56C($s0)
     /* 9DFB8 0019DE38 DC05038E */  lw         $v1, 0x5DC($s0)
     /* 9DFBC 0019DE3C 200060C4 */  lwc1       $f0, 0x20($v1)

@@ -15,7 +15,7 @@ glabel func_004B08A0
     /* 3B0A28 004B08A8 3000A627 */  addiu      $a2, $sp, 0x30
     /* 3B0A2C 004B08AC 1000B07F */  sq         $s0, 0x10($sp)
     /* 3B0A30 004B08B0 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3B0A34 004B08B4 90C2120C */  jal        func_004B0A40
+    /* 3B0A34 004B08B4 90C2120C */  jal        ComputeSeekPos__66CTaskComplexSeekEntityAnyMeans_LT_32CEntitySeekPosCalculatorXYOffset_GT_FPC4CPedR7CVector
     /* 3B0A38 004B08B8 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 3B0A3C 004B08BC 140014C6 */  lwc1       $f20, 0x14($s0)
     /* 3B0A40 004B08C0 1000058E */  lw         $a1, 0x10($s0)
@@ -24,7 +24,7 @@ glabel func_004B08A0
     /* 3B0A4C 004B08CC 3C000424 */  addiu      $a0, $zero, 0x3C
     /* 3B0A50 004B08D0 180003AE */  sw         $v1, 0x18($s0)
     /* 3B0A54 004B08D4 1C0005AE */  sw         $a1, 0x1C($s0)
-    /* 3B0A58 004B08D8 A4F20F0C */  jal        func_003FCA90
+    /* 3B0A58 004B08D8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B0A5C 004B08DC 200002A2 */   sb        $v0, 0x20($s0)
     /* 3B0A60 004B08E0 0B004010 */  beqz       $v0, .L004B0910
     /* 3B0A64 004B08E4 F041033C */   lui       $v1, (0x41F00000 >> 16)
@@ -35,7 +35,7 @@ glabel func_004B08A0
     /* 3B0A78 004B08F8 3000A627 */  addiu      $a2, $sp, 0x30
     /* 3B0A7C 004B08FC 2D380000 */  daddu      $a3, $zero, $zero
     /* 3B0A80 004B0900 FFFF0824 */  addiu      $t0, $zero, -0x1
-    /* 3B0A84 004B0904 94C7100C */  jal        func_00431E50
+    /* 3B0A84 004B0904 94C7100C */  jal        __ct__24CTaskComplexDriveToPointFP8CVehicleRC7CVectorfiifi
     /* 3B0A88 004B0908 2D480000 */   daddu     $t1, $zero, $zero
     /* 3B0A8C 004B090C 00000000 */  nop
   .L004B0910:

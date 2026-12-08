@@ -45,7 +45,7 @@ glabel func_002B3360
     /* 1B3560 002B33E0 0000628E */  lw         $v0, 0x0($s3)
     /* 1B3564 002B33E4 0005428C */  lw         $v0, 0x500($v0)
     /* 1B3568 002B33E8 1400458C */  lw         $a1, 0x14($v0)
-    /* 1B356C 002B33EC 86790E0C */  jal        func_0039E618
+    /* 1B356C 002B33EC 86790E0C */  jal        RpHAnimIDGetIndex
     /* 1B3570 002B33F0 2D200002 */   daddu     $a0, $s0, $zero
     /* 1B3574 002B33F4 72D40C0C */  jal        RwMatrixCreate
     /* 1B3578 002B33F8 2DA04000 */   daddu     $s4, $v0, $zero
@@ -91,7 +91,7 @@ glabel func_002B3360
     /* 1B3618 002B3498 3C00628C */  lw         $v0, 0x3C($v1)
     /* 1B361C 002B349C 5CCB0A0C */  jal        func_002B2D70
     /* 1B3620 002B34A0 3C0002AE */   sw        $v0, 0x3C($s0)
-    /* 1B3624 002B34A4 64D40C0C */  jal        func_00335190
+    /* 1B3624 002B34A4 64D40C0C */  jal        RwMatrixDestroy
     /* 1B3628 002B34A8 2D200002 */   daddu     $a0, $s0, $zero
     /* 1B362C 002B34AC 00008044 */  mtc1       $zero, $f0
     /* 1B3630 002B34B0 00000000 */  nop
@@ -181,14 +181,14 @@ glabel func_002B3360
     /* 1B3768 002B35E8 030B0046 */  div.s      $f12, $f1, $f0
     /* 1B376C 002B35EC 00000000 */  nop
     /* 1B3770 002B35F0 1000508C */  lw         $s0, 0x10($v0)
-    /* 1B3774 002B35F4 2C5D0E0C */  jal        func_003974B0
+    /* 1B3774 002B35F4 2C5D0E0C */  jal        RtQuatRotate
     /* 1B3778 002B35F8 2D200002 */   daddu     $a0, $s0, $zero
     /* 1B377C 002B35FC 040061C6 */  lwc1       $f1, 0x4($s3)
     /* 1B3780 002B3600 3443023C */  lui        $v0, (0x43340000 >> 16)
     /* 1B3784 002B3604 00108244 */  mtc1       $v0, $f2
-    /* 1B3788 002B3608 6000053C */  lui        $a1, %hi(D_005FEA98)
+    /* 1B3788 002B3608 6000053C */  lui        $a1, %hi(XaxisIK__6CPedIK)
     /* 1B378C 002B360C 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1B3790 002B3610 98EAA524 */  addiu      $a1, $a1, %lo(D_005FEA98)
+    /* 1B3790 002B3610 98EAA524 */  addiu      $a1, $a1, %lo(XaxisIK__6CPedIK)
     /* 1B3794 002B3614 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 1B3798 002B3618 02000624 */  addiu      $a2, $zero, 0x2
     /* 1B379C 002B361C DB0F4234 */  ori        $v0, $v0, (0x40490FDB & 0xFFFF)
@@ -198,7 +198,7 @@ glabel func_002B3360
     /* 1B37AC 002B362C 030B0046 */  div.s      $f12, $f1, $f0
     /* 1B37B0 002B3630 00000000 */  nop
     /* 1B37B4 002B3634 00000000 */  nop
-    /* 1B37B8 002B3638 2C5D0E0C */  jal        func_003974B0
+    /* 1B37B8 002B3638 2C5D0E0C */  jal        RtQuatRotate
     /* 1B37BC 002B363C 00000000 */   nop
     /* 1B37C0 002B3640 0000668E */  lw         $a2, 0x0($s3)
     /* 1B37C4 002B3644 BFFF0324 */  addiu      $v1, $zero, -0x41

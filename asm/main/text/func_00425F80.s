@@ -17,8 +17,8 @@ glabel func_00425F80
     /* 326110 00425F90 2D808000 */  daddu      $s0, $a0, $zero
     /* 326114 00425F94 23000012 */  beqz       $s0, .L00426024
     /* 326118 00425F98 2D88A000 */   daddu     $s1, $a1, $zero
-    /* 32611C 00425F9C 6600023C */  lui        $v0, %hi(D_006603E0)
-    /* 326120 00425FA0 E0034224 */  addiu      $v0, $v0, %lo(D_006603E0)
+    /* 32611C 00425F9C 6600023C */  lui        $v0, %hi(__vt__20CTaskComplexEnterCar)
+    /* 326120 00425FA0 E0034224 */  addiu      $v0, $v0, %lo(__vt__20CTaskComplexEnterCar)
     /* 326124 00425FA4 000002AE */  sw         $v0, 0x0($s0)
     /* 326128 00425FA8 0C00048E */  lw         $a0, 0xC($s0)
     /* 32612C 00425FAC 05008010 */  beqz       $a0, .L00425FC4
@@ -31,7 +31,7 @@ glabel func_00425F80
     /* 326144 00425FC4 3800048E */  lw         $a0, 0x38($s0)
     /* 326148 00425FC8 03008010 */  beqz       $a0, .L00425FD8
     /* 32614C 00425FCC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 326150 00425FD0 E80A110C */  jal        func_00442BA0
+    /* 326150 00425FD0 E80A110C */  jal        __dt__28CTaskUtilityLineUpPedWithCarFv
     /* 326154 00425FD4 00000000 */   nop
   .L00425FD8:
     /* 326158 00425FD8 0C00048E */  lw         $a0, 0xC($s0)
@@ -42,17 +42,17 @@ glabel func_00425F80
     /* 32616C 00425FEC 23104300 */  subu       $v0, $v0, $v1
     /* 326170 00425FF0 8D0482A0 */  sb         $v0, 0x48D($a0)
     /* 326174 00425FF4 44000592 */  lbu        $a1, 0x44($s0)
-    /* 326178 00425FF8 60DB050C */  jal        func_00176D80
+    /* 326178 00425FF8 60DB050C */  jal        ClearGettingInFlags__8CVehicleFUc
     /* 32617C 00425FFC 0C00048E */   lw        $a0, 0xC($s0)
   .L00426000:
     /* 326180 00426000 2D200002 */  daddu      $a0, $s0, $zero
-    /* 326184 00426004 E0F20F0C */  jal        func_003FCB80
+    /* 326184 00426004 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 326188 00426008 2D280000 */   daddu     $a1, $zero, $zero
     /* 32618C 0042600C 3C141100 */  dsll32     $v0, $s1, 16
     /* 326190 00426010 3F140200 */  dsra32     $v0, $v0, 16
     /* 326194 00426014 04004018 */  blez       $v0, .L00426028
     /* 326198 00426018 2D100002 */   daddu     $v0, $s0, $zero
-    /* 32619C 0042601C A8F20F0C */  jal        func_003FCAA0
+    /* 32619C 0042601C A8F20F0C */  jal        __dl__5CTaskFPv
     /* 3261A0 00426020 2D200002 */   daddu     $a0, $s0, $zero
   .L00426024:
     /* 3261A4 00426024 2D100002 */  daddu      $v0, $s0, $zero

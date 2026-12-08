@@ -55,7 +55,7 @@ glabel func_0028F8F0
     /* 18FB10 0028F990 21105D00 */  addu       $v0, $v0, $sp
     /* 18FB14 0028F994 90010524 */  addiu      $a1, $zero, 0x190
     /* 18FB18 0028F998 400040A0 */  sb         $zero, 0x40($v0)
-    /* 18FB1C 0028F99C 5C2E0A0C */  jal        func_0028B970
+    /* 18FB1C 0028F99C 5C2E0A0C */  jal        GetModelInfo__10CModelInfoFPCcii
     /* 18FB20 0028F9A0 76020624 */   addiu     $a2, $zero, 0x276
     /* 18FB24 0028F9A4 2D804000 */  daddu      $s0, $v0, $zero
     /* 18FB28 0028F9A8 0D000012 */  beqz       $s0, .L0028F9E0

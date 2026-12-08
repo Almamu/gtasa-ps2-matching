@@ -16,7 +16,7 @@ glabel func_00416E00
     /* 316F8C 00416E0C 0C00828C */  lw         $v0, 0xC($a0)
     /* 316F90 00416E10 0B004004 */  bltz       $v0, .L00416E40
     /* 316F94 00416E14 2D808000 */   daddu     $s0, $a0, $zero
-    /* 316F98 00416E18 A4F20F0C */  jal        func_003FCA90
+    /* 316F98 00416E18 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316F9C 00416E1C 18000424 */   addiu     $a0, $zero, 0x18
     /* 316FA0 00416E20 05004010 */  beqz       $v0, .L00416E38
     /* 316FA4 00416E24 00000000 */   nop
@@ -28,12 +28,12 @@ glabel func_00416E00
     /* 316FB8 00416E38 09000010 */  b          .L00416E60
     /* 316FBC 00416E3C 00000000 */   nop
   .L00416E40:
-    /* 316FC0 00416E40 A4F20F0C */  jal        func_003FCA90
+    /* 316FC0 00416E40 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 316FC4 00416E44 18000424 */   addiu     $a0, $zero, 0x18
     /* 316FC8 00416E48 05004010 */  beqz       $v0, .L00416E60
     /* 316FCC 00416E4C 00000000 */   nop
     /* 316FD0 00416E50 1000058E */  lw         $a1, 0x10($s0)
-    /* 316FD4 00416E54 5059100C */  jal        func_00416540
+    /* 316FD4 00416E54 5059100C */  jal        __ct__36CTaskComplexSeekCoverUntilTargetDeadFP4CPed
     /* 316FD8 00416E58 2D204000 */   daddu     $a0, $v0, $zero
     /* 316FDC 00416E5C 00000000 */  nop
   .L00416E60:

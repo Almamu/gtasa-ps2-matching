@@ -16,7 +16,7 @@ glabel DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D271C 002D259C 2000B27F */  sq         $s2, 0x20($sp)
     /* 1D2720 002D25A0 1000B17F */  sq         $s1, 0x10($sp)
     /* 1D2724 002D25A4 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1D2728 002D25A8 BC0D908F */  lw         $s0, %gp_rel(D_0066BFAC)($gp)
+    /* 1D2728 002D25A8 BC0D908F */  lw         $s0, %gp_rel(WeaponType__7CDarkel)($gp)
     /* 1D272C 002D25AC 04000216 */  bne        $s0, $v0, .L002D25C0
     /* 1D2730 002D25B0 00000000 */   nop
     /* 1D2734 002D25B4 02000010 */  b          .L002D25C0
@@ -26,7 +26,7 @@ glabel DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D2740 002D25C0 2F00012A */  slti       $at, $s0, 0x2F
     /* 1D2744 002D25C4 0E002010 */  beqz       $at, .L002D2600
     /* 1D2748 002D25C8 00000000 */   nop
-    /* 1D274C 002D25CC E40D848F */  lw         $a0, %gp_rel(D_0066BFD4)($gp)
+    /* 1D274C 002D25CC E40D848F */  lw         $a0, %gp_rel(InterruptedWeaponType__7CDarkel)($gp)
     /* 1D2750 002D25D0 0B008010 */  beqz       $a0, .L002D2600
     /* 1D2754 002D25D4 01000524 */   addiu     $a1, $zero, 0x1
     /* 1D2758 002D25D8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -59,7 +59,7 @@ glabel DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D27C0 002D2640 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D27C4 002D2644 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1D27C8 002D2648 0C00458E */  lw         $a1, 0xC($s2)
-    /* 1D27CC 002D264C 4462060C */  jal        func_00198910
+    /* 1D27CC 002D264C 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 1D27D0 002D2650 2D204000 */   daddu     $a0, $v0, $zero
     /* 1D27D4 002D2654 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D27D8 002D2658 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -82,7 +82,7 @@ glabel DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D281C 002D269C 2D204000 */  daddu      $a0, $v0, $zero
     /* 1D2820 002D26A0 7AC4023C */  lui        $v0, (0xC47A0000 >> 16)
     /* 1D2824 002D26A4 00608244 */  mtc1       $v0, $f12
-    /* 1D2828 002D26A8 4C1A0C0C */  jal        func_00306930
+    /* 1D2828 002D26A8 4C1A0C0C */  jal        RemoveWeaponAnims__4CPedFif
     /* 1D282C 002D26AC 2D280002 */   daddu     $a1, $s0, $zero
     /* 1D2830 002D26B0 2D200002 */  daddu      $a0, $s0, $zero
     /* 1D2834 002D26B4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -113,17 +113,17 @@ glabel DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D2894 002D2714 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D2898 002D2718 00000000 */   nop
     /* 1D289C 002D271C B804508C */  lw         $s0, 0x4B8($v0)
-    /* 1D28A0 002D2720 E00D848F */  lw         $a0, %gp_rel(D_0066BFD0)($gp)
+    /* 1D28A0 002D2720 E00D848F */  lw         $a0, %gp_rel(InterruptedWeaponTypeSelected__7CDarkel)($gp)
     /* 1D28A4 002D2724 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 1D28A8 002D2728 01000524 */   addiu     $a1, $zero, 0x1
     /* 1D28AC 002D272C 1400428C */  lw         $v0, 0x14($v0)
     /* 1D28B0 002D2730 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1D28B4 002D2734 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D28B8 002D2738 200002A2 */   sb        $v0, 0x20($s0)
-    /* 1D28BC 002D273C E80D868F */  lw         $a2, %gp_rel(D_0066BFD8)($gp)
+    /* 1D28BC 002D273C E80D868F */  lw         $a2, %gp_rel(AmmoInterruptedWeapon__7CDarkel)($gp)
     /* 1D28C0 002D2740 2D204000 */  daddu      $a0, $v0, $zero
-    /* 1D28C4 002D2744 E40D858F */  lw         $a1, %gp_rel(D_0066BFD4)($gp)
-    /* 1D28C8 002D2748 1464060C */  jal        func_00199050
+    /* 1D28C4 002D2744 E40D858F */  lw         $a1, %gp_rel(InterruptedWeaponType__7CDarkel)($gp)
+    /* 1D28C8 002D2748 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 1D28CC 002D274C 01000724 */   addiu     $a3, $zero, 0x1
   .L002D2750:
     /* 1D28D0 002D2750 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -145,7 +145,7 @@ glabel DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D2910 002D2790 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D2914 002D2794 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1D2918 002D2798 0C00058E */  lw         $a1, 0xC($s0)
-    /* 1D291C 002D279C 4462060C */  jal        func_00198910
+    /* 1D291C 002D279C 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 1D2920 002D27A0 2D204000 */   daddu     $a0, $v0, $zero
     /* 1D2924 002D27A4 4C90090C */  jal        FindPlayerPed__Fi
     /* 1D2928 002D27A8 FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -163,7 +163,7 @@ glabel DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D2958 002D27D8 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1D295C 002D27DC B804038E */  lw         $v1, 0x4B8($s0)
     /* 1D2960 002D27E0 20006580 */  lb         $a1, 0x20($v1)
-    /* 1D2964 002D27E4 B864060C */  jal        func_001992E0
+    /* 1D2964 002D27E4 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 1D2968 002D27E8 2D204000 */   daddu     $a0, $v0, $zero
     /* 1D296C 002D27EC 10000010 */  b          .L002D2830
     /* 1D2970 002D27F0 00000000 */   nop
@@ -181,7 +181,7 @@ glabel DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D299C 002D281C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1D29A0 002D2820 B804038E */  lw         $v1, 0x4B8($s0)
     /* 1D29A4 002D2824 20006580 */  lb         $a1, 0x20($v1)
-    /* 1D29A8 002D2828 B864060C */  jal        func_001992E0
+    /* 1D29A8 002D2828 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 1D29AC 002D282C 2D204000 */   daddu     $a0, $v0, $zero
   .L002D2830:
     /* 1D29B0 002D2830 4C90090C */  jal        FindPlayerPed__Fi
@@ -195,7 +195,7 @@ glabel DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
     /* 1D29D0 002D2850 23104300 */  subu       $v0, $v0, $v1
     /* 1D29D4 002D2854 80100200 */  sll        $v0, $v0, 2
     /* 1D29D8 002D2858 21100202 */  addu       $v0, $s0, $v0
-    /* 1D29DC 002D285C E48D060C */  jal        func_001A3790
+    /* 1D29DC 002D285C E48D060C */  jal        MakeChangesForNewWeapon__10CPlayerPedF11eWeaponType
     /* 1D29E0 002D2860 E005458C */   lw        $a1, 0x5E0($v0)
     /* 1D29E4 002D2864 00000000 */  nop
   .L002D2868:

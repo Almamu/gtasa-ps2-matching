@@ -57,7 +57,7 @@ glabel func_004F0280
     /* 3F04A4 004F0324 80100200 */  sll        $v0, $v0, 2
     /* 3F04A8 004F0328 21102202 */  addu       $v0, $s1, $v0
     /* 3F04AC 004F032C E005508C */  lw         $s0, 0x5E0($v0)
-    /* 3F04B0 004F0330 6868060C */  jal        func_0019A1A0
+    /* 3F04B0 004F0330 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 3F04B4 004F0334 2D202002 */   daddu     $a0, $s1, $zero
     /* 3F04B8 004F0338 2D200002 */  daddu      $a0, $s0, $zero
     /* 3F04BC 004F033C 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -72,7 +72,7 @@ glabel func_004F0280
     /* 3F04E0 004F0360 3C000424 */  addiu      $a0, $zero, 0x3C
     /* 3F04E4 004F0364 480043AE */  sw         $v1, 0x48($s2)
     /* 3F04E8 004F0368 4C0045AE */  sw         $a1, 0x4C($s2)
-    /* 3F04EC 004F036C A4F20F0C */  jal        func_003FCA90
+    /* 3F04EC 004F036C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3F04F0 004F0370 500042A2 */   sb        $v0, 0x50($s2)
     /* 3F04F4 004F0374 0C004010 */  beqz       $v0, .L004F03A8
     /* 3F04F8 004F0378 00000000 */   nop
@@ -84,14 +84,14 @@ glabel func_004F0280
     /* 3F0510 004F0390 4000A627 */  addiu      $a2, $sp, 0x40
     /* 3F0514 004F0394 0C00458E */  lw         $a1, 0xC($s2)
     /* 3F0518 004F0398 2D40E000 */  daddu      $t0, $a3, $zero
-    /* 3F051C 004F039C F810100C */  jal        func_004043E0
+    /* 3F051C 004F039C F810100C */  jal        __ct__17CTaskSimpleUseGunFP7CEntity7CVectorScsUc
     /* 3F0520 004F03A0 2D480000 */   daddu     $t1, $zero, $zero
     /* 3F0524 004F03A4 00000000 */  nop
   .L004F03A8:
     /* 3F0528 004F03A8 2D284000 */  daddu      $a1, $v0, $zero
     /* 3F052C 004F03AC B404228E */  lw         $v0, 0x4B4($s1)
     /* 3F0530 004F03B0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3F0534 004F03B4 8C7F110C */  jal        func_0045FE30
+    /* 3F0534 004F03B4 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3F0538 004F03B8 04004424 */   addiu     $a0, $v0, 0x4
     /* 3F053C 004F03BC 38000010 */  b          .L004F04A0
     /* 3F0540 004F03C0 00000000 */   nop

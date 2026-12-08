@@ -26,7 +26,7 @@ glabel IsTargetValid__8CIdleCamFP7CEntity
     /* 106E44 00206CC4 01000224 */   addiu     $v0, $zero, 0x1
   .L00206CC8:
     /* 106E48 00206CC8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 106E4C 00206CCC 141F080C */  jal        func_00207C50
+    /* 106E4C 00206CCC 141F080C */  jal        GetLookAtPositionOnTarget__8CIdleCamFP7CEntityP7CVector
     /* 106E50 00206CD0 6000A627 */   addiu     $a2, $sp, 0x60
     /* 106E54 00206CD4 9800228E */  lw         $v0, 0x98($s1)
     /* 106E58 00206CD8 6800A4C7 */  lwc1       $f4, 0x68($sp)

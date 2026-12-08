@@ -59,7 +59,7 @@ glabel func_0020DE80
     /* 10E0B4 0020DF34 1400648C */  lw         $a0, 0x14($v1)
     /* 10E0B8 0020DF38 05008010 */  beqz       $a0, .L0020DF50
     /* 10E0BC 0020DF3C 10004524 */   addiu     $a1, $v0, 0x10
-    /* 10E0C0 0020DF40 603B040C */  jal        func_0010ED80
+    /* 10E0C0 0020DF40 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 10E0C4 0020DF44 00000000 */   nop
     /* 10E0C8 0020DF48 04000010 */  b          .L0020DF5C
     /* 10E0CC 0020DF4C 1C02248E */   lw        $a0, 0x21C($s1)
@@ -76,7 +76,7 @@ glabel func_0020DE80
     /* 10E0EC 0020DF6C 1C02248E */  lw         $a0, 0x21C($s1)
     /* 10E0F0 0020DF70 8000A527 */  addiu      $a1, $sp, 0x80
     /* 10E0F4 0020DF74 05000624 */  addiu      $a2, $zero, 0x5
-    /* 10E0F8 0020DF78 AC77060C */  jal        func_0019DEB0
+    /* 10E0F8 0020DF78 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 10E0FC 0020DF7C 01000724 */   addiu     $a3, $zero, 0x1
     /* 10E100 0020DF80 8000A0C7 */  lwc1       $f0, 0x80($sp)
     /* 10E104 0020DF84 2D200000 */  daddu      $a0, $zero, $zero

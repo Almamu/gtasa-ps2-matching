@@ -114,10 +114,10 @@ glabel LookForSexyCars__26CTaskComplexWanderStandardFP4CPed
     /* 359534 004593B4 B404828E */  lw         $v0, 0x4B4($s4)
     /* 359538 004593B8 9000A527 */  addiu      $a1, $sp, 0x90
     /* 35953C 004593BC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 359540 004593C0 2CB60F0C */  jal        func_003ED8B0
+    /* 359540 004593C0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 359544 004593C4 68004424 */   addiu     $a0, $v0, 0x68
     /* 359548 004593C8 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 35954C 004593CC 5464110C */  jal        func_00459150
+    /* 35954C 004593CC 5464110C */  jal        SetNextMinScanTime__26CTaskComplexWanderStandardFP4CPed
     /* 359550 004593D0 2D288002 */   daddu     $a1, $s4, $zero
     /* 359554 004593D4 9000A427 */  addiu      $a0, $sp, 0x90
     /* 359558 004593D8 FFFF0524 */  addiu      $a1, $zero, -0x1

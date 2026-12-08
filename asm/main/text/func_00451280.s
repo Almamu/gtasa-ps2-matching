@@ -19,7 +19,7 @@ glabel func_00451280
     /* 351418 00451298 300086AC */  sw         $a2, 0x30($a0)
     /* 35141C 0045129C 340082A0 */  sb         $v0, 0x34($a0)
   .L004512A0:
-    /* 351420 004512A0 FC421108 */  j          func_00450BF0
+    /* 351420 004512A0 FC421108 */  j          CreateFirstSubTask__34CTaskComplexGoToPointAndStandStillFP4CPed
     /* 351424 004512A4 00000000 */   nop
 endlabel func_00451280
     /* 351428 004512A8 00000000 */  nop

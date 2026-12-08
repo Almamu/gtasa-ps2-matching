@@ -83,7 +83,7 @@ glabel func_003B0C20
     /* 2B0EB0 003B0D30 340040E4 */  swc1       $f0, 0x34($v0)
     /* 2B0EB4 003B0D34 000020C6 */  lwc1       $f0, 0x0($s1)
     /* 2B0EB8 003B0D38 1400428E */  lw         $v0, 0x14($s2)
-    /* 2B0EBC 003B0D3C E4F7090C */  jal        func_0027DF90
+    /* 2B0EBC 003B0D3C E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2B0EC0 003B0D40 380040E4 */   swc1      $f0, 0x38($v0)
     /* 2B0EC4 003B0D44 04000010 */  b          .L003B0D58
     /* 2B0EC8 003B0D48 2D104002 */   daddu     $v0, $s2, $zero

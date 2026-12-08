@@ -24,10 +24,10 @@ glabel func_001FF920
     /* FFACC 001FF94C 0C008510 */  beq        $a0, $a1, .L001FF980
     /* FFAD0 001FF950 00000000 */   nop
     /* FFAD4 001FF954 003F023C */  lui        $v0, (0x3F000000 >> 16)
-    /* FFAD8 001FF958 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* FFAD8 001FF958 7000043C */  lui        $a0, %hi(TheCamera)
     /* FFADC 001FF95C 00608244 */  mtc1       $v0, $f12
     /* FFAE0 001FF960 486A080C */  jal        func_0021A920
-    /* FFAE4 001FF964 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* FFAE4 001FF964 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* FFAE8 001FF968 D823090C */  jal        GetPad__4CPadFi
     /* FFAEC 001FF96C 2D200000 */   daddu     $a0, $zero, $zero
     /* FFAF0 001FF970 6E004394 */  lhu        $v1, 0x6E($v0)

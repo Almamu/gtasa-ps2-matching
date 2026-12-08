@@ -28,7 +28,7 @@ glabel func_0044A5E0
     /* 34A79C 0044A61C 00000000 */  nop
   .L0044A620:
     /* 34A7A0 0044A620 2000228E */  lw         $v0, 0x20($s1)
-    /* 34A7A4 0044A624 482A110C */  jal        func_0044A920
+    /* 34A7A4 0044A624 482A110C */  jal        ComputeRoute__27CTaskComplexWalkRoundObjectFP4CPed
     /* 34A7A8 0044A628 000040AC */   sw        $zero, 0x0($v0)
     /* 34A7AC 0044A62C 2000228E */  lw         $v0, 0x20($s1)
     /* 34A7B0 0044A630 0000428C */  lw         $v0, 0x0($v0)
@@ -69,7 +69,7 @@ glabel func_0044A5E0
     /* 34A82C 0044A6AC 1400428E */  lw         $v0, 0x14($s2)
     /* 34A830 0044A6B0 07004014 */  bnez       $v0, .L0044A6D0
     /* 34A834 0044A6B4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 34A838 0044A6B8 6080090C */  jal        func_00260180
+    /* 34A838 0044A6B8 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 34A83C 0044A6BC 00000000 */   nop
     /* 34A840 0044A6C0 1400458E */  lw         $a1, 0x14($s2)
     /* 34A844 0044A6C4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -87,7 +87,7 @@ glabel func_0044A5E0
     /* 34A870 0044A6F0 1400428E */  lw         $v0, 0x14($s2)
     /* 34A874 0044A6F4 06004014 */  bnez       $v0, .L0044A710
     /* 34A878 0044A6F8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 34A87C 0044A6FC 6080090C */  jal        func_00260180
+    /* 34A87C 0044A6FC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 34A880 0044A700 00000000 */   nop
     /* 34A884 0044A704 1400458E */  lw         $a1, 0x14($s2)
     /* 34A888 0044A708 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -184,7 +184,7 @@ glabel func_0044A5E0
     /* 34A9D4 0044A854 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 34A9D8 0044A858 06030046 */   mov.s     $f12, $f0
     /* 34A9DC 0044A85C 06050046 */  mov.s      $f20, $f0
-    /* 34A9E0 0044A860 A4F20F0C */  jal        func_003FCA90
+    /* 34A9E0 0044A860 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34A9E4 0044A864 18000424 */   addiu     $a0, $zero, 0x18
     /* 34A9E8 0044A868 09004010 */  beqz       $v0, .L0044A890
     /* 34A9EC 0044A86C 803F033C */   lui       $v1, (0x3F800000 >> 16)
@@ -193,7 +193,7 @@ glabel func_0044A5E0
     /* 34A9F8 0044A878 4C3E033C */  lui        $v1, (0x3E4CCCCD >> 16)
     /* 34A9FC 0044A87C CDCC6334 */  ori        $v1, $v1, (0x3E4CCCCD & 0xFFFF)
     /* 34AA00 0044A880 00708344 */  mtc1       $v1, $f14
-    /* 34AA04 0044A884 C040110C */  jal        func_00450300
+    /* 34AA04 0044A884 C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 34AA08 0044A888 06A30046 */   mov.s     $f12, $f20
     /* 34AA0C 0044A88C 00000000 */  nop
   .L0044A890:

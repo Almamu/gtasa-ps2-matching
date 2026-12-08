@@ -40,7 +40,7 @@ glabel func_0018F540
     /* 8F728 0018F5A8 00000000 */   nop
     /* 8F72C 0018F5AC 00000000 */  nop
   .L0018F5B0:
-    /* 8F730 0018F5B0 983E060C */  jal        func_0018FA60
+    /* 8F730 0018F5B0 983E060C */  jal        ClearCriminalsToKill__7CCopPedFv
     /* 8F734 0018F5B4 2D202002 */   daddu     $a0, $s1, $zero
     /* 8F738 0018F5B8 2D202002 */  daddu      $a0, $s1, $zero
     /* 8F73C 0018F5BC B042060C */  jal        func_00190AC0

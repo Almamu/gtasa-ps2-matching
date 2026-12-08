@@ -39,7 +39,7 @@ glabel func_00134570
     /* 34750 001345D0 04004010 */  beqz       $v0, .L001345E4
     /* 34754 001345D4 00000000 */   nop
     /* 34758 001345D8 B0034424 */  addiu      $a0, $v0, 0x3B0
-    /* 3475C 001345DC D091150C */  jal        func_00564740
+    /* 3475C 001345DC D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 34760 001345E0 91000524 */   addiu     $a1, $zero, 0x91
   .L001345E4:
     /* 34764 001345E4 8900013C */  lui        $at, %hi(D_0088D848)

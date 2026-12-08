@@ -64,7 +64,7 @@ glabel func_0022EFA0
     /* 12F1EC 0022F06C D400A1E7 */  swc1       $f1, 0xD4($sp)
     /* 12F1F0 0022F070 D800A0E7 */  swc1       $f0, 0xD8($sp)
     /* 12F1F4 0022F074 1400058E */  lw         $a1, 0x14($s0)
-    /* 12F1F8 0022F078 C440040C */  jal        func_00110310
+    /* 12F1F8 0022F078 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 12F1FC 0022F07C E000A427 */   addiu     $a0, $sp, 0xE0
     /* 12F200 0022F080 E000A227 */  addiu      $v0, $sp, 0xE0
     /* 12F204 0022F084 000040C4 */  lwc1       $f0, 0x0($v0)
@@ -119,7 +119,7 @@ glabel func_0022EFA0
     /* 12F2B0 0022F130 B400A1E7 */  swc1       $f1, 0xB4($sp)
     /* 12F2B4 0022F134 B800A0E7 */  swc1       $f0, 0xB8($sp)
     /* 12F2B8 0022F138 1400058E */  lw         $a1, 0x14($s0)
-    /* 12F2BC 0022F13C C440040C */  jal        func_00110310
+    /* 12F2BC 0022F13C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 12F2C0 0022F140 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 12F2C4 0022F144 C000A227 */  addiu      $v0, $sp, 0xC0
     /* 12F2C8 0022F148 000040C4 */  lwc1       $f0, 0x0($v0)
@@ -179,7 +179,7 @@ glabel func_0022EFA0
     /* 12F388 0022F208 9400A1E7 */  swc1       $f1, 0x94($sp)
     /* 12F38C 0022F20C 9800A0E7 */  swc1       $f0, 0x98($sp)
     /* 12F390 0022F210 1400058E */  lw         $a1, 0x14($s0)
-    /* 12F394 0022F214 C440040C */  jal        func_00110310
+    /* 12F394 0022F214 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 12F398 0022F218 A000A427 */   addiu     $a0, $sp, 0xA0
     /* 12F39C 0022F21C A000A227 */  addiu      $v0, $sp, 0xA0
     /* 12F3A0 0022F220 000040C4 */  lwc1       $f0, 0x0($v0)
@@ -235,7 +235,7 @@ glabel func_0022EFA0
     /* 12F450 0022F2D0 7400A1E7 */  swc1       $f1, 0x74($sp)
     /* 12F454 0022F2D4 7800A0E7 */  swc1       $f0, 0x78($sp)
     /* 12F458 0022F2D8 1400058E */  lw         $a1, 0x14($s0)
-    /* 12F45C 0022F2DC C440040C */  jal        func_00110310
+    /* 12F45C 0022F2DC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 12F460 0022F2E0 8000A427 */   addiu     $a0, $sp, 0x80
     /* 12F464 0022F2E4 8000A327 */  addiu      $v1, $sp, 0x80
     /* 12F468 0022F2E8 000060C4 */  lwc1       $f0, 0x0($v1)

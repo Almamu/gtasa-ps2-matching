@@ -186,7 +186,7 @@ glabel func_0047B2F0
     /* 37B6EC 0047B56C 64000045 */  bc1f       .L0047B700
     /* 37B6F0 0047B570 E000A427 */   addiu     $a0, $sp, 0xE0
     /* 37B6F4 0047B574 2D282002 */  daddu      $a1, $s1, $zero
-    /* 37B6F8 0047B578 ECBC080C */  jal        func_0022F3B0
+    /* 37B6F8 0047B578 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 37B6FC 0047B57C 0C001026 */   addiu     $s0, $s0, 0xC
     /* 37B700 0047B580 1400638E */  lw         $v1, 0x14($s3)
     /* 37B704 0047B584 04006010 */  beqz       $v1, .L0047B598
@@ -276,7 +276,7 @@ glabel func_0047B2F0
     /* 37B834 0047B6B4 01080046 */  sub.s      $f0, $f1, $f0
     /* 37B838 0047B6B8 D800A4E7 */  swc1       $f4, 0xD8($sp)
     /* 37B83C 0047B6BC D400A2E7 */  swc1       $f2, 0xD4($sp)
-    /* 37B840 0047B6C0 4822160C */  jal        func_00588920
+    /* 37B840 0047B6C0 4822160C */  jal        GetIsLineOfSightClear__20CPedGeometryAnalyserFRC7CVectorRC7CVectorR7CEntity
     /* 37B844 0047B6C4 D000A0E7 */   swc1      $f0, 0xD0($sp)
     /* 37B848 0047B6C8 0D004014 */  bnez       $v0, .L0047B700
     /* 37B84C 0047B6CC 2D282002 */   daddu     $a1, $s1, $zero
@@ -286,7 +286,7 @@ glabel func_0047B2F0
     /* 37B85C 0047B6DC B404628E */  lw         $v0, 0x4B4($s3)
     /* 37B860 0047B6E0 5000A527 */  addiu      $a1, $sp, 0x50
     /* 37B864 0047B6E4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 37B868 0047B6E8 2CB60F0C */  jal        func_003ED8B0
+    /* 37B868 0047B6E8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 37B86C 0047B6EC 68004424 */   addiu     $a0, $v0, 0x68
     /* 37B870 0047B6F0 5000A427 */  addiu      $a0, $sp, 0x50
     /* 37B874 0047B6F4 14970F0C */  jal        func_003E5C50

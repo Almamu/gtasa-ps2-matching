@@ -38,7 +38,7 @@ glabel func_00232CC0
     /* 132EA4 00232D24 00000000 */  nop
   .L00232D28:
     /* 132EA8 00232D28 2D206002 */  daddu      $a0, $s3, $zero
-    /* 132EAC 00232D2C 88410A0C */  jal        func_00290620
+    /* 132EAC 00232D2C 88410A0C */  jal        Get2dEffect__14CBaseModelInfoFi
     /* 132EB0 00232D30 2D284002 */   daddu     $a1, $s2, $zero
     /* 132EB4 00232D34 2D884000 */  daddu      $s1, $v0, $zero
     /* 132EB8 00232D38 0C004290 */  lbu        $v0, 0xC($v0)
@@ -46,7 +46,7 @@ glabel func_00232CC0
     /* 132EC0 00232D40 00000000 */   nop
     /* 132EC4 00232D44 0A00E012 */  beqz       $s7, .L00232D70
     /* 132EC8 00232D48 00000000 */   nop
-    /* 132ECC 00232D4C C0870E0C */  jal        func_003A1F00
+    /* 132ECC 00232D4C C0870E0C */  jal        GetPedAttractorManager__Fv
     /* 132ED0 00232D50 00000000 */   nop
     /* 132ED4 00232D54 2D204000 */  daddu      $a0, $v0, $zero
     /* 132ED8 00232D58 2D282002 */  daddu      $a1, $s1, $zero

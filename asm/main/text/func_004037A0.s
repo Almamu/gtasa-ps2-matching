@@ -252,7 +252,7 @@ glabel func_004037A0
     /* 303C84 00403B04 13000010 */  b          .L00403B54
     /* 303C88 00403B08 00000000 */   nop
   .L00403B0C:
-    /* 303C8C 00403B0C 1005120C */  jal        func_00481440
+    /* 303C8C 00403B0C 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 303C90 00403B10 B404448E */   lw        $a0, 0x4B4($s2)
     /* 303C94 00403B14 0E004010 */  beqz       $v0, .L00403B50
     /* 303C98 00403B18 00000000 */   nop

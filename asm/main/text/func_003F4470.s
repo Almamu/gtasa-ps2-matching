@@ -35,13 +35,13 @@ glabel func_003F4470
     /* 2F4648 003F44C8 2D206002 */   daddu     $a0, $s3, $zero
     /* 2F464C 003F44CC 0B000012 */  beqz       $s0, .L003F44FC
     /* 2F4650 003F44D0 54000424 */   addiu     $a0, $zero, 0x54
-    /* 2F4654 003F44D4 A4F20F0C */  jal        func_003FCA90
+    /* 2F4654 003F44D4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F4658 003F44D8 00000000 */   nop
     /* 2F465C 003F44DC 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F4660 003F44E0 05008010 */  beqz       $a0, .L003F44F8
     /* 2F4664 003F44E4 2D282002 */   daddu     $a1, $s1, $zero
     /* 2F4668 003F44E8 2D304002 */  daddu      $a2, $s2, $zero
-    /* 2F466C 003F44EC 8C28110C */  jal        func_0044A230
+    /* 2F466C 003F44EC 8C28110C */  jal        __ct__27CTaskComplexWalkRoundObjectFiRC7CVectorP7CEntity
     /* 2F4670 003F44F0 2D380002 */   daddu     $a3, $s0, $zero
     /* 2F4674 003F44F4 2D204000 */  daddu      $a0, $v0, $zero
   .L003F44F8:

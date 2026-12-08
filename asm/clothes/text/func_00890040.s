@@ -322,7 +322,7 @@ glabel func_00890040
     /* 2B3C 008904BC 2000468C */  lw         $a2, 0x20($v0)
     /* 2B40 008904C0 E6740E0C */  jal        func_0039D398
     /* 2B44 008904C4 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2B48 008904C8 78FE0C0C */  jal        func_0033F9E0
+    /* 2B48 008904C8 78FE0C0C */  jal        RwFrameCreate
     /* 2B4C 008904CC 2D804000 */   daddu     $s0, $v0, $zero
     /* 2B50 008904D0 2D984000 */  daddu      $s3, $v0, $zero
     /* 2B54 008904D4 2D280002 */  daddu      $a1, $s0, $zero
@@ -336,7 +336,7 @@ glabel func_00890040
     /* 2B74 008904F4 80E60D0C */  jal        func_00379A00
     /* 2B78 008904F8 2D300000 */   daddu     $a2, $zero, $zero
     /* 2B7C 008904FC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 2B80 00890500 E2D10D0C */  jal        func_00374788
+    /* 2B80 00890500 E2D10D0C */  jal        RpSkinAtomicSetHAnimHierarchy
     /* 2B84 00890504 2D202002 */   daddu     $a0, $s1, $zero
     /* 2B88 00890508 2D202002 */  daddu      $a0, $s1, $zero
     /* 2B8C 0089050C D0E40D0C */  jal        RpAtomicSetFrame
@@ -344,11 +344,11 @@ glabel func_00890040
     /* 2B94 00890514 2D202002 */  daddu      $a0, $s1, $zero
     /* 2B98 00890518 48D20D0C */  jal        func_00374920
     /* 2B9C 0089051C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 2BA0 00890520 78FE0C0C */  jal        func_0033F9E0
+    /* 2BA0 00890520 78FE0C0C */  jal        RwFrameCreate
     /* 2BA4 00890524 00000000 */   nop
     /* 2BA8 00890528 2D804000 */  daddu      $s0, $v0, $zero
     /* 2BAC 0089052C 2D286002 */  daddu      $a1, $s3, $zero
-    /* 2BB0 00890530 E4FD0C0C */  jal        func_0033F790
+    /* 2BB0 00890530 E4FD0C0C */  jal        RwFrameAddChild
     /* 2BB4 00890534 2D200002 */   daddu     $a0, $s0, $zero
     /* 2BB8 00890538 8EE50D0C */  jal        func_00379638
     /* 2BBC 0089053C 00000000 */   nop

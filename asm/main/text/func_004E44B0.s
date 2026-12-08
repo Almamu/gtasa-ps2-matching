@@ -34,7 +34,7 @@ glabel func_004E44B0
     /* 3E4684 004E4504 02080046 */  mul.s      $f0, $f1, $f0
     /* 3E4688 004E4508 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3E468C 004E450C 00000244 */  mfc1       $v0, $f0
-    /* 3E4690 004E4510 A4F20F0C */  jal        func_003FCA90
+    /* 3E4690 004E4510 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E4694 004E4514 F4015024 */   addiu     $s0, $v0, 0x1F4
     /* 3E4698 004E4518 07004010 */  beqz       $v0, .L004E4538
     /* 3E469C 004E451C 0041033C */   lui       $v1, (0x41000000 >> 16)

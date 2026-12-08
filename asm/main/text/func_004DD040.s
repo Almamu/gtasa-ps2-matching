@@ -134,7 +134,7 @@ glabel func_004DD040
     /* 3DD388 004DD208 60000524 */   addiu     $a1, $zero, 0x60
     /* 3DD38C 004DD20C 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3DD390 004DD210 01000424 */   addiu     $a0, $zero, 0x1
-    /* 3DD394 004DD214 4C060B0C */  jal        func_002C1930
+    /* 3DD394 004DD214 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 3DD398 004DD218 014A8426 */   addiu     $a0, $s4, 0x4A01
     /* 3DD39C 004DD21C 00000000 */  nop
   .L004DD220:

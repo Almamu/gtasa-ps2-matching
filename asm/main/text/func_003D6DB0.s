@@ -19,7 +19,7 @@ glabel func_003D6DB0
     /* 2D6F48 003D6DC8 0F004010 */  beqz       $v0, .L003D6E08
     /* 2D6F4C 003D6DCC 2D80A000 */   daddu     $s0, $a1, $zero
     /* 2D6F50 003D6DD0 1800438C */  lw         $v1, 0x18($v0)
-    /* 2D6F54 003D6DD4 AC13828F */  lw         $v0, %gp_rel(D_0066C59C)($gp)
+    /* 2D6F54 003D6DD4 AC13828F */  lw         $v0, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 2D6F58 003D6DD8 21106200 */  addu       $v0, $v1, $v0
     /* 2D6F5C 003D6DDC 0000428C */  lw         $v0, 0x0($v0)
     /* 2D6F60 003D6DE0 03004010 */  beqz       $v0, .L003D6DF0
@@ -37,7 +37,7 @@ glabel func_003D6DB0
   .L003D6E08:
     /* 2D6F88 003D6E08 1C0030AE */  sw         $s0, 0x1C($s1)
     /* 2D6F8C 003D6E0C 1C00238E */  lw         $v1, 0x1C($s1)
-    /* 2D6F90 003D6E10 AC13828F */  lw         $v0, %gp_rel(D_0066C59C)($gp)
+    /* 2D6F90 003D6E10 AC13828F */  lw         $v0, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 2D6F94 003D6E14 1800638C */  lw         $v1, 0x18($v1)
     /* 2D6F98 003D6E18 21106200 */  addu       $v0, $v1, $v0
     /* 2D6F9C 003D6E1C 0000428C */  lw         $v0, 0x0($v0)
@@ -52,7 +52,7 @@ glabel func_003D6DB0
     /* 2D6FB8 003D6E38 2D202002 */  daddu      $a0, $s1, $zero
     /* 2D6FBC 003D6E3C 0D002292 */  lbu        $v0, 0xD($s1)
     /* 2D6FC0 003D6E40 21104300 */  addu       $v0, $v0, $v1
-    /* 2D6FC4 003D6E44 2C410A0C */  jal        func_002904B0
+    /* 2D6FC4 003D6E44 2C410A0C */  jal        AddTexDictionaryRef__14CBaseModelInfoFv
     /* 2D6FC8 003D6E48 0D0022A2 */   sb        $v0, 0xD($s1)
     /* 2D6FCC 003D6E4C 0000398E */  lw         $t9, 0x0($s1)
     /* 2D6FD0 003D6E50 4000398F */  lw         $t9, 0x40($t9)

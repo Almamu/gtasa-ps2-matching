@@ -654,7 +654,7 @@ glabel func_0021B130
     /* 11BC04 0021BA84 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 11BC08 0021BA88 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 11BC0C 0021BA8C 2D280000 */   daddu     $a1, $zero, $zero
-    /* 11BC10 0021BA90 40C5080C */  jal        func_00231500
+    /* 11BC10 0021BA90 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 11BC14 0021BA94 2D204000 */   daddu     $a0, $v0, $zero
     /* 11BC18 0021BA98 7A024014 */  bnez       $v0, .L0021C484
     /* 11BC1C 0021BA9C 00000000 */   nop

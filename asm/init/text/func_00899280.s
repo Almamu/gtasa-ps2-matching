@@ -177,7 +177,7 @@ glabel func_00899280
     /* BB7C 008994FC 00000000 */   nop
     /* BB80 00899500 03004010 */  beqz       $v0, .L00899510
     /* BB84 00899504 2D204000 */   daddu     $a0, $v0, $zero
-    /* BB88 00899508 A8290F0C */  jal        func_003CA6A0
+    /* BB88 00899508 A8290F0C */  jal        __ct__13FxEmitterBP_cFv
     /* BB8C 0089950C 00000000 */   nop
   .L00899510:
     /* BB90 00899510 1C00838E */  lw         $v1, 0x1C($s4)
@@ -207,7 +207,7 @@ glabel func_00899280
     /* BBF0 00899570 1C00828E */  lw         $v0, 0x1C($s4)
     /* BBF4 00899574 21105000 */  addu       $v0, $v0, $s0
     /* BBF8 00899578 0000448C */  lw         $a0, 0x0($v0)
-    /* BBFC 0089957C BC340F0C */  jal        func_003CD2F0
+    /* BBFC 0089957C BC340F0C */  jal        IsFxInfoPresent__13FxEmitterBP_cFi
     /* BC00 00899580 20400524 */   addiu     $a1, $zero, 0x4020
     /* BC04 00899584 1C00838E */  lw         $v1, 0x1C($s4)
     /* BC08 00899588 21187000 */  addu       $v1, $v1, $s0
@@ -216,7 +216,7 @@ glabel func_00899280
     /* BC14 00899594 1C00828E */  lw         $v0, 0x1C($s4)
     /* BC18 00899598 21105000 */  addu       $v0, $v0, $s0
     /* BC1C 0089959C 0000448C */  lw         $a0, 0x0($v0)
-    /* BC20 008995A0 BC340F0C */  jal        func_003CD2F0
+    /* BC20 008995A0 BC340F0C */  jal        IsFxInfoPresent__13FxEmitterBP_cFi
     /* BC24 008995A4 08400524 */   addiu     $a1, $zero, 0x4008
     /* BC28 008995A8 1C00838E */  lw         $v1, 0x1C($s4)
     /* BC2C 008995AC 21187000 */  addu       $v1, $v1, $s0

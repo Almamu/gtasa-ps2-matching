@@ -17,6 +17,6 @@ dlabel D_00660880
     /* 560A1C 0066089C C0FA1F00 */ .word func_001FFAC0
     /* 560A20 006608A0 80794300 */ .word func_00437980
     /* 560A24 006608A4 B0794300 */ .word func_004379B0
-    /* 560A28 006608A8 107A4300 */ .word func_00437A10
+    /* 560A28 006608A8 107A4300 */ .word SetPedPosition__21CTaskSimpleCarShuffleFP4CPed
     /* 560A2C 006608AC 00000000 */ .word 0x00000000
 enddlabel D_00660880

@@ -70,9 +70,9 @@ glabel func_002BE050
     /* 1BE2A4 002BE124 00000000 */  nop
     /* 1BE2A8 002BE128 36080046 */  c.le.s     $f1, $f0
     /* 1BE2AC 002BE12C 62020045 */  bc1f       .L002BEAB8
-    /* 1BE2B0 002BE130 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 1BE2B0 002BE130 7000043C */   lui       $a0, %hi(TheCamera)
     /* 1BE2B4 002BE134 E06B080C */  jal        GetLookingLRBFirstPerson__7CCameraFv
-    /* 1BE2B8 002BE138 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1BE2B8 002BE138 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1BE2BC 002BE13C 0A004010 */  beqz       $v0, .L002BE168
     /* 1BE2C0 002BE140 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1BE2C4 002BE144 B48F090C */  jal        FindPlayerVehicle__Fib

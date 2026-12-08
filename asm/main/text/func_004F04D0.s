@@ -31,11 +31,11 @@ glabel func_004F04D0
     /* 3F0698 004F0518 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 3F069C 004F051C 86650046 */  mov.s      $f22, $f12
     /* 3F06A0 004F0520 466D0046 */  mov.s      $f21, $f13
-    /* 3F06A4 004F0524 D4F20F0C */  jal        func_003FCB50
+    /* 3F06A4 004F0524 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3F06A8 004F0528 06750046 */   mov.s     $f20, $f14
-    /* 3F06AC 004F052C 6600033C */  lui        $v1, %hi(D_00662D70)
+    /* 3F06AC 004F052C 6600033C */  lui        $v1, %hi(__vt__27CTaskComplexSmartFleeEntity)
     /* 3F06B0 004F0530 07000224 */  addiu      $v0, $zero, 0x7
-    /* 3F06B4 004F0534 702D6324 */  addiu      $v1, $v1, %lo(D_00662D70)
+    /* 3F06B4 004F0534 702D6324 */  addiu      $v1, $v1, %lo(__vt__27CTaskComplexSmartFleeEntity)
     /* 3F06B8 004F0538 0000C3AE */  sw         $v1, 0x0($s6)
     /* 3F06BC 004F053C 0C00D5AE */  sw         $s5, 0xC($s6)
     /* 3F06C0 004F0540 1C00D3AE */  sw         $s3, 0x1C($s6)

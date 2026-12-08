@@ -65,10 +65,10 @@ glabel func_004C6B70
     /* 3C6DB0 004C6C30 B804428E */  lw         $v0, 0x4B8($s2)
     /* 3C6DB4 004C6C34 07004010 */  beqz       $v0, .L004C6C54
     /* 3C6DB8 004C6C38 00000000 */   nop
-    /* 3C6DBC 004C6C3C 44630B0C */  jal        func_002D8D10
+    /* 3C6DBC 004C6C3C 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 3C6DC0 004C6C40 02000424 */   addiu     $a0, $zero, 0x2
     /* 3C6DC4 004C6C44 02A50046 */  mul.s      $f20, $f20, $f0
-    /* 3C6DC8 004C6C48 44630B0C */  jal        func_002D8D10
+    /* 3C6DC8 004C6C48 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 3C6DCC 004C6C4C 02000424 */   addiu     $a0, $zero, 0x2
     /* 3C6DD0 004C6C50 42AD0046 */  mul.s      $f21, $f21, $f0
   .L004C6C54:
@@ -139,7 +139,7 @@ glabel func_004C6B70
     /* 3C6EC0 004C6D40 0F004010 */  beqz       $v0, .L004C6D80
     /* 3C6EC4 004C6D44 00000000 */   nop
     /* 3C6EC8 004C6D48 98054CC6 */  lwc1       $f12, 0x598($s2)
-    /* 3C6ECC 004C6D4C 744E060C */  jal        func_001939D0
+    /* 3C6ECC 004C6D4C 744E060C */  jal        WorkOutHeadingForMovingFirstPerson__4CPedFf
     /* 3C6ED0 004C6D50 2D204002 */   daddu     $a0, $s2, $zero
     /* 3C6ED4 004C6D54 46050046 */  mov.s      $f21, $f0
     /* 3C6ED8 004C6D58 9AEC140C */  jal        sinf
@@ -218,7 +218,7 @@ glabel func_004C6B70
     /* 3C6FEC 004C6E6C 2D984000 */  daddu      $s3, $v0, $zero
     /* 3C6FF0 004C6E70 E404428E */  lw         $v0, 0x4E4($s2)
     /* 3C6FF4 004C6E74 1400458C */  lw         $a1, 0x14($v0)
-    /* 3C6FF8 004C6E78 86790E0C */  jal        func_0039E618
+    /* 3C6FF8 004C6E78 86790E0C */  jal        RpHAnimIDGetIndex
     /* 3C6FFC 004C6E7C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3C7000 004C6E80 2D206002 */  daddu      $a0, $s3, $zero
     /* 3C7004 004C6E84 84790E0C */  jal        func_0039E610
@@ -227,7 +227,7 @@ glabel func_004C6B70
     /* 3C7010 004C6E90 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 3C7014 004C6E94 21384300 */  addu       $a3, $v0, $v1
     /* 3C7018 004C6E98 2D288000 */  daddu      $a1, $a0, $zero
-    /* 3C701C 004C6E9C 44E40C0C */  jal        func_00339110
+    /* 3C701C 004C6E9C 44E40C0C */  jal        RwV3dTransformPoints
     /* 3C7020 004C6EA0 01000624 */   addiu     $a2, $zero, 0x1
     /* 3C7024 004C6EA4 14004C8E */  lw         $t4, 0x14($s2)
     /* 3C7028 004C6EA8 8040023C */  lui        $v0, (0x40800000 >> 16)
@@ -298,7 +298,7 @@ glabel func_004C6B70
     /* 3C712C 004C6FAC 2D984000 */  daddu      $s3, $v0, $zero
     /* 3C7130 004C6FB0 E804428E */  lw         $v0, 0x4E8($s2)
     /* 3C7134 004C6FB4 1400458C */  lw         $a1, 0x14($v0)
-    /* 3C7138 004C6FB8 86790E0C */  jal        func_0039E618
+    /* 3C7138 004C6FB8 86790E0C */  jal        RpHAnimIDGetIndex
     /* 3C713C 004C6FBC 2D206002 */   daddu     $a0, $s3, $zero
     /* 3C7140 004C6FC0 2D206002 */  daddu      $a0, $s3, $zero
     /* 3C7144 004C6FC4 84790E0C */  jal        func_0039E610
@@ -307,7 +307,7 @@ glabel func_004C6B70
     /* 3C7150 004C6FD0 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 3C7154 004C6FD4 21384300 */  addu       $a3, $v0, $v1
     /* 3C7158 004C6FD8 2D288000 */  daddu      $a1, $a0, $zero
-    /* 3C715C 004C6FDC 44E40C0C */  jal        func_00339110
+    /* 3C715C 004C6FDC 44E40C0C */  jal        RwV3dTransformPoints
     /* 3C7160 004C6FE0 01000624 */   addiu     $a2, $zero, 0x1
     /* 3C7164 004C6FE4 000021C6 */  lwc1       $f1, 0x0($s1)
     /* 3C7168 004C6FE8 8040023C */  lui        $v0, (0x40800000 >> 16)

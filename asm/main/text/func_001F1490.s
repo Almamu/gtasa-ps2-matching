@@ -23,7 +23,7 @@ glabel func_001F1490
     /* F1638 001F14B8 DC00A0AF */  sw         $zero, 0xDC($sp)
     /* F163C 001F14BC EC00A0AF */  sw         $zero, 0xEC($sp)
     /* F1640 001F14C0 1400458E */  lw         $a1, 0x14($s2)
-    /* F1644 001F14C4 D03A040C */  jal        func_0010EB40
+    /* F1644 001F14C4 D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* F1648 001F14C8 46650046 */   mov.s     $f21, $f12
     /* F164C 001F14CC 0A002382 */  lb         $v1, 0xA($s1)
     /* F1650 001F14D0 FE42023C */  lui        $v0, (0x42FE0000 >> 16)
@@ -170,7 +170,7 @@ glabel func_001F1490
     /* F1884 001F1704 5C3F040C */  jal        func_0010FD70
     /* F1888 001F1708 C800A0E7 */   swc1      $f0, 0xC8($sp)
     /* F188C 001F170C 1400448E */  lw         $a0, 0x14($s2)
-    /* F1890 001F1710 7C3B040C */  jal        func_0010EDF0
+    /* F1890 001F1710 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* F1894 001F1714 5000A527 */   addiu     $a1, $sp, 0x50
     /* F1898 001F1718 5000A427 */  addiu      $a0, $sp, 0x50
     /* F189C 001F171C E83A040C */  jal        __dt__7CMatrixFv

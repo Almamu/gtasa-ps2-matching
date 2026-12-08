@@ -20,7 +20,7 @@ glabel func_0042E040
     /* 32E1DC 0042E05C 0B000010 */  b          .L0042E08C
     /* 32E1E0 0042E060 1000BFDF */   ld        $ra, 0x10($sp)
   .L0042E064:
-    /* 32E1E4 0042E064 A4F20F0C */  jal        func_003FCA90
+    /* 32E1E4 0042E064 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32E1E8 0042E068 18000424 */   addiu     $a0, $zero, 0x18
     /* 32E1EC 0042E06C 06004010 */  beqz       $v0, .L0042E088
     /* 32E1F0 0042E070 00000000 */   nop

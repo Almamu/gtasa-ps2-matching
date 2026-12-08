@@ -41,7 +41,7 @@ glabel func_004155C0
     /* 3157AC 0041562C 0E000010 */  b          .L00415668
     /* 3157B0 00415630 00000000 */   nop
   .L00415634:
-    /* 3157B4 00415634 4858120C */  jal        func_00496120
+    /* 3157B4 00415634 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 3157B8 00415638 2D200002 */   daddu     $a0, $s0, $zero
     /* 3157BC 0041563C 07004010 */  beqz       $v0, .L0041565C
     /* 3157C0 00415640 2D202002 */   daddu     $a0, $s1, $zero

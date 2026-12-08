@@ -87,7 +87,7 @@ glabel func_002CE5B0
     /* 1CE854 002CE6D4 FF006330 */  andi       $v1, $v1, 0xFF
     /* 1CE858 002CE6D8 03006014 */  bnez       $v1, .L002CE6E8
     /* 1CE85C 002CE6DC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1CE860 002CE6E0 4C060B0C */  jal        func_002C1930
+    /* 1CE860 002CE6E0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CE864 002CE6E4 00000000 */   nop
   .L002CE6E8:
     /* 1CE868 002CE6E8 1000BFDF */  ld         $ra, 0x10($sp)

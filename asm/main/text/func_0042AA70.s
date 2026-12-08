@@ -63,7 +63,7 @@ glabel func_0042AA70
     /* 32ACAC 0042AB2C 0A004014 */  bnez       $v0, .L0042AB58
     /* 32ACB0 0042AB30 20000424 */   addiu     $a0, $zero, 0x20
   .L0042AB34:
-    /* 32ACB4 0042AB34 4C07110C */  jal        func_00441D30
+    /* 32ACB4 0042AB34 4C07110C */  jal        ComputePassengerIndexFromCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 32ACB8 0042AB38 0C00248E */   lw        $a0, 0xC($s1)
     /* 32ACBC 0042AB3C 80180200 */  sll        $v1, $v0, 2
     /* 32ACC0 0042AB40 0C00228E */  lw         $v0, 0xC($s1)
@@ -73,7 +73,7 @@ glabel func_0042AA70
     /* 32ACD0 0042AB50 00000000 */   nop
     /* 32ACD4 0042AB54 20000424 */  addiu      $a0, $zero, 0x20
   .L0042AB58:
-    /* 32ACD8 0042AB58 A4F20F0C */  jal        func_003FCA90
+    /* 32ACD8 0042AB58 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32ACDC 0042AB5C 00000000 */   nop
     /* 32ACE0 0042AB60 07004010 */  beqz       $v0, .L0042AB80
     /* 32ACE4 0042AB64 01000324 */   addiu     $v1, $zero, 0x1

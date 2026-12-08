@@ -249,7 +249,7 @@ glabel func_0022FA00
     /* 12FEC8 0022FD48 1400448E */  lw         $a0, 0x14($s2)
     /* 12FECC 0022FD4C 06008010 */  beqz       $a0, .L0022FD68
     /* 12FED0 0022FD50 10004524 */   addiu     $a1, $v0, 0x10
-    /* 12FED4 0022FD54 603B040C */  jal        func_0010ED80
+    /* 12FED4 0022FD54 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 12FED8 0022FD58 00000000 */   nop
     /* 12FEDC 0022FD5C 04000010 */  b          .L0022FD70
     /* 12FEE0 0022FD60 00000000 */   nop
@@ -270,7 +270,7 @@ glabel func_0022FA00
     /* 12FF10 0022FD90 24C48397 */  lhu        $v1, %gp_rel(MI_MONEY)($gp)
     /* 12FF14 0022FD94 18008314 */  bne        $a0, $v1, .L0022FDF8
     /* 12FF18 0022FD98 00000000 */   nop
-    /* 12FF1C 0022FD9C 58770B0C */  jal        func_002DDD60
+    /* 12FF1C 0022FD9C 58770B0C */  jal        DoMoneyEffects__8CPickupsFP7CEntity
     /* 12FF20 0022FDA0 2D204002 */   daddu     $a0, $s2, $zero
     /* 12FF24 0022FDA4 1800438E */  lw         $v1, 0x18($s2)
     /* 12FF28 0022FDA8 0B006010 */  beqz       $v1, .L0022FDD8
@@ -279,7 +279,7 @@ glabel func_0022FA00
     /* 12FF34 0022FDB4 1400448E */  lw         $a0, 0x14($s2)
     /* 12FF38 0022FDB8 05008010 */  beqz       $a0, .L0022FDD0
     /* 12FF3C 0022FDBC 10004524 */   addiu     $a1, $v0, 0x10
-    /* 12FF40 0022FDC0 603B040C */  jal        func_0010ED80
+    /* 12FF40 0022FDC0 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 12FF44 0022FDC4 00000000 */   nop
     /* 12FF48 0022FDC8 03000010 */  b          .L0022FDD8
     /* 12FF4C 0022FDCC 00000000 */   nop
@@ -320,7 +320,7 @@ glabel func_0022FA00
     /* 12FFC8 0022FE48 1400448E */  lw         $a0, 0x14($s2)
     /* 12FFCC 0022FE4C 06008010 */  beqz       $a0, .L0022FE68
     /* 12FFD0 0022FE50 10004524 */   addiu     $a1, $v0, 0x10
-    /* 12FFD4 0022FE54 603B040C */  jal        func_0010ED80
+    /* 12FFD4 0022FE54 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 12FFD8 0022FE58 00000000 */   nop
     /* 12FFDC 0022FE5C 04000010 */  b          .L0022FE70
     /* 12FFE0 0022FE60 00000000 */   nop
@@ -822,7 +822,7 @@ glabel func_0022FA00
   .L00230590:
     /* 130710 00230590 05006010 */  beqz       $v1, .L002305A8
     /* 130714 00230594 2D204002 */   daddu     $a0, $s2, $zero
-    /* 130718 00230598 88CA080C */  jal        func_00232A20
+    /* 130718 00230598 88CA080C */  jal        PreRenderForGlassWindow__7CEntityFv
     /* 13071C 0023059C 00000000 */   nop
     /* 130720 002305A0 DF010010 */  b          .L00230D20
     /* 130724 002305A4 00000000 */   nop
@@ -840,7 +840,7 @@ glabel func_0022FA00
     /* 130750 002305D0 1400448E */  lw         $a0, 0x14($s2)
     /* 130754 002305D4 06008010 */  beqz       $a0, .L002305F0
     /* 130758 002305D8 10004524 */   addiu     $a1, $v0, 0x10
-    /* 13075C 002305DC 603B040C */  jal        func_0010ED80
+    /* 13075C 002305DC 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 130760 002305E0 00000000 */   nop
     /* 130764 002305E4 04000010 */  b          .L002305F8
     /* 130768 002305E8 00000000 */   nop

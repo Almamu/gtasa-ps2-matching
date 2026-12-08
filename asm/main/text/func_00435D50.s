@@ -169,9 +169,9 @@ glabel func_00435D50
     /* 336110 00435F90 2800A584 */  lh         $a1, 0x28($a1)
     /* 336114 00435F94 21184600 */  addu       $v1, $v0, $a2
     /* 336118 00435F98 80180300 */  sll        $v1, $v1, 2
-    /* 33611C 00435F9C 8700023C */  lui        $v0, %hi(D_0086AC40)
+    /* 33611C 00435F9C 8700023C */  lui        $v0, %hi(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 336120 00435FA0 21186600 */  addu       $v1, $v1, $a2
-    /* 336124 00435FA4 40AC4224 */  addiu      $v0, $v0, %lo(D_0086AC40)
+    /* 336124 00435FA4 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 336128 00435FA8 80180300 */  sll        $v1, $v1, 2
     /* 33612C 00435FAC 4C8C140C */  jal        GetGroup__17CVehicleAnimGroupFi
     /* 336130 00435FB0 21204300 */   addu      $a0, $v0, $v1

@@ -188,7 +188,7 @@ glabel func_004404C0
   .L00440728:
     /* 3408A8 00440728 1400458E */  lw         $a1, 0x14($s2)
     /* 3408AC 0044072C F000A427 */  addiu      $a0, $sp, 0xF0
-    /* 3408B0 00440730 C440040C */  jal        func_00110310
+    /* 3408B0 00440730 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3408B4 00440734 6001A627 */   addiu     $a2, $sp, 0x160
     /* 3408B8 00440738 F000A2C7 */  lwc1       $f2, 0xF0($sp)
     /* 3408BC 0044073C E000A427 */  addiu      $a0, $sp, 0xE0
@@ -225,7 +225,7 @@ glabel func_004404C0
   .L004407B4:
     /* 340934 004407B4 1400458E */  lw         $a1, 0x14($s2)
     /* 340938 004407B8 D000A427 */  addiu      $a0, $sp, 0xD0
-    /* 34093C 004407BC 3440040C */  jal        func_001100D0
+    /* 34093C 004407BC 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 340940 004407C0 0001A627 */   addiu     $a2, $sp, 0x100
     /* 340944 004407C4 D000A4C7 */  lwc1       $f4, 0xD0($sp)
     /* 340948 004407C8 D400A2C7 */  lwc1       $f2, 0xD4($sp)

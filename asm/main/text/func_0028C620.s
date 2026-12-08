@@ -13,11 +13,11 @@ glabel func_0028C620
     /* 18C7A0 0028C620 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 18C7A4 0028C624 1000BFFF */  sd         $ra, 0x10($sp)
     /* 18C7A8 0028C628 0000B07F */  sq         $s0, 0x0($sp)
-    /* 18C7AC 0028C62C E0400A0C */  jal        func_00290380
+    /* 18C7AC 0028C62C E0400A0C */  jal        __ct__14CBaseModelInfoFv
     /* 18C7B0 0028C630 2D808000 */   daddu     $s0, $a0, $zero
-    /* 18C7B4 0028C634 6600023C */  lui        $v0, %hi(D_0065D450)
+    /* 18C7B4 0028C634 6600023C */  lui        $v0, %hi(__vt__16CAtomicModelInfo)
     /* 18C7B8 0028C638 6600033C */  lui        $v1, %hi(D_0065D400)
-    /* 18C7BC 0028C63C 50D44224 */  addiu      $v0, $v0, %lo(D_0065D450)
+    /* 18C7BC 0028C63C 50D44224 */  addiu      $v0, $v0, %lo(__vt__16CAtomicModelInfo)
     /* 18C7C0 0028C640 00D46324 */  addiu      $v1, $v1, %lo(D_0065D400)
     /* 18C7C4 0028C644 000002AE */  sw         $v0, 0x0($s0)
     /* 18C7C8 0028C648 000003AE */  sw         $v1, 0x0($s0)

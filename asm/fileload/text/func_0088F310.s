@@ -44,7 +44,7 @@ glabel func_0088F310
     /* 1A08 0088F388 5000A427 */   addiu     $a0, $sp, 0x50
     /* 1A0C 0088F38C 040002AE */  sw         $v0, 0x4($s0)
     /* 1A10 0088F390 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1A14 0088F394 10410A0C */  jal        func_00290440
+    /* 1A14 0088F394 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 1A18 0088F398 3000A527 */   addiu     $a1, $sp, 0x30
     /* 1A1C 0088F39C 7800A0C7 */  lwc1       $f0, 0x78($sp)
     /* 1A20 0088F3A0 2D200002 */  daddu      $a0, $s0, $zero

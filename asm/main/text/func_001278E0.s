@@ -90,7 +90,7 @@ glabel func_001278E0
     /* 27B90 00127A10 0000428C */  lw         $v0, 0x0($v0)
     /* 27B94 00127A14 1400428C */  lw         $v0, 0x14($v0)
     /* 27B98 00127A18 240054C4 */  lwc1       $f20, 0x24($v0)
-    /* 27B9C 00127A1C ECBC080C */  jal        func_0022F3B0
+    /* 27B9C 00127A1C ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 27BA0 00127A20 2D280002 */   daddu     $a1, $s0, $zero
     /* 27BA4 00127A24 06A30046 */  mov.s      $f12, $f20
     /* 27BA8 00127A28 9000A427 */  addiu      $a0, $sp, 0x90
@@ -143,7 +143,7 @@ glabel func_001278E0
     /* 27C60 00127AE0 0000428C */  lw         $v0, 0x0($v0)
     /* 27C64 00127AE4 1400428C */  lw         $v0, 0x14($v0)
     /* 27C68 00127AE8 240054C4 */  lwc1       $f20, 0x24($v0)
-    /* 27C6C 00127AEC ECBC080C */  jal        func_0022F3B0
+    /* 27C6C 00127AEC ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 27C70 00127AF0 2D280002 */   daddu     $a1, $s0, $zero
     /* 27C74 00127AF4 06A30046 */  mov.s      $f12, $f20
     /* 27C78 00127AF8 9000A427 */  addiu      $a0, $sp, 0x90

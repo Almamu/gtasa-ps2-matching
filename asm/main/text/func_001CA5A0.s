@@ -189,7 +189,7 @@ glabel func_001CA5A0
     /* CA9A4 001CA824 E401A2E7 */  swc1       $f2, 0x1E4($sp)
     /* CA9A8 001CA828 E001A0E7 */  swc1       $f0, 0x1E0($sp)
     /* CA9AC 001CA82C 1400058E */  lw         $a1, 0x14($s0)
-    /* CA9B0 001CA830 C440040C */  jal        func_00110310
+    /* CA9B0 001CA830 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* CA9B4 001CA834 F001A427 */   addiu     $a0, $sp, 0x1F0
     /* CA9B8 001CA838 F001A2C7 */  lwc1       $f2, 0x1F0($sp)
     /* CA9BC 001CA83C F401A1C7 */  lwc1       $f1, 0x1F4($sp)
@@ -219,7 +219,7 @@ glabel func_001CA5A0
     /* CAA18 001CA898 C401A2E7 */  swc1       $f2, 0x1C4($sp)
     /* CAA1C 001CA89C C001A0E7 */  swc1       $f0, 0x1C0($sp)
     /* CAA20 001CA8A0 1400058E */  lw         $a1, 0x14($s0)
-    /* CAA24 001CA8A4 C440040C */  jal        func_00110310
+    /* CAA24 001CA8A4 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* CAA28 001CA8A8 D001A427 */   addiu     $a0, $sp, 0x1D0
     /* CAA2C 001CA8AC D001A2C7 */  lwc1       $f2, 0x1D0($sp)
     /* CAA30 001CA8B0 D401A1C7 */  lwc1       $f1, 0x1D4($sp)
@@ -249,7 +249,7 @@ glabel func_001CA5A0
     /* CAA8C 001CA90C 01000246 */  sub.s      $f0, $f0, $f2
     /* CAA90 001CA910 A001A0E7 */  swc1       $f0, 0x1A0($sp)
     /* CAA94 001CA914 1400058E */  lw         $a1, 0x14($s0)
-    /* CAA98 001CA918 3440040C */  jal        func_001100D0
+    /* CAA98 001CA918 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* CAA9C 001CA91C B001A427 */   addiu     $a0, $sp, 0x1B0
     /* CAAA0 001CA920 B001A2C7 */  lwc1       $f2, 0x1B0($sp)
     /* CAAA4 001CA924 B401A1C7 */  lwc1       $f1, 0x1B4($sp)
@@ -280,7 +280,7 @@ glabel func_001CA5A0
     /* CAB08 001CA988 8401A2E7 */  swc1       $f2, 0x184($sp)
     /* CAB0C 001CA98C 8001A0E7 */  swc1       $f0, 0x180($sp)
     /* CAB10 001CA990 1400058E */  lw         $a1, 0x14($s0)
-    /* CAB14 001CA994 C440040C */  jal        func_00110310
+    /* CAB14 001CA994 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* CAB18 001CA998 9001A427 */   addiu     $a0, $sp, 0x190
     /* CAB1C 001CA99C 9001A2C7 */  lwc1       $f2, 0x190($sp)
     /* CAB20 001CA9A0 9401A1C7 */  lwc1       $f1, 0x194($sp)
@@ -309,7 +309,7 @@ glabel func_001CA5A0
     /* CAB78 001CA9F8 6401A2E7 */  swc1       $f2, 0x164($sp)
     /* CAB7C 001CA9FC 6001A0E7 */  swc1       $f0, 0x160($sp)
     /* CAB80 001CAA00 1400058E */  lw         $a1, 0x14($s0)
-    /* CAB84 001CAA04 C440040C */  jal        func_00110310
+    /* CAB84 001CAA04 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* CAB88 001CAA08 7001A427 */   addiu     $a0, $sp, 0x170
     /* CAB8C 001CAA0C 7001A2C7 */  lwc1       $f2, 0x170($sp)
     /* CAB90 001CAA10 7401A1C7 */  lwc1       $f1, 0x174($sp)
@@ -339,7 +339,7 @@ glabel func_001CA5A0
     /* CABEC 001CAA6C 01000246 */  sub.s      $f0, $f0, $f2
     /* CABF0 001CAA70 4401A0E7 */  swc1       $f0, 0x144($sp)
     /* CABF4 001CAA74 1400058E */  lw         $a1, 0x14($s0)
-    /* CABF8 001CAA78 3440040C */  jal        func_001100D0
+    /* CABF8 001CAA78 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* CABFC 001CAA7C 5001A427 */   addiu     $a0, $sp, 0x150
     /* CAC00 001CAA80 5001A2C7 */  lwc1       $f2, 0x150($sp)
     /* CAC04 001CAA84 5401A1C7 */  lwc1       $f1, 0x154($sp)
@@ -379,7 +379,7 @@ glabel func_001CA5A0
     /* CAC8C 001CAB0C 2401A2E7 */  swc1       $f2, 0x124($sp)
     /* CAC90 001CAB10 2001A0E7 */  swc1       $f0, 0x120($sp)
     /* CAC94 001CAB14 1400858E */  lw         $a1, 0x14($s4)
-    /* CAC98 001CAB18 C440040C */  jal        func_00110310
+    /* CAC98 001CAB18 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* CAC9C 001CAB1C 3001A427 */   addiu     $a0, $sp, 0x130
     /* CACA0 001CAB20 3001A2C7 */  lwc1       $f2, 0x130($sp)
     /* CACA4 001CAB24 3401A1C7 */  lwc1       $f1, 0x134($sp)
@@ -409,7 +409,7 @@ glabel func_001CA5A0
     /* CAD00 001CAB80 0401A2E7 */  swc1       $f2, 0x104($sp)
     /* CAD04 001CAB84 0001A0E7 */  swc1       $f0, 0x100($sp)
     /* CAD08 001CAB88 1400858E */  lw         $a1, 0x14($s4)
-    /* CAD0C 001CAB8C C440040C */  jal        func_00110310
+    /* CAD0C 001CAB8C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* CAD10 001CAB90 1001A427 */   addiu     $a0, $sp, 0x110
     /* CAD14 001CAB94 1001A2C7 */  lwc1       $f2, 0x110($sp)
     /* CAD18 001CAB98 1401A1C7 */  lwc1       $f1, 0x114($sp)
@@ -439,7 +439,7 @@ glabel func_001CA5A0
     /* CAD74 001CABF4 01000246 */  sub.s      $f0, $f0, $f2
     /* CAD78 001CABF8 E000A0E7 */  swc1       $f0, 0xE0($sp)
     /* CAD7C 001CABFC 1400858E */  lw         $a1, 0x14($s4)
-    /* CAD80 001CAC00 3440040C */  jal        func_001100D0
+    /* CAD80 001CAC00 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* CAD84 001CAC04 F000A427 */   addiu     $a0, $sp, 0xF0
     /* CAD88 001CAC08 F000A2C7 */  lwc1       $f2, 0xF0($sp)
     /* CAD8C 001CAC0C F400A1C7 */  lwc1       $f1, 0xF4($sp)
@@ -470,7 +470,7 @@ glabel func_001CA5A0
     /* CADF0 001CAC70 C400A2E7 */  swc1       $f2, 0xC4($sp)
     /* CADF4 001CAC74 C000A0E7 */  swc1       $f0, 0xC0($sp)
     /* CADF8 001CAC78 1400858E */  lw         $a1, 0x14($s4)
-    /* CADFC 001CAC7C C440040C */  jal        func_00110310
+    /* CADFC 001CAC7C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* CAE00 001CAC80 D000A427 */   addiu     $a0, $sp, 0xD0
     /* CAE04 001CAC84 D000A2C7 */  lwc1       $f2, 0xD0($sp)
     /* CAE08 001CAC88 D400A1C7 */  lwc1       $f1, 0xD4($sp)
@@ -499,7 +499,7 @@ glabel func_001CA5A0
     /* CAE60 001CACE0 A400A2E7 */  swc1       $f2, 0xA4($sp)
     /* CAE64 001CACE4 A000A0E7 */  swc1       $f0, 0xA0($sp)
     /* CAE68 001CACE8 1400858E */  lw         $a1, 0x14($s4)
-    /* CAE6C 001CACEC C440040C */  jal        func_00110310
+    /* CAE6C 001CACEC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* CAE70 001CACF0 B000A427 */   addiu     $a0, $sp, 0xB0
     /* CAE74 001CACF4 B000A2C7 */  lwc1       $f2, 0xB0($sp)
     /* CAE78 001CACF8 B400A1C7 */  lwc1       $f1, 0xB4($sp)
@@ -529,7 +529,7 @@ glabel func_001CA5A0
     /* CAED4 001CAD54 01000246 */  sub.s      $f0, $f0, $f2
     /* CAED8 001CAD58 8400A0E7 */  swc1       $f0, 0x84($sp)
     /* CAEDC 001CAD5C 1400858E */  lw         $a1, 0x14($s4)
-    /* CAEE0 001CAD60 3440040C */  jal        func_001100D0
+    /* CAEE0 001CAD60 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* CAEE4 001CAD64 9000A427 */   addiu     $a0, $sp, 0x90
     /* CAEE8 001CAD68 9000A2C7 */  lwc1       $f2, 0x90($sp)
     /* CAEEC 001CAD6C 7B00053C */  lui        $a1, %hi(ms_modelInfoPtrs__10CModelInfo)

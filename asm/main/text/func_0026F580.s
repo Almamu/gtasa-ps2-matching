@@ -50,15 +50,15 @@ glabel func_0026F580
     /* 16F788 0026F608 00000000 */   nop
     /* 16F78C 0026F60C 2F000292 */  lbu        $v0, 0x2F($s0)
     /* 16F790 0026F610 51004014 */  bnez       $v0, .L0026F758
-    /* 16F794 0026F614 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 16F794 0026F614 7000043C */   lui       $a0, %hi(TheCamera)
     /* 16F798 0026F618 2D280000 */  daddu      $a1, $zero, $zero
     /* 16F79C 0026F61C 2C71080C */  jal        CalculateGroundHeight__7CCameraFUi
-    /* 16F7A0 0026F620 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 16F7A4 0026F624 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 16F7A0 0026F620 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 16F7A4 0026F624 7000043C */  lui        $a0, %hi(TheCamera)
     /* 16F7A8 0026F628 02000524 */  addiu      $a1, $zero, 0x2
     /* 16F7AC 0026F62C 06050046 */  mov.s      $f20, $f0
     /* 16F7B0 0026F630 2C71080C */  jal        CalculateGroundHeight__7CCameraFUi
-    /* 16F7B4 0026F634 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 16F7B4 0026F634 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 16F7B8 0026F638 1400028E */  lw         $v0, 0x14($s0)
     /* 16F7BC 0026F63C 04004010 */  beqz       $v0, .L0026F650
     /* 16F7C0 0026F640 00000000 */   nop

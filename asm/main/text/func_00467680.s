@@ -17,7 +17,7 @@ glabel func_00467680
     /* 367810 00467690 2D908000 */  daddu      $s2, $a0, $zero
     /* 367814 00467694 2D88A000 */  daddu      $s1, $a1, $zero
     /* 367818 00467698 0000B07F */  sq         $s0, 0x0($sp)
-    /* 36781C 0046769C E082060C */  jal        func_001A0B80
+    /* 36781C 0046769C E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 367820 004676A0 2D202002 */   daddu     $a0, $s1, $zero
     /* 367824 004676A4 49004010 */  beqz       $v0, .L004677CC
     /* 367828 004676A8 00000000 */   nop
@@ -33,11 +33,11 @@ glabel func_00467680
     /* 367850 004676D0 E005638C */  lw         $v1, 0x5E0($v1)
     /* 367854 004676D4 0C006214 */  bne        $v1, $v0, .L00467708
     /* 367858 004676D8 FF00B030 */   andi      $s0, $a1, 0xFF
-    /* 36785C 004676DC 1005120C */  jal        func_00481440
+    /* 36785C 004676DC 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 367860 004676E0 B404248E */   lw        $a0, 0x4B4($s1)
     /* 367864 004676E4 09004010 */  beqz       $v0, .L0046770C
     /* 367868 004676E8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 36786C 004676EC 1005120C */  jal        func_00481440
+    /* 36786C 004676EC 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 367870 004676F0 B404248E */   lw        $a0, 0x4B4($s1)
     /* 367874 004676F4 25004380 */  lb         $v1, 0x25($v0)
     /* 367878 004676F8 04000224 */  addiu      $v0, $zero, 0x4
@@ -47,7 +47,7 @@ glabel func_00467680
   .L00467708:
     /* 367888 00467708 2D202002 */  daddu      $a0, $s1, $zero
   .L0046770C:
-    /* 36788C 0046770C 744A060C */  jal        func_001929D0
+    /* 36788C 0046770C 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 367890 00467710 01000524 */   addiu     $a1, $zero, 0x1
     /* 367894 00467714 A7042292 */  lbu        $v0, 0x4A7($s1)
     /* 367898 00467718 7C170200 */  dsll32     $v0, $v0, 29
@@ -59,7 +59,7 @@ glabel func_00467680
     /* 3678B0 00467730 24000010 */  b          .L004677C4
     /* 3678B4 00467734 2D282002 */   daddu     $a1, $s1, $zero
   .L00467738:
-    /* 3678B8 00467738 1005120C */  jal        func_00481440
+    /* 3678B8 00467738 1005120C */  jal        GetTaskFighting__16CPedIntelligenceCFv
     /* 3678BC 0046773C B404248E */   lw        $a0, 0x4B4($s1)
     /* 3678C0 00467740 07004010 */  beqz       $v0, .L00467760
     /* 3678C4 00467744 00000000 */   nop
@@ -70,16 +70,16 @@ glabel func_00467680
     /* 3678D8 00467758 19000010 */  b          .L004677C0
     /* 3678DC 0046775C 00000000 */   nop
   .L00467760:
-    /* 3678E0 00467760 2C05120C */  jal        func_004814B0
+    /* 3678E0 00467760 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 3678E4 00467764 B404248E */   lw        $a0, 0x4B4($s1)
     /* 3678E8 00467768 12004010 */  beqz       $v0, .L004677B4
     /* 3678EC 0046776C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3678F0 00467770 2C05120C */  jal        func_004814B0
+    /* 3678F0 00467770 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 3678F4 00467774 B404248E */   lw        $a0, 0x4B4($s1)
     /* 3678F8 00467778 3000428C */  lw         $v0, 0x30($v0)
     /* 3678FC 0046777C 0C004010 */  beqz       $v0, .L004677B0
     /* 367900 00467780 00000000 */   nop
-    /* 367904 00467784 2C05120C */  jal        func_004814B0
+    /* 367904 00467784 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 367908 00467788 B404248E */   lw        $a0, 0x4B4($s1)
     /* 36790C 0046778C 3000428C */  lw         $v0, 0x30($v0)
     /* 367910 00467790 1800428C */  lw         $v0, 0x18($v0)
@@ -94,7 +94,7 @@ glabel func_00467680
     /* 367930 004677B0 2D204002 */  daddu      $a0, $s2, $zero
   .L004677B4:
     /* 367934 004677B4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 367938 004677B8 749C110C */  jal        func_004671D0
+    /* 367938 004677B8 749C110C */  jal        PlayerControlZelda__23CTaskSimplePlayerOnFootFP10CPlayerPedb
     /* 36793C 004677BC 2D300000 */   daddu     $a2, $zero, $zero
   .L004677C0:
     /* 367940 004677C0 2D282002 */  daddu      $a1, $s1, $zero

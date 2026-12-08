@@ -461,7 +461,7 @@ glabel func_0013F780
     /* 3FFD0 0013FE50 00000000 */   nop
     /* 3FFD4 0013FE54 00000000 */  nop
   .L0013FE58:
-    /* 3FFD8 0013FE58 58870A0C */  jal        func_002A1D60
+    /* 3FFD8 0013FE58 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 3FFDC 0013FE5C 00000000 */   nop
     /* 3FFE0 0013FE60 47034010 */  beqz       $v0, .L00140B80
     /* 3FFE4 0013FE64 7000013C */   lui       $at, %hi(D_006FEFB0)
@@ -807,7 +807,7 @@ glabel func_0013F780
     /* 40524 001403A4 D0964224 */  addiu      $v0, $v0, %lo(D_007096D0)
     /* 40528 001403A8 80180300 */  sll        $v1, $v1, 2
     /* 4052C 001403AC 21104300 */  addu       $v0, $v0, $v1
-    /* 40530 001403B0 D88F060C */  jal        func_001A3F60
+    /* 40530 001403B0 D88F060C */  jal        GetWeaponRadiusOnScreen__10CPlayerPedFv
     /* 40534 001403B4 0000448C */   lw        $a0, 0x0($v0)
     /* 40538 001403B8 00088044 */  mtc1       $zero, $f1
     /* 4053C 001403BC 00000000 */  nop
@@ -1464,7 +1464,7 @@ glabel func_0013F780
     /* 40F34 00140DB4 80100200 */  sll        $v0, $v0, 2
     /* 40F38 00140DB8 21100202 */  addu       $v0, $s0, $v0
     /* 40F3C 00140DBC E005518C */  lw         $s1, 0x5E0($v0)
-    /* 40F40 00140DC0 6868060C */  jal        func_0019A1A0
+    /* 40F40 00140DC0 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 40F44 00140DC4 2D200002 */   daddu     $a0, $s0, $zero
     /* 40F48 00140DC8 2D202002 */  daddu      $a0, $s1, $zero
     /* 40F4C 00140DCC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc

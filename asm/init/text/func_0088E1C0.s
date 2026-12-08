@@ -39,13 +39,13 @@ glabel func_0088E1C0
     /* 8A8 0088E228 41000010 */  b          .L0088E330
     /* 8AC 0088E22C 2D100000 */   daddu     $v0, $zero, $zero
   .L0088E230:
-    /* 8B0 0088E230 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 8B0 0088E230 7000043C */  lui        $a0, %hi(TheCamera)
     /* 8B4 0088E234 E851220C */  jal        func_008947A0
-    /* 8B8 0088E238 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 8B8 0088E238 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 8BC 0088E23C 0C12858F */  lw         $a1, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
-    /* 8C0 0088E240 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 8C0 0088E240 7000043C */  lui        $a0, %hi(TheCamera)
     /* 8C4 0088E244 2C82080C */  jal        func_002208B0
-    /* 8C8 0088E248 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 8C8 0088E248 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 8CC 0088E24C FA44023C */  lui        $v0, (0x44FA0000 >> 16)
     /* 8D0 0088E250 00608244 */  mtc1       $v0, $f12
     /* 8D4 0088E254 3EF70C0C */  jal        func_0033DCF8

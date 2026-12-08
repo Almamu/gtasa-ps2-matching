@@ -17,9 +17,9 @@ glabel func_003FC500
     /* 2FC690 003FC510 2D888000 */  daddu      $s1, $a0, $zero
     /* 2FC694 003FC514 0C002012 */  beqz       $s1, .L003FC548
     /* 2FC698 003FC518 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2FC69C 003FC51C 6600023C */  lui        $v0, %hi(D_0065E7E0)
+    /* 2FC69C 003FC51C 6600023C */  lui        $v0, %hi(__vt__29CEventLeaderExitedCarAsDriver)
     /* 2FC6A0 003FC520 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2FC6A4 003FC524 E0E74224 */  addiu      $v0, $v0, %lo(D_0065E7E0)
+    /* 2FC6A4 003FC524 E0E74224 */  addiu      $v0, $v0, %lo(__vt__29CEventLeaderExitedCarAsDriver)
     /* 2FC6A8 003FC528 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 2FC6AC 003FC52C 000022AE */   sw        $v0, 0x0($s1)
     /* 2FC6B0 003FC530 3C141000 */  dsll32     $v0, $s0, 16

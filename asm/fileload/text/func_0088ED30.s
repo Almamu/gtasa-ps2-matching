@@ -134,7 +134,7 @@ glabel func_0088ED30
     /* 157C 0088EEFC 180020E6 */   swc1      $f0, 0x18($s1)
     /* 1580 0088EF00 040022AE */  sw         $v0, 0x4($s1)
     /* 1584 0088EF04 2D202002 */  daddu      $a0, $s1, $zero
-    /* 1588 0088EF08 10410A0C */  jal        func_00290440
+    /* 1588 0088EF08 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 158C 0088EF0C 5000A527 */   addiu     $a1, $sp, 0x50
     /* 1590 0088EF10 9C00A38F */  lw         $v1, 0x9C($sp)
     /* 1594 0088EF14 A000A28F */  lw         $v0, 0xA0($sp)

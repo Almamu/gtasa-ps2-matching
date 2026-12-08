@@ -116,7 +116,7 @@ glabel func_0028E370
     /* 18E684 0028E504 21186400 */  addu       $v1, $v1, $a0
     /* 18E688 0028E508 80180300 */  sll        $v1, $v1, 2
     /* 18E68C 0028E50C 21204300 */  addu       $a0, $v0, $v1
-    /* 18E690 0028E510 44E40C0C */  jal        func_00339110
+    /* 18E690 0028E510 44E40C0C */  jal        RwV3dTransformPoints
     /* 18E694 0028E514 2D288000 */   daddu     $a1, $a0, $zero
     /* 18E698 0028E518 0000838E */  lw         $v1, 0x0($s4)
     /* 18E69C 0028E51C 0400628C */  lw         $v0, 0x4($v1)
@@ -411,14 +411,14 @@ glabel func_0028E370
     /* 18EADC 0028E95C 2D20E002 */   daddu     $a0, $s7, $zero
     /* 18EAE0 0028E960 24E60D0C */  jal        RpAtomicClone
     /* 18EAE4 0028E964 00000000 */   nop
-    /* 18EAE8 0028E968 78FE0C0C */  jal        func_0033F9E0
+    /* 18EAE8 0028E968 78FE0C0C */  jal        RwFrameCreate
     /* 18EAEC 0028E96C 2DA84000 */   daddu     $s5, $v0, $zero
     /* 18EAF0 0028E970 2DA04000 */  daddu      $s4, $v0, $zero
     /* 18EAF4 0028E974 2D20A002 */  daddu      $a0, $s5, $zero
     /* 18EAF8 0028E978 D0E40D0C */  jal        RpAtomicSetFrame
     /* 18EAFC 0028E97C 2D288002 */   daddu     $a1, $s4, $zero
     /* 18EB00 0028E980 0000248E */  lw         $a0, 0x0($s1)
-    /* 18EB04 0028E984 E4FD0C0C */  jal        func_0033F790
+    /* 18EB04 0028E984 E4FD0C0C */  jal        RwFrameAddChild
     /* 18EB08 0028E988 2D288002 */   daddu     $a1, $s4, $zero
     /* 18EB0C 0028E98C 803F043C */  lui        $a0, (0x3F800000 >> 16)
     /* 18EB10 0028E990 0200023C */  lui        $v0, (0x20003 >> 16)

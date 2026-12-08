@@ -157,7 +157,7 @@ glabel func_00267D00
     /* 168090 00267F10 2043023C */  lui        $v0, (0x43200000 >> 16)
     /* 168094 00267F14 680882AF */  sw         $v0, %gp_rel(m_radarRange__6CRadar)($gp)
   .L00267F18:
-    /* 168098 00267F18 58870A0C */  jal        func_002A1D60
+    /* 168098 00267F18 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 16809C 00267F1C 00000000 */   nop
     /* 1680A0 00267F20 0C004014 */  bnez       $v0, .L00267F54
     /* 1680A4 00267F24 8800A427 */   addiu     $a0, $sp, 0x88

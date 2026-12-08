@@ -44,13 +44,13 @@ glabel func_0019B990
     /* 9BB84 0019BA04 00000000 */   nop
     /* 9BB88 0019BA08 B404028E */  lw         $v0, 0x4B4($s0)
     /* 9BB8C 0019BA0C C0020524 */  addiu      $a1, $zero, 0x2C0
-    /* 9BB90 0019BA10 0C7F110C */  jal        func_0045FC30
+    /* 9BB90 0019BA10 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9BB94 0019BA14 04004424 */   addiu     $a0, $v0, 0x4
     /* 9BB98 0019BA18 57004014 */  bnez       $v0, .L0019BB78
     /* 9BB9C 0019BA1C 00000000 */   nop
     /* 9BBA0 0019BA20 B404028E */  lw         $v0, 0x4B4($s0)
     /* 9BBA4 0019BA24 38030524 */  addiu      $a1, $zero, 0x338
-    /* 9BBA8 0019BA28 0C7F110C */  jal        func_0045FC30
+    /* 9BBA8 0019BA28 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 9BBAC 0019BA2C 04004424 */   addiu     $a0, $v0, 0x4
     /* 9BBB0 0019BA30 51004014 */  bnez       $v0, .L0019BB78
     /* 9BBB4 0019BA34 00000000 */   nop
@@ -151,7 +151,7 @@ glabel func_0019B990
     /* 9BD18 0019BB98 CE6B0D0C */  jal        func_0035AF38
     /* 9BD1C 0019BB9C 00000000 */   nop
   .L0019BBA0:
-    /* 9BD20 0019BBA0 6467140C */  jal        func_00519D90
+    /* 9BD20 0019BBA0 6467140C */  jal        IsVisionFXActive__12CPostEffectsFv
     /* 9BD24 0019BBA4 00000000 */   nop
     /* 9BD28 0019BBA8 0B004010 */  beqz       $v0, .L0019BBD8
     /* 9BD2C 0019BBAC 2D200002 */   daddu     $a0, $s0, $zero
@@ -159,14 +159,14 @@ glabel func_0019B990
     /* 9BD34 0019BBB4 00000000 */   nop
     /* 9BD38 0019BBB8 D858140C */  jal        func_00516360
     /* 9BD3C 0019BBBC 00000000 */   nop
-    /* 9BD40 0019BBC0 D8C4080C */  jal        func_00231360
+    /* 9BD40 0019BBC0 D8C4080C */  jal        Render__7CEntityFv
     /* 9BD44 0019BBC4 2D200002 */   daddu     $a0, $s0, $zero
     /* 9BD48 0019BBC8 C45A140C */  jal        func_00516B10
     /* 9BD4C 0019BBCC 00000000 */   nop
     /* 9BD50 0019BBD0 03000010 */  b          .L0019BBE0
     /* 9BD54 0019BBD4 00000000 */   nop
   .L0019BBD8:
-    /* 9BD58 0019BBD8 D8C4080C */  jal        func_00231360
+    /* 9BD58 0019BBD8 D8C4080C */  jal        Render__7CEntityFv
     /* 9BD5C 0019BBDC 2D200002 */   daddu     $a0, $s0, $zero
   .L0019BBE0:
     /* 9BD60 0019BBE0 CE6B0D0C */  jal        func_0035AF38
@@ -191,14 +191,14 @@ glabel func_0019B990
     /* 9BDA8 0019BC28 01004230 */  andi       $v0, $v0, 0x1
     /* 9BDAC 0019BC2C 06004010 */  beqz       $v0, .L0019BC48
     /* 9BDB0 0019BC30 00000000 */   nop
-    /* 9BDB4 0019BC34 9C05120C */  jal        func_00481670
+    /* 9BDB4 0019BC34 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 9BDB8 0019BC38 B404048E */   lw        $a0, 0x4B4($s0)
     /* 9BDBC 0019BC3C C8004014 */  bnez       $v0, .L0019BF60
     /* 9BDC0 0019BC40 00000000 */   nop
     /* 9BDC4 0019BC44 00000000 */  nop
   .L0019BC48:
     /* 9BDC8 0019BC48 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 9BDCC 0019BC4C 6405120C */  jal        func_00481590
+    /* 9BDCC 0019BC4C 6405120C */  jal        GetTaskHold__16CPedIntelligenceCFb
     /* 9BDD0 0019BC50 2D280000 */   daddu     $a1, $zero, $zero
     /* 9BDD4 0019BC54 C2004014 */  bnez       $v0, .L0019BF60
     /* 9BDD8 0019BC58 00000000 */   nop
@@ -222,7 +222,7 @@ glabel func_0019B990
     /* 9BE1C 0019BC9C 00000000 */  nop
   .L0019BCA0:
     /* 9BE20 0019BCA0 2D208002 */  daddu      $a0, $s4, $zero
-    /* 9BE24 0019BCA4 86790E0C */  jal        func_0039E618
+    /* 9BE24 0019BCA4 86790E0C */  jal        RpHAnimIDGetIndex
     /* 9BE28 0019BCA8 2D286002 */   daddu     $a1, $s3, $zero
     /* 9BE2C 0019BCAC 80890200 */  sll        $s1, $v0, 6
     /* 9BE30 0019BCB0 84790E0C */  jal        func_0039E610
@@ -325,7 +325,7 @@ glabel func_0019B990
     /* 9BFA8 0019BE28 3B004010 */  beqz       $v0, .L0019BF18
     /* 9BFAC 0019BE2C 22001324 */   addiu     $s3, $zero, 0x22
     /* 9BFB0 0019BE30 2D208002 */  daddu      $a0, $s4, $zero
-    /* 9BFB4 0019BE34 86790E0C */  jal        func_0039E618
+    /* 9BFB4 0019BE34 86790E0C */  jal        RpHAnimIDGetIndex
     /* 9BFB8 0019BE38 2D286002 */   daddu     $a1, $s3, $zero
     /* 9BFBC 0019BE3C 2D208002 */  daddu      $a0, $s4, $zero
     /* 9BFC0 0019BE40 84790E0C */  jal        func_0039E610
@@ -410,7 +410,7 @@ glabel func_0019B990
     /* 9C0F0 0019BF70 1800048E */   lw        $a0, 0x18($s0)
     /* 9C0F4 0019BF74 2D884000 */  daddu      $s1, $v0, $zero
     /* 9C0F8 0019BF78 05000524 */  addiu      $a1, $zero, 0x5
-    /* 9C0FC 0019BF7C 86790E0C */  jal        func_0039E618
+    /* 9C0FC 0019BF7C 86790E0C */  jal        RpHAnimIDGetIndex
     /* 9C100 0019BF80 2D202002 */   daddu     $a0, $s1, $zero
     /* 9C104 0019BF84 2D202002 */  daddu      $a0, $s1, $zero
     /* 9C108 0019BF88 84790E0C */  jal        func_0039E610
@@ -458,7 +458,7 @@ glabel func_0019B990
     /* 9C1B0 0019C030 4C0043AE */  sw         $v1, 0x4C($s2)
     /* 9C1B4 0019C034 7400A2AF */  sw         $v0, 0x74($sp)
     /* 9C1B8 0019C038 7000A0AF */  sw         $zero, 0x70($sp)
-    /* 9C1BC 0019C03C 44E40C0C */  jal        func_00339110
+    /* 9C1BC 0019C03C 44E40C0C */  jal        RwV3dTransformPoints
     /* 9C1C0 0019C040 7800A0AF */   sw        $zero, 0x78($sp)
     /* 9C1C4 0019C044 7000A0C7 */  lwc1       $f0, 0x70($sp)
     /* 9C1C8 0019C048 2D204002 */  daddu      $a0, $s2, $zero
@@ -472,11 +472,11 @@ glabel func_0019B990
     /* 9C1E8 0019C068 3405048E */   lw        $a0, 0x534($s0)
     /* 9C1EC 0019C06C 00000000 */  nop
   .L0019C070:
-    /* 9C1F0 0019C070 E405120C */  jal        func_00481790
+    /* 9C1F0 0019C070 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 9C1F4 0019C074 B404048E */   lw        $a0, 0x4B4($s0)
     /* 9C1F8 0019C078 07004010 */  beqz       $v0, .L0019C098
     /* 9C1FC 0019C07C 00000000 */   nop
-    /* 9C200 0019C080 E405120C */  jal        func_00481790
+    /* 9C200 0019C080 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 9C204 0019C084 B404048E */   lw        $a0, 0x4B4($s0)
     /* 9C208 0019C088 2D204000 */  daddu      $a0, $v0, $zero
     /* 9C20C 0019C08C 5433130C */  jal        func_004CCD50

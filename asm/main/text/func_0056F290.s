@@ -151,7 +151,7 @@ glabel func_0056F290
     /* 46F630 0056F4B0 0C000324 */  addiu      $v1, $zero, 0xC
     /* 46F634 0056F4B4 960023A2 */  sb         $v1, 0x96($s1)
   jlabel .L0056F4B8
-    /* 46F638 0056F4B8 8C1A848F */  lw         $a0, %gp_rel(D_0066CC7C)($gp)
+    /* 46F638 0056F4B8 8C1A848F */  lw         $a0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 46F63C 0056F4BC 1B020324 */  addiu      $v1, $zero, 0x21B
     /* 46F640 0056F4C0 4D008480 */  lb         $a0, 0x4D($a0)
     /* 46F644 0056F4C4 00008444 */  mtc1       $a0, $f0
@@ -222,7 +222,7 @@ glabel func_0056F290
     /* 46F738 0056F5B8 81000324 */   addiu     $v1, $zero, 0x81
     /* 46F73C 0056F5BC 82008310 */  beq        $a0, $v1, .L0056F7C8
     /* 46F740 0056F5C0 00000000 */   nop
-    /* 46F744 0056F5C4 F4BB150C */  jal        func_0056EFD0
+    /* 46F744 0056F5C4 F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 46F748 0056F5C8 00000000 */   nop
     /* 46F74C 0056F5CC 7E000010 */  b          .L0056F7C8
     /* 46F750 0056F5D0 DC0022A6 */   sh        $v0, 0xDC($s1)
@@ -243,7 +243,7 @@ glabel func_0056F290
     /* 46F788 0056F608 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 46F78C 0056F60C 6E008310 */  beq        $a0, $v1, .L0056F7C8
     /* 46F790 0056F610 00000000 */   nop
-    /* 46F794 0056F614 F4BB150C */  jal        func_0056EFD0
+    /* 46F794 0056F614 F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 46F798 0056F618 00000000 */   nop
     /* 46F79C 0056F61C 6A000010 */  b          .L0056F7C8
     /* 46F7A0 0056F620 DC0022A6 */   sh        $v0, 0xDC($s1)
@@ -260,7 +260,7 @@ glabel func_0056F290
     /* 46F7C8 0056F648 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 46F7CC 0056F64C 5E008310 */  beq        $a0, $v1, .L0056F7C8
     /* 46F7D0 0056F650 00000000 */   nop
-    /* 46F7D4 0056F654 F4BB150C */  jal        func_0056EFD0
+    /* 46F7D4 0056F654 F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 46F7D8 0056F658 00000000 */   nop
     /* 46F7DC 0056F65C 5A000010 */  b          .L0056F7C8
     /* 46F7E0 0056F660 DC0022A6 */   sh        $v0, 0xDC($s1)
@@ -279,7 +279,7 @@ glabel func_0056F290
     /* 46F810 0056F690 00000000 */   nop
     /* 46F814 0056F694 4C008510 */  beq        $a0, $a1, .L0056F7C8
     /* 46F818 0056F698 00000000 */   nop
-    /* 46F81C 0056F69C F4BB150C */  jal        func_0056EFD0
+    /* 46F81C 0056F69C F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 46F820 0056F6A0 00000000 */   nop
     /* 46F824 0056F6A4 48000010 */  b          .L0056F7C8
     /* 46F828 0056F6A8 DC0022A6 */   sh        $v0, 0xDC($s1)
@@ -305,7 +305,7 @@ glabel func_0056F290
     /* 46F870 0056F6F0 81000324 */   addiu     $v1, $zero, 0x81
     /* 46F874 0056F6F4 34008310 */  beq        $a0, $v1, .L0056F7C8
     /* 46F878 0056F6F8 00000000 */   nop
-    /* 46F87C 0056F6FC F4BB150C */  jal        func_0056EFD0
+    /* 46F87C 0056F6FC F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 46F880 0056F700 00000000 */   nop
     /* 46F884 0056F704 30000010 */  b          .L0056F7C8
     /* 46F888 0056F708 DC0022A6 */   sh        $v0, 0xDC($s1)
@@ -331,7 +331,7 @@ glabel func_0056F290
     /* 46F8D0 0056F750 81000324 */   addiu     $v1, $zero, 0x81
     /* 46F8D4 0056F754 1C008310 */  beq        $a0, $v1, .L0056F7C8
     /* 46F8D8 0056F758 00000000 */   nop
-    /* 46F8DC 0056F75C F4BB150C */  jal        func_0056EFD0
+    /* 46F8DC 0056F75C F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 46F8E0 0056F760 00000000 */   nop
     /* 46F8E4 0056F764 18000010 */  b          .L0056F7C8
     /* 46F8E8 0056F768 DC0022A6 */   sh        $v0, 0xDC($s1)
@@ -352,7 +352,7 @@ glabel func_0056F290
     /* 46F920 0056F7A0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 46F924 0056F7A4 08008310 */  beq        $a0, $v1, .L0056F7C8
     /* 46F928 0056F7A8 00000000 */   nop
-    /* 46F92C 0056F7AC F4BB150C */  jal        func_0056EFD0
+    /* 46F92C 0056F7AC F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 46F930 0056F7B0 00000000 */   nop
     /* 46F934 0056F7B4 04000010 */  b          .L0056F7C8
     /* 46F938 0056F7B8 DC0022A6 */   sh        $v0, 0xDC($s1)

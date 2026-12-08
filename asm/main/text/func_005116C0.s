@@ -36,14 +36,14 @@ glabel func_005116C0
     /* 411894 00511714 2D288002 */   daddu     $a1, $s4, $zero
     /* 411898 00511718 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 41189C 0051171C 2D288002 */  daddu      $a1, $s4, $zero
-    /* 4118A0 00511720 7046140C */  jal        func_005119C0
+    /* 4118A0 00511720 7046140C */  jal        ReturnEntityToPool__15ProcObjectMan_cFP12EntityItem_c
     /* 4118A4 00511724 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
     /* 4118A8 00511728 0800848E */  lw         $a0, 0x8($s4)
     /* 4118AC 0051172C 0000998C */  lw         $t9, 0x0($a0)
     /* 4118B0 00511730 2800398F */  lw         $t9, 0x28($t9)
     /* 4118B4 00511734 09F82003 */  jalr       $t9
     /* 4118B8 00511738 00000000 */   nop
-    /* 4118BC 0051173C 14F8090C */  jal        func_0027E050
+    /* 4118BC 0051173C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 4118C0 00511740 0800848E */   lw        $a0, 0x8($s4)
     /* 4118C4 00511744 0800848E */  lw         $a0, 0x8($s4)
     /* 4118C8 00511748 05008010 */  beqz       $a0, .L00511760

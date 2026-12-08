@@ -31,7 +31,7 @@ glabel func_00266470
     /* 166638 002664B8 03000224 */  addiu      $v0, $zero, 0x3
     /* 16663C 002664BC 0D006214 */  bne        $v1, $v0, .L002664F4
     /* 166640 002664C0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 166644 002664C4 14F8090C */  jal        func_0027E050
+    /* 166644 002664C4 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 166648 002664C8 2D202002 */   daddu     $a0, $s1, $zero
     /* 16664C 002664CC 2E002012 */  beqz       $s1, .L00266588
     /* 166650 002664D0 00000000 */   nop
@@ -57,12 +57,12 @@ glabel func_00266470
     /* 16669C 0026651C 2D202002 */   daddu     $a0, $s1, $zero
     /* 1666A0 00266520 2D200002 */  daddu      $a0, $s0, $zero
     /* 1666A4 00266524 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1666A8 00266528 D0C2060C */  jal        func_001B0B40
+    /* 1666A8 00266528 D0C2060C */  jal        __ct__7CObjectFib
     /* 1666AC 0026652C 2D300000 */   daddu     $a2, $zero, $zero
     /* 1666B0 00266530 2D804000 */  daddu      $s0, $v0, $zero
     /* 1666B4 00266534 2D202002 */  daddu      $a0, $s1, $zero
   .L00266538:
-    /* 1666B8 00266538 14F8090C */  jal        func_0027E050
+    /* 1666B8 00266538 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1666BC 0026653C 00000000 */   nop
     /* 1666C0 00266540 0C99090C */  jal        func_00266430
     /* 1666C4 00266544 00000000 */   nop
@@ -72,7 +72,7 @@ glabel func_00266470
     /* 1666D4 00266554 2D200002 */  daddu      $a0, $s0, $zero
     /* 1666D8 00266558 2C39150C */  jal        memcpy
     /* 1666DC 0026655C 2D282002 */   daddu     $a1, $s1, $zero
-    /* 1666E0 00266560 E4F7090C */  jal        func_0027DF90
+    /* 1666E0 00266560 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 1666E4 00266564 2D200002 */   daddu     $a0, $s0, $zero
     /* 1666E8 00266568 06002012 */  beqz       $s1, .L00266584
     /* 1666EC 0026656C 180020AE */   sw        $zero, 0x18($s1)

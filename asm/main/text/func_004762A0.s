@@ -25,14 +25,14 @@ glabel func_004762A0
     /* 376450 004762D0 2D804000 */  daddu      $s0, $v0, $zero
     /* 376454 004762D4 00000000 */  nop
   .L004762D8:
-    /* 376458 004762D8 A4F20F0C */  jal        func_003FCA90
+    /* 376458 004762D8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 37645C 004762DC 14000424 */   addiu     $a0, $zero, 0x14
     /* 376460 004762E0 07004010 */  beqz       $v0, .L00476300
     /* 376464 004762E4 00000000 */   nop
     /* 376468 004762E8 08002592 */  lbu        $a1, 0x8($s1)
     /* 37646C 004762EC 2D380002 */  daddu      $a3, $s0, $zero
     /* 376470 004762F0 0C00268E */  lw         $a2, 0xC($s1)
-    /* 376474 004762F4 68C9110C */  jal        func_004725A0
+    /* 376474 004762F4 68C9110C */  jal        __ct__35CTaskSimpleAffectSecondaryBehaviourFbiP5CTask
     /* 376478 004762F8 2D204000 */   daddu     $a0, $v0, $zero
     /* 37647C 004762FC 00000000 */  nop
   .L00476300:

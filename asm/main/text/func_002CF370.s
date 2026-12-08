@@ -80,7 +80,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF5F4 002CF474 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1CF5F8 002CF478 03004014 */  bnez       $v0, .L002CF488
     /* 1CF5FC 002CF47C 00000000 */   nop
-    /* 1CF600 002CF480 4C060B0C */  jal        func_002C1930
+    /* 1CF600 002CF480 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CF604 002CF484 00000000 */   nop
   .L002CF488:
     /* 1CF608 002CF488 0000048E */  lw         $a0, 0x0($s0)
@@ -146,7 +146,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF6F4 002CF574 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1CF6F8 002CF578 03004014 */  bnez       $v0, .L002CF588
     /* 1CF6FC 002CF57C 00000000 */   nop
-    /* 1CF700 002CF580 4C060B0C */  jal        func_002C1930
+    /* 1CF700 002CF580 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CF704 002CF584 00000000 */   nop
   .L002CF588:
     /* 1CF708 002CF588 FFFF0224 */  addiu      $v0, $zero, -0x1
@@ -226,7 +226,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF824 002CF6A4 FF006330 */  andi       $v1, $v1, 0xFF
     /* 1CF828 002CF6A8 03006014 */  bnez       $v1, .L002CF6B8
     /* 1CF82C 002CF6AC 00000000 */   nop
-    /* 1CF830 002CF6B0 4C060B0C */  jal        func_002C1930
+    /* 1CF830 002CF6B0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CF834 002CF6B4 00000000 */   nop
   .L002CF6B8:
     /* 1CF838 002CF6B8 0000058E */  lw         $a1, 0x0($s0)
@@ -292,7 +292,7 @@ glabel StreamPedsIntoRandomSlots__10CStreamingFPi
     /* 1CF924 002CF7A4 FF006330 */  andi       $v1, $v1, 0xFF
     /* 1CF928 002CF7A8 03006014 */  bnez       $v1, .L002CF7B8
     /* 1CF92C 002CF7AC 00000000 */   nop
-    /* 1CF930 002CF7B0 4C060B0C */  jal        func_002C1930
+    /* 1CF930 002CF7B0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1CF934 002CF7B4 00000000 */   nop
   .L002CF7B8:
     /* 1CF938 002CF7B8 FFFF0324 */  addiu      $v1, $zero, -0x1

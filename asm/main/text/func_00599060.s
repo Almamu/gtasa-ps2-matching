@@ -53,7 +53,7 @@ glabel func_00599060
     /* 499278 005990F8 00000000 */  nop
     /* 49927C 005990FC 10ED140C */  jal        log10f
     /* 499280 00599100 00030146 */   add.s     $f12, $f0, $f1
-    /* 499284 00599104 8C1A868F */  lw         $a2, %gp_rel(D_0066CC7C)($gp)
+    /* 499284 00599104 8C1A868F */  lw         $a2, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 499288 00599108 CCCC043C */  lui        $a0, (0xCCCCCCCD >> 16)
     /* 49928C 0059910C A40C858F */  lw         $a1, %gp_rel(D_0066BE94)($gp)
     /* 499290 00599110 CDCC8434 */  ori        $a0, $a0, (0xCCCCCCCD & 0xFFFF)
@@ -183,7 +183,7 @@ glabel func_00599060
     /* 49945C 005992DC 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 499460 005992E0 17006014 */  bnez       $v1, .L00599340
     /* 499464 005992E4 00000000 */   nop
-    /* 499468 005992E8 8C1A838F */  lw         $v1, %gp_rel(D_0066CC7C)($gp)
+    /* 499468 005992E8 8C1A838F */  lw         $v1, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 49946C 005992EC 140041C6 */  lwc1       $f1, 0x14($s2)
     /* 499470 005992F0 90006380 */  lb         $v1, 0x90($v1)
     /* 499474 005992F4 00008344 */  mtc1       $v1, $f0

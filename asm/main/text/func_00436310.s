@@ -27,7 +27,7 @@ glabel func_00436310
     /* 3364C0 00436340 0C00828C */  lw         $v0, 0xC($a0)
     /* 3364C4 00436344 04004014 */  bnez       $v0, .L00436358
     /* 3364C8 00436348 2D100000 */   daddu     $v0, $zero, $zero
-    /* 3364CC 0043634C E8D8100C */  jal        func_004363A0
+    /* 3364CC 0043634C E8D8100C */  jal        StartAnim__39CTaskSimpleCarOpenLockedDoorFromOutsideFPC4CPed
     /* 3364D0 00436350 00000000 */   nop
     /* 3364D4 00436354 2D100000 */  daddu      $v0, $zero, $zero
   .L00436358:

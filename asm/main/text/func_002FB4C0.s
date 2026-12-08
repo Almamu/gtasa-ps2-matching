@@ -586,7 +586,7 @@ glabel func_002FB4C0
     /* 1FBE64 002FBCE4 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 1FBE68 002FBCE8 F800A2AF */  sw         $v0, 0xF8($sp)
     /* 1FBE6C 002FBCEC 1400258E */  lw         $a1, 0x14($s1)
-    /* 1FBE70 002FBCF0 C440040C */  jal        func_00110310
+    /* 1FBE70 002FBCF0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 1FBE74 002FBCF4 A001A427 */   addiu     $a0, $sp, 0x1A0
     /* 1FBE78 002FBCF8 6C0A228E */  lw         $v0, 0xA6C($s1)
     /* 1FBE7C 002FBCFC 2409838F */  lw         $v1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -783,7 +783,7 @@ glabel func_002FB4C0
     /* 1FC164 002FBFE4 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 1FC168 002FBFE8 1A000524 */  addiu      $a1, $zero, 0x1A
     /* 1FC16C 002FBFEC 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
-    /* 1FC170 002FBFF0 4410120C */  jal        func_00484110
+    /* 1FC170 002FBFF0 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 1FC174 002FBFF4 2D302002 */   daddu     $a2, $s1, $zero
   .L002FBFF8:
     /* 1FC178 002FBFF8 37000010 */  b          .L002FC0D8
@@ -802,7 +802,7 @@ glabel func_002FB4C0
     /* 1FC1A8 002FC028 2D304002 */   daddu     $a2, $s2, $zero
     /* 1FC1AC 002FC02C 2D286002 */  daddu      $a1, $s3, $zero
     /* 1FC1B0 002FC030 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 1FC1B4 002FC034 C440040C */  jal        func_00110310
+    /* 1FC1B4 002FC034 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 1FC1B8 002FC038 A000A627 */   addiu     $a2, $sp, 0xA0
     /* 1FC1BC 002FC03C 21203202 */  addu       $a0, $s1, $s2
     /* 1FC1C0 002FC040 08000524 */  addiu      $a1, $zero, 0x8
@@ -835,7 +835,7 @@ glabel func_002FB4C0
     /* 1FC22C 002FC0AC 9400A1E7 */  swc1       $f1, 0x94($sp)
     /* 1FC230 002FC0B0 9000A0E7 */  swc1       $f0, 0x90($sp)
     /* 1FC234 002FC0B4 1400258E */  lw         $a1, 0x14($s1)
-    /* 1FC238 002FC0B8 3440040C */  jal        func_001100D0
+    /* 1FC238 002FC0B8 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 1FC23C 002FC0BC 6001A427 */   addiu     $a0, $sp, 0x160
     /* 1FC240 002FC0C0 21203202 */  addu       $a0, $s1, $s2
     /* 1FC244 002FC0C4 6001A527 */  addiu      $a1, $sp, 0x160
@@ -895,7 +895,7 @@ glabel func_002FB4C0
     /* 1FC310 002FC190 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 1FC314 002FC194 15000524 */  addiu      $a1, $zero, 0x15
     /* 1FC318 002FC198 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
-    /* 1FC31C 002FC19C 4410120C */  jal        func_00484110
+    /* 1FC31C 002FC19C 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 1FC320 002FC1A0 2D302002 */   daddu     $a2, $s1, $zero
     /* 1FC324 002FC1A4 00000000 */  nop
   .L002FC1A8:

@@ -151,7 +151,7 @@ glabel func_0055C570
     /* 45C8D8 0055C758 47000010 */  b          .L0055C878
     /* 45C8DC 0055C75C 1C00A3AC */   sw        $v1, 0x1C($a1)
   jlabel .L0055C760
-    /* 45C8E0 0055C760 8C1A868F */  lw         $a2, %gp_rel(D_0066CC7C)($gp)
+    /* 45C8E0 0055C760 8C1A868F */  lw         $a2, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 45C8E4 0055C764 8000038E */  lw         $v1, 0x80($s0)
     /* 45C8E8 0055C768 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 45C8EC 0055C76C 4C00C680 */  lb         $a2, 0x4C($a2)

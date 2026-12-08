@@ -21,11 +21,11 @@ glabel func_00159570
     /* 59710 00159590 00000000 */   nop
     /* 59714 00159594 4A004010 */  beqz       $v0, .L001596C0
     /* 59718 00159598 00000000 */   nop
-    /* 5971C 0015959C E082060C */  jal        func_001A0B80
+    /* 5971C 0015959C E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 59720 001595A0 6804048E */   lw        $a0, 0x468($s0)
     /* 59724 001595A4 46004010 */  beqz       $v0, .L001596C0
     /* 59728 001595A8 00000000 */   nop
-    /* 5972C 001595AC E082060C */  jal        func_001A0B80
+    /* 5972C 001595AC E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 59730 001595B0 6804048E */   lw        $a0, 0x468($s0)
     /* 59734 001595B4 B025090C */  jal        func_002496C0
     /* 59738 001595B8 2D204000 */   daddu     $a0, $v0, $zero
@@ -91,7 +91,7 @@ glabel func_00159570
     /* 59828 001596A8 02180046 */  mul.s      $f0, $f3, $f0
     /* 5982C 001596AC 3800A2E7 */  swc1       $f2, 0x38($sp)
     /* 59830 001596B0 3400A1E7 */  swc1       $f1, 0x34($sp)
-    /* 59834 001596B4 D031090C */  jal        func_0024C740
+    /* 59834 001596B4 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 59838 001596B8 3000A0E7 */   swc1      $f0, 0x30($sp)
     /* 5983C 001596BC 00000000 */  nop
   .L001596C0:

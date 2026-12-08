@@ -18,11 +18,11 @@ glabel func_00576CE0
     /* 476E74 00576CF4 2D808000 */  daddu      $s0, $a0, $zero
     /* 476E78 00576CF8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 476E7C 00576CFC 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 476E80 00576D00 E05F150C */  jal        func_00557F80
+    /* 476E80 00576D00 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 476E84 00576D04 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 476E88 00576D08 39004010 */  beqz       $v0, .L00576DF0
     /* 476E8C 00576D0C 00000000 */   nop
-    /* 476E90 00576D10 D8DB94C7 */  lwc1       $f20, %gp_rel(D_00668DC8)($gp)
+    /* 476E90 00576D10 D8DB94C7 */  lwc1       $f20, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 476E94 00576D14 CEC2033C */  lui        $v1, (0xC2CE0000 >> 16)
     /* 476E98 00576D18 00008344 */  mtc1       $v1, $f0
     /* 476E9C 00576D1C 00000000 */  nop
@@ -68,7 +68,7 @@ glabel func_00576CE0
     /* 476F2C 00576DAC 866B0046 */  mov.s      $f14, $f13
     /* 476F30 00576DB0 2D500000 */  daddu      $t2, $zero, $zero
     /* 476F34 00576DB4 C66B0046 */  mov.s      $f15, $f13
-    /* 476F38 00576DB8 18A8150C */  jal        func_0056A060
+    /* 476F38 00576DB8 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 476F3C 00576DBC 2D580000 */   daddu     $t3, $zero, $zero
     /* 476F40 00576DC0 CC3D023C */  lui        $v0, (0x3DCCCCCD >> 16)
     /* 476F44 00576DC4 803F033C */  lui        $v1, (0x3F800000 >> 16)
@@ -79,7 +79,7 @@ glabel func_00576CE0
     /* 476F58 00576DD8 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 476F5C 00576DDC 200003AE */  sw         $v1, 0x20($s0)
     /* 476F60 00576DE0 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
-    /* 476F64 00576DE4 E0B0150C */  jal        func_0056C380
+    /* 476F64 00576DE4 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 476F68 00576DE8 140002AE */   sw        $v0, 0x14($s0)
     /* 476F6C 00576DEC 00000000 */  nop
   .L00576DF0:

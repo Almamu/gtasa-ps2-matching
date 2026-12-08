@@ -86,7 +86,7 @@ glabel func_002A2550
     /* 1A27DC 002A265C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1A27E0 002A2660 4C90090C */  jal        FindPlayerPed__Fi
     /* 1A27E4 002A2664 00000000 */   nop
-    /* 1A27E8 002A2668 9C05120C */  jal        func_00481670
+    /* 1A27E8 002A2668 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 1A27EC 002A266C B404448C */   lw        $a0, 0x4B4($v0)
     /* 1A27F0 002A2670 03004010 */  beqz       $v0, .L002A2680
     /* 1A27F4 002A2674 00000000 */   nop

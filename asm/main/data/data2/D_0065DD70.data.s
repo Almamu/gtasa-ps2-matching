@@ -9,7 +9,7 @@ nonmatching __vt__17CEventVehicleDied
 dlabel __vt__17CEventVehicleDied
     /* 55DEF0 0065DD70 00000000 */ .word 0x00000000
     /* 55DEF4 0065DD74 00000000 */ .word 0x00000000
-    /* 55DEF8 0065DD78 F0963E00 */ .word func_003E96F0
+    /* 55DEF8 0065DD78 F0963E00 */ .word __dt__17CEventVehicleDiedFv
     /* 55DEFC 0065DD7C 20C53E00 */ .word func_003EC520
     /* 55DF00 0065DD80 30C53E00 */ .word func_003EC530
     /* 55DF04 0065DD84 40C53E00 */ .word func_003EC540

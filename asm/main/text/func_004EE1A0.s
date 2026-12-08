@@ -94,7 +94,7 @@ glabel func_004EE1A0
   .L004EE2D0:
     /* 3EE450 004EE2D0 05004010 */  beqz       $v0, .L004EE2E8
     /* 3EE454 004EE2D4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3EE458 004EE2D8 FCB7130C */  jal        func_004EDFF0
+    /* 3EE458 004EE2D8 FCB7130C */  jal        CreateSubTask__21CTaskComplexFleePointFi
     /* 3EE45C 004EE2DC F4000524 */   addiu     $a1, $zero, 0xF4
     /* 3EE460 004EE2E0 2D804000 */  daddu      $s0, $v0, $zero
     /* 3EE464 004EE2E4 00000000 */  nop

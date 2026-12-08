@@ -42,7 +42,7 @@ glabel func_0018C470
     /* 8C660 0018C4E0 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 8C664 0018C4E4 2D984000 */  daddu      $s3, $v0, $zero
     /* 8C668 0018C4E8 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 8C66C 0018C4EC 34950A0C */  jal        func_002A54D0
+    /* 8C66C 0018C4EC 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 8C670 0018C4F0 B000A527 */   addiu     $a1, $sp, 0xB0
     /* 8C674 0018C4F4 AC00A48F */  lw         $a0, 0xAC($sp)
     /* 8C678 0018C4F8 2D188000 */  daddu      $v1, $a0, $zero
@@ -186,7 +186,7 @@ glabel func_0018C470
     /* 8C86C 0018C6EC C000A427 */   addiu     $a0, $sp, 0xC0
     /* 8C870 0018C6F0 2D984000 */  daddu      $s3, $v0, $zero
     /* 8C874 0018C6F4 C000A427 */  addiu      $a0, $sp, 0xC0
-    /* 8C878 0018C6F8 34950A0C */  jal        func_002A54D0
+    /* 8C878 0018C6F8 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 8C87C 0018C6FC B000A527 */   addiu     $a1, $sp, 0xB0
     /* 8C880 0018C700 05000010 */  b          .L0018C718
     /* 8C884 0018C704 00000000 */   nop

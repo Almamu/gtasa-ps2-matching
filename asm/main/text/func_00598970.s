@@ -41,7 +41,7 @@ glabel func_00598970
     /* 498B60 005989E0 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 498B64 005989E4 3B000524 */  addiu      $a1, $zero, 0x3B
     /* 498B68 005989E8 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 498B6C 005989EC E05F150C */  jal        func_00557F80
+    /* 498B6C 005989EC E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 498B70 005989F0 01000624 */   addiu     $a2, $zero, 0x1
     /* 498B74 005989F4 30004010 */  beqz       $v0, .L00598AB8
     /* 498B78 005989F8 00000000 */   nop
@@ -59,14 +59,14 @@ glabel func_00598970
     /* 498BA8 00598A28 F000A827 */  addiu      $t0, $sp, 0xF0
     /* 498BAC 00598A2C 2D480000 */  daddu      $t1, $zero, $zero
     /* 498BB0 00598A30 05100A24 */  addiu      $t2, $zero, 0x1005
-    /* 498BB4 00598A34 18A8150C */  jal        func_0056A060
+    /* 498BB4 00598A34 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 498BB8 00598A38 2D580000 */   daddu     $t3, $zero, $zero
     /* 498BBC 00598A3C 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 498BC0 00598A40 5C00B027 */  addiu      $s0, $sp, 0x5C
     /* 498BC4 00598A44 03000224 */  addiu      $v0, $zero, 0x3
     /* 498BC8 00598A48 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 498BCC 00598A4C 000002AE */  sw         $v0, 0x0($s0)
-    /* 498BD0 00598A50 E0B0150C */  jal        func_0056C380
+    /* 498BD0 00598A50 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 498BD4 00598A54 5000A527 */   addiu     $a1, $sp, 0x50
     /* 498BD8 00598A58 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 498BDC 00598A5C 48C2033C */  lui        $v1, (0xC2480000 >> 16)
@@ -82,13 +82,13 @@ glabel func_00598970
     /* 498C04 00598A84 E000A827 */  addiu      $t0, $sp, 0xE0
     /* 498C08 00598A88 2D480000 */  daddu      $t1, $zero, $zero
     /* 498C0C 00598A8C 25100A24 */  addiu      $t2, $zero, 0x1025
-    /* 498C10 00598A90 18A8150C */  jal        func_0056A060
+    /* 498C10 00598A90 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 498C14 00598A94 32000B24 */   addiu     $t3, $zero, 0x32
     /* 498C18 00598A98 03000224 */  addiu      $v0, $zero, 0x3
     /* 498C1C 00598A9C 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 498C20 00598AA0 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 498C24 00598AA4 000002AE */  sw         $v0, 0x0($s0)
-    /* 498C28 00598AA8 E0B0150C */  jal        func_0056C380
+    /* 498C28 00598AA8 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 498C2C 00598AAC 5000A527 */   addiu     $a1, $sp, 0x50
     /* 498C30 00598AB0 07000010 */  b          .L00598AD0
     /* 498C34 00598AB4 00000000 */   nop
@@ -96,7 +96,7 @@ glabel func_00598970
     /* 498C38 00598AB8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 498C3C 00598ABC 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 498C40 00598AC0 3B000524 */  addiu      $a1, $zero, 0x3B
-    /* 498C44 00598AC4 905F150C */  jal        func_00557E40
+    /* 498C44 00598AC4 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 498C48 00598AC8 01000624 */   addiu     $a2, $zero, 0x1
     /* 498C4C 00598ACC 00000000 */  nop
   .L00598AD0:
@@ -125,7 +125,7 @@ glabel func_00598970
     /* 498CA4 00598B24 00000000 */   nop
   .L00598B28:
     /* 498CA8 00598B28 48C2023C */  lui        $v0, (0xC2480000 >> 16)
-    /* 498CAC 00598B2C D8DB81C7 */  lwc1       $f1, %gp_rel(D_00668DC8)($gp)
+    /* 498CAC 00598B2C D8DB81C7 */  lwc1       $f1, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 498CB0 00598B30 00008244 */  mtc1       $v0, $f0
     /* 498CB4 00598B34 00000000 */  nop
     /* 498CB8 00598B38 36080046 */  c.le.s     $f1, $f0
@@ -138,8 +138,8 @@ glabel func_00598970
     /* 498CD0 00598B50 6C0C8CC7 */  lwc1       $f12, %gp_rel(Rain__8CWeather)($gp)
   .L00598B54:
     /* 498CD4 00598B54 10ED140C */  jal        log10f
-    /* 498CD8 00598B58 D8DB81E7 */   swc1      $f1, %gp_rel(D_00668DC8)($gp)
-    /* 498CDC 00598B5C 8C1A838F */  lw         $v1, %gp_rel(D_0066CC7C)($gp)
+    /* 498CD8 00598B58 D8DB81E7 */   swc1      $f1, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
+    /* 498CDC 00598B5C 8C1A838F */  lw         $v1, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 498CE0 00598B60 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 498CE4 00598B64 00088244 */  mtc1       $v0, $f1
     /* 498CE8 00598B68 00000000 */  nop
@@ -151,7 +151,7 @@ glabel func_00598970
     /* 498D00 00598B80 C0080046 */  add.s      $f3, $f1, $f0
     /* 498D04 00598B84 00000000 */  nop
   .L00598B88:
-    /* 498D08 00598B88 D8DB81C7 */  lwc1       $f1, %gp_rel(D_00668DC8)($gp)
+    /* 498D08 00598B88 D8DB81C7 */  lwc1       $f1, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 498D0C 00598B8C 34180146 */  c.lt.s     $f3, $f1
     /* 498D10 00598B90 0D000045 */  bc1f       .L00598BC8
     /* 498D14 00598B94 003F023C */   lui       $v0, (0x3F000000 >> 16)
@@ -162,10 +162,10 @@ glabel func_00598970
     /* 498D28 00598BA8 03000145 */  bc1t       .L00598BB8
     /* 498D2C 00598BAC 00000000 */   nop
     /* 498D30 00598BB0 03000010 */  b          .L00598BC0
-    /* 498D34 00598BB4 D8DB80E7 */   swc1      $f0, %gp_rel(D_00668DC8)($gp)
+    /* 498D34 00598BB4 D8DB80E7 */   swc1      $f0, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
   .L00598BB8:
     /* 498D38 00598BB8 06180046 */  mov.s      $f0, $f3
-    /* 498D3C 00598BBC D8DB80E7 */  swc1       $f0, %gp_rel(D_00668DC8)($gp)
+    /* 498D3C 00598BBC D8DB80E7 */  swc1       $f0, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
   .L00598BC0:
     /* 498D40 00598BC0 0F000010 */  b          .L00598C00
     /* 498D44 00598BC4 00000000 */   nop
@@ -180,10 +180,10 @@ glabel func_00598970
     /* 498D64 00598BE4 03000045 */  bc1f       .L00598BF4
     /* 498D68 00598BE8 00000000 */   nop
     /* 498D6C 00598BEC 03000010 */  b          .L00598BFC
-    /* 498D70 00598BF0 D8DB80E7 */   swc1      $f0, %gp_rel(D_00668DC8)($gp)
+    /* 498D70 00598BF0 D8DB80E7 */   swc1      $f0, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
   .L00598BF4:
     /* 498D74 00598BF4 06180046 */  mov.s      $f0, $f3
-    /* 498D78 00598BF8 D8DB80E7 */  swc1       $f0, %gp_rel(D_00668DC8)($gp)
+    /* 498D78 00598BF8 D8DB80E7 */  swc1       $f0, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
   .L00598BFC:
     /* 498D7C 00598BFC 00000000 */  nop
   .L00598C00:
@@ -193,7 +193,7 @@ glabel func_00598970
     /* 498D8C 00598C0C 32100346 */  c.eq.s     $f2, $f3
     /* 498D90 00598C10 17000045 */  bc1f       .L00598C70
     /* 498D94 00598C14 00000000 */   nop
-    /* 498D98 00598C18 D8DB81C7 */  lwc1       $f1, %gp_rel(D_00668DC8)($gp)
+    /* 498D98 00598C18 D8DB81C7 */  lwc1       $f1, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 498D9C 00598C1C 48C2023C */  lui        $v0, (0xC2480000 >> 16)
     /* 498DA0 00598C20 00008244 */  mtc1       $v0, $f0
     /* 498DA4 00598C24 00000000 */  nop
@@ -202,18 +202,18 @@ glabel func_00598970
     /* 498DB0 00598C30 8900013C */   lui       $at, %hi(D_0088D728)
     /* 498DB4 00598C34 28D72294 */  lhu        $v0, %lo(D_0088D728)($at)
     /* 498DB8 00598C38 05004010 */  beqz       $v0, .L00598C50
-    /* 498DBC 00598C3C D8DB82E7 */   swc1      $f2, %gp_rel(D_00668DC8)($gp)
-    /* 498DC0 00598C40 8900043C */  lui        $a0, %hi(D_0088D6A0)
-    /* 498DC4 00598C44 2CB4150C */  jal        func_0056D0B0
-    /* 498DC8 00598C48 A0D68424 */   addiu     $a0, $a0, %lo(D_0088D6A0)
+    /* 498DBC 00598C3C D8DB82E7 */   swc1      $f2, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
+    /* 498DC0 00598C40 8900043C */  lui        $a0, %hi(m_sRainSoundL__21CAEWeatherAudioEntity)
+    /* 498DC4 00598C44 2CB4150C */  jal        StopSoundAndForget__22CAETwinLoopSoundEntityFv
+    /* 498DC8 00598C48 A0D68424 */   addiu     $a0, $a0, %lo(m_sRainSoundL__21CAEWeatherAudioEntity)
     /* 498DCC 00598C4C 00000000 */  nop
   .L00598C50:
     /* 498DD0 00598C50 8900013C */  lui        $at, %hi(D_0088D7D8)
     /* 498DD4 00598C54 D8D72294 */  lhu        $v0, %lo(D_0088D7D8)($at)
     /* 498DD8 00598C58 F3004010 */  beqz       $v0, .L00599028
-    /* 498DDC 00598C5C 8900043C */   lui       $a0, %hi(D_0088D750)
-    /* 498DE0 00598C60 2CB4150C */  jal        func_0056D0B0
-    /* 498DE4 00598C64 50D78424 */   addiu     $a0, $a0, %lo(D_0088D750)
+    /* 498DDC 00598C5C 8900043C */   lui       $a0, %hi(m_sRainSoundR__21CAEWeatherAudioEntity)
+    /* 498DE0 00598C60 2CB4150C */  jal        StopSoundAndForget__22CAETwinLoopSoundEntityFv
+    /* 498DE4 00598C64 50D78424 */   addiu     $a0, $a0, %lo(m_sRainSoundR__21CAEWeatherAudioEntity)
     /* 498DE8 00598C68 EF000010 */  b          .L00599028
     /* 498DEC 00598C6C 00000000 */   nop
   .L00598C70:
@@ -223,23 +223,23 @@ glabel func_00598970
     /* 498DFC 00598C7C 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 498E00 00598C80 69000524 */  addiu      $a1, $zero, 0x69
     /* 498E04 00598C84 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 498E08 00598C88 E05F150C */  jal        func_00557F80
+    /* 498E08 00598C88 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 498E0C 00598C8C 07000624 */   addiu     $a2, $zero, 0x7
     /* 498E10 00598C90 0B004014 */  bnez       $v0, .L00598CC0
     /* 498E14 00598C94 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 498E18 00598C98 69000524 */  addiu      $a1, $zero, 0x69
     /* 498E1C 00598C9C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 498E20 00598CA0 905F150C */  jal        func_00557E40
+    /* 498E20 00598CA0 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 498E24 00598CA4 07000624 */   addiu     $a2, $zero, 0x7
     /* 498E28 00598CA8 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 498E2C 00598CAC A4A7150C */  jal        func_00569E90
+    /* 498E2C 00598CAC A4A7150C */  jal        __dt__8CAESoundFv
     /* 498E30 00598CB0 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 498E34 00598CB4 E0000010 */  b          .L00599038
     /* 498E38 00598CB8 00000000 */   nop
     /* 498E3C 00598CBC 00000000 */  nop
   .L00598CC0:
-    /* 498E40 00598CC0 8900043C */  lui        $a0, %hi(D_0088D6A0)
-    /* 498E44 00598CC4 A0D68424 */  addiu      $a0, $a0, %lo(D_0088D6A0)
+    /* 498E40 00598CC0 8900043C */  lui        $a0, %hi(m_sRainSoundL__21CAEWeatherAudioEntity)
+    /* 498E44 00598CC4 A0D68424 */  addiu      $a0, $a0, %lo(m_sRainSoundL__21CAEWeatherAudioEntity)
     /* 498E48 00598CC8 07000524 */  addiu      $a1, $zero, 0x7
     /* 498E4C 00598CCC 01000624 */  addiu      $a2, $zero, 0x1
     /* 498E50 00598CD0 2D380000 */  daddu      $a3, $zero, $zero
@@ -247,33 +247,33 @@ glabel func_00598970
     /* 498E58 00598CD8 41000924 */  addiu      $t1, $zero, 0x41
     /* 498E5C 00598CDC 5E010A24 */  addiu      $t2, $zero, 0x15E
     /* 498E60 00598CE0 2D580000 */  daddu      $t3, $zero, $zero
-    /* 498E64 00598CE4 B8B3150C */  jal        func_0056CEE0
+    /* 498E64 00598CE4 B8B3150C */  jal        Initialise__22CAETwinLoopSoundEntityFsssP14CAEAudioEntityUsUsss
     /* 498E68 00598CE8 0000A0FF */   sd        $zero, 0x0($sp)
-    /* 498E6C 00598CEC D8DB8CC7 */  lwc1       $f12, %gp_rel(D_00668DC8)($gp)
+    /* 498E6C 00598CEC D8DB8CC7 */  lwc1       $f12, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 498E70 00598CF0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 498E74 00598CF4 00A08244 */  mtc1       $v0, $f20
-    /* 498E78 00598CF8 8900043C */  lui        $a0, %hi(D_0088D6A0)
-    /* 498E7C 00598CFC A0D68424 */  addiu      $a0, $a0, %lo(D_0088D6A0)
+    /* 498E78 00598CF8 8900043C */  lui        $a0, %hi(m_sRainSoundL__21CAEWeatherAudioEntity)
+    /* 498E7C 00598CFC A0D68424 */  addiu      $a0, $a0, %lo(m_sRainSoundL__21CAEWeatherAudioEntity)
     /* 498E80 00598D00 F000A527 */  addiu      $a1, $sp, 0xF0
     /* 498E84 00598D04 23000624 */  addiu      $a2, $zero, 0x23
     /* 498E88 00598D08 46A30046 */  mov.s      $f13, $f20
     /* 498E8C 00598D0C 86A30046 */  mov.s      $f14, $f20
-    /* 498E90 00598D10 58B4150C */  jal        func_0056D160
+    /* 498E90 00598D10 58B4150C */  jal        PlayTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorffffUs
     /* 498E94 00598D14 C6A30046 */   mov.s     $f15, $f20
     /* 498E98 00598D18 4D000010 */  b          .L00598E50
     /* 498E9C 00598D1C 00000000 */   nop
   .L00598D20:
     /* 498EA0 00598D20 803F023C */  lui        $v0, (0x3F800000 >> 16)
-    /* 498EA4 00598D24 D8DB8CC7 */  lwc1       $f12, %gp_rel(D_00668DC8)($gp)
-    /* 498EA8 00598D28 8900043C */  lui        $a0, %hi(D_0088D6A0)
+    /* 498EA4 00598D24 D8DB8CC7 */  lwc1       $f12, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
+    /* 498EA8 00598D28 8900043C */  lui        $a0, %hi(m_sRainSoundL__21CAEWeatherAudioEntity)
     /* 498EAC 00598D2C 00A08244 */  mtc1       $v0, $f20
-    /* 498EB0 00598D30 A0D68424 */  addiu      $a0, $a0, %lo(D_0088D6A0)
+    /* 498EB0 00598D30 A0D68424 */  addiu      $a0, $a0, %lo(m_sRainSoundL__21CAEWeatherAudioEntity)
     /* 498EB4 00598D34 F000A527 */  addiu      $a1, $sp, 0xF0
     /* 498EB8 00598D38 E4B4150C */  jal        UpdateTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorff
     /* 498EBC 00598D3C 46A30046 */   mov.s     $f13, $f20
-    /* 498EC0 00598D40 8900043C */  lui        $a0, %hi(D_0088D6A0)
+    /* 498EC0 00598D40 8900043C */  lui        $a0, %hi(m_sRainSoundL__21CAEWeatherAudioEntity)
     /* 498EC4 00598D44 14B4150C */  jal        DoSoundsSwitchThisFrame__22CAETwinLoopSoundEntityFv
-    /* 498EC8 00598D48 A0D68424 */   addiu     $a0, $a0, %lo(D_0088D6A0)
+    /* 498EC8 00598D48 A0D68424 */   addiu     $a0, $a0, %lo(m_sRainSoundL__21CAEWeatherAudioEntity)
     /* 498ECC 00598D4C 40004010 */  beqz       $v0, .L00598E50
     /* 498ED0 00598D50 00000000 */   nop
     /* 498ED4 00598D54 DCDB8287 */  lh         $v0, %gp_rel(D_00668DCC)($gp)
@@ -292,13 +292,13 @@ glabel func_00598970
     /* 498F04 00598D84 00688244 */  mtc1       $v0, $f13
     /* 498F08 00598D88 4865150C */  jal        func_00559520
     /* 498F0C 00598D8C 00000000 */   nop
-    /* 498F10 00598D90 D8DB81C7 */  lwc1       $f1, %gp_rel(D_00668DC8)($gp)
+    /* 498F10 00598D90 D8DB81C7 */  lwc1       $f1, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 498F14 00598D94 70C1023C */  lui        $v0, (0xC1700000 >> 16)
     /* 498F18 00598D98 00108244 */  mtc1       $v0, $f2
     /* 498F1C 00598D9C 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 498F20 00598DA0 00608244 */  mtc1       $v0, $f12
     /* 498F24 00598DA4 40100146 */  add.s      $f1, $f2, $f1
-    /* 498F28 00598DA8 6065150C */  jal        func_00559580
+    /* 498F28 00598DA8 6065150C */  jal        ResolveProbability__15CAEAudioUtilityFf
     /* 498F2C 00598DAC 400D0046 */   add.s     $f21, $f1, $f0
     /* 498F30 00598DB0 09004010 */  beqz       $v0, .L00598DD8
     /* 498F34 00598DB4 00000000 */   nop
@@ -333,13 +333,13 @@ glabel func_00598970
     /* 498FA0 00598E20 D000A827 */  addiu      $t0, $sp, 0xD0
     /* 498FA4 00598E24 2D480000 */  daddu      $t1, $zero, $zero
     /* 498FA8 00598E28 2D500000 */  daddu      $t2, $zero, $zero
-    /* 498FAC 00598E2C 18A8150C */  jal        func_0056A060
+    /* 498FAC 00598E2C 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 498FB0 00598E30 2D580000 */   daddu     $t3, $zero, $zero
     /* 498FB4 00598E34 03000224 */  addiu      $v0, $zero, 0x3
     /* 498FB8 00598E38 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 498FBC 00598E3C 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 498FC0 00598E40 A600A2A7 */  sh         $v0, 0xA6($sp)
-    /* 498FC4 00598E44 E0B0150C */  jal        func_0056C380
+    /* 498FC4 00598E44 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 498FC8 00598E48 5000A527 */   addiu     $a1, $sp, 0x50
     /* 498FCC 00598E4C DCDB90A7 */  sh         $s0, %gp_rel(D_00668DCC)($gp)
   .L00598E50:
@@ -349,55 +349,55 @@ glabel func_00598970
     /* 498FDC 00598E5C 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 498FE0 00598E60 69000524 */  addiu      $a1, $zero, 0x69
     /* 498FE4 00598E64 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 498FE8 00598E68 E05F150C */  jal        func_00557F80
+    /* 498FE8 00598E68 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 498FEC 00598E6C 07000624 */   addiu     $a2, $zero, 0x7
     /* 498FF0 00598E70 0B004014 */  bnez       $v0, .L00598EA0
     /* 498FF4 00598E74 8700043C */   lui       $a0, %hi(AEAudioHardware)
     /* 498FF8 00598E78 69000524 */  addiu      $a1, $zero, 0x69
     /* 498FFC 00598E7C 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 499000 00598E80 905F150C */  jal        func_00557E40
+    /* 499000 00598E80 905F150C */  jal        LoadSoundBank__16CAEAudioHardwareFUss
     /* 499004 00598E84 07000624 */   addiu     $a2, $zero, 0x7
     /* 499008 00598E88 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 49900C 00598E8C A4A7150C */  jal        func_00569E90
+    /* 49900C 00598E8C A4A7150C */  jal        __dt__8CAESoundFv
     /* 499010 00598E90 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 499014 00598E94 68000010 */  b          .L00599038
     /* 499018 00598E98 00000000 */   nop
     /* 49901C 00598E9C 00000000 */  nop
   .L00598EA0:
     /* 499020 00598EA0 32000B24 */  addiu      $t3, $zero, 0x32
-    /* 499024 00598EA4 8900043C */  lui        $a0, %hi(D_0088D750)
+    /* 499024 00598EA4 8900043C */  lui        $a0, %hi(m_sRainSoundR__21CAEWeatherAudioEntity)
     /* 499028 00598EA8 2D402002 */  daddu      $t0, $s1, $zero
-    /* 49902C 00598EAC 50D78424 */  addiu      $a0, $a0, %lo(D_0088D750)
+    /* 49902C 00598EAC 50D78424 */  addiu      $a0, $a0, %lo(m_sRainSoundR__21CAEWeatherAudioEntity)
     /* 499030 00598EB0 0000ABFF */  sd         $t3, 0x0($sp)
     /* 499034 00598EB4 07000524 */  addiu      $a1, $zero, 0x7
     /* 499038 00598EB8 2D300000 */  daddu      $a2, $zero, $zero
     /* 49903C 00598EBC 01000724 */  addiu      $a3, $zero, 0x1
     /* 499040 00598EC0 41000924 */  addiu      $t1, $zero, 0x41
-    /* 499044 00598EC4 B8B3150C */  jal        func_0056CEE0
+    /* 499044 00598EC4 B8B3150C */  jal        Initialise__22CAETwinLoopSoundEntityFsssP14CAEAudioEntityUsUsss
     /* 499048 00598EC8 5E010A24 */   addiu     $t2, $zero, 0x15E
-    /* 49904C 00598ECC D8DB8CC7 */  lwc1       $f12, %gp_rel(D_00668DC8)($gp)
+    /* 49904C 00598ECC D8DB8CC7 */  lwc1       $f12, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 499050 00598ED0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 499054 00598ED4 00688244 */  mtc1       $v0, $f13
-    /* 499058 00598ED8 8900043C */  lui        $a0, %hi(D_0088D750)
-    /* 49905C 00598EDC 50D78424 */  addiu      $a0, $a0, %lo(D_0088D750)
+    /* 499058 00598ED8 8900043C */  lui        $a0, %hi(m_sRainSoundR__21CAEWeatherAudioEntity)
+    /* 49905C 00598EDC 50D78424 */  addiu      $a0, $a0, %lo(m_sRainSoundR__21CAEWeatherAudioEntity)
     /* 499060 00598EE0 E000A527 */  addiu      $a1, $sp, 0xE0
     /* 499064 00598EE4 23000624 */  addiu      $a2, $zero, 0x23
     /* 499068 00598EE8 866B0046 */  mov.s      $f14, $f13
-    /* 49906C 00598EEC 58B4150C */  jal        func_0056D160
+    /* 49906C 00598EEC 58B4150C */  jal        PlayTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorffffUs
     /* 499070 00598EF0 C66B0046 */   mov.s     $f15, $f13
     /* 499074 00598EF4 4C000010 */  b          .L00599028
     /* 499078 00598EF8 00000000 */   nop
     /* 49907C 00598EFC 00000000 */  nop
   .L00598F00:
-    /* 499080 00598F00 8900043C */  lui        $a0, %hi(D_0088D750)
-    /* 499084 00598F04 D8DB8CC7 */  lwc1       $f12, %gp_rel(D_00668DC8)($gp)
-    /* 499088 00598F08 50D78424 */  addiu      $a0, $a0, %lo(D_0088D750)
+    /* 499080 00598F00 8900043C */  lui        $a0, %hi(m_sRainSoundR__21CAEWeatherAudioEntity)
+    /* 499084 00598F04 D8DB8CC7 */  lwc1       $f12, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
+    /* 499088 00598F08 50D78424 */  addiu      $a0, $a0, %lo(m_sRainSoundR__21CAEWeatherAudioEntity)
     /* 49908C 00598F0C 46A30046 */  mov.s      $f13, $f20
     /* 499090 00598F10 E4B4150C */  jal        UpdateTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorff
     /* 499094 00598F14 E000A527 */   addiu     $a1, $sp, 0xE0
-    /* 499098 00598F18 8900043C */  lui        $a0, %hi(D_0088D750)
+    /* 499098 00598F18 8900043C */  lui        $a0, %hi(m_sRainSoundR__21CAEWeatherAudioEntity)
     /* 49909C 00598F1C 14B4150C */  jal        DoSoundsSwitchThisFrame__22CAETwinLoopSoundEntityFv
-    /* 4990A0 00598F20 50D78424 */   addiu     $a0, $a0, %lo(D_0088D750)
+    /* 4990A0 00598F20 50D78424 */   addiu     $a0, $a0, %lo(m_sRainSoundR__21CAEWeatherAudioEntity)
     /* 4990A4 00598F24 40004010 */  beqz       $v0, .L00599028
     /* 4990A8 00598F28 00000000 */   nop
     /* 4990AC 00598F2C DCDB8287 */  lh         $v0, %gp_rel(D_00668DCC)($gp)
@@ -416,13 +416,13 @@ glabel func_00598970
     /* 4990DC 00598F5C 00688244 */  mtc1       $v0, $f13
     /* 4990E0 00598F60 4865150C */  jal        func_00559520
     /* 4990E4 00598F64 00000000 */   nop
-    /* 4990E8 00598F68 D8DB81C7 */  lwc1       $f1, %gp_rel(D_00668DC8)($gp)
+    /* 4990E8 00598F68 D8DB81C7 */  lwc1       $f1, %gp_rel(m_sfRainVolume__21CAEWeatherAudioEntity)($gp)
     /* 4990EC 00598F6C 70C1023C */  lui        $v0, (0xC1700000 >> 16)
     /* 4990F0 00598F70 00108244 */  mtc1       $v0, $f2
     /* 4990F4 00598F74 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 4990F8 00598F78 00608244 */  mtc1       $v0, $f12
     /* 4990FC 00598F7C 40100146 */  add.s      $f1, $f2, $f1
-    /* 499100 00598F80 6065150C */  jal        func_00559580
+    /* 499100 00598F80 6065150C */  jal        ResolveProbability__15CAEAudioUtilityFf
     /* 499104 00598F84 000D0046 */   add.s     $f20, $f1, $f0
     /* 499108 00598F88 09004010 */  beqz       $v0, .L00598FB0
     /* 49910C 00598F8C 00000000 */   nop
@@ -457,18 +457,18 @@ glabel func_00598970
     /* 499178 00598FF8 D000A827 */  addiu      $t0, $sp, 0xD0
     /* 49917C 00598FFC 2D480000 */  daddu      $t1, $zero, $zero
     /* 499180 00599000 2D500000 */  daddu      $t2, $zero, $zero
-    /* 499184 00599004 18A8150C */  jal        func_0056A060
+    /* 499184 00599004 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 499188 00599008 2D580000 */   daddu     $t3, $zero, $zero
     /* 49918C 0059900C 03000224 */  addiu      $v0, $zero, 0x3
     /* 499190 00599010 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 499194 00599014 701D8424 */  addiu      $a0, $a0, %lo(AESoundManager)
     /* 499198 00599018 A600A2A7 */  sh         $v0, 0xA6($sp)
-    /* 49919C 0059901C E0B0150C */  jal        func_0056C380
+    /* 49919C 0059901C E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 4991A0 00599020 5000A527 */   addiu     $a1, $sp, 0x50
     /* 4991A4 00599024 DCDB90A7 */  sh         $s0, %gp_rel(D_00668DCC)($gp)
   .L00599028:
     /* 4991A8 00599028 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 4991AC 0059902C A4A7150C */  jal        func_00569E90
+    /* 4991AC 0059902C A4A7150C */  jal        __dt__8CAESoundFv
     /* 4991B0 00599030 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4991B4 00599034 00000000 */  nop
   .L00599038:

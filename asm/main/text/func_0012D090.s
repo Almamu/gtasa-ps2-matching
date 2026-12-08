@@ -37,7 +37,7 @@ glabel func_0012D090
     /* 2D26C 0012D0EC 0700A530 */  andi       $a1, $a1, 0x7
     /* 2D270 0012D0F0 0700A314 */  bne        $a1, $v1, .L0012D110
     /* 2D274 0012D0F4 00000000 */   nop
-    /* 2D278 0012D0F8 4073060C */  jal        func_0019CD00
+    /* 2D278 0012D0F8 4073060C */  jal        IsPointerValid__4CPedFv
     /* 2D27C 0012D0FC 00000000 */   nop
     /* 2D280 0012D100 03004014 */  bnez       $v0, .L0012D110
     /* 2D284 0012D104 00000000 */   nop
@@ -196,14 +196,14 @@ glabel func_0012D090
     /* 2D4C8 0012D348 0001A4E7 */  swc1       $f4, 0x100($sp)
     /* 2D4CC 0012D34C FC00A2E7 */  swc1       $f2, 0xFC($sp)
     /* 2D4D0 0012D350 3C01A0E7 */  swc1       $f0, 0x13C($sp)
-    /* 2D4D4 0012D354 1861060C */  jal        func_00198460
+    /* 2D4D4 0012D354 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 2D4D8 0012D358 3801A1E7 */   swc1      $f1, 0x138($sp)
     /* 2D4DC 0012D35C D400A893 */  lbu        $t0, 0xD4($sp)
     /* 2D4E0 0012D360 FF004930 */  andi       $t1, $v0, 0xFF
     /* 2D4E4 0012D364 28004786 */  lh         $a3, 0x28($s2)
     /* 2D4E8 0012D368 0400458E */  lw         $a1, 0x4($s2)
     /* 2D4EC 0012D36C 0000468E */  lw         $a2, 0x0($s2)
-    /* 2D4F0 0012D370 90D9040C */  jal        func_00136640
+    /* 2D4F0 0012D370 90D9040C */  jal        GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTypesi
     /* 2D4F4 0012D374 2D202002 */   daddu     $a0, $s1, $zero
     /* 2D4F8 0012D378 D805238E */  lw         $v1, 0x5D8($s1)
     /* 2D4FC 0012D37C 06000224 */  addiu      $v0, $zero, 0x6
@@ -271,7 +271,7 @@ glabel func_0012D090
     /* 2D5E0 0012D460 0B002012 */  beqz       $s1, .L0012D490
     /* 2D5E4 0012D464 00000000 */   nop
     /* 2D5E8 0012D468 00608044 */  mtc1       $zero, $f12
-    /* 2D5EC 0012D46C 5C2A040C */  jal        func_0010A970
+    /* 2D5EC 0012D46C 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 2D5F0 0012D470 2D202002 */   daddu     $a0, $s1, $zero
     /* 2D5F4 0012D474 2A002296 */  lhu        $v0, 0x2A($s1)
     /* 2D5F8 0012D478 01004234 */  ori        $v0, $v0, 0x1
@@ -345,7 +345,7 @@ glabel func_0012D090
     /* 2D6F8 0012D578 00608244 */  mtc1       $v0, $f12
     /* 2D6FC 0012D57C B00A8424 */  addiu      $a0, $a0, %lo(gFireManager)
     /* 2D700 0012D580 581B0824 */  addiu      $t0, $zero, 0x1B58
-    /* 2D704 0012D584 00750A0C */  jal        func_0029D400
+    /* 2D704 0012D584 00750A0C */  jal        StartFire__12CFireManagerFP7CEntityP7CEntityfUcUiSc
     /* 2D708 0012D588 64000924 */   addiu     $t1, $zero, 0x64
     /* 2D70C 0012D58C 5C020010 */  b          .L0012DF00
     /* 2D710 0012D590 00000000 */   nop
@@ -925,7 +925,7 @@ glabel func_0012D090
     /* 2DF60 0012DDE0 1800398F */  lw         $t9, 0x18($t9)
     /* 2DF64 0012DDE4 09F82003 */  jalr       $t9
     /* 2DF68 0012DDE8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 2DF6C 0012DDEC F030090C */  jal        func_0024C3C0
+    /* 2DF6C 0012DDEC F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 2DF70 0012DDF0 2D202002 */   daddu     $a0, $s1, $zero
     /* 2DF74 0012DDF4 00000000 */  nop
   .L0012DDF8:

@@ -79,7 +79,7 @@ glabel PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3A7798 004A7618 17014018 */  blez       $v0, .L004A7A78
     /* 3A779C 004A761C 3001A427 */   addiu     $a0, $sp, 0x130
     /* 3A77A0 004A7620 20000526 */  addiu      $a1, $s0, 0x20
-    /* 3A77A4 004A7624 DC3A040C */  jal        func_0010EB70
+    /* 3A77A4 004A7624 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 3A77A8 004A7628 2D300000 */   daddu     $a2, $zero, $zero
     /* 3A77AC 004A762C F000A427 */  addiu      $a0, $sp, 0xF0
     /* 3A77B0 004A7630 FC00A0AF */  sw         $zero, 0xFC($sp)
@@ -117,7 +117,7 @@ glabel PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3A7830 004A76B0 3C3F040C */  jal        func_0010FCF0
     /* 3A7834 004A76B4 2801A0E7 */   swc1      $f0, 0x128($sp)
     /* 3A7838 004A76B8 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 3A783C 004A76BC 7C3B040C */  jal        func_0010EDF0
+    /* 3A783C 004A76BC 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 3A7840 004A76C0 7000A527 */   addiu     $a1, $sp, 0x70
     /* 3A7844 004A76C4 7000A427 */  addiu      $a0, $sp, 0x70
     /* 3A7848 004A76C8 E83A040C */  jal        __dt__7CMatrixFv
@@ -134,7 +134,7 @@ glabel PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3A7874 004A76F4 00000000 */   nop
     /* 3A7878 004A76F8 08006596 */  lhu        $a1, 0x8($s3)
     /* 3A787C 004A76FC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3A7880 004A7700 D0C2060C */  jal        func_001B0B40
+    /* 3A7880 004A7700 D0C2060C */  jal        __ct__7CObjectFib
     /* 3A7884 004A7704 2D300000 */   daddu     $a2, $zero, $zero
   .L004A7708:
     /* 3A7888 004A7708 080042AE */  sw         $v0, 0x8($s2)
@@ -159,7 +159,7 @@ glabel PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3A78D4 004A7754 1800398F */  lw         $t9, 0x18($t9)
     /* 3A78D8 004A7758 09F82003 */  jalr       $t9
     /* 3A78DC 004A775C 01000524 */   addiu     $a1, $zero, 0x1
-    /* 3A78E0 004A7760 E4F7090C */  jal        func_0027DF90
+    /* 3A78E0 004A7760 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 3A78E4 004A7764 0800448E */   lw        $a0, 0x8($s2)
     /* 3A78E8 004A7768 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 3A78EC 004A776C 00008244 */  mtc1       $v0, $f0
@@ -204,24 +204,24 @@ glabel PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3A7978 004A77F8 89008012 */  beqz       $s4, .L004A7A20
     /* 3A797C 004A77FC 00000000 */   nop
     /* 3A7980 004A7800 0800478E */  lw         $a3, 0x8($s2)
-    /* 3A7984 004A7804 8500043C */  lui        $a0, %hi(D_00851600)
+    /* 3A7984 004A7804 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 3A7988 004A7808 DFFF0224 */  addiu      $v0, $zero, -0x21
     /* 3A798C 004A780C 20000364 */  daddiu     $v1, $zero, 0x20
-    /* 3A7990 004A7810 00168424 */  addiu      $a0, $a0, %lo(D_00851600)
+    /* 3A7990 004A7810 00168424 */  addiu      $a0, $a0, %lo(g_interiorMan)
     /* 3A7994 004A7814 2D280002 */  daddu      $a1, $s0, $zero
     /* 3A7998 004A7818 3D01E690 */  lbu        $a2, 0x13D($a3)
     /* 3A799C 004A781C 2410C200 */  and        $v0, $a2, $v0
     /* 3A79A0 004A7820 25104300 */  or         $v0, $v0, $v1
-    /* 3A79A4 004A7824 D8A9120C */  jal        func_004AA760
+    /* 3A79A4 004A7824 D8A9120C */  jal        HasInteriorHadStealDataSetup__17InteriorManager_cFP10Interior_c
     /* 3A79A8 004A7828 3D01E2A0 */   sb        $v0, 0x13D($a3)
     /* 3A79AC 004A782C FF005130 */  andi       $s1, $v0, 0xFF
     /* 3A79B0 004A7830 2F002012 */  beqz       $s1, .L004A78F0
     /* 3A79B4 004A7834 00000000 */   nop
     /* 3A79B8 004A7838 08006696 */  lhu        $a2, 0x8($s3)
-    /* 3A79BC 004A783C 8500043C */  lui        $a0, %hi(D_00851600)
+    /* 3A79BC 004A783C 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 3A79C0 004A7840 0800058E */  lw         $a1, 0x8($s0)
-    /* 3A79C4 004A7844 00168424 */  addiu      $a0, $a0, %lo(D_00851600)
-    /* 3A79C8 004A7848 ECA9120C */  jal        func_004AA7B0
+    /* 3A79C4 004A7844 00168424 */  addiu      $a0, $a0, %lo(g_interiorMan)
+    /* 3A79C8 004A7848 ECA9120C */  jal        FindStealableObjectId__17InteriorManager_cFii7CVector
     /* 3A79CC 004A784C 7001A727 */   addiu     $a3, $sp, 0x170
     /* 3A79D0 004A7850 27004004 */  bltz       $v0, .L004A78F0
     /* 3A79D4 004A7854 C0200200 */   sll       $a0, $v0, 3
@@ -233,7 +233,7 @@ glabel PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3A79EC 004A786C 00004290 */  lbu        $v0, 0x0($v0)
     /* 3A79F0 004A7870 1F004010 */  beqz       $v0, .L004A78F0
     /* 3A79F4 004A7874 00000000 */   nop
-    /* 3A79F8 004A7878 14F8090C */  jal        func_0027E050
+    /* 3A79F8 004A7878 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 3A79FC 004A787C 0800448E */   lw        $a0, 0x8($s2)
     /* 3A7A00 004A7880 0800448E */  lw         $a0, 0x8($s2)
     /* 3A7A04 004A7884 06008010 */  beqz       $a0, .L004A78A0
@@ -271,13 +271,13 @@ glabel PlaceObject__10Interior_cFUcP11Furniture_cffff
     /* 3A7A7C 004A78FC 0C1D288C */  lw         $t0, %lo(D_00851D0C)($at)
     /* 3A7A80 004A7900 8500053C */  lui        $a1, %hi(D_00851D14)
     /* 3A7A84 004A7904 8500043C */  lui        $a0, %hi(D_00851D18)
-    /* 3A7A88 004A7908 8500033C */  lui        $v1, %hi(D_00851600)
+    /* 3A7A88 004A7908 8500033C */  lui        $v1, %hi(g_interiorMan)
     /* 3A7A8C 004A790C 8500023C */  lui        $v0, %hi(D_00851D28)
     /* 3A7A90 004A7910 0800498E */  lw         $t1, 0x8($s2)
     /* 3A7A94 004A7914 101DC624 */  addiu      $a2, $a2, %lo(D_00851D10)
     /* 3A7A98 004A7918 141DA524 */  addiu      $a1, $a1, %lo(D_00851D14)
     /* 3A7A9C 004A791C 181D8424 */  addiu      $a0, $a0, %lo(D_00851D18)
-    /* 3A7AA0 004A7920 00166324 */  addiu      $v1, $v1, %lo(D_00851600)
+    /* 3A7AA0 004A7920 00166324 */  addiu      $v1, $v1, %lo(g_interiorMan)
     /* 3A7AA4 004A7924 281D4224 */  addiu      $v0, $v0, %lo(D_00851D28)
     /* 3A7AA8 004A7928 C0380800 */  sll        $a3, $t0, 3
     /* 3A7AAC 004A792C 8500013C */  lui        $at, %hi(D_00851D0C)
@@ -328,9 +328,9 @@ glabel PlaceObject__10Interior_cFUcP11Furniture_cffff
   .L004A79E0:
     /* 3A7B60 004A79E0 08006696 */  lhu        $a2, 0x8($s3)
     /* 3A7B64 004A79E4 0800058E */  lw         $a1, 0x8($s0)
-    /* 3A7B68 004A79E8 8500043C */  lui        $a0, %hi(D_00851600)
-    /* 3A7B6C 004A79EC 00168424 */  addiu      $a0, $a0, %lo(D_00851600)
-    /* 3A7B70 004A79F0 ECA9120C */  jal        func_004AA7B0
+    /* 3A7B68 004A79E8 8500043C */  lui        $a0, %hi(g_interiorMan)
+    /* 3A7B6C 004A79EC 00168424 */  addiu      $a0, $a0, %lo(g_interiorMan)
+    /* 3A7B70 004A79F0 ECA9120C */  jal        FindStealableObjectId__17InteriorManager_cFii7CVector
     /* 3A7B74 004A79F4 7001A727 */   addiu     $a3, $sp, 0x170
     /* 3A7B78 004A79F8 09004004 */  bltz       $v0, .L004A7A20
     /* 3A7B7C 004A79FC 00000000 */   nop

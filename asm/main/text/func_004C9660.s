@@ -48,7 +48,7 @@ glabel func_004C9660
     /* 3C986C 004C96EC C0200046 */  add.s      $f3, $f4, $f0
     /* 3C9870 004C96F0 00100146 */  add.s      $f0, $f2, $f1
     /* 3C9874 004C96F4 3C00A3E7 */  swc1       $f3, 0x3C($sp)
-    /* 3C9878 004C96F8 C825130C */  jal        func_004C9720
+    /* 3C9878 004C96F8 C825130C */  jal        ScanToGrab__16CTaskSimpleClimbFP4CPedR7CVectorRfRUcbbbP7CVector
     /* 3C987C 004C96FC 4000A0E7 */   swc1      $f0, 0x40($sp)
     /* 3C9880 004C9700 2000BFDF */  ld         $ra, 0x20($sp)
     /* 3C9884 004C9704 0000B4C7 */  lwc1       $f20, 0x0($sp)

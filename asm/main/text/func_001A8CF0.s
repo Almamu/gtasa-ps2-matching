@@ -21,7 +21,7 @@ glabel func_001A8CF0
     /* A8E90 001A8D10 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* A8E94 001A8D14 EC004014 */  bnez       $v0, .L001A90C8
     /* A8E98 001A8D18 2D202002 */   daddu     $a0, $s1, $zero
-    /* A8E9C 001A8D1C 9461060C */  jal        func_00198650
+    /* A8E9C 001A8D1C 9461060C */  jal        CanBeDeleted__4CPedFv
     /* A8EA0 001A8D20 00000000 */   nop
     /* A8EA4 001A8D24 E8004010 */  beqz       $v0, .L001A90C8
     /* A8EA8 001A8D28 00000000 */   nop
@@ -182,7 +182,7 @@ glabel func_001A8CF0
     /* A90E0 001A8F60 36A00046 */  c.le.s     $f20, $f0
     /* A90E4 001A8F64 3C000145 */  bc1t       .L001A9058
     /* A90E8 001A8F68 2D202002 */   daddu     $a0, $s1, $zero
-    /* A90EC 001A8F6C 40C5080C */  jal        func_00231500
+    /* A90EC 001A8F6C 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* A90F0 001A8F70 00000000 */   nop
     /* A90F4 001A8F74 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* A90F8 001A8F78 8C05248E */  lw         $a0, 0x58C($s1)
@@ -260,7 +260,7 @@ glabel func_001A8CF0
   .L001A9088:
     /* A9208 001A9088 0F000012 */  beqz       $s0, .L001A90C8
     /* A920C 001A908C 2D202002 */   daddu     $a0, $s1, $zero
-    /* A9210 001A9090 40C5080C */  jal        func_00231500
+    /* A9210 001A9090 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* A9214 001A9094 00000000 */   nop
     /* A9218 001A9098 09004010 */  beqz       $v0, .L001A90C0
     /* A921C 001A909C 00000000 */   nop

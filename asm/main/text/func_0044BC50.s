@@ -16,16 +16,16 @@ glabel func_0044BC50
     /* 34BDDC 0044BC5C 1000B07F */  sq         $s0, 0x10($sp)
     /* 34BDE0 0044BC60 2D808000 */  daddu      $s0, $a0, $zero
     /* 34BDE4 0044BC64 14000424 */  addiu      $a0, $zero, 0x14
-    /* 34BDE8 0044BC68 A4F20F0C */  jal        func_003FCA90
+    /* 34BDE8 0044BC68 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34BDEC 0044BC6C 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 34BDF0 0044BC70 11004010 */  beqz       $v0, .L0044BCB8
     /* 34BDF4 0044BC74 2D884000 */   daddu     $s1, $v0, $zero
     /* 34BDF8 0044BC78 0C0014C6 */  lwc1       $f20, 0xC($s0)
     /* 34BDFC 0044BC7C 0800108E */  lw         $s0, 0x8($s0)
-    /* 34BE00 0044BC80 ACF20F0C */  jal        func_003FCAB0
+    /* 34BE00 0044BC80 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 34BE04 0044BC84 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34BE08 0044BC88 6600023C */  lui        $v0, %hi(D_00660BF0)
-    /* 34BE0C 0044BC8C F00B4224 */  addiu      $v0, $v0, %lo(D_00660BF0)
+    /* 34BE08 0044BC88 6600023C */  lui        $v0, %hi(__vt__25CTaskSimpleHurtPedWithCar)
+    /* 34BE0C 0044BC8C F00B4224 */  addiu      $v0, $v0, %lo(__vt__25CTaskSimpleHurtPedWithCar)
     /* 34BE10 0044BC90 000022AE */  sw         $v0, 0x0($s1)
     /* 34BE14 0044BC94 080030AE */  sw         $s0, 0x8($s1)
     /* 34BE18 0044BC98 0C0034E6 */  swc1       $f20, 0xC($s1)

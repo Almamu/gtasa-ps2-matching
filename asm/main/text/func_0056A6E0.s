@@ -705,7 +705,7 @@ glabel Service__15CAESoundManagerFv
     /* 46B264 0056B0E4 8E004010 */  beqz       $v0, .L0056B320
     /* 46B268 0056B0E8 00000000 */   nop
     /* 46B26C 0056B0EC 04228424 */  addiu      $a0, $a0, 0x2204
-    /* 46B270 0056B0F0 BCA7150C */  jal        func_00569EF0
+    /* 46B270 0056B0F0 BCA7150C */  jal        __as__8CAESoundFR8CAESound
     /* 46B274 0056B0F4 04006524 */   addiu     $a1, $v1, 0x4
     /* 46B278 0056B0F8 3C1C1000 */  dsll32     $v1, $s0, 16
     /* 46B27C 0056B0FC 3F1C0300 */  dsra32     $v1, $v1, 16

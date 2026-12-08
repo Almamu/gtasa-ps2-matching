@@ -63,7 +63,7 @@ glabel func_0057D590
     /* 47D7D0 0057D650 D8006596 */  lhu        $a1, 0xD8($s3)
     /* 47D7D4 0057D654 DC006686 */  lh         $a2, 0xDC($s3)
     /* 47D7D8 0057D658 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 47D7DC 0057D65C E05F150C */  jal        func_00557F80
+    /* 47D7DC 0057D65C E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 47D7E0 0057D660 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47D7E4 0057D664 64004010 */  beqz       $v0, .L0057D7F8
     /* 47D7E8 0057D668 00000000 */   nop
@@ -85,7 +85,7 @@ glabel func_0057D590
     /* 47D824 0057D6A4 2D500000 */  daddu      $t2, $zero, $zero
     /* 47D828 0057D6A8 866B0046 */  mov.s      $f14, $f13
     /* 47D82C 0057D6AC 2D580000 */  daddu      $t3, $zero, $zero
-    /* 47D830 0057D6B0 18A8150C */  jal        func_0056A060
+    /* 47D830 0057D6B0 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 47D834 0057D6B4 C66B0046 */   mov.s     $f15, $f13
     /* 47D838 0057D6B8 30DA80C7 */  lwc1       $f0, %gp_rel(D_00668C20)($gp)
     /* 47D83C 0057D6BC 40000010 */  b          .L0057D7C0
@@ -95,7 +95,7 @@ glabel func_0057D590
     /* 47D848 0057D6C8 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47D84C 0057D6CC 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 47D850 0057D6D0 8A000524 */  addiu      $a1, $zero, 0x8A
-    /* 47D854 0057D6D4 E05F150C */  jal        func_00557F80
+    /* 47D854 0057D6D4 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 47D858 0057D6D8 14000624 */   addiu     $a2, $zero, 0x14
     /* 47D85C 0057D6DC 46004010 */  beqz       $v0, .L0057D7F8
     /* 47D860 0057D6E0 00000000 */   nop
@@ -117,7 +117,7 @@ glabel func_0057D590
     /* 47D89C 0057D71C 2D500000 */  daddu      $t2, $zero, $zero
     /* 47D8A0 0057D720 866B0046 */  mov.s      $f14, $f13
     /* 47D8A4 0057D724 2D580000 */  daddu      $t3, $zero, $zero
-    /* 47D8A8 0057D728 18A8150C */  jal        func_0056A060
+    /* 47D8A8 0057D728 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 47D8AC 0057D72C C66B0046 */   mov.s     $f15, $f13
     /* 47D8B0 0057D730 34DA80C7 */  lwc1       $f0, %gp_rel(D_00668C24)($gp)
     /* 47D8B4 0057D734 22000010 */  b          .L0057D7C0
@@ -127,7 +127,7 @@ glabel func_0057D590
     /* 47D8C0 0057D740 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47D8C4 0057D744 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 47D8C8 0057D748 27000524 */  addiu      $a1, $zero, 0x27
-    /* 47D8CC 0057D74C E05F150C */  jal        func_00557F80
+    /* 47D8CC 0057D74C E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 47D8D0 0057D750 03000624 */   addiu     $a2, $zero, 0x3
     /* 47D8D4 0057D754 28004010 */  beqz       $v0, .L0057D7F8
     /* 47D8D8 0057D758 00000000 */   nop
@@ -149,7 +149,7 @@ glabel func_0057D590
     /* 47D914 0057D794 2D500000 */  daddu      $t2, $zero, $zero
     /* 47D918 0057D798 866B0046 */  mov.s      $f14, $f13
     /* 47D91C 0057D79C 2D580000 */  daddu      $t3, $zero, $zero
-    /* 47D920 0057D7A0 18A8150C */  jal        func_0056A060
+    /* 47D920 0057D7A0 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 47D924 0057D7A4 C66B0046 */   mov.s     $f15, $f13
     /* 47D928 0057D7A8 38DA80C7 */  lwc1       $f0, %gp_rel(D_00668C28)($gp)
     /* 47D92C 0057D7AC 04000010 */  b          .L0057D7C0
@@ -165,7 +165,7 @@ glabel func_0057D590
     /* 47D94C 0057D7CC 240075E6 */  swc1       $f21, 0x24($s3)
     /* 47D950 0057D7D0 08006526 */  addiu      $a1, $s3, 0x8
     /* 47D954 0057D7D4 5E0062A6 */  sh         $v0, 0x5E($s3)
-    /* 47D958 0057D7D8 E0B0150C */  jal        func_0056C380
+    /* 47D958 0057D7D8 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 47D95C 0057D7DC 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 47D960 0057D7E0 05000010 */  b          .L0057D7F8
     /* 47D964 0057D7E4 000002A6 */   sh        $v0, 0x0($s0)

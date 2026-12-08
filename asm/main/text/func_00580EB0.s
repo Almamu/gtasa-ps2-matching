@@ -10,7 +10,7 @@
 nonmatching func_00580EB0, 0x8
 
 glabel func_00580EB0
-    /* 481030 00580EB0 4C0A1608 */  j          func_00582930
+    /* 481030 00580EB0 4C0A1608 */  j          ReportBulletHit__23CAECollisionAudioEntityFP7CEntityUcR7CVectorf
     /* 481034 00580EB4 D8048424 */   addiu     $a0, $a0, 0x4D8
 endlabel func_00580EB0
     /* 481038 00580EB8 00000000 */  nop

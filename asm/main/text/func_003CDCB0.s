@@ -361,7 +361,7 @@ glabel func_003CDCB0
     /* 2CE34C 003CE1CC 04004010 */  beqz       $v0, .L003CE1E0
     /* 2CE350 003CE1D0 00000000 */   nop
     /* 2CE354 003CE1D4 0400A48E */  lw         $a0, 0x4($s5)
-    /* 2CE358 003CE1D8 A8530F0C */  jal        func_003D4EA0
+    /* 2CE358 003CE1D8 A8530F0C */  jal        GetRWMatrix__10FxPrimBP_cFP11RwMatrixTag
     /* 2CE35C 003CE1DC 2D286002 */   daddu     $a1, $s3, $zero
   .L003CE1E0:
     /* 2CE360 003CE1E0 040080C6 */  lwc1       $f0, 0x4($s4)
@@ -756,7 +756,7 @@ glabel func_003CDCB0
     /* 2CE93C 003CE7BC 2C0080C6 */  lwc1       $f0, 0x2C($s4)
     /* 2CE940 003CE7C0 A400A0E7 */  swc1       $f0, 0xA4($sp)
     /* 2CE944 003CE7C4 300080C6 */  lwc1       $f0, 0x30($s4)
-    /* 2CE948 003CE7C8 C2E30C0C */  jal        func_00338F08
+    /* 2CE948 003CE7C8 C2E30C0C */  jal        RwV3dNormalize
     /* 2CE94C 003CE7CC A800A0E7 */   swc1      $f0, 0xA8($sp)
   .L003CE7D0:
     /* 2CE950 003CE7D0 2D386002 */  daddu      $a3, $s3, $zero
@@ -815,7 +815,7 @@ glabel func_003CDCB0
     /* 2CEA20 003CE8A0 00000146 */  add.s      $f0, $f0, $f1
     /* 2CEA24 003CE8A4 240000E6 */  swc1       $f0, 0x24($s0)
     /* 2CEA28 003CE8A8 0400A48E */  lw         $a0, 0x4($s5)
-    /* 2CEA2C 003CE8AC 64330F0C */  jal        func_003CCD90
+    /* 2CEA2C 003CE8AC 64330F0C */  jal        UpdateParticle__13FxEmitterBP_cFfP14FxEmitterPrt_c
     /* 2CEA30 003CE8B0 06BB0046 */   mov.s     $f12, $f23
     /* 2CEA34 003CE8B4 0400A28E */  lw         $v0, 0x4($s5)
     /* 2CEA38 003CE8B8 2D280002 */  daddu      $a1, $s0, $zero

@@ -142,7 +142,7 @@ glabel func_003FF710
     /* 2FFA60 003FF8E0 2D204002 */  daddu      $a0, $s2, $zero
   .L003FF8E4:
     /* 2FFA64 003FF8E4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2FFA68 003FF8E8 9402100C */  jal        func_00400A50
+    /* 2FFA68 003FF8E8 9402100C */  jal        GetAvailableComboSet__16CTaskSimpleFightFP4CPedSc
     /* 2FFA6C 003FF8EC 2D300000 */   daddu     $a2, $zero, $zero
     /* 2FFA70 003FF8F0 240042A2 */  sb         $v0, 0x24($s2)
     /* 2FFA74 003FF8F4 8400033C */  lui        $v1, %hi(D_0083E5D0)
@@ -165,7 +165,7 @@ glabel func_003FF710
     /* 2FFAB8 003FF938 C82A040C */  jal        SetDeleteCallback__21CAnimBlendAssociationFPFP21CAnimBlendAssociationPv_vPv
     /* 2FFABC 003FF93C 2D304002 */   daddu     $a2, $s2, $zero
     /* 2FFAC0 003FF940 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2FFAC4 003FF944 744A060C */  jal        func_001929D0
+    /* 2FFAC4 003FF944 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 2FFAC8 003FF948 01000524 */   addiu     $a1, $zero, 0x1
     /* 2FFACC 003FF94C 01000224 */  addiu      $v0, $zero, 0x1
     /* 2FFAD0 003FF950 740522AE */  sw         $v0, 0x574($s1)
@@ -180,7 +180,7 @@ glabel func_003FF710
     /* 2FFAF0 003FF970 04004014 */  bnez       $v0, .L003FF984
     /* 2FFAF4 003FF974 2D204002 */   daddu     $a0, $s2, $zero
     /* 2FFAF8 003FF978 2D282002 */  daddu      $a1, $s1, $zero
-    /* 2FFAFC 003FF97C 9402100C */  jal        func_00400A50
+    /* 2FFAFC 003FF97C 9402100C */  jal        GetAvailableComboSet__16CTaskSimpleFightFP4CPedSc
     /* 2FFB00 003FF980 FFFF0624 */   addiu     $a2, $zero, -0x1
   .L003FF984:
     /* 2FFB04 003FF984 1C00428E */  lw         $v0, 0x1C($s2)
@@ -214,7 +214,7 @@ glabel func_003FF710
     /* 2FFB6C 003FF9EC 10000224 */  addiu      $v0, $zero, 0x10
     /* 2FFB70 003FF9F0 7F016210 */  beq        $v1, $v0, .L003FFFF0
     /* 2FFB74 003FF9F4 2D204002 */   daddu     $a0, $s2, $zero
-    /* 2FFB78 003FF9F8 9402100C */  jal        func_00400A50
+    /* 2FFB78 003FF9F8 9402100C */  jal        GetAvailableComboSet__16CTaskSimpleFightFP4CPedSc
     /* 2FFB7C 003FF9FC 2D282002 */   daddu     $a1, $s1, $zero
     /* 2FFB80 003FFA00 240042A2 */  sb         $v0, 0x24($s2)
     /* 2FFB84 003FFA04 1073060C */  jal        IsPlayer__4CPedCFv
@@ -229,7 +229,7 @@ glabel func_003FF710
     /* 2FFBA8 003FFA28 07002010 */  beqz       $at, .L003FFA48
     /* 2FFBAC 003FFA2C 2D282002 */   daddu     $a1, $s1, $zero
     /* 2FFBB0 003FFA30 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2FFBB4 003FFA34 5003100C */  jal        func_00400D40
+    /* 2FFBB4 003FFA34 5003100C */  jal        SetPlayerMoveAnim__16CTaskSimpleFightFP10CPlayerPed
     /* 2FFBB8 003FFA38 2D282002 */   daddu     $a1, $s1, $zero
     /* 2FFBBC 003FFA3C 6D010010 */  b          .L003FFFF4
     /* 2FFBC0 003FFA40 1800438E */   lw        $v1, 0x18($s2)
@@ -241,7 +241,7 @@ glabel func_003FF710
     /* 2FFBD0 003FFA50 3C340200 */  dsll32     $a2, $v0, 16
     /* 2FFBD4 003FFA54 2D204002 */  daddu      $a0, $s2, $zero
     /* 2FFBD8 003FFA58 3F340600 */  dsra32     $a2, $a2, 16
-    /* 2FFBDC 003FFA5C FC00100C */  jal        func_004003F0
+    /* 2FFBDC 003FFA5C FC00100C */  jal        StartAnim__16CTaskSimpleFightFP4CPedi
     /* 2FFBE0 003FFA60 2D282002 */   daddu     $a1, $s1, $zero
     /* 2FFBE4 003FFA64 62010010 */  b          .L003FFFF0
     /* 2FFBE8 003FFA68 00000000 */   nop
@@ -251,15 +251,15 @@ glabel func_003FF710
     /* 2FFBF4 003FFA74 3C340200 */  dsll32     $a2, $v0, 16
     /* 2FFBF8 003FFA78 2D204002 */  daddu      $a0, $s2, $zero
     /* 2FFBFC 003FFA7C 3F340600 */  dsra32     $a2, $a2, 16
-    /* 2FFC00 003FFA80 FC00100C */  jal        func_004003F0
+    /* 2FFC00 003FFA80 FC00100C */  jal        StartAnim__16CTaskSimpleFightFP4CPedi
     /* 2FFC04 003FFA84 2D282002 */   daddu     $a1, $s1, $zero
     /* 2FFC08 003FFA88 59010010 */  b          .L003FFFF0
     /* 2FFC0C 003FFA8C 00000000 */   nop
   .L003FFA90:
     /* 2FFC10 003FFA90 24004382 */  lb         $v1, 0x24($s2)
-    /* 2FFC14 003FFA94 8400053C */  lui        $a1, %hi(D_0083E7F0)
+    /* 2FFC14 003FFA94 8400053C */  lui        $a1, %hi(m_aComboData__16CTaskSimpleFight)
     /* 2FFC18 003FFA98 58072482 */  lb         $a0, 0x758($s1)
-    /* 2FFC1C 003FFA9C F0E7A524 */  addiu      $a1, $a1, %lo(D_0083E7F0)
+    /* 2FFC1C 003FFA9C F0E7A524 */  addiu      $a1, $a1, %lo(m_aComboData__16CTaskSimpleFight)
     /* 2FFC20 003FFAA0 09000224 */  addiu      $v0, $zero, 0x9
     /* 2FFC24 003FFAA4 FCFF6724 */  addiu      $a3, $v1, -0x4
     /* 2FFC28 003FFAA8 C0180400 */  sll        $v1, $a0, 3
@@ -273,7 +273,7 @@ glabel func_003FF710
     /* 2FFC48 003FFAC8 04006214 */  bne        $v1, $v0, .L003FFADC
     /* 2FFC4C 003FFACC 2180A400 */   addu      $s0, $a1, $a0
     /* 2FFC50 003FFAD0 B0032426 */  addiu      $a0, $s1, 0x3B0
-    /* 2FFC54 003FFAD4 D091150C */  jal        func_00564740
+    /* 2FFC54 003FFAD4 D091150C */  jal        AddAudioEvent__23CAEPedWeaponAudioEntityFi
     /* 2FFC58 003FFAD8 9A000524 */   addiu     $a1, $zero, 0x9A
   .L003FFADC:
     /* 2FFC5C 003FFADC 24004482 */  lb         $a0, 0x24($s2)
@@ -365,7 +365,7 @@ glabel func_003FF710
     /* 2FFD98 003FFC18 FEFF4230 */  andi       $v0, $v0, 0xFFFE
     /* 2FFD9C 003FFC1C 0000A2A4 */  sh         $v0, 0x0($a1)
     /* 2FFDA0 003FFC20 1C00448E */  lw         $a0, 0x1C($s2)
-    /* 2FFDA4 003FFC24 5C2A040C */  jal        func_0010A970
+    /* 2FFDA4 003FFC24 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 2FFDA8 003FFC28 48000CC6 */   lwc1      $f12, 0x48($s0)
     /* 2FFDAC 003FFC2C 1F000010 */  b          .L003FFCAC
     /* 2FFDB0 003FFC30 26004382 */   lb        $v1, 0x26($s2)
@@ -488,7 +488,7 @@ glabel func_003FF710
     /* 2FFF68 003FFDE8 E0EE4224 */  addiu      $v0, $v0, %lo(D_0083EEE0)
     /* 2FFF6C 003FFDEC 80180300 */  sll        $v1, $v1, 2
     /* 2FFF70 003FFDF0 4000A427 */  addiu      $a0, $sp, 0x40
-    /* 2FFF74 003FFDF4 C440040C */  jal        func_00110310
+    /* 2FFF74 003FFDF4 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 2FFF78 003FFDF8 21304300 */   addu      $a2, $v0, $v1
     /* 2FFF7C 003FFDFC 25004382 */  lb         $v1, 0x25($s2)
     /* 2FFF80 003FFE00 04000224 */  addiu      $v0, $zero, 0x4
@@ -535,7 +535,7 @@ glabel func_003FF710
     /* 30001C 003FFE9C 00000000 */   nop
   .L003FFEA0:
     /* 300020 003FFEA0 2D204002 */  daddu      $a0, $s2, $zero
-    /* 300024 003FFEA4 9402100C */  jal        func_00400A50
+    /* 300024 003FFEA4 9402100C */  jal        GetAvailableComboSet__16CTaskSimpleFightFP4CPedSc
     /* 300028 003FFEA8 2D282002 */   daddu     $a1, $s1, $zero
     /* 30002C 003FFEAC 240042A2 */  sb         $v0, 0x24($s2)
     /* 300030 003FFEB0 1073060C */  jal        IsPlayer__4CPedCFv
@@ -547,7 +547,7 @@ glabel func_003FF710
     /* 300048 003FFEC8 3C340200 */  dsll32     $a2, $v0, 16
     /* 30004C 003FFECC 2D204002 */  daddu      $a0, $s2, $zero
     /* 300050 003FFED0 3F340600 */  dsra32     $a2, $a2, 16
-    /* 300054 003FFED4 FC00100C */  jal        func_004003F0
+    /* 300054 003FFED4 FC00100C */  jal        StartAnim__16CTaskSimpleFightFP4CPedi
     /* 300058 003FFED8 2D282002 */   daddu     $a1, $s1, $zero
     /* 30005C 003FFEDC 44000010 */  b          .L003FFFF0
     /* 300060 003FFEE0 00000000 */   nop
@@ -555,7 +555,7 @@ glabel func_003FF710
     /* 300064 003FFEE4 25004282 */  lb         $v0, 0x25($s2)
     /* 300068 003FFEE8 2D204002 */  daddu      $a0, $s2, $zero
     /* 30006C 003FFEEC 2D282002 */  daddu      $a1, $s1, $zero
-    /* 300070 003FFEF0 FC00100C */  jal        func_004003F0
+    /* 300070 003FFEF0 FC00100C */  jal        StartAnim__16CTaskSimpleFightFP4CPedi
     /* 300074 003FFEF4 01004624 */   addiu     $a2, $v0, 0x1
     /* 300078 003FFEF8 3D000010 */  b          .L003FFFF0
     /* 30007C 003FFEFC 00000000 */   nop
@@ -574,7 +574,7 @@ glabel func_003FF710
     /* 3000AC 003FFF2C 3F140200 */  dsra32     $v0, $v0, 16
     /* 3000B0 003FFF30 2F004614 */  bne        $v0, $a2, .L003FFFF0
     /* 3000B4 003FFF34 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3000B8 003FFF38 FC00100C */  jal        func_004003F0
+    /* 3000B8 003FFF38 FC00100C */  jal        StartAnim__16CTaskSimpleFightFP4CPedi
     /* 3000BC 003FFF3C 2D282002 */   daddu     $a1, $s1, $zero
     /* 3000C0 003FFF40 2B000010 */  b          .L003FFFF0
     /* 3000C4 003FFF44 00000000 */   nop
@@ -594,14 +594,14 @@ glabel func_003FF710
     /* 3000F8 003FFF78 80100200 */  sll        $v0, $v0, 2
     /* 3000FC 003FFF7C 21105000 */  addu       $v0, $v0, $s0
     /* 300100 003FFF80 080041C4 */  lwc1       $f1, 0x8($v0)
-    /* 300104 003FFF84 5C2A040C */  jal        func_0010A970
+    /* 300104 003FFF84 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 300108 003FFF88 010B0046 */   sub.s     $f12, $f1, $f0
     /* 30010C 003FFF8C 18000010 */  b          .L003FFFF0
     /* 300110 003FFF90 00000000 */   nop
   .L003FFF94:
     /* 300114 003FFF94 26004682 */  lb         $a2, 0x26($s2)
     /* 300118 003FFF98 2D204002 */  daddu      $a0, $s2, $zero
-    /* 30011C 003FFF9C 9402100C */  jal        func_00400A50
+    /* 30011C 003FFF9C 9402100C */  jal        GetAvailableComboSet__16CTaskSimpleFightFP4CPedSc
     /* 300120 003FFFA0 2D282002 */   daddu     $a1, $s1, $zero
     /* 300124 003FFFA4 240042A2 */  sb         $v0, 0x24($s2)
     /* 300128 003FFFA8 1073060C */  jal        IsPlayer__4CPedCFv
@@ -613,7 +613,7 @@ glabel func_003FF710
     /* 300140 003FFFC0 3C340200 */  dsll32     $a2, $v0, 16
     /* 300144 003FFFC4 2D204002 */  daddu      $a0, $s2, $zero
     /* 300148 003FFFC8 3F340600 */  dsra32     $a2, $a2, 16
-    /* 30014C 003FFFCC FC00100C */  jal        func_004003F0
+    /* 30014C 003FFFCC FC00100C */  jal        StartAnim__16CTaskSimpleFightFP4CPedi
     /* 300150 003FFFD0 2D282002 */   daddu     $a1, $s1, $zero
     /* 300154 003FFFD4 06000010 */  b          .L003FFFF0
     /* 300158 003FFFD8 00000000 */   nop
@@ -621,7 +621,7 @@ glabel func_003FF710
     /* 30015C 003FFFDC 25004282 */  lb         $v0, 0x25($s2)
     /* 300160 003FFFE0 2D204002 */  daddu      $a0, $s2, $zero
     /* 300164 003FFFE4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 300168 003FFFE8 FC00100C */  jal        func_004003F0
+    /* 300168 003FFFE8 FC00100C */  jal        StartAnim__16CTaskSimpleFightFP4CPedi
     /* 30016C 003FFFEC 01004624 */   addiu     $a2, $v0, 0x1
   .L003FFFF0:
     /* 300170 003FFFF0 1800438E */  lw         $v1, 0x18($s2)

@@ -132,7 +132,7 @@ glabel func_00472D00
     /* 373044 00472EC4 1800398F */  lw         $t9, 0x18($t9)
     /* 373048 00472EC8 09F82003 */  jalr       $t9
     /* 37304C 00472ECC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 373050 00472ED0 F030090C */  jal        func_0024C3C0
+    /* 373050 00472ED0 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 373054 00472ED4 0800448E */   lw        $a0, 0x8($s2)
   .L00472ED8:
     /* 373058 00472ED8 0800458E */  lw         $a1, 0x8($s2)
@@ -244,7 +244,7 @@ glabel func_00472D00
     /* 3731C8 00473048 1400028E */  lw         $v0, 0x14($s0)
     /* 3731CC 0047304C 06004014 */  bnez       $v0, .L00473068
     /* 3731D0 00473050 40005326 */   addiu     $s3, $s2, 0x40
-    /* 3731D4 00473054 6080090C */  jal        func_00260180
+    /* 3731D4 00473054 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 3731D8 00473058 2D200002 */   daddu     $a0, $s0, $zero
     /* 3731DC 0047305C 1400058E */  lw         $a1, 0x14($s0)
     /* 3731E0 00473060 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -252,7 +252,7 @@ glabel func_00472D00
   .L00473068:
     /* 3731E8 00473068 1400058E */  lw         $a1, 0x14($s0)
     /* 3731EC 0047306C 2D306002 */  daddu      $a2, $s3, $zero
-    /* 3731F0 00473070 C440040C */  jal        func_00110310
+    /* 3731F0 00473070 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3731F4 00473074 8000A427 */   addiu     $a0, $sp, 0x80
     /* 3731F8 00473078 1400228E */  lw         $v0, 0x14($s1)
     /* 3731FC 0047307C 03004010 */  beqz       $v0, .L0047308C
@@ -358,31 +358,31 @@ glabel func_00472D00
     /* 373370 004731F0 00000000 */   nop
     /* 373374 004731F4 38004010 */  beqz       $v0, .L004732D8
     /* 373378 004731F8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 37337C 004731FC E082060C */  jal        func_001A0B80
+    /* 37337C 004731FC E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 373380 00473200 00000000 */   nop
     /* 373384 00473204 DC26090C */  jal        func_00249B70
     /* 373388 00473208 2D204000 */   daddu     $a0, $v0, $zero
     /* 37338C 0047320C 32004010 */  beqz       $v0, .L004732D8
     /* 373390 00473210 40000424 */   addiu     $a0, $zero, 0x40
-    /* 373394 00473214 A4F20F0C */  jal        func_003FCA90
+    /* 373394 00473214 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 373398 00473218 00000000 */   nop
     /* 37339C 0047321C 04004010 */  beqz       $v0, .L00473230
     /* 3733A0 00473220 2D304000 */   daddu     $a2, $v0, $zero
-    /* 3733A4 00473224 94D0110C */  jal        func_00474250
+    /* 3733A4 00473224 94D0110C */  jal        __ct__24CTaskSimplePutDownEntityFv
     /* 3733A8 00473228 2D204000 */   daddu     $a0, $v0, $zero
     /* 3733AC 0047322C 2D304000 */  daddu      $a2, $v0, $zero
   .L00473230:
     /* 3733B0 00473230 6000A427 */  addiu      $a0, $sp, 0x60
     /* 3733B4 00473234 03000524 */  addiu      $a1, $zero, 0x3
-    /* 3733B8 00473238 34A40F0C */  jal        func_003E90D0
+    /* 3733B8 00473238 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 3733BC 0047323C 2D380000 */   daddu     $a3, $zero, $zero
     /* 3733C0 00473240 B404228E */  lw         $v0, 0x4B4($s1)
     /* 3733C4 00473244 6000A527 */  addiu      $a1, $sp, 0x60
     /* 3733C8 00473248 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3733CC 0047324C 2CB60F0C */  jal        func_003ED8B0
+    /* 3733CC 0047324C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3733D0 00473250 68004424 */   addiu     $a0, $v0, 0x68
     /* 3733D4 00473254 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 3733D8 00473258 50A40F0C */  jal        func_003E9140
+    /* 3733D8 00473258 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 3733DC 0047325C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3733E0 00473260 1D000010 */  b          .L004732D8
     /* 3733E4 00473264 00000000 */   nop

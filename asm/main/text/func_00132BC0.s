@@ -54,7 +54,7 @@ glabel func_00132BC0
     /* 32DDC 00132C5C 2D284000 */  daddu      $a1, $v0, $zero
     /* 32DE0 00132C60 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 32DE4 00132C64 03000424 */   addiu     $a0, $zero, 0x3
-    /* 32DE8 00132C68 14F8090C */  jal        func_0027E050
+    /* 32DE8 00132C68 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 32DEC 00132C6C 0000048E */   lw        $a0, 0x0($s0)
     /* 32DF0 00132C70 0000048E */  lw         $a0, 0x0($s0)
     /* 32DF4 00132C74 05008010 */  beqz       $a0, .L00132C8C

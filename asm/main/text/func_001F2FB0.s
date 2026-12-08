@@ -226,7 +226,7 @@ glabel func_001F2FB0
     /* F3454 001F32D4 02A00046 */  mul.s      $f0, $f20, $f0
     /* F3458 001F32D8 000040E4 */  swc1       $f0, 0x0($v0)
     /* F345C 001F32DC 1400458E */  lw         $a1, 0x14($s2)
-    /* F3460 001F32E0 C440040C */  jal        func_00110310
+    /* F3460 001F32E0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* F3464 001F32E4 3002A627 */   addiu     $a2, $sp, 0x230
     /* F3468 001F32E8 4002A0C7 */  lwc1       $f0, 0x240($sp)
     /* F346C 001F32EC 4402A227 */  addiu      $v0, $sp, 0x244
@@ -259,7 +259,7 @@ glabel func_001F2FB0
     /* F34D4 001F3354 02A00046 */  mul.s      $f0, $f20, $f0
     /* F34D8 001F3358 000040E4 */  swc1       $f0, 0x0($v0)
     /* F34DC 001F335C 1400458E */  lw         $a1, 0x14($s2)
-    /* F34E0 001F3360 C440040C */  jal        func_00110310
+    /* F34E0 001F3360 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* F34E4 001F3364 1002A627 */   addiu     $a2, $sp, 0x210
     /* F34E8 001F3368 2002A0C7 */  lwc1       $f0, 0x220($sp)
     /* F34EC 001F336C 2402A227 */  addiu      $v0, $sp, 0x224
@@ -295,7 +295,7 @@ glabel func_001F2FB0
     /* F3558 001F33D8 1F00C016 */  bnez       $s6, .L001F3458
     /* F355C 001F33DC 2D804000 */   daddu     $s0, $v0, $zero
     /* F3560 001F33E0 2D200002 */  daddu      $a0, $s0, $zero
-    /* F3564 001F33E4 EC64060C */  jal        func_001993B0
+    /* F3564 001F33E4 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* F3568 001F33E8 16000524 */   addiu     $a1, $zero, 0x16
     /* F356C 001F33EC 1A000010 */  b          .L001F3458
     /* F3570 001F33F0 00000000 */   nop
@@ -310,7 +310,7 @@ glabel func_001F2FB0
   .L001F3410:
     /* F3590 001F3410 2D804000 */  daddu      $s0, $v0, $zero
     /* F3594 001F3414 2D200002 */  daddu      $a0, $s0, $zero
-    /* F3598 001F3418 EC64060C */  jal        func_001993B0
+    /* F3598 001F3418 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* F359C 001F341C 16000524 */   addiu     $a1, $zero, 0x16
     /* F35A0 001F3420 0D000010 */  b          .L001F3458
     /* F35A4 001F3424 00000000 */   nop
@@ -326,10 +326,10 @@ glabel func_001F2FB0
   .L001F3448:
     /* F35C8 001F3448 2D804000 */  daddu      $s0, $v0, $zero
     /* F35CC 001F344C 2D200002 */  daddu      $a0, $s0, $zero
-    /* F35D0 001F3450 EC64060C */  jal        func_001993B0
+    /* F35D0 001F3450 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* F35D4 001F3454 16000524 */   addiu     $a1, $zero, 0x16
   .L001F3458:
-    /* F35D8 001F3458 ECCA0A0C */  jal        func_002B2BB0
+    /* F35D8 001F3458 ECCA0A0C */  jal        FindZCoorForPed__13CPedPlacementFP7CVector
     /* F35DC 001F345C 5002A427 */   addiu     $a0, $sp, 0x250
     /* F35E0 001F3460 5802A227 */  addiu      $v0, $sp, 0x258
     /* F35E4 001F3464 000040C4 */  lwc1       $f0, 0x0($v0)
@@ -373,7 +373,7 @@ glabel func_001F2FB0
     /* F366C 001F34EC 080060E4 */  swc1       $f0, 0x8($v1)
     /* F3670 001F34F0 1400048E */  lw         $a0, 0x14($s0)
     /* F3674 001F34F4 00708244 */  mtc1       $v0, $f14
-    /* F3678 001F34F8 803C040C */  jal        func_0010F200
+    /* F3678 001F34F8 803C040C */  jal        SetRotate__7CMatrixFfff
     /* F367C 001F34FC 46630046 */   mov.s     $f13, $f12
     /* F3680 001F3500 1400038E */  lw         $v1, 0x14($s0)
     /* F3684 001F3504 0002A0C7 */  lwc1       $f0, 0x200($sp)
@@ -401,17 +401,17 @@ glabel func_001F2FB0
     /* F36D4 001F3554 32002216 */  bne        $s1, $v0, .L001F3620
     /* F36D8 001F3558 01000224 */   addiu     $v0, $zero, 0x1
     /* F36DC 001F355C 50000424 */  addiu      $a0, $zero, 0x50
-    /* F36E0 001F3560 A4F20F0C */  jal        func_003FCA90
+    /* F36E0 001F3560 A4F20F0C */  jal        __nw__5CTaskFUi
     /* F36E4 001F3564 E00702A2 */   sb        $v0, 0x7E0($s0)
     /* F36E8 001F3568 27004010 */  beqz       $v0, .L001F3608
     /* F36EC 001F356C 2DA04000 */   daddu     $s4, $v0, $zero
     /* F36F0 001F3570 D240150C */  jal        rand
     /* F36F4 001F3574 00000000 */   nop
     /* F36F8 001F3578 FFFF4230 */  andi       $v0, $v0, 0xFFFF
-    /* F36FC 001F357C 6500013C */  lui        $at, %hi(D_00651358)
+    /* F36FC 001F357C 6500013C */  lui        $at, %hi(ms_fTargetRadius__18CTaskComplexWander)
     /* F3700 001F3580 00108244 */  mtc1       $v0, $f2
     /* F3704 001F3584 01000524 */  addiu      $a1, $zero, 0x1
-    /* F3708 001F3588 58132CC4 */  lwc1       $f12, %lo(D_00651358)($at)
+    /* F3708 001F3588 58132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__18CTaskComplexWander)($at)
     /* F370C 001F358C 2D208002 */  daddu      $a0, $s4, $zero
     /* F3710 001F3590 A0108046 */  cvt.s.w    $f2, $f2
     /* F3714 001F3594 8047023C */  lui        $v0, (0x47800000 >> 16)
@@ -425,10 +425,10 @@ glabel func_001F2FB0
     /* F3734 001F35B4 02080046 */  mul.s      $f0, $f1, $f0
     /* F3738 001F35B8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* F373C 001F35BC 00000244 */  mfc1       $v0, $f0
-    /* F3740 001F35C0 E457110C */  jal        func_00455F90
+    /* F3740 001F35C0 E457110C */  jal        __ct__18CTaskComplexWanderFiUcbf
     /* F3744 001F35C4 FF004630 */   andi      $a2, $v0, 0xFF
-    /* F3748 001F35C8 6600023C */  lui        $v0, %hi(D_00661260)
-    /* F374C 001F35CC 60124224 */  addiu      $v0, $v0, %lo(D_00661260)
+    /* F3748 001F35C8 6600023C */  lui        $v0, %hi(__vt__21CTaskComplexWanderCop)
+    /* F374C 001F35CC 60124224 */  addiu      $v0, $v0, %lo(__vt__21CTaskComplexWanderCop)
     /* F3750 001F35D0 000082AE */  sw         $v0, 0x0($s4)
     /* F3754 001F35D4 280080AE */  sw         $zero, 0x28($s4)
     /* F3758 001F35D8 2C0080AE */  sw         $zero, 0x2C($s4)
@@ -451,7 +451,7 @@ glabel func_001F2FB0
     /* F3798 001F3618 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* F379C 001F361C 04004424 */   addiu     $a0, $v0, 0x4
   .L001F3620:
-    /* F37A0 001F3620 A4F20F0C */  jal        func_003FCA90
+    /* F37A0 001F3620 A4F20F0C */  jal        __nw__5CTaskFUi
     /* F37A4 001F3624 20000424 */   addiu     $a0, $zero, 0x20
     /* F37A8 001F3628 07004010 */  beqz       $v0, .L001F3648
     /* F37AC 001F362C 0041033C */   lui       $v1, (0x41000000 >> 16)
@@ -576,19 +576,19 @@ glabel func_001F2FB0
     /* F3960 001F37E0 0B008012 */  beqz       $s4, .L001F3810
     /* F3964 001F37E4 2D200002 */   daddu     $a0, $s0, $zero
     /* F3968 001F37E8 2D288002 */  daddu      $a1, $s4, $zero
-    /* F396C 001F37EC B863060C */  jal        func_00198EE0
+    /* F396C 001F37EC B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* F3970 001F37F0 A9610624 */   addiu     $a2, $zero, 0x61A9
     /* F3974 001F37F4 2D208002 */  daddu      $a0, $s4, $zero
     /* F3978 001F37F8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* F397C 001F37FC 01000524 */   addiu     $a1, $zero, 0x1
     /* F3980 001F3800 1400458C */  lw         $a1, 0x14($v0)
-    /* F3984 001F3804 B864060C */  jal        func_001992E0
+    /* F3984 001F3804 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* F3988 001F3808 2D200002 */   daddu     $a0, $s0, $zero
     /* F398C 001F380C 00000000 */  nop
   .L001F3810:
-    /* F3990 001F3810 E4F7090C */  jal        func_0027DF90
+    /* F3990 001F3810 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* F3994 001F3814 2D200002 */   daddu     $a0, $s0, $zero
-    /* F3998 001F3818 A4F20F0C */  jal        func_003FCA90
+    /* F3998 001F3818 A4F20F0C */  jal        __nw__5CTaskFUi
     /* F399C 001F381C 38000424 */   addiu     $a0, $zero, 0x38
     /* F39A0 001F3820 2DA04000 */  daddu      $s4, $v0, $zero
     /* F39A4 001F3824 0C008012 */  beqz       $s4, .L001F3858
@@ -601,22 +601,22 @@ glabel func_001F2FB0
     /* F39C0 001F3840 2D380000 */  daddu      $a3, $zero, $zero
     /* F39C4 001F3844 2D400000 */  daddu      $t0, $zero, $zero
     /* F39C8 001F3848 2D480000 */  daddu      $t1, $zero, $zero
-    /* F39CC 001F384C 4429100C */  jal        func_0040A510
+    /* F39CC 001F384C 4429100C */  jal        __ct__25CTaskComplexKillPedOnFootFP4CPediUiUiUii
     /* F39D0 001F3850 01000A24 */   addiu     $t2, $zero, 0x1
     /* F39D4 001F3854 2DA04000 */  daddu      $s4, $v0, $zero
   .L001F3858:
     /* F39D8 001F3858 2D308002 */  daddu      $a2, $s4, $zero
     /* F39DC 001F385C 0001A427 */  addiu      $a0, $sp, 0x100
     /* F39E0 001F3860 03000524 */  addiu      $a1, $zero, 0x3
-    /* F39E4 001F3864 34A40F0C */  jal        func_003E90D0
+    /* F39E4 001F3864 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* F39E8 001F3868 2D380000 */   daddu     $a3, $zero, $zero
     /* F39EC 001F386C B404028E */  lw         $v0, 0x4B4($s0)
     /* F39F0 001F3870 0001A527 */  addiu      $a1, $sp, 0x100
     /* F39F4 001F3874 2D300000 */  daddu      $a2, $zero, $zero
-    /* F39F8 001F3878 2CB60F0C */  jal        func_003ED8B0
+    /* F39F8 001F3878 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* F39FC 001F387C 68004424 */   addiu     $a0, $v0, 0x68
     /* F3A00 001F3880 0001A427 */  addiu      $a0, $sp, 0x100
-    /* F3A04 001F3884 50A40F0C */  jal        func_003E9140
+    /* F3A04 001F3884 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* F3A08 001F3888 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* F3A0C 001F388C B6044292 */  lbu        $v0, 0x4B6($s2)
     /* F3A10 001F3890 0100DE27 */  addiu      $fp, $fp, 0x1

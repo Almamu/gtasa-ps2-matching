@@ -35,7 +35,7 @@ glabel func_00481B90
     /* 381D68 00481BE8 03000010 */  b          .L00481BF8
     /* 381D6C 00481BEC 140040AC */   sw        $zero, 0x14($v0)
   .L00481BF0:
-    /* 381D70 00481BF0 744A060C */  jal        func_001929D0
+    /* 381D70 00481BF0 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 381D74 00481BF4 01000524 */   addiu     $a1, $zero, 0x1
   .L00481BF8:
     /* 381D78 00481BF8 04000426 */  addiu      $a0, $s0, 0x4

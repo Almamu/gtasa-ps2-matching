@@ -17,8 +17,8 @@ glabel func_0042ACC0
     /* 32AE50 0042ACD0 2D888000 */  daddu      $s1, $a0, $zero
     /* 32AE54 0042ACD4 1B002012 */  beqz       $s1, .L0042AD44
     /* 32AE58 0042ACD8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 32AE5C 0042ACDC 6600023C */  lui        $v0, %hi(D_00660190)
-    /* 32AE60 0042ACE0 90014224 */  addiu      $v0, $v0, %lo(D_00660190)
+    /* 32AE5C 0042ACDC 6600023C */  lui        $v0, %hi(__vt__35CTaskComplexEnterCarAsPassengerWait)
+    /* 32AE60 0042ACE0 90014224 */  addiu      $v0, $v0, %lo(__vt__35CTaskComplexEnterCarAsPassengerWait)
     /* 32AE64 0042ACE4 000022AE */  sw         $v0, 0x0($s1)
     /* 32AE68 0042ACE8 0C00248E */  lw         $a0, 0xC($s1)
     /* 32AE6C 0042ACEC 05008010 */  beqz       $a0, .L0042AD04
@@ -37,13 +37,13 @@ glabel func_0042ACC0
     /* 32AE9C 0042AD1C 00000000 */   nop
   .L0042AD20:
     /* 32AEA0 0042AD20 2D202002 */  daddu      $a0, $s1, $zero
-    /* 32AEA4 0042AD24 E0F20F0C */  jal        func_003FCB80
+    /* 32AEA4 0042AD24 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 32AEA8 0042AD28 2D280000 */   daddu     $a1, $zero, $zero
     /* 32AEAC 0042AD2C 3C141000 */  dsll32     $v0, $s0, 16
     /* 32AEB0 0042AD30 3F140200 */  dsra32     $v0, $v0, 16
     /* 32AEB4 0042AD34 04004018 */  blez       $v0, .L0042AD48
     /* 32AEB8 0042AD38 2D102002 */   daddu     $v0, $s1, $zero
-    /* 32AEBC 0042AD3C A8F20F0C */  jal        func_003FCAA0
+    /* 32AEBC 0042AD3C A8F20F0C */  jal        __dl__5CTaskFPv
     /* 32AEC0 0042AD40 2D202002 */   daddu     $a0, $s1, $zero
   .L0042AD44:
     /* 32AEC4 0042AD44 2D102002 */  daddu      $v0, $s1, $zero

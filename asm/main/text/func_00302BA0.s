@@ -102,7 +102,7 @@ glabel func_00302BA0
     /* 202E4C 00302CCC 2000A328 */  slti       $v1, $a1, 0x20
     /* 202E50 00302CD0 D1FF6014 */  bnez       $v1, .L00302C18
     /* 202E54 00302CD4 0C008424 */   addiu     $a0, $a0, 0xC
-    /* 202E58 00302CD8 2808838F */  lw         $v1, %gp_rel(D_0066BA18)($gp)
+    /* 202E58 00302CD8 2808838F */  lw         $v1, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 202E5C 00302CDC C000A3AF */  sw         $v1, 0xC0($sp)
     /* 202E60 00302CE0 C000A38F */  lw         $v1, 0xC0($sp)
     /* 202E64 00302CE4 0800708C */  lw         $s0, 0x8($v1)
@@ -253,7 +253,7 @@ glabel func_00302BA0
     /* 203068 00302EE8 B404628E */  lw         $v0, 0x4B4($s3)
     /* 20306C 00302EEC F000A527 */  addiu      $a1, $sp, 0xF0
     /* 203070 00302EF0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 203074 00302EF4 2CB60F0C */  jal        func_003ED8B0
+    /* 203074 00302EF4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 203078 00302EF8 68004424 */   addiu     $a0, $v0, 0x68
     /* 20307C 00302EFC A4046892 */  lbu        $t0, 0x4A4($s3)
     /* 203080 00302F00 FEFF0624 */  addiu      $a2, $zero, -0x2

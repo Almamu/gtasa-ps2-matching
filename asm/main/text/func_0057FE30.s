@@ -165,7 +165,7 @@ glabel func_0057FE30
     /* 4801D0 00580050 2C01448E */  lw         $a0, 0x12C($s2)
     /* 4801D4 00580054 0A008010 */  beqz       $a0, .L00580080
     /* 4801D8 00580058 04000524 */   addiu     $a1, $zero, 0x4
-    /* 4801DC 0058005C 5CA9150C */  jal        func_0056A570
+    /* 4801DC 0058005C 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 4801E0 00580060 2D300000 */   daddu     $a2, $zero, $zero
     /* 4801E4 00580064 88A8150C */  jal        func_0056A220
     /* 4801E8 00580068 2C01448E */   lw        $a0, 0x12C($s2)
@@ -225,7 +225,7 @@ glabel func_0057FE30
     /* 4802B0 00580130 3401448E */  lw         $a0, 0x134($s2)
     /* 4802B4 00580134 0A008010 */  beqz       $a0, .L00580160
     /* 4802B8 00580138 04000524 */   addiu     $a1, $zero, 0x4
-    /* 4802BC 0058013C 5CA9150C */  jal        func_0056A570
+    /* 4802BC 0058013C 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 4802C0 00580140 2D300000 */   daddu     $a2, $zero, $zero
     /* 4802C4 00580144 88A8150C */  jal        func_0056A220
     /* 4802C8 00580148 3401448E */   lw        $a0, 0x134($s2)

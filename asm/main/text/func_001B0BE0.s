@@ -15,10 +15,10 @@ glabel func_001B0BE0
     /* B0D68 001B0BE8 1000B17F */  sq         $s1, 0x10($sp)
     /* B0D6C 001B0BEC 0000B07F */  sq         $s0, 0x0($sp)
     /* B0D70 001B0BF0 2D88A000 */  daddu      $s1, $a1, $zero
-    /* B0D74 001B0BF4 CC2D090C */  jal        func_0024B730
+    /* B0D74 001B0BF4 CC2D090C */  jal        __ct__9CPhysicalFv
     /* B0D78 001B0BF8 2D808000 */   daddu     $s0, $a0, $zero
-    /* B0D7C 001B0BFC 6600023C */  lui        $v0, %hi(D_0065BF80)
-    /* B0D80 001B0C00 80BF4224 */  addiu      $v0, $v0, %lo(D_0065BF80)
+    /* B0D7C 001B0BFC 6600023C */  lui        $v0, %hi(__vt__7CObject)
+    /* B0D80 001B0C00 80BF4224 */  addiu      $v0, $v0, %lo(__vt__7CObject)
     /* B0D84 001B0C04 000002AE */  sw         $v0, 0x0($s0)
     /* B0D88 001B0C08 0000198E */  lw         $t9, 0x0($s0)
     /* B0D8C 001B0C0C 22002586 */  lh         $a1, 0x22($s1)
@@ -28,7 +28,7 @@ glabel func_001B0BE0
     /* B0D9C 001B0C1C 1800258E */  lw         $a1, 0x18($s1)
     /* B0DA0 001B0C20 0500A010 */  beqz       $a1, .L001B0C38
     /* B0DA4 001B0C24 2D200002 */   daddu     $a0, $s0, $zero
-    /* B0DA8 001B0C28 BCBA080C */  jal        func_0022EAF0
+    /* B0DA8 001B0C28 BCBA080C */  jal        AttachToRwObject__7CEntityFP8RwObjectb
     /* B0DAC 001B0C2C 01000624 */   addiu     $a2, $zero, 0x1
     /* B0DB0 001B0C30 0D000010 */  b          .L001B0C68
     /* B0DB4 001B0C34 00000000 */   nop
@@ -36,7 +36,7 @@ glabel func_001B0BE0
     /* B0DB8 001B0C38 1400228E */  lw         $v0, 0x14($s1)
     /* B0DBC 001B0C3C 06004014 */  bnez       $v0, .L001B0C58
     /* B0DC0 001B0C40 2D202002 */   daddu     $a0, $s1, $zero
-    /* B0DC4 001B0C44 6080090C */  jal        func_00260180
+    /* B0DC4 001B0C44 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* B0DC8 001B0C48 00000000 */   nop
     /* B0DCC 001B0C4C 1400258E */  lw         $a1, 0x14($s1)
     /* B0DD0 001B0C50 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -49,7 +49,7 @@ glabel func_001B0BE0
   .L001B0C68:
     /* B0DE8 001B0C68 1CBB080C */  jal        func_0022EC70
     /* B0DEC 001B0C6C 2D202002 */   daddu     $a0, $s1, $zero
-    /* B0DF0 001B0C70 3CC4060C */  jal        func_001B10F0
+    /* B0DF0 001B0C70 3CC4060C */  jal        Init__7CObjectFv
     /* B0DF4 001B0C74 2D200002 */   daddu     $a0, $s0, $zero
     /* B0DF8 001B0C78 2E002392 */  lbu        $v1, 0x2E($s1)
     /* B0DFC 001B0C7C FDFF0224 */  addiu      $v0, $zero, -0x3

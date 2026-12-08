@@ -50,7 +50,7 @@ glabel func_003D44D0
     /* 2D46E0 003D4560 2D204002 */  daddu      $a0, $s2, $zero
     /* 2D46E4 003D4564 2D282002 */  daddu      $a1, $s1, $zero
     /* 2D46E8 003D4568 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2D46EC 003D456C B4540F0C */  jal        func_003D52D0
+    /* 2D46EC 003D456C B4540F0C */  jal        Render__12FxSystemBP_cFP8RwCamerafUc
     /* 2D46F0 003D4570 06A30046 */   mov.s     $f12, $f20
     /* 2D46F4 003D4574 0400528E */  lw         $s2, 0x4($s2)
     /* 2D46F8 003D4578 F9FF4016 */  bnez       $s2, .L003D4560

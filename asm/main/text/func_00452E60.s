@@ -45,7 +45,7 @@ glabel func_00452E60
     /* 35305C 00452EDC 06004014 */  bnez       $v0, .L00452EF8
     /* 353060 00452EE0 2D208002 */   daddu     $a0, $s4, $zero
     /* 353064 00452EE4 2D306002 */  daddu      $a2, $s3, $zero
-    /* 353068 00452EE8 9449110C */  jal        func_00452650
+    /* 353068 00452EE8 9449110C */  jal        CreateSubTask__28CTaskComplexFollowPointRouteFiP4CPed
     /* 35306C 00452EEC C8000524 */   addiu     $a1, $zero, 0xC8
     /* 353070 00452EF0 CA000010 */  b          .L0045321C
     /* 353074 00452EF4 9000BFDF */   ld        $ra, 0x90($sp)
@@ -55,7 +55,7 @@ glabel func_00452E60
     /* 353080 00452F00 06004010 */  beqz       $v0, .L00452F1C
     /* 353084 00452F04 2D208002 */   daddu     $a0, $s4, $zero
     /* 353088 00452F08 2D306002 */  daddu      $a2, $s3, $zero
-    /* 35308C 00452F0C 9449110C */  jal        func_00452650
+    /* 35308C 00452F0C 9449110C */  jal        CreateSubTask__28CTaskComplexFollowPointRouteFiP4CPed
     /* 353090 00452F10 C0020524 */   addiu     $a1, $zero, 0x2C0
     /* 353094 00452F14 C0000010 */  b          .L00453218
     /* 353098 00452F18 00000000 */   nop
@@ -255,12 +255,12 @@ glabel func_00452E60
     /* 353374 004531F4 2D208002 */   daddu     $a0, $s4, $zero
     /* 353378 004531F8 2D208002 */  daddu      $a0, $s4, $zero
     /* 35337C 004531FC 2D286002 */  daddu      $a1, $s3, $zero
-    /* 353380 00453200 D84A110C */  jal        func_00452B60
+    /* 353380 00453200 D84A110C */  jal        CalcGoToTaskType__28CTaskComplexFollowPointRouteFP4CPedi
     /* 353384 00453204 2D304000 */   daddu     $a2, $v0, $zero
     /* 353388 00453208 2D208002 */  daddu      $a0, $s4, $zero
   .L0045320C:
     /* 35338C 0045320C 2D306002 */  daddu      $a2, $s3, $zero
-    /* 353390 00453210 9449110C */  jal        func_00452650
+    /* 353390 00453210 9449110C */  jal        CreateSubTask__28CTaskComplexFollowPointRouteFiP4CPed
     /* 353394 00453214 2D284000 */   daddu     $a1, $v0, $zero
   .L00453218:
     /* 353398 00453218 9000BFDF */  ld         $ra, 0x90($sp)

@@ -54,7 +54,7 @@ glabel func_005A0A70
     /* 4A0C88 005A0B08 09008310 */  beq        $a0, $v1, .L005A0B30
     /* 4A0C8C 005A0B0C 2D20A000 */   daddu     $a0, $a1, $zero
     /* 4A0C90 005A0B10 2D300000 */  daddu      $a2, $zero, $zero
-    /* 4A0C94 005A0B14 5CA9150C */  jal        func_0056A570
+    /* 4A0C94 005A0B14 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 4A0C98 005A0B18 04000524 */   addiu     $a1, $zero, 0x4
     /* 4A0C9C 005A0B1C FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 4A0CA0 005A0B20 2D200002 */  daddu      $a0, $s0, $zero

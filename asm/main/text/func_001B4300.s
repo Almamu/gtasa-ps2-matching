@@ -133,7 +133,7 @@ glabel func_001B4300
     /* B463C 001B44BC 400B0246 */  add.s      $f13, $f1, $f2
     /* B4640 001B44C0 81030146 */  sub.s      $f14, $f0, $f1
     /* B4644 001B44C4 C00B0046 */  add.s      $f15, $f1, $f0
-    /* B4648 001B44C8 F0AF070C */  jal        func_001EBFC0
+    /* B4648 001B44C8 F0AF070C */  jal        SetLinksBridgeLights__9CPathFindFffffb
     /* B464C 001B44CC C800A3E7 */   swc1      $f3, 0xC8($sp)
     /* B4650 001B44D0 23000010 */  b          .L001B4560
     /* B4654 001B44D4 00000000 */   nop
@@ -172,7 +172,7 @@ glabel func_001B4300
     /* B46CC 001B454C 400B0246 */  add.s      $f13, $f1, $f2
     /* B46D0 001B4550 81030146 */  sub.s      $f14, $f0, $f1
     /* B46D4 001B4554 C00B0046 */  add.s      $f15, $f1, $f0
-    /* B46D8 001B4558 F0AF070C */  jal        func_001EBFC0
+    /* B46D8 001B4558 F0AF070C */  jal        SetLinksBridgeLights__9CPathFindFffffb
     /* B46DC 001B455C C800A3E7 */   swc1      $f3, 0xC8($sp)
   .L001B4560:
     /* B46E0 001B4560 22000486 */  lh         $a0, 0x22($s0)
@@ -297,7 +297,7 @@ glabel func_001B4300
     /* B48A8 001B4728 1400048E */  lw         $a0, 0x14($s0)
     /* B48AC 001B472C 06008010 */  beqz       $a0, .L001B4748
     /* B48B0 001B4730 10004524 */   addiu     $a1, $v0, 0x10
-    /* B48B4 001B4734 603B040C */  jal        func_0010ED80
+    /* B48B4 001B4734 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* B48B8 001B4738 00000000 */   nop
     /* B48BC 001B473C 04000010 */  b          .L001B4750
     /* B48C0 001B4740 00000000 */   nop

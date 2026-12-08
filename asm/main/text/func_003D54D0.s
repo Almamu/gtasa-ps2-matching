@@ -15,10 +15,10 @@ glabel func_003D54D0
     /* 2D5658 003D54D8 0000B07F */  sq         $s0, 0x0($sp)
     /* 2D565C 003D54DC A84F0F0C */  jal        __ct__10ListItem_cFv
     /* 2D5660 003D54E0 2D808000 */   daddu     $s0, $a0, $zero
-    /* 2D5664 003D54E4 6600023C */  lui        $v0, %hi(D_00663050)
-    /* 2D5668 003D54E8 6600033C */  lui        $v1, %hi(D_006630B0)
-    /* 2D566C 003D54EC 50304224 */  addiu      $v0, $v0, %lo(D_00663050)
-    /* 2D5670 003D54F0 B0306324 */  addiu      $v1, $v1, %lo(D_006630B0)
+    /* 2D5664 003D54E4 6600023C */  lui        $v0, %hi(__vt__14CAEAudioEntity)
+    /* 2D5668 003D54E8 6600033C */  lui        $v1, %hi(__vt__18CAEFireAudioEntity)
+    /* 2D566C 003D54EC 50304224 */  addiu      $v0, $v0, %lo(__vt__14CAEAudioEntity)
+    /* 2D5670 003D54F0 B0306324 */  addiu      $v1, $v1, %lo(__vt__18CAEFireAudioEntity)
     /* 2D5674 003D54F4 7C0002AE */  sw         $v0, 0x7C($s0)
     /* 2D5678 003D54F8 8C0000AE */  sw         $zero, 0x8C($s0)
     /* 2D567C 003D54FC 01000230 */  andi       $v0, $zero, 0x1

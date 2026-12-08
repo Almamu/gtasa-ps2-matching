@@ -84,7 +84,7 @@ glabel func_00301C40
     /* 201ED4 00301D54 03004229 */  slti       $v0, $t2, 0x3
     /* 201ED8 00301D58 F1FF4014 */  bnez       $v0, .L00301D20
     /* 201EDC 00301D5C 0A00E3A4 */   sh        $v1, 0xA($a3)
-    /* 201EE0 00301D60 D07F1608 */  j          func_0059FF40
+    /* 201EE0 00301D60 D07F1608 */  j          Initialise__25CAEWaterCannonAudioEntityFP12CWaterCannon
     /* 201EE4 00301D64 2C03A424 */   addiu     $a0, $a1, 0x32C
 endlabel func_00301C40
     /* 201EE8 00301D68 00000000 */  nop

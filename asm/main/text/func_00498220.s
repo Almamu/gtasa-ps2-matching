@@ -36,7 +36,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3983F8 00498278 FFFF1624 */  addiu      $s6, $zero, -0x1
     /* 3983FC 0049827C 2D280000 */  daddu      $a1, $zero, $zero
     /* 398400 00498280 5B000010 */  b          .L004983F0
-    /* 398404 00498284 98138427 */   addiu     $a0, $gp, %gp_rel(D_0066C588)
+    /* 398404 00498284 98138427 */   addiu     $a0, $gp, %gp_rel(ms_activeGroups__10CPedGroups)
   .L00498288:
     /* 398408 00498288 21188500 */  addu       $v1, $a0, $a1
     /* 39840C 0049828C 00006290 */  lbu        $v0, 0x0($v1)
@@ -79,7 +79,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 398498 00498318 11004010 */  beqz       $v0, .L00498360
     /* 39849C 0049831C 00000000 */   nop
     /* 3984A0 00498320 887E060C */  jal        func_0019FA20
-    /* 3984A4 00498324 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 3984A4 00498324 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 3984A8 00498328 2D284000 */  daddu      $a1, $v0, $zero
     /* 3984AC 0049832C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 3984B0 00498330 02000424 */   addiu     $a0, $zero, 0x2
@@ -836,7 +836,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 398F50 00498DD0 11004010 */  beqz       $v0, .L00498E18
     /* 398F54 00498DD4 00000000 */   nop
     /* 398F58 00498DD8 887E060C */  jal        func_0019FA20
-    /* 398F5C 00498DDC 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 398F5C 00498DDC 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 398F60 00498DE0 2D284000 */  daddu      $a1, $v0, $zero
     /* 398F64 00498DE4 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 398F68 00498DE8 02000424 */   addiu     $a0, $zero, 0x2
@@ -898,7 +898,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 399038 00498EB8 0F004010 */  beqz       $v0, .L00498EF8
     /* 39903C 00498EBC 00000000 */   nop
     /* 399040 00498EC0 887E060C */  jal        func_0019FA20
-    /* 399044 00498EC4 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 399044 00498EC4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 399048 00498EC8 2D284000 */  daddu      $a1, $v0, $zero
     /* 39904C 00498ECC 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 399050 00498ED0 02000424 */   addiu     $a0, $zero, 0x2
@@ -1049,7 +1049,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 399254 004990D4 0800A426 */   addiu     $a0, $s5, 0x8
     /* 399258 004990D8 D842120C */  jal        Process__21CPedGroupIntelligenceFv
     /* 39925C 004990DC 3000A426 */   addiu     $a0, $s5, 0x30
-    /* 399260 004990E0 A4F20F0C */  jal        func_003FCA90
+    /* 399260 004990E0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 399264 004990E4 38000424 */   addiu     $a0, $zero, 0x38
     /* 399268 004990E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 39926C 004990EC 1A000012 */  beqz       $s0, .L00499158
@@ -1057,10 +1057,10 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 399274 004990F4 D240150C */  jal        rand
     /* 399278 004990F8 00000000 */   nop
     /* 39927C 004990FC FFFF4230 */  andi       $v0, $v0, 0xFFFF
-    /* 399280 00499100 6500013C */  lui        $at, %hi(D_00651358)
+    /* 399280 00499100 6500013C */  lui        $at, %hi(ms_fTargetRadius__18CTaskComplexWander)
     /* 399284 00499104 00088244 */  mtc1       $v0, $f1
     /* 399288 00499108 2D200002 */  daddu      $a0, $s0, $zero
-    /* 39928C 0049910C 58132CC4 */  lwc1       $f12, %lo(D_00651358)($at)
+    /* 39928C 0049910C 58132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__18CTaskComplexWander)($at)
     /* 399290 00499110 04000524 */  addiu      $a1, $zero, 0x4
     /* 399294 00499114 60088046 */  cvt.s.w    $f1, $f1
     /* 399298 00499118 8047023C */  lui        $v0, (0x47800000 >> 16)
@@ -1075,7 +1075,7 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3992BC 0049913C 02080046 */  mul.s      $f0, $f1, $f0
     /* 3992C0 00499140 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 3992C4 00499144 00000244 */  mfc1       $v0, $f0
-    /* 3992C8 00499148 985C110C */  jal        func_00457260
+    /* 3992C8 00499148 985C110C */  jal        __ct__22CTaskComplexWanderGangFiUcibf
     /* 3992CC 0049914C FF004630 */   andi      $a2, $v0, 0xFF
     /* 3992D0 00499150 2D804000 */  daddu      $s0, $v0, $zero
     /* 3992D4 00499154 00000000 */  nop
@@ -1089,12 +1089,12 @@ glabel PlaceRandomGroup__15CPedGroupPlacerCF8ePedTypeiRC7CVectori
     /* 3992F0 00499170 B404428C */  lw         $v0, 0x4B4($v0)
     /* 3992F4 00499174 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* 3992F8 00499178 04004424 */   addiu     $a0, $v0, 0x4
-    /* 3992FC 0049917C A4F20F0C */  jal        func_003FCA90
+    /* 3992FC 0049917C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 399300 00499180 28000424 */   addiu     $a0, $zero, 0x28
     /* 399304 00499184 04004010 */  beqz       $v0, .L00499198
     /* 399308 00499188 2D204000 */   daddu     $a0, $v0, $zero
     /* 39930C 0049918C 2D28C002 */  daddu      $a1, $s6, $zero
-    /* 399310 00499190 647D100C */  jal        func_0041F590
+    /* 399310 00499190 647D100C */  jal        __ct__21CTaskComplexBeInGroupFib
     /* 399314 00499194 2D300000 */   daddu     $a2, $zero, $zero
   .L00499198:
     /* 399318 00499198 2D284000 */  daddu      $a1, $v0, $zero

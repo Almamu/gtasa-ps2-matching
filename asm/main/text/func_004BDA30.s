@@ -20,7 +20,7 @@ glabel func_004BDA30
     /* 3BDBCC 004BDA4C 2D88A000 */  daddu      $s1, $a1, $zero
     /* 3BDBD0 004BDA50 1000B4E7 */  swc1       $f20, 0x10($sp)
     /* 3BDBD4 004BDA54 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3BDBD8 004BDA58 0814838F */  lw         $v1, %gp_rel(D_0066C5F8)($gp)
+    /* 3BDBD8 004BDA58 0814838F */  lw         $v1, %gp_rel(ms_spawnPoint__10CEntryExit)($gp)
     /* 3BDBDC 004BDA5C 00608244 */  mtc1       $v0, $f12
     /* 3BDBE0 004BDA60 2D38C000 */  daddu      $a3, $a2, $zero
     /* 3BDBE4 004BDA64 2D40C000 */  daddu      $t0, $a2, $zero

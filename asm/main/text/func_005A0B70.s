@@ -60,7 +60,7 @@ glabel func_005A0B70
     /* 4A0DA0 005A0C20 00000000 */   nop
     /* 4A0DA4 005A0C24 00000000 */  nop
   .L005A0C28:
-    /* 4A0DA8 005A0C28 F084160C */  jal        func_005A13C0
+    /* 4A0DA8 005A0C28 F084160C */  jal        LoadSlots__27CAEPoliceScannerAudioEntityFv
     /* 4A0DAC 005A0C2C 00000000 */   nop
     /* 4A0DB0 005A0C30 47000010 */  b          .L005A0D50
     /* 4A0DB4 005A0C34 00000000 */   nop

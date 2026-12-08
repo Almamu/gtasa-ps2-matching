@@ -81,7 +81,7 @@ glabel __nw__FUi
     /* 197C 001017FC 8C0F8293 */  lbu        $v0, %gp_rel(D_0066C17C)($gp)
     /* 1980 00101800 03004010 */  beqz       $v0, .L00101810
     /* 1984 00101804 00000000 */   nop
-    /* 1988 00101808 94110C0C */  jal        func_00304650
+    /* 1988 00101808 94110C0C */  jal        RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
     /* 198C 0010180C 00000000 */   nop
   .L00101810:
     /* 1990 00101810 8C00040C */  jal        func_00100230

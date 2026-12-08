@@ -14,7 +14,7 @@ glabel func_0044BB80
     /* 34BD04 0044BB84 1000BFFF */  sd         $ra, 0x10($sp)
     /* 34BD08 0044BB88 0000B07F */  sq         $s0, 0x0($sp)
     /* 34BD0C 0044BB8C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 34BD10 0044BB90 A4F20F0C */  jal        func_003FCA90
+    /* 34BD10 0044BB90 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34BD14 0044BB94 4C000424 */   addiu     $a0, $zero, 0x4C
     /* 34BD18 0044BB98 09004010 */  beqz       $v0, .L0044BBC0
     /* 34BD1C 0044BB9C 2D204000 */   daddu     $a0, $v0, $zero
@@ -24,7 +24,7 @@ glabel func_0044BB80
     /* 34BD2C 0044BBAC 20000726 */  addiu      $a3, $s0, 0x20
     /* 34BD30 0044BBB0 2C000826 */  addiu      $t0, $s0, 0x2C
     /* 34BD34 0044BBB4 01004230 */  andi       $v0, $v0, 0x1
-    /* 34BD38 0044BBB8 2822110C */  jal        func_004488A0
+    /* 34BD38 0044BBB8 2822110C */  jal        __ct__36CTaskComplexWalkRoundBuildingAttemptFiRC7CVectorRC7CVectorRC7CVectorb
     /* 34BD3C 0044BBBC 2B480200 */   sltu      $t1, $zero, $v0
   .L0044BBC0:
     /* 34BD40 0044BBC0 1000BFDF */  ld         $ra, 0x10($sp)

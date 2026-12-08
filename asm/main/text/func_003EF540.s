@@ -309,12 +309,12 @@ glabel func_003EF540
     /* 2EFAE8 003EF968 01006330 */  andi       $v1, $v1, 0x1
     /* 2EFAEC 003EF96C 24016014 */  bnez       $v1, .L003EFE00
     /* 2EFAF0 003EF970 10000424 */   addiu     $a0, $zero, 0x10
-    /* 2EFAF4 003EF974 A4F20F0C */  jal        func_003FCA90
+    /* 2EFAF4 003EF974 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2EFAF8 003EF978 00000000 */   nop
     /* 2EFAFC 003EF97C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2EFB00 003EF980 05008010 */  beqz       $a0, .L003EF998
     /* 2EFB04 003EF984 2D280000 */   daddu     $a1, $zero, $zero
-    /* 2EFB08 003EF988 7C0F130C */  jal        func_004C3DF0
+    /* 2EFB08 003EF988 7C0F130C */  jal        __ct__24CTaskComplexInAirAndLandFbb
     /* 2EFB0C 003EF98C 2D300000 */   daddu     $a2, $zero, $zero
     /* 2EFB10 003EF990 2D204000 */  daddu      $a0, $v0, $zero
     /* 2EFB14 003EF994 00000000 */  nop
@@ -322,7 +322,7 @@ glabel func_003EF540
     /* 2EFB18 003EF998 19010010 */  b          .L003EFE00
     /* 2EFB1C 003EF99C 240084AE */   sw        $a0, 0x24($s4)
   jlabel .L003EF9A0
-    /* 2EFB20 003EF9A0 A4F20F0C */  jal        func_003FCA90
+    /* 2EFB20 003EF9A0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2EFB24 003EF9A4 0C000424 */   addiu     $a0, $zero, 0xC
     /* 2EFB28 003EF9A8 2D204000 */  daddu      $a0, $v0, $zero
     /* 2EFB2C 003EF9AC 04008010 */  beqz       $a0, .L003EF9C0

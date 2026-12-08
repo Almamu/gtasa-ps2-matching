@@ -72,7 +72,7 @@ glabel func_002B8DD0
     /* 1B9018 002B8E98 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1B901C 002B8E9C 0A008016 */  bnez       $s4, .L002B8EC8
     /* 1B9020 002B8EA0 2D206002 */   daddu     $a0, $s3, $zero
-    /* 1B9024 002B8EA4 14F8090C */  jal        func_0027E050
+    /* 1B9024 002B8EA4 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1B9028 002B8EA8 00000000 */   nop
     /* 1B902C 002B8EAC 06006012 */  beqz       $s3, .L002B8EC8
     /* 1B9030 002B8EB0 00000000 */   nop

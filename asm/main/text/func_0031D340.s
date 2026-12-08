@@ -418,7 +418,7 @@ glabel func_0031D340
     /* 21DAA4 0031D924 80101000 */  sll        $v0, $s0, 2
     /* 21DAA8 0031D928 21105400 */  addu       $v0, $v0, $s4
     /* 21DAAC 0031D92C 8806458C */  lw         $a1, 0x688($v0)
-    /* 21DAB0 0031D930 38C5050C */  jal        func_001714E0
+    /* 21DAB0 0031D930 38C5050C */  jal        SetComponentVisibility__8CVehicleFP7RwFrameUi
     /* 21DAB4 0031D934 2D208002 */   daddu     $a0, $s4, $zero
   .L0031D938:
     /* 21DAB8 0031D938 02CB1846 */  mul.s      $f12, $f25, $f24

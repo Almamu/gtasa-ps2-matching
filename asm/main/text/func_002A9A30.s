@@ -40,7 +40,7 @@ glabel func_002A9A30
     /* 1A9C14 002A9A94 21104300 */  addu       $v0, $v0, $v1
     /* 1A9C18 002A9A98 0000428C */  lw         $v0, 0x0($v0)
     /* 1A9C1C 002A9A9C B804528C */  lw         $s2, 0x4B8($v0)
-    /* 1A9C20 002A9AA0 44630B0C */  jal        func_002D8D10
+    /* 1A9C20 002A9AA0 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 1A9C24 002A9AA4 08000424 */   addiu     $a0, $zero, 0x8
     /* 1A9C28 002A9AA8 440041C6 */  lwc1       $f1, 0x44($s2)
     /* 1A9C2C 002A9AAC 8900053C */  lui        $a1, %hi(D_0088B980)

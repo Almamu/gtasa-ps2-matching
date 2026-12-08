@@ -44,7 +44,7 @@ glabel func_004726A0
     /* 372898 00472718 B404238E */  lw         $v1, 0x4B4($s1)
     /* 37289C 0047271C 2D284000 */  daddu      $a1, $v0, $zero
     /* 3728A0 00472720 2D300002 */  daddu      $a2, $s0, $zero
-    /* 3728A4 00472724 8C7F110C */  jal        func_0045FE30
+    /* 3728A4 00472724 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3728A8 00472728 04006424 */   addiu     $a0, $v1, 0x4
     /* 3728AC 0047272C 0C000010 */  b          .L00472760
     /* 3728B0 00472730 01001064 */   daddiu    $s0, $zero, 0x1

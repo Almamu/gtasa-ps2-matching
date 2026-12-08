@@ -51,7 +51,7 @@ glabel ComputeResponseDamage__18CGroupEventHandlerFRC6CEventP9CPedGroupP4CPed
     /* 392FE8 00492E68 09004014 */  bnez       $v0, .L00492E90
     /* 392FEC 00492E6C 00000000 */   nop
     /* 392FF0 00492E70 B404048E */  lw         $a0, 0x4B4($s0)
-    /* 392FF4 00492E74 8C0A120C */  jal        func_00482A30
+    /* 392FF4 00492E74 8C0A120C */  jal        IsFriendlyWith__16CPedIntelligenceCFRC4CPed
     /* 392FF8 00492E78 2D284002 */   daddu     $a1, $s2, $zero
     /* 392FFC 00492E7C 04004014 */  bnez       $v0, .L00492E90
     /* 393000 00492E80 00000000 */   nop

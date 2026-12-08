@@ -25,11 +25,11 @@ glabel func_0041E100
     /* 31E2B0 0041E130 2D88E000 */   daddu     $s1, $a3, $zero
     /* 31E2B4 0041E134 62004010 */  beqz       $v0, .L0041E2C0
     /* 31E2B8 0041E138 00000000 */   nop
-    /* 31E2BC 0041E13C C0870E0C */  jal        func_003A1F00
+    /* 31E2BC 0041E13C C0870E0C */  jal        GetPedAttractorManager__Fv
     /* 31E2C0 0041E140 00000000 */   nop
     /* 31E2C4 0041E144 1400668E */  lw         $a2, 0x14($s3)
     /* 31E2C8 0041E148 2D204000 */  daddu      $a0, $v0, $zero
-    /* 31E2CC 0041E14C 54890E0C */  jal        func_003A2550
+    /* 31E2CC 0041E14C 54890E0C */  jal        DeRegisterPed__20CPedAttractorManagerFP4CPedP13CPedAttractor
     /* 31E2D0 0041E150 2D284002 */   daddu     $a1, $s2, $zero
     /* 31E2D4 0041E154 140060AE */  sw         $zero, 0x14($s3)
     /* 31E2D8 0041E158 56002012 */  beqz       $s1, .L0041E2B4

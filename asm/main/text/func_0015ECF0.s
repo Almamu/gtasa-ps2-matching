@@ -19,9 +19,9 @@ glabel func_0015ECF0
     /* 5EE88 0015ED08 2D80A000 */  daddu      $s0, $a1, $zero
     /* 5EE8C 0015ED0C CC9B050C */  jal        func_00166F30
     /* 5EE90 0015ED10 2D28C000 */   daddu     $a1, $a2, $zero
-    /* 5EE94 0015ED14 6600023C */  lui        $v0, %hi(D_0065B930)
+    /* 5EE94 0015ED14 6600023C */  lui        $v0, %hi(__vt__5CBoat)
     /* 5EE98 0015ED18 20064426 */  addiu      $a0, $s2, 0x620
-    /* 5EE9C 0015ED1C 30B94224 */  addiu      $v0, $v0, %lo(D_0065B930)
+    /* 5EE9C 0015ED1C 30B94224 */  addiu      $v0, $v0, %lo(__vt__5CBoat)
     /* 5EEA0 0015ED20 2D280000 */  daddu      $a1, $zero, $zero
     /* 5EEA4 0015ED24 000042AE */  sw         $v0, 0x0($s2)
     /* 5EEA8 0015ED28 9A39150C */  jal        memset

@@ -17,8 +17,8 @@ glabel func_0044CB20
     /* 34CCB0 0044CB30 2D888000 */  daddu      $s1, $a0, $zero
     /* 34CCB4 0044CB34 28002012 */  beqz       $s1, .L0044CBD8
     /* 34CCB8 0044CB38 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 34CCBC 0044CB3C 6600023C */  lui        $v0, %hi(D_00660F10)
-    /* 34CCC0 0044CB40 100F4224 */  addiu      $v0, $v0, %lo(D_00660F10)
+    /* 34CCBC 0044CB3C 6600023C */  lui        $v0, %hi(__vt__32CTaskComplexMedicTreatInjuredPed)
+    /* 34CCC0 0044CB40 100F4224 */  addiu      $v0, $v0, %lo(__vt__32CTaskComplexMedicTreatInjuredPed)
     /* 34CCC4 0044CB44 000022AE */  sw         $v0, 0x0($s1)
     /* 34CCC8 0044CB48 1800238E */  lw         $v1, 0x18($s1)
     /* 34CCCC 0044CB4C 08006010 */  beqz       $v1, .L0044CB70
@@ -50,13 +50,13 @@ glabel func_0044CB20
     /* 34CD2C 0044CBAC 00000000 */  nop
   .L0044CBB0:
     /* 34CD30 0044CBB0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 34CD34 0044CBB4 E0F20F0C */  jal        func_003FCB80
+    /* 34CD34 0044CBB4 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 34CD38 0044CBB8 2D280000 */   daddu     $a1, $zero, $zero
     /* 34CD3C 0044CBBC 3C141000 */  dsll32     $v0, $s0, 16
     /* 34CD40 0044CBC0 3F140200 */  dsra32     $v0, $v0, 16
     /* 34CD44 0044CBC4 04004018 */  blez       $v0, .L0044CBD8
     /* 34CD48 0044CBC8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34CD4C 0044CBCC A8F20F0C */  jal        func_003FCAA0
+    /* 34CD4C 0044CBCC A8F20F0C */  jal        __dl__5CTaskFPv
     /* 34CD50 0044CBD0 00000000 */   nop
     /* 34CD54 0044CBD4 00000000 */  nop
   .L0044CBD8:

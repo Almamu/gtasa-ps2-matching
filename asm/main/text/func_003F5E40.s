@@ -18,12 +18,12 @@ glabel func_003F5E40
     /* 2F5FD4 003F5E54 0000B07F */  sq         $s0, 0x0($sp)
     /* 2F5FD8 003F5E58 1000B18C */  lw         $s1, 0x10($a1)
     /* 2F5FDC 003F5E5C 0C00B090 */  lbu        $s0, 0xC($a1)
-    /* 2F5FE0 003F5E60 A4F20F0C */  jal        func_003FCA90
+    /* 2F5FE0 003F5E60 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F5FE4 003F5E64 10000424 */   addiu     $a0, $zero, 0x10
     /* 2F5FE8 003F5E68 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F5FEC 003F5E6C 04008010 */  beqz       $a0, .L003F5E80
     /* 2F5FF0 003F5E70 2D282002 */   daddu     $a1, $s1, $zero
-    /* 2F5FF4 003F5E74 D86A100C */  jal        func_0041AB60
+    /* 2F5FF4 003F5E74 D86A100C */  jal        __ct__15CTaskSimpleDeadFib
     /* 2F5FF8 003F5E78 2D300002 */   daddu     $a2, $s0, $zero
     /* 2F5FFC 003F5E7C 2D204000 */  daddu      $a0, $v0, $zero
   .L003F5E80:

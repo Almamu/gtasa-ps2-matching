@@ -49,7 +49,7 @@ glabel func_001A03D0
   .L001A0460:
     /* A05E0 001A0460 2D202002 */  daddu      $a0, $s1, $zero
     /* A05E4 001A0464 01000524 */  addiu      $a1, $zero, 0x1
-    /* A05E8 001A0468 F87D060C */  jal        func_0019F7E0
+    /* A05E8 001A0468 F87D060C */  jal        SetPedState__4CPedF9ePedState
     /* A05EC 001A046C 5C0720AE */   sw        $zero, 0x75C($s1)
     /* A05F0 001A0470 6000043C */  lui        $a0, %hi(D_005F8F80)
     /* A05F4 001A0474 741E040C */  jal        GetAnimationBlockIndex__12CAnimManagerFPCc
@@ -82,7 +82,7 @@ glabel func_001A03D0
     /* A0660 001A04E0 3800428C */  lw         $v0, 0x38($v0)
     /* A0664 001A04E4 18104470 */  mult1      $v0, $v0, $a0
     /* A0668 001A04E8 21106200 */  addu       $v0, $v1, $v0
-    /* A066C 001A04EC 8039120C */  jal        func_0048E600
+    /* A066C 001A04EC 8039120C */  jal        SetLeader__19CPedGroupMembershipFP4CPed
     /* A0670 001A04F0 08004424 */   addiu     $a0, $v0, 0x8
     /* A0674 001A04F4 B804248E */  lw         $a0, 0x4B8($s1)
     /* A0678 001A04F8 8500023C */  lui        $v0, %hi(ms_groups__10CPedGroups)
@@ -113,7 +113,7 @@ glabel func_001A03D0
     /* A06DC 001A055C 3500C590 */  lbu        $a1, 0x35($a2)
     /* A06E0 001A0560 2410A200 */  and        $v0, $a1, $v0
     /* A06E4 001A0564 25104300 */  or         $v0, $v0, $v1
-    /* A06E8 001A0568 44630B0C */  jal        func_002D8D10
+    /* A06E8 001A0568 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* A06EC 001A056C 3500C2A0 */   sb        $v0, 0x35($a2)
     /* A06F0 001A0570 840520E6 */  swc1       $f0, 0x584($s1)
     /* A06F4 001A0574 0F000224 */  addiu      $v0, $zero, 0xF
@@ -121,7 +121,7 @@ glabel func_001A03D0
     /* A06FC 001A057C A4022426 */  addiu      $a0, $s1, 0x2A4
     /* A0700 001A0580 6D0722A2 */  sb         $v0, 0x76D($s1)
     /* A0704 001A0584 2D282002 */  daddu      $a1, $s1, $zero
-    /* A0708 001A0588 6885150C */  jal        func_005615A0
+    /* A0708 001A0588 6885150C */  jal        Initialise__23CAEPedSpeechAudioEntityFP7CEntity
     /* A070C 001A058C 6E0722A2 */   sb        $v0, 0x76E($s1)
     /* A0710 001A0590 B404258E */  lw         $a1, 0x4B4($s1)
     /* A0714 001A0594 F041043C */  lui        $a0, (0x41F00000 >> 16)

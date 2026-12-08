@@ -538,7 +538,7 @@ glabel func_0014D7F0
     /* 4E130 0014DFB0 6804248E */  lw         $a0, 0x468($s1)
     /* 4E134 0014DFB4 04008010 */  beqz       $a0, .L0014DFC8
     /* 4E138 0014DFB8 2D980000 */   daddu     $s3, $zero, $zero
-    /* 4E13C 0014DFBC E082060C */  jal        func_001A0B80
+    /* 4E13C 0014DFBC E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 4E140 0014DFC0 00000000 */   nop
     /* 4E144 0014DFC4 2D984000 */  daddu      $s3, $v0, $zero
   .L0014DFC8:
@@ -728,7 +728,7 @@ glabel func_0014D7F0
     /* 4E3F0 0014E270 05000010 */  b          .L0014E288
     /* 4E3F4 0014E274 00000000 */   nop
   .L0014E278:
-    /* 4E3F8 0014E278 44630B0C */  jal        func_002D8D10
+    /* 4E3F8 0014E278 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 4E3FC 0014E27C 0E000424 */   addiu     $a0, $zero, 0xE
     /* 4E400 0014E280 42AD0046 */  mul.s      $f21, $f21, $f0
     /* 4E404 0014E284 00000000 */  nop
@@ -829,7 +829,7 @@ glabel func_0014D7F0
     /* 4E574 0014E3F4 02180046 */  mul.s      $f0, $f3, $f0
     /* 4E578 0014E3F8 3801A2E7 */  swc1       $f2, 0x138($sp)
     /* 4E57C 0014E3FC 3401A1E7 */  swc1       $f1, 0x134($sp)
-    /* 4E580 0014E400 D031090C */  jal        func_0024C740
+    /* 4E580 0014E400 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 4E584 0014E404 3001A0E7 */   swc1      $f0, 0x130($sp)
     /* 4E588 0014E408 55000010 */  b          .L0014E560
     /* 4E58C 0014E40C 00000000 */   nop
@@ -918,7 +918,7 @@ glabel func_0014D7F0
     /* 4E6CC 0014E54C 02180046 */  mul.s      $f0, $f3, $f0
     /* 4E6D0 0014E550 1801A2E7 */  swc1       $f2, 0x118($sp)
     /* 4E6D4 0014E554 1401A1E7 */  swc1       $f1, 0x114($sp)
-    /* 4E6D8 0014E558 D031090C */  jal        func_0024C740
+    /* 4E6D8 0014E558 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 4E6DC 0014E55C 1001A0E7 */   swc1      $f0, 0x110($sp)
   .L0014E560:
     /* 4E6E0 0014E560 3828090C */  jal        func_0024A0E0
@@ -1006,7 +1006,7 @@ glabel func_0014D7F0
     /* 4E820 0014E6A0 02180046 */  mul.s      $f0, $f3, $f0
     /* 4E824 0014E6A4 F800A2E7 */  swc1       $f2, 0xF8($sp)
     /* 4E828 0014E6A8 F400A1E7 */  swc1       $f1, 0xF4($sp)
-    /* 4E82C 0014E6AC D031090C */  jal        func_0024C740
+    /* 4E82C 0014E6AC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 4E830 0014E6B0 F000A0E7 */   swc1      $f0, 0xF0($sp)
     /* 4E834 0014E6B4 00000000 */  nop
   .L0014E6B8:
@@ -1394,21 +1394,21 @@ glabel func_0014D7F0
     /* 4EDD4 0014EC54 00000000 */   nop
     /* 4EDD8 0014EC58 B404828C */  lw         $v0, 0x4B4($a0)
     /* 4EDDC 0014EC5C 37030524 */  addiu      $a1, $zero, 0x337
-    /* 4EDE0 0014EC60 0C7F110C */  jal        func_0045FC30
+    /* 4EDE0 0014EC60 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 4EDE4 0014EC64 04004424 */   addiu     $a0, $v0, 0x4
     /* 4EDE8 0014EC68 0F004014 */  bnez       $v0, .L0014ECA8
     /* 4EDEC 0014EC6C 00000000 */   nop
     /* 4EDF0 0014EC70 6804228E */  lw         $v0, 0x468($s1)
     /* 4EDF4 0014EC74 39030524 */  addiu      $a1, $zero, 0x339
     /* 4EDF8 0014EC78 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 4EDFC 0014EC7C 0C7F110C */  jal        func_0045FC30
+    /* 4EDFC 0014EC7C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 4EE00 0014EC80 04004424 */   addiu     $a0, $v0, 0x4
     /* 4EE04 0014EC84 08004014 */  bnez       $v0, .L0014ECA8
     /* 4EE08 0014EC88 00000000 */   nop
     /* 4EE0C 0014EC8C 6804228E */  lw         $v0, 0x468($s1)
     /* 4EE10 0014EC90 29030524 */  addiu      $a1, $zero, 0x329
     /* 4EE14 0014EC94 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 4EE18 0014EC98 0C7F110C */  jal        func_0045FC30
+    /* 4EE18 0014EC98 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 4EE1C 0014EC9C 04004424 */   addiu     $a0, $v0, 0x4
     /* 4EE20 0014ECA0 0B004010 */  beqz       $v0, .L0014ECD0
     /* 4EE24 0014ECA4 00000000 */   nop

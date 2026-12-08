@@ -11,7 +11,7 @@ nonmatching func_00477440, 0xC
 
 glabel func_00477440
     /* 3775C0 00477440 2D30A000 */  daddu      $a2, $a1, $zero
-    /* 3775C4 00477444 54DD1108 */  j          func_00477550
+    /* 3775C4 00477444 54DD1108 */  j          CreateSubTask__29CTaskComplexReactToGunAimedAtFiP4CPed
     /* 3775C8 00477448 CA000524 */   addiu     $a1, $zero, 0xCA
 endlabel func_00477440
     /* 3775CC 0047744C 00000000 */  nop

@@ -60,7 +60,7 @@ glabel func_001BCF90
     /* BD1C8 001BD048 2D204002 */  daddu      $a0, $s2, $zero
     /* BD1CC 001BD04C FFFF0524 */  addiu      $a1, $zero, -0x1
     /* BD1D0 001BD050 2D300000 */  daddu      $a2, $zero, $zero
-    /* BD1D4 001BD054 F8AD050C */  jal        func_0016B7E0
+    /* BD1D4 001BD054 F8AD050C */  jal        SetUpDriver__8CVehicleFibb
     /* BD1D8 001BD058 2D380000 */   daddu     $a3, $zero, $zero
     /* BD1DC 001BD05C 2D884000 */  daddu      $s1, $v0, $zero
     /* BD1E0 001BD060 4C90090C */  jal        FindPlayerPed__Fi
@@ -80,7 +80,7 @@ glabel func_001BCF90
     /* BD210 001BD090 2D280000 */  daddu      $a1, $zero, $zero
     /* BD214 001BD094 FFFF0624 */  addiu      $a2, $zero, -0x1
     /* BD218 001BD098 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD21C 001BD09C 10AE050C */  jal        func_0016B840
+    /* BD21C 001BD09C 10AE050C */  jal        SetupPassenger__8CVehicleFiibb
     /* BD220 001BD0A0 2D400000 */   daddu     $t0, $zero, $zero
     /* BD224 001BD0A4 2D804000 */  daddu      $s0, $v0, $zero
     /* BD228 001BD0A8 4C90090C */  jal        FindPlayerPed__Fi
@@ -118,7 +118,7 @@ glabel func_001BCF90
     /* BD2A0 001BD120 07000045 */  bc1f       .L001BD140
     /* BD2A4 001BD124 2D202002 */   daddu     $a0, $s1, $zero
     /* BD2A8 001BD128 19000524 */  addiu      $a1, $zero, 0x19
-    /* BD2AC 001BD12C B863060C */  jal        func_00198EE0
+    /* BD2AC 001BD12C B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* BD2B0 001BD130 E8030624 */   addiu     $a2, $zero, 0x3E8
     /* BD2B4 001BD134 1A000010 */  b          .L001BD1A0
     /* BD2B8 001BD138 00000000 */   nop
@@ -145,7 +145,7 @@ glabel func_001BCF90
     /* BD308 001BD188 05000045 */  bc1f       .L001BD1A0
     /* BD30C 001BD18C 2D200002 */   daddu     $a0, $s0, $zero
     /* BD310 001BD190 19000524 */  addiu      $a1, $zero, 0x19
-    /* BD314 001BD194 B863060C */  jal        func_00198EE0
+    /* BD314 001BD194 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* BD318 001BD198 E8030624 */   addiu     $a2, $zero, 0x3E8
     /* BD31C 001BD19C 00000000 */  nop
   .L001BD1A0:
@@ -153,7 +153,7 @@ glabel func_001BCF90
     /* BD324 001BD1A4 01000524 */  addiu      $a1, $zero, 0x1
     /* BD328 001BD1A8 3007120C */  jal        func_00481CC0
     /* BD32C 001BD1AC 2D30A000 */   daddu     $a2, $a1, $zero
-    /* BD330 001BD1B0 A4F20F0C */  jal        func_003FCA90
+    /* BD330 001BD1B0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* BD334 001BD1B4 34000424 */   addiu     $a0, $zero, 0x34
     /* BD338 001BD1B8 2D984000 */  daddu      $s3, $v0, $zero
     /* BD33C 001BD1BC 0A006012 */  beqz       $s3, .L001BD1E8
@@ -164,7 +164,7 @@ glabel func_001BCF90
     /* BD350 001BD1D0 2D284002 */  daddu      $a1, $s2, $zero
     /* BD354 001BD1D4 2D300002 */  daddu      $a2, $s0, $zero
     /* BD358 001BD1D8 2D384000 */  daddu      $a3, $v0, $zero
-    /* BD35C 001BD1DC C0C0110C */  jal        func_00470300
+    /* BD35C 001BD1DC C0C0110C */  jal        __ct__20CTaskComplexCopInCarFP8CVehicleP4CPedP4CPedb
     /* BD360 001BD1E0 01000824 */   addiu     $t0, $zero, 0x1
     /* BD364 001BD1E4 2D984000 */  daddu      $s3, $v0, $zero
   .L001BD1E8:
@@ -178,7 +178,7 @@ glabel func_001BCF90
     /* BD384 001BD204 01000524 */  addiu      $a1, $zero, 0x1
     /* BD388 001BD208 3007120C */  jal        func_00481CC0
     /* BD38C 001BD20C 2D30A000 */   daddu     $a2, $a1, $zero
-    /* BD390 001BD210 A4F20F0C */  jal        func_003FCA90
+    /* BD390 001BD210 A4F20F0C */  jal        __nw__5CTaskFUi
     /* BD394 001BD214 34000424 */   addiu     $a0, $zero, 0x34
     /* BD398 001BD218 2D984000 */  daddu      $s3, $v0, $zero
     /* BD39C 001BD21C 0A006012 */  beqz       $s3, .L001BD248
@@ -189,7 +189,7 @@ glabel func_001BCF90
     /* BD3B0 001BD230 2D284002 */  daddu      $a1, $s2, $zero
     /* BD3B4 001BD234 2D302002 */  daddu      $a2, $s1, $zero
     /* BD3B8 001BD238 2D384000 */  daddu      $a3, $v0, $zero
-    /* BD3BC 001BD23C C0C0110C */  jal        func_00470300
+    /* BD3BC 001BD23C C0C0110C */  jal        __ct__20CTaskComplexCopInCarFP8CVehicleP4CPedP4CPedb
     /* BD3C0 001BD240 2D400000 */   daddu     $t0, $zero, $zero
     /* BD3C4 001BD244 2D984000 */  daddu      $s3, $v0, $zero
   .L001BD248:
@@ -229,7 +229,7 @@ glabel func_001BCF90
     /* BD444 001BD2C4 2D280000 */  daddu      $a1, $zero, $zero
     /* BD448 001BD2C8 FFFF0624 */  addiu      $a2, $zero, -0x1
     /* BD44C 001BD2CC 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD450 001BD2D0 10AE050C */  jal        func_0016B840
+    /* BD450 001BD2D0 10AE050C */  jal        SetupPassenger__8CVehicleFiibb
     /* BD454 001BD2D4 2D400000 */   daddu     $t0, $zero, $zero
     /* BD458 001BD2D8 6B000010 */  b          .L001BD488
     /* BD45C 001BD2DC 00000000 */   nop
@@ -237,7 +237,7 @@ glabel func_001BCF90
     /* BD460 001BD2E0 2D204002 */  daddu      $a0, $s2, $zero
     /* BD464 001BD2E4 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* BD468 001BD2E8 2D300000 */  daddu      $a2, $zero, $zero
-    /* BD46C 001BD2EC F8AD050C */  jal        func_0016B7E0
+    /* BD46C 001BD2EC F8AD050C */  jal        SetUpDriver__8CVehicleFibb
     /* BD470 001BD2F0 2D380000 */   daddu     $a3, $zero, $zero
     /* BD474 001BD2F4 64000010 */  b          .L001BD488
     /* BD478 001BD2F8 00000000 */   nop
@@ -246,25 +246,25 @@ glabel func_001BCF90
     /* BD480 001BD300 2D204002 */  daddu      $a0, $s2, $zero
     /* BD484 001BD304 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* BD488 001BD308 2D300000 */  daddu      $a2, $zero, $zero
-    /* BD48C 001BD30C F8AD050C */  jal        func_0016B7E0
+    /* BD48C 001BD30C F8AD050C */  jal        SetUpDriver__8CVehicleFibb
     /* BD490 001BD310 2D380000 */   daddu     $a3, $zero, $zero
     /* BD494 001BD314 2D204002 */  daddu      $a0, $s2, $zero
     /* BD498 001BD318 2D280000 */  daddu      $a1, $zero, $zero
     /* BD49C 001BD31C FFFF0624 */  addiu      $a2, $zero, -0x1
     /* BD4A0 001BD320 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD4A4 001BD324 10AE050C */  jal        func_0016B840
+    /* BD4A4 001BD324 10AE050C */  jal        SetupPassenger__8CVehicleFiibb
     /* BD4A8 001BD328 2D400000 */   daddu     $t0, $zero, $zero
     /* BD4AC 001BD32C 2D204002 */  daddu      $a0, $s2, $zero
     /* BD4B0 001BD330 01000524 */  addiu      $a1, $zero, 0x1
     /* BD4B4 001BD334 FFFF0624 */  addiu      $a2, $zero, -0x1
     /* BD4B8 001BD338 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD4BC 001BD33C 10AE050C */  jal        func_0016B840
+    /* BD4BC 001BD33C 10AE050C */  jal        SetupPassenger__8CVehicleFiibb
     /* BD4C0 001BD340 2D400000 */   daddu     $t0, $zero, $zero
     /* BD4C4 001BD344 2D204002 */  daddu      $a0, $s2, $zero
     /* BD4C8 001BD348 02000524 */  addiu      $a1, $zero, 0x2
     /* BD4CC 001BD34C FFFF0624 */  addiu      $a2, $zero, -0x1
     /* BD4D0 001BD350 2D380000 */  daddu      $a3, $zero, $zero
-    /* BD4D4 001BD354 10AE050C */  jal        func_0016B840
+    /* BD4D4 001BD354 10AE050C */  jal        SetupPassenger__8CVehicleFiibb
     /* BD4D8 001BD358 2D400000 */   daddu     $t0, $zero, $zero
     /* BD4DC 001BD35C 4A000010 */  b          .L001BD488
     /* BD4E0 001BD360 00000000 */   nop
@@ -286,7 +286,7 @@ glabel func_001BCF90
     /* BD514 001BD394 2D204002 */   daddu     $a0, $s2, $zero
     /* BD518 001BD398 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* BD51C 001BD39C 2D300000 */  daddu      $a2, $zero, $zero
-    /* BD520 001BD3A0 F8AD050C */  jal        func_0016B7E0
+    /* BD520 001BD3A0 F8AD050C */  jal        SetUpDriver__8CVehicleFibb
     /* BD524 001BD3A4 2D380000 */   daddu     $a3, $zero, $zero
     /* BD528 001BD3A8 2D804000 */  daddu      $s0, $v0, $zero
     /* BD52C 001BD3AC 5000A427 */  addiu      $a0, $sp, 0x50
@@ -309,7 +309,7 @@ glabel func_001BCF90
     /* BD570 001BD3F0 16000824 */  addiu      $t0, $zero, 0x16
     /* BD574 001BD3F4 DB0F4234 */  ori        $v0, $v0, (0x40C90FDB & 0xFFFF)
     /* BD578 001BD3F8 00608244 */  mtc1       $v0, $f12
-    /* BD57C 001BD3FC 3075060C */  jal        func_0019D4C0
+    /* BD57C 001BD3FC 3075060C */  jal        AttachPedToEntity__4CPedFP7CEntity7CVectorUsf11eWeaponType
     /* BD580 001BD400 7000A0AF */   sw        $zero, 0x70($sp)
     /* BD584 001BD404 A6040592 */  lbu        $a1, 0x4A6($s0)
     /* BD588 001BD408 DFFF0224 */  addiu      $v0, $zero, -0x21
@@ -317,7 +317,7 @@ glabel func_001BCF90
     /* BD590 001BD410 10000424 */  addiu      $a0, $zero, 0x10
     /* BD594 001BD414 2410A200 */  and        $v0, $a1, $v0
     /* BD598 001BD418 25104300 */  or         $v0, $v0, $v1
-    /* BD59C 001BD41C A4F20F0C */  jal        func_003FCA90
+    /* BD59C 001BD41C A4F20F0C */  jal        __nw__5CTaskFUi
     /* BD5A0 001BD420 A60402A2 */   sb        $v0, 0x4A6($s0)
     /* BD5A4 001BD424 2D884000 */  daddu      $s1, $v0, $zero
     /* BD5A8 001BD428 07002012 */  beqz       $s1, .L001BD448
@@ -343,7 +343,7 @@ glabel func_001BCF90
     /* BD5F0 001BD470 2D204002 */  daddu      $a0, $s2, $zero
     /* BD5F4 001BD474 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* BD5F8 001BD478 2D300000 */  daddu      $a2, $zero, $zero
-    /* BD5FC 001BD47C F8AD050C */  jal        func_0016B7E0
+    /* BD5FC 001BD47C F8AD050C */  jal        SetUpDriver__8CVehicleFibb
     /* BD600 001BD480 2D380000 */   daddu     $a3, $zero, $zero
     /* BD604 001BD484 00000000 */  nop
   .L001BD488:

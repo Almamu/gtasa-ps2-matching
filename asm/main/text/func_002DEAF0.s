@@ -290,7 +290,7 @@ glabel func_002DEAF0
     /* 1DF088 002DEF08 0D004228 */  slti       $v0, $v0, 0xD
     /* 1DF08C 002DEF0C 08FF4014 */  bnez       $v0, .L002DEB30
     /* 1DF090 002DEF10 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1DF094 002DEF14 FC65060C */  jal        func_001997F0
+    /* 1DF094 002DEF14 FC65060C */  jal        ClearWeapons__4CPedFv
     /* 1DF098 002DEF18 00000000 */   nop
     /* 1DF09C 002DEF1C 00000000 */  nop
   .L002DEF20:

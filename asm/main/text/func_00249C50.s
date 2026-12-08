@@ -32,7 +32,7 @@ glabel func_00249C50
   .L00249C98:
     /* 149E18 00249C98 1D002012 */  beqz       $s1, .L00249D10
     /* 149E1C 00249C9C 2D800000 */   daddu     $s0, $zero, $zero
-    /* 149E20 00249CA0 2C05120C */  jal        func_004814B0
+    /* 149E20 00249CA0 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 149E24 00249CA4 B404248E */   lw        $a0, 0x4B4($s1)
     /* 149E28 00249CA8 03004010 */  beqz       $v0, .L00249CB8
     /* 149E2C 00249CAC 00000000 */   nop

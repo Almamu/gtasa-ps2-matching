@@ -16,12 +16,12 @@ glabel func_001FFCD0
     /* FFE5C 001FFCDC 1000B17F */  sq         $s1, 0x10($sp)
     /* FFE60 001FFCE0 2D908000 */  daddu      $s2, $a0, $zero
     /* FFE64 001FFCE4 2D88A000 */  daddu      $s1, $a1, $zero
-    /* FFE68 001FFCE8 E8A2050C */  jal        func_00168BA0
+    /* FFE68 001FFCE8 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* FFE6C 001FFCEC 0000B07F */   sq        $s0, 0x0($sp)
     /* FFE70 001FFCF0 03000324 */  addiu      $v1, $zero, 0x3
     /* FFE74 001FFCF4 06004310 */  beq        $v0, $v1, .L001FFD10
     /* FFE78 001FFCF8 2D204002 */   daddu     $a0, $s2, $zero
-    /* FFE7C 001FFCFC E8A2050C */  jal        func_00168BA0
+    /* FFE7C 001FFCFC E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* FFE80 001FFD00 00000000 */   nop
     /* FFE84 001FFD04 05000324 */  addiu      $v1, $zero, 0x5
     /* FFE88 001FFD08 03004314 */  bne        $v0, $v1, .L001FFD18

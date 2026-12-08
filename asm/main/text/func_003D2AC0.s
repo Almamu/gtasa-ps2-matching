@@ -24,8 +24,8 @@ glabel func_003D2AC0
     /* 2D2C6C 003D2AEC 3C4E0F0C */  jal        func_003D38F0
     /* 2D2C70 003D2AF0 000022AE */   sw        $v0, 0x0($s1)
     /* 2D2C74 003D2AF4 04002012 */  beqz       $s1, .L003D2B08
-    /* 2D2C78 003D2AF8 6600023C */   lui       $v0, %hi(D_0065D340)
-    /* 2D2C7C 003D2AFC 40D34224 */  addiu      $v0, $v0, %lo(D_0065D340)
+    /* 2D2C78 003D2AF8 6600023C */   lui       $v0, %hi(__vt__8FxInfo_c)
+    /* 2D2C7C 003D2AFC 40D34224 */  addiu      $v0, $v0, %lo(__vt__8FxInfo_c)
     /* 2D2C80 003D2B00 000022AE */  sw         $v0, 0x0($s1)
     /* 2D2C84 003D2B04 00000000 */  nop
   .L003D2B08:

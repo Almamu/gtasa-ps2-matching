@@ -17,17 +17,17 @@ glabel func_0044F0B0
     /* 34F240 0044F0C0 2D908000 */  daddu      $s2, $a0, $zero
     /* 34F244 0044F0C4 1000B17F */  sq         $s1, 0x10($sp)
     /* 34F248 0044F0C8 1C000424 */  addiu      $a0, $zero, 0x1C
-    /* 34F24C 0044F0CC A4F20F0C */  jal        func_003FCA90
+    /* 34F24C 0044F0CC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34F250 0044F0D0 0000B07F */   sq        $s0, 0x0($sp)
     /* 34F254 0044F0D4 18004010 */  beqz       $v0, .L0044F138
     /* 34F258 0044F0D8 2D984000 */   daddu     $s3, $v0, $zero
     /* 34F25C 0044F0DC 10005092 */  lbu        $s0, 0x10($s2)
     /* 34F260 0044F0E0 1400518E */  lw         $s1, 0x14($s2)
     /* 34F264 0044F0E4 0C00528E */  lw         $s2, 0xC($s2)
-    /* 34F268 0044F0E8 D4F20F0C */  jal        func_003FCB50
+    /* 34F268 0044F0E8 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 34F26C 0044F0EC 2D206002 */   daddu     $a0, $s3, $zero
-    /* 34F270 0044F0F0 6600023C */  lui        $v0, %hi(D_00660E80)
-    /* 34F274 0044F0F4 800E4224 */  addiu      $v0, $v0, %lo(D_00660E80)
+    /* 34F270 0044F0F0 6600023C */  lui        $v0, %hi(__vt__26CTaskComplexDriveFireTruck)
+    /* 34F274 0044F0F4 800E4224 */  addiu      $v0, $v0, %lo(__vt__26CTaskComplexDriveFireTruck)
     /* 34F278 0044F0F8 000062AE */  sw         $v0, 0x0($s3)
     /* 34F27C 0044F0FC 0C0072AE */  sw         $s2, 0xC($s3)
     /* 34F280 0044F100 100070A2 */  sb         $s0, 0x10($s3)

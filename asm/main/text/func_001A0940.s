@@ -29,7 +29,7 @@ glabel func_001A0940
     /* A0B00 001A0980 40000592 */  lbu        $a1, 0x40($s0)
     /* A0B04 001A0984 2410A200 */  and        $v0, $a1, $v0
     /* A0B08 001A0988 25104300 */  or         $v0, $v0, $v1
-    /* A0B0C 001A098C 544C060C */  jal        func_00193150
+    /* A0B0C 001A098C 544C060C */  jal        ClearAimFlag__4CPedFv
     /* A0B10 001A0990 400002A2 */   sb        $v0, 0x40($s0)
     /* A0B14 001A0994 104C060C */  jal        func_00193040
     /* A0B18 001A0998 2D200002 */   daddu     $a0, $s0, $zero
@@ -46,10 +46,10 @@ glabel func_001A0940
     /* A0B44 001A09C4 00000000 */   nop
   .L001A09C8:
     /* A0B48 001A09C8 2D200002 */  daddu      $a0, $s0, $zero
-    /* A0B4C 001A09CC F87D060C */  jal        func_0019F7E0
+    /* A0B4C 001A09CC F87D060C */  jal        SetPedState__4CPedF9ePedState
     /* A0B50 001A09D0 01000524 */   addiu     $a1, $zero, 0x1
     /* A0B54 001A09D4 2D200002 */  daddu      $a0, $s0, $zero
-    /* A0B58 001A09D8 744A060C */  jal        func_001929D0
+    /* A0B58 001A09D8 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* A0B5C 001A09DC 01000524 */   addiu     $a1, $zero, 0x1
     /* A0B60 001A09E0 6C0500AE */  sw         $zero, 0x56C($s0)
     /* A0B64 001A09E4 01000230 */  andi       $v0, $zero, 0x1
@@ -80,11 +80,11 @@ glabel func_001A0940
     /* A0BC8 001A0A48 B404048E */   lw        $a0, 0x4B4($s0)
     /* A0BCC 001A0A4C F408040C */  jal        func_001023D0
     /* A0BD0 001A0A50 1800048E */   lw        $a0, 0x18($s0)
-    /* A0BD4 001A0A54 A4F20F0C */  jal        func_003FCA90
+    /* A0BD4 001A0A54 A4F20F0C */  jal        __nw__5CTaskFUi
     /* A0BD8 001A0A58 1C000424 */   addiu     $a0, $zero, 0x1C
     /* A0BDC 001A0A5C 04004010 */  beqz       $v0, .L001A0A70
     /* A0BE0 001A0A60 2D284000 */   daddu     $a1, $v0, $zero
-    /* A0BE4 001A0A64 3C8E110C */  jal        func_004638F0
+    /* A0BE4 001A0A64 3C8E110C */  jal        __ct__23CTaskSimplePlayerOnFootFv
     /* A0BE8 001A0A68 2D204000 */   daddu     $a0, $v0, $zero
     /* A0BEC 001A0A6C 2D284000 */  daddu      $a1, $v0, $zero
   .L001A0A70:
@@ -130,7 +130,7 @@ glabel func_001A0940
   .L001A0B08:
     /* A0C88 001A0B08 FC0000AE */  sw         $zero, 0xFC($s0)
     /* A0C8C 001A0B0C 20000424 */  addiu      $a0, $zero, 0x20
-    /* A0C90 001A0B10 A4F20F0C */  jal        func_003FCA90
+    /* A0C90 001A0B10 A4F20F0C */  jal        __nw__5CTaskFUi
     /* A0C94 001A0B14 C40700AE */   sw        $zero, 0x7C4($s0)
     /* A0C98 001A0B18 04004010 */  beqz       $v0, .L001A0B2C
     /* A0C9C 001A0B1C 2D284000 */   daddu     $a1, $v0, $zero
@@ -140,12 +140,12 @@ glabel func_001A0940
   .L001A0B2C:
     /* A0CAC 001A0B2C 03000624 */  addiu      $a2, $zero, 0x3
     /* A0CB0 001A0B30 B404028E */  lw         $v0, 0x4B4($s0)
-    /* A0CB4 001A0B34 8C7F110C */  jal        func_0045FE30
+    /* A0CB4 001A0B34 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* A0CB8 001A0B38 04004424 */   addiu     $a0, $v0, 0x4
     /* A0CBC 001A0B3C 01000524 */  addiu      $a1, $zero, 0x1
     /* A0CC0 001A0B40 2D200002 */  daddu      $a0, $s0, $zero
     /* A0CC4 001A0B44 2D300000 */  daddu      $a2, $zero, $zero
-    /* A0CC8 001A0B48 DC9C060C */  jal        func_001A7370
+    /* A0CC8 001A0B48 DC9C060C */  jal        TellGroupToStartFollowingPlayer__10CPlayerPedFbbb
     /* A0CCC 001A0B4C 2D38A000 */   daddu     $a3, $a1, $zero
     /* A0CD0 001A0B50 B804048E */  lw         $a0, 0x4B8($s0)
     /* A0CD4 001A0B54 03008010 */  beqz       $a0, .L001A0B64

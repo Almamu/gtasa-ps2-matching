@@ -14,7 +14,7 @@ glabel func_004CE080
     /* 3CE204 004CE084 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3CE208 004CE088 0000B07F */  sq         $s0, 0x0($sp)
     /* 3CE20C 004CE08C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3CE210 004CE090 A4F20F0C */  jal        func_003FCA90
+    /* 3CE210 004CE090 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3CE214 004CE094 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 3CE218 004CE098 0D004010 */  beqz       $v0, .L004CE0D0
     /* 3CE21C 004CE09C 00000000 */   nop
@@ -27,7 +27,7 @@ glabel func_004CE080
     /* 3CE238 004CE0B8 2B300200 */  sltu       $a2, $zero, $v0
     /* 3CE23C 004CE0BC 7C170700 */  dsll32     $v0, $a3, 29
     /* 3CE240 004CE0C0 FE170200 */  dsrl32     $v0, $v0, 31
-    /* 3CE244 004CE0C4 8411130C */  jal        func_004C4610
+    /* 3CE244 004CE0C4 8411130C */  jal        __ct__16CTaskSimpleInAirFbbb
     /* 3CE248 004CE0C8 2B380200 */   sltu      $a3, $zero, $v0
     /* 3CE24C 004CE0CC 00000000 */  nop
   .L004CE0D0:

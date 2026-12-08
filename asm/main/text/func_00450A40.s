@@ -40,12 +40,12 @@ glabel func_00450A40
     /* 350C28 00450AA8 2D200002 */   daddu     $a0, $s0, $zero
     /* 350C2C 00450AAC 2D200002 */  daddu      $a0, $s0, $zero
     /* 350C30 00450AB0 2D304002 */  daddu      $a2, $s2, $zero
-    /* 350C34 00450AB4 1443110C */  jal        func_00450C50
+    /* 350C34 00450AB4 1443110C */  jal        CreateSubTask__34CTaskComplexGoToPointAndStandStillCFiP4CPed
     /* 350C38 00450AB8 16050524 */   addiu     $a1, $zero, 0x516
     /* 350C3C 00450ABC 1A000010 */  b          .L00450B28
     /* 350C40 00450AC0 2D884000 */   daddu     $s1, $v0, $zero
   .L00450AC4:
-    /* 350C44 00450AC4 1443110C */  jal        func_00450C50
+    /* 350C44 00450AC4 1443110C */  jal        CreateSubTask__34CTaskComplexGoToPointAndStandStillCFiP4CPed
     /* 350C48 00450AC8 2D304002 */   daddu     $a2, $s2, $zero
     /* 350C4C 00450ACC 16000010 */  b          .L00450B28
     /* 350C50 00450AD0 2D884000 */   daddu     $s1, $v0, $zero
@@ -63,13 +63,13 @@ glabel func_00450A40
     /* 350C7C 00450AFC 2B180300 */  sltu       $v1, $zero, $v1
     /* 350C80 00450B00 00190300 */  sll        $v1, $v1, 4
     /* 350C84 00450B04 25104300 */  or         $v0, $v0, $v1
-    /* 350C88 00450B08 1443110C */  jal        func_00450C50
+    /* 350C88 00450B08 1443110C */  jal        CreateSubTask__34CTaskComplexGoToPointAndStandStillCFiP4CPed
     /* 350C8C 00450B0C 240002A2 */   sb        $v0, 0x24($s0)
     /* 350C90 00450B10 05000010 */  b          .L00450B28
     /* 350C94 00450B14 2D884000 */   daddu     $s1, $v0, $zero
   .L00450B18:
     /* 350C98 00450B18 2D304002 */  daddu      $a2, $s2, $zero
-    /* 350C9C 00450B1C 1443110C */  jal        func_00450C50
+    /* 350C9C 00450B1C 1443110C */  jal        CreateSubTask__34CTaskComplexGoToPointAndStandStillCFiP4CPed
     /* 350CA0 00450B20 16050524 */   addiu     $a1, $zero, 0x516
     /* 350CA4 00450B24 2D884000 */  daddu      $s1, $v0, $zero
   .L00450B28:

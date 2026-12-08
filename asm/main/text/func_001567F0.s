@@ -65,12 +65,12 @@ glabel func_001567F0
   .L001568A8:
     /* 56A28 001568A8 FF00B230 */  andi       $s2, $a1, 0xFF
     /* 56A2C 001568AC E0052426 */  addiu      $a0, $s1, 0x5E0
-    /* 56A30 001568B0 6489050C */  jal        func_00162590
+    /* 56A30 001568B0 6489050C */  jal        GetWheelStatus__14CDamageManagerCFi
     /* 56A34 001568B4 2D284002 */   daddu     $a1, $s2, $zero
     /* 56A38 001568B8 4D004014 */  bnez       $v0, .L001569F0
     /* 56A3C 001568BC 2D284002 */   daddu     $a1, $s2, $zero
     /* 56A40 001568C0 E0052426 */  addiu      $a0, $s1, 0x5E0
-    /* 56A44 001568C4 6089050C */  jal        func_00162580
+    /* 56A44 001568C4 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 56A48 001568C8 01000624 */   addiu     $a2, $zero, 0x1
     /* 56A4C 001568CC 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 56A50 001568D0 00608244 */  mtc1       $v0, $f12
@@ -86,7 +86,7 @@ glabel func_001567F0
     /* 56A78 001568F8 FE260400 */  dsrl32     $a0, $a0, 27
     /* 56A7C 001568FC 04008314 */  bne        $a0, $v1, .L00156910
     /* 56A80 00156900 2D202002 */   daddu     $a0, $s1, $zero
-    /* 56A84 00156904 7082070C */  jal        func_001E09C0
+    /* 56A84 00156904 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* 56A88 00156908 00000000 */   nop
     /* 56A8C 0015690C 00000000 */  nop
   .L00156910:
@@ -143,7 +143,7 @@ glabel func_001567F0
     /* 56B58 001569D8 02180046 */  mul.s      $f0, $f3, $f0
     /* 56B5C 001569DC 5800A2E7 */  swc1       $f2, 0x58($sp)
     /* 56B60 001569E0 5400A1E7 */  swc1       $f1, 0x54($sp)
-    /* 56B64 001569E4 D031090C */  jal        func_0024C740
+    /* 56B64 001569E4 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 56B68 001569E8 5000A0E7 */   swc1      $f0, 0x50($sp)
     /* 56B6C 001569EC B80020A2 */  sb         $zero, 0xB8($s1)
   .L001569F0:

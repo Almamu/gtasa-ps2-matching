@@ -73,7 +73,7 @@ glabel func_004F2BA0
     /* 3F2E0C 004F2C8C F0B36324 */  addiu      $v1, $v1, %lo(ms_bHasBought__9CShopping)
     /* 3F2E10 004F2C90 21187500 */  addu       $v1, $v1, $s5
     /* 3F2E14 004F2C94 000064A0 */  sb         $a0, 0x0($v1)
-    /* 3F2E18 004F2C98 C814838F */  lw         $v1, %gp_rel(D_0066C6B8)($gp)
+    /* 3F2E18 004F2C98 C814838F */  lw         $v1, %gp_rel(ms_priceSectionLoaded__9CShopping)($gp)
     /* 3F2E1C 004F2C9C 0B00612C */  sltiu      $at, $v1, 0xB
     /* 3F2E20 004F2CA0 B4002010 */  beqz       $at, .L004F2F74
     /* 3F2E24 004F2CA4 6500043C */   lui       $a0, %hi(jtbl_00651ED0)
@@ -208,7 +208,7 @@ glabel func_004F2BA0
     /* 3F3000 004F2E80 2D208002 */  daddu      $a0, $s4, $zero
     /* 3F3004 004F2E84 0E000524 */  addiu      $a1, $zero, 0xE
     /* 3F3008 004F2E88 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3F300C 004F2E8C 1464060C */  jal        func_00199050
+    /* 3F300C 004F2E8C 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 3F3010 004F2E90 2D380000 */   daddu     $a3, $zero, $zero
     /* 3F3014 004F2E94 37000010 */  b          .L004F2F74
     /* 3F3018 004F2E98 00000000 */   nop
@@ -263,13 +263,13 @@ glabel func_004F2BA0
     /* 3F30C8 004F2F48 2D280002 */  daddu      $a1, $s0, $zero
     /* 3F30CC 004F2F4C 21105100 */  addu       $v0, $v0, $s1
     /* 3F30D0 004F2F50 0000468C */  lw         $a2, 0x0($v0)
-    /* 3F30D4 004F2F54 1464060C */  jal        func_00199050
+    /* 3F30D4 004F2F54 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 3F30D8 004F2F58 2D380000 */   daddu     $a3, $zero, $zero
     /* 3F30DC 004F2F5C 2D280002 */  daddu      $a1, $s0, $zero
     /* 3F30E0 004F2F60 AC64060C */  jal        GetWeaponSlot__4CPedF11eWeaponType
     /* 3F30E4 004F2F64 2D208002 */   daddu     $a0, $s4, $zero
     /* 3F30E8 004F2F68 2D208002 */  daddu      $a0, $s4, $zero
-    /* 3F30EC 004F2F6C B864060C */  jal        func_001992E0
+    /* 3F30EC 004F2F6C B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* 3F30F0 004F2F70 2D284000 */   daddu     $a1, $v0, $zero
   jlabel .L004F2F74
     /* 3F30F4 004F2F74 6000BFDF */  ld         $ra, 0x60($sp)

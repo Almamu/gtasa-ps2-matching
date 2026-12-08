@@ -17,19 +17,19 @@ glabel func_00419450
     /* 3195E0 00419460 01004230 */  andi       $v0, $v0, 0x1
     /* 3195E4 00419464 0C004010 */  beqz       $v0, .L00419498
     /* 3195E8 00419468 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3195EC 0041946C A4F20F0C */  jal        func_003FCA90
+    /* 3195EC 0041946C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3195F0 00419470 60000424 */   addiu     $a0, $zero, 0x60
     /* 3195F4 00419474 13004010 */  beqz       $v0, .L004194C4
     /* 3195F8 00419478 00000000 */   nop
     /* 3195FC 0041947C CC05058E */  lw         $a1, 0x5CC($s0)
     /* 319600 00419480 2D204000 */  daddu      $a0, $v0, $zero
     /* 319604 00419484 2D300000 */  daddu      $a2, $zero, $zero
-    /* 319608 00419488 98BB100C */  jal        func_0042EE60
+    /* 319608 00419488 98BB100C */  jal        __ct__19CTaskSimpleCarDriveFP8CVehicleP28CTaskUtilityLineUpPedWithCarb
     /* 31960C 0041948C 2D380000 */   daddu     $a3, $zero, $zero
     /* 319610 00419490 0D000010 */  b          .L004194C8
     /* 319614 00419494 1000BFDF */   ld        $ra, 0x10($sp)
   .L00419498:
-    /* 319618 00419498 A4F20F0C */  jal        func_003FCA90
+    /* 319618 00419498 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31961C 0041949C 20000424 */   addiu     $a0, $zero, 0x20
     /* 319620 004194A0 08004010 */  beqz       $v0, .L004194C4
     /* 319624 004194A4 00000000 */   nop

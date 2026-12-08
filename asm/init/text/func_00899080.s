@@ -28,7 +28,7 @@ glabel func_00899080
     /* B73C 008990BC BE0162A0 */  sb         $v0, 0x1BE($v1)
     /* B740 008990C0 58F18427 */  addiu      $a0, $gp, %gp_rel(D_0066A348)
     /* B744 008990C4 64000224 */  addiu      $v0, $zero, 0x64
-    /* B748 008990C8 90030C0C */  jal        func_00300E40
+    /* B748 008990C8 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* B74C 008990CC BF0162A0 */   sb        $v0, 0x1BF($v1)
     /* B750 008990D0 280022AE */  sw         $v0, 0x28($s1)
     /* B754 008990D4 2800248E */  lw         $a0, 0x28($s1)

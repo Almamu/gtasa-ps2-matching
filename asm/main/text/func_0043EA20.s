@@ -14,7 +14,7 @@ glabel func_0043EA20
     /* 33EBA4 0043EA24 1000BFFF */  sd         $ra, 0x10($sp)
     /* 33EBA8 0043EA28 0000B07F */  sq         $s0, 0x0($sp)
     /* 33EBAC 0043EA2C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 33EBB0 0043EA30 A4F20F0C */  jal        func_003FCA90
+    /* 33EBB0 0043EA30 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 33EBB4 0043EA34 10000424 */   addiu     $a0, $zero, 0x10
     /* 33EBB8 0043EA38 05004010 */  beqz       $v0, .L0043EA50
     /* 33EBBC 0043EA3C 00000000 */   nop

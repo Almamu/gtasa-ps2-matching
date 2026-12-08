@@ -36,7 +36,7 @@ glabel ProcessSlerp__8CIdleCamFPfPf
   .L00207498:
     /* 107618 00207498 0000458E */  lw         $a1, 0x0($s2)
     /* 10761C 0020749C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 107620 002074A0 141F080C */  jal        func_00207C50
+    /* 107620 002074A0 141F080C */  jal        GetLookAtPositionOnTarget__8CIdleCamFP7CEntityP7CVector
     /* 107624 002074A4 7000A627 */   addiu     $a2, $sp, 0x70
     /* 107628 002074A8 5400438E */  lw         $v1, 0x54($s2)
     /* 10762C 002074AC 5000428E */  lw         $v0, 0x50($s2)

@@ -26,7 +26,7 @@ glabel func_003E91D0
     /* 2E9384 003E9204 0C00258E */  lw         $a1, 0xC($s1)
     /* 2E9388 003E9208 2D300002 */  daddu      $a2, $s0, $zero
     /* 2E938C 003E920C 14002792 */  lbu        $a3, 0x14($s1)
-    /* 2E9390 003E9210 34A40F0C */  jal        func_003E90D0
+    /* 2E9390 003E9210 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 2E9394 003E9214 2D204000 */   daddu     $a0, $v0, $zero
   .L003E9218:
     /* 2E9398 003E9218 2000BFDF */  ld         $ra, 0x20($sp)

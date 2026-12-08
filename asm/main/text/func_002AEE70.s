@@ -19,7 +19,7 @@ glabel func_002AEE70
     /* 1AF008 002AEE88 902A2290 */  lbu        $v0, %lo(D_007C2A90)($at)
     /* 1AF00C 002AEE8C 05004010 */  beqz       $v0, .L002AEEA4
     /* 1AF010 002AEE90 00000000 */   nop
-    /* 1AF014 002AEE94 58870A0C */  jal        func_002A1D60
+    /* 1AF014 002AEE94 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 1AF018 002AEE98 00000000 */   nop
     /* 1AF01C 002AEE9C 96004010 */  beqz       $v0, .L002AF0F8
     /* 1AF020 002AEEA0 00000000 */   nop

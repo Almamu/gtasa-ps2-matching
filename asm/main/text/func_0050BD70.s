@@ -98,7 +98,7 @@ glabel func_0050BD70
     /* 40C030 0050BEB0 1400238E */  lw         $v1, 0x14($s1)
     /* 40C034 0050BEB4 06006014 */  bnez       $v1, .L0050BED0
     /* 40C038 0050BEB8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 40C03C 0050BEBC 6080090C */  jal        func_00260180
+    /* 40C03C 0050BEBC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 40C040 0050BEC0 00000000 */   nop
     /* 40C044 0050BEC4 1400258E */  lw         $a1, 0x14($s1)
     /* 40C048 0050BEC8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -234,7 +234,7 @@ glabel func_0050BD70
     /* 40C22C 0050C0AC 02000424 */  addiu      $a0, $zero, 0x2
     /* 40C230 0050C0B0 2D300000 */  daddu      $a2, $zero, $zero
     /* 40C234 0050C0B4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 40C238 0050C0B8 BC31140C */  jal        func_0050C6F0
+    /* 40C238 0050C0B8 BC31140C */  jal        AddCoverPoint__6CCoverFiP7CEntityP7CVectorScUc
     /* 40C23C 0050C0BC FF000824 */   addiu     $t0, $zero, 0xFF
   .L0050C0C0:
     /* 40C240 0050C0C0 2D184002 */  daddu      $v1, $s2, $zero
@@ -275,7 +275,7 @@ glabel func_0050BD70
     /* 40C2BC 0050C13C 36080046 */  c.le.s     $f1, $f0
     /* 40C2C0 0050C140 2F000145 */  bc1t       .L0050C200
     /* 40C2C4 0050C144 2D200002 */   daddu     $a0, $s0, $zero
-    /* 40C2C8 0050C148 60D7060C */  jal        func_001B5D80
+    /* 40C2C8 0050C148 60D7060C */  jal        CanBeUsedToTakeCoverBehind__7CObjectFv
     /* 40C2CC 0050C14C 00000000 */   nop
     /* 40C2D0 0050C150 2B004010 */  beqz       $v0, .L0050C200
     /* 40C2D4 0050C154 00000000 */   nop
@@ -321,7 +321,7 @@ glabel func_0050BD70
     /* 40C36C 0050C1EC 01000424 */  addiu      $a0, $zero, 0x1
     /* 40C370 0050C1F0 2D300000 */  daddu      $a2, $zero, $zero
     /* 40C374 0050C1F4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 40C378 0050C1F8 BC31140C */  jal        func_0050C6F0
+    /* 40C378 0050C1F8 BC31140C */  jal        AddCoverPoint__6CCoverFiP7CEntityP7CVectorScUc
     /* 40C37C 0050C1FC FF000824 */   addiu     $t0, $zero, 0xFF
   .L0050C200:
     /* 40C380 0050C200 2D184002 */  daddu      $v1, $s2, $zero
@@ -367,7 +367,7 @@ glabel func_0050BD70
     /* 40C410 0050C290 080062AC */  sw         $v0, 0x8($v1)
     /* 40C414 0050C294 00000000 */  nop
   .L0050C298:
-    /* 40C418 0050C298 E89D090C */  jal        func_002677A0
+    /* 40C418 0050C298 E89D090C */  jal        __dl__18CPtrNodeDoubleLinkFPv
     /* 40C41C 0050C29C 2D202002 */   daddu     $a0, $s1, $zero
   .L0050C2A0:
     /* 40C420 0050C2A0 2D880002 */  daddu      $s1, $s0, $zero
@@ -620,7 +620,7 @@ glabel func_0050BD70
     /* 40C7A4 0050C624 2D280002 */   daddu     $a1, $s0, $zero
     /* 40C7A8 0050C628 13004014 */  bnez       $v0, .L0050C678
     /* 40C7AC 0050C62C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 40C7B0 0050C630 1433140C */  jal        func_0050CC50
+    /* 40C7B0 0050C630 1433140C */  jal        FindCoverPointsForThisBuilding__6CCoverFP9CBuilding
     /* 40C7B4 0050C634 00000000 */   nop
     /* 40C7B8 0050C638 E49D090C */  jal        __nw__18CPtrNodeDoubleLinkFUi
     /* 40C7BC 0050C63C 0C000424 */   addiu     $a0, $zero, 0xC

@@ -36,44 +36,44 @@ glabel func_003F8770
     /* 2F8948 003F87C8 3B000010 */  b          .L003F88B8
     /* 2F894C 003F87CC 240000AE */   sw        $zero, 0x24($s0)
   .L003F87D0:
-    /* 2F8950 003F87D0 A4F20F0C */  jal        func_003FCA90
+    /* 2F8950 003F87D0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F8954 003F87D4 10000424 */   addiu     $a0, $zero, 0x10
     /* 2F8958 003F87D8 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F895C 003F87DC 04008010 */  beqz       $a0, .L003F87F0
     /* 2F8960 003F87E0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 2F8964 003F87E4 1889100C */  jal        func_00422460
+    /* 2F8964 003F87E4 1889100C */  jal        __ct__43CTaskComplexUseClosestFreeScriptedAttractorFb
     /* 2F8968 003F87E8 00000000 */   nop
     /* 2F896C 003F87EC 2D204000 */  daddu      $a0, $v0, $zero
   .L003F87F0:
     /* 2F8970 003F87F0 31000010 */  b          .L003F88B8
     /* 2F8974 003F87F4 240004AE */   sw        $a0, 0x24($s0)
   .L003F87F8:
-    /* 2F8978 003F87F8 A4F20F0C */  jal        func_003FCA90
+    /* 2F8978 003F87F8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F897C 003F87FC 10000424 */   addiu     $a0, $zero, 0x10
     /* 2F8980 003F8800 09004010 */  beqz       $v0, .L003F8828
     /* 2F8984 003F8804 2D884000 */   daddu     $s1, $v0, $zero
     /* 2F8988 003F8808 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2F898C 003F880C 1889100C */  jal        func_00422460
+    /* 2F898C 003F880C 1889100C */  jal        __ct__43CTaskComplexUseClosestFreeScriptedAttractorFb
     /* 2F8990 003F8810 2D280000 */   daddu     $a1, $zero, $zero
-    /* 2F8994 003F8814 6600043C */  lui        $a0, %hi(D_0065E8B0)
+    /* 2F8994 003F8814 6600043C */  lui        $a0, %hi(__vt__46CTaskComplexUseClosestFreeScriptedAttractorRun)
     /* 2F8998 003F8818 06000324 */  addiu      $v1, $zero, 0x6
-    /* 2F899C 003F881C B0E88424 */  addiu      $a0, $a0, %lo(D_0065E8B0)
+    /* 2F899C 003F881C B0E88424 */  addiu      $a0, $a0, %lo(__vt__46CTaskComplexUseClosestFreeScriptedAttractorRun)
     /* 2F89A0 003F8820 000024AE */  sw         $a0, 0x0($s1)
     /* 2F89A4 003F8824 0C0023AE */  sw         $v1, 0xC($s1)
   .L003F8828:
     /* 2F89A8 003F8828 23000010 */  b          .L003F88B8
     /* 2F89AC 003F882C 240011AE */   sw        $s1, 0x24($s0)
   .L003F8830:
-    /* 2F89B0 003F8830 A4F20F0C */  jal        func_003FCA90
+    /* 2F89B0 003F8830 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F89B4 003F8834 10000424 */   addiu     $a0, $zero, 0x10
     /* 2F89B8 003F8838 09004010 */  beqz       $v0, .L003F8860
     /* 2F89BC 003F883C 2D884000 */   daddu     $s1, $v0, $zero
     /* 2F89C0 003F8840 2D202002 */  daddu      $a0, $s1, $zero
-    /* 2F89C4 003F8844 1889100C */  jal        func_00422460
+    /* 2F89C4 003F8844 1889100C */  jal        __ct__43CTaskComplexUseClosestFreeScriptedAttractorFb
     /* 2F89C8 003F8848 2D280000 */   daddu     $a1, $zero, $zero
-    /* 2F89CC 003F884C 6600043C */  lui        $a0, %hi(D_0065E870)
+    /* 2F89CC 003F884C 6600043C */  lui        $a0, %hi(__vt__49CTaskComplexUseClosestFreeScriptedAttractorSprint)
     /* 2F89D0 003F8850 07000324 */  addiu      $v1, $zero, 0x7
-    /* 2F89D4 003F8854 70E88424 */  addiu      $a0, $a0, %lo(D_0065E870)
+    /* 2F89D4 003F8854 70E88424 */  addiu      $a0, $a0, %lo(__vt__49CTaskComplexUseClosestFreeScriptedAttractorSprint)
     /* 2F89D8 003F8858 000024AE */  sw         $a0, 0x0($s1)
     /* 2F89DC 003F885C 0C0023AE */  sw         $v1, 0xC($s1)
   .L003F8860:
@@ -91,12 +91,12 @@ glabel func_003F8770
     /* 2F8A08 003F8888 0B006014 */  bnez       $v1, .L003F88B8
     /* 2F8A0C 003F888C 00000000 */   nop
     /* 2F8A10 003F8890 1400318E */  lw         $s1, 0x14($s1)
-    /* 2F8A14 003F8894 A4F20F0C */  jal        func_003FCA90
+    /* 2F8A14 003F8894 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F8A18 003F8898 30000424 */   addiu     $a0, $zero, 0x30
     /* 2F8A1C 003F889C 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F8A20 003F88A0 04008010 */  beqz       $a0, .L003F88B4
     /* 2F8A24 003F88A4 2D282002 */   daddu     $a1, $s1, $zero
-    /* 2F8A28 003F88A8 2C9A130C */  jal        func_004E68B0
+    /* 2F8A28 003F88A8 2C9A130C */  jal        __ct__29CTaskComplexProstituteSolicitFP4CPed
     /* 2F8A2C 003F88AC 00000000 */   nop
     /* 2F8A30 003F88B0 2D204000 */  daddu      $a0, $v0, $zero
   .L003F88B4:

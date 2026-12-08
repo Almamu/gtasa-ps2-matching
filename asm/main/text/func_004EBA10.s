@@ -15,17 +15,17 @@ glabel func_004EBA10
     /* 3EBB98 004EBA18 1000B17F */  sq         $s1, 0x10($sp)
     /* 3EBB9C 004EBA1C 2D888000 */  daddu      $s1, $a0, $zero
     /* 3EBBA0 004EBA20 0000B07F */  sq         $s0, 0x0($sp)
-    /* 3EBBA4 004EBA24 A4F20F0C */  jal        func_003FCA90
+    /* 3EBBA4 004EBA24 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EBBA8 004EBA28 40000424 */   addiu     $a0, $zero, 0x40
     /* 3EBBAC 004EBA2C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3EBBB0 004EBA30 05000012 */  beqz       $s0, .L004EBA48
     /* 3EBBB4 004EBA34 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3EBBB8 004EBA38 307C100C */  jal        func_0041F0C0
+    /* 3EBBB8 004EBA38 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 3EBBBC 004EBA3C 00000000 */   nop
     /* 3EBBC0 004EBA40 2D804000 */  daddu      $s0, $v0, $zero
     /* 3EBBC4 004EBA44 00000000 */  nop
   .L004EBA48:
-    /* 3EBBC8 004EBA48 A4F20F0C */  jal        func_003FCA90
+    /* 3EBBC8 004EBA48 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EBBCC 004EBA4C 28000424 */   addiu     $a0, $zero, 0x28
     /* 3EBBD0 004EBA50 09004010 */  beqz       $v0, .L004EBA78
     /* 3EBBD4 004EBA54 6500013C */   lui       $at, %hi(D_006512F8)
@@ -34,7 +34,7 @@ glabel func_004EBA10
     /* 3EBBE0 004EBA60 2D204000 */  daddu      $a0, $v0, $zero
     /* 3EBBE4 004EBA64 6F126234 */  ori        $v0, $v1, (0x3A83126F & 0xFFFF)
     /* 3EBBE8 004EBA68 00688244 */  mtc1       $v0, $f13
-    /* 3EBBEC 004EBA6C DC6B110C */  jal        func_0045AF70
+    /* 3EBBEC 004EBA6C DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 3EBBF0 004EBA70 3800258E */   lw        $a1, 0x38($s1)
     /* 3EBBF4 004EBA74 00000000 */  nop
   .L004EBA78:
@@ -44,7 +44,7 @@ glabel func_004EBA10
     /* 3EBC04 004EBA84 58002292 */  lbu        $v0, 0x58($s1)
     /* 3EBC08 004EBA88 11004010 */  beqz       $v0, .L004EBAD0
     /* 3EBC0C 004EBA8C 20000424 */   addiu     $a0, $zero, 0x20
-    /* 3EBC10 004EBA90 A4F20F0C */  jal        func_003FCA90
+    /* 3EBC10 004EBA90 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EBC14 004EBA94 00000000 */   nop
     /* 3EBC18 004EBA98 07004010 */  beqz       $v0, .L004EBAB8
     /* 3EBC1C 004EBA9C 8040033C */   lui       $v1, (0x40800000 >> 16)
@@ -62,7 +62,7 @@ glabel func_004EBA10
     /* 3EBC48 004EBAC8 00000000 */   nop
     /* 3EBC4C 004EBACC 00000000 */  nop
   .L004EBAD0:
-    /* 3EBC50 004EBAD0 A4F20F0C */  jal        func_003FCA90
+    /* 3EBC50 004EBAD0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3EBC54 004EBAD4 20000424 */   addiu     $a0, $zero, 0x20
     /* 3EBC58 004EBAD8 07004010 */  beqz       $v0, .L004EBAF8
     /* 3EBC5C 004EBADC 8040033C */   lui       $v1, (0x40800000 >> 16)

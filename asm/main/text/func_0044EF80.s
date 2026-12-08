@@ -19,17 +19,17 @@ glabel func_0044EF80
     /* 34F118 0044EF98 01004230 */  andi       $v0, $v0, 0x1
     /* 34F11C 0044EF9C 1A004010 */  beqz       $v0, .L0044F008
     /* 34F120 0044EFA0 2D908000 */   daddu     $s2, $a0, $zero
-    /* 34F124 0044EFA4 A4F20F0C */  jal        func_003FCA90
+    /* 34F124 0044EFA4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34F128 0044EFA8 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 34F12C 0044EFAC 14004010 */  beqz       $v0, .L0044F000
     /* 34F130 0044EFB0 2D884000 */   daddu     $s1, $v0, $zero
     /* 34F134 0044EFB4 1800508E */  lw         $s0, 0x18($s2)
     /* 34F138 0044EFB8 0C00528E */  lw         $s2, 0xC($s2)
-    /* 34F13C 0044EFBC D4F20F0C */  jal        func_003FCB50
+    /* 34F13C 0044EFBC D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 34F140 0044EFC0 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34F144 0044EFC4 6600023C */  lui        $v0, %hi(D_00660E40)
+    /* 34F144 0044EFC4 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexUseSwatRope)
     /* 34F148 0044EFC8 01000364 */  daddiu     $v1, $zero, 0x1
-    /* 34F14C 0044EFCC 400E4224 */  addiu      $v0, $v0, %lo(D_00660E40)
+    /* 34F14C 0044EFCC 400E4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexUseSwatRope)
     /* 34F150 0044EFD0 000022AE */  sw         $v0, 0x0($s1)
     /* 34F154 0044EFD4 0C0032AE */  sw         $s2, 0xC($s1)
     /* 34F158 0044EFD8 FEFF0224 */  addiu      $v0, $zero, -0x2
@@ -46,16 +46,16 @@ glabel func_0044EF80
     /* 34F180 0044F000 17000010 */  b          .L0044F060
     /* 34F184 0044F004 2D102002 */   daddu     $v0, $s1, $zero
   .L0044F008:
-    /* 34F188 0044F008 A4F20F0C */  jal        func_003FCA90
+    /* 34F188 0044F008 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34F18C 0044F00C 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 34F190 0044F010 11004010 */  beqz       $v0, .L0044F058
     /* 34F194 0044F014 2D804000 */   daddu     $s0, $v0, $zero
     /* 34F198 0044F018 0C00518E */  lw         $s1, 0xC($s2)
-    /* 34F19C 0044F01C D4F20F0C */  jal        func_003FCB50
+    /* 34F19C 0044F01C D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 34F1A0 0044F020 2D200002 */   daddu     $a0, $s0, $zero
-    /* 34F1A4 0044F024 6600023C */  lui        $v0, %hi(D_00660E40)
+    /* 34F1A4 0044F024 6600023C */  lui        $v0, %hi(__vt__23CTaskComplexUseSwatRope)
     /* 34F1A8 0044F028 01000330 */  andi       $v1, $zero, 0x1
-    /* 34F1AC 0044F02C 400E4224 */  addiu      $v0, $v0, %lo(D_00660E40)
+    /* 34F1AC 0044F02C 400E4224 */  addiu      $v0, $v0, %lo(__vt__23CTaskComplexUseSwatRope)
     /* 34F1B0 0044F030 000002AE */  sw         $v0, 0x0($s0)
     /* 34F1B4 0044F034 0C0011AE */  sw         $s1, 0xC($s0)
     /* 34F1B8 0044F038 FEFF0224 */  addiu      $v0, $zero, -0x2

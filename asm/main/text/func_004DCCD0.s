@@ -104,9 +104,9 @@ glabel func_004DCCD0
     /* 3DCF9C 004DCE1C 014A6426 */   addiu     $a0, $s3, 0x4A01
     /* 3DCFA0 004DCE20 44050B0C */  jal        RequestModel__10CStreamingFii
     /* 3DCFA4 004DCE24 60000524 */   addiu     $a1, $zero, 0x60
-    /* 3DCFA8 004DCE28 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 3DCFA8 004DCE28 7000043C */  lui        $a0, %hi(TheCamera)
     /* 3DCFAC 004DCE2C C86B080C */  jal        func_0021AF20
-    /* 3DCFB0 004DCE30 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 3DCFB0 004DCE30 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 3DCFB4 004DCE34 06004014 */  bnez       $v0, .L004DCE50
     /* 3DCFB8 004DCE38 7000043C */   lui       $a0, %hi(D_006FFA40)
     /* 3DCFBC 004DCE3C E8D08527 */  addiu      $a1, $gp, %gp_rel(D_006682D8)
@@ -115,11 +115,11 @@ glabel func_004DCCD0
     /* 3DCFC8 004DCE48 58FA080C */  jal        func_0023E960
     /* 3DCFCC 004DCE4C 2D380000 */   daddu     $a3, $zero, $zero
   .L004DCE50:
-    /* 3DCFD0 004DCE50 20EE090C */  jal        func_0027B880
+    /* 3DCFD0 004DCE50 20EE090C */  jal        Suspend__6CTimerFv
     /* 3DCFD4 004DCE54 00000000 */   nop
     /* 3DCFD8 004DCE58 800F0B0C */  jal        LoadAllRequestedModels__10CStreamingFb
     /* 3DCFDC 004DCE5C 01000424 */   addiu     $a0, $zero, 0x1
-    /* 3DCFE0 004DCE60 34EE090C */  jal        func_0027B8D0
+    /* 3DCFE0 004DCE60 34EE090C */  jal        Resume__6CTimerFv
     /* 3DCFE4 004DCE64 00000000 */   nop
   .L004DCE68:
     /* 3DCFE8 004DCE68 2E0040A2 */  sb         $zero, 0x2E($s2)

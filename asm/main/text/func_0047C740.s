@@ -170,7 +170,7 @@ glabel func_0047C740
     /* 37CB0C 0047C98C 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 37CB10 0047C990 09000524 */  addiu      $a1, $zero, 0x9
     /* 37CB14 0047C994 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
-    /* 37CB18 0047C998 4410120C */  jal        func_00484110
+    /* 37CB18 0047C998 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 37CB1C 0047C99C 2D300002 */   daddu     $a2, $s0, $zero
   .L0047C9A0:
     /* 37CB20 0047C9A0 34A01546 */  c.lt.s     $f20, $f21
@@ -219,7 +219,7 @@ glabel func_0047C740
     /* 37CBC4 0047CA44 B404628E */  lw         $v0, 0x4B4($s3)
     /* 37CBC8 0047CA48 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 37CBCC 0047CA4C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 37CBD0 0047CA50 2CB60F0C */  jal        func_003ED8B0
+    /* 37CBD0 0047CA50 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 37CBD4 0047CA54 68004424 */   addiu     $a0, $v0, 0x68
     /* 37CBD8 0047CA58 2409868F */  lw         $a2, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 37CBDC 0047CA5C B80B0324 */  addiu      $v1, $zero, 0xBB8

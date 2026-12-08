@@ -22,7 +22,7 @@ glabel func_0042E0C0
     /* 32E264 0042E0E4 01004230 */  andi       $v0, $v0, 0x1
     /* 32E268 0042E0E8 0F004010 */  beqz       $v0, .L0042E128
     /* 32E26C 0042E0EC 08000424 */   addiu     $a0, $zero, 0x8
-    /* 32E270 0042E0F0 A4F20F0C */  jal        func_003FCA90
+    /* 32E270 0042E0F0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32E274 0042E0F4 34000424 */   addiu     $a0, $zero, 0x34
     /* 32E278 0042E0F8 15004010 */  beqz       $v0, .L0042E150
     /* 32E27C 0042E0FC 00000000 */   nop
@@ -31,21 +31,21 @@ glabel func_0042E0C0
     /* 32E288 0042E108 0C00278E */  lw         $a3, 0xC($s1)
     /* 32E28C 0042E10C 10002892 */  lbu        $t0, 0x10($s1)
     /* 32E290 0042E110 11002992 */  lbu        $t1, 0x11($s1)
-    /* 32E294 0042E114 98B1100C */  jal        func_0042C660
+    /* 32E294 0042E114 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 32E298 0042E118 2D300000 */   daddu     $a2, $zero, $zero
     /* 32E29C 0042E11C 0D000010 */  b          .L0042E154
     /* 32E2A0 0042E120 2000BFDF */   ld        $ra, 0x20($sp)
   .L0042E124:
     /* 32E2A4 0042E124 08000424 */  addiu      $a0, $zero, 0x8
   .L0042E128:
-    /* 32E2A8 0042E128 A4F20F0C */  jal        func_003FCA90
+    /* 32E2A8 0042E128 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32E2AC 0042E12C 00000000 */   nop
     /* 32E2B0 0042E130 06004010 */  beqz       $v0, .L0042E14C
     /* 32E2B4 0042E134 2D804000 */   daddu     $s0, $v0, $zero
-    /* 32E2B8 0042E138 ACF20F0C */  jal        func_003FCAB0
+    /* 32E2B8 0042E138 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 32E2BC 0042E13C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 32E2C0 0042E140 6600023C */  lui        $v0, %hi(D_0065C090)
-    /* 32E2C4 0042E144 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 32E2C0 0042E140 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
+    /* 32E2C4 0042E144 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 32E2C8 0042E148 000002AE */  sw         $v0, 0x0($s0)
   .L0042E14C:
     /* 32E2CC 0042E14C 2D100002 */  daddu      $v0, $s0, $zero

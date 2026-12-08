@@ -39,7 +39,7 @@ glabel func_0045C6A0
     /* 35C884 0045C704 00000000 */   nop
     /* 35C888 0045C708 2D204000 */  daddu      $a0, $v0, $zero
     /* 35C88C 0045C70C 3000A527 */  addiu      $a1, $sp, 0x30
-    /* 35C890 0045C710 2CB60F0C */  jal        func_003ED8B0
+    /* 35C890 0045C710 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 35C894 0045C714 2D300000 */   daddu     $a2, $zero, $zero
     /* 35C898 0045C718 2409848F */  lw         $a0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 35C89C 0045C71C E8030224 */  addiu      $v0, $zero, 0x3E8
@@ -228,7 +228,7 @@ glabel func_0045C6A0
     /* 35CB58 0045C9D8 2D300000 */   daddu     $a2, $zero, $zero
     /* 35CB5C 0045C9DC 30000424 */  addiu      $a0, $zero, 0x30
   .L0045C9E0:
-    /* 35CB60 0045C9E0 A4F20F0C */  jal        func_003FCA90
+    /* 35CB60 0045C9E0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35CB64 0045C9E4 00000000 */   nop
     /* 35CB68 0045C9E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 35CB6C 0045C9EC 0A000012 */  beqz       $s0, .L0045CA18
@@ -238,7 +238,7 @@ glabel func_0045C6A0
     /* 35CB7C 0045C9FC 10002626 */  addiu      $a2, $s1, 0x10
     /* 35CB80 0045CA00 04000524 */  addiu      $a1, $zero, 0x4
     /* 35CB84 0045CA04 2D380000 */  daddu      $a3, $zero, $zero
-    /* 35CB88 0045CA08 8C3E110C */  jal        func_0044FA30
+    /* 35CB88 0045CA08 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 35CB8C 0045CA0C 2D400000 */   daddu     $t0, $zero, $zero
     /* 35CB90 0045CA10 2D804000 */  daddu      $s0, $v0, $zero
     /* 35CB94 0045CA14 3000A427 */  addiu      $a0, $sp, 0x30
@@ -264,7 +264,7 @@ glabel func_0045C6A0
     /* 35CBD8 0045CA58 40180300 */  sll        $v1, $v1, 1
     /* 35CBDC 0045CA5C 25104300 */  or         $v0, $v0, $v1
     /* 35CBE0 0045CA60 30000424 */  addiu      $a0, $zero, 0x30
-    /* 35CBE4 0045CA64 A4F20F0C */  jal        func_003FCA90
+    /* 35CBE4 0045CA64 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35CBE8 0045CA68 340022A2 */   sb        $v0, 0x34($s1)
     /* 35CBEC 0045CA6C 2D804000 */  daddu      $s0, $v0, $zero
     /* 35CBF0 0045CA70 0B000012 */  beqz       $s0, .L0045CAA0
@@ -275,7 +275,7 @@ glabel func_0045C6A0
     /* 35CC04 0045CA84 1C002626 */  addiu      $a2, $s1, 0x1C
     /* 35CC08 0045CA88 04000524 */  addiu      $a1, $zero, 0x4
     /* 35CC0C 0045CA8C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 35CC10 0045CA90 8C3E110C */  jal        func_0044FA30
+    /* 35CC10 0045CA90 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 35CC14 0045CA94 2D400000 */   daddu     $t0, $zero, $zero
     /* 35CC18 0045CA98 2D804000 */  daddu      $s0, $v0, $zero
     /* 35CC1C 0045CA9C 3000A427 */  addiu      $a0, $sp, 0x30

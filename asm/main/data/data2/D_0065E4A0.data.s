@@ -9,7 +9,7 @@ nonmatching __vt__11CEventDeath
 dlabel __vt__11CEventDeath
     /* 55E620 0065E4A0 00000000 */ .word 0x00000000
     /* 55E624 0065E4A4 00000000 */ .word 0x00000000
-    /* 55E628 0065E4A8 70513E00 */ .word func_003E5170
+    /* 55E628 0065E4A8 70513E00 */ .word __dt__11CEventDeathFv
     /* 55E62C 0065E4AC 80D13E00 */ .word func_003ED180
     /* 55E630 0065E4B0 90D13E00 */ .word func_003ED190
     /* 55E634 0065E4B4 A0D13E00 */ .word func_003ED1A0

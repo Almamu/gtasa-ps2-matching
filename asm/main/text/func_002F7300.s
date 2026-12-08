@@ -16,8 +16,8 @@ glabel Shutdown__10C3dMarkersFv
     /* 1F748C 002F730C 1000B17F */  sq         $s1, 0x10($sp)
     /* 1F7490 002F7310 2D900000 */  daddu      $s2, $zero, $zero
     /* 1F7494 002F7314 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1F7498 002F7318 8200103C */  lui        $s0, %hi(D_00818920)
-    /* 1F749C 002F731C 20891026 */  addiu      $s0, $s0, %lo(D_00818920)
+    /* 1F7498 002F7318 8200103C */  lui        $s0, %hi(m_aMarkerArray__10C3dMarkers)
+    /* 1F749C 002F731C 20891026 */  addiu      $s0, $s0, %lo(m_aMarkerArray__10C3dMarkers)
   .L002F7320:
     /* 1F74A0 002F7320 4000038E */  lw         $v1, 0x40($s0)
     /* 1F74A4 002F7324 0E006010 */  beqz       $v1, .L002F7360
@@ -51,7 +51,7 @@ glabel Shutdown__10C3dMarkersFv
     /* 1F750C 002F738C 2D300000 */  daddu      $a2, $zero, $zero
     /* 1F7510 002F7390 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F7514 002F7394 D072A524 */   addiu     $a1, $a1, %lo(RemoveRefsCB__FP8RpAtomicPv)
-    /* 1F7518 002F7398 24DF0D0C */  jal        func_00377C90
+    /* 1F7518 002F7398 24DF0D0C */  jal        RpClumpDestroy
     /* 1F751C 002F739C 0000248E */   lw        $a0, 0x0($s1)
     /* 1F7520 002F73A0 8200053C */  lui        $a1, %hi(D_00818900)
     /* 1F7524 002F73A4 2D300000 */  daddu      $a2, $zero, $zero

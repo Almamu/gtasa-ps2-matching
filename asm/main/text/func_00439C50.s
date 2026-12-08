@@ -40,7 +40,7 @@ glabel func_00439C50
     /* 339E34 00439CB4 040081E4 */  swc1       $f1, 0x4($a0)
     /* 339E38 00439CB8 080080E4 */  swc1       $f0, 0x8($a0)
     /* 339E3C 00439CBC 1000228E */  lw         $v0, 0x10($s1)
-    /* 339E40 00439CC0 ECCA0A0C */  jal        func_002B2BB0
+    /* 339E40 00439CC0 ECCA0A0C */  jal        FindZCoorForPed__13CPedPlacementFP7CVector
     /* 339E44 00439CC4 A80982AF */   sw        $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 339E48 00439CC8 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 339E4C 00439CCC 1000248E */  lw         $a0, 0x10($s1)

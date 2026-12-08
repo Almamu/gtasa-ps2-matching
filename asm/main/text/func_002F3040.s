@@ -18,7 +18,7 @@ glabel func_002F3040
     /* 1F31D4 002F3054 00000000 */   nop
     /* 1F31D8 002F3058 08E50B0C */  jal        Update__12CCheckpointsFv
     /* 1F31DC 002F305C 00000000 */   nop
-    /* 1F31E0 002F3060 04DD0B0C */  jal        func_002F7410
+    /* 1F31E0 002F3060 04DD0B0C */  jal        Update__10C3dMarkersFv
     /* 1F31E4 002F3064 00000000 */   nop
     /* 1F31E8 002F3068 0000BFDF */  ld         $ra, 0x0($sp)
     /* 1F31EC 002F306C 0800E003 */  jr         $ra

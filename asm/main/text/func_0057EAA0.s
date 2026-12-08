@@ -19,7 +19,7 @@ glabel func_0057EAA0
     /* 47EC38 0057EAB8 2D808000 */  daddu      $s0, $a0, $zero
     /* 47EC3C 0057EABC 45000524 */  addiu      $a1, $zero, 0x45
     /* 47EC40 0057EAC0 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 47EC44 0057EAC4 E05F150C */  jal        func_00557F80
+    /* 47EC44 0057EAC4 E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 47EC48 0057EAC8 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47EC4C 0057EACC 4A004010 */  beqz       $v0, .L0057EBF8
     /* 47EC50 0057EAD0 00000000 */   nop
@@ -84,7 +84,7 @@ glabel func_0057EAA0
     /* 47ED28 0057EBA8 3C01048E */  lw         $a0, 0x13C($s0)
     /* 47ED2C 0057EBAC 0A008010 */  beqz       $a0, .L0057EBD8
     /* 47ED30 0057EBB0 04000524 */   addiu     $a1, $zero, 0x4
-    /* 47ED34 0057EBB4 5CA9150C */  jal        func_0056A570
+    /* 47ED34 0057EBB4 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 47ED38 0057EBB8 2D300000 */   daddu     $a2, $zero, $zero
     /* 47ED3C 0057EBBC 88A8150C */  jal        func_0056A220
     /* 47ED40 0057EBC0 3C01048E */   lw        $a0, 0x13C($s0)

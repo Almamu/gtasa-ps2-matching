@@ -20,10 +20,10 @@ glabel func_0028DD60
     /* 18DEFC 0028DD7C CC47040C */  jal        GetFrameNodeName__FP7RwFrame
     /* 18DF00 0028DD80 04005026 */   addiu     $s0, $s2, 0x4
     /* 18DF04 0028DD84 4F00A0A3 */  sb         $zero, 0x4F($sp)
-    /* 18DF08 0028DD88 2900053C */  lui        $a1, %hi(func_0028D920)
+    /* 18DF08 0028DD88 2900053C */  lui        $a1, %hi(HasAlphaMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
     /* 18DF0C 0028DD8C 1800448E */  lw         $a0, 0x18($s2)
     /* 18DF10 0028DD90 2D884000 */  daddu      $s1, $v0, $zero
-    /* 18DF14 0028DD94 20D9A524 */  addiu      $a1, $a1, %lo(func_0028D920)
+    /* 18DF14 0028DD94 20D9A524 */  addiu      $a1, $a1, %lo(HasAlphaMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
     /* 18DF18 0028DD98 FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 18DF1C 0028DD9C 4F00A627 */   addiu     $a2, $sp, 0x4F
     /* 18DF20 0028DDA0 2D202002 */  daddu      $a0, $s1, $zero

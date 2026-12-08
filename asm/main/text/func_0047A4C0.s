@@ -22,7 +22,7 @@ glabel func_0047A4C0
     /* 37A664 0047A4E4 2D888000 */  daddu      $s1, $a0, $zero
     /* 37A668 0047A4E8 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 37A66C 0047A4EC 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 37A670 0047A4F0 2808948F */  lw         $s4, %gp_rel(D_0066BA18)($gp)
+    /* 37A670 0047A4F0 2808948F */  lw         $s4, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 37A674 0047A4F4 00A88244 */  mtc1       $v0, $f21
     /* 37A678 0047A4F8 0800938E */  lw         $s3, 0x8($s4)
     /* 37A67C 0047A4FC A0000010 */  b          .L0047A780

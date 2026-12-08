@@ -37,7 +37,7 @@ glabel func_003DCDA0
     /* 2DCF7C 003DCDFC 00000000 */   nop
     /* 2DCF80 003DCE00 AD004010 */  beqz       $v0, .L003DD0B8
     /* 2DCF84 003DCE04 00000000 */   nop
-    /* 2DCF88 003DCE08 E082060C */  jal        func_001A0B80
+    /* 2DCF88 003DCE08 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 2DCF8C 003DCE0C 6804448E */   lw        $a0, 0x468($s2)
     /* 2DCF90 003DCE10 08004384 */  lh         $v1, 0x8($v0)
     /* 2DCF94 003DCE14 2B180300 */  sltu       $v1, $zero, $v1
@@ -70,7 +70,7 @@ glabel func_003DCDA0
     /* 2DCFFC 003DCE7C CE000624 */   addiu     $a2, $zero, 0xCE
     /* 2DD000 003DCE80 2D884000 */  daddu      $s1, $v0, $zero
     /* 2DD004 003DCE84 00608044 */  mtc1       $zero, $f12
-    /* 2DD008 003DCE88 5C2A040C */  jal        func_0010A970
+    /* 2DD008 003DCE88 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 2DD00C 003DCE8C 2D202002 */   daddu     $a0, $s1, $zero
     /* 2DD010 003DCE90 2A002396 */  lhu        $v1, 0x2A($s1)
     /* 2DD014 003DCE94 FEFF6330 */  andi       $v1, $v1, 0xFFFE
@@ -128,7 +128,7 @@ glabel func_003DCDA0
     /* 2DD0D4 003DCF54 030B0046 */  div.s      $f12, $f1, $f0
     /* 2DD0D8 003DCF58 00000000 */  nop
     /* 2DD0DC 003DCF5C 00000000 */  nop
-    /* 2DD0E0 003DCF60 5C2A040C */  jal        func_0010A970
+    /* 2DD0E0 003DCF60 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 2DD0E4 003DCF64 00000000 */   nop
     /* 2DD0E8 003DCF68 29000010 */  b          .L003DD010
     /* 2DD0EC 003DCF6C 00000000 */   nop
@@ -148,7 +148,7 @@ glabel func_003DCDA0
     /* 2DD120 003DCFA0 100040C4 */  lwc1       $f0, 0x10($v0)
     /* 2DD124 003DCFA4 01000146 */  sub.s      $f0, $f0, $f1
     /* 2DD128 003DCFA8 02630046 */  mul.s      $f12, $f12, $f0
-    /* 2DD12C 003DCFAC 5C2A040C */  jal        func_0010A970
+    /* 2DD12C 003DCFAC 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 2DD130 003DCFB0 00630146 */   add.s     $f12, $f12, $f1
     /* 2DD134 003DCFB4 00000000 */  nop
   .L003DCFB8:

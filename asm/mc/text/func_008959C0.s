@@ -60,7 +60,7 @@ glabel func_008959C0
     /* 80EC 00895A6C 6C00398F */  lw         $t9, 0x6C($t9)
     /* 80F0 00895A70 09F82003 */  jalr       $t9
     /* 80F4 00895A74 2D200002 */   daddu     $a0, $s0, $zero
-    /* 80F8 00895A78 E4F7090C */  jal        func_0027DF90
+    /* 80F8 00895A78 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 80FC 00895A7C 2D200002 */   daddu     $a0, $s0, $zero
     /* 8100 00895A80 3000A28F */  lw         $v0, 0x30($sp)
     /* 8104 00895A84 01003126 */  addiu      $s1, $s1, 0x1

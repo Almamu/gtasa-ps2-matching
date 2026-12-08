@@ -21,7 +21,7 @@ glabel func_003FD5A0
     /* 2FD740 003FD5C0 FF170200 */  dsra32     $v0, $v0, 31
     /* 2FD744 003FD5C4 04004010 */  beqz       $v0, .L003FD5D8
     /* 2FD748 003FD5C8 2D88A000 */   daddu     $s1, $a1, $zero
-    /* 2FD74C 003FD5CC A4F60F0C */  jal        func_003FDA90
+    /* 2FD74C 003FD5CC A4F60F0C */  jal        OffsetPedPosition__23CTaskSimpleRunNamedAnimFP4CPed
     /* 2FD750 003FD5D0 00000000 */   nop
     /* 2FD754 003FD5D4 00000000 */  nop
   .L003FD5D8:
@@ -44,7 +44,7 @@ glabel func_003FD5A0
     /* 2FD798 003FD618 2D380000 */  daddu      $a3, $zero, $zero
     /* 2FD79C 003FD61C 5000A0AF */  sw         $zero, 0x50($sp)
     /* 2FD7A0 003FD620 5400A0AF */  sw         $zero, 0x54($sp)
-    /* 2FD7A4 003FD624 AC77060C */  jal        func_0019DEB0
+    /* 2FD7A4 003FD624 AC77060C */  jal        GetBonePosition__4CPedFR5RwV3dUib
     /* 2FD7A8 003FD628 5800A0AF */   sw        $zero, 0x58($sp)
     /* 2FD7AC 003FD62C 380041C6 */  lwc1       $f1, 0x38($s2)
     /* 2FD7B0 003FD630 C842023C */  lui        $v0, (0x42C80000 >> 16)
@@ -129,7 +129,7 @@ glabel func_003FD5A0
     /* 2FD8D0 003FD750 ACB70F0C */  jal        func_003EDEB0
     /* 2FD8D4 003FD754 68004424 */   addiu     $a0, $v0, 0x68
     /* 2FD8D8 003FD758 B404228E */  lw         $v0, 0x4B4($s1)
-    /* 2FD8DC 003FD75C 84B70F0C */  jal        func_003EDE10
+    /* 2FD8DC 003FD75C 84B70F0C */  jal        Reorganise__11CEventGroupFv
     /* 2FD8E0 003FD760 68004424 */   addiu     $a0, $v0, 0x68
     /* 2FD8E4 003FD764 00000000 */  nop
   .L003FD768:

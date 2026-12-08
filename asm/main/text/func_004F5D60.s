@@ -213,7 +213,7 @@ glabel func_004F5D60
     /* 3F61C4 004F6044 36080046 */  c.le.s     $f1, $f0
     /* 3F61C8 004F6048 57000145 */  bc1t       .L004F61A8
     /* 3F61CC 004F604C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3F61D0 004F6050 60D7060C */  jal        func_001B5D80
+    /* 3F61D0 004F6050 60D7060C */  jal        CanBeUsedToTakeCoverBehind__7CObjectFv
     /* 3F61D4 004F6054 00000000 */   nop
     /* 3F61D8 004F6058 53004010 */  beqz       $v0, .L004F61A8
     /* 3F61DC 004F605C 00000000 */   nop

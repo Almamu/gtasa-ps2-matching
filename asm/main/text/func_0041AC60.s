@@ -54,7 +54,7 @@ glabel func_0041AC60
   .L0041ACFC:
     /* 31AE7C 0041ACFC 2D204002 */  daddu      $a0, $s2, $zero
   .L0041AD00:
-    /* 31AE80 0041AD00 F87D060C */  jal        func_0019F7E0
+    /* 31AE80 0041AD00 F87D060C */  jal        SetPedState__4CPedF9ePedState
     /* 31AE84 0041AD04 37000524 */   addiu     $a1, $zero, 0x37
     /* 31AE88 0041AD08 0C006492 */  lbu        $a0, 0xC($s3)
     /* 31AE8C 0041AD0C FEFF0224 */  addiu      $v0, $zero, -0x2
@@ -117,7 +117,7 @@ glabel func_0041AC60
     /* 31AF5C 0041ADDC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 31AF60 0041ADE0 01000524 */   addiu     $a1, $zero, 0x1
     /* 31AF64 0041ADE4 0C00458C */  lw         $a1, 0xC($v0)
-    /* 31AF68 0041ADE8 4462060C */  jal        func_00198910
+    /* 31AF68 0041ADE8 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 31AF6C 0041ADEC 2D204002 */   daddu     $a0, $s2, $zero
     /* 31AF70 0041ADF0 2D204002 */  daddu      $a0, $s2, $zero
     /* 31AF74 0041ADF4 1073060C */  jal        IsPlayer__4CPedCFv
@@ -127,7 +127,7 @@ glabel func_0041AC60
     /* 31AF84 0041AE04 7AC4023C */  lui        $v0, (0xC47A0000 >> 16)
     /* 31AF88 0041AE08 2D204002 */  daddu      $a0, $s2, $zero
     /* 31AF8C 0041AE0C 00608244 */  mtc1       $v0, $f12
-    /* 31AF90 0041AE10 4C1A0C0C */  jal        func_00306930
+    /* 31AF90 0041AE10 4C1A0C0C */  jal        RemoveWeaponAnims__4CPedFif
     /* 31AF94 0041AE14 2D280000 */   daddu     $a1, $zero, $zero
     /* 31AF98 0041AE18 BC7A0B0C */  jal        func_002DEAF0
     /* 31AF9C 0041AE1C 2D204002 */   daddu     $a0, $s2, $zero
@@ -146,7 +146,7 @@ glabel func_0041AC60
     /* 31AFCC 0041AE4C 00000000 */   nop
     /* 31AFD0 0041AE50 2D204000 */  daddu      $a0, $v0, $zero
     /* 31AFD4 0041AE54 7000A527 */  addiu      $a1, $sp, 0x70
-    /* 31AFD8 0041AE58 2CB60F0C */  jal        func_003ED8B0
+    /* 31AFD8 0041AE58 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 31AFDC 0041AE5C 2D300000 */   daddu     $a2, $zero, $zero
     /* 31AFE0 0041AE60 1C100C0C */  jal        GetAccidentManager__Fv
     /* 31AFE4 0041AE64 00000000 */   nop

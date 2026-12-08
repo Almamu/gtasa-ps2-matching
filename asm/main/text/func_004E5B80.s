@@ -36,7 +36,7 @@ glabel func_004E5B80
     /* 3E5D54 004E5BD4 A2000010 */  b          .L004E5E60
     /* 3E5D58 004E5BD8 01000224 */   addiu     $v0, $zero, 0x1
   .L004E5BDC:
-    /* 3E5D5C 004E5BDC 744A060C */  jal        func_001929D0
+    /* 3E5D5C 004E5BDC 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 3E5D60 004E5BE0 01000524 */   addiu     $a1, $zero, 0x1
     /* 3E5D64 004E5BE4 28004292 */  lbu        $v0, 0x28($s2)
     /* 3E5D68 004E5BE8 09004010 */  beqz       $v0, .L004E5C10

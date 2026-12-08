@@ -12,13 +12,13 @@ nonmatching func_0065A3C0, 0x5C
 glabel func_0065A3C0
     /* 55A540 0065A3C0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 55A544 0065A3C4 8400043C */  lui        $a0, %hi(ms_taskSequence__14CTaskSequences)
-    /* 55A548 0065A3C8 4200053C */  lui        $a1, %hi(func_0041F0C0)
-    /* 55A54C 0065A3CC 4200063C */  lui        $a2, %hi(func_0041F130)
+    /* 55A548 0065A3C8 4200053C */  lui        $a1, %hi(__ct__20CTaskComplexSequenceFv)
+    /* 55A54C 0065A3CC 4200063C */  lui        $a2, %hi(__dt__20CTaskComplexSequenceFv)
     /* 55A550 0065A3D0 40000724 */  addiu      $a3, $zero, 0x40
     /* 55A554 0065A3D4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 55A558 0065A3D8 F0EF8424 */  addiu      $a0, $a0, %lo(ms_taskSequence__14CTaskSequences)
-    /* 55A55C 0065A3DC C0F0A524 */  addiu      $a1, $a1, %lo(func_0041F0C0)
-    /* 55A560 0065A3E0 30F1C624 */  addiu      $a2, $a2, %lo(func_0041F130)
+    /* 55A55C 0065A3DC C0F0A524 */  addiu      $a1, $a1, %lo(__ct__20CTaskComplexSequenceFv)
+    /* 55A560 0065A3E0 30F1C624 */  addiu      $a2, $a2, %lo(__dt__20CTaskComplexSequenceFv)
     /* 55A564 0065A3E4 1859150C */  jal        __construct_array
     /* 55A568 0065A3E8 2D40E000 */   daddu     $t0, $a3, $zero
     /* 55A56C 0065A3EC 8400043C */  lui        $a0, %hi(ms_entries__23CScriptedBrainTaskStore)

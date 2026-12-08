@@ -35,7 +35,7 @@ glabel func_00470AA0
     /* 370C74 00470AF4 06004010 */  beqz       $v0, .L00470B10
     /* 370C78 00470AF8 2D204002 */   daddu     $a0, $s2, $zero
     /* 370C7C 00470AFC 2D302002 */  daddu      $a2, $s1, $zero
-    /* 370C80 00470B00 C0C4110C */  jal        func_00471300
+    /* 370C80 00470B00 C0C4110C */  jal        CreateSubTask__20CTaskComplexCopInCarCFiP4CPed
     /* 370C84 00470B04 16050524 */   addiu     $a1, $zero, 0x516
     /* 370C88 00470B08 F8010010 */  b          .L004712EC
     /* 370C8C 00470B0C 3000BFDF */   ld        $ra, 0x30($sp)
@@ -119,7 +119,7 @@ glabel func_00470AA0
     /* 370DAC 00470C2C 0100E330 */  andi       $v1, $a3, 0x1
     /* 370DB0 00470C30 C0180300 */  sll        $v1, $v1, 3
     /* 370DB4 00470C34 25104300 */  or         $v0, $v0, $v1
-    /* 370DB8 00470C38 C0C4110C */  jal        func_00471300
+    /* 370DB8 00470C38 C0C4110C */  jal        CreateSubTask__20CTaskComplexCopInCarCFiP4CPed
     /* 370DBC 00470C3C 300042A2 */   sb        $v0, 0x30($s2)
     /* 370DC0 00470C40 A8010010 */  b          .L004712E4
     /* 370DC4 00470C44 2D804000 */   daddu     $s0, $v0, $zero
@@ -139,7 +139,7 @@ glabel func_00470AA0
     /* 370DF8 00470C78 9A014010 */  beqz       $v0, .L004712E4
     /* 370DFC 00470C7C 2D204002 */   daddu     $a0, $s2, $zero
     /* 370E00 00470C80 2D302002 */  daddu      $a2, $s1, $zero
-    /* 370E04 00470C84 C0C4110C */  jal        func_00471300
+    /* 370E04 00470C84 C0C4110C */  jal        CreateSubTask__20CTaskComplexCopInCarCFiP4CPed
     /* 370E08 00470C88 C5020524 */   addiu     $a1, $zero, 0x2C5
     /* 370E0C 00470C8C 95010010 */  b          .L004712E4
     /* 370E10 00470C90 2D804000 */   daddu     $s0, $v0, $zero
@@ -332,7 +332,7 @@ glabel func_00470AA0
     /* 3710DC 00470F5C 0100E330 */  andi       $v1, $a3, 0x1
     /* 3710E0 00470F60 C0180300 */  sll        $v1, $v1, 3
     /* 3710E4 00470F64 25104300 */  or         $v0, $v0, $v1
-    /* 3710E8 00470F68 C0C4110C */  jal        func_00471300
+    /* 3710E8 00470F68 C0C4110C */  jal        CreateSubTask__20CTaskComplexCopInCarCFiP4CPed
     /* 3710EC 00470F6C 300042A2 */   sb        $v0, 0x30($s2)
     /* 3710F0 00470F70 DC000010 */  b          .L004712E4
     /* 3710F4 00470F74 2D804000 */   daddu     $s0, $v0, $zero
@@ -407,11 +407,11 @@ glabel func_00470AA0
     /* 3711F8 00471078 9804828C */  lw         $v0, 0x498($a0)
     /* 3711FC 0047107C 99004014 */  bnez       $v0, .L004712E4
     /* 371200 00471080 00000000 */   nop
-    /* 371204 00471084 04AF050C */  jal        func_0016BC10
+    /* 371204 00471084 04AF050C */  jal        IsUpsideDown__8CVehicleCFv
     /* 371208 00471088 00000000 */   nop
     /* 37120C 0047108C 95004014 */  bnez       $v0, .L004712E4
     /* 371210 00471090 00000000 */   nop
-    /* 371214 00471094 10AF050C */  jal        func_0016BC40
+    /* 371214 00471094 10AF050C */  jal        IsOnItsSide__8CVehicleCFv
     /* 371218 00471098 0C00448E */   lw        $a0, 0xC($s2)
     /* 37121C 0047109C 91004014 */  bnez       $v0, .L004712E4
     /* 371220 004710A0 00000000 */   nop
@@ -533,7 +533,7 @@ glabel func_00470AA0
     /* 3713D0 00471250 24004010 */  beqz       $v0, .L004712E4
     /* 3713D4 00471254 2D204002 */   daddu     $a0, $s2, $zero
     /* 3713D8 00471258 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3713DC 0047125C C0C4110C */  jal        func_00471300
+    /* 3713DC 0047125C C0C4110C */  jal        CreateSubTask__20CTaskComplexCopInCarCFiP4CPed
     /* 3713E0 00471260 BD020524 */   addiu     $a1, $zero, 0x2BD
     /* 3713E4 00471264 1F000010 */  b          .L004712E4
     /* 3713E8 00471268 2D804000 */   daddu     $s0, $v0, $zero
@@ -567,7 +567,7 @@ glabel func_00470AA0
     /* 37144C 004712CC 05004010 */  beqz       $v0, .L004712E4
     /* 371450 004712D0 2D204002 */   daddu     $a0, $s2, $zero
     /* 371454 004712D4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 371458 004712D8 C0C4110C */  jal        func_00471300
+    /* 371458 004712D8 C0C4110C */  jal        CreateSubTask__20CTaskComplexCopInCarCFiP4CPed
     /* 37145C 004712DC 4F040524 */   addiu     $a1, $zero, 0x44F
     /* 371460 004712E0 2D804000 */  daddu      $s0, $v0, $zero
   .L004712E4:

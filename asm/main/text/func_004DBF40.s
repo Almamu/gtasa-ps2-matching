@@ -37,7 +37,7 @@ glabel func_004DBF40
     /* 3DC118 004DBF98 0F008314 */  bne        $a0, $v1, .L004DBFD8
     /* 3DC11C 004DBF9C 00000000 */   nop
     /* 3DC120 004DBFA0 0475130C */  jal        func_004DD410
-    /* 3DC124 004DBFA4 3008848F */   lw        $a0, %gp_rel(D_0066BA20)($gp)
+    /* 3DC124 004DBFA4 3008848F */   lw        $a0, %gp_rel(ms_pBuildingPool__6CPools)($gp)
     /* 3DC128 004DBFA8 22000386 */  lh         $v1, 0x22($s0)
     /* 3DC12C 004DBFAC 2A084300 */  slt        $at, $v0, $v1
     /* 3DC130 004DBFB0 03002010 */  beqz       $at, .L004DBFC0

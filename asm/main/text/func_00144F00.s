@@ -33,7 +33,7 @@ glabel func_00144F00
     /* 450D0 00144F50 1001A427 */  addiu      $a0, $sp, 0x110
     /* 450D4 00144F54 8806428C */  lw         $v0, 0x688($v0)
     /* 450D8 00144F58 06650046 */  mov.s      $f20, $f12
-    /* 450DC 00144F5C DC3A040C */  jal        func_0010EB70
+    /* 450DC 00144F5C DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 450E0 00144F60 10004524 */   addiu     $a1, $v0, 0x10
     /* 450E4 00144F64 4001BE27 */  addiu      $fp, $sp, 0x140
     /* 450E8 00144F68 8001A427 */  addiu      $a0, $sp, 0x180
@@ -155,7 +155,7 @@ glabel func_00144F00
     /* 4529C 0014511C 00000000 */   nop
     /* 452A0 00145120 2D204000 */  daddu      $a0, $v0, $zero
     /* 452A4 00145124 E000A527 */  addiu      $a1, $sp, 0xE0
-    /* 452A8 00145128 2CB60F0C */  jal        func_003ED8B0
+    /* 452A8 00145128 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 452AC 0014512C 2D300000 */   daddu     $a2, $zero, $zero
     /* 452B0 00145130 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 452B4 00145134 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
@@ -269,7 +269,7 @@ glabel func_00144F00
     /* 45444 001452C4 00000000 */   nop
     /* 45448 001452C8 2D204000 */  daddu      $a0, $v0, $zero
     /* 4544C 001452CC B000A527 */  addiu      $a1, $sp, 0xB0
-    /* 45450 001452D0 2CB60F0C */  jal        func_003ED8B0
+    /* 45450 001452D0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 45454 001452D4 2D300000 */   daddu     $a2, $zero, $zero
     /* 45458 001452D8 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 4545C 001452DC E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
@@ -296,7 +296,7 @@ glabel func_00144F00
     /* 454A8 00145328 7001ACC7 */  lwc1       $f12, 0x170($sp)
     /* 454AC 0014532C 7401ADC7 */  lwc1       $f13, 0x174($sp)
     /* 454B0 00145330 7801AEC7 */  lwc1       $f14, 0x178($sp)
-    /* 454B4 00145334 803C040C */  jal        func_0010F200
+    /* 454B4 00145334 803C040C */  jal        SetRotate__7CMatrixFfff
     /* 454B8 00145338 1001A427 */   addiu     $a0, $sp, 0x110
     /* 454BC 0014533C 0000C1C7 */  lwc1       $f1, 0x0($fp)
     /* 454C0 00145340 1001A427 */  addiu      $a0, $sp, 0x110
@@ -310,7 +310,7 @@ glabel func_00144F00
     /* 454E0 00145360 80180246 */  add.s      $f2, $f3, $f2
     /* 454E4 00145364 00080046 */  add.s      $f0, $f1, $f0
     /* 454E8 00145368 4401A2E7 */  swc1       $f2, 0x144($sp)
-    /* 454EC 0014536C 543B040C */  jal        func_0010ED50
+    /* 454EC 0014536C 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 454F0 00145370 4801A0E7 */   swc1      $f0, 0x148($sp)
     /* 454F4 00145374 1001A427 */  addiu      $a0, $sp, 0x110
     /* 454F8 00145378 E83A040C */  jal        __dt__7CMatrixFv

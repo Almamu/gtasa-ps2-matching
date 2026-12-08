@@ -94,13 +94,13 @@ glabel func_001ABD60
     /* AC000 001ABE80 9F004012 */  beqz       $s2, .L001AC100
     /* AC004 001ABE84 2D206002 */   daddu     $a0, $s3, $zero
     /* AC008 001ABE88 2D284002 */  daddu      $a1, $s2, $zero
-    /* AC00C 001ABE8C B863060C */  jal        func_00198EE0
+    /* AC00C 001ABE8C B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* AC010 001ABE90 A9610624 */   addiu     $a2, $zero, 0x61A9
     /* AC014 001ABE94 2D204002 */  daddu      $a0, $s2, $zero
     /* AC018 001ABE98 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* AC01C 001ABE9C 01000524 */   addiu     $a1, $zero, 0x1
     /* AC020 001ABEA0 1400458C */  lw         $a1, 0x14($v0)
-    /* AC024 001ABEA4 B864060C */  jal        func_001992E0
+    /* AC024 001ABEA4 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* AC028 001ABEA8 2D206002 */   daddu     $a0, $s3, $zero
     /* AC02C 001ABEAC 94000010 */  b          .L001AC100
     /* AC030 001ABEB0 00000000 */   nop
@@ -245,13 +245,13 @@ glabel func_001ABD60
     /* AC220 001AC0A0 17002012 */  beqz       $s1, .L001AC100
     /* AC224 001AC0A4 2D206002 */   daddu     $a0, $s3, $zero
     /* AC228 001AC0A8 2D282002 */  daddu      $a1, $s1, $zero
-    /* AC22C 001AC0AC B863060C */  jal        func_00198EE0
+    /* AC22C 001AC0AC B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* AC230 001AC0B0 A9610624 */   addiu     $a2, $zero, 0x61A9
     /* AC234 001AC0B4 2D202002 */  daddu      $a0, $s1, $zero
     /* AC238 001AC0B8 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* AC23C 001AC0BC 01000524 */   addiu     $a1, $zero, 0x1
     /* AC240 001AC0C0 1400458C */  lw         $a1, 0x14($v0)
-    /* AC244 001AC0C4 B864060C */  jal        func_001992E0
+    /* AC244 001AC0C4 B864060C */  jal        SetCurrentWeapon__4CPedFi
     /* AC248 001AC0C8 2D206002 */   daddu     $a0, $s3, $zero
     /* AC24C 001AC0CC 0C000010 */  b          .L001AC100
     /* AC250 001AC0D0 00000000 */   nop
@@ -310,7 +310,7 @@ glabel func_001ABD60
     /* AC308 001AC188 040041E4 */  swc1       $f1, 0x4($v0)
     /* AC30C 001AC18C 080040E4 */  swc1       $f0, 0x8($v0)
     /* AC310 001AC190 1400648E */  lw         $a0, 0x14($s3)
-    /* AC314 001AC194 803C040C */  jal        func_0010F200
+    /* AC314 001AC194 803C040C */  jal        SetRotate__7CMatrixFfff
     /* AC318 001AC198 86630046 */   mov.s     $f14, $f12
     /* AC31C 001AC19C 1400628E */  lw         $v0, 0x14($s3)
     /* AC320 001AC1A0 C000A3C7 */  lwc1       $f3, 0xC0($sp)
@@ -331,7 +331,7 @@ glabel func_001ABD60
     /* AC358 001AC1D8 100060AE */  sw         $zero, 0x10($s3)
     /* AC35C 001AC1DC 00000000 */  nop
   .L001AC1E0:
-    /* AC360 001AC1E0 E4F7090C */  jal        func_0027DF90
+    /* AC360 001AC1E0 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* AC364 001AC1E4 2D206002 */   daddu     $a0, $s3, $zero
     /* AC368 001AC1E8 DB00A012 */  beqz       $s5, .L001AC558
     /* AC36C 001AC1EC 00000000 */   nop
@@ -339,7 +339,7 @@ glabel func_001ABD60
     /* AC374 001AC1F4 06000224 */  addiu      $v0, $zero, 0x6
     /* AC378 001AC1F8 41006214 */  bne        $v1, $v0, .L001AC300
     /* AC37C 001AC1FC 50000424 */   addiu     $a0, $zero, 0x50
-    /* AC380 001AC200 A4F20F0C */  jal        func_003FCA90
+    /* AC380 001AC200 A4F20F0C */  jal        __nw__5CTaskFUi
     /* AC384 001AC204 00000000 */   nop
     /* AC388 001AC208 25004010 */  beqz       $v0, .L001AC2A0
     /* AC38C 001AC20C 2D884000 */   daddu     $s1, $v0, $zero
@@ -348,7 +348,7 @@ glabel func_001ABD60
     /* AC398 001AC218 FFFF4230 */  andi       $v0, $v0, 0xFFFF
     /* AC39C 001AC21C 8047033C */  lui        $v1, (0x47800000 >> 16)
     /* AC3A0 001AC220 00088244 */  mtc1       $v0, $f1
-    /* AC3A4 001AC224 6500013C */  lui        $at, %hi(D_00651358)
+    /* AC3A4 001AC224 6500013C */  lui        $at, %hi(ms_fTargetRadius__18CTaskComplexWander)
     /* AC3A8 001AC228 00008344 */  mtc1       $v1, $f0
     /* AC3AC 001AC22C 2D202002 */  daddu      $a0, $s1, $zero
     /* AC3B0 001AC230 60088046 */  cvt.s.w    $f1, $f1
@@ -357,14 +357,14 @@ glabel func_001ABD60
     /* AC3BC 001AC23C 01000724 */  addiu      $a3, $zero, 0x1
     /* AC3C0 001AC240 43080046 */  div.s      $f1, $f1, $f0
     /* AC3C4 001AC244 00008244 */  mtc1       $v0, $f0
-    /* AC3C8 001AC248 58132CC4 */  lwc1       $f12, %lo(D_00651358)($at)
+    /* AC3C8 001AC248 58132CC4 */  lwc1       $f12, %lo(ms_fTargetRadius__18CTaskComplexWander)($at)
     /* AC3CC 001AC24C 02080046 */  mul.s      $f0, $f1, $f0
     /* AC3D0 001AC250 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* AC3D4 001AC254 00000244 */  mfc1       $v0, $f0
-    /* AC3D8 001AC258 E457110C */  jal        func_00455F90
+    /* AC3D8 001AC258 E457110C */  jal        __ct__18CTaskComplexWanderFiUcbf
     /* AC3DC 001AC25C FF004630 */   andi      $a2, $v0, 0xFF
-    /* AC3E0 001AC260 6600023C */  lui        $v0, %hi(D_00661260)
-    /* AC3E4 001AC264 60124224 */  addiu      $v0, $v0, %lo(D_00661260)
+    /* AC3E0 001AC260 6600023C */  lui        $v0, %hi(__vt__21CTaskComplexWanderCop)
+    /* AC3E4 001AC264 60124224 */  addiu      $v0, $v0, %lo(__vt__21CTaskComplexWanderCop)
     /* AC3E8 001AC268 000022AE */  sw         $v0, 0x0($s1)
     /* AC3EC 001AC26C 280020AE */  sw         $zero, 0x28($s1)
     /* AC3F0 001AC270 2C0020AE */  sw         $zero, 0x2C($s1)
@@ -386,7 +386,7 @@ glabel func_001ABD60
     /* AC42C 001AC2AC 2D380000 */  daddu      $a3, $zero, $zero
     /* AC430 001AC2B0 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AC434 001AC2B4 04004424 */   addiu     $a0, $v0, 0x4
-    /* AC438 001AC2B8 A4F20F0C */  jal        func_003FCA90
+    /* AC438 001AC2B8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* AC43C 001AC2BC 20000424 */   addiu     $a0, $zero, 0x20
     /* AC440 001AC2C0 07004010 */  beqz       $v0, .L001AC2E0
     /* AC444 001AC2C4 0041033C */   lui       $v1, (0x41000000 >> 16)
@@ -406,7 +406,7 @@ glabel func_001ABD60
     /* AC478 001AC2F8 09000010 */  b          .L001AC320
     /* AC47C 001AC2FC 00000000 */   nop
   .L001AC300:
-    /* AC480 001AC300 2457110C */  jal        func_00455C90
+    /* AC480 001AC300 2457110C */  jal        GetWanderTaskByPedType__18CTaskComplexWanderFRC4CPed
     /* AC484 001AC304 2D206002 */   daddu     $a0, $s3, $zero
     /* AC488 001AC308 2D284000 */  daddu      $a1, $v0, $zero
     /* AC48C 001AC30C 04000624 */  addiu      $a2, $zero, 0x4
@@ -431,7 +431,7 @@ glabel func_001ABD60
     /* AC4D4 001AC354 AE00A2A7 */  sh         $v0, 0xAE($sp)
     /* AC4D8 001AC358 2D300000 */  daddu      $a2, $zero, $zero
     /* AC4DC 001AC35C B404628E */  lw         $v0, 0x4B4($s3)
-    /* AC4E0 001AC360 2CB60F0C */  jal        func_003ED8B0
+    /* AC4E0 001AC360 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* AC4E4 001AC364 68004424 */   addiu     $a0, $v0, 0x68
     /* AC4E8 001AC368 D240150C */  jal        rand
     /* AC4EC 001AC36C 00000000 */   nop
@@ -451,10 +451,10 @@ glabel func_001ABD60
     /* AC524 001AC3A4 00000244 */  mfc1       $v0, $f0
     /* AC528 001AC3A8 00000000 */  nop
     /* AC52C 001AC3AC 0A005024 */  addiu      $s0, $v0, 0xA
-    /* AC530 001AC3B0 B863060C */  jal        func_00198EE0
+    /* AC530 001AC3B0 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* AC534 001AC3B4 2D280002 */   daddu     $a1, $s0, $zero
     /* AC538 001AC3B8 2D280002 */  daddu      $a1, $s0, $zero
-    /* AC53C 001AC3BC EC64060C */  jal        func_001993B0
+    /* AC53C 001AC3BC EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* AC540 001AC3C0 2D206002 */   daddu     $a0, $s3, $zero
     /* AC544 001AC3C4 A000A427 */  addiu      $a0, $sp, 0xA0
     /* AC548 001AC3C8 C8990F0C */  jal        func_003E6720
@@ -464,7 +464,7 @@ glabel func_001ABD60
     /* AC554 001AC3D4 0ED82290 */  lbu        $v0, %lo(D_0088D80E)($at)
     /* AC558 001AC3D8 5F004010 */  beqz       $v0, .L001AC558
     /* AC55C 001AC3DC 00000000 */   nop
-    /* AC560 001AC3E0 2808888F */  lw         $t0, %gp_rel(D_0066BA18)($gp)
+    /* AC560 001AC3E0 2808888F */  lw         $t0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* AC564 001AC3E4 2D280000 */  daddu      $a1, $zero, $zero
     /* AC568 001AC3E8 0800068D */  lw         $a2, 0x8($t0)
     /* AC56C 001AC3EC 42000010 */  b          .L001AC4F8
@@ -558,7 +558,7 @@ glabel func_001ABD60
     /* AC6A8 001AC528 2D300000 */  daddu      $a2, $zero, $zero
     /* AC6AC 001AC52C 8E00A2A7 */  sh         $v0, 0x8E($sp)
     /* AC6B0 001AC530 B404628E */  lw         $v0, 0x4B4($s3)
-    /* AC6B4 001AC534 2CB60F0C */  jal        func_003ED8B0
+    /* AC6B4 001AC534 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* AC6B8 001AC538 68004424 */   addiu     $a0, $v0, 0x68
     /* AC6BC 001AC53C 6600023C */  lui        $v0, %hi(D_0065BD10)
     /* AC6C0 001AC540 2D200002 */  daddu      $a0, $s0, $zero

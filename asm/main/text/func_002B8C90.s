@@ -51,7 +51,7 @@ glabel func_002B8C90
     /* 1B8E9C 002B8D1C FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1B8EA0 002B8D20 0A006010 */  beqz       $v1, .L002B8D4C
     /* 1B8EA4 002B8D24 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1B8EA8 002B8D28 14F8090C */  jal        func_0027E050
+    /* 1B8EA8 002B8D28 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1B8EAC 002B8D2C 00000000 */   nop
     /* 1B8EB0 002B8D30 06000012 */  beqz       $s0, .L002B8D4C
     /* 1B8EB4 002B8D34 00000000 */   nop

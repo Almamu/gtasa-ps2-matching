@@ -29,7 +29,7 @@ glabel GetSimplestActiveTask__12CTaskManagerCFv
     /* 35FD88 0045FC08 2D200000 */  daddu      $a0, $zero, $zero
     /* 35FD8C 0045FC0C 00000000 */  nop
   .L0045FC10:
-    /* 35FD90 0045FC10 78871108 */  j          func_00461DE0
+    /* 35FD90 0045FC10 78871108 */  j          GetSimplestTask__12CTaskManagerFP5CTask
     /* 35FD94 0045FC14 00000000 */   nop
 endlabel GetSimplestActiveTask__12CTaskManagerCFv
     /* 35FD98 0045FC18 00000000 */  nop

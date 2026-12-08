@@ -20,7 +20,7 @@ glabel func_003DE950
     /* 2DEAE8 003DE968 21187000 */  addu       $v1, $v1, $s0
     /* 2DEAEC 003DE96C 10E74224 */  addiu      $v0, $v0, %lo(D_0083E710)
     /* 2DEAF0 003DE970 80180300 */  sll        $v1, $v1, 2
-    /* 2DEAF4 003DE974 D0790F0C */  jal        func_003DE740
+    /* 2DEAF4 003DE974 D0790F0C */  jal        Process__19CInformFriendsEventFv
     /* 2DEAF8 003DE978 21204300 */   addu      $a0, $v0, $v1
     /* 2DEAFC 003DE97C 01001026 */  addiu      $s0, $s0, 0x1
     /* 2DEB00 003DE980 0800032A */  slti       $v1, $s0, 0x8

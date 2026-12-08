@@ -28,7 +28,7 @@ glabel func_0040D660
     /* 30D81C 0040D69C 80100200 */  sll        $v0, $v0, 2
     /* 30D820 0040D6A0 2110A200 */  addu       $v0, $a1, $v0
     /* 30D824 0040D6A4 E005508C */  lw         $s0, 0x5E0($v0)
-    /* 30D828 0040D6A8 6868060C */  jal        func_0019A1A0
+    /* 30D828 0040D6A8 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 30D82C 0040D6AC 2D206002 */   daddu     $a0, $s3, $zero
     /* 30D830 0040D6B0 2D200002 */  daddu      $a0, $s0, $zero
     /* 30D834 0040D6B4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -114,7 +114,7 @@ glabel func_0040D660
     /* 30D964 0040D7E4 00000000 */   nop
     /* 30D968 0040D7E8 2D206002 */  daddu      $a0, $s3, $zero
   .L0040D7EC:
-    /* 30D96C 0040D7EC 3478060C */  jal        func_0019E0D0
+    /* 30D96C 0040D7EC 3478060C */  jal        ReleaseCoverPoint__4CPedFv
     /* 30D970 0040D7F0 00000000 */   nop
     /* 30D974 0040D7F4 0C00838E */  lw         $v1, 0xC($s4)
     /* 30D978 0040D7F8 1400628C */  lw         $v0, 0x14($v1)
@@ -162,7 +162,7 @@ glabel func_0040D660
     /* 30DA14 0040D894 B404648E */  lw         $a0, 0x4B4($s3)
     /* 30DA18 0040D898 6806120C */  jal        func_004819A0
     /* 30DA1C 0040D89C 70170524 */   addiu     $a1, $zero, 0x1770
-    /* 30DA20 0040D8A0 A4F20F0C */  jal        func_003FCA90
+    /* 30DA20 0040D8A0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 30DA24 0040D8A4 30000424 */   addiu     $a0, $zero, 0x30
     /* 30DA28 0040D8A8 0A004010 */  beqz       $v0, .L0040D8D4
     /* 30DA2C 0040D8AC 2D904000 */   daddu     $s2, $v0, $zero
@@ -172,14 +172,14 @@ glabel func_0040D660
     /* 30DA3C 0040D8BC 06000524 */  addiu      $a1, $zero, 0x6
     /* 30DA40 0040D8C0 8000A627 */  addiu      $a2, $sp, 0x80
     /* 30DA44 0040D8C4 01000724 */  addiu      $a3, $zero, 0x1
-    /* 30DA48 0040D8C8 8C3E110C */  jal        func_0044FA30
+    /* 30DA48 0040D8C8 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 30DA4C 0040D8CC 2D400000 */   daddu     $t0, $zero, $zero
     /* 30DA50 0040D8D0 2D904000 */  daddu      $s2, $v0, $zero
   .L0040D8D4:
     /* 30DA54 0040D8D4 03000010 */  b          .L0040D8E4
     /* 30DA58 0040D8D8 00000000 */   nop
   .L0040D8DC:
-    /* 30DA5C 0040D8DC 3478060C */  jal        func_0019E0D0
+    /* 30DA5C 0040D8DC 3478060C */  jal        ReleaseCoverPoint__4CPedFv
     /* 30DA60 0040D8E0 00000000 */   nop
   .L0040D8E4:
     /* 30DA64 0040D8E4 3E004016 */  bnez       $s2, .L0040D9E0

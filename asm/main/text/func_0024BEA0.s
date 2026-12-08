@@ -51,7 +51,7 @@ glabel func_0024BEA0
     /* 14C0A8 0024BF28 080062AC */  sw         $v0, 0x8($v1)
     /* 14C0AC 0024BF2C 00000000 */  nop
   .L0024BF30:
-    /* 14C0B0 0024BF30 E89D090C */  jal        func_002677A0
+    /* 14C0B0 0024BF30 E89D090C */  jal        __dl__18CPtrNodeDoubleLinkFPv
     /* 14C0B4 0024BF34 00000000 */   nop
     /* 14C0B8 0024BF38 2D200002 */  daddu      $a0, $s0, $zero
     /* 14C0BC 0024BF3C B000228E */  lw         $v0, 0xB0($s1)

@@ -17,16 +17,16 @@ glabel func_0040C220
     /* 30C3B0 0040C230 2D888000 */  daddu      $s1, $a0, $zero
     /* 30C3B4 0040C234 0C002012 */  beqz       $s1, .L0040C268
     /* 30C3B8 0040C238 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 30C3BC 0040C23C 6600023C */  lui        $v0, %hi(D_0065EDD0)
+    /* 30C3BC 0040C23C 6600023C */  lui        $v0, %hi(__vt__32CTaskComplexKillPedOnFootStealth)
     /* 30C3C0 0040C240 2D280000 */  daddu      $a1, $zero, $zero
-    /* 30C3C4 0040C244 D0ED4224 */  addiu      $v0, $v0, %lo(D_0065EDD0)
+    /* 30C3C4 0040C244 D0ED4224 */  addiu      $v0, $v0, %lo(__vt__32CTaskComplexKillPedOnFootStealth)
     /* 30C3C8 0040C248 9429100C */  jal        func_0040A650
     /* 30C3CC 0040C24C 000022AE */   sw        $v0, 0x0($s1)
     /* 30C3D0 0040C250 3C141000 */  dsll32     $v0, $s0, 16
     /* 30C3D4 0040C254 3F140200 */  dsra32     $v0, $v0, 16
     /* 30C3D8 0040C258 04004018 */  blez       $v0, .L0040C26C
     /* 30C3DC 0040C25C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 30C3E0 0040C260 A8F20F0C */  jal        func_003FCAA0
+    /* 30C3E0 0040C260 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 30C3E4 0040C264 2D202002 */   daddu     $a0, $s1, $zero
   .L0040C268:
     /* 30C3E8 0040C268 2D102002 */  daddu      $v0, $s1, $zero

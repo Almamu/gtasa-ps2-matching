@@ -26,7 +26,7 @@ glabel func_00420B90
     /* 320D44 00420BC4 2D100002 */   daddu     $v0, $s0, $zero
     /* 320D48 00420BC8 40000424 */  addiu      $a0, $zero, 0x40
   .L00420BCC:
-    /* 320D4C 00420BCC A4F20F0C */  jal        func_003FCA90
+    /* 320D4C 00420BCC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 320D50 00420BD0 00000000 */   nop
     /* 320D54 00420BD4 2D804000 */  daddu      $s0, $v0, $zero
     /* 320D58 00420BD8 24000012 */  beqz       $s0, .L00420C6C
@@ -43,14 +43,14 @@ glabel func_00420B90
     /* 320D84 00420C04 2D300000 */  daddu      $a2, $zero, $zero
     /* 320D88 00420C08 6500013C */  lui        $at, %hi(D_00651EA8)
     /* 320D8C 00420C0C A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* 320D90 00420C10 38BD130C */  jal        func_004EF4E0
+    /* 320D90 00420C10 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 320D94 00420C14 A0864734 */   ori       $a3, $v0, (0x186A0 & 0xFFFF)
     /* 320D98 00420C18 2D804000 */  daddu      $s0, $v0, $zero
     /* 320D9C 00420C1C 13000010 */  b          .L00420C6C
     /* 320DA0 00420C20 00000000 */   nop
     /* 320DA4 00420C24 28000424 */  addiu      $a0, $zero, 0x28
   .L00420C28:
-    /* 320DA8 00420C28 A4F20F0C */  jal        func_003FCA90
+    /* 320DA8 00420C28 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 320DAC 00420C2C 00000000 */   nop
     /* 320DB0 00420C30 0E004010 */  beqz       $v0, .L00420C6C
     /* 320DB4 00420C34 2D804000 */   daddu     $s0, $v0, $zero
@@ -64,7 +64,7 @@ glabel func_00420B90
     /* 320DD4 00420C54 2D400000 */  daddu      $t0, $zero, $zero
     /* 320DD8 00420C58 2D480000 */  daddu      $t1, $zero, $zero
     /* 320DDC 00420C5C 2D500000 */  daddu      $t2, $zero, $zero
-    /* 320DE0 00420C60 3469100C */  jal        func_0041A4D0
+    /* 320DE0 00420C60 3469100C */  jal        __ct__15CTaskComplexDieF11eWeaponType12AssocGroupId11AnimationIdffbbib
     /* 320DE4 00420C64 2D580000 */   daddu     $t3, $zero, $zero
     /* 320DE8 00420C68 2D804000 */  daddu      $s0, $v0, $zero
   .L00420C6C:

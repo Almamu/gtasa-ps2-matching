@@ -14,7 +14,7 @@ glabel func_00421A30
     /* 321BB4 00421A34 2000BFFF */  sd         $ra, 0x20($sp)
     /* 321BB8 00421A38 1000B07F */  sq         $s0, 0x10($sp)
     /* 321BBC 00421A3C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 321BC0 00421A40 A4F20F0C */  jal        func_003FCA90
+    /* 321BC0 00421A40 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 321BC4 00421A44 5C000424 */   addiu     $a0, $zero, 0x5C
     /* 321BC8 00421A48 0D004010 */  beqz       $v0, .L00421A80
     /* 321BCC 00421A4C 00000000 */   nop
@@ -28,7 +28,7 @@ glabel func_00421A30
     /* 321BEC 00421A6C 2C00088E */  lw         $t0, 0x2C($s0)
     /* 321BF0 00421A70 58000A92 */  lbu        $t2, 0x58($s0)
     /* 321BF4 00421A74 0C000B8E */  lw         $t3, 0xC($s0)
-    /* 321BF8 00421A78 2086100C */  jal        func_00421880
+    /* 321BF8 00421A78 2086100C */  jal        __ct__19CTaskSimpleIKLookAtFPcP7CEntityii5RwV3dUcfii
     /* 321BFC 00421A7C 30000926 */   addiu     $t1, $s0, 0x30
   .L00421A80:
     /* 321C00 00421A80 1000038E */  lw         $v1, 0x10($s0)

@@ -68,7 +68,7 @@ glabel func_003DC280
     /* 2DC4D0 003DC350 B804828E */  lw         $v0, 0x4B8($s4)
     /* 2DC4D4 003DC354 04004010 */  beqz       $v0, .L003DC368
     /* 2DC4D8 003DC358 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2DC4DC 003DC35C 744A060C */  jal        func_001929D0
+    /* 2DC4DC 003DC35C 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 2DC4E0 003DC360 2D280000 */   daddu     $a1, $zero, $zero
     /* 2DC4E4 003DC364 00000000 */  nop
   .L003DC368:
@@ -427,7 +427,7 @@ glabel func_003DC280
     /* 2DCA08 003DC888 1000628E */  lw         $v0, 0x10($s3)
     /* 2DCA0C 003DC88C 2D206002 */  daddu      $a0, $s3, $zero
     /* 2DCA10 003DC890 100040C4 */  lwc1       $f0, 0x10($v0)
-    /* 2DCA14 003DC894 5C2A040C */  jal        func_0010A970
+    /* 2DCA14 003DC894 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 2DCA18 003DC898 02A30046 */   mul.s     $f12, $f20, $f0
     /* 2DCA1C 003DC89C 16000010 */  b          .L003DC8F8
     /* 2DCA20 003DC8A0 7C08B4E6 */   swc1      $f20, 0x87C($s5)
@@ -544,7 +544,7 @@ glabel func_003DC280
     /* 2DCBB4 003DCA34 2D208002 */  daddu      $a0, $s4, $zero
     /* 2DCBB8 003DCA38 2D28A002 */  daddu      $a1, $s5, $zero
     /* 2DCBBC 003DCA3C 7C06A626 */  addiu      $a2, $s5, 0x67C
-    /* 2DCBC0 003DCA40 4CB90C0C */  jal        func_0032E530
+    /* 2DCBC0 003DCA40 4CB90C0C */  jal        ProcessRiderAnims__5CBikeFP4CPedP8CVehicleP13CRideAnimDataP17tBikeHandlingDatas
     /* 2DCBC4 003DCA44 2D400000 */   daddu     $t0, $zero, $zero
   .L003DCA48:
     /* 2DCBC8 003DCA48 03006016 */  bnez       $s3, .L003DCA58

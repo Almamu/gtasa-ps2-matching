@@ -14,7 +14,7 @@ glabel func_00432750
     /* 3328D4 00432754 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3328D8 00432758 0000B07F */  sq         $s0, 0x0($sp)
     /* 3328DC 0043275C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3328E0 00432760 A4F20F0C */  jal        func_003FCA90
+    /* 3328E0 00432760 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3328E4 00432764 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 3328E8 00432768 10004010 */  beqz       $v0, .L004327AC
     /* 3328EC 0043276C 00000000 */   nop
@@ -31,7 +31,7 @@ glabel func_00432750
     /* 332918 00432798 21186600 */  addu       $v1, $v1, $a2
     /* 33291C 0043279C 80180300 */  sll        $v1, $v1, 2
     /* 332920 004327A0 21104300 */  addu       $v0, $v0, $v1
-    /* 332924 004327A4 94C7100C */  jal        func_00431E50
+    /* 332924 004327A4 94C7100C */  jal        __ct__24CTaskComplexDriveToPointFP8CVehicleRC7CVectorfiifi
     /* 332928 004327A8 04004624 */   addiu     $a2, $v0, 0x4
   .L004327AC:
     /* 33292C 004327AC 1000BFDF */  ld         $ra, 0x10($sp)

@@ -274,7 +274,7 @@ glabel func_005A05E0
     /* 4A0B38 005A09B8 7200A2A7 */   sh        $v0, 0x72($sp)
     /* 4A0B3C 005A09BC 00000000 */  nop
   .L005A09C0:
-    /* 4A0B40 005A09C0 9C05120C */  jal        func_00481670
+    /* 4A0B40 005A09C0 9C05120C */  jal        GetTaskSwim__16CPedIntelligenceCFv
     /* 4A0B44 005A09C4 B404248E */   lw        $a0, 0x4B4($s1)
     /* 4A0B48 005A09C8 09004010 */  beqz       $v0, .L005A09F0
     /* 4A0B4C 005A09CC 00000000 */   nop
@@ -287,7 +287,7 @@ glabel func_005A05E0
     /* 4A0B68 005A09E8 0D000010 */  b          .L005A0A20
     /* 4A0B6C 005A09EC 7000A3A7 */   sh        $v1, 0x70($sp)
   .L005A09F0:
-    /* 4A0B70 005A09F0 E405120C */  jal        func_00481790
+    /* 4A0B70 005A09F0 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 4A0B74 005A09F4 B404248E */   lw        $a0, 0x4B4($s1)
     /* 4A0B78 005A09F8 09004014 */  bnez       $v0, .L005A0A20
     /* 4A0B7C 005A09FC 00000000 */   nop

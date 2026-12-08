@@ -23,7 +23,7 @@ glabel func_00894720
     /* 6DC8 00894748 2000B27F */  sq         $s2, 0x20($sp)
     /* 6DCC 0089474C 1000B17F */  sq         $s1, 0x10($sp)
     /* 6DD0 00894750 FFFF1224 */  addiu      $s2, $zero, -0x1
-    /* 6DD4 00894754 84CC080C */  jal        func_00233210
+    /* 6DD4 00894754 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 6DD8 00894758 0000B07F */   sq        $s0, 0x0($sp)
     /* 6DDC 0089475C 2DA04000 */  daddu      $s4, $v0, $zero
     /* 6DE0 00894760 0301801A */  blez       $s4, .L00894B70
@@ -113,7 +113,7 @@ glabel func_00894720
     /* 6F18 00894898 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 6F1C 0089489C 08006214 */  bne        $v1, $v0, .L008948C0
     /* 6F20 008948A0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 6F24 008948A4 90030C0C */  jal        func_00300E40
+    /* 6F24 008948A4 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* 6F28 008948A8 00000000 */   nop
     /* 6F2C 008948AC D400A2AF */  sw         $v0, 0xD4($sp)
     /* 6F30 008948B0 D400A58F */  lw         $a1, 0xD4($sp)
@@ -306,7 +306,7 @@ glabel func_00894720
     /* 71E0 00894B60 1BFF6014 */  bnez       $v1, .L008947D0
     /* 71E4 00894B64 CC00A2AF */   sw        $v0, 0xCC($sp)
   .L00894B68:
-    /* 71E8 00894B68 DCCC080C */  jal        func_00233370
+    /* 71E8 00894B68 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 71EC 00894B6C 2D208002 */   daddu     $a0, $s4, $zero
   .L00894B70:
     /* 71F0 00894B70 9000BFDF */  ld         $ra, 0x90($sp)

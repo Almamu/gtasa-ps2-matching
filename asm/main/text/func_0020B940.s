@@ -86,9 +86,9 @@ glabel func_0020B940
     /* 10BBC8 0020BA48 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 10BBCC 0020BA4C 4800A0E7 */  swc1       $f0, 0x48($sp)
   .L0020BA50:
-    /* 10BBD0 0020BA50 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10BBD0 0020BA50 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10BBD4 0020BA54 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 10BBD8 0020BA58 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10BBD8 0020BA58 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10BBDC 0020BA5C B82E080C */  jal        func_0020BAE0
     /* 10BBE0 0020BA60 3000A627 */   addiu     $a2, $sp, 0x30
     /* 10BBE4 0020BA64 05004010 */  beqz       $v0, .L0020BA7C

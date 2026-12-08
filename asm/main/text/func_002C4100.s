@@ -55,7 +55,7 @@ glabel func_002C4100
     /* 1C4314 002C4194 10100000 */  mfhi       $v0
     /* 1C4318 002C4198 C21F0300 */  srl        $v1, $v1, 31
     /* 1C431C 002C419C 43100200 */  sra        $v0, $v0, 1
-    /* 1C4320 002C41A0 4C060B0C */  jal        func_002C1930
+    /* 1C4320 002C41A0 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C4324 002C41A4 21204300 */   addu      $a0, $v0, $v1
     /* 1C4328 002C41A8 140D838F */  lw         $v1, %gp_rel(D_0066BF04)($gp)
     /* 1C432C 002C41AC E6FF0316 */  bne        $s0, $v1, .L002C4148

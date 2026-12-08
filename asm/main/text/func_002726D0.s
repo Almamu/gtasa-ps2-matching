@@ -202,7 +202,7 @@ glabel func_002726D0
     /* 172B08 00272988 F40C8393 */  lbu        $v1, %gp_rel(ms_disableStreaming__10CStreaming)($gp)
     /* 172B0C 0027298C A0006014 */  bnez       $v1, .L00272C10
     /* 172B10 00272990 2D202002 */   daddu     $a0, $s1, $zero
-    /* 172B14 00272994 40C5080C */  jal        func_00231500
+    /* 172B14 00272994 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 172B18 00272998 00000000 */   nop
     /* 172B1C 0027299C 9C004010 */  beqz       $v0, .L00272C10
     /* 172B20 002729A0 00000000 */   nop
@@ -230,15 +230,15 @@ glabel func_002726D0
   .L002729F8:
     /* 172B78 002729F8 03000012 */  beqz       $s0, .L00272A08
     /* 172B7C 002729FC 01000324 */   addiu     $v1, $zero, 0x1
-    /* 172B80 00272A00 C00883A3 */  sb         $v1, %gp_rel(D_0066BAB0)($gp)
+    /* 172B80 00272A00 C00883A3 */  sb         $v1, %gp_rel(m_loadingPriority__9CRenderer)($gp)
     /* 172B84 00272A04 00000000 */  nop
   .L00272A08:
     /* 172B88 00272A08 07000016 */  bnez       $s0, .L00272A28
     /* 172B8C 00272A0C 00000000 */   nop
-    /* 172B90 00272A10 C0088393 */  lbu        $v1, %gp_rel(D_0066BAB0)($gp)
+    /* 172B90 00272A10 C0088393 */  lbu        $v1, %gp_rel(m_loadingPriority__9CRenderer)($gp)
     /* 172B94 00272A14 04006010 */  beqz       $v1, .L00272A28
     /* 172B98 00272A18 00000000 */   nop
-    /* 172B9C 00272A1C 180D838F */  lw         $v1, %gp_rel(D_0066BF08)($gp)
+    /* 172B9C 00272A1C 180D838F */  lw         $v1, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
     /* 172BA0 00272A20 7B00601C */  bgtz       $v1, .L00272C10
     /* 172BA4 00272A24 00000000 */   nop
   .L00272A28:

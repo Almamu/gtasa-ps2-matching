@@ -31,7 +31,7 @@ glabel func_00437000
     /* 3371C0 00437040 080040C4 */  lwc1       $f0, 0x8($v0)
     /* 3371C4 00437044 000082E4 */  swc1       $f2, 0x0($a0)
     /* 3371C8 00437048 040081E4 */  swc1       $f1, 0x4($a0)
-    /* 3371CC 0043704C ECCA0A0C */  jal        func_002B2BB0
+    /* 3371CC 0043704C ECCA0A0C */  jal        FindZCoorForPed__13CPedPlacementFP7CVector
     /* 3371D0 00437050 080080E4 */   swc1      $f0, 0x8($a0)
     /* 3371D4 00437054 1400438E */  lw         $v1, 0x14($s2)
     /* 3371D8 00437058 03006010 */  beqz       $v1, .L00437068
@@ -159,13 +159,13 @@ glabel func_00437000
     /* 337398 00437218 17006014 */  bnez       $v1, .L00437278
     /* 33739C 0043721C 01000324 */   addiu     $v1, $zero, 0x1
     /* 3373A0 00437220 1400658E */  lw         $a1, 0x14($s3)
-    /* 3373A4 00437224 9489050C */  jal        func_00162650
+    /* 3373A4 00437224 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 3373A8 00437228 E0058424 */   addiu     $a0, $a0, 0x5E0
     /* 3373AC 0043722C 08004010 */  beqz       $v0, .L00437250
     /* 3373B0 00437230 00000000 */   nop
     /* 3373B4 00437234 1000628E */  lw         $v0, 0x10($s3)
     /* 3373B8 00437238 1400658E */  lw         $a1, 0x14($s3)
-    /* 3373BC 0043723C 9489050C */  jal        func_00162650
+    /* 3373BC 0043723C 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 3373C0 00437240 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 3373C4 00437244 02000324 */  addiu      $v1, $zero, 0x2
     /* 3373C8 00437248 0A004314 */  bne        $v0, $v1, .L00437274
@@ -173,12 +173,12 @@ glabel func_00437000
   .L00437250:
     /* 3373D0 00437250 1000628E */  lw         $v0, 0x10($s3)
     /* 3373D4 00437254 1400658E */  lw         $a1, 0x14($s3)
-    /* 3373D8 00437258 9489050C */  jal        func_00162650
+    /* 3373D8 00437258 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 3373DC 0043725C E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 3373E0 00437260 01004624 */  addiu      $a2, $v0, 0x1
     /* 3373E4 00437264 1400658E */  lw         $a1, 0x14($s3)
     /* 3373E8 00437268 1000628E */  lw         $v0, 0x10($s3)
-    /* 3373EC 0043726C 7089050C */  jal        func_001625C0
+    /* 3373EC 0043726C 7089050C */  jal        SetDoorStatus__14CDamageManagerFiUi
     /* 3373F0 00437270 E0054424 */   addiu     $a0, $v0, 0x5E0
   .L00437274:
     /* 3373F4 00437274 01000324 */  addiu      $v1, $zero, 0x1
@@ -189,11 +189,11 @@ glabel func_00437000
     /* 337400 00437280 2D206002 */  daddu      $a0, $s3, $zero
   .L00437284:
     /* 337404 00437284 6C00A527 */  addiu      $a1, $sp, 0x6C
-    /* 337408 00437288 B8DC100C */  jal        func_004372E0
+    /* 337408 00437288 B8DC100C */  jal        ComputeAnimID__34CTaskSimpleCarCloseDoorFromOutsideFRiRi
     /* 33740C 0043728C 6800A627 */   addiu     $a2, $sp, 0x68
     /* 337410 00437290 6C00A58F */  lw         $a1, 0x6C($sp)
     /* 337414 00437294 6800A68F */  lw         $a2, 0x68($sp)
-    /* 337418 00437298 E41E040C */  jal        func_00107B90
+    /* 337418 00437298 E41E040C */  jal        AddAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationId
     /* 33741C 0043729C 1800448E */   lw        $a0, 0x18($s2)
     /* 337420 004372A0 0C0062AE */  sw         $v0, 0xC($s3)
     /* 337424 004372A4 4300053C */  lui        $a1, %hi(func_00437390)

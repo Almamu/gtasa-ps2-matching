@@ -46,7 +46,7 @@ glabel func_0043CEA0
     /* 33D094 0043CF14 0E000010 */  b          .L0043CF50
     /* 33D098 0043CF18 00000000 */   nop
   .L0043CF1C:
-    /* 33D09C 0043CF1C 18F4100C */  jal        func_0043D060
+    /* 33D09C 0043CF1C 18F4100C */  jal        ComputeAnimID__21CTaskSimpleCarFallOutCFRiRi
     /* 33D0A0 0043CF20 3800A627 */   addiu     $a2, $sp, 0x38
     /* 33D0A4 0043CF24 1000248E */  lw         $a0, 0x10($s1)
     /* 33D0A8 0043CF28 0C00228E */  lw         $v0, 0xC($s1)

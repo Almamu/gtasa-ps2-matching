@@ -20,7 +20,7 @@ glabel func_003D5990
     /* 2D5B2C 003D59AC 2D80C000 */   daddu     $s0, $a2, $zero
     /* 2D5B30 003D59B0 2D280002 */  daddu      $a1, $s0, $zero
     /* 2D5B34 003D59B4 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2D5B38 003D59B8 86790E0C */  jal        func_0039E618
+    /* 2D5B38 003D59B8 86790E0C */  jal        RpHAnimIDGetIndex
     /* 2D5B3C 003D59BC 2D200002 */   daddu     $a0, $s0, $zero
     /* 2D5B40 003D59C0 2D200002 */  daddu      $a0, $s0, $zero
     /* 2D5B44 003D59C4 84790E0C */  jal        func_0039E610

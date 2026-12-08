@@ -154,9 +154,9 @@ glabel func_00300A60
     /* 200DF8 00300C78 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 200DFC 00300C7C AC004524 */   addiu     $a1, $v0, 0xAC
     /* 200E00 00300C80 09000012 */  beqz       $s0, .L00300CA8
-    /* 200E04 00300C84 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 200E04 00300C84 7000043C */   lui       $a0, %hi(TheCamera)
     /* 200E08 00300C88 2D282002 */  daddu      $a1, $s1, $zero
-    /* 200E0C 00300C8C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 200E0C 00300C8C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 200E10 00300C90 12000624 */  addiu      $a2, $zero, 0x12
     /* 200E14 00300C94 02000724 */  addiu      $a3, $zero, 0x2
     /* 200E18 00300C98 F488080C */  jal        func_002223D0
@@ -164,17 +164,17 @@ glabel func_00300A60
     /* 200E20 00300CA0 09000010 */  b          .L00300CC8
     /* 200E24 00300CA4 00000000 */   nop
   .L00300CA8:
-    /* 200E28 00300CA8 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 200E28 00300CA8 7000043C */  lui        $a0, %hi(TheCamera)
     /* 200E2C 00300CAC 01000724 */  addiu      $a3, $zero, 0x1
     /* 200E30 00300CB0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 200E34 00300CB4 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 200E34 00300CB4 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 200E38 00300CB8 12000624 */  addiu      $a2, $zero, 0x12
     /* 200E3C 00300CBC F488080C */  jal        func_002223D0
     /* 200E40 00300CC0 2D40E000 */   daddu     $t0, $a3, $zero
     /* 200E44 00300CC4 00000000 */  nop
   .L00300CC8:
-    /* 200E48 00300CC8 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 200E4C 00300CCC 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 200E48 00300CC8 7000043C */  lui        $a0, %hi(TheCamera)
+    /* 200E4C 00300CCC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 200E50 00300CD0 6482080C */  jal        func_00220990
     /* 200E54 00300CD4 01000524 */   addiu     $a1, $zero, 0x1
     /* 200E58 00300CD8 2000BFDF */  ld         $ra, 0x20($sp)

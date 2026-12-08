@@ -106,8 +106,8 @@ glabel func_002B37C0
     /* 1B3A94 002B3914 3443023C */   lui       $v0, (0x43340000 >> 16)
     /* 1B3A98 002B3918 0405838C */  lw         $v1, 0x504($a0)
     /* 1B3A9C 002B391C 00088244 */  mtc1       $v0, $f1
-    /* 1B3AA0 002B3920 6000053C */  lui        $a1, %hi(D_005FEA98)
-    /* 1B3AA4 002B3924 98EAA524 */  addiu      $a1, $a1, %lo(D_005FEA98)
+    /* 1B3AA0 002B3920 6000053C */  lui        $a1, %hi(XaxisIK__6CPedIK)
+    /* 1B3AA4 002B3924 98EAA524 */  addiu      $a1, $a1, %lo(XaxisIK__6CPedIK)
     /* 1B3AA8 002B3928 02000624 */  addiu      $a2, $zero, 0x2
     /* 1B3AAC 002B392C 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 1B3AB0 002B3930 00008244 */  mtc1       $v0, $f0
@@ -122,7 +122,7 @@ glabel func_002B37C0
     /* 1B3AD4 002B3954 030B0046 */  div.s      $f12, $f1, $f0
     /* 1B3AD8 002B3958 00000000 */  nop
     /* 1B3ADC 002B395C 00000000 */  nop
-    /* 1B3AE0 002B3960 2C5D0E0C */  jal        func_003974B0
+    /* 1B3AE0 002B3960 2C5D0E0C */  jal        RtQuatRotate
     /* 1B3AE4 002B3964 00000000 */   nop
     /* 1B3AE8 002B3968 003F023C */  lui        $v0, (0x3F000000 >> 16)
     /* 1B3AEC 002B396C 00008244 */  mtc1       $v0, $f0
@@ -133,10 +133,10 @@ glabel func_002B37C0
     /* 1B3AFC 002B397C 00088344 */  mtc1       $v1, $f1
     /* 1B3B00 002B3980 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 1B3B04 002B3984 DB0F4234 */  ori        $v0, $v0, (0x40490FDB & 0xFFFF)
-    /* 1B3B08 002B3988 6000053C */  lui        $a1, %hi(D_005FEA98)
+    /* 1B3B08 002B3988 6000053C */  lui        $a1, %hi(XaxisIK__6CPedIK)
     /* 1B3B0C 002B398C 42081446 */  mul.s      $f1, $f1, $f20
     /* 1B3B10 002B3990 0000048E */  lw         $a0, 0x0($s0)
-    /* 1B3B14 002B3994 98EAA524 */  addiu      $a1, $a1, %lo(D_005FEA98)
+    /* 1B3B14 002B3994 98EAA524 */  addiu      $a1, $a1, %lo(XaxisIK__6CPedIK)
     /* 1B3B18 002B3998 02000624 */  addiu      $a2, $zero, 0x2
     /* 1B3B1C 002B399C 00008244 */  mtc1       $v0, $f0
     /* 1B3B20 002B39A0 00000000 */  nop
@@ -144,7 +144,7 @@ glabel func_002B37C0
     /* 1B3B28 002B39A8 C404828C */  lw         $v0, 0x4C4($a0)
     /* 1B3B2C 002B39AC 00000000 */  nop
     /* 1B3B30 002B39B0 00000000 */  nop
-    /* 1B3B34 002B39B4 2C5D0E0C */  jal        func_003974B0
+    /* 1B3B34 002B39B4 2C5D0E0C */  jal        RtQuatRotate
     /* 1B3B38 002B39B8 1000448C */   lw        $a0, 0x10($v0)
     /* 1B3B3C 002B39BC 00000000 */  nop
   .L002B39C0:

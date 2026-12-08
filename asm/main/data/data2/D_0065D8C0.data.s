@@ -15,7 +15,7 @@ dlabel __vt__26CEventPlayerCommandToGroup
     /* 55DA54 0065D8D4 50811A00 */ .word func_001A8150
     /* 55DA58 0065D8D8 40F31300 */ .word Clone__22CEventEditableResponseCFv
     /* 55DA5C 0065D8DC 60811A00 */ .word func_001A8160
-    /* 55DA60 0065D8E0 C0B83E00 */ .word func_003EB8C0
+    /* 55DA60 0065D8E0 C0B83E00 */ .word AffectsPedGroup__26CEventPlayerCommandToGroupCFP9CPedGroup
     /* 55DA64 0065D8E4 B0F31300 */ .word func_0013F3B0
     /* 55DA68 0065D8E8 C0F31300 */ .word func_0013F3C0
     /* 55DA6C 0065D8EC 90F31300 */ .word func_0013F390

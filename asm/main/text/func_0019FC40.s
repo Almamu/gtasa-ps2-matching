@@ -38,7 +38,7 @@ glabel func_0019FC40
     /* 9FE20 0019FCA0 0C0060AC */  sw         $zero, 0xC($v1)
     /* 9FE24 0019FCA4 F6FF4014 */  bnez       $v0, .L0019FC80
     /* 9FE28 0019FCA8 100060AC */   sw        $zero, 0x10($v1)
-    /* 9FE2C 0019FCAC 507F060C */  jal        func_0019FD40
+    /* 9FE2C 0019FCAC 507F060C */  jal        LoadPedData__8CPedTypeFv
     /* 9FE30 0019FCB0 00000000 */   nop
     /* 9FE34 0019FCB4 0000BFDF */  ld         $ra, 0x0($sp)
     /* 9FE38 0019FCB8 0800E003 */  jr         $ra

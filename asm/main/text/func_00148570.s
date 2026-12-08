@@ -215,7 +215,7 @@ glabel func_00148570
     /* 489E4 00148864 2D20A002 */  daddu      $a0, $s5, $zero
     /* 489E8 00148868 2110A202 */  addu       $v0, $s5, $v0
     /* 489EC 0014886C 8806458C */  lw         $a1, 0x688($v0)
-    /* 489F0 00148870 38C5050C */  jal        func_001714E0
+    /* 489F0 00148870 38C5050C */  jal        SetComponentVisibility__8CVehicleFP7RwFrameUi
     /* 489F4 00148874 02000624 */   addiu     $a2, $zero, 0x2
   .L00148878:
     /* 489F8 00148878 21183D02 */  addu       $v1, $s1, $sp
@@ -269,7 +269,7 @@ glabel func_00148570
     /* 48AA4 00148924 2D204002 */   daddu     $a0, $s2, $zero
     /* 48AA8 00148928 2D884000 */  daddu      $s1, $v0, $zero
     /* 48AAC 0014892C E005A426 */  addiu      $a0, $s5, 0x5E0
-    /* 48AB0 00148930 5889050C */  jal        func_00162560
+    /* 48AB0 00148930 5889050C */  jal        GetPanelStatus__14CDamageManagerCFi
     /* 48AB4 00148934 2D284002 */   daddu     $a1, $s2, $zero
     /* 48AB8 00148938 17004014 */  bnez       $v0, .L00148998
     /* 48ABC 0014893C 00000000 */   nop
@@ -292,7 +292,7 @@ glabel func_00148570
     /* 48B00 00148980 2D20A002 */  daddu      $a0, $s5, $zero
     /* 48B04 00148984 2110A202 */  addu       $v0, $s5, $v0
     /* 48B08 00148988 8806458C */  lw         $a1, 0x688($v0)
-    /* 48B0C 0014898C 38C5050C */  jal        func_001714E0
+    /* 48B0C 0014898C 38C5050C */  jal        SetComponentVisibility__8CVehicleFP7RwFrameUi
     /* 48B10 00148990 02000624 */   addiu     $a2, $zero, 0x2
     /* 48B14 00148994 00000000 */  nop
   .L00148998:

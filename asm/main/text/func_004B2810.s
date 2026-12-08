@@ -76,14 +76,14 @@ glabel func_004B2810
     /* 3B2A78 004B28F8 52000010 */  b          .L004B2A44
     /* 3B2A7C 004B28FC 2000BFDF */   ld        $ra, 0x20($sp)
   .L004B2900:
-    /* 3B2A80 004B2900 8500043C */  lui        $a0, %hi(D_00851600)
+    /* 3B2A80 004B2900 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 3B2A84 004B2904 40AA120C */  jal        func_004AA900
-    /* 3B2A88 004B2908 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
+    /* 3B2A88 004B2908 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3B2A8C 004B290C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3B2A90 004B2910 1000228E */  lw         $v0, 0x10($s1)
     /* 3B2A94 004B2914 15000216 */  bne        $s0, $v0, .L004B296C
     /* 3B2A98 004B2918 00000000 */   nop
-    /* 3B2A9C 004B291C A4F20F0C */  jal        func_003FCA90
+    /* 3B2A9C 004B291C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B2AA0 004B2920 30000424 */   addiu     $a0, $zero, 0x30
     /* 3B2AA4 004B2924 46004010 */  beqz       $v0, .L004B2A40
     /* 3B2AA8 004B2928 00000000 */   nop
@@ -99,7 +99,7 @@ glabel func_004B2810
     /* 3B2AD0 004B2950 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 3B2AD4 004B2954 3400A0E7 */  swc1       $f0, 0x34($sp)
     /* 3B2AD8 004B2958 0C0060C4 */  lwc1       $f0, 0xC($v1)
-    /* 3B2ADC 004B295C 8C3E110C */  jal        func_0044FA30
+    /* 3B2ADC 004B295C 8C3E110C */  jal        __ct__20CTaskSimpleGoToPointFiRC7CVectorfbb
     /* 3B2AE0 004B2960 3800A0E7 */   swc1      $f0, 0x38($sp)
     /* 3B2AE4 004B2964 36000010 */  b          .L004B2A40
     /* 3B2AE8 004B2968 00000000 */   nop
@@ -137,7 +137,7 @@ glabel func_004B2810
     /* 3B2B64 004B29E4 82080246 */  mul.s      $f2, $f1, $f2
     /* 3B2B68 004B29E8 02080046 */  mul.s      $f0, $f1, $f0
     /* 3B2B6C 004B29EC 5800A2E7 */  swc1       $f2, 0x58($sp)
-    /* 3B2B70 004B29F0 A4F20F0C */  jal        func_003FCA90
+    /* 3B2B70 004B29F0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B2B74 004B29F4 5000A0E7 */   swc1      $f0, 0x50($sp)
     /* 3B2B78 004B29F8 0D004010 */  beqz       $v0, .L004B2A30
     /* 3B2B7C 004B29FC 00000000 */   nop
@@ -151,7 +151,7 @@ glabel func_004B2810
     /* 3B2B9C 004B2A1C FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 3B2BA0 004B2A20 6500013C */  lui        $at, %hi(D_00651348)
     /* 3B2BA4 004B2A24 48132EC4 */  lwc1       $f14, %lo(D_00651348)($at)
-    /* 3B2BA8 004B2A28 844E110C */  jal        func_00453A10
+    /* 3B2BA8 004B2A28 844E110C */  jal        __ct__27CTaskComplexFollowNodeRouteFiRC7CVectorfffbib
     /* 3B2BAC 004B2A2C 01000924 */   addiu     $t1, $zero, 0x1
   .L004B2A30:
     /* 3B2BB0 004B2A30 F8030396 */  lhu        $v1, 0x3F8($s0)

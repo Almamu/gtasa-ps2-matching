@@ -90,13 +90,13 @@ glabel func_004C5950
   .L004C5A64:
     /* 3C5BE4 004C5A64 3C000424 */  addiu      $a0, $zero, 0x3C
   .L004C5A68:
-    /* 3C5BE8 004C5A68 A4F20F0C */  jal        func_003FCA90
+    /* 3C5BE8 004C5A68 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C5BEC 004C5A6C 00000000 */   nop
     /* 3C5BF0 004C5A70 05004010 */  beqz       $v0, .L004C5A88
     /* 3C5BF4 004C5A74 2D204000 */   daddu     $a0, $v0, $zero
     /* 3C5BF8 004C5A78 2D280000 */  daddu      $a1, $zero, $zero
     /* 3C5BFC 004C5A7C 01000624 */  addiu      $a2, $zero, 0x1
-    /* 3C5C00 004C5A80 8411130C */  jal        func_004C4610
+    /* 3C5C00 004C5A80 8411130C */  jal        __ct__16CTaskSimpleInAirFbbb
     /* 3C5C04 004C5A84 2D380000 */   daddu     $a3, $zero, $zero
   .L004C5A88:
     /* 3C5C08 004C5A88 2000BFDF */  ld         $ra, 0x20($sp)

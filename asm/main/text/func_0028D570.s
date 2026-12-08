@@ -19,7 +19,7 @@ glabel func_0028D570
     /* 18D708 0028D588 3000B37F */  sq         $s3, 0x30($sp)
     /* 18D70C 0028D58C 2000B27F */  sq         $s2, 0x20($sp)
     /* 18D710 0028D590 1000B17F */  sq         $s1, 0x10($sp)
-    /* 18D714 0028D594 E02B0A0C */  jal        func_0028AF80
+    /* 18D714 0028D594 E02B0A0C */  jal        CreateInstance__15CClumpModelInfoFv
     /* 18D718 0028D598 0000B07F */   sq        $s0, 0x0($sp)
     /* 18D71C 0028D59C 2DA04000 */  daddu      $s4, $v0, $zero
     /* 18D720 0028D5A0 5C00A28E */  lw         $v0, 0x5C($s5)
@@ -68,7 +68,7 @@ glabel func_0028D570
     /* 18D7BC 0028D63C 00000000 */   nop
     /* 18D7C0 0028D640 24E60D0C */  jal        RpAtomicClone
     /* 18D7C4 0028D644 00000000 */   nop
-    /* 18D7C8 0028D648 78FE0C0C */  jal        func_0033F9E0
+    /* 18D7C8 0028D648 78FE0C0C */  jal        RwFrameCreate
     /* 18D7CC 0028D64C 2D884000 */   daddu     $s1, $v0, $zero
     /* 18D7D0 0028D650 2D804000 */  daddu      $s0, $v0, $zero
     /* 18D7D4 0028D654 2D300000 */  daddu      $a2, $zero, $zero
@@ -86,7 +86,7 @@ glabel func_0028D570
     /* 18D804 0028D684 4AE50D0C */  jal        RpClumpAddAtomic
     /* 18D808 0028D688 2D208002 */   daddu     $a0, $s4, $zero
     /* 18D80C 0028D68C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 18D810 0028D690 E4FD0C0C */  jal        func_0033F790
+    /* 18D810 0028D690 E4FD0C0C */  jal        RwFrameAddChild
     /* 18D814 0028D694 2D206002 */   daddu     $a0, $s3, $zero
   .L0028D698:
     /* 18D818 0028D698 2D20A002 */  daddu      $a0, $s5, $zero
@@ -104,7 +104,7 @@ glabel func_0028D570
     /* 18D848 0028D6C8 00000000 */   nop
     /* 18D84C 0028D6CC 24E60D0C */  jal        RpAtomicClone
     /* 18D850 0028D6D0 00000000 */   nop
-    /* 18D854 0028D6D4 78FE0C0C */  jal        func_0033F9E0
+    /* 18D854 0028D6D4 78FE0C0C */  jal        RwFrameCreate
     /* 18D858 0028D6D8 2D904000 */   daddu     $s2, $v0, $zero
     /* 18D85C 0028D6DC 2D884000 */  daddu      $s1, $v0, $zero
     /* 18D860 0028D6E0 2D300000 */  daddu      $a2, $zero, $zero
@@ -122,7 +122,7 @@ glabel func_0028D570
     /* 18D890 0028D710 4AE50D0C */  jal        RpClumpAddAtomic
     /* 18D894 0028D714 2D208002 */   daddu     $a0, $s4, $zero
     /* 18D898 0028D718 2D206002 */  daddu      $a0, $s3, $zero
-    /* 18D89C 0028D71C E4FD0C0C */  jal        func_0033F790
+    /* 18D89C 0028D71C E4FD0C0C */  jal        RwFrameAddChild
     /* 18D8A0 0028D720 2D282002 */   daddu     $a1, $s1, $zero
     /* 18D8A4 0028D724 00000000 */  nop
   .L0028D728:

@@ -42,7 +42,7 @@ glabel func_002E6E90
     /* 1E707C 002E6EFC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1E7080 002E6F00 B404428C */  lw         $v0, 0x4B4($v0)
     /* 1E7084 002E6F04 C0020524 */  addiu      $a1, $zero, 0x2C0
-    /* 1E7088 002E6F08 0C7F110C */  jal        func_0045FC30
+    /* 1E7088 002E6F08 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 1E708C 002E6F0C 04004424 */   addiu     $a0, $v0, 0x4
     /* 1E7090 002E6F10 03004010 */  beqz       $v0, .L002E6F20
     /* 1E7094 002E6F14 00000000 */   nop

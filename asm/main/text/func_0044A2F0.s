@@ -17,8 +17,8 @@ glabel func_0044A2F0
     /* 34A480 0044A300 2D888000 */  daddu      $s1, $a0, $zero
     /* 34A484 0044A304 1E002012 */  beqz       $s1, .L0044A380
     /* 34A488 0044A308 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 34A48C 0044A30C 6600023C */  lui        $v0, %hi(D_00660B00)
-    /* 34A490 0044A310 000B4224 */  addiu      $v0, $v0, %lo(D_00660B00)
+    /* 34A48C 0044A30C 6600023C */  lui        $v0, %hi(__vt__27CTaskComplexWalkRoundObject)
+    /* 34A490 0044A310 000B4224 */  addiu      $v0, $v0, %lo(__vt__27CTaskComplexWalkRoundObject)
     /* 34A494 0044A314 000022AE */  sw         $v0, 0x0($s1)
     /* 34A498 0044A318 1C00248E */  lw         $a0, 0x1C($s1)
     /* 34A49C 0044A31C 06008010 */  beqz       $a0, .L0044A338
@@ -34,18 +34,18 @@ glabel func_0044A2F0
     /* 34A4C0 0044A340 00000000 */   nop
     /* 34A4C4 0044A344 04008010 */  beqz       $a0, .L0044A358
     /* 34A4C8 0044A348 00000000 */   nop
-    /* 34A4CC 0044A34C 3C59130C */  jal        func_004D64F0
+    /* 34A4CC 0044A34C 3C59130C */  jal        __dl__11CPointRouteFPv
     /* 34A4D0 0044A350 00000000 */   nop
     /* 34A4D4 0044A354 00000000 */  nop
   .L0044A358:
     /* 34A4D8 0044A358 2D202002 */  daddu      $a0, $s1, $zero
-    /* 34A4DC 0044A35C E0F20F0C */  jal        func_003FCB80
+    /* 34A4DC 0044A35C E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 34A4E0 0044A360 2D280000 */   daddu     $a1, $zero, $zero
     /* 34A4E4 0044A364 3C141000 */  dsll32     $v0, $s0, 16
     /* 34A4E8 0044A368 3F140200 */  dsra32     $v0, $v0, 16
     /* 34A4EC 0044A36C 04004018 */  blez       $v0, .L0044A380
     /* 34A4F0 0044A370 2D202002 */   daddu     $a0, $s1, $zero
-    /* 34A4F4 0044A374 A8F20F0C */  jal        func_003FCAA0
+    /* 34A4F4 0044A374 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 34A4F8 0044A378 00000000 */   nop
     /* 34A4FC 0044A37C 00000000 */  nop
   .L0044A380:

@@ -101,7 +101,7 @@ glabel func_00192390
     /* 9264C 001924CC 6D000010 */  b          .L00192684
     /* 92650 001924D0 3001A0E7 */   swc1      $f0, 0x130($sp)
   .L001924D4:
-    /* 92654 001924D4 ECCA0A0C */  jal        func_002B2BB0
+    /* 92654 001924D4 ECCA0A0C */  jal        FindZCoorForPed__13CPedPlacementFP7CVector
     /* 92658 001924D8 3001A427 */   addiu     $a0, $sp, 0x130
     /* 9265C 001924DC 3801A5C7 */  lwc1       $f5, 0x138($sp)
     /* 92660 001924E0 01000624 */  addiu      $a2, $zero, 0x1

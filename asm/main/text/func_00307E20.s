@@ -56,9 +56,9 @@ glabel func_00307E20
     /* 208038 00307EB8 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 20803C 00307EBC B0E0258C */  lw         $a1, %lo(D_006FE0B0)($at)
     /* 208040 00307EC0 ECFE070C */  jal        func_001FFBB0
-    /* 208044 00307EC4 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 208044 00307EC4 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 208048 00307EC8 7000013C */  lui        $at, %hi(D_006FE0B4)
-    /* 20804C 00307ECC 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* 20804C 00307ECC 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 208050 00307ED0 B4E0258C */  lw         $a1, %lo(D_006FE0B4)($at)
     /* 208054 00307ED4 ECFE070C */  jal        func_001FFBB0
     /* 208058 00307ED8 2D804000 */   daddu     $s0, $v0, $zero

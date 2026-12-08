@@ -17,16 +17,16 @@ glabel func_00433270
     /* 333400 00433280 2D888000 */  daddu      $s1, $a0, $zero
     /* 333404 00433284 0C002012 */  beqz       $s1, .L004332B8
     /* 333408 00433288 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 33340C 0043328C 6600023C */  lui        $v0, %hi(D_0065FCF0)
+    /* 33340C 0043328C 6600023C */  lui        $v0, %hi(__vt__27CTaskSimpleCarSetTempAction)
     /* 333410 00433290 2D280000 */  daddu      $a1, $zero, $zero
-    /* 333414 00433294 F0FC4224 */  addiu      $v0, $v0, %lo(D_0065FCF0)
-    /* 333418 00433298 F8BB100C */  jal        func_0042EFE0
+    /* 333414 00433294 F0FC4224 */  addiu      $v0, $v0, %lo(__vt__27CTaskSimpleCarSetTempAction)
+    /* 333418 00433298 F8BB100C */  jal        __dt__19CTaskSimpleCarDriveFv
     /* 33341C 0043329C 000022AE */   sw        $v0, 0x0($s1)
     /* 333420 004332A0 3C141000 */  dsll32     $v0, $s0, 16
     /* 333424 004332A4 3F140200 */  dsra32     $v0, $v0, 16
     /* 333428 004332A8 04004018 */  blez       $v0, .L004332BC
     /* 33342C 004332AC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 333430 004332B0 A8F20F0C */  jal        func_003FCAA0
+    /* 333430 004332B0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 333434 004332B4 2D202002 */   daddu     $a0, $s1, $zero
   .L004332B8:
     /* 333438 004332B8 2D102002 */  daddu      $v0, $s1, $zero

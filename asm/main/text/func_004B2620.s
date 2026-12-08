@@ -90,7 +90,7 @@ glabel func_004B2620
     /* 3B28C4 004B2744 4C14090C */  jal        LimitRadianAngle__8CGeneralFf
     /* 3B28C8 004B2748 06A30046 */   mov.s     $f12, $f20
     /* 3B28CC 004B274C 06050046 */  mov.s      $f20, $f0
-    /* 3B28D0 004B2750 A4F20F0C */  jal        func_003FCA90
+    /* 3B28D0 004B2750 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B28D4 004B2754 18000424 */   addiu     $a0, $zero, 0x18
     /* 3B28D8 004B2758 25004010 */  beqz       $v0, .L004B27F0
     /* 3B28DC 004B275C 00000000 */   nop
@@ -99,13 +99,13 @@ glabel func_004B2620
     /* 3B28E8 004B2768 F8122DC4 */  lwc1       $f13, %lo(D_006512F8)($at)
     /* 3B28EC 004B276C 6500013C */  lui        $at, %hi(D_00651300)
     /* 3B28F0 004B2770 00132EC4 */  lwc1       $f14, %lo(D_00651300)($at)
-    /* 3B28F4 004B2774 C040110C */  jal        func_00450300
+    /* 3B28F4 004B2774 C040110C */  jal        __ct__25CTaskSimpleAchieveHeadingFfff
     /* 3B28F8 004B2778 06A30046 */   mov.s     $f12, $f20
     /* 3B28FC 004B277C 1D000010 */  b          .L004B27F4
     /* 3B2900 004B2780 3000BFDF */   ld        $ra, 0x30($sp)
     /* 3B2904 004B2784 60000424 */  addiu      $a0, $zero, 0x60
   .L004B2788:
-    /* 3B2908 004B2788 A4F20F0C */  jal        func_003FCA90
+    /* 3B2908 004B2788 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B290C 004B278C 00000000 */   nop
     /* 3B2910 004B2790 17004010 */  beqz       $v0, .L004B27F0
     /* 3B2914 004B2794 00000000 */   nop
@@ -126,7 +126,7 @@ glabel func_004B2620
     /* 3B2950 004B27D0 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 3B2954 004B27D4 4400A0E7 */  swc1       $f0, 0x44($sp)
     /* 3B2958 004B27D8 0C0060C4 */  lwc1       $f0, 0xC($v1)
-    /* 3B295C 004B27DC 844E110C */  jal        func_00453A10
+    /* 3B295C 004B27DC 844E110C */  jal        __ct__27CTaskComplexFollowNodeRouteFiRC7CVectorfffbib
     /* 3B2960 004B27E0 4800A0E7 */   swc1      $f0, 0x48($sp)
     /* 3B2964 004B27E4 02000010 */  b          .L004B27F0
     /* 3B2968 004B27E8 00000000 */   nop

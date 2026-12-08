@@ -1250,7 +1250,7 @@ glabel func_0023B9F0
     /* 13CD74 0023CBF4 2800A0FF */  sd         $zero, 0x28($sp)
     /* 13CD78 0023CBF8 3000A0FF */  sd         $zero, 0x30($sp)
     /* 13CD7C 0023CBFC 34000492 */  lbu        $a0, 0x34($s0)
-    /* 13CD80 0023CC00 D8BA140C */  jal        func_0052EB60
+    /* 13CD80 0023CC00 D8BA140C */  jal        InsertMenu__11CMenuSystemFUcUcPcPcPcPcPcPcPcPcPcPcPcPcPc
     /* 13CD84 0023CC04 68A88B27 */   addiu     $t3, $gp, %gp_rel(D_00665A58)
     /* 13CD88 0023CC08 49000292 */  lbu        $v0, 0x49($s0)
     /* 13CD8C 0023CC0C 06004010 */  beqz       $v0, .L0023CC28
@@ -1334,7 +1334,7 @@ glabel func_0023B9F0
     /* 13CE9C 0023CD1C 2D300000 */  daddu      $a2, $zero, $zero
     /* 13CEA0 0023CD20 3000A0FF */  sd         $zero, 0x30($sp)
     /* 13CEA4 0023CD24 34000492 */  lbu        $a0, 0x34($s0)
-    /* 13CEA8 0023CD28 D8BA140C */  jal        func_0052EB60
+    /* 13CEA8 0023CD28 D8BA140C */  jal        InsertMenu__11CMenuSystemFUcUcPcPcPcPcPcPcPcPcPcPcPcPcPc
     /* 13CEAC 0023CD2C F000A727 */   addiu     $a3, $sp, 0xF0
   .L0023CD30:
     /* 13CEB0 0023CD30 34000382 */  lb         $v1, 0x34($s0)
@@ -1433,7 +1433,7 @@ glabel func_0023B9F0
     /* 13CFFC 0023CE7C 2D300000 */  daddu      $a2, $zero, $zero
     /* 13D000 0023CE80 3000A0FF */  sd         $zero, 0x30($sp)
     /* 13D004 0023CE84 34000492 */  lbu        $a0, 0x34($s0)
-    /* 13D008 0023CE88 D8BA140C */  jal        func_0052EB60
+    /* 13D008 0023CE88 D8BA140C */  jal        InsertMenu__11CMenuSystemFUcUcPcPcPcPcPcPcPcPcPcPcPcPcPc
     /* 13D00C 0023CE8C B000A727 */   addiu     $a3, $sp, 0xB0
     /* 13D010 0023CE90 90B1140C */  jal        CheckForSelected__11CMenuSystemFUc
     /* 13D014 0023CE94 34000492 */   lbu       $a0, 0x34($s0)

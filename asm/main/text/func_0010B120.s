@@ -61,7 +61,7 @@ glabel func_0010B120
     /* B358 0010B1D8 C0180300 */  sll        $v1, $v1, 3
     /* B35C 0010B1DC 21984300 */  addu       $s3, $v0, $v1
     /* B360 0010B1E0 0000648E */  lw         $a0, 0x0($s3)
-    /* B364 0010B1E4 342E0A0C */  jal        func_0028B8D0
+    /* B364 0010B1E4 342E0A0C */  jal        GetModelInfoFromHashKey__10CModelInfoFUiPi
     /* B368 0010B1E8 2D280000 */   daddu     $a1, $zero, $zero
     /* B36C 0010B1EC 2D204000 */  daddu      $a0, $v0, $zero
     /* B370 0010B1F0 05008014 */  bnez       $a0, .L0010B208
@@ -76,7 +76,7 @@ glabel func_0010B120
     /* B390 0010B210 09F82003 */  jalr       $t9
     /* B394 0010B214 00000000 */   nop
     /* B398 0010B218 2DA04000 */  daddu      $s4, $v0, $zero
-    /* B39C 0010B21C 9808040C */  jal        func_00102260
+    /* B39C 0010B21C 9808040C */  jal        RpAnimBlendClumpInit__FP7RpClump
     /* B3A0 0010B220 2D208002 */   daddu     $a0, $s4, $zero
     /* B3A4 0010B224 0400428E */  lw         $v0, 0x4($s2)
     /* B3A8 0010B228 2D306002 */  daddu      $a2, $s3, $zero
@@ -96,13 +96,13 @@ glabel func_0010B120
     /* B3DC 0010B25C 00000000 */  nop
   .L0010B260:
     /* B3E0 0010B260 05004010 */  beqz       $v0, .L0010B278
-    /* B3E4 0010B264 1100053C */   lui       $a1, %hi(func_00111100)
+    /* B3E4 0010B264 1100053C */   lui       $a1, %hi(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
     /* B3E8 0010B268 2D208002 */  daddu      $a0, $s4, $zero
-    /* B3EC 0010B26C 0011A524 */  addiu      $a1, $a1, %lo(func_00111100)
+    /* B3EC 0010B26C 0011A524 */  addiu      $a1, $a1, %lo(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
     /* B3F0 0010B270 72E40D0C */  jal        RpClumpForAllAtomics
     /* B3F4 0010B274 2D300000 */   daddu     $a2, $zero, $zero
   .L0010B278:
-    /* B3F8 0010B278 24DF0D0C */  jal        func_00377C90
+    /* B3F8 0010B278 24DF0D0C */  jal        RpClumpDestroy
     /* B3FC 0010B27C 2D208002 */   daddu     $a0, $s4, $zero
     /* B400 0010B280 0C00448E */  lw         $a0, 0xC($s2)
     /* B404 0010B284 0400438E */  lw         $v1, 0x4($s2)

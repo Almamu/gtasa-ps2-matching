@@ -1181,7 +1181,7 @@ glabel func_001D5440
   .L001D65A0:
     /* D6720 001D65A0 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* D6724 001D65A4 00B08244 */  mtc1       $v0, $f22
-    /* D6728 001D65A8 E404080C */  jal        func_00201390
+    /* D6728 001D65A8 E404080C */  jal        ShouldCarStopForBridge__14CTrafficLightsFP8CVehicle
     /* D672C 001D65AC 2D208002 */   daddu     $a0, $s4, $zero
     /* D6730 001D65B0 05004010 */  beqz       $v0, .L001D65C8
     /* D6734 001D65B4 2D208002 */   daddu     $a0, $s4, $zero

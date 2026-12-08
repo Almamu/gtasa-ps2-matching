@@ -26,7 +26,7 @@ glabel func_003FBFE0
     /* 2FC190 003FC010 0A000010 */  b          .L003FC03C
     /* 2FC194 003FC014 240000AE */   sw        $zero, 0x24($s0)
   .L003FC018:
-    /* 2FC198 003FC018 A4F20F0C */  jal        func_003FCA90
+    /* 2FC198 003FC018 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FC19C 003FC01C 10000424 */   addiu     $a0, $zero, 0x10
     /* 2FC1A0 003FC020 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FC1A4 003FC024 04008010 */  beqz       $a0, .L003FC038

@@ -51,12 +51,12 @@ glabel func_0059F430
     /* 49F644 0059F4C4 2D204000 */  daddu      $a0, $v0, $zero
     /* 49F648 0059F4C8 08000524 */  addiu      $a1, $zero, 0x8
     /* 49F64C 0059F4CC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 49F650 0059F4D0 1464060C */  jal        func_00199050
+    /* 49F650 0059F4D0 1464060C */  jal        GiveWeapon__4CPedF11eWeaponTypeUib
     /* 49F654 0059F4D4 01000724 */   addiu     $a3, $zero, 0x1
     /* 49F658 0059F4D8 4C90090C */  jal        FindPlayerPed__Fi
     /* 49F65C 0059F4DC FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 49F660 0059F4E0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 49F664 0059F4E4 EC64060C */  jal        func_001993B0
+    /* 49F664 0059F4E4 EC64060C */  jal        SetCurrentWeapon__4CPedF11eWeaponType
     /* 49F668 0059F4E8 08000524 */   addiu     $a1, $zero, 0x8
     /* 49F66C 0059F4EC 07000010 */  b          .L0059F50C
     /* 49F670 0059F4F0 0000BFDF */   ld        $ra, 0x0($sp)

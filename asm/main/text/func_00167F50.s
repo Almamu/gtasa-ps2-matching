@@ -66,7 +66,7 @@ glabel func_00167F50
     /* 6819C 0016801C 21104300 */  addu       $v0, $v0, $v1
     /* 681A0 00168020 0000448C */  lw         $a0, 0x0($v0)
   .L00168024:
-    /* 681A4 00168024 0042040C */  jal        func_00110800
+    /* 681A4 00168024 0042040C */  jal        GetFirstTexture__FP15RwTexDictionary
     /* 681A8 00168028 00000000 */   nop
     /* 681AC 0016802C D80522AE */  sw         $v0, 0x5D8($s1)
     /* 681B0 00168030 37042292 */  lbu        $v0, 0x437($s1)
@@ -96,14 +96,14 @@ glabel func_00167F50
     /* 68200 00168080 3D042692 */  lbu        $a2, 0x43D($s1)
     /* 68204 00168084 3E042792 */  lbu        $a3, 0x43E($s1)
     /* 68208 00168088 3F042892 */  lbu        $t0, 0x43F($s1)
-    /* 6820C 0016808C B03D0A0C */  jal        func_0028F6C0
+    /* 6820C 0016808C B03D0A0C */  jal        SetVehicleColour__17CVehicleModelInfoFUcUcUcUc
     /* 68210 00168090 2D200002 */   daddu     $a0, $s0, $zero
     /* 68214 00168094 80400A0C */  jal        func_00290200
     /* 68218 00168098 2D202002 */   daddu     $a0, $s1, $zero
     /* 6821C 0016809C D805238E */  lw         $v1, 0x5D8($s1)
     /* 68220 001680A0 004F023C */  lui        $v0, (0x4F000000 >> 16)
     /* 68224 001680A4 00008244 */  mtc1       $v0, $f0
-    /* 68228 001680A8 E80983AF */  sw         $v1, %gp_rel(D_0066BBD8)($gp)
+    /* 68228 001680A8 E80983AF */  sw         $v1, %gp_rel(ms_pRemapTexture__17CVehicleModelInfo)($gp)
     /* 6822C 001680AC B80421C6 */  lwc1       $f1, 0x4B8($s1)
     /* 68230 001680B0 36000146 */  c.le.s     $f0, $f1
     /* 68234 001680B4 05000145 */  bc1t       .L001680CC
@@ -122,7 +122,7 @@ glabel func_00167F50
     /* 68264 001680E4 0F006230 */  andi       $v0, $v1, 0xF
   .L001680E8:
     /* 68268 001680E8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 6826C 001680EC D8C4080C */  jal        func_00231360
+    /* 6826C 001680EC D8C4080C */  jal        Render__7CEntityFv
     /* 68270 001680F0 EC1282A3 */   sb        $v0, %gp_rel(D_0066C4DC)($gp)
     /* 68274 001680F4 2000BFDF */  ld         $ra, 0x20($sp)
     /* 68278 001680F8 1000B17B */  lq         $s1, 0x10($sp)

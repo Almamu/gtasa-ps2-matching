@@ -24,7 +24,7 @@ glabel func_00480960
     /* 380B0C 0048098C 20BA0F0C */  jal        __ct__13CEventHandlerFP4CPed
     /* 380B10 00480990 2D282002 */   daddu     $a1, $s1, $zero
     /* 380B14 00480994 68004426 */  addiu      $a0, $s2, 0x68
-    /* 380B18 00480998 A4B50F0C */  jal        func_003ED690
+    /* 380B18 00480998 A4B50F0C */  jal        __ct__11CEventGroupFP4CPed
     /* 380B1C 0048099C 2D282002 */   daddu     $a1, $s1, $zero
     /* 380B20 004809A0 FFFF0624 */  addiu      $a2, $zero, -0x1
     /* 380B24 004809A4 6600023C */  lui        $v0, %hi(D_00661E40)

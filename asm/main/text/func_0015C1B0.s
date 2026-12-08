@@ -538,7 +538,7 @@ glabel func_0015C1B0
     /* 5CAE4 0015C964 9801A0C7 */  lwc1       $f0, 0x198($sp)
     /* 5CAE8 0015C968 880040E4 */  swc1       $f0, 0x88($v0)
     /* 5CAEC 0015C96C 1400458E */  lw         $a1, 0x14($s2)
-    /* 5CAF0 0015C970 3440040C */  jal        func_001100D0
+    /* 5CAF0 0015C970 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 5CAF4 0015C974 80004624 */   addiu     $a2, $v0, 0x80
     /* 5CAF8 0015C978 7001A0C7 */  lwc1       $f0, 0x170($sp)
     /* 5CAFC 0015C97C 40181300 */  sll        $v1, $s3, 1
@@ -713,7 +713,7 @@ glabel func_0015C1B0
     /* 5CD84 0015CC04 02180046 */  mul.s      $f0, $f3, $f0
     /* 5CD88 0015CC08 0802A2E7 */  swc1       $f2, 0x208($sp)
     /* 5CD8C 0015CC0C 0402A1E7 */  swc1       $f1, 0x204($sp)
-    /* 5CD90 0015CC10 D031090C */  jal        func_0024C740
+    /* 5CD90 0015CC10 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 5CD94 0015CC14 0002A0E7 */   swc1      $f0, 0x200($sp)
     /* 5CD98 0015CC18 1400438E */  lw         $v1, 0x14($s2)
     /* 5CD9C 0015CC1C 803F023C */  lui        $v0, (0x3F800000 >> 16)

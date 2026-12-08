@@ -12,7 +12,7 @@ nonmatching func_0027B290, 0x154
 glabel func_0027B290
     /* 17B410 0027B290 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 17B414 0027B294 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 17B418 0027B298 6467140C */  jal        func_00519D90
+    /* 17B418 0027B298 6467140C */  jal        IsVisionFXActive__12CPostEffectsFv
     /* 17B41C 0027B29C 00000000 */   nop
     /* 17B420 0027B2A0 4D004010 */  beqz       $v0, .L0027B3D8
     /* 17B424 0027B2A4 00000000 */   nop

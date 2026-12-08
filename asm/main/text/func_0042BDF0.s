@@ -29,13 +29,13 @@ glabel func_0042BDF0
     /* 32BFB0 0042BE30 00000000 */   nop
   .L0042BE34:
     /* 32BFB4 0042BE34 2D202002 */  daddu      $a0, $s1, $zero
-    /* 32BFB8 0042BE38 E0F20F0C */  jal        func_003FCB80
+    /* 32BFB8 0042BE38 E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 32BFBC 0042BE3C 2D280000 */   daddu     $a1, $zero, $zero
     /* 32BFC0 0042BE40 3C141000 */  dsll32     $v0, $s0, 16
     /* 32BFC4 0042BE44 3F140200 */  dsra32     $v0, $v0, 16
     /* 32BFC8 0042BE48 04004018 */  blez       $v0, .L0042BE5C
     /* 32BFCC 0042BE4C 2D102002 */   daddu     $v0, $s1, $zero
-    /* 32BFD0 0042BE50 A8F20F0C */  jal        func_003FCAA0
+    /* 32BFD0 0042BE50 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 32BFD4 0042BE54 2D202002 */   daddu     $a0, $s1, $zero
   .L0042BE58:
     /* 32BFD8 0042BE58 2D102002 */  daddu      $v0, $s1, $zero

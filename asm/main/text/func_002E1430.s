@@ -122,7 +122,7 @@ glabel func_002E1430
     /* 1E174C 002E15CC 00608244 */  mtc1       $v0, $f12
     /* 1E1750 002E15D0 65000424 */  addiu      $a0, $zero, 0x65
     /* 1E1754 002E15D4 00688044 */  mtc1       $zero, $f13
-    /* 1E1758 002E15D8 F4660A0C */  jal        func_00299BD0
+    /* 1E1758 002E15D8 F4660A0C */  jal        UpdateCoronaCoors__8CCoronasFUiRC7CVectorff
     /* 1E175C 002E15DC 8000A527 */   addiu     $a1, $sp, 0x80
   .L002E15E0:
     /* 1E1760 002E15E0 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -227,7 +227,7 @@ glabel func_002E1430
     /* 1E18D4 002E1754 00608244 */  mtc1       $v0, $f12
     /* 1E18D8 002E1758 66000424 */  addiu      $a0, $zero, 0x66
     /* 1E18DC 002E175C 00688044 */  mtc1       $zero, $f13
-    /* 1E18E0 002E1760 F4660A0C */  jal        func_00299BD0
+    /* 1E18E0 002E1760 F4660A0C */  jal        UpdateCoronaCoors__8CCoronasFUiRC7CVectorff
     /* 1E18E4 002E1764 8000A527 */   addiu     $a1, $sp, 0x80
   .L002E1768:
     /* 1E18E8 002E1768 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -334,7 +334,7 @@ glabel func_002E1430
     /* 1E1A64 002E18E4 00608244 */  mtc1       $v0, $f12
     /* 1E1A68 002E18E8 67000424 */  addiu      $a0, $zero, 0x67
     /* 1E1A6C 002E18EC 00688044 */  mtc1       $zero, $f13
-    /* 1E1A70 002E18F0 F4660A0C */  jal        func_00299BD0
+    /* 1E1A70 002E18F0 F4660A0C */  jal        UpdateCoronaCoors__8CCoronasFUiRC7CVectorff
     /* 1E1A74 002E18F4 8000A527 */   addiu     $a1, $sp, 0x80
   .L002E18F8:
     /* 1E1A78 002E18F8 7000BFDF */  ld         $ra, 0x70($sp)

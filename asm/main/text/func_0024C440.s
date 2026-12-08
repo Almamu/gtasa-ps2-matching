@@ -17,9 +17,9 @@ glabel func_0024C440
     /* 14C5D0 0024C450 B400848C */  lw         $a0, 0xB4($a0)
     /* 14C5D4 0024C454 16008010 */  beqz       $a0, .L0024C4B0
     /* 14C5D8 0024C458 00000000 */   nop
-    /* 14C5DC 0024C45C B409828F */  lw         $v0, %gp_rel(D_0066BBA4)($gp)
+    /* 14C5DC 0024C45C B409828F */  lw         $v0, %gp_rel(ms_listMovingEntityPtrs__6CWorld)($gp)
     /* 14C5E0 0024C460 03004414 */  bne        $v0, $a0, .L0024C470
-    /* 14C5E4 0024C464 B4098327 */   addiu     $v1, $gp, %gp_rel(D_0066BBA4)
+    /* 14C5E4 0024C464 B4098327 */   addiu     $v1, $gp, %gp_rel(ms_listMovingEntityPtrs__6CWorld)
     /* 14C5E8 0024C468 0400828C */  lw         $v0, 0x4($a0)
     /* 14C5EC 0024C46C 000062AC */  sw         $v0, 0x0($v1)
   .L0024C470:
@@ -37,7 +37,7 @@ glabel func_0024C440
     /* 14C618 0024C498 080062AC */  sw         $v0, 0x8($v1)
     /* 14C61C 0024C49C 00000000 */  nop
   .L0024C4A0:
-    /* 14C620 0024C4A0 E89D090C */  jal        func_002677A0
+    /* 14C620 0024C4A0 E89D090C */  jal        __dl__18CPtrNodeDoubleLinkFPv
     /* 14C624 0024C4A4 B400048E */   lw        $a0, 0xB4($s0)
     /* 14C628 0024C4A8 B40000AE */  sw         $zero, 0xB4($s0)
     /* 14C62C 0024C4AC 00000000 */  nop

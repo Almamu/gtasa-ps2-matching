@@ -28,12 +28,12 @@ glabel func_002A0370
     /* 1A052C 002A03AC 4082070C */  jal        func_001E0900
     /* 1A0530 002A03B0 00000000 */   nop
     /* 1A0534 002A03B4 3000A427 */  addiu      $a0, $sp, 0x30
-    /* 1A0538 002A03B8 3C8F090C */  jal        func_00263CF0
+    /* 1A0538 002A03B8 3C8F090C */  jal        GetPos__11CPlayerInfoFv
     /* 1A053C 002A03BC 2D280002 */   daddu     $a1, $s0, $zero
     /* 1A0540 002A03C0 7A45023C */  lui        $v0, (0x457A0000 >> 16)
     /* 1A0544 002A03C4 3000A427 */  addiu      $a0, $sp, 0x30
     /* 1A0548 002A03C8 00608244 */  mtc1       $v0, $f12
-    /* 1A054C 002A03CC A4230A0C */  jal        func_00288E90
+    /* 1A054C 002A03CC A4230A0C */  jal        ClearExcitingStuffFromArea__6CWorldFRC7CVectorfUc
     /* 1A0550 002A03D0 01000524 */   addiu     $a1, $zero, 0x1
     /* 1A0554 002A03D4 C0880A0C */  jal        func_002A2300
     /* 1A0558 002A03D8 D0020424 */   addiu     $a0, $zero, 0x2D0
@@ -79,9 +79,9 @@ glabel func_002A0370
     /* 1A05E8 002A0468 2D202002 */  daddu      $a0, $s1, $zero
     /* 1A05EC 002A046C 8C870A0C */  jal        func_002A1E30
     /* 1A05F0 002A0470 06030046 */   mov.s     $f12, $f0
-    /* 1A05F4 002A0474 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1A05F4 002A0474 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A05F8 002A0478 7000013C */  lui        $at, %hi(D_006FE75C)
-    /* 1A05FC 002A047C 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1A05FC 002A047C 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1A0600 002A0480 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A0604 002A0484 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A0608 002A0488 2D380000 */  daddu      $a3, $zero, $zero
@@ -94,7 +94,7 @@ glabel func_002A0370
     /* 1A0624 002A04A4 2D204000 */  daddu      $a0, $v0, $zero
     /* 1A0628 002A04A8 C423090C */  jal        func_00248F10
     /* 1A062C 002A04AC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1A0630 002A04B0 68AF0B0C */  jal        func_002EBDA0
+    /* 1A0630 002A04B0 68AF0B0C */  jal        RemoveReferencesToPlayer__11CReferencesFv
     /* 1A0634 002A04B4 00000000 */   nop
     /* 1A0638 002A04B8 84098493 */  lbu        $a0, %gp_rel(D_0066BB74)($gp)
     /* 1A063C 002A04BC 0A000224 */  addiu      $v0, $zero, 0xA
@@ -102,7 +102,7 @@ glabel func_002A0370
     /* 1A0644 002A04C4 D823090C */  jal        GetPad__4CPadFi
     /* 1A0648 002A04C8 380382A3 */   sb        $v0, %gp_rel(m_CountDownToPedsAtStart__11CPopulation)($gp)
     /* 1A064C 002A04CC 6E0040A4 */  sh         $zero, 0x6E($v0)
-    /* 1A0650 002A04D0 FC65060C */  jal        func_001997F0
+    /* 1A0650 002A04D0 FC65060C */  jal        ClearWeapons__4CPedFv
     /* 1A0654 002A04D4 0000048E */   lw        $a0, 0x0($s0)
     /* 1A0658 002A04D8 B40A80A3 */  sb         $zero, %gp_rel(D_0066BCA4)($gp)
     /* 1A065C 002A04DC B80A80AF */  sw         $zero, %gp_rel(D_0066BCA8)($gp)

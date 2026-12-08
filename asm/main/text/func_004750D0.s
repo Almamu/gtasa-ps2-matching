@@ -205,11 +205,11 @@ glabel func_004750D0
     /* 37550C 0047538C 2D300000 */   daddu     $a2, $zero, $zero
     /* 375510 00475390 140060AE */  sw         $zero, 0x14($s3)
   .L00475394:
-    /* 375514 00475394 2C05120C */  jal        func_004814B0
+    /* 375514 00475394 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 375518 00475398 B404448E */   lw        $a0, 0x4B4($s2)
     /* 37551C 0047539C 06004010 */  beqz       $v0, .L004753B8
     /* 375520 004753A0 00000000 */   nop
-    /* 375524 004753A4 2C05120C */  jal        func_004814B0
+    /* 375524 004753A4 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 375528 004753A8 B404448E */   lw        $a0, 0x4B4($s2)
     /* 37552C 004753AC 2D204000 */  daddu      $a0, $v0, $zero
     /* 375530 004753B0 E416100C */  jal        ClearAnim__17CTaskSimpleUseGunFP4CPed

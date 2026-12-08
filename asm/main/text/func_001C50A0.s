@@ -72,7 +72,7 @@ glabel func_001C50A0
     /* C5304 001C5184 2D282002 */  daddu      $a1, $s1, $zero
     /* C5308 001C5188 8000B6E7 */  swc1       $f22, 0x80($sp)
     /* C530C 001C518C 8400B5E7 */  swc1       $f21, 0x84($sp)
-    /* C5310 001C5190 C02A0C0C */  jal        func_0030AB00
+    /* C5310 001C5190 C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* C5314 001C5194 8800B4E7 */   swc1      $f20, 0x88($sp)
     /* C5318 001C5198 27000010 */  b          .L001C5238
     /* C531C 001C519C 00000000 */   nop
@@ -98,24 +98,24 @@ glabel func_001C50A0
     /* C5368 001C51E8 00000000 */   nop
     /* C536C 001C51EC 00000000 */  nop
   .L001C51F0:
-    /* C5370 001C51F0 806A050C */  jal        func_0015AA00
+    /* C5370 001C51F0 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* C5374 001C51F4 2D202002 */   daddu     $a0, $s1, $zero
     /* C5378 001C51F8 07000010 */  b          .L001C5218
     /* C537C 001C51FC 00000000 */   nop
   .L001C5200:
-    /* C5380 001C5200 28B70C0C */  jal        func_0032DCA0
+    /* C5380 001C5200 28B70C0C */  jal        PlaceOnRoadProperly__5CBikeFv
     /* C5384 001C5204 2D202002 */   daddu     $a0, $s1, $zero
     /* C5388 001C5208 03000010 */  b          .L001C5218
     /* C538C 001C520C 00000000 */   nop
   .L001C5210:
-    /* C5390 001C5210 806A050C */  jal        func_0015AA00
+    /* C5390 001C5210 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* C5394 001C5214 2D202002 */   daddu     $a0, $s1, $zero
   .L001C5218:
     /* C5398 001C5218 6000A427 */  addiu      $a0, $sp, 0x60
     /* C539C 001C521C 2D282002 */  daddu      $a1, $s1, $zero
     /* C53A0 001C5220 6000B6E7 */  swc1       $f22, 0x60($sp)
     /* C53A4 001C5224 6400B5E7 */  swc1       $f21, 0x64($sp)
-    /* C53A8 001C5228 C02A0C0C */  jal        func_0030AB00
+    /* C53A8 001C5228 C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* C53AC 001C522C 6800B4E7 */   swc1      $f20, 0x68($sp)
     /* C53B0 001C5230 CC45070C */  jal        func_001D1730
     /* C53B4 001C5234 2D202002 */   daddu     $a0, $s1, $zero

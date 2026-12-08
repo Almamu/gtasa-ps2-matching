@@ -83,7 +83,7 @@ glabel Update__10FxSystem_cFP8RwCameraf
     /* 2D61B0 003D6030 480041C4 */  lwc1       $f1, 0x48($v0)
     /* 2D61B4 003D6034 080020C6 */  lwc1       $f0, 0x8($s1)
     /* 2D61B8 003D6038 01080046 */  sub.s      $f0, $f1, $f0
-    /* 2D61BC 003D603C F4E30C0C */  jal        func_00338FD0
+    /* 2D61BC 003D603C F4E30C0C */  jal        RwV3dLength
     /* 2D61C0 003D6040 E800A0E7 */   swc1      $f0, 0xE8($sp)
     /* 2D61C4 003D6044 580040E6 */  swc1       $f0, 0x58($s2)
     /* 2D61C8 003D6048 8043023C */  lui        $v0, (0x43800000 >> 16)

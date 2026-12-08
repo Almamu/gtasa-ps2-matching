@@ -32,7 +32,7 @@ glabel func_002BFCF0
     /* 1BFEB8 002BFD38 FF004230 */  andi       $v0, $v0, 0xFF
     /* 1BFEBC 002BFD3C 04004010 */  beqz       $v0, .L002BFD50
     /* 1BFEC0 002BFD40 2D202002 */   daddu     $a0, $s1, $zero
-    /* 1BFEC4 002BFD44 EC1D0B0C */  jal        func_002C77B0
+    /* 1BFEC4 002BFD44 EC1D0B0C */  jal        SetMissionDoesntRequireModel__10CStreamingFi
     /* 1BFEC8 002BFD48 00000000 */   nop
     /* 1BFECC 002BFD4C 00000000 */  nop
   .L002BFD50:
@@ -43,7 +43,7 @@ glabel func_002BFCF0
     /* 1BFEE0 002BFD60 2D800000 */  daddu      $s0, $zero, $zero
     /* 1BFEE4 002BFD64 00000000 */  nop
   .L002BFD68:
-    /* 1BFEE8 002BFD68 4C060B0C */  jal        func_002C1930
+    /* 1BFEE8 002BFD68 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1BFEEC 002BFD6C D04D0426 */   addiu     $a0, $s0, 0x4DD0
     /* 1BFEF0 002BFD70 01001026 */  addiu      $s0, $s0, 0x1
     /* 1BFEF4 002BFD74 5200032A */  slti       $v1, $s0, 0x52

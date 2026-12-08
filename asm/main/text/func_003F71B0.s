@@ -57,7 +57,7 @@ glabel func_003F71B0
     /* 2F73E0 003F7260 4300C2A0 */  sb         $v0, 0x43($a2)
     /* 2F73E4 003F7264 B04B060C */  jal        func_00192EC0
     /* 2F73E8 003F7268 0000848C */   lw        $a0, 0x0($a0)
-    /* 2F73EC 003F726C A4F20F0C */  jal        func_003FCA90
+    /* 2F73EC 003F726C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F73F0 003F7270 0C000424 */   addiu     $a0, $zero, 0xC
     /* 2F73F4 003F7274 03004010 */  beqz       $v0, .L003F7284
     /* 2F73F8 003F7278 2D204000 */   daddu     $a0, $v0, $zero
@@ -65,15 +65,15 @@ glabel func_003F71B0
     /* 2F7400 003F7280 00000000 */   nop
   .L003F7284:
     /* 2F7404 003F7284 240002AE */  sw         $v0, 0x24($s0)
-    /* 2F7408 003F7288 A4F20F0C */  jal        func_003FCA90
+    /* 2F7408 003F7288 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F740C 003F728C 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 2F7410 003F7290 0E004010 */  beqz       $v0, .L003F72CC
     /* 2F7414 003F7294 2D884000 */   daddu     $s1, $v0, $zero
-    /* 2F7418 003F7298 ACF20F0C */  jal        func_003FCAB0
+    /* 2F7418 003F7298 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 2F741C 003F729C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2F7420 003F72A0 6600033C */  lui        $v1, %hi(D_0065CD10)
+    /* 2F7420 003F72A0 6600033C */  lui        $v1, %hi(__vt__14CTaskSimpleSay)
     /* 2F7424 003F72A4 B2000424 */  addiu      $a0, $zero, 0xB2
-    /* 2F7428 003F72A8 10CD6324 */  addiu      $v1, $v1, %lo(D_0065CD10)
+    /* 2F7428 003F72A8 10CD6324 */  addiu      $v1, $v1, %lo(__vt__14CTaskSimpleSay)
     /* 2F742C 003F72AC 000023AE */  sw         $v1, 0x0($s1)
     /* 2F7430 003F72B0 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 2F7434 003F72B4 080024AE */  sw         $a0, 0x8($s1)
@@ -92,7 +92,7 @@ glabel func_003F71B0
     /* 2F7464 003F72E4 1400A38C */  lw         $v1, 0x14($a1)
     /* 2F7468 003F72E8 0A006014 */  bnez       $v1, .L003F7314
     /* 2F746C 003F72EC 00000000 */   nop
-    /* 2F7470 003F72F0 2457110C */  jal        func_00455C90
+    /* 2F7470 003F72F0 2457110C */  jal        GetWanderTaskByPedType__18CTaskComplexWanderFRC4CPed
     /* 2F7474 003F72F4 00000000 */   nop
     /* 2F7478 003F72F8 0000038E */  lw         $v1, 0x0($s0)
     /* 2F747C 003F72FC 2D284000 */  daddu      $a1, $v0, $zero

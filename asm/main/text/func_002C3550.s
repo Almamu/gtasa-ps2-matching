@@ -101,7 +101,7 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C3820 002C36A0 00000000 */   nop
     /* 1C3824 002C36A4 00000000 */  nop
   .L002C36A8:
-    /* 1C3828 002C36A8 4C060B0C */  jal        func_002C1930
+    /* 1C3828 002C36A8 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1C382C 002C36AC 2D206002 */   daddu     $a0, $s3, $zero
     /* 1C3830 002C36B0 0800048E */  lw         $a0, 0x8($s0)
     /* 1C3834 002C36B4 0E008010 */  beqz       $a0, .L002C36F0
@@ -417,9 +417,9 @@ glabel RequestModelStream__10CStreamingFi
     /* 1C3CB8 002C3B38 000066A4 */  sh         $a2, 0x0($v1)
     /* 1C3CBC 002C3B3C 000002A6 */  sh         $v0, 0x0($s0)
     /* 1C3CC0 002C3B40 020002A6 */  sh         $v0, 0x2($s0)
-    /* 1C3CC4 002C3B44 180D828F */  lw         $v0, %gp_rel(D_0066BF08)($gp)
+    /* 1C3CC4 002C3B44 180D828F */  lw         $v0, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
     /* 1C3CC8 002C3B48 FFFF4224 */  addiu      $v0, $v0, -0x1
-    /* 1C3CCC 002C3B4C 180D82AF */  sw         $v0, %gp_rel(D_0066BF08)($gp)
+    /* 1C3CCC 002C3B4C 180D82AF */  sw         $v0, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
     /* 1C3CD0 002C3B50 0000E392 */  lbu        $v1, 0x0($s7)
     /* 1C3CD4 002C3B54 40006230 */  andi       $v0, $v1, 0x40
     /* 1C3CD8 002C3B58 FF004230 */  andi       $v0, $v0, 0xFF

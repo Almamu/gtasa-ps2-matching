@@ -17,8 +17,8 @@ glabel func_00421440
     /* 3215D0 00421450 2D888000 */  daddu      $s1, $a0, $zero
     /* 3215D4 00421454 19002012 */  beqz       $s1, .L004214BC
     /* 3215D8 00421458 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3215DC 0042145C 6600023C */  lui        $v0, %hi(D_0065F360)
-    /* 3215E0 00421460 60F34224 */  addiu      $v0, $v0, %lo(D_0065F360)
+    /* 3215DC 0042145C 6600023C */  lui        $v0, %hi(__vt__18CTaskSimpleIKChain)
+    /* 3215E0 00421460 60F34224 */  addiu      $v0, $v0, %lo(__vt__18CTaskSimpleIKChain)
     /* 3215E4 00421464 000022AE */  sw         $v0, 0x0($s1)
     /* 3215E8 00421468 1000258E */  lw         $a1, 0x10($s1)
     /* 3215EC 0042146C 0300A010 */  beqz       $a1, .L0042147C
@@ -35,13 +35,13 @@ glabel func_00421440
     /* 321614 00421494 00000000 */   nop
   .L00421498:
     /* 321618 00421498 2D202002 */  daddu      $a0, $s1, $zero
-    /* 32161C 0042149C B8F20F0C */  jal        func_003FCAE0
+    /* 32161C 0042149C B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 321620 004214A0 2D280000 */   daddu     $a1, $zero, $zero
     /* 321624 004214A4 3C141000 */  dsll32     $v0, $s0, 16
     /* 321628 004214A8 3F140200 */  dsra32     $v0, $v0, 16
     /* 32162C 004214AC 04004018 */  blez       $v0, .L004214C0
     /* 321630 004214B0 2D102002 */   daddu     $v0, $s1, $zero
-    /* 321634 004214B4 A8F20F0C */  jal        func_003FCAA0
+    /* 321634 004214B4 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 321638 004214B8 2D202002 */   daddu     $a0, $s1, $zero
   .L004214BC:
     /* 32163C 004214BC 2D102002 */  daddu      $v0, $s1, $zero

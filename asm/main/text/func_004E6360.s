@@ -52,7 +52,7 @@ glabel func_004E6360
     /* 3E6570 004E63F0 0C00228E */  lw         $v0, 0xC($s1)
     /* 3E6574 004E63F4 33010524 */  addiu      $a1, $zero, 0x133
     /* 3E6578 004E63F8 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 3E657C 004E63FC 0C7F110C */  jal        func_0045FC30
+    /* 3E657C 004E63FC 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3E6580 004E6400 04004424 */   addiu     $a0, $v0, 0x4
     /* 3E6584 004E6404 1B004010 */  beqz       $v0, .L004E6474
     /* 3E6588 004E6408 00000000 */   nop
@@ -64,7 +64,7 @@ glabel func_004E6360
     /* 3E65A0 004E6420 3C000424 */  addiu      $a0, $zero, 0x3C
     /* 3E65A4 004E6424 4000A0AF */  sw         $zero, 0x40($sp)
     /* 3E65A8 004E6428 4400A0AF */  sw         $zero, 0x44($sp)
-    /* 3E65AC 004E642C A4F20F0C */  jal        func_003FCA90
+    /* 3E65AC 004E642C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E65B0 004E6430 4800A0AF */   sw        $zero, 0x48($sp)
     /* 3E65B4 004E6434 0B004010 */  beqz       $v0, .L004E6464
     /* 3E65B8 004E6438 2D284000 */   daddu     $a1, $v0, $zero
@@ -75,13 +75,13 @@ glabel func_004E6360
     /* 3E65CC 004E644C 10000824 */  addiu      $t0, $zero, 0x10
     /* 3E65D0 004E6450 BF000924 */  addiu      $t1, $zero, 0xBF
     /* 3E65D4 004E6454 2D500000 */  daddu      $t2, $zero, $zero
-    /* 3E65D8 004E6458 E0C9110C */  jal        func_00472780
+    /* 3E65D8 004E6458 E0C9110C */  jal        __ct__21CTaskSimpleHoldEntityFP7CEntityPC7CVectorUcUc11AnimationId12AssocGroupIdb
     /* 3E65DC 004E645C 01000B24 */   addiu     $t3, $zero, 0x1
     /* 3E65E0 004E6460 2D284000 */  daddu      $a1, $v0, $zero
   .L004E6464:
     /* 3E65E4 004E6464 04000624 */  addiu      $a2, $zero, 0x4
     /* 3E65E8 004E6468 B404028E */  lw         $v0, 0x4B4($s0)
-    /* 3E65EC 004E646C 8C7F110C */  jal        func_0045FE30
+    /* 3E65EC 004E646C 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3E65F0 004E6470 04004424 */   addiu     $a0, $v0, 0x4
   .L004E6474:
     /* 3E65F4 004E6474 2D202002 */  daddu      $a0, $s1, $zero

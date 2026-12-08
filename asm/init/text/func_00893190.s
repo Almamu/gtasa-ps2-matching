@@ -22,14 +22,14 @@ glabel func_00893190
     /* 5834 008931B4 A001B27F */  sq         $s2, 0x1A0($sp)
     /* 5838 008931B8 9001B17F */  sq         $s1, 0x190($sp)
     /* 583C 008931BC 8001B07F */  sq         $s0, 0x180($sp)
-    /* 5840 008931C0 2CCC080C */  jal        func_002330B0
+    /* 5840 008931C0 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 5844 008931C4 7001B4E7 */   swc1      $f20, 0x170($sp)
     /* 5848 008931C8 8A00043C */  lui        $a0, %hi(D_008A22D8)
     /* 584C 008931CC 98F08527 */  addiu      $a1, $gp, %gp_rel(D_0066A288)
-    /* 5850 008931D0 84CC080C */  jal        func_00233210
+    /* 5850 008931D0 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 5854 008931D4 D8228424 */   addiu     $a0, $a0, %lo(D_008A22D8)
     /* 5858 008931D8 2DA04000 */  daddu      $s4, $v0, $zero
-    /* 585C 008931DC 2CCC080C */  jal        func_002330B0
+    /* 585C 008931DC 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 5860 008931E0 9CF08427 */   addiu     $a0, $gp, %gp_rel(D_0066A28C)
     /* 5864 008931E4 D004A0A7 */  sh         $zero, 0x4D0($sp)
     /* 5868 008931E8 C004A0AF */  sw         $zero, 0x4C0($sp)
@@ -239,7 +239,7 @@ glabel func_00893190
     /* 5B90 00893510 05008014 */  bnez       $a0, .L00893528
     /* 5B94 00893514 00000000 */   nop
   .L00893518:
-    /* 5B98 00893518 641C0F0C */  jal        func_003C7190
+    /* 5B98 00893518 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 5B9C 0089351C 2D208002 */   daddu     $a0, $s4, $zero
     /* 5BA0 00893520 F7FF4014 */  bnez       $v0, .L00893500
     /* 5BA4 00893524 00000000 */   nop
@@ -962,7 +962,7 @@ glabel func_00893190
     /* 6648 00893FC8 17004228 */  slti       $v0, $v0, 0x17
     /* 664C 00893FCC 88FC4014 */  bnez       $v0, .L008931F0
     /* 6650 00893FD0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 6654 00893FD4 DCCC080C */  jal        func_00233370
+    /* 6654 00893FD4 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 6658 00893FD8 00000000 */   nop
     /* 665C 00893FDC 493F023C */  lui        $v0, (0x3F490FDB >> 16)
     /* 6660 00893FE0 DB0F4234 */  ori        $v0, $v0, (0x3F490FDB & 0xFFFF)

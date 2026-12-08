@@ -30,7 +30,7 @@ glabel func_00575B90
     /* 475D54 00575BD4 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 475D58 00575BD8 05004514 */  bne        $v0, $a1, .L00575BF0
     /* 475D5C 00575BDC 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 475D60 00575BE0 A4A7150C */  jal        func_00569E90
+    /* 475D60 00575BE0 A4A7150C */  jal        __dt__8CAESoundFv
     /* 475D64 00575BE4 00000000 */   nop
     /* 475D68 00575BE8 4D000010 */  b          .L00575D20
     /* 475D6C 00575BEC 00000000 */   nop
@@ -38,7 +38,7 @@ glabel func_00575B90
     /* 475D70 00575BF0 7001428E */  lw         $v0, 0x170($s2)
     /* 475D74 00575BF4 06004014 */  bnez       $v0, .L00575C10
     /* 475D78 00575BF8 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 475D7C 00575BFC A4A7150C */  jal        func_00569E90
+    /* 475D7C 00575BFC A4A7150C */  jal        __dt__8CAESoundFv
     /* 475D80 00575C00 00000000 */   nop
     /* 475D84 00575C04 46000010 */  b          .L00575D20
     /* 475D88 00575C08 00000000 */   nop
@@ -47,7 +47,7 @@ glabel func_00575B90
     /* 475D90 00575C10 5000A427 */  addiu      $a0, $sp, 0x50
     /* 475D94 00575C14 1C0055E4 */  swc1       $f21, 0x1C($v0)
     /* 475D98 00575C18 7001428E */  lw         $v0, 0x170($s2)
-    /* 475D9C 00575C1C A4A7150C */  jal        func_00569E90
+    /* 475D9C 00575C1C A4A7150C */  jal        __dt__8CAESoundFv
     /* 475DA0 00575C20 140054E4 */   swc1      $f20, 0x14($v0)
     /* 475DA4 00575C24 3E000010 */  b          .L00575D20
     /* 475DA8 00575C28 00000000 */   nop
@@ -56,7 +56,7 @@ glabel func_00575B90
     /* 475DB0 00575C30 7001448E */  lw         $a0, 0x170($s2)
     /* 475DB4 00575C34 0A008010 */  beqz       $a0, .L00575C60
     /* 475DB8 00575C38 04000524 */   addiu     $a1, $zero, 0x4
-    /* 475DBC 00575C3C 5CA9150C */  jal        func_0056A570
+    /* 475DBC 00575C3C 5CA9150C */  jal        SetIndividualEnvironment__8CAESoundFUsUs
     /* 475DC0 00575C40 2D300000 */   daddu     $a2, $zero, $zero
     /* 475DC4 00575C44 88A8150C */  jal        func_0056A220
     /* 475DC8 00575C48 7001448E */   lw        $a0, 0x170($s2)
@@ -78,7 +78,7 @@ glabel func_00575B90
     /* 475E00 00575C80 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 475E04 00575C84 06000516 */  bne        $s0, $a1, .L00575CA0
     /* 475E08 00575C88 6C0151A6 */   sh        $s1, 0x16C($s2)
-    /* 475E0C 00575C8C A4A7150C */  jal        func_00569E90
+    /* 475E0C 00575C8C A4A7150C */  jal        __dt__8CAESoundFv
     /* 475E10 00575C90 5000A427 */   addiu     $a0, $sp, 0x50
     /* 475E14 00575C94 22000010 */  b          .L00575D20
     /* 475E18 00575C98 00000000 */   nop
@@ -102,7 +102,7 @@ glabel func_00575B90
     /* 475E58 00575CD8 2D480000 */  daddu      $t1, $zero, $zero
     /* 475E5C 00575CDC C66B0046 */  mov.s      $f15, $f13
     /* 475E60 00575CE0 2D500000 */  daddu      $t2, $zero, $zero
-    /* 475E64 00575CE4 18A8150C */  jal        func_0056A060
+    /* 475E64 00575CE4 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 475E68 00575CE8 2D580000 */   daddu     $t3, $zero, $zero
     /* 475E6C 00575CEC 04000224 */  addiu      $v0, $zero, 0x4
     /* 475E70 00575CF0 8800043C */  lui        $a0, %hi(AESoundManager)
@@ -110,11 +110,11 @@ glabel func_00575B90
     /* 475E78 00575CF8 A600A2A7 */  sh         $v0, 0xA6($sp)
     /* 475E7C 00575CFC 5000A527 */  addiu      $a1, $sp, 0x50
     /* 475E80 00575D00 6400B4E7 */  swc1       $f20, 0x64($sp)
-    /* 475E84 00575D04 E0B0150C */  jal        func_0056C380
+    /* 475E84 00575D04 E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 475E88 00575D08 6C00B5E7 */   swc1      $f21, 0x6C($sp)
     /* 475E8C 00575D0C 6E0142A6 */  sh         $v0, 0x16E($s2)
     /* 475E90 00575D10 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 475E94 00575D14 A4A7150C */  jal        func_00569E90
+    /* 475E94 00575D14 A4A7150C */  jal        __dt__8CAESoundFv
     /* 475E98 00575D18 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 475E9C 00575D1C 00000000 */  nop
   .L00575D20:

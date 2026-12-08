@@ -21,7 +21,7 @@ glabel func_0046B320
     /* 36B4C0 0046B340 06004014 */  bnez       $v0, .L0046B35C
     /* 36B4C4 0046B344 2D800000 */   daddu     $s0, $zero, $zero
     /* 36B4C8 0046B348 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B4CC 0046B34C 30AF110C */  jal        func_0046BCC0
+    /* 36B4CC 0046B34C 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B4D0 0046B350 16050524 */   addiu     $a1, $zero, 0x516
     /* 36B4D4 0046B354 EF010010 */  b          .L0046BB14
     /* 36B4D8 0046B358 2D804000 */   daddu     $s0, $v0, $zero
@@ -55,17 +55,17 @@ glabel func_0046B320
     /* 36B544 0046B3C4 2D204002 */   daddu     $a0, $s2, $zero
     /* 36B548 0046B3C8 2D204002 */  daddu      $a0, $s2, $zero
     /* 36B54C 0046B3CC 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B550 0046B3D0 30AF110C */  jal        func_0046BCC0
+    /* 36B550 0046B3D0 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B554 0046B3D4 4C040524 */   addiu     $a1, $zero, 0x44C
     /* 36B558 0046B3D8 CE010010 */  b          .L0046BB14
     /* 36B55C 0046B3DC 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B3E0:
-    /* 36B560 0046B3E0 30AF110C */  jal        func_0046BCC0
+    /* 36B560 0046B3E0 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B564 0046B3E4 2D302002 */   daddu     $a2, $s1, $zero
     /* 36B568 0046B3E8 CA010010 */  b          .L0046BB14
     /* 36B56C 0046B3EC 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B3F0:
-    /* 36B570 0046B3F0 30AF110C */  jal        func_0046BCC0
+    /* 36B570 0046B3F0 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B574 0046B3F4 2D302002 */   daddu     $a2, $s1, $zero
     /* 36B578 0046B3F8 C6010010 */  b          .L0046BB14
     /* 36B57C 0046B3FC 2D804000 */   daddu     $s0, $v0, $zero
@@ -125,7 +125,7 @@ glabel func_0046B320
     /* 36B648 0046B4C8 06004014 */  bnez       $v0, .L0046B4E4
     /* 36B64C 0046B4CC 2D204002 */   daddu     $a0, $s2, $zero
     /* 36B650 0046B4D0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B654 0046B4D4 30AF110C */  jal        func_0046BCC0
+    /* 36B654 0046B4D4 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B658 0046B4D8 4C040524 */   addiu     $a1, $zero, 0x44C
     /* 36B65C 0046B4DC 8D010010 */  b          .L0046BB14
     /* 36B660 0046B4E0 2D804000 */   daddu     $s0, $v0, $zero
@@ -145,26 +145,26 @@ glabel func_0046B320
     /* 36B694 0046B514 2D302002 */   daddu     $a2, $s1, $zero
     /* 36B698 0046B518 B404628C */  lw         $v0, 0x4B4($v1)
     /* 36B69C 0046B51C C0020524 */  addiu      $a1, $zero, 0x2C0
-    /* 36B6A0 0046B520 0C7F110C */  jal        func_0045FC30
+    /* 36B6A0 0046B520 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 36B6A4 0046B524 04004424 */   addiu     $a0, $v0, 0x4
     /* 36B6A8 0046B528 07004010 */  beqz       $v0, .L0046B548
     /* 36B6AC 0046B52C 2D204002 */   daddu     $a0, $s2, $zero
     /* 36B6B0 0046B530 2D204002 */  daddu      $a0, $s2, $zero
     /* 36B6B4 0046B534 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B6B8 0046B538 30AF110C */  jal        func_0046BCC0
+    /* 36B6B8 0046B538 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B6BC 0046B53C E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 36B6C0 0046B540 74010010 */  b          .L0046BB14
     /* 36B6C4 0046B544 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B548:
     /* 36B6C8 0046B548 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B6CC 0046B54C 30AF110C */  jal        func_0046BCC0
+    /* 36B6CC 0046B54C 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B6D0 0046B550 4C040524 */   addiu     $a1, $zero, 0x44C
     /* 36B6D4 0046B554 6F010010 */  b          .L0046BB14
     /* 36B6D8 0046B558 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B55C:
     /* 36B6DC 0046B55C 2D302002 */  daddu      $a2, $s1, $zero
   .L0046B560:
-    /* 36B6E0 0046B560 30AF110C */  jal        func_0046BCC0
+    /* 36B6E0 0046B560 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B6E4 0046B564 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 36B6E8 0046B568 6A010010 */  b          .L0046BB14
     /* 36B6EC 0046B56C 2D804000 */   daddu     $s0, $v0, $zero
@@ -194,7 +194,7 @@ glabel func_0046B320
     /* 36B744 0046B5C4 06004014 */  bnez       $v0, .L0046B5E0
     /* 36B748 0046B5C8 2D204002 */   daddu     $a0, $s2, $zero
     /* 36B74C 0046B5CC 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B750 0046B5D0 30AF110C */  jal        func_0046BCC0
+    /* 36B750 0046B5D0 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B754 0046B5D4 4C040524 */   addiu     $a1, $zero, 0x44C
     /* 36B758 0046B5D8 4E010010 */  b          .L0046BB14
     /* 36B75C 0046B5DC 2D804000 */   daddu     $s0, $v0, $zero
@@ -214,26 +214,26 @@ glabel func_0046B320
     /* 36B790 0046B610 2D302002 */   daddu     $a2, $s1, $zero
     /* 36B794 0046B614 B404628C */  lw         $v0, 0x4B4($v1)
     /* 36B798 0046B618 C0020524 */  addiu      $a1, $zero, 0x2C0
-    /* 36B79C 0046B61C 0C7F110C */  jal        func_0045FC30
+    /* 36B79C 0046B61C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 36B7A0 0046B620 04004424 */   addiu     $a0, $v0, 0x4
     /* 36B7A4 0046B624 07004010 */  beqz       $v0, .L0046B644
     /* 36B7A8 0046B628 2D204002 */   daddu     $a0, $s2, $zero
     /* 36B7AC 0046B62C 2D204002 */  daddu      $a0, $s2, $zero
     /* 36B7B0 0046B630 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B7B4 0046B634 30AF110C */  jal        func_0046BCC0
+    /* 36B7B4 0046B634 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B7B8 0046B638 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 36B7BC 0046B63C 35010010 */  b          .L0046BB14
     /* 36B7C0 0046B640 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B644:
     /* 36B7C4 0046B644 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B7C8 0046B648 30AF110C */  jal        func_0046BCC0
+    /* 36B7C8 0046B648 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B7CC 0046B64C 4C040524 */   addiu     $a1, $zero, 0x44C
     /* 36B7D0 0046B650 30010010 */  b          .L0046BB14
     /* 36B7D4 0046B654 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B658:
     /* 36B7D8 0046B658 2D302002 */  daddu      $a2, $s1, $zero
   .L0046B65C:
-    /* 36B7DC 0046B65C 30AF110C */  jal        func_0046BCC0
+    /* 36B7DC 0046B65C 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B7E0 0046B660 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 36B7E4 0046B664 2B010010 */  b          .L0046BB14
     /* 36B7E8 0046B668 2D804000 */   daddu     $s0, $v0, $zero
@@ -241,12 +241,12 @@ glabel func_0046B320
     /* 36B7EC 0046B66C 1000428E */  lw         $v0, 0x10($s2)
     /* 36B7F0 0046B670 D0000524 */  addiu      $a1, $zero, 0xD0
     /* 36B7F4 0046B674 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 36B7F8 0046B678 0C7F110C */  jal        func_0045FC30
+    /* 36B7F8 0046B678 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 36B7FC 0046B67C 04004424 */   addiu     $a0, $v0, 0x4
     /* 36B800 0046B680 2D804000 */  daddu      $s0, $v0, $zero
     /* 36B804 0046B684 4A000012 */  beqz       $s0, .L0046B7B0
     /* 36B808 0046B688 2D204002 */   daddu     $a0, $s2, $zero
-    /* 36B80C 0046B68C C80E130C */  jal        func_004C3B20
+    /* 36B80C 0046B68C C80E130C */  jal        IsFalling__24CTaskComplexFallAndGetUpCFv
     /* 36B810 0046B690 2D200002 */   daddu     $a0, $s0, $zero
     /* 36B814 0046B694 45004010 */  beqz       $v0, .L0046B7AC
     /* 36B818 0046B698 00000000 */   nop
@@ -309,17 +309,17 @@ glabel func_0046B320
     /* 36B8F0 0046B770 0100023C */   lui       $v0, (0x186A0 >> 16)
   .L0046B774:
     /* 36B8F4 0046B774 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B8F8 0046B778 30AF110C */  jal        func_0046BCC0
+    /* 36B8F8 0046B778 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B8FC 0046B77C E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 36B900 0046B780 E4000010 */  b          .L0046BB14
     /* 36B904 0046B784 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B788:
     /* 36B908 0046B788 2D200002 */  daddu      $a0, $s0, $zero
-    /* 36B90C 0046B78C B00E130C */  jal        func_004C3AC0
+    /* 36B90C 0046B78C B00E130C */  jal        SetDownTime__24CTaskComplexFallAndGetUpFi
     /* 36B910 0046B790 A0864534 */   ori       $a1, $v0, (0x186A0 & 0xFFFF)
     /* 36B914 0046B794 2D204002 */  daddu      $a0, $s2, $zero
     /* 36B918 0046B798 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B91C 0046B79C 30AF110C */  jal        func_0046BCC0
+    /* 36B91C 0046B79C 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B920 0046B7A0 4C040524 */   addiu     $a1, $zero, 0x44C
     /* 36B924 0046B7A4 DB000010 */  b          .L0046BB14
     /* 36B928 0046B7A8 2D804000 */   daddu     $s0, $v0, $zero
@@ -327,12 +327,12 @@ glabel func_0046B320
     /* 36B92C 0046B7AC 2D204002 */  daddu      $a0, $s2, $zero
   .L0046B7B0:
     /* 36B930 0046B7B0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36B934 0046B7B4 30AF110C */  jal        func_0046BCC0
+    /* 36B934 0046B7B4 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B938 0046B7B8 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 36B93C 0046B7BC D5000010 */  b          .L0046BB14
     /* 36B940 0046B7C0 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B7C4:
-    /* 36B944 0046B7C4 30AF110C */  jal        func_0046BCC0
+    /* 36B944 0046B7C4 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36B948 0046B7C8 2D302002 */   daddu     $a2, $s1, $zero
     /* 36B94C 0046B7CC D1000010 */  b          .L0046BB14
     /* 36B950 0046B7D0 2D804000 */   daddu     $s0, $v0, $zero
@@ -340,12 +340,12 @@ glabel func_0046B320
     /* 36B954 0046B7D4 1000428E */  lw         $v0, 0x10($s2)
     /* 36B958 0046B7D8 D0000524 */  addiu      $a1, $zero, 0xD0
     /* 36B95C 0046B7DC B404428C */  lw         $v0, 0x4B4($v0)
-    /* 36B960 0046B7E0 0C7F110C */  jal        func_0045FC30
+    /* 36B960 0046B7E0 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 36B964 0046B7E4 04004424 */   addiu     $a0, $v0, 0x4
     /* 36B968 0046B7E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 36B96C 0046B7EC 4A000012 */  beqz       $s0, .L0046B918
     /* 36B970 0046B7F0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 36B974 0046B7F4 C80E130C */  jal        func_004C3B20
+    /* 36B974 0046B7F4 C80E130C */  jal        IsFalling__24CTaskComplexFallAndGetUpCFv
     /* 36B978 0046B7F8 2D200002 */   daddu     $a0, $s0, $zero
     /* 36B97C 0046B7FC 45004010 */  beqz       $v0, .L0046B914
     /* 36B980 0046B800 00000000 */   nop
@@ -407,18 +407,18 @@ glabel func_0046B320
   .L0046B8D4:
     /* 36BA54 0046B8D4 2D204002 */  daddu      $a0, $s2, $zero
     /* 36BA58 0046B8D8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36BA5C 0046B8DC 30AF110C */  jal        func_0046BCC0
+    /* 36BA5C 0046B8DC 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BA60 0046B8E0 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 36BA64 0046B8E4 8B000010 */  b          .L0046BB14
     /* 36BA68 0046B8E8 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B8EC:
     /* 36BA6C 0046B8EC 0100023C */  lui        $v0, (0x186A0 >> 16)
     /* 36BA70 0046B8F0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 36BA74 0046B8F4 B00E130C */  jal        func_004C3AC0
+    /* 36BA74 0046B8F4 B00E130C */  jal        SetDownTime__24CTaskComplexFallAndGetUpFi
     /* 36BA78 0046B8F8 A0864534 */   ori       $a1, $v0, (0x186A0 & 0xFFFF)
     /* 36BA7C 0046B8FC 2D204002 */  daddu      $a0, $s2, $zero
     /* 36BA80 0046B900 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36BA84 0046B904 30AF110C */  jal        func_0046BCC0
+    /* 36BA84 0046B904 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BA88 0046B908 4C040524 */   addiu     $a1, $zero, 0x44C
     /* 36BA8C 0046B90C 81000010 */  b          .L0046BB14
     /* 36BA90 0046B910 2D804000 */   daddu     $s0, $v0, $zero
@@ -426,7 +426,7 @@ glabel func_0046B320
     /* 36BA94 0046B914 2D204002 */  daddu      $a0, $s2, $zero
   .L0046B918:
     /* 36BA98 0046B918 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36BA9C 0046B91C 30AF110C */  jal        func_0046BCC0
+    /* 36BA9C 0046B91C 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BAA0 0046B920 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 36BAA4 0046B924 7B000010 */  b          .L0046BB14
     /* 36BAA8 0046B928 2D804000 */   daddu     $s0, $v0, $zero
@@ -438,19 +438,19 @@ glabel func_0046B320
     /* 36BABC 0046B93C 06000045 */  bc1f       .L0046B958
     /* 36BAC0 0046B940 2D204002 */   daddu     $a0, $s2, $zero
     /* 36BAC4 0046B944 2D286000 */  daddu      $a1, $v1, $zero
-    /* 36BAC8 0046B948 30AF110C */  jal        func_0046BCC0
+    /* 36BAC8 0046B948 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BACC 0046B94C 2D302002 */   daddu     $a2, $s1, $zero
     /* 36BAD0 0046B950 70000010 */  b          .L0046BB14
     /* 36BAD4 0046B954 2D804000 */   daddu     $s0, $v0, $zero
   .L0046B958:
     /* 36BAD8 0046B958 B404428C */  lw         $v0, 0x4B4($v0)
     /* 36BADC 0046B95C D0000524 */  addiu      $a1, $zero, 0xD0
-    /* 36BAE0 0046B960 0C7F110C */  jal        func_0045FC30
+    /* 36BAE0 0046B960 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 36BAE4 0046B964 04004424 */   addiu     $a0, $v0, 0x4
     /* 36BAE8 0046B968 2D804000 */  daddu      $s0, $v0, $zero
     /* 36BAEC 0046B96C 43000012 */  beqz       $s0, .L0046BA7C
     /* 36BAF0 0046B970 2D200002 */   daddu     $a0, $s0, $zero
-    /* 36BAF4 0046B974 C80E130C */  jal        func_004C3B20
+    /* 36BAF4 0046B974 C80E130C */  jal        IsFalling__24CTaskComplexFallAndGetUpCFv
     /* 36BAF8 0046B978 00000000 */   nop
     /* 36BAFC 0046B97C 3F004010 */  beqz       $v0, .L0046BA7C
     /* 36BB00 0046B980 00000000 */   nop
@@ -506,18 +506,18 @@ glabel func_0046B320
   .L0046BA3C:
     /* 36BBBC 0046BA3C 2D204002 */  daddu      $a0, $s2, $zero
     /* 36BBC0 0046BA40 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36BBC4 0046BA44 30AF110C */  jal        func_0046BCC0
+    /* 36BBC4 0046BA44 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BBC8 0046BA48 8B030524 */   addiu     $a1, $zero, 0x38B
     /* 36BBCC 0046BA4C 31000010 */  b          .L0046BB14
     /* 36BBD0 0046BA50 2D804000 */   daddu     $s0, $v0, $zero
   .L0046BA54:
     /* 36BBD4 0046BA54 0100023C */  lui        $v0, (0x186A0 >> 16)
     /* 36BBD8 0046BA58 2D200002 */  daddu      $a0, $s0, $zero
-    /* 36BBDC 0046BA5C B00E130C */  jal        func_004C3AC0
+    /* 36BBDC 0046BA5C B00E130C */  jal        SetDownTime__24CTaskComplexFallAndGetUpFi
     /* 36BBE0 0046BA60 A0864534 */   ori       $a1, $v0, (0x186A0 & 0xFFFF)
     /* 36BBE4 0046BA64 2D204002 */  daddu      $a0, $s2, $zero
     /* 36BBE8 0046BA68 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36BBEC 0046BA6C 30AF110C */  jal        func_0046BCC0
+    /* 36BBEC 0046BA6C 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BBF0 0046BA70 4C040524 */   addiu     $a1, $zero, 0x44C
     /* 36BBF4 0046BA74 27000010 */  b          .L0046BB14
     /* 36BBF8 0046BA78 2D804000 */   daddu     $s0, $v0, $zero
@@ -543,7 +543,7 @@ glabel func_0046B320
     /* 36BC3C 0046BABC 06004018 */  blez       $v0, .L0046BAD8
     /* 36BC40 0046BAC0 2D204002 */   daddu     $a0, $s2, $zero
     /* 36BC44 0046BAC4 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36BC48 0046BAC8 30AF110C */  jal        func_0046BCC0
+    /* 36BC48 0046BAC8 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BC4C 0046BACC 16050524 */   addiu     $a1, $zero, 0x516
     /* 36BC50 0046BAD0 10000010 */  b          .L0046BB14
     /* 36BC54 0046BAD4 2D804000 */   daddu     $s0, $v0, $zero
@@ -551,19 +551,19 @@ glabel func_0046B320
     /* 36BC58 0046BAD8 2D204002 */  daddu      $a0, $s2, $zero
   .L0046BADC:
     /* 36BC5C 0046BADC 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36BC60 0046BAE0 30AF110C */  jal        func_0046BCC0
+    /* 36BC60 0046BAE0 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BC64 0046BAE4 E8030524 */   addiu     $a1, $zero, 0x3E8
     /* 36BC68 0046BAE8 0A000010 */  b          .L0046BB14
     /* 36BC6C 0046BAEC 2D804000 */   daddu     $s0, $v0, $zero
   .L0046BAF0:
     /* 36BC70 0046BAF0 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36BC74 0046BAF4 30AF110C */  jal        func_0046BCC0
+    /* 36BC74 0046BAF4 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BC78 0046BAF8 16050524 */   addiu     $a1, $zero, 0x516
     /* 36BC7C 0046BAFC 05000010 */  b          .L0046BB14
     /* 36BC80 0046BB00 2D804000 */   daddu     $s0, $v0, $zero
   .L0046BB04:
     /* 36BC84 0046BB04 2D302002 */  daddu      $a2, $s1, $zero
-    /* 36BC88 0046BB08 30AF110C */  jal        func_0046BCC0
+    /* 36BC88 0046BB08 30AF110C */  jal        CreateSubTask__21CTaskComplexArrestPedFiP4CPed
     /* 36BC8C 0046BB0C 16050524 */   addiu     $a1, $zero, 0x516
     /* 36BC90 0046BB10 2D804000 */  daddu      $s0, $v0, $zero
   .L0046BB14:

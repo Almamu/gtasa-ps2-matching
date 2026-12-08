@@ -99,7 +99,7 @@ glabel func_00434E30
   .L00434F7C:
     /* 3350FC 00434F7C 0C00458E */  lw         $a1, 0xC($s2)
     /* 335100 00434F80 2D202002 */  daddu      $a0, $s1, $zero
-    /* 335104 00434F84 8408110C */  jal        func_00442210
+    /* 335104 00434F84 8408110C */  jal        IsPathToDoorBlockedByVehicleCollisionModel__13CCarEnterExitFRC4CPedR8CVehicleRC7CVector
     /* 335108 00434F88 C000A627 */   addiu     $a2, $sp, 0xC0
     /* 33510C 00434F8C FF004230 */  andi       $v0, $v0, 0xFF
     /* 335110 00434F90 0D004014 */  bnez       $v0, .L00434FC8

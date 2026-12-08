@@ -78,7 +78,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F6B4 0042F534 0800258E */  lw         $a1, 0x8($s1)
     /* 32F6B8 0042F538 6F00043C */  lui        $a0, %hi(D_006F4E20)
     /* 32F6BC 0042F53C 2D904000 */  daddu      $s2, $v0, $zero
-    /* 32F6C0 0042F540 34D8070C */  jal        func_001F60D0
+    /* 32F6C0 0042F540 34D8070C */  jal        IsCarUpsideDown__19CUpsideDownCarCheckFPC8CVehicle
     /* 32F6C4 0042F544 204E8424 */   addiu     $a0, $a0, %lo(D_006F4E20)
     /* 32F6C8 0042F548 4B004010 */  beqz       $v0, .L0042F678
     /* 32F6CC 0042F54C FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -153,7 +153,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F7D0 0042F650 B404028E */  lw         $v0, 0x4B4($s0)
     /* 32F7D4 0042F654 E000A527 */  addiu      $a1, $sp, 0xE0
     /* 32F7D8 0042F658 2D300000 */  daddu      $a2, $zero, $zero
-    /* 32F7DC 0042F65C 2CB60F0C */  jal        func_003ED8B0
+    /* 32F7DC 0042F65C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 32F7E0 0042F660 68004424 */   addiu     $a0, $v0, 0x68
     /* 32F7E4 0042F664 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 32F7E8 0042F668 60AA0F0C */  jal        func_003EA980
@@ -212,7 +212,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F8A0 0042F720 00000000 */   nop
     /* 32F8A4 0042F724 2D204000 */  daddu      $a0, $v0, $zero
     /* 32F8A8 0042F728 C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 32F8AC 0042F72C 2CB60F0C */  jal        func_003ED8B0
+    /* 32F8AC 0042F72C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 32F8B0 0042F730 2D300000 */   daddu     $a2, $zero, $zero
     /* 32F8B4 0042F734 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 32F8B8 0042F738 14A90F0C */  jal        func_003EA450
@@ -247,7 +247,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F920 0042F7A0 6804428C */  lw         $v0, 0x468($v0)
     /* 32F924 0042F7A4 E4005014 */  bne        $v0, $s0, .L0042FB38
     /* 32F928 0042F7A8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 32F92C 0042F7AC E082060C */  jal        func_001A0B80
+    /* 32F92C 0042F7AC E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 32F930 0042F7B0 00000000 */   nop
     /* 32F934 0042F7B4 2D984000 */  daddu      $s3, $v0, $zero
     /* 32F938 0042F7B8 8900013C */  lui        $at, %hi(D_0088D849)
@@ -261,11 +261,11 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F958 0042F7D8 20004018 */  blez       $v0, .L0042F85C
     /* 32F95C 0042F7DC 00000000 */   nop
     /* 32F960 0042F7E0 0800248E */  lw         $a0, 0x8($s1)
-    /* 32F964 0042F7E4 78FB050C */  jal        func_0017EDE0
+    /* 32F964 0042F7E4 78FB050C */  jal        CanPedLeanOut__8CVehicleCFP4CPed
     /* 32F968 0042F7E8 2D280002 */   daddu     $a1, $s0, $zero
     /* 32F96C 0042F7EC 1B004010 */  beqz       $v0, .L0042F85C
     /* 32F970 0042F7F0 44000424 */   addiu     $a0, $zero, 0x44
-    /* 32F974 0042F7F4 A4F20F0C */  jal        func_003FCA90
+    /* 32F974 0042F7F4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32F978 0042F7F8 00000000 */   nop
     /* 32F97C 0042F7FC 0B004010 */  beqz       $v0, .L0042F82C
     /* 32F980 0042F800 2D304000 */   daddu     $a2, $v0, $zero
@@ -276,21 +276,21 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32F994 0042F814 2D300000 */  daddu      $a2, $zero, $zero
     /* 32F998 0042F818 64000724 */  addiu      $a3, $zero, 0x64
     /* 32F99C 0042F81C 08000824 */  addiu      $t0, $zero, 0x8
-    /* 32F9A0 0042F820 5440100C */  jal        func_00410150
+    /* 32F9A0 0042F820 5440100C */  jal        __ct__22CTaskSimpleGangDriveByFP7CEntityPC7CVectorfScScb
     /* 32F9A4 0042F824 2D480000 */   daddu     $t1, $zero, $zero
     /* 32F9A8 0042F828 2D304000 */  daddu      $a2, $v0, $zero
   .L0042F82C:
     /* 32F9AC 0042F82C A000A427 */  addiu      $a0, $sp, 0xA0
     /* 32F9B0 0042F830 03000524 */  addiu      $a1, $zero, 0x3
-    /* 32F9B4 0042F834 34A40F0C */  jal        func_003E90D0
+    /* 32F9B4 0042F834 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 32F9B8 0042F838 2D380000 */   daddu     $a3, $zero, $zero
     /* 32F9BC 0042F83C B404028E */  lw         $v0, 0x4B4($s0)
     /* 32F9C0 0042F840 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 32F9C4 0042F844 2D300000 */  daddu      $a2, $zero, $zero
-    /* 32F9C8 0042F848 2CB60F0C */  jal        func_003ED8B0
+    /* 32F9C8 0042F848 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 32F9CC 0042F84C 68004424 */   addiu     $a0, $v0, 0x68
     /* 32F9D0 0042F850 A000A427 */  addiu      $a0, $sp, 0xA0
-    /* 32F9D4 0042F854 50A40F0C */  jal        func_003E9140
+    /* 32F9D4 0042F854 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 32F9D8 0042F858 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0042F85C:
     /* 32F9DC 0042F85C CC05048E */  lw         $a0, 0x5CC($s0)
@@ -337,8 +337,8 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FA80 0042F900 00000000 */   nop
   .L0042F904:
     /* 32FA84 0042F904 0800238E */  lw         $v1, 0x8($s1)
-    /* 32FA88 0042F908 8700023C */  lui        $v0, %hi(D_0086AC40)
-    /* 32FA8C 0042F90C 40AC4224 */  addiu      $v0, $v0, %lo(D_0086AC40)
+    /* 32FA88 0042F908 8700023C */  lui        $v0, %hi(m_vehicleAnimGroups__21CVehicleAnimGroupData)
+    /* 32FA8C 0042F90C 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 32FA90 0042F910 82010524 */  addiu      $a1, $zero, 0x182
     /* 32FA94 0042F914 8C03638C */  lw         $v1, 0x38C($v1)
     /* 32FA98 0042F918 DE006490 */  lbu        $a0, 0xDE($v1)
@@ -424,7 +424,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FBD4 0042FA54 00000000 */   nop
   .L0042FA58:
     /* 32FBD8 0042FA58 CC05048E */  lw         $a0, 0x5CC($s0)
-    /* 32FBDC 0042FA5C 5CDB050C */  jal        func_00176D70
+    /* 32FBDC 0042FA5C 5CDB050C */  jal        SetGettingOutFlags__8CVehicleFUc
     /* 32FBE0 0042FA60 01000524 */   addiu     $a1, $zero, 0x1
     /* 32FBE4 0042FA64 5C002692 */  lbu        $a2, 0x5C($s1)
     /* 32FBE8 0042FA68 DFFF0224 */  addiu      $v0, $zero, -0x21
@@ -433,7 +433,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FBF4 0042FA74 2D202002 */  daddu      $a0, $s1, $zero
     /* 32FBF8 0042FA78 2410C200 */  and        $v0, $a2, $v0
     /* 32FBFC 0042FA7C 25104300 */  or         $v0, $v0, $v1
-    /* 32FC00 0042FA80 84C0100C */  jal        func_00430210
+    /* 32FC00 0042FA80 84C0100C */  jal        StartAnimDoorCloseRolling__19CTaskSimpleCarDriveFPC4CPed
     /* 32FC04 0042FA84 5C0022A2 */   sb        $v0, 0x5C($s1)
     /* 32FC08 0042FA88 88010010 */  b          .L004300AC
     /* 32FC0C 0042FA8C 2D100000 */   daddu     $v0, $zero, $zero
@@ -441,9 +441,9 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FC10 0042FA90 18004012 */  beqz       $s2, .L0042FAF4
     /* 32FC14 0042FA94 2D202002 */   daddu     $a0, $s1, $zero
     /* 32FC18 0042FA98 0800238E */  lw         $v1, 0x8($s1)
-    /* 32FC1C 0042FA9C 8700023C */  lui        $v0, %hi(D_0086AC40)
+    /* 32FC1C 0042FA9C 8700023C */  lui        $v0, %hi(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 32FC20 0042FAA0 28004586 */  lh         $a1, 0x28($s2)
-    /* 32FC24 0042FAA4 40AC4224 */  addiu      $v0, $v0, %lo(D_0086AC40)
+    /* 32FC24 0042FAA4 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 32FC28 0042FAA8 8C03638C */  lw         $v1, 0x38C($v1)
     /* 32FC2C 0042FAAC DE006490 */  lbu        $a0, 0xDE($v1)
     /* 32FC30 0042FAB0 C0180400 */  sll        $v1, $a0, 3
@@ -499,7 +499,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FCEC 0042FB6C 69000010 */  b          .L0042FD14
     /* 32FCF0 0042FB70 00000000 */   nop
   .L0042FB74:
-    /* 32FCF4 0042FB74 84AE050C */  jal        func_0016BA10
+    /* 32FCF4 0042FB74 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 32FCF8 0042FB78 00000000 */   nop
     /* 32FCFC 0042FB7C 65004010 */  beqz       $v0, .L0042FD14
     /* 32FD00 0042FB80 00000000 */   nop
@@ -547,7 +547,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FD9C 0042FC1C 2D200002 */   daddu     $a0, $s0, $zero
     /* 32FDA0 0042FC20 3C004010 */  beqz       $v0, .L0042FD14
     /* 32FDA4 0042FC24 00000000 */   nop
-    /* 32FDA8 0042FC28 58870A0C */  jal        func_002A1D60
+    /* 32FDA8 0042FC28 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 32FDAC 0042FC2C 00000000 */   nop
     /* 32FDB0 0042FC30 38004010 */  beqz       $v0, .L0042FD14
     /* 32FDB4 0042FC34 00000000 */   nop
@@ -558,7 +558,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FDC8 0042FC48 32004018 */  blez       $v0, .L0042FD14
     /* 32FDCC 0042FC4C 00000000 */   nop
     /* 32FDD0 0042FC50 0800248E */  lw         $a0, 0x8($s1)
-    /* 32FDD4 0042FC54 78FB050C */  jal        func_0017EDE0
+    /* 32FDD4 0042FC54 78FB050C */  jal        CanPedLeanOut__8CVehicleCFP4CPed
     /* 32FDD8 0042FC58 2D280002 */   daddu     $a1, $s0, $zero
     /* 32FDDC 0042FC5C 2D004010 */  beqz       $v0, .L0042FD14
     /* 32FDE0 0042FC60 7000013C */   lui       $at, %hi(D_006FE689)
@@ -581,7 +581,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FE24 0042FCA4 01001264 */   daddiu    $s2, $zero, 0x1
     /* 32FE28 0042FCA8 2D900000 */  daddu      $s2, $zero, $zero
   .L0042FCAC:
-    /* 32FE2C 0042FCAC A4F20F0C */  jal        func_003FCA90
+    /* 32FE2C 0042FCAC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 32FE30 0042FCB0 44000424 */   addiu     $a0, $zero, 0x44
     /* 32FE34 0042FCB4 0B004010 */  beqz       $v0, .L0042FCE4
     /* 32FE38 0042FCB8 2D304000 */   daddu     $a2, $v0, $zero
@@ -592,26 +592,26 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FE4C 0042FCCC 2D280000 */  daddu      $a1, $zero, $zero
     /* 32FE50 0042FCD0 2D300000 */  daddu      $a2, $zero, $zero
     /* 32FE54 0042FCD4 64000724 */  addiu      $a3, $zero, 0x64
-    /* 32FE58 0042FCD8 5440100C */  jal        func_00410150
+    /* 32FE58 0042FCD8 5440100C */  jal        __ct__22CTaskSimpleGangDriveByFP7CEntityPC7CVectorfScScb
     /* 32FE5C 0042FCDC 08000824 */   addiu     $t0, $zero, 0x8
     /* 32FE60 0042FCE0 2D304000 */  daddu      $a2, $v0, $zero
   .L0042FCE4:
     /* 32FE64 0042FCE4 8000A427 */  addiu      $a0, $sp, 0x80
     /* 32FE68 0042FCE8 03000524 */  addiu      $a1, $zero, 0x3
-    /* 32FE6C 0042FCEC 34A40F0C */  jal        func_003E90D0
+    /* 32FE6C 0042FCEC 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 32FE70 0042FCF0 2D380000 */   daddu     $a3, $zero, $zero
     /* 32FE74 0042FCF4 B404028E */  lw         $v0, 0x4B4($s0)
     /* 32FE78 0042FCF8 8000A527 */  addiu      $a1, $sp, 0x80
     /* 32FE7C 0042FCFC 2D300000 */  daddu      $a2, $zero, $zero
-    /* 32FE80 0042FD00 2CB60F0C */  jal        func_003ED8B0
+    /* 32FE80 0042FD00 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 32FE84 0042FD04 68004424 */   addiu     $a0, $v0, 0x68
     /* 32FE88 0042FD08 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 32FE8C 0042FD0C 50A40F0C */  jal        func_003E9140
+    /* 32FE8C 0042FD0C 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 32FE90 0042FD10 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L0042FD14:
     /* 32FE94 0042FD14 2D200002 */  daddu      $a0, $s0, $zero
   .L0042FD18:
-    /* 32FE98 0042FD18 4478060C */  jal        func_0019E110
+    /* 32FE98 0042FD18 4478060C */  jal        GetEntityThatThisPedIsHolding__4CPedFv
     /* 32FE9C 0042FD1C 00000000 */   nop
     /* 32FEA0 0042FD20 32004010 */  beqz       $v0, .L0042FDEC
     /* 32FEA4 0042FD24 00000000 */   nop
@@ -645,13 +645,13 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 32FF14 0042FD94 00000000 */   nop
     /* 32FF18 0042FD98 B404028E */  lw         $v0, 0x4B4($s0)
     /* 32FF1C 0042FD9C 33010524 */  addiu      $a1, $zero, 0x133
-    /* 32FF20 0042FDA0 0C7F110C */  jal        func_0045FC30
+    /* 32FF20 0042FDA0 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 32FF24 0042FDA4 04004424 */   addiu     $a0, $v0, 0x4
     /* 32FF28 0042FDA8 2D904000 */  daddu      $s2, $v0, $zero
     /* 32FF2C 0042FDAC 0F004012 */  beqz       $s2, .L0042FDEC
     /* 32FF30 0042FDB0 00000000 */   nop
     /* 32FF34 0042FDB4 0800248E */  lw         $a0, 0x8($s1)
-    /* 32FF38 0042FDB8 84AE050C */  jal        func_0016BA10
+    /* 32FF38 0042FDB8 84AE050C */  jal        IsPassenger__8CVehicleCFPC4CPed
     /* 32FF3C 0042FDBC 2D280002 */   daddu     $a1, $s0, $zero
     /* 32FF40 0042FDC0 07004010 */  beqz       $v0, .L0042FDE0
     /* 32FF44 0042FDC4 2D204002 */   daddu     $a0, $s2, $zero
@@ -732,15 +732,15 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
   .L0042FED0:
     /* 330050 0042FED0 33004010 */  beqz       $v0, .L0042FFA0
     /* 330054 0042FED4 40000424 */   addiu     $a0, $zero, 0x40
-    /* 330058 0042FED8 A4F20F0C */  jal        func_003FCA90
+    /* 330058 0042FED8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 33005C 0042FEDC 00000000 */   nop
     /* 330060 0042FEE0 04004010 */  beqz       $v0, .L0042FEF4
     /* 330064 0042FEE4 2D904000 */   daddu     $s2, $v0, $zero
-    /* 330068 0042FEE8 307C100C */  jal        func_0041F0C0
+    /* 330068 0042FEE8 307C100C */  jal        __ct__20CTaskComplexSequenceFv
     /* 33006C 0042FEEC 2D204000 */   daddu     $a0, $v0, $zero
     /* 330070 0042FEF0 2D904000 */  daddu      $s2, $v0, $zero
   .L0042FEF4:
-    /* 330074 0042FEF4 A4F20F0C */  jal        func_003FCA90
+    /* 330074 0042FEF4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 330078 0042FEF8 34000424 */   addiu     $a0, $zero, 0x34
     /* 33007C 0042FEFC 09004010 */  beqz       $v0, .L0042FF24
     /* 330080 0042FF00 2D284000 */   daddu     $a1, $v0, $zero
@@ -749,13 +749,13 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 33008C 0042FF0C 2D300000 */  daddu      $a2, $zero, $zero
     /* 330090 0042FF10 2D380000 */  daddu      $a3, $zero, $zero
     /* 330094 0042FF14 01000824 */  addiu      $t0, $zero, 0x1
-    /* 330098 0042FF18 98B1100C */  jal        func_0042C660
+    /* 330098 0042FF18 98B1100C */  jal        __ct__20CTaskComplexLeaveCarFP8CVehicleiibb
     /* 33009C 0042FF1C 2D480000 */   daddu     $t1, $zero, $zero
     /* 3300A0 0042FF20 2D284000 */  daddu      $a1, $v0, $zero
   .L0042FF24:
     /* 3300A4 0042FF24 F07C100C */  jal        func_0041F3C0
     /* 3300A8 0042FF28 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3300AC 0042FF2C A4F20F0C */  jal        func_003FCA90
+    /* 3300AC 0042FF2C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3300B0 0042FF30 24000424 */   addiu     $a0, $zero, 0x24
     /* 3300B4 0042FF34 08004010 */  beqz       $v0, .L0042FF58
     /* 3300B8 0042FF38 2D284000 */   daddu     $a1, $v0, $zero
@@ -763,7 +763,7 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 3300C0 0042FF40 2041033C */  lui        $v1, (0x41200000 >> 16)
     /* 3300C4 0042FF44 00608344 */  mtc1       $v1, $f12
     /* 3300C8 0042FF48 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3300CC 0042FF4C 7CC6100C */  jal        func_004319F0
+    /* 3300CC 0042FF4C 7CC6100C */  jal        __ct__26CTaskComplexCarDriveWanderFP8CVehicleif
     /* 3300D0 0042FF50 2D300000 */   daddu     $a2, $zero, $zero
     /* 3300D4 0042FF54 2D284000 */  daddu      $a1, $v0, $zero
   .L0042FF58:
@@ -772,15 +772,15 @@ glabel ProcessPed__19CTaskSimpleCarDriveFP4CPed
     /* 3300E0 0042FF60 2D304002 */  daddu      $a2, $s2, $zero
     /* 3300E4 0042FF64 6000A427 */  addiu      $a0, $sp, 0x60
     /* 3300E8 0042FF68 03000524 */  addiu      $a1, $zero, 0x3
-    /* 3300EC 0042FF6C 34A40F0C */  jal        func_003E90D0
+    /* 3300EC 0042FF6C 34A40F0C */  jal        __ct__19CEventScriptCommandFiP5CTaskb
     /* 3300F0 0042FF70 2D380000 */   daddu     $a3, $zero, $zero
     /* 3300F4 0042FF74 B404028E */  lw         $v0, 0x4B4($s0)
     /* 3300F8 0042FF78 6000A527 */  addiu      $a1, $sp, 0x60
     /* 3300FC 0042FF7C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 330100 0042FF80 2CB60F0C */  jal        func_003ED8B0
+    /* 330100 0042FF80 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 330104 0042FF84 68004424 */   addiu     $a0, $v0, 0x68
     /* 330108 0042FF88 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 33010C 0042FF8C 50A40F0C */  jal        func_003E9140
+    /* 33010C 0042FF8C 50A40F0C */  jal        __dt__19CEventScriptCommandFv
     /* 330110 0042FF90 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 330114 0042FF94 03000010 */  b          .L0042FFA4
     /* 330118 0042FF98 20000396 */   lhu       $v1, 0x20($s0)

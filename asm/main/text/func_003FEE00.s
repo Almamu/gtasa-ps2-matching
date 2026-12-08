@@ -16,17 +16,17 @@ glabel func_003FEE00
     /* 2FEF8C 003FEE0C 2D888000 */  daddu      $s1, $a0, $zero
     /* 2FEF90 003FEE10 1000B07F */  sq         $s0, 0x10($sp)
     /* 2FEF94 003FEE14 18000424 */  addiu      $a0, $zero, 0x18
-    /* 2FEF98 003FEE18 A4F20F0C */  jal        func_003FCA90
+    /* 2FEF98 003FEE18 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FEF9C 003FEE1C 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 2FEFA0 003FEE20 1D004010 */  beqz       $v0, .L003FEE98
     /* 2FEFA4 003FEE24 2D804000 */   daddu     $s0, $v0, $zero
     /* 2FEFA8 003FEE28 100034C6 */  lwc1       $f20, 0x10($s1)
     /* 2FEFAC 003FEE2C 0C00318E */  lw         $s1, 0xC($s1)
-    /* 2FEFB0 003FEE30 D4F20F0C */  jal        func_003FCB50
+    /* 2FEFB0 003FEE30 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 2FEFB4 003FEE34 2D200002 */   daddu     $a0, $s0, $zero
-    /* 2FEFB8 003FEE38 6600023C */  lui        $v0, %hi(D_0065E9D0)
+    /* 2FEFB8 003FEE38 6600023C */  lui        $v0, %hi(__vt__30CTaskComplexPlayHandSignalAnim)
     /* 2FEFBC 003FEE3C 01000730 */  andi       $a3, $zero, 0x1
-    /* 2FEFC0 003FEE40 D0E94224 */  addiu      $v0, $v0, %lo(D_0065E9D0)
+    /* 2FEFC0 003FEE40 D0E94224 */  addiu      $v0, $v0, %lo(__vt__30CTaskComplexPlayHandSignalAnim)
     /* 2FEFC4 003FEE44 FEFF0624 */  addiu      $a2, $zero, -0x2
     /* 2FEFC8 003FEE48 000002AE */  sw         $v0, 0x0($s0)
     /* 2FEFCC 003FEE4C FDFF0424 */  addiu      $a0, $zero, -0x3

@@ -29,7 +29,7 @@ glabel func_0057A930
     /* 47AAF0 0057A970 6C00A0AF */  sw         $zero, 0x6C($sp)
     /* 47AAF4 0057A974 DA008594 */  lhu        $a1, 0xDA($a0)
     /* 47AAF8 0057A978 8700043C */  lui        $a0, %hi(AEAudioHardware)
-    /* 47AAFC 0057A97C E05F150C */  jal        func_00557F80
+    /* 47AAFC 0057A97C E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 47AB00 0057A980 906A8424 */   addiu     $a0, $a0, %lo(AEAudioHardware)
     /* 47AB04 0057A984 06004014 */  bnez       $v0, .L0057A9A0
     /* 47AB08 0057A988 5000A427 */   addiu     $a0, $sp, 0x50
@@ -42,7 +42,7 @@ glabel func_0057A930
     /* 47AB20 0057A9A0 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47AB24 0057A9A4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 47AB28 0057A9A8 8A000524 */  addiu      $a1, $zero, 0x8A
-    /* 47AB2C 0057A9AC E05F150C */  jal        func_00557F80
+    /* 47AB2C 0057A9AC E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 47AB30 0057A9B0 14000624 */   addiu     $a2, $zero, 0x14
     /* 47AB34 0057A9B4 06004014 */  bnez       $v0, .L0057A9D0
     /* 47AB38 0057A9B8 5000A427 */   addiu     $a0, $sp, 0x50
@@ -66,7 +66,7 @@ glabel func_0057A930
     /* 47AB7C 0057A9FC 00000000 */   nop
     /* 47AB80 0057AA00 7000053C */  lui        $a1, %hi(D_006FEFB0)
     /* 47AB84 0057AA04 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 47AB88 0057AA08 7C3B040C */  jal        func_0010EDF0
+    /* 47AB88 0057AA08 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 47AB8C 0057AA0C B0EFA524 */   addiu     $a1, $a1, %lo(D_006FEFB0)
     /* 47AB90 0057AA10 7000013C */  lui        $at, %hi(D_006FE644)
     /* 47AB94 0057AA14 44E6228C */  lw         $v0, %lo(D_006FE644)($at)

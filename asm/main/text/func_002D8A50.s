@@ -16,7 +16,7 @@ glabel func_002D8A50
     /* 1D8BDC 002D8A5C 3000B27F */  sq         $s2, 0x30($sp)
     /* 1D8BE0 002D8A60 2000B17F */  sq         $s1, 0x20($sp)
     /* 1D8BE4 002D8A64 1000B07F */  sq         $s0, 0x10($sp)
-    /* 1D8BE8 002D8A68 5004050C */  jal        func_00141140
+    /* 1D8BE8 002D8A68 5004050C */  jal        GetSkillStatIndex__11CWeaponInfoF11eWeaponType
     /* 1D8BEC 002D8A6C 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 1D8BF0 002D8A70 2D984000 */  daddu      $s3, $v0, $zero
     /* 1D8BF4 002D8A74 FFFF4230 */  andi       $v0, $v0, 0xFFFF
@@ -37,7 +37,7 @@ glabel func_002D8A50
     /* 1D8C2C 002D8AAC 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1D8C30 002D8AB0 20058046 */  cvt.s.w    $f20, $f0
   .L002D8AB4:
-    /* 1D8C34 002D8AB4 58870A0C */  jal        func_002A1D60
+    /* 1D8C34 002D8AB4 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 1D8C38 002D8AB8 00000000 */   nop
     /* 1D8C3C 002D8ABC 3B004014 */  bnez       $v0, .L002D8BAC
     /* 1D8C40 002D8AC0 7A44033C */   lui       $v1, (0x447A0000 >> 16)

@@ -58,7 +58,7 @@ glabel func_004FE968
     /* 3FEB98 004FEA18 20004010 */  beqz       $v0, .L004FEA9C
     /* 3FEB9C 004FEA1C 000002AE */   sw        $v0, 0x0($s0)
     /* 3FEBA0 004FEA20 0400A58F */  lw         $a1, 0x4($sp)
-    /* 3FEBA4 004FEA24 5EFF0E0C */  jal        func_003BFD78
+    /* 3FEBA4 004FEA24 5EFF0E0C */  jal        RtAnimInterpolatorSetCurrentAnim
     /* 3FEBA8 004FEA28 2D204000 */   daddu     $a0, $v0, $zero
     /* 3FEBAC 004FEA2C 1B004010 */  beqz       $v0, .L004FEA9C
     /* 3FEBB0 004FEA30 01002226 */   addiu     $v0, $s1, 0x1
@@ -85,7 +85,7 @@ glabel func_004FE968
     /* 3FEC00 004FEA80 06004010 */  beqz       $v0, .L004FEA9C
     /* 3FEC04 004FEA84 040002AE */   sw        $v0, 0x4($s0)
     /* 3FEC08 004FEA88 0400A58F */  lw         $a1, 0x4($sp)
-    /* 3FEC0C 004FEA8C 5EFF0E0C */  jal        func_003BFD78
+    /* 3FEC0C 004FEA8C 5EFF0E0C */  jal        RtAnimInterpolatorSetCurrentAnim
     /* 3FEC10 004FEA90 2D204000 */   daddu     $a0, $v0, $zero
     /* 3FEC14 004FEA94 06004014 */  bnez       $v0, .L004FEAB0
     /* 3FEC18 004FEA98 02003126 */   addiu     $s1, $s1, 0x2
@@ -158,7 +158,7 @@ glabel func_004FE968
   .L004FEB78:
     /* 3FECF8 004FEB78 05000051 */  beql       $t0, $zero, .L004FEB90
     /* 3FECFC 004FEB7C 01003126 */   addiu     $s1, $s1, 0x1
-    /* 3FED00 004FEB80 64D40C0C */  jal        func_00335190
+    /* 3FED00 004FEB80 64D40C0C */  jal        RwMatrixDestroy
     /* 3FED04 004FEB84 2D200001 */   daddu     $a0, $t0, $zero
     /* 3FED08 004FEB88 000000AE */  sw         $zero, 0x0($s0)
   .L004FEB8C:

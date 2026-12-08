@@ -17,16 +17,16 @@ glabel func_004D6190
     /* 3D6320 004D61A0 2D888000 */  daddu      $s1, $a0, $zero
     /* 3D6324 004D61A4 0C002012 */  beqz       $s1, .L004D61D8
     /* 3D6328 004D61A8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3D632C 004D61AC 6600023C */  lui        $v0, %hi(D_00662610)
+    /* 3D632C 004D61AC 6600023C */  lui        $v0, %hi(__vt__17CTaskComplexClimb)
     /* 3D6330 004D61B0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3D6334 004D61B4 10264224 */  addiu      $v0, $v0, %lo(D_00662610)
+    /* 3D6334 004D61B4 10264224 */  addiu      $v0, $v0, %lo(__vt__17CTaskComplexClimb)
     /* 3D6338 004D61B8 4C1C130C */  jal        func_004C7130
     /* 3D633C 004D61BC 000022AE */   sw        $v0, 0x0($s1)
     /* 3D6340 004D61C0 3C141000 */  dsll32     $v0, $s0, 16
     /* 3D6344 004D61C4 3F140200 */  dsra32     $v0, $v0, 16
     /* 3D6348 004D61C8 03004018 */  blez       $v0, .L004D61D8
     /* 3D634C 004D61CC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3D6350 004D61D0 A8F20F0C */  jal        func_003FCAA0
+    /* 3D6350 004D61D0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 3D6354 004D61D4 00000000 */   nop
   .L004D61D8:
     /* 3D6358 004D61D8 2D102002 */  daddu      $v0, $s1, $zero

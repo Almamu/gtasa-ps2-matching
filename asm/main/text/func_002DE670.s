@@ -99,7 +99,7 @@ glabel func_002DE670
     /* 1DE93C 002DE7BC 0000648C */  lw         $a0, 0x0($v1)
     /* 1DE940 002DE7C0 15008010 */  beqz       $a0, .L002DE818
     /* 1DE944 002DE7C4 00000000 */   nop
-    /* 1DE948 002DE7C8 14F8090C */  jal        func_0027E050
+    /* 1DE948 002DE7C8 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1DE94C 002DE7CC 00000000 */   nop
     /* 1DE950 002DE7D0 8000033C */  lui        $v1, %hi(D_00803274)
     /* 1DE954 002DE7D4 40211000 */  sll        $a0, $s0, 5

@@ -100,7 +100,7 @@ glabel func_00225AD0
     /* 125D98 00225C18 1400028E */  lw         $v0, 0x14($s0)
     /* 125D9C 00225C1C 06004014 */  bnez       $v0, .L00225C38
     /* 125DA0 00225C20 2D200002 */   daddu     $a0, $s0, $zero
-    /* 125DA4 00225C24 6080090C */  jal        func_00260180
+    /* 125DA4 00225C24 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 125DA8 00225C28 00000000 */   nop
     /* 125DAC 00225C2C 1400058E */  lw         $a1, 0x14($s0)
     /* 125DB0 00225C30 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -312,10 +312,10 @@ glabel func_00225AD0
     /* 126090 00225F10 8CA38DC7 */  lwc1       $f13, %gp_rel(D_0066557C)($gp)
     /* 126094 00225F14 01001064 */  daddiu     $s0, $zero, 0x1
   .L00225F18:
-    /* 126098 00225F18 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 126098 00225F18 7000043C */  lui        $a0, %hi(TheCamera)
     /* 12609C 00225F1C 2D286002 */  daddu      $a1, $s3, $zero
     /* 1260A0 00225F20 06A30046 */  mov.s      $f12, $f20
-    /* 1260A4 00225F24 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1260A4 00225F24 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1260A8 00225F28 2D304002 */  daddu      $a2, $s2, $zero
     /* 1260AC 00225F2C D000A727 */  addiu      $a3, $sp, 0xD0
     /* 1260B0 00225F30 DC00A827 */  addiu      $t0, $sp, 0xDC

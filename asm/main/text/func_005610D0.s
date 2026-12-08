@@ -135,7 +135,7 @@ glabel func_005610D0
     /* 461410 00561290 D3FF4014 */  bnez       $v0, .L005611E0
     /* 461414 00561294 00000000 */   nop
   .L00561298:
-    /* 461418 00561298 BC87150C */  jal        func_00561EF0
+    /* 461418 00561298 BC87150C */  jal        IsCJDressedInForGangSpeech__23CAEPedSpeechAudioEntityFv
     /* 46141C 0056129C 00000000 */   nop
     /* 461420 005612A0 03004010 */  beqz       $v0, .L005612B0
     /* 461424 005612A4 00000000 */   nop

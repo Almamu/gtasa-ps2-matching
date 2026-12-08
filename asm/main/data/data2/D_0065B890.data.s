@@ -14,12 +14,12 @@ dlabel D_0065B890
     /* 55BA20 0065B8A0 10F31300 */ .word func_0013F310
     /* 55BA24 0065B8A4 20F31300 */ .word func_0013F320
     /* 55BA28 0065B8A8 40F31300 */ .word Clone__22CEventEditableResponseCFv
-    /* 55BA2C 0065B8AC D0A63E00 */ .word func_003EA6D0
+    /* 55BA2C 0065B8AC D0A63E00 */ .word AffectsPed__19CEventVehicleDamageCFP4CPed
     /* 55BA30 0065B8B0 A0F31300 */ .word func_0013F3A0
     /* 55BA34 0065B8B4 B0F31300 */ .word func_0013F3B0
     /* 55BA38 0065B8B8 C0F31300 */ .word func_0013F3C0
     /* 55BA3C 0065B8BC 90F31300 */ .word func_0013F390
-    /* 55BA40 0065B8C0 90A73E00 */ .word func_003EA790
+    /* 55BA40 0065B8C0 90A73E00 */ .word GetSourceEntity__19CEventVehicleDamageCFv
     /* 55BA44 0065B8C4 D0F31300 */ .word TakesPriorityOver__6CEventCFRC6CEvent
     /* 55BA48 0065B8C8 30F31300 */ .word func_0013F330
     /* 55BA4C 0065B8CC 20F41300 */ .word func_0013F420

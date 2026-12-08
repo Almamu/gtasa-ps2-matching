@@ -17,7 +17,7 @@ glabel func_001BE6E0
     /* BE870 001BE6F0 0000B07F */  sq         $s0, 0x0($sp)
     /* BE874 001BE6F4 44A082AF */  sw         $v0, %gp_rel(D_00665234)($gp)
     /* BE878 001BE6F8 680380AF */  sw         $zero, %gp_rel(D_0066B558)($gp)
-    /* BE87C 001BE6FC 6C0380AF */  sw         $zero, %gp_rel(D_0066B55C)($gp)
+    /* BE87C 001BE6FC 6C0380AF */  sw         $zero, %gp_rel(NumLawEnforcerCars__8CCarCtrl)($gp)
     /* BE880 001BE700 700380AF */  sw         $zero, %gp_rel(D_0066B560)($gp)
     /* BE884 001BE704 740380AF */  sw         $zero, %gp_rel(D_0066B564)($gp)
     /* BE888 001BE708 780380AF */  sw         $zero, %gp_rel(D_0066B568)($gp)

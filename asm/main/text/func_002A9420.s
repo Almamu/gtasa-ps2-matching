@@ -105,7 +105,7 @@ glabel func_002A9420
     /* 1A96F4 002A9574 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1A96F8 002A9578 7C00053C */  lui        $a1, %hi(D_007C3090)
     /* 1A96FC 002A957C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 1A9700 002A9580 34950A0C */  jal        func_002A54D0
+    /* 1A9700 002A9580 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1A9704 002A9584 9030A524 */   addiu     $a1, $a1, %lo(D_007C3090)
   .L002A9588:
     /* 1A9708 002A9588 3000BFDF */  ld         $ra, 0x30($sp)

@@ -10,9 +10,9 @@
 nonmatching func_003EE200, 0x64
 
 glabel func_003EE200
-    /* 2EE380 003EE200 6600023C */  lui        $v0, %hi(D_0065E7C8)
+    /* 2EE380 003EE200 6600023C */  lui        $v0, %hi(__vt__11CEventGroup)
     /* 2EE384 003EE204 2D280000 */  daddu      $a1, $zero, $zero
-    /* 2EE388 003EE208 C8E74224 */  addiu      $v0, $v0, %lo(D_0065E7C8)
+    /* 2EE388 003EE208 C8E74224 */  addiu      $v0, $v0, %lo(__vt__11CEventGroup)
     /* 2EE38C 003EE20C 2D188000 */  daddu      $v1, $a0, $zero
     /* 2EE390 003EE210 000082AC */  sw         $v0, 0x0($a0)
     /* 2EE394 003EE214 040080AC */  sw         $zero, 0x4($a0)

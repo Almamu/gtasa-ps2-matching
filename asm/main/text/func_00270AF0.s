@@ -371,7 +371,7 @@ glabel func_00270AF0
     /* 1711D8 00271058 F000A3E7 */  swc1       $f3, 0xF0($sp)
     /* 1711DC 0027105C E800A2E7 */  swc1       $f2, 0xE8($sp)
     /* 1711E0 00271060 02080046 */  mul.s      $f0, $f1, $f0
-    /* 1711E4 00271064 44E40C0C */  jal        func_00339110
+    /* 1711E4 00271064 44E40C0C */  jal        RwV3dTransformPoints
     /* 1711E8 00271068 F400A0E7 */   swc1      $f0, 0xF4($sp)
     /* 1711EC 0027106C 6000A0C7 */  lwc1       $f0, 0x60($sp)
     /* 1711F0 00271070 4842023C */  lui        $v0, (0x42480000 >> 16)
@@ -386,7 +386,7 @@ glabel func_00270AF0
     /* 171214 00271094 A800A5C7 */  lwc1       $f5, 0xA8($sp)
     /* 171218 00271098 D026C624 */  addiu      $a2, $a2, %lo(func_002726D0)
     /* 17121C 0027109C 43020B46 */  div.s      $f9, $f0, $f11
-    /* 171220 002710A0 C00880A3 */  sb         $zero, %gp_rel(D_0066BAB0)($gp)
+    /* 171220 002710A0 C00880A3 */  sb         $zero, %gp_rel(m_loadingPriority__9CRenderer)($gp)
     /* 171224 002710A4 AC00A4C7 */  lwc1       $f4, 0xAC($sp)
     /* 171228 002710A8 CC00A3C7 */  lwc1       $f3, 0xCC($sp)
     /* 17122C 002710AC D000A2C7 */  lwc1       $f2, 0xD0($sp)
@@ -422,7 +422,7 @@ glabel func_00270AF0
     /* 1712A4 00271124 4800A3E7 */  swc1       $f3, 0x48($sp)
     /* 1712A8 00271128 4C00A2E7 */  swc1       $f2, 0x4C($sp)
     /* 1712AC 0027112C 5000A1E7 */  swc1       $f1, 0x50($sp)
-    /* 1712B0 00271130 444D160C */  jal        func_00593510
+    /* 1712B0 00271130 444D160C */  jal        ScanWorld__10CWorldScanFP5RwV2diPFii_v
     /* 1712B4 00271134 5400A0E7 */   swc1      $f0, 0x54($sp)
     /* 1712B8 00271138 6000A0C7 */  lwc1       $f0, 0x60($sp)
     /* 1712BC 0027113C 4843023C */  lui        $v0, (0x43480000 >> 16)
@@ -472,7 +472,7 @@ glabel func_00270AF0
     /* 17136C 002711EC 4800A3E7 */  swc1       $f3, 0x48($sp)
     /* 171370 002711F0 4C00A2E7 */  swc1       $f2, 0x4C($sp)
     /* 171374 002711F4 5000A1E7 */  swc1       $f1, 0x50($sp)
-    /* 171378 002711F8 444D160C */  jal        func_00593510
+    /* 171378 002711F8 444D160C */  jal        ScanWorld__10CWorldScanFP5RwV2diPFii_v
     /* 17137C 002711FC 5400A0E7 */   swc1      $f0, 0x54($sp)
     /* 171380 00271200 2000BFDF */  ld         $ra, 0x20($sp)
     /* 171384 00271204 0000B4C7 */  lwc1       $f20, 0x0($sp)

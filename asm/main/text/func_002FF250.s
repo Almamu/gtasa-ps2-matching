@@ -74,7 +74,7 @@ glabel func_002FF250
     /* 1FF4C0 002FF340 5800A2AF */  sw         $v0, 0x58($sp)
     /* 1FF4C4 002FF344 0000A28C */  lw         $v0, 0x0($a1)
     /* 1FF4C8 002FF348 1400458C */  lw         $a1, 0x14($v0)
-    /* 1FF4CC 002FF34C C440040C */  jal        func_00110310
+    /* 1FF4CC 002FF34C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 1FF4D0 002FF350 7000A427 */   addiu     $a0, $sp, 0x70
     /* 1FF4D4 002FF354 2D206002 */  daddu      $a0, $s3, $zero
     /* 1FF4D8 002FF358 2D284002 */  daddu      $a1, $s2, $zero

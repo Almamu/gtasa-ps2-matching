@@ -23,7 +23,7 @@ glabel func_0043C4F0
     /* 33C698 0043C518 CC05028E */  lw         $v0, 0x5CC($s0)
     /* 33C69C 0043C51C 0B004010 */  beqz       $v0, .L0043C54C
     /* 33C6A0 0043C520 34014424 */   addiu     $a0, $v0, 0x134
-    /* 33C6A4 0043C524 6CD2150C */  jal        func_005749B0
+    /* 33C6A4 0043C524 6CD2150C */  jal        PlayerAboutToExitVehicleAsDriver__21CAEVehicleAudioEntityFv
     /* 33C6A8 0043C528 00000000 */   nop
     /* 33C6AC 0043C52C 08000010 */  b          .L0043C550
     /* 33C6B0 0043C530 CC05048E */   lw        $a0, 0x5CC($s0)
@@ -32,7 +32,7 @@ glabel func_0043C4F0
     /* 33C6B8 0043C538 6804428C */  lw         $v0, 0x468($v0)
     /* 33C6BC 0043C53C 03005014 */  bne        $v0, $s0, .L0043C54C
     /* 33C6C0 0043C540 2D200002 */   daddu     $a0, $s0, $zero
-    /* 33C6C4 0043C544 0475060C */  jal        func_0019D410
+    /* 33C6C4 0043C544 0475060C */  jal        SetRadioStation__4CPedFv
     /* 33C6C8 0043C548 00000000 */   nop
   .L0043C54C:
     /* 33C6CC 0043C54C CC05048E */  lw         $a0, 0x5CC($s0)
@@ -47,7 +47,7 @@ glabel func_0043C4F0
     /* 33C6EC 0043C56C 00000000 */   nop
     /* 33C6F0 0043C570 2D202002 */  daddu      $a0, $s1, $zero
     /* 33C6F4 0043C574 2D300002 */  daddu      $a2, $s0, $zero
-    /* 33C6F8 0043C578 74F0100C */  jal        func_0043C1D0
+    /* 33C6F8 0043C578 74F0100C */  jal        CreateSubTask__41CTaskComplexCarSlowBeDraggedOutAndStandUpFiP4CPed
     /* 33C6FC 0043C57C C0020524 */   addiu     $a1, $zero, 0x2C0
     /* 33C700 0043C580 75000010 */  b          .L0043C758
     /* 33C704 0043C584 2000BFDF */   ld        $ra, 0x20($sp)
@@ -62,7 +62,7 @@ glabel func_0043C4F0
     /* 33C724 0043C5A4 00000000 */   nop
     /* 33C728 0043C5A8 2D202002 */  daddu      $a0, $s1, $zero
     /* 33C72C 0043C5AC 2D300002 */  daddu      $a2, $s0, $zero
-    /* 33C730 0043C5B0 74F0100C */  jal        func_0043C1D0
+    /* 33C730 0043C5B0 74F0100C */  jal        CreateSubTask__41CTaskComplexCarSlowBeDraggedOutAndStandUpFiP4CPed
     /* 33C734 0043C5B4 C0020524 */   addiu     $a1, $zero, 0x2C0
     /* 33C738 0043C5B8 66000010 */  b          .L0043C754
     /* 33C73C 0043C5BC 00000000 */   nop
@@ -81,7 +81,7 @@ glabel func_0043C4F0
     /* 33C76C 0043C5EC 00000000 */   nop
     /* 33C770 0043C5F0 2D202002 */  daddu      $a0, $s1, $zero
     /* 33C774 0043C5F4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 33C778 0043C5F8 74F0100C */  jal        func_0043C1D0
+    /* 33C778 0043C5F8 74F0100C */  jal        CreateSubTask__41CTaskComplexCarSlowBeDraggedOutAndStandUpFiP4CPed
     /* 33C77C 0043C5FC C0020524 */   addiu     $a1, $zero, 0x2C0
     /* 33C780 0043C600 54000010 */  b          .L0043C754
     /* 33C784 0043C604 00000000 */   nop
@@ -173,7 +173,7 @@ glabel func_0043C4F0
     /* 33C8C4 0043C744 2D202002 */  daddu      $a0, $s1, $zero
   .L0043C748:
     /* 33C8C8 0043C748 2D300002 */  daddu      $a2, $s0, $zero
-    /* 33C8CC 0043C74C 74F0100C */  jal        func_0043C1D0
+    /* 33C8CC 0043C74C 74F0100C */  jal        CreateSubTask__41CTaskComplexCarSlowBeDraggedOutAndStandUpFiP4CPed
     /* 33C8D0 0043C750 37030524 */   addiu     $a1, $zero, 0x337
   .L0043C754:
     /* 33C8D4 0043C754 2000BFDF */  ld         $ra, 0x20($sp)

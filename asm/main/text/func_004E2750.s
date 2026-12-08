@@ -39,7 +39,7 @@ glabel func_004E2750
     /* 3E2930 004E27B0 34080046 */  c.lt.s     $f1, $f0
     /* 3E2934 004E27B4 13000045 */  bc1f       .L004E2804
     /* 3E2938 004E27B8 00000000 */   nop
-    /* 3E293C 004E27BC A4F20F0C */  jal        func_003FCA90
+    /* 3E293C 004E27BC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E2940 004E27C0 40000424 */   addiu     $a0, $zero, 0x40
     /* 3E2944 004E27C4 37004010 */  beqz       $v0, .L004E28A4
     /* 3E2948 004E27C8 00000000 */   nop
@@ -53,7 +53,7 @@ glabel func_004E2750
     /* 3E2968 004E27E8 A01E288C */  lw         $t0, %lo(D_00651EA0)($at)
     /* 3E296C 004E27EC 6500013C */  lui        $at, %hi(D_00651EA8)
     /* 3E2970 004E27F0 A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* 3E2974 004E27F4 38BD130C */  jal        func_004EF4E0
+    /* 3E2974 004E27F4 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 3E2978 004E27F8 2D300000 */   daddu     $a2, $zero, $zero
     /* 3E297C 004E27FC 2A000010 */  b          .L004E28A8
     /* 3E2980 004E2800 1000BFDF */   ld        $ra, 0x10($sp)
@@ -86,7 +86,7 @@ glabel func_004E2750
   .L004E2864:
     /* 3E29E4 004E2864 58000424 */  addiu      $a0, $zero, 0x58
   .L004E2868:
-    /* 3E29E8 004E2868 A4F20F0C */  jal        func_003FCA90
+    /* 3E29E8 004E2868 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E29EC 004E286C 00000000 */   nop
     /* 3E29F0 004E2870 0C004010 */  beqz       $v0, .L004E28A4
     /* 3E29F4 004E2874 00000000 */   nop
@@ -99,7 +99,7 @@ glabel func_004E2750
     /* 3E2A10 004E2890 00688344 */  mtc1       $v1, $f13
     /* 3E2A14 004E2894 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 3E2A18 004E2898 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3E2A1C 004E289C CC86130C */  jal        func_004E1B30
+    /* 3E2A1C 004E289C CC86130C */  jal        __ct__23CTaskComplexTrackEntityFP7CEntity7CVectorUciffUc
     /* 3E2A20 004E28A0 2D48E000 */   daddu     $t1, $a3, $zero
   .L004E28A4:
     /* 3E2A24 004E28A4 1000BFDF */  ld         $ra, 0x10($sp)

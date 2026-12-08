@@ -14,7 +14,7 @@ glabel func_004E8790
     /* 3E8914 004E8794 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3E8918 004E8798 0000B07F */  sq         $s0, 0x0($sp)
     /* 3E891C 004E879C 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3E8920 004E87A0 A4F20F0C */  jal        func_003FCA90
+    /* 3E8920 004E87A0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E8924 004E87A4 2C000424 */   addiu     $a0, $zero, 0x2C
     /* 3E8928 004E87A8 07004010 */  beqz       $v0, .L004E87C8
     /* 3E892C 004E87AC 00000000 */   nop
@@ -22,7 +22,7 @@ glabel func_004E8790
     /* 3E8934 004E87B4 1000068E */  lw         $a2, 0x10($s0)
     /* 3E8938 004E87B8 1400078E */  lw         $a3, 0x14($s0)
     /* 3E893C 004E87BC 1800088E */  lw         $t0, 0x18($s0)
-    /* 3E8940 004E87C0 E08E130C */  jal        func_004E3B80
+    /* 3E8940 004E87C0 E08E130C */  jal        __ct__18CTaskGangHasslePedFP4CPediii
     /* 3E8944 004E87C4 2D204000 */   daddu     $a0, $v0, $zero
   .L004E87C8:
     /* 3E8948 004E87C8 1000BFDF */  ld         $ra, 0x10($sp)

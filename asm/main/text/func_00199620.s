@@ -52,7 +52,7 @@ glabel func_00199620
     /* 9983C 001996BC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 99840 001996C0 00000000 */   nop
     /* 99844 001996C4 0C00458C */  lw         $a1, 0xC($v0)
-    /* 99848 001996C8 4462060C */  jal        func_00198910
+    /* 99848 001996C8 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 9984C 001996CC 2D206002 */   daddu     $a0, $s3, $zero
   .L001996D0:
     /* 99850 001996D0 580771A2 */  sb         $s1, 0x758($s3)
@@ -94,7 +94,7 @@ glabel func_00199620
     /* 998D0 00199750 3405648E */  lw         $a0, 0x534($s3)
     /* 998D4 00199754 1D008010 */  beqz       $a0, .L001997CC
     /* 998D8 00199758 00000000 */   nop
-    /* 998DC 0019975C 50480A0C */  jal        func_00292140
+    /* 998DC 0019975C 50480A0C */  jal        GetClumpModelInfo__18CVisibilityPluginsFP7RpClump
     /* 998E0 00199760 00000000 */   nop
     /* 998E4 00199764 3C410A0C */  jal        RemoveRef__14CBaseModelInfoFv
     /* 998E8 00199768 2D204000 */   daddu     $a0, $v0, $zero
@@ -112,12 +112,12 @@ glabel func_00199620
     /* 99910 00199790 06004010 */  beqz       $v0, .L001997AC
     /* 99914 00199794 00000000 */   nop
     /* 99918 00199798 3405648E */  lw         $a0, 0x534($s3)
-    /* 9991C 0019979C 1100053C */  lui        $a1, %hi(func_00111100)
-    /* 99920 001997A0 0011A524 */  addiu      $a1, $a1, %lo(func_00111100)
+    /* 9991C 0019979C 1100053C */  lui        $a1, %hi(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
+    /* 99920 001997A0 0011A524 */  addiu      $a1, $a1, %lo(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
     /* 99924 001997A4 72E40D0C */  jal        RpClumpForAllAtomics
     /* 99928 001997A8 2D300000 */   daddu     $a2, $zero, $zero
   .L001997AC:
-    /* 9992C 001997AC 24DF0D0C */  jal        func_00377C90
+    /* 9992C 001997AC 24DF0D0C */  jal        RpClumpDestroy
     /* 99930 001997B0 3405648E */   lw        $a0, 0x534($s3)
     /* 99934 001997B4 340560AE */  sw         $zero, 0x534($s3)
     /* 99938 001997B8 3805638E */  lw         $v1, 0x538($s3)

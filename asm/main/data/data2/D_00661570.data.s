@@ -18,8 +18,8 @@ dlabel D_00661570
     /* 561710 00661590 C0F71900 */ .word func_0019F7C0
     /* 561714 00661594 20CC3F00 */ .word func_003FCC20
     /* 561718 00661598 400A4500 */ .word func_00450A40
-    /* 56171C 0066159C F00B4500 */ .word func_00450BF0
-    /* 561720 006615A0 D00F4500 */ .word func_00450FD0
+    /* 56171C 0066159C F00B4500 */ .word CreateFirstSubTask__34CTaskComplexGoToPointAndStandStillFP4CPed
+    /* 561720 006615A0 D00F4500 */ .word ControlSubTask__34CTaskComplexGoToPointAndStandStillFP4CPed
     /* 561724 006615A4 00000000 */ .word 0x00000000
     /* 561728 006615A8 00000000 */ .word 0x00000000
     /* 56172C 006615AC 00000000 */ .word 0x00000000

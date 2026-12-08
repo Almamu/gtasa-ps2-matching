@@ -120,7 +120,7 @@ glabel func_001328E0
     /* 32BE8 00132A68 2D284000 */  daddu      $a1, $v0, $zero
     /* 32BEC 00132A6C 80AE090C */  jal        ClearBlipForEntity__6CRadarF9eBlipTypei
     /* 32BF0 00132A70 03000424 */   addiu     $a0, $zero, 0x3
-    /* 32BF4 00132A74 14F8090C */  jal        func_0027E050
+    /* 32BF4 00132A74 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 32BF8 00132A78 2D202002 */   daddu     $a0, $s1, $zero
     /* 32BFC 00132A7C 06002012 */  beqz       $s1, .L00132A98
     /* 32C00 00132A80 00000000 */   nop

@@ -17,23 +17,23 @@ glabel func_0028C0C0
     /* 18C250 0028C0D0 2D888000 */  daddu      $s1, $a0, $zero
     /* 18C254 0028C0D4 18002012 */  beqz       $s1, .L0028C138
     /* 18C258 0028C0D8 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 18C25C 0028C0DC 6600023C */  lui        $v0, %hi(D_0065C3C0)
-    /* 18C260 0028C0E0 C0C34224 */  addiu      $v0, $v0, %lo(D_0065C3C0)
+    /* 18C25C 0028C0DC 6600023C */  lui        $v0, %hi(__vt__13CPedModelInfo)
+    /* 18C260 0028C0E0 C0C34224 */  addiu      $v0, $v0, %lo(__vt__13CPedModelInfo)
     /* 18C264 0028C0E4 000022AE */  sw         $v0, 0x0($s1)
     /* 18C268 0028C0E8 3400248E */  lw         $a0, 0x34($s1)
     /* 18C26C 0028C0EC 04008010 */  beqz       $a0, .L0028C100
     /* 18C270 0028C0F0 01000524 */   addiu     $a1, $zero, 0x1
-    /* 18C274 0028C0F4 B0AF040C */  jal        func_0012BEC0
+    /* 18C274 0028C0F4 B0AF040C */  jal        __dt__9CColModelFv
     /* 18C278 0028C0F8 00000000 */   nop
     /* 18C27C 0028C0FC 00000000 */  nop
   .L0028C100:
     /* 18C280 0028C100 07002012 */  beqz       $s1, .L0028C120
-    /* 18C284 0028C104 6600023C */   lui       $v0, %hi(D_0065C2D0)
-    /* 18C288 0028C108 D0C24224 */  addiu      $v0, $v0, %lo(D_0065C2D0)
+    /* 18C284 0028C104 6600023C */   lui       $v0, %hi(__vt__15CClumpModelInfo)
+    /* 18C288 0028C108 D0C24224 */  addiu      $v0, $v0, %lo(__vt__15CClumpModelInfo)
     /* 18C28C 0028C10C 04002012 */  beqz       $s1, .L0028C120
     /* 18C290 0028C110 000022AE */   sw        $v0, 0x0($s1)
-    /* 18C294 0028C114 6600023C */  lui        $v0, %hi(D_0065C460)
-    /* 18C298 0028C118 60C44224 */  addiu      $v0, $v0, %lo(D_0065C460)
+    /* 18C294 0028C114 6600023C */  lui        $v0, %hi(__vt__14CBaseModelInfo)
+    /* 18C298 0028C118 60C44224 */  addiu      $v0, $v0, %lo(__vt__14CBaseModelInfo)
     /* 18C29C 0028C11C 000022AE */  sw         $v0, 0x0($s1)
   .L0028C120:
     /* 18C2A0 0028C120 3C141000 */  dsll32     $v0, $s0, 16

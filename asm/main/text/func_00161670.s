@@ -66,10 +66,10 @@ glabel func_00161670
     /* 618B8 00161738 00008DC4 */  lwc1       $f13, 0x0($a0)
     /* 618BC 0016173C 0400AEC4 */  lwc1       $f14, 0x4($a1)
     /* 618C0 00161740 08004FC4 */  lwc1       $f15, 0x8($v0)
-    /* 618C4 00161744 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 618C4 00161744 7000043C */  lui        $a0, %hi(TheCamera)
     /* 618C8 00161748 6469080C */  jal        func_0021A590
-    /* 618CC 0016174C 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
-    /* 618D0 00161750 A4AE050C */  jal        func_0016BA90
+    /* 618CC 0016174C 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
+    /* 618D0 00161750 A4AE050C */  jal        KillPedsInVehicle__8CVehicleFv
     /* 618D4 00161754 2D200002 */   daddu     $a0, $s0, $zero
     /* 618D8 00161758 30040A92 */  lbu        $t2, 0x430($s0)
     /* 618DC 0016175C 01000230 */  andi       $v0, $zero, 0x1
@@ -92,7 +92,7 @@ glabel func_00161670
     /* 61920 001617A0 30040692 */  lbu        $a2, 0x430($s0)
     /* 61924 001617A4 2410C200 */  and        $v0, $a2, $v0
     /* 61928 001617A8 25104300 */  or         $v0, $v0, $v1
-    /* 6192C 001617AC 64B1050C */  jal        func_0016C590
+    /* 6192C 001617AC 64B1050C */  jal        ChangeLawEnforcerState__8CVehicleFUc
     /* 61930 001617B0 300402A2 */   sb        $v0, 0x430($s0)
     /* 61934 001617B4 1400028E */  lw         $v0, 0x14($s0)
     /* 61938 001617B8 02004010 */  beqz       $v0, .L001617C4
@@ -129,7 +129,7 @@ glabel func_00161670
     /* 619B0 00161830 2D884000 */  daddu      $s1, $v0, $zero
     /* 619B4 00161834 04002012 */  beqz       $s1, .L00161848
     /* 619B8 00161838 2D202002 */   daddu     $a0, $s1, $zero
-    /* 619BC 0016183C BCC2060C */  jal        func_001B0AF0
+    /* 619BC 0016183C BCC2060C */  jal        __ct__7CObjectFv
     /* 619C0 00161840 00000000 */   nop
     /* 619C4 00161844 2D884000 */  daddu      $s1, $v0, $zero
   .L00161848:
@@ -145,7 +145,7 @@ glabel func_00161670
     /* 619EC 0016186C 2D202002 */   daddu     $a0, $s1, $zero
     /* 619F0 00161870 4CFE0C0C */  jal        RwFrameGetLTM
     /* 619F4 00161874 F405048E */   lw        $a0, 0x5F4($s0)
-    /* 619F8 00161878 78FE0C0C */  jal        func_0033F9E0
+    /* 619F8 00161878 78FE0C0C */  jal        RwFrameCreate
     /* 619FC 0016187C 2D984000 */   daddu     $s3, $v0, $zero
     /* 61A00 00161880 6C00A48F */  lw         $a0, 0x6C($sp)
     /* 61A04 00161884 24E60D0C */  jal        RpAtomicClone
@@ -191,7 +191,7 @@ glabel func_00161670
     /* 61AA4 00161924 2D280000 */   daddu     $a1, $zero, $zero
     /* 61AA8 00161928 6C00A58F */  lw         $a1, 0x6C($sp)
     /* 61AAC 0016192C 2D202002 */  daddu      $a0, $s1, $zero
-    /* 61AB0 00161930 BCBA080C */  jal        func_0022EAF0
+    /* 61AB0 00161930 BCBA080C */  jal        AttachToRwObject__7CEntityFP8RwObjectb
     /* 61AB4 00161934 01000624 */   addiu     $a2, $zero, 0x1
     /* 61AB8 00161938 1E002992 */  lbu        $t1, 0x1E($s1)
     /* 61ABC 0016193C F7FF0324 */  addiu      $v1, $zero, -0x9
@@ -332,7 +332,7 @@ glabel func_00161670
     /* 61CC0 00161B40 340040E4 */  swc1       $f0, 0x34($v0)
     /* 61CC4 00161B44 380040C4 */  lwc1       $f0, 0x38($v0)
     /* 61CC8 00161B48 00000246 */  add.s      $f0, $f0, $f2
-    /* 61CCC 00161B4C E4F7090C */  jal        func_0027DF90
+    /* 61CCC 00161B4C E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 61CD0 00161B50 380040E4 */   swc1      $f0, 0x38($v0)
     /* 61CD4 00161B54 6C00A0AF */  sw         $zero, 0x6C($sp)
     /* 61CD8 00161B58 1600053C */  lui        $a1, %hi(func_0015ECD0)

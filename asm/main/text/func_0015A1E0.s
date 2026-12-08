@@ -36,7 +36,7 @@ glabel func_0015A1E0
     /* 5A3BC 0015A23C 01000146 */  sub.s      $f0, $f0, $f1
     /* 5A3C0 0015A240 080000E6 */  swc1       $f0, 0x8($s0)
     /* 5A3C4 0015A244 1400E58C */  lw         $a1, 0x14($a3)
-    /* 5A3C8 0015A248 C440040C */  jal        func_00110310
+    /* 5A3C8 0015A248 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 5A3CC 0015A24C 2D300002 */   daddu     $a2, $s0, $zero
     /* 5A3D0 0015A250 2000A0C7 */  lwc1       $f0, 0x20($sp)
     /* 5A3D4 0015A254 01000224 */  addiu      $v0, $zero, 0x1

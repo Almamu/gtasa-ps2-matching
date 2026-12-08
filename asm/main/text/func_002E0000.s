@@ -88,10 +88,10 @@ glabel func_002E0000
     /* 1E02A0 002E0120 1A100246 */  mula.s     $f2, $f2
     /* 1E02A4 002E0124 1E180346 */  madda.s    $f3, $f3
     /* 1E02A8 002E0128 1C200446 */  madd.s     $f0, $f4, $f4
-    /* 1E02AC 002E012C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1E02AC 002E012C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1E02B0 002E0130 04050046 */  c1         0x504
     /* 1E02B4 002E0134 986A080C */  jal        FindCamFOV__7CCameraFv
-    /* 1E02B8 002E0138 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 1E02B8 002E0138 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 1E02BC 002E013C B442043C */  lui        $a0, (0x42B40000 >> 16)
     /* 1E02C0 002E0140 A041033C */  lui        $v1, (0x41A00000 >> 16)
     /* 1E02C4 002E0144 00108444 */  mtc1       $a0, $f2
@@ -377,7 +377,7 @@ glabel func_002E0000
     /* 1E06D4 002E0554 0000448C */  lw         $a0, 0x0($v0)
     /* 1E06D8 002E0558 15008010 */  beqz       $a0, .L002E05B0
     /* 1E06DC 002E055C 00000000 */   nop
-    /* 1E06E0 002E0560 14F8090C */  jal        func_0027E050
+    /* 1E06E0 002E0560 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1E06E4 002E0564 00000000 */   nop
     /* 1E06E8 002E0568 8000023C */  lui        $v0, %hi(D_00803274)
     /* 1E06EC 002E056C 40191100 */  sll        $v1, $s1, 5

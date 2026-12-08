@@ -53,7 +53,7 @@ glabel func_0055FFD0
     /* 4601EC 0056006C 9E008584 */  lh         $a1, 0x9E($a0)
     /* 4601F0 00560070 0300A314 */  bne        $a1, $v1, .L00560080
     /* 4601F4 00560074 00000000 */   nop
-    /* 4601F8 00560078 B81780A3 */  sb         $zero, %gp_rel(D_0066C9A8)($gp)
+    /* 4601F8 00560078 B81780A3 */  sb         $zero, %gp_rel(s_bAPlayerSpeaking__23CAEPedSpeechAudioEntity)($gp)
     /* 4601FC 0056007C 00000000 */  nop
   .L00560080:
     /* 460200 00560080 FFFF0324 */  addiu      $v1, $zero, -0x1

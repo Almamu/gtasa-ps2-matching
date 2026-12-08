@@ -29,7 +29,7 @@ glabel func_003D7770
     /* 2D792C 003D77AC 24006010 */  beqz       $v1, .L003D7840
     /* 2D7930 003D77B0 00000000 */   nop
     /* 2D7934 003D77B4 1800638C */  lw         $v1, 0x18($v1)
-    /* 2D7938 003D77B8 AC13828F */  lw         $v0, %gp_rel(D_0066C59C)($gp)
+    /* 2D7938 003D77B8 AC13828F */  lw         $v0, %gp_rel(g2dEffectPluginOffset)($gp)
     /* 2D793C 003D77BC 21106200 */  addu       $v0, $v1, $v0
     /* 2D7940 003D77C0 0000428C */  lw         $v0, 0x0($v0)
     /* 2D7944 003D77C4 03004010 */  beqz       $v0, .L003D77D4
@@ -49,7 +49,7 @@ glabel func_003D7770
     /* 2D7974 003D77F4 C4FE0C0C */  jal        RwFrameDestroy
     /* 2D7978 003D77F8 2D202002 */   daddu     $a0, $s1, $zero
     /* 2D797C 003D77FC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2D7980 003D7800 30410A0C */  jal        func_002904C0
+    /* 2D7980 003D7800 30410A0C */  jal        RemoveTexDictionaryRef__14CBaseModelInfoFv
     /* 2D7984 003D7804 1C0000AE */   sw        $zero, 0x1C($s0)
     /* 2D7988 003D7808 0000198E */  lw         $t9, 0x0($s0)
     /* 2D798C 003D780C 4000398F */  lw         $t9, 0x40($t9)

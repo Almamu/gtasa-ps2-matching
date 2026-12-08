@@ -24,7 +24,7 @@ glabel func_004E53D0
     /* 3E557C 004E53FC FEFF0224 */   addiu     $v0, $zero, -0x2
   .L004E5400:
     /* 3E5580 004E5400 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3E5584 004E5404 6494130C */  jal        func_004E5190
+    /* 3E5584 004E5404 6494130C */  jal        DoTidyUp__23CTaskGoToVehicleAndLeanFP4CPed
     /* 3E5588 004E5408 2D280002 */   daddu     $a1, $s0, $zero
     /* 3E558C 004E540C 3B000010 */  b          .L004E54FC
     /* 3E5590 004E5410 2D100000 */   daddu     $v0, $zero, $zero
@@ -35,7 +35,7 @@ glabel func_004E53D0
     /* 3E55A0 004E5420 25104300 */  or         $v0, $v0, $v1
     /* 3E55A4 004E5424 4000A427 */  addiu      $a0, $sp, 0x40
     /* 3E55A8 004E5428 3604C2A0 */  sb         $v0, 0x436($a2)
-    /* 3E55AC 004E542C E895130C */  jal        func_004E57A0
+    /* 3E55AC 004E542C E895130C */  jal        CalcTargetPos__23CTaskGoToVehicleAndLeanFP4CPed
     /* 3E55B0 004E5430 2D300002 */   daddu     $a2, $s0, $zero
     /* 3E55B4 004E5434 4000A0C7 */  lwc1       $f0, 0x40($sp)
     /* 3E55B8 004E5438 180020E6 */  swc1       $f0, 0x18($s1)
@@ -76,7 +76,7 @@ glabel func_004E53D0
     /* 3E5640 004E54C0 0E000010 */  b          .L004E54FC
     /* 3E5644 004E54C4 2D100000 */   daddu     $v0, $zero, $zero
   .L004E54C8:
-    /* 3E5648 004E54C8 A4F20F0C */  jal        func_003FCA90
+    /* 3E5648 004E54C8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E564C 004E54CC 00000000 */   nop
     /* 3E5650 004E54D0 0A004010 */  beqz       $v0, .L004E54FC
     /* 3E5654 004E54D4 00000000 */   nop
@@ -87,7 +87,7 @@ glabel func_004E53D0
     /* 3E5668 004E54E8 2D204000 */  daddu      $a0, $v0, $zero
     /* 3E566C 004E54EC 04000524 */  addiu      $a1, $zero, 0x4
     /* 3E5670 004E54F0 2D380000 */  daddu      $a3, $zero, $zero
-    /* 3E5674 004E54F4 EC41110C */  jal        func_004507B0
+    /* 3E5674 004E54F4 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 3E5678 004E54F8 01000824 */   addiu     $t0, $zero, 0x1
   .L004E54FC:
     /* 3E567C 004E54FC 2000BFDF */  ld         $ra, 0x20($sp)

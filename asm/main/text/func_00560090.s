@@ -33,7 +33,7 @@ glabel func_00560090
     /* 46025C 005600DC 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 460260 005600E0 3C3C0200 */  dsll32     $a3, $v0, 16
     /* 460264 005600E4 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
-    /* 460268 005600E8 5860150C */  jal        func_00558160
+    /* 460268 005600E8 5860150C */  jal        IsSoundLoaded__16CAEAudioHardwareFUsUss
     /* 46026C 005600EC 3F3C0700 */   dsra32    $a3, $a3, 16
     /* 460270 005600F0 03004010 */  beqz       $v0, .L00560100
     /* 460274 005600F4 02000324 */   addiu     $v1, $zero, 0x2

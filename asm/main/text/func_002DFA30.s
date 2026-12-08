@@ -60,7 +60,7 @@ glabel func_002DFA30
     /* 1DFC68 002DFAE8 05008010 */  beqz       $a0, .L002DFB00
     /* 1DFC6C 002DFAEC 00000000 */   nop
     /* 1DFC70 002DFAF0 18004596 */  lhu        $a1, 0x18($s2)
-    /* 1DFC74 002DFAF4 D0C2060C */  jal        func_001B0B40
+    /* 1DFC74 002DFAF4 D0C2060C */  jal        __ct__7CObjectFib
     /* 1DFC78 002DFAF8 2D300000 */   daddu     $a2, $zero, $zero
     /* 1DFC7C 002DFAFC 2D204000 */  daddu      $a0, $v0, $zero
   .L002DFB00:
@@ -145,7 +145,7 @@ glabel func_002DFA30
     /* 1DFDA0 002DFC20 000062E4 */  swc1       $f2, 0x0($v1)
     /* 1DFDA4 002DFC24 040061E4 */  swc1       $f1, 0x4($v1)
     /* 1DFDA8 002DFC28 00708244 */  mtc1       $v0, $f14
-    /* 1DFDAC 002DFC2C 803C040C */  jal        func_0010F200
+    /* 1DFDAC 002DFC2C 803C040C */  jal        SetRotate__7CMatrixFfff
     /* 1DFDB0 002DFC30 080060E4 */   swc1      $f0, 0x8($v1)
     /* 1DFDB4 002DFC34 1400028E */  lw         $v0, 0x14($s0)
     /* 1DFDB8 002DFC38 4000A0C7 */  lwc1       $f0, 0x40($sp)
@@ -176,7 +176,7 @@ glabel func_002DFA30
     /* 1DFE14 002DFC94 1400648C */  lw         $a0, 0x14($v1)
     /* 1DFE18 002DFC98 05008010 */  beqz       $a0, .L002DFCB0
     /* 1DFE1C 002DFC9C 10004524 */   addiu     $a1, $v0, 0x10
-    /* 1DFE20 002DFCA0 603B040C */  jal        func_0010ED80
+    /* 1DFE20 002DFCA0 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 1DFE24 002DFCA4 00000000 */   nop
     /* 1DFE28 002DFCA8 03000010 */  b          .L002DFCB8
     /* 1DFE2C 002DFCAC 00000000 */   nop

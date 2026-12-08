@@ -118,7 +118,7 @@ glabel func_004536B0
     /* 3539C0 00453840 1400248E */   lw        $a0, 0x14($s1)
   .L00453844:
     /* 3539C4 00453844 0800248E */  lw         $a0, 0x8($s1)
-    /* 3539C8 00453848 C886130C */  jal        func_004E1B20
+    /* 3539C8 00453848 C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 3539CC 0045384C 06030046 */   mov.s     $f12, $f0
     /* 3539D0 00453850 2E000010 */  b          .L0045390C
     /* 3539D4 00453854 28002392 */   lbu       $v1, 0x28($s1)
@@ -145,7 +145,7 @@ glabel func_004536B0
     /* 353A24 004538A4 06000145 */  bc1t       .L004538C0
     /* 353A28 004538A8 00000000 */   nop
     /* 353A2C 004538AC 0800248E */  lw         $a0, 0x8($s1)
-    /* 353A30 004538B0 C886130C */  jal        func_004E1B20
+    /* 353A30 004538B0 C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 353A34 004538B4 06030046 */   mov.s     $f12, $f0
     /* 353A38 004538B8 13000010 */  b          .L00453908
     /* 353A3C 004538BC 00000000 */   nop
@@ -160,11 +160,11 @@ glabel func_004536B0
     /* 353A5C 004538DC 0485130C */  jal        func_004E1410
     /* 353A60 004538E0 1400248E */   lw        $a0, 0x14($s1)
     /* 353A64 004538E4 0800248E */  lw         $a0, 0x8($s1)
-    /* 353A68 004538E8 C886130C */  jal        func_004E1B20
+    /* 353A68 004538E8 C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 353A6C 004538EC 06030046 */   mov.s     $f12, $f0
     /* 353A70 004538F0 2D202002 */  daddu      $a0, $s1, $zero
     /* 353A74 004538F4 2D300002 */  daddu      $a2, $s0, $zero
-    /* 353A78 004538F8 9449110C */  jal        func_00452650
+    /* 353A78 004538F8 9449110C */  jal        CreateSubTask__28CTaskComplexFollowPointRouteFiP4CPed
     /* 353A7C 004538FC 84030524 */   addiu     $a1, $zero, 0x384
     /* 353A80 00453900 3B000010 */  b          .L004539F0
     /* 353A84 00453904 00000000 */   nop
@@ -214,17 +214,17 @@ glabel func_004536B0
     /* 353B2C 004539AC 9E030524 */  addiu      $a1, $zero, 0x39E
     /* 353B30 004539B0 09004510 */  beq        $v0, $a1, .L004539D8
     /* 353B34 004539B4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 353B38 004539B8 9449110C */  jal        func_00452650
+    /* 353B38 004539B8 9449110C */  jal        CreateSubTask__28CTaskComplexFollowPointRouteFiP4CPed
     /* 353B3C 004539BC 2D300002 */   daddu     $a2, $s0, $zero
     /* 353B40 004539C0 2D804000 */  daddu      $s0, $v0, $zero
     /* 353B44 004539C4 06A30046 */  mov.s      $f12, $f20
-    /* 353B48 004539C8 C886130C */  jal        func_004E1B20
+    /* 353B48 004539C8 C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 353B4C 004539CC 2D200002 */   daddu     $a0, $s0, $zero
     /* 353B50 004539D0 07000010 */  b          .L004539F0
     /* 353B54 004539D4 2D100002 */   daddu     $v0, $s0, $zero
   .L004539D8:
     /* 353B58 004539D8 0800248E */  lw         $a0, 0x8($s1)
-    /* 353B5C 004539DC C886130C */  jal        func_004E1B20
+    /* 353B5C 004539DC C886130C */  jal        SetMoveRatio__24CTaskSimpleGoToPointFineFf
     /* 353B60 004539E0 06A30046 */   mov.s     $f12, $f20
   .L004539E4:
     /* 353B64 004539E4 02000010 */  b          .L004539F0

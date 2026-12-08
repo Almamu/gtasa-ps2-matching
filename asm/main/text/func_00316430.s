@@ -524,7 +524,7 @@ glabel GetActualScriptThingIndex__11CTheScriptsFiUc
     /* 216CF8 00316B78 00006394 */  lhu        $v1, 0x0($v1)
     /* 216CFC 00316B7C 08004316 */  bne        $s2, $v1, .L00316BA0
     /* 216D00 00316B80 00000000 */   nop
-    /* 216D04 00316B84 98138327 */  addiu      $v1, $gp, %gp_rel(D_0066C588)
+    /* 216D04 00316B84 98138327 */  addiu      $v1, $gp, %gp_rel(ms_activeGroups__10CPedGroups)
     /* 216D08 00316B88 21187100 */  addu       $v1, $v1, $s1
     /* 216D0C 00316B8C 00006390 */  lbu        $v1, 0x0($v1)
     /* 216D10 00316B90 0A884300 */  movz       $s1, $v0, $v1

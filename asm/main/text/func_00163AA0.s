@@ -38,11 +38,11 @@ glabel func_00163AA0
     /* 63C84 00163B04 080000C5 */  lwc1       $f0, 0x8($t0)
     /* 63C88 00163B08 000042E4 */  swc1       $f2, 0x0($v0)
     /* 63C8C 00163B0C 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 63C90 00163B10 DC3A040C */  jal        func_0010EB70
+    /* 63C90 00163B10 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 63C94 00163B14 080040E4 */   swc1      $f0, 0x8($v0)
     /* 63C98 00163B18 1400458E */  lw         $a1, 0x14($s2)
     /* 63C9C 00163B1C E000A427 */  addiu      $a0, $sp, 0xE0
-    /* 63CA0 00163B20 3440040C */  jal        func_001100D0
+    /* 63CA0 00163B20 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 63CA4 00163B24 9000A627 */   addiu     $a2, $sp, 0x90
     /* 63CA8 00163B28 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 63CAC 00163B2C 2D284002 */  daddu      $a1, $s2, $zero
@@ -429,7 +429,7 @@ glabel func_00163AA0
     /* 64208 00164088 8000A0E7 */  swc1       $f0, 0x80($sp)
     /* 6420C 0016408C 00000000 */  nop
   .L00164090:
-    /* 64210 00164090 543B040C */  jal        func_0010ED50
+    /* 64210 00164090 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 64214 00164094 6000A427 */   addiu     $a0, $sp, 0x60
     /* 64218 00164098 6000A427 */  addiu      $a0, $sp, 0x60
     /* 6421C 0016409C E83A040C */  jal        __dt__7CMatrixFv

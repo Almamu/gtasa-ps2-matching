@@ -119,7 +119,7 @@ glabel func_004DDB70
     /* 3DDE7C 004DDCFC 05000524 */  addiu      $a1, $zero, 0x5
     /* 3DDE80 004DDD00 A83F120C */  jal        SetDefaultTaskAllocatorType__21CPedGroupIntelligenceFi
     /* 3DDE84 004DDD04 30004424 */   addiu     $a0, $v0, 0x30
-    /* 3DDE88 004DDD08 A4F20F0C */  jal        func_003FCA90
+    /* 3DDE88 004DDD08 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DDE8C 004DDD0C 20000424 */   addiu     $a0, $zero, 0x20
     /* 3DDE90 004DDD10 E3014010 */  beqz       $v0, .L004DE4A0
     /* 3DDE94 004DDD14 00000000 */   nop
@@ -280,7 +280,7 @@ glabel func_004DDB70
     /* 3DE0E4 004DDF64 06004128 */  slti       $at, $v0, 0x6
     /* 3DE0E8 004DDF68 4C012010 */  beqz       $at, .L004DE49C
     /* 3DE0EC 004DDF6C 00000000 */   nop
-    /* 3DE0F0 004DDF70 4478060C */  jal        func_0019E110
+    /* 3DE0F0 004DDF70 4478060C */  jal        GetEntityThatThisPedIsHolding__4CPedFv
     /* 3DE0F4 004DDF74 2D206002 */   daddu     $a0, $s3, $zero
     /* 3DE0F8 004DDF78 2D904000 */  daddu      $s2, $v0, $zero
     /* 3DE0FC 004DDF7C FF004012 */  beqz       $s2, .L004DE37C
@@ -393,7 +393,7 @@ glabel func_004DDB70
     /* 3DE284 004DE104 B404628E */  lw         $v0, 0x4B4($s3)
   .L004DE108:
     /* 3DE288 004DE108 BB040524 */  addiu      $a1, $zero, 0x4BB
-    /* 3DE28C 004DE10C 0C7F110C */  jal        func_0045FC30
+    /* 3DE28C 004DE10C 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3DE290 004DE110 04004424 */   addiu     $a0, $v0, 0x4
     /* 3DE294 004DE114 E1004014 */  bnez       $v0, .L004DE49C
     /* 3DE298 004DE118 00000000 */   nop
@@ -430,7 +430,7 @@ glabel func_004DDB70
     /* 3DE314 004DE194 2D884000 */  daddu      $s1, $v0, $zero
     /* 3DE318 004DE198 C0002012 */  beqz       $s1, .L004DE49C
     /* 3DE31C 004DE19C 00000000 */   nop
-    /* 3DE320 004DE1A0 4478060C */  jal        func_0019E110
+    /* 3DE320 004DE1A0 4478060C */  jal        GetEntityThatThisPedIsHolding__4CPedFv
     /* 3DE324 004DE1A4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3DE328 004DE1A8 BC004014 */  bnez       $v0, .L004DE49C
     /* 3DE32C 004DE1AC 00000000 */   nop
@@ -491,15 +491,15 @@ glabel func_004DDB70
     /* 3DE3F8 004DE278 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 3DE3FC 004DE27C B404228E */  lw         $v0, 0x4B4($s1)
     /* 3DE400 004DE280 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3DE404 004DE284 2CB60F0C */  jal        func_003ED8B0
+    /* 3DE404 004DE284 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3DE408 004DE288 68004424 */   addiu     $a0, $v0, 0x68
-    /* 3DE40C 004DE28C A4F20F0C */  jal        func_003FCA90
+    /* 3DE40C 004DE28C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DE410 004DE290 30000424 */   addiu     $a0, $zero, 0x30
     /* 3DE414 004DE294 05004010 */  beqz       $v0, .L004DE2AC
     /* 3DE418 004DE298 00000000 */   nop
     /* 3DE41C 004DE29C 2D282002 */  daddu      $a1, $s1, $zero
     /* 3DE420 004DE2A0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3DE424 004DE2A4 B897130C */  jal        func_004E5EE0
+    /* 3DE424 004DE2A4 B897130C */  jal        __ct__22CTaskComplexPassObjectFP4CPedUc
     /* 3DE428 004DE2A8 01000624 */   addiu     $a2, $zero, 0x1
   .L004DE2AC:
     /* 3DE42C 004DE2AC 2D884000 */  daddu      $s1, $v0, $zero
@@ -541,7 +541,7 @@ glabel func_004DDB70
     /* 3DE4B4 004DE334 00000000 */   nop
     /* 3DE4B8 004DE338 B404628E */  lw         $v0, 0x4B4($s3)
     /* 3DE4BC 004DE33C 33010524 */  addiu      $a1, $zero, 0x133
-    /* 3DE4C0 004DE340 0C7F110C */  jal        func_0045FC30
+    /* 3DE4C0 004DE340 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3DE4C4 004DE344 04004424 */   addiu     $a0, $v0, 0x4
     /* 3DE4C8 004DE348 2D804000 */  daddu      $s0, $v0, $zero
     /* 3DE4CC 004DE34C 53000012 */  beqz       $s0, .L004DE49C
@@ -557,7 +557,7 @@ glabel func_004DDB70
     /* 3DE4F4 004DE374 0800828E */   lw        $v0, 0x8($s4)
     /* 3DE4F8 004DE378 2D206002 */  daddu      $a0, $s3, $zero
   .L004DE37C:
-    /* 3DE4FC 004DE37C CC7D060C */  jal        func_0019F730
+    /* 3DE4FC 004DE37C CC7D060C */  jal        IsPlayingHandSignal__4CPedFv
     /* 3DE500 004DE380 00000000 */   nop
     /* 3DE504 004DE384 45004014 */  bnez       $v0, .L004DE49C
     /* 3DE508 004DE388 00000000 */   nop
@@ -589,7 +589,7 @@ glabel func_004DDB70
     /* 3DE570 004DE3F0 38006128 */  slti       $at, $v1, 0x38
     /* 3DE574 004DE3F4 19002010 */  beqz       $at, .L004DE45C
     /* 3DE578 004DE3F8 64000224 */   addiu     $v0, $zero, 0x64
-    /* 3DE57C 004DE3FC A4F20F0C */  jal        func_003FCA90
+    /* 3DE57C 004DE3FC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DE580 004DE400 20000424 */   addiu     $a0, $zero, 0x20
     /* 3DE584 004DE404 2D804000 */  daddu      $s0, $v0, $zero
     /* 3DE588 004DE408 0C000012 */  beqz       $s0, .L004DE43C
@@ -609,7 +609,7 @@ glabel func_004DDB70
     /* 3DE5BC 004DE43C B404628E */  lw         $v0, 0x4B4($s3)
     /* 3DE5C0 004DE440 2D280002 */  daddu      $a1, $s0, $zero
     /* 3DE5C4 004DE444 04000624 */  addiu      $a2, $zero, 0x4
-    /* 3DE5C8 004DE448 8C7F110C */  jal        func_0045FE30
+    /* 3DE5C8 004DE448 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3DE5CC 004DE44C 04004424 */   addiu     $a0, $v0, 0x4
     /* 3DE5D0 004DE450 12000010 */  b          .L004DE49C
     /* 3DE5D4 004DE454 00000000 */   nop
@@ -618,20 +618,20 @@ glabel func_004DDB70
   .L004DE45C:
     /* 3DE5DC 004DE45C 0F006214 */  bne        $v1, $v0, .L004DE49C
     /* 3DE5E0 004DE460 00000000 */   nop
-    /* 3DE5E4 004DE464 A4F20F0C */  jal        func_003FCA90
+    /* 3DE5E4 004DE464 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3DE5E8 004DE468 18000424 */   addiu     $a0, $zero, 0x18
     /* 3DE5EC 004DE46C 06004010 */  beqz       $v0, .L004DE488
     /* 3DE5F0 004DE470 00000000 */   nop
     /* 3DE5F4 004DE474 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 3DE5F8 004DE478 2D204000 */  daddu      $a0, $v0, $zero
     /* 3DE5FC 004DE47C 00608344 */  mtc1       $v1, $f12
-    /* 3DE600 004DE480 64F90F0C */  jal        func_003FE590
+    /* 3DE600 004DE480 64F90F0C */  jal        __ct__30CTaskComplexPlayHandSignalAnimF11AnimationIdf
     /* 3DE604 004DE484 FFFF0524 */   addiu     $a1, $zero, -0x1
   .L004DE488:
     /* 3DE608 004DE488 B404638E */  lw         $v1, 0x4B4($s3)
     /* 3DE60C 004DE48C 2D284000 */  daddu      $a1, $v0, $zero
     /* 3DE610 004DE490 04000624 */  addiu      $a2, $zero, 0x4
-    /* 3DE614 004DE494 8C7F110C */  jal        func_0045FE30
+    /* 3DE614 004DE494 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3DE618 004DE498 04006424 */   addiu     $a0, $v1, 0x4
   .L004DE49C:
     /* 3DE61C 004DE49C 0800828E */  lw         $v0, 0x8($s4)

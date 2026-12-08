@@ -203,7 +203,7 @@ glabel func_001E3460
     /* E38BC 001E373C 0000428C */  lw         $v0, 0x0($v0)
     /* E38C0 001E3740 1400428C */  lw         $v0, 0x14($v0)
     /* E38C4 001E3744 240054C4 */  lwc1       $f20, 0x24($v0)
-    /* E38C8 001E3748 40C5080C */  jal        func_00231500
+    /* E38C8 001E3748 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* E38CC 001E374C 2D204002 */   daddu     $a0, $s2, $zero
     /* E38D0 001E3750 BB004014 */  bnez       $v0, .L001E3A40
     /* E38D4 001E3754 7000033C */   lui       $v1, %hi(D_006FF070)
@@ -560,7 +560,7 @@ glabel func_001E3460
     /* E3DE0 001E3C60 6C12070C */  jal        func_001C49B0
     /* E3DE4 001E3C64 4C0040E6 */   swc1      $f0, 0x4C($s2)
     /* E3DE8 001E3C68 1400248E */  lw         $a0, 0x14($s1)
-    /* E3DEC 001E3C6C 7C3B040C */  jal        func_0010EDF0
+    /* E3DEC 001E3C6C 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* E3DF0 001E3C70 1400458E */   lw        $a1, 0x14($s2)
     /* E3DF4 001E3C74 1400228E */  lw         $v0, 0x14($s1)
     /* E3DF8 001E3C78 2C01A1C7 */  lwc1       $f1, 0x12C($sp)
@@ -598,21 +598,21 @@ glabel func_001E3460
     /* E3E70 001E3CF0 34042692 */  lbu        $a2, 0x434($s1)
     /* E3E74 001E3CF4 2410C200 */  and        $v0, $a2, $v0
     /* E3E78 001E3CF8 25104300 */  or         $v0, $v0, $v1
-    /* E3E7C 001E3CFC 64B1050C */  jal        func_0016C590
+    /* E3E7C 001E3CFC 64B1050C */  jal        ChangeLawEnforcerState__8CVehicleFUc
     /* E3E80 001E3D00 340422A2 */   sb        $v0, 0x434($s1)
-    /* E3E84 001E3D04 E4F7090C */  jal        func_0027DF90
+    /* E3E84 001E3D04 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* E3E88 001E3D08 2D202002 */   daddu     $a0, $s1, $zero
     /* E3E8C 001E3D0C CC05238E */  lw         $v1, 0x5CC($s1)
     /* E3E90 001E3D10 09000224 */  addiu      $v0, $zero, 0x9
     /* E3E94 001E3D14 06006214 */  bne        $v1, $v0, .L001E3D30
     /* E3E98 001E3D18 2D202002 */   daddu     $a0, $s1, $zero
-    /* E3E9C 001E3D1C 28B70C0C */  jal        func_0032DCA0
+    /* E3E9C 001E3D1C 28B70C0C */  jal        PlaceOnRoadProperly__5CBikeFv
     /* E3EA0 001E3D20 00000000 */   nop
     /* E3EA4 001E3D24 04000010 */  b          .L001E3D38
     /* E3EA8 001E3D28 00000000 */   nop
     /* E3EAC 001E3D2C 00000000 */  nop
   .L001E3D30:
-    /* E3EB0 001E3D30 806A050C */  jal        func_0015AA00
+    /* E3EB0 001E3D30 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* E3EB4 001E3D34 2D202002 */   daddu     $a0, $s1, $zero
   .L001E3D38:
     /* E3EB8 001E3D38 2D202002 */  daddu      $a0, $s1, $zero
@@ -646,14 +646,14 @@ glabel func_001E3460
     /* E3F1C 001E3D9C 2A10C200 */  slt        $v0, $a2, $v0
     /* E3F20 001E3DA0 F1FF4014 */  bnez       $v0, .L001E3D68
     /* E3F24 001E3DA4 00000000 */   nop
-    /* E3F28 001E3DA8 A4F20F0C */  jal        func_003FCA90
+    /* E3F28 001E3DA8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* E3F2C 001E3DAC 24000424 */   addiu     $a0, $zero, 0x24
     /* E3F30 001E3DB0 07004010 */  beqz       $v0, .L001E3DD0
     /* E3F34 001E3DB4 2041033C */   lui       $v1, (0x41200000 >> 16)
     /* E3F38 001E3DB8 2D204000 */  daddu      $a0, $v0, $zero
     /* E3F3C 001E3DBC 00608344 */  mtc1       $v1, $f12
     /* E3F40 001E3DC0 2D282002 */  daddu      $a1, $s1, $zero
-    /* E3F44 001E3DC4 7CC6100C */  jal        func_004319F0
+    /* E3F44 001E3DC4 7CC6100C */  jal        __ct__26CTaskComplexCarDriveWanderFP8CVehicleif
     /* E3F48 001E3DC8 2D300000 */   daddu     $a2, $zero, $zero
     /* E3F4C 001E3DCC 00000000 */  nop
   .L001E3DD0:
@@ -677,7 +677,7 @@ glabel func_001E3460
     /* E3F94 001E3E14 9E00A2A7 */  sh         $v0, 0x9E($sp)
     /* E3F98 001E3E18 6804228E */  lw         $v0, 0x468($s1)
     /* E3F9C 001E3E1C B404428C */  lw         $v0, 0x4B4($v0)
-    /* E3FA0 001E3E20 2CB60F0C */  jal        func_003ED8B0
+    /* E3FA0 001E3E20 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* E3FA4 001E3E24 68004424 */   addiu     $a0, $v0, 0x68
     /* E3FA8 001E3E28 B4000224 */  addiu      $v0, $zero, 0xB4
     /* E3FAC 001E3E2C BFFF0324 */  addiu      $v1, $zero, -0x41

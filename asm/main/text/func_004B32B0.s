@@ -24,7 +24,7 @@ glabel func_004B32B0
     /* 3B345C 004B32DC 28005084 */  lh         $s0, 0x28($v0)
   .L004B32E0:
     /* 3B3460 004B32E0 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3B3464 004B32E4 744A060C */  jal        func_001929D0
+    /* 3B3464 004B32E4 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 3B3468 004B32E8 01000524 */   addiu     $a1, $zero, 0x1
     /* 3B346C 004B32EC 29004292 */  lbu        $v0, 0x29($s2)
     /* 3B3470 004B32F0 08004010 */  beqz       $v0, .L004B3314
@@ -39,10 +39,10 @@ glabel func_004B32B0
   .L004B3314:
     /* 3B3494 004B3314 2A004292 */  lbu        $v0, 0x2A($s2)
     /* 3B3498 004B3318 2F004010 */  beqz       $v0, .L004B33D8
-    /* 3B349C 004B331C 8500043C */   lui       $a0, %hi(D_00851600)
+    /* 3B349C 004B331C 8500043C */   lui       $a0, %hi(g_interiorMan)
     /* 3B34A0 004B3320 2D280000 */  daddu      $a1, $zero, $zero
     /* 3B34A4 004B3324 50A9120C */  jal        AreAnimsLoaded__17InteriorManager_cFi
-    /* 3B34A8 004B3328 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
+    /* 3B34A8 004B3328 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3B34AC 004B332C 03004014 */  bnez       $v0, .L004B333C
     /* 3B34B0 004B3330 00000000 */   nop
     /* 3B34B4 004B3334 BE010010 */  b          .L004B3A30
@@ -92,10 +92,10 @@ glabel func_004B32B0
   .L004B33D8:
     /* 3B3558 004B33D8 1400428E */  lw         $v0, 0x14($s2)
     /* 3B355C 004B33DC 4B004014 */  bnez       $v0, .L004B350C
-    /* 3B3560 004B33E0 8500043C */   lui       $a0, %hi(D_00851600)
+    /* 3B3560 004B33E0 8500043C */   lui       $a0, %hi(g_interiorMan)
     /* 3B3564 004B33E4 2D280000 */  daddu      $a1, $zero, $zero
     /* 3B3568 004B33E8 50A9120C */  jal        AreAnimsLoaded__17InteriorManager_cFi
-    /* 3B356C 004B33EC 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
+    /* 3B356C 004B33EC 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3B3570 004B33F0 2B014010 */  beqz       $v0, .L004B38A0
     /* 3B3574 004B33F4 00000000 */   nop
     /* 3B3578 004B33F8 1800438E */  lw         $v1, 0x18($s2)
@@ -193,7 +193,7 @@ glabel func_004B32B0
     /* 3B36D0 004B3550 1400258E */  lw         $a1, 0x14($s1)
     /* 3B36D4 004B3554 8400063C */  lui        $a2, %hi(D_00840340)
     /* 3B36D8 004B3558 B800A427 */  addiu      $a0, $sp, 0xB8
-    /* 3B36DC 004B355C C440040C */  jal        func_00110310
+    /* 3B36DC 004B355C C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3B36E0 004B3560 4003C624 */   addiu     $a2, $a2, %lo(D_00840340)
     /* 3B36E4 004B3564 B800A3C7 */  lwc1       $f3, 0xB8($sp)
     /* 3B36E8 004B3568 BC00A2C7 */  lwc1       $f2, 0xBC($sp)
@@ -224,7 +224,7 @@ glabel func_004B32B0
     /* 3B3744 004B35C4 1400258E */  lw         $a1, 0x14($s1)
     /* 3B3748 004B35C8 8400063C */  lui        $a2, %hi(D_00840340)
     /* 3B374C 004B35CC A800A427 */  addiu      $a0, $sp, 0xA8
-    /* 3B3750 004B35D0 C440040C */  jal        func_00110310
+    /* 3B3750 004B35D0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3B3754 004B35D4 4003C624 */   addiu     $a2, $a2, %lo(D_00840340)
     /* 3B3758 004B35D8 A800A2C7 */  lwc1       $f2, 0xA8($sp)
     /* 3B375C 004B35DC AC00A1C7 */  lwc1       $f1, 0xAC($sp)
@@ -448,10 +448,10 @@ glabel func_004B32B0
     /* 3B3A90 004B3910 00000000 */  nop
     /* 3B3A94 004B3914 D5034128 */  slti       $at, $v0, 0x3D5
     /* 3B3A98 004B3918 44002014 */  bnez       $at, .L004B3A2C
-    /* 3B3A9C 004B391C 8500043C */   lui       $a0, %hi(D_00851600)
+    /* 3B3A9C 004B391C 8500043C */   lui       $a0, %hi(g_interiorMan)
     /* 3B3AA0 004B3920 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3B3AA4 004B3924 A8A9120C */  jal        func_004AA6A0
-    /* 3B3AA8 004B3928 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
+    /* 3B3AA4 004B3924 A8A9120C */  jal        GetPedsInteriorGroup__17InteriorManager_cFP4CPed
+    /* 3B3AA8 004B3928 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 3B3AAC 004B392C 3F004010 */  beqz       $v0, .L004B3A2C
     /* 3B3AB0 004B3930 00000000 */   nop
     /* 3B3AB4 004B3934 0C01A0AF */  sw         $zero, 0x10C($sp)

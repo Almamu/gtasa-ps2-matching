@@ -52,7 +52,7 @@ glabel func_004FB030
     /* 3FB240 004FB0C0 43000010 */  b          .L004FB1D0
     /* 3FB244 004FB0C4 00000000 */   nop
   .L004FB0C8:
-    /* 3FB248 004FB0C8 40C5080C */  jal        func_00231500
+    /* 3FB248 004FB0C8 40C5080C */  jal        GetIsOnScreen__7CEntityFv
     /* 3FB24C 004FB0CC 2D206002 */   daddu     $a0, $s3, $zero
     /* 3FB250 004FB0D0 FF004330 */  andi       $v1, $v0, 0xFF
     /* 3FB254 004FB0D4 04006014 */  bnez       $v1, .L004FB0E8
@@ -134,18 +134,18 @@ glabel func_004FB030
     /* 3FB368 004FB1E8 2D804000 */  daddu      $s0, $v0, $zero
     /* 3FB36C 004FB1EC 12000016 */  bnez       $s0, .L004FB238
     /* 3FB370 004FB1F0 1C000424 */   addiu     $a0, $zero, 0x1C
-    /* 3FB374 004FB1F4 A4F20F0C */  jal        func_003FCA90
+    /* 3FB374 004FB1F4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3FB378 004FB1F8 00000000 */   nop
     /* 3FB37C 004FB1FC 04004010 */  beqz       $v0, .L004FB210
     /* 3FB380 004FB200 2D204000 */   daddu     $a0, $v0, $zero
-    /* 3FB384 004FB204 E483100C */  jal        func_00420F90
+    /* 3FB384 004FB204 E483100C */  jal        __ct__20CTaskSimpleIKManagerFv
     /* 3FB388 004FB208 00000000 */   nop
     /* 3FB38C 004FB20C 00000000 */  nop
   .L004FB210:
     /* 3FB390 004FB210 2D284000 */  daddu      $a1, $v0, $zero
     /* 3FB394 004FB214 B404628E */  lw         $v0, 0x4B4($s3)
     /* 3FB398 004FB218 05000624 */  addiu      $a2, $zero, 0x5
-    /* 3FB39C 004FB21C 8C7F110C */  jal        func_0045FE30
+    /* 3FB39C 004FB21C 8C7F110C */  jal        SetTaskSecondary__12CTaskManagerFP5CTaski
     /* 3FB3A0 004FB220 04004424 */   addiu     $a0, $v0, 0x4
     /* 3FB3A4 004FB224 B404628E */  lw         $v0, 0x4B4($s3)
     /* 3FB3A8 004FB228 05000524 */  addiu      $a1, $zero, 0x5
@@ -189,7 +189,7 @@ glabel func_004FB030
     /* 3FB430 004FB2B0 11000010 */  b          .L004FB2F8
     /* 3FB434 004FB2B4 00000000 */   nop
   .L004FB2B8:
-    /* 3FB438 004FB2B8 A4F20F0C */  jal        func_003FCA90
+    /* 3FB438 004FB2B8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3FB43C 004FB2BC 5C000424 */   addiu     $a0, $zero, 0x5C
     /* 3FB440 004FB2C0 09004010 */  beqz       $v0, .L004FB2E8
     /* 3FB444 004FB2C4 2D28A002 */   daddu     $a1, $s5, $zero

@@ -19,14 +19,14 @@ glabel func_004B0600
     /* 3B0798 004B0618 2D88C000 */  daddu      $s1, $a2, $zero
     /* 3B079C 004B061C 0000B4E7 */  swc1       $f20, 0x0($sp)
     /* 3B07A0 004B0620 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3B07A4 004B0624 D4F20F0C */  jal        func_003FCB50
+    /* 3B07A4 004B0624 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3B07A8 004B0628 06650046 */   mov.s     $f20, $f12
     /* 3B07AC 004B062C 6600023C */  lui        $v0, %hi(D_00662060)
-    /* 3B07B0 004B0630 6600043C */  lui        $a0, %hi(D_0065C4A8)
+    /* 3B07B0 004B0630 6600043C */  lui        $a0, %hi(__vt__24CEntitySeekPosCalculator)
     /* 3B07B4 004B0634 60204224 */  addiu      $v0, $v0, %lo(D_00662060)
     /* 3B07B8 004B0638 6600033C */  lui        $v1, %hi(D_00662048)
     /* 3B07BC 004B063C 000002AE */  sw         $v0, 0x0($s0)
-    /* 3B07C0 004B0640 A8C48424 */  addiu      $a0, $a0, %lo(D_0065C4A8)
+    /* 3B07C0 004B0640 A8C48424 */  addiu      $a0, $a0, %lo(__vt__24CEntitySeekPosCalculator)
     /* 3B07C4 004B0644 0C0012AE */  sw         $s2, 0xC($s0)
     /* 3B07C8 004B0648 48206324 */  addiu      $v1, $v1, %lo(D_00662048)
     /* 3B07CC 004B064C 100011AE */  sw         $s1, 0x10($s0)

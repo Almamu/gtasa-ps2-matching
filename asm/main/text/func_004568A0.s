@@ -152,7 +152,7 @@ glabel func_004568A0
   .L00456AAC:
     /* 356C2C 00456AAC 2D204002 */  daddu      $a0, $s2, $zero
   .L00456AB0:
-    /* 356C30 00456AB0 E85A110C */  jal        func_00456BA0
+    /* 356C30 00456AB0 E85A110C */  jal        ScanForBlockedNodes__18CTaskComplexWanderFP4CPed
     /* 356C34 00456AB4 2D282002 */   daddu     $a1, $s1, $zero
     /* 356C38 00456AB8 0000598E */  lw         $t9, 0x0($s2)
     /* 356C3C 00456ABC 2D204002 */  daddu      $a0, $s2, $zero
@@ -201,7 +201,7 @@ glabel func_004568A0
     /* 356CE0 00456B60 05004010 */  beqz       $v0, .L00456B78
     /* 356CE4 00456B64 2D204002 */   daddu     $a0, $s2, $zero
     /* 356CE8 00456B68 2D282002 */  daddu      $a1, $s1, $zero
-    /* 356CEC 00456B6C A059110C */  jal        func_00456680
+    /* 356CEC 00456B6C A059110C */  jal        CreateSubTask__18CTaskComplexWanderFPC4CPedi
     /* 356CF0 00456B70 A5010624 */   addiu     $a2, $zero, 0x1A5
     /* 356CF4 00456B74 2D804000 */  daddu      $s0, $v0, $zero
   .L00456B78:

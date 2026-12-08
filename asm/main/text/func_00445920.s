@@ -22,7 +22,7 @@ glabel func_00445920
     /* 345AC0 00445940 1000828C */  lw         $v0, 0x10($a0)
     /* 345AC4 00445944 04004014 */  bnez       $v0, .L00445958
     /* 345AC8 00445948 00000000 */   nop
-    /* 345ACC 0044594C 5C16110C */  jal        func_00445970
+    /* 345ACC 0044594C 5C16110C */  jal        StartAnim__22CTaskSimpleEvasiveDiveFP4CPed
     /* 345AD0 00445950 00000000 */   nop
     /* 345AD4 00445954 00000000 */  nop
   .L00445958:

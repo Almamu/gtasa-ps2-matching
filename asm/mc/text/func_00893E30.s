@@ -46,20 +46,20 @@ glabel func_00893E30
     /* 6528 00893EA8 3800A427 */  addiu      $a0, $sp, 0x38
     /* 652C 00893EAC 3000A527 */  addiu      $a1, $sp, 0x30
     /* 6530 00893EB0 000080E4 */  swc1       $f0, 0x0($a0)
-    /* 6534 00893EB4 34950A0C */  jal        func_002A54D0
+    /* 6534 00893EB4 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 6538 00893EB8 040082A0 */   sb        $v0, 0x4($a0)
     /* 653C 00893EBC 2D282002 */  daddu      $a1, $s1, $zero
     /* 6540 00893EC0 04000426 */  addiu      $a0, $s0, 0x4
-    /* 6544 00893EC4 D437060C */  jal        func_0018DF50
+    /* 6544 00893EC4 D437060C */  jal        TextCopy__FPcPCc
     /* 6548 00893EC8 3300A0A3 */   sb        $zero, 0x33($sp)
-    /* 654C 00893ECC 70950A0C */  jal        func_002A55C0
+    /* 654C 00893ECC 70950A0C */  jal        GxtCharStrlen__FPCc
     /* 6550 00893ED0 04000426 */   addiu     $a0, $s0, 0x4
     /* 6554 00893ED4 21185000 */  addu       $v1, $v0, $s0
     /* 6558 00893ED8 17004128 */  slti       $at, $v0, 0x17
     /* 655C 00893EDC 04002014 */  bnez       $at, .L00893EF0
     /* 6560 00893EE0 040060A0 */   sb        $zero, 0x4($v1)
     /* 6564 00893EE4 16000426 */  addiu      $a0, $s0, 0x16
-    /* 6568 00893EE8 D437060C */  jal        func_0018DF50
+    /* 6568 00893EE8 D437060C */  jal        TextCopy__FPcPCc
     /* 656C 00893EEC 3000A527 */   addiu     $a1, $sp, 0x30
   .L00893EF0:
     /* 6570 00893EF0 EC3C220C */  jal        func_0088F3B0

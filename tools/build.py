@@ -381,7 +381,7 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     mwobj.weaken(obj, set(sections) - matched)
     # an inline copy or template instance this unit places: every other unit using it has a weak copy, in a section
     # that isn't placed (discarded), so this one has to be the definition the linker takes
-    mwobj.strengthen(obj, matched)
+    mwobj.strengthen(obj, matched | set(constants))  # inline functions' strings (@STRING@...) too
     return sections
 
 

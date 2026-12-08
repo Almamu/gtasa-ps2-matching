@@ -30,12 +30,12 @@ glabel func_004207A0
     /* 320960 004207E0 20D54224 */  addiu      $v0, $v0, %lo(ms_effectSequenceTaskIDs__18CScripted2dEffects)
     /* 320964 004207E4 21104300 */  addu       $v0, $v0, $v1
     /* 320968 004207E8 0000508C */  lw         $s0, 0x0($v0)
-    /* 32096C 004207EC A4F20F0C */  jal        func_003FCA90
+    /* 32096C 004207EC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 320970 004207F0 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 320974 004207F4 0A004010 */  beqz       $v0, .L00420820
     /* 320978 004207F8 00000000 */   nop
     /* 32097C 004207FC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 320980 00420800 F08D100C */  jal        func_004237C0
+    /* 320980 00420800 F08D100C */  jal        __ct__23CTaskComplexUseSequenceFi
     /* 320984 00420804 2D204000 */   daddu     $a0, $v0, $zero
     /* 320988 00420808 06000010 */  b          .L00420824
     /* 32098C 0042080C 1000BFDF */   ld        $ra, 0x10($sp)

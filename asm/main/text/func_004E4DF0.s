@@ -27,7 +27,7 @@ glabel func_004E4DF0
     /* 3E4FA4 004E4E24 1E000010 */  b          .L004E4EA0
     /* 3E4FA8 004E4E28 2D100000 */   daddu     $v0, $zero, $zero
   .L004E4E2C:
-    /* 3E4FAC 004E4E2C D87D060C */  jal        func_0019F760
+    /* 3E4FAC 004E4E2C D87D060C */  jal        StopPlayingHandSignal__4CPedFv
     /* 3E4FB0 004E4E30 00000000 */   nop
     /* 3E4FB4 004E4E34 F4010224 */  addiu      $v0, $zero, 0x1F4
     /* 3E4FB8 004E4E38 8600043C */  lui        $a0, %hi(g_ikChainMan)
@@ -46,7 +46,7 @@ glabel func_004E4DF0
     /* 3E4FEC 004E4E6C 2D500000 */  daddu      $t2, $zero, $zero
     /* 3E4FF0 004E4E70 30EB130C */  jal        LookAt__16IKChainManager_cFPcP4CPedP7CEntityiiP5RwV3dUcfiiUc
     /* 3E4FF4 004E4E74 01000B24 */   addiu     $t3, $zero, 0x1
-    /* 3E4FF8 004E4E78 A4F20F0C */  jal        func_003FCA90
+    /* 3E4FF8 004E4E78 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3E4FFC 004E4E7C 28000424 */   addiu     $a0, $zero, 0x28
     /* 3E5000 004E4E80 07004010 */  beqz       $v0, .L004E4EA0
     /* 3E5004 004E4E84 6500013C */   lui       $at, %hi(D_006512F8)
@@ -54,7 +54,7 @@ glabel func_004E4DF0
     /* 3E500C 004E4E8C F8122CC4 */  lwc1       $f12, %lo(D_006512F8)($at)
     /* 3E5010 004E4E90 6500013C */  lui        $at, %hi(D_00651300)
     /* 3E5014 004E4E94 00132DC4 */  lwc1       $f13, %lo(D_00651300)($at)
-    /* 3E5018 004E4E98 DC6B110C */  jal        func_0045AF70
+    /* 3E5018 004E4E98 DC6B110C */  jal        __ct__35CTaskComplexTurnToFaceEntityOrCoordFP7CEntityff
     /* 3E501C 004E4E9C 2D204000 */   daddu     $a0, $v0, $zero
   .L004E4EA0:
     /* 3E5020 004E4EA0 4000BFDF */  ld         $ra, 0x40($sp)

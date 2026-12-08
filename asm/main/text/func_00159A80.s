@@ -27,7 +27,7 @@ glabel func_00159A80
     /* 59C38 00159AB8 6804648E */   lw        $a0, 0x468($s3)
     /* 59C3C 00159ABC 04004010 */  beqz       $v0, .L00159AD0
     /* 59C40 00159AC0 00000000 */   nop
-    /* 59C44 00159AC4 E082060C */  jal        func_001A0B80
+    /* 59C44 00159AC4 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 59C48 00159AC8 6804648E */   lw        $a0, 0x468($s3)
     /* 59C4C 00159ACC 2D884000 */  daddu      $s1, $v0, $zero
   .L00159AD0:
@@ -75,7 +75,7 @@ glabel func_00159A80
     /* 59CEC 00159B6C 00000000 */   nop
     /* 59CF0 00159B70 79002012 */  beqz       $s1, .L00159D58
     /* 59CF4 00159B74 2D202002 */   daddu     $a0, $s1, $zero
-    /* 59CF8 00159B78 FC25090C */  jal        func_002497F0
+    /* 59CF8 00159B78 FC25090C */  jal        GetCarGunFired__4CPadFv
     /* 59CFC 00159B7C 00000000 */   nop
     /* 59D00 00159B80 75004010 */  beqz       $v0, .L00159D58
     /* 59D04 00159B84 2D202002 */   daddu     $a0, $s1, $zero
@@ -133,7 +133,7 @@ glabel func_00159A80
     /* 59DCC 00159C4C 2D206002 */  daddu      $a0, $s3, $zero
     /* 59DD0 00159C50 0F000524 */  addiu      $a1, $zero, 0xF
     /* 59DD4 00159C54 24106200 */  and        $v0, $v1, $v0
-    /* 59DD8 00159C58 10DF050C */  jal        func_00177C40
+    /* 59DD8 00159C58 10DF050C */  jal        RemoveUpgrade__8CVehicleFi
     /* 59DDC 00159C5C 940362AE */   sw        $v0, 0x394($s3)
     /* 59DE0 00159C60 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 59DE4 00159C64 000962AE */  sw         $v0, 0x900($s3)

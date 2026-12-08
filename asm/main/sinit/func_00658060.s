@@ -17,10 +17,10 @@ glabel func_00658060
     /* 5581F0 00658070 E05C8424 */   addiu     $a0, $a0, %lo(D_00685CE0)
     /* 5581F4 00658074 6800043C */  lui        $a0, %hi(D_00685D10)
     /* 5581F8 00658078 1300053C */  lui        $a1, %hi(func_0012BE60)
-    /* 5581FC 0065807C 1300063C */  lui        $a2, %hi(func_0012BEC0)
+    /* 5581FC 0065807C 1300063C */  lui        $a2, %hi(__dt__9CColModelFv)
     /* 558200 00658080 105D8424 */  addiu      $a0, $a0, %lo(D_00685D10)
     /* 558204 00658084 60BEA524 */  addiu      $a1, $a1, %lo(func_0012BE60)
-    /* 558208 00658088 C0BEC624 */  addiu      $a2, $a2, %lo(func_0012BEC0)
+    /* 558208 00658088 C0BEC624 */  addiu      $a2, $a2, %lo(__dt__9CColModelFv)
     /* 55820C 0065808C 30000724 */  addiu      $a3, $zero, 0x30
     /* 558210 00658090 1859150C */  jal        __construct_array
     /* 558214 00658094 14000824 */   addiu     $t0, $zero, 0x14

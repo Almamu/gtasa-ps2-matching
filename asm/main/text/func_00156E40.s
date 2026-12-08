@@ -21,7 +21,7 @@ glabel func_00156E40
     /* 56FE0 00156E60 2D88C000 */  daddu      $s1, $a2, $zero
     /* 56FE4 00156E64 2D808000 */  daddu      $s0, $a0, $zero
     /* 56FE8 00156E68 2D282002 */  daddu      $a1, $s1, $zero
-    /* 56FEC 00156E6C 5889050C */  jal        func_00162560
+    /* 56FEC 00156E6C 5889050C */  jal        GetPanelStatus__14CDamageManagerCFi
     /* 56FF0 00156E70 E0050426 */   addiu     $a0, $s0, 0x5E0
     /* 56FF4 00156E74 FF004430 */  andi       $a0, $v0, 0xFF
     /* 56FF8 00156E78 03000324 */  addiu      $v1, $zero, 0x3
@@ -39,13 +39,13 @@ glabel func_00156E40
   .L00156EA8:
     /* 57028 00156EA8 2D200002 */  daddu      $a0, $s0, $zero
     /* 5702C 00156EAC 2D286002 */  daddu      $a1, $s3, $zero
-    /* 57030 00156EB0 1C23050C */  jal        func_00148C70
+    /* 57030 00156EB0 1C23050C */  jal        SpawnFlyingComponent__11CAutomobileFiUi
     /* 57034 00156EB4 2D300000 */   daddu     $a2, $zero, $zero
     /* 57038 00156EB8 05000010 */  b          .L00156ED0
     /* 5703C 00156EBC 00000000 */   nop
   .L00156EC0:
     /* 57040 00156EC0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 57044 00156EC4 1C23050C */  jal        func_00148C70
+    /* 57044 00156EC4 1C23050C */  jal        SpawnFlyingComponent__11CAutomobileFiUi
     /* 57048 00156EC8 2D286002 */   daddu     $a1, $s3, $zero
     /* 5704C 00156ECC 00000000 */  nop
   .L00156ED0:
@@ -57,7 +57,7 @@ glabel func_00156E40
     /* 57064 00156EE4 2D200002 */  daddu      $a0, $s0, $zero
     /* 57068 00156EE8 21105000 */  addu       $v0, $v0, $s0
     /* 5706C 00156EEC 8806458C */  lw         $a1, 0x688($v0)
-    /* 57070 00156EF0 38C5050C */  jal        func_001714E0
+    /* 57070 00156EF0 38C5050C */  jal        SetComponentVisibility__8CVehicleFP7RwFrameUi
     /* 57074 00156EF4 2D300000 */   daddu     $a2, $zero, $zero
   .L00156EF8:
     /* 57078 00156EF8 4000BFDF */  ld         $ra, 0x40($sp)

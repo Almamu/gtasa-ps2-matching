@@ -68,7 +68,7 @@ glabel func_004374F0
     /* 33773C 004375BC 0C00028E */  lw         $v0, 0xC($s0)
     /* 337740 004375C0 03004014 */  bnez       $v0, .L004375D0
     /* 337744 004375C4 00000000 */   nop
-    /* 337748 004375C8 B8DD100C */  jal        func_004376E0
+    /* 337748 004375C8 B8DD100C */  jal        StartAnim__19CTaskSimpleCarGetInFPC4CPed
     /* 33774C 004375CC 00000000 */   nop
   .L004375D0:
     /* 337750 004375D0 1800048E */  lw         $a0, 0x18($s0)

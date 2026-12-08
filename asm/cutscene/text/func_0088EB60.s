@@ -153,7 +153,7 @@ glabel func_0088EB60
     /* 13E8 0088ED68 2D984000 */   daddu     $s3, $v0, $zero
     /* 13EC 0088ED6C 2D286002 */  daddu      $a1, $s3, $zero
     /* 13F0 0088ED70 2D984000 */  daddu      $s3, $v0, $zero
-    /* 13F4 0088ED74 86790E0C */  jal        func_0039E618
+    /* 13F4 0088ED74 86790E0C */  jal        RpHAnimIDGetIndex
     /* 13F8 0088ED78 2D206002 */   daddu     $a0, $s3, $zero
     /* 13FC 0088ED7C 2D206002 */  daddu      $a0, $s3, $zero
     /* 1400 0088ED80 84790E0C */  jal        func_0039E610

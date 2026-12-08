@@ -23,7 +23,7 @@ glabel func_005746B0
     /* 474858 005746D8 00000000 */   nop
     /* 47485C 005746DC 00000000 */  nop
   .L005746E0:
-    /* 474860 005746E0 8C1A848F */  lw         $a0, %gp_rel(D_0066CC7C)($gp)
+    /* 474860 005746E0 8C1A848F */  lw         $a0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 474864 005746E4 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 474868 005746E8 06000224 */  addiu      $v0, $zero, 0x6
     /* 47486C 005746EC 4D008480 */  lb         $a0, 0x4D($a0)
@@ -126,7 +126,7 @@ glabel func_005746B0
     /* 4749C8 00574848 09000324 */  addiu      $v1, $zero, 0x9
     /* 4749CC 0057484C 0A00A314 */  bne        $a1, $v1, .L00574878
     /* 4749D0 00574850 00000000 */   nop
-    /* 4749D4 00574854 8C1A838F */  lw         $v1, %gp_rel(D_0066CC7C)($gp)
+    /* 4749D4 00574854 8C1A838F */  lw         $v1, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 4749D8 00574858 4D006380 */  lb         $v1, 0x4D($v1)
     /* 4749DC 0057485C 00008344 */  mtc1       $v1, $f0
     /* 4749E0 00574860 00000000 */  nop

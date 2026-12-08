@@ -107,7 +107,7 @@ glabel func_002A26A0
     /* 1A2984 002A2804 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1A2988 002A2808 B404428C */  lw         $v0, 0x4B4($v0)
     /* 1A298C 002A280C C0020524 */  addiu      $a1, $zero, 0x2C0
-    /* 1A2990 002A2810 0C7F110C */  jal        func_0045FC30
+    /* 1A2990 002A2810 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 1A2994 002A2814 04004424 */   addiu     $a0, $v0, 0x4
     /* 1A2998 002A2818 2F014014 */  bnez       $v0, .L002A2CD8
     /* 1A299C 002A281C 00000000 */   nop
@@ -116,8 +116,8 @@ glabel func_002A26A0
     /* 1A29A8 002A2828 D823090C */  jal        GetPad__4CPadFi
     /* 1A29AC 002A282C C40A82AF */   sw        $v0, %gp_rel(D_0066BCB4)($gp)
     /* 1A29B0 002A2830 6E004394 */  lhu        $v1, 0x6E($v0)
-    /* 1A29B4 002A2834 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 1A29B8 002A2838 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1A29B4 002A2834 7000043C */  lui        $a0, %hi(TheCamera)
+    /* 1A29B8 002A2838 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1A29BC 002A283C 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A29C0 002A2840 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A29C4 002A2844 2D380000 */  daddu      $a3, $zero, $zero
@@ -125,9 +125,9 @@ glabel func_002A26A0
     /* 1A29CC 002A284C 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A29D0 002A2850 6E0043A4 */   sh        $v1, 0x6E($v0)
     /* 1A29D4 002A2854 2040023C */  lui        $v0, (0x40200000 >> 16)
-    /* 1A29D8 002A2858 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1A29D8 002A2858 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A29DC 002A285C 00608244 */  mtc1       $v0, $f12
-    /* 1A29E0 002A2860 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1A29E0 002A2860 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1A29E4 002A2864 486A080C */  jal        func_0021A920
     /* 1A29E8 002A2868 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A29EC 002A286C 2409828F */  lw         $v0, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
@@ -153,7 +153,7 @@ glabel func_002A26A0
     /* 1A2A38 002A28B8 7C00013C */  lui        $at, %hi(D_007C188C)
     /* 1A2A3C 002A28BC 8C1820C4 */  lwc1       $f0, %lo(D_007C188C)($at)
     /* 1A2A40 002A28C0 8800A1E7 */  swc1       $f1, 0x88($sp)
-    /* 1A2A44 002A28C4 20EE090C */  jal        func_0027B880
+    /* 1A2A44 002A28C4 20EE090C */  jal        Suspend__6CTimerFv
     /* 1A2A48 002A28C8 8C00A0E7 */   swc1      $f0, 0x8C($sp)
     /* 1A2A4C 002A28CC 7C00043C */  lui        $a0, %hi(D_007C1888)
     /* 1A2A50 002A28D0 74110B0C */  jal        LoadSceneCollision__10CStreamingFRC7CVector
@@ -197,7 +197,7 @@ glabel func_002A26A0
     /* 1A2AE8 002A2968 2D280000 */   daddu     $a1, $zero, $zero
     /* 1A2AEC 002A296C 7C00043C */  lui        $a0, %hi(D_007C1888)
     /* 1A2AF0 002A2970 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1A2AF4 002A2974 C02A0C0C */  jal        func_0030AB00
+    /* 1A2AF4 002A2974 C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* 1A2AF8 002A2978 88188424 */   addiu     $a0, $a0, %lo(D_007C1888)
     /* 1A2AFC 002A297C FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 1A2B00 002A2980 B48F090C */  jal        FindPlayerVehicle__Fib
@@ -243,7 +243,7 @@ glabel func_002A26A0
     /* 1A2B98 002A2A18 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1A2B9C 002A2A1C B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1A2BA0 002A2A20 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1A2BA4 002A2A24 28B70C0C */  jal        func_0032DCA0
+    /* 1A2BA4 002A2A24 28B70C0C */  jal        PlaceOnRoadProperly__5CBikeFv
     /* 1A2BA8 002A2A28 2D204000 */   daddu     $a0, $v0, $zero
     /* 1A2BAC 002A2A2C 0C000010 */  b          .L002A2A60
     /* 1A2BB0 002A2A30 00000000 */   nop
@@ -257,7 +257,7 @@ glabel func_002A26A0
     /* 1A2BCC 002A2A4C FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1A2BD0 002A2A50 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 1A2BD4 002A2A54 2D280000 */   daddu     $a1, $zero, $zero
-    /* 1A2BD8 002A2A58 806A050C */  jal        func_0015AA00
+    /* 1A2BD8 002A2A58 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* 1A2BDC 002A2A5C 2D204000 */   daddu     $a0, $v0, $zero
   .L002A2A60:
     /* 1A2BE0 002A2A60 FFFF0424 */  addiu      $a0, $zero, -0x1
@@ -323,7 +323,7 @@ glabel func_002A26A0
     /* 1A2CC4 002A2B44 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1A2CC8 002A2B48 7C00043C */  lui        $a0, %hi(D_007C1888)
     /* 1A2CCC 002A2B4C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 1A2CD0 002A2B50 C02A0C0C */  jal        func_0030AB00
+    /* 1A2CD0 002A2B50 C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* 1A2CD4 002A2B54 88188424 */   addiu     $a0, $a0, %lo(D_007C1888)
     /* 1A2CD8 002A2B58 4C90090C */  jal        FindPlayerPed__Fi
     /* 1A2CDC 002A2B5C FFFF0424 */   addiu     $a0, $zero, -0x1
@@ -361,7 +361,7 @@ glabel func_002A26A0
     /* 1A2D50 002A2BD0 DC054224 */  addiu      $v0, $v0, 0x5DC
     /* 1A2D54 002A2BD4 B8A50A0C */  jal        func_002A96E0
     /* 1A2D58 002A2BD8 C80A82AF */   sw        $v0, %gp_rel(D_0066BCB8)($gp)
-    /* 1A2D5C 002A2BDC 34EE090C */  jal        func_0027B8D0
+    /* 1A2D5C 002A2BDC 34EE090C */  jal        Resume__6CTimerFv
     /* 1A2D60 002A2BE0 00000000 */   nop
     /* 1A2D64 002A2BE4 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 1A2D68 002A2BE8 B841033C */  lui        $v1, (0x41B80000 >> 16)
@@ -401,16 +401,16 @@ glabel func_002A26A0
     /* 1A2DE8 002A2C68 1B000010 */  b          .L002A2CD8
     /* 1A2DEC 002A2C6C 6E0043A4 */   sh        $v1, 0x6E($v0)
   .L002A2C70:
-    /* 1A2DF0 002A2C70 7000043C */  lui        $a0, %hi(D_006FE630)
-    /* 1A2DF4 002A2C74 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1A2DF0 002A2C70 7000043C */  lui        $a0, %hi(TheCamera)
+    /* 1A2DF4 002A2C74 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1A2DF8 002A2C78 2D280000 */  daddu      $a1, $zero, $zero
     /* 1A2DFC 002A2C7C 2D300000 */  daddu      $a2, $zero, $zero
     /* 1A2E00 002A2C80 8C81080C */  jal        SetFadeColour__7CCameraFUcUcUc
     /* 1A2E04 002A2C84 2D380000 */   daddu     $a3, $zero, $zero
     /* 1A2E08 002A2C88 C03F023C */  lui        $v0, (0x3FC00000 >> 16)
-    /* 1A2E0C 002A2C8C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 1A2E0C 002A2C8C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 1A2E10 002A2C90 00608244 */  mtc1       $v0, $f12
-    /* 1A2E14 002A2C94 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 1A2E14 002A2C94 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 1A2E18 002A2C98 486A080C */  jal        func_0021A920
     /* 1A2E1C 002A2C9C 01000524 */   addiu     $a1, $zero, 0x1
     /* 1A2E20 002A2CA0 03000324 */  addiu      $v1, $zero, 0x3

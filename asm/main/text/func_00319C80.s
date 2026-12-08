@@ -76,16 +76,16 @@ glabel func_00319C80
     /* 219EE4 00319D64 00000000 */   nop
     /* 219EE8 00319D68 600A40AE */  sw         $zero, 0xA60($s2)
   .L00319D6C:
-    /* 219EEC 00319D6C FCBD150C */  jal        func_0056F7F0
+    /* 219EEC 00319D6C FCBD150C */  jal        Terminate__21CAEVehicleAudioEntityFv
     /* 219EF0 00319D70 34014426 */   addiu     $a0, $s2, 0x134
     /* 219EF4 00319D74 2D204002 */  daddu      $a0, $s2, $zero
-    /* 219EF8 00319D78 F007050C */  jal        func_00141FC0
+    /* 219EF8 00319D78 F007050C */  jal        __dt__11CAutomobileFv
     /* 219EFC 00319D7C 2D280000 */   daddu     $a1, $zero, $zero
     /* 219F00 00319D80 3C141100 */  dsll32     $v0, $s1, 16
     /* 219F04 00319D84 3F140200 */  dsra32     $v0, $v0, 16
     /* 219F08 00319D88 04004018 */  blez       $v0, .L00319D9C
     /* 219F0C 00319D8C 2D104002 */   daddu     $v0, $s2, $zero
-    /* 219F10 00319D90 E49E050C */  jal        func_00167B90
+    /* 219F10 00319D90 E49E050C */  jal        __dl__8CVehicleFPv
     /* 219F14 00319D94 2D204002 */   daddu     $a0, $s2, $zero
   .L00319D98:
     /* 219F18 00319D98 2D104002 */  daddu      $v0, $s2, $zero

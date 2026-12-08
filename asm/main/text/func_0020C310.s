@@ -139,9 +139,9 @@ glabel func_0020C310
     /* 10C680 0020C500 00000000 */  nop
     /* 10C684 0020C504 00000000 */  nop
     /* 10C688 0020C508 43010546 */  div.s      $f5, $f0, $f5
-    /* 10C68C 0020C50C 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10C68C 0020C50C 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10C690 0020C510 F8A1888F */  lw         $t0, %gp_rel(D_006653E8)($gp)
-    /* 10C694 0020C514 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10C694 0020C514 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10C698 0020C518 02280346 */  mul.s      $f0, $f5, $f3
     /* 10C69C 0020C51C 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10C6A0 0020C520 00000544 */  mfc1       $a1, $f0
@@ -157,9 +157,9 @@ glabel func_0020C310
     /* 10C6C8 0020C548 10058393 */   lbu       $v1, %gp_rel(D_0066B700)($gp)
   .L0020C54C:
     /* 10C6CC 0020C54C 24180046 */  .word      0x46001824                    # cvt.w.s    $f0, $f3 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    /* 10C6D0 0020C550 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10C6D0 0020C550 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10C6D4 0020C554 F8A1888F */  lw         $t0, %gp_rel(D_006653E8)($gp)
-    /* 10C6D8 0020C558 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10C6D8 0020C558 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10C6DC 0020C55C 00000544 */  mfc1       $a1, $f0
     /* 10C6E0 0020C560 24100046 */  .word      0x46001024                    # cvt.w.s    $f0, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 10C6E4 0020C564 00000644 */  mfc1       $a2, $f0
@@ -187,10 +187,10 @@ glabel func_0020C310
     /* 10C734 0020C5B4 A809908F */  lw         $s0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 10C738 0020C5B8 B48F090C */  jal        FindPlayerVehicle__Fib
     /* 10C73C 0020C5BC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 10C740 0020C5C0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 10C740 0020C5C0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 10C744 0020C5C4 A80982AF */  sw         $v0, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 10C748 0020C5C8 06AB0046 */  mov.s      $f12, $f21
-    /* 10C74C 0020C5CC 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 10C74C 0020C5CC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 10C750 0020C5D0 46A30046 */  mov.s      $f13, $f20
     /* 10C754 0020C5D4 9C012526 */  addiu      $a1, $s1, 0x19C
     /* 10C758 0020C5D8 7800A627 */  addiu      $a2, $sp, 0x78

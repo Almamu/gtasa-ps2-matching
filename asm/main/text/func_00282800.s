@@ -89,7 +89,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182A9C 0028291C 07008430 */  andi       $a0, $a0, 0x7
     /* 182AA0 00282920 03008314 */  bne        $a0, $v1, .L00282930
     /* 182AA4 00282924 2D200002 */   daddu     $a0, $s0, $zero
-    /* 182AA8 00282928 D8D3060C */  jal        func_001B4F60
+    /* 182AA8 00282928 D8D3060C */  jal        TryToExplode__7CObjectFv
     /* 182AAC 0028292C 00000000 */   nop
   .L00282930:
     /* 182AB0 00282930 42000392 */  lbu        $v1, 0x42($s0)
@@ -197,10 +197,10 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182C28 00282AA8 1800398F */  lw         $t9, 0x18($t9)
     /* 182C2C 00282AAC 09F82003 */  jalr       $t9
     /* 182C30 00282AB0 2D280000 */   daddu     $a1, $zero, $zero
-    /* 182C34 00282AB4 F030090C */  jal        func_0024C3C0
+    /* 182C34 00282AB4 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 182C38 00282AB8 2D200002 */   daddu     $a0, $s0, $zero
     /* 182C3C 00282ABC 22000486 */  lh         $a0, 0x22($s0)
-    /* 182C40 00282AC0 1CC48397 */  lhu        $v1, %gp_rel(D_0066760C)($gp)
+    /* 182C40 00282AC0 1CC48397 */  lhu        $v1, %gp_rel(miFireHydrant)($gp)
     /* 182C44 00282AC4 18006414 */  bne        $v1, $a0, .L00282B28
     /* 182C48 00282AC8 00000000 */   nop
     /* 182C4C 00282ACC 3C010392 */  lbu        $v1, 0x13C($s0)
@@ -316,7 +316,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182DE0 00282C60 1800398F */  lw         $t9, 0x18($t9)
     /* 182DE4 00282C64 09F82003 */  jalr       $t9
     /* 182DE8 00282C68 2D280000 */   daddu     $a1, $zero, $zero
-    /* 182DEC 00282C6C F030090C */  jal        func_0024C3C0
+    /* 182DEC 00282C6C F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 182DF0 00282C70 2D200002 */   daddu     $a0, $s0, $zero
     /* 182DF4 00282C74 00000000 */  nop
   .L00282C78:
@@ -424,14 +424,14 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182F7C 00282DFC 0002A527 */  addiu      $a1, $sp, 0x200
     /* 182F80 00282E00 2D300000 */  daddu      $a2, $zero, $zero
     /* 182F84 00282E04 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 182F88 00282E08 2CB60F0C */  jal        func_003ED8B0
+    /* 182F88 00282E08 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 182F8C 00282E0C 68004424 */   addiu     $a0, $v0, 0x68
     /* 182F90 00282E10 1003A1C7 */  lwc1       $f1, 0x310($sp)
     /* 182F94 00282E14 1403A0C7 */  lwc1       $f0, 0x314($sp)
     /* 182F98 00282E18 D802A1E7 */  swc1       $f1, 0x2D8($sp)
     /* 182F9C 00282E1C DC02A0E7 */  swc1       $f0, 0x2DC($sp)
     /* 182FA0 00282E20 6804048E */  lw         $a0, 0x468($s0)
-    /* 182FA4 00282E24 1861060C */  jal        func_00198460
+    /* 182FA4 00282E24 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 182FA8 00282E28 D802A527 */   addiu     $a1, $sp, 0x2D8
     /* 182FAC 00282E2C 2D484000 */  daddu      $t1, $v0, $zero
     /* 182FB0 00282E30 6804048E */  lw         $a0, 0x468($s0)
@@ -445,7 +445,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182FD0 00282E50 02001746 */  mul.s      $f0, $f0, $f23
     /* 182FD4 00282E54 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 182FD8 00282E58 00000744 */  mfc1       $a3, $f0
-    /* 182FDC 00282E5C 90D9040C */  jal        func_00136640
+    /* 182FDC 00282E5C 90D9040C */  jal        GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTypesi
     /* 182FE0 00282E60 03000824 */   addiu     $t0, $zero, 0x3
     /* 182FE4 00282E64 0002A427 */  addiu      $a0, $sp, 0x200
     /* 182FE8 00282E68 DC9E0F0C */  jal        func_003E7B70
@@ -457,7 +457,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 182FFC 00282E7C FE1E0300 */  dsrl32     $v1, $v1, 27
     /* 183000 00282E80 03006214 */  bne        $v1, $v0, .L00282E90
     /* 183004 00282E84 2D200002 */   daddu     $a0, $s0, $zero
-    /* 183008 00282E88 7082070C */  jal        func_001E09C0
+    /* 183008 00282E88 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* 18300C 00282E8C 00000000 */   nop
   .L00282E90:
     /* 183010 00282E90 8944023C */  lui        $v0, (0x44898000 >> 16)
@@ -540,7 +540,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183140 00282FC0 00000000 */   nop
     /* 183144 00282FC4 1400058E */  lw         $a1, 0x14($s0)
     /* 183148 00282FC8 9802A427 */  addiu      $a0, $sp, 0x298
-    /* 18314C 00282FCC 3440040C */  jal        func_001100D0
+    /* 18314C 00282FCC 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 183150 00282FD0 9001A627 */   addiu     $a2, $sp, 0x190
     /* 183154 00282FD4 A801A2C7 */  lwc1       $f2, 0x1A8($sp)
     /* 183158 00282FD8 7802A627 */  addiu      $a2, $sp, 0x278
@@ -559,7 +559,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 18318C 0028300C 7C02A1E7 */  swc1       $f1, 0x27C($sp)
     /* 183190 00283010 7802A0E7 */  swc1       $f0, 0x278($sp)
     /* 183194 00283014 1400058E */  lw         $a1, 0x14($s0)
-    /* 183198 00283018 3440040C */  jal        func_001100D0
+    /* 183198 00283018 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 18319C 0028301C 8802A427 */   addiu     $a0, $sp, 0x288
     /* 1831A0 00283020 9002A2C7 */  lwc1       $f2, 0x290($sp)
     /* 1831A4 00283024 4CBE023C */  lui        $v0, (0xBE4CCCCD >> 16)
@@ -761,7 +761,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 18348C 0028330C 47080046 */  neg.s      $f1, $f1
     /* 183490 00283310 07000046 */  neg.s      $f0, $f0
     /* 183494 00283314 4402A1E7 */  swc1       $f1, 0x244($sp)
-    /* 183498 00283318 1861060C */  jal        func_00198460
+    /* 183498 00283318 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 18349C 0028331C 4002A0E7 */   swc1      $f0, 0x240($sp)
     /* 1834A0 00283320 2DA04000 */  daddu      $s4, $v0, $zero
     /* 1834A4 00283324 FC00028E */  lw         $v0, 0xFC($s0)
@@ -814,7 +814,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183558 002833D8 B404028E */  lw         $v0, 0x4B4($s0)
     /* 18355C 002833DC 2001A527 */  addiu      $a1, $sp, 0x120
     /* 183560 002833E0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 183564 002833E4 2CB60F0C */  jal        func_003ED8B0
+    /* 183564 002833E4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 183568 002833E8 68004424 */   addiu     $a0, $v0, 0x68
     /* 18356C 002833EC 2001A427 */  addiu      $a0, $sp, 0x120
     /* 183570 002833F0 C4890F0C */  jal        func_003E2710
@@ -950,7 +950,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183758 002835D8 B404028E */  lw         $v0, 0x4B4($s0)
     /* 18375C 002835DC B000A527 */  addiu      $a1, $sp, 0xB0
     /* 183760 002835E0 2D300000 */  daddu      $a2, $zero, $zero
-    /* 183764 002835E4 2CB60F0C */  jal        func_003ED8B0
+    /* 183764 002835E4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 183768 002835E8 68004424 */   addiu     $a0, $v0, 0x68
     /* 18376C 002835EC B000A427 */  addiu      $a0, $sp, 0xB0
     /* 183770 002835F0 C4890F0C */  jal        func_003E2710
@@ -1077,7 +1077,7 @@ glabel TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEnt
     /* 183940 002837C0 02000346 */  mul.s      $f0, $f0, $f3
     /* 183944 002837C4 1003A2E7 */  swc1       $f2, 0x310($sp)
     /* 183948 002837C8 1403A1E7 */  swc1       $f1, 0x314($sp)
-    /* 18394C 002837CC D031090C */  jal        func_0024C740
+    /* 18394C 002837CC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 183950 002837D0 1803A0E7 */   swc1      $f0, 0x318($sp)
     /* 183954 002837D4 00000000 */  nop
   .L002837D8:

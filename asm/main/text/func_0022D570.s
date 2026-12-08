@@ -17,10 +17,10 @@ glabel func_0022D570
     /* 12D700 0022D580 2D888000 */  daddu      $s1, $a0, $zero
     /* 12D704 0022D584 0C002012 */  beqz       $s1, .L0022D5B8
     /* 12D708 0022D588 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 12D70C 0022D58C 6600023C */  lui        $v0, %hi(D_0065C190)
+    /* 12D70C 0022D58C 6600023C */  lui        $v0, %hi(__vt__6CDummy)
     /* 12D710 0022D590 2D280000 */  daddu      $a1, $zero, $zero
-    /* 12D714 0022D594 90C14224 */  addiu      $v0, $v0, %lo(D_0065C190)
-    /* 12D718 0022D598 B0B6080C */  jal        func_0022DAC0
+    /* 12D714 0022D594 90C14224 */  addiu      $v0, $v0, %lo(__vt__6CDummy)
+    /* 12D718 0022D598 B0B6080C */  jal        __dt__7CEntityFv
     /* 12D71C 0022D59C 000022AE */   sw        $v0, 0x0($s1)
     /* 12D720 0022D5A0 3C141000 */  dsll32     $v0, $s0, 16
     /* 12D724 0022D5A4 3F140200 */  dsra32     $v0, $v0, 16

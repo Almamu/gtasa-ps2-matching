@@ -147,7 +147,7 @@ glabel func_001B2500
   .L001B26E8:
     /* B2868 001B26E8 1400458E */  lw         $a1, 0x14($s2)
     /* B286C 001B26EC 5000A427 */  addiu      $a0, $sp, 0x50
-    /* B2870 001B26F0 C440040C */  jal        func_00110310
+    /* B2870 001B26F0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* B2874 001B26F4 6000A627 */   addiu     $a2, $sp, 0x60
     /* B2878 001B26F8 5800A0C7 */  lwc1       $f0, 0x58($sp)
     /* B287C 001B26FC FF002832 */  andi       $t0, $s1, 0xFF
@@ -162,7 +162,7 @@ glabel func_001B2500
     /* B28A0 001B2720 24AC0E0C */  jal        RegisterRope__6CRopesFUiUi7CVectorbUcbP9CPhysicali
     /* B28A4 001B2724 5800A0E7 */   swc1      $f0, 0x58($sp)
   .L001B2728:
-    /* B28A8 001B2728 A8AD0B0C */  jal        func_002EB6A0
+    /* B28A8 001B2728 A8AD0B0C */  jal        IsModelIndexADoor__8CGaragesFi
     /* B28AC 001B272C 22004486 */   lh        $a0, 0x22($s2)
     /* B28B0 001B2730 03004010 */  beqz       $v0, .L001B2740
     /* B28B4 001B2734 2D204002 */   daddu     $a0, $s2, $zero

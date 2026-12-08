@@ -19,7 +19,7 @@ glabel func_002B0090
     /* 1B0228 002B00A8 77FA2390 */  lbu        $v1, %lo(D_006FFA77)($at)
     /* 1B022C 002B00AC 98006014 */  bnez       $v1, .L002B0310
     /* 1B0230 002B00B0 00000000 */   nop
-    /* 1B0234 002B00B4 3C05848F */  lw         $a0, %gp_rel(D_0066B72C)($gp)
+    /* 1B0234 002B00B4 3C05848F */  lw         $a0, %gp_rel(gbCineyCamProcessedOnFrame)($gp)
     /* 1B0238 002B00B8 4809838F */  lw         $v1, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* 1B023C 002B00BC 94008310 */  beq        $a0, $v1, .L002B0310
     /* 1B0240 002B00C0 8200103C */   lui       $s0, %hi(D_008250D0)

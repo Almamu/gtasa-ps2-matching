@@ -75,7 +75,7 @@ glabel func_003DB210
     /* 2DB484 003DB304 6800398F */  lw         $t9, 0x68($t9)
     /* 2DB488 003DB308 09F82003 */  jalr       $t9
     /* 2DB48C 003DB30C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2DB490 003DB310 E082060C */  jal        func_001A0B80
+    /* 2DB490 003DB310 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 2DB494 003DB314 6804648E */   lw        $a0, 0x468($s3)
     /* 2DB498 003DB318 8C0662C6 */  lwc1       $f2, 0x68C($s3)
     /* 2DB49C 003DB31C 6804708E */  lw         $s0, 0x468($s3)
@@ -227,7 +227,7 @@ glabel func_003DB210
     /* 2DB6C4 003DB544 02380046 */  mul.s      $f0, $f7, $f0
     /* 2DB6C8 003DB548 C800A2E7 */  swc1       $f2, 0xC8($sp)
     /* 2DB6CC 003DB54C C400A1E7 */  swc1       $f1, 0xC4($sp)
-    /* 2DB6D0 003DB550 D031090C */  jal        func_0024C740
+    /* 2DB6D0 003DB550 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2DB6D4 003DB554 C000A0E7 */   swc1      $f0, 0xC0($sp)
     /* 2DB6D8 003DB558 4F000010 */  b          .L003DB698
     /* 2DB6DC 003DB55C 00000000 */   nop
@@ -310,7 +310,7 @@ glabel func_003DB210
     /* 2DB800 003DB680 02180046 */  mul.s      $f0, $f3, $f0
     /* 2DB804 003DB684 A800A2E7 */  swc1       $f2, 0xA8($sp)
     /* 2DB808 003DB688 A400A1E7 */  swc1       $f1, 0xA4($sp)
-    /* 2DB80C 003DB68C D031090C */  jal        func_0024C740
+    /* 2DB80C 003DB68C D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2DB810 003DB690 A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* 2DB814 003DB694 00000000 */  nop
   .L003DB698:
@@ -419,7 +419,7 @@ glabel func_003DB210
     /* 2DB9A4 003DB824 02180046 */  mul.s      $f0, $f3, $f0
     /* 2DB9A8 003DB828 8800A2E7 */  swc1       $f2, 0x88($sp)
     /* 2DB9AC 003DB82C 8400A1E7 */  swc1       $f1, 0x84($sp)
-    /* 2DB9B0 003DB830 D031090C */  jal        func_0024C740
+    /* 2DB9B0 003DB830 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2DB9B4 003DB834 8000A0E7 */   swc1      $f0, 0x80($sp)
   .L003DB838:
     /* 2DB9B8 003DB838 68730F0C */  jal        func_003DCDA0
@@ -608,9 +608,9 @@ glabel func_003DB210
     /* 2DBC74 003DBAF4 A40761C6 */  lwc1       $f1, 0x7A4($s3)
     /* 2DBC78 003DBAF8 2D206002 */  daddu      $a0, $s3, $zero
     /* 2DBC7C 003DBAFC 00080046 */  add.s      $f0, $f1, $f0
-    /* 2DBC80 003DBB00 14B70C0C */  jal        func_0032DC50
+    /* 2DBC80 003DBB00 14B70C0C */  jal        PlayHornIfNecessary__5CBikeFv
     /* 2DBC84 003DBB04 A40760E6 */   swc1      $f0, 0x7A4($s3)
-    /* 2DBC88 003DBB08 D4920C0C */  jal        func_00324B50
+    /* 2DBC88 003DBB08 D4920C0C */  jal        ReduceHornCounter__11CAutomobileFv
     /* 2DBC8C 003DBB0C 2D206002 */   daddu     $a0, $s3, $zero
     /* 2DBC90 003DBB10 33046892 */  lbu        $t0, 0x433($s3)
     /* 2DBC94 003DBB14 01000730 */  andi       $a3, $zero, 0x1
@@ -637,7 +637,7 @@ glabel func_003DB210
     /* 2DBCE4 003DBB64 00000000 */   nop
     /* 2DBCE8 003DBB68 0446070C */  jal        func_001D1810
     /* 2DBCEC 003DBB6C 2D206002 */   daddu     $a0, $s3, $zero
-    /* 2DBCF0 003DBB70 14B70C0C */  jal        func_0032DC50
+    /* 2DBCF0 003DBB70 14B70C0C */  jal        PlayHornIfNecessary__5CBikeFv
     /* 2DBCF4 003DBB74 2D206002 */   daddu     $a0, $s3, $zero
     /* 2DBCF8 003DBB78 0000458E */  lw         $a1, 0x0($s2)
     /* 2DBCFC 003DBB7C 01000430 */  andi       $a0, $zero, 0x1
@@ -1067,7 +1067,7 @@ glabel func_003DB210
     /* 2DC328 003DC1A8 FE160200 */  dsrl32     $v0, $v0, 27
     /* 2DC32C 003DC1AC 06004014 */  bnez       $v0, .L003DC1C8
     /* 2DC330 003DC1B0 05000424 */   addiu     $a0, $zero, 0x5
-    /* 2DC334 003DC1B4 44630B0C */  jal        func_002D8D10
+    /* 2DC334 003DC1B4 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 2DC338 003DC1B8 00000000 */   nop
     /* 2DC33C 003DC1BC 0A000010 */  b          .L003DC1E8
     /* 2DC340 003DC1C0 02A50046 */   mul.s     $f20, $f20, $f0

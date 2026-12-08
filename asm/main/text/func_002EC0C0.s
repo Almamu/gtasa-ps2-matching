@@ -10,7 +10,7 @@
 nonmatching func_002EC0C0, 0x8
 
 glabel func_002EC0C0
-    /* 1EC240 002EC0C0 D8851508 */  j          func_00561760
+    /* 1EC240 002EC0C0 D8851508 */  j          DisablePedSpeechForScriptSpeech__23CAEPedSpeechAudioEntityFs
     /* 1EC244 002EC0C4 A4028424 */   addiu     $a0, $a0, 0x2A4
 endlabel func_002EC0C0
     /* 1EC248 002EC0C8 00000000 */  nop

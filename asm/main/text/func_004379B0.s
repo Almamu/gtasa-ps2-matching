@@ -27,7 +27,7 @@ glabel func_004379B0
     /* 337B60 004379E0 0C00828C */  lw         $v0, 0xC($a0)
     /* 337B64 004379E4 04004014 */  bnez       $v0, .L004379F8
     /* 337B68 004379E8 2D100000 */   daddu     $v0, $zero, $zero
-    /* 337B6C 004379EC A4DE100C */  jal        func_00437A90
+    /* 337B6C 004379EC A4DE100C */  jal        StartAnim__21CTaskSimpleCarShuffleFPC4CPed
     /* 337B70 004379F0 00000000 */   nop
     /* 337B74 004379F4 2D100000 */  daddu      $v0, $zero, $zero
   .L004379F8:

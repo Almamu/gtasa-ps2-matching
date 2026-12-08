@@ -83,7 +83,7 @@ glabel func_00118290
     /* 18518 00118398 1400038E */  lw         $v1, 0x14($s0)
     /* 1851C 0011839C 06006014 */  bnez       $v1, .L001183B8
     /* 18520 001183A0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 18524 001183A4 6080090C */  jal        func_00260180
+    /* 18524 001183A4 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 18528 001183A8 00000000 */   nop
     /* 1852C 001183AC 1400058E */  lw         $a1, 0x14($s0)
     /* 18530 001183B0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

@@ -247,17 +247,17 @@ glabel func_0059E590
     /* 49EA64 0059E8E4 2D200002 */  daddu      $a0, $s0, $zero
     /* 49EA68 0059E8E8 5C7A160C */  jal        func_0059E970
     /* 49EA6C 0059E8EC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 49EA70 0059E8F0 E4F7090C */  jal        func_0027DF90
+    /* 49EA70 0059E8F0 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 49EA74 0059E8F4 2D200002 */   daddu     $a0, $s0, $zero
     /* 49EA78 0059E8F8 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 49EA7C 0059E8FC C02A0C0C */  jal        func_0030AB00
+    /* 49EA7C 0059E8FC C02A0C0C */  jal        ClearSpaceForMissionEntity__11CTheScriptsFRC7CVectorP7CEntity
     /* 49EA80 0059E900 2D280002 */   daddu     $a1, $s0, $zero
     /* 49EA84 0059E904 E877160C */  jal        func_0059DFA0
     /* 49EA88 0059E908 2D200002 */   daddu     $a0, $s0, $zero
     /* 49EA8C 0059E90C 09000324 */  addiu      $v1, $zero, 0x9
     /* 49EA90 0059E910 05004314 */  bne        $v0, $v1, .L0059E928
     /* 49EA94 0059E914 2D200002 */   daddu     $a0, $s0, $zero
-    /* 49EA98 0059E918 28B70C0C */  jal        func_0032DCA0
+    /* 49EA98 0059E918 28B70C0C */  jal        PlaceOnRoadProperly__5CBikeFv
     /* 49EA9C 0059E91C 2D200002 */   daddu     $a0, $s0, $zero
     /* 49EAA0 0059E920 08000010 */  b          .L0059E944
     /* 49EAA4 0059E924 00000000 */   nop
@@ -267,7 +267,7 @@ glabel func_0059E590
     /* 49EAB0 0059E930 05000324 */  addiu      $v1, $zero, 0x5
     /* 49EAB4 0059E934 03004310 */  beq        $v0, $v1, .L0059E944
     /* 49EAB8 0059E938 2D200002 */   daddu     $a0, $s0, $zero
-    /* 49EABC 0059E93C 806A050C */  jal        func_0015AA00
+    /* 49EABC 0059E93C 806A050C */  jal        PlaceOnRoadProperly__11CAutomobileFv
     /* 49EAC0 0059E940 00000000 */   nop
   .L0059E944:
     /* 49EAC4 0059E944 2D100002 */  daddu      $v0, $s0, $zero

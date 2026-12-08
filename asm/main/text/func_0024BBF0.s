@@ -26,7 +26,7 @@ glabel func_0024BBF0
     /* 14BDA4 0024BC24 01004230 */  andi       $v0, $v0, 0x1
     /* 14BDA8 0024BC28 05004010 */  beqz       $v0, .L0024BC40
     /* 14BDAC 0024BC2C 2DA88000 */   daddu     $s5, $a0, $zero
-    /* 14BDB0 0024BC30 2CC6080C */  jal        func_002318B0
+    /* 14BDB0 0024BC30 2CC6080C */  jal        Add__7CEntityFv
     /* 14BDB4 0024BC34 00000000 */   nop
     /* 14BDB8 0024BC38 8B000010 */  b          .L0024BE68
     /* 14BDBC 0024BC3C 00000000 */   nop

@@ -400,7 +400,7 @@ glabel func_00499F50
     /* 39A69C 0049A51C 9800A0E7 */  swc1       $f0, 0x98($sp)
     /* 39A6A0 0049A520 5400028E */  lw         $v0, 0x54($s0)
     /* 39A6A4 0049A524 1400448C */  lw         $a0, 0x14($v0)
-    /* 39A6A8 0049A528 203C040C */  jal        func_0010F080
+    /* 39A6A8 0049A528 203C040C */  jal        SetRotateX__7CMatrixFf
     /* 39A6AC 0049A52C 06A30046 */   mov.s     $f12, $f20
     /* 39A6B0 0049A530 5400028E */  lw         $v0, 0x54($s0)
     /* 39A6B4 0049A534 1400448C */  lw         $a0, 0x14($v0)
@@ -428,7 +428,7 @@ glabel func_00499F50
     /* 39A70C 0049A58C 1400648C */  lw         $a0, 0x14($v1)
     /* 39A710 0049A590 05008010 */  beqz       $a0, .L0049A5A8
     /* 39A714 0049A594 10004524 */   addiu     $a1, $v0, 0x10
-    /* 39A718 0049A598 603B040C */  jal        func_0010ED80
+    /* 39A718 0049A598 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 39A71C 0049A59C 00000000 */   nop
     /* 39A720 0049A5A0 03000010 */  b          .L0049A5B0
     /* 39A724 0049A5A4 00000000 */   nop
@@ -440,7 +440,7 @@ glabel func_00499F50
     /* 39A734 0049A5B4 5400048E */   lw        $a0, 0x54($s0)
     /* 39A738 0049A5B8 5000028E */  lw         $v0, 0x50($s0)
     /* 39A73C 0049A5BC 1400448C */  lw         $a0, 0x14($v0)
-    /* 39A740 0049A5C0 203C040C */  jal        func_0010F080
+    /* 39A740 0049A5C0 203C040C */  jal        SetRotateX__7CMatrixFf
     /* 39A744 0049A5C4 06A30046 */   mov.s     $f12, $f20
     /* 39A748 0049A5C8 5000028E */  lw         $v0, 0x50($s0)
     /* 39A74C 0049A5CC 1400448C */  lw         $a0, 0x14($v0)
@@ -468,7 +468,7 @@ glabel func_00499F50
     /* 39A7A4 0049A624 1400648C */  lw         $a0, 0x14($v1)
     /* 39A7A8 0049A628 05008010 */  beqz       $a0, .L0049A640
     /* 39A7AC 0049A62C 10004524 */   addiu     $a1, $v0, 0x10
-    /* 39A7B0 0049A630 603B040C */  jal        func_0010ED80
+    /* 39A7B0 0049A630 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 39A7B4 0049A634 00000000 */   nop
     /* 39A7B8 0049A638 03000010 */  b          .L0049A648
     /* 39A7BC 0049A63C 00000000 */   nop

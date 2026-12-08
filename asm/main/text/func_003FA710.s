@@ -16,14 +16,14 @@ glabel func_003FA710
     /* 2FA89C 003FA71C 0000B07F */  sq         $s0, 0x0($sp)
     /* 2FA8A0 003FA720 2D888000 */  daddu      $s1, $a0, $zero
     /* 2FA8A4 003FA724 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 2FA8A8 003FA728 A4F20F0C */  jal        func_003FCA90
+    /* 2FA8A8 003FA728 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2FA8AC 003FA72C 18000424 */   addiu     $a0, $zero, 0x18
     /* 2FA8B0 003FA730 2D204000 */  daddu      $a0, $v0, $zero
     /* 2FA8B4 003FA734 06008010 */  beqz       $a0, .L003FA750
     /* 2FA8B8 003FA738 00000000 */   nop
     /* 2FA8BC 003FA73C 1000068E */  lw         $a2, 0x10($s0)
     /* 2FA8C0 003FA740 14000792 */  lbu        $a3, 0x14($s0)
-    /* 2FA8C4 003FA744 D092130C */  jal        func_004E4B40
+    /* 2FA8C4 003FA744 D092130C */  jal        __ct__23CTaskComplexSignalAtPedFP4CPediUc
     /* 2FA8C8 003FA748 0C00058E */   lw        $a1, 0xC($s0)
     /* 2FA8CC 003FA74C 2D204000 */  daddu      $a0, $v0, $zero
   .L003FA750:

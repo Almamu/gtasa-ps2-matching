@@ -23,7 +23,7 @@ glabel func_00410520
     /* 3106C8 00410548 80100200 */  sll        $v0, $v0, 2
     /* 3106CC 0041054C 2110A200 */  addu       $v0, $a1, $v0
     /* 3106D0 00410550 E005528C */  lw         $s2, 0x5E0($v0)
-    /* 3106D4 00410554 6868060C */  jal        func_0019A1A0
+    /* 3106D4 00410554 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 3106D8 00410558 2D200002 */   daddu     $a0, $s0, $zero
     /* 3106DC 0041055C 2D204002 */  daddu      $a0, $s2, $zero
     /* 3106E0 00410560 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -40,7 +40,7 @@ glabel func_00410520
     /* 310708 00410588 CC05048E */  lw         $a0, 0x5CC($s0)
     /* 31070C 0041058C 07008010 */  beqz       $a0, .L004105AC
     /* 310710 00410590 2D280002 */   daddu     $a1, $s0, $zero
-    /* 310714 00410594 78FB050C */  jal        func_0017EDE0
+    /* 310714 00410594 78FB050C */  jal        CanPedLeanOut__8CVehicleCFP4CPed
     /* 310718 00410598 00000000 */   nop
     /* 31071C 0041059C 03004014 */  bnez       $v0, .L004105AC
     /* 310720 004105A0 00000000 */   nop
@@ -85,7 +85,7 @@ glabel func_00410520
     /* 3107B0 00410630 80100200 */  sll        $v0, $v0, 2
     /* 3107B4 00410634 21100202 */  addu       $v0, $s0, $v0
     /* 3107B8 00410638 E005528C */  lw         $s2, 0x5E0($v0)
-    /* 3107BC 0041063C 6868060C */  jal        func_0019A1A0
+    /* 3107BC 0041063C 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 3107C0 00410640 2D200002 */   daddu     $a0, $s0, $zero
     /* 3107C4 00410644 2D204002 */  daddu      $a0, $s2, $zero
     /* 3107C8 00410648 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -380,7 +380,7 @@ glabel func_00410520
     /* 310BDC 00410A5C FEFF6330 */  andi       $v1, $v1, 0xFFFE
     /* 310BE0 00410A60 000043A4 */  sh         $v1, 0x0($v0)
     /* 310BE4 00410A64 7CCD8CC7 */  lwc1       $f12, %gp_rel(D_00667F6C)($gp)
-    /* 310BE8 00410A68 5C2A040C */  jal        func_0010A970
+    /* 310BE8 00410A68 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 310BEC 00410A6C 2C00248E */   lw        $a0, 0x2C($s1)
   .L00410A70:
     /* 310BF0 00410A70 2C00248E */  lw         $a0, 0x2C($s1)
@@ -432,7 +432,7 @@ glabel func_00410520
     /* 310CA0 00410B20 0B002292 */  lbu        $v0, 0xB($s1)
     /* 310CA4 00410B24 35004010 */  beqz       $v0, .L00410BFC
     /* 310CA8 00410B28 00000000 */   nop
-    /* 310CAC 00410B2C 5C2A040C */  jal        func_0010A970
+    /* 310CAC 00410B2C 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 310CB0 00410B30 7CCD8CC7 */   lwc1      $f12, %gp_rel(D_00667F6C)($gp)
     /* 310CB4 00410B34 2C00238E */  lw         $v1, 0x2C($s1)
     /* 310CB8 00410B38 2A006294 */  lhu        $v0, 0x2A($v1)
@@ -492,7 +492,7 @@ glabel func_00410520
   .L00410C00:
     /* 310D80 00410C00 0C00A214 */  bne        $a1, $v0, .L00410C34
     /* 310D84 00410C04 00000000 */   nop
-    /* 310D88 00410C08 5C2A040C */  jal        func_0010A970
+    /* 310D88 00410C08 5C2A040C */  jal        SetCurrentTime__21CAnimBlendAssociationFf
     /* 310D8C 00410C0C 7CCD8CC7 */   lwc1      $f12, %gp_rel(D_00667F6C)($gp)
     /* 310D90 00410C10 2C00258E */  lw         $a1, 0x2C($s1)
     /* 310D94 00410C14 01000324 */  addiu      $v1, $zero, 0x1
@@ -604,7 +604,7 @@ glabel func_00410520
     /* 310F20 00410DA0 04004128 */  slti       $at, $v0, 0x4
     /* 310F24 00410DA4 0E002010 */  beqz       $at, .L00410DE0
     /* 310F28 00410DA8 2D200002 */   daddu     $a0, $s0, $zero
-    /* 310F2C 00410DAC E082060C */  jal        func_001A0B80
+    /* 310F2C 00410DAC E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 310F30 00410DB0 160020A6 */   sh        $zero, 0x16($s1)
     /* 310F34 00410DB4 2D204000 */  daddu      $a0, $v0, $zero
     /* 310F38 00410DB8 1427090C */  jal        func_00249C50

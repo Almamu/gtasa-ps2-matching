@@ -29,7 +29,7 @@ glabel func_002FD4F0
     /* 1FD6B0 002FD530 3D044692 */  lbu        $a2, 0x43D($s2)
     /* 1FD6B4 002FD534 3E044792 */  lbu        $a3, 0x43E($s2)
     /* 1FD6B8 002FD538 3F044892 */  lbu        $t0, 0x43F($s2)
-    /* 1FD6BC 002FD53C B03D0A0C */  jal        func_0028F6C0
+    /* 1FD6BC 002FD53C B03D0A0C */  jal        SetVehicleColour__17CVehicleModelInfoFUcUcUcUc
     /* 1FD6C0 002FD540 3C044592 */   lbu       $a1, 0x43C($s2)
     /* 1FD6C4 002FD544 5C00A0AF */  sw         $zero, 0x5C($sp)
     /* 1FD6C8 002FD548 00008044 */  mtc1       $zero, $f0
@@ -144,7 +144,7 @@ glabel func_002FD4F0
     /* 1FD868 002FD6E8 A8CF050C */  jal        SetComponentAtomicAlpha__8CVehicleFP8RpAtomici
     /* 1FD86C 002FD6EC 00000000 */   nop
   .L002FD6F0:
-    /* 1FD870 002FD6F0 D8C4080C */  jal        func_00231360
+    /* 1FD870 002FD6F0 D8C4080C */  jal        Render__7CEntityFv
     /* 1FD874 002FD6F4 2D204002 */   daddu     $a0, $s2, $zero
     /* 1FD878 002FD6F8 4000BFDF */  ld         $ra, 0x40($sp)
     /* 1FD87C 002FD6FC 3000B37B */  lq         $s3, 0x30($sp)

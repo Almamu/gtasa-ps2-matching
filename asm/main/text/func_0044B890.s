@@ -15,7 +15,7 @@ glabel func_0044B890
     /* 34BA18 0044B898 1000B17F */  sq         $s1, 0x10($sp)
     /* 34BA1C 0044B89C 0000B07F */  sq         $s0, 0x0($sp)
     /* 34BA20 0044B8A0 2D808000 */  daddu      $s0, $a0, $zero
-    /* 34BA24 0044B8A4 A4F20F0C */  jal        func_003FCA90
+    /* 34BA24 0044B8A4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 34BA28 0044B8A8 24000424 */   addiu     $a0, $zero, 0x24
     /* 34BA2C 0044B8AC 1E004010 */  beqz       $v0, .L0044B928
     /* 34BA30 0044B8B0 2D884000 */   daddu     $s1, $v0, $zero
@@ -23,11 +23,11 @@ glabel func_0044B890
     /* 34BA38 0044B8B8 2D202002 */  daddu      $a0, $s1, $zero
     /* 34BA3C 0044B8BC 3000A0AF */  sw         $zero, 0x30($sp)
     /* 34BA40 0044B8C0 3400A0AF */  sw         $zero, 0x34($sp)
-    /* 34BA44 0044B8C4 D4F20F0C */  jal        func_003FCB50
+    /* 34BA44 0044B8C4 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 34BA48 0044B8C8 3800A0AF */   sw        $zero, 0x38($sp)
-    /* 34BA4C 0044B8CC 6600023C */  lui        $v0, %hi(D_00660CC0)
+    /* 34BA4C 0044B8CC 6600023C */  lui        $v0, %hi(__vt__31CTaskComplexEvasiveDiveAndGetUp)
     /* 34BA50 0044B8D0 3000A327 */  addiu      $v1, $sp, 0x30
-    /* 34BA54 0044B8D4 C00C4224 */  addiu      $v0, $v0, %lo(D_00660CC0)
+    /* 34BA54 0044B8D4 C00C4224 */  addiu      $v0, $v0, %lo(__vt__31CTaskComplexEvasiveDiveAndGetUp)
     /* 34BA58 0044B8D8 000022AE */  sw         $v0, 0x0($s1)
     /* 34BA5C 0044B8DC 0C0020AE */  sw         $zero, 0xC($s1)
     /* 34BA60 0044B8E0 01000224 */  addiu      $v0, $zero, 0x1

@@ -23,14 +23,14 @@ glabel func_004FF730
     /* 3FF8D8 004FF758 0000048E */  lw         $a0, 0x0($s0)
     /* 3FF8DC 004FF75C 04008010 */  beqz       $a0, .L004FF770
     /* 3FF8E0 004FF760 08001126 */   addiu     $s1, $s0, 0x8
-    /* 3FF8E4 004FF764 64D40C0C */  jal        func_00335190
+    /* 3FF8E4 004FF764 64D40C0C */  jal        RwMatrixDestroy
     /* 3FF8E8 004FF768 00000000 */   nop
     /* 3FF8EC 004FF76C 00000000 */  nop
   .L004FF770:
     /* 3FF8F0 004FF770 0400048E */  lw         $a0, 0x4($s0)
     /* 3FF8F4 004FF774 03008010 */  beqz       $a0, .L004FF784
     /* 3FF8F8 004FF778 000000AE */   sw        $zero, 0x0($s0)
-    /* 3FF8FC 004FF77C 64D40C0C */  jal        func_00335190
+    /* 3FF8FC 004FF77C 64D40C0C */  jal        RwMatrixDestroy
     /* 3FF900 004FF780 00000000 */   nop
   .L004FF784:
     /* 3FF904 004FF784 040000AE */  sw         $zero, 0x4($s0)

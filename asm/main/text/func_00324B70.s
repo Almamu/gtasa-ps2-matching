@@ -36,7 +36,7 @@ glabel func_00324B70
     /* 224D4C 00324BCC 430022A2 */   sb        $v0, 0x43($s1)
     /* 224D50 00324BD0 2D202002 */  daddu      $a0, $s1, $zero
     /* 224D54 00324BD4 C001A527 */  addiu      $a1, $sp, 0x1C0
-    /* 224D58 00324BD8 D031090C */  jal        func_0024C740
+    /* 224D58 00324BD8 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 224D5C 00324BDC D001A627 */   addiu     $a2, $sp, 0x1D0
     /* 224D60 00324BE0 440022C6 */  lwc1       $f2, 0x44($s1)
     /* 224D64 00324BE4 003F023C */  lui        $v0, (0x3F000000 >> 16)
@@ -265,7 +265,7 @@ glabel func_00324B70
     /* 2250B4 00324F34 4001A527 */  addiu      $a1, $sp, 0x140
     /* 2250B8 00324F38 2D300000 */  daddu      $a2, $zero, $zero
     /* 2250BC 00324F3C B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2250C0 00324F40 2CB60F0C */  jal        func_003ED8B0
+    /* 2250C0 00324F40 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 2250C4 00324F44 68004424 */   addiu     $a0, $v0, 0x68
     /* 2250C8 00324F48 4001A427 */  addiu      $a0, $sp, 0x140
     /* 2250CC 00324F4C C4890F0C */  jal        func_003E2710
@@ -294,7 +294,7 @@ glabel func_00324B70
     /* 225124 00324FA4 0001A527 */  addiu      $a1, $sp, 0x100
     /* 225128 00324FA8 2D300000 */  daddu      $a2, $zero, $zero
     /* 22512C 00324FAC B404428C */  lw         $v0, 0x4B4($v0)
-    /* 225130 00324FB0 2CB60F0C */  jal        func_003ED8B0
+    /* 225130 00324FB0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 225134 00324FB4 68004424 */   addiu     $a0, $v0, 0x68
     /* 225138 00324FB8 30042692 */  lbu        $a2, 0x430($s1)
     /* 22513C 00324FBC 01000230 */  andi       $v0, $zero, 0x1
@@ -428,7 +428,7 @@ glabel func_00324B70
     /* 22531C 0032519C 6C04428C */  lw         $v0, 0x46C($v0)
     /* 225320 003251A0 2D300000 */  daddu      $a2, $zero, $zero
     /* 225324 003251A4 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 225328 003251A8 2CB60F0C */  jal        func_003ED8B0
+    /* 225328 003251A8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 22532C 003251AC 68004424 */   addiu     $a0, $v0, 0x68
     /* 225330 003251B0 9000A427 */  addiu      $a0, $sp, 0x90
     /* 225334 003251B4 C4890F0C */  jal        func_003E2710
@@ -458,7 +458,7 @@ glabel func_00324B70
     /* 225390 00325210 2D300000 */  daddu      $a2, $zero, $zero
     /* 225394 00325214 6C04428C */  lw         $v0, 0x46C($v0)
     /* 225398 00325218 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 22539C 0032521C 2CB60F0C */  jal        func_003ED8B0
+    /* 22539C 0032521C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 2253A0 00325220 68004424 */   addiu     $a0, $v0, 0x68
     /* 2253A4 00325224 5000A427 */  addiu      $a0, $sp, 0x50
     /* 2253A8 00325228 DC9E0F0C */  jal        func_003E7B70

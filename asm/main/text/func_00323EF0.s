@@ -402,7 +402,7 @@ glabel func_00323EF0
     /* 224634 003244B4 6804448E */  lw         $a0, 0x468($s2)
     /* 224638 003244B8 1F008010 */  beqz       $a0, .L00324538
     /* 22463C 003244BC F6FF1024 */   addiu     $s0, $zero, -0xA
-    /* 224640 003244C0 1861060C */  jal        func_00198460
+    /* 224640 003244C0 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 224644 003244C4 1801A527 */   addiu     $a1, $sp, 0x118
     /* 224648 003244C8 3C4E0200 */  dsll32     $t1, $v0, 24
     /* 22464C 003244CC 2D804000 */  daddu      $s0, $v0, $zero
@@ -427,7 +427,7 @@ glabel func_00323EF0
     /* 224698 00324518 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 22469C 0032451C 2D300000 */  daddu      $a2, $zero, $zero
     /* 2246A0 00324520 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2246A4 00324524 2CB60F0C */  jal        func_003ED8B0
+    /* 2246A4 00324524 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 2246A8 00324528 68004424 */   addiu     $a0, $v0, 0x68
     /* 2246AC 0032452C B000A427 */  addiu      $a0, $sp, 0xB0
     /* 2246B0 00324530 DC9E0F0C */  jal        func_003E7B70
@@ -438,7 +438,7 @@ glabel func_00323EF0
     /* 2246C0 00324540 F6FF0224 */   addiu     $v0, $zero, -0xA
     /* 2246C4 00324544 04000216 */  bne        $s0, $v0, .L00324558
     /* 2246C8 00324548 1801A527 */   addiu     $a1, $sp, 0x118
-    /* 2246CC 0032454C 1861060C */  jal        func_00198460
+    /* 2246CC 0032454C 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 2246D0 00324550 00000000 */   nop
     /* 2246D4 00324554 2D804000 */  daddu      $s0, $v0, $zero
   .L00324558:
@@ -463,7 +463,7 @@ glabel func_00323EF0
     /* 224720 003245A0 7000A527 */  addiu      $a1, $sp, 0x70
     /* 224724 003245A4 2D300000 */  daddu      $a2, $zero, $zero
     /* 224728 003245A8 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 22472C 003245AC 2CB60F0C */  jal        func_003ED8B0
+    /* 22472C 003245AC 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 224730 003245B0 68004424 */   addiu     $a0, $v0, 0x68
     /* 224734 003245B4 7000A427 */  addiu      $a0, $sp, 0x70
     /* 224738 003245B8 DC9E0F0C */  jal        func_003E7B70

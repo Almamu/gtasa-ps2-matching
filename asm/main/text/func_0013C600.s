@@ -58,7 +58,7 @@ glabel func_0013C600
     /* 3C834 0013C6B4 2D480000 */  daddu      $t1, $zero, $zero
     /* 3C838 0013C6B8 2D500000 */  daddu      $t2, $zero, $zero
     /* 3C83C 0013C6BC 2D58A000 */  daddu      $t3, $a1, $zero
-    /* 3C840 0013C6C0 E0110A0C */  jal        func_00284780
+    /* 3C840 0013C6C0 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 3C844 0013C6C4 0800A0FF */   sd        $zero, 0x8($sp)
     /* 3C848 0013C6C8 11000012 */  beqz       $s0, .L0013C710
     /* 3C84C 0013C6CC 10270224 */   addiu     $v0, $zero, 0x2710
@@ -75,7 +75,7 @@ glabel func_0013C600
     /* 3C878 0013C6F8 2D580000 */  daddu      $t3, $zero, $zero
     /* 3C87C 0013C6FC 80100200 */  sll        $v0, $v0, 2
     /* 3C880 0013C700 21105D00 */  addu       $v0, $v0, $sp
-    /* 3C884 0013C704 E0110A0C */  jal        func_00284780
+    /* 3C884 0013C704 E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* 3C888 0013C708 A0004824 */   addiu     $t0, $v0, 0xA0
     /* 3C88C 0013C70C 10270224 */  addiu      $v0, $zero, 0x2710
   .L0013C710:

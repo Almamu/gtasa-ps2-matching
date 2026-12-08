@@ -180,7 +180,7 @@ glabel func_004040A0
     /* 30447C 004042FC 08004CC4 */  lwc1       $f12, 0x8($v0)
     /* 304480 00404300 0C00248E */  lw         $a0, 0xC($s1)
     /* 304484 00404304 5000A527 */  addiu      $a1, $sp, 0x50
-    /* 304488 00404308 4C18160C */  jal        func_00586130
+    /* 304488 00404308 4C18160C */  jal        ComputeEntityBoundingBoxPlanes__20CPedGeometryAnalyserFfR7CEntityP7CVectorPf
     /* 30448C 0040430C 4000A627 */   addiu     $a2, $sp, 0x40
     /* 304490 00404310 1400028E */  lw         $v0, 0x14($s0)
     /* 304494 00404314 02004010 */  beqz       $v0, .L00404320

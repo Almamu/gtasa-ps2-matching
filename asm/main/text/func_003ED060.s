@@ -27,7 +27,7 @@ glabel func_003ED060
     /* 2ED218 003ED098 00000000 */   nop
     /* 2ED21C 003ED09C 0C00258E */  lw         $a1, 0xC($s1)
     /* 2ED220 003ED0A0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2ED224 003ED0A4 24950F0C */  jal        func_003E5490
+    /* 2ED224 003ED0A4 24950F0C */  jal        __ct__16CEventGroupEventFP4CPedP6CEvent
     /* 2ED228 003ED0A8 2D304000 */   daddu     $a2, $v0, $zero
     /* 2ED22C 003ED0AC 2D804000 */  daddu      $s0, $v0, $zero
   .L003ED0B0:

@@ -28,7 +28,7 @@ glabel func_004810F0
     /* 3812A8 00481128 4F000010 */  b          .L00481268
     /* 3812AC 0048112C 44CE80C7 */   lwc1      $f0, %gp_rel(D_00668034)($gp)
   .L00481130:
-    /* 3812B0 00481130 DC7D090C */  jal        func_0025F770
+    /* 3812B0 00481130 DC7D090C */  jal        GetLightingTotal__9CPhysicalCFv
     /* 3812B4 00481134 2D200002 */   daddu     $a0, $s0, $zero
     /* 3812B8 00481138 44CE81C7 */  lwc1       $f1, %gp_rel(D_00668034)($gp)
     /* 3812BC 0048113C 36000146 */  c.le.s     $f0, $f1

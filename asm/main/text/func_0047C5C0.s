@@ -40,7 +40,7 @@ glabel func_0047C5C0
     /* 37C7AC 0047C62C 08004010 */  beqz       $v0, .L0047C650
     /* 37C7B0 0047C630 00000000 */   nop
     /* 37C7B4 0047C634 B404448E */  lw         $a0, 0x4B4($s2)
-    /* 37C7B8 0047C638 D80A120C */  jal        func_00482B60
+    /* 37C7B8 0047C638 D80A120C */  jal        Respects__16CPedIntelligenceCFRC4CPed
     /* 37C7BC 0047C63C 2D282002 */   daddu     $a1, $s1, $zero
     /* 37C7C0 0047C640 2B100200 */  sltu       $v0, $zero, $v0
     /* 37C7C4 0047C644 34000010 */  b          .L0047C718
@@ -66,7 +66,7 @@ glabel func_0047C5C0
     /* 37C810 0047C690 503A120C */  jal        GetLeader__19CPedGroupMembershipCFv
     /* 37C814 0047C694 08006426 */   addiu     $a0, $s3, 0x8
     /* 37C818 0047C698 2D200002 */  daddu      $a0, $s0, $zero
-    /* 37C81C 0047C69C D80A120C */  jal        func_00482B60
+    /* 37C81C 0047C69C D80A120C */  jal        Respects__16CPedIntelligenceCFRC4CPed
     /* 37C820 0047C6A0 2D284000 */   daddu     $a1, $v0, $zero
     /* 37C824 0047C6A4 2B100200 */  sltu       $v0, $zero, $v0
     /* 37C828 0047C6A8 1B000010 */  b          .L0047C718

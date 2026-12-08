@@ -43,7 +43,7 @@ glabel func_00506DE0
     /* 406FD4 00506E54 00000000 */   nop
   .L00506E58:
     /* 406FD8 00506E58 4400828E */  lw         $v0, 0x44($s4)
-    /* 406FDC 00506E5C E809848F */  lw         $a0, %gp_rel(D_0066BBD8)($gp)
+    /* 406FDC 00506E5C E809848F */  lw         $a0, %gp_rel(ms_pRemapTexture__17CVehicleModelInfo)($gp)
     /* 406FE0 00506E60 3C2A0200 */  dsll32     $a1, $v0, 8
     /* 406FE4 00506E64 0A008010 */  beqz       $a0, .L00506E90
     /* 406FE8 00506E68 3E2A0500 */   dsrl32    $a1, $a1, 8

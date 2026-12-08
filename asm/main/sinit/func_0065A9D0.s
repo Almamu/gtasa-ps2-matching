@@ -20,9 +20,9 @@ glabel func_0065A9D0
     /* 55AB6C 0065A9EC 30000724 */  addiu      $a3, $zero, 0x30
     /* 55AB70 0065A9F0 1859150C */  jal        __construct_array
     /* 55AB74 0065A9F4 20000824 */   addiu     $t0, $zero, 0x20
-    /* 55AB78 0065A9F8 8500043C */  lui        $a0, %hi(D_00857B70)
+    /* 55AB78 0065A9F8 8500043C */  lui        $a0, %hi(ms_ClimbColModel__16CTaskSimpleClimb)
     /* 55AB7C 0065A9FC 98AF040C */  jal        func_0012BE60
-    /* 55AB80 0065AA00 707B8424 */   addiu     $a0, $a0, %lo(D_00857B70)
+    /* 55AB80 0065AA00 707B8424 */   addiu     $a0, $a0, %lo(ms_ClimbColModel__16CTaskSimpleClimb)
     /* 55AB84 0065AA04 8500043C */  lui        $a0, %hi(D_00857BA0)
     /* 55AB88 0065AA08 98AF040C */  jal        func_0012BE60
     /* 55AB8C 0065AA0C A07B8424 */   addiu     $a0, $a0, %lo(D_00857BA0)

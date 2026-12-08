@@ -28,7 +28,7 @@ glabel func_0043B110
     /* 33B2C8 0043B148 01000224 */   addiu     $v0, $zero, 0x1
     /* 33B2CC 0043B14C 2D202002 */  daddu      $a0, $s1, $zero
     /* 33B2D0 0043B150 3C00A527 */  addiu      $a1, $sp, 0x3C
-    /* 33B2D4 0043B154 FCEC100C */  jal        func_0043B3F0
+    /* 33B2D4 0043B154 FCEC100C */  jal        ComputeAnimID__30CTaskSimpleCarSlowBeDraggedOutCFRiRi
     /* 33B2D8 0043B158 3800A627 */   addiu     $a2, $sp, 0x38
     /* 33B2DC 0043B15C 1000248E */  lw         $a0, 0x10($s1)
     /* 33B2E0 0043B160 803F023C */  lui        $v0, (0x3F800000 >> 16)

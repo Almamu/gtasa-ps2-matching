@@ -16,7 +16,7 @@ glabel func_0024BB70
     /* 14BCFC 0024BB7C 0000B07F */  sq         $s0, 0x0($sp)
     /* 14BD00 0024BB80 2D88A000 */  daddu      $s1, $a1, $zero
     /* 14BD04 0024BB84 2D808000 */  daddu      $s0, $a0, $zero
-    /* 14BD08 0024BB88 ECBC080C */  jal        func_0022F3B0
+    /* 14BD08 0024BB88 ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 14BD0C 0024BB8C 3000A427 */   addiu     $a0, $sp, 0x30
     /* 14BD10 0024BB90 22002486 */  lh         $a0, 0x22($s1)
     /* 14BD14 0024BB94 7B00033C */  lui        $v1, %hi(ms_modelInfoPtrs__10CModelInfo)

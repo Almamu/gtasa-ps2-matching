@@ -159,7 +159,7 @@ glabel func_001A5520
     /* A58B0 001A5730 36A80046 */  c.le.s     $f21, $f0
     /* A58B4 001A5734 07000145 */  bc1t       .L001A5754
     /* A58B8 001A5738 2D206002 */   daddu     $a0, $s3, $zero
-    /* A58BC 001A573C 4090060C */  jal        func_001A4100
+    /* A58BC 001A573C 4090060C */  jal        LOSBlockedBetweenPeds__FP7CEntityP7CEntity
     /* A58C0 001A5740 2D284002 */   daddu     $a1, $s2, $zero
     /* A58C4 001A5744 03004014 */  bnez       $v0, .L001A5754
     /* A58C8 001A5748 00000000 */   nop

@@ -14,7 +14,7 @@ glabel func_0045E2C0
     /* 35E444 0045E2C4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 35E448 0045E2C8 0000B07F */  sq         $s0, 0x0($sp)
     /* 35E44C 0045E2CC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 35E450 0045E2D0 A4F20F0C */  jal        func_003FCA90
+    /* 35E450 0045E2D0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 35E454 0045E2D4 38000424 */   addiu     $a0, $zero, 0x38
     /* 35E458 0045E2D8 09004010 */  beqz       $v0, .L0045E300
     /* 35E45C 0045E2DC 00000000 */   nop
@@ -23,7 +23,7 @@ glabel func_0045E2C0
     /* 35E468 0045E2E8 20000DC6 */  lwc1       $f13, 0x20($s0)
     /* 35E46C 0045E2EC 2800078E */  lw         $a3, 0x28($s0)
     /* 35E470 0045E2F0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 35E474 0045E2F4 4044110C */  jal        func_00451100
+    /* 35E474 0045E2F4 4044110C */  jal        __ct__39CTaskComplexGoToPointAndStandStillTimedFiRC7CVectorffi
     /* 35E478 0045E2F8 10000626 */   addiu     $a2, $s0, 0x10
     /* 35E47C 0045E2FC 00000000 */  nop
   .L0045E300:

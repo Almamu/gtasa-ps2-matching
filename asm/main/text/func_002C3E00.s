@@ -24,7 +24,7 @@ glabel LoadAllRequestedModels__10CStreamingFb
     /* 1C3FAC 002C3E2C 01000224 */  addiu      $v0, $zero, 0x1
     /* 1C3FB0 002C3E30 08100B0C */  jal        FlushChannels__10CStreamingFv
     /* 1C3FB4 002C3E34 900D82A3 */   sb        $v0, %gp_rel(D_0066BF80)($gp)
-    /* 1C3FB8 002C3E38 180D828F */  lw         $v0, %gp_rel(D_0066BF08)($gp)
+    /* 1C3FB8 002C3E38 180D828F */  lw         $v0, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
     /* 1C3FBC 002C3E3C 40900200 */  sll        $s2, $v0, 1
     /* 1C3FC0 002C3E40 0A00412A */  slti       $at, $s2, 0xA
     /* 1C3FC4 002C3E44 02002010 */  beqz       $at, .L002C3E50

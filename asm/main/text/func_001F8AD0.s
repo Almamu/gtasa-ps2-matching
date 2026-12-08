@@ -230,11 +230,11 @@ glabel func_001F8AD0
     /* F8F90 001F8E10 70078293 */  lbu        $v0, %gp_rel(D_0066B960)($gp)
     /* F8F94 001F8E14 14004014 */  bnez       $v0, .L001F8E68
     /* F8F98 001F8E18 6000043C */   lui       $a0, %hi(D_005F9298)
-    /* F8F9C 001F8E1C 2CCC080C */  jal        func_002330B0
+    /* F8F9C 001F8E1C 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* F8FA0 001F8E20 98928424 */   addiu     $a0, $a0, %lo(D_005F9298)
     /* F8FA4 001F8E24 6000043C */  lui        $a0, %hi(D_005F92A8)
     /* F8FA8 001F8E28 88A08527 */  addiu      $a1, $gp, %gp_rel(D_00665278)
-    /* F8FAC 001F8E2C 84CC080C */  jal        func_00233210
+    /* F8FAC 001F8E2C 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* F8FB0 001F8E30 A8928424 */   addiu     $a0, $a0, %lo(D_005F92A8)
     /* F8FB4 001F8E34 2D804000 */  daddu      $s0, $v0, $zero
     /* F8FB8 001F8E38 90A08527 */  addiu      $a1, $gp, %gp_rel(D_00665280)
@@ -246,11 +246,11 @@ glabel func_001F8AD0
     /* F8FD0 001F8E50 F020A524 */  addiu      $a1, $a1, %lo(ScriptSpace__11CTheScripts)
     /* F8FD4 001F8E54 94CC080C */  jal        func_00233250
     /* F8FD8 001F8E58 400D4634 */   ori       $a2, $v0, (0x30D40 & 0xFFFF)
-    /* F8FDC 001F8E5C DCCC080C */  jal        func_00233370
+    /* F8FDC 001F8E5C DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* F8FE0 001F8E60 2D200002 */   daddu     $a0, $s0, $zero
     /* F8FE4 001F8E64 00000000 */  nop
   .L001F8E68:
-    /* F8FE8 001F8E68 2CCC080C */  jal        func_002330B0
+    /* F8FE8 001F8E68 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* F8FEC 001F8E6C 98A08427 */   addiu     $a0, $gp, %gp_rel(D_00665288)
     /* F8FF0 001F8E70 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* F8FF4 001F8E74 01000224 */  addiu      $v0, $zero, 0x1

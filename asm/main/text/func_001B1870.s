@@ -463,7 +463,7 @@ glabel func_001B1870
     /* B20B0 001B1F30 2001A527 */   addiu     $a1, $sp, 0x120
     /* B20B4 001B1F34 2D204002 */  daddu      $a0, $s2, $zero
     /* B20B8 001B1F38 2001A527 */  addiu      $a1, $sp, 0x120
-    /* B20BC 001B1F3C D031090C */  jal        func_0024C740
+    /* B20BC 001B1F3C D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* B20C0 001B1F40 3001A627 */   addiu     $a2, $sp, 0x130
     /* B20C4 001B1F44 783F023C */  lui        $v0, (0x3F7851EC >> 16)
     /* B20C8 001B1F48 EC514234 */  ori        $v0, $v0, (0x3F7851EC & 0xFFFF)
@@ -587,7 +587,7 @@ glabel func_001B1870
     /* B2294 001B2114 02180046 */  mul.s      $f0, $f3, $f0
     /* B2298 001B2118 A800A2E7 */  swc1       $f2, 0xA8($sp)
     /* B229C 001B211C A400A1E7 */  swc1       $f1, 0xA4($sp)
-    /* B22A0 001B2120 D031090C */  jal        func_0024C740
+    /* B22A0 001B2120 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* B22A4 001B2124 A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* B22A8 001B2128 44004226 */  addiu      $v0, $s2, 0x44
     /* B22AC 001B212C 40098DC7 */  lwc1       $f13, %gp_rel(ms_fTimeStep__6CTimer)($gp)

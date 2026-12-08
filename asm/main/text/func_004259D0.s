@@ -14,13 +14,13 @@ glabel func_004259D0
     /* 325B54 004259D4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 325B58 004259D8 0000B07F */  sq         $s0, 0x0($sp)
     /* 325B5C 004259DC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 325B60 004259E0 A4F20F0C */  jal        func_003FCA90
+    /* 325B60 004259E0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 325B64 004259E4 28000424 */   addiu     $a0, $zero, 0x28
     /* 325B68 004259E8 05004010 */  beqz       $v0, .L00425A00
     /* 325B6C 004259EC 00000000 */   nop
     /* 325B70 004259F0 0800058E */  lw         $a1, 0x8($s0)
     /* 325B74 004259F4 0C00068E */  lw         $a2, 0xC($s0)
-    /* 325B78 004259F8 C066100C */  jal        func_00419B00
+    /* 325B78 004259F8 C066100C */  jal        __ct__19CTaskSimpleDieInCarF12AssocGroupId11AnimationId
     /* 325B7C 004259FC 2D204000 */   daddu     $a0, $v0, $zero
   .L00425A00:
     /* 325B80 00425A00 1000BFDF */  ld         $ra, 0x10($sp)

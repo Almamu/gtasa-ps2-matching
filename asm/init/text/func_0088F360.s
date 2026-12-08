@@ -15,7 +15,7 @@ glabel func_0088F360
     /* 19E8 0088F368 3000BFFF */  sd         $ra, 0x30($sp)
     /* 19EC 0088F36C 2000B27F */  sq         $s2, 0x20($sp)
     /* 19F0 0088F370 1000B17F */  sq         $s1, 0x10($sp)
-    /* 19F4 0088F374 90030C0C */  jal        func_00300E40
+    /* 19F4 0088F374 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* 19F8 0088F378 0000B07F */   sq        $s0, 0x0($sp)
     /* 19FC 0088F37C 2D804000 */  daddu      $s0, $v0, $zero
     /* 1A00 0088F380 8A00053C */  lui        $a1, %hi(D_008A2168)

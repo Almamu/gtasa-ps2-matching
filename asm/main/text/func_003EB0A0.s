@@ -48,7 +48,7 @@ glabel func_003EB0A0
     /* 2EB2A0 003EB120 30004624 */  addiu      $a2, $v0, 0x30
   .L003EB124:
     /* 2EB2A4 003EB124 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2EB2A8 003EB128 CC780F0C */  jal        func_003DE330
+    /* 2EB2A8 003EB128 CC780F0C */  jal        GetSoundLevel__6CEventCFPC7CEntityRC7CVector
     /* 2EB2AC 003EB12C 2D280000 */   daddu     $a1, $zero, $zero
     /* 2EB2B0 003EB130 06050046 */  mov.s      $f20, $f0
     /* 2EB2B4 003EB134 F041023C */  lui        $v0, (0x41F00000 >> 16)
@@ -122,7 +122,7 @@ glabel func_003EB0A0
     /* 2EB3BC 003EB23C 30004624 */  addiu      $a2, $v0, 0x30
   .L003EB240:
     /* 2EB3C0 003EB240 2D200002 */  daddu      $a0, $s0, $zero
-    /* 2EB3C4 003EB244 CC780F0C */  jal        func_003DE330
+    /* 2EB3C4 003EB244 CC780F0C */  jal        GetSoundLevel__6CEventCFPC7CEntityRC7CVector
     /* 2EB3C8 003EB248 2D280000 */   daddu     $a1, $zero, $zero
     /* 2EB3CC 003EB24C 41A00046 */  sub.s      $f1, $f20, $f0
     /* 2EB3D0 003EB250 4040023C */  lui        $v0, (0x40400000 >> 16)

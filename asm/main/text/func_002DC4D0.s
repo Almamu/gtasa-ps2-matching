@@ -185,7 +185,7 @@ glabel func_002DC4D0
     /* 1DC8E8 002DC768 3B000010 */  b          .L002DC858
     /* 1DC8EC 002DC76C 01000224 */   addiu     $v0, $zero, 0x1
   .L002DC770:
-    /* 1DC8F0 002DC770 58870A0C */  jal        func_002A1D60
+    /* 1DC8F0 002DC770 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 1DC8F4 002DC774 00000000 */   nop
     /* 1DC8F8 002DC778 35004010 */  beqz       $v0, .L002DC850
     /* 1DC8FC 002DC77C 00000000 */   nop

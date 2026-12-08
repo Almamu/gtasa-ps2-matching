@@ -30,7 +30,7 @@ glabel func_005756B0
     /* 475874 005756F4 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 475878 005756F8 05004514 */  bne        $v0, $a1, .L00575710
     /* 47587C 005756FC 6000A427 */   addiu     $a0, $sp, 0x60
-    /* 475880 00575700 A4A7150C */  jal        func_00569E90
+    /* 475880 00575700 A4A7150C */  jal        __dt__8CAESoundFv
     /* 475884 00575704 00000000 */   nop
     /* 475888 00575708 39000010 */  b          .L005757F0
     /* 47588C 0057570C 00000000 */   nop
@@ -46,7 +46,7 @@ glabel func_005756B0
     /* 4758AC 0057572C E4B4150C */  jal        UpdateTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorff
     /* 4758B0 00575730 46AB0046 */   mov.s     $f13, $f21
     /* 4758B4 00575734 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 4758B8 00575738 A4A7150C */  jal        func_00569E90
+    /* 4758B8 00575738 A4A7150C */  jal        __dt__8CAESoundFv
     /* 4758BC 0057573C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4758C0 00575740 2B000010 */  b          .L005757F0
     /* 4758C4 00575744 00000000 */   nop
@@ -54,7 +54,7 @@ glabel func_005756B0
     /* 4758C8 00575748 14020296 */  lhu        $v0, 0x214($s0)
     /* 4758CC 0057574C 04004010 */  beqz       $v0, .L00575760
     /* 4758D0 00575750 8C010426 */   addiu     $a0, $s0, 0x18C
-    /* 4758D4 00575754 2CB4150C */  jal        func_0056D0B0
+    /* 4758D4 00575754 2CB4150C */  jal        StopSoundAndForget__22CAETwinLoopSoundEntityFv
     /* 4758D8 00575758 00000000 */   nop
     /* 4758DC 0057575C 00000000 */  nop
   .L00575760:
@@ -62,7 +62,7 @@ glabel func_005756B0
     /* 4758E4 00575764 06002B16 */  bne        $s1, $t3, .L00575780
     /* 4758E8 00575768 520112A6 */   sh        $s2, 0x152($s0)
     /* 4758EC 0057576C 2D286001 */  daddu      $a1, $t3, $zero
-    /* 4758F0 00575770 A4A7150C */  jal        func_00569E90
+    /* 4758F0 00575770 A4A7150C */  jal        __dt__8CAESoundFv
     /* 4758F4 00575774 6000A427 */   addiu     $a0, $sp, 0x60
     /* 4758F8 00575778 1D000010 */  b          .L005757F0
     /* 4758FC 0057577C 00000000 */   nop
@@ -76,7 +76,7 @@ glabel func_005756B0
     /* 475918 00575798 0100C224 */  addiu      $v0, $a2, 0x1
     /* 47591C 0057579C 0000ABFF */  sd         $t3, 0x0($sp)
     /* 475920 005757A0 3C3C0200 */  dsll32     $a3, $v0, 16
-    /* 475924 005757A4 B8B3150C */  jal        func_0056CEE0
+    /* 475924 005757A4 B8B3150C */  jal        Initialise__22CAETwinLoopSoundEntityFsssP14CAEAudioEntityUsUsss
     /* 475928 005757A8 3F3C0700 */   dsra32    $a3, $a3, 16
     /* 47592C 005757AC 0400038E */  lw         $v1, 0x4($s0)
     /* 475930 005757B0 1400628C */  lw         $v0, 0x14($v1)
@@ -90,10 +90,10 @@ glabel func_005756B0
     /* 47594C 005757CC 8C010426 */  addiu      $a0, $s0, 0x18C
     /* 475950 005757D0 06A30046 */  mov.s      $f12, $f20
     /* 475954 005757D4 2D300000 */  daddu      $a2, $zero, $zero
-    /* 475958 005757D8 58B4150C */  jal        func_0056D160
+    /* 475958 005757D8 58B4150C */  jal        PlayTwinLoopSound__22CAETwinLoopSoundEntityF7CVectorffffUs
     /* 47595C 005757DC 46AB0046 */   mov.s     $f13, $f21
     /* 475960 005757E0 6000A427 */  addiu      $a0, $sp, 0x60
-    /* 475964 005757E4 A4A7150C */  jal        func_00569E90
+    /* 475964 005757E4 A4A7150C */  jal        __dt__8CAESoundFv
     /* 475968 005757E8 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 47596C 005757EC 00000000 */  nop
   .L005757F0:

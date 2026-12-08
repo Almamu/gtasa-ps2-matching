@@ -20,7 +20,7 @@ glabel func_005235D0
     /* 42376C 005235EC 1A002392 */  lbu        $v1, 0x1A($s1)
     /* 423770 005235F0 19006014 */  bnez       $v1, .L00523658
     /* 423774 005235F4 06002426 */   addiu     $a0, $s1, 0x6
-    /* 423778 005235F8 84CC080C */  jal        func_00233210
+    /* 423778 005235F8 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 42377C 005235FC 08D68527 */   addiu     $a1, $gp, %gp_rel(D_006687F8)
     /* 423780 00523600 2D804000 */  daddu      $s0, $v0, $zero
     /* 423784 00523604 2A181000 */  slt        $v1, $zero, $s0
@@ -42,7 +42,7 @@ glabel func_005235D0
     /* 4237C4 00523644 2D200002 */  daddu      $a0, $s0, $zero
     /* 4237C8 00523648 94CC080C */  jal        func_00233250
     /* 4237CC 0052364C DC780624 */   addiu     $a2, $zero, 0x78DC
-    /* 4237D0 00523650 DCCC080C */  jal        func_00233370
+    /* 4237D0 00523650 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 4237D4 00523654 2D200002 */   daddu     $a0, $s0, $zero
   .L00523658:
     /* 4237D8 00523658 2000BFDF */  ld         $ra, 0x20($sp)

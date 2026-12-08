@@ -62,7 +62,7 @@ glabel func_00268AB0
     /* 168CEC 00268B6C 21104300 */  addu       $v0, $v0, $v1
     /* 168CF0 00268B70 0000458C */  lw         $a1, 0x0($v0)
     /* 168CF4 00268B74 ECFE070C */  jal        func_001FFBB0
-    /* 168CF8 00268B78 2808848F */   lw        $a0, %gp_rel(D_0066BA18)($gp)
+    /* 168CF8 00268B78 2808848F */   lw        $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* 168CFC 00268B7C 2D984000 */  daddu      $s3, $v0, $zero
     /* 168D00 00268B80 07006012 */  beqz       $s3, .L00268BA0
     /* 168D04 00268B84 00000000 */   nop

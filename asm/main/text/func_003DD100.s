@@ -57,7 +57,7 @@ glabel func_003DD100
     /* 2DD324 003DD1A4 FE160200 */  dsrl32     $v0, $v0, 27
     /* 2DD328 003DD1A8 05004014 */  bnez       $v0, .L003DD1C0
     /* 2DD32C 003DD1AC 00050146 */   add.s     $f20, $f0, $f1
-    /* 2DD330 003DD1B0 44630B0C */  jal        func_002D8D10
+    /* 2DD330 003DD1B0 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 2DD334 003DD1B4 06000424 */   addiu     $a0, $zero, 0x6
     /* 2DD338 003DD1B8 02A50046 */  mul.s      $f20, $f20, $f0
     /* 2DD33C 003DD1BC 00000000 */  nop
@@ -108,7 +108,7 @@ glabel func_003DD100
     /* 2DD3E8 003DD268 02180046 */  mul.s      $f0, $f3, $f0
     /* 2DD3EC 003DD26C 3800A2E7 */  swc1       $f2, 0x38($sp)
     /* 2DD3F0 003DD270 3400A1E7 */  swc1       $f1, 0x34($sp)
-    /* 2DD3F4 003DD274 D031090C */  jal        func_0024C740
+    /* 2DD3F4 003DD274 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2DD3F8 003DD278 3000A0E7 */   swc1      $f0, 0x30($sp)
     /* 2DD3FC 003DD27C 00000000 */  nop
   .L003DD280:

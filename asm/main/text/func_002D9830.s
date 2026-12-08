@@ -305,7 +305,7 @@ glabel GenerateNewOne__8CPickupsF7CVectorUiUcUiUibPc
     /* 1D9DDC 002D9C5C 0000048E */  lw         $a0, 0x0($s0)
     /* 1D9DE0 002D9C60 03008010 */  beqz       $a0, .L002D9C70
     /* 1D9DE4 002D9C64 00000000 */   nop
-    /* 1D9DE8 002D9C68 E4F7090C */  jal        func_0027DF90
+    /* 1D9DE8 002D9C68 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 1D9DEC 002D9C6C 00000000 */   nop
   .L002D9C70:
     /* 1D9DF0 002D9C70 D07F0B0C */  jal        func_002DFF40

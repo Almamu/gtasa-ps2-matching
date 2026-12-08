@@ -11,7 +11,7 @@ nonmatching func_0042DE70, 0xC
 
 glabel func_0042DE70
     /* 32DFF0 0042DE70 2D20A000 */  daddu      $a0, $a1, $zero
-    /* 32DFF4 0042DE74 F87D0608 */  j          func_0019F7E0
+    /* 32DFF4 0042DE74 F87D0608 */  j          SetPedState__4CPedF9ePedState
     /* 32DFF8 0042DE78 2D280000 */   daddu     $a1, $zero, $zero
 endlabel func_0042DE70
     /* 32DFFC 0042DE7C 00000000 */  nop

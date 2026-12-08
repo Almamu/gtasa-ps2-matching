@@ -53,7 +53,7 @@ glabel func_0059FE30
     /* 4A004C 0059FECC 2D200002 */  daddu      $a0, $s0, $zero
     /* 4A0050 0059FED0 607A160C */  jal        func_0059E980
     /* 4A0054 0059FED4 04000524 */   addiu     $a1, $zero, 0x4
-    /* 4A0058 0059FED8 E4F7090C */  jal        func_0027DF90
+    /* 4A0058 0059FED8 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 4A005C 0059FEDC 2D200002 */   daddu     $a0, $s0, $zero
     /* 4A0060 0059FEE0 0000198E */  lw         $t9, 0x0($s0)
     /* 4A0064 0059FEE4 2D282002 */  daddu      $a1, $s1, $zero

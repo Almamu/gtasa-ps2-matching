@@ -17,7 +17,7 @@ glabel func_0014EE60
     /* 4EFF0 0014EE70 2D888000 */  daddu      $s1, $a0, $zero
     /* 4EFF4 0014EE74 2D80A000 */  daddu      $s0, $a1, $zero
     /* 4EFF8 0014EE78 1400258E */  lw         $a1, 0x14($s1)
-    /* 4EFFC 0014EE7C D03A040C */  jal        func_0010EB40
+    /* 4EFFC 0014EE7C D03A040C */  jal        __ct__7CMatrixFRC7CMatrix
     /* 4F000 0014EE80 3000A427 */   addiu     $a0, $sp, 0x30
     /* 4F004 0014EE84 1C002592 */  lbu        $a1, 0x1C($s1)
     /* 4F008 0014EE88 01000230 */  andi       $v0, $zero, 0x1
@@ -56,7 +56,7 @@ glabel func_0014EE60
     /* 4F08C 0014EF0C 2D800000 */   daddu     $s0, $zero, $zero
   .L0014EF10:
     /* 4F090 0014EF10 1400248E */  lw         $a0, 0x14($s1)
-    /* 4F094 0014EF14 7C3B040C */  jal        func_0010EDF0
+    /* 4F094 0014EF14 7C3B040C */  jal        __as__7CMatrixFRC7CMatrix
     /* 4F098 0014EF18 3000A527 */   addiu     $a1, $sp, 0x30
     /* 4F09C 0014EF1C 0C33090C */  jal        func_0024CC30
     /* 4F0A0 0014EF20 2D202002 */   daddu     $a0, $s1, $zero

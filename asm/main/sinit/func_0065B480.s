@@ -11,16 +11,16 @@ nonmatching func_0065B480, 0x80
 
 glabel func_0065B480
     /* 55B600 0065B480 8900013C */  lui        $at, %hi(D_0088D6B0)
-    /* 55B604 0065B484 6600043C */  lui        $a0, %hi(D_00663020)
+    /* 55B604 0065B484 6600043C */  lui        $a0, %hi(__vt__22CAETwinLoopSoundEntity)
     /* 55B608 0065B488 B0D620AC */  sw         $zero, %lo(D_0088D6B0)($at)
-    /* 55B60C 0065B48C 20308424 */  addiu      $a0, $a0, %lo(D_00663020)
+    /* 55B60C 0065B48C 20308424 */  addiu      $a0, $a0, %lo(__vt__22CAETwinLoopSoundEntity)
     /* 55B610 0065B490 8900013C */  lui        $at, %hi(D_0088D728)
     /* 55B614 0065B494 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 55B618 0065B498 28D720A4 */  sh         $zero, %lo(D_0088D728)($at)
-    /* 55B61C 0065B49C 8900013C */  lui        $at, %hi(D_0088D6A0)
-    /* 55B620 0065B4A0 A0D624AC */  sw         $a0, %lo(D_0088D6A0)($at)
-    /* 55B624 0065B4A4 8900013C */  lui        $at, %hi(D_0088D750)
-    /* 55B628 0065B4A8 50D724AC */  sw         $a0, %lo(D_0088D750)($at)
+    /* 55B61C 0065B49C 8900013C */  lui        $at, %hi(m_sRainSoundL__21CAEWeatherAudioEntity)
+    /* 55B620 0065B4A0 A0D624AC */  sw         $a0, %lo(m_sRainSoundL__21CAEWeatherAudioEntity)($at)
+    /* 55B624 0065B4A4 8900013C */  lui        $at, %hi(m_sRainSoundR__21CAEWeatherAudioEntity)
+    /* 55B628 0065B4A8 50D724AC */  sw         $a0, %lo(m_sRainSoundR__21CAEWeatherAudioEntity)($at)
     /* 55B62C 0065B4AC 8900013C */  lui        $at, %hi(D_0088D740)
     /* 55B630 0065B4B0 40D720AC */  sw         $zero, %lo(D_0088D740)($at)
     /* 55B634 0065B4B4 8900013C */  lui        $at, %hi(D_0088D744)

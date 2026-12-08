@@ -27,7 +27,7 @@ glabel func_001778B0
     /* 77A68 001778E8 03004012 */  beqz       $s2, .L001778F8
     /* 77A6C 001778EC 0000B07F */   sq        $s0, 0x0($sp)
     /* 77A70 001778F0 01000224 */  addiu      $v0, $zero, 0x1
-    /* 77A74 001778F4 F41282A3 */  sb         $v0, %gp_rel(D_0066C4E4)($gp)
+    /* 77A74 001778F4 F41282A3 */  sb         $v0, %gp_rel(m_bCreateDamagedVersion__22CDamageAtomicModelInfo)($gp)
   .L001778F8:
     /* 77A78 001778F8 0000998E */  lw         $t9, 0x0($s4)
     /* 77A7C 001778FC 3000398F */  lw         $t9, 0x30($t9)
@@ -51,19 +51,19 @@ glabel func_001778B0
     /* 77AC4 00177944 4AE50D0C */  jal        RpClumpAddAtomic
     /* 77AC8 00177948 2D282002 */   daddu     $a1, $s1, $zero
     /* 77ACC 0017794C 2D20E002 */  daddu      $a0, $s7, $zero
-    /* 77AD0 00177950 E4FD0C0C */  jal        func_0033F790
+    /* 77AD0 00177950 E4FD0C0C */  jal        RwFrameAddChild
     /* 77AD4 00177954 2D28A002 */   daddu     $a1, $s5, $zero
     /* 77AD8 00177958 34410A0C */  jal        AddRef__14CBaseModelInfoFv
     /* 77ADC 0017795C 2D208002 */   daddu     $a0, $s4, $zero
     /* 77AE0 00177960 06004016 */  bnez       $s2, .L0017797C
     /* 77AE4 00177964 2D202002 */   daddu     $a0, $s1, $zero
     /* 77AE8 00177968 2D202002 */  daddu      $a0, $s1, $zero
-    /* 77AEC 0017796C D8420A0C */  jal        func_00290B60
+    /* 77AEC 0017796C D8420A0C */  jal        SetAtomicId__18CVisibilityPluginsFP8RpAtomici
     /* 77AF0 00177970 01000524 */   addiu     $a1, $zero, 0x1
     /* 77AF4 00177974 04000010 */  b          .L00177988
     /* 77AF8 00177978 2D202002 */   daddu     $a0, $s1, $zero
   .L0017797C:
-    /* 77AFC 0017797C D8420A0C */  jal        func_00290B60
+    /* 77AFC 0017797C D8420A0C */  jal        SetAtomicId__18CVisibilityPluginsFP8RpAtomici
     /* 77B00 00177980 02000524 */   addiu     $a1, $zero, 0x2
     /* 77B04 00177984 2D202002 */  daddu      $a0, $s1, $zero
   .L00177988:
@@ -73,18 +73,18 @@ glabel func_001778B0
     /* 77B14 00177994 DC420A0C */  jal        SetAtomicFlag__18CVisibilityPluginsFP8RpAtomicUs
     /* 77B18 00177998 00040524 */   addiu     $a1, $zero, 0x400
     /* 77B1C 0017799C 9F00A0A3 */  sb         $zero, 0x9F($sp)
-    /* 77B20 001779A0 2900053C */  lui        $a1, %hi(func_0028D920)
+    /* 77B20 001779A0 2900053C */  lui        $a1, %hi(HasAlphaMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
     /* 77B24 001779A4 1800248E */  lw         $a0, 0x18($s1)
-    /* 77B28 001779A8 20D9A524 */  addiu      $a1, $a1, %lo(func_0028D920)
+    /* 77B28 001779A8 20D9A524 */  addiu      $a1, $a1, %lo(HasAlphaMaterialCB__17CVehicleModelInfoFP10RpMaterialPv)
     /* 77B2C 001779AC FEF10D0C */  jal        RpGeometryForAllMaterials
     /* 77B30 001779B0 9F00A627 */   addiu     $a2, $sp, 0x9F
     /* 77B34 001779B4 9F00A293 */  lbu        $v0, 0x9F($sp)
     /* 77B38 001779B8 0A004010 */  beqz       $v0, .L001779E4
-    /* 77B3C 001779BC 2900053C */   lui       $a1, %hi(func_00291090)
-    /* 77B40 001779C0 2900053C */  lui        $a1, %hi(func_002911E0)
+    /* 77B3C 001779BC 2900053C */   lui       $a1, %hi(RenderVehicleHiDetailCB__18CVisibilityPluginsFP8RpAtomic)
+    /* 77B40 001779C0 2900053C */  lui        $a1, %hi(RenderVehicleHiDetailAlphaCB__18CVisibilityPluginsFP8RpAtomic)
     /* 77B44 001779C4 2D202002 */  daddu      $a0, $s1, $zero
     /* 77B48 001779C8 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
-    /* 77B4C 001779CC E011A524 */   addiu     $a1, $a1, %lo(func_002911E0)
+    /* 77B4C 001779CC E011A524 */   addiu     $a1, $a1, %lo(RenderVehicleHiDetailAlphaCB__18CVisibilityPluginsFP8RpAtomic)
     /* 77B50 001779D0 2D202002 */  daddu      $a0, $s1, $zero
     /* 77B54 001779D4 DC420A0C */  jal        SetAtomicFlag__18CVisibilityPluginsFP8RpAtomicUs
     /* 77B58 001779D8 40000524 */   addiu     $a1, $zero, 0x40
@@ -93,12 +93,12 @@ glabel func_001778B0
   .L001779E4:
     /* 77B64 001779E4 2D202002 */  daddu      $a0, $s1, $zero
     /* 77B68 001779E8 90470A0C */  jal        SetAtomicRenderCallback__18CVisibilityPluginsFP8RpAtomicPFP8RpAtomic_P8RpAtomic
-    /* 77B6C 001779EC 9010A524 */   addiu     $a1, $a1, %lo(func_00291090)
+    /* 77B6C 001779EC 9010A524 */   addiu     $a1, $a1, %lo(RenderVehicleHiDetailCB__18CVisibilityPluginsFP8RpAtomic)
     /* 77B70 001779F0 2D202002 */  daddu      $a0, $s1, $zero
   .L001779F4:
-    /* 77B74 001779F4 E83E0A0C */  jal        func_0028FBA0
+    /* 77B74 001779F4 E83E0A0C */  jal        SetRenderPipelinesCB__17CVehicleModelInfoFP8RpAtomicPv
     /* 77B78 001779F8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 77B7C 001779FC F41280A3 */  sb         $zero, %gp_rel(D_0066C4E4)($gp)
+    /* 77B7C 001779FC F41280A3 */  sb         $zero, %gp_rel(m_bCreateDamagedVersion__22CDamageAtomicModelInfo)($gp)
     /* 77B80 00177A00 2D102002 */  daddu      $v0, $s1, $zero
     /* 77B84 00177A04 8000BFDF */  ld         $ra, 0x80($sp)
     /* 77B88 00177A08 7000B77B */  lq         $s7, 0x70($sp)

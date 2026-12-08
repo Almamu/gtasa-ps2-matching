@@ -31,7 +31,7 @@ glabel func_004DD2E0
     /* 3DD4A4 004DD324 80180300 */  sll        $v1, $v1, 2
     /* 3DD4A8 004DD328 21804300 */  addu       $s0, $v0, $v1
   .L004DD32C:
-    /* 3DD4AC 004DD32C 4C060B0C */  jal        func_002C1930
+    /* 3DD4AC 004DD32C 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 3DD4B0 004DD330 014A8424 */   addiu     $a0, $a0, 0x4A01
     /* 3DD4B4 004DD334 01000324 */  addiu      $v1, $zero, 0x1
     /* 3DD4B8 004DD338 2F0003A2 */  sb         $v1, 0x2F($s0)

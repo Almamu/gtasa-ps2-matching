@@ -20,9 +20,9 @@ glabel func_003F7490
     /* 2F762C 003F74AC 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 2F7630 003F74B0 08000524 */  addiu      $a1, $zero, 0x8
     /* 2F7634 003F74B4 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
-    /* 2F7638 003F74B8 4410120C */  jal        func_00484110
+    /* 2F7638 003F74B8 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 2F763C 003F74BC 2D300002 */   daddu     $a2, $s0, $zero
-    /* 2F7640 003F74C0 A4F20F0C */  jal        func_003FCA90
+    /* 2F7640 003F74C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F7644 003F74C4 20000424 */   addiu     $a0, $zero, 0x20
     /* 2F7648 003F74C8 07004010 */  beqz       $v0, .L003F74E8
     /* 2F764C 003F74CC 0041033C */   lui       $v1, (0x41000000 >> 16)

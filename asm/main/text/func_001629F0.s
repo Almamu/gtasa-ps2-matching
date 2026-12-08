@@ -82,7 +82,7 @@ glabel func_001629F0
     /* 62C74 00162AF4 00000000 */   nop
     /* 62C78 00162AF8 6F00A593 */  lbu        $a1, 0x6F($sp)
     /* 62C7C 00162AFC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 62C80 00162B00 8420050C */  jal        func_00148210
+    /* 62C80 00162B00 8420050C */  jal        SetDoorDamage__11CAutomobileF6eDoorsb
     /* 62C84 00162B04 2D300000 */   daddu     $a2, $zero, $zero
     /* 62C88 00162B08 55000010 */  b          .L00162C60
     /* 62C8C 00162B0C 00000000 */   nop
@@ -167,7 +167,7 @@ glabel func_001629F0
     /* 62DB0 00162C30 00000000 */   nop
     /* 62DB4 00162C34 6F00A593 */  lbu        $a1, 0x6F($sp)
     /* 62DB8 00162C38 2D204002 */  daddu      $a0, $s2, $zero
-    /* 62DBC 00162C3C 881F050C */  jal        func_00147E20
+    /* 62DBC 00162C3C 881F050C */  jal        SetBumperDamage__11CAutomobileF7ePanelsb
     /* 62DC0 00162C40 2D300000 */   daddu     $a2, $zero, $zero
     /* 62DC4 00162C44 06000010 */  b          .L00162C60
     /* 62DC8 00162C48 00000000 */   nop
@@ -175,7 +175,7 @@ glabel func_001629F0
   .L00162C50:
     /* 62DD0 00162C50 6F00A593 */  lbu        $a1, 0x6F($sp)
     /* 62DD4 00162C54 2D204002 */  daddu      $a0, $s2, $zero
-    /* 62DD8 00162C58 F81F050C */  jal        func_00147FE0
+    /* 62DD8 00162C58 F81F050C */  jal        SetPanelDamage__11CAutomobileF7ePanelsb
     /* 62DDC 00162C5C 2D300000 */   daddu     $a2, $zero, $zero
   .L00162C60:
     /* 62DE0 00162C60 03000010 */  b          .L00162C70

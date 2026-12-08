@@ -43,9 +43,9 @@ glabel func_00156A10
   .L00156A88:
     /* 56C08 00156A88 32040492 */  lbu        $a0, 0x432($s0)
     /* 56C0C 00156A8C FEFF0224 */  addiu      $v0, $zero, -0x2
-    /* 56C10 00156A90 2900053C */  lui        $a1, %hi(func_0028D8D0)
+    /* 56C10 00156A90 2900053C */  lui        $a1, %hi(HideAllComponentsAtomicCB__17CVehicleModelInfoFP8RpAtomicPv)
     /* 56C14 00156A94 01000330 */  andi       $v1, $zero, 0x1
-    /* 56C18 00156A98 D0D8A524 */  addiu      $a1, $a1, %lo(func_0028D8D0)
+    /* 56C18 00156A98 D0D8A524 */  addiu      $a1, $a1, %lo(HideAllComponentsAtomicCB__17CVehicleModelInfoFP8RpAtomicPv)
     /* 56C1C 00156A9C 24108200 */  and        $v0, $a0, $v0
     /* 56C20 00156AA0 25104300 */  or         $v0, $v0, $v1
     /* 56C24 00156AA4 320402A2 */  sb         $v0, 0x432($s0)
@@ -60,14 +60,14 @@ glabel func_00156A10
     /* 56C44 00156AC4 0E004010 */  beqz       $v0, .L00156B00
     /* 56C48 00156AC8 10004524 */   addiu     $a1, $v0, 0x10
     /* 56C4C 00156ACC 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 56C50 00156AD0 DC3A040C */  jal        func_0010EB70
+    /* 56C50 00156AD0 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 56C54 00156AD4 2D300000 */   daddu     $a2, $zero, $zero
     /* 56C58 00156AD8 00004CC6 */  lwc1       $f12, 0x0($s2)
     /* 56C5C 00156ADC 04004DC6 */  lwc1       $f13, 0x4($s2)
     /* 56C60 00156AE0 08004EC6 */  lwc1       $f14, 0x8($s2)
     /* 56C64 00156AE4 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 56C68 00156AE8 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 56C6C 00156AEC 543B040C */  jal        func_0010ED50
+    /* 56C6C 00156AEC 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 56C70 00156AF0 5000A427 */   addiu     $a0, $sp, 0x50
     /* 56C74 00156AF4 5000A427 */  addiu      $a0, $sp, 0x50
     /* 56C78 00156AF8 E83A040C */  jal        __dt__7CMatrixFv
@@ -79,19 +79,19 @@ glabel func_00156A10
     /* 56C8C 00156B0C 04003126 */   addiu     $s1, $s1, 0x4
     /* 56C90 00156B10 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 56C94 00156B14 2D280000 */  daddu      $a1, $zero, $zero
-    /* 56C98 00156B18 6089050C */  jal        func_00162580
+    /* 56C98 00156B18 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 56C9C 00156B1C 2D300000 */   daddu     $a2, $zero, $zero
     /* 56CA0 00156B20 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 56CA4 00156B24 01000524 */  addiu      $a1, $zero, 0x1
-    /* 56CA8 00156B28 6089050C */  jal        func_00162580
+    /* 56CA8 00156B28 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 56CAC 00156B2C 2D300000 */   daddu     $a2, $zero, $zero
     /* 56CB0 00156B30 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 56CB4 00156B34 02000524 */  addiu      $a1, $zero, 0x2
-    /* 56CB8 00156B38 6089050C */  jal        func_00162580
+    /* 56CB8 00156B38 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 56CBC 00156B3C 2D300000 */   daddu     $a2, $zero, $zero
     /* 56CC0 00156B40 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 56CC4 00156B44 03000524 */  addiu      $a1, $zero, 0x3
-    /* 56CC8 00156B48 6089050C */  jal        func_00162580
+    /* 56CC8 00156B48 6089050C */  jal        SetWheelStatus__14CDamageManagerFiUi
     /* 56CCC 00156B4C 2D300000 */   daddu     $a2, $zero, $zero
     /* 56CD0 00156B50 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 56CD4 00156B54 EC0603A6 */  sh         $v1, 0x6EC($s0)

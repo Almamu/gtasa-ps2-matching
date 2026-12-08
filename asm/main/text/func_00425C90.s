@@ -26,7 +26,7 @@ glabel func_00425C90
     /* 325E44 00425CC4 3F140200 */  dsra32     $v0, $v0, 16
     /* 325E48 00425CC8 03004018 */  blez       $v0, .L00425CD8
     /* 325E4C 00425CCC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 325E50 00425CD0 A8F20F0C */  jal        func_003FCAA0
+    /* 325E50 00425CD0 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 325E54 00425CD4 00000000 */   nop
   .L00425CD8:
     /* 325E58 00425CD8 2D102002 */  daddu      $v0, $s1, $zero

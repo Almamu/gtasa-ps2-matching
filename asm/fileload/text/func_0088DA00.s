@@ -28,10 +28,10 @@ glabel func_0088DA00
     /* BC 0088DA3C 2D202002 */   daddu     $a0, $s1, $zero
   .L0088DA40:
     /* C0 0088DA40 2D204002 */  daddu      $a0, $s2, $zero
-    /* C4 0088DA44 84CC080C */  jal        func_00233210
+    /* C4 0088DA44 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* C8 0088DA48 D0F68527 */   addiu     $a1, $gp, %gp_rel(D_0066A8C0)
     /* CC 0088DA4C 2D984000 */  daddu      $s3, $v0, $zero
-    /* D0 0088DA50 641C0F0C */  jal        func_003C7190
+    /* D0 0088DA50 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* D4 0088DA54 2D206002 */   daddu     $a0, $s3, $zero
     /* D8 0088DA58 61014010 */  beqz       $v0, .L0088DFE0
     /* DC 0088DA5C 2D904000 */   daddu     $s2, $v0, $zero
@@ -406,12 +406,12 @@ glabel func_0088DA00
     /* 648 0088DFC8 3247150C */  jal        strncmp
     /* 64C 0088DFCC 06000624 */   addiu     $a2, $zero, 0x6
   .L0088DFD0:
-    /* 650 0088DFD0 641C0F0C */  jal        func_003C7190
+    /* 650 0088DFD0 641C0F0C */  jal        LoadLine__11CFileLoaderFi
     /* 654 0088DFD4 2D206002 */   daddu     $a0, $s3, $zero
     /* 658 0088DFD8 A1FE4014 */  bnez       $v0, .L0088DA60
     /* 65C 0088DFDC 2D904000 */   daddu     $s2, $v0, $zero
   .L0088DFE0:
-    /* 660 0088DFE0 DCCC080C */  jal        func_00233370
+    /* 660 0088DFE0 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 664 0088DFE4 2D206002 */   daddu     $a0, $s3, $zero
     /* 668 0088DFE8 081A0D0C */  jal        RwTexDictionarySetCurrent
     /* 66C 0088DFEC 2D202002 */   daddu     $a0, $s1, $zero
@@ -423,7 +423,7 @@ glabel func_0088DA00
     /* 684 0088E004 00000000 */   nop
     /* 688 0088E008 10D40A0C */  jal        func_002B5040
     /* 68C 0088E00C 00000000 */   nop
-    /* 690 0088E010 C4800E0C */  jal        func_003A0310
+    /* 690 0088E010 C4800E0C */  jal        RemoveAllCollision__9CColStoreFv
     /* 694 0088E014 00000000 */   nop
   .L0088E018:
     /* 698 0088E018 4000BFDF */  ld         $ra, 0x40($sp)

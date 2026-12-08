@@ -66,7 +66,7 @@ glabel func_0032CC00
     /* 22CE40 0032CCC0 FE260400 */  dsrl32     $a0, $a0, 27
     /* 22CE44 0032CCC4 04008314 */  bne        $a0, $v1, .L0032CCD8
     /* 22CE48 0032CCC8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 22CE4C 0032CCCC 7082070C */  jal        func_001E09C0
+    /* 22CE4C 0032CCCC 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* 22CE50 0032CCD0 00000000 */   nop
     /* 22CE54 0032CCD4 00000000 */  nop
   .L0032CCD8:
@@ -124,7 +124,7 @@ glabel func_0032CC00
     /* 22CF24 0032CDA4 02180046 */  mul.s      $f0, $f3, $f0
     /* 22CF28 0032CDA8 0801A2E7 */  swc1       $f2, 0x108($sp)
     /* 22CF2C 0032CDAC 0401A1E7 */  swc1       $f1, 0x104($sp)
-    /* 22CF30 0032CDB0 D031090C */  jal        func_0024C740
+    /* 22CF30 0032CDB0 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 22CF34 0032CDB4 0001A0E7 */   swc1      $f0, 0x100($sp)
   .L0032CDB8:
     /* 22CF38 0032CDB8 6804438E */  lw         $v1, 0x468($s2)
@@ -208,7 +208,7 @@ glabel func_0032CC00
     /* 22D064 0032CEE4 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 22D068 0032CEE8 2D300000 */  daddu      $a2, $zero, $zero
     /* 22D06C 0032CEEC B404428C */  lw         $v0, 0x4B4($v0)
-    /* 22D070 0032CEF0 2CB60F0C */  jal        func_003ED8B0
+    /* 22D070 0032CEF0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 22D074 0032CEF4 68004424 */   addiu     $a0, $v0, 0x68
     /* 22D078 0032CEF8 6C04428E */  lw         $v0, 0x46C($s2)
     /* 22D07C 0032CEFC 18004010 */  beqz       $v0, .L0032CF60
@@ -230,7 +230,7 @@ glabel func_0032CC00
     /* 22D0BC 0032CF3C 7000A527 */  addiu      $a1, $sp, 0x70
     /* 22D0C0 0032CF40 2D300000 */  daddu      $a2, $zero, $zero
     /* 22D0C4 0032CF44 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 22D0C8 0032CF48 2CB60F0C */  jal        func_003ED8B0
+    /* 22D0C8 0032CF48 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 22D0CC 0032CF4C 68004424 */   addiu     $a0, $v0, 0x68
     /* 22D0D0 0032CF50 7000A427 */  addiu      $a0, $sp, 0x70
     /* 22D0D4 0032CF54 DC9E0F0C */  jal        func_003E7B70
@@ -262,7 +262,7 @@ glabel func_0032CC00
     /* 22D134 0032CFB4 02180046 */  mul.s      $f0, $f3, $f0
     /* 22D138 0032CFB8 F800A2E7 */  swc1       $f2, 0xF8($sp)
     /* 22D13C 0032CFBC F400A1E7 */  swc1       $f1, 0xF4($sp)
-    /* 22D140 0032CFC0 D031090C */  jal        func_0024C740
+    /* 22D140 0032CFC0 D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 22D144 0032CFC4 F000A0E7 */   swc1      $f0, 0xF0($sp)
   .L0032CFC8:
     /* 22D148 0032CFC8 6000BFDF */  ld         $ra, 0x60($sp)

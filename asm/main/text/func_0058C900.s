@@ -112,7 +112,7 @@ glabel func_0058C900
     /* 48CBFC 0058CA7C 21188300 */  addu       $v1, $a0, $v1
     /* 48CC00 0058CA80 0000518C */  lw         $s1, 0x0($v0)
     /* 48CC04 0058CA84 0000728C */  lw         $s2, 0x0($v1)
-    /* 48CC08 0058CA88 74410A0C */  jal        func_002905D0
+    /* 48CC08 0058CA88 74410A0C */  jal        DeleteCollisionModel__14CBaseModelInfoFv
     /* 48CC0C 0058CA8C 2D202002 */   daddu     $a0, $s1, $zero
     /* 48CC10 0058CA90 1400458E */  lw         $a1, 0x14($s2)
     /* 48CC14 0058CA94 2D202002 */  daddu      $a0, $s1, $zero

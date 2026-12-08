@@ -156,7 +156,7 @@ glabel func_004C6910
     /* 3C6CA0 004C6B20 B804028E */  lw         $v0, 0x4B8($s0)
     /* 3C6CA4 004C6B24 05004010 */  beqz       $v0, .L004C6B3C
     /* 3C6CA8 004C6B28 02000424 */   addiu     $a0, $zero, 0x2
-    /* 3C6CAC 004C6B2C 44630B0C */  jal        func_002D8D10
+    /* 3C6CAC 004C6B2C 44630B0C */  jal        GetFatAndMuscleModifier__6CStatsF17eStatModAbilities
     /* 3C6CB0 004C6B30 00000000 */   nop
     /* 3C6CB4 004C6B34 2800228E */  lw         $v0, 0x28($s1)
     /* 3C6CB8 004C6B38 200040E4 */  swc1       $f0, 0x20($v0)

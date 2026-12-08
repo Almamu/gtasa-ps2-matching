@@ -40,7 +40,7 @@ glabel func_004DEE40
     /* 3DF02C 004DEEAC 05000045 */  bc1f       .L004DEEC4
     /* 3DF030 004DEEB0 00000000 */   nop
   .L004DEEB4:
-    /* 3DF034 004DEEB4 7C000B0C */  jal        func_002C01F0
+    /* 3DF034 004DEEB4 7C000B0C */  jal        IsVeryBusy__10CStreamingFv
     /* 3DF038 004DEEB8 00000000 */   nop
     /* 3DF03C 004DEEBC 03004010 */  beqz       $v0, .L004DEECC
     /* 3DF040 004DEEC0 00000000 */   nop

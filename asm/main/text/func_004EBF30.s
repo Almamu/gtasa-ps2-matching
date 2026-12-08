@@ -150,12 +150,12 @@ glabel func_004EBF30
     /* 3EC2B4 004EC134 4C00C0E4 */  swc1       $f0, 0x4C($a2)
     /* 3EC2B8 004EC138 2000C2AC */  sw         $v0, 0x20($a2)
     /* 3EC2BC 004EC13C B404828E */  lw         $v0, 0x4B4($s4)
-    /* 3EC2C0 004EC140 0C7F110C */  jal        func_0045FC30
+    /* 3EC2C0 004EC140 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3EC2C4 004EC144 04004424 */   addiu     $a0, $v0, 0x4
     /* 3EC2C8 004EC148 BC00A2AF */  sw         $v0, 0xBC($sp)
     /* 3EC2CC 004EC14C 84030524 */  addiu      $a1, $zero, 0x384
     /* 3EC2D0 004EC150 B404828E */  lw         $v0, 0x4B4($s4)
-    /* 3EC2D4 004EC154 0C7F110C */  jal        func_0045FC30
+    /* 3EC2D4 004EC154 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 3EC2D8 004EC158 04004424 */   addiu     $a0, $v0, 0x4
     /* 3EC2DC 004EC15C 2D804000 */  daddu      $s0, $v0, $zero
     /* 3EC2E0 004EC160 15010012 */  beqz       $s0, .L004EC5B8
@@ -166,7 +166,7 @@ glabel func_004EBF30
     /* 3EC2F4 004EC174 0C00A28E */  lw         $v0, 0xC($s5)
     /* 3EC2F8 004EC178 0001A427 */  addiu      $a0, $sp, 0x100
     /* 3EC2FC 004EC17C 1400458C */  lw         $a1, 0x14($v0)
-    /* 3EC300 004EC180 C440040C */  jal        func_00110310
+    /* 3EC300 004EC180 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 3EC304 004EC184 1400A626 */   addiu     $a2, $s5, 0x14
     /* 3EC308 004EC188 1400828E */  lw         $v0, 0x14($s4)
     /* 3EC30C 004EC18C 04004010 */  beqz       $v0, .L004EC1A0
@@ -476,7 +476,7 @@ glabel func_004EBF30
     /* 3EC78C 004EC60C 1401A0C7 */  lwc1       $f0, 0x114($sp)
     /* 3EC790 004EC610 1800A0E6 */  swc1       $f0, 0x18($s5)
     /* 3EC794 004EC614 1801A0C7 */  lwc1       $f0, 0x118($sp)
-    /* 3EC798 004EC618 6CAF130C */  jal        func_004EBDB0
+    /* 3EC798 004EC618 6CAF130C */  jal        CreateSubTask__28CTaskComplexWalkAlongsidePedCFiP4CPed
     /* 3EC79C 004EC61C 1C00A0E6 */   swc1      $f0, 0x1C($s5)
     /* 3EC7A0 004EC620 0F000010 */  b          .L004EC660
     /* 3EC7A4 004EC624 00000000 */   nop

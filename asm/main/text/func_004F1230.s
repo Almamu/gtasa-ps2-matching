@@ -21,7 +21,7 @@ glabel func_004F1230
     /* 3F13D0 004F1250 2000B17F */  sq         $s1, 0x20($sp)
     /* 3F13D4 004F1254 1000B07F */  sq         $s0, 0x10($sp)
     /* 3F13D8 004F1258 0400B5E7 */  swc1       $f21, 0x4($sp)
-    /* 3F13DC 004F125C A4F20F0C */  jal        func_003FCA90
+    /* 3F13DC 004F125C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3F13E0 004F1260 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 3F13E4 004F1264 1E004010 */  beqz       $v0, .L004F12E0
     /* 3F13E8 004F1268 2DA04000 */   daddu     $s4, $v0, $zero
@@ -31,11 +31,11 @@ glabel func_004F1230
     /* 3F13F8 004F1278 2000B5C6 */  lwc1       $f21, 0x20($s5)
     /* 3F13FC 004F127C 2400B292 */  lbu        $s2, 0x24($s5)
     /* 3F1400 004F1280 0C00B38E */  lw         $s3, 0xC($s5)
-    /* 3F1404 004F1284 D4F20F0C */  jal        func_003FCB50
+    /* 3F1404 004F1284 D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 3F1408 004F1288 2D208002 */   daddu     $a0, $s4, $zero
-    /* 3F140C 004F128C 6600033C */  lui        $v1, %hi(D_00662D70)
+    /* 3F140C 004F128C 6600033C */  lui        $v1, %hi(__vt__27CTaskComplexSmartFleeEntity)
     /* 3F1410 004F1290 07000224 */  addiu      $v0, $zero, 0x7
-    /* 3F1414 004F1294 702D6324 */  addiu      $v1, $v1, %lo(D_00662D70)
+    /* 3F1414 004F1294 702D6324 */  addiu      $v1, $v1, %lo(__vt__27CTaskComplexSmartFleeEntity)
     /* 3F1418 004F1298 000083AE */  sw         $v1, 0x0($s4)
     /* 3F141C 004F129C 0C0093AE */  sw         $s3, 0xC($s4)
     /* 3F1420 004F12A0 1C0091AE */  sw         $s1, 0x1C($s4)

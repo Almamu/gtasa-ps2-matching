@@ -15,7 +15,7 @@ glabel func_0028FBC0
     /* 18FD48 0028FBC8 1000BFFF */  sd         $ra, 0x10($sp)
     /* 18FD4C 0028FBCC 0000B07F */  sq         $s0, 0x0($sp)
     /* 18FD50 0028FBD0 240080AC */  sw         $zero, 0x24($a0)
-    /* 18FD54 0028FBD4 183F0A0C */  jal        func_0028FC60
+    /* 18FD54 0028FBD4 183F0A0C */  jal        SetCustomCarPlateText__17CVehicleModelInfoFPc
     /* 18FD58 0028FBD8 2D808000 */   daddu     $s0, $a0, $zero
     /* 18FD5C 0028FBDC FF000324 */  addiu      $v1, $zero, 0xFF
     /* 18FD60 0028FBE0 6000023C */  lui        $v0, %hi(D_005FE238)

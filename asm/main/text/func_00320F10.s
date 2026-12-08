@@ -227,7 +227,7 @@ glabel func_00320F10
     /* 2213DC 0032125C 1400428E */  lw         $v0, 0x14($s2)
     /* 2213E0 00321260 06004014 */  bnez       $v0, .L0032127C
     /* 2213E4 00321264 00000000 */   nop
-    /* 2213E8 00321268 6080090C */  jal        func_00260180
+    /* 2213E8 00321268 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2213EC 0032126C 2D204002 */   daddu     $a0, $s2, $zero
     /* 2213F0 00321270 1400458E */  lw         $a1, 0x14($s2)
     /* 2213F4 00321274 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -235,7 +235,7 @@ glabel func_00320F10
   .L0032127C:
     /* 2213FC 0032127C 1400458E */  lw         $a1, 0x14($s2)
     /* 221400 00321280 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 221404 00321284 C440040C */  jal        func_00110310
+    /* 221404 00321284 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 221408 00321288 E000A627 */   addiu     $a2, $sp, 0xE0
     /* 22140C 0032128C 40101000 */  sll        $v0, $s0, 1
     /* 221410 00321290 21105000 */  addu       $v0, $v0, $s0
@@ -249,7 +249,7 @@ glabel func_00320F10
     /* 221430 003212B0 1400428E */  lw         $v0, 0x14($s2)
     /* 221434 003212B4 06004014 */  bnez       $v0, .L003212D0
     /* 221438 003212B8 00000000 */   nop
-    /* 22143C 003212BC 6080090C */  jal        func_00260180
+    /* 22143C 003212BC 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 221440 003212C0 2D204002 */   daddu     $a0, $s2, $zero
     /* 221444 003212C4 1400458E */  lw         $a1, 0x14($s2)
     /* 221448 003212C8 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -257,7 +257,7 @@ glabel func_00320F10
   .L003212D0:
     /* 221450 003212D0 1400458E */  lw         $a1, 0x14($s2)
     /* 221454 003212D4 1001A427 */  addiu      $a0, $sp, 0x110
-    /* 221458 003212D8 C440040C */  jal        func_00110310
+    /* 221458 003212D8 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 22145C 003212DC D000A627 */   addiu     $a2, $sp, 0xD0
     /* 221460 003212E0 9643023C */  lui        $v0, (0x43960000 >> 16)
     /* 221464 003212E4 00008244 */  mtc1       $v0, $f0
@@ -274,7 +274,7 @@ glabel func_00320F10
   .L00321310:
     /* 221490 00321310 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 221494 00321314 7E000524 */  addiu      $a1, $zero, 0x7E
-    /* 221498 00321318 B403160C */  jal        func_00580ED0
+    /* 221498 00321318 B403160C */  jal        ReportGlassCollisionEvent__12CAudioEngineFiR7CVector
     /* 22149C 0032131C 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 2214A0 00321320 01A01546 */  sub.s      $f0, $f20, $f21
     /* 2214A4 00321324 C000A0AF */  sw         $zero, 0xC0($sp)
@@ -320,7 +320,7 @@ glabel func_00320F10
   .L003213C0:
     /* 221540 003213C0 8900043C */  lui        $a0, %hi(AudioEngine)
     /* 221544 003213C4 7E000524 */  addiu      $a1, $zero, 0x7E
-    /* 221548 003213C8 B403160C */  jal        func_00580ED0
+    /* 221548 003213C8 B403160C */  jal        ReportGlassCollisionEvent__12CAudioEngineFiR7CVector
     /* 22154C 003213CC 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 221550 003213D0 01A01546 */  sub.s      $f0, $f20, $f21
     /* 221554 003213D4 A000A0AF */  sw         $zero, 0xA0($sp)

@@ -47,14 +47,14 @@ glabel func_004CDA50
     /* 3CDC50 004CDAD0 B804428E */  lw         $v0, 0x4B8($s2)
     /* 3CDC54 004CDAD4 2A004010 */  beqz       $v0, .L004CDB80
     /* 3CDC58 004CDAD8 2D204002 */   daddu     $a0, $s2, $zero
-    /* 3CDC5C 004CDADC E082060C */  jal        func_001A0B80
+    /* 3CDC5C 004CDADC E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 3CDC60 004CDAE0 00000000 */   nop
     /* 3CDC64 004CDAE4 2D804000 */  daddu      $s0, $v0, $zero
-    /* 3CDC68 004CDAE8 7024090C */  jal        func_002491C0
+    /* 3CDC68 004CDAE8 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* 3CDC6C 004CDAEC 2D200002 */   daddu     $a0, $s0, $zero
     /* 3CDC70 004CDAF0 00008244 */  mtc1       $v0, $f0
     /* 3CDC74 004CDAF4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3CDC78 004CDAF8 BC24090C */  jal        func_002492F0
+    /* 3CDC78 004CDAF8 BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* 3CDC7C 004CDAFC 20058046 */   cvt.s.w   $f20, $f0
     /* 3CDC80 004CDB00 00008244 */  mtc1       $v0, $f0
     /* 3CDC84 004CDB04 00000000 */  nop
@@ -87,7 +87,7 @@ glabel func_004CDA50
     /* 3CDCE8 004CDB68 05004010 */  beqz       $v0, .L004CDB80
     /* 3CDCEC 004CDB6C 2D206002 */   daddu     $a0, $s3, $zero
     /* 3CDCF0 004CDB70 D3000524 */  addiu      $a1, $zero, 0xD3
-    /* 3CDCF4 004CDB74 7835130C */  jal        func_004CD5E0
+    /* 3CDCF4 004CDB74 7835130C */  jal        CreateSubTask__22CTaskComplexStuckInAirFiP4CPed
     /* 3CDCF8 004CDB78 2D304002 */   daddu     $a2, $s2, $zero
     /* 3CDCFC 004CDB7C 2D884000 */  daddu      $s1, $v0, $zero
   .L004CDB80:
@@ -224,7 +224,7 @@ glabel func_004CDA50
     /* 3CDEF4 004CDD74 2D206002 */  daddu      $a0, $s3, $zero
   .L004CDD78:
     /* 3CDEF8 004CDD78 CB000524 */  addiu      $a1, $zero, 0xCB
-    /* 3CDEFC 004CDD7C 7835130C */  jal        func_004CD5E0
+    /* 3CDEFC 004CDD7C 7835130C */  jal        CreateSubTask__22CTaskComplexStuckInAirFiP4CPed
     /* 3CDF00 004CDD80 2D304002 */   daddu     $a2, $s2, $zero
     /* 3CDF04 004CDD84 09000010 */  b          .L004CDDAC
     /* 3CDF08 004CDD88 2D884000 */   daddu     $s1, $v0, $zero
@@ -234,7 +234,7 @@ glabel func_004CDA50
     /* 3CDF14 004CDD94 05004010 */  beqz       $v0, .L004CDDAC
     /* 3CDF18 004CDD98 2D206002 */   daddu     $a0, $s3, $zero
     /* 3CDF1C 004CDD9C CB000524 */  addiu      $a1, $zero, 0xCB
-    /* 3CDF20 004CDDA0 7835130C */  jal        func_004CD5E0
+    /* 3CDF20 004CDDA0 7835130C */  jal        CreateSubTask__22CTaskComplexStuckInAirFiP4CPed
     /* 3CDF24 004CDDA4 2D304002 */   daddu     $a2, $s2, $zero
     /* 3CDF28 004CDDA8 2D884000 */  daddu      $s1, $v0, $zero
   .L004CDDAC:

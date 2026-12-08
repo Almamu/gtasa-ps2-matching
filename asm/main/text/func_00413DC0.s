@@ -35,14 +35,14 @@ glabel func_00413DC0
     /* 313F98 00413E18 FFFF0224 */  addiu      $v0, $zero, -0x1
   .L00413E1C:
     /* 313F9C 00413E1C 24000424 */  addiu      $a0, $zero, 0x24
-    /* 313FA0 00413E20 A4F20F0C */  jal        func_003FCA90
+    /* 313FA0 00413E20 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 313FA4 00413E24 300022AE */   sw        $v0, 0x30($s1)
     /* 313FA8 00413E28 5B004010 */  beqz       $v0, .L00413F98
     /* 313FAC 00413E2C 00000000 */   nop
     /* 313FB0 00413E30 1000258E */  lw         $a1, 0x10($s1)
     /* 313FB4 00413E34 24002CC6 */  lwc1       $f12, 0x24($s1)
     /* 313FB8 00413E38 20002DC6 */  lwc1       $f13, 0x20($s1)
-    /* 313FBC 00413E3C A40D100C */  jal        func_00403690
+    /* 313FBC 00413E3C A40D100C */  jal        __ct__26CTaskSimpleFightingControlFP7CEntityff
     /* 313FC0 00413E40 2D204000 */   daddu     $a0, $v0, $zero
     /* 313FC4 00413E44 55000010 */  b          .L00413F9C
     /* 313FC8 00413E48 2000BFDF */   ld        $ra, 0x20($sp)
@@ -68,15 +68,15 @@ glabel func_00413DC0
     /* 314014 00413E94 300022AE */  sw         $v0, 0x30($s1)
     /* 314018 00413E98 18000424 */  addiu      $a0, $zero, 0x18
   .L00413E9C:
-    /* 31401C 00413E9C A4F20F0C */  jal        func_003FCA90
+    /* 31401C 00413E9C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 314020 00413EA0 00000000 */   nop
     /* 314024 00413EA4 0C004010 */  beqz       $v0, .L00413ED8
     /* 314028 00413EA8 2D804000 */   daddu     $s0, $v0, $zero
-    /* 31402C 00413EAC ACF20F0C */  jal        func_003FCAB0
+    /* 31402C 00413EAC ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 314030 00413EB0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 314034 00413EB4 6600033C */  lui        $v1, %hi(D_0065CD40)
+    /* 314034 00413EB4 6600033C */  lui        $v1, %hi(__vt__16CTaskSimplePause)
     /* 314038 00413EB8 64000224 */  addiu      $v0, $zero, 0x64
-    /* 31403C 00413EBC 40CD6324 */  addiu      $v1, $v1, %lo(D_0065CD40)
+    /* 31403C 00413EBC 40CD6324 */  addiu      $v1, $v1, %lo(__vt__16CTaskSimplePause)
     /* 314040 00413EC0 000003AE */  sw         $v1, 0x0($s0)
     /* 314044 00413EC4 080000AE */  sw         $zero, 0x8($s0)
     /* 314048 00413EC8 0C0000AE */  sw         $zero, 0xC($s0)
@@ -89,7 +89,7 @@ glabel func_00413DC0
     /* 314060 00413EE0 FFFF0224 */  addiu      $v0, $zero, -0x1
   .L00413EE4:
     /* 314064 00413EE4 28000424 */  addiu      $a0, $zero, 0x28
-    /* 314068 00413EE8 A4F20F0C */  jal        func_003FCA90
+    /* 314068 00413EE8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31406C 00413EEC 300022AE */   sw        $v0, 0x30($s1)
     /* 314070 00413EF0 29004010 */  beqz       $v0, .L00413F98
     /* 314074 00413EF4 00000000 */   nop
@@ -101,14 +101,14 @@ glabel func_00413DC0
     /* 31408C 00413F0C 2D380000 */  daddu      $a3, $zero, $zero
     /* 314090 00413F10 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 314094 00413F14 00688344 */  mtc1       $v1, $f13
-    /* 314098 00413F18 EC41110C */  jal        func_004507B0
+    /* 314098 00413F18 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 31409C 00413F1C 2D400000 */   daddu     $t0, $zero, $zero
     /* 3140A0 00413F20 1D000010 */  b          .L00413F98
     /* 3140A4 00413F24 00000000 */   nop
     /* 3140A8 00413F28 FFFF0224 */  addiu      $v0, $zero, -0x1
   .L00413F2C:
     /* 3140AC 00413F2C 4C000424 */  addiu      $a0, $zero, 0x4C
-    /* 3140B0 00413F30 A4F20F0C */  jal        func_003FCA90
+    /* 3140B0 00413F30 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3140B4 00413F34 300022AE */   sw        $v0, 0x30($s1)
     /* 3140B8 00413F38 17004010 */  beqz       $v0, .L00413F98
     /* 3140BC 00413F3C 00000000 */   nop
@@ -125,7 +125,7 @@ glabel func_00413DC0
     /* 3140E8 00413F68 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
     /* 3140EC 00413F6C 6500013C */  lui        $at, %hi(D_00650A70)
     /* 3140F0 00413F70 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
-    /* 3140F4 00413F74 14F90E0C */  jal        func_003BE450
+    /* 3140F4 00413F74 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 3140F8 00413F78 2D480001 */   daddu     $t1, $t0, $zero
     /* 3140FC 00413F7C 06000010 */  b          .L00413F98
     /* 314100 00413F80 00000000 */   nop

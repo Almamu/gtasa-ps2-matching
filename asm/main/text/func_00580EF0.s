@@ -20,7 +20,7 @@ glabel func_00580EF0
     /* 48108C 00580F0C 000042E4 */  swc1       $f2, 0x0($v0)
     /* 481090 00580F10 2D284000 */  daddu      $a1, $v0, $zero
     /* 481094 00580F14 040041E4 */  swc1       $f1, 0x4($v0)
-    /* 481098 00580F18 B40C160C */  jal        func_005832D0
+    /* 481098 00580F18 B40C160C */  jal        ReportWaterSplash__23CAECollisionAudioEntityF7CVectorf
     /* 48109C 00580F1C 080040E4 */   swc1      $f0, 0x8($v0)
     /* 4810A0 00580F20 0000BFDF */  ld         $ra, 0x0($sp)
     /* 4810A4 00580F24 0800E003 */  jr         $ra

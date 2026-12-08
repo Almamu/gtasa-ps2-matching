@@ -19,9 +19,9 @@ glabel func_00592C20
     /* 492DB8 00592C38 0F001424 */  addiu      $s4, $zero, 0xF
     /* 492DBC 00592C3C 2000B27F */  sq         $s2, 0x20($sp)
     /* 492DC0 00592C40 1000B17F */  sq         $s1, 0x10($sp)
-    /* 492DC4 00592C44 2CCC080C */  jal        func_002330B0
+    /* 492DC4 00592C44 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 492DC8 00592C48 0000B07F */   sq        $s0, 0x0($sp)
-    /* 492DCC 00592C4C 90030C0C */  jal        func_00300E40
+    /* 492DCC 00592C4C 90030C0C */  jal        AddTxdSlot__9CTxdStoreFPCc
     /* 492DD0 00592C50 C0DB8427 */   addiu     $a0, $gp, %gp_rel(D_00668DB0)
     /* 492DD4 00592C54 2D884000 */  daddu      $s1, $v0, $zero
     /* 492DD8 00592C58 6500053C */  lui        $a1, %hi(D_0064A570)
@@ -135,7 +135,7 @@ glabel func_00592C20
     /* 492F64 00592DE4 2D202002 */   daddu     $a0, $s1, $zero
     /* 492F68 00592DE8 A8030C0C */  jal        func_00300EA0
     /* 492F6C 00592DEC 2D202002 */   daddu     $a0, $s1, $zero
-    /* 492F70 00592DF0 2CCC080C */  jal        func_002330B0
+    /* 492F70 00592DF0 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 492F74 00592DF4 C8DB8427 */   addiu     $a0, $gp, %gp_rel(D_00668DB8)
     /* 492F78 00592DF8 5000BFDF */  ld         $ra, 0x50($sp)
     /* 492F7C 00592DFC 4000B47B */  lq         $s4, 0x40($sp)

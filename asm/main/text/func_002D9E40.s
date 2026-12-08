@@ -212,7 +212,7 @@ glabel func_002D9E40
     /* 1DA2B4 002DA134 0400848E */  lw         $a0, 0x4($s4)
     /* 1DA2B8 002DA138 03008010 */  beqz       $a0, .L002DA148
     /* 1DA2BC 002DA13C 00000000 */   nop
-    /* 1DA2C0 002DA140 E4F7090C */  jal        func_0027DF90
+    /* 1DA2C0 002DA140 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 1DA2C4 002DA144 00000000 */   nop
   .L002DA148:
     /* 1DA2C8 002DA148 0400848E */  lw         $a0, 0x4($s4)
@@ -288,7 +288,7 @@ glabel func_002D9E40
     /* 1DA3C0 002DA240 0400ADC4 */  lwc1       $f13, 0x4($a1)
     /* 1DA3C4 002DA244 08006EC4 */  lwc1       $f14, 0x8($v1)
     /* 1DA3C8 002DA248 00788244 */  mtc1       $v0, $f15
-    /* 1DA3CC 002DA24C A0B0050C */  jal        func_0016C280
+    /* 1DA3CC 002DA24C A0B0050C */  jal        IsSphereTouchingVehicle__8CVehicleFffff
     /* 1DA3D0 002DA250 2D204002 */   daddu     $a0, $s2, $zero
     /* 1DA3D4 002DA254 50074014 */  bnez       $v0, .L002DBF98
     /* 1DA3D8 002DA258 00000000 */   nop
@@ -331,7 +331,7 @@ glabel func_002D9E40
     /* 1DA464 002DA2E4 1400648C */  lw         $a0, 0x14($v1)
     /* 1DA468 002DA2E8 05008010 */  beqz       $a0, .L002DA300
     /* 1DA46C 002DA2EC 10004524 */   addiu     $a1, $v0, 0x10
-    /* 1DA470 002DA2F0 603B040C */  jal        func_0010ED80
+    /* 1DA470 002DA2F0 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 1DA474 002DA2F4 00000000 */   nop
     /* 1DA478 002DA2F8 03000010 */  b          .L002DA308
     /* 1DA47C 002DA2FC 00000000 */   nop
@@ -408,7 +408,7 @@ glabel func_002D9E40
     /* 1DA564 002DA3E4 0400ADC4 */  lwc1       $f13, 0x4($a1)
     /* 1DA568 002DA3E8 08006EC4 */  lwc1       $f14, 0x8($v1)
     /* 1DA56C 002DA3EC 00788244 */  mtc1       $v0, $f15
-    /* 1DA570 002DA3F0 A0B0050C */  jal        func_0016C280
+    /* 1DA570 002DA3F0 A0B0050C */  jal        IsSphereTouchingVehicle__8CVehicleFffff
     /* 1DA574 002DA3F4 0000CCC4 */   lwc1      $f12, 0x0($a2)
     /* 1DA578 002DA3F8 03004010 */  beqz       $v0, .L002DA408
     /* 1DA57C 002DA3FC 00000000 */   nop
@@ -477,7 +477,7 @@ glabel func_002D9E40
     /* 1DA664 002DA4E4 1400648C */  lw         $a0, 0x14($v1)
     /* 1DA668 002DA4E8 05008010 */  beqz       $a0, .L002DA500
     /* 1DA66C 002DA4EC 10004524 */   addiu     $a1, $v0, 0x10
-    /* 1DA670 002DA4F0 603B040C */  jal        func_0010ED80
+    /* 1DA670 002DA4F0 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 1DA674 002DA4F4 00000000 */   nop
     /* 1DA678 002DA4F8 03000010 */  b          .L002DA508
     /* 1DA67C 002DA4FC 00000000 */   nop
@@ -546,7 +546,7 @@ glabel func_002D9E40
     /* 1DA74C 002DA5CC 0400ADC4 */  lwc1       $f13, 0x4($a1)
     /* 1DA750 002DA5D0 08006EC4 */  lwc1       $f14, 0x8($v1)
     /* 1DA754 002DA5D4 00788244 */  mtc1       $v0, $f15
-    /* 1DA758 002DA5D8 A0B0050C */  jal        func_0016C280
+    /* 1DA758 002DA5D8 A0B0050C */  jal        IsSphereTouchingVehicle__8CVehicleFffff
     /* 1DA75C 002DA5DC 0000CCC4 */   lwc1      $f12, 0x0($a2)
     /* 1DA760 002DA5E0 03004010 */  beqz       $v0, .L002DA5F0
     /* 1DA764 002DA5E4 00000000 */   nop
@@ -634,7 +634,7 @@ glabel func_002D9E40
     /* 1DA894 002DA714 1400648C */  lw         $a0, 0x14($v1)
     /* 1DA898 002DA718 05008010 */  beqz       $a0, .L002DA730
     /* 1DA89C 002DA71C 10004524 */   addiu     $a1, $v0, 0x10
-    /* 1DA8A0 002DA720 603B040C */  jal        func_0010ED80
+    /* 1DA8A0 002DA720 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 1DA8A4 002DA724 00000000 */   nop
     /* 1DA8A8 002DA728 03000010 */  b          .L002DA738
     /* 1DA8AC 002DA72C 00000000 */   nop
@@ -696,7 +696,7 @@ glabel func_002D9E40
     /* 1DA97C 002DA7FC 1400648C */  lw         $a0, 0x14($v1)
     /* 1DA980 002DA800 05008010 */  beqz       $a0, .L002DA818
     /* 1DA984 002DA804 10004524 */   addiu     $a1, $v0, 0x10
-    /* 1DA988 002DA808 603B040C */  jal        func_0010ED80
+    /* 1DA988 002DA808 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* 1DA98C 002DA80C 00000000 */   nop
     /* 1DA990 002DA810 03000010 */  b          .L002DA820
     /* 1DA994 002DA814 00000000 */   nop
@@ -743,7 +743,7 @@ glabel func_002D9E40
     /* 1DAA18 002DA898 0400ADC4 */  lwc1       $f13, 0x4($a1)
     /* 1DAA1C 002DA89C 08006EC4 */  lwc1       $f14, 0x8($v1)
     /* 1DAA20 002DA8A0 00788244 */  mtc1       $v0, $f15
-    /* 1DAA24 002DA8A4 A0B0050C */  jal        func_0016C280
+    /* 1DAA24 002DA8A4 A0B0050C */  jal        IsSphereTouchingVehicle__8CVehicleFffff
     /* 1DAA28 002DA8A8 2D204002 */   daddu     $a0, $s2, $zero
     /* 1DAA2C 002DA8AC BA054010 */  beqz       $v0, .L002DBF98
     /* 1DAA30 002DA8B0 00000000 */   nop
@@ -802,7 +802,7 @@ glabel func_002D9E40
     /* 1DAAE8 002DA968 0000ACC4 */  lwc1       $f12, 0x0($a1)
     /* 1DAAEC 002DA96C 08006EC4 */  lwc1       $f14, 0x8($v1)
     /* 1DAAF0 002DA970 00788244 */  mtc1       $v0, $f15
-    /* 1DAAF4 002DA974 A0B0050C */  jal        func_0016C280
+    /* 1DAAF4 002DA974 A0B0050C */  jal        IsSphereTouchingVehicle__8CVehicleFffff
     /* 1DAAF8 002DA978 2D204002 */   daddu     $a0, $s2, $zero
     /* 1DAAFC 002DA97C 5C014010 */  beqz       $v0, .L002DAEF0
     /* 1DAB00 002DA980 00000000 */   nop
@@ -1657,7 +1657,7 @@ glabel func_002D9E40
     /* 1DB6B8 002DB538 22006384 */  lh         $v1, 0x22($v1)
     /* 1DB6BC 002DB53C 06006214 */  bne        $v1, $v0, .L002DB558
     /* 1DB6C0 002DB540 00000000 */   nop
-    /* 1DB6C4 002DB544 E405120C */  jal        func_00481790
+    /* 1DB6C4 002DB544 E405120C */  jal        GetTaskJetPack__16CPedIntelligenceCFv
     /* 1DB6C8 002DB548 B404648E */   lw        $a0, 0x4B4($s3)
     /* 1DB6CC 002DB54C 92024014 */  bnez       $v0, .L002DBF98
     /* 1DB6D0 002DB550 00000000 */   nop
@@ -1825,7 +1825,7 @@ glabel func_002D9E40
     /* 1DB92C 002DB7AC 1200C010 */  beqz       $a2, .L002DB7F8
     /* 1DB930 002DB7B0 00000000 */   nop
     /* 1DB934 002DB7B4 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1DB938 002DB7B8 B863060C */  jal        func_00198EE0
+    /* 1DB938 002DB7B8 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* 1DB93C 002DB7BC 2D280002 */   daddu     $a1, $s0, $zero
     /* 1DB940 002DB7C0 B804628E */  lw         $v0, 0x4B8($s3)
     /* 1DB944 002DB7C4 2D206002 */  daddu      $a0, $s3, $zero
@@ -1853,7 +1853,7 @@ glabel func_002D9E40
     /* 1DB998 002DB818 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DB99C 002DB81C 21104300 */  addu       $v0, $v0, $v1
     /* 1DB9A0 002DB820 00004694 */  lhu        $a2, 0x0($v0)
-    /* 1DB9A4 002DB824 B863060C */  jal        func_00198EE0
+    /* 1DB9A4 002DB824 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* 1DB9A8 002DB828 2D280002 */   daddu     $a1, $s0, $zero
     /* 1DB9AC 002DB82C 06000010 */  b          .L002DB848
     /* 1DB9B0 002DB830 00000000 */   nop
@@ -1861,7 +1861,7 @@ glabel func_002D9E40
   .L002DB838:
     /* 1DB9B8 002DB838 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DB9BC 002DB83C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 1DB9C0 002DB840 B863060C */  jal        func_00198EE0
+    /* 1DB9C0 002DB840 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* 1DB9C4 002DB844 2D300000 */   daddu     $a2, $zero, $zero
   .L002DB848:
     /* 1DB9C8 002DB848 B804628E */  lw         $v0, 0x4B8($s3)
@@ -2003,7 +2003,7 @@ glabel func_002D9E40
     /* 1DBBBC 002DBA3C 0600C010 */  beqz       $a2, .L002DBA58
     /* 1DBBC0 002DBA40 00000000 */   nop
     /* 1DBBC4 002DBA44 2D206002 */  daddu      $a0, $s3, $zero
-    /* 1DBBC8 002DBA48 B863060C */  jal        func_00198EE0
+    /* 1DBBC8 002DBA48 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* 1DBBCC 002DBA4C 2D280002 */   daddu     $a1, $s0, $zero
     /* 1DBBD0 002DBA50 15000010 */  b          .L002DBAA8
     /* 1DBBD4 002DBA54 00000000 */   nop
@@ -2015,7 +2015,7 @@ glabel func_002D9E40
     /* 1DBBE8 002DBA68 00000000 */   nop
     /* 1DBBEC 002DBA6C 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DBBF0 002DBA70 2D280002 */  daddu      $a1, $s0, $zero
-    /* 1DBBF4 002DBA74 B863060C */  jal        func_00198EE0
+    /* 1DBBF4 002DBA74 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* 1DBBF8 002DBA78 2D300000 */   daddu     $a2, $zero, $zero
     /* 1DBBFC 002DBA7C 0A000010 */  b          .L002DBAA8
     /* 1DBC00 002DBA80 00000000 */   nop
@@ -2027,7 +2027,7 @@ glabel func_002D9E40
     /* 1DBC14 002DBA94 21104300 */  addu       $v0, $v0, $v1
     /* 1DBC18 002DBA98 2D206002 */  daddu      $a0, $s3, $zero
     /* 1DBC1C 002DBA9C 00004694 */  lhu        $a2, 0x0($v0)
-    /* 1DBC20 002DBAA0 B863060C */  jal        func_00198EE0
+    /* 1DBC20 002DBAA0 B863060C */  jal        GiveDelayedWeapon__4CPedF11eWeaponTypeUi
     /* 1DBC24 002DBAA4 2D280002 */   daddu     $a1, $s0, $zero
   .L002DBAA8:
     /* 1DBC28 002DBAA8 B804628E */  lw         $v0, 0x4B8($s3)
@@ -2460,7 +2460,7 @@ glabel func_002D9E40
     /* 1DC280 002DC100 0400848E */  lw         $a0, 0x4($s4)
     /* 1DC284 002DC104 0A008010 */  beqz       $a0, .L002DC130
     /* 1DC288 002DC108 00000000 */   nop
-    /* 1DC28C 002DC10C E4F7090C */  jal        func_0027DF90
+    /* 1DC28C 002DC10C E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 1DC290 002DC110 00000000 */   nop
     /* 1DC294 002DC114 1D008492 */  lbu        $a0, 0x1D($s4)
     /* 1DC298 002DC118 FEFF0224 */  addiu      $v0, $zero, -0x2

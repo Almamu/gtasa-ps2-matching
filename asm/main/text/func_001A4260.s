@@ -28,7 +28,7 @@ glabel func_001A4260
     /* A441C 001A429C 80100200 */  sll        $v0, $v0, 2
     /* A4420 001A42A0 21108200 */  addu       $v0, $a0, $v0
     /* A4424 001A42A4 E005508C */  lw         $s0, 0x5E0($v0)
-    /* A4428 001A42A8 6868060C */  jal        func_0019A1A0
+    /* A4428 001A42A8 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* A442C 001A42AC 2D888000 */   daddu     $s1, $a0, $zero
     /* A4430 001A42B0 2D200002 */  daddu      $a0, $s0, $zero
     /* A4434 001A42B4 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -141,7 +141,7 @@ glabel func_001A4260
   .L001A4428:
     /* A45A8 001A4428 2D904000 */  daddu      $s2, $v0, $zero
   .L001A442C:
-    /* A45AC 001A442C 7024090C */  jal        func_002491C0
+    /* A45AC 001A442C 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* A45B0 001A4430 2D204002 */   daddu     $a0, $s2, $zero
     /* A45B4 001A4434 00088244 */  mtc1       $v0, $f1
     /* A45B8 001A4438 00000000 */  nop
@@ -153,7 +153,7 @@ glabel func_001A4260
     /* A45D0 001A4450 36080046 */  c.le.s     $f1, $f0
     /* A45D4 001A4454 0E000045 */  bc1f       .L001A4490
     /* A45D8 001A4458 2D204002 */   daddu     $a0, $s2, $zero
-    /* A45DC 001A445C BC24090C */  jal        func_002492F0
+    /* A45DC 001A445C BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* A45E0 001A4460 2D204002 */   daddu     $a0, $s2, $zero
     /* A45E4 001A4464 00088244 */  mtc1       $v0, $f1
     /* A45E8 001A4468 00000000 */  nop
@@ -167,14 +167,14 @@ glabel func_001A4260
     /* A4608 001A4488 00000000 */   nop
     /* A460C 001A448C 2D204002 */  daddu      $a0, $s2, $zero
   .L001A4490:
-    /* A4610 001A4490 7024090C */  jal        func_002491C0
+    /* A4610 001A4490 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* A4614 001A4494 00000000 */   nop
     /* A4618 001A4498 3C140200 */  dsll32     $v0, $v0, 16
     /* A461C 001A449C 2D204002 */  daddu      $a0, $s2, $zero
     /* A4620 001A44A0 3F140200 */  dsra32     $v0, $v0, 16
     /* A4624 001A44A4 23100200 */  negu       $v0, $v0
     /* A4628 001A44A8 00008244 */  mtc1       $v0, $f0
-    /* A462C 001A44AC BC24090C */  jal        func_002492F0
+    /* A462C 001A44AC BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* A4630 001A44B0 20058046 */   cvt.s.w   $f20, $f0
     /* A4634 001A44B4 00008244 */  mtc1       $v0, $f0
     /* A4638 001A44B8 00608044 */  mtc1       $zero, $f12
@@ -255,19 +255,19 @@ glabel func_001A4260
     /* A4750 001A45D0 3C01A2E7 */  swc1       $f2, 0x13C($sp)
     /* A4754 001A45D4 3801A0E7 */  swc1       $f0, 0x138($sp)
     /* A4758 001A45D8 0000A0FF */  sd         $zero, 0x0($sp)
-    /* A475C 001A45DC E0110A0C */  jal        func_00284780
+    /* A475C 001A45DC E0110A0C */  jal        FindObjectsInRange__6CWorldFRC7CVectorfbPssPP7CEntitybbbbb
     /* A4760 001A45E0 0800A0FF */   sd        $zero, 0x8($sp)
     /* A4764 001A45E4 53000010 */  b          .L001A4734
     /* A4768 001A45E8 2D900000 */   daddu     $s2, $zero, $zero
   .L001A45EC:
     /* A476C 001A45EC 21105D00 */  addu       $v0, $v0, $sp
-    /* A4770 001A45F0 9C05130C */  jal        func_004C1670
+    /* A4770 001A45F0 9C05130C */  jal        IsTag__11CTagManagerFPC7CEntity
     /* A4774 001A45F4 8000448C */   lw        $a0, 0x80($v0)
     /* A4778 001A45F8 4D004010 */  beqz       $v0, .L001A4730
     /* A477C 001A45FC 00000000 */   nop
     /* A4780 001A4600 80101200 */  sll        $v0, $s2, 2
     /* A4784 001A4604 21105D00 */  addu       $v0, $v0, $sp
-    /* A4788 001A4608 1806130C */  jal        func_004C1860
+    /* A4788 001A4608 1806130C */  jal        GetAlpha__11CTagManagerFP7CEntity
     /* A478C 001A460C 8000448C */   lw        $a0, 0x80($v0)
     /* A4790 001A4610 FF004230 */  andi       $v0, $v0, 0xFF
     /* A4794 001A4614 FF004128 */  slti       $at, $v0, 0xFF
@@ -356,7 +356,7 @@ glabel func_001A4260
     /* A48C0 001A4740 80101200 */   sll       $v0, $s2, 2
     /* A48C4 001A4744 13006012 */  beqz       $s3, .L001A4794
     /* A48C8 001A4748 2D202002 */   daddu     $a0, $s1, $zero
-    /* A48CC 001A474C 4090060C */  jal        func_001A4100
+    /* A48CC 001A474C 4090060C */  jal        LOSBlockedBetweenPeds__FP7CEntityP7CEntity
     /* A48D0 001A4750 2D286002 */   daddu     $a1, $s3, $zero
     /* A48D4 001A4754 0F004014 */  bnez       $v0, .L001A4794
     /* A48D8 001A4758 00000000 */   nop
@@ -377,7 +377,7 @@ glabel func_001A4260
     /* A490C 001A478C 9B010010 */  b          .L001A4DFC
     /* A4910 001A4790 850062A0 */   sb        $v0, 0x85($v1)
   .L001A4794:
-    /* A4914 001A4794 2808948F */  lw         $s4, %gp_rel(D_0066BA18)($gp)
+    /* A4914 001A4794 2808948F */  lw         $s4, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* A4918 001A4798 FE000010 */  b          .L001A4B94
     /* A491C 001A479C 0800928E */   lw        $s2, 0x8($s4)
   .L001A47A0:
@@ -451,7 +451,7 @@ glabel func_001A4260
     /* A4A10 001A4890 00000000 */   nop
     /* A4A14 001A4894 2D206002 */  daddu      $a0, $s3, $zero
   .L001A4898:
-    /* A4A18 001A4898 4858120C */  jal        func_00496120
+    /* A4A18 001A4898 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* A4A1C 001A489C 2D282002 */   daddu     $a1, $s1, $zero
     /* A4A20 001A48A0 BC004014 */  bnez       $v0, .L001A4B94
     /* A4A24 001A48A4 00000000 */   nop
@@ -689,7 +689,7 @@ glabel func_001A4260
   .L001A4BDC:
     /* A4D5C 001A4BDC 26006012 */  beqz       $s3, .L001A4C78
     /* A4D60 001A4BE0 2D104002 */   daddu     $v0, $s2, $zero
-    /* A4D64 001A4BE4 7CD5060C */  jal        func_001B55F0
+    /* A4D64 001A4BE4 7CD5060C */  jal        CanBeTargetted__7CObjectFv
     /* A4D68 001A4BE8 2D206002 */   daddu     $a0, $s3, $zero
     /* A4D6C 001A4BEC 21004010 */  beqz       $v0, .L001A4C74
     /* A4D70 001A4BF0 00000000 */   nop
@@ -732,7 +732,7 @@ glabel func_001A4260
   .L001A4C78:
     /* A4DF8 001A4C78 CCFF4014 */  bnez       $v0, .L001A4BAC
     /* A4DFC 001A4C7C FFFF5226 */   addiu     $s2, $s2, -0x1
-    /* A4E00 001A4C80 58870A0C */  jal        func_002A1D60
+    /* A4E00 001A4C80 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* A4E04 001A4C84 00000000 */   nop
     /* A4E08 001A4C88 39004010 */  beqz       $v0, .L001A4D70
     /* A4E0C 001A4C8C 00000000 */   nop

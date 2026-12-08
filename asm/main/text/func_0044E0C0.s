@@ -48,7 +48,7 @@ glabel func_0044E0C0
     /* 34E2C8 0044E148 07004014 */  bnez       $v0, .L0044E168
     /* 34E2CC 0044E14C 2D204002 */   daddu     $a0, $s2, $zero
     /* 34E2D0 0044E150 2D302002 */  daddu      $a2, $s1, $zero
-    /* 34E2D4 0044E154 9038110C */  jal        func_0044E240
+    /* 34E2D4 0044E154 9038110C */  jal        CreateSubTask__26CTaskComplexDriveFireTruckCFiP4CPed
     /* 34E2D8 0044E158 C7020524 */   addiu     $a1, $zero, 0x2C7
     /* 34E2DC 0044E15C 2E000010 */  b          .L0044E218
     /* 34E2E0 0044E160 2D804000 */   daddu     $s0, $v0, $zero

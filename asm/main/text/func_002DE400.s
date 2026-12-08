@@ -35,7 +35,7 @@ glabel func_002DE400
     /* 1DE5D4 002DE454 7000043C */  lui        $a0, %hi(D_006FF700)
     /* 1DE5D8 002DE458 6A00053C */  lui        $a1, %hi(D_0069FE20)
     /* 1DE5DC 002DE45C 00F78424 */  addiu      $a0, $a0, %lo(D_006FF700)
-    /* 1DE5E0 002DE460 34950A0C */  jal        func_002A54D0
+    /* 1DE5E0 002DE460 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1DE5E4 002DE464 20FEA524 */   addiu     $a1, $a1, %lo(D_0069FE20)
     /* 1DE5E8 002DE468 6A00113C */  lui        $s1, %hi(D_0069FE20)
     /* 1DE5EC 002DE46C 1E000010 */  b          .L002DE4E8

@@ -254,10 +254,10 @@ glabel RequestModel__10CStreamingFii
     /* 1C1A24 002C18A4 80200400 */  sll        $a0, $a0, 2
     /* 1C1A28 002C18A8 21208600 */  addu       $a0, $a0, $a2
     /* 1C1A2C 002C18AC 020087A4 */  sh         $a3, 0x2($a0)
-    /* 1C1A30 002C18B0 180D848F */  lw         $a0, %gp_rel(D_0066BF08)($gp)
+    /* 1C1A30 002C18B0 180D848F */  lw         $a0, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
     /* 1C1A34 002C18B4 01008424 */  addiu      $a0, $a0, 0x1
     /* 1C1A38 002C18B8 05006010 */  beqz       $v1, .L002C18D0
-    /* 1C1A3C 002C18BC 180D84AF */   sw        $a0, %gp_rel(D_0066BF08)($gp)
+    /* 1C1A3C 002C18BC 180D84AF */   sw        $a0, %gp_rel(ms_numModelsRequested__10CStreaming)($gp)
     /* 1C1A40 002C18C0 380D838F */  lw         $v1, %gp_rel(D_0066BF28)($gp)
     /* 1C1A44 002C18C4 01006324 */  addiu      $v1, $v1, 0x1
     /* 1C1A48 002C18C8 380D83AF */  sw         $v1, %gp_rel(D_0066BF28)($gp)

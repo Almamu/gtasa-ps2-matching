@@ -48,7 +48,7 @@ glabel func_001F99C0
     /* F9BC4 001F9A44 6F00023C */  lui        $v0, %hi(LocalVariablesForCurrentMission__11CTheScripts)
     /* F9BC8 001F9A48 C03B4224 */  addiu      $v0, $v0, %lo(LocalVariablesForCurrentMission__11CTheScripts)
   .L001F9A4C:
-    /* F9BCC 001F9A4C 2808848F */  lw         $a0, %gp_rel(D_0066BA18)($gp)
+    /* F9BCC 001F9A4C 2808848F */  lw         $a0, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* F9BD0 001F9A50 ECFE070C */  jal        func_001FFBB0
     /* F9BD4 001F9A54 0000458C */   lw        $a1, 0x0($v0)
     /* F9BD8 001F9A58 2D804000 */  daddu      $s0, $v0, $zero
@@ -65,16 +65,16 @@ glabel func_001F99C0
     /* F9C04 001F9A84 C9002482 */  lb         $a0, 0xC9($s1)
     /* F9C08 001F9A88 23008314 */  bne        $a0, $v1, .L001F9B18
     /* F9C0C 001F9A8C 08000424 */   addiu     $a0, $zero, 0x8
-    /* F9C10 001F9A90 A4F20F0C */  jal        func_003FCA90
+    /* F9C10 001F9A90 A4F20F0C */  jal        __nw__5CTaskFUi
     /* F9C14 001F9A94 00000000 */   nop
     /* F9C18 001F9A98 09004010 */  beqz       $v0, .L001F9AC0
     /* F9C1C 001F9A9C 2D884000 */   daddu     $s1, $v0, $zero
-    /* F9C20 001F9AA0 ACF20F0C */  jal        func_003FCAB0
+    /* F9C20 001F9AA0 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* F9C24 001F9AA4 2D202002 */   daddu     $a0, $s1, $zero
-    /* F9C28 001F9AA8 6600033C */  lui        $v1, %hi(D_0065C090)
-    /* F9C2C 001F9AAC 6600023C */  lui        $v0, %hi(D_0065C060)
-    /* F9C30 001F9AB0 90C06324 */  addiu      $v1, $v1, %lo(D_0065C090)
-    /* F9C34 001F9AB4 60C04224 */  addiu      $v0, $v0, %lo(D_0065C060)
+    /* F9C28 001F9AA8 6600033C */  lui        $v1, %hi(__vt__15CTaskSimpleNone)
+    /* F9C2C 001F9AAC 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleFinishBrain)
+    /* F9C30 001F9AB0 90C06324 */  addiu      $v1, $v1, %lo(__vt__15CTaskSimpleNone)
+    /* F9C34 001F9AB4 60C04224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleFinishBrain)
     /* F9C38 001F9AB8 000023AE */  sw         $v1, 0x0($s1)
     /* F9C3C 001F9ABC 000022AE */  sw         $v0, 0x0($s1)
   .L001F9AC0:

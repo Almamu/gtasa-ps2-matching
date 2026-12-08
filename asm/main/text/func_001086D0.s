@@ -19,7 +19,7 @@ glabel func_001086D0
     /* 8868 001086E8 2000B27F */  sq         $s2, 0x20($sp)
     /* 886C 001086EC 1000B17F */  sq         $s1, 0x10($sp)
     /* 8870 001086F0 0000B07F */  sq         $s0, 0x0($sp)
-    /* 8874 001086F4 C000838F */  lw         $v1, %gp_rel(D_0066B2B0)($gp)
+    /* 8874 001086F4 C000838F */  lw         $v1, %gp_rel(ms_numAnimAssocDefinitions__12CAnimManager)($gp)
     /* 8878 001086F8 2A080300 */  slt        $at, $zero, $v1
     /* 887C 001086FC 76002010 */  beqz       $at, .L001088D8
     /* 8880 00108700 2DB00000 */   daddu     $s6, $zero, $zero
@@ -60,7 +60,7 @@ glabel func_001086D0
     /* 88F8 00108778 10006390 */  lbu        $v1, 0x10($v1)
     /* 88FC 0010877C 50006010 */  beqz       $v1, .L001088C0
     /* 8900 00108780 00000000 */   nop
-    /* 8904 00108784 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* 8904 00108784 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 8908 00108788 21187100 */  addu       $v1, $v1, $s1
     /* 890C 0010878C 0400638C */  lw         $v1, 0x4($v1)
     /* 8910 00108790 4B006014 */  bnez       $v1, .L001088C0
@@ -79,25 +79,25 @@ glabel func_001086D0
     /* 8944 001087C4 09F82003 */  jalr       $t9
     /* 8948 001087C8 00000000 */   nop
     /* 894C 001087CC 2DA84000 */  daddu      $s5, $v0, $zero
-    /* 8950 001087D0 9808040C */  jal        func_00102260
+    /* 8950 001087D0 9808040C */  jal        RpAnimBlendClumpInit__FP7RpClump
     /* 8954 001087D4 2D20A002 */   daddu     $a0, $s5, $zero
   .L001087D8:
-    /* 8958 001087D8 BC00828F */  lw         $v0, %gp_rel(D_0066B2AC)($gp)
+    /* 8958 001087D8 BC00828F */  lw         $v0, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 895C 001087DC 10004526 */  addiu      $a1, $s2, 0x10
     /* 8960 001087E0 2D30A002 */  daddu      $a2, $s5, $zero
     /* 8964 001087E4 21105100 */  addu       $v0, $v0, $s1
     /* 8968 001087E8 100056AC */  sw         $s6, 0x10($v0)
     /* 896C 001087EC 2C00438E */  lw         $v1, 0x2C($s2)
-    /* 8970 001087F0 BC00828F */  lw         $v0, %gp_rel(D_0066B2AC)($gp)
+    /* 8970 001087F0 BC00828F */  lw         $v0, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 8974 001087F4 0000638C */  lw         $v1, 0x0($v1)
     /* 8978 001087F8 21105100 */  addu       $v0, $v0, $s1
     /* 897C 001087FC 0C0043AC */  sw         $v1, 0xC($v0)
-    /* 8980 00108800 BC00828F */  lw         $v0, %gp_rel(D_0066B2AC)($gp)
+    /* 8980 00108800 BC00828F */  lw         $v0, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 8984 00108804 2800478E */  lw         $a3, 0x28($s2)
     /* 8988 00108808 2400488E */  lw         $t0, 0x24($s2)
     /* 898C 0010880C 602D040C */  jal        func_0010B580
     /* 8990 00108810 21205100 */   addu      $a0, $v0, $s1
-    /* 8994 00108814 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* 8994 00108814 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 8998 00108818 21207100 */  addu       $a0, $v1, $s1
     /* 899C 0010881C 0800838C */  lw         $v1, 0x8($a0)
     /* 89A0 00108820 2B080300 */  sltu       $at, $zero, $v1
@@ -114,7 +114,7 @@ glabel func_001086D0
     /* 89C8 00108848 06004394 */  lhu        $v1, 0x6($v0)
     /* 89CC 0010884C 25186400 */  or         $v1, $v1, $a0
     /* 89D0 00108850 060043A4 */  sh         $v1, 0x6($v0)
-    /* 89D4 00108854 BC00838F */  lw         $v1, %gp_rel(D_0066B2AC)($gp)
+    /* 89D4 00108854 BC00838F */  lw         $v1, %gp_rel(ms_aAnimAssocGroups__12CAnimManager)($gp)
     /* 89D8 00108858 21202302 */  addu       $a0, $s1, $v1
     /* 89DC 0010885C 0800838C */  lw         $v1, 0x8($a0)
     /* 89E0 00108860 2B188302 */  sltu       $v1, $s4, $v1
@@ -137,16 +137,16 @@ glabel func_001086D0
     /* 8A1C 0010889C 00000000 */  nop
   .L001088A0:
     /* 8A20 001088A0 05004010 */  beqz       $v0, .L001088B8
-    /* 8A24 001088A4 1100053C */   lui       $a1, %hi(func_00111100)
+    /* 8A24 001088A4 1100053C */   lui       $a1, %hi(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
     /* 8A28 001088A8 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 8A2C 001088AC 0011A524 */  addiu      $a1, $a1, %lo(func_00111100)
+    /* 8A2C 001088AC 0011A524 */  addiu      $a1, $a1, %lo(AtomicRemoveAnimFromSkinCB__FP8RpAtomicPv)
     /* 8A30 001088B0 72E40D0C */  jal        RpClumpForAllAtomics
     /* 8A34 001088B4 2D300000 */   daddu     $a2, $zero, $zero
   .L001088B8:
-    /* 8A38 001088B8 24DF0D0C */  jal        func_00377C90
+    /* 8A38 001088B8 24DF0D0C */  jal        RpClumpDestroy
     /* 8A3C 001088BC 2D20A002 */   daddu     $a0, $s5, $zero
   .L001088C0:
-    /* 8A40 001088C0 C000838F */  lw         $v1, %gp_rel(D_0066B2B0)($gp)
+    /* 8A40 001088C0 C000838F */  lw         $v1, %gp_rel(ms_numAnimAssocDefinitions__12CAnimManager)($gp)
     /* 8A44 001088C4 0100D626 */  addiu      $s6, $s6, 0x1
     /* 8A48 001088C8 30005226 */  addiu      $s2, $s2, 0x30
     /* 8A4C 001088CC 2A18C302 */  slt        $v1, $s6, $v1

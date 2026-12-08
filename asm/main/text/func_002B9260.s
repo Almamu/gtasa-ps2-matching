@@ -206,7 +206,7 @@ glabel func_002B9260
     /* 1B96A4 002B9524 00000000 */   nop
   .L002B9528:
     /* 1B96A8 002B9528 1406508E */  lw         $s0, 0x614($s2)
-    /* 1B96AC 002B952C 14F8090C */  jal        func_0027E050
+    /* 1B96AC 002B952C 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1B96B0 002B9530 2D204002 */   daddu     $a0, $s2, $zero
     /* 1B96B4 002B9534 06004012 */  beqz       $s2, .L002B9550
     /* 1B96B8 002B9538 00000000 */   nop

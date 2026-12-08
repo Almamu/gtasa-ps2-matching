@@ -12,7 +12,7 @@ nonmatching func_00192EC0, 0x4C
 glabel func_00192EC0
     /* 93040 00192EC0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 93044 00192EC4 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 93048 00192EC8 D016040C */  jal        func_00105B40
+    /* 93048 00192EC8 D016040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClump
     /* 9304C 00192ECC 1800848C */   lw        $a0, 0x18($a0)
     /* 93050 00192ED0 09000010 */  b          .L00192EF8
     /* 93054 00192ED4 2D204000 */   daddu     $a0, $v0, $zero

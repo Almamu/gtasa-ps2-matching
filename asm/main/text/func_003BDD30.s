@@ -17,21 +17,21 @@ glabel func_003BDD30
     /* 2BDEC0 003BDD40 2D888000 */  daddu      $s1, $a0, $zero
     /* 2BDEC4 003BDD44 10002012 */  beqz       $s1, .L003BDD88
     /* 2BDEC8 003BDD48 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 2BDECC 003BDD4C 6600023C */  lui        $v0, %hi(D_0065CC50)
-    /* 2BDED0 003BDD50 50CC4224 */  addiu      $v0, $v0, %lo(D_0065CC50)
+    /* 2BDECC 003BDD4C 6600023C */  lui        $v0, %hi(__vt__22CTaskSimpleScratchHead)
+    /* 2BDED0 003BDD50 50CC4224 */  addiu      $v0, $v0, %lo(__vt__22CTaskSimpleScratchHead)
     /* 2BDED4 003BDD54 06002012 */  beqz       $s1, .L003BDD70
     /* 2BDED8 003BDD58 000022AE */   sw        $v0, 0x0($s1)
     /* 2BDEDC 003BDD5C 6600023C */  lui        $v0, %hi(D_0065EAA0)
     /* 2BDEE0 003BDD60 2D280000 */  daddu      $a1, $zero, $zero
     /* 2BDEE4 003BDD64 A0EA4224 */  addiu      $v0, $v0, %lo(D_0065EAA0)
-    /* 2BDEE8 003BDD68 8CF30F0C */  jal        func_003FCE30
+    /* 2BDEE8 003BDD68 8CF30F0C */  jal        __dt__15CTaskSimpleAnimFv
     /* 2BDEEC 003BDD6C 000022AE */   sw        $v0, 0x0($s1)
   .L003BDD70:
     /* 2BDEF0 003BDD70 3C141000 */  dsll32     $v0, $s0, 16
     /* 2BDEF4 003BDD74 3F140200 */  dsra32     $v0, $v0, 16
     /* 2BDEF8 003BDD78 03004018 */  blez       $v0, .L003BDD88
     /* 2BDEFC 003BDD7C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 2BDF00 003BDD80 A8F20F0C */  jal        func_003FCAA0
+    /* 2BDF00 003BDD80 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 2BDF04 003BDD84 00000000 */   nop
   .L003BDD88:
     /* 2BDF08 003BDD88 2D102002 */  daddu      $v0, $s1, $zero

@@ -38,7 +38,7 @@ glabel func_004EA390
     /* 3EA570 004EA3F0 09F82003 */  jalr       $t9
     /* 3EA574 004EA3F4 2D202002 */   daddu     $a0, $s1, $zero
     /* 3EA578 004EA3F8 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3EA57C 004EA3FC E0F20F0C */  jal        func_003FCB80
+    /* 3EA57C 004EA3FC E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 3EA580 004EA400 2D280000 */   daddu     $a1, $zero, $zero
     /* 3EA584 004EA404 00000000 */  nop
   .L004EA408:
@@ -46,7 +46,7 @@ glabel func_004EA390
     /* 3EA58C 004EA40C 3F140200 */  dsra32     $v0, $v0, 16
     /* 3EA590 004EA410 03004018 */  blez       $v0, .L004EA420
     /* 3EA594 004EA414 2D202002 */   daddu     $a0, $s1, $zero
-    /* 3EA598 004EA418 A8F20F0C */  jal        func_003FCAA0
+    /* 3EA598 004EA418 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 3EA59C 004EA41C 00000000 */   nop
   .L004EA420:
     /* 3EA5A0 004EA420 2D102002 */  daddu      $v0, $s1, $zero

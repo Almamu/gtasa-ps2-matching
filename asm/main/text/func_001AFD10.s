@@ -21,7 +21,7 @@ glabel func_001AFD10
     /* AFEB0 001AFD30 000063E4 */  swc1       $f3, 0x0($v1)
     /* AFEB4 001AFD34 040062E4 */  swc1       $f2, 0x4($v1)
     /* AFEB8 001AFD38 080061E4 */  swc1       $f1, 0x8($v1)
-    /* AFEBC 001AFD3C 2808878F */  lw         $a3, %gp_rel(D_0066BA18)($gp)
+    /* AFEBC 001AFD3C 2808878F */  lw         $a3, %gp_rel(ms_pPedPool__6CPools)($gp)
     /* AFEC0 001AFD40 1800A7C7 */  lwc1       $f7, 0x18($sp)
     /* AFEC4 001AFD44 1400A6C7 */  lwc1       $f6, 0x14($sp)
     /* AFEC8 001AFD48 1000A5C7 */  lwc1       $f5, 0x10($sp)

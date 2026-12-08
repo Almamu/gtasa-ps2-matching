@@ -31,7 +31,7 @@ glabel func_0031DB80
     /* 21DD48 0031DBC8 21105200 */  addu       $v0, $v0, $s2
     /* 21DD4C 0031DBCC 2D300000 */  daddu      $a2, $zero, $zero
     /* 21DD50 0031DBD0 8806428C */  lw         $v0, 0x688($v0)
-    /* 21DD54 0031DBD4 DC3A040C */  jal        func_0010EB70
+    /* 21DD54 0031DBD4 DC3A040C */  jal        __ct__7CMatrixFP11RwMatrixTagb
     /* 21DD58 0031DBD8 10004524 */   addiu     $a1, $v0, 0x10
     /* 21DD5C 0031DBDC 7000A427 */  addiu      $a0, $sp, 0x70
     /* 21DD60 0031DBE0 40101000 */  sll        $v0, $s0, 1
@@ -56,7 +56,7 @@ glabel func_0031DB80
     /* 21DDAC 0031DC2C 8400A0E7 */  swc1       $f0, 0x84($sp)
     /* 21DDB0 0031DC30 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 21DDB4 0031DC34 46030046 */   mov.s     $f13, $f0
-    /* 21DDB8 0031DC38 543B040C */  jal        func_0010ED50
+    /* 21DDB8 0031DC38 543B040C */  jal        UpdateRW__7CMatrixCFv
     /* 21DDBC 0031DC3C 4000A427 */   addiu     $a0, $sp, 0x40
     /* 21DDC0 0031DC40 4000A427 */  addiu      $a0, $sp, 0x40
     /* 21DDC4 0031DC44 E83A040C */  jal        __dt__7CMatrixFv

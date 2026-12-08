@@ -111,7 +111,7 @@ glabel func_004C6440
     /* 3C6728 004C65A8 00000000 */   nop
     /* 3C672C 004C65AC 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C6730 004C65B0 4000A527 */  addiu      $a1, $sp, 0x40
-    /* 3C6734 004C65B4 2CB60F0C */  jal        func_003ED8B0
+    /* 3C6734 004C65B4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3C6738 004C65B8 2D300000 */   daddu     $a2, $zero, $zero
     /* 3C673C 004C65BC 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 3C6740 004C65C0 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)

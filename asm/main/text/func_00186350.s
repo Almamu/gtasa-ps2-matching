@@ -44,11 +44,11 @@ glabel RenderWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
     /* 8654C 001863CC 040082E4 */  swc1       $f2, 0x4($a0)
     /* 86550 001863D0 080081E4 */  swc1       $f1, 0x8($a0)
     /* 86554 001863D4 0C0080E4 */  swc1       $f0, 0xC($a0)
-    /* 86558 001863D8 D802848F */  lw         $a0, %gp_rel(D_0066B4C8)($gp)
+    /* 86558 001863D8 D802848F */  lw         $a0, %gp_rel(CameraRangeMaxX)($gp)
     /* 8655C 001863DC 2A08A400 */  slt        $at, $a1, $a0
     /* 86560 001863E0 05002010 */  beqz       $at, .L001863F8
     /* 86564 001863E4 00000000 */   nop
-    /* 86568 001863E8 D402898F */  lw         $t1, %gp_rel(D_0066B4C4)($gp)
+    /* 86568 001863E8 D402898F */  lw         $t1, %gp_rel(CameraRangeMinX)($gp)
     /* 8656C 001863EC 2A082701 */  slt        $at, $t1, $a3
     /* 86570 001863F0 37002014 */  bnez       $at, .L001864D0
     /* 86574 001863F4 00000000 */   nop
@@ -65,7 +65,7 @@ glabel RenderWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
     /* 8659C 0018641C 0000267D */  sq         $a2, 0x0($t1)
     /* 865A0 00186420 00008478 */  lq         $a0, 0x0($a0)
     /* 865A4 00186424 0000047D */  sq         $a0, 0x0($t0)
-    /* 865A8 00186428 A49D8493 */  lbu        $a0, %gp_rel(D_00664F94)($gp)
+    /* 865A8 00186428 A49D8493 */  lbu        $a0, %gp_rel(bSplitBigPolys)($gp)
     /* 865AC 0018642C 14008010 */  beqz       $a0, .L00186480
     /* 865B0 00186430 2320E500 */   subu      $a0, $a3, $a1
     /* 865B4 00186434 A9008128 */  slti       $at, $a0, 0xA9
@@ -121,11 +121,11 @@ glabel RenderWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
     /* 86668 001864E8 2D686001 */  daddu      $t5, $t3, $zero
     /* 8666C 001864EC 2D508001 */  daddu      $t2, $t4, $zero
   .L001864F0:
-    /* 86670 001864F0 E002888F */  lw         $t0, %gp_rel(D_0066B4D0)($gp)
+    /* 86670 001864F0 E002888F */  lw         $t0, %gp_rel(CameraRangeMaxY)($gp)
     /* 86674 001864F4 2A08A801 */  slt        $at, $t5, $t0
     /* 86678 001864F8 05002010 */  beqz       $at, .L00186510
     /* 8667C 001864FC 00000000 */   nop
-    /* 86680 00186500 DC02868F */  lw         $a2, %gp_rel(D_0066B4CC)($gp)
+    /* 86680 00186500 DC02868F */  lw         $a2, %gp_rel(CameraRangeMinY)($gp)
     /* 86684 00186504 2A08CA00 */  slt        $at, $a2, $t2
     /* 86688 00186508 37002014 */  bnez       $at, .L001865E8
     /* 8668C 0018650C 00000000 */   nop
@@ -142,7 +142,7 @@ glabel RenderWaterTriangle__11CWaterLevelFii7CRenParii7CRenParii7CRenPar
     /* 866B4 00186534 0000267D */  sq         $a2, 0x0($t1)
     /* 866B8 00186538 00008478 */  lq         $a0, 0x0($a0)
     /* 866BC 0018653C 0000047D */  sq         $a0, 0x0($t0)
-    /* 866C0 00186540 A49D8493 */  lbu        $a0, %gp_rel(D_00664F94)($gp)
+    /* 866C0 00186540 A49D8493 */  lbu        $a0, %gp_rel(bSplitBigPolys)($gp)
     /* 866C4 00186544 14008010 */  beqz       $a0, .L00186598
     /* 866C8 00186548 2320E500 */   subu      $a0, $a3, $a1
     /* 866CC 0018654C A9008128 */  slti       $at, $a0, 0xA9

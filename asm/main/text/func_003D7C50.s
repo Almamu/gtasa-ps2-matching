@@ -240,7 +240,7 @@ glabel func_003D7C50
     /* 2D813C 003D7FBC D400A1E7 */  swc1       $f1, 0xD4($sp)
     /* 2D8140 003D7FC0 D000A0E7 */  swc1       $f0, 0xD0($sp)
     /* 2D8144 003D7FC4 1400058E */  lw         $a1, 0x14($s0)
-    /* 2D8148 003D7FC8 3440040C */  jal        func_001100D0
+    /* 2D8148 003D7FC8 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 2D814C 003D7FCC A4000626 */   addiu     $a2, $s0, 0xA4
     /* 2D8150 003D7FD0 1400028E */  lw         $v0, 0x14($s0)
     /* 2D8154 003D7FD4 7800A4C7 */  lwc1       $f4, 0x78($sp)
@@ -257,7 +257,7 @@ glabel func_003D7C50
     /* 2D8180 003D8000 00080046 */  add.s      $f0, $f1, $f0
     /* 2D8184 003D8004 B800A4E7 */  swc1       $f4, 0xB8($sp)
     /* 2D8188 003D8008 B400A2E7 */  swc1       $f2, 0xB4($sp)
-    /* 2D818C 003D800C D031090C */  jal        func_0024C740
+    /* 2D818C 003D800C D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2D8190 003D8010 B000A0E7 */   swc1      $f0, 0xB0($sp)
     /* 2D8194 003D8014 1400028E */  lw         $v0, 0x14($s0)
     /* 2D8198 003D8018 900004C6 */  lwc1       $f4, 0x90($s0)
@@ -286,7 +286,7 @@ glabel func_003D7C50
     /* 2D81F4 003D8074 D400A1E7 */  swc1       $f1, 0xD4($sp)
     /* 2D81F8 003D8078 D000A0E7 */  swc1       $f0, 0xD0($sp)
     /* 2D81FC 003D807C 1400058E */  lw         $a1, 0x14($s0)
-    /* 2D8200 003D8080 3440040C */  jal        func_001100D0
+    /* 2D8200 003D8080 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 2D8204 003D8084 A4000626 */   addiu     $a2, $s0, 0xA4
     /* 2D8208 003D8088 1400028E */  lw         $v0, 0x14($s0)
     /* 2D820C 003D808C 3800A4C7 */  lwc1       $f4, 0x38($sp)
@@ -309,7 +309,7 @@ glabel func_003D7C50
     /* 2D8250 003D80D0 4400A3E7 */  swc1       $f3, 0x44($sp)
     /* 2D8254 003D80D4 4000A2E7 */  swc1       $f2, 0x40($sp)
     /* 2D8258 003D80D8 B400A1E7 */  swc1       $f1, 0xB4($sp)
-    /* 2D825C 003D80DC D031090C */  jal        func_0024C740
+    /* 2D825C 003D80DC D031090C */  jal        ApplyTurnForce__9CPhysicalF7CVector7CVector
     /* 2D8260 003D80E0 B000A0E7 */   swc1      $f0, 0xB0($sp)
     /* 2D8264 003D80E4 00000000 */  nop
   .L003D80E8:

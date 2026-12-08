@@ -94,7 +94,7 @@ glabel func_002E0B20
     /* 1E0DDC 002E0C5C 0400248E */  lw         $a0, 0x4($s1)
     /* 1E0DE0 002E0C60 0D008010 */  beqz       $a0, .L002E0C98
     /* 1E0DE4 002E0C64 00000000 */   nop
-    /* 1E0DE8 002E0C68 14F8090C */  jal        func_0027E050
+    /* 1E0DE8 002E0C68 14F8090C */  jal        Remove__6CWorldFP7CEntity
     /* 1E0DEC 002E0C6C 00000000 */   nop
     /* 1E0DF0 002E0C70 0400248E */  lw         $a0, 0x4($s1)
     /* 1E0DF4 002E0C74 06008010 */  beqz       $a0, .L002E0C90

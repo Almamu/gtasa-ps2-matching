@@ -25,6 +25,6 @@ glabel func_00142080
     /* 4222C 001420AC F8FF4014 */  bnez       $v0, .L00142090
     /* 42230 001420B0 14006324 */   addiu     $v1, $v1, 0x14
     /* 42234 001420B4 1800A48C */  lw         $a0, 0x18($a1)
-    /* 42238 001420B8 102D0A08 */  j          func_0028B440
+    /* 42238 001420B8 102D0A08 */  j          FillFrameArray__15CClumpModelInfoFP7RpClumpPP7RwFrame
     /* 4223C 001420BC 8806A524 */   addiu     $a1, $a1, 0x688
 endlabel func_00142080

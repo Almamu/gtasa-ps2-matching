@@ -17,10 +17,10 @@ dlabel D_0065C9C0
     /* 55CB5C 0065C9DC F01E2700 */ .word func_00271EF0
     /* 55CB60 0065C9E0 60EC3900 */ .word Init__16CWeaponModelInfoFv
     /* 55CB64 0065C9E4 00AB2800 */ .word func_0028AB00
-    /* 55CB68 0065C9E8 10AB2800 */ .word func_0028AB10
+    /* 55CB68 0065C9E8 10AB2800 */ .word DeleteRwObject__15CClumpModelInfoFv
     /* 55CB6C 0065C9EC 70B52800 */ .word func_0028B570
-    /* 55CB70 0065C9F0 80AF2800 */ .word func_0028AF80
-    /* 55CB74 0065C9F4 B0AE2800 */ .word func_0028AEB0
+    /* 55CB70 0065C9F0 80AF2800 */ .word CreateInstance__15CClumpModelInfoFv
+    /* 55CB74 0065C9F4 B0AE2800 */ .word CreateInstance__15CClumpModelInfoFP11RwMatrixTag
     /* 55CB78 0065C9F8 C0B02800 */ .word SetAnimFile__15CClumpModelInfoFPCc
     /* 55CB7C 0065C9FC 30B12800 */ .word ConvertAnimFileIndex__15CClumpModelInfoFv
     /* 55CB80 0065CA00 E0AB2800 */ .word func_0028ABE0

@@ -101,7 +101,7 @@ glabel func_0024DFB0
   .L0024E108:
     /* 14E288 0024E108 1400058E */  lw         $a1, 0x14($s0)
     /* 14E28C 0024E10C 5000A427 */  addiu      $a0, $sp, 0x50
-    /* 14E290 0024E110 3440040C */  jal        func_001100D0
+    /* 14E290 0024E110 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 14E294 0024E114 A4000626 */   addiu     $a2, $s0, 0xA4
     /* 14E298 0024E118 5000A5C7 */  lwc1       $f5, 0x50($sp)
     /* 14E29C 0024E11C 5400A4C7 */  lwc1       $f4, 0x54($sp)

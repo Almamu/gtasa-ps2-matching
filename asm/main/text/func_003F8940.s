@@ -48,7 +48,7 @@ glabel func_003F8940
     /* 2F8B40 003F89C0 0000A28E */  lw         $v0, 0x0($s5)
     /* 2F8B44 003F89C4 B7040524 */  addiu      $a1, $zero, 0x4B7
     /* 2F8B48 003F89C8 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2F8B4C 003F89CC 0C7F110C */  jal        func_0045FC30
+    /* 2F8B4C 003F89CC 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2F8B50 003F89D0 04004424 */   addiu     $a0, $v0, 0x4
     /* 2F8B54 003F89D4 02004010 */  beqz       $v0, .L003F89E0
     /* 2F8B58 003F89D8 2D180000 */   daddu     $v1, $zero, $zero
@@ -78,7 +78,7 @@ glabel func_003F8940
     /* 2F8BA8 003F8A28 0000A28E */  lw         $v0, 0x0($s5)
     /* 2F8BAC 003F8A2C 8B030524 */  addiu      $a1, $zero, 0x38B
     /* 2F8BB0 003F8A30 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 2F8BB4 003F8A34 0C7F110C */  jal        func_0045FC30
+    /* 2F8BB4 003F8A34 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 2F8BB8 003F8A38 04004424 */   addiu     $a0, $v0, 0x4
     /* 2F8BBC 003F8A3C 26004010 */  beqz       $v0, .L003F8AD8
     /* 2F8BC0 003F8A40 0600012A */   slti      $at, $s0, 0x6
@@ -125,13 +125,13 @@ glabel func_003F8940
   .L003F8AD8:
     /* 2F8C58 003F8AD8 60000424 */  addiu      $a0, $zero, 0x60
   .L003F8ADC:
-    /* 2F8C5C 003F8ADC A4F20F0C */  jal        func_003FCA90
+    /* 2F8C5C 003F8ADC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F8C60 003F8AE0 14009026 */   addiu     $s0, $s4, 0x14
     /* 2F8C64 003F8AE4 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F8C68 003F8AE8 05008010 */  beqz       $a0, .L003F8B00
     /* 2F8C6C 003F8AEC 2D286002 */   daddu     $a1, $s3, $zero
     /* 2F8C70 003F8AF0 2D300002 */  daddu      $a2, $s0, $zero
-    /* 2F8C74 003F8AF4 805D110C */  jal        func_00457600
+    /* 2F8C74 003F8AF4 805D110C */  jal        __ct__39CTaskComplexAvoidOtherPedWhileWanderingFP4CPedRC7CVectori
     /* 2F8C78 003F8AF8 2D384002 */   daddu     $a3, $s2, $zero
     /* 2F8C7C 003F8AFC 2D204000 */  daddu      $a0, $v0, $zero
   .L003F8B00:
@@ -146,7 +146,7 @@ glabel func_003F8940
     /* 2F8CA0 003F8B20 14000010 */  b          .L003F8B74
     /* 2F8CA4 003F8B24 5C00C3A0 */   sb        $v1, 0x5C($a2)
   .L003F8B28:
-    /* 2F8CA8 003F8B28 A4F20F0C */  jal        func_003FCA90
+    /* 2F8CA8 003F8B28 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F8CAC 003F8B2C 74000424 */   addiu     $a0, $zero, 0x74
     /* 2F8CB0 003F8B30 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F8CB4 003F8B34 0E008010 */  beqz       $a0, .L003F8B70
@@ -161,7 +161,7 @@ glabel func_003F8940
     /* 2F8CD8 003F8B58 2D40E000 */  daddu      $t0, $a3, $zero
     /* 2F8CDC 003F8B5C 8000A0AF */  sw         $zero, 0x80($sp)
     /* 2F8CE0 003F8B60 8400A0AF */  sw         $zero, 0x84($sp)
-    /* 2F8CE4 003F8B64 34AE130C */  jal        func_004EB8D0
+    /* 2F8CE4 003F8B64 34AE130C */  jal        __ct__24CTaskComplexPartnerShoveFPcP4CPedUcfi7CVector
     /* 2F8CE8 003F8B68 8800A0AF */   sw        $zero, 0x88($sp)
     /* 2F8CEC 003F8B6C 2D204000 */  daddu      $a0, $v0, $zero
   .L003F8B70:

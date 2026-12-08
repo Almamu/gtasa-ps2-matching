@@ -31,7 +31,7 @@ glabel func_003F7330
   .L003F7378:
     /* 2F74F8 003F7378 D240150C */  jal        rand
     /* 2F74FC 003F737C 00000000 */   nop
-    /* 2F7500 003F7380 A4F20F0C */  jal        func_003FCA90
+    /* 2F7500 003F7380 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F7504 003F7384 78000424 */   addiu     $a0, $zero, 0x78
     /* 2F7508 003F7388 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F750C 003F738C 10008010 */  beqz       $a0, .L003F73D0
@@ -48,7 +48,7 @@ glabel func_003F7330
     /* 2F7538 003F73B8 4000AB27 */  addiu      $t3, $sp, 0x40
     /* 2F753C 003F73BC 4000A0AF */  sw         $zero, 0x40($sp)
     /* 2F7540 003F73C0 4400A0AF */  sw         $zero, 0x44($sp)
-    /* 2F7544 003F73C4 34AB130C */  jal        func_004EACD0
+    /* 2F7544 003F73C4 34AB130C */  jal        __ct__23CTaskComplexPartnerChatFPcP4CPedUcfiUcUc7CVector
     /* 2F7548 003F73C8 4800A0AF */   sw        $zero, 0x48($sp)
     /* 2F754C 003F73CC 2D204000 */  daddu      $a0, $v0, $zero
   .L003F73D0:

@@ -173,10 +173,10 @@ glabel func_001205D0
     /* 209C4 00120844 200020A2 */  sb         $zero, 0x20($s1)
     /* 209C8 00120848 210020A2 */  sb         $zero, 0x21($s1)
     /* 209CC 0012084C 000014E6 */  swc1       $f20, 0x0($s0)
-    /* 209D0 00120850 7001838F */  lw         $v1, %gp_rel(D_0066B360)($gp)
+    /* 209D0 00120850 7001838F */  lw         $v1, %gp_rel(ms_iProcessLineNumCrossings__10CCollision)($gp)
     /* 209D4 00120854 02006324 */  addiu      $v1, $v1, 0x2
     /* 209D8 00120858 03000010 */  b          .L00120868
-    /* 209DC 0012085C 700183AF */   sw        $v1, %gp_rel(D_0066B360)($gp)
+    /* 209DC 0012085C 700183AF */   sw        $v1, %gp_rel(ms_iProcessLineNumCrossings__10CCollision)($gp)
   .L00120860:
     /* 209E0 00120860 2D100000 */  daddu      $v0, $zero, $zero
     /* 209E4 00120864 00000000 */  nop

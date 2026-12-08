@@ -19,7 +19,7 @@ glabel func_0040CCD0
     /* 30CE68 0040CCE8 8400043C */  lui        $a0, %hi(g_InterestingEvents)
     /* 30CE6C 0040CCEC 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
     /* 30CE70 0040CCF0 13000524 */  addiu      $a1, $zero, 0x13
-    /* 30CE74 0040CCF4 4410120C */  jal        func_00484110
+    /* 30CE74 0040CCF4 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 30CE78 0040CCF8 2D300002 */   daddu     $a2, $s0, $zero
     /* 30CE7C 0040CCFC 310020A2 */  sb         $zero, 0x31($s1)
     /* 30CE80 0040CD00 58070382 */  lb         $v1, 0x758($s0)
@@ -36,7 +36,7 @@ glabel func_0040CCD0
     /* 30CEAC 0040CD2C 33000010 */  b          .L0040CDFC
     /* 30CEB0 0040CD30 2D100000 */   daddu     $v0, $zero, $zero
   .L0040CD34:
-    /* 30CEB4 0040CD34 0833100C */  jal        func_0040CC20
+    /* 30CEB4 0040CD34 0833100C */  jal        CalculateSearchPositionAndRanges__30CTaskComplexKillPedOnFootMeleeFP4CPed
     /* 30CEB8 0040CD38 2D280002 */   daddu     $a1, $s0, $zero
     /* 30CEBC 0040CD3C 1400028E */  lw         $v0, 0x14($s0)
     /* 30CEC0 0040CD40 02004010 */  beqz       $v0, .L0040CD4C

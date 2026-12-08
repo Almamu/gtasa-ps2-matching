@@ -31,7 +31,7 @@ glabel func_0011C780
     /* 1C948 0011C7C8 B9010324 */  addiu      $v1, $zero, 0x1B9
     /* 1C94C 0011C7CC 1E018310 */  beq        $a0, $v1, .L0011CC48
     /* 1C950 0011C7D0 2D204002 */   daddu     $a0, $s2, $zero
-    /* 1C954 0011C7D4 E8A2050C */  jal        func_00168BA0
+    /* 1C954 0011C7D4 E8A2050C */  jal        GetVehicleAppearance__8CVehicleCFv
     /* 1C958 0011C7D8 00000000 */   nop
     /* 1C95C 0011C7DC 02000324 */  addiu      $v1, $zero, 0x2
     /* 1C960 0011C7E0 19014310 */  beq        $v0, $v1, .L0011CC48

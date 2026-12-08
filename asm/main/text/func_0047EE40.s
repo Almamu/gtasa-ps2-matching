@@ -17,9 +17,9 @@ glabel func_0047EE40
     /* 37EFD0 0047EE50 2D888000 */  daddu      $s1, $a0, $zero
     /* 37EFD4 0047EE54 0C002012 */  beqz       $s1, .L0047EE88
     /* 37EFD8 0047EE58 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 37EFDC 0047EE5C 6600023C */  lui        $v0, %hi(D_00661C00)
+    /* 37EFDC 0047EE5C 6600023C */  lui        $v0, %hi(__vt__22CEventLowAngerAtPlayer)
     /* 37EFE0 0047EE60 2D280000 */  daddu      $a1, $zero, $zero
-    /* 37EFE4 0047EE64 001C4224 */  addiu      $v0, $v0, %lo(D_00661C00)
+    /* 37EFE4 0047EE64 001C4224 */  addiu      $v0, $v0, %lo(__vt__22CEventLowAngerAtPlayer)
     /* 37EFE8 0047EE68 AC7B0F0C */  jal        __dt__22CEventEditableResponseFv
     /* 37EFEC 0047EE6C 000022AE */   sw        $v0, 0x0($s1)
     /* 37EFF0 0047EE70 3C141000 */  dsll32     $v0, $s0, 16

@@ -248,7 +248,7 @@ glabel func_00583D50
     /* 484248 005840C8 10ED140C */  jal        log10f
     /* 48424C 005840CC 00000000 */   nop
     /* 484250 005840D0 A041023C */  lui        $v0, (0x41A00000 >> 16)
-    /* 484254 005840D4 8C1A838F */  lw         $v1, %gp_rel(D_0066CC7C)($gp)
+    /* 484254 005840D4 8C1A838F */  lw         $v1, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 484258 005840D8 00108244 */  mtc1       $v0, $f2
     /* 48425C 005840DC 403F023C */  lui        $v0, (0x3F400000 >> 16)
     /* 484260 005840E0 00088244 */  mtc1       $v0, $f1
@@ -335,11 +335,11 @@ glabel func_00583D50
     /* 484380 00584200 2D480000 */  daddu      $t1, $zero, $zero
     /* 484384 00584204 86A30046 */  mov.s      $f14, $f20
     /* 484388 00584208 04000A24 */  addiu      $t2, $zero, 0x4
-    /* 48438C 0058420C 18A8150C */  jal        func_0056A060
+    /* 48438C 0058420C 18A8150C */  jal        Initialise__8CAESoundFssP14CAEAudioEntity7CVectorffffUcUsfs
     /* 484390 00584210 2D580000 */   daddu     $t3, $zero, $zero
     /* 484394 00584214 8800043C */  lui        $a0, %hi(AESoundManager)
     /* 484398 00584218 8000A527 */  addiu      $a1, $sp, 0x80
-    /* 48439C 0058421C E0B0150C */  jal        func_0056C380
+    /* 48439C 0058421C E0B0150C */  jal        RequestNewSound__15CAESoundManagerFP8CAESound
     /* 4843A0 00584220 701D8424 */   addiu     $a0, $a0, %lo(AESoundManager)
     /* 4843A4 00584224 3C4C0200 */  dsll32     $t1, $v0, 16
     /* 4843A8 00584228 2D208002 */  daddu      $a0, $s4, $zero
@@ -351,7 +351,7 @@ glabel func_00583D50
     /* 4843C0 00584240 D812160C */  jal        func_00584B60
     /* 4843C4 00584244 02000A24 */   addiu     $t2, $zero, 0x2
     /* 4843C8 00584248 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 4843CC 0058424C A4A7150C */  jal        func_00569E90
+    /* 4843CC 0058424C A4A7150C */  jal        __dt__8CAESoundFv
     /* 4843D0 00584250 FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 4843D4 00584254 7000BFDF */  ld         $ra, 0x70($sp)
     /* 4843D8 00584258 0400B5C7 */  lwc1       $f21, 0x4($sp)

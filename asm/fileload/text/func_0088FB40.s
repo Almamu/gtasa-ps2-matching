@@ -50,7 +50,7 @@ glabel func_0088FB40
     /* 2254 0088FBD4 B001A427 */   addiu     $a0, $sp, 0x1B0
     /* 2258 0088FBD8 040042AE */  sw         $v0, 0x4($s2)
     /* 225C 0088FBDC 2D204002 */  daddu      $a0, $s2, $zero
-    /* 2260 0088FBE0 10410A0C */  jal        func_00290440
+    /* 2260 0088FBE0 10410A0C */  jal        SetTexDictionary__14CBaseModelInfoFPCc
     /* 2264 0088FBE4 9001A527 */   addiu     $a1, $sp, 0x190
     /* 2268 0088FBE8 0000598E */  lw         $t9, 0x0($s2)
     /* 226C 0088FBEC 2D204002 */  daddu      $a0, $s2, $zero
@@ -62,7 +62,7 @@ glabel func_0088FB40
     /* 2284 0088FC04 D060A524 */  addiu      $a1, $a1, %lo(D_006860D0)
     /* 2288 0088FC08 44410A0C */  jal        func_00290510
     /* 228C 0088FC0C 2D300000 */   daddu     $a2, $zero, $zero
-    /* 2290 0088FC10 0480060C */  jal        func_001A0010
+    /* 2290 0088FC10 0480060C */  jal        FindPedType__8CPedTypeFPc
     /* 2294 0088FC14 4001A427 */   addiu     $a0, $sp, 0x140
     /* 2298 0088FC18 280042AE */  sw         $v0, 0x28($s2)
     /* 229C 0088FC1C 3C80060C */  jal        GetPedStatType__9CPedStatsFPc

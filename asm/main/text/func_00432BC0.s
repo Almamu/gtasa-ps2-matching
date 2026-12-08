@@ -35,7 +35,7 @@ glabel func_00432BC0
     /* 332D98 00432C18 2000BFDF */   ld        $ra, 0x20($sp)
     /* 332D9C 00432C1C 1C000424 */  addiu      $a0, $zero, 0x1C
   .L00432C20:
-    /* 332DA0 00432C20 A4F20F0C */  jal        func_003FCA90
+    /* 332DA0 00432C20 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 332DA4 00432C24 00000000 */   nop
     /* 332DA8 00432C28 46004010 */  beqz       $v0, .L00432D44
     /* 332DAC 00432C2C 00000000 */   nop
@@ -48,15 +48,15 @@ glabel func_00432BC0
     /* 332DC8 00432C48 00000000 */   nop
   .L00432C4C:
     /* 332DCC 00432C4C 0C00248E */  lw         $a0, 0xC($s1)
-    /* 332DD0 00432C50 94AC050C */  jal        func_0016B250
+    /* 332DD0 00432C50 94AC050C */  jal        RemovePassenger__8CVehicleFP4CPed
     /* 332DD4 00432C54 2D280002 */   daddu     $a1, $s0, $zero
-    /* 332DD8 00432C58 A4F20F0C */  jal        func_003FCA90
+    /* 332DD8 00432C58 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 332DDC 00432C5C 1C000424 */   addiu     $a0, $zero, 0x1C
     /* 332DE0 00432C60 38004010 */  beqz       $v0, .L00432D44
     /* 332DE4 00432C64 00000000 */   nop
     /* 332DE8 00432C68 0C00258E */  lw         $a1, 0xC($s1)
     /* 332DEC 00432C6C 2400268E */  lw         $a2, 0x24($s1)
-    /* 332DF0 00432C70 80E2100C */  jal        func_00438A00
+    /* 332DF0 00432C70 80E2100C */  jal        __ct__30CTaskSimpleCarSetPedInAsDriverFP8CVehicleP28CTaskUtilityLineUpPedWithCar
     /* 332DF4 00432C74 2D204000 */   daddu     $a0, $v0, $zero
     /* 332DF8 00432C78 32000010 */  b          .L00432D44
     /* 332DFC 00432C7C 00000000 */   nop
@@ -65,17 +65,17 @@ glabel func_00432BC0
     /* 332E04 00432C84 6804828C */  lw         $v0, 0x468($a0)
     /* 332E08 00432C88 06005014 */  bne        $v0, $s0, .L00432CA4
     /* 332E0C 00432C8C 2D280002 */   daddu     $a1, $s0, $zero
-    /* 332E10 00432C90 84AD050C */  jal        func_0016B610
+    /* 332E10 00432C90 84AD050C */  jal        RemoveDriver__8CVehicleFb
     /* 332E14 00432C94 01000524 */   addiu     $a1, $zero, 0x1
     /* 332E18 00432C98 05000010 */  b          .L00432CB0
     /* 332E1C 00432C9C 20000424 */   addiu     $a0, $zero, 0x20
     /* 332E20 00432CA0 2D280002 */  daddu      $a1, $s0, $zero
   .L00432CA4:
-    /* 332E24 00432CA4 94AC050C */  jal        func_0016B250
+    /* 332E24 00432CA4 94AC050C */  jal        RemovePassenger__8CVehicleFP4CPed
     /* 332E28 00432CA8 00000000 */   nop
     /* 332E2C 00432CAC 20000424 */  addiu      $a0, $zero, 0x20
   .L00432CB0:
-    /* 332E30 00432CB0 A4F20F0C */  jal        func_003FCA90
+    /* 332E30 00432CB0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 332E34 00432CB4 00000000 */   nop
     /* 332E38 00432CB8 22004010 */  beqz       $v0, .L00432D44
     /* 332E3C 00432CBC 00000000 */   nop
@@ -105,7 +105,7 @@ glabel func_00432BC0
     /* 332E94 00432D14 FC06110C */  jal        ComputeTargetDoorToExit__13CCarEnterExitFRC8CVehicleRC4CPed
     /* 332E98 00432D18 2D280002 */   daddu     $a1, $s0, $zero
     /* 332E9C 00432D1C 2D884000 */  daddu      $s1, $v0, $zero
-    /* 332EA0 00432D20 A4F20F0C */  jal        func_003FCA90
+    /* 332EA0 00432D20 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 332EA4 00432D24 18000424 */   addiu     $a0, $zero, 0x18
     /* 332EA8 00432D28 06004010 */  beqz       $v0, .L00432D44
     /* 332EAC 00432D2C 00000000 */   nop

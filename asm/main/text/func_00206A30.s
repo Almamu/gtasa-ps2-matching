@@ -49,7 +49,7 @@ glabel func_00206A30
     /* 106C40 00206AC0 380080E4 */  swc1       $f0, 0x38($a0)
     /* 106C44 00206AC4 840082AC */  sw         $v0, 0x84($a0)
     /* 106C48 00206AC8 900080AC */  sw         $zero, 0x90($a0)
-    /* 106C4C 00206ACC B81A0808 */  j          func_00206AE0
+    /* 106C4C 00206ACC B81A0808 */  j          Reset__8CIdleCamFb
     /* 106C50 00206AD0 940080AC */   sw        $zero, 0x94($a0)
 endlabel func_00206A30
     /* 106C54 00206AD4 00000000 */  nop

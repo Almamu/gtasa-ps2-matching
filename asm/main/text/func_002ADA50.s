@@ -160,7 +160,7 @@ glabel func_002ADA50
     /* 1ADDFC 002ADC7C 26006014 */  bnez       $v1, .L002ADD18
     /* 1ADE00 002ADC80 00000000 */   nop
   .L002ADC84:
-    /* 1ADE04 002ADC84 34950A0C */  jal        func_002A54D0
+    /* 1ADE04 002ADC84 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1ADE08 002ADC88 5000A527 */   addiu     $a1, $sp, 0x50
     /* 1ADE0C 002ADC8C 1844023C */  lui        $v0, (0x44180000 >> 16)
     /* 1ADE10 002ADC90 5000A427 */  addiu      $a0, $sp, 0x50
@@ -278,7 +278,7 @@ glabel func_002ADA50
     /* 1ADFA8 002ADE28 0B006210 */  beq        $v1, $v0, .L002ADE58
     /* 1ADFAC 002ADE2C 40A50046 */   add.s     $f21, $f20, $f0
     /* 1ADFB0 002ADE30 14002426 */  addiu      $a0, $s1, 0x14
-    /* 1ADFB4 002ADE34 34950A0C */  jal        func_002A54D0
+    /* 1ADFB4 002ADE34 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1ADFB8 002ADE38 5000A527 */   addiu     $a1, $sp, 0x50
     /* 1ADFBC 002ADE3C 1844023C */  lui        $v0, (0x44180000 >> 16)
     /* 1ADFC0 002ADE40 5000A427 */  addiu      $a0, $sp, 0x50

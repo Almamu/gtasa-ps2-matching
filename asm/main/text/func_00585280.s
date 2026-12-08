@@ -34,10 +34,10 @@ glabel ComputeEntityBoundingBoxCornersUncached__20CPedGeometryAnalyserFfR7CEntit
     /* 485454 005852D4 7C160200 */  dsll32     $v0, $v0, 25
     /* 485458 005852D8 FE170200 */  dsrl32     $v0, $v0, 31
     /* 48545C 005852DC 13004010 */  beqz       $v0, .L0058532C
-    /* 485460 005852E0 8500043C */   lui       $a0, %hi(D_00851600)
+    /* 485460 005852E0 8500043C */   lui       $a0, %hi(g_interiorMan)
     /* 485464 005852E4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 485468 005852E8 00168424 */  addiu      $a0, $a0, %lo(D_00851600)
-    /* 48546C 005852EC 20A9120C */  jal        func_004AA480
+    /* 485468 005852E8 00168424 */  addiu      $a0, $a0, %lo(g_interiorMan)
+    /* 48546C 005852EC 20A9120C */  jal        GetBoundingBox__17InteriorManager_cFP7CEntityP7CVector
     /* 485470 005852F0 2D306002 */   daddu     $a2, $s3, $zero
     /* 485474 005852F4 0D004010 */  beqz       $v0, .L0058532C
     /* 485478 005852F8 2D180000 */   daddu     $v1, $zero, $zero
@@ -59,7 +59,7 @@ glabel ComputeEntityBoundingBoxCornersUncached__20CPedGeometryAnalyserFfR7CEntit
     /* 4854AC 0058532C 1400028E */  lw         $v0, 0x14($s0)
     /* 4854B0 00585330 06004014 */  bnez       $v0, .L0058534C
     /* 4854B4 00585334 2D200002 */   daddu     $a0, $s0, $zero
-    /* 4854B8 00585338 6080090C */  jal        func_00260180
+    /* 4854B8 00585338 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 4854BC 0058533C 00000000 */   nop
     /* 4854C0 00585340 1400058E */  lw         $a1, 0x14($s0)
     /* 4854C4 00585344 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -416,7 +416,7 @@ glabel ComputeEntityBoundingBoxCornersUncached__20CPedGeometryAnalyserFfR7CEntit
   .L00585888:
     /* 485A08 00585888 3003A5C7 */  lwc1       $f5, 0x330($sp)
     /* 485A0C 0058588C 003F023C */  lui        $v0, (0x3F000000 >> 16)
-    /* 485A10 00585890 90DB8BC7 */  lwc1       $f11, %gp_rel(D_00668D80)($gp)
+    /* 485A10 00585890 90DB8BC7 */  lwc1       $f11, %gp_rel(ms_fPedNominalRadius__20CPedGeometryAnalyser)($gp)
     /* 485A14 00585894 C002A427 */  addiu      $a0, $sp, 0x2C0
     /* 485A18 00585898 2003A4C7 */  lwc1       $f4, 0x320($sp)
     /* 485A1C 0058589C 2D284002 */  daddu      $a1, $s2, $zero

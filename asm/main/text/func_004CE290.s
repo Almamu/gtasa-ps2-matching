@@ -33,7 +33,7 @@ glabel func_004CE290
     /* 3CE45C 004CE2DC B404108E */  lw         $s0, 0x4B4($s0)
     /* 3CE460 004CE2E0 2D884000 */  daddu      $s1, $v0, $zero
     /* 3CE464 004CE2E4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 3CE468 004CE2E8 B80A120C */  jal        func_00482AE0
+    /* 3CE468 004CE2E8 B80A120C */  jal        IsThreatenedBy__16CPedIntelligenceCFRC4CPed
     /* 3CE46C 004CE2EC 2D200002 */   daddu     $a0, $s0, $zero
     /* 3CE470 004CE2F0 03004010 */  beqz       $v0, .L004CE300
     /* 3CE474 004CE2F4 00000000 */   nop
@@ -41,7 +41,7 @@ glabel func_004CE290
     /* 3CE47C 004CE2FC 03001224 */   addiu     $s2, $zero, 0x3
   .L004CE300:
     /* 3CE480 004CE300 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3CE484 004CE304 8C0A120C */  jal        func_00482A30
+    /* 3CE484 004CE304 8C0A120C */  jal        IsFriendlyWith__16CPedIntelligenceCFRC4CPed
     /* 3CE488 004CE308 2D282002 */   daddu     $a1, $s1, $zero
     /* 3CE48C 004CE30C 04004010 */  beqz       $v0, .L004CE320
     /* 3CE490 004CE310 00000000 */   nop

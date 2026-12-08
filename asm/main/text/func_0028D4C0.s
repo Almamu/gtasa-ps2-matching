@@ -35,7 +35,7 @@ glabel func_0028D4C0
     /* 18D694 0028D514 80180300 */  sll        $v1, $v1, 2
     /* 18D698 0028D518 21104300 */  addu       $v0, $v0, $v1
     /* 18D69C 0028D51C 0000458C */  lw         $a1, 0x0($v0)
-    /* 18D6A0 0028D520 182D0A0C */  jal        func_0028B460
+    /* 18D6A0 0028D520 182D0A0C */  jal        SetFrameIds__15CClumpModelInfoFP24RwObjectNameIdAssocation
     /* 18D6A4 0028D524 2D202002 */   daddu     $a0, $s1, $zero
     /* 18D6A8 0028D528 EC3E0A0C */  jal        func_0028FBB0
     /* 18D6AC 0028D52C 2D202002 */   daddu     $a0, $s1, $zero

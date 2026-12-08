@@ -31,7 +31,7 @@ glabel func_002D1370
   .L002D13B8:
     /* 1D1538 002D13B8 2409858F */  lw         $a1, %gp_rel(m_snTimeInMilliseconds__6CTimer)($gp)
     /* 1D153C 002D13BC DC0D838F */  lw         $v1, %gp_rel(TimeOfFrenzyStart__7CDarkel)($gp)
-    /* 1D1540 002D13C0 D40D848F */  lw         $a0, %gp_rel(D_0066BFC4)($gp)
+    /* 1D1540 002D13C0 D40D848F */  lw         $a0, %gp_rel(TimeLimit__7CDarkel)($gp)
     /* 1D1544 002D13C4 2318A300 */  subu       $v1, $a1, $v1
     /* 1D1548 002D13C8 23388300 */  subu       $a3, $a0, $v1
     /* 1D154C 002D13CC 0400E01C */  bgtz       $a3, .L002D13E0
@@ -65,7 +65,7 @@ glabel func_002D1370
   .L002D1430:
     /* 1D15B0 002D1430 6210033C */  lui        $v1, (0x10624DD3 >> 16)
     /* 1D15B4 002D1434 D34D6334 */  ori        $v1, $v1, (0x10624DD3 & 0xFFFF)
-    /* 1D15B8 002D1438 D80D858F */  lw         $a1, %gp_rel(D_0066BFC8)($gp)
+    /* 1D15B8 002D1438 D80D858F */  lw         $a1, %gp_rel(PreviousTime__7CDarkel)($gp)
     /* 1D15BC 002D143C 18006700 */  mult       $zero, $v1, $a3
     /* 1D15C0 002D1440 C2270700 */  srl        $a0, $a3, 31
     /* 1D15C4 002D1444 00000000 */  nop
@@ -84,10 +84,10 @@ glabel func_002D1370
     /* 1D15F8 002D1478 9C03160C */  jal        ReportFrontendAudioEvent__12CAudioEngineFiff
     /* 1D15FC 002D147C 21000524 */   addiu     $a1, $zero, 0x21
   .L002D1480:
-    /* 1D1600 002D1480 D80D90AF */  sw         $s0, %gp_rel(D_0066BFC8)($gp)
+    /* 1D1600 002D1480 D80D90AF */  sw         $s0, %gp_rel(PreviousTime__7CDarkel)($gp)
     /* 1D1604 002D1484 00000000 */  nop
   .L002D1488:
-    /* 1D1608 002D1488 D00D838F */  lw         $v1, %gp_rel(D_0066BFC0)($gp)
+    /* 1D1608 002D1488 D00D838F */  lw         $v1, %gp_rel(KillsNeeded__7CDarkel)($gp)
     /* 1D160C 002D148C 1C00601C */  bgtz       $v1, .L002D1500
     /* 1D1610 002D1490 00000000 */   nop
     /* 1D1614 002D1494 B80D8397 */  lhu        $v1, %gp_rel(Status__7CDarkel)($gp)
@@ -102,7 +102,7 @@ glabel func_002D1370
     /* 1D1634 002D14B4 B80D82A7 */  sh         $v0, %gp_rel(Status__7CDarkel)($gp)
     /* 1D1638 002D14B8 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 1D163C 002D14BC C09F82AF */  sw         $v0, %gp_rel(m_AllRandomPedsThisType__11CPopulation)($gp)
-    /* 1D1640 002D14C0 F80D8293 */  lbu        $v0, %gp_rel(D_0066BFE8)($gp)
+    /* 1D1640 002D14C0 F80D8293 */  lbu        $v0, %gp_rel(bProperKillFrenzy__7CDarkel)($gp)
     /* 1D1644 002D14C4 04004010 */  beqz       $v0, .L002D14D8
     /* 1D1648 002D14C8 803F023C */   lui       $v0, (0x3F800000 >> 16)
     /* 1D164C 002D14CC 00608244 */  mtc1       $v0, $f12

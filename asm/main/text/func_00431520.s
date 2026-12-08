@@ -88,7 +88,7 @@ glabel func_00431520
     /* 3317B8 00431638 1A000010 */  b          .L004316A4
     /* 3317BC 0043163C 2D804000 */   daddu     $s0, $v0, $zero
   .L00431640:
-    /* 3317C0 00431640 34D8070C */  jal        func_001F60D0
+    /* 3317C0 00431640 34D8070C */  jal        IsCarUpsideDown__19CUpsideDownCarCheckFPC8CVehicle
     /* 3317C4 00431644 00000000 */   nop
     /* 3317C8 00431648 09004010 */  beqz       $v0, .L00431670
     /* 3317CC 0043164C 00000000 */   nop

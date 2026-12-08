@@ -41,7 +41,7 @@ glabel func_004DC500
     /* 3DC6E4 004DC564 2A006384 */  lh         $v1, 0x2A($v1)
     /* 3DC6E8 004DC568 03007214 */  bne        $v1, $s2, .L004DC578
     /* 3DC6EC 004DC56C 014A2426 */   addiu     $a0, $s1, 0x4A01
-    /* 3DC6F0 004DC570 4C060B0C */  jal        func_002C1930
+    /* 3DC6F0 004DC570 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 3DC6F4 004DC574 00000000 */   nop
   .L004DC578:
     /* 3DC6F8 004DC578 B014838F */  lw         $v1, %gp_rel(D_0066C6A0)($gp)

@@ -109,7 +109,7 @@ glabel func_0043A1C0
     /* 33A4A8 0043A328 01000724 */  addiu      $a3, $zero, 0x1
     /* 33A4AC 0043A32C 380041C4 */  lwc1       $f1, 0x38($v0)
     /* 33A4B0 0043A330 00080046 */  add.s      $f0, $f1, $f0
-    /* 33A4B4 0043A334 7C44060C */  jal        func_001911F0
+    /* 33A4B4 0043A334 7C44060C */  jal        PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 33A4B8 0043A338 380040E4 */   swc1      $f0, 0x38($v0)
     /* 33A4BC 0043A33C AF000010 */  b          .L0043A5FC
     /* 33A4C0 0043A340 5000BFDF */   ld        $ra, 0x50($sp)
@@ -158,7 +158,7 @@ glabel func_0043A1C0
     /* 33A568 0043A3E8 380040C4 */  lwc1       $f0, 0x38($v0)
     /* 33A56C 0043A3EC C2200346 */  mul.s      $f3, $f4, $f3
     /* 33A570 0043A3F0 00000346 */  add.s      $f0, $f0, $f3
-    /* 33A574 0043A3F4 7C44060C */  jal        func_001911F0
+    /* 33A574 0043A3F4 7C44060C */  jal        PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 33A578 0043A3F8 380040E4 */   swc1      $f0, 0x38($v0)
     /* 33A57C 0043A3FC 7E000010 */  b          .L0043A5F8
     /* 33A580 0043A400 00000000 */   nop
@@ -296,7 +296,7 @@ glabel func_0043A1C0
     /* 33A760 0043A5E0 2D206002 */  daddu      $a0, $s3, $zero
     /* 33A764 0043A5E4 2D284002 */  daddu      $a1, $s2, $zero
     /* 33A768 0043A5E8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 33A76C 0043A5EC 7C44060C */  jal        func_001911F0
+    /* 33A76C 0043A5EC 7C44060C */  jal        PositionPedOutOfCollision__4CPedFiP8CVehicleb
     /* 33A770 0043A5F0 01000724 */   addiu     $a3, $zero, 0x1
   .L0043A5F4:
     /* 33A774 0043A5F4 A80980AF */  sw         $zero, %gp_rel(pIgnoreEntity__6CWorld)($gp)

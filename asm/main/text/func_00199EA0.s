@@ -36,7 +36,7 @@ glabel func_00199EA0
     /* 9A07C 00199EFC 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
     /* 9A080 00199F00 00000000 */   nop
     /* 9A084 00199F04 0C00458C */  lw         $a1, 0xC($v0)
-    /* 9A088 00199F08 4462060C */  jal        func_00198910
+    /* 9A088 00199F08 4462060C */  jal        RemoveWeaponModel__4CPedFi
     /* 9A08C 00199F0C 2D202002 */   daddu     $a0, $s1, $zero
   .L00199F10:
     /* 9A090 00199F10 580730A2 */  sb         $s0, 0x758($s1)

@@ -27,9 +27,9 @@ glabel func_008947A0
     /* 6E58 008947D8 540900AE */  sw         $zero, 0x954($s0)
     /* 6E5C 008947DC 00000000 */  nop
   .L008947E0:
-    /* 6E60 008947E0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 6E60 008947E0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 6E64 008947E4 D09A080C */  jal        func_00226B40
-    /* 6E68 008947E8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 6E68 008947E8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 6E6C 008947EC 270000A2 */  sb         $zero, 0x27($s0)
     /* 6E70 008947F0 74010426 */  addiu      $a0, $s0, 0x174
     /* 6E74 008947F4 3E0000A2 */  sb         $zero, 0x3E($s0)

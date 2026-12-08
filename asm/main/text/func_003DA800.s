@@ -119,7 +119,7 @@ glabel func_003DA800
     /* 2DAB08 003DA988 1400828E */  lw         $v0, 0x14($s4)
     /* 2DAB0C 003DA98C 06004014 */  bnez       $v0, .L003DA9A8
     /* 2DAB10 003DA990 1400BE8E */   lw        $fp, 0x14($s5)
-    /* 2DAB14 003DA994 6080090C */  jal        func_00260180
+    /* 2DAB14 003DA994 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2DAB18 003DA998 2D208002 */   daddu     $a0, $s4, $zero
     /* 2DAB1C 003DA99C 1400858E */  lw         $a1, 0x14($s4)
     /* 2DAB20 003DA9A0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix

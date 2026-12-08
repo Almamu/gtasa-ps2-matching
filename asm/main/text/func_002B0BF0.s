@@ -584,7 +584,7 @@ glabel func_002B0BF0
     /* 1B1580 002B1400 0444150C */  jal        sprintf
     /* 1B1584 002B1404 F0BC8527 */   addiu     $a1, $gp, %gp_rel(D_00666EE0)
     /* 1B1588 002B1408 0801A427 */  addiu      $a0, $sp, 0x108
-    /* 1B158C 002B140C 34950A0C */  jal        func_002A54D0
+    /* 1B158C 002B140C 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1B1590 002B1410 1801A527 */   addiu     $a1, $sp, 0x118
     /* 1B1594 002B1414 D4A20A0C */  jal        func_002A8B50
     /* 1B1598 002B1418 06B30046 */   mov.s     $f12, $f22

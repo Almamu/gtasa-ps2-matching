@@ -29,7 +29,7 @@ glabel func_0043D490
     /* 33D650 0043D4D0 2D200002 */   daddu     $a0, $s0, $zero
     /* 33D654 0043D4D4 05004010 */  beqz       $v0, .L0043D4EC
     /* 33D658 0043D4D8 2D202002 */   daddu     $a0, $s1, $zero
-    /* 33D65C 0043D4DC A0F5100C */  jal        func_0043D680
+    /* 33D65C 0043D4DC A0F5100C */  jal        CreateSubTask__33CTaskComplexGoToBoatSteeringWheelFi
     /* 33D660 0043D4E0 CB000524 */   addiu     $a1, $zero, 0xCB
     /* 33D664 0043D4E4 62000010 */  b          .L0043D670
     /* 33D668 0043D4E8 2000BFDF */   ld        $ra, 0x20($sp)
@@ -52,7 +52,7 @@ glabel func_0043D490
     /* 33D6A8 0043D528 CB000324 */  addiu      $v1, $zero, 0xCB
     /* 33D6AC 0043D52C 4E004310 */  beq        $v0, $v1, .L0043D668
     /* 33D6B0 0043D530 2D202002 */   daddu     $a0, $s1, $zero
-    /* 33D6B4 0043D534 D4F5100C */  jal        func_0043D750
+    /* 33D6B4 0043D534 D4F5100C */  jal        ComputeTargetPos__33CTaskComplexGoToBoatSteeringWheelFv
     /* 33D6B8 0043D538 00000000 */   nop
     /* 33D6BC 0043D53C 100001C6 */  lwc1       $f1, 0x10($s0)
     /* 33D6C0 0043D540 3000A227 */  addiu      $v0, $sp, 0x30

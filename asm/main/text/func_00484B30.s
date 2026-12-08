@@ -19,8 +19,8 @@ glabel func_00484B30
     /* 384CC8 00484B48 2D804000 */   daddu     $s0, $v0, $zero
     /* 384CCC 00484B4C 987B0F0C */  jal        __ct__22CEventEditableResponseFv
     /* 384CD0 00484B50 2D200002 */   daddu     $a0, $s0, $zero
-    /* 384CD4 00484B54 6600023C */  lui        $v0, %hi(D_00661CA0)
-    /* 384CD8 00484B58 A01C4224 */  addiu      $v0, $v0, %lo(D_00661CA0)
+    /* 384CD4 00484B54 6600023C */  lui        $v0, %hi(__vt__15CEventHealthLow)
+    /* 384CD8 00484B58 A01C4224 */  addiu      $v0, $v0, %lo(__vt__15CEventHealthLow)
     /* 384CDC 00484B5C 000002AE */  sw         $v0, 0x0($s0)
   .L00484B60:
     /* 384CE0 00484B60 2D100002 */  daddu      $v0, $s0, $zero

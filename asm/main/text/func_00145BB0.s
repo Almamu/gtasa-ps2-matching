@@ -648,7 +648,7 @@ glabel func_00145BB0
     /* 46684 00146504 00000000 */   nop
     /* 46688 00146508 2D204000 */  daddu      $a0, $v0, $zero
     /* 4668C 0014650C 5000A527 */  addiu      $a1, $sp, 0x50
-    /* 46690 00146510 2CB60F0C */  jal        func_003ED8B0
+    /* 46690 00146510 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 46694 00146514 2D300000 */   daddu     $a2, $zero, $zero
     /* 46698 00146518 5000A427 */  addiu      $a0, $sp, 0x50
     /* 4669C 0014651C ECA60F0C */  jal        func_003E9BB0
@@ -706,7 +706,7 @@ glabel func_00145BB0
     /* 46760 001465E0 C80460E6 */  swc1       $f0, 0x4C8($s3)
     /* 46764 001465E4 00000000 */  nop
   .L001465E8:
-    /* 46768 001465E8 68AB050C */  jal        func_0016ADA0
+    /* 46768 001465E8 68AB050C */  jal        ProcessDelayedExplosion__8CVehicleFv
     /* 4676C 001465EC 2D206002 */   daddu     $a0, $s3, $zero
     /* 46770 001465F0 4000BFDF */  ld         $ra, 0x40($sp)
     /* 46774 001465F4 3000B37B */  lq         $s3, 0x30($sp)

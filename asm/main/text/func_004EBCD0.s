@@ -41,7 +41,7 @@ glabel func_004EBCD0
     /* 3EBEBC 004EBD3C 00000000 */  nop
   .L004EBD40:
     /* 3EBEC0 004EBD40 2D204002 */  daddu      $a0, $s2, $zero
-    /* 3EBEC4 004EBD44 6CAF130C */  jal        func_004EBDB0
+    /* 3EBEC4 004EBD44 6CAF130C */  jal        CreateSubTask__28CTaskComplexWalkAlongsidePedCFiP4CPed
     /* 3EBEC8 004EBD48 2D302002 */   daddu     $a2, $s1, $zero
     /* 3EBECC 004EBD4C 0E000010 */  b          .L004EBD88
     /* 3EBED0 004EBD50 2D804000 */   daddu     $s0, $v0, $zero
@@ -49,14 +49,14 @@ glabel func_004EBCD0
   .L004EBD58:
     /* 3EBED8 004EBD58 2D204002 */  daddu      $a0, $s2, $zero
     /* 3EBEDC 004EBD5C 2D286000 */  daddu      $a1, $v1, $zero
-    /* 3EBEE0 004EBD60 6CAF130C */  jal        func_004EBDB0
+    /* 3EBEE0 004EBD60 6CAF130C */  jal        CreateSubTask__28CTaskComplexWalkAlongsidePedCFiP4CPed
     /* 3EBEE4 004EBD64 2D302002 */   daddu     $a2, $s1, $zero
     /* 3EBEE8 004EBD68 07000010 */  b          .L004EBD88
     /* 3EBEEC 004EBD6C 2D804000 */   daddu     $s0, $v0, $zero
   .L004EBD70:
     /* 3EBEF0 004EBD70 2D204002 */  daddu      $a0, $s2, $zero
     /* 3EBEF4 004EBD74 2D302002 */  daddu      $a2, $s1, $zero
-    /* 3EBEF8 004EBD78 6CAF130C */  jal        func_004EBDB0
+    /* 3EBEF8 004EBD78 6CAF130C */  jal        CreateSubTask__28CTaskComplexWalkAlongsidePedCFiP4CPed
     /* 3EBEFC 004EBD7C 8B030524 */   addiu     $a1, $zero, 0x38B
     /* 3EBF00 004EBD80 2D804000 */  daddu      $s0, $v0, $zero
     /* 3EBF04 004EBD84 00000000 */  nop

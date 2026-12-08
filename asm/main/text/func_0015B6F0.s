@@ -42,7 +42,7 @@ glabel func_0015B6F0
     /* 5B8E4 0015B764 00000000 */  nop
   .L0015B768:
     /* 5B8E8 0015B768 E0054426 */  addiu      $a0, $s2, 0x5E0
-    /* 5B8EC 0015B76C 6489050C */  jal        func_00162590
+    /* 5B8EC 0015B76C 6489050C */  jal        GetWheelStatus__14CDamageManagerCFi
     /* 5B8F0 0015B770 2D280002 */   daddu     $a1, $s0, $zero
     /* 5B8F4 0015B774 02000324 */  addiu      $v1, $zero, 0x2
     /* 5B8F8 0015B778 07004314 */  bne        $v0, $v1, .L0015B798
@@ -55,7 +55,7 @@ glabel func_0015B6F0
     /* 5B914 0015B794 00000000 */  nop
   .L0015B798:
     /* 5B918 0015B798 E0054426 */  addiu      $a0, $s2, 0x5E0
-    /* 5B91C 0015B79C 6489050C */  jal        func_00162590
+    /* 5B91C 0015B79C 6489050C */  jal        GetWheelStatus__14CDamageManagerCFi
     /* 5B920 0015B7A0 2D280002 */   daddu     $a1, $s0, $zero
     /* 5B924 0015B7A4 01000324 */  addiu      $v1, $zero, 0x1
     /* 5B928 0015B7A8 3D004314 */  bne        $v0, $v1, .L0015B8A0

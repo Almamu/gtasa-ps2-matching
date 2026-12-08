@@ -26,7 +26,7 @@ glabel func_003F75D0
     /* 2F7784 003F7604 2D400000 */  daddu      $t0, $zero, $zero
     /* 2F7788 003F7608 48B00B0C */  jal        Say__4CPedFUsUifUcUcUc
     /* 2F778C 003F760C 2D480000 */   daddu     $t1, $zero, $zero
-    /* 2F7790 003F7610 A4F20F0C */  jal        func_003FCA90
+    /* 2F7790 003F7610 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 2F7794 003F7614 40000424 */   addiu     $a0, $zero, 0x40
     /* 2F7798 003F7618 2D204000 */  daddu      $a0, $v0, $zero
     /* 2F779C 003F761C 0B008010 */  beqz       $a0, .L003F764C
@@ -38,7 +38,7 @@ glabel func_003F75D0
     /* 2F77B4 003F7634 01000624 */  addiu      $a2, $zero, 0x1
     /* 2F77B8 003F7638 6500013C */  lui        $at, %hi(D_00651EA8)
     /* 2F77BC 003F763C A81E2DC4 */  lwc1       $f13, %lo(D_00651EA8)($at)
-    /* 2F77C0 003F7640 38BD130C */  jal        func_004EF4E0
+    /* 2F77C0 003F7640 38BD130C */  jal        __ct__27CTaskComplexSmartFleeEntityFP7CEntitybfiif
     /* 2F77C4 003F7644 FFFF0724 */   addiu     $a3, $zero, -0x1
     /* 2F77C8 003F7648 2D204000 */  daddu      $a0, $v0, $zero
   .L003F764C:

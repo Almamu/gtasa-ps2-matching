@@ -22,7 +22,7 @@ glabel func_00300620
     /* 2007C4 00300644 C6650046 */  mov.s      $f23, $f12
     /* 2007C8 00300648 866D0046 */  mov.s      $f22, $f13
     /* 2007CC 0030064C 46750046 */  mov.s      $f21, $f14
-    /* 2007D0 00300650 E82F0A0C */  jal        func_0028BFA0
+    /* 2007D0 00300650 E82F0A0C */  jal        IsHeliModel__10CModelInfoFi
     /* 2007D4 00300654 067D0046 */   mov.s     $f20, $f15
     /* 2007D8 00300658 0B004010 */  beqz       $v0, .L00300688
     /* 2007DC 0030065C 800A0424 */   addiu     $a0, $zero, 0xA80
@@ -38,7 +38,7 @@ glabel func_00300620
     /* 200800 00300680 19000010 */  b          .L003006E8
     /* 200804 00300684 2D804000 */   daddu     $s0, $v0, $zero
   .L00300688:
-    /* 200808 00300688 0C300A0C */  jal        func_0028C030
+    /* 200808 00300688 0C300A0C */  jal        IsPlaneModel__10CModelInfoFi
     /* 20080C 0030068C 2D200002 */   daddu     $a0, $s0, $zero
     /* 200810 00300690 0B004010 */  beqz       $v0, .L003006C0
     /* 200814 00300694 700A0424 */   addiu     $a0, $zero, 0xA70
@@ -108,7 +108,7 @@ glabel func_00300620
     /* 2008FC 0030077C 30040592 */  lbu        $a1, 0x430($s0)
     /* 200900 00300780 2410A200 */  and        $v0, $a1, $v0
     /* 200904 00300784 25104300 */  or         $v0, $v0, $v1
-    /* 200908 00300788 8082070C */  jal        func_001E0A00
+    /* 200908 00300788 8082070C */  jal        JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
     /* 20090C 0030078C 300402A2 */   sb        $v0, 0x430($s0)
     /* 200910 00300790 1041033C */  lui        $v1, (0x41100000 >> 16)
     /* 200914 00300794 004F023C */  lui        $v0, (0x4F000000 >> 16)
@@ -158,7 +158,7 @@ glabel func_00300620
     /* 2009B8 00300838 300402A2 */  sb         $v0, 0x430($s0)
     /* 2009BC 0030083C 00000000 */  nop
   .L00300840:
-    /* 2009C0 00300840 E4F7090C */  jal        func_0027DF90
+    /* 2009C0 00300840 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2009C4 00300844 2D200002 */   daddu     $a0, $s0, $zero
     /* 2009C8 00300848 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 2009CC 0030084C B48F090C */  jal        FindPlayerVehicle__Fib
@@ -191,17 +191,17 @@ glabel func_00300620
     /* 200A34 003008B4 0000648C */  lw         $a0, 0x0($v1)
     /* 200A38 003008B8 74AE0B0C */  jal        RegisterReference__7CEntityFPP7CEntity
     /* 200A3C 003008BC AC004524 */   addiu     $a1, $v0, 0xAC
-    /* 200A40 003008C0 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 200A40 003008C0 7000043C */  lui        $a0, %hi(TheCamera)
     /* 200A44 003008C4 01000724 */  addiu      $a3, $zero, 0x1
     /* 200A48 003008C8 2D280002 */  daddu      $a1, $s0, $zero
-    /* 200A4C 003008CC 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 200A4C 003008CC 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 200A50 003008D0 12000624 */  addiu      $a2, $zero, 0x12
     /* 200A54 003008D4 F488080C */  jal        func_002223D0
     /* 200A58 003008D8 2D40E000 */   daddu     $t0, $a3, $zero
-    /* 200A5C 003008DC 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 200A5C 003008DC 7000043C */  lui        $a0, %hi(TheCamera)
     /* 200A60 003008E0 01000524 */  addiu      $a1, $zero, 0x1
     /* 200A64 003008E4 6482080C */  jal        func_00220990
-    /* 200A68 003008E8 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 200A68 003008E8 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 200A6C 003008EC 2000BFDF */  ld         $ra, 0x20($sp)
     /* 200A70 003008F0 0C00B7C7 */  lwc1       $f23, 0xC($sp)
     /* 200A74 003008F4 1000B07B */  lq         $s0, 0x10($sp)

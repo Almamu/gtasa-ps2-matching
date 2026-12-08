@@ -32,7 +32,7 @@ glabel func_00430EC0
     /* 33108C 00430F0C 00000000 */   nop
     /* 331090 00430F10 B404228E */  lw         $v0, 0x4B4($s1)
     /* 331094 00430F14 38030524 */  addiu      $a1, $zero, 0x338
-    /* 331098 00430F18 0C7F110C */  jal        func_0045FC30
+    /* 331098 00430F18 0C7F110C */  jal        FindActiveTaskByType__12CTaskManagerCFi
     /* 33109C 00430F1C 04004424 */   addiu     $a0, $v0, 0x4
     /* 3310A0 00430F20 03004010 */  beqz       $v0, .L00430F30
     /* 3310A4 00430F24 00000000 */   nop

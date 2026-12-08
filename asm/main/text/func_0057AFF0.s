@@ -43,7 +43,7 @@ glabel func_0057AFF0
     /* 47B1E0 0057B060 8700043C */  lui        $a0, %hi(AEAudioHardware)
     /* 47B1E4 0057B064 906A8424 */  addiu      $a0, $a0, %lo(AEAudioHardware)
     /* 47B1E8 0057B068 8A000524 */  addiu      $a1, $zero, 0x8A
-    /* 47B1EC 0057B06C E05F150C */  jal        func_00557F80
+    /* 47B1EC 0057B06C E05F150C */  jal        IsSoundBankLoaded__16CAEAudioHardwareFUss
     /* 47B1F0 0057B070 14000624 */   addiu     $a2, $zero, 0x14
     /* 47B1F4 0057B074 06004014 */  bnez       $v0, .L0057B090
     /* 47B1F8 0057B078 3000A427 */   addiu     $a0, $sp, 0x30

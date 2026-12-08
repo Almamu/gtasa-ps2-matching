@@ -18,9 +18,9 @@ glabel func_004E6A90
     /* 3E6C24 004E6AA4 2D888000 */  daddu      $s1, $a0, $zero
     /* 3E6C28 004E6AA8 20002012 */  beqz       $s1, .L004E6B2C
     /* 3E6C2C 004E6AAC 2D80A000 */   daddu     $s0, $a1, $zero
-    /* 3E6C30 004E6AB0 6600023C */  lui        $v0, %hi(D_006626C0)
+    /* 3E6C30 004E6AB0 6600023C */  lui        $v0, %hi(__vt__29CTaskComplexProstituteSolicit)
     /* 3E6C34 004E6AB4 FFFF0424 */  addiu      $a0, $zero, -0x1
-    /* 3E6C38 004E6AB8 C0264224 */  addiu      $v0, $v0, %lo(D_006626C0)
+    /* 3E6C38 004E6AB8 C0264224 */  addiu      $v0, $v0, %lo(__vt__29CTaskComplexProstituteSolicit)
     /* 3E6C3C 004E6ABC 4C90090C */  jal        FindPlayerPed__Fi
     /* 3E6C40 004E6AC0 000022AE */   sw        $v0, 0x0($s1)
     /* 3E6C44 004E6AC4 B804528C */  lw         $s2, 0x4B8($v0)
@@ -44,13 +44,13 @@ glabel func_004E6A90
     /* 3E6C84 004E6B04 2D0022A2 */  sb         $v0, 0x2D($s1)
   .L004E6B08:
     /* 3E6C88 004E6B08 2D202002 */  daddu      $a0, $s1, $zero
-    /* 3E6C8C 004E6B0C E0F20F0C */  jal        func_003FCB80
+    /* 3E6C8C 004E6B0C E0F20F0C */  jal        __dt__12CTaskComplexFv
     /* 3E6C90 004E6B10 2D280000 */   daddu     $a1, $zero, $zero
     /* 3E6C94 004E6B14 3C141000 */  dsll32     $v0, $s0, 16
     /* 3E6C98 004E6B18 3F140200 */  dsra32     $v0, $v0, 16
     /* 3E6C9C 004E6B1C 04004018 */  blez       $v0, .L004E6B30
     /* 3E6CA0 004E6B20 2D102002 */   daddu     $v0, $s1, $zero
-    /* 3E6CA4 004E6B24 A8F20F0C */  jal        func_003FCAA0
+    /* 3E6CA4 004E6B24 A8F20F0C */  jal        __dl__5CTaskFPv
     /* 3E6CA8 004E6B28 2D202002 */   daddu     $a0, $s1, $zero
   .L004E6B2C:
     /* 3E6CAC 004E6B2C 2D102002 */  daddu      $v0, $s1, $zero

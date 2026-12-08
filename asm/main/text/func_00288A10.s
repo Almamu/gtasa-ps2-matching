@@ -92,14 +92,14 @@ glabel func_00288A10
     /* 188CC8 00288B48 00000000 */   nop
     /* 188CCC 00288B4C 06006012 */  beqz       $s3, .L00288B68
     /* 188CD0 00288B50 2D200002 */   daddu     $a0, $s0, $zero
-    /* 188CD4 00288B54 94280A0C */  jal        func_0028A250
+    /* 188CD4 00288B54 94280A0C */  jal        CameraToIgnoreThisObject__6CWorldFP7CEntity
     /* 188CD8 00288B58 00000000 */   nop
     /* 188CDC 00288B5C 62004014 */  bnez       $v0, .L00288CE8
     /* 188CE0 00288B60 00000000 */   nop
     /* 188CE4 00288B64 00000000 */  nop
   .L00288B68:
     /* 188CE8 00288B68 2001A427 */  addiu      $a0, $sp, 0x120
-    /* 188CEC 00288B6C ECBC080C */  jal        func_0022F3B0
+    /* 188CEC 00288B6C ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 188CF0 00288B70 2D280002 */   daddu     $a1, $s0, $zero
     /* 188CF4 00288B74 7801A5C7 */  lwc1       $f5, 0x178($sp)
     /* 188CF8 00288B78 6001A227 */  addiu      $v0, $sp, 0x160
@@ -144,7 +144,7 @@ glabel func_00288A10
     /* 188D94 00288C14 1400028E */  lw         $v0, 0x14($s0)
     /* 188D98 00288C18 07004014 */  bnez       $v0, .L00288C38
     /* 188D9C 00288C1C 2D200002 */   daddu     $a0, $s0, $zero
-    /* 188DA0 00288C20 6080090C */  jal        func_00260180
+    /* 188DA0 00288C20 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 188DA4 00288C24 00000000 */   nop
     /* 188DA8 00288C28 1400058E */  lw         $a1, 0x14($s0)
     /* 188DAC 00288C2C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -189,7 +189,7 @@ glabel func_00288A10
     /* 188E40 00288CC0 09004012 */  beqz       $s2, .L00288CE8
     /* 188E44 00288CC4 B000A427 */   addiu     $a0, $sp, 0xB0
     /* 188E48 00288CC8 FFFF0524 */  addiu      $a1, $zero, -0x1
-    /* 188E4C 00288CCC B0AF040C */  jal        func_0012BEC0
+    /* 188E4C 00288CCC B0AF040C */  jal        __dt__9CColModelFv
     /* 188E50 00288CD0 DC00A0AF */   sw        $zero, 0xDC($sp)
     /* 188E54 00288CD4 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 188E58 00288CD8 E83A040C */  jal        __dt__7CMatrixFv
@@ -201,7 +201,7 @@ glabel func_00288A10
     /* 188E6C 00288CEC B000A427 */   addiu     $a0, $sp, 0xB0
     /* 188E70 00288CF0 FFFF0524 */  addiu      $a1, $zero, -0x1
     /* 188E74 00288CF4 DC00A0AF */  sw         $zero, 0xDC($sp)
-    /* 188E78 00288CF8 B0AF040C */  jal        func_0012BEC0
+    /* 188E78 00288CF8 B0AF040C */  jal        __dt__9CColModelFv
     /* 188E7C 00288CFC 2D800000 */   daddu     $s0, $zero, $zero
     /* 188E80 00288D00 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 188E84 00288D04 E83A040C */  jal        __dt__7CMatrixFv

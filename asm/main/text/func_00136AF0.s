@@ -39,7 +39,7 @@ glabel func_00136AF0
     /* 36CD8 00136B58 07006330 */  andi       $v1, $v1, 0x7
     /* 36CDC 00136B5C 08006214 */  bne        $v1, $v0, .L00136B80
     /* 36CE0 00136B60 2DF00000 */   daddu     $fp, $zero, $zero
-    /* 36CE4 00136B64 6868060C */  jal        func_0019A1A0
+    /* 36CE4 00136B64 6868060C */  jal        GetWeaponSkill__4CPedFv
     /* 36CE8 00136B68 2D206002 */   daddu     $a0, $s3, $zero
     /* 36CEC 00136B6C 0000848E */  lw         $a0, 0x0($s4)
     /* 36CF0 00136B70 2C04050C */  jal        GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
@@ -273,7 +273,7 @@ glabel func_00136AF0
     /* 37040 00136EC0 0700A530 */  andi       $a1, $a1, 0x7
     /* 37044 00136EC4 0600A314 */  bne        $a1, $v1, .L00136EE0
     /* 37048 00136EC8 2D286002 */   daddu     $a1, $s3, $zero
-    /* 3704C 00136ECC 4858120C */  jal        func_00496120
+    /* 3704C 00136ECC 4858120C */  jal        AreInSameGroup__10CPedGroupsFPC4CPedPC4CPed
     /* 37050 00136ED0 00000000 */   nop
     /* 37054 00136ED4 02004010 */  beqz       $v0, .L00136EE0
     /* 37058 00136ED8 00000000 */   nop
@@ -383,7 +383,7 @@ glabel func_00136AF0
     /* 371E0 00137060 81180246 */  sub.s      $f2, $f3, $f2
     /* 371E4 00137064 01080046 */  sub.s      $f0, $f1, $f0
     /* 371E8 00137068 3C02A2E7 */  swc1       $f2, 0x23C($sp)
-    /* 371EC 0013706C 1861060C */  jal        func_00198460
+    /* 371EC 0013706C 1861060C */  jal        GetLocalDirection__4CPedFRC9CVector2D
     /* 371F0 00137070 3802A0E7 */   swc1      $f0, 0x238($sp)
     /* 371F4 00137074 2DB84000 */  daddu      $s7, $v0, $zero
     /* 371F8 00137078 BC00A28F */  lw         $v0, 0xBC($sp)
@@ -452,7 +452,7 @@ glabel func_00136AF0
     /* 372E8 00137168 24000892 */  lbu        $t0, 0x24($s0)
     /* 372EC 0013716C 2D48E002 */  daddu      $t1, $s7, $zero
     /* 372F0 00137170 2D204002 */  daddu      $a0, $s2, $zero
-    /* 372F4 00137174 90D9040C */  jal        func_00136640
+    /* 372F4 00137174 90D9040C */  jal        GenerateDamageEvent__7CWeaponFP4CPedP7CEntity11eWeaponTypei14ePedPieceTypesi
     /* 372F8 00137178 2D286002 */   daddu     $a1, $s3, $zero
     /* 372FC 0013717C FF005730 */  andi       $s7, $v0, 0xFF
   .L00137180:
@@ -566,7 +566,7 @@ glabel func_00136AF0
     /* 37494 00137314 0000E2AE */  sw         $v0, 0x0($s7)
     /* 37498 00137318 6804428E */  lw         $v0, 0x468($s2)
     /* 3749C 0013731C B404428C */  lw         $v0, 0x4B4($v0)
-    /* 374A0 00137320 2CB60F0C */  jal        func_003ED8B0
+    /* 374A0 00137320 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 374A4 00137324 68004424 */   addiu     $a0, $v0, 0x68
     /* 374A8 00137328 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 374AC 0013732C 2D20E002 */  daddu      $a0, $s7, $zero
@@ -598,7 +598,7 @@ glabel func_00136AF0
     /* 3750C 0013738C 6C04428C */  lw         $v0, 0x46C($v0)
     /* 37510 00137390 2D300000 */  daddu      $a2, $zero, $zero
     /* 37514 00137394 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 37518 00137398 2CB60F0C */  jal        func_003ED8B0
+    /* 37518 00137398 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3751C 0013739C 68004424 */   addiu     $a0, $v0, 0x68
     /* 37520 001373A0 6600023C */  lui        $v0, %hi(D_0065B710)
     /* 37524 001373A4 2D20C003 */  daddu      $a0, $fp, $zero
@@ -1436,7 +1436,7 @@ glabel func_00136AF0
     /* 3812C 00137FAC 1800398F */  lw         $t9, 0x18($t9)
     /* 38130 00137FB0 09F82003 */  jalr       $t9
     /* 38134 00137FB4 2D280000 */   daddu     $a1, $zero, $zero
-    /* 38138 00137FB8 F030090C */  jal        func_0024C3C0
+    /* 38138 00137FB8 F030090C */  jal        AddToMovingList__9CPhysicalFv
     /* 3813C 00137FBC 2D204002 */   daddu     $a0, $s2, $zero
   .L00137FC0:
     /* 38140 00137FC0 1C004292 */  lbu        $v0, 0x1C($s2)

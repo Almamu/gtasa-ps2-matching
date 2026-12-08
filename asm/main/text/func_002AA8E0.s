@@ -148,11 +148,11 @@ glabel func_002AA8E0
     /* 1AAC60 002AAAE0 FE1F0300 */  dsrl32     $v1, $v1, 31
     /* 1AAC64 002AAAE4 0B006010 */  beqz       $v1, .L002AAB14
     /* 1AAC68 002AAAE8 00000000 */   nop
-    /* 1AAC6C 002AAAEC 2C05120C */  jal        func_004814B0
+    /* 1AAC6C 002AAAEC 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 1AAC70 002AAAF0 B404048E */   lw        $a0, 0x4B4($s0)
     /* 1AAC74 002AAAF4 06004010 */  beqz       $v0, .L002AAB10
     /* 1AAC78 002AAAF8 00000000 */   nop
-    /* 1AAC7C 002AAAFC 2C05120C */  jal        func_004814B0
+    /* 1AAC7C 002AAAFC 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 1AAC80 002AAB00 B404048E */   lw        $a0, 0x4B4($s0)
     /* 1AAC84 002AAB04 0E004390 */  lbu        $v1, 0xE($v0)
     /* 1AAC88 002AAB08 02006014 */  bnez       $v1, .L002AAB14
@@ -273,7 +273,7 @@ glabel func_002AA8E0
     /* 1AAE2C 002AACAC 821D0246 */  mul.s      $f22, $f3, $f2
     /* 1AAE30 002AACB0 04000012 */  beqz       $s0, .L002AACC4
     /* 1AAE34 002AACB4 420D0046 */   mul.s     $f21, $f1, $f0
-    /* 1AAE38 002AACB8 D88F060C */  jal        func_001A3F60
+    /* 1AAE38 002AACB8 D88F060C */  jal        GetWeaponRadiusOnScreen__10CPlayerPedFv
     /* 1AAE3C 002AACBC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1AAE40 002AACC0 06050046 */  mov.s      $f20, $f0
   .L002AACC4:
@@ -585,7 +585,7 @@ glabel func_002AA8E0
     /* 1AB2D8 002AB158 C858130C */  jal        func_004D6320
     /* 1AB2DC 002AB15C 50EAA524 */   addiu     $a1, $a1, %lo(D_005FEA50)
     /* 1AB2E0 002AB160 2D200002 */  daddu      $a0, $s0, $zero
-    /* 1AB2E4 002AB164 A844040C */  jal        func_001112A0
+    /* 1AB2E4 002AB164 A844040C */  jal        RwTexDictionaryFindHashNamedTexture__FP15RwTexDictionaryUi
     /* 1AB2E8 002AB168 2D284000 */   daddu     $a1, $v0, $zero
     /* 1AB2EC 002AB16C 21000010 */  b          .L002AB1F4
     /* 1AB2F0 002AB170 2D904000 */   daddu     $s2, $v0, $zero

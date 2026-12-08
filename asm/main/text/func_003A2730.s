@@ -37,52 +37,52 @@ glabel func_003A2730
     /* 2A2908 003A2788 00000000 */   nop
     /* 2A290C 003A278C 00000000 */  nop
   jlabel .L003A2790
-    /* 2A2910 003A2790 308D0E0C */  jal        func_003A34C0
+    /* 2A2910 003A2790 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A2914 003A2794 0C008724 */   addiu     $a3, $a0, 0xC
     /* 2A2918 003A2798 23000010 */  b          .L003A2828
     /* 2A291C 003A279C 00000000 */   nop
   jlabel .L003A27A0
-    /* 2A2920 003A27A0 308D0E0C */  jal        func_003A34C0
+    /* 2A2920 003A27A0 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A2924 003A27A4 2D388000 */   daddu     $a3, $a0, $zero
     /* 2A2928 003A27A8 1F000010 */  b          .L003A2828
     /* 2A292C 003A27AC 00000000 */   nop
   jlabel .L003A27B0
-    /* 2A2930 003A27B0 308D0E0C */  jal        func_003A34C0
+    /* 2A2930 003A27B0 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A2934 003A27B4 18008724 */   addiu     $a3, $a0, 0x18
     /* 2A2938 003A27B8 1B000010 */  b          .L003A2828
     /* 2A293C 003A27BC 00000000 */   nop
   jlabel .L003A27C0
-    /* 2A2940 003A27C0 308D0E0C */  jal        func_003A34C0
+    /* 2A2940 003A27C0 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A2944 003A27C4 24008724 */   addiu     $a3, $a0, 0x24
     /* 2A2948 003A27C8 17000010 */  b          .L003A2828
     /* 2A294C 003A27CC 00000000 */   nop
   jlabel .L003A27D0
-    /* 2A2950 003A27D0 308D0E0C */  jal        func_003A34C0
+    /* 2A2950 003A27D0 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A2954 003A27D4 30008724 */   addiu     $a3, $a0, 0x30
     /* 2A2958 003A27D8 13000010 */  b          .L003A2828
     /* 2A295C 003A27DC 00000000 */   nop
   jlabel .L003A27E0
-    /* 2A2960 003A27E0 308D0E0C */  jal        func_003A34C0
+    /* 2A2960 003A27E0 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A2964 003A27E4 3C008724 */   addiu     $a3, $a0, 0x3C
     /* 2A2968 003A27E8 0F000010 */  b          .L003A2828
     /* 2A296C 003A27EC 00000000 */   nop
   jlabel .L003A27F0
-    /* 2A2970 003A27F0 308D0E0C */  jal        func_003A34C0
+    /* 2A2970 003A27F0 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A2974 003A27F4 48008724 */   addiu     $a3, $a0, 0x48
     /* 2A2978 003A27F8 0B000010 */  b          .L003A2828
     /* 2A297C 003A27FC 00000000 */   nop
   jlabel .L003A2800
-    /* 2A2980 003A2800 308D0E0C */  jal        func_003A34C0
+    /* 2A2980 003A2800 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A2984 003A2804 54008724 */   addiu     $a3, $a0, 0x54
     /* 2A2988 003A2808 07000010 */  b          .L003A2828
     /* 2A298C 003A280C 00000000 */   nop
   jlabel .L003A2810
-    /* 2A2990 003A2810 308D0E0C */  jal        func_003A34C0
+    /* 2A2990 003A2810 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A2994 003A2814 60008724 */   addiu     $a3, $a0, 0x60
     /* 2A2998 003A2818 03000010 */  b          .L003A2828
     /* 2A299C 003A281C 00000000 */   nop
   jlabel .L003A2820
-    /* 2A29A0 003A2820 308D0E0C */  jal        func_003A34C0
+    /* 2A29A0 003A2820 308D0E0C */  jal        FindAssociatedAttractor__20CPedAttractorManagerCFPC9C2dEffectPC7CEntityRCQ23std60vector_LT_P13CPedAttractor_CM_Q23std27allocator_LT_P13CPedAttractor_GT__GT_
     /* 2A29A4 003A2824 6C008724 */   addiu     $a3, $a0, 0x6C
   .L003A2828:
     /* 2A29A8 003A2828 03004014 */  bnez       $v0, .L003A2838

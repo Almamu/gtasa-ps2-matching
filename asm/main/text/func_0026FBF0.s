@@ -92,14 +92,14 @@ glabel func_0026FBF0
     /* 16FEA0 0026FD20 1B006210 */  beq        $v1, $v0, .L0026FD90
     /* 16FEA4 0026FD24 10000224 */   addiu     $v0, $zero, 0x10
     /* 16FEA8 0026FD28 0B006214 */  bne        $v1, $v0, .L0026FD58
-    /* 16FEAC 0026FD2C 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 16FEAC 0026FD2C 7000043C */   lui       $a0, %hi(TheCamera)
     /* 16FEB0 0026FD30 F46B080C */  jal        GetLookDirection__7CCameraFv
-    /* 16FEB4 0026FD34 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 16FEB4 0026FD34 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 16FEB8 0026FD38 03000324 */  addiu      $v1, $zero, 0x3
     /* 16FEBC 0026FD3C 06004310 */  beq        $v0, $v1, .L0026FD58
-    /* 16FEC0 0026FD40 7000043C */   lui       $a0, %hi(D_006FE630)
+    /* 16FEC0 0026FD40 7000043C */   lui       $a0, %hi(TheCamera)
     /* 16FEC4 0026FD44 F46B080C */  jal        GetLookDirection__7CCameraFv
-    /* 16FEC8 0026FD48 30E68424 */   addiu     $a0, $a0, %lo(D_006FE630)
+    /* 16FEC8 0026FD48 30E68424 */   addiu     $a0, $a0, %lo(TheCamera)
     /* 16FECC 0026FD4C 10004014 */  bnez       $v0, .L0026FD90
     /* 16FED0 0026FD50 00000000 */   nop
     /* 16FED4 0026FD54 00000000 */  nop

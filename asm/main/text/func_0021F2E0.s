@@ -102,7 +102,7 @@ glabel func_0021F2E0
     /* 11F5A8 0021F428 0C0C00E6 */  swc1       $f0, 0xC0C($s0)
   .L0021F42C:
     /* 11F5AC 0021F42C 8900043C */  lui        $a0, %hi(AudioEngine)
-    /* 11F5B0 0021F430 AC02160C */  jal        func_00580AB0
+    /* 11F5B0 0021F430 AC02160C */  jal        IsLoadingTuneActive__12CAudioEngineFv
     /* 11F5B4 0021F434 809D8424 */   addiu     $a0, $a0, %lo(AudioEngine)
     /* 11F5B8 0021F438 09004014 */  bnez       $v0, .L0021F460
     /* 11F5BC 0021F43C 00000000 */   nop

@@ -14,7 +14,7 @@ glabel func_004B3BE0
     /* 3B3D64 004B3BE4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 3B3D68 004B3BE8 0000B07F */  sq         $s0, 0x0($sp)
     /* 3B3D6C 004B3BEC 2D808000 */  daddu      $s0, $a0, $zero
-    /* 3B3D70 004B3BF0 A4F20F0C */  jal        func_003FCA90
+    /* 3B3D70 004B3BF0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3B3D74 004B3BF4 30000424 */   addiu     $a0, $zero, 0x30
     /* 3B3D78 004B3BF8 07004010 */  beqz       $v0, .L004B3C18
     /* 3B3D7C 004B3BFC 00000000 */   nop
@@ -22,7 +22,7 @@ glabel func_004B3BE0
     /* 3B3D84 004B3C04 0C00068E */  lw         $a2, 0xC($s0)
     /* 3B3D88 004B3C08 10000792 */  lbu        $a3, 0x10($s0)
     /* 3B3D8C 004B3C0C 11000892 */  lbu        $t0, 0x11($s0)
-    /* 3B3D90 004B3C10 ACCE120C */  jal        func_004B3AB0
+    /* 3B3D90 004B3C10 ACCE120C */  jal        __ct__21CTaskInteriorLieInBedFiP14InteriorInfo_tUcUc
     /* 3B3D94 004B3C14 2D204000 */   daddu     $a0, $v0, $zero
   .L004B3C18:
     /* 3B3D98 004B3C18 1000BFDF */  ld         $ra, 0x10($sp)

@@ -146,13 +146,13 @@ glabel func_002B7920
     /* 1B7C94 002B7B14 21186400 */  addu       $v1, $v1, $a0
     /* 1B7C98 002B7B18 80180300 */  sll        $v1, $v1, 2
     /* 1B7C9C 002B7B1C 21A04300 */  addu       $s4, $v0, $v1
-    /* 1B7CA0 002B7B20 6CDF0A0C */  jal        func_002B7DB0
+    /* 1B7CA0 002B7B20 6CDF0A0C */  jal        TrainHitStuff__FR8CPtrListP7CEntity
     /* 1B7CA4 002B7B24 2D208002 */   daddu     $a0, $s4, $zero
     /* 1B7CA8 002B7B28 04008426 */  addiu      $a0, $s4, 0x4
-    /* 1B7CAC 002B7B2C 6CDF0A0C */  jal        func_002B7DB0
+    /* 1B7CAC 002B7B2C 6CDF0A0C */  jal        TrainHitStuff__FR8CPtrListP7CEntity
     /* 1B7CB0 002B7B30 2D286002 */   daddu     $a1, $s3, $zero
     /* 1B7CB4 002B7B34 08008426 */  addiu      $a0, $s4, 0x8
-    /* 1B7CB8 002B7B38 6CDF0A0C */  jal        func_002B7DB0
+    /* 1B7CB8 002B7B38 6CDF0A0C */  jal        TrainHitStuff__FR8CPtrListP7CEntity
     /* 1B7CBC 002B7B3C 2D286002 */   daddu     $a1, $s3, $zero
     /* 1B7CC0 002B7B40 0100D626 */  addiu      $s6, $s6, 0x1
   .L002B7B44:

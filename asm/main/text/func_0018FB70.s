@@ -26,7 +26,7 @@ glabel func_0018FB70
     /* 8FD24 0018FBA4 09F82003 */  jalr       $t9
     /* 8FD28 0018FBA8 2D202002 */   daddu     $a0, $s1, $zero
     /* 8FD2C 0018FBAC A4022426 */  addiu      $a0, $s1, 0x2A4
-    /* 8FD30 0018FBB0 6885150C */  jal        func_005615A0
+    /* 8FD30 0018FBB0 6885150C */  jal        Initialise__23CAEPedSpeechAudioEntityFP7CEntity
     /* 8FD34 0018FBB4 2D282002 */   daddu     $a1, $s1, $zero
     /* 8FD38 0018FBB8 2D102002 */  daddu      $v0, $s1, $zero
     /* 8FD3C 0018FBBC 2000BFDF */  ld         $ra, 0x20($sp)

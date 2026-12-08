@@ -64,7 +64,7 @@ glabel func_00414860
     /* 314AA0 00414920 2E000010 */  b          .L004149DC
     /* 314AA4 00414924 2D100002 */   daddu     $v0, $s0, $zero
   .L00414928:
-    /* 314AA8 00414928 F050100C */  jal        func_004143C0
+    /* 314AA8 00414928 F050100C */  jal        CalculateSearchPositionAndRanges__27CTaskComplexDestroyCarArmedFP4CPed
     /* 314AAC 0041492C 2D282002 */   daddu     $a1, $s1, $zero
     /* 314AB0 00414930 480041C6 */  lwc1       $f1, 0x48($s2)
     /* 314AB4 00414934 4C0040C6 */  lwc1       $f0, 0x4C($s2)
@@ -83,16 +83,16 @@ glabel func_00414860
   .L00414968:
     /* 314AE8 00414968 2D202002 */  daddu      $a0, $s1, $zero
   .L0041496C:
-    /* 314AEC 0041496C 744A060C */  jal        func_001929D0
+    /* 314AEC 0041496C 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 314AF0 00414970 01000524 */   addiu     $a1, $zero, 0x1
     /* 314AF4 00414974 2D204002 */  daddu      $a0, $s2, $zero
     /* 314AF8 00414978 2D302002 */  daddu      $a2, $s1, $zero
-    /* 314AFC 0041497C 9851100C */  jal        func_00414660
+    /* 314AFC 0041497C 9851100C */  jal        CreateSubTask__27CTaskComplexDestroyCarArmedFiP4CPed
     /* 314B00 00414980 FC030524 */   addiu     $a1, $zero, 0x3FC
     /* 314B04 00414984 14000010 */  b          .L004149D8
     /* 314B08 00414988 2D804000 */   daddu     $s0, $v0, $zero
   .L0041498C:
-    /* 314B0C 0041498C F050100C */  jal        func_004143C0
+    /* 314B0C 0041498C F050100C */  jal        CalculateSearchPositionAndRanges__27CTaskComplexDestroyCarArmedFP4CPed
     /* 314B10 00414990 2D282002 */   daddu     $a1, $s1, $zero
     /* 314B14 00414994 480041C6 */  lwc1       $f1, 0x48($s2)
     /* 314B18 00414998 380040C6 */  lwc1       $f0, 0x38($s2)
@@ -105,11 +105,11 @@ glabel func_00414860
     /* 314B34 004149B4 08004010 */  beqz       $v0, .L004149D8
     /* 314B38 004149B8 00000000 */   nop
   .L004149BC:
-    /* 314B3C 004149BC 744A060C */  jal        func_001929D0
+    /* 314B3C 004149BC 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 314B40 004149C0 01000524 */   addiu     $a1, $zero, 0x1
     /* 314B44 004149C4 2D204002 */  daddu      $a0, $s2, $zero
     /* 314B48 004149C8 2D302002 */  daddu      $a2, $s1, $zero
-    /* 314B4C 004149CC 9851100C */  jal        func_00414660
+    /* 314B4C 004149CC 9851100C */  jal        CreateSubTask__27CTaskComplexDestroyCarArmedFiP4CPed
     /* 314B50 004149D0 FC030524 */   addiu     $a1, $zero, 0x3FC
     /* 314B54 004149D4 2D804000 */  daddu      $s0, $v0, $zero
   .L004149D8:

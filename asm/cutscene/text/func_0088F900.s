@@ -32,7 +32,7 @@ glabel func_0088F900
     /* 1FCC 0088F94C 00000000 */  nop
   .L0088F950:
     /* 1FD0 0088F950 0000028E */  lw         $v0, 0x0($s0)
-    /* 1FD4 0088F954 D016040C */  jal        func_00105B40
+    /* 1FD4 0088F954 D016040C */  jal        RpAnimBlendClumpGetFirstAssociation__FP7RpClump
     /* 1FD8 0088F958 1800448C */   lw        $a0, 0x18($v0)
     /* 1FDC 0088F95C 4E004010 */  beqz       $v0, .L0088FA98
     /* 1FE0 0088F960 00000000 */   nop
@@ -153,7 +153,7 @@ glabel func_0088F900
     /* 2188 0088FB08 A03C20C4 */  lwc1       $f0, %lo(D_00893CA0)($at)
     /* 218C 0088FB0C 8C0140E4 */  swc1       $f0, 0x18C($v0)
   .L0088FB10:
-    /* 2190 0088FB10 E4F7090C */  jal        func_0027DF90
+    /* 2190 0088FB10 E4F7090C */  jal        Add__6CWorldFP7CEntity
     /* 2194 0088FB14 0000048E */   lw        $a0, 0x0($s0)
     /* 2198 0088FB18 0000048E */  lw         $a0, 0x0($s0)
     /* 219C 0088FB1C 02000224 */  addiu      $v0, $zero, 0x2

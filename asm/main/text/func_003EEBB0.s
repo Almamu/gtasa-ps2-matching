@@ -48,10 +48,10 @@ glabel func_003EEBB0
     /* 2EEDB0 003EEC30 0C00768E */  lw         $s6, 0xC($s3)
     /* 2EEDB4 003EEC34 00000000 */  nop
   .L003EEC38:
-    /* 2EEDB8 003EEC38 E8B70F0C */  jal        func_003EDFA0
+    /* 2EEDB8 003EEC38 E8B70F0C */  jal        GetHighestPriorityEvent__11CEventGroupCFv
     /* 2EEDBC 003EEC3C 68006426 */   addiu     $a0, $s3, 0x68
     /* 2EEDC0 003EEC40 2D884000 */  daddu      $s1, $v0, $zero
-    /* 2EEDC4 003EEC44 70B70F0C */  jal        func_003EDDC0
+    /* 2EEDC4 003EEC44 70B70F0C */  jal        TickEvents__11CEventGroupFv
     /* 2EEDC8 003EEC48 68006426 */   addiu     $a0, $s3, 0x68
     /* 2EEDCC 003EEC4C 0C004012 */  beqz       $s2, .L003EEC80
     /* 2EEDD0 003EEC50 00000000 */   nop
@@ -228,7 +228,7 @@ glabel func_003EEBB0
     /* 2EF024 003EEEA4 68006426 */  addiu      $a0, $s3, 0x68
     /* 2EF028 003EEEA8 ACB70F0C */  jal        func_003EDEB0
     /* 2EF02C 003EEEAC 2D280000 */   daddu     $a1, $zero, $zero
-    /* 2EF030 003EEEB0 84B70F0C */  jal        func_003EDE10
+    /* 2EF030 003EEEB0 84B70F0C */  jal        Reorganise__11CEventGroupFv
     /* 2EF034 003EEEB4 68006426 */   addiu     $a0, $s3, 0x68
     /* 2EF038 003EEEB8 17008016 */  bnez       $s4, .L003EEF18
     /* 2EF03C 003EEEBC 00000000 */   nop
@@ -337,7 +337,7 @@ glabel func_003EEBB0
   .L003EF030:
     /* 2EF1B0 003EF030 0300C012 */  beqz       $s6, .L003EF040
     /* 2EF1B4 003EF034 04006426 */   addiu     $a0, $s3, 0x4
-    /* 2EF1B8 003EF038 208E110C */  jal        func_00463880
+    /* 2EF1B8 003EF038 208E110C */  jal        StopTimers__12CTaskManagerFPC6CEvent
     /* 2EF1BC 003EF03C 2D282002 */   daddu     $a1, $s1, $zero
   .L003EF040:
     /* 2EF1C0 003EF040 1D008016 */  bnez       $s4, .L003EF0B8
@@ -365,7 +365,7 @@ glabel func_003EEBB0
     /* 2EF214 003EF094 00000000 */  nop
   .L003EF098:
     /* 2EF218 003EF098 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EF21C 003EF09C 84BA0F0C */  jal        func_003EEA10
+    /* 2EF21C 003EF09C 84BA0F0C */  jal        SetEventResponseTask__13CEventHandlerCFRC6CEvent
     /* 2EF220 003EF0A0 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF224 003EF0A4 2D282002 */  daddu      $a1, $s1, $zero
     /* 2EF228 003EF0A8 DCB60F0C */  jal        func_003EDB70
@@ -391,7 +391,7 @@ glabel func_003EEBB0
     /* 2EF274 003EF0F4 00000000 */  nop
   .L003EF0F8:
     /* 2EF278 003EF0F8 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EF27C 003EF0FC 84BA0F0C */  jal        func_003EEA10
+    /* 2EF27C 003EF0FC 84BA0F0C */  jal        SetEventResponseTask__13CEventHandlerCFRC6CEvent
     /* 2EF280 003EF100 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF284 003EF104 2D282002 */  daddu      $a1, $s1, $zero
     /* 2EF288 003EF108 DCB60F0C */  jal        func_003EDB70
@@ -415,7 +415,7 @@ glabel func_003EEBB0
     /* 2EF2CC 003EF14C 00000000 */  nop
   .L003EF150:
     /* 2EF2D0 003EF150 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2EF2D4 003EF154 84BA0F0C */  jal        func_003EEA10
+    /* 2EF2D4 003EF154 84BA0F0C */  jal        SetEventResponseTask__13CEventHandlerCFRC6CEvent
     /* 2EF2D8 003EF158 2D282002 */   daddu     $a1, $s1, $zero
     /* 2EF2DC 003EF15C 2D282002 */  daddu      $a1, $s1, $zero
     /* 2EF2E0 003EF160 DCB60F0C */  jal        func_003EDB70
@@ -439,7 +439,7 @@ glabel func_003EEBB0
     /* 2EF320 003EF1A0 68006426 */  addiu      $a0, $s3, 0x68
     /* 2EF324 003EF1A4 ACB70F0C */  jal        func_003EDEB0
     /* 2EF328 003EF1A8 2D280000 */   daddu     $a1, $zero, $zero
-    /* 2EF32C 003EF1AC 84B70F0C */  jal        func_003EDE10
+    /* 2EF32C 003EF1AC 84B70F0C */  jal        Reorganise__11CEventGroupFv
     /* 2EF330 003EF1B0 68006426 */   addiu     $a0, $s3, 0x68
     /* 2EF334 003EF1B4 00000000 */  nop
   .L003EF1B8:

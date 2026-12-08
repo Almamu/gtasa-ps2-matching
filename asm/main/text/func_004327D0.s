@@ -13,7 +13,7 @@ glabel func_004327D0
     /* 332950 004327D0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 332954 004327D4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 332958 004327D8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 33295C 004327DC D4F20F0C */  jal        func_003FCB50
+    /* 33295C 004327DC D4F20F0C */  jal        __ct__12CTaskComplexFv
     /* 332960 004327E0 2D808000 */   daddu     $s0, $a0, $zero
     /* 332964 004327E4 6600033C */  lui        $v1, %hi(D_0065FD60)
     /* 332968 004327E8 2D100002 */  daddu      $v0, $s0, $zero

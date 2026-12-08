@@ -19,7 +19,7 @@ glabel func_004AA070
     /* 3AA208 004AA088 2D888000 */   daddu     $s1, $a0, $zero
     /* 3AA20C 004AA08C 00000000 */  nop
   .L004AA090:
-    /* 3AA210 004AA090 5C24140C */  jal        func_00509170
+    /* 3AA210 004AA090 5C24140C */  jal        Exit__15InteriorGroup_cFv
     /* 3AA214 004AA094 2D200002 */   daddu     $a0, $s0, $zero
     /* 3AA218 004AA098 0400108E */  lw         $s0, 0x4($s0)
     /* 3AA21C 004AA09C 00000000 */  nop

@@ -63,24 +63,24 @@ glabel func_004C3F00
     /* 3C4140 004C3FC0 34080046 */  c.lt.s     $f1, $f0
     /* 3C4144 004C3FC4 0B000045 */  bc1f       .L004C3FF4
     /* 3C4148 004C3FC8 14000424 */   addiu     $a0, $zero, 0x14
-    /* 3C414C 004C3FCC A4F20F0C */  jal        func_003FCA90
+    /* 3C414C 004C3FCC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C4150 004C3FD0 14000424 */   addiu     $a0, $zero, 0x14
     /* 3C4154 004C3FD4 05004010 */  beqz       $v0, .L004C3FEC
     /* 3C4158 004C3FD8 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C415C 004C3FDC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3C4160 004C3FE0 7C14130C */  jal        func_004C51F0
+    /* 3C4160 004C3FE0 7C14130C */  jal        __ct__15CTaskSimpleLandF11AnimationId
     /* 3C4164 004C3FE4 1A000524 */   addiu     $a1, $zero, 0x1A
     /* 3C4168 004C3FE8 2D804000 */  daddu      $s0, $v0, $zero
   .L004C3FEC:
     /* 3C416C 004C3FEC 3E010010 */  b          .L004C44E8
     /* 3C4170 004C3FF0 00000000 */   nop
   .L004C3FF4:
-    /* 3C4174 004C3FF4 A4F20F0C */  jal        func_003FCA90
+    /* 3C4174 004C3FF4 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C4178 004C3FF8 00000000 */   nop
     /* 3C417C 004C3FFC 05004010 */  beqz       $v0, .L004C4014
     /* 3C4180 004C4000 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C4184 004C4004 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3C4188 004C4008 7C14130C */  jal        func_004C51F0
+    /* 3C4188 004C4008 7C14130C */  jal        __ct__15CTaskSimpleLandF11AnimationId
     /* 3C418C 004C400C FFFF0524 */   addiu     $a1, $zero, -0x1
     /* 3C4190 004C4010 2D804000 */  daddu      $s0, $v0, $zero
   .L004C4014:
@@ -100,26 +100,26 @@ glabel func_004C3F00
     /* 3C41C4 004C4044 34080046 */  c.lt.s     $f1, $f0
     /* 3C41C8 004C4048 0D000045 */  bc1f       .L004C4080
     /* 3C41CC 004C404C 00000000 */   nop
-    /* 3C41D0 004C4050 A4F20F0C */  jal        func_003FCA90
+    /* 3C41D0 004C4050 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C41D4 004C4054 20000424 */   addiu     $a0, $zero, 0x20
     /* 3C41D8 004C4058 07004010 */  beqz       $v0, .L004C4078
     /* 3C41DC 004C405C 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C41E0 004C4060 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C41E4 004C4064 1A000524 */  addiu      $a1, $zero, 0x1A
     /* 3C41E8 004C4068 2D300000 */  daddu      $a2, $zero, $zero
-    /* 3C41EC 004C406C 000C130C */  jal        func_004C3000
+    /* 3C41EC 004C406C 000C130C */  jal        __ct__15CTaskSimpleFallF11AnimationId12AssocGroupIdUi
     /* 3C41F0 004C4070 BC020724 */   addiu     $a3, $zero, 0x2BC
     /* 3C41F4 004C4074 2D804000 */  daddu      $s0, $v0, $zero
   .L004C4078:
     /* 3C41F8 004C4078 0A000010 */  b          .L004C40A4
     /* 3C41FC 004C407C 803F023C */   lui       $v0, (0x3F800000 >> 16)
   .L004C4080:
-    /* 3C4200 004C4080 A4F20F0C */  jal        func_003FCA90
+    /* 3C4200 004C4080 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C4204 004C4084 14000424 */   addiu     $a0, $zero, 0x14
     /* 3C4208 004C4088 05004010 */  beqz       $v0, .L004C40A0
     /* 3C420C 004C408C 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C4210 004C4090 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3C4214 004C4094 7C14130C */  jal        func_004C51F0
+    /* 3C4214 004C4094 7C14130C */  jal        __ct__15CTaskSimpleLandF11AnimationId
     /* 3C4218 004C4098 7B000524 */   addiu     $a1, $zero, 0x7B
     /* 3C421C 004C409C 2D804000 */  daddu      $s0, $v0, $zero
   .L004C40A0:
@@ -203,7 +203,7 @@ glabel func_004C3F00
     /* 3C433C 004C41BC 00000000 */   nop
     /* 3C4340 004C41C0 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C4344 004C41C4 9000A527 */  addiu      $a1, $sp, 0x90
-    /* 3C4348 004C41C8 2CB60F0C */  jal        func_003ED8B0
+    /* 3C4348 004C41C8 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3C434C 004C41CC 2D300000 */   daddu     $a2, $zero, $zero
     /* 3C4350 004C41D0 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 3C4354 004C41D4 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
@@ -226,7 +226,7 @@ glabel func_004C3F00
     /* 3C4390 004C4210 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C4394 004C4214 47004010 */  beqz       $v0, .L004C4334
     /* 3C4398 004C4218 14000424 */   addiu     $a0, $zero, 0x14
-    /* 3C439C 004C421C E082060C */  jal        func_001A0B80
+    /* 3C439C 004C421C E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 3C43A0 004C4220 2D202002 */   daddu     $a0, $s1, $zero
     /* 3C43A4 004C4224 2D804000 */  daddu      $s0, $v0, $zero
     /* 3C43A8 004C4228 0800428E */  lw         $v0, 0x8($s2)
@@ -237,12 +237,12 @@ glabel func_004C3F00
     /* 3C43BC 004C423C 09000224 */  addiu      $v0, $zero, 0x9
     /* 3C43C0 004C4240 0B006214 */  bne        $v1, $v0, .L004C4270
     /* 3C43C4 004C4244 14000424 */   addiu     $a0, $zero, 0x14
-    /* 3C43C8 004C4248 A4F20F0C */  jal        func_003FCA90
+    /* 3C43C8 004C4248 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C43CC 004C424C 00000000 */   nop
     /* 3C43D0 004C4250 05004010 */  beqz       $v0, .L004C4268
     /* 3C43D4 004C4254 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C43D8 004C4258 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3C43DC 004C425C 7C14130C */  jal        func_004C51F0
+    /* 3C43DC 004C425C 7C14130C */  jal        __ct__15CTaskSimpleLandF11AnimationId
     /* 3C43E0 004C4260 0A000524 */   addiu     $a1, $zero, 0xA
     /* 3C43E4 004C4264 2D804000 */  daddu      $s0, $v0, $zero
   .L004C4268:
@@ -258,7 +258,7 @@ glabel func_004C3F00
     /* 3C4408 004C4288 14000424 */   addiu     $a0, $zero, 0x14
     /* 3C440C 004C428C 1E000012 */  beqz       $s0, .L004C4308
     /* 3C4410 004C4290 2D200002 */   daddu     $a0, $s0, $zero
-    /* 3C4414 004C4294 7024090C */  jal        func_002491C0
+    /* 3C4414 004C4294 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* 3C4418 004C4298 00000000 */   nop
     /* 3C441C 004C429C 00088244 */  mtc1       $v0, $f1
     /* 3C4420 004C42A0 00008044 */  mtc1       $zero, $f0
@@ -267,7 +267,7 @@ glabel func_004C3F00
     /* 3C442C 004C42AC 32000146 */  c.eq.s     $f0, $f1
     /* 3C4430 004C42B0 0B000045 */  bc1f       .L004C42E0
     /* 3C4434 004C42B4 14000424 */   addiu     $a0, $zero, 0x14
-    /* 3C4438 004C42B8 BC24090C */  jal        func_002492F0
+    /* 3C4438 004C42B8 BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* 3C443C 004C42BC 2D200002 */   daddu     $a0, $s0, $zero
     /* 3C4440 004C42C0 00088244 */  mtc1       $v0, $f1
     /* 3C4444 004C42C4 00008044 */  mtc1       $zero, $f0
@@ -278,12 +278,12 @@ glabel func_004C3F00
     /* 3C4458 004C42D8 00000000 */   nop
     /* 3C445C 004C42DC 14000424 */  addiu      $a0, $zero, 0x14
   .L004C42E0:
-    /* 3C4460 004C42E0 A4F20F0C */  jal        func_003FCA90
+    /* 3C4460 004C42E0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C4464 004C42E4 00000000 */   nop
     /* 3C4468 004C42E8 05004010 */  beqz       $v0, .L004C4300
     /* 3C446C 004C42EC 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C4470 004C42F0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3C4474 004C42F4 7C14130C */  jal        func_004C51F0
+    /* 3C4474 004C42F4 7C14130C */  jal        __ct__15CTaskSimpleLandF11AnimationId
     /* 3C4478 004C42F8 77000524 */   addiu     $a1, $zero, 0x77
     /* 3C447C 004C42FC 2D804000 */  daddu      $s0, $v0, $zero
   .L004C4300:
@@ -292,24 +292,24 @@ glabel func_004C3F00
   .L004C4308:
     /* 3C4488 004C4308 14000424 */  addiu      $a0, $zero, 0x14
   .L004C430C:
-    /* 3C448C 004C430C A4F20F0C */  jal        func_003FCA90
+    /* 3C448C 004C430C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C4490 004C4310 00000000 */   nop
     /* 3C4494 004C4314 05004010 */  beqz       $v0, .L004C432C
     /* 3C4498 004C4318 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C449C 004C431C 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3C44A0 004C4320 7C14130C */  jal        func_004C51F0
+    /* 3C44A0 004C4320 7C14130C */  jal        __ct__15CTaskSimpleLandF11AnimationId
     /* 3C44A4 004C4324 7A000524 */   addiu     $a1, $zero, 0x7A
     /* 3C44A8 004C4328 2D804000 */  daddu      $s0, $v0, $zero
   .L004C432C:
     /* 3C44AC 004C432C 09000010 */  b          .L004C4354
     /* 3C44B0 004C4330 00000000 */   nop
   .L004C4334:
-    /* 3C44B4 004C4334 A4F20F0C */  jal        func_003FCA90
+    /* 3C44B4 004C4334 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C44B8 004C4338 00000000 */   nop
     /* 3C44BC 004C433C 05004010 */  beqz       $v0, .L004C4354
     /* 3C44C0 004C4340 2D804000 */   daddu     $s0, $v0, $zero
     /* 3C44C4 004C4344 2D204000 */  daddu      $a0, $v0, $zero
-    /* 3C44C8 004C4348 7C14130C */  jal        func_004C51F0
+    /* 3C44C8 004C4348 7C14130C */  jal        __ct__15CTaskSimpleLandF11AnimationId
     /* 3C44CC 004C434C 7A000524 */   addiu     $a1, $zero, 0x7A
     /* 3C44D0 004C4350 2D804000 */  daddu      $s0, $v0, $zero
   .L004C4354:
@@ -393,7 +393,7 @@ glabel func_004C3F00
     /* 3C45F0 004C4470 00000000 */   nop
     /* 3C45F4 004C4474 2D204000 */  daddu      $a0, $v0, $zero
     /* 3C45F8 004C4478 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 3C45FC 004C447C 2CB60F0C */  jal        func_003ED8B0
+    /* 3C45FC 004C447C 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 3C4600 004C4480 2D300000 */   daddu     $a2, $zero, $zero
     /* 3C4604 004C4484 6600023C */  lui        $v0, %hi(D_0065B8E0)
     /* 3C4608 004C4488 E0B84224 */  addiu      $v0, $v0, %lo(D_0065B8E0)
@@ -412,11 +412,11 @@ glabel func_004C3F00
     /* 3C4638 004C44B8 0B000010 */  b          .L004C44E8
     /* 3C463C 004C44BC 00000000 */   nop
   .L004C44C0:
-    /* 3C4640 004C44C0 A4F20F0C */  jal        func_003FCA90
+    /* 3C4640 004C44C0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 3C4644 004C44C4 00000000 */   nop
     /* 3C4648 004C44C8 04004010 */  beqz       $v0, .L004C44DC
     /* 3C464C 004C44CC 2D804000 */   daddu     $s0, $v0, $zero
-    /* 3C4650 004C44D0 9809130C */  jal        func_004C2660
+    /* 3C4650 004C44D0 9809130C */  jal        __ct__16CTaskSimpleGetUpFv
     /* 3C4654 004C44D4 2D204000 */   daddu     $a0, $v0, $zero
     /* 3C4658 004C44D8 2D804000 */  daddu      $s0, $v0, $zero
   .L004C44DC:

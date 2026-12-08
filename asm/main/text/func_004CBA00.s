@@ -67,7 +67,7 @@ glabel func_004CBA00
     /* 3CBC44 004CBAC4 0820040C */  jal        BlendAnimation__12CAnimManagerFP7RpClump12AssocGroupId11AnimationIdf
     /* 3CBC48 004CBAC8 03000624 */   addiu     $a2, $zero, 0x3
     /* 3CBC4C 004CBACC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3CBC50 004CBAD0 744A060C */  jal        func_001929D0
+    /* 3CBC50 004CBAD0 744A060C */  jal        SetMoveState__4CPedF10eMoveState
     /* 3CBC54 004CBAD4 01000524 */   addiu     $a1, $zero, 0x1
   .L004CBAD8:
     /* 3CBC58 004CBAD8 01000224 */  addiu      $v0, $zero, 0x1

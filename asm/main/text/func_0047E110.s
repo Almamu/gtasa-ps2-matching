@@ -24,13 +24,13 @@ glabel func_0047E110
     /* 37E2BC 0047E13C 5002B07F */  sq         $s0, 0x250($sp)
     /* 37E2C0 0047E140 2D808000 */  daddu      $s0, $a0, $zero
     /* 37E2C4 0047E144 6200043C */  lui        $a0, %hi(D_00625770)
-    /* 37E2C8 0047E148 2CCC080C */  jal        func_002330B0
+    /* 37E2C8 0047E148 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 37E2CC 0047E14C 70578424 */   addiu     $a0, $a0, %lo(D_00625770)
     /* 37E2D0 0047E150 2D200002 */  daddu      $a0, $s0, $zero
-    /* 37E2D4 0047E154 84CC080C */  jal        func_00233210
+    /* 37E2D4 0047E154 84CC080C */  jal        OpenFile__8CFileMgrFPCcPCc
     /* 37E2D8 0047E158 20CE8527 */   addiu     $a1, $gp, %gp_rel(D_00668010)
     /* 37E2DC 0047E15C 2D904000 */  daddu      $s2, $v0, $zero
-    /* 37E2E0 0047E160 2CCC080C */  jal        func_002330B0
+    /* 37E2E0 0047E160 2CCC080C */  jal        SetDir__8CFileMgrFPCc
     /* 37E2E4 0047E164 24CE8427 */   addiu     $a0, $gp, %gp_rel(D_00668014)
     /* 37E2E8 0047E168 0300401E */  bgtz       $s2, .L0047E178
     /* 37E2EC 0047E16C 2D100000 */   daddu     $v0, $zero, $zero
@@ -404,7 +404,7 @@ glabel func_0047E110
     /* 37E870 0047E6F0 ADFE4014 */  bnez       $v0, .L0047E1A8
     /* 37E874 0047E6F4 00000000 */   nop
   .L0047E6F8:
-    /* 37E878 0047E6F8 DCCC080C */  jal        func_00233370
+    /* 37E878 0047E6F8 DCCC080C */  jal        CloseFile__8CFileMgrFi
     /* 37E87C 0047E6FC 2D204002 */   daddu     $a0, $s2, $zero
     /* 37E880 0047E700 01000224 */  addiu      $v0, $zero, 0x1
     /* 37E884 0047E704 00000000 */  nop

@@ -404,7 +404,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2E908 0012E788 1400828E */  lw         $v0, 0x14($s4)
     /* 2E90C 0012E78C 06004014 */  bnez       $v0, .L0012E7A8
     /* 2E910 0012E790 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2E914 0012E794 6080090C */  jal        func_00260180
+    /* 2E914 0012E794 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2E918 0012E798 00000000 */   nop
     /* 2E91C 0012E79C 1400858E */  lw         $a1, 0x14($s4)
     /* 2E920 0012E7A0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -537,7 +537,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2EAE8 0012E968 1400828E */  lw         $v0, 0x14($s4)
     /* 2EAEC 0012E96C 06004014 */  bnez       $v0, .L0012E988
     /* 2EAF0 0012E970 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2EAF4 0012E974 6080090C */  jal        func_00260180
+    /* 2EAF4 0012E974 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2EAF8 0012E978 00000000 */   nop
     /* 2EAFC 0012E97C 1400858E */  lw         $a1, 0x14($s4)
     /* 2EB00 0012E980 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -679,7 +679,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2ECE8 0012EB68 1400828E */  lw         $v0, 0x14($s4)
     /* 2ECEC 0012EB6C 06004014 */  bnez       $v0, .L0012EB88
     /* 2ECF0 0012EB70 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2ECF4 0012EB74 6080090C */  jal        func_00260180
+    /* 2ECF4 0012EB74 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2ECF8 0012EB78 00000000 */   nop
     /* 2ECFC 0012EB7C 1400858E */  lw         $a1, 0x14($s4)
     /* 2ED00 0012EB80 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -788,7 +788,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2EE74 0012ECF4 1400828E */  lw         $v0, 0x14($s4)
     /* 2EE78 0012ECF8 07004014 */  bnez       $v0, .L0012ED18
     /* 2EE7C 0012ECFC 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2EE80 0012ED00 6080090C */  jal        func_00260180
+    /* 2EE80 0012ED00 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2EE84 0012ED04 00000000 */   nop
     /* 2EE88 0012ED08 1400858E */  lw         $a1, 0x14($s4)
     /* 2EE8C 0012ED0C EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -880,7 +880,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2EFC0 0012EE40 1400828E */  lw         $v0, 0x14($s4)
     /* 2EFC4 0012EE44 06004014 */  bnez       $v0, .L0012EE60
     /* 2EFC8 0012EE48 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2EFCC 0012EE4C 6080090C */  jal        func_00260180
+    /* 2EFCC 0012EE4C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2EFD0 0012EE50 00000000 */   nop
     /* 2EFD4 0012EE54 1400858E */  lw         $a1, 0x14($s4)
     /* 2EFD8 0012EE58 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -1083,7 +1083,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F298 0012F118 1400828E */  lw         $v0, 0x14($s4)
     /* 2F29C 0012F11C 06004014 */  bnez       $v0, .L0012F138
     /* 2F2A0 0012F120 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2F2A4 0012F124 6080090C */  jal        func_00260180
+    /* 2F2A4 0012F124 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2F2A8 0012F128 00000000 */   nop
     /* 2F2AC 0012F12C 1400858E */  lw         $a1, 0x14($s4)
     /* 2F2B0 0012F130 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -1184,7 +1184,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F400 0012F280 1400828E */  lw         $v0, 0x14($s4)
     /* 2F404 0012F284 06004014 */  bnez       $v0, .L0012F2A0
     /* 2F408 0012F288 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2F40C 0012F28C 6080090C */  jal        func_00260180
+    /* 2F40C 0012F28C 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2F410 0012F290 00000000 */   nop
     /* 2F414 0012F294 1400858E */  lw         $a1, 0x14($s4)
     /* 2F418 0012F298 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -1285,7 +1285,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F568 0012F3E8 1400828E */  lw         $v0, 0x14($s4)
     /* 2F56C 0012F3EC 06004014 */  bnez       $v0, .L0012F408
     /* 2F570 0012F3F0 2D208002 */   daddu     $a0, $s4, $zero
-    /* 2F574 0012F3F4 6080090C */  jal        func_00260180
+    /* 2F574 0012F3F4 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 2F578 0012F3F8 00000000 */   nop
     /* 2F57C 0012F3FC 1400858E */  lw         $a1, 0x14($s4)
     /* 2F580 0012F400 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -1331,7 +1331,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F60C 0012F48C 8400043C */   lui       $a0, %hi(g_InterestingEvents)
     /* 2F610 0012F490 1B000524 */  addiu      $a1, $zero, 0x1B
     /* 2F614 0012F494 00068424 */  addiu      $a0, $a0, %lo(g_InterestingEvents)
-    /* 2F618 0012F498 4410120C */  jal        func_00484110
+    /* 2F618 0012F498 4410120C */  jal        Add__18CInterestingEventsFQ218CInterestingEvents5ETypeP7CEntity
     /* 2F61C 0012F49C 2D308002 */   daddu     $a2, $s4, $zero
   .L0012F4A0:
     /* 2F620 0012F4A0 A500E016 */  bnez       $s7, .L0012F738
@@ -1583,9 +1583,9 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2F9C0 0012F840 00A08244 */  mtc1       $v0, $f20
     /* 2F9C4 0012F844 00000000 */  nop
   .L0012F848:
-    /* 2F9C8 0012F848 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 2F9C8 0012F848 7000043C */  lui        $a0, %hi(TheCamera)
     /* 2F9CC 0012F84C 8001ADC7 */  lwc1       $f13, 0x180($sp)
-    /* 2F9D0 0012F850 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 2F9D0 0012F850 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 2F9D4 0012F854 8401AEC7 */  lwc1       $f14, 0x184($sp)
     /* 2F9D8 0012F858 8801AFC7 */  lwc1       $f15, 0x188($sp)
     /* 2F9DC 0012F85C 6469080C */  jal        func_0021A590
@@ -1603,9 +1603,9 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2FA08 0012F888 9A994234 */  ori        $v0, $v0, (0x3F19999A & 0xFFFF)
     /* 2FA0C 0012F88C 00A08244 */  mtc1       $v0, $f20
   .L0012F890:
-    /* 2FA10 0012F890 7000043C */  lui        $a0, %hi(D_006FE630)
+    /* 2FA10 0012F890 7000043C */  lui        $a0, %hi(TheCamera)
     /* 2FA14 0012F894 8001ADC7 */  lwc1       $f13, 0x180($sp)
-    /* 2FA18 0012F898 30E68424 */  addiu      $a0, $a0, %lo(D_006FE630)
+    /* 2FA18 0012F898 30E68424 */  addiu      $a0, $a0, %lo(TheCamera)
     /* 2FA1C 0012F89C 8401AEC7 */  lwc1       $f14, 0x184($sp)
     /* 2FA20 0012F8A0 8801AFC7 */  lwc1       $f15, 0x188($sp)
     /* 2FA24 0012F8A4 6469080C */  jal        func_0021A590
@@ -1619,7 +1619,7 @@ glabel AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUc
     /* 2FA44 0012F8C4 8801AEC7 */  lwc1       $f14, 0x188($sp)
     /* 2FA48 0012F8C8 301E090C */  jal        func_002478C0
     /* 2FA4C 0012F8CC 80000624 */   addiu     $a2, $zero, 0x80
-    /* 2FA50 0012F8D0 58870A0C */  jal        func_002A1D60
+    /* 2FA50 0012F8D0 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 2FA54 0012F8D4 00000000 */   nop
     /* 2FA58 0012F8D8 0B004010 */  beqz       $v0, .L0012F908
     /* 2FA5C 0012F8DC 01000424 */   addiu     $a0, $zero, 0x1

@@ -13,7 +13,7 @@ glabel func_00242F30
     /* 1430B0 00242F30 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 1430B4 00242F34 2000BFFF */  sd         $ra, 0x20($sp)
     /* 1430B8 00242F38 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1430BC 00242F3C 58C0070C */  jal        func_001F0160
+    /* 1430BC 00242F3C 58C0070C */  jal        ShutDown__17CVehicleRecordingFv
     /* 1430C0 00242F40 0000B07F */   sq        $s0, 0x0($sp)
     /* 1430C4 00242F44 8C830B0C */  jal        func_002E0E30
     /* 1430C8 00242F48 00000000 */   nop
@@ -54,9 +54,9 @@ glabel func_00242F30
     /* 143148 00242FC8 00000000 */   nop
     /* 14314C 00242FCC 345C0C0C */  jal        UndoEntityInvisibilitySettings__11CTheScriptsFv
     /* 143150 00242FD0 00000000 */   nop
-    /* 143154 00242FD4 8500043C */  lui        $a0, %hi(D_00851600)
+    /* 143154 00242FD4 8500043C */  lui        $a0, %hi(g_interiorMan)
     /* 143158 00242FD8 1CA8120C */  jal        func_004AA070
-    /* 14315C 00242FDC 00168424 */   addiu     $a0, $a0, %lo(D_00851600)
+    /* 14315C 00242FDC 00168424 */   addiu     $a0, $a0, %lo(g_interiorMan)
     /* 143160 00242FE0 8600043C */  lui        $a0, %hi(g_procObjMan)
     /* 143164 00242FE4 B045140C */  jal        func_005116C0
     /* 143168 00242FE8 70538424 */   addiu     $a0, $a0, %lo(g_procObjMan)
@@ -65,15 +65,15 @@ glabel func_00242F30
     /* 143174 00242FF4 E0448424 */   addiu     $a0, $a0, %lo(D_008344E0)
     /* 143178 00242FF8 0CAC0E0C */  jal        func_003AB030
     /* 14317C 00242FFC 00000000 */   nop
-    /* 143180 00243000 9CF7090C */  jal        func_0027DE70
+    /* 143180 00243000 9CF7090C */  jal        ClearForRestart__6CWorldFv
     /* 143184 00243004 00000000 */   nop
-    /* 143188 00243008 30890A0C */  jal        func_002A24C0
+    /* 143188 00243008 30890A0C */  jal        ClearSkip__10CGameLogicFb
     /* 14318C 0024300C 2D200000 */   daddu     $a0, $zero, $zero
     /* 143190 00243010 4CED090C */  jal        func_0027B530
     /* 143194 00243014 00000000 */   nop
     /* 143198 00243018 3CFF0A0C */  jal        func_002BFCF0
     /* 14319C 0024301C 00000000 */   nop
-    /* 1431A0 00243020 D8B5090C */  jal        func_0026D760
+    /* 1431A0 00243020 D8B5090C */  jal        RemoveRadarSections__6CRadarFv
     /* 1431A4 00243024 00000000 */   nop
     /* 1431A8 00243028 7000043C */  lui        $a0, %hi(D_006FFA40)
     /* 1431AC 0024302C 58CE080C */  jal        func_00233960

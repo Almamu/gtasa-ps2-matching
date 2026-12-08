@@ -60,7 +60,7 @@ glabel func_002AA3C0
     /* 1AA5F4 002AA474 8000A427 */  addiu      $a0, $sp, 0x80
     /* 1AA5F8 002AA478 8000A2A3 */  sb         $v0, 0x80($sp)
     /* 1AA5FC 002AA47C 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 1AA600 002AA480 34950A0C */  jal        func_002A54D0
+    /* 1AA600 002AA480 34950A0C */  jal        AsciiToGxtChar__FPCcPc
     /* 1AA604 002AA484 8100A0A3 */   sb        $zero, 0x81($sp)
     /* 1AA608 002AA488 63020324 */  addiu      $v1, $zero, 0x263
     /* 1AA60C 002AA48C 00008344 */  mtc1       $v1, $f0

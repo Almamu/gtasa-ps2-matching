@@ -13,7 +13,7 @@ glabel func_0056F1A0
     /* 46F320 0056F1A0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 46F324 0056F1A4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 46F328 0056F1A8 0000B07F */  sq         $s0, 0x0($sp)
-    /* 46F32C 0056F1AC F4BB150C */  jal        func_0056EFD0
+    /* 46F32C 0056F1AC F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 46F330 0056F1B0 2D808000 */   daddu     $s0, $a0, $zero
     /* 46F334 0056F1B4 3C140200 */  dsll32     $v0, $v0, 16
     /* 46F338 0056F1B8 FFFF0324 */  addiu      $v1, $zero, -0x1
@@ -53,7 +53,7 @@ glabel func_0056F1A0
     /* 46F3B0 0056F230 8900023C */  lui        $v0, %hi(D_00889D52)
     /* 46F3B4 0056F234 529D4224 */  addiu      $v0, $v0, %lo(D_00889D52)
     /* 46F3B8 0056F238 21104300 */  addu       $v0, $v0, $v1
-    /* 46F3BC 0056F23C F4BB150C */  jal        func_0056EFD0
+    /* 46F3BC 0056F23C F4BB150C */  jal        RequestBankSlot__21CAEVehicleAudioEntityFs
     /* 46F3C0 0056F240 000040A4 */   sh        $zero, 0x0($v0)
     /* 46F3C4 0056F244 3C140200 */  dsll32     $v0, $v0, 16
     /* 46F3C8 0056F248 3F140200 */  dsra32     $v0, $v0, 16

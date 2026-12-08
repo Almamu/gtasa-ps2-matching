@@ -32,7 +32,7 @@ glabel func_0056EBF0
     /* 46EDB8 0056EC38 0800258E */  lw         $a1, 0x8($s1)
     /* 46EDBC 0056EC3C 0800A010 */  beqz       $a1, .L0056EC60
     /* 46EDC0 0056EC40 00000000 */   nop
-    /* 46EDC4 0056EC44 8C1A828F */  lw         $v0, %gp_rel(D_0066CC7C)($gp)
+    /* 46EDC4 0056EC44 8C1A828F */  lw         $v0, %gp_rel(m_pAudioEventVolumes__14CAEAudioEntity)($gp)
     /* 46EDC8 0056EC48 5D004280 */  lb         $v0, 0x5D($v0)
     /* 46EDCC 0056EC4C 00008244 */  mtc1       $v0, $f0
     /* 46EDD0 0056EC50 64F1150C */  jal        func_0057C590
@@ -140,7 +140,7 @@ glabel func_0056EBF0
     /* 46EF38 0056EDB8 FC00428E */  lw         $v0, 0xFC($s2)
     /* 46EF3C 0056EDBC 08002216 */  bne        $s1, $v0, .L0056EDE0
     /* 46EF40 0056EDC0 5000A427 */   addiu     $a0, $sp, 0x50
-    /* 46EF44 0056EDC4 70EE150C */  jal        func_0057B9C0
+    /* 46EF44 0056EDC4 70EE150C */  jal        GetAircraftNearPosition__21CAEVehicleAudioEntityFv
     /* 46EF48 0056EDC8 2D284002 */   daddu     $a1, $s2, $zero
     /* 46EF4C 0056EDCC 2D202002 */  daddu      $a0, $s1, $zero
     /* 46EF50 0056EDD0 ACA8150C */  jal        SetPosition__8CAESoundF7CVector

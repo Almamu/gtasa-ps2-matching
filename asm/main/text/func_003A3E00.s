@@ -21,7 +21,7 @@ glabel func_003A3E00
     /* 2A3FA0 003A3E20 2400A0E7 */  swc1       $f0, 0x24($sp)
     /* 2A3FA4 003A3E24 240080C4 */  lwc1       $f0, 0x24($a0)
     /* 2A3FA8 003A3E28 2800A0E7 */  swc1       $f0, 0x28($sp)
-    /* 2A3FAC 003A3E2C 3440040C */  jal        func_001100D0
+    /* 2A3FAC 003A3E2C 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 2A3FB0 003A3E30 3000A427 */   addiu     $a0, $sp, 0x30
     /* 2A3FB4 003A3E34 3000A0C7 */  lwc1       $f0, 0x30($sp)
     /* 2A3FB8 003A3E38 000000E6 */  swc1       $f0, 0x0($s0)

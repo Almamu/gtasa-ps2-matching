@@ -10,7 +10,7 @@
 nonmatching func_00304A80, 0x8
 
 glabel func_00304A80
-    /* 204C00 00304A80 EC1D0B08 */  j          func_002C77B0
+    /* 204C00 00304A80 EC1D0B08 */  j          SetMissionDoesntRequireModel__10CStreamingFi
     /* 204C04 00304A84 01000424 */   addiu     $a0, $zero, 0x1
 endlabel func_00304A80
     /* 204C08 00304A88 00000000 */  nop

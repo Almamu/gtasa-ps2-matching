@@ -57,7 +57,7 @@ glabel func_0041C530
     /* 31C754 0041C5D4 2000BFDF */   ld        $ra, 0x20($sp)
     /* 31C758 0041C5D8 20000424 */  addiu      $a0, $zero, 0x20
   .L0041C5DC:
-    /* 31C75C 0041C5DC A4F20F0C */  jal        func_003FCA90
+    /* 31C75C 0041C5DC A4F20F0C */  jal        __nw__5CTaskFUi
     /* 31C760 0041C5E0 00000000 */   nop
     /* 31C764 0041C5E4 25004010 */  beqz       $v0, .L0041C67C
     /* 31C768 0041C5E8 00000000 */   nop

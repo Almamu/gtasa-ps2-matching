@@ -288,7 +288,7 @@ glabel func_00178690
   .L00178AAC:
     /* 78C2C 00178AAC 1400458E */  lw         $a1, 0x14($s2)
     /* 78C30 00178AB0 B000A427 */  addiu      $a0, $sp, 0xB0
-    /* 78C34 00178AB4 3440040C */  jal        func_001100D0
+    /* 78C34 00178AB4 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 78C38 00178AB8 A4004626 */   addiu     $a2, $s2, 0xA4
     /* 78C3C 00178ABC C000A327 */  addiu      $v1, $sp, 0xC0
     /* 78C40 00178AC0 A000A427 */  addiu      $a0, $sp, 0xA0

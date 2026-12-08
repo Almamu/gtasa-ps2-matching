@@ -40,7 +40,7 @@ glabel ProcessFOVZoom__8CIdleCamFf
     /* 1078D4 00207754 3B00A010 */  beqz       $a1, .L00207844
     /* 1078D8 00207758 2D800000 */   daddu     $s0, $zero, $zero
     /* 1078DC 0020775C 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1078E0 00207760 141F080C */  jal        func_00207C50
+    /* 1078E0 00207760 141F080C */  jal        GetLookAtPositionOnTarget__8CIdleCamFP7CEntityP7CVector
     /* 1078E4 00207764 8000A627 */   addiu     $a2, $sp, 0x80
     /* 1078E8 00207768 9800438E */  lw         $v1, 0x98($s2)
     /* 1078EC 0020776C 8800A4C7 */  lwc1       $f4, 0x88($sp)
@@ -123,7 +123,7 @@ glabel ProcessFOVZoom__8CIdleCamFf
     /* 107A0C 0020788C 2D204002 */  daddu      $a0, $s2, $zero
     /* 107A10 00207890 A80983AF */  sw         $v1, %gp_rel(pIgnoreEntity__6CWorld)($gp)
     /* 107A14 00207894 0000458E */  lw         $a1, 0x0($s2)
-    /* 107A18 00207898 141F080C */  jal        func_00207C50
+    /* 107A18 00207898 141F080C */  jal        GetLookAtPositionOnTarget__8CIdleCamFP7CEntityP7CVector
     /* 107A1C 0020789C 6000A627 */   addiu     $a2, $sp, 0x60
     /* 107A20 002078A0 01000624 */  addiu      $a2, $zero, 0x1
     /* 107A24 002078A4 6000A527 */  addiu      $a1, $sp, 0x60

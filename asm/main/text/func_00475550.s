@@ -113,11 +113,11 @@ glabel func_00475550
   .L004756C4:
     /* 375844 004756C4 B404248E */  lw         $a0, 0x4B4($s1)
   .L004756C8:
-    /* 375848 004756C8 2C05120C */  jal        func_004814B0
+    /* 375848 004756C8 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 37584C 004756CC 00000000 */   nop
     /* 375850 004756D0 06004010 */  beqz       $v0, .L004756EC
     /* 375854 004756D4 00000000 */   nop
-    /* 375858 004756D8 2C05120C */  jal        func_004814B0
+    /* 375858 004756D8 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 37585C 004756DC B404248E */   lw        $a0, 0x4B4($s1)
     /* 375860 004756E0 2D204000 */  daddu      $a0, $v0, $zero
     /* 375864 004756E4 E416100C */  jal        ClearAnim__17CTaskSimpleUseGunFP4CPed

@@ -86,7 +86,7 @@ glabel func_001B5EC0
     /* B615C 001B5FDC 1400048E */  lw         $a0, 0x14($s0)
     /* B6160 001B5FE0 05008010 */  beqz       $a0, .L001B5FF8
     /* B6164 001B5FE4 10004524 */   addiu     $a1, $v0, 0x10
-    /* B6168 001B5FE8 603B040C */  jal        func_0010ED80
+    /* B6168 001B5FE8 603B040C */  jal        UpdateRwMatrix__7CMatrixCFP11RwMatrixTag
     /* B616C 001B5FEC 00000000 */   nop
     /* B6170 001B5FF0 03000010 */  b          .L001B6000
     /* B6174 001B5FF4 00000000 */   nop

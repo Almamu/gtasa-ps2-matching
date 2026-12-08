@@ -66,7 +66,7 @@ glabel func_0048E110
     /* 38E350 0048E1D0 B404828C */  lw         $v0, 0x4B4($a0)
     /* 38E354 0048E1D4 100000AE */  sw         $zero, 0x10($s0)
     /* 38E358 0048E1D8 0400058E */  lw         $a1, 0x4($s0)
-    /* 38E35C 0048E1DC 58B70F0C */  jal        func_003EDD60
+    /* 38E35C 0048E1DC 58B70F0C */  jal        HasEvent__11CEventGroupCFPC6CEvent
     /* 38E360 0048E1E0 68004424 */   addiu     $a0, $v0, 0x68
     /* 38E364 0048E1E4 74004014 */  bnez       $v0, .L0048E3B8
     /* 38E368 0048E1E8 00000000 */   nop

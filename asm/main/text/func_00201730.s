@@ -28,7 +28,7 @@ glabel ReplaceWithNewModel__9CBuildingFi
     /* 1018EC 0020176C 08006384 */  lh         $v1, 0x8($v1)
     /* 1018F0 00201770 03006014 */  bnez       $v1, .L00201780
     /* 1018F4 00201774 00000000 */   nop
-    /* 1018F8 00201778 4C060B0C */  jal        func_002C1930
+    /* 1018F8 00201778 4C060B0C */  jal        RemoveModel__10CStreamingFi
     /* 1018FC 0020177C 00000000 */   nop
   .L00201780:
     /* 101900 00201780 220030A6 */  sh         $s0, 0x22($s1)

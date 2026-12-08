@@ -19,7 +19,7 @@ glabel func_0043AF00
     /* 33B098 0043AF18 2D80A000 */  daddu      $s0, $a1, $zero
     /* 33B09C 0043AF1C 0C00A0AC */  sw         $zero, 0xC($a1)
     /* 33B0A0 0043AF20 2D200002 */  daddu      $a0, $s0, $zero
-    /* 33B0A4 0043AF24 74EB100C */  jal        func_0043ADD0
+    /* 33B0A4 0043AF24 74EB100C */  jal        ComputeAnimID__28CTaskSimpleCarSlowDragPedOutCFRiRi
     /* 33B0A8 0043AF28 2C00A527 */   addiu     $a1, $sp, 0x2C
     /* 33B0AC 0043AF2C 1000048E */  lw         $a0, 0x10($s0)
     /* 33B0B0 0043AF30 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -38,13 +38,13 @@ glabel func_0043AF00
     /* 33B0E4 0043AF64 16006014 */  bnez       $v1, .L0043AFC0
     /* 33B0E8 0043AF68 00000000 */   nop
     /* 33B0EC 0043AF6C 1400058E */  lw         $a1, 0x14($s0)
-    /* 33B0F0 0043AF70 9489050C */  jal        func_00162650
+    /* 33B0F0 0043AF70 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 33B0F4 0043AF74 E0058424 */   addiu     $a0, $a0, 0x5E0
     /* 33B0F8 0043AF78 08004010 */  beqz       $v0, .L0043AF9C
     /* 33B0FC 0043AF7C 00000000 */   nop
     /* 33B100 0043AF80 1000028E */  lw         $v0, 0x10($s0)
     /* 33B104 0043AF84 1400058E */  lw         $a1, 0x14($s0)
-    /* 33B108 0043AF88 9489050C */  jal        func_00162650
+    /* 33B108 0043AF88 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 33B10C 0043AF8C E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 33B110 0043AF90 02000324 */  addiu      $v1, $zero, 0x2
     /* 33B114 0043AF94 0A004314 */  bne        $v0, $v1, .L0043AFC0
@@ -52,12 +52,12 @@ glabel func_0043AF00
   .L0043AF9C:
     /* 33B11C 0043AF9C 1000028E */  lw         $v0, 0x10($s0)
     /* 33B120 0043AFA0 1400058E */  lw         $a1, 0x14($s0)
-    /* 33B124 0043AFA4 9489050C */  jal        func_00162650
+    /* 33B124 0043AFA4 9489050C */  jal        GetDoorStatus__14CDamageManagerCFi
     /* 33B128 0043AFA8 E0054424 */   addiu     $a0, $v0, 0x5E0
     /* 33B12C 0043AFAC 01004624 */  addiu      $a2, $v0, 0x1
     /* 33B130 0043AFB0 1400058E */  lw         $a1, 0x14($s0)
     /* 33B134 0043AFB4 1000028E */  lw         $v0, 0x10($s0)
-    /* 33B138 0043AFB8 7089050C */  jal        func_001625C0
+    /* 33B138 0043AFB8 7089050C */  jal        SetDoorStatus__14CDamageManagerFiUi
     /* 33B13C 0043AFBC E0054424 */   addiu     $a0, $v0, 0x5E0
   .L0043AFC0:
     /* 33B140 0043AFC0 1000BFDF */  ld         $ra, 0x10($sp)

@@ -412,7 +412,7 @@ glabel func_0046E7C0
     /* 36EEF8 0046ED78 140081E6 */   swc1      $f1, 0x14($s4)
     /* 36EEFC 0046ED7C 0C00828E */  lw         $v0, 0xC($s4)
     /* 36EF00 0046ED80 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 36EF04 0046ED84 68BA0F0C */  jal        func_003EE9A0
+    /* 36EF04 0046ED84 68BA0F0C */  jal        GetCurrentEventType__13CEventHandlerCFv
     /* 36EF08 0046ED88 34004424 */   addiu     $a0, $v0, 0x34
     /* 36EF0C 0046ED8C 24000324 */  addiu      $v1, $zero, 0x24
     /* 36EF10 0046ED90 20014310 */  beq        $v0, $v1, .L0046F214
@@ -765,9 +765,9 @@ glabel func_0046E7C0
     /* 36F414 0046F294 7000A527 */  addiu      $a1, $sp, 0x70
     /* 36F418 0046F298 2D300000 */  daddu      $a2, $zero, $zero
     /* 36F41C 0046F29C B404428C */  lw         $v0, 0x4B4($v0)
-    /* 36F420 0046F2A0 2CB60F0C */  jal        func_003ED8B0
+    /* 36F420 0046F2A0 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 36F424 0046F2A4 68004424 */   addiu     $a0, $v0, 0x68
-    /* 36F428 0046F2A8 0444060C */  jal        func_00191010
+    /* 36F428 0046F2A8 0444060C */  jal        SetPedDefaultDecisionMaker__4CPedFv
     /* 36F42C 0046F2AC 0C00848E */   lw        $a0, 0xC($s4)
     /* 36F430 0046F2B0 0C00838E */  lw         $v1, 0xC($s4)
     /* 36F434 0046F2B4 CC05628C */  lw         $v0, 0x5CC($v1)
@@ -786,7 +786,7 @@ glabel func_0046E7C0
     /* 36F468 0046F2E8 CC05428C */  lw         $v0, 0x5CC($v0)
     /* 36F46C 0046F2EC 6804428C */  lw         $v0, 0x468($v0)
     /* 36F470 0046F2F0 B404428C */  lw         $v0, 0x4B4($v0)
-    /* 36F474 0046F2F4 2CB60F0C */  jal        func_003ED8B0
+    /* 36F474 0046F2F4 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 36F478 0046F2F8 68004424 */   addiu     $a0, $v0, 0x68
   .L0046F2FC:
     /* 36F47C 0046F2FC 2D880000 */  daddu      $s1, $zero, $zero
@@ -810,9 +810,9 @@ glabel func_0046E7C0
     /* 36F4BC 0046F33C B404028E */  lw         $v0, 0x4B4($s0)
     /* 36F4C0 0046F340 7000A527 */  addiu      $a1, $sp, 0x70
     /* 36F4C4 0046F344 2D300000 */  daddu      $a2, $zero, $zero
-    /* 36F4C8 0046F348 2CB60F0C */  jal        func_003ED8B0
+    /* 36F4C8 0046F348 2CB60F0C */  jal        Add__11CEventGroupFR6CEventb
     /* 36F4CC 0046F34C 68004424 */   addiu     $a0, $v0, 0x68
-    /* 36F4D0 0046F350 0444060C */  jal        func_00191010
+    /* 36F4D0 0046F350 0444060C */  jal        SetPedDefaultDecisionMaker__4CPedFv
     /* 36F4D4 0046F354 2D200002 */   daddu     $a0, $s0, $zero
   .L0046F358:
     /* 36F4D8 0046F358 01003126 */  addiu      $s1, $s1, 0x1
@@ -1351,7 +1351,7 @@ glabel func_0046E7C0
     /* 36FC6C 0046FAEC FE030524 */   addiu     $a1, $zero, 0x3FE
     /* 36FC70 0046FAF0 13004014 */  bnez       $v0, .L0046FB40
     /* 36FC74 0046FAF4 44000424 */   addiu     $a0, $zero, 0x44
-    /* 36FC78 0046FAF8 A4F20F0C */  jal        func_003FCA90
+    /* 36FC78 0046FAF8 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 36FC7C 0046FAFC 00000000 */   nop
     /* 36FC80 0046FB00 09004010 */  beqz       $v0, .L0046FB28
     /* 36FC84 0046FB04 8C42033C */   lui       $v1, (0x428C0000 >> 16)
@@ -1361,7 +1361,7 @@ glabel func_0046E7C0
     /* 36FC94 0046FB14 2D300000 */  daddu      $a2, $zero, $zero
     /* 36FC98 0046FB18 46000724 */  addiu      $a3, $zero, 0x46
     /* 36FC9C 0046FB1C 08000824 */  addiu      $t0, $zero, 0x8
-    /* 36FCA0 0046FB20 5440100C */  jal        func_00410150
+    /* 36FCA0 0046FB20 5440100C */  jal        __ct__22CTaskSimpleGangDriveByFP7CEntityPC7CVectorfScScb
     /* 36FCA4 0046FB24 2D480000 */   daddu     $t1, $zero, $zero
   .L0046FB28:
     /* 36FCA8 0046FB28 B404038E */  lw         $v1, 0x4B4($s0)

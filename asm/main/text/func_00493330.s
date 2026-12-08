@@ -38,13 +38,13 @@ glabel func_00493330
     /* 393510 00493390 680A2DC4 */  lwc1       $f13, %lo(D_00650A68)($at)
     /* 393514 00493394 6500013C */  lui        $at, %hi(D_00650A70)
     /* 393518 00493398 700A2EC4 */  lwc1       $f14, %lo(D_00650A70)($at)
-    /* 39351C 0049339C 14F90E0C */  jal        func_003BE450
+    /* 39351C 0049339C 14F90E0C */  jal        __ct__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorStandard_GT_FP7CEntityiifffUcUc
     /* 393520 004933A0 2D480001 */   daddu     $t1, $t0, $zero
-    /* 393524 004933A4 ACF20F0C */  jal        func_003FCAB0
+    /* 393524 004933A4 ACF20F0C */  jal        __ct__11CTaskSimpleFv
     /* 393528 004933A8 B800A427 */   addiu     $a0, $sp, 0xB8
-    /* 39352C 004933AC 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 39352C 004933AC 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 393530 004933B0 2D288002 */  daddu      $a1, $s4, $zero
-    /* 393534 004933B4 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 393534 004933B4 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 393538 004933B8 2D202002 */  daddu      $a0, $s1, $zero
     /* 39353C 004933BC B800A2AF */  sw         $v0, 0xB8($sp)
     /* 393540 004933C0 6000A627 */  addiu      $a2, $sp, 0x60
@@ -52,11 +52,11 @@ glabel func_00493330
     /* 393548 004933C8 FFFF0824 */  addiu      $t0, $zero, -0x1
     /* 39354C 004933CC 7440120C */  jal        SetTask__21CPedGroupIntelligenceFP4CPedRC5CTaskP12CPedTaskPairib
     /* 393550 004933D0 2D480000 */   daddu     $t1, $zero, $zero
-    /* 393554 004933D4 6600023C */  lui        $v0, %hi(D_0065C090)
+    /* 393554 004933D4 6600023C */  lui        $v0, %hi(__vt__15CTaskSimpleNone)
     /* 393558 004933D8 B800A427 */  addiu      $a0, $sp, 0xB8
-    /* 39355C 004933DC 90C04224 */  addiu      $v0, $v0, %lo(D_0065C090)
+    /* 39355C 004933DC 90C04224 */  addiu      $v0, $v0, %lo(__vt__15CTaskSimpleNone)
     /* 393560 004933E0 2D280000 */  daddu      $a1, $zero, $zero
-    /* 393564 004933E4 B8F20F0C */  jal        func_003FCAE0
+    /* 393564 004933E4 B8F20F0C */  jal        __dt__11CTaskSimpleFv
     /* 393568 004933E8 B800A2AF */   sw        $v0, 0xB8($sp)
     /* 39356C 004933EC 6000A427 */  addiu      $a0, $sp, 0x60
     /* 393570 004933F0 80F90E0C */  jal        func_003BE600

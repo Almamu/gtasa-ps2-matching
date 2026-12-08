@@ -26,14 +26,14 @@ glabel func_00466CD0
     /* 366E84 00466D04 2D884000 */  daddu      $s1, $v0, $zero
     /* 366E88 00466D08 27012012 */  beqz       $s1, .L004671A8
     /* 366E8C 00466D0C 2D204002 */   daddu     $a0, $s2, $zero
-    /* 366E90 00466D10 E082060C */  jal        func_001A0B80
+    /* 366E90 00466D10 E082060C */  jal        GetPadFromPlayer__10CPlayerPedFv
     /* 366E94 00466D14 00000000 */   nop
     /* 366E98 00466D18 2D804000 */  daddu      $s0, $v0, $zero
-    /* 366E9C 00466D1C BC24090C */  jal        func_002492F0
+    /* 366E9C 00466D1C BC24090C */  jal        GetPedWalkUpDown__4CPadFv
     /* 366EA0 00466D20 2D200002 */   daddu     $a0, $s0, $zero
     /* 366EA4 00466D24 00008244 */  mtc1       $v0, $f0
     /* 366EA8 00466D28 2D200002 */  daddu      $a0, $s0, $zero
-    /* 366EAC 00466D2C 7024090C */  jal        func_002491C0
+    /* 366EAC 00466D2C 7024090C */  jal        GetPedWalkLeftRight__4CPadFv
     /* 366EB0 00466D30 20058046 */   cvt.s.w   $f20, $f0
     /* 366EB4 00466D34 00088244 */  mtc1       $v0, $f1
     /* 366EB8 00466D38 003C033C */  lui        $v1, (0x3C000000 >> 16)
@@ -68,7 +68,7 @@ glabel func_00466CD0
     /* 366F28 00466DA8 00000000 */   nop
     /* 366F2C 00466DAC 11004014 */  bnez       $v0, .L00466DF4
     /* 366F30 00466DB0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 366F34 00466DB4 002A090C */  jal        func_0024A800
+    /* 366F34 00466DB4 002A090C */  jal        GetSprint__4CPadFv
     /* 366F38 00466DB8 00000000 */   nop
     /* 366F3C 00466DBC 0D004014 */  bnez       $v0, .L00466DF4
     /* 366F40 00466DC0 2D200002 */   daddu     $a0, $s0, $zero
@@ -87,11 +87,11 @@ glabel func_00466CD0
   .L00466DF4:
     /* 366F74 00466DF4 E406120C */  jal        func_00481B90
     /* 366F78 00466DF8 B404448E */   lw        $a0, 0x4B4($s2)
-    /* 366F7C 00466DFC 2C05120C */  jal        func_004814B0
+    /* 366F7C 00466DFC 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 366F80 00466E00 B404448E */   lw        $a0, 0x4B4($s2)
     /* 366F84 00466E04 22004010 */  beqz       $v0, .L00466E90
     /* 366F88 00466E08 2D200002 */   daddu     $a0, $s0, $zero
-    /* 366F8C 00466E0C 2C05120C */  jal        func_004814B0
+    /* 366F8C 00466E0C 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 366F90 00466E10 B404448E */   lw        $a0, 0x4B4($s2)
     /* 366F94 00466E14 3000438C */  lw         $v1, 0x30($v0)
     /* 366F98 00466E18 1800638C */  lw         $v1, 0x18($v1)
@@ -116,7 +116,7 @@ glabel func_00466CD0
     /* 366FE4 00466E64 140043AC */  sw         $v1, 0x14($v0)
     /* 366FE8 00466E68 9000A3AF */  sw         $v1, 0x90($sp)
     /* 366FEC 00466E6C 9400A0AF */  sw         $zero, 0x94($sp)
-    /* 366FF0 00466E70 2C05120C */  jal        func_004814B0
+    /* 366FF0 00466E70 2C05120C */  jal        GetTaskUseGun__16CPedIntelligenceCFv
     /* 366FF4 00466E74 B404448E */   lw        $a0, 0x4B4($s2)
     /* 366FF8 00466E78 2D204000 */  daddu      $a0, $v0, $zero
     /* 366FFC 00466E7C 8016100C */  jal        ControlGunMove__17CTaskSimpleUseGunFP9CVector2D
@@ -126,7 +126,7 @@ glabel func_00466CD0
   .L00466E8C:
     /* 36700C 00466E8C 2D200002 */  daddu      $a0, $s0, $zero
   .L00466E90:
-    /* 367010 00466E90 002A090C */  jal        func_0024A800
+    /* 367010 00466E90 002A090C */  jal        GetSprint__4CPadFv
     /* 367014 00466E94 00000000 */   nop
     /* 367018 00466E98 17004010 */  beqz       $v0, .L00466EF8
     /* 36701C 00466E9C 003F033C */   lui       $v1, (0x3F000000 >> 16)

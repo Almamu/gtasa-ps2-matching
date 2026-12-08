@@ -41,8 +41,8 @@ glabel GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 340D8C 00440C0C 41002216 */  bne        $s1, $v0, .L00440D14
     /* 340D90 00440C10 00000000 */   nop
     /* 340D94 00440C14 8C03638E */  lw         $v1, 0x38C($s3)
-    /* 340D98 00440C18 8700023C */  lui        $v0, %hi(D_0086AC40)
-    /* 340D9C 00440C1C 40AC4224 */  addiu      $v0, $v0, %lo(D_0086AC40)
+    /* 340D98 00440C18 8700023C */  lui        $v0, %hi(m_vehicleAnimGroups__21CVehicleAnimGroupData)
+    /* 340D9C 00440C1C 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 340DA0 00440C20 E000A427 */  addiu      $a0, $sp, 0xE0
     /* 340DA4 00440C24 02000624 */  addiu      $a2, $zero, 0x2
     /* 340DA8 00440C28 DE006590 */  lbu        $a1, 0xDE($v1)
@@ -97,7 +97,7 @@ glabel GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 340E64 00440CE4 000020E6 */  swc1       $f0, 0x0($s1)
     /* 340E68 00440CE8 000002E6 */  swc1       $f2, 0x0($s0)
     /* 340E6C 00440CEC 1400658E */  lw         $a1, 0x14($s3)
-    /* 340E70 00440CF0 C440040C */  jal        func_00110310
+    /* 340E70 00440CF0 C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 340E74 00440CF4 F000A627 */   addiu     $a2, $sp, 0xF0
     /* 340E78 00440CF8 D000A1C7 */  lwc1       $f1, 0xD0($sp)
     /* 340E7C 00440CFC D400A0C7 */  lwc1       $f0, 0xD4($sp)
@@ -108,8 +108,8 @@ glabel GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 340E90 00440D10 000000E6 */   swc1      $f0, 0x0($s0)
   .L00440D14:
     /* 340E94 00440D14 8C03638E */  lw         $v1, 0x38C($s3)
-    /* 340E98 00440D18 8700023C */  lui        $v0, %hi(D_0086AC40)
-    /* 340E9C 00440D1C 40AC4224 */  addiu      $v0, $v0, %lo(D_0086AC40)
+    /* 340E98 00440D18 8700023C */  lui        $v0, %hi(m_vehicleAnimGroups__21CVehicleAnimGroupData)
+    /* 340E9C 00440D1C 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 340EA0 00440D20 C000A427 */  addiu      $a0, $sp, 0xC0
     /* 340EA4 00440D24 2D300000 */  daddu      $a2, $zero, $zero
     /* 340EA8 00440D28 DE006590 */  lbu        $a1, 0xDE($v1)
@@ -220,7 +220,7 @@ glabel GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 341020 00440EA0 000020E6 */  swc1       $f0, 0x0($s1)
     /* 341024 00440EA4 000004E6 */  swc1       $f4, 0x0($s0)
     /* 341028 00440EA8 1400658E */  lw         $a1, 0x14($s3)
-    /* 34102C 00440EAC C440040C */  jal        func_00110310
+    /* 34102C 00440EAC C440040C */  jal        __ml__FRC7CMatrixRC7CVector
     /* 341030 00440EB0 F000A627 */   addiu     $a2, $sp, 0xF0
     /* 341034 00440EB4 B000A1C7 */  lwc1       $f1, 0xB0($sp)
     /* 341038 00440EB8 B400A0C7 */  lwc1       $f0, 0xB4($sp)
@@ -270,9 +270,9 @@ glabel GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
   .L00440F48:
     /* 3410C8 00440F48 FF008530 */  andi       $a1, $a0, 0xFF
   .L00440F4C:
-    /* 3410CC 00440F4C 8700023C */  lui        $v0, %hi(D_0086AC40)
+    /* 3410CC 00440F4C 8700023C */  lui        $v0, %hi(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 3410D0 00440F50 C0180500 */  sll        $v1, $a1, 3
-    /* 3410D4 00440F54 40AC4224 */  addiu      $v0, $v0, %lo(D_0086AC40)
+    /* 3410D4 00440F54 40AC4224 */  addiu      $v0, $v0, %lo(m_vehicleAnimGroups__21CVehicleAnimGroupData)
     /* 3410D8 00440F58 21186500 */  addu       $v1, $v1, $a1
     /* 3410DC 00440F5C A000A427 */  addiu      $a0, $sp, 0xA0
     /* 3410E0 00440F60 80180300 */  sll        $v1, $v1, 2
@@ -442,7 +442,7 @@ glabel GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
   .L004411BC:
     /* 34133C 004411BC 1400658E */  lw         $a1, 0x14($s3)
     /* 341340 004411C0 9000A427 */  addiu      $a0, $sp, 0x90
-    /* 341344 004411C4 3440040C */  jal        func_001100D0
+    /* 341344 004411C4 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 341348 004411C8 F000A627 */   addiu     $a2, $sp, 0xF0
     /* 34134C 004411CC 9000A1C7 */  lwc1       $f1, 0x90($sp)
     /* 341350 004411D0 9400A0C7 */  lwc1       $f0, 0x94($sp)
@@ -472,7 +472,7 @@ glabel GetPositionToOpenCarDoor__13CCarEnterExitFRC8CVehiclei
     /* 3413A8 00441228 00000246 */  add.s      $f0, $f0, $f2
     /* 3413AC 0044122C 000040E6 */  swc1       $f0, 0x0($s2)
     /* 3413B0 00441230 1400658E */  lw         $a1, 0x14($s3)
-    /* 3413B4 00441234 3440040C */  jal        func_001100D0
+    /* 3413B4 00441234 3440040C */  jal        Multiply3x3__FRC7CMatrixRC7CVector
     /* 3413B8 00441238 1001A627 */   addiu     $a2, $sp, 0x110
     /* 3413BC 0044123C 8000A1C7 */  lwc1       $f1, 0x80($sp)
     /* 3413C0 00441240 8400A0C7 */  lwc1       $f0, 0x84($sp)

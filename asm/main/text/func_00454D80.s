@@ -61,7 +61,7 @@ glabel func_00454D80
   .L00454E38:
     /* 354FB8 00454E38 5000A427 */  addiu      $a0, $sp, 0x50
     /* 354FBC 00454E3C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 354FC0 00454E40 E853110C */  jal        func_00454FA0
+    /* 354FC0 00454E40 E853110C */  jal        GetLastWaypoint__27CTaskComplexFollowNodeRouteFP4CPed
     /* 354FC4 00454E44 2D304002 */   daddu     $a2, $s2, $zero
     /* 354FC8 00454E48 1400428E */  lw         $v0, 0x14($s2)
     /* 354FCC 00454E4C 04004010 */  beqz       $v0, .L00454E60

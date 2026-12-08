@@ -149,7 +149,7 @@ glabel func_00154790
     /* 54B08 00154988 1400628E */  lw         $v0, 0x14($s3)
     /* 54B0C 0015498C 06004014 */  bnez       $v0, .L001549A8
     /* 54B10 00154990 14009E8E */   lw        $fp, 0x14($s4)
-    /* 54B14 00154994 6080090C */  jal        func_00260180
+    /* 54B14 00154994 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 54B18 00154998 2D206002 */   daddu     $a0, $s3, $zero
     /* 54B1C 0015499C 1400658E */  lw         $a1, 0x14($s3)
     /* 54B20 001549A0 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -519,7 +519,7 @@ glabel func_00154790
     /* 5505C 00154EDC 36080046 */  c.le.s     $f1, $f0
     /* 55060 00154EE0 8F000145 */  bc1t       .L00155120
     /* 55064 00154EE4 E0058426 */   addiu     $a0, $s4, 0x5E0
-    /* 55068 00154EE8 6489050C */  jal        func_00162590
+    /* 55068 00154EE8 6489050C */  jal        GetWheelStatus__14CDamageManagerCFi
     /* 5506C 00154EEC 2D280002 */   daddu     $a1, $s0, $zero
     /* 55070 00154EF0 8B004014 */  bnez       $v0, .L00155120
     /* 55074 00154EF4 00000000 */   nop

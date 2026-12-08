@@ -878,7 +878,7 @@ glabel func_001CFA80
     /* D091C 001D079C 3E1F0300 */  dsrl32     $v1, $v1, 28
     /* D0920 001D07A0 05006214 */  bne        $v1, $v0, .L001D07B8
     /* D0924 001D07A4 00000000 */   nop
-    /* D0928 001D07A8 7082070C */  jal        func_001E09C0
+    /* D0928 001D07A8 7082070C */  jal        SwitchVehicleToRealPhysics__8CCarCtrlFP8CVehicle
     /* D092C 001D07AC 2D204002 */   daddu     $a0, $s2, $zero
     /* D0930 001D07B0 2D000224 */  addiu      $v0, $zero, 0x2D
     /* D0934 001D07B4 C20342A2 */  sb         $v0, 0x3C2($s2)

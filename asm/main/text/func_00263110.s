@@ -53,7 +53,7 @@ glabel func_00263110
     /* 16332C 002631AC 1400238E */  lw         $v1, 0x14($s1)
     /* 163330 002631B0 07006014 */  bnez       $v1, .L002631D0
     /* 163334 002631B4 2D202002 */   daddu     $a0, $s1, $zero
-    /* 163338 002631B8 6080090C */  jal        func_00260180
+    /* 163338 002631B8 6080090C */  jal        AllocateMatrix__10CPlaceableFv
     /* 16333C 002631BC 00000000 */   nop
     /* 163340 002631C0 1400258E */  lw         $a1, 0x14($s1)
     /* 163344 002631C4 EC7E090C */  jal        UpdateMatrix__16CSimpleTransformCFP7CMatrix
@@ -80,7 +80,7 @@ glabel func_00263110
     /* 163394 00263214 00000000 */  nop
   .L00263218:
     /* 163398 00263218 E800A427 */  addiu      $a0, $sp, 0xE8
-    /* 16339C 0026321C ECBC080C */  jal        func_0022F3B0
+    /* 16339C 0026321C ECBC080C */  jal        GetBoundCentre__7CEntityCFv
     /* 1633A0 00263220 2D282002 */   daddu     $a1, $s1, $zero
     /* 1633A4 00263224 1400228E */  lw         $v0, 0x14($s1)
     /* 1633A8 00263228 03004010 */  beqz       $v0, .L00263238
@@ -323,7 +323,7 @@ glabel func_00263110
     /* 16370C 0026358C 06A30046 */  mov.s      $f12, $f20
     /* 163710 00263590 2D306002 */  daddu      $a2, $s3, $zero
     /* 163714 00263594 2D38A002 */  daddu      $a3, $s5, $zero
-    /* 163718 00263598 788D090C */  jal        func_002635E0
+    /* 163718 00263598 788D090C */  jal        EvaluateCarPosition__11CPlayerInfoFP7CEntityP4CPedfPfPP8CVehicle
     /* 16371C 0026359C 2D40C002 */   daddu     $t0, $s6, $zero
   .L002635A0:
     /* 163720 002635A0 EBFE4016 */  bnez       $s2, .L00263150

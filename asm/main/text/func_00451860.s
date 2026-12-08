@@ -26,7 +26,7 @@ glabel func_00451860
     /* 351A14 00451894 2D100000 */   daddu     $v0, $zero, $zero
     /* 351A18 00451898 28000424 */  addiu      $a0, $zero, 0x28
   .L0045189C:
-    /* 351A1C 0045189C A4F20F0C */  jal        func_003FCA90
+    /* 351A1C 0045189C A4F20F0C */  jal        __nw__5CTaskFUi
     /* 351A20 004518A0 00000000 */   nop
     /* 351A24 004518A4 34004010 */  beqz       $v0, .L00451978
     /* 351A28 004518A8 00000000 */   nop
@@ -36,7 +36,7 @@ glabel func_00451860
     /* 351A38 004518B8 2D204000 */  daddu      $a0, $v0, $zero
     /* 351A3C 004518BC 20000626 */  addiu      $a2, $s0, 0x20
     /* 351A40 004518C0 2D380000 */  daddu      $a3, $zero, $zero
-    /* 351A44 004518C4 EC41110C */  jal        func_004507B0
+    /* 351A44 004518C4 EC41110C */  jal        __ct__34CTaskComplexGoToPointAndStandStillFiRC7CVectorffbb
     /* 351A48 004518C8 2D400000 */   daddu     $t0, $zero, $zero
     /* 351A4C 004518CC 2B000010 */  b          .L0045197C
     /* 351A50 004518D0 1000BFDF */   ld        $ra, 0x10($sp)
@@ -48,7 +48,7 @@ glabel func_00451860
     /* 351A64 004518E4 85030324 */  addiu      $v1, $zero, 0x385
     /* 351A68 004518E8 11004314 */  bne        $v0, $v1, .L00451930
     /* 351A6C 004518EC 3C000424 */   addiu     $a0, $zero, 0x3C
-    /* 351A70 004518F0 A4F20F0C */  jal        func_003FCA90
+    /* 351A70 004518F0 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 351A74 004518F4 3C000424 */   addiu     $a0, $zero, 0x3C
     /* 351A78 004518F8 1F004010 */  beqz       $v0, .L00451978
     /* 351A7C 004518FC 00000000 */   nop
@@ -59,13 +59,13 @@ glabel func_00451860
     /* 351A90 00451910 2D380000 */  daddu      $a3, $zero, $zero
     /* 351A94 00451914 03000824 */  addiu      $t0, $zero, 0x3
     /* 351A98 00451918 01000924 */  addiu      $t1, $zero, 0x1
-    /* 351A9C 0045191C 141F100C */  jal        func_00407C50
+    /* 351A9C 0045191C 141F100C */  jal        __ct__21CTaskSimpleGunControlFP7CEntityPC7CVectorPC7CVectorScsi
     /* 351AA0 00451920 C0274A34 */   ori       $t2, $v0, (0x927C0 & 0xFFFF)
     /* 351AA4 00451924 14000010 */  b          .L00451978
     /* 351AA8 00451928 00000000 */   nop
     /* 351AAC 0045192C 3C000424 */  addiu      $a0, $zero, 0x3C
   .L00451930:
-    /* 351AB0 00451930 A4F20F0C */  jal        func_003FCA90
+    /* 351AB0 00451930 A4F20F0C */  jal        __nw__5CTaskFUi
     /* 351AB4 00451934 00000000 */   nop
     /* 351AB8 00451938 0F004010 */  beqz       $v0, .L00451978
     /* 351ABC 0045193C 00000000 */   nop
@@ -76,7 +76,7 @@ glabel func_00451860
     /* 351AD0 00451950 2D380000 */  daddu      $a3, $zero, $zero
     /* 351AD4 00451954 2D400000 */  daddu      $t0, $zero, $zero
     /* 351AD8 00451958 01000924 */  addiu      $t1, $zero, 0x1
-    /* 351ADC 0045195C 141F100C */  jal        func_00407C50
+    /* 351ADC 0045195C 141F100C */  jal        __ct__21CTaskSimpleGunControlFP7CEntityPC7CVectorPC7CVectorScsi
     /* 351AE0 00451960 C0274A34 */   ori       $t2, $v0, (0x927C0 & 0xFFFF)
     /* 351AE4 00451964 04000010 */  b          .L00451978
     /* 351AE8 00451968 00000000 */   nop

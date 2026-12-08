@@ -18,7 +18,7 @@ glabel func_002208B0
     /* 120A44 002208C4 2D808000 */  daddu      $s0, $a0, $zero
     /* 120A48 002208C8 5409828C */  lw         $v0, 0x954($a0)
     /* 120A4C 002208CC 20004524 */  addiu      $a1, $v0, 0x20
-    /* 120A50 002208D0 043B040C */  jal        func_0010EC10
+    /* 120A50 002208D0 043B040C */  jal        Attach__7CMatrixFP11RwMatrixTagb
     /* 120A54 002208D4 000A0426 */   addiu     $a0, $s0, 0xA00
     /* 120A58 002208D8 1C81160C */  jal        func_005A0470
     /* 120A5C 002208DC 5409048E */   lw        $a0, 0x954($s0)

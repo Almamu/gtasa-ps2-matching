@@ -11,11 +11,11 @@ nonmatching func_002F7150, 0x174
 
 glabel func_002F7150
     /* 1F72D0 002F7150 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 1F72D4 002F7154 82000B3C */  lui        $t3, %hi(D_00818920)
+    /* 1F72D4 002F7154 82000B3C */  lui        $t3, %hi(m_aMarkerArray__10C3dMarkers)
     /* 1F72D8 002F7158 1000BFFF */  sd         $ra, 0x10($sp)
     /* 1F72DC 002F715C 2D600000 */  daddu      $t4, $zero, $zero
     /* 1F72E0 002F7160 0000B07F */  sq         $s0, 0x0($sp)
-    /* 1F72E4 002F7164 20896B25 */  addiu      $t3, $t3, %lo(D_00818920)
+    /* 1F72E4 002F7164 20896B25 */  addiu      $t3, $t3, %lo(m_aMarkerArray__10C3dMarkers)
     /* 1F72E8 002F7168 7F47023C */  lui        $v0, (0x477FFF00 >> 16)
     /* 1F72EC 002F716C 01010A24 */  addiu      $t2, $zero, 0x101
     /* 1F72F0 002F7170 00008044 */  mtc1       $zero, $f0
@@ -59,7 +59,7 @@ glabel func_002F7150
     /* 1F7384 002F7204 8200013C */  lui        $at, %hi(D_00818900)
     /* 1F7388 002F7208 6000043C */  lui        $a0, %hi(D_005FFFE8)
     /* 1F738C 002F720C 008920AC */  sw         $zero, %lo(D_00818900)($at)
-    /* 1F7390 002F7210 0C0F80E7 */  swc1       $f0, %gp_rel(D_0066C0FC)($gp)
+    /* 1F7390 002F7210 0C0F80E7 */  swc1       $f0, %gp_rel(m_angleDiamond__10C3dMarkers)($gp)
     /* 1F7394 002F7214 8200013C */  lui        $at, %hi(D_00818904)
     /* 1F7398 002F7218 E8FF8424 */  addiu      $a0, $a0, %lo(D_005FFFE8)
     /* 1F739C 002F721C 048920AC */  sw         $zero, %lo(D_00818904)($at)
