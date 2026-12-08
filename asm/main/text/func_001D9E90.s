@@ -133,7 +133,7 @@ glabel func_001D9E90
     /* DA1E8 001DA068 C800A4E7 */  swc1       $f4, 0xC8($sp)
     /* DA1EC 001DA06C C000A3E7 */  swc1       $f3, 0xC0($sp)
     /* DA1F0 001DA070 D400A2E7 */  swc1       $f2, 0xD4($sp)
-    /* DA1F4 001DA074 E440040C */  jal        func_00110390
+    /* DA1F4 001DA074 E440040C */  jal        Normalise__7CVectorFv
     /* DA1F8 001DA078 D000A0E7 */   swc1      $f0, 0xD0($sp)
     /* DA1FC 001DA07C 0C000486 */  lh         $a0, 0xC($s0)
     /* DA200 001DA080 003E023C */  lui        $v0, (0x3E000000 >> 16)

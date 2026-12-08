@@ -16,12 +16,12 @@ glabel func_00299360
     /* 1994EC 0029936C 3000B37F */  sq         $s3, 0x30($sp)
     /* 1994F0 00299370 2000B27F */  sq         $s2, 0x20($sp)
     /* 1994F4 00299374 1000B17F */  sq         $s1, 0x10($sp)
-    /* 1994F8 00299378 68050C0C */  jal        func_003015A0
+    /* 1994F8 00299378 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1994FC 0029937C 0000B07F */   sq        $s0, 0x0($sp)
     /* 199500 00299380 6000043C */  lui        $a0, %hi(D_005FE8C0)
-    /* 199504 00299384 D4030C0C */  jal        func_00300F50
+    /* 199504 00299384 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 199508 00299388 C0E88424 */   addiu     $a0, $a0, %lo(D_005FE8C0)
-    /* 19950C 0029938C 54050C0C */  jal        func_00301550
+    /* 19950C 0029938C 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 199510 00299390 2D204000 */   daddu     $a0, $v0, $zero
     /* 199514 00299394 6000123C */  lui        $s2, %hi(D_005FE260)
     /* 199518 00299398 7C00133C */  lui        $s3, %hi(D_007BFB80)
@@ -39,7 +39,7 @@ glabel func_00299360
     /* 199544 002993C4 00004292 */  lbu        $v0, 0x0($s2)
     /* 199548 002993C8 05004010 */  beqz       $v0, .L002993E0
     /* 19954C 002993CC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 199550 002993D0 DC160D0C */  jal        func_00345B70
+    /* 199550 002993D0 DC160D0C */  jal        RwTextureRead
     /* 199554 002993D4 2D282002 */   daddu     $a1, $s1, $zero
     /* 199558 002993D8 000062AE */  sw         $v0, 0x0($s3)
     /* 19955C 002993DC 00000000 */  nop
@@ -52,7 +52,7 @@ glabel func_00299360
     /* 199574 002993F4 1A003126 */  addiu      $s1, $s1, 0x1A
     /* 199578 002993F8 EFFF4014 */  bnez       $v0, .L002993B8
     /* 19957C 002993FC 1A001026 */   addiu     $s0, $s0, 0x1A
-    /* 199580 00299400 70050C0C */  jal        func_003015C0
+    /* 199580 00299400 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 199584 00299404 00000000 */   nop
     /* 199588 00299408 7C00043C */  lui        $a0, %hi(D_007BFBB0)
     /* 19958C 0029940C 2D280000 */  daddu      $a1, $zero, $zero

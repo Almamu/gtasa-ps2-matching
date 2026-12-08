@@ -1960,7 +1960,7 @@ glabel func_001C0640
     /* C2498 001C2318 FC04A0E7 */  swc1       $f0, 0x4FC($sp)
     /* C249C 001C231C 00000000 */  nop
   .L001C2320:
-    /* C24A0 001C2320 E440040C */  jal        func_00110390
+    /* C24A0 001C2320 E440040C */  jal        Normalise__7CVectorFv
     /* C24A4 001C2324 E804A427 */   addiu     $a0, $sp, 0x4E8
     /* C24A8 001C2328 1400648E */  lw         $a0, 0x14($s3)
     /* C24AC 001C232C E804A0C7 */  lwc1       $f0, 0x4E8($sp)

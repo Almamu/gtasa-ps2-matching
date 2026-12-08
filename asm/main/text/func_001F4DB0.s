@@ -139,7 +139,7 @@ glabel func_001F4DB0
     /* F5128 001F4FA8 07180046 */  neg.s      $f0, $f3
     /* F512C 001F4FAC 0000C1E4 */  swc1       $f1, 0x0($a2)
     /* F5130 001F4FB0 0400C0E4 */  swc1       $f0, 0x4($a2)
-    /* F5134 001F4FB4 E440040C */  jal        func_00110390
+    /* F5134 001F4FB4 E440040C */  jal        Normalise__7CVectorFv
     /* F5138 001F4FB8 0800C0AC */   sw        $zero, 0x8($a2)
     /* F513C 001F4FBC 04000010 */  b          .L001F4FD0
     /* F5140 001F4FC0 01000224 */   addiu     $v0, $zero, 0x1

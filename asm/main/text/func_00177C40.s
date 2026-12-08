@@ -13,7 +13,7 @@ glabel func_00177C40
     /* 77DC0 00177C40 1800848C */  lw         $a0, 0x18($a0)
     /* 77DC4 00177C44 2D30A000 */  daddu      $a2, $a1, $zero
     /* 77DC8 00177C48 1700053C */  lui        $a1, %hi(func_00177540)
-    /* 77DCC 00177C4C 72E40D08 */  j          func_003791C8
+    /* 77DCC 00177C4C 72E40D08 */  j          RpClumpForAllAtomics
     /* 77DD0 00177C50 4075A524 */   addiu     $a1, $a1, %lo(func_00177540)
 endlabel func_00177C40
     /* 77DD4 00177C54 00000000 */  nop

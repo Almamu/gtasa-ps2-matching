@@ -130,7 +130,7 @@ glabel func_002E7B20
     /* 1E7E54 002E7CD4 02000146 */  mul.s      $f0, $f0, $f1
     /* 1E7E58 002E7CD8 01180046 */  sub.s      $f0, $f3, $f0
     /* 1E7E5C 002E7CDC 0000C0E6 */  swc1       $f0, 0x0($s6)
-    /* 1E7E60 002E7CE0 E440040C */  jal        func_00110390
+    /* 1E7E60 002E7CE0 E440040C */  jal        Normalise__7CVectorFv
     /* 1E7E64 002E7CE4 0000E0AE */   sw        $zero, 0x0($s7)
     /* 1E7E68 002E7CE8 D000A0C7 */  lwc1       $f0, 0xD0($sp)
     /* 1E7E6C 002E7CEC A33C033C */  lui        $v1, (0x3CA3D70A >> 16)

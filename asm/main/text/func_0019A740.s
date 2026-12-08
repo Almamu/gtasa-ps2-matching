@@ -110,7 +110,7 @@ glabel func_0019A740
     /* 9AA30 0019A8B0 E005638C */  lw         $v1, 0x5E0($v1)
     /* 9AA34 0019A8B4 16006214 */  bne        $v1, $v0, .L0019A910
     /* 9AA38 0019A8B8 6000053C */   lui       $a1, %hi(D_005F8DB8)
-    /* 9AA3C 0019A8BC 002D0A0C */  jal        func_0028B400
+    /* 9AA3C 0019A8BC 002D0A0C */  jal        GetFrameFromName__15CClumpModelInfoFP7RpClumpPCc
     /* 9AA40 0019A8C0 B88DA524 */   addiu     $a1, $a1, %lo(D_005F8DB8)
     /* 9AA44 0019A8C4 12004010 */  beqz       $v0, .L0019A910
     /* 9AA48 0019A8C8 00000000 */   nop

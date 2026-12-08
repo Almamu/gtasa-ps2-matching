@@ -306,7 +306,7 @@ glabel func_00197B80
     /* 98134 00197FB4 94004010 */  beqz       $v0, .L00198208
     /* 98138 00197FB8 00000000 */   nop
     /* 9813C 00197FBC 0400448C */  lw         $a0, 0x4($v0)
-    /* 98140 00197FC0 8001130C */  jal        func_004C0600
+    /* 98140 00197FC0 8001130C */  jal        GetIsWearingBalaclava__15CPedClothesDescFv
     /* 98144 00197FC4 2D900000 */   daddu     $s2, $zero, $zero
     /* 98148 00197FC8 02004010 */  beqz       $v0, .L00197FD4
     /* 9814C 00197FCC 00000000 */   nop

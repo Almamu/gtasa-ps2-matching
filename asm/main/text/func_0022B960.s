@@ -165,9 +165,9 @@ glabel func_0022B960
     /* 12BD20 0022BBA0 080060E4 */  swc1       $f0, 0x8($v1)
     /* 12BD24 0022BBA4 00000000 */  nop
     /* 12BD28 0022BBA8 00000000 */  nop
-    /* 12BD2C 0022BBAC E440040C */  jal        func_00110390
+    /* 12BD2C 0022BBAC E440040C */  jal        Normalise__7CVectorFv
     /* 12BD30 0022BBB0 00000000 */   nop
-    /* 12BD34 0022BBB4 E440040C */  jal        func_00110390
+    /* 12BD34 0022BBB4 E440040C */  jal        Normalise__7CVectorFv
     /* 12BD38 0022BBB8 1801A427 */   addiu     $a0, $sp, 0x118
     /* 12BD3C 0022BBBC 00009144 */  mtc1       $s1, $f0
     /* 12BD40 0022BBC0 8C01B427 */  addiu      $s4, $sp, 0x18C

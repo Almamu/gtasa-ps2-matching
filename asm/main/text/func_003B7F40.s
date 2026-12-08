@@ -70,7 +70,7 @@ glabel func_003B7F40
     /* 2B81A4 003B8024 00000000 */  nop
     /* 2B81A8 003B8028 02100046 */  mul.s      $f0, $f2, $f0
     /* 2B81AC 003B802C 00080046 */  add.s      $f0, $f1, $f0
-    /* 2B81B0 003B8030 E440040C */  jal        func_00110390
+    /* 2B81B0 003B8030 E440040C */  jal        Normalise__7CVectorFv
     /* 2B81B4 003B8034 DC00A0E7 */   swc1      $f0, 0xDC($sp)
     /* 2B81B8 003B8038 D240150C */  jal        func_00550348
     /* 2B81BC 003B803C 00000000 */   nop

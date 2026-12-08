@@ -17,7 +17,7 @@ glabel func_001781E0
     /* 78370 001781F0 0000B07F */  sq         $s0, 0x0($sp)
     /* 78374 001781F4 2D808000 */  daddu      $s0, $a0, $zero
     /* 78378 001781F8 1800848C */  lw         $a0, 0x18($a0)
-    /* 7837C 001781FC 72E40D0C */  jal        func_003791C8
+    /* 7837C 001781FC 72E40D0C */  jal        RpClumpForAllAtomics
     /* 78380 00178200 2D300000 */   daddu     $a2, $zero, $zero
     /* 78384 00178204 2D280000 */  daddu      $a1, $zero, $zero
     /* 78388 00178208 FFFF0424 */  addiu      $a0, $zero, -0x1

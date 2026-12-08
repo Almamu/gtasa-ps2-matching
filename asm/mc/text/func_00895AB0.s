@@ -11,7 +11,7 @@ nonmatching func_00895AB0, 0x134
 
 glabel func_00895AB0
     /* 8130 00895AB0 D0FFBD27 */  addiu      $sp, $sp, -0x30
-    /* 8134 00895AB4 440A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC34)
+    /* 8134 00895AB4 440A8427 */  addiu      $a0, $gp, %gp_rel(m_CurrLevel__9CTheZones)
     /* 8138 00895AB8 2000BFFF */  sd         $ra, 0x20($sp)
     /* 813C 00895ABC 04000524 */  addiu      $a1, $zero, 0x4
     /* 8140 00895AC0 1000B17F */  sq         $s1, 0x10($sp)

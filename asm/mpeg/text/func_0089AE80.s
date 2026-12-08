@@ -18,7 +18,7 @@ glabel func_0089AE80
     /* D514 0089AE94 8A00043C */  lui        $a0, %hi(D_0089D208)
     /* D518 0089AE98 2D80A000 */  daddu      $s0, $a1, $zero
     /* D51C 0089AE9C 08D28424 */  addiu      $a0, $a0, %lo(D_0089D208)
-    /* D520 0089AEA0 343E150C */  jal        func_0054F8D0
+    /* D520 0089AEA0 343E150C */  jal        printf
     /* D524 0089AEA4 6C1A80AF */   sw        $zero, 0x1A6C($gp) /* Failed to symbolize address 0x0066CC5C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* D528 0089AEA8 EC06828F */  lw         $v0, 0x6EC($gp) /* Failed to symbolize address 0x0066B8DC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* D52C 0089AEAC 08004010 */  beqz       $v0, .L0089AED0

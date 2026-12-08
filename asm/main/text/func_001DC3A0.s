@@ -64,7 +64,7 @@ glabel func_001DC3A0
     /* DC5DC 001DC45C 34080046 */  c.lt.s     $f1, $f0
     /* DC5E0 001DC460 9D000045 */  bc1f       .L001DC6D8
     /* DC5E4 001DC464 00000000 */   nop
-    /* DC5E8 001DC468 E440040C */  jal        func_00110390
+    /* DC5E8 001DC468 E440040C */  jal        Normalise__7CVectorFv
     /* DC5EC 001DC46C 00000000 */   nop
     /* DC5F0 001DC470 1400048E */  lw         $a0, 0x14($s0)
     /* DC5F4 001DC474 4000A5C7 */  lwc1       $f5, 0x40($sp)

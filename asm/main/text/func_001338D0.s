@@ -14,13 +14,13 @@ glabel func_001338D0
     /* 33A54 001338D4 0000BFFF */  sd         $ra, 0x0($sp)
     /* 33A58 001338D8 7454220C */  jal        func_8951D0
     /* 33A5C 001338DC 00000000 */   nop
-    /* 33A60 001338E0 44CB040C */  jal        func_00132D10
+    /* 33A60 001338E0 44CB040C */  jal        Initialise__9CShotInfoFv
     /* 33A64 001338E4 00000000 */   nop
     /* 33A68 001338E8 38B8040C */  jal        func_0012E0E0
     /* 33A6C 001338EC 00000000 */   nop
     /* 33A70 001338F0 70C0040C */  jal        func_001301C0
     /* 33A74 001338F4 00000000 */   nop
-    /* 33A78 001338F8 74B3040C */  jal        func_0012CDD0
+    /* 33A78 001338F8 74B3040C */  jal        Initialise__11CBulletInfoFv
     /* 33A7C 001338FC 00000000 */   nop
     /* 33A80 00133900 A40180A3 */  sb         $zero, %gp_rel(D_0066B394)($gp)
     /* 33A84 00133904 A80180A3 */  sb         $zero, %gp_rel(D_0066B398)($gp)

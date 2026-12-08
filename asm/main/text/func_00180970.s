@@ -120,7 +120,7 @@ glabel AddWaveToResult__11CWaterLevelFffPfffP7CVector
     /* 80C9C 00180B1C CC00A0C7 */  lwc1       $f0, 0xCC($sp)
     /* 80CA0 00180B20 040020E6 */  swc1       $f0, 0x4($s1)
     /* 80CA4 00180B24 D000A0C7 */  lwc1       $f0, 0xD0($sp)
-    /* 80CA8 00180B28 E440040C */  jal        func_00110390
+    /* 80CA8 00180B28 E440040C */  jal        Normalise__7CVectorFv
     /* 80CAC 00180B2C 080020E6 */   swc1      $f0, 0x8($s1)
     /* 80CB0 00180B30 83000010 */  b          .L00180D40
     /* 80CB4 00180B34 00000000 */   nop
@@ -180,7 +180,7 @@ glabel AddWaveToResult__11CWaterLevelFffPfffP7CVector
     /* 80D88 00180C08 9C00A0C7 */  lwc1       $f0, 0x9C($sp)
     /* 80D8C 00180C0C 040020E6 */  swc1       $f0, 0x4($s1)
     /* 80D90 00180C10 A000A0C7 */  lwc1       $f0, 0xA0($sp)
-    /* 80D94 00180C14 E440040C */  jal        func_00110390
+    /* 80D94 00180C14 E440040C */  jal        Normalise__7CVectorFv
     /* 80D98 00180C18 080020E6 */   swc1      $f0, 0x8($s1)
     /* 80D9C 00180C1C 48000010 */  b          .L00180D40
     /* 80DA0 00180C20 00000000 */   nop

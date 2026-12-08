@@ -27,7 +27,7 @@ glabel func_00245E50
     /* 146008 00245E88 2001A427 */   addiu     $a0, $sp, 0x120
     /* 14600C 00245E8C 6000043C */  lui        $a0, %hi(D_005FA4F8)
     /* 146010 00245E90 2001A527 */  addiu      $a1, $sp, 0x120
-    /* 146014 00245E94 343E150C */  jal        func_0054F8D0
+    /* 146014 00245E94 343E150C */  jal        printf
     /* 146018 00245E98 F8A48424 */   addiu     $a0, $a0, %lo(D_005FA4F8)
     /* 14601C 00245E9C 2001A427 */  addiu      $a0, $sp, 0x120
     /* 146020 00245EA0 2D280000 */  daddu      $a1, $zero, $zero
@@ -39,7 +39,7 @@ glabel func_00245E50
   .L00245EB8:
     /* 146038 00245EB8 6000043C */  lui        $a0, %hi(D_005FA510)
     /* 14603C 00245EBC 10A58424 */  addiu      $a0, $a0, %lo(D_005FA510)
-    /* 146040 00245EC0 343E150C */  jal        func_0054F8D0
+    /* 146040 00245EC0 343E150C */  jal        printf
     /* 146044 00245EC4 2001A527 */   addiu     $a1, $sp, 0x120
     /* 146048 00245EC8 2001A427 */  addiu      $a0, $sp, 0x120
     /* 14604C 00245ECC 2D280000 */  daddu      $a1, $zero, $zero
@@ -62,7 +62,7 @@ glabel func_00245E50
     /* 14608C 00245F0C 2000A427 */   addiu     $a0, $sp, 0x20
     /* 146090 00245F10 6000043C */  lui        $a0, %hi(D_005FA548)
     /* 146094 00245F14 2000A527 */  addiu      $a1, $sp, 0x20
-    /* 146098 00245F18 343E150C */  jal        func_0054F8D0
+    /* 146098 00245F18 343E150C */  jal        printf
     /* 14609C 00245F1C 48A58424 */   addiu     $a0, $a0, %lo(D_005FA548)
     /* 1460A0 00245F20 2000A427 */  addiu      $a0, $sp, 0x20
     /* 1460A4 00245F24 2D280000 */  daddu      $a1, $zero, $zero
@@ -73,7 +73,7 @@ glabel func_00245E50
   .L00245F38:
     /* 1460B8 00245F38 6000043C */  lui        $a0, %hi(D_005FA560)
     /* 1460BC 00245F3C 60A58424 */  addiu      $a0, $a0, %lo(D_005FA560)
-    /* 1460C0 00245F40 343E150C */  jal        func_0054F8D0
+    /* 1460C0 00245F40 343E150C */  jal        printf
     /* 1460C4 00245F44 2000A527 */   addiu     $a1, $sp, 0x20
     /* 1460C8 00245F48 2000A427 */  addiu      $a0, $sp, 0x20
     /* 1460CC 00245F4C 2D280000 */  daddu      $a1, $zero, $zero

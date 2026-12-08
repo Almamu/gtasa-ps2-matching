@@ -591,7 +591,7 @@ glabel func_0029D840
     /* 19E234 0029E0B4 2401B4E7 */  swc1       $f20, 0x124($sp)
     /* 19E238 0029E0B8 02100046 */  mul.s      $f0, $f2, $f0
     /* 19E23C 0029E0BC 00080046 */  add.s      $f0, $f1, $f0
-    /* 19E240 0029E0C0 E440040C */  jal        func_00110390
+    /* 19E240 0029E0C0 E440040C */  jal        Normalise__7CVectorFv
     /* 19E244 0029E0C4 2001A0E7 */   swc1      $f0, 0x120($sp)
     /* 19E248 0029E0C8 D240150C */  jal        func_00550348
     /* 19E24C 0029E0CC 00000000 */   nop

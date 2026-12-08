@@ -250,13 +250,13 @@ glabel func_00510590
     /* 410AA0 00510920 2001A627 */  addiu      $a2, $sp, 0x120
     /* 410AA4 00510924 1840040C */  jal        func_00110060
     /* 410AA8 00510928 2801A0AF */   sw        $zero, 0x128($sp)
-    /* 410AAC 0051092C E440040C */  jal        func_00110390
+    /* 410AAC 0051092C E440040C */  jal        Normalise__7CVectorFv
     /* 410AB0 00510930 1001A427 */   addiu     $a0, $sp, 0x110
     /* 410AB4 00510934 0001A427 */  addiu      $a0, $sp, 0x100
     /* 410AB8 00510938 1001A527 */  addiu      $a1, $sp, 0x110
     /* 410ABC 0051093C 1840040C */  jal        func_00110060
     /* 410AC0 00510940 4001A627 */   addiu     $a2, $sp, 0x140
-    /* 410AC4 00510944 E440040C */  jal        func_00110390
+    /* 410AC4 00510944 E440040C */  jal        Normalise__7CVectorFv
     /* 410AC8 00510948 0001A427 */   addiu     $a0, $sp, 0x100
     /* 410ACC 0051094C 3801A227 */  addiu      $v0, $sp, 0x138
     /* 410AD0 00510950 5401A327 */  addiu      $v1, $sp, 0x154

@@ -147,12 +147,26 @@ main:
   - RegisterAudioSphere__11CAudioZonesFPcibffff
 - src: src/Game/Clothes/clothes.cpp
   matched:
+  - GetClothesModelFromName__FPCc
+  - GetIsWearingBalaclava__15CPedClothesDescFv
   - GetPlayerMotionGroupToLoad__8CClothesFv
   - HasVisibleTattoo__15CPedClothesDescFv
   - Initialise__15CPedClothesDescFv
   - SetModel__15CPedClothesDescFUii
   - SetTextureAndModel__15CPedClothesDescFUiUii
   flags: -O4,p -pragma 'cpp_extensions on'
+  constants:
+    '@4912': 0x006261B0
+    '@4934': 0x00668138
+    '@4984': 0x00668130
+    '@4985': 0x00668140
+    '@4986': 0x00668148
+    '@4987': 0x00668150
+    '@4988': 0x006261D0
+    '@4989': 0x00668158
+    '@4990': 0x00668160
+    '@4991': 0x00668168
+    '@4992': 0x00668170
 - src: src/Game/Collision/ColSphere.cpp
   matched:
   - Set__10CColSphereFfRC7CVectorUcUcUc
@@ -182,16 +196,29 @@ main:
   - AddPriceModifier__9CShoppingFUii
   - FindItem__9CShoppingFUi
   - FindSectionInSection__9CShoppingFiPCcPCc
+  - GetChangingStatIndex__FPCc
   - GetExtraInfo__9CShoppingFUii
   - GetItemIndex__9CShoppingFUi
   - GetKey__9CShoppingFPCci
   - GetNameTag__9CShoppingFUi
+  - GetPrice__9CShoppingFUi
+  - GetStatFromChangingStatIndex__Fi
   - HasPlayerBought__9CShoppingFUi
   - IncrementStat2__9CShoppingFii
   - IncrementStat__9CShoppingFii
   - RemovePriceModifier__9CShoppingFUi
   - ShutdownForRestart__9CShoppingFv
   - UpdateStats__9CShoppingFib
+  constants:
+    '@5209': 0x00626B90
+    '@5236': 0x00668468
+    '@5237': 0x0066846C
+    '@5238': 0x00668470
+    '@5239': 0x00668478
+    '@5240': 0x00668480
+    '@5241': 0x00668488
+    '@5242': 0x00626BA8
+    gPriceMultipliers: 0x00626B80
 - src: src/Game/Control/tag.cpp
   matched:
   - AddTag__11CTagManagerFP7CEntity
@@ -205,9 +232,12 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
 - src: src/Game/Core/Directory.cpp
   matched:
+  - AddItem__10CDirectoryFRCQ210CDirectory13DirectoryInfo
   - FindItem__10CDirectoryFUiRUiRUi
   - Init__10CDirectoryFiPv
   - __ct__10CDirectoryFv
+  constants:
+    '@69': 0x006000F0
 - src: src/Game/Core/General.cpp
   matched:
   - GetATanOfXY__8CGeneralFff
@@ -244,6 +274,7 @@ main:
   - GetFrictionEffect__14SurfaceInfos_cFUi
   - GetRoughness__14SurfaceInfos_cFUi
   - GetSkidmarkType__14SurfaceInfos_cFUi
+  - GetSurfaceIdFromName__14SurfaceInfos_cFPc
   - IsAudioConcrete__14SurfaceInfos_cFUi
   - IsAudioGrass__14SurfaceInfos_cFUi
   - IsAudioGravel__14SurfaceInfos_cFUi
@@ -269,6 +300,186 @@ main:
   - MakesCarClean__14SurfaceInfos_cFUi
   - MakesCarDirty__14SurfaceInfos_cFUi
   - ProducesFootDust__14SurfaceInfos_cFUi
+  constants:
+    '@1071': 0x00666758
+    '@1072': 0x005FAE70
+    '@1073': 0x005FAE80
+    '@1074': 0x005FAE98
+    '@1075': 0x005FAEB0
+    '@1076': 0x00666760
+    '@1077': 0x005FAEC0
+    '@1078': 0x005FAED0
+    '@1079': 0x005FAEE0
+    '@1080': 0x005FAF00
+    '@1081': 0x005FAF20
+    '@1082': 0x005FAF30
+    '@1083': 0x005FAF40
+    '@1084': 0x005FAF58
+    '@1085': 0x005FAF70
+    '@1086': 0x005FAF80
+    '@1087': 0x005FAFA0
+    '@1088': 0x005FAFB8
+    '@1089': 0x005FAFC8
+    '@1090': 0x00666768
+    '@1091': 0x005FAFD8
+    '@1092': 0x005FAFE8
+    '@1093': 0x005FAFF8
+    '@1094': 0x00666770
+    '@1095': 0x00666778
+    '@1096': 0x00666780
+    '@1097': 0x005FB008
+    '@1098': 0x005FB018
+    '@1099': 0x005FB028
+    '@1100': 0x005FB038
+    '@1101': 0x005FB048
+    '@1102': 0x005FB058
+    '@1103': 0x005FB068
+    '@1104': 0x005FB078
+    '@1105': 0x005FB088
+    '@1106': 0x005FB098
+    '@1107': 0x005FB0A8
+    '@1108': 0x005FB0B8
+    '@1109': 0x005FB0C8
+    '@1110': 0x005FB0D8
+    '@1111': 0x00666788
+    '@1112': 0x005FB0E8
+    '@1113': 0x005FB0F8
+    '@1114': 0x005FB108
+    '@1115': 0x00666790
+    '@1116': 0x005FB120
+    '@1117': 0x005FB140
+    '@1118': 0x00666798
+    '@1119': 0x006667A0
+    '@1120': 0x005FB158
+    '@1121': 0x005FB170
+    '@1122': 0x005FB188
+    '@1123': 0x005FB198
+    '@1124': 0x005FB1A8
+    '@1125': 0x005FB1C0
+    '@1126': 0x006667A8
+    '@1127': 0x005FB1D8
+    '@1128': 0x005FB1E8
+    '@1129': 0x005FB1F8
+    '@1130': 0x005FB208
+    '@1131': 0x005FB218
+    '@1132': 0x006667B0
+    '@1133': 0x006667B4
+    '@1134': 0x005FB228
+    '@1135': 0x005FB240
+    '@1136': 0x005FB260
+    '@1137': 0x006667C0
+    '@1138': 0x005FB280
+    '@1139': 0x005FB298
+    '@1140': 0x006667C8
+    '@1141': 0x005FB2A8
+    '@1142': 0x005FB2B8
+    '@1143': 0x006667D0
+    '@1144': 0x005FB2C8
+    '@1145': 0x005FB2D8
+    '@1146': 0x005FB2E8
+    '@1147': 0x005FB2F8
+    '@1148': 0x005FB308
+    '@1149': 0x005FB318
+    '@1150': 0x005FB328
+    '@1151': 0x005FB338
+    '@1152': 0x005FB348
+    '@1153': 0x005FB358
+    '@1154': 0x005FB368
+    '@1155': 0x005FB378
+    '@1156': 0x005FB388
+    '@1157': 0x005FB398
+    '@1158': 0x005FB3A8
+    '@1159': 0x005FB3B8
+    '@1160': 0x005FB3C8
+    '@1161': 0x005FB3D8
+    '@1162': 0x005FB3E8
+    '@1163': 0x005FB400
+    '@1164': 0x005FB418
+    '@1165': 0x005FB430
+    '@1166': 0x005FB450
+    '@1167': 0x005FB470
+    '@1168': 0x005FB490
+    '@1169': 0x005FB4A8
+    '@1170': 0x005FB4B8
+    '@1171': 0x005FB4C8
+    '@1172': 0x005FB4D8
+    '@1173': 0x005FB4F0
+    '@1174': 0x005FB500
+    '@1175': 0x005FB510
+    '@1176': 0x005FB520
+    '@1177': 0x005FB530
+    '@1178': 0x005FB540
+    '@1179': 0x006667D8
+    '@1180': 0x006667E0
+    '@1181': 0x005FB550
+    '@1182': 0x005FB560
+    '@1183': 0x005FB570
+    '@1184': 0x005FB580
+    '@1185': 0x005FB598
+    '@1186': 0x005FB5B0
+    '@1187': 0x005FB5C0
+    '@1188': 0x005FB5D0
+    '@1189': 0x005FB5E0
+    '@1190': 0x005FB5F0
+    '@1191': 0x005FB600
+    '@1192': 0x005FB618
+    '@1193': 0x005FB628
+    '@1194': 0x005FB638
+    '@1195': 0x005FB648
+    '@1196': 0x005FB658
+    '@1197': 0x005FB668
+    '@1198': 0x005FB678
+    '@1199': 0x005FB690
+    '@1200': 0x005FB6A0
+    '@1201': 0x005FB6B0
+    '@1202': 0x005FB6C0
+    '@1203': 0x005FB6D0
+    '@1204': 0x005FB6E0
+    '@1205': 0x005FB6F0
+    '@1206': 0x005FB700
+    '@1207': 0x005FB710
+    '@1208': 0x005FB728
+    '@1209': 0x005FB740
+    '@1210': 0x005FB750
+    '@1211': 0x006667E8
+    '@1212': 0x005FB760
+    '@1213': 0x005FB770
+    '@1214': 0x005FB780
+    '@1215': 0x005FB790
+    '@1216': 0x005FB7A0
+    '@1217': 0x005FB7B0
+    '@1218': 0x005FB7C0
+    '@1219': 0x005FB7D0
+    '@1220': 0x005FB7E0
+    '@1221': 0x005FB7F0
+    '@1222': 0x005FB800
+    '@1223': 0x005FB810
+    '@1224': 0x005FB820
+    '@1225': 0x005FB840
+    '@1226': 0x005FB850
+    '@1227': 0x006667F0
+    '@1228': 0x005FB860
+    '@1229': 0x005FB870
+    '@1230': 0x005FB880
+    '@1231': 0x005FB890
+    '@1232': 0x005FB8A0
+    '@1233': 0x005FB8B0
+    '@1234': 0x005FB8C0
+    '@1235': 0x006667F8
+    '@1236': 0x005FB8D0
+    '@1237': 0x005FB8E8
+    '@1238': 0x005FB8F8
+    '@1239': 0x005FB910
+    '@1240': 0x005FB928
+    '@1241': 0x005FB940
+    '@1242': 0x005FB960
+    '@1243': 0x005FB980
+    '@1244': 0x005FB9A0
+    '@1245': 0x005FB9B8
+    '@1246': 0x00666800
+    '@1247': 0x005FB9C8
+    '@651': 0x006667B8
+    '@657': 0x00666750
 - src: src/Game/Core/accident.cpp
   matched:
   - __ct__16CAccidentManagerFv
@@ -286,6 +497,7 @@ main:
 - src: src/Game/Effects/fxSystem.cpp
   matched:
   - CopyParentMatrix__10FxSystem_cFv
+  - DoFxAudio__10FxSystem_cF7CVector
   - GetCompositeMatrix__10FxSystem_cFP11RwMatrixTag
   - SetLocalParticles__10FxSystem_cFUc
   - SetMatrix__10FxSystem_cFP11RwMatrixTag
@@ -293,6 +505,20 @@ main:
   - SetVelAdd__10FxSystem_cFP5RwV3d
   - __ct__12FxSystemBP_cFv
   flags: -O4,p -pragma 'cpp_extensions on'
+  constants:
+    '@3163': 0x00667DD0
+    '@3164': 0x00624BD0
+    '@3165': 0x00624BE0
+    '@3166': 0x00624BF0
+    '@3167': 0x00624C00
+    '@3168': 0x00667DD8
+    '@3169': 0x00624C10
+    '@3170': 0x00624C20
+    '@3171': 0x00624C30
+    '@3172': 0x00624C40
+    '@3173': 0x00624C50
+    '@3174': 0x00667DE0
+    '@3175': 0x00624C60
 - src: src/Game/ModelInfo/PedModelInfo.cpp
   matched:
   - IncrementVoice__13CPedModelInfoFv
@@ -300,7 +526,10 @@ main:
 - src: src/Game/ModelInfo/WeaponModelInfo.cpp
   matched:
   - Init__16CWeaponModelInfoFv
+  - SetClump__16CWeaponModelInfoFP7RpClump
   flags: -O4,p -pragma 'cpp_extensions on'
+  constants:
+    '@3129': 0x00604740
 - src: src/Game/Peds/Gangs.cpp
   matched:
   - Initialise__6CGangsFv
@@ -334,12 +563,17 @@ main:
   flags: -O4,p -pragma 'cpp_extensions on'
 - src: src/Game/Ragdoll/BoneNode.cpp
   matched:
+  - ClampLimitsCurrent__10BoneNode_cFUcUcUc
+  - ClampLimitsDefault__10BoneNode_cFUcUcUc
   - GetIdFromBoneTag__10BoneNode_cFi
   - InitLimits__10BoneNode_cFv
   - Init__10BoneNode_cFiP23RpHAnimBlendInterpFrame
   - Init__17BoneNodeManager_cFv
   - __ct__10BoneNode_cFv
   - __dt__10BoneNode_cFv
+  constants:
+    bTestSkipClampCurrent$195: 0x0066855C
+    bTestSkipClampDefault$177: 0x00668558
 - src: src/Game/Renderer/CustomCarPlateMgr.cpp
   matched:
   - SetupMaterialPlateTexture__18CCustomCarPlateMgrFP10RpMaterialPcUc
@@ -356,9 +590,18 @@ main:
   - Init__6CBirdsFv
 - src: src/Game/Renderer/clouds.cpp
   matched:
+  - Init__7CCloudsFv
   - MovingFogInit__7CCloudsFv
   - VolumetricCloudsInit__7CCloudsFv
   flags: -O4,p -pragma 'cpp_extensions on'
+  constants:
+    '@4208': 0x005FFCC8
+    '@4209': 0x00667518
+    '@4210': 0x005FFCD8
+    '@4211': 0x00667520
+    '@4212': 0x00667528
+    '@4213': 0x005FFCE8
+    '@4214': 0x005FFCF8
 - src: src/Game/Renderer/occlusion.cpp
   matched:
   - Init__10COcclusionFv
@@ -467,12 +710,65 @@ main:
   - ClearCrossHairImmediately__14CWeaponEffectsFi
   - ClearCrossHair__14CWeaponEffectsFi
   - ClearCrossHairs__14CWeaponEffectsFv
+  - Init__14CWeaponEffectsFv
   - IsLockedOn__14CWeaponEffectsFi
   - MarkTarget__14CWeaponEffectsFi7CVectorUcUcUcUcfUc
   flags: -O4,p -pragma 'cpp_extensions on'
+  constants:
+    '@4319': 0x005F7A18
+    '@4320': 0x005F7A28
+    '@4321': 0x005F7A38
+    '@4322': 0x00664CE0
+    '@4323': 0x00664CE8
+    '@4324': 0x005F7A48
+    '@4325': 0x005F7A58
 - src: src/Game/Weapons/WeaponInfo.cpp
   matched:
   - FindWeaponType__11CWeaponInfoFPCc
   - GetTargetHeadRange__11CWeaponInfoFv
   - GetWeaponInfo__11CWeaponInfoF11eWeaponTypeSc
   flags: -O4,p -pragma 'cpp_extensions on'
+- src: src/Game/Animation/AnimManagerData.cpp
+  matched:
+  - ConvertBoneTag2BoneName__Fi
+  constants:
+    '@1314': 0x00664BB0
+    '@1315': 0x00664BB8
+    '@1316': 0x00664BC0
+    '@1317': 0x00664BC8
+    '@1318': 0x00664BD0
+    '@1319': 0x00664BD8
+    '@1320': 0x00664BE0
+    '@1321': 0x00664BE8
+    '@1322': 0x00664BF0
+    '@1323': 0x005F71E0
+    '@1324': 0x005F71F8
+    '@1325': 0x005F7208
+    '@1326': 0x00664BF8
+    '@1327': 0x005F7218
+    '@1328': 0x005F7228
+    '@1329': 0x005F7240
+    '@1330': 0x005F7258
+    '@1331': 0x005F7268
+    '@1332': 0x00664C00
+    '@1333': 0x005F7278
+    '@1334': 0x005F7288
+    '@1335': 0x00664C08
+    '@1336': 0x00664C10
+    '@1337': 0x00664C18
+    '@1338': 0x00664C20
+    '@1339': 0x00664C28
+    '@1340': 0x00664C30
+    '@1341': 0x00664C38
+    '@1342': 0x00664C40
+    '@1343': 0x005F7298
+    '@1344': 0x005F72A8
+    '@1345': 0x00664C48
+- src: src/Game/Audio/AEAudioEnvironment.cpp
+  flags: -O4,p -pragma 'cpp_extensions on'
+  matched:
+  - GetDirectionalMikeAttenuation__19CAEAudioEnvironmentFRC7CVector
+  constants:
+    AE_COS_CONE_ANGLE: 0x00668868
+    AE_COS_REAR_CONE_ANGLE: 0x0066886C
+    AE_MAX_DIRNL_MIKE_ATTN: 0x00668870

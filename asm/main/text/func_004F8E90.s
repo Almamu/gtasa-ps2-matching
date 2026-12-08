@@ -17,7 +17,7 @@ glabel func_004F8E90
     /* 3F9020 004F8EA0 2D808000 */  daddu      $s0, $a0, $zero
     /* 3F9024 004F8EA4 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 3F9028 004F8EA8 10000426 */  addiu      $a0, $s0, 0x10
-    /* 3F902C 004F8EAC 34E5130C */  jal        func_004F94D0
+    /* 3F902C 004F8EAC 34E5130C */  jal        QuatToEuler__10BoneNode_cFP6RtQuatP5RwV3d
     /* 3F9030 004F8EB0 0000B4E7 */   swc1      $f20, 0x0($sp)
     /* 3F9034 004F8EB4 800001C6 */  lwc1       $f1, 0x80($s0)
     /* 3F9038 004F8EB8 6000A0C7 */  lwc1       $f0, 0x60($sp)

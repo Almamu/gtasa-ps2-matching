@@ -23,7 +23,7 @@ glabel func_00177C60
     /* 77E08 00177C88 1700053C */  lui        $a1, %hi(func_001775F0)
     /* 77E0C 00177C8C 000040AE */  sw         $zero, 0x0($s2)
     /* 77E10 00177C90 1800848C */  lw         $a0, 0x18($a0)
-    /* 77E14 00177C94 72E40D0C */  jal        func_003791C8
+    /* 77E14 00177C94 72E40D0C */  jal        RpClumpForAllAtomics
     /* 77E18 00177C98 F075A524 */   addiu     $a1, $a1, %lo(func_001775F0)
     /* 77E1C 00177C9C 0000448E */  lw         $a0, 0x0($s2)
     /* 77E20 00177CA0 05008010 */  beqz       $a0, .L00177CB8

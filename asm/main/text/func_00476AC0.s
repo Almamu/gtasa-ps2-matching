@@ -98,7 +98,7 @@ glabel func_00476AC0
     /* 376D70 00476BF0 6800A0AF */  sw         $zero, 0x68($sp)
     /* 376D74 00476BF4 01080046 */  sub.s      $f0, $f1, $f0
     /* 376D78 00476BF8 6400A2E7 */  swc1       $f2, 0x64($sp)
-    /* 376D7C 00476BFC E440040C */  jal        func_00110390
+    /* 376D7C 00476BFC E440040C */  jal        Normalise__7CVectorFv
     /* 376D80 00476C00 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 376D84 00476C04 6800A2C7 */  lwc1       $f2, 0x68($sp)
     /* 376D88 00476C08 0040023C */  lui        $v0, (0x40000000 >> 16)

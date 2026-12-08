@@ -33,7 +33,7 @@ glabel func_0088E230
     /* 900 0088E280 8900053C */   lui       $a1, %hi(func_0088E130)
     /* 904 0088E284 2D200002 */  daddu      $a0, $s0, $zero
     /* 908 0088E288 30E1A524 */  addiu      $a1, $a1, %lo(func_0088E130)
-    /* 90C 0088E28C 72E40D0C */  jal        func_003791C8
+    /* 90C 0088E28C 72E40D0C */  jal        RpClumpForAllAtomics
     /* 910 0088E290 2D300002 */   daddu     $a2, $s0, $zero
     /* 914 0088E294 24DF0D0C */  jal        func_00377C90
     /* 918 0088E298 2D200002 */   daddu     $a0, $s0, $zero

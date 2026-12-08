@@ -173,7 +173,7 @@ glabel func_004BC660
     /* 3BCA30 004BC8B0 101480A3 */  sb         $zero, %gp_rel(D_0066C600)($gp)
     /* 3BCA34 004BC8B4 00000000 */  nop
   .L004BC8B8:
-    /* 3BCA38 004BC8B8 E440040C */  jal        func_00110390
+    /* 3BCA38 004BC8B8 E440040C */  jal        Normalise__7CVectorFv
     /* 3BCA3C 004BC8BC 4001A427 */   addiu     $a0, $sp, 0x140
     /* 3BCA40 004BC8C0 2041023C */  lui        $v0, (0x41200000 >> 16)
     /* 3BCA44 004BC8C4 00608244 */  mtc1       $v0, $f12
@@ -227,7 +227,7 @@ glabel func_004BC660
     /* 3BCAF8 004BC978 1801A4E7 */  swc1       $f4, 0x118($sp)
     /* 3BCAFC 004BC97C 1401A2E7 */  swc1       $f2, 0x114($sp)
     /* 3BCB00 004BC980 4401A0E7 */  swc1       $f0, 0x144($sp)
-    /* 3BCB04 004BC984 E440040C */  jal        func_00110390
+    /* 3BCB04 004BC984 E440040C */  jal        Normalise__7CVectorFv
     /* 3BCB08 004BC988 4001A1E7 */   swc1      $f1, 0x140($sp)
     /* 3BCB0C 004BC98C 8000A427 */  addiu      $a0, $sp, 0x80
     /* 3BCB10 004BC990 50A40F0C */  jal        func_003E9140

@@ -91,7 +91,7 @@ glabel func_003E3290
     /* 2E3534 003E33B4 1E180346 */  madda.s    $f3, $f3
     /* 2E3538 003E33B8 1C200446 */  madd.s     $f0, $f4, $f4
     /* 2E353C 003E33BC 04000046 */  c1         0x4
-    /* 2E3540 003E33C0 E440040C */  jal        func_00110390
+    /* 2E3540 003E33C0 E440040C */  jal        Normalise__7CVectorFv
     /* 2E3544 003E33C4 6000A427 */   addiu     $a0, $sp, 0x60
     /* 2E3548 003E33C8 B404048E */  lw         $a0, 0x4B4($s0)
     /* 2E354C 003E33CC 1400858E */  lw         $a1, 0x14($s4)

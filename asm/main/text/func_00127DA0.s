@@ -40,7 +40,7 @@ glabel CheckCameraCollisionPeds__10CCollisionFiiP7CVectorP7CVectorPf
     /* 27F8C 00127E0C 000082E4 */  swc1       $f2, 0x0($a0)
     /* 27F90 00127E10 040081E4 */  swc1       $f1, 0x4($a0)
     /* 27F94 00127E14 080080E4 */  swc1       $f0, 0x8($a0)
-    /* 27F98 00127E18 E440040C */  jal        func_00110390
+    /* 27F98 00127E18 E440040C */  jal        Normalise__7CVectorFv
     /* 27F9C 00127E1C 8800A0AF */   sw        $zero, 0x88($sp)
     /* 27FA0 00127E20 5D006012 */  beqz       $s3, .L00127F98
     /* 27FA4 00127E24 7400B027 */   addiu     $s0, $sp, 0x74

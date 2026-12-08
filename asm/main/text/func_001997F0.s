@@ -40,7 +40,7 @@ glabel func_001997F0
     /* 999D4 00199854 3405248E */  lw         $a0, 0x534($s1)
     /* 999D8 00199858 1100053C */  lui        $a1, %hi(func_00111100)
     /* 999DC 0019985C 0011A524 */  addiu      $a1, $a1, %lo(func_00111100)
-    /* 999E0 00199860 72E40D0C */  jal        func_003791C8
+    /* 999E0 00199860 72E40D0C */  jal        RpClumpForAllAtomics
     /* 999E4 00199864 2D300000 */   daddu     $a2, $zero, $zero
   .L00199868:
     /* 999E8 00199868 24DF0D0C */  jal        func_00377C90

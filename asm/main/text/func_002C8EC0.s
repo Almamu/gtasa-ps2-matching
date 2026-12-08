@@ -10,7 +10,7 @@
 nonmatching func_002C8EC0, 0x1C
 
 glabel func_002C8EC0
-    /* 1C9040 002C8EC0 440A838F */  lw         $v1, %gp_rel(D_0066BC34)($gp)
+    /* 1C9040 002C8EC0 440A838F */  lw         $v1, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 1C9044 002C8EC4 6000023C */  lui        $v0, %hi(D_005FF220)
     /* 1C9048 002C8EC8 20F24224 */  addiu      $v0, $v0, %lo(D_005FF220)
     /* 1C904C 002C8ECC 80180300 */  sll        $v1, $v1, 2

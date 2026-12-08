@@ -274,7 +274,7 @@ glabel func_00165790
     /* 65D0C 00165B8C 2002A0E7 */  swc1       $f0, 0x220($sp)
   .L00165B90:
     /* 65D10 00165B90 2002A427 */  addiu      $a0, $sp, 0x220
-    /* 65D14 00165B94 E440040C */  jal        func_00110390
+    /* 65D14 00165B94 E440040C */  jal        Normalise__7CVectorFv
     /* 65D18 00165B98 2802A0AF */   sw        $zero, 0x228($sp)
     /* 65D1C 00165B9C 2802A0C7 */  lwc1       $f0, 0x228($sp)
     /* 65D20 00165BA0 7042023C */  lui        $v0, (0x42700000 >> 16)

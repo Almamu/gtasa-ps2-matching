@@ -121,7 +121,7 @@ glabel func_00892220
     /* 4A38 008923B8 0800518E */  lw         $s1, 0x8($s2)
     /* 4A3C 008923BC 13FF0224 */  addiu      $v0, $zero, -0xED
     /* 4A40 008923C0 24102202 */  and        $v0, $s1, $v0
-    /* 4A44 008923C4 72E40D0C */  jal        func_003791C8
+    /* 4A44 008923C4 72E40D0C */  jal        RpClumpForAllAtomics
     /* 4A48 008923C8 080042AE */   sw        $v0, 0x8($s2)
     /* 4A4C 008923CC 080051AE */  sw         $s1, 0x8($s2)
     /* 4A50 008923D0 5CF60C0C */  jal        func_0033D970

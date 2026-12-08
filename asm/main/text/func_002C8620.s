@@ -12,7 +12,7 @@ nonmatching func_002C8620, 0x1A8
 glabel func_002C8620
     /* 1C87A0 002C8620 780D8293 */  lbu        $v0, %gp_rel(D_0066BF68)($gp)
     /* 1C87A4 002C8624 1A004010 */  beqz       $v0, .L002C8690
-    /* 1C87A8 002C8628 440A888F */   lw        $t0, %gp_rel(D_0066BC34)($gp)
+    /* 1C87A8 002C8628 440A888F */   lw        $t0, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 1C87AC 002C862C 18008014 */  bnez       $a0, .L002C8690
     /* 1C87B0 002C8630 6000013C */   lui       $at, %hi(D_005FF1D0)
     /* 1C87B4 002C8634 7C00063C */  lui        $a2, %hi(D_007C3D76)

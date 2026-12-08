@@ -74,7 +74,7 @@ glabel func_0088E530
     /* CA0 0088E620 2D200002 */   daddu     $a0, $s0, $zero
     /* CA4 0088E624 78050C0C */  jal        func_003015E0
     /* CA8 0088E628 2D200002 */   daddu     $a0, $s0, $zero
-    /* CAC 0088E62C 54050C0C */  jal        func_00301550
+    /* CAC 0088E62C 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* CB0 0088E630 7C07848F */   lw        $a0, 0x77C($gp) /* Failed to symbolize address 0x0066B96C for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CB4 0088E634 8A00043C */  lui        $a0, %hi(D_008A1CA0)
     /* CB8 0088E638 8A00053C */  lui        $a1, %hi(D_008A1CC0)

@@ -66,7 +66,7 @@ glabel func_00452B60
     /* 352DAC 00452C2C 8400A2E7 */  swc1       $f2, 0x84($sp)
     /* 352DB0 00452C30 8000A0E7 */  swc1       $f0, 0x80($sp)
     /* 352DB4 00452C34 000064E4 */  swc1       $f4, 0x0($v1)
-    /* 352DB8 00452C38 E440040C */  jal        func_00110390
+    /* 352DB8 00452C38 E440040C */  jal        Normalise__7CVectorFv
     /* 352DBC 00452C3C 000060AC */   sw        $zero, 0x0($v1)
     /* 352DC0 00452C40 2000628E */  lw         $v0, 0x20($s3)
     /* 352DC4 00452C44 2D304002 */  daddu      $a2, $s2, $zero
@@ -89,7 +89,7 @@ glabel func_00452B60
     /* 352E08 00452C88 7400A2E7 */  swc1       $f2, 0x74($sp)
     /* 352E0C 00452C8C 7000A0E7 */  swc1       $f0, 0x70($sp)
     /* 352E10 00452C90 000044E4 */  swc1       $f4, 0x0($v0)
-    /* 352E14 00452C94 E440040C */  jal        func_00110390
+    /* 352E14 00452C94 E440040C */  jal        Normalise__7CVectorFv
     /* 352E18 00452C98 000040AC */   sw        $zero, 0x0($v0)
     /* 352E1C 00452C9C 8000A6C7 */  lwc1       $f6, 0x80($sp)
     /* 352E20 00452CA0 7000A5C7 */  lwc1       $f5, 0x70($sp)

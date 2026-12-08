@@ -49,7 +49,7 @@ glabel func_002F7300
     /* 1F7504 002F7384 18008010 */  beqz       $a0, .L002F73E8
     /* 1F7508 002F7388 2F00053C */   lui       $a1, %hi(func_002F72D0)
     /* 1F750C 002F738C 2D300000 */  daddu      $a2, $zero, $zero
-    /* 1F7510 002F7390 72E40D0C */  jal        func_003791C8
+    /* 1F7510 002F7390 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F7514 002F7394 D072A524 */   addiu     $a1, $a1, %lo(func_002F72D0)
     /* 1F7518 002F7398 24DF0D0C */  jal        func_00377C90
     /* 1F751C 002F739C 0000248E */   lw        $a0, 0x0($s1)

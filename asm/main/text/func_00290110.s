@@ -31,7 +31,7 @@ glabel func_00290110
     /* 1902D8 00290158 2900053C */  lui        $a1, %hi(func_0028FFA0)
     /* 1902DC 0029015C 2D202002 */  daddu      $a0, $s1, $zero
     /* 1902E0 00290160 A0FFA524 */  addiu      $a1, $a1, %lo(func_0028FFA0)
-    /* 1902E4 00290164 72E40D0C */  jal        func_003791C8
+    /* 1902E4 00290164 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1902E8 00290168 5000A627 */   addiu     $a2, $sp, 0x50
     /* 1902EC 0029016C 5C00638E */  lw         $v1, 0x5C($s3)
     /* 1902F0 00290170 38046280 */  lb         $v0, 0x438($v1)

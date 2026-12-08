@@ -241,8 +241,9 @@ def prune_matched(t: dict, target: str) -> int:
     addrs, objects = symbol_addresses(t), asm_objects(t)
     n = 0
     for unit in units(target):
-        for sym in unit.get("matched") or []:
-            asm, _ = objects[addrs[sym]]
+        places = [addrs[sym] for sym in unit.get("matched") or []] + list((unit.get("constants") or {}).values())
+        for addr in places:
+            asm, _ = objects[addr]
             for f in (ROOT / asm, ROOT / "build" / (asm + ".o")):
                 if f.exists():
                     f.unlink()
@@ -281,10 +282,14 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
     for unit, obj, sections in unit_objs:
         rel = obj.relative_to(ROOT)
         placed = sections if nonmatching else {s: sections[s] for s in unit.get("matched") or []}
+        constants = unit.get("constants") or {}
+        placed = {**placed, **{s: sections[s] for s in constants if s in sections}}
         kinds = set()
         for sym, section in placed.items():
             if sym not in sections:
                 raise SystemExit(f"{unit['src']}: doesn't define {sym}")
+            if sym in constants:
+                addrs = {**addrs, sym: constants[sym]}
             if sym not in addrs:
                 if nonmatching:
                     continue  # placed after the unit's others, below
@@ -319,13 +324,22 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> dict[str,
     alignment of its original address and weaken the rest, which the asm still defines."""
     sections = mwobj.split_sections(obj)
     mwobj.weaken_inline_copies(obj)
+    addrs = symbol_addresses(t)
+    constants = unit.get("constants") or {}
+    # the asm file a constant replaces named it D_XXXXXXXX (or as config/symbol_addrs*.txt says), which code still
+    # in asm refers to: the unit's object gets that name for it too
+    by_addr = {a: n for n, a in addrs.items()}
+    aliases = [f"{by_addr.get(a, f'D_{a:08X}')}={sections[s]}:0,global,object" for s, a in constants.items()
+               if s in sections]
+    if aliases:
+        run([PREFIX + "objcopy", *[f for a in aliases for f in ("--add-symbol", a)], str(obj)])
     if nonmatching:
         mwobj.raise_data_alignment(obj)
         return sections
-    addrs = symbol_addresses(t)
     matched = set(unit.get("matched") or [])
-    mwobj.set_alignment(obj, {sections[s]: lowest_bit_alignment(addrs[s]) for s in matched
-                              if s in sections and s in addrs})
+    alignment = {sections[s]: lowest_bit_alignment(addrs[s]) for s in matched if s in sections and s in addrs}
+    alignment |= {sections[s]: lowest_bit_alignment(a) for s, a in constants.items() if s in sections}
+    mwobj.set_alignment(obj, alignment)
     mwobj.weaken(obj, set(sections) - matched)
     return sections
 

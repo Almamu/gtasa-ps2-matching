@@ -22,9 +22,9 @@ glabel func_0088F0A0
     /* 1744 0088F0C4 2D200002 */   daddu     $a0, $s0, $zero
     /* 1748 0088F0C8 78050C0C */  jal        func_003015E0
     /* 174C 0088F0CC 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1750 0088F0D0 68050C0C */  jal        func_003015A0
+    /* 1750 0088F0D0 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1754 0088F0D4 00000000 */   nop
-    /* 1758 0088F0D8 54050C0C */  jal        func_00301550
+    /* 1758 0088F0D8 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 175C 0088F0DC 2D200002 */   daddu     $a0, $s0, $zero
     /* 1760 0088F0E0 000B8427 */  addiu      $a0, $gp, %gp_rel(D_0066BCF0)
     /* 1764 0088F0E4 68EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A158)
@@ -92,7 +92,7 @@ glabel func_0088F0A0
     /* 185C 0088F1DC 00000000 */   nop
     /* 1860 0088F1E0 20A30A0C */  jal        func_002A8C80
     /* 1864 0088F1E4 2D200000 */   daddu     $a0, $zero, $zero
-    /* 1868 0088F1E8 70050C0C */  jal        func_003015C0
+    /* 1868 0088F1E8 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 186C 0088F1EC 00000000 */   nop
     /* 1870 0088F1F0 90030C0C */  jal        func_00300E40
     /* 1874 0088F1F4 88EF8427 */   addiu     $a0, $gp, %gp_rel(D_0066A178)
@@ -103,9 +103,9 @@ glabel func_0088F0A0
     /* 1888 0088F208 2D200002 */   daddu     $a0, $s0, $zero
     /* 188C 0088F20C 78050C0C */  jal        func_003015E0
     /* 1890 0088F210 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1894 0088F214 68050C0C */  jal        func_003015A0
+    /* 1894 0088F214 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1898 0088F218 00000000 */   nop
-    /* 189C 0088F21C 54050C0C */  jal        func_00301550
+    /* 189C 0088F21C 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 18A0 0088F220 2D200002 */   daddu     $a0, $s0, $zero
     /* 18A4 0088F224 7C00043C */  lui        $a0, %hi(D_007C2484)
     /* 18A8 0088F228 90EF8527 */  addiu      $a1, $gp, %gp_rel(D_0066A180)
@@ -179,7 +179,7 @@ glabel func_0088F0A0
     /* 19B8 0088F338 B8248424 */  addiu      $a0, $a0, %lo(D_007C24B8)
     /* 19BC 0088F33C 3CC20A0C */  jal        func_002B08F0
     /* 19C0 0088F340 24F08627 */   addiu     $a2, $gp, %gp_rel(D_0066A214)
-    /* 19C4 0088F344 70050C0C */  jal        func_003015C0
+    /* 19C4 0088F344 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 19C8 0088F348 00000000 */   nop
     /* 19CC 0088F34C 1000BFDF */  ld         $ra, 0x10($sp)
     /* 19D0 0088F350 0000B07B */  lq         $s0, 0x0($sp)

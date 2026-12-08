@@ -43,7 +43,7 @@ glabel func_004CB520
     /* 3CB710 004CB590 4000248E */  lw         $a0, 0x40($s1)
     /* 3CB714 004CB594 1100053C */  lui        $a1, %hi(func_00111100)
     /* 3CB718 004CB598 0011A524 */  addiu      $a1, $a1, %lo(func_00111100)
-    /* 3CB71C 004CB59C 72E40D0C */  jal        func_003791C8
+    /* 3CB71C 004CB59C 72E40D0C */  jal        RpClumpForAllAtomics
     /* 3CB720 004CB5A0 2D300000 */   daddu     $a2, $zero, $zero
   .L004CB5A4:
     /* 3CB724 004CB5A4 24DF0D0C */  jal        func_00377C90

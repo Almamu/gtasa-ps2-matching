@@ -91,7 +91,7 @@ glabel func_00499F50
     /* 39A200 0049A080 030003A2 */   sb        $v1, 0x3($s0)
     /* 39A204 0049A084 00000000 */  nop
   .L0049A088:
-    /* 39A208 0049A088 E440040C */  jal        func_00110390
+    /* 39A208 0049A088 E440040C */  jal        Normalise__7CVectorFv
     /* 39A20C 0049A08C 00000000 */   nop
     /* 39A210 0049A090 400003C6 */  lwc1       $f3, 0x40($s0)
     /* 39A214 0049A094 A000A2C7 */  lwc1       $f2, 0xA0($sp)
@@ -159,7 +159,7 @@ glabel func_00499F50
     /* 39A308 0049A188 030003A2 */   sb        $v1, 0x3($s0)
     /* 39A30C 0049A18C 00000000 */  nop
   .L0049A190:
-    /* 39A310 0049A190 E440040C */  jal        func_00110390
+    /* 39A310 0049A190 E440040C */  jal        Normalise__7CVectorFv
     /* 39A314 0049A194 00000000 */   nop
     /* 39A318 0049A198 400003C6 */  lwc1       $f3, 0x40($s0)
     /* 39A31C 0049A19C A000A2C7 */  lwc1       $f2, 0xA0($sp)
@@ -245,7 +245,7 @@ glabel func_00499F50
     /* 39A448 0049A2C8 1C0000E6 */   swc1      $f0, 0x1C($s0)
     /* 39A44C 0049A2CC 00000000 */  nop
   .L0049A2D0:
-    /* 39A450 0049A2D0 E440040C */  jal        func_00110390
+    /* 39A450 0049A2D0 E440040C */  jal        Normalise__7CVectorFv
     /* 39A454 0049A2D4 00000000 */   nop
     /* 39A458 0049A2D8 400003C6 */  lwc1       $f3, 0x40($s0)
     /* 39A45C 0049A2DC A000A2C7 */  lwc1       $f2, 0xA0($sp)
@@ -317,7 +317,7 @@ glabel func_00499F50
     /* 39A560 0049A3E0 400000AE */   sw        $zero, 0x40($s0)
     /* 39A564 0049A3E4 00000000 */  nop
   .L0049A3E8:
-    /* 39A568 0049A3E8 E440040C */  jal        func_00110390
+    /* 39A568 0049A3E8 E440040C */  jal        Normalise__7CVectorFv
     /* 39A56C 0049A3EC 00000000 */   nop
     /* 39A570 0049A3F0 400003C6 */  lwc1       $f3, 0x40($s0)
     /* 39A574 0049A3F4 A000A2C7 */  lwc1       $f2, 0xA0($sp)
@@ -372,7 +372,7 @@ glabel func_00499F50
     /* 39A62C 0049A4AC 4400A3E7 */  swc1       $f3, 0x44($sp)
     /* 39A630 0049A4B0 4000A2E7 */  swc1       $f2, 0x40($sp)
     /* 39A634 0049A4B4 A400A1E7 */  swc1       $f1, 0xA4($sp)
-    /* 39A638 0049A4B8 E440040C */  jal        func_00110390
+    /* 39A638 0049A4B8 E440040C */  jal        Normalise__7CVectorFv
     /* 39A63C 0049A4BC A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* 39A640 0049A4C0 A000A0C7 */  lwc1       $f0, 0xA0($sp)
     /* 39A644 0049A4C4 A400ADC7 */  lwc1       $f13, 0xA4($sp)

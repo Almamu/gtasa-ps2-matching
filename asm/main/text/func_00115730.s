@@ -444,7 +444,7 @@ glabel func_00115730
     /* 15EDC 00115D5C 340040C4 */  lwc1       $f0, 0x34($v0)
     /* 15EE0 00115D60 A400A0E7 */  swc1       $f0, 0xA4($sp)
     /* 15EE4 00115D64 380040C4 */  lwc1       $f0, 0x38($v0)
-    /* 15EE8 00115D68 E440040C */  jal        func_00110390
+    /* 15EE8 00115D68 E440040C */  jal        Normalise__7CVectorFv
     /* 15EEC 00115D6C A800A0E7 */   swc1      $f0, 0xA8($sp)
     /* 15EF0 00115D70 A000A427 */  addiu      $a0, $sp, 0xA0
     /* 15EF4 00115D74 7000A527 */  addiu      $a1, $sp, 0x70

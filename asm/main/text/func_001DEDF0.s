@@ -244,7 +244,7 @@ glabel func_001DEDF0
     /* DF2B4 001DF134 34080046 */  c.lt.s     $f1, $f0
     /* DF2B8 001DF138 1B000045 */  bc1f       .L001DF1A8
     /* DF2BC 001DF13C 00000000 */   nop
-    /* DF2C0 001DF140 E440040C */  jal        func_00110390
+    /* DF2C0 001DF140 E440040C */  jal        Normalise__7CVectorFv
     /* DF2C4 001DF144 00000000 */   nop
     /* DF2C8 001DF148 1400438E */  lw         $v1, 0x14($s2)
     /* DF2CC 001DF14C 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)

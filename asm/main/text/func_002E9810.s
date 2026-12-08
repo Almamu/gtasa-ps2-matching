@@ -57,7 +57,7 @@ glabel func_002E9810
     /* 1E9A40 002E98C0 000000AE */  sw         $zero, 0x0($s0)
     /* 1E9A44 002E98C4 00A50246 */  add.s      $f20, $f20, $f2
     /* 1E9A48 002E98C8 40AD0146 */  add.s      $f21, $f21, $f1
-    /* 1E9A4C 002E98CC E440040C */  jal        func_00110390
+    /* 1E9A4C 002E98CC E440040C */  jal        Normalise__7CVectorFv
     /* 1E9A50 002E98D0 00A50046 */   add.s     $f20, $f20, $f0
     /* 1E9A54 002E98D4 8040033C */  lui        $v1, (0x40800000 >> 16)
     /* 1E9A58 002E98D8 00188344 */  mtc1       $v1, $f3

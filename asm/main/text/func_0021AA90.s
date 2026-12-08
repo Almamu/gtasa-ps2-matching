@@ -153,7 +153,7 @@ glabel func_0021AA90
     /* 11AE3C 0021ACBC 080000C6 */  lwc1       $f0, 0x8($s0)
     /* 11AE40 0021ACC0 C2A00346 */  mul.s      $f3, $f20, $f3
     /* 11AE44 0021ACC4 00000346 */  add.s      $f0, $f0, $f3
-    /* 11AE48 0021ACC8 E440040C */  jal        func_00110390
+    /* 11AE48 0021ACC8 E440040C */  jal        Normalise__7CVectorFv
     /* 11AE4C 0021ACCC 080000E6 */   swc1      $f0, 0x8($s0)
     /* 11AE50 0021ACD0 080025C6 */  lwc1       $f5, 0x8($s1)
   .L0021ACD4:

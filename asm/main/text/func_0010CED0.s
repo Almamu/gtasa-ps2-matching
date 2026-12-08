@@ -86,7 +86,7 @@ glabel func_0010CED0
     /* D154 0010CFD4 5F00053C */  lui        $a1, %hi(D_005F7308)
     /* D158 0010CFD8 F0728424 */  addiu      $a0, $a0, %lo(D_005F72F0)
     /* D15C 0010CFDC 0873A524 */  addiu      $a1, $a1, %lo(D_005F7308)
-    /* D160 0010CFE0 343E150C */  jal        func_0054F8D0
+    /* D160 0010CFE0 343E150C */  jal        printf
     /* D164 0010CFE4 55010624 */   addiu     $a2, $zero, 0x155
     /* D168 0010CFE8 4D000000 */  break      0, 1
     /* D16C 0010CFEC 00000000 */  nop
@@ -106,7 +106,7 @@ glabel func_0010CED0
     /* D19C 0010D01C 20738424 */  addiu      $a0, $a0, %lo(D_005F7320)
     /* D1A0 0010D020 4073A524 */  addiu      $a1, $a1, %lo(D_005F7340)
     /* D1A4 0010D024 56010624 */  addiu      $a2, $zero, 0x156
-    /* D1A8 0010D028 343E150C */  jal        func_0054F8D0
+    /* D1A8 0010D028 343E150C */  jal        printf
     /* D1AC 0010D02C 5073E724 */   addiu     $a3, $a3, %lo(D_005F7350)
     /* D1B0 0010D030 4D000000 */  break      0, 1
     /* D1B4 0010D034 00000000 */  nop
@@ -119,7 +119,7 @@ glabel func_0010CED0
     /* D1CC 0010D04C 5F00053C */  lui        $a1, %hi(D_005F7388)
     /* D1D0 0010D050 70738424 */  addiu      $a0, $a0, %lo(D_005F7370)
     /* D1D4 0010D054 8873A524 */  addiu      $a1, $a1, %lo(D_005F7388)
-    /* D1D8 0010D058 343E150C */  jal        func_0054F8D0
+    /* D1D8 0010D058 343E150C */  jal        printf
     /* D1DC 0010D05C 57010624 */   addiu     $a2, $zero, 0x157
     /* D1E0 0010D060 4D000000 */  break      0, 1
     /* D1E4 0010D064 00000000 */  nop
@@ -147,7 +147,7 @@ glabel func_0010CED0
     /* D238 0010D0B8 6500053C */  lui        $a1, %hi(D_0064B778)
     /* D23C 0010D0BC 90B78424 */  addiu      $a0, $a0, %lo(D_0064B790)
     /* D240 0010D0C0 78B7A524 */  addiu      $a1, $a1, %lo(D_0064B778)
-    /* D244 0010D0C4 343E150C */  jal        func_0054F8D0
+    /* D244 0010D0C4 343E150C */  jal        printf
     /* D248 0010D0C8 03010624 */   addiu     $a2, $zero, 0x103
     /* D24C 0010D0CC 4D000000 */  break      0, 1
   .L0010D0D0:
@@ -203,7 +203,7 @@ glabel func_0010CED0
     /* D30C 0010D18C 6500053C */  lui        $a1, %hi(D_0064B750)
     /* D310 0010D190 60B78424 */  addiu      $a0, $a0, %lo(D_0064B760)
     /* D314 0010D194 50B7A524 */  addiu      $a1, $a1, %lo(D_0064B750)
-    /* D318 0010D198 343E150C */  jal        func_0054F8D0
+    /* D318 0010D198 343E150C */  jal        printf
     /* D31C 0010D19C 14010624 */   addiu     $a2, $zero, 0x114
     /* D320 0010D1A0 4D000000 */  break      0, 1
     /* D324 0010D1A4 00000000 */  nop

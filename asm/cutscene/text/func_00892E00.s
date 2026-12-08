@@ -316,7 +316,7 @@ glabel func_00892E00
     /* 58EC 0089326C 900100E6 */  swc1       $f0, 0x190($s0)
     /* 58F0 00893270 01290446 */  sub.s      $f4, $f5, $f4
     /* 58F4 00893274 940102E6 */  swc1       $f2, 0x194($s0)
-    /* 58F8 00893278 E440040C */  jal        func_00110390
+    /* 58F8 00893278 E440040C */  jal        Normalise__7CVectorFv
     /* 58FC 0089327C 980104E6 */   swc1      $f4, 0x198($s0)
     /* 5900 00893280 6000A427 */  addiu      $a0, $sp, 0x60
     /* 5904 00893284 B4010526 */  addiu      $a1, $s0, 0x1B4
@@ -338,7 +338,7 @@ glabel func_00892E00
     /* 5944 008932C4 5400A0C7 */  lwc1       $f0, 0x54($sp)
     /* 5948 008932C8 B80100E6 */  swc1       $f0, 0x1B8($s0)
     /* 594C 008932CC 5800A0C7 */  lwc1       $f0, 0x58($sp)
-    /* 5950 008932D0 E440040C */  jal        func_00110390
+    /* 5950 008932D0 E440040C */  jal        Normalise__7CVectorFv
     /* 5954 008932D4 BC0100E6 */   swc1      $f0, 0x1BC($s0)
     /* 5958 008932D8 95000010 */  b          .L00893530
     /* 595C 008932DC 00000000 */   nop
@@ -469,7 +469,7 @@ glabel func_00892E00
     /* 5B44 008934C4 900100E6 */  swc1       $f0, 0x190($s0)
     /* 5B48 008934C8 01290446 */  sub.s      $f4, $f5, $f4
     /* 5B4C 008934CC 940102E6 */  swc1       $f2, 0x194($s0)
-    /* 5B50 008934D0 E440040C */  jal        func_00110390
+    /* 5B50 008934D0 E440040C */  jal        Normalise__7CVectorFv
     /* 5B54 008934D4 980104E6 */   swc1      $f4, 0x198($s0)
     /* 5B58 008934D8 4000A427 */  addiu      $a0, $sp, 0x40
     /* 5B5C 008934DC B4010526 */  addiu      $a1, $s0, 0x1B4
@@ -491,7 +491,7 @@ glabel func_00892E00
     /* 5B9C 0089351C 3400A0C7 */  lwc1       $f0, 0x34($sp)
     /* 5BA0 00893520 B80100E6 */  swc1       $f0, 0x1B8($s0)
     /* 5BA4 00893524 3800A0C7 */  lwc1       $f0, 0x38($sp)
-    /* 5BA8 00893528 E440040C */  jal        func_00110390
+    /* 5BA8 00893528 E440040C */  jal        Normalise__7CVectorFv
     /* 5BAC 0089352C BC0100E6 */   swc1      $f0, 0x1BC($s0)
   .L00893530:
     /* 5BB0 00893530 201B80C7 */  lwc1       $f0, 0x1B20($gp) /* Failed to symbolize address 0x0066CD10 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

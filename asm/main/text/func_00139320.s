@@ -141,7 +141,7 @@ glabel func_00139320
     /* 39690 00139510 07004230 */  andi       $v0, $v0, 0x7
     /* 39694 00139514 5CBB82AF */  sw         $v0, %gp_rel(D_00666D4C)($gp)
   .L00139518:
-    /* 39698 00139518 E440040C */  jal        func_00110390
+    /* 39698 00139518 E440040C */  jal        Normalise__7CVectorFv
     /* 3969C 0013951C 00000000 */   nop
     /* 396A0 00139520 2001A0C7 */  lwc1       $f0, 0x120($sp)
     /* 396A4 00139524 8041023C */  lui        $v0, (0x41800000 >> 16)
@@ -157,7 +157,7 @@ glabel func_00139320
     /* 396CC 0013954C 02000146 */  mul.s      $f0, $f0, $f1
     /* 396D0 00139550 000000E6 */  swc1       $f0, 0x0($s0)
     /* 396D4 00139554 0000858E */  lw         $a1, 0x0($s4)
-    /* 396D8 00139558 B8B3040C */  jal        func_0012CEE0
+    /* 396D8 00139558 B8B3040C */  jal        AddBullet__11CBulletInfoFP7CEntity11eWeaponType7CVector7CVector
     /* 396DC 0013955C 2001A727 */   addiu     $a3, $sp, 0x120
     /* 396E0 00139560 D805708E */  lw         $s0, 0x5D8($s3)
     /* 396E4 00139564 04000012 */  beqz       $s0, .L00139578
@@ -263,7 +263,7 @@ glabel func_00139320
     /* 39850 001396D0 B000A527 */  addiu      $a1, $sp, 0xB0
     /* 39854 001396D4 2CB60F0C */  jal        func_003ED8B0
     /* 39858 001396D8 2D300000 */   daddu     $a2, $zero, $zero
-    /* 3985C 001396DC E440040C */  jal        func_00110390
+    /* 3985C 001396DC E440040C */  jal        Normalise__7CVectorFv
     /* 39860 001396E0 2001A427 */   addiu     $a0, $sp, 0x120
     /* 39864 001396E4 0000838E */  lw         $v1, 0x0($s4)
     /* 39868 001396E8 17000224 */  addiu      $v0, $zero, 0x17

@@ -47,7 +47,7 @@ glabel func_0020C310
     /* 10C514 0020C394 6C00A0C7 */  lwc1       $f0, 0x6C($sp)
     /* 10C518 0020C398 940120E6 */  swc1       $f0, 0x194($s1)
     /* 10C51C 0020C39C 7000A0C7 */  lwc1       $f0, 0x70($sp)
-    /* 10C520 0020C3A0 E440040C */  jal        func_00110390
+    /* 10C520 0020C3A0 E440040C */  jal        Normalise__7CVectorFv
     /* 10C524 0020C3A4 980120E6 */   swc1      $f0, 0x198($s1)
     /* 10C528 0020C3A8 000000C6 */  lwc1       $f0, 0x0($s0)
     /* 10C52C 0020C3AC 2D202002 */  daddu      $a0, $s1, $zero
@@ -79,13 +79,13 @@ glabel func_0020C310
     /* 10C594 0020C414 740121C6 */  lwc1       $f1, 0x174($s1)
     /* 10C598 0020C418 BC0120C6 */  lwc1       $f0, 0x1BC($s1)
     /* 10C59C 0020C41C 00000146 */  add.s      $f0, $f0, $f1
-    /* 10C5A0 0020C420 E440040C */  jal        func_00110390
+    /* 10C5A0 0020C420 E440040C */  jal        Normalise__7CVectorFv
     /* 10C5A4 0020C424 BC0120E6 */   swc1      $f0, 0x1BC($s1)
     /* 10C5A8 0020C428 9800A427 */  addiu      $a0, $sp, 0x98
     /* 10C5AC 0020C42C 90012526 */  addiu      $a1, $s1, 0x190
     /* 10C5B0 0020C430 1840040C */  jal        func_00110060
     /* 10C5B4 0020C434 B4012626 */   addiu     $a2, $s1, 0x1B4
-    /* 10C5B8 0020C438 E440040C */  jal        func_00110390
+    /* 10C5B8 0020C438 E440040C */  jal        Normalise__7CVectorFv
     /* 10C5BC 0020C43C 9800A427 */   addiu     $a0, $sp, 0x98
     /* 10C5C0 0020C440 4800A427 */  addiu      $a0, $sp, 0x48
     /* 10C5C4 0020C444 9800A527 */  addiu      $a1, $sp, 0x98

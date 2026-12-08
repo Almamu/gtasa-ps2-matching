@@ -20,7 +20,7 @@ glabel func_00293700
     /* 19389C 0029371C 2000A427 */   addiu     $a0, $sp, 0x20
     /* 1938A0 00293720 8C048393 */  lbu        $v1, %gp_rel(D_0066B67C)($gp)
     /* 1938A4 00293724 4C006014 */  bnez       $v1, .L00293858
-    /* 1938A8 00293728 440A82AF */   sw        $v0, %gp_rel(D_0066BC34)($gp)
+    /* 1938A8 00293728 440A82AF */   sw        $v0, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 1938AC 0029372C 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* 1938B0 00293730 49006014 */  bnez       $v1, .L00293858
     /* 1938B4 00293734 2400B027 */   addiu     $s0, $sp, 0x24

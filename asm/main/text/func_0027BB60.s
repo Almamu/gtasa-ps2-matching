@@ -212,13 +212,13 @@ glabel func_0027BB60
     /* 17BFB0 0027BE30 FF002432 */  andi       $a0, $s1, 0xFF
     /* 17BFB4 0027BE34 04008310 */  beq        $a0, $v1, .L0027BE48
     /* 17BFB8 0027BE38 6000043C */   lui       $a0, %hi(D_005FB9F0)
-    /* 17BFBC 0027BE3C 343E150C */  jal        func_0054F8D0
+    /* 17BFBC 0027BE3C 343E150C */  jal        printf
     /* 17BFC0 0027BE40 F0B98424 */   addiu     $a0, $a0, %lo(D_005FB9F0)
     /* 17BFC4 0027BE44 180051A2 */  sb         $s1, 0x18($s2)
   .L0027BE48:
     /* 17BFC8 0027BE48 27000012 */  beqz       $s0, .L0027BEE8
     /* 17BFCC 0027BE4C 6000043C */   lui       $a0, %hi(D_005FBA20)
-    /* 17BFD0 0027BE50 343E150C */  jal        func_0054F8D0
+    /* 17BFD0 0027BE50 343E150C */  jal        printf
     /* 17BFD4 0027BE54 20BA8424 */   addiu     $a0, $a0, %lo(D_005FBA20)
     /* 17BFD8 0027BE58 01000564 */  daddiu     $a1, $zero, 0x1
     /* 17BFDC 0027BE5C 2D300000 */  daddu      $a2, $zero, $zero

@@ -27,7 +27,7 @@ glabel func_00110E20
     /* 10FD8 00110E58 1100053C */  lui        $a1, %hi(func_001106B0)
     /* 10FDC 00110E5C 1C02A627 */  addiu      $a2, $sp, 0x21C
     /* 10FE0 00110E60 B006A524 */  addiu      $a1, $a1, %lo(func_001106B0)
-    /* 10FE4 00110E64 72E40D0C */  jal        func_003791C8
+    /* 10FE4 00110E64 72E40D0C */  jal        RpClumpForAllAtomics
     /* 10FE8 00110E68 1C02A0AF */   sw        $zero, 0x21C($sp)
     /* 10FEC 00110E6C 1C02A28F */  lw         $v0, 0x21C($sp)
     /* 10FF0 00110E70 10D20D0C */  jal        func_00374840
@@ -37,7 +37,7 @@ glabel func_00110E20
     /* 11000 00110E80 2D202002 */  daddu      $a0, $s1, $zero
     /* 11004 00110E84 500CA524 */  addiu      $a1, $a1, %lo(func_00110C50)
     /* 11008 00110E88 1802A627 */  addiu      $a2, $sp, 0x218
-    /* 1100C 00110E8C 72E40D0C */  jal        func_003791C8
+    /* 1100C 00110E8C 72E40D0C */  jal        RpClumpForAllAtomics
     /* 11010 00110E90 1802A0AF */   sw        $zero, 0x218($sp)
     /* 11014 00110E94 1802A28F */  lw         $v0, 0x218($sp)
     /* 11018 00110E98 2DA80000 */  daddu      $s5, $zero, $zero

@@ -73,11 +73,11 @@ glabel func_002F7150
     /* 1F73BC 002F723C 8200013C */  lui        $at, %hi(D_00818914)
     /* 1F73C0 002F7240 148920AC */  sw         $zero, %lo(D_00818914)($at)
     /* 1F73C4 002F7244 8200013C */  lui        $at, %hi(D_00818918)
-    /* 1F73C8 002F7248 D4030C0C */  jal        func_00300F50
+    /* 1F73C8 002F7248 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 1F73CC 002F724C 188920AC */   sw        $zero, %lo(D_00818918)($at)
-    /* 1F73D0 002F7250 68050C0C */  jal        func_003015A0
+    /* 1F73D0 002F7250 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1F73D4 002F7254 2D804000 */   daddu     $s0, $v0, $zero
-    /* 1F73D8 002F7258 54050C0C */  jal        func_00301550
+    /* 1F73D8 002F7258 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1F73DC 002F725C 2D200002 */   daddu     $a0, $s0, $zero
     /* 1F73E0 002F7260 04CC080C */  jal        func_00233010
     /* 1F73E4 002F7264 54C38427 */   addiu     $a0, $gp, %gp_rel(D_00667544)
@@ -98,7 +98,7 @@ glabel func_002F7150
     /* 1F7420 002F72A0 8200013C */  lui        $at, %hi(D_00818918)
     /* 1F7424 002F72A4 188922AC */  sw         $v0, %lo(D_00818918)($at)
     /* 1F7428 002F72A8 8200013C */  lui        $at, %hi(D_00818914)
-    /* 1F742C 002F72AC 70050C0C */  jal        func_003015C0
+    /* 1F742C 002F72AC 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 1F7430 002F72B0 148922AC */   sw        $v0, %lo(D_00818914)($at)
     /* 1F7434 002F72B4 1000BFDF */  ld         $ra, 0x10($sp)
     /* 1F7438 002F72B8 0000B07B */  lq         $s0, 0x0($sp)

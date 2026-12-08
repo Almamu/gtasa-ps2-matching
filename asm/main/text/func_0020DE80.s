@@ -219,7 +219,7 @@ glabel func_0020DE80
     /* 10E310 0020E190 41080446 */  sub.s      $f1, $f1, $f4
     /* 10E314 0020E194 01000546 */  sub.s      $f0, $f0, $f5
     /* 10E318 0020E198 940121E6 */  swc1       $f1, 0x194($s1)
-    /* 10E31C 0020E19C E440040C */  jal        func_00110390
+    /* 10E31C 0020E19C E440040C */  jal        Normalise__7CVectorFv
     /* 10E320 0020E1A0 980120E6 */   swc1      $f0, 0x198($s1)
     /* 10E324 0020E1A4 B00C080C */  jal        func_002032C0
     /* 10E328 0020E1A8 2D202002 */   daddu     $a0, $s1, $zero

@@ -29,11 +29,11 @@ glabel func_002EC220
     /* 1EC3E0 002EC260 993E033C */  lui        $v1, (0x3E99999A >> 16)
     /* 1EC3E4 002EC264 9A996534 */  ori        $a1, $v1, (0x3E99999A & 0xFFFF)
     /* 1EC3E8 002EC268 E00E838F */  lw         $v1, %gp_rel(D_0066C0D0)($gp)
-    /* 1EC3EC 002EC26C DC0E82C7 */  lwc1       $f2, %gp_rel(D_0066C0CC)($gp)
+    /* 1EC3EC 002EC26C DC0E82C7 */  lwc1       $f2, %gp_rel(CloudRotation__7CClouds)($gp)
     /* 1EC3F0 002EC270 02200046 */  mul.s      $f0, $f4, $f0
     /* 1EC3F4 002EC274 00100046 */  add.s      $f0, $f2, $f0
     /* 1EC3F8 002EC278 400981C7 */  lwc1       $f1, %gp_rel(ms_fTimeStep__6CTimer)($gp)
-    /* 1EC3FC 002EC27C DC0E80E7 */  swc1       $f0, %gp_rel(D_0066C0CC)($gp)
+    /* 1EC3FC 002EC27C DC0E80E7 */  swc1       $f0, %gp_rel(CloudRotation__7CClouds)($gp)
     /* 1EC400 002EC280 00008544 */  mtc1       $a1, $f0
     /* 1EC404 002EC284 00000000 */  nop
     /* 1EC408 002EC288 82200146 */  mul.s      $f2, $f4, $f1

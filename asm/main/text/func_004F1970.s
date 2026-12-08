@@ -117,7 +117,7 @@ glabel func_004F1970
     /* 3F1C6C 004F1AEC 204C150C */  jal        func_00553080
     /* 3F1C70 004F1AF0 D0D28527 */   addiu     $a1, $gp, %gp_rel(D_006684C0)
     /* 3F1C74 004F1AF4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 3F1C78 004F1AF8 28C6130C */  jal        func_004F18A0
+    /* 3F1C78 004F1AF8 28C6130C */  jal        GetChangingStatIndex__FPCc
     /* 3F1C7C 004F1AFC 2D804000 */   daddu     $s0, $v0, $zero
     /* 3F1C80 004F1B00 D414858F */  lw         $a1, %gp_rel(D_0066C6C4)($gp)
     /* 3F1C84 004F1B04 8600033C */  lui        $v1, %hi(ms_statModifiers__9CShopping)
@@ -125,7 +125,7 @@ glabel func_004F1970
     /* 3F1C8C 004F1B0C 2D208002 */  daddu      $a0, $s4, $zero
     /* 3F1C90 004F1B10 80280500 */  sll        $a1, $a1, 2
     /* 3F1C94 004F1B14 21186500 */  addu       $v1, $v1, $a1
-    /* 3F1C98 004F1B18 28C6130C */  jal        func_004F18A0
+    /* 3F1C98 004F1B18 28C6130C */  jal        GetChangingStatIndex__FPCc
     /* 3F1C9C 004F1B1C 000062A0 */   sb        $v0, 0x0($v1)
     /* 3F1CA0 004F1B20 D414858F */  lw         $a1, %gp_rel(D_0066C6C4)($gp)
     /* 3F1CA4 004F1B24 8600033C */  lui        $v1, %hi(ms_statModifiers__9CShopping)

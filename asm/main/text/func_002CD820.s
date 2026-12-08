@@ -16,7 +16,7 @@ glabel func_002CD820
     /* 1CD9AC 002CD82C 1000B17F */  sq         $s1, 0x10($sp)
     /* 1CD9B0 002CD830 0000B07F */  sq         $s0, 0x0($sp)
     /* 1CD9B4 002CD834 F4210B0C */  jal        func_002C87D0
-    /* 1CD9B8 002CD838 440A848F */   lw        $a0, %gp_rel(D_0066BC34)($gp)
+    /* 1CD9B8 002CD838 440A848F */   lw        $a0, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 1CD9BC 002CD83C 5C90090C */  jal        func_00264170
     /* 1CD9C0 002CD840 FFFF0424 */   addiu     $a0, $zero, -0x1
     /* 1CD9C4 002CD844 74F1090C */  jal        func_0027C5D0

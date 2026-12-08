@@ -261,7 +261,7 @@ glabel func_004F5D60
     /* 3F627C 004F60FC C001A6E7 */  swc1       $f6, 0x1C0($sp)
     /* 3F6280 004F6100 C001A427 */  addiu      $a0, $sp, 0x1C0
     /* 3F6284 004F6104 C401A5E7 */  swc1       $f5, 0x1C4($sp)
-    /* 3F6288 004F6108 E440040C */  jal        func_00110390
+    /* 3F6288 004F6108 E440040C */  jal        Normalise__7CVectorFv
     /* 3F628C 004F610C C801A4E7 */   swc1      $f4, 0x1C8($sp)
     /* 3F6290 004F6110 D001A5C7 */  lwc1       $f5, 0x1D0($sp)
     /* 3F6294 004F6114 D001A527 */  addiu      $a1, $sp, 0x1D0

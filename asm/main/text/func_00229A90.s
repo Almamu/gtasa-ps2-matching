@@ -298,7 +298,7 @@ glabel func_00229A90
     /* 12A058 00229ED8 5001A3E7 */  swc1       $f3, 0x150($sp)
     /* 12A05C 00229EDC 4801A2E7 */  swc1       $f2, 0x148($sp)
     /* 12A060 00229EE0 D001A0E7 */  swc1       $f0, 0x1D0($sp)
-    /* 12A064 00229EE4 E440040C */  jal        func_00110390
+    /* 12A064 00229EE4 E440040C */  jal        Normalise__7CVectorFv
     /* 12A068 00229EE8 C801A1E7 */   swc1      $f1, 0x1C8($sp)
     /* 12A06C 00229EEC D001A2C7 */  lwc1       $f2, 0x1D0($sp)
     /* 12A070 00229EF0 4002A1C7 */  lwc1       $f1, 0x240($sp)
@@ -412,7 +412,7 @@ glabel func_00229A90
     /* 12A210 0022A090 01080046 */  sub.s      $f0, $f1, $f0
     /* 12A214 0022A094 A001A4E7 */  swc1       $f4, 0x1A0($sp)
     /* 12A218 0022A098 9C01A2E7 */  swc1       $f2, 0x19C($sp)
-    /* 12A21C 0022A09C E440040C */  jal        func_00110390
+    /* 12A21C 0022A09C E440040C */  jal        Normalise__7CVectorFv
     /* 12A220 0022A0A0 9801A0E7 */   swc1      $f0, 0x198($sp)
     /* 12A224 0022A0A4 10A486C7 */  lwc1       $f6, %gp_rel(D_00665600)($gp)
     /* 12A228 0022A0A8 A001A4C7 */  lwc1       $f4, 0x1A0($sp)

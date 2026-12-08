@@ -713,7 +713,7 @@ glabel func_001F1F30
     /* F2B74 001F29F4 5404A0E7 */  swc1       $f0, 0x454($sp)
     /* F2B78 001F29F8 6002A0C7 */  lwc1       $f0, 0x260($sp)
     /* F2B7C 001F29FC 6402A3E7 */  swc1       $f3, 0x264($sp)
-    /* F2B80 001F2A00 E440040C */  jal        func_00110390
+    /* F2B80 001F2A00 E440040C */  jal        Normalise__7CVectorFv
     /* F2B84 001F2A04 5004A0E7 */   swc1      $f0, 0x450($sp)
     /* F2B88 001F2A08 7C04A3C7 */  lwc1       $f3, 0x47C($sp)
     /* F2B8C 001F2A0C 003F023C */  lui        $v0, (0x3F000000 >> 16)

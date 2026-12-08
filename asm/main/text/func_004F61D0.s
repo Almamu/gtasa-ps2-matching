@@ -204,7 +204,7 @@ glabel func_004F61D0
     /* 3F6630 004F64B0 6801A0AF */  sw         $zero, 0x168($sp)
     /* 3F6634 004F64B4 01080046 */  sub.s      $f0, $f1, $f0
     /* 3F6638 004F64B8 6401A2E7 */  swc1       $f2, 0x164($sp)
-    /* 3F663C 004F64BC E440040C */  jal        func_00110390
+    /* 3F663C 004F64BC E440040C */  jal        Normalise__7CVectorFv
     /* 3F6640 004F64C0 6001A0E7 */   swc1      $f0, 0x160($sp)
     /* 3F6644 004F64C4 7001A2C7 */  lwc1       $f2, 0x170($sp)
     /* 3F6648 004F64C8 6001A427 */  addiu      $a0, $sp, 0x160
@@ -234,7 +234,7 @@ glabel func_004F61D0
     /* 3F66A8 004F6528 06100046 */  mov.s      $f0, $f2
     /* 3F66AC 004F652C C800A1E7 */  swc1       $f1, 0xC8($sp)
     /* 3F66B0 004F6530 C400A2E7 */  swc1       $f2, 0xC4($sp)
-    /* 3F66B4 004F6534 E440040C */  jal        func_00110390
+    /* 3F66B4 004F6534 E440040C */  jal        Normalise__7CVectorFv
     /* 3F66B8 004F6538 6401A0E7 */   swc1      $f0, 0x164($sp)
     /* 3F66BC 004F653C 6801A4C7 */  lwc1       $f4, 0x168($sp)
     /* 3F66C0 004F6540 403F033C */  lui        $v1, (0x3F400000 >> 16)

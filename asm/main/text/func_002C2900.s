@@ -62,7 +62,7 @@ glabel func_002C2900
     /* 1C2B3C 002C29BC 0000528C */  lw         $s2, 0x0($v0)
     /* 1C2B40 002C29C0 9C05040C */  jal        func_00101670
     /* 1C2B44 002C29C4 08000424 */   addiu     $a0, $zero, 0x8
-    /* 1C2B48 002C29C8 54050C0C */  jal        func_00301550
+    /* 1C2B48 002C29C8 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1C2B4C 002C29CC 0A004486 */   lh        $a0, 0xA($s2)
     /* 1C2B50 002C29D0 2D206002 */  daddu      $a0, $s3, $zero
     /* 1C2B54 002C29D4 341E0F0C */  jal        func_003C78D0

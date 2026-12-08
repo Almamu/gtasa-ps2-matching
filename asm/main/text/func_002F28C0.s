@@ -161,7 +161,7 @@ glabel func_002F28C0
     /* 1F2C84 002F2B04 B801A227 */  addiu      $v0, $sp, 0x1B8
     /* 1F2C88 002F2B08 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1F2C8C 002F2B0C E801A227 */  addiu      $v0, $sp, 0x1E8
-    /* 1F2C90 002F2B10 E440040C */  jal        func_00110390
+    /* 1F2C90 002F2B10 E440040C */  jal        Normalise__7CVectorFv
     /* 1F2C94 002F2B14 000040E4 */   swc1      $f0, 0x0($v0)
     /* 1F2C98 002F2B18 A001A427 */  addiu      $a0, $sp, 0x1A0
     /* 1F2C9C 002F2B1C F001A527 */  addiu      $a1, $sp, 0x1F0
@@ -177,7 +177,7 @@ glabel func_002F28C0
     /* 1F2CC4 002F2B44 A801A227 */  addiu      $v0, $sp, 0x1A8
     /* 1F2CC8 002F2B48 000040C4 */  lwc1       $f0, 0x0($v0)
     /* 1F2CCC 002F2B4C D801A227 */  addiu      $v0, $sp, 0x1D8
-    /* 1F2CD0 002F2B50 E440040C */  jal        func_00110390
+    /* 1F2CD0 002F2B50 E440040C */  jal        Normalise__7CVectorFv
     /* 1F2CD4 002F2B54 000040E4 */   swc1      $f0, 0x0($v0)
     /* 1F2CD8 002F2B58 E001A1C7 */  lwc1       $f1, 0x1E0($sp)
     /* 1F2CDC 002F2B5C F000A227 */  addiu      $v0, $sp, 0xF0
@@ -266,7 +266,7 @@ glabel func_002F28C0
     /* 1F2E24 002F2CA4 2D300000 */  daddu      $a2, $zero, $zero
     /* 1F2E28 002F2CA8 2C0F80A3 */  sb         $zero, %gp_rel(D_0066C11C)($gp)
     /* 1F2E2C 002F2CAC 2D0F80A3 */  sb         $zero, %gp_rel(D_0066C11D)($gp)
-    /* 1F2E30 002F2CB0 72E40D0C */  jal        func_003791C8
+    /* 1F2E30 002F2CB0 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F2E34 002F2CB4 2E0F80A3 */   sb        $zero, %gp_rel(D_0066C11E)($gp)
     /* 1F2E38 002F2CB8 1EE50D0C */  jal        func_00379478
     /* 1F2E3C 002F2CBC 2D208002 */   daddu     $a0, $s4, $zero
@@ -320,7 +320,7 @@ glabel func_002F28C0
     /* 1F2EFC 002F2D7C 2800428E */  lw         $v0, 0x28($s2)
     /* 1F2F00 002F2D80 2E0F82A3 */  sb         $v0, %gp_rel(D_0066C11E)($gp)
     /* 1F2F04 002F2D84 2C00428E */  lw         $v0, 0x2C($s2)
-    /* 1F2F08 002F2D88 72E40D0C */  jal        func_003791C8
+    /* 1F2F08 002F2D88 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F2F0C 002F2D8C 2F0F82A3 */   sb        $v0, %gp_rel(D_0066C11F)($gp)
     /* 1F2F10 002F2D90 1EE50D0C */  jal        func_00379478
     /* 1F2F14 002F2D94 2D208002 */   daddu     $a0, $s4, $zero

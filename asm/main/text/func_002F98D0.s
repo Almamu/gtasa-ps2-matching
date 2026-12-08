@@ -250,7 +250,7 @@ glabel func_002F98D0
     /* 1F9DC8 002F9C48 180001C6 */  lwc1       $f1, 0x18($s0)
     /* 1F9DCC 002F9C4C 240000C6 */  lwc1       $f0, 0x24($s0)
     /* 1F9DD0 002F9C50 01000146 */  sub.s      $f0, $f0, $f1
-    /* 1F9DD4 002F9C54 E440040C */  jal        func_00110390
+    /* 1F9DD4 002F9C54 E440040C */  jal        Normalise__7CVectorFv
     /* 1F9DD8 002F9C58 240000E6 */   swc1      $f0, 0x24($s0)
     /* 1F9DDC 002F9C5C 00000000 */  nop
   .L002F9C60:

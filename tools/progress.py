@@ -50,6 +50,7 @@ def report(target: str) -> dict:
     t = build.TARGETS[target]
     addrs = build.symbol_addresses(t)
     matched = {addrs[s] for u in build.units(target) for s in u.get("matched") or [] if s in addrs}
+    matched |= {a for u in build.units(target) for a in (u.get("constants") or {}).values()}
     r = {k: 0 for k in ("code", "code_matched", "functions", "functions_matched", "data", "data_matched")}
     for vram, size, kind in symbol_sizes(t):
         if kind in CODE:

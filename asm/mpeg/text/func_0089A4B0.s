@@ -182,7 +182,7 @@ glabel func_0089A4B0
   .L0089A750:
     /* CDD0 0089A750 8A00043C */  lui        $a0, %hi(D_0089D1C0)
     /* CDD4 0089A754 C0D18424 */  addiu      $a0, $a0, %lo(D_0089D1C0)
-    /* CDD8 0089A758 343E150C */  jal        func_0054F8D0
+    /* CDD8 0089A758 343E150C */  jal        printf
     /* CDDC 0089A75C 2D288002 */   daddu     $a1, $s4, $zero
     /* CDE0 0089A760 641A828F */  lw         $v0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* CDE4 0089A764 6700013C */  lui        $at, (0x672F48 >> 16)

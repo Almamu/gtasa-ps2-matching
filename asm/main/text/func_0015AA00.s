@@ -427,7 +427,7 @@ glabel func_0015AA00
     /* 5B1A0 0015B020 01080046 */  sub.s      $f0, $f1, $f0
     /* 5B1A4 0015B024 D800A4E7 */  swc1       $f4, 0xD8($sp)
     /* 5B1A8 0015B028 D400A2E7 */  swc1       $f2, 0xD4($sp)
-    /* 5B1AC 0015B02C E440040C */  jal        func_00110390
+    /* 5B1AC 0015B02C E440040C */  jal        Normalise__7CVectorFv
     /* 5B1B0 0015B030 D000A0E7 */   swc1      $f0, 0xD0($sp)
     /* 5B1B4 0015B034 1400228E */  lw         $v0, 0x14($s1)
     /* 5B1B8 0015B038 D000A0C7 */  lwc1       $f0, 0xD0($sp)

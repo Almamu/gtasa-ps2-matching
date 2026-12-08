@@ -52,7 +52,7 @@ glabel func_002F9340
     /* 1F9558 002F93D8 9AC7140C */  jal        func_00531E68
     /* 1F955C 002F93DC 2D204000 */   daddu     $a0, $v0, $zero
     /* 1F9560 002F93E0 040000E6 */  swc1       $f0, 0x4($s0)
-    /* 1F9564 002F93E4 E440040C */  jal        func_00110390
+    /* 1F9564 002F93E4 E440040C */  jal        Normalise__7CVectorFv
     /* 1F9568 002F93E8 2D200002 */   daddu     $a0, $s0, $zero
     /* 1F956C 002F93EC 06000010 */  b          .L002F9408
     /* 1F9570 002F93F0 00000000 */   nop

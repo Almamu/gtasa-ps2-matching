@@ -295,7 +295,7 @@ glabel func_00178690
     /* 78C44 00178AC4 000062DC */  ld         $v0, 0x0($v1)
     /* 78C48 00178AC8 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 78C4C 00178ACC 000082FC */  sd         $v0, 0x0($a0)
-    /* 78C50 00178AD0 E440040C */  jal        func_00110390
+    /* 78C50 00178AD0 E440040C */  jal        Normalise__7CVectorFv
     /* 78C54 00178AD4 080080E4 */   swc1      $f0, 0x8($a0)
     /* 78C58 00178AD8 0801A5C7 */  lwc1       $f5, 0x108($sp)
     /* 78C5C 00178ADC 6000A427 */  addiu      $a0, $sp, 0x60

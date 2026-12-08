@@ -74,7 +74,7 @@ glabel func_001DE660
     /* DE8CC 001DE74C 9000A427 */  addiu      $a0, $sp, 0x90
     /* DE8D0 001DE750 9000A0E7 */  swc1       $f0, 0x90($sp)
     /* DE8D4 001DE754 9800A2AF */  sw         $v0, 0x98($sp)
-    /* DE8D8 001DE758 E440040C */  jal        func_00110390
+    /* DE8D8 001DE758 E440040C */  jal        Normalise__7CVectorFv
     /* DE8DC 001DE75C 9400B4E7 */   swc1      $f20, 0x94($sp)
     /* DE8E0 001DE760 9000A4C7 */  lwc1       $f4, 0x90($sp)
     /* DE8E4 001DE764 7042023C */  lui        $v0, (0x42700000 >> 16)

@@ -99,7 +99,7 @@ glabel func_0010B120
     /* B3E4 0010B264 1100053C */   lui       $a1, %hi(func_00111100)
     /* B3E8 0010B268 2D208002 */  daddu      $a0, $s4, $zero
     /* B3EC 0010B26C 0011A524 */  addiu      $a1, $a1, %lo(func_00111100)
-    /* B3F0 0010B270 72E40D0C */  jal        func_003791C8
+    /* B3F0 0010B270 72E40D0C */  jal        RpClumpForAllAtomics
     /* B3F4 0010B274 2D300000 */   daddu     $a2, $zero, $zero
   .L0010B278:
     /* B3F8 0010B278 24DF0D0C */  jal        func_00377C90

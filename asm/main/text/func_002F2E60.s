@@ -90,22 +90,22 @@ glabel func_002F2E60
     /* 1F3114 002F2F94 180F80A3 */  sb         $zero, %gp_rel(D_0066C108)($gp)
     /* 1F3118 002F2F98 1C0F80A3 */  sb         $zero, %gp_rel(D_0066C10C)($gp)
     /* 1F311C 002F2F9C 200F80AF */  sw         $zero, %gp_rel(D_0066C110)($gp)
-    /* 1F3120 002F2FA0 68050C0C */  jal        func_003015A0
+    /* 1F3120 002F2FA0 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1F3124 002F2FA4 240F80A3 */   sb        $zero, %gp_rel(D_0066C114)($gp)
     /* 1F3128 002F2FA8 6000043C */  lui        $a0, %hi(D_005FFF48)
-    /* 1F312C 002F2FAC D4030C0C */  jal        func_00300F50
+    /* 1F312C 002F2FAC D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 1F3130 002F2FB0 48FF8424 */   addiu     $a0, $a0, %lo(D_005FFF48)
-    /* 1F3134 002F2FB4 54050C0C */  jal        func_00301550
+    /* 1F3134 002F2FB4 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1F3138 002F2FB8 2D204000 */   daddu     $a0, $v0, $zero
     /* 1F313C 002F2FBC 280F828F */  lw         $v0, %gp_rel(D_0066C118)($gp)
     /* 1F3140 002F2FC0 05004014 */  bnez       $v0, .L002F2FD8
     /* 1F3144 002F2FC4 6000043C */   lui       $a0, %hi(D_005FFF58)
     /* 1F3148 002F2FC8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1F314C 002F2FCC DC160D0C */  jal        func_00345B70
+    /* 1F314C 002F2FCC DC160D0C */  jal        RwTextureRead
     /* 1F3150 002F2FD0 58FF8424 */   addiu     $a0, $a0, %lo(D_005FFF58)
     /* 1F3154 002F2FD4 280F82AF */  sw         $v0, %gp_rel(D_0066C118)($gp)
   .L002F2FD8:
-    /* 1F3158 002F2FD8 70050C0C */  jal        func_003015C0
+    /* 1F3158 002F2FD8 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 1F315C 002F2FDC 00000000 */   nop
     /* 1F3160 002F2FE0 44E70B0C */  jal        func_002F9D10
     /* 1F3164 002F2FE4 00000000 */   nop

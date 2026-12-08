@@ -33,7 +33,7 @@ glabel func_00898D40
     /* B410 00898D90 4400258E */  lw         $a1, 0x44($s1)
     /* B414 00898D94 0600A104 */  bgez       $a1, .L00898DB0
     /* B418 00898D98 8A00043C */   lui       $a0, %hi(D_0089CEE0)
-    /* B41C 00898D9C 343E150C */  jal        func_0054F8D0
+    /* B41C 00898D9C 343E150C */  jal        printf
     /* B420 00898DA0 E0CE8424 */   addiu     $a0, $a0, %lo(D_0089CEE0)
     /* B424 00898DA4 20000010 */  b          .L00898E28
     /* B428 00898DA8 2D100000 */   daddu     $v0, $zero, $zero
@@ -41,7 +41,7 @@ glabel func_00898D40
   .L00898DB0:
     /* B430 00898DB0 8A00043C */  lui        $a0, %hi(D_0089CF00)
     /* B434 00898DB4 2D300002 */  daddu      $a2, $s0, $zero
-    /* B438 00898DB8 343E150C */  jal        func_0054F8D0
+    /* B438 00898DB8 343E150C */  jal        printf
     /* B43C 00898DBC 00CF8424 */   addiu     $a0, $a0, %lo(D_0089CF00)
     /* B440 00898DC0 F60E150C */  jal        sceSifAllocIopHeap
     /* B444 00898DC4 00080424 */   addiu     $a0, $zero, 0x800
@@ -49,14 +49,14 @@ glabel func_00898D40
     /* B44C 00898DCC 5800258E */  lw         $a1, 0x58($s1)
     /* B450 00898DD0 0500A104 */  bgez       $a1, .L00898DE8
     /* B454 00898DD4 8A00043C */   lui       $a0, %hi(D_0089CF30)
-    /* B458 00898DD8 343E150C */  jal        func_0054F8D0
+    /* B458 00898DD8 343E150C */  jal        printf
     /* B45C 00898DDC 30CF8424 */   addiu     $a0, $a0, %lo(D_0089CF30)
     /* B460 00898DE0 11000010 */  b          .L00898E28
     /* B464 00898DE4 2D100000 */   daddu     $v0, $zero, $zero
   .L00898DE8:
     /* B468 00898DE8 8A00043C */  lui        $a0, %hi(D_0089CF50)
     /* B46C 00898DEC 50CF8424 */  addiu      $a0, $a0, %lo(D_0089CF50)
-    /* B470 00898DF0 343E150C */  jal        func_0054F8D0
+    /* B470 00898DF0 343E150C */  jal        printf
     /* B474 00898DF4 00080624 */   addiu     $a2, $zero, 0x800
     /* B478 00898DF8 641A848F */  lw         $a0, 0x1A64($gp) /* Failed to symbolize address 0x0066CC54 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* B47C 00898DFC 2D280000 */  daddu      $a1, $zero, $zero

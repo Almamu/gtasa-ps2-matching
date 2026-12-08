@@ -1287,7 +1287,7 @@ glabel func_001D2210
     /* D35D4 001D3454 9401A2E7 */  swc1       $f2, 0x194($sp)
     /* D35D8 001D3458 9801A0AF */  sw         $zero, 0x198($sp)
     /* D35DC 001D345C 01000146 */  sub.s      $f0, $f0, $f1
-    /* D35E0 001D3460 E440040C */  jal        func_00110390
+    /* D35E0 001D3460 E440040C */  jal        Normalise__7CVectorFv
     /* D35E4 001D3464 9001A0E7 */   swc1      $f0, 0x190($sp)
     /* D35E8 001D3468 9001A2C7 */  lwc1       $f2, 0x190($sp)
     /* D35EC 001D346C 2041023C */  lui        $v0, (0x41200000 >> 16)

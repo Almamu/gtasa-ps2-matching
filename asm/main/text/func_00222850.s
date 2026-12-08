@@ -155,7 +155,7 @@ glabel func_00222850
     /* 122BE4 00222A64 C005A0E7 */  swc1       $f0, 0x5C0($sp)
     /* 122BE8 00222A68 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 122BEC 00222A6C C405A0E7 */  swc1       $f0, 0x5C4($sp)
-    /* 122BF0 00222A70 E440040C */  jal        func_00110390
+    /* 122BF0 00222A70 E440040C */  jal        Normalise__7CVectorFv
     /* 122BF4 00222A74 C805A0AF */   sw        $zero, 0x5C8($sp)
     /* 122BF8 00222A78 C805A0C7 */  lwc1       $f0, 0x5C8($sp)
     /* 122BFC 00222A7C A041023C */  lui        $v0, (0x41A00000 >> 16)
@@ -405,7 +405,7 @@ glabel func_00222850
     /* 122FA0 00222E20 C005A0E7 */  swc1       $f0, 0x5C0($sp)
     /* 122FA4 00222E24 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 122FA8 00222E28 C405A0E7 */  swc1       $f0, 0x5C4($sp)
-    /* 122FAC 00222E2C E440040C */  jal        func_00110390
+    /* 122FAC 00222E2C E440040C */  jal        Normalise__7CVectorFv
     /* 122FB0 00222E30 C805A0AF */   sw        $zero, 0x5C8($sp)
     /* 122FB4 00222E34 C805A0C7 */  lwc1       $f0, 0x5C8($sp)
     /* 122FB8 00222E38 8041023C */  lui        $v0, (0x41800000 >> 16)
@@ -622,7 +622,7 @@ glabel func_00222850
     /* 1232E0 00223160 C005A0E7 */  swc1       $f0, 0x5C0($sp)
     /* 1232E4 00223164 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 1232E8 00223168 C405A0E7 */  swc1       $f0, 0x5C4($sp)
-    /* 1232EC 0022316C E440040C */  jal        func_00110390
+    /* 1232EC 0022316C E440040C */  jal        Normalise__7CVectorFv
     /* 1232F0 00223170 C805A0AF */   sw        $zero, 0x5C8($sp)
     /* 1232F4 00223174 C805A0C7 */  lwc1       $f0, 0x5C8($sp)
     /* 1232F8 00223178 F041023C */  lui        $v0, (0x41F00000 >> 16)
@@ -735,7 +735,7 @@ glabel func_00222850
     /* 123498 00223318 C005A0E7 */  swc1       $f0, 0x5C0($sp)
     /* 12349C 0022331C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 1234A0 00223320 C405A0E7 */  swc1       $f0, 0x5C4($sp)
-    /* 1234A4 00223324 E440040C */  jal        func_00110390
+    /* 1234A4 00223324 E440040C */  jal        Normalise__7CVectorFv
     /* 1234A8 00223328 C805A0AF */   sw        $zero, 0x5C8($sp)
     /* 1234AC 0022332C C805A0C7 */  lwc1       $f0, 0x5C8($sp)
     /* 1234B0 00223330 F041023C */  lui        $v0, (0x41F00000 >> 16)
@@ -1345,7 +1345,7 @@ glabel func_00222850
     /* 123D74 00223BF4 C005A0E7 */  swc1       $f0, 0x5C0($sp)
     /* 123D78 00223BF8 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 123D7C 00223BFC C405A0E7 */  swc1       $f0, 0x5C4($sp)
-    /* 123D80 00223C00 E440040C */  jal        func_00110390
+    /* 123D80 00223C00 E440040C */  jal        Normalise__7CVectorFv
     /* 123D84 00223C04 C805A0AF */   sw        $zero, 0x5C8($sp)
     /* 123D88 00223C08 6500013C */  lui        $at, %hi(D_0064CB30)
     /* 123D8C 00223C0C C002A427 */  addiu      $a0, $sp, 0x2C0
@@ -1546,7 +1546,7 @@ glabel func_00222850
     /* 12407C 00223EFC C005A0E7 */  swc1       $f0, 0x5C0($sp)
     /* 124080 00223F00 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 124084 00223F04 C405A0E7 */  swc1       $f0, 0x5C4($sp)
-    /* 124088 00223F08 E440040C */  jal        func_00110390
+    /* 124088 00223F08 E440040C */  jal        Normalise__7CVectorFv
     /* 12408C 00223F0C C805A0AF */   sw        $zero, 0x5C8($sp)
     /* 124090 00223F10 C405ADC7 */  lwc1       $f13, 0x5C4($sp)
     /* 124094 00223F14 8014090C */  jal        GetATanOfXY__8CGeneralFff
@@ -1573,7 +1573,7 @@ glabel func_00222850
     /* 1240E8 00223F68 00080046 */  add.s      $f0, $f1, $f0
     /* 1240EC 00223F6C C005A4E7 */  swc1       $f4, 0x5C0($sp)
     /* 1240F0 00223F70 C405A2E7 */  swc1       $f2, 0x5C4($sp)
-    /* 1240F4 00223F74 E440040C */  jal        func_00110390
+    /* 1240F4 00223F74 E440040C */  jal        Normalise__7CVectorFv
     /* 1240F8 00223F78 C805A0E7 */   swc1      $f0, 0x5C8($sp)
     /* 1240FC 00223F7C 6500013C */  lui        $at, %hi(D_0064CB38)
     /* 124100 00223F80 3002A427 */  addiu      $a0, $sp, 0x230
@@ -1770,7 +1770,7 @@ glabel func_00222850
     /* 1243D8 00224258 C005A0E7 */  swc1       $f0, 0x5C0($sp)
     /* 1243DC 0022425C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 1243E0 00224260 C405A0E7 */  swc1       $f0, 0x5C4($sp)
-    /* 1243E4 00224264 E440040C */  jal        func_00110390
+    /* 1243E4 00224264 E440040C */  jal        Normalise__7CVectorFv
     /* 1243E8 00224268 C805A0AF */   sw        $zero, 0x5C8($sp)
     /* 1243EC 0022426C C405ADC7 */  lwc1       $f13, 0x5C4($sp)
     /* 1243F0 00224270 8014090C */  jal        GetATanOfXY__8CGeneralFff
@@ -1797,7 +1797,7 @@ glabel func_00222850
     /* 124444 002242C4 00080046 */  add.s      $f0, $f1, $f0
     /* 124448 002242C8 C005A4E7 */  swc1       $f4, 0x5C0($sp)
     /* 12444C 002242CC C405A2E7 */  swc1       $f2, 0x5C4($sp)
-    /* 124450 002242D0 E440040C */  jal        func_00110390
+    /* 124450 002242D0 E440040C */  jal        Normalise__7CVectorFv
     /* 124454 002242D4 C805A0E7 */   swc1      $f0, 0x5C8($sp)
     /* 124458 002242D8 6500013C */  lui        $at, %hi(D_0064CB40)
     /* 12445C 002242DC C001A427 */  addiu      $a0, $sp, 0x1C0
@@ -2087,7 +2087,7 @@ glabel func_00222850
     /* 12489C 0022471C 80180246 */  add.s      $f2, $f3, $f2
     /* 1248A0 00224720 00080046 */  add.s      $f0, $f1, $f0
     /* 1248A4 00224724 C005A2E7 */  swc1       $f2, 0x5C0($sp)
-    /* 1248A8 00224728 E440040C */  jal        func_00110390
+    /* 1248A8 00224728 E440040C */  jal        Normalise__7CVectorFv
     /* 1248AC 0022472C C405A0E7 */   swc1      $f0, 0x5C4($sp)
     /* 1248B0 00224730 C805A4C7 */  lwc1       $f4, 0x5C8($sp)
     /* 1248B4 00224734 7041023C */  lui        $v0, (0x41700000 >> 16)
@@ -2328,7 +2328,7 @@ glabel func_00222850
     /* 124C34 00224AB4 80180246 */  add.s      $f2, $f3, $f2
     /* 124C38 00224AB8 00080046 */  add.s      $f0, $f1, $f0
     /* 124C3C 00224ABC C005A2E7 */  swc1       $f2, 0x5C0($sp)
-    /* 124C40 00224AC0 E440040C */  jal        func_00110390
+    /* 124C40 00224AC0 E440040C */  jal        Normalise__7CVectorFv
     /* 124C44 00224AC4 C405A0E7 */   swc1      $f0, 0x5C4($sp)
     /* 124C48 00224AC8 C805A4C7 */  lwc1       $f4, 0x5C8($sp)
     /* 124C4C 00224ACC 4841023C */  lui        $v0, (0x41480000 >> 16)

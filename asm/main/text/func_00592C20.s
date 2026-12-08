@@ -30,9 +30,9 @@ glabel func_00592C20
     /* 492DE4 00592C64 2D202002 */   daddu     $a0, $s1, $zero
     /* 492DE8 00592C68 78050C0C */  jal        func_003015E0
     /* 492DEC 00592C6C 2D202002 */   daddu     $a0, $s1, $zero
-    /* 492DF0 00592C70 68050C0C */  jal        func_003015A0
+    /* 492DF0 00592C70 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 492DF4 00592C74 00000000 */   nop
-    /* 492DF8 00592C78 54050C0C */  jal        func_00301550
+    /* 492DF8 00592C78 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 492DFC 00592C7C 2D202002 */   daddu     $a0, $s1, $zero
     /* 492E00 00592C80 2D280000 */  daddu      $a1, $zero, $zero
     /* 492E04 00592C84 8000A427 */  addiu      $a0, $sp, 0x80
@@ -129,7 +129,7 @@ glabel func_00592C20
     /* 492F4C 00592DCC 0700422A */  slti       $v0, $s2, 0x7
     /* 492F50 00592DD0 EBFF4014 */  bnez       $v0, .L00592D80
     /* 492F54 00592DD4 04007326 */   addiu     $s3, $s3, 0x4
-    /* 492F58 00592DD8 70050C0C */  jal        func_003015C0
+    /* 492F58 00592DD8 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 492F5C 00592DDC 00000000 */   nop
     /* 492F60 00592DE0 2C050C0C */  jal        func_003014B0
     /* 492F64 00592DE4 2D202002 */   daddu     $a0, $s1, $zero

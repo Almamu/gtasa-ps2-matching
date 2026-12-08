@@ -42,7 +42,7 @@ glabel func_002F6B60
     /* 1F6D54 002F6BD4 2F00053C */  lui        $a1, %hi(func_002F6B50)
     /* 1F6D58 002F6BD8 0489248C */  lw         $a0, %lo(D_00818904)($at)
     /* 1F6D5C 002F6BDC 506BA524 */  addiu      $a1, $a1, %lo(func_002F6B50)
-    /* 1F6D60 002F6BE0 72E40D0C */  jal        func_003791C8
+    /* 1F6D60 002F6BE0 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F6D64 002F6BE4 BC00A627 */   addiu     $a2, $sp, 0xBC
     /* 1F6D68 002F6BE8 15000010 */  b          .L002F6C40
     /* 1F6D6C 002F6BEC 00000000 */   nop
@@ -53,7 +53,7 @@ glabel func_002F6B60
     /* 1F6D7C 002F6BFC 2F00053C */  lui        $a1, %hi(func_002F6B50)
     /* 1F6D80 002F6C00 0089248C */  lw         $a0, %lo(D_00818900)($at)
     /* 1F6D84 002F6C04 506BA524 */  addiu      $a1, $a1, %lo(func_002F6B50)
-    /* 1F6D88 002F6C08 72E40D0C */  jal        func_003791C8
+    /* 1F6D88 002F6C08 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F6D8C 002F6C0C BC00A627 */   addiu     $a2, $sp, 0xBC
     /* 1F6D90 002F6C10 0B000010 */  b          .L002F6C40
     /* 1F6D94 002F6C14 00000000 */   nop
@@ -65,7 +65,7 @@ glabel func_002F6B60
     /* 1F6DA8 002F6C28 2F00053C */  lui        $a1, %hi(func_002F6B50)
     /* 1F6DAC 002F6C2C 0000448C */  lw         $a0, 0x0($v0)
     /* 1F6DB0 002F6C30 506BA524 */  addiu      $a1, $a1, %lo(func_002F6B50)
-    /* 1F6DB4 002F6C34 72E40D0C */  jal        func_003791C8
+    /* 1F6DB4 002F6C34 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F6DB8 002F6C38 BC00A627 */   addiu     $a2, $sp, 0xBC
     /* 1F6DBC 002F6C3C 00000000 */  nop
   .L002F6C40:

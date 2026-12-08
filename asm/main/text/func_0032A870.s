@@ -878,7 +878,7 @@ glabel func_0032A870
     /* 22B6C4 0032B544 5402A0E7 */  swc1       $f0, 0x254($sp)
     /* 22B6C8 0032B548 5002A427 */  addiu      $a0, $sp, 0x250
     /* 22B6CC 0032B54C 5802B4E7 */  swc1       $f20, 0x258($sp)
-    /* 22B6D0 0032B550 E440040C */  jal        func_00110390
+    /* 22B6D0 0032B550 E440040C */  jal        Normalise__7CVectorFv
     /* 22B6D4 0032B554 5002A0AF */   sw        $zero, 0x250($sp)
     /* 22B6D8 0032B558 800680C6 */  lwc1       $f0, 0x680($s4)
     /* 22B6DC 0032B55C E000A427 */  addiu      $a0, $sp, 0xE0

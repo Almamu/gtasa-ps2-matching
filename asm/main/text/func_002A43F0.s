@@ -49,7 +49,7 @@ glabel func_002A43F0
     /* 1A4600 002A4480 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 1A4604 002A4484 09F84000 */  jalr       $v0
     /* 1A4608 002A4488 02000524 */   addiu     $a1, $zero, 0x2
-    /* 1A460C 002A448C D00E838F */  lw         $v1, %gp_rel(D_0066C0C0)($gp)
+    /* 1A460C 002A448C D00E838F */  lw         $v1, %gp_rel(gpCloudTex)($gp)
     /* 1A4610 002A4490 8200013C */  lui        $at, %hi(D_008250D0)
     /* 1A4614 002A4494 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 1A4618 002A4498 0000658C */  lw         $a1, 0x0($v1)

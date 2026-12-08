@@ -393,7 +393,7 @@ glabel func_00504520
   jlabel .L00504AB8
     /* 404C38 00504AB8 F4DD070C */  jal        func_001F77D0
     /* 404C3C 00504ABC 01000524 */   addiu     $a1, $zero, 0x1
-    /* 404C40 00504AC0 440A828F */  lw         $v0, %gp_rel(D_0066BC34)($gp)
+    /* 404C40 00504AC0 440A828F */  lw         $v0, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 404C44 00504AC4 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 404C48 00504AC8 2D200002 */  daddu      $a0, $s0, $zero
     /* 404C4C 00504ACC 01000524 */  addiu      $a1, $zero, 0x1

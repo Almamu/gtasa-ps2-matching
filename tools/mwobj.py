@@ -48,6 +48,27 @@ class Object:
         self.path.write_bytes(self.data)
 
 
+def section_suffix(sym: str) -> str:
+    """a symbol as part of a section name: anonymous constants' @NNNN aren't valid in a linker script"""
+    return sym.replace("@", "anon_")
+
+
+def data_symbols(path: Path) -> dict[str, tuple[int, str, bytes, int]]:
+    """local and global variables and constants: name -> (binding, section name, bytes (empty for .bss), size)"""
+    obj = Object(path)
+    out = {}
+    for _, name, info, shndx, off in obj.symbols():
+        if info & 0xF != STT_OBJECT or not 0 < shndx < obj.shnum:
+            continue
+        sh = obj.sections[shndx]
+        if not sh[2] & SHF_ALLOC or sh[2] & SHF_EXECINSTR:
+            continue
+        value, size = struct.unpack_from("<II", obj.data, off + 4)
+        body = b"" if sh[1] == SHT_NOBITS else bytes(obj.data[sh[4] + value:sh[4] + value + size])
+        out[name] = (info >> 4, obj.section_name(shndx), body, size)
+    return out
+
+
 def split_sections(path: Path) -> dict[str, str]:
     """Rename every function's and variable's section after it; returns symbol -> section name. Idempotent."""
     obj = Object(path)
@@ -62,10 +83,10 @@ def split_sections(path: Path) -> dict[str, str]:
         base = obj.section_name(shndx)
         if not sh[2] & SHF_ALLOC:
             continue
-        if base.endswith("." + sym):
+        if base.endswith("." + section_suffix(sym)):
             result[sym] = base
             continue
-        new = f"{base}.{sym}"
+        new = f"{base}.{section_suffix(sym)}"
         sh[0] = len(names)
         names += new.encode() + b"\0"
         result[sym] = new

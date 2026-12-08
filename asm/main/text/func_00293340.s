@@ -83,7 +83,7 @@ glabel func_00293340
     /* 1935CC 0029344C 1E7920A0 */  sb         $zero, %lo(D_007B791E)($at)
     /* 1935D0 00293450 2D200000 */  daddu      $a0, $zero, $zero
     /* 1935D4 00293454 7B00013C */  lui        $at, %hi(D_007B7916)
-    /* 1935D8 00293458 440A80AF */  sw         $zero, %gp_rel(D_0066BC34)($gp)
+    /* 1935D8 00293458 440A80AF */  sw         $zero, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 1935DC 0029345C 167922A4 */  sh         $v0, %lo(D_007B7916)($at)
     /* 1935E0 00293460 30C2A524 */  addiu      $a1, $a1, %lo(D_007BC230)
     /* 1935E4 00293464 7B00013C */  lui        $at, %hi(D_007B7918)

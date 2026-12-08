@@ -41,7 +41,7 @@ glabel func_004EE3F0
     /* 3EE5D8 004EE458 140040C6 */  lwc1       $f0, 0x14($s2)
     /* 3EE5DC 004EE45C 01080046 */  sub.s      $f0, $f1, $f0
     /* 3EE5E0 004EE460 000040E4 */  swc1       $f0, 0x0($v0)
-    /* 3EE5E4 004EE464 E440040C */  jal        func_00110390
+    /* 3EE5E4 004EE464 E440040C */  jal        Normalise__7CVectorFv
     /* 3EE5E8 004EE468 000040AC */   sw        $zero, 0x0($v0)
     /* 3EE5EC 004EE46C D240150C */  jal        func_00550348
     /* 3EE5F0 004EE470 00000000 */   nop

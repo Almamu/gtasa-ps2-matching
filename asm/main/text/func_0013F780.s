@@ -163,7 +163,7 @@ glabel func_0013F780
     /* 3FB44 0013F9C4 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 3FB48 0013F9C8 09F84000 */  jalr       $v0
     /* 3FB4C 0013F9CC 08000524 */   addiu     $a1, $zero, 0x8
-    /* 3FB50 0013F9D0 B801838F */  lw         $v1, %gp_rel(D_0066B3A8)($gp)
+    /* 3FB50 0013F9D0 B801838F */  lw         $v1, %gp_rel(gpCrossHairTexFlight)($gp)
     /* 3FB54 0013F9D4 8200013C */  lui        $at, %hi(D_008250D0)
     /* 3FB58 0013F9D8 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 3FB5C 0013F9DC 0000658C */  lw         $a1, 0x0($v1)
@@ -1376,7 +1376,7 @@ glabel func_0013F780
     /* 40DE0 00140C60 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 40DE4 00140C64 09F84000 */  jalr       $v0
     /* 40DE8 00140C68 08000524 */   addiu     $a1, $zero, 0x8
-    /* 40DEC 00140C6C B001838F */  lw         $v1, %gp_rel(D_0066B3A0)($gp)
+    /* 40DEC 00140C6C B001838F */  lw         $v1, %gp_rel(gpCrossHairTex)($gp)
     /* 40DF0 00140C70 8200013C */  lui        $at, %hi(D_008250D0)
     /* 40DF4 00140C74 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 40DF8 00140C78 0000658C */  lw         $a1, 0x0($v1)

@@ -337,7 +337,7 @@ glabel func_001B6C20
     /* B7254 001B70D4 01080046 */  sub.s      $f0, $f1, $f0
     /* B7258 001B70D8 E800A4E7 */  swc1       $f4, 0xE8($sp)
     /* B725C 001B70DC E400A2E7 */  swc1       $f2, 0xE4($sp)
-    /* B7260 001B70E0 E440040C */  jal        func_00110390
+    /* B7260 001B70E0 E440040C */  jal        Normalise__7CVectorFv
     /* B7264 001B70E4 E000A0E7 */   swc1      $f0, 0xE0($sp)
     /* B7268 001B70E8 1400248E */  lw         $a0, 0x14($s1)
     /* B726C 001B70EC 0A008010 */  beqz       $a0, .L001B7118
@@ -1050,7 +1050,7 @@ glabel func_001B6C20
     /* B7C84 001B7B04 01080046 */  sub.s      $f0, $f1, $f0
     /* B7C88 001B7B08 B800A4E7 */  swc1       $f4, 0xB8($sp)
     /* B7C8C 001B7B0C B400A2E7 */  swc1       $f2, 0xB4($sp)
-    /* B7C90 001B7B10 E440040C */  jal        func_00110390
+    /* B7C90 001B7B10 E440040C */  jal        Normalise__7CVectorFv
     /* B7C94 001B7B14 B000A0E7 */   swc1      $f0, 0xB0($sp)
     /* B7C98 001B7B18 1400248E */  lw         $a0, 0x14($s1)
     /* B7C9C 001B7B1C 0A008010 */  beqz       $a0, .L001B7B48
@@ -5513,7 +5513,7 @@ glabel func_001B6C20
     /* BBA40 001BB8C0 000082E4 */  swc1       $f2, 0x0($a0)
     /* BBA44 001BB8C4 040081E4 */  swc1       $f1, 0x4($a0)
     /* BBA48 001BB8C8 080080E4 */  swc1       $f0, 0x8($a0)
-    /* BBA4C 001BB8CC E440040C */  jal        func_00110390
+    /* BBA4C 001BB8CC E440040C */  jal        Normalise__7CVectorFv
     /* BBA50 001BB8D0 0805A0AF */   sw        $zero, 0x508($sp)
     /* BBA54 001BB8D4 1400038E */  lw         $v1, 0x14($s0)
     /* BBA58 001BB8D8 09006010 */  beqz       $v1, .L001BB900
@@ -5539,7 +5539,7 @@ glabel func_001B6C20
     /* BBAA4 001BB924 00000000 */  nop
   .L001BB928:
     /* BBAA8 001BB928 F004A427 */  addiu      $a0, $sp, 0x4F0
-    /* BBAAC 001BB92C E440040C */  jal        func_00110390
+    /* BBAAC 001BB92C E440040C */  jal        Normalise__7CVectorFv
     /* BBAB0 001BB930 F804A0AF */   sw        $zero, 0x4F8($sp)
     /* BBAB4 001BB934 988F090C */  jal        func_00263E60
     /* BBAB8 001BB938 FFFF0424 */   addiu     $a0, $zero, -0x1

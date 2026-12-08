@@ -25,7 +25,7 @@ glabel func_002B0890
   .L002B08C0:
     /* 1B0A40 002B08C0 05000012 */  beqz       $s0, .L002B08D8
     /* 1B0A44 002B08C4 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1B0A48 002B08C8 DC160D0C */  jal        func_00345B70
+    /* 1B0A48 002B08C8 DC160D0C */  jal        RwTextureRead
     /* 1B0A4C 002B08CC 2D280000 */   daddu     $a1, $zero, $zero
     /* 1B0A50 002B08D0 000022AE */  sw         $v0, 0x0($s1)
     /* 1B0A54 002B08D4 00000000 */  nop

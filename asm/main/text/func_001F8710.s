@@ -26,7 +26,7 @@ glabel func_001F8710
     /* F88C0 001F8740 8000222A */  slti       $v0, $s1, 0x80
     /* F88C4 001F8744 FAFF4014 */  bnez       $v0, .L001F8730
     /* F88C8 001F8748 04001026 */   addiu     $s0, $s0, 0x4
-    /* F88CC 001F874C D4030C0C */  jal        func_00300F50
+    /* F88CC 001F874C D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* F88D0 001F8750 78A08427 */   addiu     $a0, $gp, %gp_rel(D_00665268)
     /* F88D4 001F8754 2D204000 */  daddu      $a0, $v0, $zero
     /* F88D8 001F8758 FFFF0324 */  addiu      $v1, $zero, -0x1

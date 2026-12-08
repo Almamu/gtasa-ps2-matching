@@ -23,13 +23,13 @@ glabel func_008996B0
     /* BD58 008996D8 0444150C */  jal        func_00551010
     /* BD5C 008996DC 2D300002 */   daddu     $a2, $s0, $zero
     /* BD60 008996E0 2D200002 */  daddu      $a0, $s0, $zero
-    /* BD64 008996E4 DC160D0C */  jal        func_00345B70
+    /* BD64 008996E4 DC160D0C */  jal        RwTextureRead
     /* BD68 008996E8 4000A527 */   addiu     $a1, $sp, 0x40
     /* BD6C 008996EC 0C0022AE */  sw         $v0, 0xC($s1)
     /* BD70 008996F0 0C00228E */  lw         $v0, 0xC($s1)
     /* BD74 008996F4 04004014 */  bnez       $v0, .L00899708
     /* BD78 008996F8 2D200002 */   daddu     $a0, $s0, $zero
-    /* BD7C 008996FC DC160D0C */  jal        func_00345B70
+    /* BD7C 008996FC DC160D0C */  jal        RwTextureRead
     /* BD80 00899700 2D280000 */   daddu     $a1, $zero, $zero
     /* BD84 00899704 0C0022AE */  sw         $v0, 0xC($s1)
   .L00899708:
@@ -44,13 +44,13 @@ glabel func_008996B0
     /* BDA8 00899728 0444150C */  jal        func_00551010
     /* BDAC 0089972C 20000626 */   addiu     $a2, $s0, 0x20
     /* BDB0 00899730 20000426 */  addiu      $a0, $s0, 0x20
-    /* BDB4 00899734 DC160D0C */  jal        func_00345B70
+    /* BDB4 00899734 DC160D0C */  jal        RwTextureRead
     /* BDB8 00899738 4000A527 */   addiu     $a1, $sp, 0x40
     /* BDBC 0089973C 100022AE */  sw         $v0, 0x10($s1)
     /* BDC0 00899740 1000228E */  lw         $v0, 0x10($s1)
     /* BDC4 00899744 04004014 */  bnez       $v0, .L00899758
     /* BDC8 00899748 20000426 */   addiu     $a0, $s0, 0x20
-    /* BDCC 0089974C DC160D0C */  jal        func_00345B70
+    /* BDCC 0089974C DC160D0C */  jal        RwTextureRead
     /* BDD0 00899750 2D280000 */   daddu     $a1, $zero, $zero
     /* BDD4 00899754 100022AE */  sw         $v0, 0x10($s1)
   .L00899758:
@@ -63,13 +63,13 @@ glabel func_008996B0
     /* BDF0 00899770 0444150C */  jal        func_00551010
     /* BDF4 00899774 40000626 */   addiu     $a2, $s0, 0x40
     /* BDF8 00899778 40000426 */  addiu      $a0, $s0, 0x40
-    /* BDFC 0089977C DC160D0C */  jal        func_00345B70
+    /* BDFC 0089977C DC160D0C */  jal        RwTextureRead
     /* BE00 00899780 4000A527 */   addiu     $a1, $sp, 0x40
     /* BE04 00899784 140022AE */  sw         $v0, 0x14($s1)
     /* BE08 00899788 1400228E */  lw         $v0, 0x14($s1)
     /* BE0C 0089978C 04004014 */  bnez       $v0, .L008997A0
     /* BE10 00899790 40000426 */   addiu     $a0, $s0, 0x40
-    /* BE14 00899794 DC160D0C */  jal        func_00345B70
+    /* BE14 00899794 DC160D0C */  jal        RwTextureRead
     /* BE18 00899798 2D280000 */   daddu     $a1, $zero, $zero
     /* BE1C 0089979C 140022AE */  sw         $v0, 0x14($s1)
   .L008997A0:
@@ -82,13 +82,13 @@ glabel func_008996B0
     /* BE38 008997B8 0444150C */  jal        func_00551010
     /* BE3C 008997BC 60000626 */   addiu     $a2, $s0, 0x60
     /* BE40 008997C0 60000426 */  addiu      $a0, $s0, 0x60
-    /* BE44 008997C4 DC160D0C */  jal        func_00345B70
+    /* BE44 008997C4 DC160D0C */  jal        RwTextureRead
     /* BE48 008997C8 4000A527 */   addiu     $a1, $sp, 0x40
     /* BE4C 008997CC 180022AE */  sw         $v0, 0x18($s1)
     /* BE50 008997D0 1800228E */  lw         $v0, 0x18($s1)
     /* BE54 008997D4 04004014 */  bnez       $v0, .L008997E8
     /* BE58 008997D8 60000426 */   addiu     $a0, $s0, 0x60
-    /* BE5C 008997DC DC160D0C */  jal        func_00345B70
+    /* BE5C 008997DC DC160D0C */  jal        RwTextureRead
     /* BE60 008997E0 2D280000 */   daddu     $a1, $zero, $zero
     /* BE64 008997E4 180022AE */  sw         $v0, 0x18($s1)
   .L008997E8:

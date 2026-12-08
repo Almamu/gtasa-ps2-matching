@@ -219,7 +219,7 @@ glabel func_001EC600
     /* ECAA4 001EC924 0000C1C4 */  lwc1       $f1, 0x0($a2)
     /* ECAA8 001EC928 0000E0C4 */  lwc1       $f0, 0x0($a3)
     /* ECAAC 001EC92C 01080046 */  sub.s      $f0, $f1, $f0
-    /* ECAB0 001EC930 E440040C */  jal        func_00110390
+    /* ECAB0 001EC930 E440040C */  jal        Normalise__7CVectorFv
     /* ECAB4 001EC934 000020E6 */   swc1      $f0, 0x0($s1)
     /* ECAB8 001EC938 16006392 */  lbu        $v1, 0x16($s3)
     /* ECABC 001EC93C 04006004 */  bltz       $v1, .L001EC950

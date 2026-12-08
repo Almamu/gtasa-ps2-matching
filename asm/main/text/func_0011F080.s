@@ -64,7 +64,7 @@ glabel func_0011F080
     /* 1F2C8 0011F148 34B00046 */  c.lt.s     $f22, $f0
     /* 1F2CC 0011F14C 34000045 */  bc1f       .L0011F220
     /* 1F2D0 0011F150 8000A427 */   addiu     $a0, $sp, 0x80
-    /* 1F2D4 0011F154 E440040C */  jal        func_00110390
+    /* 1F2D4 0011F154 E440040C */  jal        Normalise__7CVectorFv
     /* 1F2D8 0011F158 00000000 */   nop
     /* 1F2DC 0011F15C 8800A2C7 */  lwc1       $f2, 0x88($sp)
     /* 1F2E0 0011F160 01000224 */  addiu      $v0, $zero, 0x1

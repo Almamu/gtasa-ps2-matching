@@ -41,7 +41,7 @@ glabel func_0042DAA0
     /* 32DC88 0042DB08 01004230 */  andi       $v0, $v0, 0x1
     /* 32DC8C 0042DB0C 09004014 */  bnez       $v0, .L0042DB34
     /* 32DC90 0042DB10 6200043C */   lui       $a0, %hi(D_00625510)
-    /* 32DC94 0042DB14 343E150C */  jal        func_0054F8D0
+    /* 32DC94 0042DB14 343E150C */  jal        printf
     /* 32DC98 0042DB18 10558424 */   addiu     $a0, $a0, %lo(D_00625510)
     /* 32DC9C 0042DB1C 2D202002 */  daddu      $a0, $s1, $zero
     /* 32DCA0 0042DB20 2D300002 */  daddu      $a2, $s0, $zero

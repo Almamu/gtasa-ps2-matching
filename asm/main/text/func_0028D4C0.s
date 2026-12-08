@@ -25,7 +25,7 @@ glabel func_0028D4C0
   .L0028D4F0:
     /* 18D670 0028D4F0 5C0022AE */  sw         $v0, 0x5C($s1)
     /* 18D674 0028D4F4 2D280002 */  daddu      $a1, $s0, $zero
-    /* 18D678 0028D4F8 342B0A0C */  jal        func_0028ACD0
+    /* 18D678 0028D4F8 342B0A0C */  jal        SetClump__15CClumpModelInfoFP7RpClump
     /* 18D67C 0028D4FC 2D202002 */   daddu     $a0, $s1, $zero
     /* 18D680 0028D500 EC370A0C */  jal        func_0028DFB0
     /* 18D684 0028D504 2D202002 */   daddu     $a0, $s1, $zero

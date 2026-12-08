@@ -219,7 +219,7 @@ glabel func_004B9560
     /* 3B99E8 004B9868 E000A2AF */  sw         $v0, 0xE0($sp)
     /* 3B99EC 004B986C 00000000 */  nop
   .L004B9870:
-    /* 3B99F0 004B9870 E440040C */  jal        func_00110390
+    /* 3B99F0 004B9870 E440040C */  jal        Normalise__7CVectorFv
     /* 3B99F4 004B9874 E000A427 */   addiu     $a0, $sp, 0xE0
     /* 3B99F8 004B9878 E000ACC7 */  lwc1       $f12, 0xE0($sp)
     /* 3B99FC 004B987C 0AED140C */  jal        func_0053B428
@@ -282,7 +282,7 @@ glabel func_004B9560
     /* 3B9AD8 004B9958 000082E4 */  swc1       $f2, 0x0($a0)
     /* 3B9ADC 004B995C 040081E4 */  swc1       $f1, 0x4($a0)
     /* 3B9AE0 004B9960 080080E4 */  swc1       $f0, 0x8($a0)
-    /* 3B9AE4 004B9964 E440040C */  jal        func_00110390
+    /* 3B9AE4 004B9964 E440040C */  jal        Normalise__7CVectorFv
     /* 3B9AE8 004B9968 B800A0AF */   sw        $zero, 0xB8($sp)
     /* 3B9AEC 004B996C B800A0C7 */  lwc1       $f0, 0xB8($sp)
     /* 3B9AF0 004B9970 0041023C */  lui        $v0, (0x41000000 >> 16)

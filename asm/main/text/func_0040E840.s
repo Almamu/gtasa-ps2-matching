@@ -71,7 +71,7 @@ glabel func_0040E840
     /* 30EA90 0040E910 040000C6 */  lwc1       $f0, 0x4($s0)
     /* 30EA94 0040E914 01080046 */  sub.s      $f0, $f1, $f0
     /* 30EA98 0040E918 9800A0AF */  sw         $zero, 0x98($sp)
-    /* 30EA9C 0040E91C E440040C */  jal        func_00110390
+    /* 30EA9C 0040E91C E440040C */  jal        Normalise__7CVectorFv
     /* 30EAA0 0040E920 9400A0E7 */   swc1      $f0, 0x94($sp)
     /* 30EAA4 0040E924 1400428E */  lw         $v0, 0x14($s2)
     /* 30EAA8 0040E928 03004010 */  beqz       $v0, .L0040E938

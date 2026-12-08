@@ -94,7 +94,7 @@ glabel func_002F6D40
     /* 1F6FF4 002F6E74 3001A1E7 */  swc1       $f1, 0x130($sp)
     /* 1F6FF8 002F6E78 0000A0E6 */  swc1       $f0, 0x0($s5)
     /* 1F6FFC 002F6E7C 0801A0C7 */  lwc1       $f0, 0x108($sp)
-    /* 1F7000 002F6E80 E440040C */  jal        func_00110390
+    /* 1F7000 002F6E80 E440040C */  jal        Normalise__7CVectorFv
     /* 1F7004 002F6E84 000060E6 */   swc1      $f0, 0x0($s3)
     /* 1F7008 002F6E88 F000A427 */  addiu      $a0, $sp, 0xF0
     /* 1F700C 002F6E8C 70002526 */  addiu      $a1, $s1, 0x70
@@ -108,7 +108,7 @@ glabel func_002F6D40
     /* 1F702C 002F6EAC 2001A1E7 */  swc1       $f1, 0x120($sp)
     /* 1F7030 002F6EB0 000080E6 */  swc1       $f0, 0x0($s4)
     /* 1F7034 002F6EB4 F800A0C7 */  lwc1       $f0, 0xF8($sp)
-    /* 1F7038 002F6EB8 E440040C */  jal        func_00110390
+    /* 1F7038 002F6EB8 E440040C */  jal        Normalise__7CVectorFv
     /* 1F703C 002F6EBC 000040E6 */   swc1      $f0, 0x0($s2)
     /* 1F7040 002F6EC0 3001A1C7 */  lwc1       $f1, 0x130($sp)
     /* 1F7044 002F6EC4 2001A0C7 */  lwc1       $f0, 0x120($sp)
@@ -236,7 +236,7 @@ glabel func_002F6D40
     /* 1F7218 002F7098 060062A0 */  sb         $v0, 0x6($v1)
     /* 1F721C 002F709C 53002292 */  lbu        $v0, 0x53($s1)
     /* 1F7220 002F70A0 070062A0 */  sb         $v0, 0x7($v1)
-    /* 1F7224 002F70A4 6446040C */  jal        func_00111990
+    /* 1F7224 002F70A4 6446040C */  jal        SetBrightMarkerColours__Ff
     /* 1F7228 002F70A8 68002CC6 */   lwc1      $f12, 0x68($s1)
     /* 1F722C 002F70AC 0000028E */  lw         $v0, 0x0($s0)
     /* 1F7230 002F70B0 08000424 */  addiu      $a0, $zero, 0x8

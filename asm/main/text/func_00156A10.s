@@ -50,7 +50,7 @@ glabel func_00156A10
     /* 56C20 00156AA0 25104300 */  or         $v0, $v0, $v1
     /* 56C24 00156AA4 320402A2 */  sb         $v0, 0x432($s0)
     /* 56C28 00156AA8 1800048E */  lw         $a0, 0x18($s0)
-    /* 56C2C 00156AAC 72E40D0C */  jal        func_003791C8
+    /* 56C2C 00156AAC 72E40D0C */  jal        RpClumpForAllAtomics
     /* 56C30 00156AB0 02000624 */   addiu     $a2, $zero, 0x2
     /* 56C34 00156AB4 08001324 */  addiu      $s3, $zero, 0x8
     /* 56C38 00156AB8 20001126 */  addiu      $s1, $s0, 0x20

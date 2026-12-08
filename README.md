@@ -94,8 +94,12 @@ rebuilds the executable to confirm them. Each file is tried at `-O4,p` and `-O4`
 Metrowerks' C++ extensions (the PC headers' anonymous structs) get `-pragma "cpp_extensions on"`, which changes
 some code (`CBox::Recalc` only matches without it), so it's only used where needed.
 
-Not matched yet: functions that use the file's anonymous constants (float pools, string literals: their sections
-aren't placed), inline copies, and functions under 4 instructions.
+The file's anonymous constants (floats, string literals: Metrowerks' `@NNNN`) and static variables that matched
+functions use are placed by address too, in the unit's `constants` (their names are the object's own, so the
+address is recorded): only when their bytes are the original's and they fill the asm file they replace exactly
+(up to the next file's alignment). The unit's object also gets the asm's name for each (`D_XXXXXXXX`), which
+code still in asm refers to. Not matched yet: functions that call static functions, inline copies, and functions
+under 4 instructions.
 
 The headers the PC sources need that the PS2 SDK doesn't provide, or provides only for gcc, are in `include/`:
 RenderWare 3.6's public API (`rwcore.h`, `rwplcore.h`, `rpworld.h`, the animation and skin plugins, written from

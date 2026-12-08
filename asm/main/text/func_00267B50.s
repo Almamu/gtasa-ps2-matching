@@ -39,7 +39,7 @@ glabel func_00267B50
     /* 167D30 00267BB0 50ADA524 */  addiu      $a1, $a1, %lo(D_005FAD50)
     /* 167D34 00267BB4 0444150C */  jal        func_00551010
     /* 167D38 00267BB8 2D300002 */   daddu     $a2, $s0, $zero
-    /* 167D3C 00267BBC D4030C0C */  jal        func_00300F50
+    /* 167D3C 00267BBC D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 167D40 00267BC0 2000A427 */   addiu     $a0, $sp, 0x20
     /* 167D44 00267BC4 7000033C */  lui        $v1, %hi(D_00701C40)
     /* 167D48 00267BC8 80201000 */  sll        $a0, $s0, 2

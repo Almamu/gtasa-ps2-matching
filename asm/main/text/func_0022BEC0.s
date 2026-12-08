@@ -168,9 +168,9 @@ glabel func_0022BEC0
     /* 12C28C 0022C10C 080060E4 */  swc1       $f0, 0x8($v1)
     /* 12C290 0022C110 00000000 */  nop
     /* 12C294 0022C114 00000000 */  nop
-    /* 12C298 0022C118 E440040C */  jal        func_00110390
+    /* 12C298 0022C118 E440040C */  jal        Normalise__7CVectorFv
     /* 12C29C 0022C11C 00000000 */   nop
-    /* 12C2A0 0022C120 E440040C */  jal        func_00110390
+    /* 12C2A0 0022C120 E440040C */  jal        Normalise__7CVectorFv
     /* 12C2A4 0022C124 1801A427 */   addiu     $a0, $sp, 0x118
     /* 12C2A8 0022C128 00009144 */  mtc1       $s1, $f0
     /* 12C2AC 0022C12C 803F023C */  lui        $v0, (0x3F800000 >> 16)

@@ -323,9 +323,9 @@ glabel func_001C65A0
     /* C6BD8 001C6A58 00001646 */  add.s      $f0, $f0, $f22
     /* C6BDC 001C6A5C 000040E4 */  swc1       $f0, 0x0($v0)
     /* C6BE0 001C6A60 7000A0AF */  sw         $zero, 0x70($sp)
-    /* C6BE4 001C6A64 E440040C */  jal        func_00110390
+    /* C6BE4 001C6A64 E440040C */  jal        Normalise__7CVectorFv
     /* C6BE8 001C6A68 8000A0AF */   sw        $zero, 0x80($sp)
-    /* C6BEC 001C6A6C E440040C */  jal        func_00110390
+    /* C6BEC 001C6A6C E440040C */  jal        Normalise__7CVectorFv
     /* C6BF0 001C6A70 6800A427 */   addiu     $a0, $sp, 0x68
     /* C6BF4 001C6A74 AE030586 */  lh         $a1, 0x3AE($s0)
     /* C6BF8 001C6A78 003E033C */  lui        $v1, (0x3E000000 >> 16)

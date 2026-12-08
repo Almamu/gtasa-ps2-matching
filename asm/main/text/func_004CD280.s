@@ -85,7 +85,7 @@ glabel func_004CD280
     /* 3CD514 004CD394 00000000 */   nop
     /* 3CD518 004CD398 4000048E */  lw         $a0, 0x40($s0)
     /* 3CD51C 004CD39C 6200053C */  lui        $a1, %hi(D_00626370)
-    /* 3CD520 004CD3A0 002D0A0C */  jal        func_0028B400
+    /* 3CD520 004CD3A0 002D0A0C */  jal        GetFrameFromName__15CClumpModelInfoFP7RpClumpPCc
     /* 3CD524 004CD3A4 7063A524 */   addiu     $a1, $a1, %lo(D_00626370)
     /* 3CD528 004CD3A8 4CFE0C0C */  jal        func_0033F930
     /* 3CD52C 004CD3AC 2D204000 */   daddu     $a0, $v0, $zero
@@ -102,7 +102,7 @@ glabel func_004CD280
     /* 3CD554 004CD3D4 00000000 */   nop
     /* 3CD558 004CD3D8 4000048E */  lw         $a0, 0x40($s0)
     /* 3CD55C 004CD3DC 6200053C */  lui        $a1, %hi(D_00626380)
-    /* 3CD560 004CD3E0 002D0A0C */  jal        func_0028B400
+    /* 3CD560 004CD3E0 002D0A0C */  jal        GetFrameFromName__15CClumpModelInfoFP7RpClumpPCc
     /* 3CD564 004CD3E4 8063A524 */   addiu     $a1, $a1, %lo(D_00626380)
     /* 3CD568 004CD3E8 4CFE0C0C */  jal        func_0033F930
     /* 3CD56C 004CD3EC 2D204000 */   daddu     $a0, $v0, $zero

@@ -82,7 +82,7 @@ glabel func_004E9900
     /* 3E9B84 004E9A04 06300046 */  mov.s      $f0, $f6
     /* 3E9B88 004E9A08 00180046 */  add.s      $f0, $f3, $f0
     /* 3E9B8C 004E9A0C E800A2E7 */  swc1       $f2, 0xE8($sp)
-    /* 3E9B90 004E9A10 E440040C */  jal        func_00110390
+    /* 3E9B90 004E9A10 E440040C */  jal        Normalise__7CVectorFv
     /* 3E9B94 004E9A14 E000A0E7 */   swc1      $f0, 0xE0($sp)
     /* 3E9B98 004E9A18 0000598E */  lw         $t9, 0x0($s2)
     /* 3E9B9C 004E9A1C 1800398F */  lw         $t9, 0x18($t9)

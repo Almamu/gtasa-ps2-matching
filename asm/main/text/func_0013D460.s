@@ -149,7 +149,7 @@ glabel func_0013D460
     /* 3D7E8 0013D668 01080046 */  sub.s      $f0, $f1, $f0
     /* 3D7EC 0013D66C E800A4E7 */  swc1       $f4, 0xE8($sp)
     /* 3D7F0 0013D670 E400A2E7 */  swc1       $f2, 0xE4($sp)
-    /* 3D7F4 0013D674 E440040C */  jal        func_00110390
+    /* 3D7F4 0013D674 E440040C */  jal        Normalise__7CVectorFv
     /* 3D7F8 0013D678 E000A0E7 */   swc1      $f0, 0xE0($sp)
     /* 3D7FC 0013D67C E000A6C7 */  lwc1       $f6, 0xE0($sp)
     /* 3D800 0013D680 9000A5C7 */  lwc1       $f5, 0x90($sp)

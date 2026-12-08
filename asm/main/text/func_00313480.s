@@ -446,7 +446,7 @@ glabel func_00313480
     /* 213C8C 00313B0C 0F004228 */  slti       $v0, $v0, 0xF
     /* 213C90 00313B10 F1FF4014 */  bnez       $v0, .L00313AD8
     /* 213C94 00313B14 28C68427 */   addiu     $a0, $gp, %gp_rel(D_00667818)
-    /* 213C98 00313B18 D4030C0C */  jal        func_00300F50
+    /* 213C98 00313B18 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 213C9C 00313B1C 00000000 */   nop
     /* 213CA0 00313B20 640F838F */  lw         $v1, %gp_rel(D_0066C154)($gp)
     /* 213CA4 00313B24 2D884000 */  daddu      $s1, $v0, $zero
@@ -459,9 +459,9 @@ glabel func_00313480
     /* 213CC0 00313B40 01000010 */  b          .L00313B48
     /* 213CC4 00313B44 00000000 */   nop
   .L00313B48:
-    /* 213CC8 00313B48 68050C0C */  jal        func_003015A0
+    /* 213CC8 00313B48 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 213CCC 00313B4C 00000000 */   nop
-    /* 213CD0 00313B50 54050C0C */  jal        func_00301550
+    /* 213CD0 00313B50 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 213CD4 00313B54 2D202002 */   daddu     $a0, $s1, $zero
     /* 213CD8 00313B58 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 213CDC 00313B5C 7000023C */  lui        $v0, %hi(D_006FCCE0)
@@ -472,7 +472,7 @@ glabel func_00313480
     /* 213CF0 00313B70 80180300 */  sll        $v1, $v1, 2
     /* 213CF4 00313B74 24C20A0C */  jal        func_002B0890
     /* 213CF8 00313B78 21204300 */   addu      $a0, $v0, $v1
-    /* 213CFC 00313B7C 70050C0C */  jal        func_003015C0
+    /* 213CFC 00313B7C 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 213D00 00313B80 00000000 */   nop
     /* 213D04 00313B84 F2060010 */  b          .L00315750
     /* 213D08 00313B88 2D100000 */   daddu     $v0, $zero, $zero
@@ -492,7 +492,7 @@ glabel func_00313480
     /* 213D3C 00313BBC B000A427 */  addiu      $a0, $sp, 0xB0
     /* 213D40 00313BC0 E644150C */  jal        strcat
     /* 213D44 00313BC4 30C68527 */   addiu     $a1, $gp, %gp_rel(D_00667820)
-    /* 213D48 00313BC8 D4030C0C */  jal        func_00300F50
+    /* 213D48 00313BC8 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 213D4C 00313BCC 38C68427 */   addiu     $a0, $gp, %gp_rel(D_00667828)
     /* 213D50 00313BD0 2D884000 */  daddu      $s1, $v0, $zero
     /* 213D54 00313BD4 FFFF0224 */  addiu      $v0, $zero, -0x1

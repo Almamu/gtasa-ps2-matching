@@ -436,7 +436,7 @@ glabel func_00169940
     /* 6A0CC 00169F4C 000062DC */  ld         $v0, 0x0($v1)
     /* 6A0D0 00169F50 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 6A0D4 00169F54 000082FC */  sd         $v0, 0x0($a0)
-    /* 6A0D8 00169F58 E440040C */  jal        func_00110390
+    /* 6A0D8 00169F58 E440040C */  jal        Normalise__7CVectorFv
     /* 6A0DC 00169F5C 080080E4 */   swc1      $f0, 0x8($a0)
     /* 6A0E0 00169F60 8001A227 */  addiu      $v0, $sp, 0x180
     /* 6A0E4 00169F64 000042C4 */  lwc1       $f2, 0x0($v0)

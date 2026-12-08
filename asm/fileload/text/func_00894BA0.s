@@ -20,7 +20,7 @@ glabel func_00894BA0
     /* 723C 00894BBC 00000000 */   nop
     /* 7240 00894BC0 9C05040C */  jal        func_00101670
     /* 7244 00894BC4 0F000424 */   addiu     $a0, $zero, 0xF
-    /* 7248 00894BC8 D4030C0C */  jal        func_00300F50
+    /* 7248 00894BC8 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 724C 00894BCC C8F88427 */   addiu     $a0, $gp, %gp_rel(D_0066AAB8)
     /* 7250 00894BD0 2D804000 */  daddu      $s0, $v0, $zero
     /* 7254 00894BD4 FFFF0224 */  addiu      $v0, $zero, -0x1

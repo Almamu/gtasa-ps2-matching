@@ -30,12 +30,12 @@ glabel func_00890280
     /* 2944 008902C4 2D888000 */  daddu      $s1, $a0, $zero
     /* 2948 008902C8 2A44150C */  jal        func_005510A8
     /* 294C 008902CC 0001B07F */   sq        $s0, 0x100($sp)
-    /* 2950 008902D0 68050C0C */  jal        func_003015A0
+    /* 2950 008902D0 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 2954 008902D4 00000000 */   nop
     /* 2958 008902D8 8900043C */  lui        $a0, %hi(D_008969B8)
-    /* 295C 008902DC D4030C0C */  jal        func_00300F50
+    /* 295C 008902DC D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 2960 008902E0 B8698424 */   addiu     $a0, $a0, %lo(D_008969B8)
-    /* 2964 008902E4 54050C0C */  jal        func_00301550
+    /* 2964 008902E4 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 2968 008902E8 2D204000 */   daddu     $a0, $v0, $zero
     /* 296C 008902EC 5C04A38F */  lw         $v1, 0x45C($sp)
     /* 2970 008902F0 7B00023C */  lui        $v0, %hi(D_007A8880)
@@ -290,11 +290,11 @@ glabel func_00890280
     /* 2D34 008906B4 0404A28F */  lw         $v0, 0x404($sp)
     /* 2D38 008906B8 2C0002A2 */  sb         $v0, 0x2C($s0)
     /* 2D3C 008906BC 0004A28F */  lw         $v0, 0x400($sp)
-    /* 2D40 008906C0 DC160D0C */  jal        func_00345B70
+    /* 2D40 008906C0 DC160D0C */  jal        RwTextureRead
     /* 2D44 008906C4 2D0002A2 */   sb        $v0, 0x2D($s0)
     /* 2D48 008906C8 300002AE */  sw         $v0, 0x30($s0)
     /* 2D4C 008906CC 3002A427 */  addiu      $a0, $sp, 0x230
-    /* 2D50 008906D0 DC160D0C */  jal        func_00345B70
+    /* 2D50 008906D0 DC160D0C */  jal        RwTextureRead
     /* 2D54 008906D4 2D280000 */   daddu     $a1, $zero, $zero
     /* 2D58 008906D8 340002AE */  sw         $v0, 0x34($s0)
     /* 2D5C 008906DC 2004A28F */  lw         $v0, 0x420($sp)
@@ -730,7 +730,7 @@ glabel func_00890280
     /* 33E0 00890D60 340002A2 */  sb         $v0, 0x34($s0)
     /* 33E4 00890D64 00000000 */  nop
   jlabel .L00890D68
-    /* 33E8 00890D68 70050C0C */  jal        func_003015C0
+    /* 33E8 00890D68 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 33EC 00890D6C 00000000 */   nop
     /* 33F0 00890D70 9001BFDF */  ld         $ra, 0x190($sp)
     /* 33F4 00890D74 8001BE7B */  lq         $fp, 0x180($sp)

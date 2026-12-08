@@ -30,7 +30,7 @@ glabel func_004A4680
     /* 3A4840 004A46C0 4046A524 */  addiu      $a1, $a1, %lo(func_004A4640)
     /* 3A4844 004A46C4 2D300000 */  daddu      $a2, $zero, $zero
     /* 3A4848 004A46C8 BC1390A3 */  sb         $s0, %gp_rel(D_0066C5AC)($gp)
-    /* 3A484C 004A46CC 72E40D0C */  jal        func_003791C8
+    /* 3A484C 004A46CC 72E40D0C */  jal        RpClumpForAllAtomics
     /* 3A4850 004A46D0 B81391AF */   sw        $s1, %gp_rel(D_0066C5A8)($gp)
     /* 3A4854 004A46D4 B005040C */  jal        func_001016C0
     /* 3A4858 004A46D8 00000000 */   nop

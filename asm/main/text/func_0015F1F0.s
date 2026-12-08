@@ -126,7 +126,7 @@ glabel func_0015F1F0
     /* 5F520 0015F3A0 5C01A48F */  lw         $a0, 0x15C($sp)
     /* 5F524 0015F3A4 04008010 */  beqz       $a0, .L0015F3B8
     /* 5F528 0015F3A8 00000000 */   nop
-    /* 5F52C 0015F3AC A8CF050C */  jal        func_00173EA0
+    /* 5F52C 0015F3AC A8CF050C */  jal        SetComponentAtomicAlpha__8CVehicleFP8RpAtomici
     /* 5F530 0015F3B0 2D286002 */   daddu     $a1, $s3, $zero
     /* 5F534 0015F3B4 00000000 */  nop
   .L0015F3B8:
@@ -161,7 +161,7 @@ glabel func_0015F1F0
     /* 5F5A8 0015F428 01000010 */  b          .L0015F430
     /* 5F5AC 0015F42C 2D280000 */   daddu     $a1, $zero, $zero
   .L0015F430:
-    /* 5F5B0 0015F430 A8CF050C */  jal        func_00173EA0
+    /* 5F5B0 0015F430 A8CF050C */  jal        SetComponentAtomicAlpha__8CVehicleFP8RpAtomici
     /* 5F5B4 0015F434 5C01A48F */   lw        $a0, 0x15C($sp)
   .L0015F438:
     /* 5F5B8 0015F438 08000224 */  addiu      $v0, $zero, 0x8
@@ -266,10 +266,10 @@ glabel func_0015F1F0
     /* 5F72C 0015F5AC 1BD82290 */  lbu        $v0, %lo(D_0088D81B)($at)
     /* 5F730 0015F5B0 09004010 */  beqz       $v0, .L0015F5D8
     /* 5F734 0015F5B4 00000000 */   nop
-    /* 5F738 0015F5B8 E041040C */  jal        func_00110780
+    /* 5F738 0015F5B8 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 5F73C 0015F5BC F405048E */   lw        $a0, 0x5F4($s0)
     /* 5F740 0015F5C0 F405048E */  lw         $a0, 0x5F4($s0)
-    /* 5F744 0015F5C4 E041040C */  jal        func_00110780
+    /* 5F744 0015F5C4 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 5F748 0015F5C8 2D884000 */   daddu     $s1, $v0, $zero
     /* 5F74C 0015F5CC 4800428C */  lw         $v0, 0x48($v0)
     /* 5F750 0015F5D0 09F84000 */  jalr       $v0

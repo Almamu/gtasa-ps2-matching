@@ -1065,7 +1065,7 @@ glabel func_0056A6E0
     /* 46B7A8 0056B628 685D150C */  jal        func_005575A0
     /* 46B7AC 0056B62C 030B0046 */   div.s     $f12, $f1, $f0
     /* 46B7B0 0056B630 00A50046 */  add.s      $f20, $f20, $f0
-    /* 46B7B4 0056B634 845D150C */  jal        func_00557610
+    /* 46B7B4 0056B634 845D150C */  jal        GetDirectionalMikeAttenuation__19CAEAudioEnvironmentFRC7CVector
     /* 46B7B8 0056B638 6000A427 */   addiu     $a0, $sp, 0x60
     /* 46B7BC 0056B63C 3C1C1200 */  dsll32     $v1, $s2, 16
     /* 46B7C0 0056B640 3F1C0300 */  dsra32     $v1, $v1, 16

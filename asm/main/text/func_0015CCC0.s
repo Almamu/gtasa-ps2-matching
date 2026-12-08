@@ -329,7 +329,7 @@ glabel func_0015CCC0
     /* 5D2E0 0015D160 0802A0E7 */  swc1       $f0, 0x208($sp)
     /* 5D2E4 0015D164 01280446 */  sub.s      $f0, $f5, $f4
     /* 5D2E8 0015D168 0402A1E7 */  swc1       $f1, 0x204($sp)
-    /* 5D2EC 0015D16C E440040C */  jal        func_00110390
+    /* 5D2EC 0015D16C E440040C */  jal        Normalise__7CVectorFv
     /* 5D2F0 0015D170 0002A0E7 */   swc1      $f0, 0x200($sp)
     /* 5D2F4 0015D174 40101300 */  sll        $v0, $s3, 1
     /* 5D2F8 0015D178 B001A427 */  addiu      $a0, $sp, 0x1B0
@@ -345,7 +345,7 @@ glabel func_0015CCC0
     /* 5D320 0015D1A0 B801A0C7 */  lwc1       $f0, 0x1B8($sp)
     /* 5D324 0015D1A4 F001A2E7 */  swc1       $f2, 0x1F0($sp)
     /* 5D328 0015D1A8 F401A1E7 */  swc1       $f1, 0x1F4($sp)
-    /* 5D32C 0015D1AC E440040C */  jal        func_00110390
+    /* 5D32C 0015D1AC E440040C */  jal        Normalise__7CVectorFv
     /* 5D330 0015D1B0 F801A0E7 */   swc1      $f0, 0x1F8($sp)
     /* 5D334 0015D1B4 4C00E012 */  beqz       $s7, .L0015D2E8
     /* 5D338 0015D1B8 00000000 */   nop
@@ -659,7 +659,7 @@ glabel func_0015CCC0
     /* 5D7D8 0015D658 0802A0E7 */  swc1       $f0, 0x208($sp)
     /* 5D7DC 0015D65C 01280446 */  sub.s      $f0, $f5, $f4
     /* 5D7E0 0015D660 0402A1E7 */  swc1       $f1, 0x204($sp)
-    /* 5D7E4 0015D664 E440040C */  jal        func_00110390
+    /* 5D7E4 0015D664 E440040C */  jal        Normalise__7CVectorFv
     /* 5D7E8 0015D668 0002A0E7 */   swc1      $f0, 0x200($sp)
     /* 5D7EC 0015D66C 40101200 */  sll        $v0, $s2, 1
     /* 5D7F0 0015D670 3001A427 */  addiu      $a0, $sp, 0x130
@@ -675,7 +675,7 @@ glabel func_0015CCC0
     /* 5D818 0015D698 3801A0C7 */  lwc1       $f0, 0x138($sp)
     /* 5D81C 0015D69C F001A2E7 */  swc1       $f2, 0x1F0($sp)
     /* 5D820 0015D6A0 F401A1E7 */  swc1       $f1, 0x1F4($sp)
-    /* 5D824 0015D6A4 E440040C */  jal        func_00110390
+    /* 5D824 0015D6A4 E440040C */  jal        Normalise__7CVectorFv
     /* 5D828 0015D6A8 F801A0E7 */   swc1      $f0, 0x1F8($sp)
     /* 5D82C 0015D6AC 4800E012 */  beqz       $s7, .L0015D7D0
     /* 5D830 0015D6B0 00000000 */   nop

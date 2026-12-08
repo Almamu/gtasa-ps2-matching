@@ -11,8 +11,10 @@ the variables it reads (%hi/%lo, $gp). Those become names (config/symbol_addrs.a
 functions go into the file's unit (config/units.yaml), and `tools/build.py --split` then has to rebuild the
 executable byte for byte: the final check.
 
-Not matched yet: functions that use the file's anonymous constants (float pools, string literals: their
-sections aren't placed), inline copies (weak symbols, one per file), and functions under 4 instructions.
+The file's anonymous constants (floats, string literals) and static variables a match uses are placed by
+address too (the unit's `constants`), once their bytes are the original's and they fit the asm file they
+replace. Not matched yet: functions that call static functions, inline copies (weak symbols, one per file), and
+functions under 4 instructions.
 """
 import argparse
 import collections
@@ -26,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from elfinfo import load_image  # noqa: E402
+import mwobj  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("build", ROOT / "tools/build.py")
 build = importlib.util.module_from_spec(_spec)
@@ -95,6 +98,33 @@ class Game:
         objects = build.asm_objects(t)
         self.starts = {a for a, (_, sec) in objects.items() if sec == ".text"}
         self.known = build.symbol_addresses(t)
+        self.image = img
+        # the asm files of data, and the address each one ends at (the next one's start)
+        self.data_objects = {a: sec for a, (_, sec) in objects.items() if sec != ".text"}
+        starts = sorted(objects)
+        self.next_start = {a: b for a, b in zip(starts, starts[1:])}
+
+    def constant_fits(self, addr: int, section: str, body: bytes, size: int) -> bool:
+        """a unit's constant or static variable can take the place of the asm file at addr: it starts one, has
+        the original's bytes, and ends where it does (up to the next file's alignment, zeros in between)"""
+        own = self.data_objects.get(addr)
+        kind = {"data": "rodata"}  # the game's 0x5A2280 region is .data typed rodata (tools/gen-split.py)
+        if own is None or kind.get(own.lstrip("."), own.lstrip(".")) != \
+                kind.get(section.lstrip(".").split(".")[0], section.lstrip(".").split(".")[0]):
+            return False
+        nxt = self.next_start.get(addr)
+        if nxt is None:
+            return False
+        end = addr + size
+        align = build.lowest_bit_alignment(nxt)
+        if size > nxt - addr or (end + align - 1) & ~(align - 1) != nxt:
+            return False  # anything else moves what follows
+        if own in (".sbss", ".bss"):
+            return True  # no bytes to compare
+        off = addr - self.image.vram
+        if self.image.data[off:off + size] != body:
+            return False
+        return not any(self.image.data[end - self.image.vram:nxt - self.image.vram])
 
     def word(self, addr: int) -> int:
         return self.words[(addr - TEXT[0]) // 4]
@@ -119,12 +149,15 @@ class Game:
             return False
         return all((self.words[start + i] ^ w) & m == 0 for i, (w, m) in enumerate(words))
 
-    def references(self, addr: int, words, relocs, binding) -> dict[str, int] | None:
-        """symbol -> address from the original's relocated fields, or None if one can't be named"""
-        out = {}
+    def references(self, addr: int, words, relocs, binding, data_syms):
+        """(symbol -> address, constant -> address) from the original's relocated fields, or None if something
+        can't be placed: the file's anonymous constants and static variables are placed by address like the
+        rest; sections and static functions aren't"""
+        out, consts = {}, {}
         for n, (i, kind, sym) in enumerate(relocs):
-            if sym.startswith(".") or sym.startswith("@") or binding.get(sym) == "l":
-                return None  # a section, anonymous constant or static of the file: not placed yet
+            local = sym.startswith("@") or binding.get(sym) == "l"
+            if sym.startswith(".") or (local and sym not in data_syms):
+                return None
             orig, comp = self.word(addr + 4 * i), words[i][0]
             if kind == "R_MIPS_26":
                 pc = addr + 4 * i + 4
@@ -143,10 +176,15 @@ class Game:
             else:
                 return None
             value &= 0xFFFFFFFF
-            if out.get(sym, value) != value:
+            target = consts if local else out
+            if target.get(sym, value) != value:
                 return None
-            out[sym] = value
-        return out
+            target[sym] = value
+        for sym, value in consts.items():
+            _, section, body, size = data_syms[sym]
+            if not self.constant_fits(value, section, body, size):
+                return None
+        return out, consts
 
 
 def trim(words):
@@ -180,6 +218,7 @@ def main() -> None:
                 skipped["doesn't compile"] += 1
                 break
             funcs, binding = functions(obj)
+            data_syms = mwobj.data_symbols(obj)
             found = []
             for name, (words, relocs) in funcs.items():
                 if binding.get(name) != "g":
@@ -190,18 +229,20 @@ def main() -> None:
                 hits = game.find(name, words)
                 if len(hits) != 1:
                     continue
-                refs = game.references(hits[0], words, relocs, binding)
-                if refs is None:
-                    skipped["uses the file's anonymous constants"] += 1
+                result = game.references(hits[0], words, relocs, binding, data_syms)
+                if result is None:
+                    skipped["uses a static function, or a constant that doesn't fit"] += 1
                     continue
-                found.append((name, hits[0], refs))
+                refs, consts = result
+                found.append((name, hits[0], refs, consts))
             if best is None or len(found) > len(best[1]):
                 best = (flags, found, set(funcs))
-        if not best or not best[1]:
-            continue
+        if not best:
+            continue  # doesn't compile: its unit (if any) is left as it is
+        # a file that compiles always gets its unit refreshed, even when nothing matches any more
         flags, found, defined = best
-        accepted = []
-        for name, addr, refs in found:
+        accepted, constants = [], {}
+        for name, addr, refs, consts in found:
             proposed = {name: addr, **refs}
             if any(names.get(n, a) != a or game.known.get(n, a) != a for n, a in proposed.items()) or \
                     any(by_addr.get(a, n) != n and not AUTO_NAME.match(by_addr[a]) for n, a in proposed.items()):
@@ -211,14 +252,15 @@ def main() -> None:
                 names[n] = a
                 by_addr[a] = n
             accepted.append(name)
-        if accepted or defined:
-            unit_matches[src] = (flags, accepted, defined)
+            constants.update(consts)
+        unit_matches[src] = (flags, accepted, defined, constants)
+        if accepted:
             print(f"{src} ({flags}): {len(accepted)} of {len(found)} found functions")
 
     write_names(names, game)
     write_units(unit_matches)
     total = sum(len(v[1]) for v in unit_matches.values())
-    print(f"{total} functions matched in {len(unit_matches)} files; {len(names)} names; skipped: {dict(skipped)}")
+    print(f"{total} functions matched in {sum(1 for v in unit_matches.values() if v[1])} files; {len(names)} names; skipped: {dict(skipped)}")
 
 
 def write_names(names: dict[str, int], game: Game) -> None:
@@ -252,7 +294,7 @@ def write_units(unit_matches: dict) -> None:
     import yaml
     cfg = yaml.safe_load(build.UNITS.read_text()) or {}
     units = cfg.setdefault("main", [])
-    for src, (flags, funcs, defined) in unit_matches.items():
+    for src, (flags, funcs, defined, constants) in unit_matches.items():
         unit = next((u for u in units if u["src"] == src), None)
         if unit is None:
             if not funcs:
@@ -266,9 +308,16 @@ def write_units(unit_matches: dict) -> None:
         # the file's functions as found now (a match that no longer holds goes); its variables, listed by hand, stay
         kept = [s for s in unit.get("matched") or [] if s not in defined]
         unit["matched"] = sorted(set(kept) | set(funcs))
+        # the anonymous constants and static variables they use, by address: their names are the object's own
+        if constants:
+            unit["constants"] = {sym: constants[sym] for sym in sorted(constants)}
+        else:
+            unit.pop("constants", None)
     units[:] = [u for u in units if u.get("matched")]
     header = build.UNITS.read_text().split("\nmain:")[0]
     body = yaml.safe_dump({"main": units}, sort_keys=False, width=120)
+    # constants' addresses in hex (YAML reads 0x... as a number too)
+    body = re.sub(r"^(    \S+: )(\d+)$", lambda m: f"{m.group(1)}0x{int(m.group(2)):08X}", body, flags=re.M)
     build.UNITS.write_text(header.rstrip() + "\n\n" + body)
 
 

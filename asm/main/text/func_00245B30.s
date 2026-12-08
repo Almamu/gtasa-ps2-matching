@@ -27,7 +27,7 @@ glabel func_00245B30
     /* 145CE8 00245B68 2005A427 */   addiu     $a0, $sp, 0x520
     /* 145CEC 00245B6C 6000043C */  lui        $a0, %hi(D_005FA318)
     /* 145CF0 00245B70 2005A527 */  addiu      $a1, $sp, 0x520
-    /* 145CF4 00245B74 343E150C */  jal        func_0054F8D0
+    /* 145CF4 00245B74 343E150C */  jal        printf
     /* 145CF8 00245B78 18A38424 */   addiu     $a0, $a0, %lo(D_005FA318)
     /* 145CFC 00245B7C 2005A427 */  addiu      $a0, $sp, 0x520
     /* 145D00 00245B80 2D280000 */  daddu      $a1, $zero, $zero
@@ -39,7 +39,7 @@ glabel func_00245B30
   .L00245B98:
     /* 145D18 00245B98 6000043C */  lui        $a0, %hi(D_005FA330)
     /* 145D1C 00245B9C 30A38424 */  addiu      $a0, $a0, %lo(D_005FA330)
-    /* 145D20 00245BA0 343E150C */  jal        func_0054F8D0
+    /* 145D20 00245BA0 343E150C */  jal        printf
     /* 145D24 00245BA4 2005A527 */   addiu     $a1, $sp, 0x520
     /* 145D28 00245BA8 2005A427 */  addiu      $a0, $sp, 0x520
     /* 145D2C 00245BAC 2D280000 */  daddu      $a1, $zero, $zero
@@ -62,7 +62,7 @@ glabel func_00245B30
     /* 145D6C 00245BEC 2004A427 */   addiu     $a0, $sp, 0x420
     /* 145D70 00245BF0 6000043C */  lui        $a0, %hi(D_005FA368)
     /* 145D74 00245BF4 2004A527 */  addiu      $a1, $sp, 0x420
-    /* 145D78 00245BF8 343E150C */  jal        func_0054F8D0
+    /* 145D78 00245BF8 343E150C */  jal        printf
     /* 145D7C 00245BFC 68A38424 */   addiu     $a0, $a0, %lo(D_005FA368)
     /* 145D80 00245C00 2004A427 */  addiu      $a0, $sp, 0x420
     /* 145D84 00245C04 2D280000 */  daddu      $a1, $zero, $zero
@@ -73,7 +73,7 @@ glabel func_00245B30
   .L00245C18:
     /* 145D98 00245C18 6000043C */  lui        $a0, %hi(D_005FA380)
     /* 145D9C 00245C1C 80A38424 */  addiu      $a0, $a0, %lo(D_005FA380)
-    /* 145DA0 00245C20 343E150C */  jal        func_0054F8D0
+    /* 145DA0 00245C20 343E150C */  jal        printf
     /* 145DA4 00245C24 2004A527 */   addiu     $a1, $sp, 0x420
     /* 145DA8 00245C28 2004A427 */  addiu      $a0, $sp, 0x420
     /* 145DAC 00245C2C 2D280000 */  daddu      $a1, $zero, $zero
@@ -96,7 +96,7 @@ glabel func_00245B30
     /* 145DEC 00245C6C 2003A427 */   addiu     $a0, $sp, 0x320
     /* 145DF0 00245C70 6000043C */  lui        $a0, %hi(D_005FA3B8)
     /* 145DF4 00245C74 2003A527 */  addiu      $a1, $sp, 0x320
-    /* 145DF8 00245C78 343E150C */  jal        func_0054F8D0
+    /* 145DF8 00245C78 343E150C */  jal        printf
     /* 145DFC 00245C7C B8A38424 */   addiu     $a0, $a0, %lo(D_005FA3B8)
     /* 145E00 00245C80 2003A427 */  addiu      $a0, $sp, 0x320
     /* 145E04 00245C84 2D280000 */  daddu      $a1, $zero, $zero
@@ -107,7 +107,7 @@ glabel func_00245B30
   .L00245C98:
     /* 145E18 00245C98 6000043C */  lui        $a0, %hi(D_005FA3D0)
     /* 145E1C 00245C9C D0A38424 */  addiu      $a0, $a0, %lo(D_005FA3D0)
-    /* 145E20 00245CA0 343E150C */  jal        func_0054F8D0
+    /* 145E20 00245CA0 343E150C */  jal        printf
     /* 145E24 00245CA4 2003A527 */   addiu     $a1, $sp, 0x320
     /* 145E28 00245CA8 2003A427 */  addiu      $a0, $sp, 0x320
     /* 145E2C 00245CAC 2D280000 */  daddu      $a1, $zero, $zero
@@ -130,7 +130,7 @@ glabel func_00245B30
     /* 145E6C 00245CEC 2002A427 */   addiu     $a0, $sp, 0x220
     /* 145E70 00245CF0 6000043C */  lui        $a0, %hi(D_005FA408)
     /* 145E74 00245CF4 2002A527 */  addiu      $a1, $sp, 0x220
-    /* 145E78 00245CF8 343E150C */  jal        func_0054F8D0
+    /* 145E78 00245CF8 343E150C */  jal        printf
     /* 145E7C 00245CFC 08A48424 */   addiu     $a0, $a0, %lo(D_005FA408)
     /* 145E80 00245D00 2002A427 */  addiu      $a0, $sp, 0x220
     /* 145E84 00245D04 2D280000 */  daddu      $a1, $zero, $zero
@@ -141,7 +141,7 @@ glabel func_00245B30
   .L00245D18:
     /* 145E98 00245D18 6000043C */  lui        $a0, %hi(D_005FA420)
     /* 145E9C 00245D1C 20A48424 */  addiu      $a0, $a0, %lo(D_005FA420)
-    /* 145EA0 00245D20 343E150C */  jal        func_0054F8D0
+    /* 145EA0 00245D20 343E150C */  jal        printf
     /* 145EA4 00245D24 2002A527 */   addiu     $a1, $sp, 0x220
     /* 145EA8 00245D28 2002A427 */  addiu      $a0, $sp, 0x220
     /* 145EAC 00245D2C 2D280000 */  daddu      $a1, $zero, $zero
@@ -164,7 +164,7 @@ glabel func_00245B30
     /* 145EEC 00245D6C 2001A427 */   addiu     $a0, $sp, 0x120
     /* 145EF0 00245D70 6000043C */  lui        $a0, %hi(D_005FA458)
     /* 145EF4 00245D74 2001A527 */  addiu      $a1, $sp, 0x120
-    /* 145EF8 00245D78 343E150C */  jal        func_0054F8D0
+    /* 145EF8 00245D78 343E150C */  jal        printf
     /* 145EFC 00245D7C 58A48424 */   addiu     $a0, $a0, %lo(D_005FA458)
     /* 145F00 00245D80 2001A427 */  addiu      $a0, $sp, 0x120
     /* 145F04 00245D84 2D280000 */  daddu      $a1, $zero, $zero
@@ -175,7 +175,7 @@ glabel func_00245B30
   .L00245D98:
     /* 145F18 00245D98 6000043C */  lui        $a0, %hi(D_005FA470)
     /* 145F1C 00245D9C 70A48424 */  addiu      $a0, $a0, %lo(D_005FA470)
-    /* 145F20 00245DA0 343E150C */  jal        func_0054F8D0
+    /* 145F20 00245DA0 343E150C */  jal        printf
     /* 145F24 00245DA4 2001A527 */   addiu     $a1, $sp, 0x120
     /* 145F28 00245DA8 2001A427 */  addiu      $a0, $sp, 0x120
     /* 145F2C 00245DAC 2D280000 */  daddu      $a1, $zero, $zero
@@ -198,7 +198,7 @@ glabel func_00245B30
     /* 145F6C 00245DEC 2000A427 */   addiu     $a0, $sp, 0x20
     /* 145F70 00245DF0 6000043C */  lui        $a0, %hi(D_005FA4A8)
     /* 145F74 00245DF4 2000A527 */  addiu      $a1, $sp, 0x20
-    /* 145F78 00245DF8 343E150C */  jal        func_0054F8D0
+    /* 145F78 00245DF8 343E150C */  jal        printf
     /* 145F7C 00245DFC A8A48424 */   addiu     $a0, $a0, %lo(D_005FA4A8)
     /* 145F80 00245E00 2000A427 */  addiu      $a0, $sp, 0x20
     /* 145F84 00245E04 2D280000 */  daddu      $a1, $zero, $zero
@@ -209,7 +209,7 @@ glabel func_00245B30
   .L00245E18:
     /* 145F98 00245E18 6000043C */  lui        $a0, %hi(D_005FA4C0)
     /* 145F9C 00245E1C C0A48424 */  addiu      $a0, $a0, %lo(D_005FA4C0)
-    /* 145FA0 00245E20 343E150C */  jal        func_0054F8D0
+    /* 145FA0 00245E20 343E150C */  jal        printf
     /* 145FA4 00245E24 2000A527 */   addiu     $a1, $sp, 0x20
     /* 145FA8 00245E28 2000A427 */  addiu      $a0, $sp, 0x20
     /* 145FAC 00245E2C 2D280000 */  daddu      $a1, $zero, $zero

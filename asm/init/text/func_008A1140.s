@@ -164,7 +164,7 @@ glabel func_008A1140
     /* 139E8 008A1368 D07F02AE */  sw         $v0, 0x7FD0($s0)
     /* 139EC 008A136C D47F00A2 */  sb         $zero, 0x7FD4($s0)
     /* 139F0 008A1370 D87F00AE */  sw         $zero, 0x7FD8($s0)
-    /* 139F4 008A1374 343E150C */  jal        func_0054F8D0
+    /* 139F4 008A1374 343E150C */  jal        printf
     /* 139F8 008A1378 D57F00A2 */   sb        $zero, 0x7FD5($s0)
     /* 139FC 008A137C 01000224 */  addiu      $v0, $zero, 0x1
   .L008A1380:

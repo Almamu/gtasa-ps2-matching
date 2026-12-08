@@ -421,9 +421,9 @@ glabel func_004AF930
     /* 3B00A4 004AFF24 C000A2E7 */  swc1       $f2, 0xC0($sp)
     /* 3B00A8 004AFF28 C400A1E7 */  swc1       $f1, 0xC4($sp)
     /* 3B00AC 004AFF2C 01380046 */  sub.s      $f0, $f7, $f0
-    /* 3B00B0 004AFF30 E440040C */  jal        func_00110390
+    /* 3B00B0 004AFF30 E440040C */  jal        Normalise__7CVectorFv
     /* 3B00B4 004AFF34 C800A0E7 */   swc1      $f0, 0xC8($sp)
-    /* 3B00B8 004AFF38 E440040C */  jal        func_00110390
+    /* 3B00B8 004AFF38 E440040C */  jal        Normalise__7CVectorFv
     /* 3B00BC 004AFF3C D000A427 */   addiu     $a0, $sp, 0xD0
     /* 3B00C0 004AFF40 C000A6C7 */  lwc1       $f6, 0xC0($sp)
     /* 3B00C4 004AFF44 733F023C */  lui        $v0, (0x3F733333 >> 16)

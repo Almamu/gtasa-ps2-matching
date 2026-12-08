@@ -26,7 +26,7 @@ glabel func_0010CD50
     /* CF04 0010CD84 5F00053C */  lui        $a1, %hi(D_005F72D8)
     /* CF08 0010CD88 C0728424 */  addiu      $a0, $a0, %lo(D_005F72C0)
     /* CF0C 0010CD8C D872A524 */  addiu      $a1, $a1, %lo(D_005F72D8)
-    /* CF10 0010CD90 343E150C */  jal        func_0054F8D0
+    /* CF10 0010CD90 343E150C */  jal        printf
     /* CF14 0010CD94 98000624 */   addiu     $a2, $zero, 0x98
     /* CF18 0010CD98 4D000000 */  break      0, 1
     /* CF1C 0010CD9C 00000000 */  nop

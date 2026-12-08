@@ -111,7 +111,7 @@ glabel func_002F24F0
     /* 1F27F0 002F2670 2D0F83A3 */  sb         $v1, %gp_rel(D_0066C11D)($gp)
     /* 1F27F4 002F2674 1800438E */  lw         $v1, 0x18($s2)
     /* 1F27F8 002F2678 2E0F83A3 */  sb         $v1, %gp_rel(D_0066C11E)($gp)
-    /* 1F27FC 002F267C 72E40D0C */  jal        func_003791C8
+    /* 1F27FC 002F267C 72E40D0C */  jal        RpClumpForAllAtomics
     /* 1F2800 002F2680 2F0F82A3 */   sb        $v0, %gp_rel(D_0066C11F)($gp)
     /* 1F2804 002F2684 1EE50D0C */  jal        func_00379478
     /* 1F2808 002F2688 2D206002 */   daddu     $a0, $s3, $zero

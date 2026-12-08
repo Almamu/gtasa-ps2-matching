@@ -156,7 +156,7 @@ glabel func_0088E880
     /* 1134 0088EAB4 2D280000 */  daddu      $a1, $zero, $zero
     /* 1138 0088EAB8 B419090C */  jal        func_002466D0
     /* 113C 0088EABC 2D300000 */   daddu     $a2, $zero, $zero
-    /* 1140 0088EAC0 28FD040C */  jal        func_0013F4A0
+    /* 1140 0088EAC0 28FD040C */  jal        Init__14CWeaponEffectsFv
     /* 1144 0088EAC4 00000000 */   nop
     /* 1148 0088EAC8 CC3F0B0C */  jal        func_002CFF30
     /* 114C 0088EACC 00000000 */   nop
@@ -206,7 +206,7 @@ glabel func_0088E880
     /* 11FC 0088EB7C 00000000 */   nop
     /* 1200 0088EB80 4C4A0B0C */  jal        func_002D2930
     /* 1204 0088EB84 00000000 */   nop
-    /* 1208 0088EB88 60B00B0C */  jal        func_002EC180
+    /* 1208 0088EB88 60B00B0C */  jal        Init__7CCloudsFv
     /* 120C 0088EB8C 00000000 */   nop
     /* 1210 0088EB90 98CB0B0C */  jal        func_002F2E60
     /* 1214 0088EB94 00000000 */   nop

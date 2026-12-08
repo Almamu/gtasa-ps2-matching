@@ -53,7 +53,7 @@ glabel func_00110AA0
     /* 10CB4 00110B34 2D208002 */  daddu      $a0, $s4, $zero
     /* 10CB8 00110B38 3008A524 */  addiu      $a1, $a1, %lo(func_00110830)
     /* 10CBC 00110B3C C000A627 */  addiu      $a2, $sp, 0xC0
-    /* 10CC0 00110B40 72E40D0C */  jal        func_003791C8
+    /* 10CC0 00110B40 72E40D0C */  jal        RpClumpForAllAtomics
     /* 10CC4 00110B44 000020AE */   sw        $zero, 0x0($s1)
     /* 10CC8 00110B48 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 10CCC 00110B4C 1100053C */  lui        $a1, %hi(func_00110920)
@@ -78,7 +78,7 @@ glabel func_00110AA0
     /* 10D18 00110B98 B000A2E7 */  swc1       $f2, 0xB0($sp)
     /* 10D1C 00110B9C B400A1E7 */  swc1       $f1, 0xB4($sp)
     /* 10D20 00110BA0 B800A0E7 */  swc1       $f0, 0xB8($sp)
-    /* 10D24 00110BA4 72E40D0C */  jal        func_003791C8
+    /* 10D24 00110BA4 72E40D0C */  jal        RpClumpForAllAtomics
     /* 10D28 00110BA8 000000AE */   sw        $zero, 0x0($s0)
     /* 10D2C 00110BAC 609A8293 */  lbu        $v0, %gp_rel(D_00664C50)($gp)
     /* 10D30 00110BB0 09004010 */  beqz       $v0, .L00110BD8

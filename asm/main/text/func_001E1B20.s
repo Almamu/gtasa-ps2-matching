@@ -37,7 +37,7 @@ glabel func_001E1B20
     /* E1CF8 001E1B78 7807838F */  lw         $v1, %gp_rel(currArea__5CGame)($gp)
     /* E1CFC 001E1B7C 72006014 */  bnez       $v1, .L001E1D48
     /* E1D00 001E1B80 00000000 */   nop
-    /* E1D04 001E1B84 440A838F */  lw         $v1, %gp_rel(D_0066BC34)($gp)
+    /* E1D04 001E1B84 440A838F */  lw         $v1, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* E1D08 001E1B88 6F006010 */  beqz       $v1, .L001E1D48
     /* E1D0C 001E1B8C 00000000 */   nop
     /* E1D10 001E1B90 6803888F */  lw         $t0, %gp_rel(D_0066B558)($gp)

@@ -27,17 +27,17 @@ glabel func_00895D10
     /* 83C8 00895D48 00000000 */   nop
     /* 83CC 00895D4C 00000000 */  nop
   .L00895D50:
-    /* 83D0 00895D50 D4030C0C */  jal        func_00300F50
+    /* 83D0 00895D50 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 83D4 00895D54 18F98427 */   addiu     $a0, $gp, %gp_rel(D_0066AB08)
-    /* 83D8 00895D58 68050C0C */  jal        func_003015A0
+    /* 83D8 00895D58 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 83DC 00895D5C 2D804000 */   daddu     $s0, $v0, $zero
-    /* 83E0 00895D60 54050C0C */  jal        func_00301550
+    /* 83E0 00895D60 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 83E4 00895D64 2D200002 */   daddu     $a0, $s0, $zero
     /* 83E8 00895D68 8900043C */  lui        $a0, %hi(D_00897A90)
     /* 83EC 00895D6C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 83F0 00895D70 DC160D0C */  jal        func_00345B70
+    /* 83F0 00895D70 DC160D0C */  jal        RwTextureRead
     /* 83F4 00895D74 907A8424 */   addiu     $a0, $a0, %lo(D_00897A90)
-    /* 83F8 00895D78 70050C0C */  jal        func_003015C0
+    /* 83F8 00895D78 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 83FC 00895D7C E81282AF */   sw        $v0, 0x12E8($gp) /* Failed to symbolize address 0x0066C4D8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8400 00895D80 E812828F */  lw         $v0, 0x12E8($gp) /* Failed to symbolize address 0x0066C4D8 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 8404 00895D84 2D280000 */  daddu      $a1, $zero, $zero

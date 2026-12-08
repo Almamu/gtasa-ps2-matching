@@ -62,7 +62,7 @@ glabel func_001D9330
     /* D9570 001D93F0 40AD0246 */  add.s      $f21, $f21, $f2
     /* D9574 001D93F4 00A50146 */  add.s      $f20, $f20, $f1
     /* D9578 001D93F8 0000A0E4 */  swc1       $f0, 0x0($a1)
-    /* D957C 001D93FC E440040C */  jal        func_00110390
+    /* D957C 001D93FC E440040C */  jal        Normalise__7CVectorFv
     /* D9580 001D9400 0000A0AC */   sw        $zero, 0x0($a1)
     /* D9584 001D9404 1400628E */  lw         $v0, 0x14($s3)
     /* D9588 001D9408 9800A327 */  addiu      $v1, $sp, 0x98
@@ -73,7 +73,7 @@ glabel func_001D9330
     /* D959C 001D941C 9400A0E7 */  swc1       $f0, 0x94($sp)
     /* D95A0 001D9420 180040C4 */  lwc1       $f0, 0x18($v0)
     /* D95A4 001D9424 000060E4 */  swc1       $f0, 0x0($v1)
-    /* D95A8 001D9428 E440040C */  jal        func_00110390
+    /* D95A8 001D9428 E440040C */  jal        Normalise__7CVectorFv
     /* D95AC 001D942C 000060AC */   sw        $zero, 0x0($v1)
     /* D95B0 001D9430 1400628E */  lw         $v0, 0x14($s3)
     /* D95B4 001D9434 02004010 */  beqz       $v0, .L001D9440

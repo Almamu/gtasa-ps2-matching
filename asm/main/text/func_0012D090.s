@@ -1019,7 +1019,7 @@ glabel func_0012D090
     /* 2E0C0 0012DF40 01080046 */  sub.s      $f0, $f1, $f0
     /* 2E0C4 0012DF44 3001A4E7 */  swc1       $f4, 0x130($sp)
     /* 2E0C8 0012DF48 2C01A2E7 */  swc1       $f2, 0x12C($sp)
-    /* 2E0CC 0012DF4C E440040C */  jal        func_00110390
+    /* 2E0CC 0012DF4C E440040C */  jal        Normalise__7CVectorFv
     /* 2E0D0 0012DF50 2801A0E7 */   swc1      $f0, 0x128($sp)
     /* 2E0D4 0012DF54 2801A6C7 */  lwc1       $f6, 0x128($sp)
     /* 2E0D8 0012DF58 C000A5C7 */  lwc1       $f5, 0xC0($sp)

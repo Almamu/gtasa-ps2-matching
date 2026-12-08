@@ -156,7 +156,7 @@ glabel func_0012F950
     /* 2FCEC 0012FB6C 02000246 */  mul.s      $f0, $f0, $f2
     /* 2FCF0 0012FB70 00080046 */  add.s      $f0, $f1, $f0
     /* 2FCF4 0012FB74 0000C0E7 */  swc1       $f0, 0x0($fp)
-    /* 2FCF8 0012FB78 E440040C */  jal        func_00110390
+    /* 2FCF8 0012FB78 E440040C */  jal        Normalise__7CVectorFv
     /* 2FCFC 0012FB7C 0000E0AE */   sw        $zero, 0x0($s7)
     /* 2FD00 0012FB80 D240150C */  jal        func_00550348
     /* 2FD04 0012FB84 00000000 */   nop

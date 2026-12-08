@@ -1613,10 +1613,10 @@ glabel func_00527550
     /* 428D98 00528C18 00000000 */   nop
     /* 428D9C 00528C1C 1800048E */  lw         $a0, 0x18($s0)
     /* 428DA0 00528C20 05008010 */  beqz       $a0, .L00528C38
-    /* 428DA4 00528C24 2900053C */   lui       $a1, %hi(func_0028B190)
+    /* 428DA4 00528C24 2900053C */   lui       $a1, %hi(SetAtomicRendererCB__15CClumpModelInfoFP8RpAtomicPv)
     /* 428DA8 00528C28 2900063C */  lui        $a2, %hi(func_00291D60)
-    /* 428DAC 00528C2C 90B1A524 */  addiu      $a1, $a1, %lo(func_0028B190)
-    /* 428DB0 00528C30 72E40D0C */  jal        func_003791C8
+    /* 428DAC 00528C2C 90B1A524 */  addiu      $a1, $a1, %lo(SetAtomicRendererCB__15CClumpModelInfoFP8RpAtomicPv)
+    /* 428DB0 00528C30 72E40D0C */  jal        RpClumpForAllAtomics
     /* 428DB4 00528C34 601DC624 */   addiu     $a2, $a2, %lo(func_00291D60)
   .L00528C38:
     /* 428DB8 00528C38 3E010492 */  lbu        $a0, 0x13E($s0)

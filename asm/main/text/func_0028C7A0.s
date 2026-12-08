@@ -15,7 +15,7 @@ glabel func_0028C7A0
     /* 18C928 0028C7A8 1000B17F */  sq         $s1, 0x10($sp)
     /* 18C92C 0028C7AC 0000B07F */  sq         $s0, 0x0($sp)
     /* 18C930 0028C7B0 2D888000 */  daddu      $s1, $a0, $zero
-    /* 18C934 0028C7B4 342B0A0C */  jal        func_0028ACD0
+    /* 18C934 0028C7B4 342B0A0C */  jal        SetClump__15CClumpModelInfoFP7RpClump
     /* 18C938 0028C7B8 2D80A000 */   daddu     $s0, $a1, $zero
     /* 18C93C 0028C7BC 6000053C */  lui        $a1, %hi(D_005FBB00)
     /* 18C940 0028C7C0 2D202002 */  daddu      $a0, $s1, $zero
@@ -28,10 +28,10 @@ glabel func_0028C7A0
     /* 18C95C 0028C7DC 2D280002 */   daddu     $a1, $s0, $zero
   .L0028C7E0:
     /* 18C960 0028C7E0 1C00248E */  lw         $a0, 0x1C($s1)
-    /* 18C964 0028C7E4 2900053C */  lui        $a1, %hi(func_0028B190)
+    /* 18C964 0028C7E4 2900053C */  lui        $a1, %hi(SetAtomicRendererCB__15CClumpModelInfoFP8RpAtomicPv)
     /* 18C968 0028C7E8 2900063C */  lui        $a2, %hi(func_00291CE0)
-    /* 18C96C 0028C7EC 90B1A524 */  addiu      $a1, $a1, %lo(func_0028B190)
-    /* 18C970 0028C7F0 72E40D0C */  jal        func_003791C8
+    /* 18C96C 0028C7EC 90B1A524 */  addiu      $a1, $a1, %lo(SetAtomicRendererCB__15CClumpModelInfoFP8RpAtomicPv)
+    /* 18C970 0028C7F0 72E40D0C */  jal        RpClumpForAllAtomics
     /* 18C974 0028C7F4 E01CC624 */   addiu     $a2, $a2, %lo(func_00291CE0)
     /* 18C978 0028C7F8 6443040C */  jal        func_00110D90
     /* 18C97C 0028C7FC 2D200002 */   daddu     $a0, $s0, $zero

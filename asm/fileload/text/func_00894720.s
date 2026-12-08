@@ -95,7 +95,7 @@ glabel func_00894720
     /* 6ED4 00894854 680D848F */  lw         $a0, 0xD68($gp) /* Failed to symbolize address 0x0066BF58 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* 6ED8 00894858 A000A527 */  addiu      $a1, $sp, 0xA0
     /* 6EDC 0089485C 25105700 */  or         $v0, $v0, $s7
-    /* 6EE0 00894860 C4120C0C */  jal        func_00304B10
+    /* 6EE0 00894860 C4120C0C */  jal        AddItem__10CDirectoryFRCQ210CDirectory13DirectoryInfo
     /* 6EE4 00894864 A000A2AF */   sw        $v0, 0xA0($sp)
     /* 6EE8 00894868 85000010 */  b          .L00894A80
     /* 6EEC 0089486C FFFF1224 */   addiu     $s2, $zero, -0x1
@@ -106,7 +106,7 @@ glabel func_00894720
     /* 6EFC 0089487C 03000624 */   addiu     $a2, $zero, 0x3
     /* 6F00 00894880 15004014 */  bnez       $v0, .L008948D8
     /* 6F04 00894884 2D200002 */   daddu     $a0, $s0, $zero
-    /* 6F08 00894888 D4030C0C */  jal        func_00300F50
+    /* 6F08 00894888 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 6F0C 0089488C 00000000 */   nop
     /* 6F10 00894890 D400A2AF */  sw         $v0, 0xD4($sp)
     /* 6F14 00894894 D400A38F */  lw         $v1, 0xD4($sp)

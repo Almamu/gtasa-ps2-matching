@@ -19,7 +19,7 @@ glabel func_002C9C50
     /* 1C9DE8 002C9C68 0000B07F */  sq         $s0, 0x0($sp)
     /* 1C9DEC 002C9C6C 2D888000 */  daddu      $s1, $a0, $zero
     /* 1C9DF0 002C9C70 34F2248C */  lw         $a0, %lo(D_005FF234)($at)
-    /* 1C9DF4 002C9C74 440A908F */  lw         $s0, %gp_rel(D_0066BC34)($gp)
+    /* 1C9DF4 002C9C74 440A908F */  lw         $s0, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 1C9DF8 002C9C78 40180400 */  sll        $v1, $a0, 1
     /* 1C9DFC 002C9C7C 21186400 */  addu       $v1, $v1, $a0
     /* 1C9E00 002C9C80 80300300 */  sll        $a2, $v1, 2

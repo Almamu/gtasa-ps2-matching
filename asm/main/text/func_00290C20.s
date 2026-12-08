@@ -12,6 +12,6 @@ nonmatching func_00290C20, 0x10
 glabel func_00290C20
     /* 190DA0 00290C20 2D30A000 */  daddu      $a2, $a1, $zero
     /* 190DA4 00290C24 2900053C */  lui        $a1, %hi(func_00290BF0)
-    /* 190DA8 00290C28 72E40D08 */  j          func_003791C8
+    /* 190DA8 00290C28 72E40D08 */  j          RpClumpForAllAtomics
     /* 190DAC 00290C2C F00BA524 */   addiu     $a1, $a1, %lo(func_00290BF0)
 endlabel func_00290C20

@@ -36,9 +36,9 @@ glabel func_00899080
     /* B75C 008990DC C001A527 */   addiu     $a1, $sp, 0x1C0
     /* B760 008990E0 78050C0C */  jal        func_003015E0
     /* B764 008990E4 2800248E */   lw        $a0, 0x28($s1)
-    /* B768 008990E8 68050C0C */  jal        func_003015A0
+    /* B768 008990E8 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* B76C 008990EC 00000000 */   nop
-    /* B770 008990F0 54050C0C */  jal        func_00301550
+    /* B770 008990F0 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* B774 008990F4 2800248E */   lw        $a0, 0x28($s1)
     /* B778 008990F8 2D200002 */  daddu      $a0, $s0, $zero
     /* B77C 008990FC 405B0F0C */  jal        func_003D6D00
@@ -85,7 +85,7 @@ glabel func_00899080
   .L00899198:
     /* B818 00899198 485B0F0C */  jal        func_003D6D20
     /* B81C 0089919C 2D204002 */   daddu     $a0, $s2, $zero
-    /* B820 008991A0 70050C0C */  jal        func_003015C0
+    /* B820 008991A0 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* B824 008991A4 00000000 */   nop
     /* B828 008991A8 84ED130C */  jal        Optimise__14FxMemoryPool_cFv
     /* B82C 008991AC 88002426 */   addiu     $a0, $s1, 0x88

@@ -178,7 +178,7 @@ glabel func_001397D0
     /* 39BBC 00139A3C 01080046 */  sub.s      $f0, $f1, $f0
     /* 39BC0 00139A40 4001A4E7 */  swc1       $f4, 0x140($sp)
     /* 39BC4 00139A44 3C01A2E7 */  swc1       $f2, 0x13C($sp)
-    /* 39BC8 00139A48 E440040C */  jal        func_00110390
+    /* 39BC8 00139A48 E440040C */  jal        Normalise__7CVectorFv
     /* 39BCC 00139A4C 3801A0E7 */   swc1      $f0, 0x138($sp)
     /* 39BD0 00139A50 7000013C */  lui        $at, %hi(D_006FEFC8)
     /* 39BD4 00139A54 C03F023C */  lui        $v0, (0x3FC00000 >> 16)

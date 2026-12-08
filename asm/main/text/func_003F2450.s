@@ -574,7 +574,7 @@ glabel func_003F2450
     /* 2F2E0C 003F2C8C 07000046 */  neg.s      $f0, $f0
     /* 2F2E10 003F2C90 9402A1E7 */  swc1       $f1, 0x294($sp)
     /* 2F2E14 003F2C94 9802A0AF */  sw         $zero, 0x298($sp)
-    /* 2F2E18 003F2C98 E440040C */  jal        func_00110390
+    /* 2F2E18 003F2C98 E440040C */  jal        Normalise__7CVectorFv
     /* 2F2E1C 003F2C9C 9002A0E7 */   swc1      $f0, 0x290($sp)
     /* 2F2E20 003F2CA0 A4F20F0C */  jal        func_003FCA90
     /* 2F2E24 003F2CA4 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -641,7 +641,7 @@ glabel func_003F2450
     /* 2F2F0C 003F2D8C 07000046 */  neg.s      $f0, $f0
     /* 2F2F10 003F2D90 8402A1E7 */  swc1       $f1, 0x284($sp)
     /* 2F2F14 003F2D94 8802A0AF */  sw         $zero, 0x288($sp)
-    /* 2F2F18 003F2D98 E440040C */  jal        func_00110390
+    /* 2F2F18 003F2D98 E440040C */  jal        Normalise__7CVectorFv
     /* 2F2F1C 003F2D9C 8002A0E7 */   swc1      $f0, 0x280($sp)
     /* 2F2F20 003F2DA0 A4F20F0C */  jal        func_003FCA90
     /* 2F2F24 003F2DA4 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -918,7 +918,7 @@ glabel func_003F2450
     /* 2F3314 003F3194 07000046 */  neg.s      $f0, $f0
     /* 2F3318 003F3198 6402A1E7 */  swc1       $f1, 0x264($sp)
     /* 2F331C 003F319C 6802A0AF */  sw         $zero, 0x268($sp)
-    /* 2F3320 003F31A0 E440040C */  jal        func_00110390
+    /* 2F3320 003F31A0 E440040C */  jal        Normalise__7CVectorFv
     /* 2F3324 003F31A4 6002A0E7 */   swc1      $f0, 0x260($sp)
     /* 2F3328 003F31A8 A4F20F0C */  jal        func_003FCA90
     /* 2F332C 003F31AC 1C000424 */   addiu     $a0, $zero, 0x1C
@@ -1051,7 +1051,7 @@ glabel func_003F2450
     /* 2F3500 003F3380 07000046 */  neg.s      $f0, $f0
     /* 2F3504 003F3384 4402A1E7 */  swc1       $f1, 0x244($sp)
     /* 2F3508 003F3388 4802A0AF */  sw         $zero, 0x248($sp)
-    /* 2F350C 003F338C E440040C */  jal        func_00110390
+    /* 2F350C 003F338C E440040C */  jal        Normalise__7CVectorFv
     /* 2F3510 003F3390 4002A0E7 */   swc1      $f0, 0x240($sp)
     /* 2F3514 003F3394 A4F20F0C */  jal        func_003FCA90
     /* 2F3518 003F3398 1C000424 */   addiu     $a0, $zero, 0x1C

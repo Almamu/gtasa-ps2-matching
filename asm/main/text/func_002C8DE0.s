@@ -33,7 +33,7 @@ glabel func_002C8DE0
     /* 1C8FB0 002C8E30 00000000 */   nop
     /* 1C8FB4 002C8E34 00000000 */  nop
   .L002C8E38:
-    /* 1C8FB8 002C8E38 440A908F */  lw         $s0, %gp_rel(D_0066BC34)($gp)
+    /* 1C8FB8 002C8E38 440A908F */  lw         $s0, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 1C8FBC 002C8E3C 14000012 */  beqz       $s0, .L002C8E90
     /* 1C8FC0 002C8E40 00000000 */   nop
     /* 1C8FC4 002C8E44 FFFF1026 */  addiu      $s0, $s0, -0x1

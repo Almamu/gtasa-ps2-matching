@@ -41,7 +41,7 @@ glabel func_003D8D30
     /* 2D8F20 003D8DA0 25104300 */  or         $v0, $v0, $v1
     /* 2D8F24 003D8DA4 320402A2 */  sb         $v0, 0x432($s0)
     /* 2D8F28 003D8DA8 1800048E */  lw         $a0, 0x18($s0)
-    /* 2D8F2C 003D8DAC 72E40D0C */  jal        func_003791C8
+    /* 2D8F2C 003D8DAC 72E40D0C */  jal        RpClumpForAllAtomics
     /* 2D8F30 003D8DB0 02000624 */   addiu     $a2, $zero, 0x2
     /* 2D8F34 003D8DB4 E0050426 */  addiu      $a0, $s0, 0x5E0
     /* 2D8F38 003D8DB8 2D280000 */  daddu      $a1, $zero, $zero

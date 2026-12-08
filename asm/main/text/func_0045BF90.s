@@ -85,7 +85,7 @@ glabel func_0045BF90
     /* 35C220 0045C0A0 1E180346 */  madda.s    $f3, $f3
     /* 35C224 0045C0A4 1C200446 */  madd.s     $f0, $f4, $f4
     /* 35C228 0045C0A8 04050046 */  c1         0x504
-    /* 35C22C 0045C0AC E440040C */  jal        func_00110390
+    /* 35C22C 0045C0AC E440040C */  jal        Normalise__7CVectorFv
     /* 35C230 0045C0B0 C000A427 */   addiu     $a0, $sp, 0xC0
     /* 35C234 0045C0B4 000025C6 */  lwc1       $f5, 0x0($s1)
     /* 35C238 0045C0B8 000004C6 */  lwc1       $f4, 0x0($s0)

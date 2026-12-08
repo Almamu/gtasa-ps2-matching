@@ -15,7 +15,7 @@ glabel func_00379B00
     /* 279C88 00379B08 1000BFFF */  sd         $ra, 0x10($sp)
     /* 279C8C 00379B0C 889FA524 */  addiu      $a1, $a1, %lo(func_00379F88)
     /* 279C90 00379B10 0000A0AF */  sw         $zero, 0x0($sp)
-    /* 279C94 00379B14 72E40D0C */  jal        func_003791C8
+    /* 279C94 00379B14 72E40D0C */  jal        RpClumpForAllAtomics
     /* 279C98 00379B18 2D30A003 */   daddu     $a2, $sp, $zero
     /* 279C9C 00379B1C 0000A28F */  lw         $v0, 0x0($sp)
     /* 279CA0 00379B20 1000BFDF */  ld         $ra, 0x10($sp)

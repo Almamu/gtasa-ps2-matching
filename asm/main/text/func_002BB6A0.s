@@ -148,7 +148,7 @@ glabel func_002BB6A0
     /* 1BBA14 002BB894 000062DC */  ld         $v0, 0x0($v1)
     /* 1BBA18 002BB898 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 1BBA1C 002BB89C 000082FC */  sd         $v0, 0x0($a0)
-    /* 1BBA20 002BB8A0 E440040C */  jal        func_00110390
+    /* 1BBA20 002BB8A0 E440040C */  jal        Normalise__7CVectorFv
     /* 1BBA24 002BB8A4 080080E4 */   swc1      $f0, 0x8($a0)
     /* 1BBA28 002BB8A8 0801A4C7 */  lwc1       $f4, 0x108($sp)
     /* 1BBA2C 002BB8AC 803E023C */  lui        $v0, (0x3E800000 >> 16)

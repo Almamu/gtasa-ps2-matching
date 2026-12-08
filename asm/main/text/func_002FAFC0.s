@@ -46,7 +46,7 @@ glabel func_002FAFC0
     /* 1FB1C4 002FB044 140000E6 */  swc1       $f0, 0x14($s0)
     /* 1FB1C8 002FB048 5800A0C7 */  lwc1       $f0, 0x58($sp)
     /* 1FB1CC 002FB04C 01001546 */  sub.s      $f0, $f0, $f21
-    /* 1FB1D0 002FB050 E440040C */  jal        func_00110390
+    /* 1FB1D0 002FB050 E440040C */  jal        Normalise__7CVectorFv
     /* 1FB1D4 002FB054 180000E6 */   swc1      $f0, 0x18($s0)
     /* 1FB1D8 002FB058 200000AE */  sw         $zero, 0x20($s0)
     /* 1FB1DC 002FB05C 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -62,7 +62,7 @@ glabel func_002FAFC0
     /* 1FB204 002FB084 4400A0C7 */  lwc1       $f0, 0x44($sp)
     /* 1FB208 002FB088 040000E6 */  swc1       $f0, 0x4($s0)
     /* 1FB20C 002FB08C 4800A0C7 */  lwc1       $f0, 0x48($sp)
-    /* 1FB210 002FB090 E440040C */  jal        func_00110390
+    /* 1FB210 002FB090 E440040C */  jal        Normalise__7CVectorFv
     /* 1FB214 002FB094 080000E6 */   swc1      $f0, 0x8($s0)
     /* 1FB218 002FB098 3000A427 */  addiu      $a0, $sp, 0x30
     /* 1FB21C 002FB09C 10000526 */  addiu      $a1, $s0, 0x10

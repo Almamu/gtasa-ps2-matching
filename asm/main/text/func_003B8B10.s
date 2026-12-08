@@ -312,7 +312,7 @@ glabel func_003B8B10
     /* 2B90E0 003B8F60 1005A5E7 */  swc1       $f5, 0x510($sp)
     /* 2B90E4 003B8F64 0005A4E7 */  swc1       $f4, 0x500($sp)
     /* 2B90E8 003B8F68 FC04A2E7 */  swc1       $f2, 0x4FC($sp)
-    /* 2B90EC 003B8F6C E440040C */  jal        func_00110390
+    /* 2B90EC 003B8F6C E440040C */  jal        Normalise__7CVectorFv
     /* 2B90F0 003B8F70 F804A0E7 */   swc1      $f0, 0x4F8($sp)
     /* 2B90F4 003B8F74 A040023C */  lui        $v0, (0x40A00000 >> 16)
     /* 2B90F8 003B8F78 7804A627 */  addiu      $a2, $sp, 0x478
@@ -1061,7 +1061,7 @@ glabel func_003B8B10
     /* 2B9BC8 003B9A48 480000C6 */  lwc1       $f0, 0x48($s0)
     /* 2B9BCC 003B9A4C 3C05A0E7 */  swc1       $f0, 0x53C($sp)
     /* 2B9BD0 003B9A50 4C0000C6 */  lwc1       $f0, 0x4C($s0)
-    /* 2B9BD4 003B9A54 E440040C */  jal        func_00110390
+    /* 2B9BD4 003B9A54 E440040C */  jal        Normalise__7CVectorFv
     /* 2B9BD8 003B9A58 4005A0E7 */   swc1      $f0, 0x540($sp)
     /* 2B9BDC 003B9A5C 4005A0C7 */  lwc1       $f0, 0x540($sp)
     /* 2B9BE0 003B9A60 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -1094,7 +1094,7 @@ glabel func_003B8B10
     /* 2B9C4C 003B9ACC 1004A0C7 */  lwc1       $f0, 0x410($sp)
     /* 2B9C50 003B9AD0 9005A2E7 */  swc1       $f2, 0x590($sp)
     /* 2B9C54 003B9AD4 9405A1E7 */  swc1       $f1, 0x594($sp)
-    /* 2B9C58 003B9AD8 E440040C */  jal        func_00110390
+    /* 2B9C58 003B9AD8 E440040C */  jal        Normalise__7CVectorFv
     /* 2B9C5C 003B9ADC 9805A0E7 */   swc1      $f0, 0x598($sp)
     /* 2B9C60 003B9AE0 F803A427 */  addiu      $a0, $sp, 0x3F8
     /* 2B9C64 003B9AE4 9005A527 */  addiu      $a1, $sp, 0x590
@@ -1106,7 +1106,7 @@ glabel func_003B8B10
     /* 2B9C7C 003B9AFC 0004A0C7 */  lwc1       $f0, 0x400($sp)
     /* 2B9C80 003B9B00 8005A2E7 */  swc1       $f2, 0x580($sp)
     /* 2B9C84 003B9B04 8405A1E7 */  swc1       $f1, 0x584($sp)
-    /* 2B9C88 003B9B08 E440040C */  jal        func_00110390
+    /* 2B9C88 003B9B08 E440040C */  jal        Normalise__7CVectorFv
     /* 2B9C8C 003B9B0C 8805A0E7 */   swc1      $f0, 0x588($sp)
     /* 2B9C90 003B9B10 440002C6 */  lwc1       $f2, 0x44($s0)
     /* 2B9C94 003B9B14 B005ACC7 */  lwc1       $f12, 0x5B0($sp)

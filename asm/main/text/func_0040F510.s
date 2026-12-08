@@ -289,7 +289,7 @@ glabel func_0040F510
     /* 30FA88 0040F908 0800A0C4 */  lwc1       $f0, 0x8($a1)
     /* 30FA8C 0040F90C 01080046 */  sub.s      $f0, $f1, $f0
     /* 30FA90 0040F910 000040E4 */  swc1       $f0, 0x0($v0)
-    /* 30FA94 0040F914 E440040C */  jal        func_00110390
+    /* 30FA94 0040F914 E440040C */  jal        Normalise__7CVectorFv
     /* 30FA98 0040F918 000040AC */   sw        $zero, 0x0($v0)
     /* 30FA9C 0040F91C 0C00438E */  lw         $v1, 0xC($s2)
     /* 30FAA0 0040F920 000001C6 */  lwc1       $f1, 0x0($s0)

@@ -23,7 +23,7 @@ glabel func_003E1220
     /* 2E13C8 003E1248 2D204000 */  daddu      $a0, $v0, $zero
     /* 2E13CC 003E124C 040041E4 */  swc1       $f1, 0x4($v0)
     /* 2E13D0 003E1250 080040E4 */  swc1       $f0, 0x8($v0)
-    /* 2E13D4 003E1254 E440040C */  jal        func_00110390
+    /* 2E13D4 003E1254 E440040C */  jal        Normalise__7CVectorFv
     /* 2E13D8 003E1258 2800A0AF */   sw        $zero, 0x28($sp)
     /* 2E13DC 003E125C 000006C6 */  lwc1       $f6, 0x0($s0)
     /* 2E13E0 003E1260 2000A5C7 */  lwc1       $f5, 0x20($sp)

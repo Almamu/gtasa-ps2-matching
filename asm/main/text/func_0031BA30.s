@@ -318,7 +318,7 @@ glabel func_0031BA30
     /* 21C01C 0031BE9C 6403A1E7 */  swc1       $f1, 0x364($sp)
     /* 21C020 0031BEA0 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 21C024 0031BEA4 01000146 */  sub.s      $f0, $f0, $f1
-    /* 21C028 0031BEA8 E440040C */  jal        func_00110390
+    /* 21C028 0031BEA8 E440040C */  jal        Normalise__7CVectorFv
     /* 21C02C 0031BEAC 6803A0E7 */   swc1      $f0, 0x368($sp)
   .L0031BEB0:
     /* 21C030 0031BEB0 D08781C7 */  lwc1       $f1, %gp_rel(D_006639C0)($gp)
@@ -435,7 +435,7 @@ glabel func_0031BA30
     /* 21C1D8 0031C058 6403A1E7 */  swc1       $f1, 0x364($sp)
     /* 21C1DC 0031C05C 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 21C1E0 0031C060 01000146 */  sub.s      $f0, $f0, $f1
-    /* 21C1E4 0031C064 E440040C */  jal        func_00110390
+    /* 21C1E4 0031C064 E440040C */  jal        Normalise__7CVectorFv
     /* 21C1E8 0031C068 6803A0E7 */   swc1      $f0, 0x368($sp)
   .L0031C06C:
     /* 21C1EC 0031C06C D48781C7 */  lwc1       $f1, %gp_rel(D_006639C4)($gp)
@@ -607,7 +607,7 @@ glabel func_0031BA30
     /* 21C45C 0031C2DC 6403A1E7 */  swc1       $f1, 0x364($sp)
     /* 21C460 0031C2E0 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 21C464 0031C2E4 01000146 */  sub.s      $f0, $f0, $f1
-    /* 21C468 0031C2E8 E440040C */  jal        func_00110390
+    /* 21C468 0031C2E8 E440040C */  jal        Normalise__7CVectorFv
     /* 21C46C 0031C2EC 6803A0E7 */   swc1      $f0, 0x368($sp)
   .L0031C2F0:
     /* 21C470 0031C2F0 F40981C6 */  lwc1       $f1, 0x9F4($s4)
@@ -675,7 +675,7 @@ glabel func_0031BA30
     /* 21C55C 0031C3DC 7C03A48F */  lw         $a0, 0x37C($sp)
     /* 21C560 0031C3E0 03008010 */  beqz       $a0, .L0031C3F0
     /* 21C564 0031C3E4 2D286002 */   daddu     $a1, $s3, $zero
-    /* 21C568 0031C3E8 A8CF050C */  jal        func_00173EA0
+    /* 21C568 0031C3E8 A8CF050C */  jal        SetComponentAtomicAlpha__8CVehicleFP8RpAtomici
     /* 21C56C 0031C3EC 00000000 */   nop
   .L0031C3F0:
     /* 21C570 0031C3F0 80101000 */  sll        $v0, $s0, 2
@@ -708,7 +708,7 @@ glabel func_0031BA30
     /* 21C5D8 0031C458 00000000 */   nop
     /* 21C5DC 0031C45C 2D280000 */  daddu      $a1, $zero, $zero
   .L0031C460:
-    /* 21C5E0 0031C460 A8CF050C */  jal        func_00173EA0
+    /* 21C5E0 0031C460 A8CF050C */  jal        SetComponentAtomicAlpha__8CVehicleFP8RpAtomici
     /* 21C5E4 0031C464 7C03A48F */   lw        $a0, 0x37C($sp)
   .L0031C468:
     /* 21C5E8 0031C468 0C000224 */  addiu      $v0, $zero, 0xC

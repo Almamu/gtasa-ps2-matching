@@ -102,7 +102,7 @@ glabel func_0050D3A0
     /* 40D660 0050D4E0 E801A0AF */  sw         $zero, 0x1E8($sp)
     /* 40D664 0050D4E4 01080046 */  sub.s      $f0, $f1, $f0
     /* 40D668 0050D4E8 E401A2E7 */  swc1       $f2, 0x1E4($sp)
-    /* 40D66C 0050D4EC E440040C */  jal        func_00110390
+    /* 40D66C 0050D4EC E440040C */  jal        Normalise__7CVectorFv
     /* 40D670 0050D4F0 E001A0E7 */   swc1      $f0, 0x1E0($sp)
     /* 40D674 0050D4F4 E801A2C7 */  lwc1       $f2, 0x1E8($sp)
     /* 40D678 0050D4F8 E401A1C7 */  lwc1       $f1, 0x1E4($sp)

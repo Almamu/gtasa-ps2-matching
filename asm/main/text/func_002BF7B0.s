@@ -69,7 +69,7 @@ glabel func_002BF7B0
     /* 1BFA04 002BF884 00000000 */  nop
   .L002BF888:
     /* 1BFA08 002BF888 2000A427 */  addiu      $a0, $sp, 0x20
-    /* 1BFA0C 002BF88C E440040C */  jal        func_00110390
+    /* 1BFA0C 002BF88C E440040C */  jal        Normalise__7CVectorFv
     /* 1BFA10 002BF890 2800A0AF */   sw        $zero, 0x28($sp)
     /* 1BFA14 002BF894 2000A5C7 */  lwc1       $f5, 0x20($sp)
     /* 1BFA18 002BF898 C842023C */  lui        $v0, (0x42C80000 >> 16)

@@ -46,7 +46,7 @@ glabel func_001DB1E0
     /* DB3DC 001DB25C 81100346 */  sub.s      $f2, $f2, $f3
     /* DB3E0 001DB260 01080046 */  sub.s      $f0, $f1, $f0
     /* DB3E4 001DB264 B400A2E7 */  swc1       $f2, 0xB4($sp)
-    /* DB3E8 001DB268 E440040C */  jal        func_00110390
+    /* DB3E8 001DB268 E440040C */  jal        Normalise__7CVectorFv
     /* DB3EC 001DB26C B000A0E7 */   swc1      $f0, 0xB0($sp)
     /* DB3F0 001DB270 B000A0C7 */  lwc1       $f0, 0xB0($sp)
     /* DB3F4 001DB274 B400A1C7 */  lwc1       $f1, 0xB4($sp)

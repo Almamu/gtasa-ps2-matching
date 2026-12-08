@@ -122,7 +122,7 @@ glabel func_001DD500
     /* DD820 001DD6A0 3002A427 */  addiu      $a0, $sp, 0x230
     /* DD824 001DD6A4 3002A0E7 */  swc1       $f0, 0x230($sp)
     /* DD828 001DD6A8 3802A2AF */  sw         $v0, 0x238($sp)
-    /* DD82C 001DD6AC E440040C */  jal        func_00110390
+    /* DD82C 001DD6AC E440040C */  jal        Normalise__7CVectorFv
     /* DD830 001DD6B0 3402B4E7 */   swc1      $f20, 0x234($sp)
     /* DD834 001DD6B4 3802A5C7 */  lwc1       $f5, 0x238($sp)
     /* DD838 001DD6B8 7042023C */  lui        $v0, (0x42700000 >> 16)
@@ -293,7 +293,7 @@ glabel func_001DD500
     /* DDABC 001DD93C 000082E4 */  swc1       $f2, 0x0($a0)
     /* DDAC0 001DD940 040081E4 */  swc1       $f1, 0x4($a0)
     /* DDAC4 001DD944 080080E4 */  swc1       $f0, 0x8($a0)
-    /* DDAC8 001DD948 E440040C */  jal        func_00110390
+    /* DDAC8 001DD948 E440040C */  jal        Normalise__7CVectorFv
     /* DDACC 001DD94C 0802A0AF */   sw        $zero, 0x208($sp)
     /* DDAD0 001DD950 0802A2C7 */  lwc1       $f2, 0x208($sp)
     /* DDAD4 001DD954 2041023C */  lui        $v0, (0x41200000 >> 16)
@@ -1127,7 +1127,7 @@ glabel func_001DD500
     /* DE6D8 001DE558 000082E4 */  swc1       $f2, 0x0($a0)
     /* DE6DC 001DE55C 040081E4 */  swc1       $f1, 0x4($a0)
     /* DE6E0 001DE560 080080E4 */  swc1       $f0, 0x8($a0)
-    /* DE6E4 001DE564 E440040C */  jal        func_00110390
+    /* DE6E4 001DE564 E440040C */  jal        Normalise__7CVectorFv
     /* DE6E8 001DE568 C801A0AF */   sw        $zero, 0x1C8($sp)
     /* DE6EC 001DE56C C001A6C7 */  lwc1       $f6, 0x1C0($sp)
     /* DE6F0 001DE570 0040033C */  lui        $v1, (0x40000000 >> 16)

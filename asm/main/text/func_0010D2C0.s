@@ -24,7 +24,7 @@ glabel func_0010D2C0
     /* D46C 0010D2EC A0738424 */  addiu      $a0, $a0, %lo(D_005F73A0)
     /* D470 0010D2F0 C073A524 */  addiu      $a1, $a1, %lo(D_005F73C0)
     /* D474 0010D2F4 78010624 */  addiu      $a2, $zero, 0x178
-    /* D478 0010D2F8 343E150C */  jal        func_0054F8D0
+    /* D478 0010D2F8 343E150C */  jal        printf
     /* D47C 0010D2FC D073E724 */   addiu     $a3, $a3, %lo(D_005F73D0)
     /* D480 0010D300 4D000000 */  break      0, 1
     /* D484 0010D304 00000000 */  nop

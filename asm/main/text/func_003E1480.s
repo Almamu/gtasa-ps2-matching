@@ -65,7 +65,7 @@ glabel func_003E1480
     /* 2E16BC 003E153C 000082E4 */  swc1       $f2, 0x0($a0)
     /* 2E16C0 003E1540 040081E4 */  swc1       $f1, 0x4($a0)
     /* 2E16C4 003E1544 080080E4 */  swc1       $f0, 0x8($a0)
-    /* 2E16C8 003E1548 E440040C */  jal        func_00110390
+    /* 2E16C8 003E1548 E440040C */  jal        Normalise__7CVectorFv
     /* 2E16CC 003E154C 4800A0AF */   sw        $zero, 0x48($sp)
     /* 2E16D0 003E1550 1400028E */  lw         $v0, 0x14($s0)
     /* 2E16D4 003E1554 4000A5C7 */  lwc1       $f5, 0x40($sp)

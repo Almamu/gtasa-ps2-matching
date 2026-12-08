@@ -104,7 +104,7 @@ glabel func_002742C0
     /* 1745A8 00274428 2A44150C */  jal        func_005510A8
     /* 1745AC 0027442C E800A2FF */   sd        $v0, 0xE8($sp)
     /* 1745B0 00274430 2D204002 */  daddu      $a0, $s2, $zero
-    /* 1745B4 00274434 60D3090C */  jal        func_00274D80
+    /* 1745B4 00274434 60D3090C */  jal        GetSurfaceIdFromName__14SurfaceInfos_cFPc
     /* 1745B8 00274438 B001A527 */   addiu     $a1, $sp, 0x1B0
     /* 1745BC 0027443C 2D804000 */  daddu      $s0, $v0, $zero
     /* 1745C0 00274440 9001A427 */  addiu      $a0, $sp, 0x190

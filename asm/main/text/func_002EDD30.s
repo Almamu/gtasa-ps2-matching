@@ -48,7 +48,7 @@ glabel func_002EDD30
     /* 1EDF34 002EDDB4 00000000 */  nop
   .L002EDDB8:
     /* 1EDF38 002EDDB8 A007A427 */  addiu      $a0, $sp, 0x7A0
-    /* 1EDF3C 002EDDBC E440040C */  jal        func_00110390
+    /* 1EDF3C 002EDDBC E440040C */  jal        Normalise__7CVectorFv
     /* 1EDF40 002EDDC0 A807A0AF */   sw        $zero, 0x7A8($sp)
     /* 1EDF44 002EDDC4 A007A0C7 */  lwc1       $f0, 0x7A0($sp)
     /* 1EDF48 002EDDC8 7000013C */  lui        $at, %hi(D_006FE644)

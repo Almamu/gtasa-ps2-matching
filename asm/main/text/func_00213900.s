@@ -140,7 +140,7 @@ glabel func_00213900
     /* 113C64 00213AE4 040022E6 */  swc1       $f2, 0x4($s1)
     /* 113C68 00213AE8 080024E6 */  swc1       $f4, 0x8($s1)
   .L00213AEC:
-    /* 113C6C 00213AEC E440040C */  jal        func_00110390
+    /* 113C6C 00213AEC E440040C */  jal        Normalise__7CVectorFv
     /* 113C70 00213AF0 2D202002 */   daddu     $a0, $s1, $zero
     /* 113C74 00213AF4 2D100002 */  daddu      $v0, $s0, $zero
     /* 113C78 00213AF8 5000BFDF */  ld         $ra, 0x50($sp)

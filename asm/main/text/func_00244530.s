@@ -42,7 +42,7 @@ glabel func_00244530
     /* 144720 002445A0 F5FF4014 */  bnez       $v0, .L00244578
     /* 144724 002445A4 00000000 */   nop
   .L002445A8:
-    /* 144728 002445A8 D4030C0C */  jal        func_00300F50
+    /* 144728 002445A8 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 14472C 002445AC 30B08427 */   addiu     $a0, $gp, %gp_rel(D_00666220)
     /* 144730 002445B0 2D904000 */  daddu      $s2, $v0, $zero
     /* 144734 002445B4 2D800000 */  daddu      $s0, $zero, $zero

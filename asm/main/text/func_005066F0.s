@@ -238,9 +238,9 @@ glabel func_005066F0
     /* 406BD0 00506A50 140040C6 */  lwc1       $f0, 0x14($s2)
     /* 406BD4 00506A54 8400A0E7 */  swc1       $f0, 0x84($sp)
     /* 406BD8 00506A58 180040C6 */  lwc1       $f0, 0x18($s2)
-    /* 406BDC 00506A5C E440040C */  jal        func_00110390
+    /* 406BDC 00506A5C E440040C */  jal        Normalise__7CVectorFv
     /* 406BE0 00506A60 8800A0E7 */   swc1      $f0, 0x88($sp)
-    /* 406BE4 00506A64 E440040C */  jal        func_00110390
+    /* 406BE4 00506A64 E440040C */  jal        Normalise__7CVectorFv
     /* 406BE8 00506A68 8000A427 */   addiu     $a0, $sp, 0x80
     /* 406BEC 00506A6C 9000A6C7 */  lwc1       $f6, 0x90($sp)
     /* 406BF0 00506A70 8000A5C7 */  lwc1       $f5, 0x80($sp)

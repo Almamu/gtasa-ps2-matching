@@ -23,7 +23,7 @@ glabel func_0089A0E0
     /* C788 0089A108 8A00043C */  lui        $a0, %hi(D_0089D170)
     /* C78C 0089A10C 70D18424 */  addiu      $a0, $a0, %lo(D_0089D170)
     /* C790 0089A110 0100A224 */  addiu      $v0, $a1, 0x1
-    /* C794 0089A114 343E150C */  jal        func_0054F8D0
+    /* C794 0089A114 343E150C */  jal        printf
     /* C798 0089A118 681A82AF */   sw        $v0, 0x1A68($gp) /* Failed to symbolize address 0x0066CC58 for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */
     /* C79C 0089A11C 2C69220C */  jal        func_0089A4B0
     /* C7A0 0089A120 3000A427 */   addiu     $a0, $sp, 0x30

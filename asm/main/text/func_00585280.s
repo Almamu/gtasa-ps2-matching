@@ -550,7 +550,7 @@ glabel func_00585280
     /* 485C1C 00585A9C 06100046 */  mov.s      $f0, $f2
     /* 485C20 00585AA0 3002A2E7 */  swc1       $f2, 0x230($sp)
     /* 485C24 00585AA4 9002A1E7 */  swc1       $f1, 0x290($sp)
-    /* 485C28 00585AA8 E440040C */  jal        func_00110390
+    /* 485C28 00585AA8 E440040C */  jal        Normalise__7CVectorFv
     /* 485C2C 00585AAC 8002A0E7 */   swc1      $f0, 0x280($sp)
     /* 485C30 00585AB0 B402A6C7 */  lwc1       $f6, 0x2B4($sp)
     /* 485C34 00585AB4 140041C6 */  lwc1       $f1, 0x14($s2)
@@ -629,7 +629,7 @@ glabel func_00585280
     /* 485D54 00585BD4 06100046 */  mov.s      $f0, $f2
     /* 485D58 00585BD8 E001A2E7 */  swc1       $f2, 0x1E0($sp)
     /* 485D5C 00585BDC 9002A1E7 */  swc1       $f1, 0x290($sp)
-    /* 485D60 00585BE0 E440040C */  jal        func_00110390
+    /* 485D60 00585BE0 E440040C */  jal        Normalise__7CVectorFv
     /* 485D64 00585BE4 8002A0E7 */   swc1      $f0, 0x280($sp)
     /* 485D68 00585BE8 B402A6C7 */  lwc1       $f6, 0x2B4($sp)
     /* 485D6C 00585BEC 040041C6 */  lwc1       $f1, 0x4($s2)
@@ -705,7 +705,7 @@ glabel func_00585280
     /* 485E80 00585D00 06100046 */  mov.s      $f0, $f2
     /* 485E84 00585D04 9001A2E7 */  swc1       $f2, 0x190($sp)
     /* 485E88 00585D08 9002A1E7 */  swc1       $f1, 0x290($sp)
-    /* 485E8C 00585D0C E440040C */  jal        func_00110390
+    /* 485E8C 00585D0C E440040C */  jal        Normalise__7CVectorFv
     /* 485E90 00585D10 8002A0E7 */   swc1      $f0, 0x280($sp)
     /* 485E94 00585D14 B402A6C7 */  lwc1       $f6, 0x2B4($sp)
     /* 485E98 00585D18 040041C6 */  lwc1       $f1, 0x4($s2)

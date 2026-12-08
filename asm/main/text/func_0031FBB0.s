@@ -169,7 +169,7 @@ glabel func_0031FBB0
     /* 21FF94 0031FE14 180020C6 */  lwc1       $f0, 0x18($s1)
     /* 21FF98 0031FE18 000082E4 */  swc1       $f2, 0x0($a0)
     /* 21FF9C 0031FE1C 040081E4 */  swc1       $f1, 0x4($a0)
-    /* 21FFA0 0031FE20 E440040C */  jal        func_00110390
+    /* 21FFA0 0031FE20 E440040C */  jal        Normalise__7CVectorFv
     /* 21FFA4 0031FE24 080080E4 */   swc1      $f0, 0x8($a0)
     /* 21FFA8 0031FE28 5C830C0C */  jal        func_00320D70
     /* 21FFAC 0031FE2C F000A427 */   addiu     $a0, $sp, 0xF0

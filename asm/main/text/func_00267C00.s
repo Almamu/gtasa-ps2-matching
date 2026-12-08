@@ -12,11 +12,11 @@ nonmatching func_00267C00, 0x74
 glabel func_00267C00
     /* 167D80 00267C00 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 167D84 00267C04 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 167D88 00267C08 68050C0C */  jal        func_003015A0
+    /* 167D88 00267C08 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 167D8C 00267C0C 0000B07F */   sq        $s0, 0x0($sp)
-    /* 167D90 00267C10 D4030C0C */  jal        func_00300F50
+    /* 167D90 00267C10 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 167D94 00267C14 9CB28427 */   addiu     $a0, $gp, %gp_rel(D_0066648C)
-    /* 167D98 00267C18 54050C0C */  jal        func_00301550
+    /* 167D98 00267C18 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 167D9C 00267C1C 2D204000 */   daddu     $a0, $v0, $zero
     /* 167DA0 00267C20 2D800000 */  daddu      $s0, $zero, $zero
   .L00267C24:
@@ -34,7 +34,7 @@ glabel func_00267C00
     /* 167DD0 00267C50 4000022A */  slti       $v0, $s0, 0x40
     /* 167DD4 00267C54 F3FF4014 */  bnez       $v0, .L00267C24
     /* 167DD8 00267C58 00000000 */   nop
-    /* 167DDC 00267C5C 70050C0C */  jal        func_003015C0
+    /* 167DDC 00267C5C 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 167DE0 00267C60 00000000 */   nop
     /* 167DE4 00267C64 1000BFDF */  ld         $ra, 0x10($sp)
     /* 167DE8 00267C68 0000B07B */  lq         $s0, 0x0($sp)

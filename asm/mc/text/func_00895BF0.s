@@ -15,7 +15,7 @@ glabel func_00895BF0
     /* 8278 00895BF8 1000B17F */  sq         $s1, 0x10($sp)
     /* 827C 00895BFC D04C0A0C */  jal        func_00293340
     /* 8280 00895C00 0000B07F */   sq        $s0, 0x0($sp)
-    /* 8284 00895C04 440A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC34)
+    /* 8284 00895C04 440A8427 */  addiu      $a0, $gp, %gp_rel(m_CurrLevel__9CTheZones)
     /* 8288 00895C08 AC3A220C */  jal        func_0088EAB0
     /* 828C 00895C0C 04000524 */   addiu     $a1, $zero, 0x4
     /* 8290 00895C10 340A8427 */  addiu      $a0, $gp, %gp_rel(D_0066BC24)

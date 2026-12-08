@@ -43,7 +43,7 @@ glabel func_00378180
     /* 278378 003781F8 4000A627 */  addiu      $a2, $sp, 0x40
     /* 27837C 003781FC 889FA524 */  addiu      $a1, $a1, %lo(func_00379F88)
     /* 278380 00378200 4000A0AF */  sw         $zero, 0x40($sp)
-    /* 278384 00378204 72E40D0C */  jal        func_003791C8
+    /* 278384 00378204 72E40D0C */  jal        RpClumpForAllAtomics
     /* 278388 00378208 2D206002 */   daddu     $a0, $s3, $zero
     /* 27838C 0037820C 4000A38F */  lw         $v1, 0x40($sp)
     /* 278390 00378210 3800053C */  lui        $a1, %hi(func_00379FA0)

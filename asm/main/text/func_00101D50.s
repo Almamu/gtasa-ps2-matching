@@ -16,7 +16,7 @@ glabel func_00101D50
     /* 1EDC 00101D5C 0000B07F */  sq         $s0, 0x0($sp)
     /* 1EE0 00101D60 2D888000 */  daddu      $s1, $a0, $zero
     /* 1EE4 00101D64 1400848C */  lw         $a0, 0x14($a0)
-    /* 1EE8 00101D68 D82A040C */  jal        func_0010AB60
+    /* 1EE8 00101D68 D82A040C */  jal        ConvertBoneTag2BoneName__Fi
     /* 1EEC 00101D6C 2D80A000 */   daddu     $s0, $a1, $zero
     /* 1EF0 00101D70 2D204000 */  daddu      $a0, $v0, $zero
     /* 1EF4 00101D74 06008010 */  beqz       $a0, .L00101D90

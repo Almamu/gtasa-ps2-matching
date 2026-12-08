@@ -51,7 +51,7 @@ glabel func_0028AF80
     /* 18B18C 0028B00C 2900053C */  lui        $a1, %hi(func_0028ABF0)
     /* 18B190 0028B010 2D200002 */  daddu      $a0, $s0, $zero
     /* 18B194 0028B014 F0ABA524 */  addiu      $a1, $a1, %lo(func_0028ABF0)
-    /* 18B198 0028B018 72E40D0C */  jal        func_003791C8
+    /* 18B198 0028B018 72E40D0C */  jal        RpClumpForAllAtomics
     /* 18B19C 0028B01C 2D304002 */   daddu     $a2, $s2, $zero
     /* 18B1A0 0028B020 B83A040C */  jal        func_0010EAE0
     /* 18B1A4 0028B024 2D204002 */   daddu     $a0, $s2, $zero

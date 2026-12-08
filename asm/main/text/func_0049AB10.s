@@ -1774,7 +1774,7 @@ glabel func_0049AB10
     /* 39C5C0 0049C440 7000013C */  lui        $at, %hi(D_006FE0B4)
     /* 39C5C4 0049C444 B4E020C4 */  lwc1       $f0, %lo(D_006FE0B4)($at)
     /* 39C5C8 0049C448 7C03A1E7 */  swc1       $f1, 0x37C($sp)
-    /* 39C5CC 0049C44C E440040C */  jal        func_00110390
+    /* 39C5CC 0049C44C E440040C */  jal        Normalise__7CVectorFv
     /* 39C5D0 0049C450 7803A0E7 */   swc1      $f0, 0x378($sp)
     /* 39C5D4 0049C454 A4F20F0C */  jal        func_003FCA90
     /* 39C5D8 0049C458 24000424 */   addiu     $a0, $zero, 0x24

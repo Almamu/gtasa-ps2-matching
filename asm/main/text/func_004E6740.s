@@ -50,7 +50,7 @@ glabel func_004E6740
     /* 3E6944 004E67C4 080000C6 */  lwc1       $f0, 0x8($s0)
     /* 3E6948 004E67C8 01080046 */  sub.s      $f0, $f1, $f0
     /* 3E694C 004E67CC 000040E4 */  swc1       $f0, 0x0($v0)
-    /* 3E6950 004E67D0 E440040C */  jal        func_00110390
+    /* 3E6950 004E67D0 E440040C */  jal        Normalise__7CVectorFv
     /* 3E6954 004E67D4 000040AC */   sw        $zero, 0x0($v0)
     /* 3E6958 004E67D8 00006DC6 */  lwc1       $f13, 0x0($s3)
     /* 3E695C 004E67DC 5000ACC7 */  lwc1       $f12, 0x50($sp)

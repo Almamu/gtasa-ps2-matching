@@ -46,7 +46,7 @@ glabel func_004F2BA0
     /* 3F2DA4 004F2C24 8600133C */  lui        $s3, %hi(D_0085BAF0)
     /* 3F2DA8 004F2C28 F0BA7326 */  addiu      $s3, $s3, %lo(D_0085BAF0)
   .L004F2C2C:
-    /* 3F2DAC 004F2C2C F8C8130C */  jal        func_004F23E0
+    /* 3F2DAC 004F2C2C F8C8130C */  jal        GetPrice__9CShoppingFUi
     /* 3F2DB0 004F2C30 2D200002 */   daddu     $a0, $s0, $zero
     /* 3F2DB4 004F2C34 84098693 */  lbu        $a2, %gp_rel(D_0066BB74)($gp)
     /* 3F2DB8 004F2C38 2D904000 */  daddu      $s2, $v0, $zero

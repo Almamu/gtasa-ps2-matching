@@ -420,7 +420,7 @@ glabel func_0020BB60
     /* 10C2D8 0020C158 140000C6 */  lwc1       $f0, 0x14($s0)
     /* 10C2DC 0020C15C 940120E6 */  swc1       $f0, 0x194($s1)
     /* 10C2E0 0020C160 180000C6 */  lwc1       $f0, 0x18($s0)
-    /* 10C2E4 0020C164 E440040C */  jal        func_00110390
+    /* 10C2E4 0020C164 E440040C */  jal        Normalise__7CVectorFv
     /* 10C2E8 0020C168 980120E6 */   swc1      $f0, 0x198($s1)
     /* 10C2EC 0020C16C 200000C6 */  lwc1       $f0, 0x20($s0)
     /* 10C2F0 0020C170 B4012426 */  addiu      $a0, $s1, 0x1B4
@@ -428,7 +428,7 @@ glabel func_0020BB60
     /* 10C2F8 0020C178 240000C6 */  lwc1       $f0, 0x24($s0)
     /* 10C2FC 0020C17C B80120E6 */  swc1       $f0, 0x1B8($s1)
     /* 10C300 0020C180 280000C6 */  lwc1       $f0, 0x28($s0)
-    /* 10C304 0020C184 E440040C */  jal        func_00110390
+    /* 10C304 0020C184 E440040C */  jal        Normalise__7CVectorFv
     /* 10C308 0020C188 BC0120E6 */   swc1      $f0, 0x1BC($s1)
     /* 10C30C 0020C18C 6000A427 */  addiu      $a0, $sp, 0x60
     /* 10C310 0020C190 90012526 */  addiu      $a1, $s1, 0x190
@@ -440,7 +440,7 @@ glabel func_0020BB60
     /* 10C328 0020C1A8 6800A0C7 */  lwc1       $f0, 0x68($sp)
     /* 10C32C 0020C1AC E000A2E7 */  swc1       $f2, 0xE0($sp)
     /* 10C330 0020C1B0 E400A1E7 */  swc1       $f1, 0xE4($sp)
-    /* 10C334 0020C1B4 E440040C */  jal        func_00110390
+    /* 10C334 0020C1B4 E440040C */  jal        Normalise__7CVectorFv
     /* 10C338 0020C1B8 E800A0E7 */   swc1      $f0, 0xE8($sp)
     /* 10C33C 0020C1BC 5000A427 */  addiu      $a0, $sp, 0x50
     /* 10C340 0020C1C0 E000A527 */  addiu      $a1, $sp, 0xE0
@@ -452,7 +452,7 @@ glabel func_0020BB60
     /* 10C358 0020C1D8 5400A0C7 */  lwc1       $f0, 0x54($sp)
     /* 10C35C 0020C1DC B80120E6 */  swc1       $f0, 0x1B8($s1)
     /* 10C360 0020C1E0 5800A0C7 */  lwc1       $f0, 0x58($sp)
-    /* 10C364 0020C1E4 E440040C */  jal        func_00110390
+    /* 10C364 0020C1E4 E440040C */  jal        Normalise__7CVectorFv
     /* 10C368 0020C1E8 BC0120E6 */   swc1      $f0, 0x1BC($s1)
     /* 10C36C 0020C1EC FC00A0AF */  sw         $zero, 0xFC($sp)
     /* 10C370 0020C1F0 FC00A427 */  addiu      $a0, $sp, 0xFC

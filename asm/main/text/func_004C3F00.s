@@ -140,7 +140,7 @@ glabel func_004C3F00
     /* 3C4254 004C40D4 0400448C */  lw         $a0, 0x4($v0)
     /* 3C4258 004C40D8 7042023C */  lui        $v0, (0x42700000 >> 16)
     /* 3C425C 004C40DC 00A08244 */  mtc1       $v0, $f20
-    /* 3C4260 004C40E0 8001130C */  jal        func_004C0600
+    /* 3C4260 004C40E0 8001130C */  jal        GetIsWearingBalaclava__15CPedClothesDescFv
     /* 3C4264 004C40E4 00000000 */   nop
     /* 3C4268 004C40E8 05004010 */  beqz       $v0, .L004C4100
     /* 3C426C 004C40EC 9000B327 */   addiu     $s3, $sp, 0x90
@@ -330,7 +330,7 @@ glabel func_004C3F00
     /* 3C4508 004C4388 0400448C */  lw         $a0, 0x4($v0)
     /* 3C450C 004C438C 5C42023C */  lui        $v0, (0x425C0000 >> 16)
     /* 3C4510 004C4390 00A08244 */  mtc1       $v0, $f20
-    /* 3C4514 004C4394 8001130C */  jal        func_004C0600
+    /* 3C4514 004C4394 8001130C */  jal        GetIsWearingBalaclava__15CPedClothesDescFv
     /* 3C4518 004C4398 00000000 */   nop
     /* 3C451C 004C439C 05004010 */  beqz       $v0, .L004C43B4
     /* 3C4520 004C43A0 6000B327 */   addiu     $s3, $sp, 0x60

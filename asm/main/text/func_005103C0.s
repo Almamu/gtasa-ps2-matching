@@ -41,7 +41,7 @@ glabel func_005103C0
     /* 4105B0 00510430 C6850046 */  mov.s      $f23, $f16
     /* 4105B4 00510434 868D0046 */  mov.s      $f22, $f17
     /* 4105B8 00510438 46950046 */  mov.s      $f21, $f18
-    /* 4105BC 0051043C 60D3090C */  jal        func_00274D80
+    /* 4105BC 0051043C 60D3090C */  jal        GetSurfaceIdFromName__14SurfaceInfos_cFPc
     /* 4105C0 00510440 069D0046 */   mov.s     $f20, $f19
     /* 4105C4 00510444 2D20A002 */  daddu      $a0, $s5, $zero
     /* 4105C8 00510448 000082A2 */  sb         $v0, 0x0($s4)

@@ -581,7 +581,7 @@ glabel func_002984E0
     /* 198EB8 00298D38 0002A0E7 */  swc1       $f0, 0x200($sp)
     /* 198EBC 00298D3C 040040C4 */  lwc1       $f0, 0x4($v0)
     /* 198EC0 00298D40 0402A0E7 */  swc1       $f0, 0x204($sp)
-    /* 198EC4 00298D44 E440040C */  jal        func_00110390
+    /* 198EC4 00298D44 E440040C */  jal        Normalise__7CVectorFv
     /* 198EC8 00298D48 0802A0AF */   sw        $zero, 0x208($sp)
     /* 198ECC 00298D4C A8130F0C */  jal        func_003C4EA0
     /* 198ED0 00298D50 00000000 */   nop

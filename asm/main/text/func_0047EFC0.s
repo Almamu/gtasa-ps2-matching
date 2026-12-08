@@ -310,7 +310,7 @@ glabel func_0047EFC0
     /* 37F5A4 0047F424 01080046 */  sub.s      $f0, $f1, $f0
     /* 37F5A8 0047F428 8804A4E7 */  swc1       $f4, 0x488($sp)
     /* 37F5AC 0047F42C 8404A2E7 */  swc1       $f2, 0x484($sp)
-    /* 37F5B0 0047F430 E440040C */  jal        func_00110390
+    /* 37F5B0 0047F430 E440040C */  jal        Normalise__7CVectorFv
     /* 37F5B4 0047F434 8004A0E7 */   swc1      $f0, 0x480($sp)
     /* 37F5B8 0047F438 05A80046 */  abs.s      $f0, $f21
     /* 37F5BC 0047F43C 34001446 */  c.lt.s     $f0, $f20
@@ -1091,7 +1091,7 @@ glabel func_0047EFC0
     /* 380144 0047FFC4 00000000 */  nop
   .L0047FFC8:
     /* 380148 0047FFC8 B804828E */  lw         $v0, 0x4B8($s4)
-    /* 38014C 0047FFCC 8001130C */  jal        func_004C0600
+    /* 38014C 0047FFCC 8001130C */  jal        GetIsWearingBalaclava__15CPedClothesDescFv
     /* 380150 0047FFD0 0400448C */   lw        $a0, 0x4($v0)
     /* 380154 0047FFD4 82004010 */  beqz       $v0, .L004801E0
     /* 380158 0047FFD8 00000000 */   nop

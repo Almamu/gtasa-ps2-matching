@@ -539,7 +539,7 @@ glabel func_003D5F20
     /* 2D6850 003D66D0 040020C6 */  lwc1       $f0, 0x4($s1)
     /* 2D6854 003D66D4 D400A0E7 */  swc1       $f0, 0xD4($sp)
     /* 2D6858 003D66D8 080020C6 */  lwc1       $f0, 0x8($s1)
-    /* 2D685C 003D66DC 885A0F0C */  jal        func_003D6A20
+    /* 2D685C 003D66DC 885A0F0C */  jal        DoFxAudio__10FxSystem_cF7CVector
     /* 2D6860 003D66E0 D800A0E7 */   swc1      $f0, 0xD8($sp)
     /* 2D6864 003D66E4 00000000 */  nop
   .L003D66E8:

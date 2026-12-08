@@ -712,7 +712,7 @@ glabel func_00520FF0
     /* 421BE8 00521A68 81180246 */  sub.s      $f2, $f3, $f2
     /* 421BEC 00521A6C 01080046 */  sub.s      $f0, $f1, $f0
     /* 421BF0 00521A70 2401A2E7 */  swc1       $f2, 0x124($sp)
-    /* 421BF4 00521A74 E440040C */  jal        func_00110390
+    /* 421BF4 00521A74 E440040C */  jal        Normalise__7CVectorFv
     /* 421BF8 00521A78 2001A0E7 */   swc1      $f0, 0x120($sp)
     /* 421BFC 00521A7C 2D204002 */  daddu      $a0, $s2, $zero
     /* 421C00 00521A80 4001A527 */  addiu      $a1, $sp, 0x140

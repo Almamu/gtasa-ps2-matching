@@ -19,7 +19,7 @@ glabel func_002C8EE0
     /* 1C9078 002C8EF8 0000B07F */  sq         $s0, 0x0($sp)
     /* 1C907C 002C8EFC 2D888000 */  daddu      $s1, $a0, $zero
     /* 1C9080 002C8F00 14F2248C */  lw         $a0, %lo(D_005FF214)($at)
-    /* 1C9084 002C8F04 440A908F */  lw         $s0, %gp_rel(D_0066BC34)($gp)
+    /* 1C9084 002C8F04 440A908F */  lw         $s0, %gp_rel(m_CurrLevel__9CTheZones)($gp)
     /* 1C9088 002C8F08 40180400 */  sll        $v1, $a0, 1
     /* 1C908C 002C8F0C 21186400 */  addu       $v1, $v1, $a0
     /* 1C9090 002C8F10 80300300 */  sll        $a2, $v1, 2

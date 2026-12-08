@@ -265,7 +265,7 @@ glabel func_001DB610
     /* DBB14 001DB994 3001A0E7 */  swc1       $f0, 0x130($sp)
     /* DBB18 001DB998 3001A427 */  addiu      $a0, $sp, 0x130
     /* DBB1C 001DB99C 3401BBE7 */  swc1       $f27, 0x134($sp)
-    /* DBB20 001DB9A0 E440040C */  jal        func_00110390
+    /* DBB20 001DB9A0 E440040C */  jal        Normalise__7CVectorFv
     /* DBB24 001DB9A4 3801A0AF */   sw        $zero, 0x138($sp)
     /* DBB28 001DB9A8 9AEC140C */  jal        sinf
     /* DBB2C 001DB9AC 06A30046 */   mov.s     $f12, $f20

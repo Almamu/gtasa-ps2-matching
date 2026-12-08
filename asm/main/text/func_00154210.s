@@ -23,34 +23,34 @@ glabel func_00154210
     /* 543B8 00154238 1BD82290 */  lbu        $v0, %lo(D_0088D81B)($at)
     /* 543BC 0015423C 3A004010 */  beqz       $v0, .L00154328
     /* 543C0 00154240 2D908000 */   daddu     $s2, $a0, $zero
-    /* 543C4 00154244 E041040C */  jal        func_00110780
+    /* 543C4 00154244 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 543C8 00154248 9806448E */   lw        $a0, 0x698($s2)
     /* 543CC 0015424C 9806448E */  lw         $a0, 0x698($s2)
-    /* 543D0 00154250 E041040C */  jal        func_00110780
+    /* 543D0 00154250 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 543D4 00154254 2D804000 */   daddu     $s0, $v0, $zero
     /* 543D8 00154258 4800428C */  lw         $v0, 0x48($v0)
     /* 543DC 0015425C 09F84000 */  jalr       $v0
     /* 543E0 00154260 2D200002 */   daddu     $a0, $s0, $zero
-    /* 543E4 00154264 E041040C */  jal        func_00110780
+    /* 543E4 00154264 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 543E8 00154268 A406448E */   lw        $a0, 0x6A4($s2)
     /* 543EC 0015426C A406448E */  lw         $a0, 0x6A4($s2)
-    /* 543F0 00154270 E041040C */  jal        func_00110780
+    /* 543F0 00154270 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 543F4 00154274 2D804000 */   daddu     $s0, $v0, $zero
     /* 543F8 00154278 4800428C */  lw         $v0, 0x48($v0)
     /* 543FC 0015427C 09F84000 */  jalr       $v0
     /* 54400 00154280 2D200002 */   daddu     $a0, $s0, $zero
-    /* 54404 00154284 E041040C */  jal        func_00110780
+    /* 54404 00154284 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54408 00154288 9006448E */   lw        $a0, 0x690($s2)
     /* 5440C 0015428C 9006448E */  lw         $a0, 0x690($s2)
-    /* 54410 00154290 E041040C */  jal        func_00110780
+    /* 54410 00154290 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54414 00154294 2D804000 */   daddu     $s0, $v0, $zero
     /* 54418 00154298 4800428C */  lw         $v0, 0x48($v0)
     /* 5441C 0015429C 09F84000 */  jalr       $v0
     /* 54420 001542A0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 54424 001542A4 E041040C */  jal        func_00110780
+    /* 54424 001542A4 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54428 001542A8 9C06448E */   lw        $a0, 0x69C($s2)
     /* 5442C 001542AC 9C06448E */  lw         $a0, 0x69C($s2)
-    /* 54430 001542B0 E041040C */  jal        func_00110780
+    /* 54430 001542B0 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54434 001542B4 2D804000 */   daddu     $s0, $v0, $zero
     /* 54438 001542B8 4800428C */  lw         $v0, 0x48($v0)
     /* 5443C 001542BC 09F84000 */  jalr       $v0
@@ -58,10 +58,10 @@ glabel func_00154210
     /* 54444 001542C4 9406448E */  lw         $a0, 0x694($s2)
     /* 54448 001542C8 09008010 */  beqz       $a0, .L001542F0
     /* 5444C 001542CC 00000000 */   nop
-    /* 54450 001542D0 E041040C */  jal        func_00110780
+    /* 54450 001542D0 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54454 001542D4 00000000 */   nop
     /* 54458 001542D8 9406448E */  lw         $a0, 0x694($s2)
-    /* 5445C 001542DC E041040C */  jal        func_00110780
+    /* 5445C 001542DC E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54460 001542E0 2D804000 */   daddu     $s0, $v0, $zero
     /* 54464 001542E4 4800428C */  lw         $v0, 0x48($v0)
     /* 54468 001542E8 09F84000 */  jalr       $v0
@@ -70,10 +70,10 @@ glabel func_00154210
     /* 54470 001542F0 A006448E */  lw         $a0, 0x6A0($s2)
     /* 54474 001542F4 0E008010 */  beqz       $a0, .L00154330
     /* 54478 001542F8 00000000 */   nop
-    /* 5447C 001542FC E041040C */  jal        func_00110780
+    /* 5447C 001542FC E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54480 00154300 00000000 */   nop
     /* 54484 00154304 A006448E */  lw         $a0, 0x6A0($s2)
-    /* 54488 00154308 E041040C */  jal        func_00110780
+    /* 54488 00154308 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 5448C 0015430C 2D804000 */   daddu     $s0, $v0, $zero
     /* 54490 00154310 4800428C */  lw         $v0, 0x48($v0)
     /* 54494 00154314 09F84000 */  jalr       $v0
@@ -198,10 +198,10 @@ glabel func_00154210
     /* 54664 001544E4 10004424 */   addiu     $a0, $v0, 0x10
     /* 54668 001544E8 5CFE0C0C */  jal        func_0033F970
     /* 5466C 001544EC A406448E */   lw        $a0, 0x6A4($s2)
-    /* 54670 001544F0 E041040C */  jal        func_00110780
+    /* 54670 001544F0 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54674 001544F4 A406448E */   lw        $a0, 0x6A4($s2)
     /* 54678 001544F8 A406448E */  lw         $a0, 0x6A4($s2)
-    /* 5467C 001544FC E041040C */  jal        func_00110780
+    /* 5467C 001544FC E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54680 00154500 2D984000 */   daddu     $s3, $v0, $zero
     /* 54684 00154504 4800428C */  lw         $v0, 0x48($v0)
     /* 54688 00154508 09F84000 */  jalr       $v0
@@ -253,10 +253,10 @@ glabel func_00154210
     /* 5473C 001545BC 10004424 */   addiu     $a0, $v0, 0x10
     /* 54740 001545C0 5CFE0C0C */  jal        func_0033F970
     /* 54744 001545C4 9806448E */   lw        $a0, 0x698($s2)
-    /* 54748 001545C8 E041040C */  jal        func_00110780
+    /* 54748 001545C8 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 5474C 001545CC 9806448E */   lw        $a0, 0x698($s2)
     /* 54750 001545D0 9806448E */  lw         $a0, 0x698($s2)
-    /* 54754 001545D4 E041040C */  jal        func_00110780
+    /* 54754 001545D4 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 54758 001545D8 2D984000 */   daddu     $s3, $v0, $zero
     /* 5475C 001545DC 4800428C */  lw         $v0, 0x48($v0)
     /* 54760 001545E0 09F84000 */  jalr       $v0

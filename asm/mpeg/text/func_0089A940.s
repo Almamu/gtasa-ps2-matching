@@ -12,6 +12,6 @@ nonmatching func_0089A940, 0x10
 glabel func_0089A940
     /* CFC0 0089A940 2D288000 */  daddu      $a1, $a0, $zero
     /* CFC4 0089A944 8A00043C */  lui        $a0, %hi(D_0089D1D8)
-    /* CFC8 0089A948 343E1508 */  j          func_0054F8D0
+    /* CFC8 0089A948 343E1508 */  j          printf
     /* CFCC 0089A94C D8D18424 */   addiu     $a0, $a0, %lo(D_0089D1D8)
 endlabel func_0089A940

@@ -55,7 +55,7 @@ glabel func_0012C6F0
     /* 2C918 0012C798 1E180346 */  madda.s    $f3, $f3
     /* 2C91C 0012C79C 1C200446 */  madd.s     $f0, $f4, $f4
     /* 2C920 0012C7A0 04050046 */  c1         0x504
-    /* 2C924 0012C7A4 E440040C */  jal        func_00110390
+    /* 2C924 0012C7A4 E440040C */  jal        Normalise__7CVectorFv
     /* 2C928 0012C7A8 6000A427 */   addiu     $a0, $sp, 0x60
     /* 2C92C 0012C7AC 7000A6C7 */  lwc1       $f6, 0x70($sp)
     /* 2C930 0012C7B0 0040023C */  lui        $v0, (0x40000000 >> 16)

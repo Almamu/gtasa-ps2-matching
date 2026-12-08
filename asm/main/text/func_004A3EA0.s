@@ -14,15 +14,15 @@ glabel func_004A3EA0
     /* 3A4024 004A3EA4 A8CE8427 */  addiu      $a0, $gp, %gp_rel(D_00668098)
     /* 3A4028 004A3EA8 2000BFFF */  sd         $ra, 0x20($sp)
     /* 3A402C 004A3EAC 1000B17F */  sq         $s1, 0x10($sp)
-    /* 3A4030 004A3EB0 D4030C0C */  jal        func_00300F50
+    /* 3A4030 004A3EB0 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 3A4034 004A3EB4 0000B07F */   sq        $s0, 0x0($sp)
-    /* 3A4038 004A3EB8 68050C0C */  jal        func_003015A0
+    /* 3A4038 004A3EB8 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 3A403C 004A3EBC 2D804000 */   daddu     $s0, $v0, $zero
-    /* 3A4040 004A3EC0 54050C0C */  jal        func_00301550
+    /* 3A4040 004A3EC0 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 3A4044 004A3EC4 2D200002 */   daddu     $a0, $s0, $zero
     /* 3A4048 004A3EC8 6200043C */  lui        $a0, %hi(D_00625C60)
     /* 3A404C 004A3ECC 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3A4050 004A3ED0 DC160D0C */  jal        func_00345B70
+    /* 3A4050 004A3ED0 DC160D0C */  jal        RwTextureRead
     /* 3A4054 004A3ED4 605C8424 */   addiu     $a0, $a0, %lo(D_00625C60)
     /* 3A4058 004A3ED8 5000478C */  lw         $a3, 0x50($v0)
     /* 3A405C 004A3EDC 00FF0624 */  addiu      $a2, $zero, -0x100
@@ -38,7 +38,7 @@ glabel func_004A3EA0
     /* 3A4084 004A3F04 2418C300 */  and        $v1, $a2, $v1
     /* 3A4088 004A3F08 00336334 */  ori        $v1, $v1, 0x3300
     /* 3A408C 004A3F0C 500043AC */  sw         $v1, 0x50($v0)
-    /* 3A4090 004A3F10 DC160D0C */  jal        func_00345B70
+    /* 3A4090 004A3F10 DC160D0C */  jal        RwTextureRead
     /* 3A4094 004A3F14 B01382AF */   sw        $v0, %gp_rel(D_0066C5A0)($gp)
     /* 3A4098 004A3F18 5000478C */  lw         $a3, 0x50($v0)
     /* 3A409C 004A3F1C 00FF0624 */  addiu      $a2, $zero, -0x100
@@ -55,7 +55,7 @@ glabel func_004A3EA0
     /* 3A40C8 004A3F48 2418C300 */  and        $v1, $a2, $v1
     /* 3A40CC 004A3F4C 00336334 */  ori        $v1, $v1, 0x3300
     /* 3A40D0 004A3F50 500043AC */  sw         $v1, 0x50($v0)
-    /* 3A40D4 004A3F54 DC160D0C */  jal        func_00345B70
+    /* 3A40D4 004A3F54 DC160D0C */  jal        RwTextureRead
     /* 3A40D8 004A3F58 601522AC */   sw        $v0, %lo(pPlatebackTexTab__18CCustomCarPlateMgr)($at)
     /* 3A40DC 004A3F5C 5000478C */  lw         $a3, 0x50($v0)
     /* 3A40E0 004A3F60 00FF0624 */  addiu      $a2, $zero, -0x100
@@ -72,7 +72,7 @@ glabel func_004A3EA0
     /* 3A410C 004A3F8C 2418C300 */  and        $v1, $a2, $v1
     /* 3A4110 004A3F90 00336334 */  ori        $v1, $v1, 0x3300
     /* 3A4114 004A3F94 500043AC */  sw         $v1, 0x50($v0)
-    /* 3A4118 004A3F98 DC160D0C */  jal        func_00345B70
+    /* 3A4118 004A3F98 DC160D0C */  jal        RwTextureRead
     /* 3A411C 004A3F9C 641522AC */   sw        $v0, %lo(D_00851564)($at)
     /* 3A4120 004A3FA0 5000458C */  lw         $a1, 0x50($v0)
     /* 3A4124 004A3FA4 00FF0424 */  addiu      $a0, $zero, -0x100
@@ -86,7 +86,7 @@ glabel func_004A3EA0
     /* 3A4144 004A3FC4 24188300 */  and        $v1, $a0, $v1
     /* 3A4148 004A3FC8 00336334 */  ori        $v1, $v1, 0x3300
     /* 3A414C 004A3FCC 500043AC */  sw         $v1, 0x50($v0)
-    /* 3A4150 004A3FD0 70050C0C */  jal        func_003015C0
+    /* 3A4150 004A3FD0 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 3A4154 004A3FD4 681522AC */   sw        $v0, %lo(D_00851568)($at)
     /* 3A4158 004A3FD8 3000A327 */  addiu      $v1, $sp, 0x30
     /* 3A415C 004A3FDC 08006010 */  beqz       $v1, .L004A4000

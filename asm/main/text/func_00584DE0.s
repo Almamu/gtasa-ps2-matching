@@ -30,7 +30,7 @@ glabel func_00584DE0
     /* 484FA4 00584E24 000040E6 */  swc1       $f0, 0x0($s2)
     /* 484FA8 00584E28 0800A0C4 */  lwc1       $f0, 0x8($a1)
     /* 484FAC 00584E2C 02000146 */  mul.s      $f0, $f0, $f1
-    /* 484FB0 00584E30 E440040C */  jal        func_00110390
+    /* 484FB0 00584E30 E440040C */  jal        Normalise__7CVectorFv
     /* 484FB4 00584E34 000020E6 */   swc1      $f0, 0x0($s1)
     /* 484FB8 00584E38 2D206002 */  daddu      $a0, $s3, $zero
     /* 484FBC 00584E3C 1014160C */  jal        func_00585040

@@ -16,7 +16,7 @@ glabel func_00290440
     /* 1905CC 0029044C 0000B07F */  sq         $s0, 0x0($sp)
     /* 1905D0 00290450 2D888000 */  daddu      $s1, $a0, $zero
     /* 1905D4 00290454 2D80A000 */  daddu      $s0, $a1, $zero
-    /* 1905D8 00290458 D4030C0C */  jal        func_00300F50
+    /* 1905D8 00290458 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 1905DC 0029045C 2D200002 */   daddu     $a0, $s0, $zero
     /* 1905E0 00290460 0A0022A6 */  sh         $v0, 0xA($s1)
     /* 1905E4 00290464 FFFF0324 */  addiu      $v1, $zero, -0x1

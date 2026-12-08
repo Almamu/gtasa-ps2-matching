@@ -35,7 +35,7 @@ glabel func_0019A070
     /* 9A240 0019A0C0 2D006004 */  bltz       $v1, .L0019A178
     /* 9A244 0019A0C4 00000000 */   nop
   .L0019A0C8:
-    /* 9A248 0019A0C8 E041040C */  jal        func_00110780
+    /* 9A248 0019A0C8 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 9A24C 0019A0CC 3005648E */   lw        $a0, 0x530($s3)
     /* 9A250 0019A0D0 2D804000 */  daddu      $s0, $v0, $zero
     /* 9A254 0019A0D4 1B000012 */  beqz       $s0, .L0019A144
@@ -63,7 +63,7 @@ glabel func_0019A070
     /* 9A2AC 0019A12C 2D200002 */   daddu     $a0, $s0, $zero
     /* 9A2B0 0019A130 2D280000 */  daddu      $a1, $zero, $zero
   .L0019A134:
-    /* 9A2B4 0019A134 A8CF050C */  jal        func_00173EA0
+    /* 9A2B4 0019A134 A8CF050C */  jal        SetComponentAtomicAlpha__8CVehicleFP8RpAtomici
     /* 9A2B8 0019A138 00000000 */   nop
     /* 9A2BC 0019A13C 04000324 */  addiu      $v1, $zero, 0x4
     /* 9A2C0 0019A140 020003A2 */  sb         $v1, 0x2($s0)

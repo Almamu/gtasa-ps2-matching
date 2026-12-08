@@ -22,26 +22,26 @@ glabel func_0089C100
     /* E7A4 0089C124 2D100000 */   daddu     $v0, $zero, $zero
   .L0089C128:
     /* E7A8 0089C128 8A00043C */  lui        $a0, %hi(D_008A2B40)
-    /* E7AC 0089C12C D4030C0C */  jal        func_00300F50
+    /* E7AC 0089C12C D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* E7B0 0089C130 402B8424 */   addiu     $a0, $a0, %lo(D_008A2B40)
-    /* E7B4 0089C134 68050C0C */  jal        func_003015A0
+    /* E7B4 0089C134 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* E7B8 0089C138 2D804000 */   daddu     $s0, $v0, $zero
-    /* E7BC 0089C13C 54050C0C */  jal        func_00301550
+    /* E7BC 0089C13C 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* E7C0 0089C140 2D200002 */   daddu     $a0, $s0, $zero
     /* E7C4 0089C144 8A00043C */  lui        $a0, %hi(D_008A2B50)
     /* E7C8 0089C148 2D280000 */  daddu      $a1, $zero, $zero
-    /* E7CC 0089C14C DC160D0C */  jal        func_00345B70
+    /* E7CC 0089C14C DC160D0C */  jal        RwTextureRead
     /* E7D0 0089C150 502B8424 */   addiu     $a0, $a0, %lo(D_008A2B50)
     /* E7D4 0089C154 0000428C */  lw         $v0, 0x0($v0)
     /* E7D8 0089C158 8A00043C */  lui        $a0, %hi(D_008A2B60)
     /* E7DC 0089C15C 8400013C */  lui        $at, (0x845EF0 >> 16)
     /* E7E0 0089C160 602B8424 */  addiu      $a0, $a0, %lo(D_008A2B60)
     /* E7E4 0089C164 2D280000 */  daddu      $a1, $zero, $zero
-    /* E7E8 0089C168 DC160D0C */  jal        func_00345B70
+    /* E7E8 0089C168 DC160D0C */  jal        RwTextureRead
     /* E7EC 0089C16C F05E22AC */   sw        $v0, (0x845EF0 & 0xFFFF)($at)
     /* E7F0 0089C170 0000428C */  lw         $v0, 0x0($v0)
     /* E7F4 0089C174 8400013C */  lui        $at, (0x845EF4 >> 16)
-    /* E7F8 0089C178 70050C0C */  jal        func_003015C0
+    /* E7F8 0089C178 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* E7FC 0089C17C F45E22AC */   sw        $v0, (0x845EF4 & 0xFFFF)($at)
     /* E800 0089C180 8400033C */  lui        $v1, %hi(D_00845F00)
     /* E804 0089C184 8400043C */  lui        $a0, %hi(D_00846500)

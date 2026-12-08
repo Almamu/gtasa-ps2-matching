@@ -129,7 +129,7 @@ glabel func_001A3900
     /* A3C1C 001A3A9C 00000000 */   nop
   .L001A3AA0:
     /* A3C20 001A3AA0 B804028E */  lw         $v0, 0x4B8($s0)
-    /* A3C24 001A3AA4 8001130C */  jal        func_004C0600
+    /* A3C24 001A3AA4 8001130C */  jal        GetIsWearingBalaclava__15CPedClothesDescFv
     /* A3C28 001A3AA8 0400448C */   lw        $a0, 0x4($v0)
     /* A3C2C 001A3AAC 03004010 */  beqz       $v0, .L001A3ABC
     /* A3C30 001A3AB0 36001124 */   addiu     $s1, $zero, 0x36

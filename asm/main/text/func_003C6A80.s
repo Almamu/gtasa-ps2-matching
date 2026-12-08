@@ -36,7 +36,7 @@ glabel func_003C6A80
   .L003C6AD8:
     /* 2C6C58 003C6AD8 6200043C */  lui        $a0, %hi(D_00624B00)
     /* 2C6C5C 003C6ADC 004B8424 */  addiu      $a0, $a0, %lo(D_00624B00)
-    /* 2C6C60 003C6AE0 343E150C */  jal        func_0054F8D0
+    /* 2C6C60 003C6AE0 343E150C */  jal        printf
     /* 2C6C64 003C6AE4 2D288002 */   daddu     $a1, $s4, $zero
     /* 2C6C68 003C6AE8 C8EE140C */  jal        func_0053BB20
     /* 2C6C6C 003C6AEC 02000424 */   addiu     $a0, $zero, 0x2

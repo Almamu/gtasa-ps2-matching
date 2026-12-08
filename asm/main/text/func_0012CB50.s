@@ -100,7 +100,7 @@ glabel func_0012CB50
     /* 2CE2C 0012CCAC 8000A1E7 */  swc1       $f1, 0x80($sp)
     /* 2CE30 0012CCB0 000020E6 */  swc1       $f0, 0x0($s1)
     /* 2CE34 0012CCB4 7800A0C7 */  lwc1       $f0, 0x78($sp)
-    /* 2CE38 0012CCB8 E440040C */  jal        func_00110390
+    /* 2CE38 0012CCB8 E440040C */  jal        Normalise__7CVectorFv
     /* 2CE3C 0012CCBC 000000E6 */   swc1      $f0, 0x0($s0)
     /* 2CE40 0012CCC0 8000A1C7 */  lwc1       $f1, 0x80($sp)
     /* 2CE44 0012CCC4 8045033C */  lui        $v1, (0x45800000 >> 16)

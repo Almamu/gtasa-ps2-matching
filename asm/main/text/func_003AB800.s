@@ -793,7 +793,7 @@ glabel func_003AB800
     /* 2AC578 003AC3F8 01005124 */   addiu     $s1, $v0, 0x1
     /* 2AC57C 003AC3FC 00000000 */  nop
   .L003AC400:
-    /* 2AC580 003AC400 E440040C */  jal        func_00110390
+    /* 2AC580 003AC400 E440040C */  jal        Normalise__7CVectorFv
     /* 2AC584 003AC404 E001A427 */   addiu     $a0, $sp, 0x1E0
     /* 2AC588 003AC408 0C0307C6 */  lwc1       $f7, 0x30C($s0)
     /* 2AC58C 003AC40C 40101100 */  sll        $v0, $s1, 1

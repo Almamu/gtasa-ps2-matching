@@ -42,7 +42,7 @@ glabel func_003EAEC0
     /* 2EB0AC 003EAF2C 01080046 */  sub.s      $f0, $f1, $f0
     /* 2EB0B0 003EAF30 6800A4E7 */  swc1       $f4, 0x68($sp)
     /* 2EB0B4 003EAF34 6400A2E7 */  swc1       $f2, 0x64($sp)
-    /* 2EB0B8 003EAF38 E440040C */  jal        func_00110390
+    /* 2EB0B8 003EAF38 E440040C */  jal        Normalise__7CVectorFv
     /* 2EB0BC 003EAF3C 6000A0E7 */   swc1      $f0, 0x60($sp)
     /* 2EB0C0 003EAF40 1400028E */  lw         $v0, 0x14($s0)
     /* 2EB0C4 003EAF44 03004010 */  beqz       $v0, .L003EAF54

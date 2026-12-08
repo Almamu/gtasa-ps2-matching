@@ -47,7 +47,7 @@ glabel func_004F78F0
     /* 3F7AF8 004F7978 21284300 */  addu       $a1, $v0, $v1
     /* 3F7AFC 004F797C 0600B014 */  bne        $a1, $s0, .L004F7998
     /* 3F7B00 004F7980 6200043C */   lui       $a0, %hi(D_00626CB0)
-    /* 3F7B04 004F7984 343E150C */  jal        func_0054F8D0
+    /* 3F7B04 004F7984 343E150C */  jal        printf
     /* 3F7B08 004F7988 B06C8424 */   addiu     $a0, $a0, %lo(D_00626CB0)
     /* 3F7B0C 004F798C FA000010 */  b          .L004F7D78
     /* 3F7B10 004F7990 00000000 */   nop

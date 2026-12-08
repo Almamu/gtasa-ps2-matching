@@ -183,7 +183,7 @@ glabel func_002256D0
     /* 125AE0 00225960 C400A3E7 */  swc1       $f3, 0xC4($sp)
     /* 125AE4 00225964 C000A2E7 */  swc1       $f2, 0xC0($sp)
     /* 125AE8 00225968 0401A1E7 */  swc1       $f1, 0x104($sp)
-    /* 125AEC 0022596C E440040C */  jal        func_00110390
+    /* 125AEC 0022596C E440040C */  jal        Normalise__7CVectorFv
     /* 125AF0 00225970 0001A0E7 */   swc1      $f0, 0x100($sp)
     /* 125AF4 00225974 0001A3C7 */  lwc1       $f3, 0x100($sp)
     /* 125AF8 00225978 01000624 */  addiu      $a2, $zero, 0x1

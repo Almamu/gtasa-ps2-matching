@@ -32,7 +32,7 @@ glabel func_0089C4F0
     /* EBB8 0089C538 09006214 */  bne        $v1, $v0, .L0089C560
     /* EBBC 0089C53C 8A00043C */   lui       $a0, %hi(D_0089D240)
     /* EBC0 0089C540 FFFF1624 */  addiu      $s6, $zero, -0x1
-    /* EBC4 0089C544 343E150C */  jal        func_0054F8D0
+    /* EBC4 0089C544 343E150C */  jal        printf
     /* EBC8 0089C548 40D28424 */   addiu     $a0, $a0, %lo(D_0089D240)
     /* EBCC 0089C54C 5C000010 */  b          .L0089C6C0
     /* EBD0 0089C550 00000000 */   nop

@@ -160,7 +160,7 @@ glabel func_001DC760
     /* DCB04 001DC984 34080046 */  c.lt.s     $f1, $f0
     /* DCB08 001DC988 1B000045 */  bc1f       .L001DC9F8
     /* DCB0C 001DC98C 00000000 */   nop
-    /* DCB10 001DC990 E440040C */  jal        func_00110390
+    /* DCB10 001DC990 E440040C */  jal        Normalise__7CVectorFv
     /* DCB14 001DC994 00000000 */   nop
     /* DCB18 001DC998 1400238E */  lw         $v1, 0x14($s1)
     /* DCB1C 001DC99C 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
@@ -263,7 +263,7 @@ glabel func_001DC760
     /* DCC8C 001DCB0C 36080046 */  c.le.s     $f1, $f0
     /* DCC90 001DCB10 53000145 */  bc1t       .L001DCC60
     /* DCC94 001DCB14 00000000 */   nop
-    /* DCC98 001DCB18 E440040C */  jal        func_00110390
+    /* DCC98 001DCB18 E440040C */  jal        Normalise__7CVectorFv
     /* DCC9C 001DCB1C 00000000 */   nop
     /* DCCA0 001DCB20 1400248E */  lw         $a0, 0x14($s1)
     /* DCCA4 001DCB24 4C3F033C */  lui        $v1, (0x3F4CCCCD >> 16)

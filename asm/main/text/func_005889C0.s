@@ -108,7 +108,7 @@ glabel func_005889C0
     /* 488CA8 00588B28 9E000010 */  b          .L00588DA4
     /* 488CAC 00588B2C 04000224 */   addiu     $v0, $zero, 0x4
   .L00588B30:
-    /* 488CB0 00588B30 E440040C */  jal        func_00110390
+    /* 488CB0 00588B30 E440040C */  jal        Normalise__7CVectorFv
     /* 488CB4 00588B34 00000000 */   nop
     /* 488CB8 00588B38 40000010 */  b          .L00588C3C
     /* 488CBC 00588B3C 01001024 */   addiu     $s0, $zero, 0x1

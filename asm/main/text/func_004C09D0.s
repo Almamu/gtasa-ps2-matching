@@ -206,7 +206,7 @@ glabel func_004C09D0
     /* 3C0E20 004C0CA0 000062AC */  sw         $v0, 0x0($v1)
     /* 3C0E24 004C0CA4 4414828F */  lw         $v0, %gp_rel(D_0066C634)($gp)
     /* 3C0E28 004C0CA8 01004224 */  addiu      $v0, $v0, 0x1
-    /* 3C0E2C 004C0CAC F801130C */  jal        func_004C07E0
+    /* 3C0E2C 004C0CAC F801130C */  jal        GetClothesModelFromName__FPCc
     /* 3C0E30 004C0CB0 441482AF */   sw        $v0, %gp_rel(D_0066C634)($gp)
     /* 3C0E34 004C0CB4 4414868F */  lw         $a2, %gp_rel(D_0066C634)($gp)
     /* 3C0E38 004C0CB8 8500033C */  lui        $v1, %hi(D_008566E0)
@@ -288,7 +288,7 @@ glabel func_004C09D0
     /* 3C0F58 004C0DD8 000062AC */  sw         $v0, 0x0($v1)
     /* 3C0F5C 004C0DDC 4414828F */  lw         $v0, %gp_rel(D_0066C634)($gp)
     /* 3C0F60 004C0DE0 01004224 */  addiu      $v0, $v0, 0x1
-    /* 3C0F64 004C0DE4 F801130C */  jal        func_004C07E0
+    /* 3C0F64 004C0DE4 F801130C */  jal        GetClothesModelFromName__FPCc
     /* 3C0F68 004C0DE8 441482AF */   sw        $v0, %gp_rel(D_0066C634)($gp)
     /* 3C0F6C 004C0DEC 4414848F */  lw         $a0, %gp_rel(D_0066C634)($gp)
     /* 3C0F70 004C0DF0 8500033C */  lui        $v1, %hi(D_008566E0)

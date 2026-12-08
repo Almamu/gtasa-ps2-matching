@@ -155,7 +155,7 @@ glabel func_001EA430
     /* EA7C8 001EA648 2800A0E7 */  swc1       $f0, 0x28($sp)
     /* EA7CC 001EA64C 000004E6 */  swc1       $f4, 0x0($s0)
     /* EA7D0 001EA650 000002E5 */  swc1       $f2, 0x0($t0)
-    /* EA7D4 001EA654 E440040C */  jal        func_00110390
+    /* EA7D4 001EA654 E440040C */  jal        Normalise__7CVectorFv
     /* EA7D8 001EA658 000000AD */   sw        $zero, 0x0($t0)
     /* EA7DC 001EA65C 2800A0C7 */  lwc1       $f0, 0x28($sp)
     /* EA7E0 001EA660 00000DC6 */  lwc1       $f13, 0x0($s0)

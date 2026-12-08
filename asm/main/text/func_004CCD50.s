@@ -121,7 +121,7 @@ glabel func_004CCD50
     /* 3CD06C 004CCEEC 68D080C7 */  lwc1       $f0, %gp_rel(D_00668258)($gp)
     /* 3CD070 004CCEF0 00000000 */  nop
     /* 3CD074 004CCEF4 00000000 */  nop
-    /* 3CD078 004CCEF8 002D0A0C */  jal        func_0028B400
+    /* 3CD078 004CCEF8 002D0A0C */  jal        GetFrameFromName__15CClumpModelInfoFP7RpClumpPCc
     /* 3CD07C 004CCEFC 420D0046 */   mul.s     $f21, $f1, $f0
     /* 3CD080 004CCF00 60004010 */  beqz       $v0, .L004CD084
     /* 3CD084 004CCF04 00000000 */   nop
@@ -229,7 +229,7 @@ glabel func_004CCD50
   .L004CD084:
     /* 3CD204 004CD084 4000648E */  lw         $a0, 0x40($s3)
     /* 3CD208 004CD088 6200053C */  lui        $a1, %hi(D_00626360)
-    /* 3CD20C 004CD08C 002D0A0C */  jal        func_0028B400
+    /* 3CD20C 004CD08C 002D0A0C */  jal        GetFrameFromName__15CClumpModelInfoFP7RpClumpPCc
     /* 3CD210 004CD090 6063A524 */   addiu     $a1, $a1, %lo(D_00626360)
     /* 3CD214 004CD094 61004010 */  beqz       $v0, .L004CD21C
     /* 3CD218 004CD098 2D202002 */   daddu     $a0, $s1, $zero

@@ -136,7 +136,7 @@ glabel func_004F0B70
     /* 3F0EB4 004F0D34 080041C4 */  lwc1       $f1, 0x8($v0)
     /* 3F0EB8 004F0D38 080060C4 */  lwc1       $f0, 0x8($v1)
     /* 3F0EBC 004F0D3C 01080046 */  sub.s      $f0, $f1, $f0
-    /* 3F0EC0 004F0D40 E440040C */  jal        func_00110390
+    /* 3F0EC0 004F0D40 E440040C */  jal        Normalise__7CVectorFv
     /* 3F0EC4 004F0D44 A800A0E7 */   swc1      $f0, 0xA8($sp)
     /* 3F0EC8 004F0D48 1400628E */  lw         $v0, 0x14($s3)
     /* 3F0ECC 004F0D4C A000A6C7 */  lwc1       $f6, 0xA0($sp)

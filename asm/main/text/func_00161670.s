@@ -297,7 +297,7 @@ glabel func_00161670
     /* 61C38 00161AB8 6000A0E7 */  swc1       $f0, 0x60($sp)
     /* 61C3C 00161ABC 01290446 */  sub.s      $f4, $f5, $f4
     /* 61C40 00161AC0 000062E6 */  swc1       $f2, 0x0($s3)
-    /* 61C44 00161AC4 E440040C */  jal        func_00110390
+    /* 61C44 00161AC4 E440040C */  jal        Normalise__7CVectorFv
     /* 61C48 00161AC8 000044E6 */   swc1      $f4, 0x0($s2)
     /* 61C4C 00161ACC 1400028E */  lw         $v0, 0x14($s0)
     /* 61C50 00161AD0 00008044 */  mtc1       $zero, $f0

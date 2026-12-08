@@ -3460,7 +3460,7 @@ glabel func_004D1080
     /* 3D4310 004D4190 F4DD070C */  jal        func_001F77D0
     /* 3D4314 004D4194 01000524 */   addiu     $a1, $zero, 0x1
     /* 3D4318 004D4198 7000013C */  lui        $at, %hi(D_006FE0B0)
-    /* 3D431C 004D419C F8C8130C */  jal        func_004F23E0
+    /* 3D431C 004D419C F8C8130C */  jal        GetPrice__9CShoppingFUi
     /* 3D4320 004D41A0 B0E0248C */   lw        $a0, %lo(D_006FE0B0)($at)
     /* 3D4324 004D41A4 7000013C */  lui        $at, %hi(D_006FE0B0)
     /* 3D4328 004D41A8 2D208002 */  daddu      $a0, $s4, $zero

@@ -389,7 +389,7 @@ glabel func_001E2CA0
     /* E33A0 001E3220 0801A4E7 */  swc1       $f4, 0x108($sp)
     /* E33A4 001E3224 0001A3E7 */  swc1       $f3, 0x100($sp)
     /* E33A8 001E3228 3401A2E7 */  swc1       $f2, 0x134($sp)
-    /* E33AC 001E322C E440040C */  jal        func_00110390
+    /* E33AC 001E322C E440040C */  jal        Normalise__7CVectorFv
     /* E33B0 001E3230 3001A0E7 */   swc1      $f0, 0x130($sp)
     /* E33B4 001E3234 1400A48E */  lw         $a0, 0x14($s5)
     /* E33B8 001E3238 A040033C */  lui        $v1, (0x40A00000 >> 16)

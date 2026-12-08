@@ -28,7 +28,7 @@ glabel func_005088F0
     /* 408AAC 0050892C 32080046 */  c.eq.s     $f1, $f0
     /* 408AB0 00508930 13000145 */  bc1t       .L00508980
     /* 408AB4 00508934 4400A427 */   addiu     $a0, $sp, 0x44
-    /* 408AB8 00508938 DC160D0C */  jal        func_00345B70
+    /* 408AB8 00508938 DC160D0C */  jal        RwTextureRead
     /* 408ABC 0050893C 2D280000 */   daddu     $a1, $zero, $zero
     /* 408AC0 00508940 2D884000 */  daddu      $s1, $v0, $zero
     /* 408AC4 00508944 0E002012 */  beqz       $s1, .L00508980

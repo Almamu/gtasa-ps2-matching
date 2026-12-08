@@ -24,9 +24,9 @@ glabel func_0088F360
     /* 1A0C 0088F38C 2D200002 */   daddu     $a0, $s0, $zero
     /* 1A10 0088F390 78050C0C */  jal        func_003015E0
     /* 1A14 0088F394 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1A18 0088F398 68050C0C */  jal        func_003015A0
+    /* 1A18 0088F398 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1A1C 0088F39C 00000000 */   nop
-    /* 1A20 0088F3A0 54050C0C */  jal        func_00301550
+    /* 1A20 0088F3A0 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1A24 0088F3A4 2D200002 */   daddu     $a0, $s0, $zero
     /* 1A28 0088F3A8 8A00113C */  lui        $s1, %hi(D_008A2130)
     /* 1A2C 0088F3AC 7C00103C */  lui        $s0, %hi(D_007C2870)
@@ -45,7 +45,7 @@ glabel func_0088F360
     /* 1A5C 0088F3DC 0700422A */  slti       $v0, $s2, 0x7
     /* 1A60 0088F3E0 F7FF4014 */  bnez       $v0, .L0088F3C0
     /* 1A64 0088F3E4 04001026 */   addiu     $s0, $s0, 0x4
-    /* 1A68 0088F3E8 70050C0C */  jal        func_003015C0
+    /* 1A68 0088F3E8 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 1A6C 0088F3EC 00000000 */   nop
     /* 1A70 0088F3F0 88A30A0C */  jal        func_002A8E20
     /* 1A74 0088F3F4 00000000 */   nop

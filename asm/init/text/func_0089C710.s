@@ -71,7 +71,7 @@ glabel func_0089C710
   jlabel .L0089C7F0
     /* EE70 0089C7F0 7000043C */  lui        $a0, %hi(D_00705FC0)
     /* EE74 0089C7F4 C05F8424 */  addiu      $a0, $a0, %lo(D_00705FC0)
-    /* EE78 0089C7F8 60D3090C */  jal        func_00274D80
+    /* EE78 0089C7F8 60D3090C */  jal        GetSurfaceIdFromName__14SurfaceInfos_cFPc
     /* EE7C 0089C7FC 2D286002 */   daddu     $a1, $s3, $zero
     /* EE80 0089C800 FFFF5230 */  andi       $s2, $v0, 0xFFFF
     /* EE84 0089C804 08004016 */  bnez       $s2, .L0089C828

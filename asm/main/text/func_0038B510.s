@@ -39,7 +39,7 @@ glabel func_0038B510
     /* 28B6F4 0038B574 0000E2AC */  sw         $v0, 0x0($a3)
     /* 28B6F8 0038B578 2000038E */  lw         $v1, 0x20($s0)
     /* 28B6FC 0038B57C 2400028E */  lw         $v0, 0x24($s0)
-    /* 28B700 0038B580 72E40D0C */  jal        func_003791C8
+    /* 28B700 0038B580 72E40D0C */  jal        RpClumpForAllAtomics
     /* 28B704 0038B584 040062AC */   sw        $v0, 0x4($v1)
     /* 28B708 0038B588 3900053C */  lui        $a1, %hi(func_0038C620)
     /* 28B70C 0038B58C 2D200002 */  daddu      $a0, $s0, $zero

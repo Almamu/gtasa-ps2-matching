@@ -12,18 +12,18 @@ nonmatching func_002CFF30, 0xA4
 glabel func_002CFF30
     /* 1D00B0 002CFF30 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 1D00B4 002CFF34 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 1D00B8 002CFF38 68050C0C */  jal        func_003015A0
+    /* 1D00B8 002CFF38 68050C0C */  jal        PushCurrentTxd__9CTxdStoreFv
     /* 1D00BC 002CFF3C 00000000 */   nop
     /* 1D00C0 002CFF40 6000043C */  lui        $a0, %hi(D_005FF258)
-    /* 1D00C4 002CFF44 D4030C0C */  jal        func_00300F50
+    /* 1D00C4 002CFF44 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 1D00C8 002CFF48 58F28424 */   addiu     $a0, $a0, %lo(D_005FF258)
-    /* 1D00CC 002CFF4C 54050C0C */  jal        func_00301550
+    /* 1D00CC 002CFF4C 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1D00D0 002CFF50 2D204000 */   daddu     $a0, $v0, $zero
     /* 1D00D4 002CFF54 6000043C */  lui        $a0, %hi(D_005FF268)
     /* 1D00D8 002CFF58 2D280000 */  daddu      $a1, $zero, $zero
-    /* 1D00DC 002CFF5C DC160D0C */  jal        func_00345B70
+    /* 1D00DC 002CFF5C DC160D0C */  jal        RwTextureRead
     /* 1D00E0 002CFF60 68F28424 */   addiu     $a0, $a0, %lo(D_005FF268)
-    /* 1D00E4 002CFF64 70050C0C */  jal        func_003015C0
+    /* 1D00E4 002CFF64 70050C0C */  jal        PopCurrentTxd__9CTxdStoreFv
     /* 1D00E8 002CFF68 B40D82AF */   sw        $v0, %gp_rel(D_0066BFA4)($gp)
     /* 1D00EC 002CFF6C 8000043C */  lui        $a0, %hi(D_007FEAE0)
     /* 1D00F0 002CFF70 2D280000 */  daddu      $a1, $zero, $zero

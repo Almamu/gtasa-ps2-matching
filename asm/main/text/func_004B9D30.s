@@ -120,7 +120,7 @@ glabel func_004B9D30
     /* 3BA03C 004B9EBC 81180246 */  sub.s      $f2, $f3, $f2
     /* 3BA040 004B9EC0 1001A0E7 */  swc1       $f0, 0x110($sp)
     /* 3BA044 004B9EC4 000002E6 */  swc1       $f2, 0x0($s0)
-    /* 3BA048 004B9EC8 E440040C */  jal        func_00110390
+    /* 3BA048 004B9EC8 E440040C */  jal        Normalise__7CVectorFv
     /* 3BA04C 004B9ECC 000044E4 */   swc1      $f4, 0x0($v0)
     /* 3BA050 004B9ED0 1940023C */  lui        $v0, (0x4019999A >> 16)
     /* 3BA054 004B9ED4 9A994334 */  ori        $v1, $v0, (0x4019999A & 0xFFFF)

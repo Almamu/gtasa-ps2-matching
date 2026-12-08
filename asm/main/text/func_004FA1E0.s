@@ -25,7 +25,7 @@ glabel func_004FA1E0
     /* 3FA390 004FA210 2D286002 */   daddu     $a1, $s3, $zero
     /* 3FA394 004FA214 2D304002 */  daddu      $a2, $s2, $zero
     /* 3FA398 004FA218 2D382002 */  daddu      $a3, $s1, $zero
-    /* 3FA39C 004FA21C 7CE3130C */  jal        func_004F8DF0
+    /* 3FA39C 004FA21C 7CE3130C */  jal        ClampLimitsCurrent__10BoneNode_cFUcUcUc
     /* 3FA3A0 004FA220 2D204000 */   daddu     $a0, $v0, $zero
     /* 3FA3A4 004FA224 08000010 */  b          .L004FA248
     /* 3FA3A8 004FA228 00000000 */   nop
@@ -34,7 +34,7 @@ glabel func_004FA1E0
     /* 3FA3B0 004FA230 2D286002 */  daddu      $a1, $s3, $zero
     /* 3FA3B4 004FA234 2D304002 */  daddu      $a2, $s2, $zero
     /* 3FA3B8 004FA238 2D382002 */  daddu      $a3, $s1, $zero
-    /* 3FA3BC 004FA23C 38E3130C */  jal        func_004F8CE0
+    /* 3FA3BC 004FA23C 38E3130C */  jal        ClampLimitsDefault__10BoneNode_cFUcUcUc
     /* 3FA3C0 004FA240 2D204000 */   daddu     $a0, $v0, $zero
     /* 3FA3C4 004FA244 00000000 */  nop
   .L004FA248:

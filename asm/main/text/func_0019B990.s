@@ -393,13 +393,13 @@ glabel func_0019B990
     /* 9C0B0 0019BF30 3005048E */  lw         $a0, 0x530($s0)
     /* 9C0B4 0019BF34 0A008010 */  beqz       $a0, .L0019BF60
     /* 9C0B8 0019BF38 00000000 */   nop
-    /* 9C0BC 0019BF3C E041040C */  jal        func_00110780
+    /* 9C0BC 0019BF3C E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 9C0C0 0019BF40 00000000 */   nop
     /* 9C0C4 0019BF44 06004010 */  beqz       $v0, .L0019BF60
     /* 9C0C8 0019BF48 00000000 */   nop
     /* 9C0CC 0019BF4C 020040A0 */  sb         $zero, 0x2($v0)
     /* 9C0D0 0019BF50 2D204000 */  daddu      $a0, $v0, $zero
-    /* 9C0D4 0019BF54 A8CF050C */  jal        func_00173EA0
+    /* 9C0D4 0019BF54 A8CF050C */  jal        SetComponentAtomicAlpha__8CVehicleFP8RpAtomici
     /* 9C0D8 0019BF58 2D280000 */   daddu     $a1, $zero, $zero
     /* 9C0DC 0019BF5C 00000000 */  nop
   .L0019BF60:

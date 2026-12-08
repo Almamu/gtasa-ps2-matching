@@ -243,7 +243,7 @@ glabel func_002C7FA0
     /* 1C8468 002C82E8 8C00A727 */   addiu     $a3, $sp, 0x8C
     /* 1C846C 002C82EC 28410A0C */  jal        func_002904A0
     /* 1C8470 002C82F0 2D200002 */   daddu     $a0, $s0, $zero
-    /* 1C8474 002C82F4 D4030C0C */  jal        func_00300F50
+    /* 1C8474 002C82F4 D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 1C8478 002C82F8 2D20A002 */   daddu     $a0, $s5, $zero
     /* 1C847C 002C82FC FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 1C8480 002C8300 05004314 */  bne        $v0, $v1, .L002C8318

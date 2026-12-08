@@ -298,7 +298,7 @@ glabel func_004BDC00
     /* 3BE184 004BE004 D800A227 */  addiu      $v0, $sp, 0xD8
     /* 3BE188 004BE008 01080046 */  sub.s      $f0, $f1, $f0
     /* 3BE18C 004BE00C 000040E4 */  swc1       $f0, 0x0($v0)
-    /* 3BE190 004BE010 E440040C */  jal        func_00110390
+    /* 3BE190 004BE010 E440040C */  jal        Normalise__7CVectorFv
     /* 3BE194 004BE014 000040AC */   sw        $zero, 0x0($v0)
     /* 3BE198 004BE018 D000ACC7 */  lwc1       $f12, 0xD0($sp)
     /* 3BE19C 004BE01C 0000CDC7 */  lwc1       $f13, 0x0($fp)

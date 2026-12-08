@@ -157,7 +157,7 @@ glabel func_00501780
     /* 401B18 00501998 E803A2E7 */  swc1       $f2, 0x3E8($sp)
     /* 401B1C 0050199C EC03A1E7 */  swc1       $f1, 0x3EC($sp)
     /* 401B20 005019A0 FC03A5E7 */  swc1       $f5, 0x3FC($sp)
-    /* 401B24 005019A4 E440040C */  jal        func_00110390
+    /* 401B24 005019A4 E440040C */  jal        Normalise__7CVectorFv
     /* 401B28 005019A8 0004A0E7 */   swc1      $f0, 0x400($sp)
     /* 401B2C 005019AC 1400058E */  lw         $a1, 0x14($s0)
     /* 401B30 005019B0 F802A427 */  addiu      $a0, $sp, 0x2F8

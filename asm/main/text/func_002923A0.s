@@ -215,7 +215,7 @@ glabel func_002923A0
     /* 192810 00292690 2900053C */  lui        $a1, %hi(func_00290E00)
     /* 192814 00292694 2D208002 */  daddu      $a0, $s4, $zero
     /* 192818 00292698 000EA524 */  addiu      $a1, $a1, %lo(func_00290E00)
-    /* 19281C 0029269C 72E40D0C */  jal        func_003791C8
+    /* 19281C 0029269C 72E40D0C */  jal        RpClumpForAllAtomics
     /* 192820 002926A0 7C00A627 */   addiu     $a2, $sp, 0x7C
     /* 192824 002926A4 300A858F */  lw         $a1, %gp_rel(D_0066BC20)($gp)
     /* 192828 002926A8 40430D0C */  jal        func_00350D00

@@ -236,7 +236,7 @@ glabel func_002035A0
     /* 103A60 002038E0 140040C4 */  lwc1       $f0, 0x14($v0)
     /* 103A64 002038E4 940180E6 */  swc1       $f0, 0x194($s4)
     /* 103A68 002038E8 180040C4 */  lwc1       $f0, 0x18($v0)
-    /* 103A6C 002038EC E440040C */  jal        func_00110390
+    /* 103A6C 002038EC E440040C */  jal        Normalise__7CVectorFv
     /* 103A70 002038F0 980180E6 */   swc1      $f0, 0x198($s4)
     /* 103A74 002038F4 1C02838E */  lw         $v1, 0x21C($s4)
     /* 103A78 002038F8 05000224 */  addiu      $v0, $zero, 0x5
@@ -502,7 +502,7 @@ glabel func_002035A0
     /* 103E54 00203CD4 A40181E6 */  swc1       $f1, 0x1A4($s4)
     /* 103E58 00203CD8 588680C7 */  lwc1       $f0, %gp_rel(D_00663848)($gp)
     /* 103E5C 00203CDC 00080046 */  add.s      $f0, $f1, $f0
-    /* 103E60 00203CE0 E440040C */  jal        func_00110390
+    /* 103E60 00203CE0 E440040C */  jal        Normalise__7CVectorFv
     /* 103E64 00203CE4 A40180E6 */   swc1      $f0, 0x1A4($s4)
     /* 103E68 00203CE8 7000013C */  lui        $at, %hi(D_006FE704)
     /* 103E6C 00203CEC 04E722C4 */  lwc1       $f2, %lo(D_006FE704)($at)

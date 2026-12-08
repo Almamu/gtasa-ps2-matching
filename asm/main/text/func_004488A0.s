@@ -87,7 +87,7 @@ glabel func_004488A0
     /* 348B48 004489C8 25104300 */  or         $v0, $v0, $v1
     /* 348B4C 004489CC 490082A2 */  sb         $v0, 0x49($s4)
     /* 348B50 004489D0 4A0080A2 */  sb         $zero, 0x4A($s4)
-    /* 348B54 004489D4 E440040C */  jal        func_00110390
+    /* 348B54 004489D4 E440040C */  jal        Normalise__7CVectorFv
     /* 348B58 004489D8 340080AE */   sw        $zero, 0x34($s4)
     /* 348B5C 004489DC 3859130C */  jal        func_004D64E0
     /* 348B60 004489E0 64000424 */   addiu     $a0, $zero, 0x64

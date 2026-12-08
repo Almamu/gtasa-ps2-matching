@@ -24,7 +24,7 @@ glabel func_0010DBD0
     /* DD7C 0010DBFC 5F00053C */  lui        $a1, %hi(D_005F74F8)
     /* DD80 0010DC00 E0748424 */  addiu      $a0, $a0, %lo(D_005F74E0)
     /* DD84 0010DC04 F874A524 */  addiu      $a1, $a1, %lo(D_005F74F8)
-    /* DD88 0010DC08 343E150C */  jal        func_0054F8D0
+    /* DD88 0010DC08 343E150C */  jal        printf
     /* DD8C 0010DC0C BE030624 */   addiu     $a2, $zero, 0x3BE
     /* DD90 0010DC10 4D000000 */  break      0, 1
     /* DD94 0010DC14 00000000 */  nop

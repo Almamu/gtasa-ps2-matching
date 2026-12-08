@@ -101,7 +101,7 @@ glabel func_0033BA40
     /* 23BD0C 0033BB8C 2B000010 */  b          .L0033BC3C
     /* 23BD10 0033BB90 2D100000 */   daddu     $v0, $zero, $zero
   .L0033BB94:
-    /* 23BD14 0033BB94 DC160D0C */  jal        func_00345B70
+    /* 23BD14 0033BB94 DC160D0C */  jal        RwTextureRead
     /* 23BD18 0033BB98 2D20A003 */   daddu     $a0, $sp, $zero
     /* 23BD1C 0033BB9C 2D804000 */  daddu      $s0, $v0, $zero
     /* 23BD20 0033BBA0 0B000056 */  bnel       $s0, $zero, .L0033BBD0

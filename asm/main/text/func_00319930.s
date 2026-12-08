@@ -118,7 +118,7 @@ glabel func_00319930
     /* 219C44 00319AC4 30064296 */  lhu        $v0, 0x630($s2)
     /* 219C48 00319AC8 10004224 */  addiu      $v0, $v0, 0x10
     /* 219C4C 00319ACC 300642A6 */  sh         $v0, 0x630($s2)
-    /* 219C50 00319AD0 E041040C */  jal        func_00110780
+    /* 219C50 00319AD0 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 219C54 00319AD4 9C06448E */   lw        $a0, 0x69C($s2)
     /* 219C58 00319AD8 36000010 */  b          .L00319BB4
     /* 219C5C 00319ADC 020040A0 */   sb        $zero, 0x2($v0)
@@ -172,10 +172,10 @@ glabel func_00319930
     /* 219D10 00319B90 30064296 */  lhu        $v0, 0x630($s2)
     /* 219D14 00319B94 10004224 */  addiu      $v0, $v0, 0x10
     /* 219D18 00319B98 300642A6 */  sh         $v0, 0x630($s2)
-    /* 219D1C 00319B9C E041040C */  jal        func_00110780
+    /* 219D1C 00319B9C E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 219D20 00319BA0 A406448E */   lw        $a0, 0x6A4($s2)
     /* 219D24 00319BA4 020040A0 */  sb         $zero, 0x2($v0)
-    /* 219D28 00319BA8 E041040C */  jal        func_00110780
+    /* 219D28 00319BA8 E041040C */  jal        GetFirstObject__FP7RwFrame
     /* 219D2C 00319BAC 9806448E */   lw        $a0, 0x698($s2)
     /* 219D30 00319BB0 020040A0 */  sb         $zero, 0x2($v0)
   .L00319BB4:

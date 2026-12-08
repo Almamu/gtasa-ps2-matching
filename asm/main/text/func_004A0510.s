@@ -187,13 +187,13 @@ glabel func_004A0510
     /* 3A0940 004A07C0 00000000 */   nop
     /* 3A0944 004A07C4 2800628E */  lw         $v0, 0x28($s3)
     /* 3A0948 004A07C8 2D280000 */  daddu      $a1, $zero, $zero
-    /* 3A094C 004A07CC DC160D0C */  jal        func_00345B70
+    /* 3A094C 004A07CC DC160D0C */  jal        RwTextureRead
     /* 3A0950 004A07D0 21205200 */   addu      $a0, $v0, $s2
     /* 3A0954 004A07D4 04000010 */  b          .L004A07E8
     /* 3A0958 004A07D8 00000000 */   nop
   .L004A07DC:
     /* 3A095C 004A07DC 2800628E */  lw         $v0, 0x28($s3)
-    /* 3A0960 004A07E0 DC160D0C */  jal        func_00345B70
+    /* 3A0960 004A07E0 DC160D0C */  jal        RwTextureRead
     /* 3A0964 004A07E4 21205200 */   addu      $a0, $v0, $s2
   .L004A07E8:
     /* 3A0968 004A07E8 05004010 */  beqz       $v0, .L004A0800

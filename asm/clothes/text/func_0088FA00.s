@@ -38,7 +38,7 @@ glabel func_0088FA00
     /* 20DC 0088FA5C 8900053C */  lui        $a1, %hi(func_0088F9D0)
     /* 20E0 0088FA60 2D200002 */  daddu      $a0, $s0, $zero
     /* 20E4 0088FA64 D0F9A524 */  addiu      $a1, $a1, %lo(func_0088F9D0)
-    /* 20E8 0088FA68 72E40D0C */  jal        func_003791C8
+    /* 20E8 0088FA68 72E40D0C */  jal        RpClumpForAllAtomics
     /* 20EC 0088FA6C 2D300000 */   daddu     $a2, $zero, $zero
     /* 20F0 0088FA70 5CF60C0C */  jal        func_0033D970
     /* 20F4 0088FA74 0C12848F */   lw        $a0, 0x120C($gp) /* Failed to symbolize address 0x0066C3FC for %gp_rel. Make sure this address is within the recognized valid address space. The provided gp_value (0x0066B1F0) seems wrong. */

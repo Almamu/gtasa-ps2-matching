@@ -217,13 +217,13 @@ glabel func_0017C550
     /* 7C9E0 0017C860 01080046 */  sub.s      $f0, $f1, $f0
     /* 7C9E4 0017C864 6802A4E7 */  swc1       $f4, 0x268($sp)
     /* 7C9E8 0017C868 6402A2E7 */  swc1       $f2, 0x264($sp)
-    /* 7C9EC 0017C86C E440040C */  jal        func_00110390
+    /* 7C9EC 0017C86C E440040C */  jal        Normalise__7CVectorFv
     /* 7C9F0 0017C870 6002A0E7 */   swc1      $f0, 0x260($sp)
     /* 7C9F4 0017C874 5002A427 */  addiu      $a0, $sp, 0x250
     /* 7C9F8 0017C878 6002A527 */  addiu      $a1, $sp, 0x260
     /* 7C9FC 0017C87C 1840040C */  jal        func_00110060
     /* 7CA00 0017C880 7002A627 */   addiu     $a2, $sp, 0x270
-    /* 7CA04 0017C884 E440040C */  jal        func_00110390
+    /* 7CA04 0017C884 E440040C */  jal        Normalise__7CVectorFv
     /* 7CA08 0017C888 5002A427 */   addiu     $a0, $sp, 0x250
     /* 7CA0C 0017C88C 748588C7 */  lwc1       $f8, %gp_rel(D_00663764)($gp)
     /* 7CA10 0017C890 003F023C */  lui        $v0, (0x3F000000 >> 16)

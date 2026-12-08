@@ -15,7 +15,7 @@ glabel func_00110C80
     /* 10E08 00110C88 0000BFFF */  sd         $ra, 0x0($sp)
     /* 10E0C 00110C8C 500CA524 */  addiu      $a1, $a1, %lo(func_00110C50)
     /* 10E10 00110C90 1C00A627 */  addiu      $a2, $sp, 0x1C
-    /* 10E14 00110C94 72E40D0C */  jal        func_003791C8
+    /* 10E14 00110C94 72E40D0C */  jal        RpClumpForAllAtomics
     /* 10E18 00110C98 1C00A0AF */   sw        $zero, 0x1C($sp)
     /* 10E1C 00110C9C 1C00A28F */  lw         $v0, 0x1C($sp)
     /* 10E20 00110CA0 0000BFDF */  ld         $ra, 0x0($sp)

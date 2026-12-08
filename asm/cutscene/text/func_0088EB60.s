@@ -164,7 +164,7 @@ glabel func_0088EB60
     /* 1414 0088ED94 00000000 */  nop
   .L0088ED98:
     /* 1418 0088ED98 2D206002 */  daddu      $a0, $s3, $zero
-    /* 141C 0088ED9C 002D0A0C */  jal        func_0028B400
+    /* 141C 0088ED9C 002D0A0C */  jal        GetFrameFromName__15CClumpModelInfoFP7RpClumpPCc
     /* 1420 0088EDA0 30004526 */   addiu     $a1, $s2, 0x30
     /* 1424 0088EDA4 04004010 */  beqz       $v0, .L0088EDB8
     /* 1428 0088EDA8 2D204000 */   daddu     $a0, $v0, $zero

@@ -55,7 +55,7 @@ glabel func_00243FD0
     /* 1441F0 00244070 2400053C */  lui        $a1, %hi(func_00243F70)
     /* 1441F4 00244074 2D200002 */  daddu      $a0, $s0, $zero
     /* 1441F8 00244078 703FA524 */  addiu      $a1, $a1, %lo(func_00243F70)
-    /* 1441FC 0024407C 72E40D0C */  jal        func_003791C8
+    /* 1441FC 0024407C 72E40D0C */  jal        RpClumpForAllAtomics
     /* 144200 00244080 4F00A627 */   addiu     $a2, $sp, 0x4F
     /* 144204 00244084 08000010 */  b          .L002440A8
     /* 144208 00244088 00000000 */   nop
@@ -64,7 +64,7 @@ glabel func_00243FD0
     /* 144210 00244090 2400053C */  lui        $a1, %hi(func_00243F70)
     /* 144214 00244094 2D200002 */  daddu      $a0, $s0, $zero
     /* 144218 00244098 703FA524 */  addiu      $a1, $a1, %lo(func_00243F70)
-    /* 14421C 0024409C 72E40D0C */  jal        func_003791C8
+    /* 14421C 0024409C 72E40D0C */  jal        RpClumpForAllAtomics
     /* 144220 002440A0 2D300000 */   daddu     $a2, $zero, $zero
     /* 144224 002440A4 00000000 */  nop
   .L002440A8:

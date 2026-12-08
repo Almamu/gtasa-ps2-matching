@@ -94,7 +94,7 @@ glabel func_002C1F10
   .L002C2048:
     /* 1C21C8 002C2048 9C05040C */  jal        func_00101670
     /* 1C21CC 002C204C 08000424 */   addiu     $a0, $zero, 0x8
-    /* 1C21D0 002C2050 54050C0C */  jal        func_00301550
+    /* 1C21D0 002C2050 54050C0C */  jal        SetCurrentTxd__9CTxdStoreFi
     /* 1C21D4 002C2054 0A006486 */   lh        $a0, 0xA($s3)
     /* 1C21D8 002C2058 0000798E */  lw         $t9, 0x0($s3)
     /* 1C21DC 002C205C 2C00398F */  lw         $t9, 0x2C($t9)

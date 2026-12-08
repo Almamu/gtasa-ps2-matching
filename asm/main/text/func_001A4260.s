@@ -530,7 +530,7 @@ glabel func_001A4260
     /* A4B20 001A49A0 180040C4 */  lwc1       $f0, 0x18($v0)
     /* A4B24 001A49A4 000082E4 */  swc1       $f2, 0x0($a0)
     /* A4B28 001A49A8 040081E4 */  swc1       $f1, 0x4($a0)
-    /* A4B2C 001A49AC E440040C */  jal        func_00110390
+    /* A4B2C 001A49AC E440040C */  jal        Normalise__7CVectorFv
     /* A4B30 001A49B0 080080E4 */   swc1      $f0, 0x8($a0)
     /* A4B34 001A49B4 989F83C7 */  lwc1       $f3, %gp_rel(D_00665188)($gp)
     /* A4B38 001A49B8 2001A2C7 */  lwc1       $f2, 0x120($sp)

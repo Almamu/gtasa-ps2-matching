@@ -30,7 +30,7 @@ glabel func_002A5950
     /* 1A5B10 002A5990 0F00212A */  slti       $at, $s1, 0xF
     /* 1A5B14 002A5994 FAFF2014 */  bnez       $at, .L002A5980
     /* 1A5B18 002A5998 04001026 */   addiu     $s0, $s0, 0x4
-    /* 1A5B1C 002A599C D4030C0C */  jal        func_00300F50
+    /* 1A5B1C 002A599C D4030C0C */  jal        FindTxdSlot__9CTxdStoreFPCc
     /* 1A5B20 002A59A0 10BC8427 */   addiu     $a0, $gp, %gp_rel(D_00666E00)
     /* 1A5B24 002A59A4 A8030C0C */  jal        func_00300EA0
     /* 1A5B28 002A59A8 2D204000 */   daddu     $a0, $v0, $zero
