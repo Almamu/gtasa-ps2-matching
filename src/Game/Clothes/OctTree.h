@@ -12,13 +12,6 @@
 
 class COctTree
 {
-    Int32 cc;
-    bool leaf;
-    int16 nextIndex[OCTTREE_NUM_CHILDREN];
-    UInt32 red;
-    UInt32 green;
-    UInt32 blue;
-
 protected:
     static Int32 ms_level;
     static bool ms_bFailed;
@@ -31,6 +24,18 @@ public:
     Int32 ColourCount();
     Int32 NoOfChildren();
     virtual bool InsertTree(UInt8 r, UInt8 g, UInt8 b);
+
+private:
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (the clothes overlay's 88e810, COctTree's constructor inlined: sw zero, 4(a0) for cc)
+    Int32 cc;
+    bool leaf;
+    int16 nextIndex[OCTTREE_NUM_CHILDREN];
+    UInt32 red;
+    UInt32 green;
+    UInt32 blue;
+
+public:
     void empty();
     void RemoveChildren();
     void ReduceTree();

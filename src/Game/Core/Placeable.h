@@ -56,8 +56,6 @@ void TransformVectors(RwV3d *pResult, int32 num, const CMatrix &m, const RwV3d *
 class CPlaceable
 {
 public:
-    CSimpleTransform m_transform;  // 0x04
-    CMatrix *m_pMat;  // 0x14
     CPlaceable();
     bool HasFullTransform() const { return m_pMat != NULL; }
     const CVector &GetPosition() const;
@@ -153,6 +151,10 @@ public:
         return v;
     }
     virtual ~CPlaceable();  // vtable 0
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (CPlaceable::SetMatrix, 25fcb0: lw v0, 0x14(a0) for m_pMat)
+    CSimpleTransform m_transform;  // 0x04
+    CMatrix *m_pMat;  // 0x14
     void SetMatrix(const CMatrix &mat);
     void SetPosition(float x, float y, float z)
     {

@@ -16,11 +16,13 @@ public:
         ABORT_PRIORITY_URGENT,
         ABORT_PRIORITY_IMMEDIATE
     };
+    CTask();
+    virtual ~CTask();
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (CTask's constructor, 3fcab0: sw zero, 4(a0))
 protected:
     CTask *m_pParent;
 public:
-    CTask();
-    virtual ~CTask();
     static void *operator new(size_t nSize);
     static void operator delete(void *pVoid);
     virtual CTask *Clone() const = 0;

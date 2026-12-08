@@ -44,6 +44,10 @@ class FxPrimBP_c
     friend class FxEmitter_c;
 
 protected:
+    FxPrimBP_c();
+    virtual ~FxPrimBP_c() = 0;
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (FxPrimBP_c's constructor, 3d4d80: the textures at 0xc-0x18, m_particleList at 0x20)
     int8 m_type;
     int8 m_srcBlendId;
     int8 m_dstBlendId;
@@ -56,8 +60,6 @@ protected:
     int32 m_txdIndex;
     List_c m_particleList;
     FxInfoManager_c m_fxInfoMan;
-    FxPrimBP_c();
-    virtual ~FxPrimBP_c() = 0;
     virtual bool8 Load(s_native fileId, int32 version, FxName32_t *textureInfo) = 0;
     virtual bool8 LoadTextures(FxName32_t *, int32) = 0;
     virtual FxPrim_c *CreateInstance() = 0;
@@ -72,11 +74,13 @@ class FxPrim_c
     friend class FxSystem_c;
 
 protected:
+    FxPrim_c();
+    virtual ~FxPrim_c() = 0;
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (FxPrim_c's constructor, 3d5050: sw zero, 4(a0), sw zero, 8(a0), sb v1, 0xc(a0))
     FxPrimBP_c *m_bpPtr;
     FxSystem_c *m_fxSysPtr;
     bool8 m_enabled;
-    FxPrim_c();
-    virtual ~FxPrim_c() = 0;
     virtual bool8 Init(FxPrimBP_c *, FxSystem_c *) = 0;
     virtual void Update(float, float) = 0;
     virtual void Reset() = 0;

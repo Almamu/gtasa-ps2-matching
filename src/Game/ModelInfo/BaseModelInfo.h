@@ -50,6 +50,11 @@ enum ModelInfoType
 // inline bodies (cl 13 writes them out in definition order; the virtuals keep the vtable's order)
 class CBaseModelInfo
 {
+public:
+    CBaseModelInfo();
+    virtual ~CBaseModelInfo() {}
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (CBaseModelInfo::AddRef, 2904d0: lh v0, 8(a0) for m_numRefs)
 protected:
     uint32 m_hashKey;
     int16 m_numRefs;
@@ -64,8 +69,6 @@ protected:
     float m_lodDistance;
     RwObject *m_pRwObject;
 public:
-    CBaseModelInfo();
-    virtual ~CBaseModelInfo() {}
     virtual CAtomicModelInfo *AsAtomicModelInfoPtr() { return NULL; }
     virtual CDamageAtomicModelInfo *AsDamageAtomicModelInfoPtr() { return NULL; }
     virtual CLodAtomicModelInfo *AsLodAtomicModelInfoPtr() { return NULL; }

@@ -51,24 +51,6 @@ class CPedAttractor
     friend class CPedAttractorManager;
 
 protected:
-    C2dEffect *m_pEffect;  // 0x04
-    CEntity *m_pEntity;  // 0x08
-    std::vector<CPed *> m_attractPeds;  // 0x0c
-    std::vector<CPed *> m_arrivedPeds;  // 0x1c
-    std::vector<CPedTaskPair> m_pedTaskPairs;  // 0x2c
-    int m_iMaxNoOfPeds;  // 0x3c
-    float m_fSpacing;
-    float m_fAchieveQueueTime;
-    float m_fAchieveQueueShuffleTime;
-    float m_fArriveRange;
-    float m_fHeadingRange;
-    float m_fDeltaPos;
-    float m_fDeltaHeading;
-    CVector m_vPos;  // 0x5c
-    CVector m_vQueueDir;  // 0x68
-    CVector m_vUseDir;  // 0x74
-    int m_iMoveState;  // 0x80
-    char m_scriptName[64];  // 0x84: a buffer's size, Android's literal (#4452)
     // has a destructor, so it's left to the "Static initializers" chunk (PR #548): c0985c
     static std::vector<const CTask *> ms_tasks;
 public:
@@ -87,6 +69,28 @@ public:
     // each attractor's type is 2DEffect.h's ePedQueueType (QT_ATM 0 to QT_STEP 9), returned by number below as this
     // header doesn't include it (#4452)
     virtual int GetType() const = 0;  // vtable 0
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (CPedAttractorManager::IsPedRegisteredWithEffect, 3a33c0: lw a0, 4(t4) for m_pEffect)
+protected:
+    C2dEffect *m_pEffect;  // 0x04
+    CEntity *m_pEntity;  // 0x08
+    std::vector<CPed *> m_attractPeds;  // 0x0c
+    std::vector<CPed *> m_arrivedPeds;  // 0x1c
+    std::vector<CPedTaskPair> m_pedTaskPairs;  // 0x2c
+    int m_iMaxNoOfPeds;  // 0x3c
+    float m_fSpacing;
+    float m_fAchieveQueueTime;
+    float m_fAchieveQueueShuffleTime;
+    float m_fArriveRange;
+    float m_fHeadingRange;
+    float m_fDeltaPos;
+    float m_fDeltaHeading;
+    CVector m_vPos;  // 0x5c
+    CVector m_vQueueDir;  // 0x68
+    CVector m_vUseDir;  // 0x74
+    int m_iMoveState;  // 0x80
+    char m_scriptName[64];  // 0x84: a buffer's size, Android's literal (#4452)
+public:
     const char *GetScriptName() const { return m_scriptName; }
     // declared here and defined in PedAttractor.cpp, as libGTASA's DWARF has them (PedAttractor.h:74-75, the
     // definitions at PedAttractor.cpp:523), so this header doesn't need Pools.h: the original's copies of the two are

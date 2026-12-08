@@ -17,12 +17,14 @@
 class FxInterpInfo_c
 {
 public:
+    FxInterpInfo_c();
+    virtual ~FxInterpInfo_c();
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (FxInterpInfo32_c's constructor, 3d3010: sb zero, 4(a0) for m_looped, sw zero, 8(a0) for m_times)
     bool8 m_looped;
     int8 m_numKeys;
     int8 m_numAttribs;
     uint16 *m_times;
-    FxInterpInfo_c();
-    virtual ~FxInterpInfo_c();
     virtual void Load(s_native fileId) = 0;
 };
 

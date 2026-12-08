@@ -37,17 +37,18 @@ public:
         MAX_NUM_ENTITIES = 16
     };
     static const int ms_iScanPeriod;
-protected:
-    CTickCounter m_timer;  // 0x04
-    CEntity *m_entities[MAX_NUM_ENTITIES];  // 0x0c
-    CEntity *m_pClosestEntity;  // 0x4c
-public:
     CEntityScanner();
     ~CEntityScanner();
     CEntity **GetEntitiesInRange() { return m_entities; }
     CTickCounter *GetTimer() { return &m_timer; }
 protected:
     virtual void ScanForEntitiesInRange(const int iScanType, const CPed &ped);  // vtable 0
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (CPedIntelligence's destructor, 480c50, stores m_pedScanner's vtable at 0x124 and clears its
+    // m_entities at 0x130 and m_pClosestEntity at 0x170)
+    CTickCounter m_timer;  // 0x04
+    CEntity *m_entities[MAX_NUM_ENTITIES];  // 0x0c
+    CEntity *m_pClosestEntity;  // 0x4c
     CEntity *GetClosestEntity() const { return m_pClosestEntity; }
 public:
     void Clear();

@@ -18,13 +18,15 @@ public:
         MAX_NUM_EVENTS = 16,
     };
 
+    CEventGroup(CPed *);
+    virtual ~CEventGroup();  // vtable 0
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (CEventGroup's constructor, 3ed690: sw a1, 4(a0) for m_pPed)
 protected:
     CPed *m_pPed;
     int m_iNoOfEvents;
     CEvent *m_events[MAX_NUM_EVENTS];
 public:
-    CEventGroup(CPed *);
-    virtual ~CEventGroup();  // vtable 0
     CEvent *Add(CEvent &rEvent, const bool bForcePersistence);
     void Remove(CEvent *pEvent);
     bool HasEventOfType(const CEvent *pEvent) const;

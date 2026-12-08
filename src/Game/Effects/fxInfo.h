@@ -131,9 +131,11 @@ class FxInfo_c
     friend class FxEmitterBP_c;
 
 protected:
+    virtual ~FxInfo_c() = 0;
+    // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
+    // PS2's is at 0 (FxInfoNoise_c's constructor, 3cf4f0: sh v1, 4(s0) for m_type, its m_interpInfo at 8)
     uint16 m_type;
     bool8 m_timeModeParticle;
-    virtual ~FxInfo_c() = 0;
     virtual void Load(s_native, int32) = 0;
     virtual void GetValue(float, float, float, float, bool8, void *) = 0;
 };
