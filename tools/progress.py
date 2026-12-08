@@ -46,6 +46,21 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
     return out
 
 
+# Sony's SDK libraries, linked as shipped (their .a files), aren't decompilation work: their code is left out of
+# the counts. Both blocks are gcc-built (the game is Metrowerks); config/symbol_addrs.sdk.txt names what
+# tools/match-sdk.py identified in them. The rest is unidentified library code (other SDK versions, libgcc).
+LIBRARIES = {
+    "main": [
+        (0x0051C458, 0x0051DF50),  # libcdvd
+        (0x0052F490, 0x00556350),  # libgcc, libpad, libscf, libmc, libkernl, libgraph, libdma, libc/libm
+    ],
+}
+
+
+def is_library(target: str, vram: int) -> bool:
+    return any(lo <= vram < hi for lo, hi in LIBRARIES.get(target, []))
+
+
 def report(target: str) -> dict:
     t = build.TARGETS[target]
     addrs = build.symbol_addresses(t)
@@ -54,6 +69,8 @@ def report(target: str) -> dict:
     r = {k: 0 for k in ("code", "code_matched", "functions", "functions_matched", "data", "data_matched")}
     for vram, size, kind in symbol_sizes(t):
         if kind in CODE:
+            if is_library(target, vram):
+                continue
             r["code"] += size
             r["functions"] += 1
             if vram in matched:
